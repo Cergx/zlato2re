@@ -1,3 +1,58 @@
+# Autonomous RE global plan (2026-11-12 — RE-C215 CLOSED PARTIAL; C216 r1/N3)
+
+Final decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+All TEN COMPLETED starts/reports1944–1953 preserved verbatim, finalr4,
+baseline1943/review1952, final interval1953/1, ceiling10/10. No extension or
+renamed proof cycle. Original1/2 supported at exercised PORT_ONLY;3/4 partial
+at the original finite scope, not due to a native-world requirement.
+
+Main25188/24 earns schema8 A1044B/current/code0flag1 and B1049B/removed/result3/
+committed4; changed-state Loads retain XY/page-free/owner absence. Writer12
+restored before raise; immediate Save13 publishes A over87B sentinel.
+Distinct actual-main reader6360/25 resumes B passive outside; four steps/
+open15090 adds one, offered15088/order1, Restart/fresh offered892 BEFORE Load,
+real consumed companion fault22/exact restoration/immediate identical Load23,
+party24/Quit25/EOF. No post-Load continuation claim.
+
+Independent retained analysis joins49 raw+decoded spans/full startup/hashes/
+coverage,ten prior offers,ten reads+four refusals,47 adjacencies/35 model keys,
+98 exact12-path maps, both initial file declarations, five ordered payloads and
+42 current matching pins/process; full launch argv/cwd/pin VALUES match.
+Audit reviews/archive/RE-C215/reviewer-verification-r4.json.
+Retained22/22,15 controls=one baseline+12 ordinary records+two boundary removals.
+New named finite_boundary_successors now genuinely catches missing23/14 without
+KeyError; nested typed/population prerequisites still incomplete. Player/dependency
+identity/unused duplicate/file declaration/full launch/raw/payload predicate gaps
+remain. payload_path is inconsistent B hash on A path, not isolated exact-set
+proof. No malformed nested-type/same-size independent key/path control. Copied
+metadata/l10 probes/reader_driver and wrong decoder cleanup condition remain;
+canonical decoder fired/restored, no cleanup failure observed.
+
+Initial1944 integration plus NINE harness-only starts is the observed bottleneck.
+No speed claim: optimization UNMEASURED. Parent193/193 from1944 not rerun.
+Select **C216 r1/G2/N3**, baseline/review1953,next1954,review by1956/before1957:
+bounded repeat walk via same real Player steps, honest blocked partial progress,
+actual commander→P543 paired transfer→commander/Restart/fresh play.
+Protocol baseline C209132 right+5 down/237 writer commands, not timing evidence.
+No new native navigation/pathfinder/AI, teleport, persisted XY/profile or old-proof
+finalizer. Group finite contract/observer before one joined acquisition.
+
+Finalr4 plan/allTEN starts/reports/pre-close global/actions archived verbatim;
+closure/reporter inputs before empty C216 REPORTS; ready transition LAST.
+Prior revisions/verdicts/raw disclosures unchanged. Parent verifies bridge and
+verify-transition, aligns sole factual NEXT preserving Iteration1953/history/
+lessons, activates NOT revises, then ONE verified acknowledged C215 reporter with
+fresh parent recorded_utc before1954. Receipt:
+reviews/transitions/RE-C215-r4-to-RE-C216.receipt.json; reporter inputs:
+reviews/archive/RE-C215/reporter-inputs.json.
+
+Background only; desktop terminally paused; STOP/mode/pause/owner/roles unchanged.
+No user-only blocker; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+STATE/RESULTS_RU/LOOP/status/product/evidence/tests unchanged by strategist.
+No consumer/harness/test/build/research/game/debugger/agent launch, staging/commit.
+
+---
+
 # Autonomous RE global plan (2026-11-12 — RE-C215 r3 checkpoint; final r4/N1)
 
 Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.

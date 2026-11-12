@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C215",
+  "final_revision": 4,
+  "recorded_utc": "2026-11-12T13:43:21.586841+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Spatial current/removed schema8 Save/Load and distinct passive walking reunion/order/Restart/fresh offered play supported at exercised PORT_ONLY scope; original finite transaction declaration and attributable envelope remain partial. Hard ten-start closure; select new bounded repeat-walk consumer, not proof continuation.",
+  "baseline_iteration": 1943,
+  "review_baseline": 1952,
+  "review_budget": 1,
+  "iteration_range": [
+    1944,
+    1953
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1944,
+    1945,
+    1946,
+    1947,
+    1948,
+    1949,
+    1950,
+    1951,
+    1952,
+    1953
+  ],
+  "counted_iterations": 10,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1953
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "durable_starts": [
+    {
+      "iteration": 1944,
+      "iteration_id": "Iteration1944",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:08:18.938928+00:00"
+    },
+    {
+      "iteration": 1945,
+      "iteration_id": "Iteration1945",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:37:01.442316+00:00"
+    },
+    {
+      "iteration": 1946,
+      "iteration_id": "Iteration1946",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:42:15.399148+00:00"
+    },
+    {
+      "iteration": 1947,
+      "iteration_id": "Iteration1947",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:46:03.629407+00:00"
+    },
+    {
+      "iteration": 1948,
+      "iteration_id": "Iteration1948",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:56:31.927923+00:00"
+    },
+    {
+      "iteration": 1949,
+      "iteration_id": "Iteration1949",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:01:02.064921+00:00"
+    },
+    {
+      "iteration": 1950,
+      "iteration_id": "Iteration1950",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:04:50.980846+00:00"
+    },
+    {
+      "iteration": 1951,
+      "iteration_id": "Iteration1951",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:17:21.746935+00:00"
+    },
+    {
+      "iteration": 1952,
+      "iteration_id": "Iteration1952",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:22:39.452652+00:00"
+    },
+    {
+      "iteration": 1953,
+      "iteration_id": "Iteration1953",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:32:50.134988+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1944,
+      "iteration_id": "Iteration1944",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "3035c0dcd8a1c969ee5e244b8b2961d99b5767d1be8788e2dd3bf1a533be69ef"
+    },
+    {
+      "iteration": 1945,
+      "iteration_id": "Iteration1945",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "88bff865072b8ac874edd55179c378ad45e297f51d1abf489febd485aeb232b4"
+    },
+    {
+      "iteration": 1946,
+      "iteration_id": "Iteration1946",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "18f292f334e7292864d1d02d9b2abaf5f4bd9d4fde4e209c1aa2fb9ff59b706e"
+    },
+    {
+      "iteration": 1947,
+      "iteration_id": "Iteration1947",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "87a67c773310db246f7d2adf56b926c1ace9d8fe8b6bb8df0b3084a9268abda4"
+    },
+    {
+      "iteration": 1948,
+      "iteration_id": "Iteration1948",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "f499ce7cb6bc10d380b8305a11657efa685a7a9dbdf386da878bc2216dc6999b"
+    },
+    {
+      "iteration": 1949,
+      "iteration_id": "Iteration1949",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "9b673a2174386819cc833224be08ce68bb6ce879ea8671e4aa84cdf3946f5a4a"
+    },
+    {
+      "iteration": 1950,
+      "iteration_id": "Iteration1950",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "1937aec20423ef00ea2116b6d6474cbc9d69c8d6fee216068c92e34e536a4540"
+    },
+    {
+      "iteration": 1951,
+      "iteration_id": "Iteration1951",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "0262261895e0901fb2c239cf331e65e3df02c9bbc4b698c23b522eeba22a534c"
+    },
+    {
+      "iteration": 1952,
+      "iteration_id": "Iteration1952",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "4d0a423c052e2762fff674920d218323d2ed58bf1f92eb741447b63622a37425"
+    },
+    {
+      "iteration": 1953,
+      "iteration_id": "Iteration1953",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "3cfe3555e3079bfa65f087eefe829fe6215c8e84860135871d07e04ecd8cb8d9"
+    }
+  ],
+  "review_path": "reviews/review-RE-C215-r4.md",
+  "review_sha256": "bd9a1e9ed2b054abeb5b7adaaf815fa4361282faddbece6fd5546992cec74d98",
+  "reviewer_verification_path": "reviews/archive/RE-C215/reviewer-verification-r4.json",
+  "reviewer_verification_sha256": "19463039a88ab8431449050678a291f73ce530ed74a032b76918bf0f3e0eeb14",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C215/task-plan-r4.md",
+      "sha256": "9eb8a7ac840417e187469881dab75a3dba4eae71d17f3c9b2c0afd26cfb12b61"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C215/iteration-reports.md",
+      "sha256": "d343e076d5bf674c492dbfd4ba034590bca962da36cd4cd13751fcab1daa83ac"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at exercised spatial PORT_ONLY scope; not exhaustive unsupported-context/native-world proof",
+    "2": "supported finite passive reader/reunion/order/Restart/fresh play BEFORE Load; no post-Load offered continuation",
+    "3": "partial at original finite declaration scope: Player/dependency identities/exclusions, duplicate contracts and exact initial file declaration predicates incomplete",
+    "4": "partial: missing boundary/successor gate fixed, nested typed/population/full launch/pins/raw/payload/offer predicates and specific same-size/malformed controls remain incomplete"
+  },
+  "preservation": "Final plan and active reports archived byte-verbatim, all ten starts and normalized canonical body hashes verified. R1-r3 revision archives/dispositions remain unchanged. Prior C214/C209 and earlier verdicts/canonical/control/evidence bytes frozen.",
+  "controls": {
+    "aggregate": 15,
+    "baseline": 1,
+    "ordinary_record_mutations": 12,
+    "boundary_removals": 2,
+    "missing_successor_and_boundary": "exit1 solely finite_boundary_successors; valid named bites; no longer r3 KeyError",
+    "limits": "payload_path internally inconsistent hash; decl_path duplicates watched path; no isolated same-size independent set or malformed nested-type bite"
+  },
+  "limits": [
+    "PORT_ONLY fixed anchors/roster/footprint; no new schema/persisted XY/native AI/world save/parity",
+    "Optimization UNMEASURED; nine harness-only starts after initial integration demonstrate fragmentation",
+    "Tests inherited193/193 from1944; reviewer did not run product/harness/tests/build/game/research",
+    "Copied C213/revision3 metadata, unused l10 probes/reader_driver and wrong joint-decoder cleanup condition remain; canonical decoder actually restored before raise",
+    "Evidence1953 producer timestamp23:20 is later than observed reviewer clock13:38 UTC; not chronological evidence"
+  ],
+  "successor": {
+    "cycle_id": "RE-C216",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded repeat walking through ordinary spatial transfer and return",
+    "global_milestone": "G2",
+    "baseline_iteration": 1953,
+    "review_baseline": 1953,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C215-r4.md"
+  },
+  "successor_next_iteration": 1954,
+  "successor_review_by": 1956
+}

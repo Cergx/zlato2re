@@ -1,0 +1,861 @@
+{
+  "scope": "read-only retained artifact/source/hash analysis; no verifier or consumer launch",
+  "canonical": "runs\\iteration1953-c215\\canonical-r3",
+  "processes": {
+    "main": {
+      "pid": 25188,
+      "commands": 24,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "derived",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "origin_scene_is_live",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "prepared_walk_geometry_present",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walk_mode",
+        "walk_origin_scene",
+        "walk_start",
+        "walker",
+        "walker_player_present",
+        "walker_scene_is_live"
+      ],
+      "model_key_count": 35,
+      "spans_all_join": true,
+      "full_stream_coverage": true,
+      "streams_hash_match": true,
+      "read_pairs": 5,
+      "read_pairs_equal": true,
+      "refusal_pairs": 3,
+      "refusal_pairs_equal": true,
+      "adjacencies": 23,
+      "adjacencies_equal": true,
+      "all_before_after_exact_file_sets": true,
+      "pin_count": 42,
+      "pins_before_after_prelaunch_equal": true,
+      "pins_current_match": true,
+      "full_launch_match": true,
+      "payloads": [
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "bytes": 1044,
+          "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+        },
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-removed-B.json",
+          "bytes": 1049,
+          "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"
+        }
+      ],
+      "commands_and_outputs": [
+        {
+          "seq": 1,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "output": "Refused: save requires the l10_1 commander, the journey P552 end, or the closed Zemfira companion boundary within reach; nearest is none; state unchanged.\r\nsession> "
+        },
+        {
+          "seq": 2,
+          "command": "walk 1 0",
+          "output": "Walker: x=1212 y=567 cell=101,63 blocked=False nearest=none\r\nsession> "
+        },
+        {
+          "seq": 3,
+          "command": "walk 1 0",
+          "output": "Walker: x=1224 y=567 cell=102,63 blocked=False nearest=none\r\nsession> "
+        },
+        {
+          "seq": 4,
+          "command": "walk 1 0",
+          "output": "Walker: x=1236 y=567 cell=103,63 blocked=False nearest=none\r\nsession> "
+        },
+        {
+          "seq": 5,
+          "command": "walk 1 0",
+          "output": "Walker: x=1248 y=567 cell=104,63 blocked=False nearest=L2_1.P143_Zemfira@110,63 distance=6\r\nsession> "
+        },
+        {
+          "seq": 6,
+          "command": "open",
+          "output": "Page 886 (L2_1.P143_Zemfira)\r\nО чем ты хотел поговорить?\r\n1. Ни о чем. Пойдем дальше.\r\n2. Я хотел, что бы ты подождала меня здесь.\r\n3. Я хотел бы поговорить о твоей манере боя.\r\nReplies: 892, 6645, 4391\r\nChoices: choose 1=892, choose 2=6645, choose 3=4391\r\nreply> "
+        },
+        {
+          "seq": 7,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "output": "Refused: cannot save while a page is open; dismiss it first; state unchanged.\r\nreply> "
+        },
+        {
+          "seq": 8,
+          "command": "choose 3",
+          "output": "Choice 3 -> reply 4391.\r\nPage 4394 (L2_1.P143_Zemfira)\r\nКонечно. Что ты хотел?\r\n1. Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.\r\n2. Я хочу, чтобы ты избегала драк.\r\n3. Ничего, я передумал.\r\nReplies: 4443, 4462, 4502\r\nChoices: choose 1=4443, choose 2=4462, choose 3=4502\r\nreply> "
+        },
+        {
+          "seq": 9,
+          "command": "choose 2",
+          "output": "Choice 2 -> reply 4462.\r\nPage 4512 (L2_1.P143_Zemfira)\r\nДоговорились, парень.\r\n1. *уйти*\r\nReplies: 568\r\nChoices: choose 1=568\r\nreply> "
+        },
+        {
+          "seq": 10,
+          "command": "choose 1",
+          "output": "Choice 1 -> reply 568.\r\nClosed without a page (closed_without_page); the shared delivery is retired.\r\nsession> "
+        },
+        {
+          "seq": 11,
+          "command": "party",
+          "output": "Party (PORT_ONLY admitted roster; not native presence):\r\n  1. L2_1.P143_Zemfira\r\n  companions: 1\r\n  total including Hero: 2\r\n  policy L2_1.P143_Zemfira: code=0 name=CMD_ALLY_DO_NOT_FIGHT flag=1 readback=NO_POLICY decision=FLEE\r\n  last authored result: unset\r\nsession> "
+        },
+        {
+          "seq": 12,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "output": "Refused: simulated pre-publication checkpoint replacement failure; restored; state unchanged.\r\nsession> "
+        },
+        {
+          "seq": 13,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "output": "Saved 1044 bytes to C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json (committed: none).\r\nsession> "
+        },
+        {
+          "seq": 14,
+          "command": "open",
+          "output": "Page 886 (L2_1.P143_Zemfira)\r\nО чем ты хотел поговорить?\r\n1. Ни о чем. Пойдем дальше.\r\n2. Я хотел, что бы ты подождала меня здесь.\r\n3. Я хотел бы поговорить о твоей манере боя.\r\nReplies: 892, 6645, 4391\r\nChoices: choose 1=892, choose 2=6645, choose 3=4391\r\nreply> "
+        },
+        {
+          "seq": 15,
+          "command": "choose 2",
+          "output": "Choice 2 -> reply 6645.\r\nPage 899 (L2_1.P143_Zemfira)\r\nКак скажешь, %%HeroName . Только возвращайся, ладно?\r\n1. Я не надолго.\r\nReplies: 900\r\nChoices: choose 1=900\r\nreply> "
+        },
+        {
+          "seq": 16,
+          "command": "choose 1",
+          "output": "Choice 1 -> reply 900.\r\nClosed the conversation; committed L23_zevfira_povtor=4.\r\nsession> "
+        },
+        {
+          "seq": 17,
+          "command": "party",
+          "output": "Party (PORT_ONLY admitted roster; not native presence):\r\n  members: (none)\r\n  companions: 0\r\n  total including Hero: 1\r\n  retained orders (noncurrent, inactive; NOT an active companion and NOT counted above):\r\n    L2_1.P143_Zemfira: code=0 flag=1 active=no\r\n  last authored result: 3.0\r\nsession> "
+        },
+        {
+          "seq": 18,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-removed-B.json",
+          "output": "Saved 1049 bytes to C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-removed-B.json (committed: L23_zevfira_povtor=4).\r\nsession> "
+        },
+        {
+          "seq": 19,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "output": "Resumed committed: none.\r\nsession> "
+        },
+        {
+          "seq": 20,
+          "command": "party",
+          "output": "Party (PORT_ONLY admitted roster; not native presence):\r\n  1. L2_1.P143_Zemfira\r\n  companions: 1\r\n  total including Hero: 2\r\n  policy L2_1.P143_Zemfira: code=0 name=CMD_ALLY_DO_NOT_FIGHT flag=1 readback=NO_POLICY decision=FLEE\r\n  last authored result: unset\r\nsession> "
+        },
+        {
+          "seq": 21,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-removed-B.json",
+          "output": "Resumed committed: L23_zevfira_povtor=4.\r\nsession> "
+        },
+        {
+          "seq": 22,
+          "command": "party",
+          "output": "Party (PORT_ONLY admitted roster; not native presence):\r\n  members: (none)\r\n  companions: 0\r\n  total including Hero: 1\r\n  retained orders (noncurrent, inactive; NOT an active companion and NOT counted above):\r\n    L2_1.P143_Zemfira: code=0 flag=1 active=no\r\n  last authored result: 3.0\r\nsession> "
+        },
+        {
+          "seq": 23,
+          "command": "status",
+          "output": "Walker: x=1248 y=567 cell=104,63 blocked=False nearest=L2_1.P143_Zemfira@110,63 distance=6\r\nsession> "
+        },
+        {
+          "seq": 24,
+          "command": "quit",
+          "output": "Session closed.\r\n"
+        }
+      ],
+      "faults": [
+        {
+          "event": "writer_replace_fault_armed",
+          "pid": 25188,
+          "cmd_seq": 1
+        },
+        {
+          "event": "writer_replace_fault",
+          "pid": 25188,
+          "target": "C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "target_before_bytes": 87,
+          "target_before_sha256": "ef1f798682324ba351c6c2c36886fb06704fa64a3626623ebf6b770a0f01dafd",
+          "temporary_bytes": 1044,
+          "temporary_sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189",
+          "restored_before_raise": true
+        }
+      ],
+      "event_names": [
+        "child_startup",
+        "command_boundary",
+        "main_return",
+        "post_run_state",
+        "pre_run_state",
+        "strict_read_payload",
+        "writer_replace_fault",
+        "writer_replace_fault_armed"
+      ],
+      "independent_declared_paths_match": true,
+      "declared_initial_file_values_match": true,
+      "prior_offers": [
+        {
+          "seq": 8,
+          "ordinal": 3,
+          "prior_key": 4391,
+          "matches_output": true
+        },
+        {
+          "seq": 9,
+          "ordinal": 2,
+          "prior_key": 4462,
+          "matches_output": true
+        },
+        {
+          "seq": 10,
+          "ordinal": 1,
+          "prior_key": 568,
+          "matches_output": true
+        },
+        {
+          "seq": 15,
+          "ordinal": 2,
+          "prior_key": 6645,
+          "matches_output": true
+        },
+        {
+          "seq": 16,
+          "ordinal": 1,
+          "prior_key": 900,
+          "matches_output": true
+        }
+      ],
+      "prior_offers_all_join": true
+    },
+    "reader": {
+      "pid": 6360,
+      "commands": 25,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "derived",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "origin_scene_is_live",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "prepared_walk_geometry_present",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walk_mode",
+        "walk_origin_scene",
+        "walk_start",
+        "walker",
+        "walker_player_present",
+        "walker_scene_is_live"
+      ],
+      "model_key_count": 35,
+      "spans_all_join": true,
+      "full_stream_coverage": true,
+      "streams_hash_match": true,
+      "read_pairs": 5,
+      "read_pairs_equal": true,
+      "refusal_pairs": 1,
+      "refusal_pairs_equal": true,
+      "adjacencies": 24,
+      "adjacencies_equal": true,
+      "all_before_after_exact_file_sets": true,
+      "pin_count": 42,
+      "pins_before_after_prelaunch_equal": true,
+      "pins_current_match": true,
+      "full_launch_match": true,
+      "payloads": [
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-removed-B.json",
+          "bytes": 1049,
+          "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"
+        },
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "bytes": 1044,
+          "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+        },
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "bytes": 1044,
+          "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+        }
+      ],
+      "commands_and_outputs": [
+        {
+          "seq": 1,
+          "command": "party",
+          "output": "Party (PORT_ONLY admitted roster; not native presence):\r\n  members: (none)\r\n  companions: 0\r\n  total including Hero: 1\r\n  retained orders (noncurrent, inactive; NOT an active companion and NOT counted above):\r\n    L2_1.P143_Zemfira: code=0 flag=1 active=no\r\n  last authored result: 3.0\r\nsession> "
+        },
+        {
+          "seq": 2,
+          "command": "walk 1 0",
+          "output": "Walker: x=1212 y=567 cell=101,63 blocked=False nearest=none\r\nsession> "
+        },
+        {
+          "seq": 3,
+          "command": "walk 1 0",
+          "output": "Walker: x=1224 y=567 cell=102,63 blocked=False nearest=none\r\nsession> "
+        },
+        {
+          "seq": 4,
+          "command": "walk 1 0",
+          "output": "Walker: x=1236 y=567 cell=103,63 blocked=False nearest=none\r\nsession> "
+        },
+        {
+          "seq": 5,
+          "command": "walk 1 0",
+          "output": "Walker: x=1248 y=567 cell=104,63 blocked=False nearest=L2_1.P143_Zemfira@110,63 distance=6\r\nsession> "
+        },
+        {
+          "seq": 6,
+          "command": "open",
+          "output": "Page 15090 (L2_1.P143_Zemfira)\r\nРада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.\r\n1. Конечно. Я буду рад видеть тебя рядом с собой.\r\nReplies: 15088\r\nChoices: choose 1=15088\r\nreply> "
+        },
+        {
+          "seq": 7,
+          "command": "party",
+          "output": "Party (PORT_ONLY admitted roster; not native presence):\r\n  1. L2_1.P143_Zemfira\r\n  companions: 1\r\n  total including Hero: 2\r\n  policy L2_1.P143_Zemfira: code=0 name=CMD_ALLY_DO_NOT_FIGHT flag=1 readback=NO_POLICY decision=FLEE\r\n  last authored result: 2.0\r\nreply> "
+        },
+        {
+          "seq": 8,
+          "command": "choose 1",
+          "output": "Choice 1 -> reply 15088.\r\nClosed the conversation; committed L23_zevfira_povtor=10.\r\nsession> "
+        },
+        {
+          "seq": 9,
+          "command": "open",
+          "output": "Page 886 (L2_1.P143_Zemfira)\r\nО чем ты хотел поговорить?\r\n1. Ни о чем. Пойдем дальше.\r\n2. Я хотел, что бы ты подождала меня здесь.\r\n3. Я хотел бы поговорить о твоей манере боя.\r\nReplies: 892, 6645, 4391\r\nChoices: choose 1=892, choose 2=6645, choose 3=4391\r\nreply> "
+        },
+        {
+          "seq": 10,
+          "command": "choose 3",
+          "output": "Choice 3 -> reply 4391.\r\nPage 4394 (L2_1.P143_Zemfira)\r\nКонечно. Что ты хотел?\r\n1. Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.\r\n2. Я хочу, чтобы ты избегала драк.\r\n3. Ничего, я передумал.\r\nReplies: 4443, 4462, 4502\r\nChoices: choose 1=4443, choose 2=4462, choose 3=4502\r\nreply> "
+        },
+        {
+          "seq": 11,
+          "command": "choose 1",
+          "output": "Choice 1 -> reply 4443.\r\nPage 9741 (L2_1.P143_Zemfira)\r\nХорошо, я так и сделаю.\r\n1. *уйти*\r\nReplies: 568\r\nChoices: choose 1=568\r\nreply> "
+        },
+        {
+          "seq": 12,
+          "command": "choose 1",
+          "output": "Choice 1 -> reply 568.\r\nClosed without a page (closed_without_page); the shared delivery is retired.\r\nsession> "
+        },
+        {
+          "seq": 13,
+          "command": "party",
+          "output": "Party (PORT_ONLY admitted roster; not native presence):\r\n  1. L2_1.P143_Zemfira\r\n  companions: 1\r\n  total including Hero: 2\r\n  policy L2_1.P143_Zemfira: code=1 name=CMD_ALLY_ALL_TARGET flag=1 readback=POLICY_SET decision=unsupported\r\n  last authored result: 2.0\r\nsession> "
+        },
+        {
+          "seq": 14,
+          "command": "restart",
+          "output": "Restarted at the declared outside walk start; no page was published (checkpoint file untouched).\r\nWalker: x=1200 y=567 cell=100,63 blocked=False nearest=none\r\nsession> "
+        },
+        {
+          "seq": 15,
+          "command": "party",
+          "output": "Party (PORT_ONLY admitted roster; not native presence):\r\n  1. L2_1.P143_Zemfira\r\n  companions: 1\r\n  total including Hero: 2\r\n  policy L2_1.P143_Zemfira: code=None name=None flag=None readback=NO_POLICY decision=unsupported\r\n  last authored result: unset\r\nsession> "
+        },
+        {
+          "seq": 16,
+          "command": "walk 1 0",
+          "output": "Walker: x=1212 y=567 cell=101,63 blocked=False nearest=none\r\nsession> "
+        },
+        {
+          "seq": 17,
+          "command": "walk 1 0",
+          "output": "Walker: x=1224 y=567 cell=102,63 blocked=False nearest=none\r\nsession> "
+        },
+        {
+          "seq": 18,
+          "command": "walk 1 0",
+          "output": "Walker: x=1236 y=567 cell=103,63 blocked=False nearest=none\r\nsession> "
+        },
+        {
+          "seq": 19,
+          "command": "walk 1 0",
+          "output": "Walker: x=1248 y=567 cell=104,63 blocked=False nearest=L2_1.P143_Zemfira@110,63 distance=6\r\nsession> "
+        },
+        {
+          "seq": 20,
+          "command": "open",
+          "output": "Page 886 (L2_1.P143_Zemfira)\r\nО чем ты хотел поговорить?\r\n1. Ни о чем. Пойдем дальше.\r\n2. Я хотел, что бы ты подождала меня здесь.\r\n3. Я хотел бы поговорить о твоей манере боя.\r\nReplies: 892, 6645, 4391\r\nChoices: choose 1=892, choose 2=6645, choose 3=4391\r\nreply> "
+        },
+        {
+          "seq": 21,
+          "command": "choose 1",
+          "output": "Choice 1 -> reply 892.\r\nClosed without a page (closed_without_page); the shared delivery is retired.\r\nsession> "
+        },
+        {
+          "seq": 22,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "output": "Refused: simulated reader decode failure after consumed payload; restored; state unchanged.\r\nsession> "
+        },
+        {
+          "seq": 23,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1953-c215\\canonical-r3\\companion-current-A.json",
+          "output": "Resumed committed: none.\r\nsession> "
+        },
+        {
+          "seq": 24,
+          "command": "party",
+          "output": "Party (PORT_ONLY admitted roster; not native presence):\r\n  1. L2_1.P143_Zemfira\r\n  companions: 1\r\n  total including Hero: 2\r\n  policy L2_1.P143_Zemfira: code=0 name=CMD_ALLY_DO_NOT_FIGHT flag=1 readback=NO_POLICY decision=FLEE\r\n  last authored result: unset\r\nsession> "
+        },
+        {
+          "seq": 25,
+          "command": "quit",
+          "output": "Session closed.\r\n"
+        }
+      ],
+      "faults": [
+        {
+          "event": "reader_decode_fault_armed",
+          "pid": 6360,
+          "cmd_seq": 22
+        },
+        {
+          "event": "reader_companion_decode_fault",
+          "pid": 6360,
+          "payload_bytes": 1044,
+          "payload_sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189",
+          "decoded": [
+            {},
+            [
+              "L2_1.P143_Zemfira"
+            ],
+            null,
+            [
+              {
+                "person": "L2_1.P143_Zemfira",
+                "policy_code": 0,
+                "state_flag": 1
+              }
+            ]
+          ],
+          "restored_before_raise": true
+        }
+      ],
+      "event_names": [
+        "child_startup",
+        "command_boundary",
+        "main_return",
+        "post_run_state",
+        "pre_run_state",
+        "reader_companion_decode_fault",
+        "reader_decode_fault_armed",
+        "strict_read_payload"
+      ],
+      "independent_declared_paths_match": true,
+      "declared_initial_file_values_match": true,
+      "prior_offers": [
+        {
+          "seq": 8,
+          "ordinal": 1,
+          "prior_key": 15088,
+          "matches_output": true
+        },
+        {
+          "seq": 10,
+          "ordinal": 3,
+          "prior_key": 4391,
+          "matches_output": true
+        },
+        {
+          "seq": 11,
+          "ordinal": 1,
+          "prior_key": 4443,
+          "matches_output": true
+        },
+        {
+          "seq": 12,
+          "ordinal": 1,
+          "prior_key": 568,
+          "matches_output": true
+        },
+        {
+          "seq": 21,
+          "ordinal": 1,
+          "prior_key": 892,
+          "matches_output": true
+        }
+      ],
+      "prior_offers_all_join": true
+    }
+  },
+  "controls": [
+    {
+      "name": "base",
+      "exit": 0,
+      "failures": []
+    },
+    {
+      "name": "A_eq_B",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "B_removed_schema8",
+          "passed": false,
+          "detail": "1044B"
+        },
+        {
+          "check": "A_B_byte_distinct",
+          "passed": false,
+          "detail": "A05d6a292 B05d6a292"
+        },
+        {
+          "check": "strict_payload_A_B_hashes",
+          "passed": false,
+          "detail": "5 events"
+        },
+        {
+          "check": "exact_payload_path_order_multiplicity",
+          "passed": false,
+          "detail": "main A,B; reader B,A,A"
+        }
+      ]
+    },
+    {
+      "name": "fault_missing",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "writer_pre_replace_fault_retry",
+          "passed": false,
+          "detail": "boundary12/13"
+        }
+      ]
+    },
+    {
+      "name": "read_fault_missing",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "reader_companion_read_fault_retry_once",
+          "passed": false,
+          "detail": "A payload restored; boundary20/21 equal;22 installs"
+        }
+      ]
+    },
+    {
+      "name": "decl_path",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "all_declared_file_paths_bytes_hashes",
+          "passed": false,
+          "detail": "ten saves; main A87/Babsent; reader A/B present"
+        }
+      ]
+    },
+    {
+      "name": "decl_party",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "finite_companion_state_declaration",
+          "passed": false,
+          "detail": "main initial and reader B"
+        }
+      ]
+    },
+    {
+      "name": "decl_callable",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "finite_companion_state_declaration",
+          "passed": false,
+          "detail": "main initial and reader B"
+        }
+      ]
+    },
+    {
+      "name": "reader_decl_party",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "reader_own_launch_declaration",
+          "passed": false,
+          "detail": "reader pre-state"
+        }
+      ]
+    },
+    {
+      "name": "main_decl_seed",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "finite_companion_state_declaration",
+          "passed": false,
+          "detail": "main initial and reader B"
+        }
+      ]
+    },
+    {
+      "name": "payload_path",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "strict_payload_A_B_hashes",
+          "passed": false,
+          "detail": "5 events"
+        },
+        {
+          "check": "exact_payload_path_order_multiplicity",
+          "passed": false,
+          "detail": "main A,B; reader B,A,A"
+        }
+      ]
+    },
+    {
+      "name": "unsampled_read",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "all_command_adjacency",
+          "passed": false,
+          "detail": "main/reader"
+        },
+        {
+          "check": "all_actual_read_pairs_preserve_state",
+          "passed": false,
+          "detail": "all read commands"
+        }
+      ]
+    },
+    {
+      "name": "missing_successor",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "finite_boundary_successors",
+          "passed": false,
+          "detail": "missing/duplicate/wrong required boundary or successor"
+        }
+      ]
+    },
+    {
+      "name": "loadA_state",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "main_load_A_then_B_changed_state",
+          "passed": false,
+          "detail": "A19/B21"
+        },
+        {
+          "check": "all_command_adjacency",
+          "passed": false,
+          "detail": "main/reader"
+        }
+      ]
+    },
+    {
+      "name": "reader_pre_party",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "passive_reader_B_before_open",
+          "passed": false,
+          "detail": "reader pre"
+        },
+        {
+          "check": "reader_own_launch_declaration",
+          "passed": false,
+          "detail": "reader pre-state"
+        },
+        {
+          "check": "finite_companion_state_declaration",
+          "passed": false,
+          "detail": "main initial and reader B"
+        }
+      ]
+    },
+    {
+      "name": "missing_boundary",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "finite_boundary_successors",
+          "passed": false,
+          "detail": "missing/duplicate/wrong required boundary or successor"
+        }
+      ]
+    }
+  ],
+  "retained_verifier": {
+    "passed": 22,
+    "failures": 0,
+    "failed": [],
+    "checks": [
+      {
+        "check": "A_current_schema8",
+        "passed": true,
+        "detail": "1044B"
+      },
+      {
+        "check": "B_removed_schema8",
+        "passed": true,
+        "detail": "1049B"
+      },
+      {
+        "check": "A_B_byte_distinct",
+        "passed": true,
+        "detail": "A05d6a292 B2edd6d91"
+      },
+      {
+        "check": "writer_pre_replace_fault_retry",
+        "passed": true,
+        "detail": "boundary12/13"
+      },
+      {
+        "check": "main_load_A_then_B_changed_state",
+        "passed": true,
+        "detail": "A19/B21"
+      },
+      {
+        "check": "passive_reader_B_before_open",
+        "passed": true,
+        "detail": "reader pre"
+      },
+      {
+        "check": "all_declared_file_paths_bytes_hashes",
+        "passed": true,
+        "detail": "ten saves; main A87/Babsent; reader A/B present"
+      },
+      {
+        "check": "reader_own_launch_declaration",
+        "passed": true,
+        "detail": "reader pre-state"
+      },
+      {
+        "check": "finite_companion_state_declaration",
+        "passed": true,
+        "detail": "main initial and reader B"
+      },
+      {
+        "check": "all_save_load_refusal_pairs_preserve_state",
+        "passed": true,
+        "detail": "main1/7/12 reader20/21"
+      },
+      {
+        "check": "reader_companion_read_fault_retry_once",
+        "passed": true,
+        "detail": "A payload restored; boundary20/21 equal;22 installs"
+      },
+      {
+        "check": "reader_open15090_reunion_and_code1",
+        "passed": true,
+        "detail": "reader 6/8/13/14"
+      },
+      {
+        "check": "exact_ten_saves_A_B_both_processes",
+        "passed": true,
+        "detail": "12 paths"
+      },
+      {
+        "check": "strict_payload_A_B_hashes",
+        "passed": true,
+        "detail": "5 events"
+      },
+      {
+        "check": "all_command_adjacency",
+        "passed": true,
+        "detail": "main/reader"
+      },
+      {
+        "check": "prelaunch_pins_argv",
+        "passed": true,
+        "detail": "main"
+      },
+      {
+        "check": "raw_span_offsets_and_bytes_join",
+        "passed": true,
+        "detail": "stdout raw/stdin commands"
+      },
+      {
+        "check": "all_actual_read_pairs_preserve_state",
+        "passed": true,
+        "detail": "all read commands"
+      },
+      {
+        "check": "exact_payload_path_order_multiplicity",
+        "passed": true,
+        "detail": "main A,B; reader B,A,A"
+      },
+      {
+        "check": "reader_prelaunch_values",
+        "passed": true,
+        "detail": "argv/cwd/pins"
+      },
+      {
+        "check": "all_physical_spans_present",
+        "passed": true,
+        "detail": "main24 reader25"
+      },
+      {
+        "check": "distinct_processes_and_spans",
+        "passed": true,
+        "detail": "main25188 reader6360"
+      }
+    ]
+  },
+  "remaining_original_gaps": [
+    "No Player id or replace/companion-decoder identity in snapshots or source-backed exclusions; duplicate declaration contracts partly unused.",
+    "Main initial A sentinel SHA not compared by verifier; independent exact declaration populations and before maps not fully checked.",
+    "Prelaunch full argv/pin values, stream sizes/hashes/coverage/command association/prior offers, exact payload bytes/command not retained predicates despite independent joins.",
+    "Boundary gate validates sequence/count/selected command prefixes, not cmd_seq/command types or nested exact model/source/receiver shape before bnd indexing.",
+    "No same-size internally consistent independent set/path or malformed nested-type named controls; payload_path has inconsistent B hash on A path.",
+    "Copied C213 header/prelaunch revision3 and unused l10 hooks/reader_driver remain; decoder cleanup still checks decode_joint_return_checkpoint. Canonical companion fault fired/restored, so no failure from that cleanup observed."
+  ]
+}
