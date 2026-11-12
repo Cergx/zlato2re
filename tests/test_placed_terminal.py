@@ -258,24 +258,20 @@ class PlacedTerminalTest(unittest.TestCase):
                 [(item.item_reference, item.amount)
                  for item in session.hero_owner.current_owner.items],
                 [(812, 1000), (532, 1)])
-            # A fallible consumer preparation must run BEFORE any session
-            # install: a refusal leaves the old level/owner/scalar intact.
-            session.walker.x, session.walker.y = 312, 2493
-            old = (session.level, dict(session.committed),
-                   [(item.item_reference, item.amount)
-                    for item in session.hero_owner.current_owner.items])
+            # Real geometry preparation followed by failure must leave a
+            # DIFFERENT live level/owner/scalar untouched and stage nothing.
+            live = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            live.walk_enable()
+            real_prepare = live.prepare_walk_geometry
             def fail(identity):
+                real_prepare(identity)
                 raise PlacedSessionRefused('simulated geometry failure')
-            session.resume_preparation = fail
             with self.assertRaisesRegex(PlacedSessionRefused,
                                         'simulated geometry failure'):
-                session.resume(path)
-            self.assertEqual(
-                (session.level, dict(session.committed),
-                 [(item.item_reference, item.amount)
-                  for item in session.hero_owner.current_owner.items]), old)
-            self.assertIsNone(getattr(session, '_prepared_walk_geometry', None))
-            session.resume_preparation = session.prepare_walk_geometry
+                live.resume(path, preparation=fail)
+            self.assertEqual((live.level, live.committed, live.hero_owner),
+                             ('l10_1', {}, None))
+            self.assertIsNone(getattr(live, '_prepared_walk_geometry', None))
             reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
             reader.resume(path)
             reader.adopt_resumed_invocation()

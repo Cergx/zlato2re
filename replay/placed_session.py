@@ -151,7 +151,6 @@ class PlacedSession:
         # A travel-aware journey document may re-place the session at another
         # level, so only a consumer that can represent that opts in.
         self.allow_journey = False
-        self.resume_preparation = None
         self.publish = publish or placed_dialogue.present_placed_dialogue
 
     # -- source / identity -------------------------------------------------
@@ -1290,7 +1289,7 @@ class PlacedSession:
         return {'path': os.path.abspath(target), 'bytes': size,
                 'committed': dict(self.committed), 'profile': profile}
 
-    def resume(self, path):
+    def resume(self, path, preparation=None):
         """Strict resume BEFORE any page is published."""
         if self.view is not None:
             raise PlacedSessionRefused(
@@ -1525,8 +1524,8 @@ class PlacedSession:
             # any live session field moves. The candidate is local until commit;
             # a geometry failure leaves old session fields and staging untouched.
             prepared = None
-            if self.resume_preparation is not None:
-                prepared = self.resume_preparation(identity)
+            if preparation is not None:
+                prepared = preparation(identity)
             self.level = identity['level']
             self.target = tuple(identity['target'])
             self.entry_point = identity['entry_point']

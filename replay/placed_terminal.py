@@ -1212,8 +1212,10 @@ class PlacedTerminalSession(PlacedSession):
                 try:
                     if getattr(self, 'walk_mode', False):
                         self.walk_require_commander('load')
-                        self.resume_preparation = self.prepare_walk_geometry
-                    committed = self.resume(path)
+                    committed = self.resume(
+                        path, preparation=(self.prepare_walk_geometry
+                                          if getattr(self, 'walk_mode', False)
+                                          else None))
                     if getattr(self, 'walk_mode', False):
                         self.walk_resume_layout()
                 except (OSError, ValueError, PlacedSessionRefused,
@@ -1530,9 +1532,9 @@ def main(argv=None):
         return 2
     if args.resume_checkpoint:
         try:
-            if args.walk:
-                session.resume_preparation = session.prepare_walk_geometry
-            session.resume(args.resume_checkpoint)
+            session.resume(
+                args.resume_checkpoint,
+                preparation=(session.prepare_walk_geometry if args.walk else None))
         except (OSError, ValueError, PlacedSessionRefused,
                 placed_checkpoint.PlacedCheckpointError) as exc:
             # Strict: a refused resume publishes nothing and does not fall back

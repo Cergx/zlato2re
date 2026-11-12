@@ -1,0 +1,62 @@
+{
+  "iteration": 1938,
+  "cycle_id": "RE-C214",
+  "revision": 4,
+  "recorded_utc": "2026-11-12T08:10:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1938},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_session.py", "replay/placed_terminal.py", "tests/test_placed_terminal.py"],
+    "note": "R4 removes the mutable resume_preparation session field: resume(path, preparation=...) takes the fallible preparation as a local argument. The first Load no longer assigns a live hook. The regression runs real geometry preparation then failure against a DIFFERENT live l10_1/no-owner state and asserts no staged cache. The inherited C213 P552 fault is removed from the new route."
+  },
+  "measured": {
+    "read_fault": {
+      "event": "journey_geometry_preparation_fault",
+      "identity_level": "l10_2",
+      "prepared_scene_width": 3600,
+      "prepared_player": [312, 2493],
+      "old_live_level": "l10_1",
+      "old_live_player": [2592, 1074],
+      "restored_before_raise": true,
+      "state_before_equals_after": true,
+      "retry": "Identical next Load in the same PID installs once at boundary283."
+    },
+    "strict_payload": {
+      "events": 2,
+      "path": "runs/iteration1938-c214-r4/canonical/journey-A.json",
+      "bytes": 2027,
+      "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"
+    },
+    "main": {
+      "pid": 20940, "exit": 0, "commands": 556,
+      "route": "Writer A2027B/B2041B through old-target writer fault/retry; first P552 open succeeds normally (no inherited P552 fault); read geometry fault/identical retry; Load A installs l10_2 entry312,2493, owner+1/L12=1/no page and retires receipt; P552/3285, return/7645=2, Restart/fresh, Quit. All 556 boundary maps contain the ten saves plus A+B."
+    },
+    "reader": {"pid": 26848, "exit": 0, "commands": 483, "route": "Distinct passive resume at entry, P552/3285, return/7645=2, restart entry-cleared, fresh P552 play."},
+    "explicit": {"pid": 26100, "exit": 0, "commands": 10, "route": "Live entry but Restart returns explicit l10_1 outside x2400,1125 with no progress; fresh play."},
+    "documents": {
+      "A": {"bytes": 2027, "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"},
+      "B": {"bytes": 2041, "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"},
+      "distinct": true
+    },
+    "artifacts": {
+      "new_directory": "runs/iteration1938-c214-r4/",
+      "spans": "Main556 + reader483 + explicit10 = 1049 physical spans.",
+      "pins": "42 exact current product/harness/Pak/Saves/host pins per process.",
+      "verifier": {"path": "runs/iteration1938-c214-r4/canonical/verify.json", "passed": 10, "failures": 0},
+      "controls": {"path": "runs/iteration1938-c214-r4/controls/controls.json", "count": 29, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus twenty-eight mutations"},
+      "tests": {"placed_terminal": "191/191 OK in 556.019s"}
+    },
+    "limits": [
+      "Player re-entry is PORT_ONLY at the packaged entry, not native XY/location restoration.",
+      "No new schema/profile, world/paid persistence, native AI/world/commerce, P72 or landing adjustment.",
+      "Prelaunch full dimension declaration and all-pair/raw-byte verifier guards remain bounded; manifest is written after exit.",
+      "R4 substantive work began before applying the revision/begin1938; late begin/premature crossing disclosed."
+    ]
+  },
+  "self_corrections": [
+    "The first-Load hook mutation is removed: preparation is a local resume argument, not a persistent live field.",
+    "The regression now exercises real geometry preparation and discriminates l10_1/no-owner live state from saved l10_2/owner state.",
+    "The inherited C213 P552 fault is disabled/removed from the new route; only writer pre-replace and decoded+geometry read faults are on this route."
+  ]
+}

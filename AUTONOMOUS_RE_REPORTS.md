@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C214","revision":3,"review_baseline":1936,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C214","revision":4,"review_baseline":1937,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -135,4 +135,39 @@ verifier10/10;controls29/29;tests191/191 in550.485s.
 PORT_ONLY entry re-entry; no new schema/world/native parity. Prelaunch/all-pair
 guards bounded. R2's overwrite of r1 raw is recorded, not reconstructed. Desktop
 paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1938, "iteration_id": "Iteration1938", "cycle_id": "RE-C214", "started_utc": "2026-11-12T07:55:52.325737+00:00"} -->
+
+<!-- re-report {"iteration": 1938, "iteration_id": "Iteration1938", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "6ca8c283eb80bc5dcc5f53765b3b03aff82cbf7bc62263a744a7e0a9758f47d7"} -->
+# Iteration1938 — Local preparation argument; no first-Load hook field
+
+**Cycle:** RE-C214 r4/G5/N3. **Outcome:** completed. Premature r4/late begin disclosed.
+
+## Product
+
+`resume(path, preparation=None)` takes the fallible geometry preparation as a
+local argument; the session no longer owns a mutable hook field. First Load does
+not mutate live state. The C213 P552 fault is removed from the route. Regression
+runs real geometry preparation then failure against a different l10_1/no-owner
+live state and asserts no staged cache.
+
+## Consumer
+
+Main PID20940/556 earns A2027B/B2041B through writer fault/retry; first P552 open
+is normal; read geometry fault (prepared l10_2/3600/312,2493 vs live l10_1/2592,
+1074) then identical Load installs once/retires receipt; P552/3285, return/7645=2,
+Restart/fresh, Quit. Reader26848/483 passive; explicit26100/10 outside. All maps
+carry ten saves + A+B; strict read_payload path/bytes/hash recorded.
+
+## Verification
+
+New dir;1049 spans;42 pins/process; verifier10/10;controls29/29;tests191/191 in
+556.019s.
+
+## Limits
+
+PORT_ONLY entry re-entry; no new schema/world/native parity. Prelaunch/full
+dimensions/all-pair guards bounded; manifest after exit. r1 raw overwrite recorded.
+Desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
