@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C209-r1-to-RE-C210",
+  "closed_cycle": "RE-C209",
+  "next_cycle": "RE-C210",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C209-r1.md",
+  "review_sha256": "f3e79717f257a4fcb77dbd5dcdfad758f8f0323c6e62a61d9bd19144232a3e78",
+  "next_plan_sha256": "dbc54efcbe35c8445ccb761b3ded2f1f9e80161ece7b809054aed7512415b047",
+  "global_plan_sha256": "ef0a7d0dbb2017b05d16fe4562f92f73d1e14caa2a3123615be3f6aa1aa521ba",
+  "user_actions_sha256": "3fc41d7c4c8ecb397a0933fac90f7ae948b990b9a5f7f0b550c10ef1af7028ad",
+  "reports_sha256": "0e5ded0b106a6b0d9fedf6653561a5f74e14c2d957a05271d25324ea973a668f",
+  "closure_path": "reviews/archive/RE-C209/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C209/task-plan-r1.md",
+      "sha256": "b3e996649c5c5b6556d22e15bf385a57c8f53a043858a911d0e7df494b91d03f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C209/iteration-reports.md",
+      "sha256": "4321a7e692f3571cfff5ffc05c8f0ebb0795cca3d6c0260a9fba3141231f53a7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C209/closure.json",
+      "sha256": "1644d07428ed860818b7b4691684556426077a9a28721e0afe4dbb4daa36d5d4"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C209/reporter-inputs.json",
+  "reporter_inputs_sha256": "dc914aaf39c5dbf464c69122df7dce2e5b4788f9f8bee022649876433faf4742",
+  "recorded_utc": "2026-11-12T01:26:42.916679+00:00",
+  "preserved_iterations": [
+    1928
+  ],
+  "next_iteration": 1929,
+  "review_by_iteration": 1932,
+  "recommended_state_next": "RE-C210 r1/G2/N4 — spatial Zemfira orders/removal/reunion in the existing placed walker; baseline/review1928,cycle0/10,next1929/review by1932; TASK_PLAN. After verified C209 transition/activation and one acknowledged reporter. Background only;desktop paused.",
+  "parent_required": "Independently verify bridge role/identity/execution/actual usage/nonempty result; verify-transition, align compact factual STATE/NEXT retaining Iteration1928/history/lessons and separate partial owner-world/RNG/all-pair/structural corrections, activate NOT revise, then ONE verified/acknowledged C209 reporter with fresh parent recorded_utc before1929. Receipt does not attest specialist role execution."
+}

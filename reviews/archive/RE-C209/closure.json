@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C209",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T01:25:56.565821+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Spatial paired payment/continuous return supported; original3 owner world/RNG and full pair predicates plus original4 structural/path/raw guards incomplete. Select distinct spatial companion integration.",
+  "baseline_iteration": 1927,
+  "review_baseline": 1927,
+  "review_budget": 4,
+  "iteration_range": [
+    1928,
+    1928
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1928
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1928
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1928,
+      "iteration_id": "Iteration1928",
+      "cycle_id": "RE-C209",
+      "started_utc": "2026-11-12T00:38:17.614414+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1928,
+      "iteration_id": "Iteration1928",
+      "cycle_id": "RE-C209",
+      "outcome": "completed",
+      "body_sha256": "7c552dc3f58da877bc475e95a076c0baba73d060a8faa64dcb0e95331589f16c"
+    }
+  ],
+  "late_begin_disclosed": false,
+  "review_path": "reviews/review-RE-C209-r1.md",
+  "review_sha256": "f3e79717f257a4fcb77dbd5dcdfad758f8f0323c6e62a61d9bd19144232a3e78",
+  "reviewer_verification_path": "reviews/archive/RE-C209/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "a4769910e988a5d4964db5a8f96f9ffac84cd22924f76c6f80cb8e87d4aa71d8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C209/task-plan-r1.md",
+      "sha256": "b3e996649c5c5b6556d22e15bf385a57c8f53a043858a911d0e7df494b91d03f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C209/iteration-reports.md",
+      "sha256": "4321a7e692f3571cfff5ffc05c8f0ebb0795cca3d6c0260a9fba3141231f53a7"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at measured PORT_ONLY spatial P543 approach/offered action scope",
+    "2": "supported at measured earned/prepayment-resumed paired transfer/public consumers/continuous return scope",
+    "3": "partial: owner world/RNG/full owner unobserved; only selected fault pair asserted by retained verifier",
+    "4": "partial: nested/type/dependent/missing-boundary/all-pair/exact-path/raw-byte linkage predicates incomplete"
+  },
+  "required_factual_corrections": [
+    "Iteration1928 remains COMPLETED; RE-C209 closes PARTIAL. Original1/2 supported at measured PORT_ONLY scope,3/4 partial. acceptance_met:false,cycle_closed:true,project_complete:false.",
+    "Final C209 r1/G3/N4 authoritative; canonical report N1 stale. ONE start1928,baseline/review1927,interval1/4,cycle1/10,nine unused ceiling starts. Begin00:38:17.614414Z preceded work per evidence; no late-begin correction.",
+    "Writer15620/237 earns1000/sword1,saves prepayment A1583B SHA6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d, traverses/walks132R5D to P5437741, offered7742->7750, public inventory995/item532 unchanged/owners recipient5, away/back/nonpayment7289/reverse/commander7807/7628->7631 preserve exact pair through Quit.",
+    "Distinct main25184/216 resumes A passively outside with1000/sword1,never chooses7629,reaches real _owners_after_item_commands prepared995/ledger5,restores exact method before refusal148,state-equal/refusal-only; IDENTICAL immediate same-child choose1 retry149 installs7750 once,public consumers/return retain pair. A immutable PREPAYMENT,not paid995/ledger/world persistence.",
+    "Original3 explicitly requires owner world_level/post-fill RNG/full owner,which are absent from snapshots containing only five raw item columns. Retained verifier has only selected fault equality,not all read/refusal/adjacency assertions. Sources mirror four Pak summaries; full evaluation caches/appearance handles unobserved per boundary.",
+    "Independent453 physical stdout spans/all stdin command descriptors/raw strings/startup/identity/Quit/EOF tails,TEN previous-offer ordinal joins,ALL13 read+one refusal pairs,451 adjacency joins,906 exact A+ten-save maps and40 independently exact current stable pins agree. These finite offline joins do not cure missing dimensions/predicates.",
+    "Original4 incomplete nested/type/dependent/missing-boundary gating; state_after-only model populations,file length/suffix rather than exact absolute paths,unjoined raw strings and repeated-command dict collapse. No structural completeness claim.",
+    "ALL19 complete supplied failure lists/per-control verify.json agree:ONE baseline+18 retained-record mutations,zero supplied structural-exception details;not18 live faults. owners_raw alters unjoined manifest text;A_amount also serialization/size/hash;ambiguous is record-status mutation;missing pin is not same-cardinality wrong-path proof.",
+    "Parent verifier7/7/focused terminal188/188 in543.574s supplement consumer proof,not whole-suite/native acceptance. Reviewer ran no product/verifier/control/test/build/desktop/agent. Optimization UNMEASURED.",
+    "C210 r1/G2/N4 selects distinct spatial companion lifecycle in SAME placed main:valid l2_2_1 outside approach/nearest offered order,removal/inactive readout,walk/reentry/source reunion/changed flag-retaining order,Restart and continued play. Existing placement110,63/party/policy are leads; starting roster already PORT_ONLY admitted,anchor static,reentry may add before15088. No second launcher/AI/new profile/schema/old proof finalizer.",
+    "Parent keeps Iteration1928/history/lessons,compacts sole NEXT to C210 baseline/review1928 cycle0/10,next1929/review by1932 AFTER verified bridge/verify-transition/activate and ONE acknowledged verified C209 reporter. Mode/STOP/pause/owner/roles/authorization unchanged;desktop terminally paused;only operator clears STOP."
+  ],
+  "successor": {
+    "cycle_id": "RE-C210",
+    "revision": 1,
+    "status": "active",
+    "type": "spatially reached companion orders removal inactive readout and reunion in the existing placed walker",
+    "global_milestone": "G2",
+    "baseline_iteration": 1928,
+    "review_baseline": 1928,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C209-r1.md"
+  },
+  "fixed_limits": "BACKGROUND ONLY;desktop terminally paused;mode/STOP/pause/owner/roles/standing authorization unchanged. Parent verifies/activates and acknowledges ONE C209 reporter before1929."
+}

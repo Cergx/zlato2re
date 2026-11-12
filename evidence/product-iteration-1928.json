@@ -43,6 +43,36 @@
       "PORT_ONLY; no native AI/world-save/equipment/combat/ending. Optimization UNMEASURED."
     ]
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "criterion3",
+      "as_recorded": "complete paired preparation atomicity",
+      "actual": "Real finite recovery is supported: the wrapper calls real _owners_after_item_commands, records995/ledger5, restores the method before raising and publishes only refusal; fault boundary states equal and retry installs one pair. But snapshots contain only five raw item-row columns, not hero_owner world_level/post-fill RNG/full owner state required by original3, and not all-pair assertions. Criterion3 PARTIAL.",
+      "reason": "C209 r1 review criterion3."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "criterion4",
+      "as_recorded": "complete attributable envelope",
+      "actual": "Nested view/presentation/delivery/source/receiver/event/manifest types and dependent/missing-boundary gates are incomplete; only state_after model populations are checked. exact_A_plus_ten_save_boundary_files checks length11/suffixes, not exact absolute path populations. Raw manifest text is not joined to stdout. Criterion4 PARTIAL.",
+      "reason": "C209 r1 review criterion4."
+    },
+    {
+      "kind": "control_correction",
+      "field": "controls",
+      "as_recorded": "19/19 controls",
+      "actual": "All19 lists are one baseline+18 record mutations, not live faults or comprehensive malformed-input controls. owners_raw mutates unjoined manifest text, ambiguous mutates recorded status, A_amount also rewrites serialization/size/hash, and the pin control is missing-membership rather than same-cardinality exact-path proof.",
+      "reason": "C209 r1 review control audit."
+    },
+    {
+      "kind": "report_correction",
+      "field": "budget",
+      "as_recorded": "N1",
+      "actual": "Final archived r1 plan budget is N4; canonical report N1 is stale.",
+      "reason": "C209 r1 archived plan."
+    }
+  ],
   "self_corrections": [
     "Durable begin 2026-11-12T00:38:17Z preceded product/harness work this iteration."
   ]

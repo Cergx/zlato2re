@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "cycle_result_inputs",
+  "cycle_id": "RE-C209",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1928,
+    1928
+  ],
+  "review_path": "reviews/review-RE-C209-r1.md",
+  "closure_path": "reviews/archive/RE-C209/closure.json",
+  "task_plan_archive": "reviews/archive/RE-C209/task-plan-r1.md",
+  "reports_archive": "reviews/archive/RE-C209/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C209/reviewer-verification-r1.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1928.json"
+  ],
+  "canonical_run": "runs/iteration1928-c209/canonical/",
+  "required_factual_corrections": [
+    "Iteration1928 remains COMPLETED; RE-C209 closes PARTIAL. Original1/2 supported at measured PORT_ONLY scope,3/4 partial. acceptance_met:false,cycle_closed:true,project_complete:false.",
+    "Final C209 r1/G3/N4 authoritative; canonical report N1 stale. ONE start1928,baseline/review1927,interval1/4,cycle1/10,nine unused ceiling starts. Begin00:38:17.614414Z preceded work per evidence; no late-begin correction.",
+    "Writer15620/237 earns1000/sword1,saves prepayment A1583B SHA6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d, traverses/walks132R5D to P5437741, offered7742->7750, public inventory995/item532 unchanged/owners recipient5, away/back/nonpayment7289/reverse/commander7807/7628->7631 preserve exact pair through Quit.",
+    "Distinct main25184/216 resumes A passively outside with1000/sword1,never chooses7629,reaches real _owners_after_item_commands prepared995/ledger5,restores exact method before refusal148,state-equal/refusal-only; IDENTICAL immediate same-child choose1 retry149 installs7750 once,public consumers/return retain pair. A immutable PREPAYMENT,not paid995/ledger/world persistence.",
+    "Original3 explicitly requires owner world_level/post-fill RNG/full owner,which are absent from snapshots containing only five raw item columns. Retained verifier has only selected fault equality,not all read/refusal/adjacency assertions. Sources mirror four Pak summaries; full evaluation caches/appearance handles unobserved per boundary.",
+    "Independent453 physical stdout spans/all stdin command descriptors/raw strings/startup/identity/Quit/EOF tails,TEN previous-offer ordinal joins,ALL13 read+one refusal pairs,451 adjacency joins,906 exact A+ten-save maps and40 independently exact current stable pins agree. These finite offline joins do not cure missing dimensions/predicates.",
+    "Original4 incomplete nested/type/dependent/missing-boundary gating; state_after-only model populations,file length/suffix rather than exact absolute paths,unjoined raw strings and repeated-command dict collapse. No structural completeness claim.",
+    "ALL19 complete supplied failure lists/per-control verify.json agree:ONE baseline+18 retained-record mutations,zero supplied structural-exception details;not18 live faults. owners_raw alters unjoined manifest text;A_amount also serialization/size/hash;ambiguous is record-status mutation;missing pin is not same-cardinality wrong-path proof.",
+    "Parent verifier7/7/focused terminal188/188 in543.574s supplement consumer proof,not whole-suite/native acceptance. Reviewer ran no product/verifier/control/test/build/desktop/agent. Optimization UNMEASURED.",
+    "C210 r1/G2/N4 selects distinct spatial companion lifecycle in SAME placed main:valid l2_2_1 outside approach/nearest offered order,removal/inactive readout,walk/reentry/source reunion/changed flag-retaining order,Restart and continued play. Existing placement110,63/party/policy are leads; starting roster already PORT_ONLY admitted,anchor static,reentry may add before15088. No second launcher/AI/new profile/schema/old proof finalizer.",
+    "Parent keeps Iteration1928/history/lessons,compacts sole NEXT to C210 baseline/review1928 cycle0/10,next1929/review by1932 AFTER verified bridge/verify-transition/activate and ONE acknowledged verified C209 reporter. Mode/STOP/pause/owner/roles/authorization unchanged;desktop terminally paused;only operator clears STOP."
+  ],
+  "successor": {
+    "cycle_id": "RE-C210",
+    "revision": 1,
+    "status": "active",
+    "type": "spatially reached companion orders removal inactive readout and reunion in the existing placed walker",
+    "global_milestone": "G2",
+    "baseline_iteration": 1928,
+    "review_baseline": 1928,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C209-r1.md"
+  },
+  "next_iteration": 1929,
+  "review_by_iteration": 1932,
+  "parent_instruction": "After independently verified bridge and successor transition activation dispatch ONE existing re-results-reporter via @task with fresh parent-clock recorded_utc and explicit AGENTS/workflow reads. Verify role/identity/success/actual usage/nonempty result before acknowledging. Reviewer dispatches nobody and does not edit RESULTS_RU.",
+  "recorded_utc_note": "Parent samples fresh actual dispatch clock;this is not a reporting receipt."
+}

@@ -1,0 +1,514 @@
+{
+  "schema": 1,
+  "method": "read-only structured retained-artifact audit; no product/verifier/control/test/build/desktop execution",
+  "runs": {
+    "writer": {
+      "pid": 15620,
+      "exit": 0,
+      "commands": 237,
+      "physical_spans": 237,
+      "stream_command_join_errors": [],
+      "stream_tails_equal": true,
+      "stderr_empty": true,
+      "startup_record_matches": true,
+      "startup_identity_matches": true,
+      "pins": 40,
+      "pins_current_equal": true,
+      "choice_mappings": [
+        {
+          "seq": 6,
+          "ordinal": 2,
+          "reply": 7629,
+          "joined": true,
+          "refused": false
+        },
+        {
+          "seq": 7,
+          "ordinal": 1,
+          "reply": 7634,
+          "joined": true,
+          "refused": false
+        },
+        {
+          "seq": 8,
+          "ordinal": 1,
+          "reply": 7637,
+          "joined": true,
+          "refused": false
+        },
+        {
+          "seq": 151,
+          "ordinal": 1,
+          "reply": 7742,
+          "joined": true,
+          "refused": false
+        },
+        {
+          "seq": 171,
+          "ordinal": 2,
+          "reply": 7289,
+          "joined": true,
+          "refused": false
+        },
+        {
+          "seq": 235,
+          "ordinal": 1,
+          "reply": 7628,
+          "joined": true,
+          "refused": false
+        }
+      ],
+      "read_pairs": [
+        {
+          "seq": 11,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 152,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 153,
+          "command": "item 0 532",
+          "equal": true
+        },
+        {
+          "seq": 154,
+          "command": "owners",
+          "equal": true
+        },
+        {
+          "seq": 172,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 173,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 233,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 234,
+          "command": "owners",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [],
+      "adjacency_joins": 236,
+      "adjacency_failures": [],
+      "exact_boundary_file_maps": 474,
+      "file_population_failures": [],
+      "A_sha_matches": true,
+      "A_bytes": 1583,
+      "independently_exact_pin_paths": true,
+      "changed_owner_and_ledger_preserved_to_quit": true,
+      "choice_count": 6,
+      "A_file_hash_matches_at_every_postpublication_boundary": true,
+      "configured_save_bytes_match_at_every_boundary": true
+    },
+    "resumed": {
+      "pid": 25184,
+      "exit": 0,
+      "commands": 216,
+      "physical_spans": 216,
+      "stream_command_join_errors": [],
+      "stream_tails_equal": true,
+      "stderr_empty": true,
+      "startup_record_matches": true,
+      "startup_identity_matches": true,
+      "pins": 40,
+      "pins_current_equal": true,
+      "choice_mappings": [
+        {
+          "seq": 6,
+          "ordinal": 1,
+          "reply": 7628,
+          "joined": true,
+          "refused": false
+        },
+        {
+          "seq": 148,
+          "ordinal": 1,
+          "reply": 7742,
+          "joined": true,
+          "refused": true
+        },
+        {
+          "seq": 149,
+          "ordinal": 1,
+          "reply": 7742,
+          "joined": true,
+          "refused": false
+        },
+        {
+          "seq": 213,
+          "ordinal": 1,
+          "reply": 7628,
+          "joined": true,
+          "refused": false
+        }
+      ],
+      "read_pairs": [
+        {
+          "seq": 8,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 150,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 151,
+          "command": "owners",
+          "equal": true
+        },
+        {
+          "seq": 153,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 215,
+          "command": "inventory",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 148,
+          "command": "choose 1",
+          "equal": true,
+          "raw": "Refused: simulated item owner preparation failure; restored; no partial publication; state unchanged.\r\nreply> "
+        }
+      ],
+      "adjacency_joins": 215,
+      "adjacency_failures": [],
+      "exact_boundary_file_maps": 432,
+      "file_population_failures": [],
+      "A_sha_matches": true,
+      "A_bytes": 1583,
+      "independently_exact_pin_paths": true,
+      "changed_owner_and_ledger_preserved_to_quit": true,
+      "choice_count": 4,
+      "A_file_hash_matches_at_every_postpublication_boundary": true,
+      "configured_save_bytes_match_at_every_boundary": true
+    }
+  },
+  "gaps": [
+    "Snapshots omit hero_owner world_level and post-fill RNG/state; item rows only.",
+    "No retained verifier ALL read/refusal-pair or adjacent-state equality assertions.",
+    "Nested model/view/presentation/delivery/receiver/source/manifest/event types not comprehensively guarded before indexing.",
+    "File predicate checks count/suffix, not independently exact absolute paths; state_before file populations not asserted.",
+    "Manifest raw text and offered ordinal mappings not joined to binary output by retained verifier.",
+    "Observer sources mirrors four Pak receiver summaries; full evaluation inputs/caches and default appearance handles absent."
+  ],
+  "control_failure_lists": [
+    {
+      "name": "base",
+      "recorded_failed": [],
+      "actual_failed": [],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "span_offset",
+      "recorded_failed": [
+        "artifact_physical_streams_and_boundaries_join"
+      ],
+      "actual_failed": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "writer:out gap 2; writer:digest 2"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "span_digest",
+      "recorded_failed": [
+        "artifact_physical_streams_and_boundaries_join"
+      ],
+      "actual_failed": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "resumed:digest 5"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "pin_pop",
+      "recorded_failed": [
+        "exact_pin_population_includes_scene_persons_and_item_sources"
+      ],
+      "actual_failed": [
+        {
+          "check": "exact_pin_population_includes_scene_persons_and_item_sources",
+          "passed": false,
+          "detail": "40 pins; [('writer', 'before'), ('writer', 'C:\\\\re\\\\zlato2game\\\\Data\\\\persons.pak')]"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "scene_width",
+      "recorded_failed": [
+        "exact_model_walker_scene_keys_and_scene_digests"
+      ],
+      "actual_failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_scene_digests",
+          "passed": false,
+          "detail": "[('writer', 151, 'scene')]"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "scene_digest",
+      "recorded_failed": [
+        "exact_model_walker_scene_keys_and_scene_digests"
+      ],
+      "actual_failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_scene_digests",
+          "passed": false,
+          "detail": "[('writer', 151, 'scene')]"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "binding",
+      "recorded_failed": [
+        "exact_model_walker_scene_keys_and_scene_digests"
+      ],
+      "actual_failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_scene_digests",
+          "passed": false,
+          "detail": "[('writer', 151, 'binding')]"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "A_amount",
+      "recorded_failed": [
+        "writer_walked_P543_paired_debit_public_consumers_and_reentry",
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair",
+        "exact_A_plus_ten_save_boundary_files"
+      ],
+      "actual_failed": [
+        {
+          "check": "writer_walked_P543_paired_debit_public_consumers_and_reentry",
+          "passed": false,
+          "detail": "A=d8e690f445b10ed9e884ca4f8c2745faaf81bf3f03369fa7f77561151b32b879"
+        },
+        {
+          "check": "resumed_reached_item_preparation_fault_retry_and_changed_pair",
+          "passed": false,
+          "detail": "fault=True retry=True"
+        },
+        {
+          "check": "exact_A_plus_ten_save_boundary_files",
+          "passed": false,
+          "detail": "A+ten saves per boundary"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "transfer_amount",
+      "recorded_failed": [
+        "writer_walked_P543_paired_debit_public_consumers_and_reentry"
+      ],
+      "actual_failed": [
+        {
+          "check": "writer_walked_P543_paired_debit_public_consumers_and_reentry",
+          "passed": false,
+          "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "ledger",
+      "recorded_failed": [
+        "writer_walked_P543_paired_debit_public_consumers_and_reentry"
+      ],
+      "actual_failed": [
+        {
+          "check": "writer_walked_P543_paired_debit_public_consumers_and_reentry",
+          "passed": false,
+          "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "owners_raw",
+      "recorded_failed": [
+        "writer_walked_P543_paired_debit_public_consumers_and_reentry"
+      ],
+      "actual_failed": [
+        {
+          "check": "writer_walked_P543_paired_debit_public_consumers_and_reentry",
+          "passed": false,
+          "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "ambiguous",
+      "recorded_failed": [
+        "writer_walked_P543_paired_debit_public_consumers_and_reentry"
+      ],
+      "actual_failed": [
+        {
+          "check": "writer_walked_P543_paired_debit_public_consumers_and_reentry",
+          "passed": false,
+          "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "fault_missing",
+      "recorded_failed": [
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair"
+      ],
+      "actual_failed": [
+        {
+          "check": "resumed_reached_item_preparation_fault_retry_and_changed_pair",
+          "passed": false,
+          "detail": "fault=False retry=True"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "fault_restore",
+      "recorded_failed": [
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair"
+      ],
+      "actual_failed": [
+        {
+          "check": "resumed_reached_item_preparation_fault_retry_and_changed_pair",
+          "passed": false,
+          "detail": "fault=True retry=True"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "fault_state",
+      "recorded_failed": [
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair"
+      ],
+      "actual_failed": [
+        {
+          "check": "resumed_reached_item_preparation_fault_retry_and_changed_pair",
+          "passed": false,
+          "detail": "fault=True retry=True"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "retry_page",
+      "recorded_failed": [
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair"
+      ],
+      "actual_failed": [
+        {
+          "check": "resumed_reached_item_preparation_fault_retry_and_changed_pair",
+          "passed": false,
+          "detail": "fault=True retry=True"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "pre_owner",
+      "recorded_failed": [
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair"
+      ],
+      "actual_failed": [
+        {
+          "check": "resumed_reached_item_preparation_fault_retry_and_changed_pair",
+          "passed": false,
+          "detail": "fault=True retry=True"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "A_file",
+      "recorded_failed": [
+        "exact_A_plus_ten_save_boundary_files"
+      ],
+      "actual_failed": [
+        {
+          "check": "exact_A_plus_ten_save_boundary_files",
+          "passed": false,
+          "detail": "A+ten saves per boundary"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    },
+    {
+      "name": "dup_seq",
+      "recorded_failed": [
+        "artifact_physical_streams_and_boundaries_join"
+      ],
+      "actual_failed": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "writer:boundaries"
+        }
+      ],
+      "summary_agrees": true,
+      "structural_exception_details": []
+    }
+  ],
+  "control_count": 19,
+  "control_composition": "one baseline plus eighteen retained-record mutations; not eighteen live product faults",
+  "control_attribution_limits": [
+    "A_amount rewrites JSON serialization/size/hash as well as amount, so it is not an isolated amount predicate.",
+    "owners_raw mutates only unjoined manifest text, not physical stdout.",
+    "ambiguous mutates stored status in the observer record, not the live status implementation.",
+    "pin_pop drops one path: missing membership proof, not same-cardinality wrong-path proof."
+  ],
+  "recorded_utc": "2026-11-12T01:21:07.293240+00:00"
+}
