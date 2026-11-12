@@ -237,3 +237,37 @@ Criterion1 now has ordinary legal/refused Save and schema3 preservation through 
 actual --walk sibling. PORT_ONLY; no new schema/world/native parity; optimization
 UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1941, "iteration_id": "Iteration1941", "cycle_id": "RE-C214", "started_utc": "2026-11-12T10:18:05.330912+00:00"} -->
+
+<!-- re-report {"iteration": 1941, "iteration_id": "Iteration1941", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "87e0d6a05ce6a464e7c5c57f3bacc5cc4b550e00dc373efb28c4e23e4c9d8a9d"} -->
+# Iteration1941 — Safe legal probes and project-root Save refusal
+
+**Cycle:** RE-C214 r6/G5/N3. **Outcome:** completed.
+
+## Safety and predicate
+
+Removed the external escape path from the harness's conditional unlink setup;
+only project-local `refused.json` and `owner-schema3.json` are cleaned. The legal
+consumer now tests an outside-project Save at the legal closed commander, after
+schema3 checkpoint-info, and observes refusal by the resolved-project-root path
+guard rather than proximity. The path's existence is compared before/after and is
+not precleaned, recreated or deleted.
+
+## Consumer
+
+Legal12908/27: proximity refusals at start, open-page refusal, schema3 1583B
+save/info, project-root path refusal at commander, Restart clear, four steps,
+schema3 Load -> owner812/1000+532/1/no page/no entry. Main10768/556, reader9904/483,
+explicit26952/10; A2027B/B2041B and schema3 SHA unchanged.
+
+## Checks
+
+New dir;1076 spans;42 pins;verifier14/14;controls29/29; product/tests unchanged
+since Iteration1940 (192/192 in568.758s).
+
+## Limits
+
+Full finite declaration/all-read pairs remain incomplete; criterion3 partial.
+PORT_ONLY; no new schema/world/native parity; optimization UNMEASURED.
+<!-- /re-report -->

@@ -1,0 +1,51 @@
+{
+  "iteration": 1941,
+  "cycle_id": "RE-C214",
+  "revision": 6,
+  "recorded_utc": "2026-11-12T11:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1941},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {"files": [], "note": "Harness safety and path-predicate milestone; product/tests unchanged."},
+  "measured": {
+    "probe_safety": "Removed the external escape path from conditional unlink setup. Only project-local refused.json/owner-schema3.json are cleaned. The outside path is never precleaned or deleted.",
+    "outside_path_validation": {
+      "command": "save C:/re/c214-r6-outside-save.json at the legal closed commander after schema3 checkpoint-info",
+      "result": "Refused: output must stay inside the resolved project root",
+      "exists_before_equals_after": true,
+      "distinction": "The earlier start-position outside Save still refuses by proximity; this new command reaches the path predicate at a legal commander."
+    },
+    "legal_route": [
+      "outside-journey Save refused by proximity",
+      "outside-path Save at start refused by proximity",
+      "open-page Save refused",
+      "earned commander Save -> schema3 1583B",
+      "checkpoint-info -> schema3",
+      "outside-project Save at commander -> project-root path refusal; no observed file change",
+      "Restart clears owner",
+      "walk four steps, Load schema3 -> owner 812/1000+532/1, no page, no entry"
+    ],
+    "main": {"pid": 10768, "exit": 0, "commands": 556},
+    "reader": {"pid": 9904, "exit": 0, "commands": 483},
+    "explicit": {"pid": 26952, "exit": 0, "commands": 10},
+    "legal": {"pid": 12908, "exit": 0, "commands": 27},
+    "documents": {
+      "A": {"bytes": 2027, "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"},
+      "B": {"bytes": 2041, "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"},
+      "schema3": {"bytes": 1583, "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"}
+    },
+    "artifacts": {
+      "new_directory": "runs/iteration1941-c214-r6/",
+      "spans": "Main556 + reader483 + explicit10 + legal27 = 1076.",
+      "pins": "42 per process.",
+      "verifier": {"passed": 14, "failures": 0},
+      "controls": {"count": 29, "all_passed": true, "composition": "one baseline plus twenty-eight record mutations", "canonical_byte_identical": true},
+      "tests": "Product/tests unchanged since Iteration1940; 192/192 in 568.758s remains the current measurement."
+    },
+    "limits": [
+      "Full independent finite state declaration/all-read pairs remain incomplete; criterion3 partial.",
+      "The path refusal is observed through the actual legal consumer, but no actual deletion attempt/effect was made or required.",
+      "No new schema/profile/XY/world/native parity; PORT_ONLY; optimization UNMEASURED."
+    ]
+  }
+}
