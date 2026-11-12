@@ -1,0 +1,138 @@
+<!-- re-reports {"cycle_id":"RE-C214","revision":3,"review_baseline":1936,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+RE-C214 r1/G5/N4 — spatial l10 journey Save/Load and distinct walking resume.
+Baseline/review1934;cycle0/10;next1935/review by1938 only AFTER verified C213
+transition/activation and ONE verified acknowledged C213 closed-cycle reporter.
+First group actual earned-source refusal/profile/entry/scene/Player constraints;
+then existing-profile integration and held writer/distinct actual walking reader.
+No new schema/profile or persisted XY; exact reconstructed entry re-entry is
+explicit PORT_ONLY, not native location restoration or remote target admission.
+
+C213 CLOSED PARTIAL finalr1/G4/N4: ONE COMPLETED1934/report archived verbatim
+under reviews/archive/RE-C213/. Original1/2 bounded supported,3/4 partial.
+Actual main15972/291 walked commander owner+1/P552/return2/repeat/Restart/fresh
+circuit; no product change. Fault wrapper called REAL open through installation,
+then HARNESS rollback: NOT pre-install product atomicity. slava47 uncommitted.
+Independent retained byte/pin/read/file joins agree within incomplete projection.
+Freeze canonical/controls/evidence/report and all prior verdicts/accounting.
+C212 remains BLOCKED;C211 remains PARTIAL; no retrospective acceptance.
+
+No C214 substantive start recorded. Parent alone appends begins/reports and aligns
+STATE/status. Background only;desktop terminally paused;STOP/mode/pause/ownership/
+roles/authorization unchanged. No user-only prerequisite;project_complete:false.
+
+<!-- re-start {"iteration": 1935, "iteration_id": "Iteration1935", "cycle_id": "RE-C214", "started_utc": "2026-11-12T04:48:24.802444+00:00"} -->
+
+<!-- re-report {"iteration": 1935, "iteration_id": "Iteration1935", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "0d519b3f5a30321e71cc899e2a3d2e6dfc0b453b435e7d385d0e93d9b012f30f"} -->
+# Iteration1935 — Spatial journey Save A/B, live Load A, walking resume
+
+**Cycle:** RE-C214 r1/G5/N4. **Outcome:** completed.
+
+## Product
+
+Walk Save now accepts the exact P552 journey end as well as the commander;
+journey Load re-enters at the exact packaged entry with a prepared scene/Player
+and no page. Implicit resume Restart starts at the reconstructed entry; explicit
+l10_1 invocation keeps its outside origin. Help/docs corrected.
+
+## Consumer
+
+Writer PID18820/556 earns owner+1, saves A at P552 through a pre-replace fault
+over an 84-byte old target (retry publishes 2027B SHA2ef3923c), returns/commander
+writes2/saves B 2041B SHA286a0613. It Loads A at the commander: level l10_2,
+Player312,2493, no page, owner+1/L12=1; walks P552/open/3285, returns/7645=2,
+reopens7649, Restart clears owner/committed/page, fresh play, Quit.
+
+Distinct reader PID24524/483 resumes A passively at entry26,277 with owner+1/no
+page, walks P552/3285, returns/7645=2, Restart entry-cleared, fresh P552 play.
+Explicit PID13224/10 starts live at entry but Restart returns x2400/l10_1 outside.
+
+## Fault
+
+Writer pre-replace fault records 84B old target/2027B temporary, restores the
+replace edge before raising, refusal-only/state-equal; identical retry saves once.
+No read-side fault after decode+geometry preparation was implemented.
+
+## Verification
+
+1049 spans;42 pins/process; verifier9/9; controls24/24 (1 baseline+23), canonical
+byte-identical; full tests191/191 in550.789s.
+
+## Limits
+
+No read-side pre-install fault; re-entry is PORT_ONLY, not native XY. No new
+schema, world/paid persistence, native AI/world/commerce, P72/landing. Desktop
+paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1936, "iteration_id": "Iteration1936", "cycle_id": "RE-C214", "started_utc": "2026-11-12T06:38:52.952947+00:00"} -->
+
+<!-- re-report {"iteration": 1936, "iteration_id": "Iteration1936", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "20988c4c8fb5f2bc8dfa2348a100ad6b97a754dcc8c43250790b037b14f8c226"} -->
+# Iteration1936 — Atomic journey Load and receipt retirement
+
+**Cycle:** RE-C214 r2/G5/N3. **Outcome:** completed. Premature r2 work/late begin disclosed.
+
+## Product
+
+Journey resume now decodes the strict payload, then runs the consumer's fallible
+scene/Player preparation BEFORE moving any live session field. Successful install
+retires page/receipt/preview/presentation/delivery. The terminal wires that hook
+for walking loads; a geometry failure leaves the old level/scene/player intact.
+
+## Consumer
+
+Main PID5308/557 keeps r1's A/B saves and adds a read-side geometry fault: prepared
+l10_2 scene3600/player312,2493 while live remains l10_1/2592,1074; boundary equal,
+callable restored before raise. Immediate identical Load installs once at boundary
+284: level l10_2/entry312,2493/owner+1/L12=1/no page, with closed_view/last_reply/
+published/presentation cleared. P552/3285, return/7645=2, Restart/fresh, Quit.
+Reader PID25936/483 resumes passively and continues; explicit PID26288/10 restarts
+outside l10_1. A2027B/B2041B remain distinct.
+
+## Verification
+
+1050 spans;42 pins/process; verifier10/10; controls29/29 (1 baseline+28), canonical
+byte-identical; tests191/191 in551.344s.
+
+## Limits
+
+PORT_ONLY entry re-entry, not native XY. No new schema/world/paid/AI/commerce.
+Prelaunch/all-pair guards bounded. Desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1937, "iteration_id": "Iteration1937", "cycle_id": "RE-C214", "started_utc": "2026-11-12T07:10:07.325556+00:00"} -->
+
+<!-- re-report {"iteration": 1937, "iteration_id": "Iteration1937", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "f8191152044389a5e97c42dd644a8a6b705c2c370c0e348efb0694153777d7d3"} -->
+# Iteration1937 — Local staging and exact callback restoration
+
+**Cycle:** RE-C214 r3/G5/N3. **Outcome:** completed. Premature r3/late begin disclosed.
+
+## Product
+
+`prepare_walk_geometry` now returns a local scene/Player candidate without
+mutating session state. The session stores it only after a successful install;
+a geometry failure leaves no staged cache. The read-fault wrapper restores both
+the class method and the captured instance callback before raising. A regression
+asserts the staging cache is None after failure.
+
+## Consumer
+
+Main PID7788/557 keeps A/B Save (2027B/2041B), old-target writer fault/retry,
+read-side geometry fault at boundary283 (prepared l10_2/3600/312,2493 while live
+l10_1/2592,1074), identical retry installs once at284 with receipt retirement.
+P552/3285, return/7645=2, restart/fresh, Quit. Reader PID24804/483 passive resume;
+explicit PID23012/10 keeps l10_1 outside Restart.
+
+## Verification
+
+New directory `runs/iteration1937-c214-r3/`;1050 spans;42 pins/process;
+verifier10/10;controls29/29;tests191/191 in550.485s.
+
+## Limits
+
+PORT_ONLY entry re-entry; no new schema/world/native parity. Prelaunch/all-pair
+guards bounded. R2's overwrite of r1 raw is recorded, not reconstructed. Desktop
+paused; optimization UNMEASURED.
+<!-- /re-report -->

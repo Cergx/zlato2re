@@ -1,111 +1,127 @@
-<!-- re-plan {"cycle_id":"RE-C214","revision":1,"status":"active","type":"spatial l10 P552 journey Save Load and distinct walking resume through existing profile","global_milestone":"G5","baseline_iteration":1934,"review_baseline":1934,"N":4,"latest_review":"reviews/review-RE-C213-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C214","revision":5,"status":"active","type":"complete original spatial journey transaction and independently declared consumer envelope","global_milestone":"G5","baseline_iteration":1934,"review_baseline":1938,"N":3,"latest_review":"reviews/review-RE-C214-r4.md"} -->
 
-# RE-C214 — Save and resume the walked l10 journey coherently
+# RE-C214 r5 — Complete the original journey consumer, not another hook patch
 
-## Coherent outcome and accounting
+## Same outcome, preserved accounting
 
-ONE ordinary production --walk writer earns commander owner812/1000+532/1 and
-L12_Colonel_povtor=1, travels/walks to exact P552, chooses its offered close, and
-SAVES that journey as A through the EXISTING strict journey profile. It returns
-and walks to commander, authors2 and saves byte-distinct B. Loading A from this
-different live scene/state atomically restores owner+1, l10_2 source-bound entry,
-matching scene/Player and no page; ordinary steps/open/close then exact return/
-walk/7645 continue to2 without regrant. A distinct production walking process
-resumes actual A BEFORE any page, walks from the reconstructed entry to P552,
-executes the offered close and returns/walks to commander for the offered1->2
-continuation, then Restart/fresh outside/ordinary approach/next play/Quit.
+Decision revise_approach; acceptance_met:false; cycle_closed:false;
+project_complete:false. FOUR COMPLETED starts/reports1935–1938 preserved at4/10.
+Baseline1934; review baseline1938,N3,next1939/review by1941; six ceiling starts
+unused. N3 is a maximum, not three mandatory milestones. Preserve premature
+r2/r3/r4 work, late begins and r1 raw overwrite disclosures. No cycle rename,
+REPORTS reset, closed-cycle activate or reporter. Apply verified strategist bridge
+and verify-revision/revise BEFORE work; durable begin BEFORE substantive work.
 
-C214 r1/G5/N4; baseline/review1934, cycle0/10, next1935/review by1938. Begin only
-AFTER verified C213 close bridge/verify-transition/activate and ONE verified,
-acknowledged C213 reporter. Durable begin BEFORE substantive work; every unique
-start including failed/research-only/interrupted counts; hard ceiling10. N is a
-maximum for dependent work, not four compulsory symbol milestones.
+## Deciding inputs and actual behavior
 
-C213 CLOSED PARTIAL at1/10: ONE COMPLETED1934; original1/2 bounded supported,
-3/4 partial. Driver BFS was a valid finite path producer; no product change.
-Its P552 fault calls real walk_open then HARNESS rollback AFTER live install,
-not a product pre-install failure. slava47 never committed. Freeze all1934 raw,
-controls/evidence/report and prior verdicts. This cycle adds a missing spatial
-persistence consumer; it cannot retroactively accept C213/C164 or repair C212
-P72 access/C211 landing. Desktop remains terminally paused.
+Read reviews/review-RE-C214-r4.md and
+reviews/archive/RE-C214/reviewer-verification-r4.json; current session/terminal/
+checkpoint/owner/scene and existing regression tests/test_placed_terminal.py216–281.
+Product local resume(path, preparation=None), local scene/Player staging and
+receipt retirement are FIXED. Regression261–274 now calls real geometry before
+failure against different l10_1/no-owner state. Do not re-diagnose or replace them.
 
-## Required inputs and necessary reuse
+Actual main20940/556 saves walked P552 A2027B/schema5/scalar1 and returned commander
+B2041B/scalar2, same single owner812/1000+532/1. Writer234→235 preserves old84B then
+publishes A. Real read fault282 prepares l10_2/3600/312,2493 while live l10_1/
+2592,1074; identical Load283 installs entry/scalar1/no page and retires receipt.
+P552/3285, return7645=2/repeat/Restart/fresh/Quit; distinct26848/483 passive walking
+resume and implicit entry Restart; explicit26100/10 outside l10_1 Restart work.
+Original2 supported for exercised PORT_ONLY path;1 positive bounded,3/4 PARTIAL.
+P552 open is now normal: no inherited rollback fault in this NEW route.
 
-- Read actual checkpoint/session/terminal code FIRST. Historical C164 schema4 is
-  not current: placed_checkpoint.JOURNEY_SCHEMA=5 with the same existing journey
-  profile. Reuse strict resource/session/evaluation/owner/committed/entry decoding,
-  atomic writer, reconstructed_journey_identity and existing schema3 handling.
-  No new schema/profile, arbitrary XY, camera/RNG/world save or format migration.
-- Demonstrate the current ordinary P552 Save refusal and/or fresh l10_2 walking
-  resume refusal using earned source state, not synthetic owner/scalar injection.
-  Source already shows both Save/Load use walk_require_commander; walk_enable
-  supports only fresh anchor levels; resume installs session state without scene/
-  Player. Treat cross-level Load coherence as one dependency, not guard removal.
-- Reuse C213 finite paths/Player.STEP/full footprint/nearest6 and actual public
-  offers/exits. Exact P552 is L10.P552_Debtor at l10_2(247,129), outward entry
-  L10_2_e_L10_1(26,277,7); reverse L10_1_e_L10_2(223,66,3); commander(210,125).
-  Current source/output overrides remembered keys. No remote open or direct XY.
-- The existing journey document DOES NOT save player XY. On JOURNEY Load/resume,
-  reconstruct/validate its actual packaged edge/entry, prepare that level's scene
-  and full-footprint Player at entry, install page-free, explicitly say entry
-  re-entry is PORT_ONLY rather than location restoration. Then walk the known
-  finite path to its saved target. Never spawn at the target or guessed neighbour.
-- Ordinary Save remains closed-page/proximity based: exact commander or exact
-  P552 as appropriate for the supported owner/journey profile, not any speaker
-  whose coordinates happen to match. Load remains a supported closed checkpoint
-  context, not an unrestricted teleport command. Unsupported identities/levels/
-  blocked entries still refuse before live install and preserve source state.
-- Preserve invocation precedence: checkpoint-only implicit launch adopts the
-  validated saved context; its fresh walking Restart uses the declared exact
-  reconstructed entry with no carried progress/page. Explicit supported original
-  l10_1 invocation keeps its outside commander Restart origin even if currently
-  resumed at l10_2. Do not change schema3's existing outside/proximity semantics.
-  Prepare origin scene/start separately from live resumed scene/Player. Document
-  the bounded re-entry policy; no native New Game/Save claim.
-- Reuse existing session/delivery retirement; successful Load discards stale page/
-  receipt/trade/presentation without losing restored effects. Prepare all strict
-  inputs/scene/player BEFORE coherent install. Harness may observe, not snapshot/
-  restore the product or manually install its state. Existing resolver/parser/
-  module conventions; concrete relevant legacy code is read-only lead only.
+## Exact remaining dependencies — finish together BEFORE acquisition
 
-## Dependent work and actual intended consumer
+1. HARNESS main_child324, NOT product, still assigns self.resume_preparation after
+   real geometry. It recreates the removed live field and snapshots omit it.
+   Remove this obsolete assignment and restore/observe only actual dependency
+   identity and receiver binding. No new live hook/transaction framework; no
+   harness rollback. Preserve the repaired discriminating regression.
+2. Existing observer STILL has27 model keys, no full session/evaluation rows/counts/
+   inputs/text/person/cache, complete owner/world-level/RNG, origin scene or staged
+   candidate/field-presence declaration. Retain an independently authored finite
+   schema/declaration BEFORE launch; enumerate relevant mutable dimensions and
+   explicit absence, with justified immutable exclusions, not another observed
+   snapshot as expected. Include callable function+receiver identity, live/origin
+   geometry/Player, caches, delivery/presentation/results/invocation, actual ordered
+   Pak buffer/index receivers and exact configured input identities. Observe
+   absence of the obsolete hook and staging lifetime without adding either field.
+3. R4 main1112 maps now contain ten saves+A+B; reader966/explicit20 STILL ten+A.
+   Declare exact ten-save+A+B paths for EVERY process/boundary before launch,
+   including actual present/absent status. R4's first B is already2041B; do not
+   invent an absent-B observation. Keep source files/bytes read-only. Retain strict
+   read_payload exact A path/bytes/SHA events and JOIN every actual consumption:
+   TWO main calls plus startup readers were genuinely recorded in r4, but unasserted.
+4. Existing verify.py still indexes fixed boundaries/nested fields without guards;
+   it asserts neither ALL-read/refusal/adjacency nor payload-event/decoded-raw joins.
+   Its file check watches only main after-state with optional basename suffixes;
+   single_owner_per_process_identity merely repeats pins_stable. Implement the
+   NAMED finite predicates: independent exact key/type/source/receiver/full-path
+   populations BEFORE indexing; every command/PID/span/decoded string/offer/travel;
+   all read/refusal immediate pairs and every adjacency; actual PID distinctness
+   and single owner multiplicity; exact payload consumption to saved A bytes.
+   Missing/wrong-typed event/boundary/successor must produce a named artifact failure,
+   never crash or silently skip. Do not inflate counters or substitute sampled pairs.
+5. Run.manifest writes after exit: retain a correct-current-iteration PRELAUNCH
+   identity/declaration/pin manifest before Popen, then post-exit actuals separately
+   through existing harness. Exact product/harness/config/Pak/save pins, relevant
+   env/argv/cwd/expected paths; bind artifacts to that retained declaration.
+6. Original ordinary open/outside/unsupported Save contexts and schema3 preservation
+   are STILL absent. Group them with the actual main route/bounded sibling using
+   reachable ordinary consumers, not injected XY/owner/scalar. Existing strict
+   source/resource negatives may be reused with their actual test scope stated;
+   never relabel helpers as actual-main or native evidence.
 
-1. Group earned A/B source state, precise schema/profile constraints, invocation/
-   entry semantics, scene preparation and ordinary refusal reproduction into ONE
-   input milestone. Retain program/raw trace/pins, not a writeup-only acquisition.
-2. Implement only the missing spatial journey Save/Load/resume integration through
-   existing authorities. Update affected callers/help/docs and meaningful existing
-   contract tests; add a regression only for an uncovered consumer-visible bug.
-   Do not create parallel checkpoint/scene/transaction/navigation infrastructure.
-3. NEW runs/iteration1935-or-later-c214*/; exact current manifest/declarations BEFORE
-   launch. Actual main writer walks/earns+1, outward/walks/P552 close, Save A;
-   reverse/walks/commander writes2/close, Save B; same-main Load A restores a
-   DIFFERENT level/scalar/scene/Player, then offered ordinary play/return works.
-   Distinct actual main --walk --resume-checkpoint A is passively observed before
-   any open, entry/no page/owner+1; walks/P552/offered close/return/commander2;
-   Restart declared fresh start/no owner/no committed/no page, ordinary next play,
-   Quit/EOF. Verify explicit invocation preservation as a bounded variant. Never
-   fulfill writer/reader parts by direct-mode or injected state; choices/travel
-   tokens are extracted from preceding actual public output.
-4. Reach one writer pre-replace fault with an existing DIFFERENT old target and
-   one read-side fault AFTER actual strict payload and real scene/Player
-   preparation but BEFORE product install. Restore the exact dependency BEFORE
-   raising; immediate IDENTICAL next command in SAME main succeeds once, then
-   actual gameplay continues. No wrapper that lets resume install then restores
-   it. Reuse bounded fault machinery only; no detached campaign or finalizer.
+Default may repair queries/harnesses locally within this target without review.
+Finish these dependencies as one coherent milestone, not one start per field or
+another proof framework. Parent runs narrow checks AFTER all owner files settle.
 
-## Original acceptance for this new outcome
+## Joined intended-consumer acquisition
+
+Use NEW runs/iteration1939-or-later-c214*/ only; finalise declarations/verifier first.
+One actual --walk main earns commander owner812/1000+532/1/scalar1, walks P552/
+3285, saves A, returns/7645=2, saves distinct B. Exercise original legal/refused
+contexts/schema3 preservation through actual reachable consumers as above.
+Old-target pre-replace writer fault restores exact callable BEFORE refusal; preserve
+old target and full declared state/files; immediate IDENTICAL Save publishes once.
+From live B strict-decode A and really prepare destination scene/Player, then fail
+BEFORE install; no harness state write/rollback; exact dependency/restoration/
+receiver/staging observation; ALL declared pairs equal; immediate IDENTICAL Load
+A in SAME PID installs once/no page/scalar1/single owner/stale receipt retired.
+Walk nearest P552/3285, return7645=2/repeat, Restart/fresh offered play/Quit/EOF.
+
+Distinct production --walk --resume-checkpoint A: passive pre-page entry/owner/
+scalar1, ordinary P552/return commander2, implicit entry Restart clears progress,
+fresh play/Quit. Explicit l10_1 outside Restart variant. Every process watches
+exact A+B+ten saves. Binary startup/stdin/stdout/stderr, EVERY physical command
+including Quit/EOF, output-derived choices/exits and decoded/physical spans.
+Baseline separate from record mutations; retain EVERY failure detail. Exact-set
+mutation changes identity at same cardinality without mutating expectation;
+all-pair mutation changes an actual otherwise-unsampled pair; malformed successor
+bites guarded artifact predicate, not adjacent count/crash. No new broad campaign.
+
+Reuse strict existing schema5/JOURNEY profile, reconstructed_journey_identity,
+resource/session/evaluation/owner validation, atomic writer, Player/full footprint
+and lifecycle retirement. Preserve schema3/invocation precedence. No parallel
+checkpoint/scene/navigation/proof infrastructure. Legacy read-only leads only.
+Exact P552 L10.P552_Debtor l10_2(247,129); outward entry(26,277,7), reverse entry
+(223,66,3), commander(210,125). Actual Player.STEP/footprint/nearest6; choices/exits
+from preceding output. No remote opening, synthetic state, radius/spawn exception
+or guessed neighbour. Freeze all surviving r1–r4 canonical/controls/evidence/
+reviews/reports. R2 overwrote r1 raw; no reconstruction or retrospective acceptance.
+
+## Original acceptance — unchanged outcome
 
 1. **Spatial journey persistence.** Earned walked P552 A and returned commander B
    have exact existing profile/schema/resource identity, owner+1 versus owner+2
    and byte-distinct payloads; legal closed proximity Save works, open/outside/
-   unsupported context refuses. No hidden XY or new schema/profile. Source guards
-   and schema3 behavior preserved; stale help corrected for actual capabilities.
+   unsupported context refuses. No hidden XY/new schema/profile. Source guards
+   and schema3 behavior preserved; help states actual capabilities.
 2. **Actual restored play.** Same-main changed-state Load A coherently restores
    l10_2 session/entry/scene/Player with no page; distinct actual walking reader
    resumes passively and executes ordinary nearest P552 plus return commander2
-   without duplicate owner. Invocation/Restart policy above holds; fresh next
-   offered play/Quit works. Entry re-entry is explicit PORT_ONLY, not native XY.
+   without duplicate owner. Invocation/Restart policy holds; fresh next offered
+   play/Quit works. Entry re-entry explicit PORT_ONLY, not native XY.
 3. **Finite atomicity/recovery.** Independently declare relevant full session/
    evaluation/text/person/cache/delivery/owner/inventory/RNG/committed/result/
    invocation/origin/live scene/Player/source/receiver dimensions and exact A/B/
@@ -117,29 +133,28 @@ P72 access/C211 landing. Desktop remains terminally paused.
 4. **Attributable finite envelope.** Retain binary startup/stdin/stdout/stderr,
    EVERY physical command/Quit/EOF, argv/cwd/PID/exit, current prelaunch manifest,
    exact packaged/config/product/harness pins, prior-output offer/travel joins,
-   strict read_payload bytes/hash to exact saved pathname, and both decoded raw
-   strings/physical spans. Independently guard exact nested keys/types and source/
+   strict read_payload bytes/hash to exact saved pathname, decoded raw strings/
+   physical spans. Independently guard exact nested keys/types and source/
    receiver/path populations BEFORE dependent indexing. Baseline separate from
    targeted record mutations; read full failure lists; named artifact bites only,
    not crashes/length as exact-set proof. Bounded existing harness, not framework.
 
 ## Boundaries, review and useful recommendations
 
-BACKGROUND ONLY; no Tk/game/DXWnd/focus/input/capture/native memory/debugger/audio
-or desktop retry. automation.host_paths resolves all roots; authoritative/legacy
-inputs immutable; all intentional writes in project_root; no resource swaps/full
-copies. No paid-owner/world persistence, native landing/collision/exit triggers,
-P72 access, reputation/entry-effect repair, commerce/combat/quest engine or ending.
-slava47 remains explicitly uncommitted, not silently persisted or relabelled.
-C213 and all earlier canonical/verdicts/accounting frozen. PORT_ONLY;
-optimization UNMEASURED; project_complete:false. No symbol-sized iterations or
-new generic proof framework. Parent may repair local methods within this outcome.
+BACKGROUND ONLY; desktop terminally paused: no Tk/game/DXWnd/focus/input/capture/
+native-memory/debugger/audio or desktop retry. Resolve roots via host_paths;
+authoritative/legacy immutable; project-local outputs only; no resource swaps/
+full copies. No new profile/schema/XY, paid-owner/world persistence expansion,
+native AI/commerce/landing/collision/exit triggers, P72 access, reputation/entry-
+effect repair/combat/quest engine/ending. slava47 uncommitted. PORT_ONLY;
+optimization UNMEASURED; project_complete:false. Prior verdicts unchanged.
 
-Review by1938 or early on achieved outcome/material route invalidation/necessary
-protected-file change/repeated equivalent failures with no useful in-plan method.
-Incomplete acceptance/N exhaustion is a checkpoint, not user stop. Parent runs
-narrow known background checks AFTER owner files settle; tests never substitute
-for actual main. No mode/STOP/pause/owner/role/authorization change, new driver or
-new user approval gate; only operator clears STOP. No user-only prerequisite;
+Review by1941, or early ONLY on achieved FULL original outcome/material route
+invalidation/necessary protected-file change/repeated equivalent failures without
+useful in-plan alternative. Known incomplete1/3/4 are not another achieved-outcome
+review condition. N exhaustion/incomplete acceptance is a checkpoint, not user
+stop. No symbol-sized milestones or detached proof-only finalizer. Tests never
+replace actual main. No mode/STOP/pause/owner/roles/authorization/driver change;
+only operator clears STOP. No new approval gate or user-only prerequisite.
 UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
-Latest review: reviews/review-RE-C213-r1.md.
+Latest review reviews/review-RE-C214-r4.md.

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C214",
+  "revision": 3,
+  "next_revision": 4,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-12T07:25:17.715261+00:00",
+  "baseline_iteration": 1934,
+  "old_review_baseline": 1936,
+  "old_review_budget": 3,
+  "next_review_baseline": 1937,
+  "next_review_budget": 3,
+  "cycle_started_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "preserved_iterations": [
+    1935,
+    1936,
+    1937
+  ],
+  "iteration_range": [
+    1935,
+    1937
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1935,
+      "iteration_id": "Iteration1935",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T04:48:24.802444+00:00"
+    },
+    {
+      "iteration": 1936,
+      "iteration_id": "Iteration1936",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T06:38:52.952947+00:00"
+    },
+    {
+      "iteration": 1937,
+      "iteration_id": "Iteration1937",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T07:10:07.325556+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1935,
+      "iteration_id": "Iteration1935",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "0d519b3f5a30321e71cc899e2a3d2e6dfc0b453b435e7d385d0e93d9b012f30f"
+    },
+    {
+      "iteration": 1936,
+      "iteration_id": "Iteration1936",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "20988c4c8fb5f2bc8dfa2348a100ad6b97a754dcc8c43250790b037b14f8c226"
+    },
+    {
+      "iteration": 1937,
+      "iteration_id": "Iteration1937",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "f8191152044389a5e97c42dd644a8a6b705c2c370c0e348efb0694153777d7d3"
+    }
+  ],
+  "original_acceptance": {
+    "1": "bounded positive supported; ordinary open/outside/unsupported negatives and schema3 preservation incomplete",
+    "2": "supported for exercised PORT_ONLY walking restore/continuation/Restart",
+    "3": "partial: source-fixed local staging but full state/files and exact payload path unobserved; pre-call same-state regression; first failed Load assigns previously absent preparation hook",
+    "4": "partial: retained physical joins agree; prelaunch declarations, exact all-boundary A+B, nested/dependent/all-pair guards and strict read consumption absent"
+  },
+  "review_path": "reviews/review-RE-C214-r3.md",
+  "review_sha256": "b236a7fe7062c978dcd86cd3c71433be99fdb3ea0e911d1eef6554bd7ef67041",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r3.md",
+      "sha256": "ca77ed3cec3032611f04ae7724d84715c0a3c2a97d95155e66392f0c03bdf443"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports-before-r4.md",
+      "sha256": "d2e495256c6ae7e4985315737b8128939f35f7df11f0903406b127c89e9775ca"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C214/reviewer-verification-r3.json",
+  "audit_sha256": "4d3948ca5a2467154fbc6b4f9bd11eb7226d4fda49a7804a286035262d157986",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "next_iteration": 1938,
+  "review_by_iteration": 1940
+}

@@ -1,0 +1,700 @@
+{
+  "kind": "read_only_retained_artifact_review",
+  "processes": {
+    "main": {
+      "pid": 18820,
+      "exit": 0,
+      "commands": 556,
+      "boundaries": 556,
+      "spans": 556,
+      "physical_and_decoded_span_mismatches": [],
+      "stream_complete": true,
+      "pins": 42,
+      "pin_mismatches": [],
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "model_key_count": 27,
+      "read_pairs": [
+        {
+          "seq": 13,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 14,
+          "command": "owners",
+          "equal": true
+        },
+        {
+          "seq": 15,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 237,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 238,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 501,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 548,
+          "command": "party",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 232,
+          "command": "open",
+          "equal": true
+        },
+        {
+          "seq": 235,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1935-c214\\canonical\\journey-A.json",
+          "equal": true
+        }
+      ],
+      "adjacency_count": 555,
+      "adjacency_mismatches": 0,
+      "file_map_count": 1112,
+      "events": {
+        "child_startup": 1,
+        "command_boundary": 556,
+        "main_return": 1,
+        "p552_preparation_fault": 1,
+        "post_run_state": 1,
+        "pre_run_state": 1,
+        "writer_replace_fault": 1,
+        "writer_replace_fault_armed": 1
+      },
+      "file_population_counts": [
+        {
+          "paths": [
+            "C:\\re\\zlato2game\\Saves\\slot0.sav",
+            "C:\\re\\zlato2game\\Saves\\slot1.sav",
+            "C:\\re\\zlato2game\\Saves\\slot2.sav",
+            "C:\\re\\zlato2game\\Saves\\slot3.sav",
+            "C:\\re\\zlato2game\\Saves\\slot4.sav",
+            "C:\\re\\zlato2game\\Saves\\slot5.sav",
+            "C:\\re\\zlato2game\\Saves\\slot6.sav",
+            "C:\\re\\zlato2game\\Saves\\slot7.sav",
+            "C:\\re\\zlato2game\\Saves\\slot8.sav",
+            "C:\\re\\zlato2game\\Saves\\slot9.sav"
+          ],
+          "maps": 471
+        },
+        {
+          "paths": [
+            "C:\\re\\zlato2game\\Saves\\slot0.sav",
+            "C:\\re\\zlato2game\\Saves\\slot1.sav",
+            "C:\\re\\zlato2game\\Saves\\slot2.sav",
+            "C:\\re\\zlato2game\\Saves\\slot3.sav",
+            "C:\\re\\zlato2game\\Saves\\slot4.sav",
+            "C:\\re\\zlato2game\\Saves\\slot5.sav",
+            "C:\\re\\zlato2game\\Saves\\slot6.sav",
+            "C:\\re\\zlato2game\\Saves\\slot7.sav",
+            "C:\\re\\zlato2game\\Saves\\slot8.sav",
+            "C:\\re\\zlato2game\\Saves\\slot9.sav",
+            "C:\\re\\zlato2re\\runs\\iteration1935-c214\\canonical\\journey-A.json"
+          ],
+          "maps": 639
+        },
+        {
+          "paths": [
+            "C:\\re\\zlato2game\\Saves\\slot0.sav",
+            "C:\\re\\zlato2game\\Saves\\slot1.sav",
+            "C:\\re\\zlato2game\\Saves\\slot2.sav",
+            "C:\\re\\zlato2game\\Saves\\slot3.sav",
+            "C:\\re\\zlato2game\\Saves\\slot4.sav",
+            "C:\\re\\zlato2game\\Saves\\slot5.sav",
+            "C:\\re\\zlato2game\\Saves\\slot6.sav",
+            "C:\\re\\zlato2game\\Saves\\slot7.sav",
+            "C:\\re\\zlato2game\\Saves\\slot8.sav",
+            "C:\\re\\zlato2game\\Saves\\slot9.sav",
+            "C:\\re\\zlato2re\\runs\\iteration1935-c214\\canonical\\journey-B.json"
+          ],
+          "maps": 2
+        }
+      ],
+      "file_limit": "Configured ten saves always recorded; checkpoint files appear only via current checkpoint_path/EXTRA_FILES, not independently declared A+B at every boundary."
+    },
+    "reader": {
+      "pid": 24524,
+      "exit": 0,
+      "commands": 483,
+      "boundaries": 483,
+      "spans": 483,
+      "physical_and_decoded_span_mismatches": [],
+      "stream_complete": true,
+      "pins": 42,
+      "pin_mismatches": [],
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "model_key_count": 27,
+      "read_pairs": [
+        {
+          "seq": 1,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 219,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 264,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 265,
+          "command": "inventory",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [],
+      "adjacency_count": 482,
+      "adjacency_mismatches": 0,
+      "file_map_count": 966,
+      "events": {
+        "child_startup": 1,
+        "command_boundary": 483,
+        "main_return": 1,
+        "post_run_state": 1,
+        "pre_run_state": 1
+      },
+      "file_population_counts": [
+        {
+          "paths": [
+            "C:\\re\\zlato2game\\Saves\\slot0.sav",
+            "C:\\re\\zlato2game\\Saves\\slot1.sav",
+            "C:\\re\\zlato2game\\Saves\\slot2.sav",
+            "C:\\re\\zlato2game\\Saves\\slot3.sav",
+            "C:\\re\\zlato2game\\Saves\\slot4.sav",
+            "C:\\re\\zlato2game\\Saves\\slot5.sav",
+            "C:\\re\\zlato2game\\Saves\\slot6.sav",
+            "C:\\re\\zlato2game\\Saves\\slot7.sav",
+            "C:\\re\\zlato2game\\Saves\\slot8.sav",
+            "C:\\re\\zlato2game\\Saves\\slot9.sav",
+            "C:\\re\\zlato2re\\runs\\iteration1935-c214\\canonical\\journey-A.json"
+          ],
+          "maps": 966
+        }
+      ],
+      "file_limit": "Configured ten saves always recorded; checkpoint files appear only via current checkpoint_path/EXTRA_FILES, not independently declared A+B at every boundary."
+    },
+    "explicit": {
+      "pid": 13224,
+      "exit": 0,
+      "commands": 10,
+      "boundaries": 10,
+      "spans": 10,
+      "physical_and_decoded_span_mismatches": [],
+      "stream_complete": true,
+      "pins": 42,
+      "pin_mismatches": [],
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "model_key_count": 27,
+      "read_pairs": [
+        {
+          "seq": 2,
+          "command": "status",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [],
+      "adjacency_count": 9,
+      "adjacency_mismatches": 0,
+      "file_map_count": 20,
+      "events": {
+        "child_startup": 1,
+        "command_boundary": 10,
+        "main_return": 1,
+        "post_run_state": 1,
+        "pre_run_state": 1
+      },
+      "file_population_counts": [
+        {
+          "paths": [
+            "C:\\re\\zlato2game\\Saves\\slot0.sav",
+            "C:\\re\\zlato2game\\Saves\\slot1.sav",
+            "C:\\re\\zlato2game\\Saves\\slot2.sav",
+            "C:\\re\\zlato2game\\Saves\\slot3.sav",
+            "C:\\re\\zlato2game\\Saves\\slot4.sav",
+            "C:\\re\\zlato2game\\Saves\\slot5.sav",
+            "C:\\re\\zlato2game\\Saves\\slot6.sav",
+            "C:\\re\\zlato2game\\Saves\\slot7.sav",
+            "C:\\re\\zlato2game\\Saves\\slot8.sav",
+            "C:\\re\\zlato2game\\Saves\\slot9.sav",
+            "C:\\re\\zlato2re\\runs\\iteration1935-c214\\canonical\\journey-A.json"
+          ],
+          "maps": 20
+        }
+      ],
+      "file_limit": "Configured ten saves always recorded; checkpoint files appear only via current checkpoint_path/EXTRA_FILES, not independently declared A+B at every boundary."
+    }
+  },
+  "load283": {
+    "state_before": {
+      "level": "l10_1",
+      "target": [
+        210,
+        125
+      ],
+      "committed": {
+        "L12_Colonel_povtor": 2.0
+      },
+      "closed_view": {
+        "kind": "placed_close",
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "inventory_reference": "inv001_swordsman_2handed",
+        "position": [
+          210,
+          125
+        ],
+        "phrase_key": null,
+        "reply_keys": [],
+        "selectable_keys": [],
+        "speaker": "Полковник Гаут",
+        "lines": [],
+        "trade_panel_requested": false,
+        "ally_policy_commands": [],
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [
+          [
+            "L12_Colonel_povtor",
+            2.0
+          ]
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; the trade request is recorded, the native trade window is not modelled."
+      },
+      "last_reply": 7645,
+      "published": null,
+      "last_clear_header": "0c0000000000000000000000",
+      "trade_preview": null,
+      "presentation": {
+        "cached_id": 12,
+        "mirror_id": 12,
+        "closed": true,
+        "content": null,
+        "unsupported": null
+      },
+      "delivery": {
+        "generation": 12,
+        "active": false
+      }
+    },
+    "state_after": {
+      "level": "l10_2",
+      "target": [
+        247,
+        129
+      ],
+      "committed": {
+        "L12_Colonel_povtor": 1.0
+      },
+      "closed_view": {
+        "kind": "placed_close",
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "inventory_reference": "inv001_swordsman_2handed",
+        "position": [
+          210,
+          125
+        ],
+        "phrase_key": null,
+        "reply_keys": [],
+        "selectable_keys": [],
+        "speaker": "Полковник Гаут",
+        "lines": [],
+        "trade_panel_requested": false,
+        "ally_policy_commands": [],
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [
+          [
+            "L12_Colonel_povtor",
+            2.0
+          ]
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; the trade request is recorded, the native trade window is not modelled."
+      },
+      "last_reply": 7645,
+      "published": null,
+      "last_clear_header": "0c0000000000000000000000",
+      "trade_preview": null,
+      "presentation": {
+        "cached_id": 12,
+        "mirror_id": 12,
+        "closed": true,
+        "content": null,
+        "unsupported": null
+      },
+      "delivery": {
+        "generation": 12,
+        "active": false
+      }
+    }
+  },
+  "documents": {
+    "A": {
+      "bytes": 2027,
+      "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069",
+      "top_keys": [
+        "boundary",
+        "committed",
+        "evaluation_sha256",
+        "identity",
+        "owner",
+        "profile",
+        "resource_sha256",
+        "schema",
+        "script_owners",
+        "session"
+      ]
+    },
+    "B": {
+      "bytes": 2041,
+      "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660",
+      "top_keys": [
+        "boundary",
+        "committed",
+        "evaluation_sha256",
+        "identity",
+        "owner",
+        "profile",
+        "resource_sha256",
+        "schema",
+        "script_owners",
+        "session"
+      ]
+    }
+  },
+  "controls": {
+    "count": 24,
+    "all_passed": true,
+    "failures": [
+      [
+        "base",
+        [],
+        null
+      ],
+      [
+        "span_offset",
+        [
+          "three_physical_streams_and_boundaries_join"
+        ],
+        "main:gap2; main:digest2"
+      ],
+      [
+        "reader_gap",
+        [
+          "three_physical_streams_and_boundaries_join"
+        ],
+        "reader:gap4; reader:digest4"
+      ],
+      [
+        "pin_pop",
+        [
+          "exact_pin_population_all_processes"
+        ],
+        "42 pins; ['main:before', 'main:C:\\\\re\\\\zlato2re\\\\replay\\\\dialogue_delivery.py']"
+      ],
+      [
+        "pin_reader",
+        [
+          "exact_pin_population_all_processes"
+        ],
+        "42 pins; ['reader:before', 'reader:C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1935-c214\\\\reader_driver.py']"
+      ],
+      [
+        "A_eq_B",
+        [
+          "byte_distinct_journey_A_and_B"
+        ],
+        "A=2027 B=2027"
+      ],
+      [
+        "fault_missing",
+        [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "old=None"
+      ],
+      [
+        "fault_restore",
+        [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+      ],
+      [
+        "fault_oldbytes",
+        [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+      ],
+      [
+        "fault_state",
+        [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+      ],
+      [
+        "save_retry",
+        [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+      ],
+      [
+        "load_level",
+        [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+        ],
+        "entry312,2493"
+      ],
+      [
+        "load_x",
+        [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+        ],
+        "entry312,2493"
+      ],
+      [
+        "load_owner",
+        [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+        ],
+        "entry312,2493"
+      ],
+      [
+        "load_page",
+        [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+        ],
+        "entry312,2493"
+      ],
+      [
+        "reader_pre",
+        [
+          "distinct_reader_passive_entry_route_and_restart_fresh"
+        ],
+        "reader 24524"
+      ],
+      [
+        "reader_resumed",
+        [
+          "distinct_reader_passive_entry_route_and_restart_fresh"
+        ],
+        "reader 24524"
+      ],
+      [
+        "reader_restart",
+        [
+          "distinct_reader_passive_entry_route_and_restart_fresh"
+        ],
+        "reader 24524"
+      ],
+      [
+        "explicit_level",
+        [
+          "explicit_invocation_restart_keeps_l10_1_outside"
+        ],
+        "explicit 13224"
+      ],
+      [
+        "explicit_x",
+        [
+          "explicit_invocation_restart_keeps_l10_1_outside"
+        ],
+        "explicit 13224"
+      ],
+      [
+        "file_extra",
+        [
+          "exact_ten_save_boundary_files"
+        ],
+        "ten saves plus optional A/B"
+      ],
+      [
+        "file_missing",
+        [
+          "exact_ten_save_boundary_files"
+        ],
+        "ten saves plus optional A/B"
+      ],
+      [
+        "identity",
+        [
+          "explicit_invocation_restart_keeps_l10_1_outside"
+        ],
+        "explicit 13224"
+      ],
+      [
+        "dup_seq",
+        [
+          "three_physical_streams_and_boundaries_join"
+        ],
+        "main:boundaries"
+      ]
+    ]
+  },
+  "verdict": {
+    "decision": "revise_approach",
+    "cycle_id": "RE-C214",
+    "revision": 2,
+    "N": 3,
+    "baseline_iteration": 1934,
+    "review_baseline": 1935,
+    "preserved_iterations": [
+      1935
+    ],
+    "next_iteration": 1936,
+    "review_by_iteration": 1938,
+    "cycle_closed": false,
+    "acceptance_met": false,
+    "project_complete": false,
+    "original_acceptance": {
+      "1": "bounded supported positive Save A/B path; original negative-context matrix not fully measured",
+      "2": "partial: restored walking continuation and Restart work, but Load retains discarded commander close receipt/header/last_reply",
+      "3": "partial: real pre-replace writer edge; no decode+geometry-prepared preinstall reader edge; session installs before geometry; incomplete state/file declaration",
+      "4": "partial: physical spans and current pins independently join; no strict read_payload event, prelaunch/full nested/dependent/all-pair/raw-body predicates incomplete"
+    }
+  },
+  "source_findings": [
+    {
+      "path": "replay/placed_terminal.py",
+      "lines": "1202-1210",
+      "finding": "resume(path) completes before walk_resume_layout(); exception path claims state unchanged without restoring the already installed session."
+    },
+    {
+      "path": "replay/placed_session.py",
+      "lines": "1504-1531",
+      "finding": "Journey decode installs live level/target/entry/committed/owner/script_owners/path/resumed; does not retire old receipt/presentation."
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "lines": "931-953",
+      "finding": "Scene/Player loading and blocked check follow session install. walk_status() is called after live scene/Player writes. Failure consequence remains source-derived, not runtime reproduced by reviewer."
+    },
+    {
+      "path": "runs/iteration1935-c214/main_child.py",
+      "lines": "287-313",
+      "finding": "Retained P552 fault calls real walk_open then _restore_transition; same invalid rollback pattern as C213. Canonical main event includes this extra fault; it is not accepted preinstall recovery."
+    },
+    {
+      "path": "runs/iteration1935-c214/verify.py",
+      "lines": "29-120",
+      "finding": "Fixed-index, unguarded nested access; no all-read/all-adjacency assertions; suffix-based optional A/B only on main after-states; no actual strict read_payload byte/path join; single_owner check repeats pins_stable."
+    }
+  ],
+  "scope": "No product/game/probe/tests/build/formatter execution. Read-only retained artifact joins and source inspection only. Parent-reported 191/191 terminal tests and retained verifier9/9 not rerun.",
+  "initial_analysis_retry": "First JSON load used host default cp1251 and failed; retried UTF-8. No project file changed."
+}

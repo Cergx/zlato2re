@@ -1,0 +1,1755 @@
+{
+  "schema": 1,
+  "scope": "Read-only retained-artifact analysis; no product, harness, tests, native research, agents or git run",
+  "recorded_utc": "2026-11-12T07:58:27.912444+00:00",
+  "processes": {
+    "main": {
+      "pid": 20940,
+      "exit": 0,
+      "commands": 556,
+      "boundaries": 556,
+      "spans": 556,
+      "physical_decoded_command_mismatches": [],
+      "pins": 42,
+      "current_pin_mismatches": [],
+      "pins_equal": true,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "file_populations": [
+        {
+          "count": 1112,
+          "paths": [
+            "C:\\re\\zlato2game\\Saves\\slot0.sav",
+            "C:\\re\\zlato2game\\Saves\\slot1.sav",
+            "C:\\re\\zlato2game\\Saves\\slot2.sav",
+            "C:\\re\\zlato2game\\Saves\\slot3.sav",
+            "C:\\re\\zlato2game\\Saves\\slot4.sav",
+            "C:\\re\\zlato2game\\Saves\\slot5.sav",
+            "C:\\re\\zlato2game\\Saves\\slot6.sav",
+            "C:\\re\\zlato2game\\Saves\\slot7.sav",
+            "C:\\re\\zlato2game\\Saves\\slot8.sav",
+            "C:\\re\\zlato2game\\Saves\\slot9.sav",
+            "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json",
+            "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-B.json"
+          ]
+        }
+      ],
+      "read_pairs": [
+        {
+          "seq": 13,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 14,
+          "command": "owners",
+          "equal": true
+        },
+        {
+          "seq": 15,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 236,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 237,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 501,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 548,
+          "command": "party",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 234,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json",
+          "equal": true,
+          "raw": "Refused: simulated pre-publication checkpoint replacement failure; restored; state unchanged.\r\nsession> "
+        },
+        {
+          "seq": 282,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json",
+          "equal": true,
+          "raw": "Refused: simulated journey geometry preparation failure; restored; state unchanged; state unchanged.\r\nsession> "
+        }
+      ],
+      "adjacency_count": 555,
+      "adjacency_mismatches": [],
+      "offer_mappings": [
+        {
+          "seq": 6,
+          "ordinal": 2,
+          "key": 7629
+        },
+        {
+          "seq": 7,
+          "ordinal": 1,
+          "key": 7634
+        },
+        {
+          "seq": 8,
+          "ordinal": 1,
+          "key": 7637
+        },
+        {
+          "seq": 11,
+          "ordinal": 1,
+          "key": 7628
+        },
+        {
+          "seq": 12,
+          "ordinal": 1,
+          "key": 7632
+        },
+        {
+          "seq": 233,
+          "ordinal": 1,
+          "key": 3285
+        },
+        {
+          "seq": 280,
+          "ordinal": 1,
+          "key": 7645
+        },
+        {
+          "seq": 500,
+          "ordinal": 1,
+          "key": 3285
+        },
+        {
+          "seq": 544,
+          "ordinal": 1,
+          "key": 7645
+        },
+        {
+          "seq": 554,
+          "ordinal": 1,
+          "key": 7628
+        },
+        {
+          "seq": 555,
+          "ordinal": 1,
+          "key": 7632
+        }
+      ],
+      "travel_mappings": [
+        {
+          "seq": 16,
+          "command": "travel L10_2 tg_exit_L10_2.scr",
+          "from_prior_output": true
+        },
+        {
+          "seq": 238,
+          "command": "travel L10_1 tg_exit_L10_1.scr",
+          "from_prior_output": true
+        },
+        {
+          "seq": 502,
+          "command": "travel L10_1 tg_exit_L10_1.scr",
+          "from_prior_output": true
+        }
+      ],
+      "events": {
+        "child_startup": 1,
+        "pre_run_state": 1,
+        "command_boundary": 556,
+        "writer_replace_fault_armed": 1,
+        "writer_replace_fault": 1,
+        "strict_read_payload": 2,
+        "journey_geometry_preparation_fault": 1,
+        "post_run_state": 1,
+        "main_return": 1
+      },
+      "strict_payload_events": [
+        {
+          "event": "strict_read_payload",
+          "pid": 20940,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json",
+          "bytes": 2027,
+          "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"
+        },
+        {
+          "event": "strict_read_payload",
+          "pid": 20940,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json",
+          "bytes": 2027,
+          "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"
+        }
+      ],
+      "fault_events": [
+        {
+          "event": "writer_replace_fault",
+          "pid": 20940,
+          "target": "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json",
+          "target_before_bytes": 84,
+          "target_before_sha256": "0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+          "temporary_bytes": 2027,
+          "temporary_sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069",
+          "restored_before_raise": true
+        },
+        {
+          "event": "journey_geometry_preparation_fault",
+          "pid": 20940,
+          "identity": {
+            "level": "l10_2",
+            "target": [
+              247,
+              129
+            ],
+            "area_key": "RL_5",
+            "seed": 12345,
+            "entry_point": {
+              "name": "L10_2_e_L10_1",
+              "x": 26,
+              "y": 277,
+              "direction": 7,
+              "source_level": "l10_1",
+              "script_name": "tg_exit_L10_2.scr",
+              "target_level": "L10_2"
+            }
+          },
+          "scene": {
+            "width": 3600,
+            "height": 2700,
+            "grid_n": 150,
+            "grid_rows": 150,
+            "void_rows": 150,
+            "void_sha256": "3ad5ca8cf4341294fb0e77c6324fcd4fcb5af2846e0e5a7d5a45d0e0d3537a8a",
+            "lightmap_sha256": "0b70213b0151e88d3bf9fc328c7e59a09e09f88c056cbc668703cfe1deefb3c4",
+            "id": 2760690297312,
+            "entry_point": null
+          },
+          "player": [
+            312,
+            2493
+          ],
+          "state": {
+            "model": {
+              "level": "l10_1",
+              "target": [
+                210,
+                125
+              ],
+              "area_key": "RL_5",
+              "seed": 12345,
+              "allow_journey": true,
+              "publish_callable": {
+                "module": "placed_dialogue",
+                "qualname": "present_placed_dialogue",
+                "id": 2760215773024
+              },
+              "invocation_identity": {
+                "level": "l10_1",
+                "target": [
+                  210,
+                  125
+                ],
+                "area_key": "RL_5",
+                "seed": 12345
+              },
+              "entry_point": {
+                "name": "L10_1_e_L10_2",
+                "x": 223,
+                "y": 66,
+                "direction": 3,
+                "source_level": "l10_2",
+                "script_name": "tg_exit_L10_1.scr",
+                "target_level": "L10_1"
+              },
+              "committed": {
+                "L12_Colonel_povtor": 2.0
+              },
+              "quest_requests": [],
+              "hero_owner_items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                },
+                {
+                  "kind": 0,
+                  "item_reference": 532,
+                  "amount": 1,
+                  "raw_flags": 132,
+                  "stack_limit": 1
+                }
+              ],
+              "script_owners": {},
+              "party": null,
+              "party_result": null,
+              "policy_state": {
+                "policies": {},
+                "flags": {}
+              },
+              "policy_result": null,
+              "view": null,
+              "closed_view": {
+                "kind": "placed_close",
+                "person_id": "L10.P540_Turbernian_Commander",
+                "display_name": "Полковник Гаут",
+                "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+                "inventory_reference": "inv001_swordsman_2handed",
+                "position": [
+                  210,
+                  125
+                ],
+                "phrase_key": null,
+                "reply_keys": [],
+                "selectable_keys": [],
+                "speaker": "Полковник Гаут",
+                "lines": [],
+                "trade_panel_requested": false,
+                "ally_policy_commands": [],
+                "tribe_relations": [],
+                "person_parameters_set": [],
+                "item_commands": [],
+                "party_commands": [],
+                "audio_commands": [],
+                "deferred_commands": [],
+                "state_writes": [
+                  [
+                    "L12_Colonel_povtor",
+                    2.0
+                  ]
+                ],
+                "policy": "PORT_ONLY calculated placed dialogue; the trade request is recorded, the native trade window is not modelled."
+              },
+              "trade_preview": null,
+              "last_reply": 7645,
+              "published": null,
+              "last_clear_header": "0c0000000000000000000000",
+              "delivery": {
+                "generation": 12,
+                "active": false
+              },
+              "presentation": {
+                "cached_id": 12,
+                "mirror_id": 12,
+                "closed": true,
+                "content": null,
+                "unsupported": null
+              },
+              "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-B.json",
+              "resumed": false,
+              "walker": {
+                "x": 2592,
+                "y": 1074,
+                "start": [
+                  2400,
+                  1125
+                ],
+                "blocked": false,
+                "status": "Walker: x=2592 y=1074 cell=216,119 blocked=False nearest=L10.P540_Turbernian_Commander@210,125 distance=6",
+                "scene": {
+                  "width": 2880,
+                  "height": 2160,
+                  "grid_n": 120,
+                  "grid_rows": 120,
+                  "void_rows": 120,
+                  "void_sha256": "9202e68fbe5587e30738f2f118e87e10202a6eabd7297e1299978ed53c3a8f46",
+                  "lightmap_sha256": "e2ebc93512f6340023467736cae597e2ad83a0fa0ea4c87ba5b8f85787642db1",
+                  "id": 2761039004048,
+                  "entry_point": [
+                    "L10_1_e_L10_2",
+                    223,
+                    66,
+                    3
+                  ]
+                },
+                "player_scene_id": 2761039004048
+              }
+            },
+            "receivers": {
+              "levels": {
+                "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+                "id": 2760215378448,
+                "bytes": 402004345,
+                "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+                "header_word": 0,
+                "entries_count": 10111,
+                "entries_sha256": "04bc5d0f83b0b5960a4f979b4519e0a20115cba0950cc1f3cb7f7b01358bbf4a",
+                "by_name_count": 10111,
+                "by_name_sha256": "04bc5d0f83b0b5960a4f979b4519e0a20115cba0950cc1f3cb7f7b01358bbf4a"
+              },
+              "scripts": {
+                "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+                "id": 2760215486992,
+                "bytes": 3000694,
+                "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+                "header_word": 0,
+                "entries_count": 4485,
+                "entries_sha256": "9b8d53c1b22e3d5ea28b421d23fa07b0bdc210d05ba5322319e7a0b95e3f7087",
+                "by_name_count": 4485,
+                "by_name_sha256": "9b8d53c1b22e3d5ea28b421d23fa07b0bdc210d05ba5322319e7a0b95e3f7087"
+              },
+              "sdb": {
+                "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+                "id": 2760652729424,
+                "bytes": 542847,
+                "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+                "header_word": 0,
+                "entries_count": 45,
+                "entries_sha256": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824",
+                "by_name_count": 45,
+                "by_name_sha256": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824"
+              },
+              "items": {
+                "path": "C:\\re\\zlato2game\\Data\\items.pak",
+                "id": 2760652729936,
+                "bytes": 4044708,
+                "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+                "header_word": 0,
+                "entries_count": 3786,
+                "entries_sha256": "2b5bb840c196c76fabbad5839a74e5427f1fd2f81e4aa9df0a6658d071bcf552",
+                "by_name_count": 3786,
+                "by_name_sha256": "2b5bb840c196c76fabbad5839a74e5427f1fd2f81e4aa9df0a6658d071bcf552"
+              }
+            },
+            "sources": {
+              "levels": {
+                "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+                "id": 2760215378448,
+                "bytes": 402004345,
+                "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+                "header_word": 0,
+                "entries_count": 10111,
+                "entries_sha256": "04bc5d0f83b0b5960a4f979b4519e0a20115cba0950cc1f3cb7f7b01358bbf4a",
+                "by_name_count": 10111,
+                "by_name_sha256": "04bc5d0f83b0b5960a4f979b4519e0a20115cba0950cc1f3cb7f7b01358bbf4a"
+              },
+              "scripts": {
+                "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+                "id": 2760215486992,
+                "bytes": 3000694,
+                "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+                "header_word": 0,
+                "entries_count": 4485,
+                "entries_sha256": "9b8d53c1b22e3d5ea28b421d23fa07b0bdc210d05ba5322319e7a0b95e3f7087",
+                "by_name_count": 4485,
+                "by_name_sha256": "9b8d53c1b22e3d5ea28b421d23fa07b0bdc210d05ba5322319e7a0b95e3f7087"
+              },
+              "sdb": {
+                "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+                "id": 2760652729424,
+                "bytes": 542847,
+                "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+                "header_word": 0,
+                "entries_count": 45,
+                "entries_sha256": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824",
+                "by_name_count": 45,
+                "by_name_sha256": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824"
+              },
+              "items": {
+                "path": "C:\\re\\zlato2game\\Data\\items.pak",
+                "id": 2760652729936,
+                "bytes": 4044708,
+                "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+                "header_word": 0,
+                "entries_count": 3786,
+                "entries_sha256": "2b5bb840c196c76fabbad5839a74e5427f1fd2f81e4aa9df0a6658d071bcf552",
+                "by_name_count": 3786,
+                "by_name_sha256": "2b5bb840c196c76fabbad5839a74e5427f1fd2f81e4aa9df0a6658d071bcf552"
+              }
+            },
+            "files": {
+              "C:\\re\\zlato2game\\Saves\\slot0.sav": {
+                "present": true,
+                "bytes": 159522,
+                "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+              },
+              "C:\\re\\zlato2game\\Saves\\slot1.sav": {
+                "present": true,
+                "bytes": 495544,
+                "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+              },
+              "C:\\re\\zlato2game\\Saves\\slot2.sav": {
+                "present": true,
+                "bytes": 485433,
+                "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+              },
+              "C:\\re\\zlato2game\\Saves\\slot3.sav": {
+                "present": true,
+                "bytes": 510851,
+                "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+              },
+              "C:\\re\\zlato2game\\Saves\\slot4.sav": {
+                "present": true,
+                "bytes": 200091,
+                "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+              },
+              "C:\\re\\zlato2game\\Saves\\slot5.sav": {
+                "present": true,
+                "bytes": 296462,
+                "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+              },
+              "C:\\re\\zlato2game\\Saves\\slot6.sav": {
+                "present": true,
+                "bytes": 417845,
+                "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+              },
+              "C:\\re\\zlato2game\\Saves\\slot7.sav": {
+                "present": true,
+                "bytes": 52716,
+                "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+              },
+              "C:\\re\\zlato2game\\Saves\\slot8.sav": {
+                "present": true,
+                "bytes": 341782,
+                "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+              },
+              "C:\\re\\zlato2game\\Saves\\slot9.sav": {
+                "present": true,
+                "bytes": 160032,
+                "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+              },
+              "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json": {
+                "present": true,
+                "bytes": 2027,
+                "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"
+              },
+              "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-B.json": {
+                "present": true,
+                "bytes": 2041,
+                "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"
+              }
+            }
+          },
+          "callback_module": "placed_terminal",
+          "callback_qualname": "PlacedTerminalSession.prepare_walk_geometry",
+          "restored_before_raise": true
+        }
+      ],
+      "streams": {
+        "stdin": {
+          "bytes": 5560,
+          "sha256": "93f90962c676b1ffa800f24ac7cb6b0f2abd30c6ce3952746737cdc8c75d9d45",
+          "manifest_matches": true
+        },
+        "stdout": {
+          "bytes": 55030,
+          "sha256": "5875cf0fca1e56fedd6f9fc414427a30e9e9f57fbe24c23dc6a90564a8786973",
+          "manifest_matches": true
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "manifest_matches": true
+        }
+      },
+      "stream_coverage_complete": true,
+      "strict_payload_joins_A": true,
+      "first_journey_files": {
+        "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json": {
+          "present": true,
+          "bytes": 84,
+          "sha256": "0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+        },
+        "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-B.json": {
+          "present": true,
+          "bytes": 2041,
+          "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"
+        }
+      }
+    },
+    "reader": {
+      "pid": 26848,
+      "exit": 0,
+      "commands": 483,
+      "boundaries": 483,
+      "spans": 483,
+      "physical_decoded_command_mismatches": [],
+      "pins": 42,
+      "current_pin_mismatches": [],
+      "pins_equal": true,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "file_populations": [
+        {
+          "count": 966,
+          "paths": [
+            "C:\\re\\zlato2game\\Saves\\slot0.sav",
+            "C:\\re\\zlato2game\\Saves\\slot1.sav",
+            "C:\\re\\zlato2game\\Saves\\slot2.sav",
+            "C:\\re\\zlato2game\\Saves\\slot3.sav",
+            "C:\\re\\zlato2game\\Saves\\slot4.sav",
+            "C:\\re\\zlato2game\\Saves\\slot5.sav",
+            "C:\\re\\zlato2game\\Saves\\slot6.sav",
+            "C:\\re\\zlato2game\\Saves\\slot7.sav",
+            "C:\\re\\zlato2game\\Saves\\slot8.sav",
+            "C:\\re\\zlato2game\\Saves\\slot9.sav",
+            "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json"
+          ]
+        }
+      ],
+      "read_pairs": [
+        {
+          "seq": 1,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 219,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 264,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 265,
+          "command": "inventory",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [],
+      "adjacency_count": 482,
+      "adjacency_mismatches": [],
+      "offer_mappings": [
+        {
+          "seq": 218,
+          "ordinal": 1,
+          "key": 3285
+        },
+        {
+          "seq": 262,
+          "ordinal": 1,
+          "key": 7645
+        },
+        {
+          "seq": 482,
+          "ordinal": 1,
+          "key": 3285
+        }
+      ],
+      "travel_mappings": [
+        {
+          "seq": 220,
+          "command": "travel L10_1 tg_exit_L10_1.scr",
+          "from_prior_output": true
+        }
+      ],
+      "events": {
+        "child_startup": 1,
+        "strict_read_payload": 1,
+        "pre_run_state": 1,
+        "command_boundary": 483,
+        "post_run_state": 1,
+        "main_return": 1
+      },
+      "strict_payload_events": [
+        {
+          "event": "strict_read_payload",
+          "pid": 26848,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json",
+          "bytes": 2027,
+          "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"
+        }
+      ],
+      "fault_events": [],
+      "streams": {
+        "stdin": {
+          "bytes": 4568,
+          "sha256": "6e48fd62f28341e2fc881f90f644ecc491f2c5e36aa347205d85af72c8a9fad3",
+          "manifest_matches": true
+        },
+        "stdout": {
+          "bytes": 43403,
+          "sha256": "b7e35c522bcd170d60f3eda6b43b7273f646a21cc6525c89ac96c350ffa1b9f1",
+          "manifest_matches": true
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "manifest_matches": true
+        }
+      },
+      "stream_coverage_complete": true,
+      "strict_payload_joins_A": true,
+      "first_journey_files": {
+        "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json": {
+          "present": true,
+          "bytes": 2027,
+          "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"
+        }
+      }
+    },
+    "explicit": {
+      "pid": 26100,
+      "exit": 0,
+      "commands": 10,
+      "boundaries": 10,
+      "spans": 10,
+      "physical_decoded_command_mismatches": [],
+      "pins": 42,
+      "current_pin_mismatches": [],
+      "pins_equal": true,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "file_populations": [
+        {
+          "count": 20,
+          "paths": [
+            "C:\\re\\zlato2game\\Saves\\slot0.sav",
+            "C:\\re\\zlato2game\\Saves\\slot1.sav",
+            "C:\\re\\zlato2game\\Saves\\slot2.sav",
+            "C:\\re\\zlato2game\\Saves\\slot3.sav",
+            "C:\\re\\zlato2game\\Saves\\slot4.sav",
+            "C:\\re\\zlato2game\\Saves\\slot5.sav",
+            "C:\\re\\zlato2game\\Saves\\slot6.sav",
+            "C:\\re\\zlato2game\\Saves\\slot7.sav",
+            "C:\\re\\zlato2game\\Saves\\slot8.sav",
+            "C:\\re\\zlato2game\\Saves\\slot9.sav",
+            "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json"
+          ]
+        }
+      ],
+      "read_pairs": [
+        {
+          "seq": 2,
+          "command": "status",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [],
+      "adjacency_count": 9,
+      "adjacency_mismatches": [],
+      "offer_mappings": [
+        {
+          "seq": 8,
+          "ordinal": 1,
+          "key": 7628
+        },
+        {
+          "seq": 9,
+          "ordinal": 1,
+          "key": 7632
+        }
+      ],
+      "travel_mappings": [],
+      "events": {
+        "child_startup": 1,
+        "strict_read_payload": 1,
+        "pre_run_state": 1,
+        "command_boundary": 10,
+        "post_run_state": 1,
+        "main_return": 1
+      },
+      "strict_payload_events": [
+        {
+          "event": "strict_read_payload",
+          "pid": 26100,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json",
+          "bytes": 2027,
+          "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"
+        }
+      ],
+      "fault_events": [],
+      "streams": {
+        "stdin": {
+          "bytes": 79,
+          "sha256": "513eb0ba9d5811a0753c9e9d8aa68cb371955bf953d1c6951dced11724a72bb5",
+          "manifest_matches": true
+        },
+        "stdout": {
+          "bytes": 7852,
+          "sha256": "5b8e3927616ec5411c642eb764fe594fb1a5647832f63ded39a96b83d5cbf50b",
+          "manifest_matches": true
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "manifest_matches": true
+        }
+      },
+      "stream_coverage_complete": true,
+      "strict_payload_joins_A": true,
+      "first_journey_files": {
+        "C:\\re\\zlato2re\\runs\\iteration1938-c214-r4\\canonical\\journey-A.json": {
+          "present": true,
+          "bytes": 2027,
+          "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"
+        }
+      }
+    }
+  },
+  "controls": [
+    {
+      "name": "A_eq_B",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "byte_distinct_journey_A_and_B"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "byte_distinct_journey_A_and_B",
+          "passed": false,
+          "detail": "A=2027 B=2027"
+        }
+      ]
+    },
+    {
+      "name": "base",
+      "passed": 10,
+      "failures": 0,
+      "failed": [],
+      "full_failed_checks": []
+    },
+    {
+      "name": "dup_seq",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "three_physical_streams_and_boundaries_join"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "three_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "main:boundaries"
+        }
+      ]
+    },
+    {
+      "name": "explicit_level",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "explicit_invocation_restart_keeps_l10_1_outside"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "explicit_invocation_restart_keeps_l10_1_outside",
+          "passed": false,
+          "detail": "explicit 26100"
+        }
+      ]
+    },
+    {
+      "name": "explicit_x",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "explicit_invocation_restart_keeps_l10_1_outside"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "explicit_invocation_restart_keeps_l10_1_outside",
+          "passed": false,
+          "detail": "explicit 26100"
+        }
+      ]
+    },
+    {
+      "name": "fault_missing",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "passed": false,
+          "detail": "old=None"
+        }
+      ]
+    },
+    {
+      "name": "fault_oldbytes",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "passed": false,
+          "detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+        }
+      ]
+    },
+    {
+      "name": "fault_restore",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "passed": false,
+          "detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+        }
+      ]
+    },
+    {
+      "name": "fault_state",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "passed": false,
+          "detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+        }
+      ]
+    },
+    {
+      "name": "file_extra",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "exact_ten_save_boundary_files"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "exact_ten_save_boundary_files",
+          "passed": false,
+          "detail": "ten saves plus optional A/B"
+        }
+      ]
+    },
+    {
+      "name": "file_missing",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "exact_ten_save_boundary_files"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "exact_ten_save_boundary_files",
+          "passed": false,
+          "detail": "ten saves plus optional A/B"
+        }
+      ]
+    },
+    {
+      "name": "geom_missing",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "read_side_decoded_geometry_fault_before_install_retry_once"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "read_side_decoded_geometry_fault_before_install_retry_once",
+          "passed": false,
+          "detail": "prepared3600/312,2493"
+        }
+      ]
+    },
+    {
+      "name": "geom_player",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "read_side_decoded_geometry_fault_before_install_retry_once"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "read_side_decoded_geometry_fault_before_install_retry_once",
+          "passed": false,
+          "detail": "prepared3600/312,2493"
+        }
+      ]
+    },
+    {
+      "name": "geom_restore",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "read_side_decoded_geometry_fault_before_install_retry_once"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "read_side_decoded_geometry_fault_before_install_retry_once",
+          "passed": false,
+          "detail": "prepared3600/312,2493"
+        }
+      ]
+    },
+    {
+      "name": "geom_state",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "read_side_decoded_geometry_fault_before_install_retry_once"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "read_side_decoded_geometry_fault_before_install_retry_once",
+          "passed": false,
+          "detail": "prepared3600/312,2493"
+        }
+      ]
+    },
+    {
+      "name": "identity",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "explicit_invocation_restart_keeps_l10_1_outside"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "explicit_invocation_restart_keeps_l10_1_outside",
+          "passed": false,
+          "detail": "explicit 26100"
+        }
+      ]
+    },
+    {
+      "name": "load_level",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "passed": false,
+          "detail": "entry312,2493"
+        }
+      ]
+    },
+    {
+      "name": "load_owner",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "passed": false,
+          "detail": "entry312,2493"
+        }
+      ]
+    },
+    {
+      "name": "load_page",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "passed": false,
+          "detail": "entry312,2493"
+        }
+      ]
+    },
+    {
+      "name": "load_receipt",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "passed": false,
+          "detail": "entry312,2493"
+        }
+      ]
+    },
+    {
+      "name": "load_x",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "passed": false,
+          "detail": "entry312,2493"
+        }
+      ]
+    },
+    {
+      "name": "pin_pop",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "exact_pin_population_all_processes"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "exact_pin_population_all_processes",
+          "passed": false,
+          "detail": "42 pins; ['main:before', 'main:C:\\\\re\\\\zlato2re\\\\replay\\\\dialogue_delivery.py']"
+        }
+      ]
+    },
+    {
+      "name": "pin_reader",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "exact_pin_population_all_processes"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "exact_pin_population_all_processes",
+          "passed": false,
+          "detail": "42 pins; ['reader:before', 'reader:C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1938-c214-r4\\\\reader_driver.py']"
+        }
+      ]
+    },
+    {
+      "name": "reader_gap",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "three_physical_streams_and_boundaries_join"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "three_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "reader:gap4; reader:digest4"
+        }
+      ]
+    },
+    {
+      "name": "reader_pre",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "distinct_reader_passive_entry_route_and_restart_fresh"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "distinct_reader_passive_entry_route_and_restart_fresh",
+          "passed": false,
+          "detail": "reader 26848"
+        }
+      ]
+    },
+    {
+      "name": "reader_restart",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "distinct_reader_passive_entry_route_and_restart_fresh"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "distinct_reader_passive_entry_route_and_restart_fresh",
+          "passed": false,
+          "detail": "reader 26848"
+        }
+      ]
+    },
+    {
+      "name": "reader_resumed",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "distinct_reader_passive_entry_route_and_restart_fresh"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "distinct_reader_passive_entry_route_and_restart_fresh",
+          "passed": false,
+          "detail": "reader 26848"
+        }
+      ]
+    },
+    {
+      "name": "save_retry",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "passed": false,
+          "detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+        }
+      ]
+    },
+    {
+      "name": "span_offset",
+      "passed": 9,
+      "failures": 1,
+      "failed": [
+        "three_physical_streams_and_boundaries_join"
+      ],
+      "full_failed_checks": [
+        {
+          "check": "three_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "main:gap2; main:digest2"
+        }
+      ]
+    }
+  ],
+  "pids_distinct": true,
+  "documents": {
+    "A": {
+      "bytes": 2027,
+      "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"
+    },
+    "B": {
+      "bytes": 2041,
+      "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"
+    }
+  },
+  "original_acceptance": {
+    "1": "PARTIAL: exact schema5 A/B and positive saves; ordinary open/outside/unsupported negatives and schema3 scenario absent",
+    "2": "SUPPORTED for exercised PORT_ONLY actual-main walking restore/resume/continuation/Restart",
+    "3": "PARTIAL: full prelaunch declaration absent; harness recreates removed live field; reader file populations omit B; all-pair predicates absent",
+    "4": "PARTIAL: finite bytes/pins/payload joins genuine; no prelaunch manifest/nested guards/all-pair/identity predicates"
+  },
+  "source_findings": [
+    {
+      "path": "replay/placed_terminal.py",
+      "lines": [
+        1215,
+        1218,
+        1535,
+        1537
+      ],
+      "finding": "Geometry preparation supplied as local resume argument; no product resume_preparation field assignment."
+    },
+    {
+      "path": "replay/placed_session.py",
+      "lines": [
+        1519,
+        1549
+      ],
+      "finding": "Decode and local preparation before live session install; prepared scene/Player is stored only after successful install."
+    },
+    {
+      "path": "tests/test_placed_terminal.py",
+      "lines": [
+        261,
+        274
+      ],
+      "finding": "Regression now calls real geometry then fails against discriminating l10_1/no-owner state and checks no staged candidate."
+    },
+    {
+      "path": "runs/iteration1938-c214-r4/main_child.py",
+      "lines": [
+        321,
+        335
+      ],
+      "finding": "Reached fault wrapper STILL assigns self.resume_preparation after real geometry; source-derived harness live-field mutation is omitted by snapshots. Class method restoration is real; recreated field is not a product dependency."
+    },
+    {
+      "path": "runs/iteration1938-c214-r4/verify.py",
+      "lines": [
+        51,
+        134
+      ],
+      "finding": "No structural gates before fixed indexing, all-read/refusal/adjacency assertions or payload-event predicates. Main after-files only with optional filename suffixes. single_owner_per_process_identity is pins_stable again."
+    },
+    {
+      "path": "runs/iteration1938-c214-r4/writer_driver.py",
+      "lines": [
+        101,
+        109
+      ],
+      "finding": "Only retained manifest is written after process exit, not prelaunch declaration."
+    }
+  ],
+  "canonical_verify": {
+    "passed": 10,
+    "failures": 0,
+    "failed": [],
+    "checks": [
+      {
+        "check": "three_physical_streams_and_boundaries_join",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "exact_pin_population_all_processes",
+        "passed": true,
+        "detail": "42 pins; []"
+      },
+      {
+        "check": "byte_distinct_journey_A_and_B",
+        "passed": true,
+        "detail": "A=2027 B=2041"
+      },
+      {
+        "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "passed": true,
+        "detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+      },
+      {
+        "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "passed": true,
+        "detail": "entry312,2493"
+      },
+      {
+        "check": "read_side_decoded_geometry_fault_before_install_retry_once",
+        "passed": true,
+        "detail": "prepared3600/312,2493"
+      },
+      {
+        "check": "distinct_reader_passive_entry_route_and_restart_fresh",
+        "passed": true,
+        "detail": "reader 26848"
+      },
+      {
+        "check": "explicit_invocation_restart_keeps_l10_1_outside",
+        "passed": true,
+        "detail": "explicit 26100"
+      },
+      {
+        "check": "exact_ten_save_boundary_files",
+        "passed": true,
+        "detail": "ten saves plus optional A/B"
+      },
+      {
+        "check": "single_owner_per_process_identity",
+        "passed": true,
+        "detail": "main/reader/explicit"
+      }
+    ]
+  },
+  "retained_control_summary": {
+    "cycle": "RE-C214",
+    "controls": [
+      {
+        "name": "base",
+        "expected_failure": null,
+        "actual_failed": [],
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "name": "span_offset",
+        "expected_failure": "three_physical_streams_and_boundaries_join",
+        "actual_failed": [
+          "three_physical_streams_and_boundaries_join"
+        ],
+        "expected_detail": "main:gap2; main:digest2",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "reader_gap",
+        "expected_failure": "three_physical_streams_and_boundaries_join",
+        "actual_failed": [
+          "three_physical_streams_and_boundaries_join"
+        ],
+        "expected_detail": "reader:gap4; reader:digest4",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "pin_pop",
+        "expected_failure": "exact_pin_population_all_processes",
+        "actual_failed": [
+          "exact_pin_population_all_processes"
+        ],
+        "expected_detail": "42 pins; ['main:before', 'main:C:\\\\re\\\\zlato2re\\\\replay\\\\dialogue_delivery.py']",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "pin_reader",
+        "expected_failure": "exact_pin_population_all_processes",
+        "actual_failed": [
+          "exact_pin_population_all_processes"
+        ],
+        "expected_detail": "42 pins; ['reader:before', 'reader:C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1938-c214-r4\\\\reader_driver.py']",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "A_eq_B",
+        "expected_failure": "byte_distinct_journey_A_and_B",
+        "actual_failed": [
+          "byte_distinct_journey_A_and_B"
+        ],
+        "expected_detail": "A=2027 B=2027",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_missing",
+        "expected_failure": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "actual_failed": [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "expected_detail": "old=None",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_restore",
+        "expected_failure": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "actual_failed": [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "expected_detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_oldbytes",
+        "expected_failure": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "actual_failed": [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "expected_detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_state",
+        "expected_failure": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "actual_failed": [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "expected_detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "save_retry",
+        "expected_failure": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "actual_failed": [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "expected_detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "load_level",
+        "expected_failure": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "actual_failed": [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+        ],
+        "expected_detail": "entry312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "load_x",
+        "expected_failure": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "actual_failed": [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+        ],
+        "expected_detail": "entry312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "load_owner",
+        "expected_failure": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "actual_failed": [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+        ],
+        "expected_detail": "entry312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "load_page",
+        "expected_failure": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "actual_failed": [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+        ],
+        "expected_detail": "entry312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "geom_missing",
+        "expected_failure": "read_side_decoded_geometry_fault_before_install_retry_once",
+        "actual_failed": [
+          "read_side_decoded_geometry_fault_before_install_retry_once"
+        ],
+        "expected_detail": "prepared3600/312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "geom_restore",
+        "expected_failure": "read_side_decoded_geometry_fault_before_install_retry_once",
+        "actual_failed": [
+          "read_side_decoded_geometry_fault_before_install_retry_once"
+        ],
+        "expected_detail": "prepared3600/312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "geom_player",
+        "expected_failure": "read_side_decoded_geometry_fault_before_install_retry_once",
+        "actual_failed": [
+          "read_side_decoded_geometry_fault_before_install_retry_once"
+        ],
+        "expected_detail": "prepared3600/312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "geom_state",
+        "expected_failure": "read_side_decoded_geometry_fault_before_install_retry_once",
+        "actual_failed": [
+          "read_side_decoded_geometry_fault_before_install_retry_once"
+        ],
+        "expected_detail": "prepared3600/312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "load_receipt",
+        "expected_failure": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "actual_failed": [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page"
+        ],
+        "expected_detail": "entry312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "reader_pre",
+        "expected_failure": "distinct_reader_passive_entry_route_and_restart_fresh",
+        "actual_failed": [
+          "distinct_reader_passive_entry_route_and_restart_fresh"
+        ],
+        "expected_detail": "reader 26848",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "reader_resumed",
+        "expected_failure": "distinct_reader_passive_entry_route_and_restart_fresh",
+        "actual_failed": [
+          "distinct_reader_passive_entry_route_and_restart_fresh"
+        ],
+        "expected_detail": "reader 26848",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "reader_restart",
+        "expected_failure": "distinct_reader_passive_entry_route_and_restart_fresh",
+        "actual_failed": [
+          "distinct_reader_passive_entry_route_and_restart_fresh"
+        ],
+        "expected_detail": "reader 26848",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "explicit_level",
+        "expected_failure": "explicit_invocation_restart_keeps_l10_1_outside",
+        "actual_failed": [
+          "explicit_invocation_restart_keeps_l10_1_outside"
+        ],
+        "expected_detail": "explicit 26100",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "explicit_x",
+        "expected_failure": "explicit_invocation_restart_keeps_l10_1_outside",
+        "actual_failed": [
+          "explicit_invocation_restart_keeps_l10_1_outside"
+        ],
+        "expected_detail": "explicit 26100",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "file_extra",
+        "expected_failure": "exact_ten_save_boundary_files",
+        "actual_failed": [
+          "exact_ten_save_boundary_files"
+        ],
+        "expected_detail": "ten saves plus optional A/B",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "file_missing",
+        "expected_failure": "exact_ten_save_boundary_files",
+        "actual_failed": [
+          "exact_ten_save_boundary_files"
+        ],
+        "expected_detail": "ten saves plus optional A/B",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "identity",
+        "expected_failure": "explicit_invocation_restart_keeps_l10_1_outside",
+        "actual_failed": [
+          "explicit_invocation_restart_keeps_l10_1_outside"
+        ],
+        "expected_detail": "explicit 26100",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "dup_seq",
+        "expected_failure": "three_physical_streams_and_boundaries_join",
+        "actual_failed": [
+          "three_physical_streams_and_boundaries_join"
+        ],
+        "expected_detail": "main:boundaries",
+        "exit": 1,
+        "passed": true
+      }
+    ],
+    "canonical_byte_identical": true,
+    "all_passed": true
+  },
+  "control_scope_notes": [
+    "29 total = baseline + 28 record mutations; full supplied failure lists have no downstream structural exception.",
+    "identity mutation changes explicit argv and fails explicit Restart, not single_owner_per_process_identity.",
+    "A_eq_B also equalizes length; does not isolate equal-length byte identity.",
+    "No supplied malformed-schema/all-read/adjacency/strict-payload-mutation controls establish the missing predicates."
+  ],
+  "input_sha256": {
+    "runs\\iteration1938-c214-r4\\verify.py": "9eefeab55994eb273d5e9aca5d2f5db1bafa2ae45f83369511bb6f6ec307ae09",
+    "runs\\iteration1938-c214-r4\\main_child.py": "2402db0bc595954a3df533a6058bf54ec03c84560ce73f01196f54d2a91b4fd3",
+    "runs\\iteration1938-c214-r4\\writer_driver.py": "418fe1ee43dda3d775717a5d55b04a3ef399be1b908c5d8b7146ab5212eebff5",
+    "runs\\iteration1938-c214-r4\\reader_driver.py": "cbc01c7fc4a41e65ddf935d8f0a55500d629f9bd7c9da8a5ee1d1a6214a4bb24",
+    "runs\\iteration1938-c214-r4\\controls.py": "dc1cac18f2cef0864e83f2fa0ffa945f1666f4d6b8e2ae641e9ad40081b64f13",
+    "evidence\\product-iteration-1938.json": "ece999424618e2b939156024404e3c483bf958c0093a020b8fc0456ec5fd7fe5",
+    "runs\\iteration1938-c214-r4\\canonical\\explicit.manifest.json": "c4f15e41d2c104d0531ad4608fbf2e8febb9937a7d216101ca2ad0ca72380ce3",
+    "runs\\iteration1938-c214-r4\\canonical\\main.manifest.json": "322ac27216ff91b98a37572a95ffdebb438819966e244cc5408360f474f5dda1",
+    "runs\\iteration1938-c214-r4\\canonical\\reader.manifest.json": "88b32b41587f4ee2bf034cf33c847716cfbcd787adc395c26e68cdc2cb55a8ff",
+    "runs\\iteration1938-c214-r4\\canonical\\explicit.startup.bin": "570c226ceb0d82981b9a91c8c759ff3fc3e2a6b91c6276739c4c99ddf223ea42",
+    "runs\\iteration1938-c214-r4\\canonical\\explicit.stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs\\iteration1938-c214-r4\\canonical\\explicit.stdin.bin": "513eb0ba9d5811a0753c9e9d8aa68cb371955bf953d1c6951dced11724a72bb5",
+    "runs\\iteration1938-c214-r4\\canonical\\explicit.stdout.bin": "5b8e3927616ec5411c642eb764fe594fb1a5647832f63ded39a96b83d5cbf50b",
+    "runs\\iteration1938-c214-r4\\canonical\\main.startup.bin": "795d6b952564a020eddbed80f70f65c641de62ea12ef6fe9fcfa883a6b8f13ea",
+    "runs\\iteration1938-c214-r4\\canonical\\main.stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs\\iteration1938-c214-r4\\canonical\\main.stdin.bin": "93f90962c676b1ffa800f24ac7cb6b0f2abd30c6ce3952746737cdc8c75d9d45",
+    "runs\\iteration1938-c214-r4\\canonical\\main.stdout.bin": "5875cf0fca1e56fedd6f9fc414427a30e9e9f57fbe24c23dc6a90564a8786973",
+    "runs\\iteration1938-c214-r4\\canonical\\reader.startup.bin": "299a75b9ea52df4ec6672e1bfcd4f7b03b81bea91aed1c96165ab680cad95289",
+    "runs\\iteration1938-c214-r4\\canonical\\reader.stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs\\iteration1938-c214-r4\\canonical\\reader.stdin.bin": "6e48fd62f28341e2fc881f90f644ecc491f2c5e36aa347205d85af72c8a9fad3",
+    "runs\\iteration1938-c214-r4\\canonical\\reader.stdout.bin": "b7e35c522bcd170d60f3eda6b43b7273f646a21cc6525c89ac96c350ffa1b9f1",
+    "runs\\iteration1938-c214-r4\\canonical\\explicit.jsonl": "1dcc471958c688df2d22cad6cca188acdcc3429ef8b5096b449f8a61732709c5",
+    "runs\\iteration1938-c214-r4\\canonical\\main.jsonl": "8451a1cc65ec76abc897913c939767a9e2a8bc53dcf49999600284f8a9c11906",
+    "runs\\iteration1938-c214-r4\\canonical\\reader.jsonl": "483564e8f1617b9bf63fa995f7ac544525b09a13448538d072841c3bea8c9346",
+    "runs\\iteration1938-c214-r4\\canonical\\verify.json": "d15322743a2b0a0027c5fd89fd82fc4e68e1b82c95ea11d8d080f667799e1bcc",
+    "runs\\iteration1938-c214-r4\\controls\\controls.json": "06227ac2856b9b1b84dbfd47023e80be4e29ee66369927346ca29cda679ac6c9"
+  }
+}

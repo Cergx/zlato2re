@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C214-r4-to-r5",
+  "cycle_id": "RE-C214",
+  "next_cycle": "RE-C214",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 4,
+  "next_revision": 5,
+  "baseline_iteration": 1934,
+  "old_review_baseline": 1937,
+  "review_baseline": 1938,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1935,
+    1936,
+    1937,
+    1938
+  ],
+  "cycle_started_iterations": 4,
+  "remaining_ceiling_starts": 6,
+  "next_iteration": 1939,
+  "review_by_iteration": 1941,
+  "review_path": "reviews/review-RE-C214-r4.md",
+  "review_sha256": "cc9be54e28f0aeb7813651d36a05c149415a39039f4c48571daed727a29b79e4",
+  "next_plan_sha256": "d51301cfdf1fdaabb9bebf5bb42f4406756f251ad8afaea3fe8839e5d6bed276",
+  "global_plan_sha256": "d29679d2e686b89b9fdb57983261d5f5f5e0d74dc194f9a854c26450341f31d6",
+  "user_actions_sha256": "1b2ace2109392c95357d2454a31522759f2f24edae46d0201cddb3672ea21596",
+  "reports_sha256": "93daf5b6d237472d0cbf2f2097d214a2c17572b7b6a640d049dfbd6d766adbc7",
+  "disposition_path": "reviews/archive/RE-C214/revision4-closure.json",
+  "disposition_sha256": "56815e568759d18b6a8c34e7b3604803b845e0a8e52bd9007ed188ddbdcd71fc",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r4.md",
+      "sha256": "839fa1e25282bae0eeeb37e38067ed831c3900eec4962fb31bdfe3e18e764a79"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports-before-r5.md",
+      "sha256": "4b24c65a5922aa93b443922b3ec31e8a9fbaa1f98290f6af5b87371e9ea1e639"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C214/revision4-closure.json",
+      "sha256": "56815e568759d18b6a8c34e7b3604803b845e0a8e52bd9007ed188ddbdcd71fc"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C214/global-plan-before-r5.md",
+      "sha256": "d1a0f7886e3bc94c896bc06d5c467f57af4b8f5719262ee5e703db71a92597c0"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C214/user-actions-before-r5.md",
+      "sha256": "d59ddfcb1878feb948fe9cb4a623ef356e1c97c0dd550123994d155588e02fc0"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C214/reviewer-verification-r4.json",
+  "audit_sha256": "caaa620e47cab5dd26ade5aaef34beb6c18041f6b26258c73c8ebdc1a598cf0a",
+  "recovery_path": "reviews/transitions/RE-C214-r4-to-r5.pre-revision.json",
+  "recovery_sha256": "8f4f5300ebe9afa0ae2c01ccb43ed80ad8001d3c9187187865d4229660dc7ec1",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "97c313d7df8fed3dce557786f026b39aa10616bc69cbdd71069fab65ff805ffb",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C214-r4.md",
+    "reviews/archive/RE-C214/task-plan-r4.md",
+    "reviews/archive/RE-C214/iteration-reports-before-r5.md",
+    "reviews/archive/RE-C214/global-plan-before-r5.md",
+    "reviews/archive/RE-C214/user-actions-before-r5.md",
+    "reviews/archive/RE-C214/reviewer-verification-r4.json",
+    "reviews/archive/RE-C214/revision4-closure.json",
+    "reviews/transitions/RE-C214-r4-to-r5.pre-revision.json",
+    "reviews/transitions/RE-C214-r4-to-r5.json"
+  ],
+  "recommended_state_next": "RE-C214 r5/G5/N3;baseline1934/review1938,cycle4/10,next1939/review by1941;TASK_PLAN/review-r4. Preserve1935–1938/history/lessons/report bodies. Product local callback and real-preparation regression FIXED; remaining obsolete HARNESS-field creation/full declarations/every-reader A+B/guarded all-pair/payload/prelaunch predicates/ordinary Save+schema3 contexts. Compact NEXT; measurements in iteration record. No reporter/reset;desktop paused.",
+  "parent_required": "Verify exact bridge role/definition identity/success/actual usage/nonempty result;verify-revision,align compact factual STATE/sole NEXT,revise NOT activate. No closed-cycle reporter. Begin before next substantive work;finish named dependencies before NEW acquisition;no repeated achieved-outcome review on known-incomplete criteria. Receipt does not attest specialist role execution.",
+  "unresolved_blocker": "No user-only blocker. Original1/3/4 incomplete; executable same-cycle route retained. Product play criterion2 supported PORT_ONLY; project incomplete.",
+  "preservation_verified": {
+    "reports_beyond_metadata_byte_identical": true,
+    "history_preimage_exact_suffix": true,
+    "original_acceptance_unchanged": true,
+    "four_archives_byte_identical": true,
+    "all_four_starts_and_reports_preserved": true,
+    "global_changes_only_declared_current_sections": true
+  },
+  "recorded_utc": "2026-11-12T08:04:37.811418+00:00"
+}

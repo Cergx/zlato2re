@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C214",
+  "revision": 4,
+  "next_revision": 5,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-12T08:04:06.531213+00:00",
+  "baseline_iteration": 1934,
+  "old_review_baseline": 1937,
+  "old_review_budget": 3,
+  "next_review_baseline": 1938,
+  "next_review_budget": 3,
+  "cycle_started_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "preserved_iterations": [
+    1935,
+    1936,
+    1937,
+    1938
+  ],
+  "iteration_range": [
+    1935,
+    1938
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1935,
+      "iteration_id": "Iteration1935",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T04:48:24.802444+00:00"
+    },
+    {
+      "iteration": 1936,
+      "iteration_id": "Iteration1936",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T06:38:52.952947+00:00"
+    },
+    {
+      "iteration": 1937,
+      "iteration_id": "Iteration1937",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T07:10:07.325556+00:00"
+    },
+    {
+      "iteration": 1938,
+      "iteration_id": "Iteration1938",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T07:55:52.325737+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1935,
+      "iteration_id": "Iteration1935",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "0d519b3f5a30321e71cc899e2a3d2e6dfc0b453b435e7d385d0e93d9b012f30f"
+    },
+    {
+      "iteration": 1936,
+      "iteration_id": "Iteration1936",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "20988c4c8fb5f2bc8dfa2348a100ad6b97a754dcc8c43250790b037b14f8c226"
+    },
+    {
+      "iteration": 1937,
+      "iteration_id": "Iteration1937",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "f8191152044389a5e97c42dd644a8a6b705c2c370c0e348efb0694153777d7d3"
+    },
+    {
+      "iteration": 1938,
+      "iteration_id": "Iteration1938",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "6ca8c283eb80bc5dcc5f53765b3b03aff82cbf7bc62263a744a7e0a9758f47d7"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "original_acceptance": {
+    "1": "PARTIAL: exact schema5 A/B and positive saves; ordinary open/outside/unsupported negatives and schema3 scenario absent",
+    "2": "SUPPORTED for exercised PORT_ONLY actual-main walking restore/resume/continuation/Restart",
+    "3": "PARTIAL: full prelaunch declaration absent; harness recreates removed live field; reader file populations omit B; all-pair predicates absent",
+    "4": "PARTIAL: finite bytes/pins/payload joins genuine; no prelaunch manifest/nested guards/all-pair/identity predicates"
+  },
+  "review_path": "reviews/review-RE-C214-r4.md",
+  "review_sha256": "cc9be54e28f0aeb7813651d36a05c149415a39039f4c48571daed727a29b79e4",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C214/task-plan-r4.md",
+      "sha256": "839fa1e25282bae0eeeb37e38067ed831c3900eec4962fb31bdfe3e18e764a79"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C214/iteration-reports-before-r5.md",
+      "sha256": "4b24c65a5922aa93b443922b3ec31e8a9fbaa1f98290f6af5b87371e9ea1e639"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C214/global-plan-before-r5.md",
+      "sha256": "d1a0f7886e3bc94c896bc06d5c467f57af4b8f5719262ee5e703db71a92597c0"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C214/user-actions-before-r5.md",
+      "sha256": "d59ddfcb1878feb948fe9cb4a623ef356e1c97c0dd550123994d155588e02fc0"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C214/reviewer-verification-r4.json",
+  "audit_sha256": "caaa620e47cab5dd26ade5aaef34beb6c18041f6b26258c73c8ebdc1a598cf0a",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "next_iteration": 1939,
+  "review_by_iteration": 1941
+}
