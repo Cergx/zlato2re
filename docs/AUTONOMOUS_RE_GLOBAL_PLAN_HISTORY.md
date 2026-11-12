@@ -1,3 +1,50 @@
+# Autonomous RE global plan (2026-11-12 — RE-C220 CLOSED PARTIAL; C221 r1/N3)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+Two COMPLETED starts1966–1967 preserved verbatim; finalr1/G5,baseline/review1965,
+interval2/3,cycle2/10; eight unused ceiling starts. Status1968 wording is a deadline,
+not a consumed start. No proof extension or C219 reacceptance.
+
+Saved schema12 checkpoint-info works independently of live XY. Main20276/24 earns
+owner812/1000+532/1; A1688B saved2448,1125 stays distinct from live2448,1137 through
+two identical inspections; Load A page-free1125/open7807/offered continuation and
+Load B1137. Reader28484/13 and implicit adopt26920/4 inspect same A before open.
+Six successful saved bodies identical; all ten inspection boundaries preserve the
+observed27-key projection. No native-world saving or once-only reward proof.
+
+Info fault29536/5 calls real decode on A/SHA66e8eecf8497a080a1d7aa8700ad973629ff1c366dcffca2f29c7974f9fe4db4,
+restores captured callable before raise, but status intervenes before successful
+identical retry. No-current/open-page9468/7 and wrong-profile29672/4 preserve observed
+state/no partial body. Wrong-profile meets the requested alternative; blocked Load
+is not malformed checkpoint-info evidence. Report1966 states same-child retry,
+not immediately next-command recovery; preserve its canonical wording.
+
+Read-only audit74 physical UTF8 spans/commands,27 read pairs/65 adjacencies/39 current
+pre/post pins/process. Original1 exercised supported;2 declared-preservation clause
+partial;3 incomplete. Six-key launch declaration lacks fixed fields/objects/files;
+Player identity/full owner world-RNG/origin/session/evaluation caches absent. A/B
+watched only while adopted, A not watched by wrong child. Stored11/11,3 record
+controls,198/198/571.864s log read, not rerun. Typed/nested/successor/all-pair/raw-
+semantic/Load-payload guards incomplete; missing-reader removes manifest span, not
+actual observer boundary. Verifier/control unpinned; copied C218/1962 labels/dormant
+Load campaigns retained. Inherited Load decode/blocked receiver population is not
+an inspection defect. Optimization UNMEASURED.
+
+Freeze1966/1967 raw/control/evidence/report bytes and earlier verdicts; no proof
+finalizer. Select RE-C221 r1/G2/N3, baseline/review1967,next1968,review by1970:
+new explicit product `go <speaker-id>` consumes one shared structured footprint
+plan and moves the live Player, never auto-opens/travels/evaluates. Actual commander
+reward/P543 transfer/return/Restart-fresh offered play; planner refusals unchanged,
+unexpected execution stop reports actual progress. PORT_ONLY, not native navigation.
+
+Review reviews/review-RE-C220-r1.md; verbatim archives/closure/reporter packet under
+reviews/archive/RE-C220/. Parent verifies bridge/verify-transition, aligns factual
+NEXT preserving Iteration1967/history/lessons/all starts/C220 PARTIAL, activates NOT
+revises, then ONE verified acknowledged C220 reporter with fresh recorded_utc before
+1968. Ready reviews/transitions/RE-C220-r1-to-RE-C221.receipt.json LAST.
+No user-only blocker; desktop terminally paused; STOP/mode/pause/owner/roles unchanged.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled; project_complete:false.
+
 # Autonomous RE global plan (2026-11-12 — RE-C219 CLOSED PARTIAL; C220 r1/N3)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.

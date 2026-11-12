@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C220-r1-to-RE-C221",
+  "closed_cycle": "RE-C220",
+  "next_cycle": "RE-C221",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C220-r1.md",
+  "review_sha256": "077c09b306d11db3383ccf445cbcf9c3b04bfd75d02fbcb795a309493c731007",
+  "next_plan_sha256": "d3d44944d0a7e4fec75585e997def3d18e31e54d659584563d9800ee8d4914e5",
+  "global_plan_sha256": "39bd64033fa49a4cf875e21ac26b4be1c2872000ac76362076f41bbf53571541",
+  "user_actions_sha256": "9eb7eef0c5f35c3e450b459739066e60049ae734b4eddeb3093989701e110d64",
+  "reports_sha256": "fdbdf0e2735d5126b816ececd4b79cb40c6bed08dceee3e979733071f3537d0a",
+  "closure_path": "reviews/archive/RE-C220/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C220/task-plan-r1.md",
+      "sha256": "72433413ef80225e255f1ab5f48c00f20bceea7643e1a7448b483c59e883d562"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C220/iteration-reports.md",
+      "sha256": "599df19413343a032f0d3c5f04014b2e6c9aa5d2de9e05b6a55a13581280ff89"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C220/closure.json",
+      "sha256": "8dbb9574f612dfcbfe85cdd4355292dfde0e1b7b80f6f0bdd14359a1c1d646e5"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C220/reporter-inputs.json",
+  "reporter_inputs_sha256": "a6cc7610576bc1dd4a116321fdaadf7ff21c9ba365df20c06747aa2084a0a2c6",
+  "recorded_utc": "2026-11-12T16:56:48.308962+00:00",
+  "preserved_iterations": [
+    1966,
+    1967
+  ],
+  "next_iteration": 1968,
+  "review_by_iteration": 1970,
+  "recommended_state_next": "RE-C221 r1/G2/N3 — new explicit go <speaker-id> product route execution; baseline/review1967,cycle0/10,next1968,review by1970. AUTONOMOUS_RE_TASK_PLAN.md. After verified C220 activation and ONE acknowledged reporter. Background only; desktop paused.",
+  "parent_required": "Verify exact bridge role/definition identity/success/actual usage/nonempty result, then verify-transition. Align compact sole factual STATE/NEXT preserving Iteration1967/history/lessons/all starts; record C220 CLOSED PARTIAL and distinguish planned immediate recovery from actual status-interleaved same-child retry. Report1966 states same-child only; preserve canonical wording. Activate NOT revise. ONE verified acknowledged @task C220 reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md; fresh parent recorded_utc before1968. Ready receipt does not attest specialist role execution. STOP/mode/pause/owner/roles unchanged."
+}

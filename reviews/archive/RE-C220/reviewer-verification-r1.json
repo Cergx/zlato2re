@@ -1,0 +1,646 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C220",
+  "recorded_utc": "2026-11-12T16:50:43.752716+00:00",
+  "method": "Read-only retained artifact computation, no product/verifier/test execution. Physical binary streams explicitly decoded UTF8.",
+  "canonical_directory": "runs\\iteration1967-c220\\canonical-c220-r1967",
+  "totals": {
+    "processes": 9,
+    "physical_decoded_spans": 74,
+    "equal_read_pairs": 27,
+    "equal_adjacencies": 65,
+    "checkpoint_info_boundaries": 10
+  },
+  "processes": {
+    "main": {
+      "pid": 20276,
+      "exit": 0,
+      "spans": 24,
+      "stream_mismatches": [],
+      "read_pairs": [
+        {
+          "seq": 8,
+          "command": "status",
+          "different_sections": []
+        },
+        {
+          "seq": 10,
+          "command": "checkpoint-info",
+          "different_sections": []
+        },
+        {
+          "seq": 11,
+          "command": "checkpoint-info",
+          "different_sections": []
+        },
+        {
+          "seq": 13,
+          "command": "status",
+          "different_sections": []
+        },
+        {
+          "seq": 15,
+          "command": "status",
+          "different_sections": []
+        },
+        {
+          "seq": 16,
+          "command": "checkpoint-info",
+          "different_sections": []
+        },
+        {
+          "seq": 23,
+          "command": "status",
+          "different_sections": []
+        }
+      ],
+      "refusal_pairs": [],
+      "equal_adjacencies": 23,
+      "adjacencies": 23,
+      "pins": 39,
+      "pin_maps_equal": true,
+      "current_pins_equal": true,
+      "model_keys": 27,
+      "file_counts": [
+        10,
+        11
+      ],
+      "commands": [
+        "walk 1 0 4",
+        "open",
+        "choose 2",
+        "choose 1",
+        "choose 1",
+        "dismiss",
+        "save C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\A.json",
+        "status",
+        "walk 0 1",
+        "checkpoint-info",
+        "checkpoint-info",
+        "save C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\B.json",
+        "status",
+        "load C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\A.json",
+        "status",
+        "checkpoint-info",
+        "open",
+        "choose 2",
+        "choose 1",
+        "choose 1",
+        "dismiss",
+        "load C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\B.json",
+        "status",
+        "quit"
+      ]
+    },
+    "writer_fault": {
+      "pid": 29424,
+      "exit": 0,
+      "spans": 3,
+      "stream_mismatches": [],
+      "read_pairs": [],
+      "refusal_pairs": [
+        {
+          "seq": 1,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\C.json",
+          "different_sections": []
+        }
+      ],
+      "equal_adjacencies": 2,
+      "adjacencies": 2,
+      "pins": 39,
+      "pin_maps_equal": true,
+      "current_pins_equal": true,
+      "model_keys": 27,
+      "file_counts": [
+        12
+      ],
+      "commands": [
+        "save C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\C.json",
+        "save C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\C.json",
+        "quit"
+      ]
+    },
+    "reader_fault": {
+      "pid": 5996,
+      "exit": 0,
+      "spans": 9,
+      "stream_mismatches": [],
+      "read_pairs": [
+        {
+          "seq": 2,
+          "command": "status",
+          "different_sections": []
+        },
+        {
+          "seq": 4,
+          "command": "status",
+          "different_sections": []
+        },
+        {
+          "seq": 6,
+          "command": "status",
+          "different_sections": []
+        },
+        {
+          "seq": 8,
+          "command": "status",
+          "different_sections": []
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 3,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\A.json",
+          "different_sections": [
+            "receivers",
+            "sources"
+          ]
+        },
+        {
+          "seq": 5,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\A.json",
+          "different_sections": []
+        }
+      ],
+      "equal_adjacencies": 8,
+      "adjacencies": 8,
+      "pins": 39,
+      "pin_maps_equal": true,
+      "current_pins_equal": true,
+      "model_keys": 27,
+      "file_counts": [
+        10,
+        11
+      ],
+      "commands": [
+        "walk 1 0 4",
+        "status",
+        "load C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\A.json",
+        "status",
+        "load C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\A.json",
+        "status",
+        "load C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\A.json",
+        "status",
+        "quit"
+      ]
+    },
+    "reader": {
+      "pid": 28484,
+      "exit": 0,
+      "spans": 13,
+      "stream_mismatches": [],
+      "read_pairs": [
+        {
+          "seq": 1,
+          "command": "checkpoint-info",
+          "different_sections": []
+        },
+        {
+          "seq": 2,
+          "command": "status",
+          "different_sections": []
+        },
+        {
+          "seq": 9,
+          "command": "status",
+          "different_sections": []
+        },
+        {
+          "seq": 10,
+          "command": "route L10.P540_Turbernian_Commander",
+          "different_sections": []
+        }
+      ],
+      "refusal_pairs": [],
+      "equal_adjacencies": 12,
+      "adjacencies": 12,
+      "pins": 39,
+      "pin_maps_equal": true,
+      "current_pins_equal": true,
+      "model_keys": 27,
+      "file_counts": [
+        11
+      ],
+      "commands": [
+        "checkpoint-info",
+        "status",
+        "open",
+        "choose 2",
+        "choose 1",
+        "choose 1",
+        "dismiss",
+        "restart",
+        "status",
+        "route L10.P540_Turbernian_Commander",
+        "walk 1 0 4",
+        "open",
+        "quit"
+      ]
+    },
+    "bad": {
+      "pid": 28876,
+      "exit": 0,
+      "spans": 5,
+      "stream_mismatches": [],
+      "read_pairs": [
+        {
+          "seq": 2,
+          "command": "status",
+          "different_sections": []
+        },
+        {
+          "seq": 4,
+          "command": "status",
+          "different_sections": []
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 3,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\blocked.json",
+          "different_sections": [
+            "receivers",
+            "sources"
+          ]
+        }
+      ],
+      "equal_adjacencies": 4,
+      "adjacencies": 4,
+      "pins": 39,
+      "pin_maps_equal": true,
+      "current_pins_equal": true,
+      "model_keys": 27,
+      "file_counts": [
+        10
+      ],
+      "commands": [
+        "walk 1 0 4",
+        "status",
+        "load C:\\re\\zlato2re\\runs\\iteration1967-c220\\canonical-c220-r1967\\blocked.json",
+        "status",
+        "quit"
+      ]
+    },
+    "adopt": {
+      "pid": 26920,
+      "exit": 0,
+      "spans": 4,
+      "stream_mismatches": [],
+      "read_pairs": [
+        {
+          "seq": 1,
+          "command": "checkpoint-info",
+          "different_sections": []
+        },
+        {
+          "seq": 2,
+          "command": "status",
+          "different_sections": []
+        }
+      ],
+      "refusal_pairs": [],
+      "equal_adjacencies": 3,
+      "adjacencies": 3,
+      "pins": 39,
+      "pin_maps_equal": true,
+      "current_pins_equal": true,
+      "model_keys": 27,
+      "file_counts": [
+        11
+      ],
+      "commands": [
+        "checkpoint-info",
+        "status",
+        "open",
+        "quit"
+      ]
+    },
+    "info_fault": {
+      "pid": 29536,
+      "exit": 0,
+      "spans": 5,
+      "stream_mismatches": [],
+      "read_pairs": [
+        {
+          "seq": 2,
+          "command": "checkpoint-info",
+          "different_sections": []
+        },
+        {
+          "seq": 3,
+          "command": "status",
+          "different_sections": []
+        },
+        {
+          "seq": 4,
+          "command": "checkpoint-info",
+          "different_sections": []
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 2,
+          "command": "checkpoint-info",
+          "different_sections": []
+        }
+      ],
+      "equal_adjacencies": 4,
+      "adjacencies": 4,
+      "pins": 39,
+      "pin_maps_equal": true,
+      "current_pins_equal": true,
+      "model_keys": 27,
+      "file_counts": [
+        11
+      ],
+      "commands": [
+        "walk 1 0 4",
+        "checkpoint-info",
+        "status",
+        "checkpoint-info",
+        "quit"
+      ]
+    },
+    "refusals": {
+      "pid": 9468,
+      "exit": 0,
+      "spans": 7,
+      "stream_mismatches": [],
+      "read_pairs": [
+        {
+          "seq": 1,
+          "command": "checkpoint-info",
+          "different_sections": []
+        },
+        {
+          "seq": 4,
+          "command": "checkpoint-info",
+          "different_sections": []
+        },
+        {
+          "seq": 5,
+          "command": "status",
+          "different_sections": []
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 1,
+          "command": "checkpoint-info",
+          "different_sections": []
+        },
+        {
+          "seq": 4,
+          "command": "checkpoint-info",
+          "different_sections": []
+        }
+      ],
+      "equal_adjacencies": 6,
+      "adjacencies": 6,
+      "pins": 39,
+      "pin_maps_equal": true,
+      "current_pins_equal": true,
+      "model_keys": 27,
+      "file_counts": [
+        10
+      ],
+      "commands": [
+        "checkpoint-info",
+        "walk 1 0 4",
+        "open",
+        "checkpoint-info",
+        "status",
+        "dismiss",
+        "quit"
+      ]
+    },
+    "wrong": {
+      "pid": 29672,
+      "exit": 0,
+      "spans": 4,
+      "stream_mismatches": [],
+      "read_pairs": [
+        {
+          "seq": 2,
+          "command": "checkpoint-info",
+          "different_sections": []
+        },
+        {
+          "seq": 3,
+          "command": "status",
+          "different_sections": []
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 2,
+          "command": "checkpoint-info",
+          "different_sections": []
+        }
+      ],
+      "equal_adjacencies": 3,
+      "adjacencies": 3,
+      "pins": 39,
+      "pin_maps_equal": true,
+      "current_pins_equal": true,
+      "model_keys": 27,
+      "file_counts": [
+        11
+      ],
+      "commands": [
+        "walk 1 0 4",
+        "checkpoint-info",
+        "status",
+        "quit"
+      ]
+    }
+  },
+  "saved_document": {
+    "path": "runs\\iteration1967-c220\\canonical-c220-r1967\\A.json",
+    "bytes": 1688,
+    "sha256": "66e8eecf8497a080a1d7aa8700ad973629ff1c366dcffca2f29c7974f9fe4db4",
+    "walker": {
+      "level": "l10_1",
+      "start": [
+        2400,
+        1125
+      ],
+      "step": 12,
+      "target": [
+        210,
+        125
+      ],
+      "x": 2448,
+      "y": 1125
+    },
+    "owner": {
+      "items": [
+        {
+          "amount": 1000,
+          "item_reference": 812,
+          "kind_u32": 18,
+          "raw_flags": 3221225472,
+          "stack_limit": 100000000,
+          "technical_name": "MON_1_0_1",
+          "template_sha256": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091"
+        },
+        {
+          "amount": 1,
+          "item_reference": 532,
+          "kind_u32": 0,
+          "raw_flags": 132,
+          "stack_limit": 1,
+          "technical_name": "SWR_1_02_1",
+          "template_sha256": "f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25"
+        }
+      ],
+      "person_name": "Hero",
+      "rng_state_after_fill": 1255958651,
+      "world_level": 0
+    },
+    "committed": {}
+  },
+  "inspections": [
+    {
+      "process": "main",
+      "seq": 10,
+      "success": true,
+      "state_equal": true,
+      "body_sha256": "7878f864ec30b3e2ce3894ac63fc957d24258121e7331dffb50e279ac43d487c",
+      "has_partial_saved_header": false,
+      "live_xy_before": [
+        2448,
+        1137
+      ]
+    },
+    {
+      "process": "main",
+      "seq": 11,
+      "success": true,
+      "state_equal": true,
+      "body_sha256": "7878f864ec30b3e2ce3894ac63fc957d24258121e7331dffb50e279ac43d487c",
+      "has_partial_saved_header": false,
+      "live_xy_before": [
+        2448,
+        1137
+      ]
+    },
+    {
+      "process": "main",
+      "seq": 16,
+      "success": true,
+      "state_equal": true,
+      "body_sha256": "7878f864ec30b3e2ce3894ac63fc957d24258121e7331dffb50e279ac43d487c",
+      "has_partial_saved_header": false,
+      "live_xy_before": [
+        2448,
+        1125
+      ]
+    },
+    {
+      "process": "reader",
+      "seq": 1,
+      "success": true,
+      "state_equal": true,
+      "body_sha256": "7878f864ec30b3e2ce3894ac63fc957d24258121e7331dffb50e279ac43d487c",
+      "has_partial_saved_header": false,
+      "live_xy_before": [
+        2448,
+        1125
+      ]
+    },
+    {
+      "process": "adopt",
+      "seq": 1,
+      "success": true,
+      "state_equal": true,
+      "body_sha256": "7878f864ec30b3e2ce3894ac63fc957d24258121e7331dffb50e279ac43d487c",
+      "has_partial_saved_header": false,
+      "live_xy_before": [
+        2448,
+        1125
+      ]
+    },
+    {
+      "process": "info_fault",
+      "seq": 2,
+      "success": false,
+      "state_equal": true,
+      "body_sha256": "2199e9a0761d89b804ae5b853d6ed02fd4cf2f90c7b0b44b488b7aab41a8e57c",
+      "has_partial_saved_header": false,
+      "live_xy_before": [
+        2448,
+        1125
+      ]
+    },
+    {
+      "process": "info_fault",
+      "seq": 4,
+      "success": true,
+      "state_equal": true,
+      "body_sha256": "7878f864ec30b3e2ce3894ac63fc957d24258121e7331dffb50e279ac43d487c",
+      "has_partial_saved_header": false,
+      "live_xy_before": [
+        2448,
+        1125
+      ]
+    },
+    {
+      "process": "refusals",
+      "seq": 1,
+      "success": false,
+      "state_equal": true,
+      "body_sha256": "b3a526b46068015bc996a7a6bd0c156a9a40f15caeb2056cd06bf412f961abae",
+      "has_partial_saved_header": false,
+      "live_xy_before": [
+        2400,
+        1125
+      ]
+    },
+    {
+      "process": "refusals",
+      "seq": 4,
+      "success": false,
+      "state_equal": true,
+      "body_sha256": "648396c71d530f181faeed4f3b4813f3201af66994324d746d61b5f3b246799c",
+      "has_partial_saved_header": false,
+      "live_xy_before": [
+        2448,
+        1125
+      ]
+    },
+    {
+      "process": "wrong",
+      "seq": 2,
+      "success": false,
+      "state_equal": true,
+      "body_sha256": "7a1659913f3e5081b3e0cbf844ae0a697e00527e46078e1a738c2b00ad336273",
+      "has_partial_saved_header": false,
+      "live_xy_before": [
+        2448,
+        1125
+      ]
+    }
+  ],
+  "fault_retry": {
+    "process": "info_fault",
+    "sequence": [
+      "checkpoint-info",
+      "status",
+      "checkpoint-info"
+    ],
+    "immediate_identical_successful_retry": false,
+    "payload_bytes": 1688,
+    "payload_sha256": "66e8eecf8497a080a1d7aa8700ad973629ff1c366dcffca2f29c7974f9fe4db4",
+    "restored_before_raise": true
+  },
+  "limits": [
+    "27 model keys omit complete owner world/RNG, Player identity, origin-scene and session/evaluation/cache declaration.",
+    "All 10 actual info boundaries equal; 27 reads equal finite projection. This is not full independently declared-state proof.",
+    "Watched files vary10..12; A/B/C/wrong/blocked not independently exact every-boundary populations. A absent in wrong child file maps; end manifest hash only.",
+    "Typed/nested/successor/all-pair and physical-to-semantic/raw input checks missing in retained verifier.",
+    "Three record controls are not product ablations; missing-reader mutates manifest spans, not actual observer boundary.",
+    "Copied C218/1962 manifest labels and dormant writer/load/geometry campaign retained; its Load decode and blocked refusals populate sdb/items, not an inspection defect.",
+    "Stored11/11 and controls3/3 read, not rerun. Existing198 tests/571.864s log read, not rerun."
+  ]
+}

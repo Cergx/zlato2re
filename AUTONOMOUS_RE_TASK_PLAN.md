@@ -1,101 +1,95 @@
-<!-- re-plan {"cycle_id":"RE-C220","revision":1,"status":"active","type":"bounded read-only saved walker-owner checkpoint inspection","global_milestone":"G5","baseline_iteration":1965,"review_baseline":1965,"N":3,"latest_review":"reviews/review-RE-C219-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C221","revision":1,"status":"active","type":"bounded explicit product-executed speaker navigation","global_milestone":"G2","baseline_iteration":1967,"review_baseline":1967,"N":3,"latest_review":"reviews/review-RE-C220-r1.md"} -->
 
-# RE-C220 r1 — Inspect the saved walker position without loading it
+# RE-C221 r1 — Explicit speaker navigation consumed inside the product
 
 ## Outcome and accounting
 
-Existing ordinary checkpoint-info reads the CURRENT schema12 walker-owner document
-and presents SAVED, NOT LIVE exact XY/origin/step/identity/owner/progression plus
-path/bytes/SHA. It installs nothing and changes neither current path, resumed flag,
-walker/scene/delivery nor source receivers. A differing live position must remain
-different until an explicit ordinary Load consumes those exact bytes.
-Concrete source gap: PlacedSession.checkpoint_info accepts OWNER_PROFILE but not
-WALKER_OWNER_PROFILE; the inherited command rejects a normal --walk Save document.
-This is a new read-only consumer, not a new checkpoint schema or C219 proof repair.
+`go <speaker-id>` under --walk consumes the existing bounded footprint route in
+one explicit ordinary command, moves the current Player to the exact requested
+unambiguous nearest-speaker endpoint and prints actual arrival. It never opens/
+evaluates a page, teleports/travels or issues OS input. `open` and offered choices
+remain explicit. Current walk_route only returns a display string of walk commands;
+external launchers must parse/replay it. This is NEW product navigation, not C218
+route-proof, C219 checkpoint, or C220 inspection finalization.
 
-G5; baseline/review1965; N3 permits1966–1968; next1966, review by1968/before1969;
-cycle0/10. Begin only after verified C219 close/activation and ONE verified
-acknowledged C219 reporter. C219 closes PARTIAL at3/10; original criteria frozen.
-No schema12 Save/Load/implicit-startup/retry/declaration/count/pin finalizer;
-no C214/C215/C218 reacceptance.
+G2; baseline/review1967; N3 permits1968–1970; review by1970/before1971;cycle0/10.
+Start only after verified C220 activation and ONE verified acknowledged reporter.
+C220 CLOSED PARTIAL at2/10; original criteria and both canonical runs stay frozen.
 
-## Reuse and necessary dependencies
+## Reuse and dependent work
 
-- replay/placed_session.py checkpoint_info, _owner_paks_readonly and resource/session/
-  evaluation helpers; replay/placed_terminal.py print_checkpoint_info, walk geometry,
-  ordinary command dispatch, status, Load/open/Restart; placed_checkpoint.py strict
-  schema12 owner and walker decoders. Do not route inspection through live Load.
-- Preserve schema3 and P551 info consumers and saved-not-live distinction. Reuse the
-  established single body preparation/output convention and strict path guards.
-- Resolve roots with automation.host_paths. Inspect relevant concrete read-only
-  legacy inspection/save leads if reusable; legacy behavior is not authoritative.
-- tests/test_placed_terminal.py and replay/README.md conventions. Fix affected
-  behavioral contracts; focused uncertain-edge regression only. No wiring/text tests.
+- replay/placed_terminal.py walk_route, walk_run, walk_open/status/Restart/CLI;
+  scene_render.Player.STEP/step/blocked; nearest_placed_person shared reach6;
+  current level_inhabitants, displayed speakers/exits, travel consumer.
+- Refactor the existing BFS to return a small structured plan (source, endpoint,
+  cardinal runs/counts, speaker identity), used by BOTH route rendering and go.
+  Preserve route read-only/deterministic/zero behavior and its65536-anchor bound.
+  No display parsing, second algorithm, native navigation claim or new admission.
+- Read concrete configured legacy movement/navigation leads only if reusable;
+  keep legacy read-only/non-authoritative. Resolve roots via automation.host_paths.
+- tests/test_placed_terminal.py and replay/README.md existing conventions. Existing
+  tests that assert wording/incidental defaults are not acceptance. Narrow behavioral
+  regressions only for uncertain movement/stop/refusal invariants; actual CLI proof
+  remains necessary. No whole-suite/desktop validation.
 
-## Dependent work and intended-consumer acceptance
+## Intended-consumer work and acceptance
 
-1. **Strict prepared inspection.** At existing CLOSED l10_1 commander context,
-   recognize the actual current schema12 profile and validate exact document/owner/
-   session/resources/evaluation and walker level/target/origin/step/integer non-bool
-   XY/lattice/frame/footprint using the same substantive rules as Load. Share a
-   preparation helper if needed; never duplicate a weaker codec or silently coerce
-   documents. Keep schema3 non-positional and original P551 behavior. Use read-only
-   resource access: no lazy receiver/cache installation as an inspection side effect.
-   No new profile/sidecar, Save context or native/world semantics.
-2. **Ordinary body and real producer.** Add SAVED walker XY/origin/step to the complete
-   info body, alongside existing saved owner/progression/path/schema/bytes/SHA. Distinct
-   live coordinates must not leak into saved fields. Before launching declare the
-   finite relevant state/objects/files and exact current pins independently: owner
-   contents incl world/RNG, committed/delivery/path/resumed, walker+scene identities,
-   read-only source receivers/buffers/indexes, current saved target (including absence
-   where applicable). Earn owner by actual ordinary walk/open/offered choices, Save A
-   legally, walk elsewhere WITHOUT replacing A, inspect A repeatedly; then explicitly
-   Load A, observe exact position/owner/page-free restore and execute an offered reply.
-   New run directory only; no harness XY/owner/scalar injection. Bind inspected payload
-   SHA to A and later actual Load bytes. Include distinct resumed main readout before
-   open; it may inspect the same immutable A, not manufacture a second owner fixture.
-3. **Joined refusal/recovery.** Exercise no-current-path and open-page refusals plus
-   one strict malformed/wrong-profile source at a project-local path. Keep good A
-   immutable and separately watched. Reach a real payload read/strict decode followed
-   by one bounded before-publication failure; restore the exact callable before the
-   named refusal, then IMMEDIATELY repeat the identical checkpoint-info in the SAME
-   child and succeed once. Whole declared state/identities/files unchanged on reads
-   and refusals; no partial body leaks. Use a small edge wrapper, not copied dormant
-   fault campaigns or launch/geometry mutations. Preserve physical streams and map
-   raw UTF8 to decoded output, all current read/refusal pairs and adjacencies; guard
-   declared types/keys/sequence/successors BEFORE indexing. Small retained controls:
-   same-cardinality saved/live XY substitution fails saved-data predicate, one
-   inspection-only state mutation fails preservation, and missing actual reader
-   boundary fails its named structural guard without crash. These do not certify C219.
+1. **Product movement.** `go` validates exact one speaker token, walk mode, closed
+   page, packaged unique current-level speaker and unblocked live anchor before
+   movement. Reuse the complete planner and same live Player for cardinal steps;
+   preserve Player/scene identity and residue. Count<=256 runs/finite search keep
+   execution bounded. Zero path explicitly arrives without moving. Planner/source/
+   invalid-ID/open-page/non-walk/arity failures preserve position and session.
+   If an already planned step unexpectedly blocks, stop and report actual count/
+   XY without false full arrival or unchanged-state refusal; no speculative
+   rollback, fallback landing, widened reach or hidden page/target install.
+2. **Actual integrated action.** New retained run, actual production main/held
+   stdin child. Discover IDs from displayed speakers; go commander from fresh
+   outside start, verify actual endpoint/status, explicitly open and consume
+   offered reward. Dismiss; consume displayed exact l10_2 travel command; go P543
+   through a nontrivial multi-run route if current geometry requires one; open/
+   offered paired transfer, verify public inventory995/sword1 and recipient5.
+   Return via displayed travel; go commander/open/offered continuation; Restart,
+   go again and execute a fresh offered reply. The child receives go, not a
+   harness-generated replacement sequence of walk commands; no XY/owner injection.
+   Include repeated zero-go and unknown/open-page refusals without hidden effects.
+3. **Finite trustworthy envelope.** Before launch, explicitly declare expected
+   mutable fields/identities and watched files for THIS action route: XY/start/
+   Player/scene/origin identity, target/context/path/resumed, owner incl world/RNG,
+   committed/party/policy/script-owner/delivery/view/presentation, source receiver
+   buffer+ordered-index digests and relevant session/evaluation inputs. Successful
+   go changes only XY and its recomputed position/nearest readouts; all independent
+   declared state stays equal. Reads/planning/refusals preserve every declared
+   field/file. Guard types, exact keys, command
+   sequence and successor presence BEFORE indexing; join every physical UTF8 span
+   to decoded output and command bytes, full route endpoints and actual positions.
+   Small controls: wrong endpoint -> endpoint predicate; non-XY go mutation ->
+   preservation predicate; removed real go boundary -> named structural guard,
+   no harness crash. One bounded real planning-source failure restored BEFORE
+   refusal, immediately identical next `go` succeeds in same child; no intervening
+   status. No dormant Save/Load/geometry campaign or copied historical metadata.
 
-## Observable acceptance
+All three criteria are required for COMPLETED at this finite PORT_ONLY scope;
+fixtures alone are intermediate. A useful product with incomplete envelope closes
+honestly PARTIAL, without promoting older acceptance or adding a proof-only cycle.
 
-1. Current schema12 saved-info succeeds under existing closed walk context, exposes
-   validated SAVED XY/origin/step+owner+progress independently of differing live state,
-   and preserves schema3/P551 consumers without silently ignoring positional data.
-2. Actual connected ordinary producer/inspect/repeat/Load/offered continuation and
-   distinct resumed consumer join exact immutable A bytes to saved output and Load.
-   No hidden movement, install, adopted path or lazy source-cache mutation on inspect.
-3. Named refusal/reached failure and immediate same-child identical successful retry
-   preserve the finite declared state/files/objects, publish no partial body, and are
-   supported by guarded physical/all-pair joins and small predicate-specific controls.
+## Boundaries and review
 
-## Boundaries and review gates
+BACKGROUND ONLY; desktop terminally paused: no Tk/game/DXWnd/focus/input/capture/
+native-memory/debugger/audio or renewed desktop attempt. Intentional writes inside
+resolved project_root and outside protected roots; no runtime/resource swaps/copies.
+No native AI/collision/navigation, automatic exit activation, landing recovery,
+P72 access, equipment/commerce/combat/quest engine or checkpoint expansion.
+Optimization UNMEASURED without measured like-for-like baseline; fewer commands
+are usability, not speed proof. No new driver/role mapping/approval gate.
+STOP/mode/pause/ownership/roles unchanged; operator alone clears STOP.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled; no user-only blocker.
 
-BACKGROUND ONLY. Desktop terminally paused: no Tk/game/DXWnd/focus/input/capture/
-native memory/debugger/audio or renewed attempt. Verify every mutation inside resolved
-project_root/outside protected inputs; no resource copies/swaps/external cleanup.
-No native/world save, new movement/admission/landing/P72 route, companions/journey/
-P543 positional profiles, commerce/equipment/combat/quest engine or auto-walk.
-Optimization UNMEASURED without like-for-like measured comparison. No new driver,
-role remap or user approval gate. STOP/mode/pause/owner/roles unchanged; only operator
-clears STOP. UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
-
-Review by1968/before1969 or early on achieved outcome/materially invalidated route/
-necessary protected-file change/repeated equivalent failures with no useful in-plan
-alternative. N maximum, not quota; local repairs/method changes stay in scope.
-Count all failed/interrupted substantive starts; hard10. No budget reset/renaming.
-No user-only prerequisite; project_complete:false. Parent verifies C219 transition,
-aligns compact factual NEXT retaining Iteration1965/history/lessons/all starts,
-activates NOT revises, and obtains ONE verified acknowledged C219 reporter with
-fresh parent recorded_utc before1966. No C220 substantive start in this review.
+Review at N or early only on achieved outcome/materially invalidated route/scope,
+necessary protected-file change or repeated equivalent failures without useful
+in-plan alternative. Local query/harness/method repairs stay in scope; failed/
+interrupted starts count; hard10. No artificial three starts or one-symbol reviews.
+Parent aligns compact NEXT preserving Iteration1967/history/lessons/all starts,
+activates C220 close NOT revises, then ONE verified acknowledged C220 reporter
+explicitly reads AGENTS.md/workflow with fresh parent recorded_utc before1968.
+No C221 substantive start in strategic review; project_complete:false.

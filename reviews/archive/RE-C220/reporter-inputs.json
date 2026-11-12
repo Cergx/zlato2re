@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C220",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1966,
+    1967
+  ],
+  "preserved_iterations": [
+    1966,
+    1967
+  ],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "review_path": "reviews/review-RE-C220-r1.md",
+  "closure_path": "reviews/archive/RE-C220/closure.json",
+  "archived_plan": "reviews/archive/RE-C220/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C220/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C220/reviewer-verification-r1.json",
+  "consumer_manifests": [
+    "runs/iteration1967-c220/canonical-c220-r1967/main.manifest.json",
+    "runs/iteration1967-c220/canonical-c220-r1967/writer_fault.manifest.json",
+    "runs/iteration1967-c220/canonical-c220-r1967/reader_fault.manifest.json",
+    "runs/iteration1967-c220/canonical-c220-r1967/reader.manifest.json",
+    "runs/iteration1967-c220/canonical-c220-r1967/bad.manifest.json",
+    "runs/iteration1967-c220/canonical-c220-r1967/adopt.manifest.json",
+    "runs/iteration1967-c220/canonical-c220-r1967/info_fault.manifest.json",
+    "runs/iteration1967-c220/canonical-c220-r1967/refusals.manifest.json",
+    "runs/iteration1967-c220/canonical-c220-r1967/wrong.manifest.json"
+  ],
+  "transition_receipt": "reviews/transitions/RE-C220-r1-to-RE-C221.receipt.json",
+  "successor": {
+    "cycle_id": "RE-C221",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded explicit product-executed speaker navigation",
+    "global_milestone": "G2",
+    "baseline_iteration": 1967,
+    "review_baseline": 1967,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C220-r1.md"
+  },
+  "original_acceptance": {
+    "1": "Supported at exercised saved schema12 scope using strict codec/read-only sources/geometry and saved body; no full malformed/compatibility consumer campaign.",
+    "2": "Useful connected producer/repeated differing-live info/Load/offered continuation/distinct readers supported PORT_ONLY; promised independent complete state/object/file preservation declaration incomplete.",
+    "3": "PARTIAL: real decoder failure/restoration/same-child successful retry, no-current/open-page/wrong-profile refusals and all actual info pairs supported; status intervenes before retry; full finite declaration/all-pair/typed structural/raw semantic/actual reader-boundary control predicates incomplete."
+  },
+  "supported": [
+    "Strict saved schema12 walker-owner checkpoint-info with SAVED origin/XY/step/identity/raw owner/world/RNG/committed/path/bytes/SHA; no live installation.",
+    "Actual main20276 A1688B saved2448,1125 while live2448,1137; repeated equal body; ordinary Load A then offered continuation; B Load1137. Reader28484 and implicit adopt26920 same A.",
+    "Real decoder on exact A/restored-before-raise; later same-child identical info success. No-current/open-page/wrong-profile inspection refusals preserve observed projection and no partial body.",
+    "Read-only audit74 physical UTF8 spans/commands,27 equal reads/10 info pairs/65 adjacencies/39 current matching pins/process."
+  ],
+  "corrections": [
+    "Checkpoint-info, status, checkpoint-info does not meet the planned immediate next-command retry criterion. Report1966 correctly states same-child retry only; preserve its canonical wording.",
+    "Wrong profile is the acquired malformed/wrong-profile alternative. blocked.json is used by Load, not a malformed inspection attempt.",
+    "All current1967 PIDs supersede1966 artifacts quoted in prior report. Manifests retain copied C218/1962 labels.",
+    "All27 observed reads equal finite27-key projection, not complete independent declaration or all-files immutability. Wrong child does not watch A; its final manifest hash alone is not every-boundary proof.",
+    "Three controls mutate decoded records; removed reader manifest info span is not a removed actual observer boundary/named guarded structural predicate.",
+    "Inherited Load decode/blocked faults populate sdb/items; not checkpoint-info mutation or C219 repair. Existing198 tests/571.864s log read, not rerun; no product/build/test/game/desktop/agent launched by reviewer."
+  ],
+  "verification_limits": [
+    "27 model keys omit complete owner world/RNG, Player identity, origin-scene and session/evaluation/cache declaration.",
+    "All 10 actual info boundaries equal; 27 reads equal finite projection. This is not full independently declared-state proof.",
+    "Watched files vary10..12; A/B/C/wrong/blocked not independently exact every-boundary populations. A absent in wrong child file maps; end manifest hash only.",
+    "Typed/nested/successor/all-pair and physical-to-semantic/raw input checks missing in retained verifier.",
+    "Three record controls are not product ablations; missing-reader mutates manifest spans, not actual observer boundary.",
+    "Copied C218/1962 manifest labels and dormant writer/load/geometry campaign retained; its Load decode and blocked refusals populate sdb/items, not an inspection defect.",
+    "Stored11/11 and controls3/3 read, not rerun. Existing198 tests/571.864s log read, not rerun."
+  ],
+  "next_playable_integration": "NEW explicit product go <speaker-id> consumes shared structured route and moves same Player, no automatic open/evaluation/travel; actual commander/P543/return/Restart fresh offered play. PORT_ONLY, not native navigation.",
+  "optimization": "UNMEASURED",
+  "parent_reporting_protocol": "Verify exact bridge role/identity/success/actual usage/nonempty result then verify-transition. Align factual STATE/NEXT retaining Iteration1967/history/lessons/all starts/C220 PARTIAL. Activate NOT revise. ONE @task C220 reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Parent supplies fresh recorded_utc immediately before dispatch; packet/close timestamp is not assignment time. Verified nonempty result/usage/receipt and acknowledgment before1968.",
+  "user_actions": "Сейчас помощь пользователя не требуется. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Desktop terminally paused; STOP/mode/pause/owner/roles unchanged."
+}

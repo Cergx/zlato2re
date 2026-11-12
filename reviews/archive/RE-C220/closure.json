@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C220",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T16:50:43.752716+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Saved schema12 checkpoint-info independent of differing live XY, connected ordinary Load/offered continuation and distinct readers supported PORT_ONLY; original2 declaration clause and3 retry/declaration/guarded all-pair/control envelope incomplete. Status intervenes before info retry. No proof extension; new explicit product speaker-navigation executor selected.",
+  "baseline_iteration": 1965,
+  "review_baseline": 1965,
+  "review_budget": 3,
+  "iteration_range": [
+    1966,
+    1967
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1966,
+    1967
+  ],
+  "counted_iterations": 2,
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1966,
+    1967
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "durable_starts": [
+    {
+      "iteration": 1966,
+      "iteration_id": "Iteration1966",
+      "cycle_id": "RE-C220",
+      "started_utc": "2026-11-12T16:29:19.437777+00:00"
+    },
+    {
+      "iteration": 1967,
+      "iteration_id": "Iteration1967",
+      "cycle_id": "RE-C220",
+      "started_utc": "2026-11-12T16:45:11.484849+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1966,
+      "iteration_id": "Iteration1966",
+      "cycle_id": "RE-C220",
+      "outcome": "completed",
+      "body_sha256": "fd4998debfc0af3979138d2dde981022d8b8eb0ee25f5c37177de4e7de022541"
+    },
+    {
+      "iteration": 1967,
+      "iteration_id": "Iteration1967",
+      "cycle_id": "RE-C220",
+      "outcome": "completed",
+      "body_sha256": "a8455368d26f203b6b2237e43951a05065c01af5e46f7847dffba8c88ffd68fa"
+    }
+  ],
+  "review_path": "reviews/review-RE-C220-r1.md",
+  "review_sha256": "077c09b306d11db3383ccf445cbcf9c3b04bfd75d02fbcb795a309493c731007",
+  "reviewer_verification_path": "reviews/archive/RE-C220/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "c0c4b4f88f4bb77640ef6cd5e3da7313495ba88540d9ca4ef1beeb1516cfbcf1",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C220/task-plan-r1.md",
+      "sha256": "72433413ef80225e255f1ab5f48c00f20bceea7643e1a7448b483c59e883d562"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C220/iteration-reports.md",
+      "sha256": "599df19413343a032f0d3c5f04014b2e6c9aa5d2de9e05b6a55a13581280ff89"
+    }
+  ],
+  "original_acceptance": {
+    "1": "Supported at exercised saved schema12 scope using strict codec/read-only sources/geometry and saved body; no full malformed/compatibility consumer campaign.",
+    "2": "Useful connected producer/repeated differing-live info/Load/offered continuation/distinct readers supported PORT_ONLY; promised independent complete state/object/file preservation declaration incomplete.",
+    "3": "PARTIAL: real decoder failure/restoration/same-child successful retry, no-current/open-page/wrong-profile refusals and all actual info pairs supported; status intervenes before retry; full finite declaration/all-pair/typed structural/raw semantic/actual reader-boundary control predicates incomplete."
+  },
+  "preservation": "Final r1 plan and both start/report blocks byte-verbatim. LF-normalized stripped canonical body hashes verified. Both1966/1967 product/evidence/raw/control artifacts untouched. 1968 was status wording/deadline, not a third start.",
+  "successor": {
+    "cycle_id": "RE-C221",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded explicit product-executed speaker navigation",
+    "global_milestone": "G2",
+    "baseline_iteration": 1967,
+    "review_baseline": 1967,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C220-r1.md"
+  },
+  "successor_next_iteration": 1968,
+  "successor_review_by": 1970
+}
