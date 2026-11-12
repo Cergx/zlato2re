@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C210",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T02:02:42.685904+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Spatial companion lifecycle supported; original3 evaluation/source dimensions and all-pair predicates plus original4 structural/path/raw/pin guards incomplete. Select distinct cross-level spatial l2 excursion.",
+  "baseline_iteration": 1928,
+  "review_baseline": 1928,
+  "review_budget": 4,
+  "iteration_range": [
+    1929,
+    1929
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1929
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1929
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1929,
+      "iteration_id": "Iteration1929",
+      "cycle_id": "RE-C210",
+      "started_utc": "2026-11-12T01:31:59.382693+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1929,
+      "iteration_id": "Iteration1929",
+      "cycle_id": "RE-C210",
+      "outcome": "completed",
+      "body_sha256": "e73133e3f0475ce94c7da56de2231b2c51bdf33fe4c105d54c2fbcaa49e3683e"
+    }
+  ],
+  "late_begin_disclosed": false,
+  "review_path": "reviews/review-RE-C210-r1.md",
+  "review_sha256": "63908c84ecc6c5763beb8b60f4420498597cf0239c45cc4a38fa79ac14974225",
+  "reviewer_verification_path": "reviews/archive/RE-C210/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "40cc1707449c719d2d90f3a4ea2c2998cc06dfae49a5ebea7d4e4e4e30aeadf7",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C210/task-plan-r1.md",
+      "sha256": "dbc54efcbe35c8445ccb761b3ded2f1f9e80161ece7b809054aed7512415b047"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C210/iteration-reports.md",
+      "sha256": "3ccbe9f9d173217c8c4af32191b10a3e502cd2fa5c1536d4e938d69b28a06176"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at measured PORT_ONLY spatial admission scope",
+    "2": "supported at measured continuous companion consequence scope",
+    "3": "partial: observed relevant state omits live evaluation inputs/caches/text/source handles; no justified exclusions or retained all-pair assertions; refused target absent from boundary maps",
+    "4": "partial: nested/type/dependent/missing-boundary/exact-path/raw joins incomplete; necessary publication dependency dialogue_delivery.py unpinned"
+  },
+  "required_factual_corrections": [
+    "Iteration1929 stays COMPLETED; RE-C210 closes PARTIAL. Original1/2 bounded supported,3/4 incomplete. acceptance_met:false,cycle_closed:true,project_complete:false.",
+    "Final C210 r1/G2/N4 baseline/review1928 is authoritative; canonical report N1 stale. ONE start1929,cycle1/10,interval1/4,nine unused ceiling starts. Durable begin01:31:59.382693Z preceded work per evidence.",
+    "Actual main26308/64/exit0 starts outside1200,567/page-free,walks4 to nearest Zemfira110,63/distance6,open886/offered4391/4462/568 stores code0/flag1; public current party. Remote/walk-page/l2 Save/Load refuse.",
+    "Removal6645/900 reaches REAL _apply_party prepared empty/result3.0; exact binding restored before refusal30,complete recorded pair equal,IDENTICAL immediately next choose1 retry31 installs once and commits L23_zevfira_povtor4.0; public none/0/total1/inactive retained code0flag1.",
+    "Walk/reopen15090 ALREADY adds one member/result2.0 and HeroHasParty2.0; offered15088 changes L23_zevfira_povtor10.0,NOT membership. Changed4391/4443/568 gives code1/retained1. Restart original outside/no page/fresh admitted roster/empty committed+orders/unset result,walk4/open886/offered892/Quit.",
+    "Independent64 physical spans/all descriptors/raw strings/ELEVEN prior-offer joins/ALL six reads+five refusals/63 adjacent joins/128 exact ten-save maps/40 independently exact recorded current stable pins agree;stdin694B,stdout14849B,startup6030B,stderr0. These joins do not repair missing dimensions/predicates.",
+    "Original3 PARTIAL: session/rows/counts/texts/text_blobs/persons evaluation inputs/caches and actual text-source handle omitted without prelaunch justified exclusions; sources aliases four receiver summaries; owner-items null is a projection. Refused-target A absent from boundary maps,final-only absence. Retained verifier only selected fault pair,not every read/refusal/adjacency.",
+    "Original4 PARTIAL: state_after-only population checks,unsafe dependent b indexes,missing named boundaries/full nested/types/receiver-file descriptors/exact absolute paths/raw-string-to-byte/prior-offer predicates;unused command->raw dict collapses repeats. Actual publication dependency dialogue_delivery.py unpinned;main --walk help still l10_1-only.",
+    "ALL20 controls/full per-control failure lists inspected and match summaries:ONE baseline+19 retained-record mutations,zero supplied structural exception details,NOT19 live faults. party_code0/save_raw alter unjoined manifest text;file_extra bites count,not same-size exact paths;identity only argv-token guard. Canonical-byte-identical is retained report,not new execution.",
+    "Parent reported verifier7/7 and focused terminal189/189 in541.038s supplement consumer proof,not full-suite/native acceptance. Reviewer ran no product/verifier/control/test/build/desktop/agent/git and edited no STATE/status/RESULTS_RU/evidence/product. Optimization UNMEASURED.",
+    "C211 r1/G4/N4 selects distinct spatial l2_2_1<->l2_1 exact travel/P55 resource interaction/public inactive order/return/re-admission/changed order/Restart in SAME main. Valid exact-entry geometry and finite ordinary approaches are required new producers;not presumed. No native exit trigger/companion follow,second launcher,profile/schema,old proof finalizer or retrospective verdict upgrade.",
+    "Parent preserves Iteration1929/history/lessons;compact sole NEXT to C211 baseline/review1929,cycle0/10,next1930/review by1933 AFTER verified bridge/verify-transition/activate and ONE verified acknowledged C210 reporter. Mode/STOP/pause/owner/roles/authorization unchanged;desktop terminally paused;only operator clears STOP."
+  ],
+  "successor": {
+    "cycle_id": "RE-C211",
+    "revision": 1,
+    "status": "active",
+    "type": "spatial l2 companion-order excursion through exact packaged travel P55 resource interaction and return in one placed main",
+    "global_milestone": "G4",
+    "baseline_iteration": 1929,
+    "review_baseline": 1929,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C210-r1.md"
+  },
+  "fixed_limits": "BACKGROUND ONLY;desktop terminally paused;mode/STOP/pause/owner/roles/standing authorization unchanged. Parent verifies/activates and acknowledges ONE C210 reporter before1930."
+}

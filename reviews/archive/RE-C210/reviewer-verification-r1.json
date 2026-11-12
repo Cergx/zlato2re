@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "kind": "read-only specialist artifact audit; no product/verifier/control/test execution",
+  "cycle_id": "RE-C210",
+  "pid": 26308,
+  "exit": 0,
+  "commands": 64,
+  "physical_span_joins": 64,
+  "all_command_descriptors_and_raw_strings_join": true,
+  "stream_bytes": {
+    "stdin": 694,
+    "stdout": 14849,
+    "stderr": 0,
+    "startup": 6030
+  },
+  "choice_joins": [
+    {
+      "seq": 8,
+      "ordinal": 3,
+      "reply": 4391,
+      "refused": false
+    },
+    {
+      "seq": 9,
+      "ordinal": 2,
+      "reply": 4462,
+      "refused": false
+    },
+    {
+      "seq": 10,
+      "ordinal": 1,
+      "reply": 568,
+      "refused": false
+    },
+    {
+      "seq": 29,
+      "ordinal": 2,
+      "reply": 6645,
+      "refused": false
+    },
+    {
+      "seq": 30,
+      "ordinal": 1,
+      "reply": 900,
+      "refused": true
+    },
+    {
+      "seq": 31,
+      "ordinal": 1,
+      "reply": 900,
+      "refused": false
+    },
+    {
+      "seq": 49,
+      "ordinal": 1,
+      "reply": 15088,
+      "refused": false
+    },
+    {
+      "seq": 52,
+      "ordinal": 3,
+      "reply": 4391,
+      "refused": false
+    },
+    {
+      "seq": 53,
+      "ordinal": 1,
+      "reply": 4443,
+      "refused": false
+    },
+    {
+      "seq": 54,
+      "ordinal": 1,
+      "reply": 568,
+      "refused": false
+    },
+    {
+      "seq": 63,
+      "ordinal": 1,
+      "reply": 892,
+      "refused": false
+    }
+  ],
+  "read_refusal_pairs": [
+    {
+      "seq": 6,
+      "kind": "refusal",
+      "equal": true
+    },
+    {
+      "seq": 7,
+      "kind": "refusal",
+      "equal": true
+    },
+    {
+      "seq": 11,
+      "kind": "read",
+      "equal": true
+    },
+    {
+      "seq": 12,
+      "kind": "refusal",
+      "equal": true
+    },
+    {
+      "seq": 13,
+      "kind": "refusal",
+      "equal": true
+    },
+    {
+      "seq": 30,
+      "kind": "refusal",
+      "equal": true
+    },
+    {
+      "seq": 32,
+      "kind": "read",
+      "equal": true
+    },
+    {
+      "seq": 48,
+      "kind": "read",
+      "equal": true
+    },
+    {
+      "seq": 50,
+      "kind": "read",
+      "equal": true
+    },
+    {
+      "seq": 55,
+      "kind": "read",
+      "equal": true
+    },
+    {
+      "seq": 57,
+      "kind": "read",
+      "equal": true
+    }
+  ],
+  "adjacent_joins": 63,
+  "all_adjacent_equal": true,
+  "file_maps": 128,
+  "exact_ten_save_paths": true,
+  "all_files_equal": true,
+  "refused_save_path_absent": true,
+  "pins": 40,
+  "all_recorded_pins_current_and_stable": true,
+  "controls": [
+    {
+      "name": "base",
+      "failed": [],
+      "matches_summary": true
+    },
+    {
+      "name": "span_offset",
+      "failed": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "out gap 2; digest 2"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "span_digest",
+      "failed": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "digest 4"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "pin_pop",
+      "failed": [
+        {
+          "check": "exact_pin_population_includes_party_and_geometry_sources",
+          "passed": false,
+          "detail": "40 pins; ['before', 'C:\\\\re\\\\zlato2game\\\\Data\\\\persons.pak']"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "scene_width",
+      "failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_l2_2_1_scene",
+          "passed": false,
+          "detail": "[(5, 'scene')]"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "scene_digest",
+      "failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_l2_2_1_scene",
+          "passed": false,
+          "detail": "[(5, 'scene')]"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "binding",
+      "failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_l2_2_1_scene",
+          "passed": false,
+          "detail": "[(5, 'binding')]"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "nearest",
+      "failed": [
+        {
+          "check": "spatial_start_nearest_offered_code0_and_guards",
+          "passed": false,
+          "detail": "start=1212"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "party_code0",
+      "failed": [
+        {
+          "check": "spatial_start_nearest_offered_code0_and_guards",
+          "passed": false,
+          "detail": "start=1212"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "save_raw",
+      "failed": [
+        {
+          "check": "spatial_start_nearest_offered_code0_and_guards",
+          "passed": false,
+          "detail": "start=1212"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "fault_missing",
+      "failed": [
+        {
+          "check": "removal_inactive_reunion_code1_restart_fresh_play",
+          "passed": false,
+          "detail": "fault=False"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "fault_restore",
+      "failed": [
+        {
+          "check": "removal_inactive_reunion_code1_restart_fresh_play",
+          "passed": false,
+          "detail": "fault=True"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "fault_state",
+      "failed": [
+        {
+          "check": "removal_inactive_reunion_code1_restart_fresh_play",
+          "passed": false,
+          "detail": "fault=True"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "removal_empty",
+      "failed": [
+        {
+          "check": "removal_inactive_reunion_code1_restart_fresh_play",
+          "passed": false,
+          "detail": "fault=True"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "reentry_add",
+      "failed": [
+        {
+          "check": "removal_inactive_reunion_code1_restart_fresh_play",
+          "passed": false,
+          "detail": "fault=True"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "code1",
+      "failed": [
+        {
+          "check": "removal_inactive_reunion_code1_restart_fresh_play",
+          "passed": false,
+          "detail": "fault=True"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "restart_x",
+      "failed": [
+        {
+          "check": "removal_inactive_reunion_code1_restart_fresh_play",
+          "passed": false,
+          "detail": "fault=True"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "file_extra",
+      "failed": [
+        {
+          "check": "exact_ten_save_boundary_files_no_A",
+          "passed": false,
+          "detail": "ten saves"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "identity",
+      "failed": [
+        {
+          "check": "single_actual_main_identity",
+          "passed": false,
+          "detail": "26308"
+        }
+      ],
+      "matches_summary": true
+    },
+    {
+      "name": "dup_seq",
+      "failed": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "boundaries"
+        }
+      ],
+      "matches_summary": true
+    }
+  ],
+  "issues": [],
+  "independently_exact_recorded_pin_population": true,
+  "pre_run_to_first_before_equal": true,
+  "last_after_to_post_run_equal": true,
+  "all_owner_item_projections_null": true,
+  "restored_fault_command_and_identical_immediate_retry": {
+    "fault_seq": 30,
+    "retry_seq": 31,
+    "identical": true,
+    "fault_refusal_only": true,
+    "prepared_result": 3.0,
+    "prepared_roster": []
+  },
+  "criterion_verdicts": {
+    "1": "supported at measured PORT_ONLY spatial admission scope",
+    "2": "supported at measured continuous companion consequence scope",
+    "3": "partial: observed relevant state omits live evaluation inputs/caches/text/source handles; no justified exclusions or retained all-pair assertions; refused target absent from boundary maps",
+    "4": "partial: nested/type/dependent/missing-boundary/exact-path/raw joins incomplete; necessary publication dependency dialogue_delivery.py unpinned"
+  }
+}

@@ -49,6 +49,43 @@
       "No save/resume/new profile; l2_2_1 save/load refuse. Restart is a PORT_ONLY lifecycle reset with no page."
     ]
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "criterion3",
+      "as_recorded": "finite atomicity/preservation",
+      "actual": "Snapshots omit live session/rows/counts/texts/text_blobs/persons evaluation inputs/caches and originating text-source handle; exclusions are not justified before launch. hero_owner_items:null is a projection, not an explicit full owner/handle observation. Refused new-target A is absent from immediate maps; final absence alone is not a boundary pair. Verifier asserts only the selected fault pair, not every read/refusal/adjacency. Criterion3 PARTIAL.",
+      "reason": "C210 r1 review criterion3."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "criterion4",
+      "as_recorded": "complete attributable envelope",
+      "actual": "Retained verifier indexes fixed boundaries before named dependent gates, checks state_after populations only, lacks complete nested/type/receiver/file-descriptor validation, checks file count/.sav suffix rather than exact paths, and does not join manifest raw text to physical bytes. dialogue_delivery.py is not pinned. Help text still described --walk as l10_1-only although l2_2_1 is supported. Criterion4 PARTIAL.",
+      "reason": "C210 r1 review criterion4."
+    },
+    {
+      "kind": "source_correction",
+      "field": "reunion producer",
+      "as_recorded": "offered15088 reunion add-back",
+      "actual": "Open15090 ALREADY adds exactly one member/result2.0 before offered15088; 15088 changes L23_zevfira_povtor to10.0. The add-back producer is the entry/open path, not the reply.",
+      "reason": "C210 r1 review criterion2."
+    },
+    {
+      "kind": "control_correction",
+      "field": "controls",
+      "as_recorded": "20/20 controls",
+      "actual": "One baseline+19 record mutations, not live faults/malformed coverage. party_code0/save_raw mutate unjoined manifest text; file_extra tests count/presence not exact paths; identity tests one argv token. No no-op supplied control, but broad criterion guards remain absent.",
+      "reason": "C210 r1 review control audit."
+    },
+    {
+      "kind": "report_correction",
+      "field": "budget",
+      "as_recorded": "N1",
+      "actual": "Final archived r1 plan budget is N4; canonical report N1 is stale.",
+      "reason": "C210 r1 archived plan."
+    }
+  ],
   "self_corrections": [
     "Durable begin 2026-11-12T01:31:59Z preceded product/harness work."
   ]
