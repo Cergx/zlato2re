@@ -306,11 +306,11 @@ bounded `scene_render.Player` step over the decoded level frame/void mask, and
 `open` resolves only the nearest speaker within the shared 6-cell rule; an
 equal-distance tie prints `nearest=ambiguous` in status and `open` refuses.
 Remote `speaker` selection refuses in this mode. `travel` is supported for the
-exact packaged l10_1<->l10_2 and l2_2_1<->l2_1 edges: destination scene/player are
-prepared and footprint-validated before the coherent session install. When the
-named entry footprint is blocked, the walker tries only Server FUN_1400fccc's
-eight immediate neighbours in its recovered order and installs the first passing
-first-ring landing; otherwise it refuses unchanged. `save`/`load`
+exact packaged l10_1<->l10_2 and l2_2_1->l2_1 edges: destination scene/player are
+prepared and footprint-validated before the coherent session install. The l2_1
+return entry 32,94 is refused because its footprint is blocked and the native
+Server landing predicate inputs are unavailable, so no fallback landing is
+invented. `save`/`load`
 additionally require the closed l10_1 commander context within reach; `restart` returns to
 the outside start without publishing a page and without touching the checkpoint
 file. Player coordinates are a PORT_ONLY debug mover, not native collision,

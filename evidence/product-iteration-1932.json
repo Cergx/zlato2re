@@ -1,0 +1,57 @@
+{
+  "iteration": 1932,
+  "cycle_id": "RE-C211",
+  "revision": 3,
+  "recorded_utc": "2026-11-12T03:35:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1932},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_terminal.py", "tests/test_placed_terminal.py", "replay/README.md"],
+    "note": "R3 removed the unsupported first-ring landing fallback and restored fail-closed refusal for a blocked destination entry. The packaged entry remains exact; no adjusted landing is invented. Source binding for the Server helper was recovered from the configured immutable binary, but the native predicate inputs are unavailable in the PORT_ONLY session."
+  },
+  "source_binding": {
+    "binary": "Server.dll, analyzed Ghidra program srv_p3",
+    "dump": "runs/iteration1932-c211-landing/landing-full.log",
+    "caller": "FUN_1400fccc",
+    "caller_setup": "Each of the eight calls pushes descriptor, base pair, out pair, signed dx/dy and constant 0xa in this order. The base pair is loaded from the caller's two stack locals; the out pair is local_14/local_10.",
+    "callee": "FUN_1400fb6c",
+    "candidate_semantics": "MOV ESI,[ESP+0x34] + [ESP+0x40] -> candidate x; MOV EBP,[ESP+0x38] + [ESP+0x44] -> candidate y; both are written to the caller's out pair before predicate checks. The eight signed deltas are therefore real immediate-neighbour candidates, not an assumed interpretation.",
+    "predicate_checks": [
+      "this+0x14 occupancy bitmap indexed y*(this+0x50)+x; nonzero -> reject.",
+      "candidate nonzero, in stage bounds, and virtual [vtable+0x64](x,y,0x100)==0.",
+      "descriptor+0x18 count and descriptor+0x1c list of 8-byte offsets; each offset candidate is bounds-checked, looked up in DAT_14088dac, must not be -1 and must not equal descriptor+0x20; on rejection the occupancy cell is set to 2."
+    ],
+    "call_order": "(-1,0),(0,-1),(1,0),(0,1),(1,1),(1,-1),(-1,1),(-1,-1); on all eight failures FUN_140029dc expands through a linked search record, then the caller retries.",
+    "missing_inputs": [
+      "The Server world object and its occupancy bitmap this+0x14 for the destination level.",
+      "The virtual [vtable+0x64] walkability predicate and its 0x100 argument semantics.",
+      "The actor descriptor at +0x18/+0x1c/+0x20 with its footprint offsets and forbidden id.",
+      "The upstream join from Client WD_LoadArea/exact entry to Server object+0x5f58 and FUN_14035368; evidence845 leaves this unproven.",
+      "The controlled-hero/Client pixel transform join; Player.blocked is not the native predicate."
+    ],
+    "decision": "No supported predicate input is available for the l2 return. The generic fallback is removed and the blocked entry refuses unchanged, as the r3 plan requires when inputs cannot be justified."
+  },
+  "measured": {
+    "main": {
+      "pid": 8284, "exit": 0, "commands": 269,
+      "route": "Actual --walk main starts outside l2_2_1, earns code0/flag1, derives forward travel from exits, survives the real destination-geometry fault/identical retry, installs l2_1 entry49,83, walks 184/54 to P55 distance0, opens11654/chooses4293, derives trade-page1/row1 from preview, then derives reverse travel from l2_1 exits. Reverse is refused unchanged at P55 because entry L2_2_1_e_L2_1(32,94) has a blocked footprint and native landing inputs are unavailable. Restart returns original outside x1200, no page, fresh admitted roster and empty policy; walk/open886/offered892/quit."
+    },
+    "artifacts": {
+      "spans": "269 physical command spans including quit; stdout32620 bytes, stdin2453 bytes.",
+      "pins": "41 exact current product/harness/Pak/Saves/host pins including dialogue_delivery.py.",
+      "verifier": {"path": "runs/iteration1932-c211-r3/canonical/verify.json", "passed": 9, "failures": 0},
+      "controls": {"path": "runs/iteration1932-c211-r3/controls/controls.json", "count": 21, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus twenty mutations"},
+      "tests": {"placed_terminal": "190/190 OK in 536.453s"}
+    },
+    "limits": [
+      "The original C211 round-trip acceptance remains UNMET: no source-supported return landing is integrated, so the carried order cannot return to Zemfira and no reunion occurs.",
+      "Source binding establishes candidate semantics and the missing predicate inputs, not the native occupancy/Client-hero join.",
+      "Walking and travel remain PORT_ONLY; P55 is a resource preview only; no native exit/AI/commerce."
+    ]
+  },
+  "self_corrections": [
+    "R2's first-ring fallback was unsupported by the native predicate and has been removed; r2 evidence and verdicts remain preserved but are not upgraded.",
+    "Iteration1930/1931 canonical paths were overwritten by later r2 work and are not supplied as raw proof; their reports/evidence remain, and no reconstruction is claimed."
+  ]
+}

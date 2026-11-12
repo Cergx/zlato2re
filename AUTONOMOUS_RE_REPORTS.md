@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C211","revision":2,"review_baseline":1930,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C211","revision":3,"review_baseline":1931,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -124,4 +124,50 @@ First-ring validation uses the PORT_ONLY footprint, not the native occupancy/
 object-blocker bitmap or recursive expansion: no native landing parity. PORT_ONLY
 mover/travel/resource preview; no native exit/AI/commerce/ownership. Criterion3/4
 bounded. Desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1932, "iteration_id": "Iteration1932", "cycle_id": "RE-C211", "started_utc": "2026-11-12T03:17:48.630183+00:00"} -->
+
+<!-- re-report {"iteration": 1932, "iteration_id": "Iteration1932", "cycle_id": "RE-C211", "outcome": "completed", "body_sha256": "70bf988237954945d1253d6893918c542c701c93a56fe59baa4d77784f372349"} -->
+# Iteration1932 — Landing predicate bound; unsupported fallback removed
+
+**Cycle:** RE-C211 r3/G4/N3. **Outcome:** completed.
+
+## Source binding
+
+Bounded Server.dll disassembly (`runs/iteration1932-c211-landing/landing-full.log`)
+shows FUN_1400fb6c computes the caller's out pair as base+delta before any
+predicate, so the eight signed pairs are real candidates. The predicate is an
+occupancy bitmap `this+0x14`, a virtual `[vtable+0x64](x,y,0x100)` walkability
+check, and descriptor `+0x18/+0x1c/+0x20` actor-footprint/forbidden-id checks.
+Those inputs, the WD_LoadArea-to-Server callback join and the Client-hero join are
+not available in the PORT_ONLY session. Candidate order alone was not a landing
+algorithm.
+
+## Product
+
+Removed the r2 first-ring fallback. A blocked exact entry now refuses unchanged;
+no adjusted landing or guessed spawn is substituted. R2 evidence/verdicts are
+preserved, not upgraded.
+
+## Consumer
+
+Actual main PID8284/269 earns code0/flag1, derives forward travel from exits,
+survives the real destination-geometry fault/retry, reaches l2_1 entry49,83,
+walks 184/54 to P55 distance0, opens11654/4293 and derives page1/row1 from the
+preview. Reverse travel is refused unchanged at P55 for entry32,94; policy stays
+code0/flag1. Restart returns outside x1200 no page/fresh roster/empty policy;
+walk/open886/offered892/quit.
+
+## Verification
+
+269 spans; stdout32620/stdin2453;41 pins; verifier9/9; controls21/21 (1 baseline+
+20 mutations), canonical byte-identical; focused tests190/190 in536.453s.
+
+## Limits
+
+Original C211 return/reunion acceptance remains UNMET; the missing native
+predicate/caller/Client inputs are recorded. PORT_ONLY mover/travel/resource
+preview; no native landing parity/AI/commerce. Desktop paused; optimization
+UNMEASURED.
 <!-- /re-report -->
