@@ -345,6 +345,52 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('go is available only with --walk', text)
 
+    def test_walk_companion_position_checkpoint_restores_xy_roster_and_orders(self):
+        import shutil
+        import tempfile
+        tmp = tempfile.mkdtemp(dir=os.path.join(ROOT, 'runs'))
+        try:
+            a = os.path.join(tmp, 'A.json')
+            b = os.path.join(tmp, 'B.json')
+            session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            session.walk_enable()
+            code, text = _run(
+                session,
+                'walk 1 0 4\nopen\nchoose 3\nchoose 1\nchoose 1\n'
+                'save "%s"\nwalk 0 1\nopen\nchoose 2\nchoose 1\n'
+                'save "%s"\nload "%s"\nstatus\nparty\n'
+                'load "%s"\nstatus\nparty\n' % (a, b, a, b))
+            self.assertEqual(code, 0)
+            self.assertIn('Resumed committed: none.', text)
+            self.assertIn('Resumed committed: L23_zevfira_povtor=4.', text)
+            self.assertIn('x=1248 y=567', text)
+            self.assertIn('x=1248 y=579', text)
+            self.assertIn('policy L2_1.P143_Zemfira: code=1', text)
+            self.assertIn('members: (none)', text)
+            self.assertIn('last authored result: 3.0', text)
+            self.assertEqual(os.path.getsize(a), 1192)
+            self.assertEqual(os.path.getsize(b), 1197)
+            self.assertEqual((session.walker.x, session.walker.y), (1248, 579))
+            self.assertEqual(session.party.members, ())
+            self.assertEqual(session.policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 1}, 'flags': {}})
+            # A checkpoint-only launch adopts level/target and restores B page-free.
+            output = io.StringIO()
+            with patch('sys.stdin', io.StringIO('status\nparty\nquit\n')), \
+                    contextlib.redirect_stdout(output):
+                code = placed_terminal.main(['--walk', '--resume-checkpoint', b])
+            self.assertEqual(code, 0)
+            self.assertIn('x=1248 y=579', output.getvalue())
+            self.assertIn('members: (none)', output.getvalue())
+            # Non-walk consumers refuse the positional profile.
+            outside = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            outside.checkpoint_path = b
+            code, text = _run(outside, 'dismiss\nload "%s"\nquit\n' % b)
+            self.assertEqual(code, 0)
+            self.assertIn('walker companion profile requires --walk', text)
+        finally:
+            shutil.rmtree(tmp)
+
     def test_walk_go_chunks_runs_and_reports_a_blocked_step_as_partial(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         session.walk_enable()

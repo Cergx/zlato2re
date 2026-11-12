@@ -46,6 +46,8 @@ SCALAR_RETURN_COMMITTED = {'L23_alfey_povtor': 3.0}
 JOINT_RETURN_SCHEMA = 11
 WALKER_OWNER_SCHEMA = 12
 WALKER_OWNER_PROFILE = 'calculated-placed-walker-owner-position-v1'
+WALKER_COMPANION_SCHEMA = 13
+WALKER_COMPANION_PROFILE = 'calculated-placed-walker-companion-position-v1'
 JOINT_RETURN_PROFILE = 'calculated-placed-joint-scalar-order-return-v1'
 JOINT_RETURN_POINT = {'level': 'l2_2_1', 'target': [110, 63],
                       'area_key': 'RL_5', 'seed': 12345}
@@ -907,6 +909,63 @@ def read_walker_position(payload):
     if document['schema'] != WALKER_OWNER_SCHEMA or document['profile'] != WALKER_OWNER_PROFILE:
         raise PlacedCheckpointError('checkpoint is not the walker owner profile')
     return _walker_block(document['walker'])
+
+
+
+def encode_walker_companion_checkpoint(identity, committed, members,
+                                       party_result, walker, resource_blobs,
+                                       session_values, evaluation_digest,
+                                       orders=()):
+    """Companion schema8 state plus the exact walker anchor (schema 13)."""
+    base = json.loads(encode_companion_checkpoint(
+        identity, committed, members, party_result, resource_blobs,
+        session_values, evaluation_digest, orders=orders).decode('utf-8'))
+    base['schema'] = WALKER_COMPANION_SCHEMA
+    base['profile'] = WALKER_COMPANION_PROFILE
+    base['walker'] = _walker_block(walker)
+    return json.dumps(base, sort_keys=True, ensure_ascii=False).encode('utf-8')
+
+
+def decode_walker_companion_checkpoint(payload, expected_identity,
+                                       admitted_members, resource_blobs,
+                                       expected_session, evaluation_digest):
+    """Strict schema-13 decode; returns companion state plus walker."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'party',
+                     'party_result', 'orders', 'walker'), 'checkpoint')
+    if document['schema'] != WALKER_COMPANION_SCHEMA or document['profile'] != WALKER_COMPANION_PROFILE:
+        raise PlacedCheckpointError('checkpoint is not the walker companion profile')
+    walker = _walker_block(document['walker'])
+    companion_payload = {k: v for k, v in document.items() if k != 'walker'}
+    companion_payload['schema'] = COMPANION_SCHEMA
+    companion_payload['profile'] = COMPANION_PROFILE
+    committed, members, party_result, orders = decode_companion_checkpoint(
+        json.dumps(companion_payload, sort_keys=True,
+                   ensure_ascii=False).encode('utf-8'),
+        expected_identity, admitted_members, resource_blobs,
+        expected_session, evaluation_digest)
+    return committed, members, party_result, orders, walker
+
+
+def read_walker_companion_position(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'party',
+                     'party_result', 'orders', 'walker'), 'checkpoint')
+    if document['schema'] != WALKER_COMPANION_SCHEMA or document['profile'] != WALKER_COMPANION_PROFILE:
+        raise PlacedCheckpointError('checkpoint is not the walker companion profile')
+    return _walker_block(document['walker'])
+
+
+def save_walker_companion_checkpoint(path, identity, committed, members,
+                                     party_result, walker, resource_blobs,
+                                     session_values, evaluation_digest,
+                                     orders=()):
+    payload = encode_walker_companion_checkpoint(
+        identity, committed, members, party_result, walker, resource_blobs,
+        session_values, evaluation_digest, orders=orders)
+    return _atomic_write(resolve_path(path), payload)
 
 
 def save_walker_owner_checkpoint(path, identity, committed, owner, walker,

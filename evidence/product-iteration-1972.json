@@ -1,0 +1,28 @@
+{
+  "iteration": 1972,
+  "cycle_id": "RE-C223",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T18:35:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1972
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py",
+      "replay/README.md"
+    ],
+    "note": "Schema13 positional companion profile; walk Save/Load and checkpoint-only startup; schema8 unchanged."
+  },
+  "measured": {
+    "A": "1192B current code1 at1248,567.",
+    "B": "1197B removed result3 order1 at1248,579; A/B loads restore both XY+roster+orders; startup B page-free exact; non-walk refuses.",
+    "limits": [
+      "Connected harness/faults pending. PORT_ONLY."
+    ],
+    "checks": "201/201 tests in580.772s."
+  }
+}

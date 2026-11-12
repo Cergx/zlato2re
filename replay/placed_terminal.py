@@ -43,7 +43,8 @@ from pak_reader import Pak, PakError  # noqa: E402
 from travel import destination_entry_point, exits_from, load_exits  # noqa: E402
 import placed_checkpoint  # noqa: E402
 from placed_session import (DEFAULT_LEVEL, DEFAULT_TARGET, POLICY,  # noqa: E402
-                            PlacedSession, PlacedSessionRefused)
+                            PlacedSession, PlacedSessionRefused,
+                            admitted_party)
 
 QUEST_REQUEST_NAMES = {
     D_QUEST_COMPLETE: 'RS_QuestComplete',
@@ -984,6 +985,100 @@ class PlacedTerminalSession(PlacedSession):
                 return row
         return None
 
+    def walk_save_companion_position(self, target):
+        """Save exact companion roster/orders with the live walker XY (schema 13)."""
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('walk companion save requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused('cannot save while a page is open')
+        if self.walk_companion_context() is None:
+            raise PlacedSessionRefused('walk companion save requires the Zemfira boundary')
+        if self._checkpoint_profile(require_owner=True) != 'companion':
+            raise PlacedSessionRefused('walk companion save requires schema8 companion state')
+        members = tuple(self.party.members)
+        if not self._companion_state_supported(members, self.committed):
+            raise PlacedSessionRefused('companion state is not a supported closed state')
+        result = self.party_result
+        if result is not None and float(result) not in (2.0, 3.0):
+            raise PlacedSessionRefused('companion party result is unsupported')
+        if not members and result is not None and float(result) != 3.0:
+            raise PlacedSessionRefused('removed roster cannot carry reunion result')
+        if members and float(result or 0.0) == 3.0:
+            raise PlacedSessionRefused('admitted roster cannot carry removal result')
+        admitted = admitted_party(self.levels, self.level)
+        admitted_members = () if admitted is None else tuple(admitted.members)
+        if members and members != admitted_members:
+            raise PlacedSessionRefused('saved roster is neither admitted nor empty')
+        orders = self._companion_orders()
+        for row in orders:
+            if row['person'] not in admitted_members:
+                raise PlacedSessionRefused('order names a non-admitted person')
+        x, y = self.walker.x, self.walker.y
+        if (not isinstance(x, int) or isinstance(x, bool)
+                or not isinstance(y, int) or isinstance(y, bool)):
+            raise PlacedSessionRefused('live walker position is not an integer pair')
+        if x < 0 or y < 0 or x >= self.walk_scene.width or y >= self.walk_scene.height:
+            raise PlacedSessionRefused('live walker position is outside the frame')
+        if self.walker.blocked(x, y):
+            raise PlacedSessionRefused('live walker position is blocked')
+        if x % 12 != self.walk_start[0] % 12 or y % 12 != self.walk_start[1] % 12:
+            raise PlacedSessionRefused('live walker position is off the 12px lattice')
+        walker = {'level': self.level, 'target': list(self.target),
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+        return placed_checkpoint.save_walker_companion_checkpoint(
+            target, self.identity(), self.committed, members, result, walker,
+            self.resource_blobs(), self.session_values(),
+            self.companion_evaluation_digest(), orders=orders)
+
+    def walk_load_companion_position(self, path, startup=False):
+        """Decode schema 13 and install roster/orders/walker only after preparation."""
+        payload = placed_checkpoint.read_payload(path)
+        if placed_checkpoint.document_profile(payload) != placed_checkpoint.WALKER_COMPANION_PROFILE:
+            raise PlacedSessionRefused('not a walker companion checkpoint')
+        if not startup and self.walk_companion_context() is None:
+            raise PlacedSessionRefused('walker companion load requires the Zemfira boundary')
+        admitted = admitted_party(self.levels, self.level)
+        admitted_members = () if admitted is None else tuple(admitted.members)
+        committed, members, result, orders, walker = (
+            placed_checkpoint.decode_walker_companion_checkpoint(
+                payload, self.identity(), admitted_members, self.resource_blobs(),
+                self.session_values(), self.companion_evaluation_digest()))
+        if not self._companion_state_supported(members, committed):
+            raise PlacedSessionRefused('checkpoint companion state is unsupported')
+        if walker['level'] != self.level or tuple(walker['target']) != tuple(self.target):
+            raise PlacedSessionRefused('checkpoint walker target does not match this session')
+        if tuple(walker['start']) != tuple(self.walk_start):
+            raise PlacedSessionRefused('checkpoint walker origin does not match this session')
+        x, y = walker['x'], walker['y']
+        from scene_render import Player as _Player
+        prepared = _Player(self.walk_scene, x, y)
+        if prepared.blocked(x, y):
+            raise PlacedSessionRefused('checkpoint walker position is blocked or outside the frame')
+        if x % 12 != self.walk_start[0] % 12 or y % 12 != self.walk_start[1] % 12:
+            raise PlacedSessionRefused('checkpoint walker position is off the 12px lattice')
+        from placed_session import HeroParty, AllyPolicyState, DialogueDelivery
+        from interaction import DialoguePresentation
+        self.committed = committed
+        self.party = HeroParty(tuple(members))
+        self.party_result = result
+        self.policy_state = AllyPolicyState(
+            {entry['person']: entry['policy_code'] for entry in orders
+             if entry['policy_code'] is not None},
+            {entry['person']: entry['state_flag'] for entry in orders
+             if entry['state_flag'] is not None})
+        self.policy_result = None
+        self.walker = prepared
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        return committed
+
     def walk_save_position(self, target):
         """Save the exact live walker XY with the earned closed owner (schema 12)."""
         if not getattr(self, 'walk_mode', False):
@@ -1464,6 +1559,13 @@ class PlacedTerminalSession(PlacedSession):
                             saved = {'path': str(target), 'bytes': size,
                                      'committed': dict(self.committed),
                                      'profile': 'walker_owner'}
+                        elif (self.walk_companion_context() is not None
+                              and self._checkpoint_profile(require_owner=True) == 'companion'):
+                            size = self.walk_save_companion_position(target)
+                            self.checkpoint_path = str(target)
+                            saved = {'path': str(target), 'bytes': size,
+                                     'committed': dict(self.committed),
+                                     'profile': 'walker_companion'}
                         else:
                             saved = self.save(target)
                     else:
@@ -1498,6 +1600,11 @@ class PlacedTerminalSession(PlacedSession):
                             raise PlacedSessionRefused(
                                 'the walker-position profile requires --walk')
                         committed = self.walk_load_position(path)
+                    elif profile == placed_checkpoint.WALKER_COMPANION_PROFILE:
+                        if not getattr(self, 'walk_mode', False):
+                            raise PlacedSessionRefused(
+                                'the walker companion profile requires --walk')
+                        committed = self.walk_load_companion_position(path)
                     else:
                         committed = self.resume(
                             path, preparation=(self.prepare_walk_geometry
@@ -1871,8 +1978,12 @@ def main(argv=None):
     area_key = 'RL_5' if args.area_key is None else args.area_key
     if args.resume_checkpoint and not explicit_context and args.walk:
         try:
-            adopted = placed_checkpoint.read_walker_position(
-                placed_checkpoint.read_payload(args.resume_checkpoint))
+            payload = placed_checkpoint.read_payload(args.resume_checkpoint)
+            profile = placed_checkpoint.document_profile(payload)
+            if profile == placed_checkpoint.WALKER_COMPANION_PROFILE:
+                adopted = placed_checkpoint.read_walker_companion_position(payload)
+            else:
+                adopted = placed_checkpoint.read_walker_position(payload)
         except (OSError, ValueError, placed_checkpoint.PlacedCheckpointError):
             adopted = None
         if adopted is not None:
@@ -1892,13 +2003,18 @@ def main(argv=None):
         try:
             payload = placed_checkpoint.read_payload(args.resume_checkpoint)
             walker_profile = (placed_checkpoint.document_profile(payload)
-                              == placed_checkpoint.WALKER_OWNER_PROFILE)
+                              in (placed_checkpoint.WALKER_OWNER_PROFILE,
+                                  placed_checkpoint.WALKER_COMPANION_PROFILE))
             if walker_profile:
                 if not args.walk:
                     raise PlacedSessionRefused(
                         'the walker-position profile requires --walk')
                 session.walk_enable()
-                session.walk_load_position(args.resume_checkpoint)
+                profile = placed_checkpoint.document_profile(payload)
+                if profile == placed_checkpoint.WALKER_COMPANION_PROFILE:
+                    session.walk_load_companion_position(args.resume_checkpoint, startup=True)
+                else:
+                    session.walk_load_position(args.resume_checkpoint)
                 resumed_walk = True
             else:
                 session.resume(
