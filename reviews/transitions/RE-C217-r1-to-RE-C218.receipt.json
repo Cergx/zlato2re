@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C217-r1-to-RE-C218",
+  "closed_cycle": "RE-C217",
+  "next_cycle": "RE-C218",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C217-r1.md",
+  "review_sha256": "2ed7d78e581cb37be555ba51932f7be1dacf6705237e55818c57720ec2ddbc5a",
+  "next_plan_sha256": "e12e7f4e97b5c1e785821e1ca6d2c542472b852874fd22fba22ff9a23ce80576",
+  "global_plan_sha256": "ba3026689a97cc5d4f709d8b50edba3a266d86f8f790d524ab6a3c3c54306893",
+  "user_actions_sha256": "b5bf3ae40d205a961236a25c29760b72b9783c160d13b303effccfe1cadd852c",
+  "reports_sha256": "79cdd0f51f62b5e78f3bdc86f53fd26dea50187df6268771517d3c6ed9d779a5",
+  "closure_path": "reviews/archive/RE-C217/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C217/task-plan-r1.md",
+      "sha256": "9733826869c6c3eb40208f2c824ba60b9baea98e49693284a64871885425f5b3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C217/iteration-reports.md",
+      "sha256": "370bec27249248d428a97dc331060268947489c0c2f26cc9906941d382d139bc"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C217/closure.json",
+      "sha256": "639b444cb2c4f54da6f9f22d57992cbcbfdc4666c200cb93abe25b2bb598b826"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C217/reporter-inputs.json",
+  "reporter_inputs_sha256": "12040838c935290f2770b83c574745d8bceefe91d2ae660eb94903396275a3b5",
+  "recorded_utc": "2026-11-12T14:45:10.089462+00:00",
+  "preserved_iterations": [
+    1957,
+    1958,
+    1959
+  ],
+  "next_iteration": 1960,
+  "review_by_iteration": 1963,
+  "recommended_state_next": "RE-C218 r1/G2/N4 — read-only bounded speaker routes consumed by ordinary walk/offered interaction; baseline/review1959,cycle0/10,next1960,review by1963. AUTONOMOUS_RE_TASK_PLAN.md. After verified C217 activation and ONE acknowledged C217 reporter. Background only; desktop paused.",
+  "parent_required": "Verify exact bridge role/definition identity/success/actual usage/nonempty result. verify-transition, compact STATE/NEXT preserving Iteration1959/history/lessons/all starts; record C217 CLOSED PARTIAL original1 supported at exercised scope,2-4 partial: map-selected clear diagonal not cardinal, Player id absent, declaration/prelaunch copied C215, guards/controls incomplete. Core map/edge/Zemfira/open-page/Restart/fresh play supported PORT_ONLY. Activate NOT revise. ONE verified acknowledged @task C217 reporter with fresh parent recorded_utc before1960. No old proof extension/verdict promotion; ready does not attest specialist execution."
+}

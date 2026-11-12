@@ -1,3 +1,57 @@
+# Autonomous RE global plan (2026-11-12 — RE-C217 CLOSED PARTIAL; C218 r1/N4)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+Three COMPLETED starts1957–1959 preserved verbatim, finalr1, baseline/review1956,
+interval3/3, cycle3/10; seven ceiling starts unused. No proof extension.
+
+Fixed13x13 map uses Player.blocked on current12px lattice. Main14480/22:
+map/edge1200,507/blocked cardinal refusal/status/return, clear DIAGONAL(-1,-1),
+Restart/fixed cardinal approach, Zemfira886/on-page map/4391/4462/568 close,
+Restart/map/fresh886/892/Quit. Source-backed footprint UI, not native navigation.
+Original1 exercised supported,2–4 PARTIAL: map-selected clear cardinal absent,
+Player id absent, declaration/prelaunch copied C215/1953; retained exact-pair/
+physical-byte/population/type/successor and orientation/inversion predicates partial.
+
+Independent22 physical+decoded spans/full hashes/coverage/launch identity,
+four offers (one across intervening map),six reads/one refusal/21 adjacencies,
+44 exact ten-save maps/42 current stable pins match35-key recorded projection.
+All four centers/nearest/blocked headers join live boundaries. Stored10/10
+includes separate-Player regeneration672 noncenter glyphs at header XY, not
+actual live sample records. Three controls mutate decoded manifest only:
+center/header, @/header, batch text; no blocked-glyph/orientation bite.
+Audit reviews/archive/RE-C217/reviewer-verification-r1.json.
+
+Parent195/195 from1957 reported562.262s, not reviewer rerun. Future evidence1959
+timestamp preserved, not chronology.169 samples/map is work count; optimization
+UNMEASURED. One product+two harness starts delivered map usability but copied
+historical declarations/readers/control scaffolding displaced the small original
+cardinal/orientation/inversion criteria. Freeze all artifacts/verdicts.
+
+Select **C218 r1/G2/N4**, baseline/review1959,next1960,review by1963/before1964.
+NEW read-only route <speaker-id>: bounded deterministic cardinal BFS on current
+Player.blocked lattice, exact unchanged unambiguous six-cell nearest goal,
+prints existing walk commands for explicit ordinary consumer execution. Cap65536
+visited anchors; cap exhaustion is not impossibility. Supported commander/
+l10_2/P543 paired-transfer/return/Restart circuit consumes displayed routes,
+replacing external driver geometry/BFS/hardcoded approach, not repairing C217.
+No native pathfinder/AI, automatic movement, teleport/admission/landing exception,
+checkpoint profile, copied harness/fault campaign or old acceptance promotion.
+
+Verbatim final plan/allTHREE reports/pre-close global/actions archived before
+replacement; closure and reporter packet before empty C218 REPORTS; ready receipt
+LAST. Parent verifies bridge role/identity/success/actual usage/nonempty result,
+verify-transition, aligns compact sole STATE/NEXT preserving Iteration1959/
+history/lessons and C217 PARTIAL, activates NOT revises, then ONE verified
+acknowledged C217 reporter with fresh parent recorded_utc before1960.
+Review reviews/review-RE-C217-r1.md.
+Receipt reviews/transitions/RE-C217-r1-to-RE-C218.receipt.json.
+Reporter reviews/archive/RE-C217/reporter-inputs.json.
+Background only; desktop terminally paused; STOP/mode/pause/owner/roles unchanged.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled; no user-only blocker.
+STATE/status/LOOP/RESULTS_RU/product/evidence untouched by strategist.
+
+---
+
 # Autonomous RE global plan (2026-11-12 — RE-C216 CLOSED PARTIAL; C217 r1/N3)
 
 Final decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.

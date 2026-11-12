@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C217",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1957,
+    1959
+  ],
+  "preserved_iterations": [
+    1957,
+    1958,
+    1959
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "review_path": "reviews/review-RE-C217-r1.md",
+  "closure_path": "reviews/archive/RE-C217/closure.json",
+  "archived_plan": "reviews/archive/RE-C217/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C217/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C217/reviewer-verification-r1.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1957.json",
+    "evidence/product-iteration-1958.json",
+    "evidence/product-iteration-1959.json"
+  ],
+  "consumer_manifests": [
+    "runs/iteration1959-c217/canonical-r3/main.manifest.json"
+  ],
+  "transition_receipt": "reviews/transitions/RE-C217-r1-to-RE-C218.receipt.json",
+  "successor": {
+    "cycle_id": "RE-C218",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded read-only speaker route planning consumed by ordinary walking and offered interaction",
+    "global_milestone": "G2",
+    "baseline_iteration": 1959,
+    "review_baseline": 1959,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C217-r1.md"
+  },
+  "supported": [
+    "Source-backed13x13 footprint map, center/blocked/nearest header and legend.",
+    "Main14480/22 reachable blocked cardinal refusal; diagonal clear sample; ordinary Zemfira offered4391/4462/568; open-page map; Restart/map/fresh886/892/Quit.",
+    "Independent22 physical/decoded spans,4 offered bindings,6 equal reads/one refusal/21 adjacencies,44 exact ten-save maps,42 stable current pins; finite35-key projection."
+  ],
+  "original_acceptance": {
+    "1": "supported at exercised source-backed PORT_ONLY map scope",
+    "2": "partial: read/refusal projection equal; selected clear diagonal; no current independent declaration/Player id",
+    "3": "partial: core dialogue/open-page/Restart/fresh route works; map-selected clear cardinal absent",
+    "4": "partial: stored regeneration/adjacency and present-run joins useful; declaration/prelaunch, guards, all-read and orientation/inversion controls incomplete"
+  },
+  "corrections": [
+    "Map-selected blocked single is cardinal (0,-1); clear single is diagonal(-1,-1), then Restart and fixed cardinal. No map-selected clear cardinal.",
+    "state-declaration.json is copied RE-C215/1953; current finite independent prelaunch declaration not established.",
+    "Verifier reconstructs another Player at center parsed from manifest; skips center glyph; does not bind header to observed live XY or compare physical streams.",
+    "3 controls are decoded-manifest record witnesses; map_glyph only replaces @; no wrong orientation or inverted blocked-glyph bite.",
+    "No observer Player object id, only presence, scene identity/alias and XY.",
+    "Evidence1959 future producer timestamp preserved, not review chronology.",
+    "prelaunch-main also copied C215/1953/FAULT_SAVE=1/old A+B files, not current launch declaration.",
+    "3 controls = three decoded-manifest record witnesses (no baseline in this set); no orientation/inverted-blocked-glyph bite; all expected failed details inspected.",
+    "Parent195/195 tests from1957 reported562.262s; reviewer did not rerun tests/product/harness."
+  ],
+  "verification_limits": [
+    "Stored10/10 not rerun by reviewer; no product/harness/tests/build/game/probe/agent launch.",
+    "Separate reconstructed Player672 noncenter glyphs at header XY; no actual live per-sample records.",
+    "Optimization UNMEASURED;169 samples/map is work count, not speed."
+  ],
+  "next_playable_integration": "NEW C218 read-only route speaker-id bounded cardinal path prints existing commands consumed in commander/l10_2/P543 paired-transfer/return/Restart route. No C217 proof finalizer.",
+  "parent_reporting_protocol": "Verify bridge/verify-transition; align compact sole factual STATE/NEXT preserving Iteration1959/history/lessons/C217 PARTIAL/all starts; activate NOT revise. ONE @task re-results-reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md, with FRESH parent-sampled recorded_utc; verify receipt/result and acknowledge before1960. Packet timestamp is not assignment timestamp.",
+  "user_actions": "Сейчас помощь пользователя не требуется. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled; desktop paused; STOP/mode/pause/owner/roles unchanged."
+}

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C217",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T14:44:39.120924+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Fixed footprint map and ordinary edge/Zemfira/open-page/Restart/fresh route work PORT_ONLY; original1 exercised supported,2-4 partial: clear selection diagonal not cardinal, absent Player identity, copied C215 declaration/prelaunch and incomplete guarded/output/control envelope. Close without proof extension; new route-planning consumer selected.",
+  "baseline_iteration": 1956,
+  "review_baseline": 1956,
+  "review_budget": 3,
+  "iteration_range": [
+    1957,
+    1959
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1957,
+    1958,
+    1959
+  ],
+  "counted_iterations": 3,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1957,
+    1958,
+    1959
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1957,
+      "iteration_id": "Iteration1957",
+      "cycle_id": "RE-C217",
+      "started_utc": "2026-11-12T14:17:09.884590+00:00"
+    },
+    {
+      "iteration": 1958,
+      "iteration_id": "Iteration1958",
+      "cycle_id": "RE-C217",
+      "started_utc": "2026-11-12T14:28:54.900530+00:00"
+    },
+    {
+      "iteration": 1959,
+      "iteration_id": "Iteration1959",
+      "cycle_id": "RE-C217",
+      "started_utc": "2026-11-12T14:34:35.339486+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1957,
+      "iteration_id": "Iteration1957",
+      "cycle_id": "RE-C217",
+      "outcome": "completed",
+      "body_sha256": "ff2302c844e5b1d417efd78e215b8b2d521f1f0b614b47e87cb3f0a09a973470"
+    },
+    {
+      "iteration": 1958,
+      "iteration_id": "Iteration1958",
+      "cycle_id": "RE-C217",
+      "outcome": "completed",
+      "body_sha256": "ab57fcef30af0fe6341d00fc022fdbfaa5ce5b5731e9b8df62d1a68a5a513e08"
+    },
+    {
+      "iteration": 1959,
+      "iteration_id": "Iteration1959",
+      "cycle_id": "RE-C217",
+      "outcome": "completed",
+      "body_sha256": "bbf8f884b9f52922f2192375163ef1784b92a933d97f948b83bb5345fb5bca3e"
+    }
+  ],
+  "review_path": "reviews/review-RE-C217-r1.md",
+  "review_sha256": "2ed7d78e581cb37be555ba51932f7be1dacf6705237e55818c57720ec2ddbc5a",
+  "reviewer_verification_path": "reviews/archive/RE-C217/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "9b1d6b3be497e1b497b0d06018eb1eb47ac4328dc6c3c67a18c1266f1a0664cf",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C217/task-plan-r1.md",
+      "sha256": "9733826869c6c3eb40208f2c824ba60b9baea98e49693284a64871885425f5b3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C217/iteration-reports.md",
+      "sha256": "370bec27249248d428a97dc331060268947489c0c2f26cc9906941d382d139bc"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at exercised source-backed PORT_ONLY map scope",
+    "2": "partial: read/refusal projection equal; selected clear diagonal; no current independent declaration/Player id",
+    "3": "partial: core dialogue/open-page/Restart/fresh route works; map-selected clear cardinal absent",
+    "4": "partial: stored regeneration/adjacency and present-run joins useful; declaration/prelaunch, guards, all-read and orientation/inversion controls incomplete"
+  },
+  "preservation": "Final plan and all three starts/report bodies byte-verbatim; canonical LF-normalized strip body hashes checked; product/evidence/raw/control/prior-verdict bytes untouched.",
+  "successor": {
+    "cycle_id": "RE-C218",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded read-only speaker route planning consumed by ordinary walking and offered interaction",
+    "global_milestone": "G2",
+    "baseline_iteration": 1959,
+    "review_baseline": 1959,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C217-r1.md"
+  },
+  "successor_next_iteration": 1960,
+  "successor_review_by": 1963
+}

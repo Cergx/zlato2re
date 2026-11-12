@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-12T14:39:31.853949+00:00",
+  "scope": "Read-only retained source/artifact analysis; no product, harness, tests, builds, game, probes or agents launched. UTF-8 decoded explicitly.",
+  "manifest": "runs/iteration1959-c217/canonical-r3/main.manifest.json",
+  "pid": 14480,
+  "commands": 22,
+  "map_joins": [
+    {
+      "seq": 1,
+      "center": [
+        1200,
+        567
+      ],
+      "center_matches_boundary": true,
+      "nearest_matches_boundary": true,
+      "rows": 13,
+      "widths": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "center_blocked_matches_boundary": true,
+      "preserved": true
+    },
+    {
+      "seq": 3,
+      "center": [
+        1200,
+        507
+      ],
+      "center_matches_boundary": true,
+      "nearest_matches_boundary": true,
+      "rows": 13,
+      "widths": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "center_blocked_matches_boundary": true,
+      "preserved": true
+    },
+    {
+      "seq": 13,
+      "center": [
+        1248,
+        567
+      ],
+      "center_matches_boundary": true,
+      "nearest_matches_boundary": true,
+      "rows": 13,
+      "widths": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "center_blocked_matches_boundary": true,
+      "preserved": true
+    },
+    {
+      "seq": 18,
+      "center": [
+        1200,
+        567
+      ],
+      "center_matches_boundary": true,
+      "nearest_matches_boundary": true,
+      "rows": 13,
+      "widths": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "center_blocked_matches_boundary": true,
+      "preserved": true
+    }
+  ],
+  "offered_choices": [
+    {
+      "seq": 14,
+      "ordinal": 3,
+      "offered": 4391,
+      "executed": 4391,
+      "matches": true
+    },
+    {
+      "seq": 15,
+      "ordinal": 2,
+      "offered": 4462,
+      "executed": 4462,
+      "matches": true
+    },
+    {
+      "seq": 16,
+      "ordinal": 1,
+      "offered": 568,
+      "executed": 568,
+      "matches": true
+    },
+    {
+      "seq": 21,
+      "ordinal": 1,
+      "offered": 892,
+      "executed": 892,
+      "matches": true
+    }
+  ],
+  "spans": [
+    {
+      "seq": 1,
+      "command": "map",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 2,
+      "command": "walk 0 -1 5",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 3,
+      "command": "map",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 4,
+      "command": "walk 0 -1",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 5,
+      "command": "status",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 6,
+      "command": "walk 0 1 5",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 7,
+      "command": "walk -1 -1",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 8,
+      "command": "restart",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 9,
+      "command": "walk 1 0 1",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 10,
+      "command": "walk 1 0 3",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 11,
+      "command": "status",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 12,
+      "command": "open",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 13,
+      "command": "map",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 14,
+      "command": "choose 3",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 15,
+      "command": "choose 2",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 16,
+      "command": "choose 1",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 17,
+      "command": "restart",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 18,
+      "command": "map",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 19,
+      "command": "walk 1 0 4",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 20,
+      "command": "open",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 21,
+      "command": "choose 1",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    },
+    {
+      "seq": 22,
+      "command": "quit",
+      "physical_hash": true,
+      "physical_size": true,
+      "decoded_exact": true
+    }
+  ],
+  "stream_hashes": {
+    "stdin": true,
+    "stdout": true,
+    "stderr": true
+  },
+  "input_spans": true,
+  "physical_stdout_coverage": true,
+  "startup_bytes": 6299,
+  "all_read_pairs": {
+    "count": 6,
+    "equal": true
+  },
+  "all_refusal_pairs": {
+    "count": 1,
+    "equal": true
+  },
+  "adjacency": {
+    "count": 21,
+    "equal": true
+  },
+  "model_keys": [
+    "level",
+    "target",
+    "area_key",
+    "seed",
+    "allow_journey",
+    "publish_callable",
+    "invocation_identity",
+    "entry_point",
+    "committed",
+    "quest_requests",
+    "hero_owner_items",
+    "script_owners",
+    "party",
+    "party_result",
+    "policy_state",
+    "policy_result",
+    "view",
+    "closed_view",
+    "trade_preview",
+    "last_reply",
+    "published",
+    "last_clear_header",
+    "delivery",
+    "derived",
+    "walk_mode",
+    "walk_start",
+    "walk_origin_scene",
+    "walker_scene_is_live",
+    "origin_scene_is_live",
+    "prepared_walk_geometry_present",
+    "walker_player_present",
+    "presentation",
+    "checkpoint_path",
+    "resumed",
+    "walker"
+  ],
+  "file_maps": {
+    "count": 44,
+    "expected_count": 10,
+    "all_exact_configured_paths": true
+  },
+  "pins": {
+    "count": 42,
+    "all_current_match": true,
+    "pre_post_equal": true
+  },
+  "corrections": [
+    "Map-selected blocked single is cardinal (0,-1); clear single is diagonal(-1,-1), then Restart and fixed cardinal. No map-selected clear cardinal.",
+    "state-declaration.json is copied RE-C215/1953; current finite independent prelaunch declaration not established.",
+    "Verifier reconstructs another Player at center parsed from manifest; skips center glyph; does not bind header to observed live XY or compare physical streams.",
+    "3 controls are decoded-manifest record witnesses; map_glyph only replaces @; no wrong orientation or inverted blocked-glyph bite.",
+    "No observer Player object id, only presence, scene identity/alias and XY.",
+    "Evidence1959 future producer timestamp preserved, not review chronology."
+  ],
+  "retained_verifier": {
+    "passed": 10,
+    "failed": 0,
+    "not_rerun": true
+  },
+  "parent_tests": {
+    "passed": 195,
+    "source_iteration": 1957,
+    "not_rerun": true
+  },
+  "optimization": "UNMEASURED"
+}
