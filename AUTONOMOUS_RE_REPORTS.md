@@ -261,3 +261,18 @@ reader10084/25; verifier22/22; controls14/14; product/tests unchanged193/193.
 
 Limits: finite companion-route declaration; PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1953, "iteration_id": "Iteration1953", "cycle_id": "RE-C215", "started_utc": "2026-11-12T13:32:50.134988+00:00"} -->
+
+<!-- re-report {"iteration": 1953, "iteration_id": "Iteration1953", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "3cfe3555e3079bfa65f087eefe829fe6215c8e84860135871d07e04ecd8cb8d9"} -->
+# Iteration1953 — Typed successor gate; final r4 interval
+
+**Cycle:** RE-C215 r4/G5/N1. **Outcome:** completed.
+
+Verifier now checks exact boundary/successor populations BEFORE indexing; missing
+boundary/successor yields named finite_boundary_successors. 15 controls pass,
+including missing successor/boundary. Main25188/24; reader6360/25; verifier22/22;
+controls15/15; product/tests unchanged193/193.
+
+Limits: criteria3/4 partial at broader scope. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
