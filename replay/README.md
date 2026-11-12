@@ -311,7 +311,7 @@ pixel/cell and the nearest packaged speaker, `walk <dx> <dy> [count]` performs
 already-unambiguous goal; search limit is distinct from frontier exhaustion), and
 `open` resolves only the nearest speaker within the shared 6-cell rule; an
 equal-distance tie prints `nearest=ambiguous` in status and `open` refuses.
-At the l10_1 commander owner boundary, `save` writes a new schema12 walker-owner profile carrying the exact live walker XY; `load` and an explicit `--walk --resume-checkpoint` startup restore those coordinates page-free after strict owner/geometry validation. Existing schema3 documents remain non-positional. Remote `speaker` selection refuses in this mode. `travel` is supported for the
+At the l10_1 commander owner boundary, `save` writes a new schema12 walker-owner profile carrying the exact live walker XY; `load` and an explicit `--walk --resume-checkpoint` startup restore those coordinates page-free after strict owner/geometry validation. `checkpoint-info` also accepts this profile under --walk and prints validated SAVED origin/XY/step plus the owner without installing or adopting anything. Existing schema3 documents remain non-positional. Remote `speaker` selection refuses in this mode. `travel` is supported for the
 exact packaged l10_1<->l10_2 and l2_2_1->l2_1 edges: destination scene/player are
 prepared and footprint-validated before the coherent session install. The l2_1
 return entry 32,94 is refused because its footprint is blocked and the native

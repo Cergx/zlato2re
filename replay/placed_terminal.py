@@ -746,6 +746,14 @@ class PlacedTerminalSession(PlacedSession):
                          'progress is unchanged.')
             print('\n'.join(lines), file=stream)
             return
+        if info.get('profile') == 'walker_owner':
+            walker = info['walker']
+            lines.extend([
+                '  saved walker (SAVED, NOT LIVE): level=%s target=%s '
+                'origin=%s xy=%s,%s step=%s'
+                % (walker['level'], walker['target'], walker['start'],
+                   walker['x'], walker['y'], walker['step']),
+            ])
         owner = document['owner']
         lines.extend([
             '  saved owner: person=%s world_level=%s rng_state_after_fill=%s'
@@ -1404,6 +1412,7 @@ class PlacedTerminalSession(PlacedSession):
                         self.walk_require_save_context()
                         if self._checkpoint_profile(require_owner=True) == 'owner':
                             size = self.walk_save_position(target)
+                            self.checkpoint_path = str(target)
                             saved = {'path': str(target), 'bytes': size,
                                      'committed': dict(self.committed),
                                      'profile': 'walker_owner'}

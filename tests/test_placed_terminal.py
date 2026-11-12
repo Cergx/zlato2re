@@ -315,6 +315,41 @@ class PlacedTerminalTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_walk_checkpoint_info_is_saved_read_only_and_positional(self):
+        import shutil
+        import tempfile
+        tmp = tempfile.mkdtemp(dir=os.path.join(ROOT, 'runs'))
+        try:
+            a = os.path.join(tmp, 'A.json')
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            session.walk_enable()
+            code, text = _run(
+                session,
+                'walk 1 0 4\nopen\nchoose 2\nchoose 1\nchoose 1\ndismiss\n'
+                'save "%s"\nwalk 0 1\ncheckpoint-info\ncheckpoint-info\n'
+                'status\n' % a)
+            self.assertEqual(code, 0)
+            self.assertGreaterEqual(text.count('saved walker (SAVED, NOT LIVE):'), 2)
+            self.assertIn('xy=2448,1125 step=12', text)
+            self.assertNotIn('xy=2448,1137 step=12', text)
+            self.assertIn('x=2448 y=1137', text)
+            self.assertEqual(session.checkpoint_path, os.path.abspath(a))
+            self.assertFalse(session.resumed)
+            self.assertEqual((session.walker.x, session.walker.y), (2448, 1137))
+            code, text = _run(session, 'load "%s"\ncheckpoint-info\nquit\n' % a)
+            self.assertEqual(code, 0)
+            self.assertIn('Resumed committed:', text)
+            self.assertIn('xy=2448,1125 step=12', text)
+            self.assertEqual((session.walker.x, session.walker.y), (2448, 1125))
+            # Non-walk consumers refuse positional inspection, not silently ignore it.
+            outside = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            outside.checkpoint_path = a
+            code, text = _run(outside, 'dismiss\ncheckpoint-info\nquit\n')
+            self.assertEqual(code, 0)
+            self.assertIn('walker-position profile requires --walk', text)
+        finally:
+            shutil.rmtree(tmp)
+
     def test_walk_route_plans_exact_speaker_as_executable_cardinal_commands(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         session.walk_enable()

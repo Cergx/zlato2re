@@ -1101,10 +1101,40 @@ class PlacedSession:
         path = placed_checkpoint.resolve_path(self.checkpoint_path)
         payload = placed_checkpoint.read_payload(path)
         profile = placed_checkpoint.document_profile(payload)
+        items, sdb = self._owner_paks_readonly()
+        if profile == placed_checkpoint.WALKER_OWNER_PROFILE:
+            if not getattr(self, 'walk_mode', False):
+                raise PlacedSessionRefused(
+                    'the walker-position profile requires --walk for inspection')
+            committed, _owner, walker = (
+                placed_checkpoint.decode_walker_owner_checkpoint(
+                    payload, self.identity(),
+                    self.owner_resource_blobs(readonly=True),
+                    self.session_values(),
+                    evaluation_digest=self.owner_evaluation_digest(),
+                    items_pak=items, sdb_pak=sdb))
+            if walker['level'] != self.level or tuple(walker['target']) != tuple(self.target):
+                raise PlacedSessionRefused(
+                    'saved walker target does not match this session')
+            if tuple(walker['start']) != tuple(self.walk_start):
+                raise PlacedSessionRefused(
+                    'saved walker origin does not match this session')
+            from scene_render import Player
+            prepared = Player(self.walk_scene, walker['x'], walker['y'])
+            if prepared.blocked(walker['x'], walker['y']):
+                raise PlacedSessionRefused(
+                    'saved walker position is blocked or outside the frame')
+            if (walker['x'] % 12 != self.walk_start[0] % 12
+                    or walker['y'] % 12 != self.walk_start[1] % 12):
+                raise PlacedSessionRefused(
+                    'saved walker position is off the 12px lattice')
+            document = placed_checkpoint._json_loads(payload)
+            return {'path': str(path), 'payload': payload, 'document': document,
+                    'committed': committed, 'walker': walker,
+                    'profile': 'walker_owner'}
         if profile != placed_checkpoint.OWNER_PROFILE:
             raise placed_checkpoint.PlacedCheckpointError(
                 'checkpoint profile %r is not supported' % profile)
-        items, sdb = self._owner_paks_readonly()
         document, committed, _owner = placed_checkpoint.decode_owner_checkpoint_info(
             payload, self.identity(), self.owner_resource_blobs(readonly=True),
             self.session_values(),

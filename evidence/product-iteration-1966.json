@@ -1,0 +1,27 @@
+{
+  "iteration": 1966,
+  "cycle_id": "RE-C220",
+  "revision": 1,
+  "recorded_utc": "2026-11-13T12:20:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1966
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_session.py",
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py",
+      "replay/README.md"
+    ],
+    "note": "checkpoint-info accepts schema12 under --walk, validates saved walker with geometry and prints SAVED XY/origin/step; no install; walk save now adopts checkpoint_path."
+  },
+  "measured": {
+    "actual": "main28888/24 repeated info saved1125 live1137, Load A, offered play; reader28212/13/adopt11904/4 same SHA; info_fault5056/5 refusal then same-child success; verifier9/9;controls3/3.",
+    "limits": [
+      "No native semantics. PORT_ONLY; optimization UNMEASURED."
+    ],
+    "checks": "198/198 terminal tests in571.864s; verifier9/9; controls3/3."
+  }
+}
