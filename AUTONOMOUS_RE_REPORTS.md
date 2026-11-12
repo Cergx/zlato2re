@@ -30,3 +30,11 @@ Added `map` for --walk: 13x13 around live walker, Player.blocked sampling, @ cen
 
 Actual main uses map output: center1200,567; five up; map edge center1200,507 with adjacent blocked; blocked step refused/unchanged; return; clear step; batch to Zemfira; open886/4391/4462/568; open-page map center1248,567; restart map1200,567; batch4; open886/892; quit. PID28224/22; verifier8/8; controls3/3; tests195/195. Map remains footprint-only, not pathfinding; PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1959, "iteration_id": "Iteration1959", "cycle_id": "RE-C217", "started_utc": "2026-11-12T14:34:35.339486+00:00"} -->
+
+<!-- re-report {"iteration": 1959, "iteration_id": "Iteration1959", "cycle_id": "RE-C217", "outcome": "completed", "body_sha256": "bbf8f884b9f52922f2192375163ef1784b92a933d97f948b83bb5345fb5bca3e"} -->
+# Iteration1959 — Exact map glyph/adjacency verification
+
+Verifier recomputes every displayed glyph from live Player.blocked at each map center and checks all command adjacency. Main14480/22; verifier10/10; controls3/3. Product/tests unchanged195/195. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
