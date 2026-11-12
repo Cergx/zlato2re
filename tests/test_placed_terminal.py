@@ -182,6 +182,37 @@ class PlacedTerminalTest(unittest.TestCase):
         view = session.walk_open()
         self.assertEqual(view['person_id'], 'L2_1.P143_Zemfira')
 
+    def test_walk_travel_stages_l2_forward_and_refuses_blocked_reverse_entry(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.walk_enable()
+        for _ in range(4):
+            session.walk_step(1, 0)
+        session.walk_open()
+        self.assertEqual(session.select_ordinal('3')['phrase_key'], 4394)
+        self.assertEqual(session.select_ordinal('2')['phrase_key'], 4512)
+        session.select_ordinal('1')
+        self.assertEqual(session.policy_state.stored(),
+                         {'policies': {'L2_1.P143_Zemfira': 0},
+                          'flags': {'L2_1.P143_Zemfira': 1}})
+        edge = session.walk_travel('L2_1', 'tg_exit_L2_1.scr')
+        self.assertEqual((edge['name'], edge['x'], edge['y'],
+                          edge['direction'], session.level),
+                         ('L2_1_e_L2_2_1', 49, 83, 5, 'l2_1'))
+        self.assertEqual((session.walker.x, session.walker.y), (588, 747))
+        self.assertIsNone(session.party)
+        self.assertEqual(session.policy_state.stored(),
+                         {'policies': {'L2_1.P143_Zemfira': 0},
+                          'flags': {'L2_1.P143_Zemfira': 1}})
+        with self.assertRaisesRegex(PlacedSessionRefused,
+                                    'blocked/out-of-frame debug footprint'):
+            session.walk_travel('L2_2_1', 'tg_exit_L2_2_1.scr')
+        self.assertEqual((session.level, session.walker.x, session.walker.y),
+                         ('l2_1', 588, 747))
+        self.assertIsNone(session.view)
+        self.assertEqual(session.policy_state.stored(),
+                         {'policies': {'L2_1.P143_Zemfira': 0},
+                          'flags': {'L2_1.P143_Zemfira': 1}})
+
     def test_the_authored_page_opens_and_shows_its_lines(self):
         session = _session()
         code, text = _run(session, 'quit\n')

@@ -46,3 +46,42 @@ control/test/build/desktop/agent/git and edited no STATE/status/RESULTS_RU/evide
 implementation/LOOP. Mode/STOP/pause/owner/roles/standing authorization unchanged;
 only operator clears STOP. No user-only prerequisite; UA-C023-ATTACH optional/
 deferred; UA-OMO-VERSION fulfilled. Project incomplete; optimization UNMEASURED.
+
+<!-- re-start {"iteration": 1930, "iteration_id": "Iteration1930", "cycle_id": "RE-C211", "started_utc": "2026-11-12T02:25:58.803367+00:00"} -->
+
+<!-- re-report {"iteration": 1930, "iteration_id": "Iteration1930", "cycle_id": "RE-C211", "outcome": "completed", "body_sha256": "26796878ec3d9ab1c1c29a37a4875396fd660cb2a5b24e82f3bcecfb6c1ed623"} -->
+# Iteration1930 — Walking reaches P55, but the packaged reverse entry is blocked
+
+**Cycle:** RE-C211 r1/G4/N4. **Outcome:** completed. Late begin disclosed.
+
+## Product
+
+Opt-in walker travel now accepts l2_2_1 and l2_1 with the same edge/entry/scene/
+Player staging; walk help now names all four supported levels.
+
+## Consumer
+
+Actual main PID25976/268 starts outside l2_2_1, walks four steps to Zemfira,
+earns code0/flag1 via4391/4462/568, shows public party code0 and discovers
+tg_exit_L2_1.scr. First forward travel is refused by the real destination-geometry
+fault; identical retry installs l2_1 entry49,83 at x588,y747. Party is unavailable
+while stored code0/flag1 is retained. 238 ordinary steps reach P55 distance0;
+open11654, choose4293, trade-page1 and trade-row1 bind MON_1_0_1/REF812. Reverse
+tg_exit_L2_2_1.scr refuses entry L2_2_1_e_L2_1(32,94): the exact Player footprint
+is blocked/out-of-frame and no alternate l2_1 edge exists. State remains at P55,
+policy retained. Restart returns original outside x1200, no page, fresh admitted
+roster and empty policy; walk/open886/offered892/quit.
+
+## Verification
+
+268 spans; raw stdout32170/stdin2447; 41 pins incl dialogue_delivery and exact l2
+travel/evaluator inputs; both exact scenes/digests and Player binding; verifier9/9;
+controls21/21 (1 baseline+20), canonical byte-identical; focused tests190/190 in542.233s.
+
+## Limits
+
+Acceptance2 unmet: blocked exact reverse entry prevents carrying the order back to
+Zemfira; Restart is fresh, not reunion. PORT_ONLY mover/travel; no native exit
+trigger/collision/AI/commerce. Criterion3/4 bounded. Desktop paused; optimization
+UNMEASURED.
+<!-- /re-report -->

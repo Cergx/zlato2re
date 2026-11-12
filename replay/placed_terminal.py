@@ -864,7 +864,7 @@ class PlacedTerminalSession(PlacedSession):
               'explicit/default invocation, and an in-session load never '
               'rebases it.', file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
-              'the packaged source. With --walk (l10_1 only) the session starts '
+              'the packaged source. With --walk (l10_1, l10_2, l2_1 or l2_2_1) the session starts '
               'outside reach with no page; walk <dx> <dy> performs one bounded '
               'PORT_ONLY Player step, status prints player cell/nearest, and open '
               'resolves only the nearest packaged speaker from live player XY. '
@@ -882,7 +882,7 @@ class PlacedTerminalSession(PlacedSession):
         walk_level = self.level.casefold()
         if walk_level not in self.WALK_ANCHORS:
             raise PlacedSessionRefused(
-                'walk mode supports only l10_1 and l2_2_1, not %s' % self.level)
+                'walk mode supports only l10_1, l10_2, l2_1 and l2_2_1, not %s' % self.level)
         from scene_render import Player, PERSON_UNIT, load_scene
         from interaction import REACH
         if getattr(self, 'walk_mode', False):
@@ -963,9 +963,9 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'cannot travel while a page is open; dismiss it first')
         target = str(target_level).casefold()
-        if target not in ('l10_1', 'l10_2'):
+        if target not in ('l10_1', 'l10_2', 'l2_1', 'l2_2_1'):
             raise PlacedSessionRefused(
-                'walk mode supports only l10_1/l10_2, not %s' % target)
+                'walk mode supports only l10_1/l10_2/l2_1/l2_2_1, not %s' % target)
         if not isinstance(script_name, str) or not script_name:
             raise PlacedSessionRefused(
                 'walk travel needs the exact packaged script token')

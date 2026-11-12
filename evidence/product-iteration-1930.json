@@ -1,0 +1,50 @@
+{
+  "iteration": 1930,
+  "cycle_id": "RE-C211",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T02:55:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1930},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_terminal.py", "tests/test_placed_terminal.py", "replay/README.md"],
+    "note": "Opt-in walker travel now accepts l2_2_1 and l2_1 in addition to l10_1/l10_2, reusing the same PlacedSession edge/entry/scene/Player staging. The actual main walk help now names all four supported levels. Forward l2_2_1 -> L2_1 installs the exact packaged entry and carries the stored Zemfira code0/flag1 policy; the exact reverse edge is refused because its packaged entry L2_2_1_e_L2_1(32,94) has a blocked/out-of-frame Player footprint."
+  },
+  "measured": {
+    "source": {
+      "forward_edge": "l2_2_1 tg_exit_L2_1.scr -> L2_1 entry L2_1_e_L2_2_1(49,83,5), scene4080x3060 grid170, entry Player unblocked.",
+      "p55": "L2_1.P55_Korchma_Trader1(233,155), four concatenated ordinary walks: 184 right,54 down, end x2796,y1395.",
+      "p55_page": "11654 offered4293/2661; choose4293 records trade request and previews scripts\\inventory\\inv009_armor_trader.inv; trade-page1/trade-row1 show MON_1_0_1 row reference812 and raw [1,10,100,500,1000].",
+      "reverse_edge": "l2_1 tg_exit_L2_2_1.scr -> L2_2_1 entry L2_2_1_e_L2_1(32,94,7), scene2496x1242 grid104, Player footprint at entry is blocked; no alternate l2_1 -> L2_2_1 edge exists in the packaged load-area table.",
+      "restart": "original l2_2_1 outside start x1200,y567, fresh admitted Zemfira roster, no stored policy."
+    },
+    "main": {
+      "pid": 25976, "exit": 0, "commands": 268,
+      "route": "Actual --walk main starts outside l2_2_1; four right steps reach nearest Zemfira; page886 code0/flag1 via4391/4462/568; public party code0. exits lists tg_exit_L2_1.scr entry49,83. First travel forward is refused by the reached destination-geometry fault; identical retry installs l2_1 at x588,y747. Party is unavailable while the stored code0/flag1 policy remains. 238 ordinary steps lead to nearest P55 distance0; open11654, choose4293, trade-page1 and trade-row1 bind MON_1_0_1. Reverse travel refuses the blocked packaged entry unchanged at P55, with policy retained. Restart returns original outside x1200 with no page, fresh admitted roster and empty policy; walk/open886/offered892/quit."
+    },
+    "fault": {
+      "event": "destination_geometry_fault",
+      "restored_before_raise": true,
+      "state_before_equals_after": true,
+      "scope": "The wrapper calls the real load_destination_scene for the exact forward edge, restores the callable before raising, and emits refusal only."
+    },
+    "artifacts": {
+      "spans": "268 physical command spans including quit; raw stdout32170 bytes, stdin2447 bytes, startup captured.",
+      "pins": "41 exact current product/harness/Pak/Saves/host pins including dialogue_delivery.py and all named l2 travel/evaluator inputs.",
+      "scenes": "Both exact scenes independently checked: l2_2_1 2496x1242 grid104 void69 and l2_1 4080x3060 grid170 void170, with void/lightmap digests and Player-scene binding.",
+      "verifier": {"path": "runs/iteration1930-c211/canonical/verify.json", "passed": 9, "failures": 0},
+      "controls": {"path": "runs/iteration1930-c211/controls/controls.json", "count": 21, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus twenty mutations"},
+      "tests": {"placed_terminal": "190/190 OK in 542.233s"}
+    },
+    "limits": [
+      "Acceptance2 is not met: the exact reverse packaged entry is blocked, so the carried order cannot return to Zemfira in this main; no alternate l2_1 -> L2_2_1 edge exists. Restart supplies a fresh admitted roster, not reunion.",
+      "Walking is PORT_ONLY fixed STEP/frame/void movement and explicit travel is selected from exits; no native exit trigger, native collision/pathfinding or live NPC movement.",
+      "P55 is a resource preview only; no stock, price, purchase, ownership, commerce or AI behavior.",
+      "Criterion3/4 remain bounded: owner absence is not explicitly sampled, evaluation caches/session text dimensions and full all-pair/type/exact-path/raw-string-to-byte guards are incomplete."
+    ]
+  },
+  "self_corrections": [
+    "Durable begin for Iteration1930 was recorded late after product/harness/canonical/controls work; the late start is disclosed and not backdated.",
+    "C210 canonical report's N1 was stale; C211 plan N4 is authoritative."
+  ]
+}
