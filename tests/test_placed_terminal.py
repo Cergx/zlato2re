@@ -171,6 +171,17 @@ class PlacedTerminalTest(unittest.TestCase):
         with self.assertRaises(Exception):
             session.walk_open()
 
+    def test_walk_mode_supports_l2_2_1_zemfira_anchor(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.walk_enable()
+        self.assertIn('nearest=none', session.walk_status())
+        for _ in range(4):
+            session.walk_step(1, 0)
+        self.assertIn('nearest=L2_1.P143_Zemfira@110,63 distance=6',
+                      session.walk_status())
+        view = session.walk_open()
+        self.assertEqual(view['person_id'], 'L2_1.P143_Zemfira')
+
     def test_the_authored_page_opens_and_shows_its_lines(self):
         session = _session()
         code, text = _run(session, 'quit\n')

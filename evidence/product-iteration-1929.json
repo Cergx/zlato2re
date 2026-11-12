@@ -1,0 +1,55 @@
+{
+  "iteration": 1929,
+  "cycle_id": "RE-C210",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T02:00:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1929},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_terminal.py", "tests/test_placed_terminal.py", "replay/README.md"],
+    "note": "The existing opt-in walker now supports l2_2_1 with its own declared outside start anchored on the packaged Zemfira placement (110,63). The same Player/nearest/open/party/session authority is reused. l10_1/l10_2 travel and commander save/load guards remain; l2_2_1 save/load refuse because no l10_1 commander is in reach."
+  },
+  "measured": {
+    "source": {
+      "placement": "L2_1.P143_Zemfira l2_2_1(110,63)",
+      "member": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs",
+      "start": "x1200 y567 cell100,63 blocked false nearest none",
+      "approach": "four Player steps to x1248 cell104 nearest Zemfira distance6",
+      "order": "page886 offered4391->4394 offered4462->4512 close568 gives code0/flag1",
+      "removal": "page886 offered6645->899 close900 removes the companion; page900 result3.0",
+      "reunion": "reopen page15090 already adds Zemfira before offered15088 close",
+      "changed_order": "page886 offered4391->4394 offered4443->9741 close568 gives code1/flag1"
+    },
+    "main": {
+      "pid": 26308, "exit": 0, "commands": 64,
+      "route": "Actual --walk main starts page-free outside; remote speaker and walk-with-page refuse; four steps; open886; code0 order; public party body shows Zemfira code0 flag1; l2_2_1 save/load refuse. Walks away/back; opens886, removal6645/900 hits the reached party preparation fault, only refusal; identical900 retry empties the roster. Public party body shows members none, companions0,total1 and inactive retained code0 flag1. Walks away/back; open15090 already adds exactly one member; party reads current member; offered15088 closes. Reopens886, changed4391/4443/568 yields code1 flag1. Restart returns outside x1200 no page with fresh admitted roster and no stored policy; four steps/open886/offered892 close, quit."
+    },
+    "fault": {
+      "event": "party_preparation_fault",
+      "commands": [{"command_id": 67108872, "person": "L2_1.P143_Zemfira", "result": 3.0}],
+      "roster_after_preparation": [],
+      "result_after_preparation": 3.0,
+      "restored_before_raise": true,
+      "state_before_equals_after": true
+    },
+    "artifacts": {
+      "spans": "64 physical command spans including quit.",
+      "pins": "40 exact product/harness/Pak/Saves/host pins including party.py, scene_render, interaction, persons.pak, inv_reader/host_data/sdb_text.",
+      "model": "Exact 27-key model, 7-key walker, 9-key scene; l2_2_1 2496x1242 grid104/rows69/void69 with bound void/lightmap SHA; player-scene id binding.",
+      "files": "Exactly ten configured save maps at every boundary; no walk-A-refused file exists.",
+      "verifier": {"path": "runs/iteration1929-c210/canonical/verify.json", "passed": 7, "failures": 0},
+      "controls": {"path": "runs/iteration1929-c210/controls/controls.json", "count": 20, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus nineteen mutations"},
+      "tests": {"placed_terminal": "189/189 OK in 541.038s"}
+    },
+    "limits": [
+      "Walking is a PORT_ONLY fixed STEP/frame/void mover; no native collision/pathfinding/admission. Zemfira is a static packaged interaction anchor after removal; reentry add-back is authored producer behavior.",
+      "Starting roster is already PORT_ONLY admitted from packaged party authority, not natural proximity recruitment. Removal/reentry timing is the shared source behavior.",
+      "Code0 FLEE and code1 POLICY_SET are stored policy readouts; no AI/follow/formation/combat behavior.",
+      "No save/resume/new profile; l2_2_1 save/load refuse. Restart is a PORT_ONLY lifecycle reset with no page."
+    ]
+  },
+  "self_corrections": [
+    "Durable begin 2026-11-12T01:31:59Z preceded product/harness work."
+  ]
+}

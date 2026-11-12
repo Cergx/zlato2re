@@ -875,20 +875,23 @@ class PlacedTerminalSession(PlacedSession):
     # -- loop --------------------------------------------------------------
     # -- opt-in PORT_ONLY walking mode ------------------------------------
     COMMANDER = (210, 125)
+    WALK_ANCHORS = {'l10_1': (210, 125), 'l2_2_1': (110, 63)}
 
     def walk_enable(self):
         """Attach one bounded debug mover at the declared outside-reach start."""
-        if self.level.casefold() != 'l10_1':
+        walk_level = self.level.casefold()
+        if walk_level not in self.WALK_ANCHORS:
             raise PlacedSessionRefused(
-                'walk mode currently supports only l10_1, not %s' % self.level)
+                'walk mode supports only l10_1 and l2_2_1, not %s' % self.level)
         from scene_render import Player, PERSON_UNIT, load_scene
         from interaction import REACH
         if getattr(self, 'walk_mode', False):
             raise PlacedSessionRefused('walk mode is already enabled')
-        scene = load_scene(self.levels, 'l10_1', self.levels, self.scripts, None)
+        anchor = self.WALK_ANCHORS[walk_level]
+        scene = load_scene(self.levels, walk_level, self.levels, self.scripts, None)
         steps = (REACH + 24) // Player.STEP
-        x = self.COMMANDER[0] * PERSON_UNIT[0] - steps * Player.STEP
-        y = self.COMMANDER[1] * PERSON_UNIT[1]
+        x = anchor[0] * PERSON_UNIT[0] - steps * Player.STEP
+        y = anchor[1] * PERSON_UNIT[1]
         self.walk_scene = scene
         self.walk_origin_scene = scene
         self.walker = Player(scene, x, y)

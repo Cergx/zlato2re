@@ -43,3 +43,40 @@ controls/tests/build/desktop/agent and edited no STATE/status/RESULTS_RU/evidenc
 implementation/LOOP. Mode/STOP/pause/owner/roles/standing authorization unchanged;
 only operator clears STOP. No user-only prerequisite; UA-C023-ATTACH optional/
 deferred; UA-OMO-VERSION fulfilled. Project incomplete; optimization UNMEASURED.
+
+<!-- re-start {"iteration": 1929, "iteration_id": "Iteration1929", "cycle_id": "RE-C210", "started_utc": "2026-11-12T01:31:59.382693+00:00"} -->
+
+<!-- re-report {"iteration": 1929, "iteration_id": "Iteration1929", "cycle_id": "RE-C210", "outcome": "completed", "body_sha256": "e73133e3f0475ce94c7da56de2231b2c51bdf33fe4c105d54c2fbcaa49e3683e"} -->
+# Iteration1929 — Walking reaches Zemfira's removal and reunion
+
+**Cycle:** RE-C210 r1/G2/N1. **Begin:** 2026-11-12T01:31:59Z. **Outcome:** completed.
+
+## Product
+
+The existing opt-in walker now supports l2_2_1 with a declared outside start
+anchored on Zemfira(110,63). It reuses the same Player/nearest/open/party/session
+authority; l10 travel and commander save/load guards remain.
+
+## Consumer
+
+Actual main PID26308/64 starts page-free outside (x1200/cell100), refuses remote
+speaker and walk-with-page, walks four steps to nearest Zemfira, opens886, earns
+code0/flag1 via4391/4462/568 and shows the public party body. It refuses l2_2_1
+save/load. Away/back, opens886, removal6645/900 reaches party preparation: the
+real method prepared empty/result3.0, restored itself before raising, refusal-only
+and state equal; identical retry empties the roster. Public body shows members none,
+count0,total1 and inactive code0/flag1. Away/back, open15090 already adds exactly
+one member; offered15088 closes. Changed4391/4443/568 yields code1/flag1. Restart
+returns outside no page with fresh admitted roster/no policy; walk/open886/offered
+play then quit.
+
+## Verification
+
+64 spans;40 pins including party/scene/evaluator inputs; exact27/7/9 model maps
+with l2_2_1 scene digests; ten-save maps; verifier7/7; controls20/20 (1 baseline+
+19), canonical byte-identical; focused tests189/189 in541.038s.
+
+PORT_ONLY mover and static anchor; starting roster is packaged admission, not
+walking recruitment. No AI/follow/combat/world save. Desktop paused; optimization
+UNMEASURED.
+<!-- /re-report -->
