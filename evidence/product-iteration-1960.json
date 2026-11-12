@@ -1,0 +1,27 @@
+{
+  "iteration": 1960,
+  "cycle_id": "RE-C218",
+  "revision": 1,
+  "recorded_utc": "2026-11-13T06:20:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1960
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py",
+      "replay/README.md"
+    ],
+    "note": "route <speaker-id>: deterministic BFS cardinal12px, exact nearest goal, cap65536, coalesced walk commands; read-only."
+  },
+  "measured": {
+    "stars": "l10 commander route source2400,1125 endpoint2448,1125 steps4; l2 Zemfira1200,567->1248,567 steps4; zero-step goal; open-page/no-walk/unknown/extra refusals.",
+    "limits": [
+      "PORT_ONLY footprint; no native navigation; actual main consumer pending.",
+      "No actual held consumer yet; full discover timeout disclosed."
+    ],
+    "checks": "196/196 terminal tests in561.237s; full discover timed out at1200s before completion (not counted as pass)."
+  }
+}

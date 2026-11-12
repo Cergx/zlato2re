@@ -275,6 +275,47 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('map is available only with --walk', text)
 
+    def test_walk_route_plans_exact_speaker_as_executable_cardinal_commands(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.walk_enable()
+        before = (session.walker.x, session.walker.y, session.view)
+        body = session.walk_route('L10.P540_Turbernian_Commander')
+        self.assertEqual(before, (session.walker.x, session.walker.y, session.view))
+        self.assertEqual(body, session.walk_route('L10.P540_Turbernian_Commander'))
+        lines = body.splitlines()
+        self.assertIn('level=l10_1 source=2400,1125', lines[0])
+        self.assertIn('speaker=L10.P540_Turbernian_Commander packaged=210,125', lines[0])
+        self.assertIn('endpoint=2448,1125 steps=4 PORT_ONLY footprint-only', lines[0])
+        self.assertEqual(lines[1:], ['walk 1 0 4'])
+        for line in lines[1:]:
+            _, dx, dy, count = line.split()
+            session.walk_run(int(dx), int(dy), int(count))
+        self.assertEqual((session.walker.x, session.walker.y), (2448, 1125))
+        self.assertIn('nearest=L10.P540_Turbernian_Commander@210,125 distance=6',
+                      session.walk_status())
+        # At an unambiguous goal the explicit result is zero steps.
+        zero = session.walk_route('L10.P540_Turbernian_Commander')
+        self.assertIn('steps=0', zero.splitlines()[0])
+        self.assertEqual(zero.splitlines()[1:], [])
+        # Open-page and non-walk requests refuse before planning.
+        view = session.walk_open()
+        page_key = view['phrase_key']
+        code, text = _run(session, 'route L10.P540_Turbernian_Commander\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('cannot route while a page is open', text)
+        self.assertEqual(session.view['phrase_key'], page_key)
+        outside = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        code, text = _run(outside, 'route L10.P540_Turbernian_Commander\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('route is available only with --walk', text)
+        arg_session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        arg_session.walk_enable()
+        code, text = _run(arg_session, 'route L10.P540_Turbernian_Commander extra\n'
+                                      'route L10.Nope\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('use route <speaker-id>', text)
+        self.assertIn('is not present in the current level', text)
+
     def test_walk_optional_count_runs_bounded_same_player_steps(self):
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.walk_enable()

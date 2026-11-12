@@ -16,3 +16,11 @@ then ONE verified acknowledged closed-C217 reporter with fresh parent recorded_u
 before1960. New path planning is deliberate PORT_ONLY, not native navigation/AI.
 Background only; desktop terminally paused; STOP/mode/pause/owner/roles unchanged.
 No user-only prerequisite; optimization UNMEASURED; project_complete:false.
+
+<!-- re-start {"iteration": 1960, "iteration_id": "Iteration1960", "cycle_id": "RE-C218", "started_utc": "2026-11-12T14:48:30.176011+00:00"} -->
+
+<!-- re-report {"iteration": 1960, "iteration_id": "Iteration1960", "cycle_id": "RE-C218", "outcome": "completed", "body_sha256": "214ae5a943394a1482381f9e9fff5fef0a16c9793a51a6ac7e7af120ee439a3e"} -->
+# Iteration1960 — Read-only route planner
+
+Added `route <speaker-id>`: exact current-level ID, read-only deterministic cardinal BFS on the same12px `Player.blocked` footprint, fixed cap65536, exact-nearest goal, zero steps at goal, coalesced `walk` commands<=256. Open-page/no-walk/unknown/extra/start-blocked/frontier/limit refusals distinct. Focused regression and README. Terminal module196/196 in561.237s; full discover timed out at1200s and is not claimed. Actual held consumer pending. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->

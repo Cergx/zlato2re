@@ -865,7 +865,8 @@ class PlacedTerminalSession(PlacedSession):
               'rebases it.', file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
               'the packaged source. With --walk (l10_1, l10_2, l2_1 or l2_2_1) the session starts '
-              'outside reach with no page; map prints a 13x13 current-footprint view; '
+              'outside reach with no page; map prints a 13x13 current-footprint view, '
+              'route <speaker-id> plans a bounded cardinal walk-command route; '
               'walk <dx> <dy> [count] performs bounded '
               'PORT_ONLY Player step (optional count 1..256), status prints player cell/nearest, and open '
               'resolves only the nearest packaged speaker from live player XY. '
@@ -999,9 +1000,96 @@ class PlacedTerminalSession(PlacedSession):
     def walk_nearest(self):
         from placed_dialogue import nearest_placed_person
         from sef_text import level_inhabitants
+        from dialogue_entry import DialogueEntryError
         rows = level_inhabitants(self.levels, self.level)
         cell = (self.walker.x // 12, self.walker.y // 9)
         return cell, nearest_placed_person(rows, cell, max_distance=6)
+
+    def walk_route(self, speaker_id):
+        """Plan a bounded cardinal route to an anchor whose open selects exactly speaker_id."""
+        if self.view is not None:
+            raise PlacedSessionRefused('cannot route while a page is open; dismiss it first')
+        from collections import deque
+        from placed_dialogue import nearest_placed_person
+        from sef_text import level_inhabitants
+        from dialogue_entry import DialogueEntryError
+        from scene_render import Player
+        rows = level_inhabitants(self.levels, self.level)
+        matches = [row for row in rows if row[0] == speaker_id]
+        if not matches:
+            raise PlacedSessionRefused(
+                'speaker %r is not present in the current level' % speaker_id)
+        if len(matches) > 1:
+            raise PlacedSessionRefused(
+                'speaker %r is ambiguous in the current level' % speaker_id)
+        target_row = matches[0]
+        sx, sy = self.walker.x, self.walker.y
+        if self.walker.blocked(sx, sy):
+            raise PlacedSessionRefused('the current player anchor is blocked')
+        def goal(x, y):
+            try:
+                row = nearest_placed_person(rows, (x // 12, y // 9), 6)
+            except DialogueEntryError:
+                return False
+            return row is not None and row[0] == speaker_id
+        start = (sx, sy)
+        if goal(sx, sy):
+            parent = {start: None}
+            end = start
+        else:
+            parent = {start: None}
+            queue = deque([start])
+            end = None
+            limit = False
+            while queue:
+                x, y = queue.popleft()
+                for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+                    nxt = (x + dx * Player.STEP, y + dy * Player.STEP)
+                    if nxt in parent:
+                        continue
+                    if len(parent) >= 65536:
+                        limit = True
+                        break
+                    if self.walker.blocked(*nxt):
+                        continue
+                    parent[nxt] = (x, y)
+                    if goal(*nxt):
+                        end = nxt
+                        break
+                    queue.append(nxt)
+                if end is not None or limit:
+                    break
+            if end is None:
+                if limit:
+                    raise PlacedSessionRefused(
+                        'route search reached the 65536-anchor limit; not proven impossible')
+                raise PlacedSessionRefused(
+                    'no cardinal route to speaker %r under the current footprint' % speaker_id)
+        steps = []
+        node = end
+        while parent[node] is not None:
+            px, py = parent[node]
+            steps.append(((node[0] - px) // Player.STEP, (node[1] - py) // Player.STEP))
+            node = (px, py)
+        steps.reverse()
+        runs = []
+        for dx, dy in steps:
+            if runs and runs[-1][0] == dx and runs[-1][1] == dy:
+                runs[-1][2] += 1
+            else:
+                runs.append([dx, dy, 1])
+        commands = []
+        for dx, dy, count in runs:
+            remaining = count
+            while remaining:
+                n = min(remaining, 256)
+                commands.append('walk %d %d %d' % (dx, dy, n))
+                remaining -= n
+        lines = ['Route: level=%s source=%d,%d speaker=%s packaged=%d,%d endpoint=%d,%d steps=%d PORT_ONLY footprint-only'
+                 % (self.level, sx, sy, speaker_id, target_row[1][0], target_row[1][1],
+                    end[0], end[1], len(steps))]
+        lines.extend(commands)
+        return '\n'.join(lines)
 
     def walk_map(self):
         """A fixed 13x13 PORT_ONLY footprint map around the current walker."""
@@ -1521,6 +1609,22 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
                     print(status, file=stdout)
+                continue
+            if folded == 'route' or folded.startswith('route '):
+                if not getattr(self, 'walk_mode', False):
+                    print('Refused: route is available only with --walk; state unchanged.',
+                          file=stdout)
+                    continue
+                parts = command.split()
+                if len(parts) != 2:
+                    print('Refused: use route <speaker-id>; state unchanged.', file=stdout)
+                    continue
+                try:
+                    body = self.walk_route(parts[1])
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                else:
+                    print(body, file=stdout)
                 continue
             if folded == 'map' or folded.startswith('map '):
                 if not getattr(self, 'walk_mode', False):

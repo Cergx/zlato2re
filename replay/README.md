@@ -305,7 +305,10 @@ pixel/cell and the nearest packaged speaker, `walk <dx> <dy> [count]` performs
 1..256 bounded `scene_render.Player` steps over the decoded level frame/void mask
 (stop at the first fully blocked step; omitted count keeps one-step behavior),
 `map` prints a fixed 13x13 PORT_ONLY footprint view (`@` current, `#` blocked,
-`.` accepted) with a separate center-blocked field, and
+`.` accepted) with a separate center-blocked field,
+`route <speaker-id>` plans a deterministic bounded cardinal route on the same
+12px footprint lattice and prints executable `walk` commands (zero steps at an
+already-unambiguous goal; search limit is distinct from frontier exhaustion), and
 `open` resolves only the nearest speaker within the shared 6-cell rule; an
 equal-distance tie prints `nearest=ambiguous` in status and `open` refuses.
 Remote `speaker` selection refuses in this mode. `travel` is supported for the
