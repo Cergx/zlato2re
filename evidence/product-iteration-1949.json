@@ -1,0 +1,40 @@
+{
+  "iteration": 1949,
+  "cycle_id": "RE-C215",
+  "revision": 2,
+  "recorded_utc": "2026-11-12T19:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1949},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {"files": [], "note": "Harness declaration/predicate milestone; product/tests unchanged."},
+  "measured": {
+    "per_process_declarations": {
+      "main": "A present87B/SHAef1f7986..., B absent; main fields area/seed/committed/policy/result/owner/entry/closed fields/delivery/presentation/walker start/scene dimensions+hashes",
+      "reader": "own state-declaration-reader.json before reader Popen: level/target/area/seed, empty party/result3/committed4/code0-flag1, no view/entry/owner, delivery/presentation, walker1200,567, A/B present; read-only"
+    },
+    "verifier": [
+      "Main declaration now compares every declared main field, not a selected subset.",
+      "Reader own declaration compares reader pre-state fields.",
+      "Physical spans: main24/reader25 with nonzero stdin/stdout and empty stderr.",
+      "Five strict payload events retained with exact path/bytes/SHA."
+    ],
+    "main": {"pid": 20484, "exit": 0, "commands": 24},
+    "reader": {"pid": 24116, "exit": 0, "commands": 25},
+    "documents": {
+      "A": {"bytes": 1044, "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"},
+      "B": {"bytes": 1049, "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"}
+    },
+    "artifacts": {
+      "new_directory": "runs/iteration1949-c215/",
+      "spans": "Main24 + reader25 = 49.",
+      "pins": "42 per process.",
+      "verifier": {"passed": 17, "failures": 0},
+      "controls": {"count": 12, "all_passed": true, "composition": "baseline plus A_eq_B, fault_missing, read_fault_missing, decl_party, decl_callable, reader_decl_party, main_decl_seed, payload_path, loadA_state, reader_pre_party, missing_boundary", "canonical_byte_identical": true},
+      "tests": "Product unchanged since Iteration1944; 193/193 in 553.386s remains current."
+    },
+    "limits": [
+      "Declarations cover the companion route's exposed snapshot fields; packaged text/source/evaluation remain excluded by pin identity and session-internal derived maps are not exposed by the current observer.",
+      "No new schema/XY/world/native parity; PORT_ONLY; optimization UNMEASURED."
+    ]
+  }
+}

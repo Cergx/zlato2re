@@ -170,3 +170,31 @@ byte-identical; product/tests unchanged (193/193 in553.386s).
 Broader derived-session dimension declaration remains outside; PORT_ONLY; no new
 schema/XY/world/native parity; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1949, "iteration_id": "Iteration1949", "cycle_id": "RE-C215", "started_utc": "2026-11-12T13:01:02.064921+00:00"} -->
+
+<!-- re-report {"iteration": 1949, "iteration_id": "Iteration1949", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "9b673a2174386819cc833224be08ce68bb6ce879ea8671e4aa84cdf3946f5a4a"} -->
+# Iteration1949 — Full per-process declarations and population controls
+
+**Cycle:** RE-C215 r2/G5/N3. **Outcome:** completed.
+
+## Harness
+
+Main declaration now binds every declared main field (area/seed/committed/policy/
+result/owner/entry/closed fields/delivery/presentation/walker start/scene dims+
+hashes). Reader gets its own read-only launch declaration before Popen with its
+initial state and A/B presence. Verifier checks all fields, physical spans and the
+five exact payload events. Controls add reader declaration, main seed and
+same-cardinality payload-path mutations.
+
+## Consumer
+
+Main20484/24; reader24116/25; A1044B/B1049B unchanged; verifier17/17; controls12/12
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+## Limits
+
+Session-internal derived maps/text are not exposed by the current observer and
+remain source-pinned exclusions; PORT_ONLY; no new schema/XY/world parity;
+optimization UNMEASURED.
+<!-- /re-report -->
