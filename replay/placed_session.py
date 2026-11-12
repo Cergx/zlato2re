@@ -151,6 +151,7 @@ class PlacedSession:
         # A travel-aware journey document may re-place the session at another
         # level, so only a consumer that can represent that opts in.
         self.allow_journey = False
+        self.resume_preparation = None
         self.publish = publish or placed_dialogue.present_placed_dialogue
 
     # -- source / identity -------------------------------------------------
@@ -1520,6 +1521,11 @@ class PlacedSession:
                 payload, identity, blobs,
                 self.session_values(), self.owner_evaluation_digest(),
                 items_pak=items, sdb_pak=sdb)
+            # Validate the consumer's fallible scene/Player preparation BEFORE
+            # any live session field moves. A geometry failure therefore leaves
+            # the old level/scene/player/effects intact.
+            if self.resume_preparation is not None:
+                self.resume_preparation(identity)
             self.level = identity['level']
             self.target = tuple(identity['target'])
             self.entry_point = identity['entry_point']
@@ -1528,6 +1534,17 @@ class PlacedSession:
             self.script_owners = script_owners
             self.checkpoint_path = path
             self.resumed = True
+            # A loaded document is not the page/receipt that preceded it.
+            self.view = None
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
+            self.party_result = None
+            self.policy_result = None
             return committed
         if profile == placed_checkpoint.COMPANION_PROFILE:
             context = self._checkpoint_profile(require_owner=False)

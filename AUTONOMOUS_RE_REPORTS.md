@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C214","revision":1,"review_baseline":1934,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C214","revision":2,"review_baseline":1935,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -65,4 +65,39 @@ byte-identical; full tests191/191 in550.789s.
 No read-side pre-install fault; re-entry is PORT_ONLY, not native XY. No new
 schema, world/paid persistence, native AI/world/commerce, P72/landing. Desktop
 paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1936, "iteration_id": "Iteration1936", "cycle_id": "RE-C214", "started_utc": "2026-11-12T06:38:52.952947+00:00"} -->
+
+<!-- re-report {"iteration": 1936, "iteration_id": "Iteration1936", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "20988c4c8fb5f2bc8dfa2348a100ad6b97a754dcc8c43250790b037b14f8c226"} -->
+# Iteration1936 — Atomic journey Load and receipt retirement
+
+**Cycle:** RE-C214 r2/G5/N3. **Outcome:** completed. Premature r2 work/late begin disclosed.
+
+## Product
+
+Journey resume now decodes the strict payload, then runs the consumer's fallible
+scene/Player preparation BEFORE moving any live session field. Successful install
+retires page/receipt/preview/presentation/delivery. The terminal wires that hook
+for walking loads; a geometry failure leaves the old level/scene/player intact.
+
+## Consumer
+
+Main PID5308/557 keeps r1's A/B saves and adds a read-side geometry fault: prepared
+l10_2 scene3600/player312,2493 while live remains l10_1/2592,1074; boundary equal,
+callable restored before raise. Immediate identical Load installs once at boundary
+284: level l10_2/entry312,2493/owner+1/L12=1/no page, with closed_view/last_reply/
+published/presentation cleared. P552/3285, return/7645=2, Restart/fresh, Quit.
+Reader PID25936/483 resumes passively and continues; explicit PID26288/10 restarts
+outside l10_1. A2027B/B2041B remain distinct.
+
+## Verification
+
+1050 spans;42 pins/process; verifier10/10; controls29/29 (1 baseline+28), canonical
+byte-identical; tests191/191 in551.344s.
+
+## Limits
+
+PORT_ONLY entry re-entry, not native XY. No new schema/world/paid/AI/commerce.
+Prelaunch/all-pair guards bounded. Desktop paused; optimization UNMEASURED.
 <!-- /re-report -->

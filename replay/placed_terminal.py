@@ -928,6 +928,21 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_mode = True
         return self.walk_status()
 
+    def prepare_walk_geometry(self, identity):
+        """Validate a journey destination scene/Player before session install."""
+        from scene_render import Player, PERSON_UNIT, load_scene
+        cell = identity['entry_point']
+        scene = load_scene(self.levels, identity['level'].casefold(),
+                           self.levels, self.scripts, None)
+        player = Player(scene, cell['x'] * PERSON_UNIT[0],
+                        cell['y'] * PERSON_UNIT[1])
+        if player.blocked(player.x, player.y):
+            raise PlacedSessionRefused(
+                'resumed entry %s has a blocked/out-of-frame debug footprint'
+                % cell['name'])
+        self._prepared_walk_geometry = (scene, player)
+        return scene, player
+
     def walk_resume_layout(self):
         """Re-enter the resumed journey at its exact packaged entry, page-free."""
         if not getattr(self, 'walk_mode', False):
@@ -935,16 +950,12 @@ class PlacedTerminalSession(PlacedSession):
         if self.entry_point is None:
             raise PlacedSessionRefused(
                 'the resumed document carries no packaged entry to re-enter')
-        from scene_render import Player, PERSON_UNIT, load_scene
-        scene = load_scene(self.levels, self.level.casefold(), self.levels,
-                           self.scripts, None)
-        cell = self.entry_point
-        player = Player(scene, cell['x'] * PERSON_UNIT[0],
-                        cell['y'] * PERSON_UNIT[1])
-        if player.blocked(player.x, player.y):
-            raise PlacedSessionRefused(
-                'resumed entry %s has a blocked/out-of-frame debug footprint'
-                % cell['name'])
+        prepared = getattr(self, '_prepared_walk_geometry', None)
+        if prepared is None:
+            prepared = self.prepare_walk_geometry(
+                {'level': self.level, 'entry_point': self.entry_point})
+        scene, player = prepared
+        self._prepared_walk_geometry = None
         self.walk_scene = scene
         self.walker = player
         if self.invocation_identity['level'].casefold() == self.level.casefold():
@@ -1202,6 +1213,7 @@ class PlacedTerminalSession(PlacedSession):
                 try:
                     if getattr(self, 'walk_mode', False):
                         self.walk_require_commander('load')
+                        self.resume_preparation = self.prepare_walk_geometry
                     committed = self.resume(path)
                     if getattr(self, 'walk_mode', False):
                         self.walk_resume_layout()
@@ -1519,6 +1531,8 @@ def main(argv=None):
         return 2
     if args.resume_checkpoint:
         try:
+            if args.walk:
+                session.resume_preparation = session.prepare_walk_geometry
             session.resume(args.resume_checkpoint)
         except (OSError, ValueError, PlacedSessionRefused,
                 placed_checkpoint.PlacedCheckpointError) as exc:

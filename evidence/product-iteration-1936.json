@@ -1,0 +1,54 @@
+{
+  "iteration": 1936,
+  "cycle_id": "RE-C214",
+  "revision": 2,
+  "recorded_utc": "2026-11-12T07:05:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1936},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_terminal.py", "replay/placed_session.py", "tests/test_placed_terminal.py", "replay/README.md"],
+    "note": "R2 repairs the walking journey transaction. Journey resume decodes the strict payload, then calls the consumer's fallible geometry preparation before any live session field moves; successful install retires the old page/receipt/preview/presentation/delivery. The terminal prepares scene/Player in that hook, so a geometry failure leaves the old level/scene/player intact. Save at the exact P552 end and spatial resume remain."
+  },
+  "measured": {
+    "read_fault": {
+      "event": "journey_geometry_preparation_fault",
+      "identity_level": "l10_2",
+      "prepared_scene_width": 3600,
+      "prepared_player": [312, 2493],
+      "old_live_level": "l10_1",
+      "old_live_player": [2592, 1074],
+      "state_before_equals_after": true,
+      "restored_before_raise": true,
+      "retry": "Identical next Load in the same PID installs once at boundary284."
+    },
+    "main": {
+      "pid": 5308, "exit": 0, "commands": 557,
+      "route": "Writer as r1 plus the read-side fault/retry. Load A boundary284 restores l10_2 entry312,2493, owner+1/L12=1, no page, and clears closed_view/last_reply/published/presentation mirror; ordinary P552/3285, return/7645=2, restart/fresh, Quit."
+    },
+    "reader": {"pid": 25936, "exit": 0, "commands": 483, "route": "Distinct passive resume at entry, P552/3285, return/7645=2, restart entry-cleared, fresh P552 play."},
+    "explicit": {"pid": 26288, "exit": 0, "commands": 10, "route": "Live entry but Restart returns explicit l10_1 outside x2400,1125 with no progress; fresh play."},
+    "documents": {
+      "A": {"bytes": 2027, "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"},
+      "B": {"bytes": 2041, "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"},
+      "distinct": true
+    },
+    "artifacts": {
+      "spans": "Main557 + reader483 + explicit10 = 1050 physical spans including quit.",
+      "pins": "42 exact current product/harness/Pak/Saves/host pins per process.",
+      "verifier": {"path": "runs/iteration1935-c214/canonical/verify.json", "passed": 10, "failures": 0},
+      "controls": {"path": "runs/iteration1935-c214/controls/controls.json", "count": 29, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus twenty-eight mutations"},
+      "tests": {"placed_terminal": "191/191 OK in 551.344s"}
+    },
+    "limits": [
+      "Player re-entry is PORT_ONLY at the packaged entry, not native XY/location restoration.",
+      "No new schema/profile, world/paid persistence, native AI/world/commerce, P72 or landing adjustment.",
+      "Prelaunch full dimension declaration and all-pair/raw-byte verifier guards remain bounded.",
+      "R2 substantive work began before applying the revision and Iteration1936 begin; the late begin/premature crossing is disclosed."
+    ]
+  },
+  "self_corrections": [
+    "The r1 limit 'no read-side fault' is repaired in r2: the fault occurs after strict decode and real scene/Player preparation but before session install, with immediate same-PID retry.",
+    "R1's stale receipt leak is repaired by successful-load retirement of closed_view/last_reply/published/header/presentation/delivery/preview."
+  ]
+}

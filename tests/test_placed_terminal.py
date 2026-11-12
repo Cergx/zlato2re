@@ -248,11 +248,33 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual((session.level, session.walker.x, session.walker.y),
                              ('l10_2', 312, 2493))
             self.assertIsNone(session.view)
+            self.assertIsNone(session.closed_view)
+            self.assertIsNone(session.last_reply)
+            self.assertIsNone(session.published)
+            self.assertIsNone(session.presentation.cached_id)
+            self.assertIsNone(session.presentation.mirror_id)
             self.assertEqual(session.committed, {'L12_Colonel_povtor': 1.0})
             self.assertEqual(
                 [(item.item_reference, item.amount)
                  for item in session.hero_owner.current_owner.items],
                 [(812, 1000), (532, 1)])
+            # A fallible consumer preparation must run BEFORE any session
+            # install: a refusal leaves the old level/owner/scalar intact.
+            session.walker.x, session.walker.y = 312, 2493
+            old = (session.level, dict(session.committed),
+                   [(item.item_reference, item.amount)
+                    for item in session.hero_owner.current_owner.items])
+            def fail(identity):
+                raise PlacedSessionRefused('simulated geometry failure')
+            session.resume_preparation = fail
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'simulated geometry failure'):
+                session.resume(path)
+            self.assertEqual(
+                (session.level, dict(session.committed),
+                 [(item.item_reference, item.amount)
+                  for item in session.hero_owner.current_owner.items]), old)
+            session.resume_preparation = session.prepare_walk_geometry
             reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
             reader.resume(path)
             reader.adopt_resumed_invocation()
