@@ -1,0 +1,54 @@
+{
+  "iteration": 1935,
+  "cycle_id": "RE-C214",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T05:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1935},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_terminal.py", "tests/test_placed_terminal.py", "replay/README.md"],
+    "note": "Spatial journey Save/Load integration. Walk save now accepts the closed commander or the exact journey P552 end; Load re-enters a resumed journey at its exact packaged entry with a prepared scene/Player and no page. Fresh walk_enable uses the invocation anchor for Restart and a resumed entry for an implicit journey launch. Help/docs corrected for the new capabilities."
+  },
+  "measured": {
+    "journey_documents": {
+      "A": {"bytes": 2027, "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069", "scalar": 1.0},
+      "B": {"bytes": 2041, "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660", "scalar": 2.0},
+      "distinct": true
+    },
+    "main": {
+      "pid": 18820, "exit": 0, "commands": 556,
+      "route": "Earns commander owner812/1000+532/1 and L12=1, travels/walks P552 and closes3285, saves A through the existing journey schema5. Returns, walks commander and writes L12=2, saves B, then Loads A at the commander: live level becomes l10_2, Player re-enters entry26,277, page is absent, owner+1 is restored. It walks P552/open/3285, returns, walks commander, writes L12=2, opens7649, Restart clears owner/committed/page, fresh approach/play, Quit."
+    },
+    "reader": {
+      "pid": 24524, "exit": 0, "commands": 483,
+      "route": "A distinct production --walk --resume-checkpoint A process is passively resumed before any page: cell26,277, no view, owner+1, L12=1. It walks P552/open/3285, returns commander/7645=2, Restart returns the reconstructed entry with no owner/committed/page, then walks P552 and plays again."
+    },
+    "explicit": {
+      "pid": 13224, "exit": 0, "commands": 10,
+      "route": "Explicit l10_1 invocation plus --resume-checkpoint A starts live at entry26,277, but Restart returns the explicit outside origin x2400,y1125 and clears progress; fresh four steps/open7807/7628/7632/Scalar1, Quit."
+    },
+    "fault": {
+      "event": "writer_replace_fault",
+      "target_before_bytes": 84,
+      "target_before_sha256": "0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+      "temporary_bytes": 2027,
+      "restored_before_raise": true,
+      "state_before_equals_after": true,
+      "retry": "Immediate identical Save A publishes 2027 bytes; the old target is preserved by the fault."
+    },
+    "artifacts": {
+      "spans": "Main556 + reader483 + explicit10 = 1049 physical spans including quit.",
+      "pins": "42 exact current product/harness/Pak/Saves/host pins per process, including reader_driver.",
+      "verifier": {"path": "runs/iteration1935-c214/canonical/verify.json", "passed": 9, "failures": 0},
+      "controls": {"path": "runs/iteration1935-c214/controls/controls.json", "count": 24, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus twenty-three mutations"},
+      "tests": {"placed_terminal": "191/191 OK in 550.789s"}
+    },
+    "limits": [
+      "No read-side fault after decoded payload + scene/Player preparation before product install was implemented; only the writer pre-replace fault is proven.",
+      "Player re-entry is PORT_ONLY at the packaged entry, not native XY/location restoration.",
+      "No new schema/profile, paid-owner/world persistence, native AI/world/commerce, P72 access or landing adjustment.",
+      "Prelaunch full dimension declaration and all-pair/raw-byte verifier guards remain bounded."
+    ]
+  }
+}

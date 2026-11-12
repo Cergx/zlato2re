@@ -868,9 +868,10 @@ class PlacedTerminalSession(PlacedSession):
               'outside reach with no page; walk <dx> <dy> performs one bounded '
               'PORT_ONLY Player step, status prints player cell/nearest, and open '
               'resolves only the nearest packaged speaker from live player XY. '
-              'Remote speaker selection and travel refuse in walk mode; save/load '
-              'require the closed commander context within reach; restart returns '
-              'to the declared outside start without opening a page.', file=stream)
+              'Remote speaker selection and travel refuse in walk mode; save '
+              'requires the closed commander or the journey P552 end within reach, '
+              'and load re-enters a resumed journey at its packaged entry with no '
+              'page; restart returns to the declared start without opening a page.', file=stream)
 
     # -- loop --------------------------------------------------------------
     # -- opt-in PORT_ONLY walking mode ------------------------------------
@@ -878,26 +879,96 @@ class PlacedTerminalSession(PlacedSession):
     WALK_ANCHORS = {'l10_1': (210, 125), 'l2_2_1': (110, 63)}
 
     def walk_enable(self):
-        """Attach one bounded debug mover at the declared outside-reach start."""
+        """Attach one bounded debug mover at the declared outside-reach start.
+
+        A strict resumed journey has no stored player XY. Its live scene/Player
+        are re-entered at the exact packaged entry (PORT_ONLY re-entry), while
+        an explicit original invocation keeps its own outside Restart origin.
+        """
         walk_level = self.level.casefold()
-        if walk_level not in self.WALK_ANCHORS:
-            raise PlacedSessionRefused(
-                'walk mode supports only l10_1, l10_2, l2_1 and l2_2_1, not %s' % self.level)
-        from scene_render import Player, PERSON_UNIT, load_scene
-        from interaction import REACH
         if getattr(self, 'walk_mode', False):
             raise PlacedSessionRefused('walk mode is already enabled')
-        anchor = self.WALK_ANCHORS[walk_level]
-        scene = load_scene(self.levels, walk_level, self.levels, self.scripts, None)
-        steps = (REACH + 24) // Player.STEP
-        x = anchor[0] * PERSON_UNIT[0] - steps * Player.STEP
-        y = anchor[1] * PERSON_UNIT[1]
-        self.walk_scene = scene
-        self.walk_origin_scene = scene
-        self.walker = Player(scene, x, y)
-        self.walk_start = (x, y)
+        from scene_render import Player, PERSON_UNIT, load_scene
+        from interaction import REACH
+        invocation = self.invocation_identity
+        origin_level = invocation['level'].casefold()
+        entry = self.entry_point if self.resumed else None
+        if entry is not None:
+            live_scene = load_scene(self.levels, walk_level, self.levels,
+                                    self.scripts, None)
+            live_player = Player(live_scene, entry['x'] * PERSON_UNIT[0],
+                                 entry['y'] * PERSON_UNIT[1])
+            if live_player.blocked(live_player.x, live_player.y):
+                raise PlacedSessionRefused(
+                    'resumed entry %s has a blocked/out-of-frame debug footprint'
+                    % entry['name'])
+        if origin_level in self.WALK_ANCHORS:
+            anchor = self.WALK_ANCHORS[origin_level]
+            origin_scene = load_scene(self.levels, origin_level, self.levels,
+                                      self.scripts, None)
+            steps = (REACH + 24) // Player.STEP
+            origin_x = anchor[0] * PERSON_UNIT[0] - steps * Player.STEP
+            origin_y = anchor[1] * PERSON_UNIT[1]
+        elif entry is not None and origin_level == walk_level:
+            origin_scene = live_scene
+            origin_x, origin_y = live_player.x, live_player.y
+        else:
+            raise PlacedSessionRefused(
+                'walk mode supports fresh anchors %s; resumed walk needs an exact '
+                'packaged entry for %s, not %s'
+                % (sorted(self.WALK_ANCHORS), self.level, self.invocation_identity['level']))
+        if entry is not None:
+            self.walk_scene = live_scene
+            self.walker = live_player
+        else:
+            self.walk_scene = origin_scene
+            self.walker = Player(origin_scene, origin_x, origin_y)
+        self.walk_origin_scene = origin_scene
+        self.walk_start = (origin_x, origin_y)
         self.walk_mode = True
         return self.walk_status()
+
+    def walk_resume_layout(self):
+        """Re-enter the resumed journey at its exact packaged entry, page-free."""
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('walk mode is not enabled')
+        if self.entry_point is None:
+            raise PlacedSessionRefused(
+                'the resumed document carries no packaged entry to re-enter')
+        from scene_render import Player, PERSON_UNIT, load_scene
+        scene = load_scene(self.levels, self.level.casefold(), self.levels,
+                           self.scripts, None)
+        cell = self.entry_point
+        player = Player(scene, cell['x'] * PERSON_UNIT[0],
+                        cell['y'] * PERSON_UNIT[1])
+        if player.blocked(player.x, player.y):
+            raise PlacedSessionRefused(
+                'resumed entry %s has a blocked/out-of-frame debug footprint'
+                % cell['name'])
+        self.walk_scene = scene
+        self.walker = player
+        if self.invocation_identity['level'].casefold() == self.level.casefold():
+            self.walk_origin_scene = scene
+            self.walk_start = (player.x, player.y)
+        return self.walk_status()
+
+    def walk_require_save_context(self):
+        """Save at the exact commander, or at the journey P552 end."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot save while a page is open; dismiss it first')
+        cell, row = self.walk_nearest()
+        if row is not None and tuple(row[1]) == self.COMMANDER:
+            return row
+        if (row is not None and row[0] == 'L10.P552_Debtor'
+                and tuple(row[1]) == (247, 129)
+                and self.level.casefold() == 'l10_2'
+                and self.entry_point is not None
+                and self._checkpoint_profile(require_owner=True) == 'journey'):
+            return row
+        raise PlacedSessionRefused(
+            'save requires the l10_1 commander or the journey P552 end within '
+            'reach; nearest is %s' % ('none' if row is None else row[0]))
 
     def walk_nearest(self):
         from placed_dialogue import nearest_placed_person
@@ -1107,7 +1178,7 @@ class PlacedTerminalSession(PlacedSession):
                         continue
                 try:
                     if getattr(self, 'walk_mode', False):
-                        self.walk_require_commander('save')
+                        self.walk_require_save_context()
                     saved = self.save(target)
                 except (PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError,
                         OSError, ValueError) as exc:
@@ -1132,6 +1203,8 @@ class PlacedTerminalSession(PlacedSession):
                     if getattr(self, 'walk_mode', False):
                         self.walk_require_commander('load')
                     committed = self.resume(path)
+                    if getattr(self, 'walk_mode', False):
+                        self.walk_resume_layout()
                 except (OSError, ValueError, PlacedSessionRefused,
                         placed_checkpoint.PlacedCheckpointError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
@@ -1426,7 +1499,7 @@ def main(argv=None):
     parser.add_argument('--resume-checkpoint', default=None,
                         help='consume this checkpoint before publishing any page')
     parser.add_argument('--walk', action='store_true',
-                        help='opt-in PORT_ONLY l10_1 walking/proximity mode')
+                        help='opt-in PORT_ONLY walking/proximity mode')
     args = parser.parse_args(argv)
     explicit_context = any(
         value is not None for value in

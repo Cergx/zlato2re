@@ -133,7 +133,7 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIn('reference=812 amount=1000', text)
         self.assertIn('reference=532 amount=1', text)
         self.assertIn('Saved ', text)
-        self.assertIn('save requires the l10_1 commander within reach', text)
+        self.assertIn('save requires the l10_1 commander or the journey P552 end within reach', text)
         self.assertIn('load requires the l10_1 commander within reach', text)
         self.assertIn('Restarted at the declared outside walk start; no page',
                       text)
@@ -212,6 +212,54 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual(session.policy_state.stored(),
                          {'policies': {'L2_1.P143_Zemfira': 0},
                           'flags': {'L2_1.P143_Zemfira': 1}})
+
+    def test_walk_save_load_journey_restores_entry_scene_and_owner(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.walk_enable()
+        for _ in range(4):
+            session.walk_step(1, 0)
+        session.walk_open()
+        for key in (7629, 7634, 7637):
+            self.assertEqual(session.select_ordinal(
+                str(session.view['reply_keys'].index(key) + 1))['kind']
+                in ('placed_dialogue', 'placed_close'), True)
+        session.dismiss()
+        session.walk_open()
+        for key in (7628, 7632):
+            session.select_ordinal(str(session.view['reply_keys'].index(key) + 1))
+        self.assertEqual(session.committed, {'L12_Colonel_povtor': 1.0})
+        session.walk_travel('L10_2', 'tg_exit_L10_2.scr')
+        session.walker.x, session.walker.y = 2892, 1221
+        view = session.walk_open()
+        self.assertEqual(view['phrase_key'], 1620)
+        session.select_ordinal(str(view['reply_keys'].index(3285) + 1))
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as td:
+            path = os.path.join(td, 'journey-A.json')
+            session.walk_require_save_context()
+            saved = session.save(path)
+            self.assertEqual(saved['profile'], 'journey')
+            self.assertGreater(saved['bytes'], 0)
+            session.walker.x, session.walker.y = 312, 2493
+            with self.assertRaisesRegex(PlacedSessionRefused, 'P552 end within reach'):
+                session.walk_require_save_context()
+            session.walker.x, session.walker.y = 2892, 1221
+            session.resume(path)
+            session.walk_resume_layout()
+            self.assertEqual((session.level, session.walker.x, session.walker.y),
+                             ('l10_2', 312, 2493))
+            self.assertIsNone(session.view)
+            self.assertEqual(session.committed, {'L12_Colonel_povtor': 1.0})
+            self.assertEqual(
+                [(item.item_reference, item.amount)
+                 for item in session.hero_owner.current_owner.items],
+                [(812, 1000), (532, 1)])
+            reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            reader.resume(path)
+            reader.adopt_resumed_invocation()
+            reader.walk_enable()
+            self.assertEqual((reader.level, reader.walker.x, reader.walker.y),
+                             ('l10_2', 312, 2493))
+            self.assertEqual(reader.walk_start, (312, 2493))
 
     def test_the_authored_page_opens_and_shows_its_lines(self):
         session = _session()

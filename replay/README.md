@@ -310,10 +310,10 @@ exact packaged l10_1<->l10_2 and l2_2_1->l2_1 edges: destination scene/player ar
 prepared and footprint-validated before the coherent session install. The l2_1
 return entry 32,94 is refused because its footprint is blocked and the native
 Server landing predicate inputs are unavailable, so no fallback landing is
-invented. `save`/`load`
-additionally require the closed l10_1 commander context within reach; `restart` returns to
-the outside start without publishing a page and without touching the checkpoint
-file. Player coordinates are a PORT_ONLY debug mover, not native collision,
+invented. `save` requires the closed l10_1 commander or the journey P552 end within reach;
+`load` requires the closed commander context and re-enters a resumed journey at
+its exact packaged entry with no page. `restart` returns to the declared start
+without publishing a page and without touching the checkpoint file. Player coordinates are a PORT_ONLY debug mover, not native collision,
 pathfinding or actor admission; schema-3 restore does not rewind player XY.
 
 `python -m replay.placed_terminal --level l10_1 --x 210 --y 125` can explicitly

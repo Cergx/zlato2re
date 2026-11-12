@@ -22,3 +22,47 @@ C212 remains BLOCKED;C211 remains PARTIAL; no retrospective acceptance.
 No C214 substantive start recorded. Parent alone appends begins/reports and aligns
 STATE/status. Background only;desktop terminally paused;STOP/mode/pause/ownership/
 roles/authorization unchanged. No user-only prerequisite;project_complete:false.
+
+<!-- re-start {"iteration": 1935, "iteration_id": "Iteration1935", "cycle_id": "RE-C214", "started_utc": "2026-11-12T04:48:24.802444+00:00"} -->
+
+<!-- re-report {"iteration": 1935, "iteration_id": "Iteration1935", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "0d519b3f5a30321e71cc899e2a3d2e6dfc0b453b435e7d385d0e93d9b012f30f"} -->
+# Iteration1935 — Spatial journey Save A/B, live Load A, walking resume
+
+**Cycle:** RE-C214 r1/G5/N4. **Outcome:** completed.
+
+## Product
+
+Walk Save now accepts the exact P552 journey end as well as the commander;
+journey Load re-enters at the exact packaged entry with a prepared scene/Player
+and no page. Implicit resume Restart starts at the reconstructed entry; explicit
+l10_1 invocation keeps its outside origin. Help/docs corrected.
+
+## Consumer
+
+Writer PID18820/556 earns owner+1, saves A at P552 through a pre-replace fault
+over an 84-byte old target (retry publishes 2027B SHA2ef3923c), returns/commander
+writes2/saves B 2041B SHA286a0613. It Loads A at the commander: level l10_2,
+Player312,2493, no page, owner+1/L12=1; walks P552/open/3285, returns/7645=2,
+reopens7649, Restart clears owner/committed/page, fresh play, Quit.
+
+Distinct reader PID24524/483 resumes A passively at entry26,277 with owner+1/no
+page, walks P552/3285, returns/7645=2, Restart entry-cleared, fresh P552 play.
+Explicit PID13224/10 starts live at entry but Restart returns x2400/l10_1 outside.
+
+## Fault
+
+Writer pre-replace fault records 84B old target/2027B temporary, restores the
+replace edge before raising, refusal-only/state-equal; identical retry saves once.
+No read-side fault after decode+geometry preparation was implemented.
+
+## Verification
+
+1049 spans;42 pins/process; verifier9/9; controls24/24 (1 baseline+23), canonical
+byte-identical; full tests191/191 in550.789s.
+
+## Limits
+
+No read-side pre-install fault; re-entry is PORT_ONLY, not native XY. No new
+schema, world/paid persistence, native AI/world/commerce, P72/landing. Desktop
+paused; optimization UNMEASURED.
+<!-- /re-report -->
