@@ -26,3 +26,11 @@ No C220 substantive start during strategic review.
 
 `checkpoint-info` accepts schema12 under --walk, strictly validates saved walker identity/origin/XY/step/lattice/frame/footprint plus owner/session/resources, and prints SAVED, NOT LIVE XY without install or path adoption. Walk Save now adopts its path. Actual main28888/24 kept saved1125 distinct from live1137, repeated inspection, then Load and offered play; readers28212/13 and11904/4 joined same SHA; info_fault5056/5 refused then same-child retry succeeded. Verifier9/9; controls3/3; tests198/198 in571.864s. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1967, "iteration_id": "Iteration1967", "cycle_id": "RE-C220", "started_utc": "2026-11-12T16:45:11.484849+00:00"} -->
+
+<!-- re-report {"iteration": 1967, "iteration_id": "Iteration1967", "cycle_id": "RE-C220", "outcome": "completed", "body_sha256": "a8455368d26f203b6b2237e43951a05065c01af5e46f7847dffba8c88ffd68fa"} -->
+# Iteration1967 — Inspection refusal coverage
+
+Actual refusals: no-current path and open-page refused by checkpoint-info with live XY/page preserved (PID9468/7); a foreign-profile document refused before install while A stayed byte-identical and live XY unchanged (PID29672/4). Verifier11/11; controls3/3; tests198/198 retained from1966. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
