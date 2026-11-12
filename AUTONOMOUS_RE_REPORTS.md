@@ -226,3 +226,22 @@ byte-identical; product/tests unchanged (193/193 in553.386s).
 Derived maps are digest-bound at pre-run identity, not expanded per entry.
 PORT_ONLY; no new schema/XY/world/native parity; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1951, "iteration_id": "Iteration1951", "cycle_id": "RE-C215", "started_utc": "2026-11-12T13:17:21.746935+00:00"} -->
+
+<!-- re-report {"iteration": 1951, "iteration_id": "Iteration1951", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "0262261895e0901fb2c239cf331e65e3df02c9bbc4b698c23b522eeba22a534c"} -->
+# Iteration1951 — Origin/player/file and raw-span declarations
+
+**Cycle:** RE-C215 r3/G5/N3. **Outcome:** completed.
+
+Snapshot adds walk mode/start, origin scene identity, prepared-geometry absence and
+walker presence. main/reader declarations bind them plus all ten saves + A/B
+path/present/bytes/hash. Verifier joins raw stdout/stdin span bytes and checks
+file contracts.
+
+Main28512/24; reader14568/25; A1044B/B1049B unchanged; verifier19/19; controls12/12
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+Limits: all-read named predicate and further same-size/dependent-successor controls
+remain. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->

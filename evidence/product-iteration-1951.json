@@ -1,0 +1,20 @@
+{
+  "iteration": 1951,
+  "cycle_id": "RE-C215",
+  "revision": 3,
+  "recorded_utc": "2026-11-12T21:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1951},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {"files": [], "note": "Observer/declaration/raw predicates; product/tests unchanged."},
+  "measured": {
+    "observer": "Snapshot adds walk_mode, walk_start, origin scene, live-scene identity booleans, absent prepared geometry and walker presence. Declarations bind them for main and reader.",
+    "files": "Declaration includes ten saves + A/B path/present/bytes/hash; main A initial87B, B absent; reader A/B present; verifier checks exact contracts and final A/B.",
+    "raw": "Raw span offsets join stdout bytes and stdin command bytes for both processes.",
+    "main": {"pid": 28512, "exit": 0, "commands": 24},
+    "reader": {"pid": 14568, "exit": 0, "commands": 25},
+    "documents": {"A": {"bytes": 1044, "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"}, "B": {"bytes": 1049, "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"}},
+    "artifacts": {"new_directory": "runs/iteration1951-c215/canonical-r3/", "spans": "Main24 + reader25 = 49", "pins": 42, "verifier": {"passed": 19, "failures": 0}, "controls": {"count": 12, "all_passed": true, "canonical_byte_identical": true}, "tests": "Product unchanged; 193/193 in553.386s remains current."},
+    "limits": ["All-read named predicate and additional same-size wrong-key/dependent-successor controls remain for r3 follow-up.", "PORT_ONLY; no new schema/XY/world/native parity; optimization UNMEASURED."]
+  }
+}
