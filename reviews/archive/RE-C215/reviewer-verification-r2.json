@@ -1,0 +1,403 @@
+{
+  "scope": "read-only retained artifacts and hashes; no product, harness, tests, or native execution",
+  "processes": {
+    "main": {
+      "pid": 24732,
+      "exit": 0,
+      "commands": 24,
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "derived",
+        "presentation",
+        "checkpoint_path",
+        "resumed",
+        "walker"
+      ],
+      "stream_hashes_match": true,
+      "startup_matches": true,
+      "physical_span_failures": [],
+      "complete_physical_coverage": true,
+      "offers": [
+        {
+          "command": 8,
+          "ordinal": 3,
+          "phrase": 4391,
+          "offered": true
+        },
+        {
+          "command": 9,
+          "ordinal": 2,
+          "phrase": 4462,
+          "offered": true
+        },
+        {
+          "command": 10,
+          "ordinal": 1,
+          "phrase": 568,
+          "offered": true
+        },
+        {
+          "command": 15,
+          "ordinal": 2,
+          "phrase": 6645,
+          "offered": true
+        },
+        {
+          "command": 16,
+          "ordinal": 1,
+          "phrase": 900,
+          "offered": true
+        }
+      ],
+      "read_commands": [
+        11,
+        17,
+        20,
+        22,
+        23
+      ],
+      "read_pairs_equal": true,
+      "refusal_commands": [
+        1,
+        7,
+        12
+      ],
+      "refusal_pairs_equal": true,
+      "adjacent_pairs": 23,
+      "adjacency_equal": true,
+      "pin_count": 42,
+      "pin_maps_equal": true,
+      "current_pin_mismatch": []
+    },
+    "reader": {
+      "pid": 27212,
+      "exit": 0,
+      "commands": 25,
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "derived",
+        "presentation",
+        "checkpoint_path",
+        "resumed",
+        "walker"
+      ],
+      "stream_hashes_match": true,
+      "startup_matches": true,
+      "physical_span_failures": [],
+      "complete_physical_coverage": true,
+      "offers": [
+        {
+          "command": 8,
+          "ordinal": 1,
+          "phrase": 15088,
+          "offered": true
+        },
+        {
+          "command": 10,
+          "ordinal": 3,
+          "phrase": 4391,
+          "offered": true
+        },
+        {
+          "command": 11,
+          "ordinal": 1,
+          "phrase": 4443,
+          "offered": true
+        },
+        {
+          "command": 12,
+          "ordinal": 1,
+          "phrase": 568,
+          "offered": true
+        },
+        {
+          "command": 21,
+          "ordinal": 1,
+          "phrase": 892,
+          "offered": true
+        }
+      ],
+      "read_commands": [
+        1,
+        7,
+        13,
+        15,
+        24
+      ],
+      "read_pairs_equal": true,
+      "refusal_commands": [
+        22
+      ],
+      "refusal_pairs_equal": true,
+      "adjacent_pairs": 24,
+      "adjacency_equal": true,
+      "pin_count": 42,
+      "pin_maps_equal": true,
+      "current_pin_mismatch": []
+    }
+  },
+  "files": {
+    "exact_paths_per_map": 12,
+    "maps": 98,
+    "mismatches": []
+  },
+  "payloads": {
+    "events": [
+      {
+        "process": "main",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1950-c215\\canonical-run2\\companion-current-A.json",
+        "bytes": 1044,
+        "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+      },
+      {
+        "process": "main",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1950-c215\\canonical-run2\\companion-removed-B.json",
+        "bytes": 1049,
+        "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"
+      },
+      {
+        "process": "reader",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1950-c215\\canonical-run2\\companion-removed-B.json",
+        "bytes": 1049,
+        "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"
+      },
+      {
+        "process": "reader",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1950-c215\\canonical-run2\\companion-current-A.json",
+        "bytes": 1044,
+        "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+      },
+      {
+        "process": "reader",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1950-c215\\canonical-run2\\companion-current-A.json",
+        "bytes": 1044,
+        "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+      }
+    ],
+    "exact_order_path_size_hash_match": true
+  },
+  "derived": {
+    "main_decl_matches_actual": true,
+    "reader_master_decl_matches_actual": true,
+    "reader_own_decl_matches_actual": true,
+    "retained_verifier_compares_main_derived": false,
+    "retained_verifier_compares_reader_own_derived": true
+  },
+  "prelaunch": {
+    "main": {
+      "argv_match": true,
+      "cwd_match": true,
+      "pins_match": true,
+      "prelaunch_revision": 1,
+      "reader_launch_not_checked_by_retained_verifier": false
+    },
+    "reader": {
+      "argv_match": true,
+      "cwd_match": true,
+      "pins_match": true,
+      "prelaunch_revision": 1,
+      "reader_launch_not_checked_by_retained_verifier": true
+    }
+  },
+  "controls": {
+    "aggregate_count": 12,
+    "baseline_count": 1,
+    "ordinary_record_mutations": 10,
+    "malformed_boundary_controls": 1,
+    "full_failure_details": [
+      {
+        "name": "base",
+        "failures": []
+      },
+      {
+        "name": "A_eq_B",
+        "failures": [
+          {
+            "check": "B_removed_schema8",
+            "passed": false,
+            "detail": "1044B"
+          },
+          {
+            "check": "A_B_byte_distinct",
+            "passed": false,
+            "detail": "A05d6a292 B05d6a292"
+          },
+          {
+            "check": "strict_payload_A_B_hashes",
+            "passed": false,
+            "detail": "5 events"
+          }
+        ]
+      },
+      {
+        "name": "fault_missing",
+        "failures": [
+          {
+            "check": "writer_pre_replace_fault_retry",
+            "passed": false,
+            "detail": "boundary12/13"
+          }
+        ]
+      },
+      {
+        "name": "read_fault_missing",
+        "failures": [
+          {
+            "check": "reader_companion_read_fault_retry_once",
+            "passed": false,
+            "detail": "A payload restored; boundary20/21 equal;22 installs"
+          }
+        ]
+      },
+      {
+        "name": "decl_party",
+        "failures": [
+          {
+            "check": "finite_companion_state_declaration",
+            "passed": false,
+            "detail": "main initial and reader B"
+          }
+        ]
+      },
+      {
+        "name": "decl_callable",
+        "failures": [
+          {
+            "check": "finite_companion_state_declaration",
+            "passed": false,
+            "detail": "main initial and reader B"
+          }
+        ]
+      },
+      {
+        "name": "reader_decl_party",
+        "failures": [
+          {
+            "check": "reader_own_launch_declaration",
+            "passed": false,
+            "detail": "reader pre-state"
+          }
+        ]
+      },
+      {
+        "name": "main_decl_seed",
+        "failures": [
+          {
+            "check": "finite_companion_state_declaration",
+            "passed": false,
+            "detail": "main initial and reader B"
+          }
+        ]
+      },
+      {
+        "name": "payload_path",
+        "failures": [
+          {
+            "check": "strict_payload_A_B_hashes",
+            "passed": false,
+            "detail": "5 events"
+          }
+        ]
+      },
+      {
+        "name": "loadA_state",
+        "failures": [
+          {
+            "check": "main_load_A_then_B_changed_state",
+            "passed": false,
+            "detail": "A19/B21"
+          },
+          {
+            "check": "all_command_adjacency",
+            "passed": false,
+            "detail": "main/reader"
+          }
+        ]
+      },
+      {
+        "name": "reader_pre_party",
+        "failures": [
+          {
+            "check": "passive_reader_B_before_open",
+            "passed": false,
+            "detail": "reader pre"
+          },
+          {
+            "check": "reader_own_launch_declaration",
+            "passed": false,
+            "detail": "reader pre-state"
+          },
+          {
+            "check": "finite_companion_state_declaration",
+            "passed": false,
+            "detail": "main initial and reader B"
+          }
+        ]
+      },
+      {
+        "name": "missing_boundary",
+        "failures": [
+          {
+            "check": "artifact_structure",
+            "passed": false,
+            "detail": "KeyError: 14"
+          }
+        ]
+      }
+    ],
+    "reported_canonical_byte_identical": true
+  },
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "original_acceptance": {
+    "1": "Supported at exercised PORT_ONLY spatial scope; no exhaustive unsupported-context/native parity claim.",
+    "2": "Supported finite passive reader/reunion/change, Restart/fresh offered execution before Load and Quit.",
+    "3": "Partial: actual recovery immediate, recorded read/refusal pairs equal, but incomplete finite origin/Player/callable declaration and unasserted main derived/file values.",
+    "4": "Partial: actual raw/pin/file/payload joins match, retained predicates do not assert these joins/populations or guard dependent types; required controls absent."
+  },
+  "recorded_utc": "2026-11-12T13:11:33.103675+00:00"
+}

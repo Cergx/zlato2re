@@ -1,3 +1,43 @@
+# Autonomous RE global plan (2026-11-12 — RE-C215 r2 checkpoint; final same-cycle r3)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+ALL SEVEN COMPLETED starts/reports1944–1950 preserved verbatim at7/10,
+baseline1943. R2 N3 exhausted; final r3/G5/N3 review baseline1950 permits1951–1953,
+next1951/review by1953/before1954. Three ceiling starts remain; close honestly
+at ten, no renamed proof continuation. No cycle close/reset/activation/reporter.
+
+Main24732/24 and reader27212/25 support current A1044B/removed B1049B schema8,
+walker-preserving discriminating Loads, passive outside resume/walk/open15090
+add-back, offered15088/code1 and Restart/fresh open886/892 BEFORE any Load.
+Decoded fault22 restores exact callable; immediately next identical Load23
+installs A, party24/Quit25. Writer fault12/immediate Save13 preserves then replaces
+87B sentinel. Original1/2 supported at exercised PORT_ONLY scope;3/4 partial.
+
+Independent49 physical+decoded spans,ten prior offers,ALL ten reads/four refusals,
+47 adjacency,98 exact12-path maps,five ordered exact payloads and42 current pins
+per process match recorded28-model-key projection. Main/reader derived values
+actually match declarations; only reader's own digest comparison exists in17/17.
+Main derived and several file/declaration fields unasserted; origin/Player/
+dependency finite scope incomplete. Span predicate counts only; main-only pin
+names/two argv tokens; allowed-path hashes without occurrence/bytes/command;
+after-only file keys; nested/population/successor guards absent.
+
+Controls12=baseline+ten ordinary record mutations+one caught KeyError14.
+payload_path tests path/content hash inconsistency, not independent expected
+path population. Same-size exact-set/all-read/typed-successor bites absent.
+R3 completes concrete finite observer+declarations+predicates TOGETHER before
+ONE new joined acquisition and narrow controls. No generic framework/native-world
+declaration/new schema/XY/AI/commerce or retrospective promotion.
+
+Six harness-only starts after initial1944 product integration demonstrate repeated
+fragmented acquisition, not measured runtime cost. Parent193/193 since1944
+unchanged; reviewer did not run product/harness/tests/build/native probes/agents.
+Review reviews/review-RE-C215-r2.md; audit/revision2-closure and verbatim inputs
+under reviews/archive/RE-C215/. Ready reviews/transitions/RE-C215-r2-to-r3.json;
+parent verify bridge/revision, compact STATE/NEXT alignment, revise NOT activate.
+No reporter; desktop paused; STOP/mode/pause/owner/roles unchanged; no user-only
+blocker; optimization UNMEASURED. C214/prior verdicts and historical bytes preserved.
+
 # Autonomous RE global plan (2026-11-12 — RE-C215 r1 checkpoint; same-cycle r2)
 
 Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.

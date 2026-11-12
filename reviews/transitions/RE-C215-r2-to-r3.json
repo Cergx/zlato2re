@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C215",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1943,
+  "review_baseline": 1950,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1944,
+    1945,
+    1946,
+    1947,
+    1948,
+    1949,
+    1950
+  ],
+  "cycle_started_iterations": 7,
+  "remaining_ceiling_starts": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "next_iteration": 1951,
+  "review_by_iteration": 1953,
+  "status": "ready",
+  "transition_id": "RE-C215-r2-to-r3",
+  "next_cycle": "RE-C215",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "old_review_baseline": 1947,
+  "old_review_budget": 3,
+  "cycle_hard_max": 10,
+  "review_path": "reviews/review-RE-C215-r2.md",
+  "review_sha256": "d3e55cdde49f428aa199ab141b482bc76920c4b382159aea3a9cdbf9ee852ef8",
+  "next_plan_sha256": "e63fbb61a1cace3817ed60eb9602174ac8ca76399d8951955fa3f2db9e2005cc",
+  "global_plan_sha256": "af1b37e581dc7788cb1832d2dd668341b134d4c6b6652261cfb3798cc7e4b6d8",
+  "user_actions_sha256": "779fc260b9ce42f2c7b8d75004d8cb1cf41a2c67fd668ec6151a8a776deecc87",
+  "reports_sha256": "439231f31c4fc4dba6aa00fdaa96ea6c23fa797199e0da6dd957abb3271088e2",
+  "disposition_path": "reviews/archive/RE-C215/revision2-closure.json",
+  "disposition_sha256": "a49e8be0e4275a2b5c6e3dba0b7cdbbc63fefd5f844db9e4f7ae63a5251468d1",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C215/task-plan-r2.md",
+      "sha256": "66dddb3dc3c4dce77be4388ea9129df48b0a80adc5b12e57b083e323bcdd726e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C215/iteration-reports-before-r3.md",
+      "sha256": "0f1d5e0feaf1b248fbf9f0ea58a9e3c65545423be776a41b57fdecc4629beba8"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C215/revision2-closure.json",
+      "sha256": "a49e8be0e4275a2b5c6e3dba0b7cdbbc63fefd5f844db9e4f7ae63a5251468d1"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C215/global-plan-before-r3.md",
+      "sha256": "3054c1626690b957f1f2964230d1ff2dc149f5edff18849a0743e12ae9487545"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C215/user-actions-before-r3.md",
+      "sha256": "e1958e9055df71f71665fd333d29eb9696c4257a2c65439d9f29ce4fa4902f9d"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C215/reviewer-verification-r2.json",
+  "audit_sha256": "2f1f2f465805fa8fcb6094c1da20cba97b234ef2fdb6227313f4216d6cd49aef",
+  "recovery_path": "reviews/transitions/RE-C215-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "b1dbbb71bd4378b7da36e00d1859106ac9f3551658004e2d42b89aa2c9c54133",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "4f2203e4551d91c0fe565b81c9f4c32d1c638d67b5b190138a69f6fdc598e932",
+  "closed_cycle_reporter_inputs": null,
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C215-r2.md",
+    "reviews/archive/RE-C215/task-plan-r2.md",
+    "reviews/archive/RE-C215/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C215/global-plan-before-r3.md",
+    "reviews/archive/RE-C215/user-actions-before-r3.md",
+    "reviews/archive/RE-C215/reviewer-verification-r2.json",
+    "reviews/archive/RE-C215/revision2-closure.json",
+    "reviews/transitions/RE-C215-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C215-r2-to-r3.json"
+  ],
+  "recommended_state_next": "RE-C215 r3/G5/N3; baseline1943/review1950;cycle7/10;next1951;review by1953/before1954; AUTONOMOUS_RE_TASK_PLAN.md; reviews/review-RE-C215-r2.md. Same-cycle revision pending parent verification; background only/desktop paused.",
+  "parent_required": "Verify exact bridge role/definition identity/success/actual usage/nonempty result. verify-revision; align compact factual STATE/NEXT preserving Iteration1950/full history/lessons/all seven starts/prior verdicts. Record original1/2 exercised supported,3/4 partial; correction: reader own derived_initial checked, main derived declaration matches independently but is NOT checked by retained verify.py. Apply revise NOT activate; no reporter/reset. Final three ceiling starts; close honestly at ten, no rename. This receipt does not attest its own specialist execution.",
+  "unresolved_blocker": "No user-only blocker. Finite declaration/observer/predicate/named-control gaps remain actionable within same cycle; desktop pause remains binding.",
+  "preservation_verified": {
+    "all_seven_report_bodies_and_starts_byte_identical": true,
+    "archived_r2_inputs_byte_identical": true,
+    "prior_history_bytes_preserved": true,
+    "report_reset": false,
+    "cycle_renamed": false,
+    "state_status_loop_results_product_evidence_unmodified_by_reviewer": true
+  },
+  "recorded_utc": "2026-11-12T13:15:29.787646+00:00"
+}

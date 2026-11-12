@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C215",
+  "revision": 2,
+  "next_revision": 3,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-12T13:14:42.067927+00:00",
+  "baseline_iteration": 1943,
+  "old_review_baseline": 1947,
+  "old_review_budget": 3,
+  "next_review_baseline": 1950,
+  "next_review_budget": 3,
+  "cycle_started_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 3,
+  "preserved_iterations": [
+    1944,
+    1945,
+    1946,
+    1947,
+    1948,
+    1949,
+    1950
+  ],
+  "iteration_range": [
+    1944,
+    1950
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1944,
+      "iteration_id": "Iteration1944",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:08:18.938928+00:00"
+    },
+    {
+      "iteration": 1945,
+      "iteration_id": "Iteration1945",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:37:01.442316+00:00"
+    },
+    {
+      "iteration": 1946,
+      "iteration_id": "Iteration1946",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:42:15.399148+00:00"
+    },
+    {
+      "iteration": 1947,
+      "iteration_id": "Iteration1947",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:46:03.629407+00:00"
+    },
+    {
+      "iteration": 1948,
+      "iteration_id": "Iteration1948",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:56:31.927923+00:00"
+    },
+    {
+      "iteration": 1949,
+      "iteration_id": "Iteration1949",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:01:02.064921+00:00"
+    },
+    {
+      "iteration": 1950,
+      "iteration_id": "Iteration1950",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:04:50.980846+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1944,
+      "iteration_id": "Iteration1944",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "3035c0dcd8a1c969ee5e244b8b2961d99b5767d1be8788e2dd3bf1a533be69ef"
+    },
+    {
+      "iteration": 1945,
+      "iteration_id": "Iteration1945",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "88bff865072b8ac874edd55179c378ad45e297f51d1abf489febd485aeb232b4"
+    },
+    {
+      "iteration": 1946,
+      "iteration_id": "Iteration1946",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "18f292f334e7292864d1d02d9b2abaf5f4bd9d4fde4e209c1aa2fb9ff59b706e"
+    },
+    {
+      "iteration": 1947,
+      "iteration_id": "Iteration1947",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "87a67c773310db246f7d2adf56b926c1ace9d8fe8b6bb8df0b3084a9268abda4"
+    },
+    {
+      "iteration": 1948,
+      "iteration_id": "Iteration1948",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "f499ce7cb6bc10d380b8305a11657efa685a7a9dbdf386da878bc2216dc6999b"
+    },
+    {
+      "iteration": 1949,
+      "iteration_id": "Iteration1949",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "9b673a2174386819cc833224be08ce68bb6ce879ea8671e4aa84cdf3946f5a4a"
+    },
+    {
+      "iteration": 1950,
+      "iteration_id": "Iteration1950",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "1937aec20423ef00ea2116b6d6474cbc9d69c8d6fee216068c92e34e536a4540"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C215/task-plan-r2.md",
+      "sha256": "66dddb3dc3c4dce77be4388ea9129df48b0a80adc5b12e57b083e323bcdd726e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C215/iteration-reports-before-r3.md",
+      "sha256": "0f1d5e0feaf1b248fbf9f0ea58a9e3c65545423be776a41b57fdecc4629beba8"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C215/global-plan-before-r3.md",
+      "sha256": "3054c1626690b957f1f2964230d1ff2dc149f5edff18849a0743e12ae9487545"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C215/user-actions-before-r3.md",
+      "sha256": "e1958e9055df71f71665fd333d29eb9696c4257a2c65439d9f29ce4fa4902f9d"
+    }
+  ],
+  "review_path": "reviews/review-RE-C215-r2.md",
+  "review_sha256": "d3e55cdde49f428aa199ab141b482bc76920c4b382159aea3a9cdbf9ee852ef8",
+  "audit": {
+    "path": "reviews/archive/RE-C215/reviewer-verification-r2.json",
+    "sha256": "2f1f2f465805fa8fcb6094c1da20cba97b234ef2fdb6227313f4216d6cd49aef"
+  },
+  "original_acceptance": {
+    "1": "Supported at exercised PORT_ONLY spatial scope; no exhaustive unsupported-context/native parity claim.",
+    "2": "Supported finite passive reader/reunion/change, Restart/fresh offered execution before Load and Quit.",
+    "3": "Partial: actual recovery immediate, recorded read/refusal pairs equal, but incomplete finite origin/Player/callable declaration and unasserted main derived/file values.",
+    "4": "Partial: actual raw/pin/file/payload joins match, retained predicates do not assert these joins/populations or guard dependent types; required controls absent."
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "next_iteration": 1951,
+  "review_by_iteration": 1953
+}

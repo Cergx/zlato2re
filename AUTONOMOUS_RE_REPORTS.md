@@ -1,24 +1,28 @@
-<!-- re-reports {"cycle_id":"RE-C215","revision":2,"review_baseline":1947,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C215","revision":3,"review_baseline":1950,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C215 r2/G5/N3 — same walked current/removed schema8 outcome, not a new cycle.
-Cycle baseline1943;review baseline1947;cycle4/10;next1948;review by1950/before1951.
-All FOUR COMPLETED starts/reports1944–1947 below remain verbatim; no reset.
-R1 inputs archived in reviews/archive/RE-C215/iteration-reports-before-r2.md.
+RE-C215 r3/G5/N3 — same walked current/removed schema8 outcome; cycle remains open.
+Cycle baseline1943; review baseline1950; cycle7/10; next1951; review by1953.
+ALL SEVEN COMPLETED starts/report bodies1944–1950 below remain verbatim; no reset.
+R2 inputs archived in reviews/archive/RE-C215/iteration-reports-before-r3.md.
 
-Checkpoint decision revise_approach; acceptance_met:false; cycle_closed:false;
-project_complete:false. Actual spatial A/B persistence and passive reunion/order
-work PORT_ONLY. Declaration incorrectly says A absent despite87B sentinel; reader
-fault has intervening status before retry; final Restart/fresh has Load before
-next offered play. Finite live/declaration/population/raw/dependent assertions
-and required same-size/all-read controls remain. Group repairs BEFORE acquisition.
+Checkpoint revise_approach; acceptance_met:false; cycle_closed:false;
+project_complete:false. Original1/2 supported at exercised PORT_ONLY scope:
+passive reunion/order, Restart/fresh offered892 BEFORE Load, fault22 followed
+immediately by identical Load23. Original3/4 remain partial: main derived values
+unasserted, finite origin/Player/dependency/file declarations incomplete; all-read,
+physical/raw/prelaunch/population/typed-successor predicates and named bites absent.
+Independent audit joins49 spans,ten reads/four refusals,47 adjacency,98 maps,
+five payloads,42 current pins/process. Retained17/17 and12 aggregate controls
+are not original acceptance. See reviews/review-RE-C215-r2.md.
 
-Parent verifies specialist bridge and reviews/transitions/RE-C215-r1-to-r2.json,
-aligns compact factual NEXT and uses verify-revision/revise NOT activate.
-No closed-cycle reporter or REPORTS reset. C214 and all prior verdicts unchanged.
-Background only;desktop terminally paused;STOP/mode/pause/owner/roles/authorization
-unchanged. No user-only prerequisite;optimization UNMEASURED.
+FINAL three available ceiling starts1951–1953; close honestly at10, no rename.
+Parent verifies bridge and reviews/transitions/RE-C215-r2-to-r3.json, aligns
+compact factual NEXT and uses verify-revision/revise NOT activate.
+No reporter/REPORTS reset. C214/prior verdicts unchanged. Background only,
+desktop terminally paused; STOP/mode/pause/owner/roles/authorization unchanged.
+No user-only prerequisite; optimization UNMEASURED.
 
 <!-- re-start {"iteration": 1944, "iteration_id": "Iteration1944", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:08:18.938928+00:00"} -->
 

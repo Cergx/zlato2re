@@ -1,0 +1,224 @@
+<!-- re-reports {"cycle_id":"RE-C215","revision":2,"review_baseline":1947,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+RE-C215 r2/G5/N3 — same walked current/removed schema8 outcome, not a new cycle.
+Cycle baseline1943;review baseline1947;cycle4/10;next1948;review by1950/before1951.
+All FOUR COMPLETED starts/reports1944–1947 below remain verbatim; no reset.
+R1 inputs archived in reviews/archive/RE-C215/iteration-reports-before-r2.md.
+
+Checkpoint decision revise_approach; acceptance_met:false; cycle_closed:false;
+project_complete:false. Actual spatial A/B persistence and passive reunion/order
+work PORT_ONLY. Declaration incorrectly says A absent despite87B sentinel; reader
+fault has intervening status before retry; final Restart/fresh has Load before
+next offered play. Finite live/declaration/population/raw/dependent assertions
+and required same-size/all-read controls remain. Group repairs BEFORE acquisition.
+
+Parent verifies specialist bridge and reviews/transitions/RE-C215-r1-to-r2.json,
+aligns compact factual NEXT and uses verify-revision/revise NOT activate.
+No closed-cycle reporter or REPORTS reset. C214 and all prior verdicts unchanged.
+Background only;desktop terminally paused;STOP/mode/pause/owner/roles/authorization
+unchanged. No user-only prerequisite;optimization UNMEASURED.
+
+<!-- re-start {"iteration": 1944, "iteration_id": "Iteration1944", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:08:18.938928+00:00"} -->
+
+<!-- re-report {"iteration": 1944, "iteration_id": "Iteration1944", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "3035c0dcd8a1c969ee5e244b8b2961d99b5767d1be8788e2dd3bf1a533be69ef"} -->
+# Iteration1944 — Walked companion Save/Load and passive reunion
+
+**Cycle:** RE-C215 r1/G5/N4. **Outcome:** completed.
+
+## Product
+
+Walk Save admits the exact closed l2_2_1 Zemfira companion boundary when the
+schema8 companion profile is source-backed. Walk Load admits the same companion
+boundary instead of requiring the l10_1 commander; companion documents keep the
+live walker and open no page. Journey/owner guards remain. Help updated and
+existing message assertions adjusted.
+
+## Actual consumers
+
+Main19052/22: outside x1200, four steps, code0/flag1, writer pre-replace fault
+preserves87B sentinel then identical retry saves A1044B; removal6645/900; B1049B
+with empty roster/result3/committed4; Load A restores current, Load B restores
+removed, walker stays. Reader25860/22: production resume B, outside/no page/empty
+roster/inactive code0 before open; four steps; open15090 adds one; offered15088;
+page886 changed4391/4443/568 gives code1/flag1; Restart outside/fresh roster;
+next page886 offer; Quit.
+
+## Checks
+
+New dir;44 spans;42 pins/process; verifier12/12; controls6/6 byte-identical;
+tests193/193 in553.386s.
+
+## Limits
+
+Reader-side reached strict-companion read fault and full finite declaration remain
+for later milestones; criterion3/4 partial. PORT_ONLY; no new schema/XY/world/
+native parity; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1945, "iteration_id": "Iteration1945", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:37:01.442316+00:00"} -->
+
+<!-- re-report {"iteration": 1945, "iteration_id": "Iteration1945", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "88bff865072b8ac874edd55179c378ad45e297f51d1abf489febd485aeb232b4"} -->
+# Iteration1945 — Reader companion decode fault and identical retry
+
+**Cycle:** RE-C215 r1/G5/N4. **Outcome:** completed.
+
+## Harness
+
+Reader route now reaches the companion Load A after Restart/four steps. The
+companion decoder is replaced by a fault that calls the real decoder, restores
+the exact module callable before raise, logs the consumed A payload, and leaves
+boundary20/21 state equal. The immediate identical Load22 installs A once with
+code0/flag1, no page; page886 remains offered at24. Controls add a missing
+read-fault mutation.
+
+## Consumer
+
+Main12952/22 unchanged; reader25416/26; A1044B/B1049B SHA unchanged.
+
+## Checks
+
+New dir;48 spans;42 pins;verifier13/13;controls7/7 byte-identical; product/tests
+unchanged (193/193 in553.386s).
+
+## Limits
+
+Post-decode companion recovery only; complete finite declaration remains partial;
+PORT_ONLY; no new schema/XY/world/native parity; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1946, "iteration_id": "Iteration1946", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:42:15.399148+00:00"} -->
+
+<!-- re-report {"iteration": 1946, "iteration_id": "Iteration1946", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "18f292f334e7292864d1d02d9b2abaf5f4bd9d4fde4e209c1aa2fb9ff59b706e"} -->
+# Iteration1946 — Finite companion declaration and ordinary Save refusals
+
+**Cycle:** RE-C215 r1/G5/N4. **Outcome:** completed.
+
+## Harness
+
+Retained `state-declaration.json` before launch: main initial l2_2_1 party/committed/
+policy/result/view/owner/entry/walker and reader-B initial empty party/result3/
+committed4/code0-flag1/no view/entry/walker1200,567. Verifier matches actual
+pre-run states and includes a declaration-mutation control.
+
+Main now also refuses Save outside the boundary and while page886 is open, with
+the 87B sentinel unchanged before the legal current save.
+
+## Consumer
+
+Main26936/24; reader26004/26; A1044B/B1049B unchanged; verifier14/14; controls8/8
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+## Limits
+
+Companion-route declaration only; packaged text/source/evaluation excluded by pin
+identity. Broader finite scope remains partial; PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1947, "iteration_id": "Iteration1947", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:46:03.629407+00:00"} -->
+
+<!-- re-report {"iteration": 1947, "iteration_id": "Iteration1947", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "87a67c773310db246f7d2adf56b926c1ace9d8fe8b6bb8df0b3084a9268abda4"} -->
+# Iteration1947 — Callable/delivery declaration and all refusal pairs
+
+**Cycle:** RE-C215 r1/G5/N4. **Outcome:** completed.
+
+## Harness
+
+Declaration now includes publish callable module/qualname and closed delivery
+fields, matched against reader pre-state. Verifier asserts every main refusal/
+writer-fault boundary1/7/12 and reader load-fault/status20/21 preserves whole
+state. A callable-declaration mutation control was added.
+
+## Consumer
+
+Main4660/24; reader24528/26; A1044B/B1049B unchanged; verifier15/15; controls9/9
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+## Limits
+
+Packaged text/source/evaluation remain excluded by pin identity; broader finite
+scope partial. PORT_ONLY; no new schema/XY/world/native parity; optimization
+UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1948, "iteration_id": "Iteration1948", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:56:31.927923+00:00"} -->
+
+<!-- re-report {"iteration": 1948, "iteration_id": "Iteration1948", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "f499ce7cb6bc10d380b8305a11657efa685a7a9dbdf386da878bc2216dc6999b"} -->
+# Iteration1948 — Declaration correction, fresh play, immediate retry
+
+**Cycle:** RE-C215 r2/G5/N3. **Outcome:** completed.
+
+## Harness
+
+Declaration now states main A present87B/SHAef1f7986... and B absent; reader A/B
+present; declaration is read-only after writing. Per-process launches remain
+before each Popen.
+
+Reader after Restart/fresh walks four steps, opens886 and executes offered892
+BEFORE any Load. Then companion Load A post-decode fault restores exact callable;
+the VERY NEXT physical command is identical Load A, with no status between.
+Boundary22 is state-equal;23 installs code0/flag1/no page;24 public party.
+
+## Consumer
+
+Main28092/24; reader11400/25; A1044B/B1049B unchanged; verifier16/16; controls9/9
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+## Limits
+
+Broader derived-session dimension declaration remains outside; PORT_ONLY; no new
+schema/XY/world/native parity; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1949, "iteration_id": "Iteration1949", "cycle_id": "RE-C215", "started_utc": "2026-11-12T13:01:02.064921+00:00"} -->
+
+<!-- re-report {"iteration": 1949, "iteration_id": "Iteration1949", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "9b673a2174386819cc833224be08ce68bb6ce879ea8671e4aa84cdf3946f5a4a"} -->
+# Iteration1949 — Full per-process declarations and population controls
+
+**Cycle:** RE-C215 r2/G5/N3. **Outcome:** completed.
+
+## Harness
+
+Main declaration now binds every declared main field (area/seed/committed/policy/
+result/owner/entry/closed fields/delivery/presentation/walker start/scene dims+
+hashes). Reader gets its own read-only launch declaration before Popen with its
+initial state and A/B presence. Verifier checks all fields, physical spans and the
+five exact payload events. Controls add reader declaration, main seed and
+same-cardinality payload-path mutations.
+
+## Consumer
+
+Main20484/24; reader24116/25; A1044B/B1049B unchanged; verifier17/17; controls12/12
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+## Limits
+
+Session-internal derived maps/text are not exposed by the current observer and
+remain source-pinned exclusions; PORT_ONLY; no new schema/XY/world parity;
+optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1950, "iteration_id": "Iteration1950", "cycle_id": "RE-C215", "started_utc": "2026-11-12T13:04:50.980846+00:00"} -->
+
+<!-- re-report {"iteration": 1950, "iteration_id": "Iteration1950", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "1937aec20423ef00ea2116b6d6474cbc9d69c8d6fee216068c92e34e536a4540"} -->
+# Iteration1950 — Derived-state digests in declarations
+
+**Cycle:** RE-C215 r2/G5/N3. **Outcome:** completed.
+
+## Harness
+
+Snapshot now includes stable digests over counts, persons, rows, texts, text_blobs
+and session. A prelaunch l2_2_1 probe supplies the expected digests for both
+main and reader declarations; verifier matches pre-run derived identity.
+
+## Consumer
+
+Main24732/24; reader27212/25; A1044B/B1049B unchanged; verifier17/17; controls12/12
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+## Limits
+
+Derived maps are digest-bound at pre-run identity, not expanded per entry.
+PORT_ONLY; no new schema/XY/world/native parity; optimization UNMEASURED.
+<!-- /re-report -->
