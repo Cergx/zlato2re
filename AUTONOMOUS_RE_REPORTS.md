@@ -29,3 +29,11 @@ Implemented `walk <dx> <dy> [count]`, count1..256, validating grammar/count befo
 
 Actual main uses bounded batches (4/132/5/7/13/44) through commander reward, l10_2 P543 transfer and return. Writer18720/32 commands; resumed22976/23; verifier7/7; controls18/18; paired owner995/recipient5/sword1 observed. Protocol counts are a proxy, not timing. 194/194 tests from1954. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1956, "iteration_id": "Iteration1956", "cycle_id": "RE-C216", "started_utc": "2026-11-12T14:04:32.548697+00:00"} -->
+
+<!-- re-report {"iteration": 1956, "iteration_id": "Iteration1956", "cycle_id": "RE-C216", "outcome": "completed", "body_sha256": "0c06eceac549c5882077abdbea508ddf46bf1f85c5f71209f38152a81502df14"} -->
+# Iteration1956 — Batch contract verifier
+
+Verifier now asserts the exact batch command set, <=40 protocol commands, and no blocked/unchanged batch outputs. Writer27444/32; resumed27972/23; verifier8/8; controls18/18; product/tests unchanged (194/194). Protocol proxy only; PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
