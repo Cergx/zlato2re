@@ -18,6 +18,7 @@ import placed_session  # noqa: E402
 from party import HeroParty  # noqa: E402
 from placed_session import PlacedSessionRefused  # noqa: E402
 from placed_terminal import PlacedTerminalSession  # noqa: E402
+import placed_terminal  # noqa: E402
 
 
 def _session():
@@ -303,6 +304,14 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn('walker-position profile requires --walk', text)
             self.assertEqual((outside.walker.x if getattr(outside, 'walker', None) else None), None)
+            # A checkpoint-only launch adopts the strict saved level/target.
+            output = io.StringIO()
+            with patch('sys.stdin', io.StringIO('status\nquit\n')), \
+                    contextlib.redirect_stdout(output):
+                code = placed_terminal.main(['--walk', '--resume-checkpoint', a])
+            self.assertEqual(code, 0)
+            self.assertIn('level=l10_1 target=[210, 125]', output.getvalue())
+            self.assertIn('x=2448 y=1125', output.getvalue())
         finally:
             shutil.rmtree(tmp)
 

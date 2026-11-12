@@ -1798,6 +1798,15 @@ def main(argv=None):
     x = DEFAULT_TARGET[0] if args.x is None else args.x
     y = DEFAULT_TARGET[1] if args.y is None else args.y
     area_key = 'RL_5' if args.area_key is None else args.area_key
+    if args.resume_checkpoint and not explicit_context and args.walk:
+        try:
+            adopted = placed_checkpoint.read_walker_position(
+                placed_checkpoint.read_payload(args.resume_checkpoint))
+        except (OSError, ValueError, placed_checkpoint.PlacedCheckpointError):
+            adopted = None
+        if adopted is not None:
+            level = adopted['level']
+            x, y = adopted['target']
     try:
         session = PlacedTerminalSession(
             level, (x, y), area_key=area_key,

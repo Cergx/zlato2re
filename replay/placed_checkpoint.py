@@ -897,6 +897,18 @@ def decode_walker_owner_checkpoint(payload, expected_identity, resource_blobs,
     return committed, owner, walker
 
 
+
+def read_walker_position(payload):
+    """Read only the strict schema-12 walker identity block for context adoption."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner',
+                     'walker'), 'checkpoint')
+    if document['schema'] != WALKER_OWNER_SCHEMA or document['profile'] != WALKER_OWNER_PROFILE:
+        raise PlacedCheckpointError('checkpoint is not the walker owner profile')
+    return _walker_block(document['walker'])
+
+
 def save_walker_owner_checkpoint(path, identity, committed, owner, walker,
                                  resource_blobs, session_values,
                                  evaluation_digest, items_pak, sdb_pak):

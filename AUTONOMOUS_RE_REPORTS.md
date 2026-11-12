@@ -34,3 +34,11 @@ Added strict schema12 profile at l10_1 commander owner boundary. Save carries ex
 
 Actual main A/B saves same owner at exact2448,1125 and2448,1137, discriminating loads. Writer replace fault preserved73B sentinel then same-child retry succeeded. Same reader: decode refusal, geometry refusal, third immediate load restored exact XY with callables restored. Distinct startup recorded restored XY before open, played page7807, Restarted to2400, routed/opened fresh. Malformed blocked document refused without install. Main29496/16, writer29608/3, reader_fault28888/9, reader14376/12, bad29076/5. Verifier9/9; controls3/3; declaration joined. No-context adoption remains absent. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1965, "iteration_id": "Iteration1965", "cycle_id": "RE-C219", "started_utc": "2026-11-12T16:03:27.963689+00:00"} -->
+
+<!-- re-report {"iteration": 1965, "iteration_id": "Iteration1965", "cycle_id": "RE-C219", "outcome": "completed", "body_sha256": "b32ed3e554ef020ab4dcfe83cd629c5790ac46596c992c8517e78622a85e4d68"} -->
+# Iteration1965 — Checkpoint-only walker launch adoption
+
+A `--walk --resume-checkpoint` launch without explicit level/target adopts the strict schema12 walker level/target before construction. Actual PID23304/3 restored2448,1125 and opened7807. Harness verifier10/10; controls4/4; terminal tests197/197 in568.016s. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->

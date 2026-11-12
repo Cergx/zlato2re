@@ -1,0 +1,26 @@
+{
+  "iteration": 1965,
+  "cycle_id": "RE-C219",
+  "revision": 1,
+  "recorded_utc": "2026-11-13T11:20:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1965
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "No-context --walk --resume-checkpoint adopts strict schema12 level/target before construction."
+  },
+  "measured": {
+    "actual": "PID23304/3 checkpoint-only launch status2448,1125/open7807; harness verifier10/10; controls4/4.",
+    "limits": [
+      "No native semantics. PORT_ONLY; optimization UNMEASURED."
+    ],
+    "checks": "197/197 terminal tests in568.016s; harness verifier10/10; controls4/4."
+  }
+}
