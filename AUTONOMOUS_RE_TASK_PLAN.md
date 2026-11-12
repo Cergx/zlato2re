@@ -1,136 +1,138 @@
-<!-- re-plan {"cycle_id":"RE-C208","revision":1,"status":"active","type":"bounded walking across exact packaged travel with staged destination geometry and carried owner play","global_milestone":"G4","baseline_iteration":1926,"review_baseline":1926,"N":4,"latest_review":"reviews/review-RE-C207-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C209","revision":1,"status":"active","type":"ordinary walking reaches authored P543 paired item transfer and carries changed ownership home","global_milestone":"G3","baseline_iteration":1927,"review_baseline":1927,"N":4,"latest_review":"reviews/review-RE-C208-r1.md"} -->
 
-# RE-C208 — Carry walking play across the packaged level boundary
+# RE-C209 — Walk to a consequential item-transfer interaction
 
 ## Coherent outcome and accounting
 
-Integrate existing --walk with the already supported l10_1<->l10_2 exact packaged
-travel. ONE held actual main earns commander owner, walks/opens by proximity,
-travels to a staged valid destination scene/player at the packaged entry, walks
-to a real destination speaker and executes an offered continuation, returns and
-walks back to commander with owner unchanged. A distinct resumed actual-main walker
-must cross and continue without regrant. This extends playable spatial/session
-composition, not a new checkpoint value/profile or a C207 proof finalizer.
+Use existing --walk/main/Player/exact l10_1<->l10_2 travel to reach the already
+supported P543 paired item action by proximity, not remote admission. ONE held
+actual main earns commander owner812/1000+532/1, traverses, walks to P543, executes
+its actually offered transfer and displays Hero995/sword1 plus recipient5 through
+the existing public consumers. Walk away/back/reenter without an automatic debit,
+return and retain the changed pair. A distinct schema3-A resumed walker reaches
+and executes the same transfer without regrant. This adds effectful spatial
+inventory interaction, not another effectless destination page, old proof
+finalizer, new checkpoint profile or commerce engine.
 
-G4/r1 baseline/review1926; N4 maximum interval; hard max10 unique substantive starts,
-including failures/research-only/interruption. After verified C207 close/activation
-and ONE acknowledged verified reporter: cycle0/10,interval0/4,next1927/review by1930.
-Begin BEFORE substantive work; group acquisition, caller/producer, minimal product
-integration and intended consumer. N is not a quota or four one-symbol milestones.
-C207 CLOSED PARTIAL at ONE COMPLETED1926; finalr1/G2/N4, report N1 stale. Original1
-bounded supported;2 lacks changed persisted progression,3/4 lack complete scene/
-structural guards. Preserve all prior artifacts/reports/verdicts verbatim.
+G3/r1 baseline/review1927; N4 maximum interval, hard max10 unique starts including
+failed/research-only/interrupted work. After independently verified C208
+transition/activation and ONE acknowledged verified reporter: cycle0/10,
+interval0/4,next1928/review by1931. Record durable begin BEFORE product/research/
+canonical work. N is not a quota or four one-symbol milestones. Group source,
+actual required-input producers, supported composition and intended consumer.
 
-## Required inputs, reuse and bounded product
+C208 CLOSED PARTIAL at ONE COMPLETED1927; finalr1/G4/N4 authoritative, canonical
+N1 stale. Late begin00:22:43.830213Z AFTER product/canonical work disclosed/count
+preserved. Original1/2 bounded supported,3 supported only for recorded projection,
+4 structurally incomplete. Freeze all canonical evidence/controls/verdicts. Restart
+reuses original retained scene, not source reload. No C208 proof finalizer.
 
-- Inspect concrete PlacedSession.travel_to staging/retirement, LevelExit selection,
-  destination_entry_point/load_destination_scene, scene_render.Player/load_scene,
-  PERSON_UNIT, nearest_placed_person and existing terminal dispatch BEFORE edits.
-  Reuse ONE session and mover authority, no second scene/nearest/travel parser.
-  C161 review reviews/review-RE-C161-r2.md is a route lead, not new acceptance.
-- Required producer: exact outward tg_exit_L10_2.scr -> L10_2_e_L10_1(26,277,7),
-  reverse tg_exit_L10_1.scr -> L10_1_e_L10_2(223,66,3), actual source member/hash,
-  decoded destination dimensions/grid/void mask and valid PORT_ONLY Player seed
-  derived from packaged cell input with the explicitly heuristic PERSON_UNIT
-  convention. These values must be freshly bound, not asserted from this text.
-  Named entry is not a dialogue actor or native pixel/admission proof.
-- Validate the actual footprint at the candidate seed. A blocked/out-of-frame seed
-  refuses before any session/scene/player installation. Do not invent nearest-free
-  cell searches, terrain/native collision, teleport-to-speaker, or native nearby-
-  spawn adjustment. If the entry convention materially fails, follow a supported
-  existing bounded alternative for THIS edge; otherwise report the exact dependency
-  and review the invalidated route honestly, not a whole-subsystem impossibility.
-- Support only l10_1 and l10_2 in this mode. Reuse ordinary exits and exact
-  travel <target> <script> selection. Explicit travel remains PORT_ONLY advanced
-  scene switching; no claim that walking reached a native exit trigger. Preserve
-  direct-mode travel/callers. Do not add native source-exit proximity guesses from
-  travel.exit_positions (its projection is explicitly unclaimed).
-- Prepare destination scene, valid Player and session entry/roster before committing
-  any of them. Existing travel_to currently installs session immediately after
-  entry/roster preparation; it must not leave a changed session if later scene/
-  footprint preparation refuses. Use an existing transactional/preparation pattern,
-  minimally refactor where necessary; no second state authority or fallback to an
-  old-scene/new-level combination. Successful travel retires source presentation
-  and installs coherent scene/player/level/entry with no auto-open.
-- Destination open still derives nearest from real Player XY. P552_Debtor247,129,
-  page1620/reply3285 are useful supported route leads; bind packaged placement and
-  reachable ordinary steps, then use newly observed output/ordinals. Another
-  independently supported reachable l10_2 speaker is acceptable within this outcome;
-  no remote speaker selection, direct target assignment or hidden pathfinder.
-- Returned player starts at reverse entry, not the previous commander position;
-  reach commander through ordinary steps and reenter. Owner812/1000+532/1 stays
-  exact without replaying reward. Restart from either supported level resets the
-  ORIGINAL l10_1 scene/player/start/session with no page, preserving checkpoint
-  path/bytes. Load restores progression only; never claim XY/world persistence.
-- Keep existing schema3 original commander-only Save/Load rules, including explicit
-  level and proximity checks. Destination Save/Load refuse before mutation. No new
-  profile/schema/entry checkpoint, scalar4 support, world/AI save or generalized
-  navigation. Original-context returned Save may reuse schema3; do not claim changed
-  persisted progression from a different page alone.
-- Reuse smallest existing geometry acquisition needed by the mover. load_scene's
-  default appearance-package side reads are a known input obligation, not a free
-  complete-source claim: either retain/pin actual consumed inputs or safely reuse
-  a shared existing geometry-only path if justified by the new consumer. No rendering
-  redesign or performance claim without a measured baseline/proxy.
+## Required inputs, reuse and bounded dependencies
+
+- Read existing placed_terminal/placed_session item effect preparation/commit,
+  walk_open/select_speaker, Player/nearest placement, inventory/item/owners and
+  source travel contracts BEFORE changes. Reuse ONE authority for each; no second
+  launcher, pathfinder, parser, item ledger, transactional framework or catch-all.
+- C165 final acceptance `reviews/review-RE-C165-r2.md` and README same-level
+  handoff are LEADS: P543 `L10.P543_Anarchists_Agent`, l10_2(158,283), member
+  scripts\dialogs\l10_1\l10.p543_anarchists_agent.d543.age.cs;
+  initial7741 offers7742/7289;7742 ->7750 removes Hero MON_1_0_1/5 and records
+  agent ADD/5. Bind current packaged placement/member/commands/actual selecting
+  LastPhrase/LastAnswer producer, not names or remembered numeric ordinals.
+  Owner812/1000->995 and unrelated532/1 are expected prior behavior, not newly
+  proven walking acceptance. Ledger means executed packaged moves, not NPC stock.
+- Actual new required producer: valid ordinary Player approach from packaged
+  L10_2_e_L10_1 entry312/2493 to nearest P543. Acquire decoded frame/void/footprint,
+  placement and nearest identity with current resources; the nominal person cell
+  does NOT establish a valid path/footprint. Use supported individual walk steps,
+  observing blocked refusals and tie/nearer speakers; no direct target/XY/session
+  assignments, arbitrary teleport, nearest-free search or hidden native pathfinder.
+  Local route/query repairs need no review. If this concrete route is materially
+  invalidated after a useful supported alternative, review honestly; no broad
+  population sweep or guessed native navigation/admission/exit trigger.
+- Existing exact outgoing/reverse travel tokens are discovered from actual exits
+  output and consumed by ordinary main. Geometry and Player installation remain
+  coherent; existing l10_1/l10_2 bounds and no-auto-open travel remain unchanged.
+- Earn owner via actually offered commander reward; NEVER inject owner/counts/
+  selection flags or create a reduced-balance fixture. Public inventory/item/owners
+  are the intended changed-state consumers. Preserve raw unrelated rows/flags/
+  limits and owner world/RNG state, except the authored debit and recipient move.
+- Reentry again offering7742 is legal. No once-per-game lockout claim: one
+  deliberately accepted transfer executes once; readout/walking/travel/reentry
+  must not execute it automatically. Do not grind payments or inject poverty to
+  manufacture insufficient/unowned boundaries.
+- Keep current persistence policy. A is an ordinary original commander schema3
+  PREPAYMENT owner1000 document, immutable after publication, not a paid995/ledger
+  checkpoint. Destination Save/Load still refuse; no relaxed walk_require_commander,
+  new schema/profile/domain, world/XY save, movement-resume or general ledger save.
+  Do not require returned Save success when the existing profile cannot represent
+  recipient moves. Distinguish a useful refusal from a product bug.
+- Resolve roots via automation.host_paths; legacy analogue read-only only if it
+  reduces this named dependency. All outputs under a NEW project runs directory.
+  Preserve C208 artifacts; no resource swaps/full game copies/desktop operation.
 
 ## Dependent work and checkpoints
 
-1. Bind both packaged edges, scene/entry conversion and valid Player approach;
-   inspect legacy analogue read-only only if it reduces this named dependency.
-   Implement minimal joint preparation/installation in existing product/callers;
-   update consumer docs and only necessary behavior regressions.
-2. NEW actual main --walk earns owner via offered reward, shows exact inventory/
-   detail and saves A if needed, dismisses, discovers outward command from current
-   exits output, travels, observes matching destination scene/player and no page,
-   walks to a real speaker, opens/answers actual offered reply. Check destination
-   Save/Load/remote speaker refusals, then output-discovered reverse travel,
-   ordinary approach and commander reentry with exact owner/no duplicate.
-3. DISTINCT actual-main --walk --resume-checkpoint A observes exact owner passively
-   before first opening, approaches/interacts and traverses the same supported edge
-   without7629 regrant. Exercise Restart from destination: original scene/player/
-   outside/no-page/owner-fresh semantics and untouched A. Prove ONE reached actual
-   destination-geometry or footprint preparation refusal after exact binding
-   restoration, unchanged declared relevant state/files, and identical immediate
-   SAME-child travel retry. No unrelated checkpoint fault campaign.
+1. Bind P543's packaged source, valid scene/nearest approach and existing paired
+   preparation/installation consumers. Reproduce an actual composition defect if
+   present; fix only that shared dependency, affected callers/docs and necessary
+   behavior regression. If composition already works, retain the joined consumer
+   without manufacturing a product diff or unrelated new command.
+2. NEW held actual main --walk: outside -> ordinary approach -> offered reward ->
+   inventory and both item details -> closed schema3 A -> observed exits/travel ->
+   valid ordinary P543 approach -> nearest open -> actually offered7742 -> page7750.
+   Display exact money995, unchanged sword532/1 and recipient technical/ref812/5
+   through inventory/item/owners, not just inspect/snapshots. Dismiss, walk away/
+   back and reenter -> offered continuation WITHOUT automatically choosing payment
+   again. Preserve changed pair on exact discovered reverse travel/ordinary
+   commander approach/reentry, no7629 reward replay. Quit cleanly.
+3. DISTINCT actual main --walk --resume-checkpoint A: observe original1000/sword1
+   passively outside BEFORE opening, then ordinary approach/traversal/P543 offered
+   action ->995/recipient5/public consumers without7629 regrant. A immutable. ONE
+   relevant reached item-preparation failure on this NEW joined route must call
+   the actual named preparation/source boundary, restore exact binding BEFORE
+   raise, publish only refusal, preserve declared relevant state/files and retry
+   IDENTICAL offered command immediately in SAME child. Continue/reenter/return
+   where useful. No replay of the C208 geometry campaign or detached fault matrix.
 
 ## Intended-consumer acceptance — all required
 
-1. **Supported spatial transition:** packaged exact edges/entry and decoded geometry
-   feed coherent current Player/scene/session installation; output-derived travel,
-   ordinary steps and nearest opening reach actual destination offered play. No
-   remote/unsupported-level/native-trigger bypass or invented valid spawn.
-2. **Carried round trip:** ONE held actual main earns exact owner and carries it
-   through destination offered play, reverse entry, ordinary walk and commander
-   reentry without regrant; old presentation is retired. Destination Save/Load
-   refuse; Restart from destination resets original geometry/session/start with
-   no page and untouched checkpoint. No world/player persistence claim.
-3. **Continuation and preparation atomicity:** distinct resumed actual main carries
-   the owner into supported traversal/play. ALL actual read/refusal immediate pairs
-   and adjacent joins match the independently declared relevant session/player/
-   scene/source/receiver projection and exact path-keyed files. ONE reached joint-
-   preparation fault restores binding BEFORE raise and immediately retries identical
-   travel in the same child; no partial scene/session install or output fragment.
-4. **Finite attributable envelope:** independently declare exact relevant keys,
-   scene dimensions/grid/mask digest/player-scene binding, receiver and watched path
-   sets plus nested types, gate dependent indexing and name missing boundaries.
-   Preserve physical raw binary streams/startup/EVERY command/quit/EOF and actual
-   argv/cwd/PID/exit. Pin necessary actual geometry/parser/evaluator/owner/config/
-   source/observer/verifier inputs BEFORE run. Attribute choices to observed output.
-   Inspect ALL supplied mutation failure lists, baseline separate; narrow observing
-   controls only. Tests/counts do not replace actual ordinary-main behavior.
+1. **Consequential spatial interaction:** current packaged P543 source/placement,
+   valid ordinary Player approach, nearest admission and observed offered action
+   join in actual production main; no remote selection/state injection/native claim.
+2. **Paired transfer and continuous play:** ONE held writer joins earned1000 ->
+   walked offered7742 -> Hero995/unrelated sword1/recipient5 -> actual inventory/
+   item/owners bodies -> walking/reentry/reverse/commander with exact changed pair
+   and no automatic debit/regrant. Distinct A-resumed walker repeats the supported
+   action without7629. A remains prepayment; no paid/world persistence claim.
+3. **Finite preparation atomicity:** independently declare relevant session/owner/
+   ledger/player/scene/source/receiver and exact path-keyed file sets BEFORE run;
+   compare EVERY read/refusal pair and adjacent join. ONE reached payment-preparation
+   fault restores exact binding before refusal; identical immediate SAME-child
+   retry installs one paired action with no failed-call success fragment. Capture
+   all raw owner row metadata/world/RNG and recipient ledger, not row counts only.
+4. **Attributable envelope:** retain raw binary startup/stdin/stdout/stderr/EVERY
+   command/Quit/EOF, actual argv/cwd/PID/exit; join manifest raw strings and choices
+   to the physical bytes and previous offered output. Independently exact relevant
+   key/path/receiver populations, nested types and named missing-boundary gates
+   precede dependent indexing; assert all pairs, not a selected fault alone. Pin
+   actual necessary geometry/appearance/parser/evaluator/owner/config/source/
+   observer/verifier inputs before run; inspect ALL supplied failure lists,
+   baseline separate, narrow artifact-scorable controls only. No broad harness
+   rewrite, count campaign or retrospective acceptance promotion. Focused known
+   background-safe checks AFTER owners finish supplement actual main evidence.
 
 ## Review, boundaries and assistance
 
-Review by1930; early only achieved outcome, materially invalidated route/scope,
-necessary protected-owner change or repeated equivalent failures with no useful
-in-plan alternative. Local query/harness repairs need no review. Partial acceptance
-is a checkpoint, not a user-only blocker or a reason to rename the same outcome.
+Review by1931; early only achieved outcome, materially invalidated route/scope,
+necessary protected-file change or repeated equivalent failures with no useful
+in-plan alternative. Local route/harness repair remains in-plan. Incomplete
+acceptance is a checkpoint, not a user blocker or a new cycle per missing edge.
 
 BACKGROUND ONLY; desktop terminally paused. No Tk/game/DXWnd/focus/input/capture/
 native memory/debugger/audio or renewed desktop attempt. Authoritative/legacy
-immutable; resolve all roots via automation.host_paths; outputs under NEW project
-runs; no full game copies/resource swaps. No native movement/collision/admission/
-AI/world-save/equipment/combat/commerce/quest-world/ending claims. Project incomplete;
-optimization UNMEASURED. Mode/STOP/pause/owner/roles/standing authorization unchanged;
-only operator clears STOP. No user-only prerequisite; UA-C023-ATTACH optional/deferred,
+immutable; no native collision/navigation/admission/AI/world-save/equipment/
+combat/commerce/quest-world/ending claims. Project incomplete; optimization
+UNMEASURED. Mode/STOP/pause/owner/roles/standing authorization unchanged; only
+operator clears STOP. No user-only prerequisite; UA-C023-ATTACH optional/deferred,
 UA-OMO-VERSION fulfilled. Parent alone aligns factual STATE/NEXT/status.

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C208",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T00:31:24.623528+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Staged walking/travel round trip and finite recorded recovery supported; original criterion4 structurally incomplete. Select distinct effectful spatial paired item transfer.",
+  "baseline_iteration": 1926,
+  "review_baseline": 1926,
+  "review_budget": 4,
+  "iteration_range": [
+    1927,
+    1927
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1927
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1927
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1927,
+      "iteration_id": "Iteration1927",
+      "cycle_id": "RE-C208",
+      "started_utc": "2026-11-12T00:22:43.830213+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1927,
+      "iteration_id": "Iteration1927",
+      "cycle_id": "RE-C208",
+      "outcome": "completed",
+      "body_sha256": "281fd3ecac16c196894f8b78ebc458017ae2a567ee7613f96e4f9cbf5f2058b1"
+    }
+  ],
+  "late_begin_disclosed": true,
+  "review_path": "reviews/review-RE-C208-r1.md",
+  "review_sha256": "df3ef4341fe2a11649ba452dc1237d6991d34f0bcfc0ee453806d8fbdfe466aa",
+  "reviewer_verification_path": "reviews/archive/RE-C208/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "adad613d962c0eee96ccbea90a628fb3eb5a6310d8cedf2d462c8be467f63d4a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C208/task-plan-r1.md",
+      "sha256": "9ebf4896146d798fdabc10df1b437fd672a51a2bfa2cc88826c40b552dccd9bf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C208/iteration-reports.md",
+      "sha256": "5946ea8b1e7d02e10b152e81ac0ce5f46bb069506d86b026a65cada1566437cb"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at measured PORT_ONLY spatial transition/nearest destination offered play scope",
+    "2": "supported at measured actual-main earned-owner round-trip/destination refusals/resumed Restart scope",
+    "3": "supported for independently checked finite recorded projection;not all live memory or evaluation caches",
+    "4": "partial: retained nested/type/dependent/missing-boundary/all-pair/adjacency/exact-path/raw-text guards incomplete"
+  },
+  "required_factual_corrections": [
+    "Iteration1927 remains COMPLETED; RE-C208 closes PARTIAL. acceptance_met:false/cycle_closed:true/project_complete:false. Original1/2 supported in measured PORT_ONLY scope,3 supported for finite recorded projection,4 incomplete.",
+    "Final C208 r1/G4/N4 authoritative; canonical report N1 stale. ONE start1927,baseline/review1926,interval1/4,cycle1/10,nine unused ceiling starts.",
+    "Late durable begin2026-11-12T00:22:43.830213+00:00 followed product/canonical work. Disclose,count once,do not invent earlier accounting.",
+    "Actual main writer16156/105 earns812/1000+532/1, saves schema3 A1583B SHA6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d, travels outward to coherent l10_2 player312/2493, walks to bandit4 page4894/4900->7966, returns l10_1 entry2676/594 and walks to commander7807/7628->7631 with owner unchanged.",
+    "Distinct actual main26976/39 passively resumes owner outside before opening, continues without7629, consumes real destination geometry before exact binding restoration/raise, immediate identical travel9->10 succeeds in SAME child, then walked4894/4900->7966 and destination Restart with A immutable.",
+    "walk_restart REUSES retained walk_origin_scene; it does not reload geometry. Returns original l10_1 outside x2400,no page/owner; schema3 does not persist XY/world.",
+    "Independent ALL144 physical spans/raw strings/seven offered mappings,ALL7 read+4 refusal pairs,142 adjacency joins,288 exact A+ten-save maps,40 current stable pins agree; exact27/7/9 model/walker/scene keys and geometry/player binding observed.",
+    "Retained verifier lacks comprehensive nested/type/dependent/missing-boundary gates,ALL-pair/adjacency assertions,exact path-keyed save populations and manifest-raw-to-physical-byte joins; sources mirror four receiver descriptors and default appearance handles/full evaluation caches are not per-boundary observed. Offline reviewer joins do not repair absent predicates.",
+    "All19 supplied complete failure lists inspected against retained verify.json:ONE baseline+18 record mutations,zero supplied structural exceptions. Not18 live faults or completeness proof. dest_save_raw/dest_page alter unjoined manifest strings; A_amount also alters serialization/size/hash.",
+    "Verifier8/8 and tests187/187 in539.974s are parent supplementary results; tests refer to focused placed-terminal file,not whole suite. Reviewer ran no product/verifier/control/test/build/desktop/agent.",
+    "PORT_ONLY debug mover/frame+void/heuristic6-cell nearest; explicit packaged-edge switching,not native trigger/collision/pathfinding/admission. No native AI/world/XY-save/commerce/combat/ending. Optimization UNMEASURED; prior verdicts/evidence frozen.",
+    "C209 selects distinct spatial P543 paired-transfer integration:walk/nearest offered7742,Hero1000->995/sword1/recipient5/public consumers and return; distinct original-A resumed execution without reward regrant. Bind valid approach/current selecting producers. A is prepayment1000,not paid/world save. No new checkpoint/profile or C208 proof finalizer."
+  ],
+  "successor": {
+    "cycle_id": "RE-C209",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinary walking reaches authored P543 paired item transfer and carries changed ownership home",
+    "global_milestone": "G3",
+    "baseline_iteration": 1927,
+    "review_baseline": 1927,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C208-r1.md"
+  },
+  "fixed_limits": "BACKGROUND ONLY;desktop terminally paused;mode/STOP/pause/owner/roles/standing authorization unchanged. Parent verifies/activates and acknowledges ONE C208 reporter before1928."
+}

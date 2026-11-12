@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C208-r1-to-RE-C209",
+  "closed_cycle": "RE-C208",
+  "next_cycle": "RE-C209",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C208-r1.md",
+  "review_sha256": "df3ef4341fe2a11649ba452dc1237d6991d34f0bcfc0ee453806d8fbdfe466aa",
+  "next_plan_sha256": "b3e996649c5c5b6556d22e15bf385a57c8f53a043858a911d0e7df494b91d03f",
+  "global_plan_sha256": "68e26b49478c45f06f5684e6e1c971d2b30c74776c0462d3324dae788381023b",
+  "user_actions_sha256": "767cc0c40ee1955cd38fad2bf53c94680c2c24a19780df4ccaa450b7d437e9c6",
+  "reports_sha256": "7f7fc8ac4b9cc43c14bb854b9099abe1470f70c6787c144bdee6fd99bfb00f10",
+  "closure_path": "reviews/archive/RE-C208/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C208/task-plan-r1.md",
+      "sha256": "9ebf4896146d798fdabc10df1b437fd672a51a2bfa2cc88826c40b552dccd9bf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C208/iteration-reports.md",
+      "sha256": "5946ea8b1e7d02e10b152e81ac0ce5f46bb069506d86b026a65cada1566437cb"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C208/closure.json",
+      "sha256": "04c330880ea0bc4c9ace5b9c121be54136a55c991b9a7bf36cb0396f276b4b20"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C208/reporter-inputs.json",
+  "reporter_inputs_sha256": "d8cf0dd6810b3e16e20d5cb22e1cb1523f036648ff175b6cddc65b5b9198e816",
+  "recorded_utc": "2026-11-12T00:32:27.377638+00:00",
+  "preserved_iterations": [
+    1927
+  ],
+  "next_iteration": 1928,
+  "review_by_iteration": 1931,
+  "recommended_state_next": "RE-C209 r1/G3/N4 — ordinary walking reaches P543 paired debit/recipient consumer and carried return. Baseline/review1927;cycle0/10;next1928/review by1931;TASK_PLAN. After verified C208 activation and ONE acknowledged reporter. Background only;desktop paused.",
+  "parent_required": "Independently verify bridge role/identity/execution/actual usage/nonempty result; verify-transition, align compact factual STATE/NEXT keeping Iteration1927 and late-begin/N1->N4/origin-scene-reuse/finite-envelope corrections, activate NOT revise, then ONE verified/acknowledged C208 reporter with fresh parent recorded_utc before1928. Receipt does not attest specialist role execution."
+}

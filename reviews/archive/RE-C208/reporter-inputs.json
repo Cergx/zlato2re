@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "cycle_result_inputs",
+  "cycle_id": "RE-C208",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1927,
+    1927
+  ],
+  "review_path": "reviews/review-RE-C208-r1.md",
+  "closure_path": "reviews/archive/RE-C208/closure.json",
+  "task_plan_archive": "reviews/archive/RE-C208/task-plan-r1.md",
+  "reports_archive": "reviews/archive/RE-C208/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C208/reviewer-verification-r1.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1927.json"
+  ],
+  "canonical_run": "runs/iteration1927-c208/canonical/",
+  "required_factual_corrections": [
+    "Iteration1927 remains COMPLETED; RE-C208 closes PARTIAL. acceptance_met:false/cycle_closed:true/project_complete:false. Original1/2 supported in measured PORT_ONLY scope,3 supported for finite recorded projection,4 incomplete.",
+    "Final C208 r1/G4/N4 authoritative; canonical report N1 stale. ONE start1927,baseline/review1926,interval1/4,cycle1/10,nine unused ceiling starts.",
+    "Late durable begin2026-11-12T00:22:43.830213+00:00 followed product/canonical work. Disclose,count once,do not invent earlier accounting.",
+    "Actual main writer16156/105 earns812/1000+532/1, saves schema3 A1583B SHA6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d, travels outward to coherent l10_2 player312/2493, walks to bandit4 page4894/4900->7966, returns l10_1 entry2676/594 and walks to commander7807/7628->7631 with owner unchanged.",
+    "Distinct actual main26976/39 passively resumes owner outside before opening, continues without7629, consumes real destination geometry before exact binding restoration/raise, immediate identical travel9->10 succeeds in SAME child, then walked4894/4900->7966 and destination Restart with A immutable.",
+    "walk_restart REUSES retained walk_origin_scene; it does not reload geometry. Returns original l10_1 outside x2400,no page/owner; schema3 does not persist XY/world.",
+    "Independent ALL144 physical spans/raw strings/seven offered mappings,ALL7 read+4 refusal pairs,142 adjacency joins,288 exact A+ten-save maps,40 current stable pins agree; exact27/7/9 model/walker/scene keys and geometry/player binding observed.",
+    "Retained verifier lacks comprehensive nested/type/dependent/missing-boundary gates,ALL-pair/adjacency assertions,exact path-keyed save populations and manifest-raw-to-physical-byte joins; sources mirror four receiver descriptors and default appearance handles/full evaluation caches are not per-boundary observed. Offline reviewer joins do not repair absent predicates.",
+    "All19 supplied complete failure lists inspected against retained verify.json:ONE baseline+18 record mutations,zero supplied structural exceptions. Not18 live faults or completeness proof. dest_save_raw/dest_page alter unjoined manifest strings; A_amount also alters serialization/size/hash.",
+    "Verifier8/8 and tests187/187 in539.974s are parent supplementary results; tests refer to focused placed-terminal file,not whole suite. Reviewer ran no product/verifier/control/test/build/desktop/agent.",
+    "PORT_ONLY debug mover/frame+void/heuristic6-cell nearest; explicit packaged-edge switching,not native trigger/collision/pathfinding/admission. No native AI/world/XY-save/commerce/combat/ending. Optimization UNMEASURED; prior verdicts/evidence frozen.",
+    "C209 selects distinct spatial P543 paired-transfer integration:walk/nearest offered7742,Hero1000->995/sword1/recipient5/public consumers and return; distinct original-A resumed execution without reward regrant. Bind valid approach/current selecting producers. A is prepayment1000,not paid/world save. No new checkpoint/profile or C208 proof finalizer."
+  ],
+  "successor": {
+    "cycle_id": "RE-C209",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinary walking reaches authored P543 paired item transfer and carries changed ownership home",
+    "global_milestone": "G3",
+    "baseline_iteration": 1927,
+    "review_baseline": 1927,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C208-r1.md"
+  },
+  "next_iteration": 1928,
+  "review_by_iteration": 1931,
+  "parent_instruction": "After independently verified bridge and successor transition activation dispatch ONE existing re-results-reporter via @task with fresh parent-clock recorded_utc and explicit AGENTS/workflow reads. Verify exact role/identity/success/actual usage/nonempty result before acknowledging. Reviewer dispatches nobody and does not edit RESULTS_RU.",
+  "recorded_utc_note": "Parent samples fresh actual dispatch clock;this is not a reporting receipt."
+}

@@ -42,6 +42,43 @@
       "PORT_ONLY; no native AI/world-save/commerce/combat/ending. Optimization UNMEASURED."
     ]
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "criterion3",
+      "as_recorded": "distinct continuation/atomicity",
+      "actual": "Criterion3 is supported only for the explicitly bounded recorded projection: ALL seven read pairs, four refusal pairs, 142 adjacent joins, 288 maps and 144 spans match. This is not a complete scene/source preservation claim.",
+      "reason": "C208 r1 review criterion3."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "criterion4",
+      "as_recorded": "complete attributable envelope",
+      "actual": "verify.py directly indexes manifests/events/pre-run/nested models and fixed boundaries without comprehensive type/population/missing-boundary/dependent gates; only state_after gets the key contract; only one fault equality is asserted, not all read/refusal/adjacency joins. Files are count/suffix-tested, not independently exact path sets/all configured-save bytes. Raw gameplay strings are not joined to physical spans. Criterion4 PARTIAL.",
+      "reason": "C208 r1 review criterion4."
+    },
+    {
+      "kind": "narrative_correction",
+      "field": "walk_restart scene",
+      "as_recorded": "reloads the original l10_1 scene",
+      "actual": "walk_restart REUSES the retained walk_origin_scene object; it does not reload geometry. The behavior resets original l10_1 scene/start, but the wording must not claim a reload.",
+      "reason": "C208 r1 review restart correction."
+    },
+    {
+      "kind": "report_correction",
+      "field": "late begin",
+      "as_recorded": "begin 00:22:43Z",
+      "actual": "Durable begin was late: product edits and canonical consumers preceded 2026-11-12T00:22:43.830213Z. Count it once; no earlier start is claimed.",
+      "reason": "C208 r1 review late-begin audit."
+    },
+    {
+      "kind": "report_correction",
+      "field": "test scope/budget",
+      "as_recorded": "tests187/187 N1",
+      "actual": "187/187 is the focused tests.test_placed_terminal file, not a whole repository suite. Final plan budget is N4; canonical report N1 is stale.",
+      "reason": "C208 r1 review."
+    }
+  ],
   "self_corrections": [
     "Late durable begin 2026-11-12T00:22:43Z is disclosed: product edits and canonical runs preceded it; no earlier start is claimed. Harness-only format/path corrections also preceded final artifacts."
   ]

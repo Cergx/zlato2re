@@ -1,0 +1,757 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C208",
+  "iteration": 1927,
+  "method": "independent read-only retained artifact joins; no product/verifier/controls/tests/build/desktop execution",
+  "runs": {
+    "writer": {
+      "pid": 16156,
+      "exit": 0,
+      "commands": 105,
+      "spans": 105,
+      "physical_mismatches": [],
+      "read_pairs": [
+        {
+          "seq": 11,
+          "cmd": "exits",
+          "equal": true
+        },
+        {
+          "seq": 41,
+          "cmd": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 42,
+          "cmd": "exits",
+          "equal": true
+        },
+        {
+          "seq": 104,
+          "cmd": "inventory",
+          "equal": true
+        }
+      ],
+      "refusals": [
+        {
+          "seq": 13,
+          "cmd": "save C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json",
+          "equal": true,
+          "output": "Refused: save requires the l10_1 commander within reach; nearest is none; state unchanged.\r\nsession>"
+        },
+        {
+          "seq": 14,
+          "cmd": "load C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json",
+          "equal": true,
+          "output": "Refused: load requires the l10_1 commander within reach; nearest is none; state unchanged.\r\nsession>"
+        },
+        {
+          "seq": 15,
+          "cmd": "speaker L0.P728_bandit4",
+          "equal": true,
+          "output": "Refused: walk mode resolves the nearest packaged speaker from player position; remote speaker selection is disabled; state unchanged.\r\nsession>"
+        }
+      ],
+      "adjacency_count": 104,
+      "adjacency_failures": [],
+      "ordinal_mapping": [
+        {
+          "seq": 6,
+          "ordinal": 2,
+          "offered_reply": 7629
+        },
+        {
+          "seq": 7,
+          "ordinal": 1,
+          "offered_reply": 7634
+        },
+        {
+          "seq": 8,
+          "ordinal": 1,
+          "offered_reply": 7637
+        },
+        {
+          "seq": 39,
+          "ordinal": 1,
+          "offered_reply": 4900
+        },
+        {
+          "seq": 102,
+          "ordinal": 1,
+          "offered_reply": 7628
+        }
+      ],
+      "boundary_file_maps": 210,
+      "exact_file_failures": [],
+      "pins": 40,
+      "pin_failures": [],
+      "receiver_descriptor_keys": {
+        "levels": [
+          "by_name_count",
+          "by_name_sha256",
+          "bytes",
+          "entries_count",
+          "entries_sha256",
+          "header_word",
+          "id",
+          "path",
+          "sha256"
+        ],
+        "scripts": [
+          "by_name_count",
+          "by_name_sha256",
+          "bytes",
+          "entries_count",
+          "entries_sha256",
+          "header_word",
+          "id",
+          "path",
+          "sha256"
+        ],
+        "sdb": [
+          "by_name_count",
+          "by_name_sha256",
+          "bytes",
+          "entries_count",
+          "entries_sha256",
+          "header_word",
+          "id",
+          "path",
+          "sha256"
+        ],
+        "items": [
+          "by_name_count",
+          "by_name_sha256",
+          "bytes",
+          "entries_count",
+          "entries_sha256",
+          "header_word",
+          "id",
+          "path",
+          "sha256"
+        ]
+      },
+      "source_receiver_differences": [],
+      "faults": [],
+      "startup_events": [
+        {
+          "event": "child_startup",
+          "pid": 16156,
+          "argv": [
+            "--walk",
+            "--level",
+            "l10_1",
+            "--x",
+            "210",
+            "--y",
+            "125",
+            "--checkpoint-path",
+            "C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json"
+          ],
+          "argv_exec": [
+            "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\re\\zlato2re\\runs\\iteration1927-c208\\main_child.py",
+            "--walk",
+            "--level",
+            "l10_1",
+            "--x",
+            "210",
+            "--y",
+            "125",
+            "--checkpoint-path",
+            "C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json"
+          ],
+          "cwd": "C:\\re\\zlato2re",
+          "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json",
+          "resolver_values": {
+            "authoritative_zlato2": "C:\\re\\zlato2game",
+            "saves_dir": "C:\\re\\zlato2game\\Saves"
+          }
+        }
+      ],
+      "A_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "all_spans_contiguous": true,
+      "startup_matches": true,
+      "raw_stream_digests_match": true,
+      "geometry_before_after_failures": [],
+      "owner_content_failures": [],
+      "original_command_spans": [
+        {
+          "seq": 5,
+          "command": "open",
+          "stdout_sha256": "bf447d13aa584b289ee58532e3ba25b377582b0e693ed185f1531ddfab9e3702"
+        },
+        {
+          "seq": 6,
+          "command": "choose 2",
+          "stdout_sha256": "9bf4cbc1e97f870d50b647c879ae25153c4c894ade7596494d54cbbdfe79e882"
+        },
+        {
+          "seq": 7,
+          "command": "choose 1",
+          "stdout_sha256": "1ab304044989dba4df9da3bfb2e491e7d43e2f8a94acfbc1070023289a48bd69"
+        },
+        {
+          "seq": 8,
+          "command": "choose 1",
+          "stdout_sha256": "9cc5326e102922f6d09d724312f606dd2d78dcc662960a252e5b00b3663bfb13"
+        },
+        {
+          "seq": 9,
+          "command": "dismiss",
+          "stdout_sha256": "08d7a0c32dd8dae9f08ac971c2d7e50b6ee7debcd0d833d8462e66dab4dfbe35"
+        },
+        {
+          "seq": 10,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json",
+          "stdout_sha256": "ddd9035530367f0cd53c5bd6fd147bad650bd014390546c9a2127dde94cfea70"
+        },
+        {
+          "seq": 11,
+          "command": "exits",
+          "stdout_sha256": "13804e64cba6b2fc1637d6e86403d5f7692d7d37383e0ef4fd3802a772c08534"
+        },
+        {
+          "seq": 12,
+          "command": "travel L10_2 tg_exit_L10_2.scr",
+          "stdout_sha256": "7acc0911f5219a06753f67bf541d8f599d72657c5ebf56d7eef01e4dbbe6f0f9"
+        },
+        {
+          "seq": 13,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json",
+          "stdout_sha256": "82c0b8726453862758b29a699b44e60c5db051928cfd1ab71cb56b68795f04a4"
+        },
+        {
+          "seq": 14,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json",
+          "stdout_sha256": "b929c4adc4b9ed7d64f1caa9bacc85c822fa8f1ed40bf565955e2efe1dbda522"
+        },
+        {
+          "seq": 15,
+          "command": "speaker L0.P728_bandit4",
+          "stdout_sha256": "135d6779d4fb63df4abb022bf294f85503157b32b3a484217d55e13e8128aa72"
+        },
+        {
+          "seq": 38,
+          "command": "open",
+          "stdout_sha256": "2abc09805b3287d45baf9ce3f54d7cec08d424bcc593a11450f2966c106979dd"
+        },
+        {
+          "seq": 39,
+          "command": "choose 1",
+          "stdout_sha256": "3ba4e983721f59c58d4bc5c0c3bff15e70ce67579e3e5fb3b3231f63a89be5a0"
+        },
+        {
+          "seq": 40,
+          "command": "dismiss",
+          "stdout_sha256": "08d7a0c32dd8dae9f08ac971c2d7e50b6ee7debcd0d833d8462e66dab4dfbe35"
+        },
+        {
+          "seq": 41,
+          "command": "inventory",
+          "stdout_sha256": "a6cfac88fe7550fccdc3cd8bfe9dbd960aa5993f7308efcdb1d50886f5fd23bb"
+        },
+        {
+          "seq": 42,
+          "command": "exits",
+          "stdout_sha256": "6beca73d494e823e80c8a849a855a5d2b6182a2c79033e848b2ad573fb81173b"
+        },
+        {
+          "seq": 43,
+          "command": "travel L10_1 tg_exit_L10_1.scr",
+          "stdout_sha256": "da4419537dfa6edb297a0ba2c049890c9ad5be9a4bf93544ec7256bb16add3e1"
+        },
+        {
+          "seq": 101,
+          "command": "open",
+          "stdout_sha256": "bf447d13aa584b289ee58532e3ba25b377582b0e693ed185f1531ddfab9e3702"
+        },
+        {
+          "seq": 102,
+          "command": "choose 1",
+          "stdout_sha256": "ebcae14918f4b39fbe1444b230797f96c5880dee183d956e5f01eebcd458aa67"
+        },
+        {
+          "seq": 103,
+          "command": "dismiss",
+          "stdout_sha256": "08d7a0c32dd8dae9f08ac971c2d7e50b6ee7debcd0d833d8462e66dab4dfbe35"
+        },
+        {
+          "seq": 104,
+          "command": "inventory",
+          "stdout_sha256": "a6cfac88fe7550fccdc3cd8bfe9dbd960aa5993f7308efcdb1d50886f5fd23bb"
+        },
+        {
+          "seq": 105,
+          "command": "quit",
+          "stdout_sha256": "2a57ae9cb1c3ad11847fc65c936873b7b9a51ca86128383518ea4a1be03351a7"
+        }
+      ],
+      "declared_key_and_receiver_buffer_failures": [],
+      "published_A_changes": []
+    },
+    "resumed": {
+      "pid": 26976,
+      "exit": 0,
+      "commands": 39,
+      "spans": 39,
+      "physical_mismatches": [],
+      "read_pairs": [
+        {
+          "seq": 8,
+          "cmd": "exits",
+          "equal": true
+        },
+        {
+          "seq": 36,
+          "cmd": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 38,
+          "cmd": "status",
+          "equal": true
+        }
+      ],
+      "refusals": [
+        {
+          "seq": 9,
+          "cmd": "travel L10_2 tg_exit_L10_2.scr",
+          "equal": true,
+          "output": "Refused: simulated destination geometry preparation failure; restored; state unchanged; state unchanged.\r\nsession>"
+        }
+      ],
+      "adjacency_count": 38,
+      "adjacency_failures": [],
+      "ordinal_mapping": [
+        {
+          "seq": 6,
+          "ordinal": 1,
+          "offered_reply": 7628
+        },
+        {
+          "seq": 34,
+          "ordinal": 1,
+          "offered_reply": 4900
+        }
+      ],
+      "boundary_file_maps": 78,
+      "exact_file_failures": [],
+      "pins": 40,
+      "pin_failures": [],
+      "receiver_descriptor_keys": {
+        "levels": [
+          "by_name_count",
+          "by_name_sha256",
+          "bytes",
+          "entries_count",
+          "entries_sha256",
+          "header_word",
+          "id",
+          "path",
+          "sha256"
+        ],
+        "scripts": [
+          "by_name_count",
+          "by_name_sha256",
+          "bytes",
+          "entries_count",
+          "entries_sha256",
+          "header_word",
+          "id",
+          "path",
+          "sha256"
+        ],
+        "sdb": [
+          "by_name_count",
+          "by_name_sha256",
+          "bytes",
+          "entries_count",
+          "entries_sha256",
+          "header_word",
+          "id",
+          "path",
+          "sha256"
+        ],
+        "items": [
+          "by_name_count",
+          "by_name_sha256",
+          "bytes",
+          "entries_count",
+          "entries_sha256",
+          "header_word",
+          "id",
+          "path",
+          "sha256"
+        ]
+      },
+      "source_receiver_differences": [],
+      "faults": [
+        {
+          "event": "destination_geometry_fault",
+          "pid": 26976,
+          "scene": {
+            "width": 3600,
+            "height": 2700,
+            "grid_n": 150,
+            "grid_rows": 150,
+            "void_rows": 150,
+            "void_sha256": "3ad5ca8cf4341294fb0e77c6324fcd4fcb5af2846e0e5a7d5a45d0e0d3537a8a",
+            "lightmap_sha256": "0b70213b0151e88d3bf9fc328c7e59a09e09f88c056cbc668703cfe1deefb3c4",
+            "id": 2836242698384,
+            "entry_point": [
+              "L10_2_e_L10_1",
+              26,
+              277,
+              7
+            ]
+          },
+          "restored_before_raise": true
+        }
+      ],
+      "startup_events": [
+        {
+          "event": "child_startup",
+          "pid": 26976,
+          "argv": [
+            "--walk",
+            "--level",
+            "l10_1",
+            "--x",
+            "210",
+            "--y",
+            "125",
+            "--resume-checkpoint",
+            "C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json"
+          ],
+          "argv_exec": [
+            "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\re\\zlato2re\\runs\\iteration1927-c208\\main_child.py",
+            "--walk",
+            "--level",
+            "l10_1",
+            "--x",
+            "210",
+            "--y",
+            "125",
+            "--resume-checkpoint",
+            "C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json"
+          ],
+          "cwd": "C:\\re\\zlato2re",
+          "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1927-c208\\canonical\\walk-A.json",
+          "resolver_values": {
+            "authoritative_zlato2": "C:\\re\\zlato2game",
+            "saves_dir": "C:\\re\\zlato2game\\Saves"
+          }
+        }
+      ],
+      "A_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "all_spans_contiguous": true,
+      "startup_matches": true,
+      "raw_stream_digests_match": true,
+      "geometry_before_after_failures": [],
+      "owner_content_failures": [],
+      "original_command_spans": [
+        {
+          "seq": 5,
+          "command": "open",
+          "stdout_sha256": "bf447d13aa584b289ee58532e3ba25b377582b0e693ed185f1531ddfab9e3702"
+        },
+        {
+          "seq": 6,
+          "command": "choose 1",
+          "stdout_sha256": "ebcae14918f4b39fbe1444b230797f96c5880dee183d956e5f01eebcd458aa67"
+        },
+        {
+          "seq": 7,
+          "command": "dismiss",
+          "stdout_sha256": "08d7a0c32dd8dae9f08ac971c2d7e50b6ee7debcd0d833d8462e66dab4dfbe35"
+        },
+        {
+          "seq": 8,
+          "command": "exits",
+          "stdout_sha256": "13804e64cba6b2fc1637d6e86403d5f7692d7d37383e0ef4fd3802a772c08534"
+        },
+        {
+          "seq": 9,
+          "command": "travel L10_2 tg_exit_L10_2.scr",
+          "stdout_sha256": "738c339018715e8570baeabf567e39997b3f5a44f46231ae79dc9a58d0337042"
+        },
+        {
+          "seq": 10,
+          "command": "travel L10_2 tg_exit_L10_2.scr",
+          "stdout_sha256": "7acc0911f5219a06753f67bf541d8f599d72657c5ebf56d7eef01e4dbbe6f0f9"
+        },
+        {
+          "seq": 33,
+          "command": "open",
+          "stdout_sha256": "2abc09805b3287d45baf9ce3f54d7cec08d424bcc593a11450f2966c106979dd"
+        },
+        {
+          "seq": 34,
+          "command": "choose 1",
+          "stdout_sha256": "3ba4e983721f59c58d4bc5c0c3bff15e70ce67579e3e5fb3b3231f63a89be5a0"
+        },
+        {
+          "seq": 35,
+          "command": "dismiss",
+          "stdout_sha256": "08d7a0c32dd8dae9f08ac971c2d7e50b6ee7debcd0d833d8462e66dab4dfbe35"
+        },
+        {
+          "seq": 36,
+          "command": "inventory",
+          "stdout_sha256": "a6cfac88fe7550fccdc3cd8bfe9dbd960aa5993f7308efcdb1d50886f5fd23bb"
+        },
+        {
+          "seq": 37,
+          "command": "restart",
+          "stdout_sha256": "f2de41b3eaed5dcc5e8a5340ebde0a9caa4f2d7fe70da5878076e13d65d646e0"
+        },
+        {
+          "seq": 38,
+          "command": "status",
+          "stdout_sha256": "dab007fa5d53a5b8167c89188800ccd7866a453e60d88b5e112cec6654d3205b"
+        },
+        {
+          "seq": 39,
+          "command": "quit",
+          "stdout_sha256": "2a57ae9cb1c3ad11847fc65c936873b7b9a51ca86128383518ea4a1be03351a7"
+        }
+      ],
+      "declared_key_and_receiver_buffer_failures": [],
+      "published_A_changes": []
+    }
+  },
+  "controls": [
+    {
+      "name": "base",
+      "failed": [],
+      "structural_exception_details": []
+    },
+    {
+      "name": "span_offset",
+      "failed": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "writer:out gap 2; writer:digest 2"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "span_digest",
+      "failed": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "resumed:digest 4"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "pin_pop",
+      "failed": [
+        {
+          "check": "exact_pin_population_includes_scene_persons_and_parsers",
+          "passed": false,
+          "detail": "40 pins; [('writer', 'before'), ('writer', 'C:\\\\re\\\\zlato2game\\\\Data\\\\persons.pak')]"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "scene_width",
+      "failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_scene_digests",
+          "passed": false,
+          "detail": "[('writer', 12, 'scene')]"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "scene_digest",
+      "failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_scene_digests",
+          "passed": false,
+          "detail": "[('writer', 12, 'scene')]"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "binding",
+      "failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_scene_digests",
+          "passed": false,
+          "detail": "[('writer', 12, 'binding')]"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "out_frame",
+      "failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_scene_digests",
+          "passed": false,
+          "detail": "[('writer', 12, 'player')]"
+        },
+        {
+          "check": "carried_outward_destination_play_reverse_and_commander_reentry",
+          "passed": false,
+          "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d boundary12=l10_2"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "dest_entry",
+      "failed": [
+        {
+          "check": "carried_outward_destination_play_reverse_and_commander_reentry",
+          "passed": false,
+          "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d boundary12=l10_2"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "dest_save_raw",
+      "failed": [
+        {
+          "check": "carried_outward_destination_play_reverse_and_commander_reentry",
+          "passed": false,
+          "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d boundary12=l10_2"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "dest_page",
+      "failed": [
+        {
+          "check": "carried_outward_destination_play_reverse_and_commander_reentry",
+          "passed": false,
+          "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d boundary12=l10_2"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "reverse_x",
+      "failed": [
+        {
+          "check": "carried_outward_destination_play_reverse_and_commander_reentry",
+          "passed": false,
+          "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d boundary12=l10_2"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "A_amount",
+      "failed": [
+        {
+          "check": "carried_outward_destination_play_reverse_and_commander_reentry",
+          "passed": false,
+          "detail": "A=d8e690f445b10ed9e884ca4f8c2745faaf81bf3f03369fa7f77561151b32b879 boundary12=l10_2"
+        },
+        {
+          "check": "exact_A_plus_ten_save_boundary_files",
+          "passed": false,
+          "detail": "A+ten saves per boundary"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "fault_missing",
+      "failed": [
+        {
+          "check": "resumed_crossing_reached_geometry_fault_retry_and_destination_restart",
+          "passed": false,
+          "detail": "fault=False restart_level=l10_1"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "fault_scene",
+      "failed": [
+        {
+          "check": "resumed_crossing_reached_geometry_fault_retry_and_destination_restart",
+          "passed": false,
+          "detail": "fault=True restart_level=l10_1"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "fault_state",
+      "failed": [
+        {
+          "check": "resumed_crossing_reached_geometry_fault_retry_and_destination_restart",
+          "passed": false,
+          "detail": "fault=True restart_level=l10_1"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "restart_level",
+      "failed": [
+        {
+          "check": "exact_model_walker_scene_keys_and_scene_digests",
+          "passed": false,
+          "detail": "[('resumed', 37, 'scene')]"
+        },
+        {
+          "check": "resumed_crossing_reached_geometry_fault_retry_and_destination_restart",
+          "passed": false,
+          "detail": "fault=True restart_level=l10_2"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "A_file",
+      "failed": [
+        {
+          "check": "exact_A_plus_ten_save_boundary_files",
+          "passed": false,
+          "detail": "A+ten saves per boundary"
+        }
+      ],
+      "structural_exception_details": []
+    },
+    {
+      "name": "dup_seq",
+      "failed": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "writer:boundaries"
+        }
+      ],
+      "structural_exception_details": []
+    }
+  ],
+  "baseline_count": 1,
+  "record_mutation_count": 18,
+  "all_control_failure_lists_inspected": true,
+  "structural_exception_details": 0,
+  "limitations": [
+    "Full nested type and dependent-access guards are absent from retained verifier.",
+    "Retained verifier does not assert all reads/refusals/adjacency, exact path sets or raw text equality.",
+    "sources mirrors receivers; persons/default appearance Pak handles and full evaluation/cache inputs are not observed at each boundary.",
+    "Finite boundary projection is not all live memory.",
+    "Late begin after product/canonical work; report N1 stale versus final N4."
+  ],
+  "reviewer_parse_correction": "Initial in-memory artifact read used Windows locale; re-read explicit UTF-8. All144 raw strings physically match; no canonical corruption was observed."
+}
