@@ -1,0 +1,372 @@
+{
+  "cycle": "RE-C211",
+  "revision": 3,
+  "mode": "read_only_retained_artifact_review",
+  "pid": 8284,
+  "manifest_iteration": 1932,
+  "commands": 269,
+  "raw_stream_failures": [],
+  "raw_stream_tails_match": true,
+  "read_pairs": [
+    {
+      "seq": 9,
+      "command": "party",
+      "equal": true
+    },
+    {
+      "seq": 10,
+      "command": "exits",
+      "equal": true
+    },
+    {
+      "seq": 13,
+      "command": "status",
+      "equal": true
+    },
+    {
+      "seq": 14,
+      "command": "party",
+      "equal": true
+    },
+    {
+      "seq": 255,
+      "command": "trade-page 1",
+      "equal": true
+    },
+    {
+      "seq": 256,
+      "command": "trade-row 1",
+      "equal": true
+    },
+    {
+      "seq": 257,
+      "command": "exits",
+      "equal": true
+    },
+    {
+      "seq": 259,
+      "command": "status",
+      "equal": true
+    },
+    {
+      "seq": 260,
+      "command": "party",
+      "equal": true
+    },
+    {
+      "seq": 262,
+      "command": "party",
+      "equal": true
+    }
+  ],
+  "refusal_pairs": [
+    {
+      "seq": 11,
+      "command": "travel L2_1 tg_exit_L2_1.scr",
+      "equal": true
+    },
+    {
+      "seq": 258,
+      "command": "travel L2_2_1 tg_exit_L2_2_1.scr",
+      "equal": true
+    }
+  ],
+  "adjacency_count": 268,
+  "adjacency_failures": [],
+  "file_map_count": 538,
+  "file_map_failures": [],
+  "recorded_pin_count": 41,
+  "pin_current_failures": [],
+  "controls": [
+    {
+      "name": "base",
+      "full_failed_checks": []
+    },
+    {
+      "name": "span_offset",
+      "full_failed_checks": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "out gap 2; digest 2"
+        }
+      ]
+    },
+    {
+      "name": "span_digest",
+      "full_failed_checks": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "digest 4"
+        }
+      ]
+    },
+    {
+      "name": "pin_pop",
+      "full_failed_checks": [
+        {
+          "check": "independent_exact_pin_population_includes_travel_and_delivery",
+          "passed": false,
+          "detail": "41 pins; ['before', 'C:\\\\re\\\\zlato2re\\\\replay\\\\dialogue_delivery.py']"
+        }
+      ]
+    },
+    {
+      "name": "scene_width",
+      "full_failed_checks": [
+        {
+          "check": "exact_both_scene_keys_digests_and_player_binding",
+          "passed": false,
+          "detail": "[(12, 'scene'), (12, 'player')]"
+        }
+      ]
+    },
+    {
+      "name": "scene_digest",
+      "full_failed_checks": [
+        {
+          "check": "exact_both_scene_keys_digests_and_player_binding",
+          "passed": false,
+          "detail": "[(12, 'scene')]"
+        }
+      ]
+    },
+    {
+      "name": "binding",
+      "full_failed_checks": [
+        {
+          "check": "exact_both_scene_keys_digests_and_player_binding",
+          "passed": false,
+          "detail": "[(12, 'binding')]"
+        }
+      ]
+    },
+    {
+      "name": "forward_entry",
+      "full_failed_checks": [
+        {
+          "check": "actual_main_forward_fault_retry_exact_entry_and_carried_policy",
+          "passed": false,
+          "detail": "level=l2_2_1"
+        }
+      ]
+    },
+    {
+      "name": "fault_state",
+      "full_failed_checks": [
+        {
+          "check": "actual_main_forward_fault_retry_exact_entry_and_carried_policy",
+          "passed": false,
+          "detail": "level=l2_2_1"
+        }
+      ]
+    },
+    {
+      "name": "fault_restore",
+      "full_failed_checks": [
+        {
+          "check": "forward_destination_preparation_fault_restored",
+          "passed": false,
+          "detail": "fault=True"
+        }
+      ]
+    },
+    {
+      "name": "fault_missing",
+      "full_failed_checks": [
+        {
+          "check": "forward_destination_preparation_fault_restored",
+          "passed": false,
+          "detail": "fault=False"
+        }
+      ]
+    },
+    {
+      "name": "carried_policy",
+      "full_failed_checks": [
+        {
+          "check": "actual_main_forward_fault_retry_exact_entry_and_carried_policy",
+          "passed": false,
+          "detail": "level=l2_2_1"
+        }
+      ]
+    },
+    {
+      "name": "p55_preview",
+      "full_failed_checks": [
+        {
+          "check": "p55_nearest_open_resource_preview_and_listed_detail",
+          "passed": false,
+          "detail": "seq252-256"
+        }
+      ]
+    },
+    {
+      "name": "p55_raw",
+      "full_failed_checks": [
+        {
+          "check": "p55_nearest_open_resource_preview_and_listed_detail",
+          "passed": false,
+          "detail": "seq252-256"
+        }
+      ]
+    },
+    {
+      "name": "reverse_blocked",
+      "full_failed_checks": [
+        {
+          "check": "blocked_reverse_entry_refused_unchanged_with_policy_retained",
+          "passed": false,
+          "detail": "reverse state=2796"
+        }
+      ]
+    },
+    {
+      "name": "reverse_state",
+      "full_failed_checks": [
+        {
+          "check": "blocked_reverse_entry_refused_unchanged_with_policy_retained",
+          "passed": false,
+          "detail": "reverse state=2796"
+        }
+      ]
+    },
+    {
+      "name": "policy_after_reverse",
+      "full_failed_checks": [
+        {
+          "check": "blocked_reverse_entry_refused_unchanged_with_policy_retained",
+          "passed": false,
+          "detail": "reverse state=2796"
+        }
+      ]
+    },
+    {
+      "name": "restart_x",
+      "full_failed_checks": [
+        {
+          "check": "restart_original_outside_fresh_no_page_or_preview_and_play",
+          "passed": false,
+          "detail": "restart/fresh play"
+        }
+      ]
+    },
+    {
+      "name": "restart_policy",
+      "full_failed_checks": [
+        {
+          "check": "restart_original_outside_fresh_no_page_or_preview_and_play",
+          "passed": false,
+          "detail": "restart/fresh play"
+        }
+      ]
+    },
+    {
+      "name": "identity",
+      "full_failed_checks": [
+        {
+          "check": "single_actual_main_identity",
+          "passed": false,
+          "detail": "8284"
+        }
+      ]
+    },
+    {
+      "name": "dup_seq",
+      "full_failed_checks": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "boundaries"
+        }
+      ]
+    }
+  ],
+  "recorded_utc": "2026-11-12T03:39:22.335090+00:00",
+  "independent_exact_pin_set_matches": true,
+  "prior_output_selections": [
+    {
+      "destination": 6,
+      "origin": 5,
+      "kind": "offered_ordinal",
+      "key": 4391,
+      "joined": true
+    },
+    {
+      "destination": 7,
+      "origin": 6,
+      "kind": "offered_ordinal",
+      "key": 4462,
+      "joined": true
+    },
+    {
+      "destination": 8,
+      "origin": 7,
+      "kind": "offered_ordinal",
+      "key": 568,
+      "joined": true
+    },
+    {
+      "destination": 254,
+      "origin": 253,
+      "kind": "offered_ordinal",
+      "key": 4293,
+      "joined": true
+    },
+    {
+      "destination": 268,
+      "origin": 267,
+      "kind": "offered_ordinal",
+      "key": 892,
+      "joined": true
+    },
+    {
+      "destination": 11,
+      "origin": 10,
+      "kind": "standalone_exit",
+      "joined": true
+    },
+    {
+      "destination": 12,
+      "origin": 10,
+      "kind": "standalone_exit",
+      "joined": true
+    },
+    {
+      "destination": 258,
+      "origin": 257,
+      "kind": "standalone_exit",
+      "joined": true
+    },
+    {
+      "destination": 255,
+      "origin": 254,
+      "kind": "preview_token",
+      "joined": true
+    },
+    {
+      "destination": 256,
+      "origin": 254,
+      "kind": "preview_token",
+      "joined": true
+    }
+  ],
+  "raw_stdin_bytes": 2453,
+  "raw_stdout_bytes": 32620,
+  "raw_startup_bytes": 6047,
+  "raw_stderr_bytes": 0,
+  "model_key_count": 27,
+  "source_review": {
+    "dump_path": "runs/iteration1932-c211-landing/landing-full.log",
+    "sha256": "9754b38d93a61fe1191ab73e4b80d9ce11bef2c4b642a3f38ef7c18ba7c34e63",
+    "limit": "Retained Ghidra instruction listing only; no fresh binary analysis or native run. Dump script emits no program digest/raw bytes binding the analysed program to current immutable Server.dll.",
+    "corrections": [
+      "Caller clears this+0x14 array at 1400fcfa..1400fd0c, so it is not demonstrated to be the destination world occupancy snapshot.",
+      "1400fd12/1400fd35 push 0xa; diagonal 1400fd9e/1400fdc4 push 0xe. Not all eight constants are 0xa.",
+      "1400fc78..1400fc88 advance on -1 or equality with [ESI+0x20], and 1400fcc0..1400fcc8 route inequality to rejection. Evidence1932 must-not-be--1/must-not-equal polarity is opposite.",
+      "Scratch global/list versus descriptor offsets are not cleanly bound by the unstable decompilation. Missing callback, actor descriptor/global map and Client coordinate joins remain unproved."
+    ]
+  },
+  "verification_scope": "Independent read-only artifact arithmetic/hashing, not product/verifier/control/test execution."
+}

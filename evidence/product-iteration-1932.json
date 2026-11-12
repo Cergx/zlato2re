@@ -3,11 +3,17 @@
   "cycle_id": "RE-C211",
   "revision": 3,
   "recorded_utc": "2026-11-12T03:35:00+00:00",
-  "state_integrity": {"recorded_at_iteration": 1932},
+  "state_integrity": {
+    "recorded_at_iteration": 1932
+  },
   "status": "REPORTED",
   "outcome": "completed",
   "product_change": {
-    "files": ["replay/placed_terminal.py", "tests/test_placed_terminal.py", "replay/README.md"],
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py",
+      "replay/README.md"
+    ],
     "note": "R3 removed the unsupported first-ring landing fallback and restored fail-closed refusal for a blocked destination entry. The packaged entry remains exact; no adjusted landing is invented. Source binding for the Server helper was recovered from the configured immutable binary, but the native predicate inputs are unavailable in the PORT_ONLY session."
   },
   "source_binding": {
@@ -34,15 +40,29 @@
   },
   "measured": {
     "main": {
-      "pid": 8284, "exit": 0, "commands": 269,
+      "pid": 8284,
+      "exit": 0,
+      "commands": 269,
       "route": "Actual --walk main starts outside l2_2_1, earns code0/flag1, derives forward travel from exits, survives the real destination-geometry fault/identical retry, installs l2_1 entry49,83, walks 184/54 to P55 distance0, opens11654/chooses4293, derives trade-page1/row1 from preview, then derives reverse travel from l2_1 exits. Reverse is refused unchanged at P55 because entry L2_2_1_e_L2_1(32,94) has a blocked footprint and native landing inputs are unavailable. Restart returns original outside x1200, no page, fresh admitted roster and empty policy; walk/open886/offered892/quit."
     },
     "artifacts": {
       "spans": "269 physical command spans including quit; stdout32620 bytes, stdin2453 bytes.",
       "pins": "41 exact current product/harness/Pak/Saves/host pins including dialogue_delivery.py.",
-      "verifier": {"path": "runs/iteration1932-c211-r3/canonical/verify.json", "passed": 9, "failures": 0},
-      "controls": {"path": "runs/iteration1932-c211-r3/controls/controls.json", "count": 21, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus twenty mutations"},
-      "tests": {"placed_terminal": "190/190 OK in 536.453s"}
+      "verifier": {
+        "path": "runs/iteration1932-c211-r3/canonical/verify.json",
+        "passed": 9,
+        "failures": 0
+      },
+      "controls": {
+        "path": "runs/iteration1932-c211-r3/controls/controls.json",
+        "count": 21,
+        "all_passed": true,
+        "canonical_byte_identical": true,
+        "composition": "one baseline plus twenty mutations"
+      },
+      "tests": {
+        "placed_terminal": "190/190 OK in 536.453s"
+      }
     },
     "limits": [
       "The original C211 round-trip acceptance remains UNMET: no source-supported return landing is integrated, so the carried order cannot return to Zemfira and no reunion occurs.",
@@ -53,5 +73,35 @@
   "self_corrections": [
     "R2's first-ring fallback was unsupported by the native predicate and has been removed; r2 evidence and verdicts remain preserved but are not upgraded.",
     "Iteration1930/1931 canonical paths were overwritten by later r2 work and are not supplied as raw proof; their reports/evidence remain, and no reconstruction is claimed."
+  ],
+  "factual_corrections": [
+    {
+      "kind": "source_correction",
+      "field": "predicate_storage",
+      "as_recorded": "this+0x14 occupancy bitmap is the destination world occupancy snapshot",
+      "actual": "Instructions 1400fcfa..1400fd0c clear this+0x14 storage before the search; it is search scratch/visited storage, not a bound destination-world occupancy snapshot. The actual world/global/virtual blocker inputs remain unbound.",
+      "reason": "RE-C211 r3 review."
+    },
+    {
+      "kind": "source_correction",
+      "field": "trailing_argument",
+      "as_recorded": "all eight calls push constant 0xa",
+      "actual": "Cardinal calls push 0xa; diagonal calls at 1400fd9e and 1400fdc4 push 0xe. The decompiler drops this trailing argument.",
+      "reason": "RE-C211 r3 review."
+    },
+    {
+      "kind": "source_correction",
+      "field": "predicate_polarity",
+      "as_recorded": "value must not be -1 and must not equal descriptor+0x20",
+      "actual": "1400fc78..1400fc88 advances on value == -1 OR value == [ESI+0x20]; other values jump to rejection. The recorded must-not polarity is reversed; no stable forbidden-id semantic is assigned.",
+      "reason": "RE-C211 r3 review."
+    },
+    {
+      "kind": "source_correction",
+      "field": "descriptor_roles",
+      "as_recorded": "descriptor+0x18/+0x1c/+0x20 actor footprint/forbidden id",
+      "actual": "Global scratch/list versus actor descriptor offset roles are not reliably bound by the unstable decompilation; LandingDump has no program digest/raw-byte provenance binding the analysed Server to the current immutable binary.",
+      "reason": "RE-C211 r3 review."
+    }
   ]
 }

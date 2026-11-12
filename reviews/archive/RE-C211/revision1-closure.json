@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C211",
+  "revision": 1,
+  "next_revision": 2,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-12T02:44:29.280845+00:00",
+  "baseline_iteration": 1929,
+  "old_review_baseline": 1929,
+  "old_review_budget": 4,
+  "next_review_baseline": 1930,
+  "next_review_budget": 4,
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "preserved_iterations": [
+    1930
+  ],
+  "iteration_range": [
+    1930,
+    1930
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1930,
+      "iteration_id": "Iteration1930",
+      "cycle_id": "RE-C211",
+      "started_utc": "2026-11-12T02:25:58.803367+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1930,
+      "iteration_id": "Iteration1930",
+      "cycle_id": "RE-C211",
+      "outcome": "completed",
+      "body_sha256": "26796878ec3d9ab1c1c29a37a4875396fd660cb2a5b24e82f3bcecfb6c1ed623"
+    }
+  ],
+  "late_begin_disclosed": true,
+  "original_acceptance": {
+    "1": "unmet: both-direction exact spatial travel required; only outward supported; driver commands hardcoded",
+    "2": "unmet: no return/reunion/changed carried order; Restart is fresh",
+    "3": "partial: recorded all-pair audit supported, omitted live dimensions and retained all-pair predicates",
+    "4": "partial: raw/pin audit supported, incomplete exact nested/type/path/dependent/raw attribution predicates"
+  },
+  "review_path": "reviews/review-RE-C211-r1.md",
+  "review_sha256": "81a13267de75c908171b8e8c423fe0379b76966db67cb12e289b2d4d3c7dbcdd",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C211/task-plan-r1.md",
+      "sha256": "4cff7caa3cc135a39f7e57c028d3d973f96753d48f6ea234872e6b9d564a025b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C211/iteration-reports-before-r2.md",
+      "sha256": "0e9a2a54d2b08e888e974218caeed6d04f882572d0924fab0617ae61241aa472"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C211/reviewer-verification-r1.json",
+  "audit_sha256": "9475c7b3bcd809b65b283a449dff3ff341409532c7c104b7ac952458d3677bb2",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "next_iteration": 1931,
+  "review_by_iteration": 1934,
+  "summary": "Original walked order/P55/return outcome remains open; bind actual source-supported return landing producer from existing845 lead, not guessed nearby-free coordinates or cycle rename."
+}

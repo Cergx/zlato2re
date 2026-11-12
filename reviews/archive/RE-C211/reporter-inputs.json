@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "cycle_result_inputs",
+  "cycle_id": "RE-C211",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1930,
+    1932
+  ],
+  "review_path": "reviews/review-RE-C211-r3.md",
+  "closure_path": "reviews/archive/RE-C211/closure.json",
+  "task_plan_archive": "reviews/archive/RE-C211/task-plan-r3.md",
+  "reports_archive": "reviews/archive/RE-C211/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C211/reviewer-verification-r3.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1930.json",
+    "evidence/product-iteration-1931.json",
+    "evidence/product-iteration-1932.json"
+  ],
+  "canonical_run": "runs/iteration1932-c211-r3/canonical/",
+  "required_factual_corrections": [
+    "Iteration1932 stays COMPLETED; C211 closes PARTIAL finalr3/G4/N3; acceptance_met:false,cycle_closed:true,project_complete:false. Preserve ALL THREE COMPLETED1930–1932/reports/prior verdicts at3/10; final interval1/3; seven unused ceiling starts. Preserve late1930/1931 begins and premature1931 work before revision.",
+    "Current main8284/269/exit0 earns code0flag1, follows output-derived forward travel after reached geometry fault11/restored callable/identical12 retry, reaches exact entry49,83/Player588,747, walks184R54D/P55 distance0, opens11654/4293/resource page1/row1. Reverse258 refuses exact blocked32,94 unchanged at P55 with policy retained. Restart261 is origin outside1200,567/fresh/no page/empty orders,then ordinary play/Quit; NOT reunion.",
+    "Original1/2 UNMET,3/4 PARTIAL. R2 full round trip conditional on now removed footprint fallback; do not upgrade r1/r2 or current landing/native parity. Missing inputs invalidate this bounded route, not all possible static recovery.",
+    "Source correction scoped to retained Ghidra listing: caller1400fcfa..1400fd0c clears this+0x14 search storage, not demonstrated world occupancy snapshot. Cardinal0xa differs from diagonal0xe (1400fd9e/1400fdc4); all-eight0xa claim false. No established trailing-argument semantic is asserted.",
+    "Source polarity correction:1400fc78..1400fc88 advances on -1 OR equality with [ESI+0x20]; inequality routes via1400fcc0..1400fcc8 to rejection. Evidence1932 must-not-be--1/must-not-equal predicate is opposite. Global scratch/list versus descriptor offset roles are not reliably bound by unstable decompilation; do not call the operand a proven forbidden id.",
+    "LandingDump emits no analysed-program digest/raw-byte provenance binding its Server to current immutable binary. Missing world/virtual/actor inputs, applicable WD_LoadArea callback/mode and Client hero coordinate joins remain unproved. Candidate base+delta outputs are supported by retained listing, not complete predicate/parity. Parent append factual evidence/STATE corrections without rewriting canonical reports or starting a correction-only cycle.",
+    "Independent retained-artifact audit:269 physical spans/all command descriptors/raw strings,TEN prior-output joins,ALL TEN public read+TWO refusal pairs,268 adjacent joins,538 exact ten-save maps and41 independently exact current stable pins. Correct manifest1932;stdin2453B/stdout32620B/startup6047B/stderr0. These finite observed projections do not establish unobserved owner/handle/evaluation/text/person/cache preservation.",
+    "Retained verifier lacks full nested/type/dependent/missing-boundary/file/receiver/exact-path/all-pair/raw-string predicates; direct b[index] before scoring is unsafe. Parent reports9/9,21/21 and focused terminal190/190 in536.453s,not reviewer execution or whole-suite/native acceptance.",
+    "ALL21 full control failure lists inspected:baseline+20 retained-record mutations,zero supplied structural exception details,not20 live faults. Manifest raw-only forward_entry/p55_raw/reverse_blocked test narrative predicates without binary joins; identity checks selected argv tokens. Canonical unchanged is retained report,not fresh execution.",
+    "R1/r2 raw canonical paths overwritten; preserve surviving evidence/reviews/reports/audits and new1932 canonical/control bytes; never reconstruct lost proof. Old final revision archives remain untouched.",
+    "C212 NEW same-level walked multi-speaker authored progression:existing outside->Zemfira code0flag1->ordinary path/current packaged P72->initial scalar3->actual reentry/continuation/close scalar4->ordinary return/Zemfira offered code1retained1 preserving4->Restart/fresh/next play/Quit,one reached new-route preparation recovery. First prove exact P72 placement/finite paths; no remote selection/XY injection/interlevel landing/P55 or scalar4 save/profile.",
+    "Parent compact sole NEXT to C212 r1/G2/N4 baseline/review1932,cycle0/10,next1933/review by1936 after independently verified bridge/verify-transition/activate and ONE verified acknowledged C211 reporter. Preserve Iteration1932/full history/lessons; measurements/corrections belong outside NEXT. Mode/STOP/pause/ownership/roles/authorization unchanged;desktop terminally paused;only operator clears STOP. No user-only blocker;optimization UNMEASURED."
+  ],
+  "successor": {
+    "cycle_id": "RE-C212",
+    "revision": 1,
+    "status": "active",
+    "type": "same-level walked two-speaker authored scalar progression and companion-order continuation",
+    "global_milestone": "G2",
+    "baseline_iteration": 1932,
+    "review_baseline": 1932,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C211-r3.md"
+  },
+  "next_iteration": 1933,
+  "review_by_iteration": 1936,
+  "parent_instruction": "After independently verified bridge and successor transition activation dispatch ONE existing re-results-reporter via @task with fresh parent-clock recorded_utc and explicit AGENTS/workflow reads. Verify role/identity/success/actual usage/nonempty result before acknowledging. Reviewer dispatches nobody and does not edit RESULTS_RU.",
+  "recorded_utc_note": "Parent samples fresh actual dispatch clock; this is not a reporting receipt."
+}

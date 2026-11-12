@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C211",
+  "revision": 2,
+  "next_revision": 3,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-12T03:16:30.670559+00:00",
+  "baseline_iteration": 1929,
+  "old_review_baseline": 1930,
+  "old_review_budget": 4,
+  "next_review_baseline": 1931,
+  "next_review_budget": 3,
+  "cycle_started_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "preserved_iterations": [
+    1930,
+    1931
+  ],
+  "iteration_range": [
+    1930,
+    1931
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1930,
+      "iteration_id": "Iteration1930",
+      "cycle_id": "RE-C211",
+      "started_utc": "2026-11-12T02:25:58.803367+00:00"
+    },
+    {
+      "iteration": 1931,
+      "iteration_id": "Iteration1931",
+      "cycle_id": "RE-C211",
+      "started_utc": "2026-11-12T03:01:14.266205+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1930,
+      "iteration_id": "Iteration1930",
+      "cycle_id": "RE-C211",
+      "outcome": "completed",
+      "body_sha256": "26796878ec3d9ab1c1c29a37a4875396fd660cb2a5b24e82f3bcecfb6c1ed623"
+    },
+    {
+      "iteration": 1931,
+      "iteration_id": "Iteration1931",
+      "cycle_id": "RE-C211",
+      "outcome": "completed",
+      "body_sha256": "04b2053596d65eb9dbc4a34a89e629f8a0c07b0daf48ac23a8c017e017620195"
+    }
+  ],
+  "late_begin_disclosed": [
+    1930,
+    1931
+  ],
+  "premature_interval_crossing_disclosed": true,
+  "original_acceptance": {
+    "1": "partial; PORT_ONLY both-direction walk supported but required source candidate/predicate/input/applicability contract not established",
+    "2": "supported for observed PORT_ONLY consequence, conditional on unaccepted landing",
+    "3": "partial; recorded pairs/retry supported, omitted dimensions and no reached new adjustment fault",
+    "4": "partial; physical/pin audit supported, guard omissions plus stale manifest identity and reused raw directories"
+  },
+  "review_path": "reviews/review-RE-C211-r2.md",
+  "review_sha256": "92c88fc684f36169cf24f6da74702927a6b1e9edbcec3ec0c1804da8bed3604a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C211/task-plan-r2.md",
+      "sha256": "272fe38849ccbd4bc80f1eac09dc64744c9ed0edd09b99119d7695856faf524c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C211/iteration-reports-before-r3.md",
+      "sha256": "d2a627656b97cf42e851f974a95c3b28b48628fa13cbcdc4559d1a81bc8d02c1"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C211/reviewer-verification-r2.json",
+  "audit_sha256": "7644520d8e644423ead6ecf40321aa72a3b19dfa746e0d62921e6f55f9d6c5d8",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "next_iteration": 1932,
+  "review_by_iteration": 1934,
+  "summary": "Same original outcome; bind actual helper candidate/predicate/caller/inputs before correcting or removing unsupported fallback and using a new-directory joined consumer."
+}

@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-12T02:39:33.906857+00:00",
+  "method": "Read-only parsing and hashing of retained artifacts; no product/verifier/control/test execution",
+  "pid": 25976,
+  "exit": 0,
+  "commands": 268,
+  "boundaries": 268,
+  "spans": 268,
+  "all_physical_raw_and_command_descriptor_joins": true,
+  "bytes": {
+    "stdin": 2447,
+    "stdout": 32170,
+    "stderr": 0,
+    "startup": 6048
+  },
+  "pairs": [
+    {
+      "seq": 9,
+      "command": "party",
+      "equal": true
+    },
+    {
+      "seq": 10,
+      "command": "exits",
+      "equal": true
+    },
+    {
+      "seq": 13,
+      "command": "status",
+      "equal": true
+    },
+    {
+      "seq": 14,
+      "command": "party",
+      "equal": true
+    },
+    {
+      "seq": 255,
+      "command": "trade-page 1",
+      "equal": true
+    },
+    {
+      "seq": 256,
+      "command": "trade-row 1",
+      "equal": true
+    },
+    {
+      "seq": 258,
+      "command": "status",
+      "equal": true
+    },
+    {
+      "seq": 259,
+      "command": "party",
+      "equal": true
+    },
+    {
+      "seq": 261,
+      "command": "party",
+      "equal": true
+    },
+    {
+      "seq": 11,
+      "command": "travel L2_1 tg_exit_L2_1.scr",
+      "equal": true
+    },
+    {
+      "seq": 257,
+      "command": "travel L2_2_1 tg_exit_L2_2_1.scr",
+      "equal": true
+    }
+  ],
+  "adjacent_joins": {
+    "count": 267,
+    "all_equal": true
+  },
+  "exact_ten_save_maps": true,
+  "pin_count": 41,
+  "pin_mismatches": [],
+  "controls": [
+    {
+      "name": "base",
+      "failed": [],
+      "details": [],
+      "summary_agrees": true
+    },
+    {
+      "name": "span_offset",
+      "failed": [
+        "artifact_physical_streams_and_boundaries_join"
+      ],
+      "details": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "out gap 2; digest 2"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "span_digest",
+      "failed": [
+        "artifact_physical_streams_and_boundaries_join"
+      ],
+      "details": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "digest 4"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "pin_pop",
+      "failed": [
+        "independent_exact_pin_population_includes_travel_and_delivery"
+      ],
+      "details": [
+        {
+          "check": "independent_exact_pin_population_includes_travel_and_delivery",
+          "passed": false,
+          "detail": "41 pins; ['before', 'C:\\\\re\\\\zlato2re\\\\replay\\\\dialogue_delivery.py']"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "scene_width",
+      "failed": [
+        "exact_both_scene_keys_digests_and_player_binding"
+      ],
+      "details": [
+        {
+          "check": "exact_both_scene_keys_digests_and_player_binding",
+          "passed": false,
+          "detail": "[(12, 'scene'), (12, 'player')]"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "scene_digest",
+      "failed": [
+        "exact_both_scene_keys_digests_and_player_binding"
+      ],
+      "details": [
+        {
+          "check": "exact_both_scene_keys_digests_and_player_binding",
+          "passed": false,
+          "detail": "[(12, 'scene')]"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "binding",
+      "failed": [
+        "exact_both_scene_keys_digests_and_player_binding"
+      ],
+      "details": [
+        {
+          "check": "exact_both_scene_keys_digests_and_player_binding",
+          "passed": false,
+          "detail": "[(12, 'binding')]"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "forward_entry",
+      "failed": [
+        "actual_main_forward_fault_retry_exact_entry_and_carried_policy"
+      ],
+      "details": [
+        {
+          "check": "actual_main_forward_fault_retry_exact_entry_and_carried_policy",
+          "passed": false,
+          "detail": "level=l2_2_1"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "fault_state",
+      "failed": [
+        "actual_main_forward_fault_retry_exact_entry_and_carried_policy"
+      ],
+      "details": [
+        {
+          "check": "actual_main_forward_fault_retry_exact_entry_and_carried_policy",
+          "passed": false,
+          "detail": "level=l2_2_1"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "fault_restore",
+      "failed": [
+        "forward_destination_preparation_fault_restored"
+      ],
+      "details": [
+        {
+          "check": "forward_destination_preparation_fault_restored",
+          "passed": false,
+          "detail": "fault=True"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "fault_missing",
+      "failed": [
+        "forward_destination_preparation_fault_restored"
+      ],
+      "details": [
+        {
+          "check": "forward_destination_preparation_fault_restored",
+          "passed": false,
+          "detail": "fault=False"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "carried_policy",
+      "failed": [
+        "actual_main_forward_fault_retry_exact_entry_and_carried_policy"
+      ],
+      "details": [
+        {
+          "check": "actual_main_forward_fault_retry_exact_entry_and_carried_policy",
+          "passed": false,
+          "detail": "level=l2_2_1"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "p55_preview",
+      "failed": [
+        "p55_nearest_open_resource_preview_and_listed_detail"
+      ],
+      "details": [
+        {
+          "check": "p55_nearest_open_resource_preview_and_listed_detail",
+          "passed": false,
+          "detail": "seq252-256"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "p55_raw",
+      "failed": [
+        "p55_nearest_open_resource_preview_and_listed_detail"
+      ],
+      "details": [
+        {
+          "check": "p55_nearest_open_resource_preview_and_listed_detail",
+          "passed": false,
+          "detail": "seq252-256"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "reverse_blocked",
+      "failed": [
+        "blocked_reverse_entry_refused_unchanged_with_policy_retained"
+      ],
+      "details": [
+        {
+          "check": "blocked_reverse_entry_refused_unchanged_with_policy_retained",
+          "passed": false,
+          "detail": "reverse state=2796"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "reverse_state",
+      "failed": [
+        "blocked_reverse_entry_refused_unchanged_with_policy_retained"
+      ],
+      "details": [
+        {
+          "check": "blocked_reverse_entry_refused_unchanged_with_policy_retained",
+          "passed": false,
+          "detail": "reverse state=2796"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "policy_after_reverse",
+      "failed": [
+        "blocked_reverse_entry_refused_unchanged_with_policy_retained"
+      ],
+      "details": [
+        {
+          "check": "blocked_reverse_entry_refused_unchanged_with_policy_retained",
+          "passed": false,
+          "detail": "reverse state=2796"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "restart_x",
+      "failed": [
+        "restart_original_outside_fresh_no_page_or_preview"
+      ],
+      "details": [
+        {
+          "check": "restart_original_outside_fresh_no_page_or_preview",
+          "passed": false,
+          "detail": "restart boundary"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "restart_policy",
+      "failed": [
+        "restart_original_outside_fresh_no_page_or_preview"
+      ],
+      "details": [
+        {
+          "check": "restart_original_outside_fresh_no_page_or_preview",
+          "passed": false,
+          "detail": "restart boundary"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "identity",
+      "failed": [
+        "single_actual_main_identity"
+      ],
+      "details": [
+        {
+          "check": "single_actual_main_identity",
+          "passed": false,
+          "detail": "25976"
+        }
+      ],
+      "summary_agrees": true
+    },
+    {
+      "name": "dup_seq",
+      "failed": [
+        "artifact_physical_streams_and_boundaries_join"
+      ],
+      "details": [
+        {
+          "check": "artifact_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "boundaries"
+        }
+      ],
+      "summary_agrees": true
+    }
+  ],
+  "all_control_summaries_agree": true,
+  "faults": [
+    {
+      "event": "destination_geometry_fault",
+      "pid": 25976,
+      "scene": {
+        "width": 4080,
+        "height": 3060,
+        "grid_n": 170,
+        "grid_rows": 170,
+        "void_rows": 170,
+        "void_sha256": "9d743f1fd88109240611a5f347bb7ad8435957280341e8c0794efda4d5791106",
+        "lightmap_sha256": "95411475cc6ce74b2695e39c161b1bd7c7f99902aaa1de181836c89146220289",
+        "id": 2378298480016,
+        "entry_point": [
+          "L2_1_e_L2_2_1",
+          49,
+          83,
+          5
+        ]
+      },
+      "restored_before_raise": true
+    }
+  ],
+  "source_limits": [
+    "Reverse sole-edge absence is reported by iteration1930 evidence, not independently re-enumerated by reviewer.",
+    "Driver hardcodes both travel commands and trade page/row1, despite prior listing; choose ordinals are output-derived.",
+    "No native spawn-adjustment or entry-to-Player transform parity is established."
+  ]
+}

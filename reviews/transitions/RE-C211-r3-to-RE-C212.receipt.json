@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C211-r3-to-RE-C212",
+  "closed_cycle": "RE-C211",
+  "next_cycle": "RE-C212",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C211-r3.md",
+  "review_sha256": "57a6cd5f3a1710c4b0a68f871223128d667eaca8ff73b6a10aba68a62a42b88a",
+  "next_plan_sha256": "af3addd9abbe127f00938e845106795f6b97f00c312dfbb41fa9c54f63d00533",
+  "global_plan_sha256": "bbe9d28735f9ec6aa4999be6413629686f936d0cdf361fbf32b1d5c1f25dac44",
+  "user_actions_sha256": "e26fcef0cfd38f04fdf8e2289c97a3ce9cfe9a2c0dc9068a2f35ec72fb3bebdf",
+  "reports_sha256": "86155bdc4f4d192afb41020d63411f29bbd205fecb67e3269253369f6e520a1c",
+  "closure_path": "reviews/archive/RE-C211/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C211/task-plan-r3.md",
+      "sha256": "b7973605db5ad1133967764b7bed5b108b99e0ed0e402c3a85380862f2cdc23c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C211/iteration-reports.md",
+      "sha256": "983d6e823739188bf1d0a4f2f07983d34815fa85b3aad8ad9b3697cf038d4baf"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C211/closure.json",
+      "sha256": "6bc43a2111124147d1d093e9be28c1d5423e0c4e7c2ec31a947d040033a51c3e"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C211/reporter-inputs.json",
+  "reporter_inputs_sha256": "22a91c47c26e4e13ca9c61d6262e6f807d3d3fe9a130cd4d977d55b104f7265a",
+  "recorded_utc": "2026-11-12T03:44:46.264508+00:00",
+  "preserved_iterations": [
+    1930,
+    1931,
+    1932
+  ],
+  "next_iteration": 1933,
+  "review_by_iteration": 1936,
+  "recommended_state_next": "RE-C212 r1/G2/N4 — same-level walked Zemfira/P72 authored progression3->4/return/order continuation;baseline/review1932,cycle0/10,next1933/review by1936;TASK_PLAN. After verified C211 transition/activation and ONE acknowledged reporter. Background only;desktop paused.",
+  "parent_required": "Independently verify bridge role/identity/execution/actual usage/nonempty result;verify-transition,align compact factual STATE/NEXT preserving Iteration1932/history/lessons and append source/predicate/preservation corrections,activate NOT revise,then ONE verified/acknowledged C211 reporter with fresh parent recorded_utc before1933. This receipt does not attest specialist role execution."
+}
