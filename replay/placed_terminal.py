@@ -865,7 +865,8 @@ class PlacedTerminalSession(PlacedSession):
               'rebases it.', file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
               'the packaged source. With --walk (l10_1, l10_2, l2_1 or l2_2_1) the session starts '
-              'outside reach with no page; walk <dx> <dy> performs one bounded '
+              'outside reach with no page; map prints a 13x13 current-footprint view; '
+              'walk <dx> <dy> [count] performs bounded '
               'PORT_ONLY Player step (optional count 1..256), status prints player cell/nearest, and open '
               'resolves only the nearest packaged speaker from live player XY. '
               'Remote speaker selection and travel refuse in walk mode; save '
@@ -1001,6 +1002,28 @@ class PlacedTerminalSession(PlacedSession):
         rows = level_inhabitants(self.levels, self.level)
         cell = (self.walker.x // 12, self.walker.y // 9)
         return cell, nearest_placed_person(rows, cell, max_distance=6)
+
+    def walk_map(self):
+        """A fixed 13x13 PORT_ONLY footprint map around the current walker."""
+        from scene_render import Player
+        x, y = self.walker.x, self.walker.y
+        step = Player.STEP
+        lines = ['Map: level=%s center=%d,%d step=%d x=columns y=rows PORT_ONLY; '
+                 'center_blocked=%s' % (self.level, x, y, step,
+                                        self.walker.blocked(x, y))]
+        for j in range(-6, 7):
+            cells = []
+            for i in range(-6, 7):
+                if i == 0 and j == 0:
+                    cells.append('@')
+                elif self.walker.blocked(x + i * step, y + j * step):
+                    cells.append('#')
+                else:
+                    cells.append('.')
+            lines.append(''.join(cells))
+        lines.append('Legend: @=current #=blocked footprint .=accepted footprint')
+        lines.append(self.walk_status())
+        return '\n'.join(lines)
 
     def walk_status(self):
         x, y = self.walker.x, self.walker.y
@@ -1498,6 +1521,23 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
                     print(status, file=stdout)
+                continue
+            if folded == 'map' or folded.startswith('map '):
+                if not getattr(self, 'walk_mode', False):
+                    print('Refused: map is available only with --walk; state unchanged.',
+                          file=stdout)
+                    continue
+                if folded != 'map':
+                    print('Refused: map takes no arguments; state unchanged.',
+                          file=stdout)
+                    continue
+                try:
+                    body = self.walk_map()
+                except (PlacedSessionRefused, IndexError, ValueError) as exc:
+                    print('Refused: map source failure: %s; state unchanged.' % exc,
+                          file=stdout)
+                else:
+                    print(body, file=stdout)
                 continue
             if folded == 'status':
                 if not getattr(self, 'walk_mode', False):

@@ -236,6 +236,45 @@ class PlacedTerminalTest(unittest.TestCase):
                               'flags': {'L2_1.P143_Zemfira': 1}})
             self.assertIsNone(loader.view)
 
+    def test_walk_map_is_fixed_13x13_and_read_only_on_open_page(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.walk_enable()
+        body = session.walk_map()
+        lines = body.splitlines()
+        self.assertIn('Map: level=l2_2_1 center=1200,567 step=12 x=columns y=rows PORT_ONLY',
+                      lines[0])
+        self.assertEqual(len(lines[1:14]), 13)
+        self.assertTrue(all(len(row) == 13 for row in lines[1:14]))
+        self.assertEqual(lines[1 + 6][6], '@')
+        self.assertEqual(session.walker.x, 1200)
+        self.assertEqual(session.walker.y, 567)
+        # Each displayed glyph is the live Player.blocked sample.
+        for j in range(-6, 7):
+            row = lines[1 + j + 6]
+            for i in range(-6, 7):
+                if i == 0 and j == 0:
+                    continue
+                expected = '#' if session.walker.blocked(
+                    1200 + i * 12, 567 + j * 12) else '.'
+                self.assertEqual(row[i + 6], expected)
+        self.assertEqual(body, session.walk_map())
+        # Open-page map is allowed and does not close or mutate the page.
+        for _ in range(4):
+            session.walk_step(1, 0)
+        open_body = session.walk_map()
+        view = session.walk_open()
+        page_key = view['phrase_key']
+        self.assertEqual(session.walk_map(), open_body)
+        self.assertEqual(session.view['phrase_key'], page_key)
+        code, text = _run(session, 'map extra\nmap\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('map takes no arguments', text)
+        self.assertIn('Map: level=l2_2_1', text)
+        outside = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        code, text = _run(outside, 'map\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('map is available only with --walk', text)
+
     def test_walk_optional_count_runs_bounded_same_player_steps(self):
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.walk_enable()

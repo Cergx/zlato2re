@@ -301,8 +301,11 @@ Iteration1419 C093 attempt6 returned harness PASS, but its center-only row check
 
 With `--walk` (l10_1, l10_2, l2_1 or l2_2_1) the same terminal starts at the declared
 PORT_ONLY outside-reach player position with no page: `status` prints player
-pixel/cell and the nearest packaged speaker, `walk <dx> <dy>` performs one
-bounded `scene_render.Player` step over the decoded level frame/void mask, and
+pixel/cell and the nearest packaged speaker, `walk <dx> <dy> [count]` performs
+1..256 bounded `scene_render.Player` steps over the decoded level frame/void mask
+(stop at the first fully blocked step; omitted count keeps one-step behavior),
+`map` prints a fixed 13x13 PORT_ONLY footprint view (`@` current, `#` blocked,
+`.` accepted) with a separate center-blocked field, and
 `open` resolves only the nearest speaker within the shared 6-cell rule; an
 equal-distance tie prints `nearest=ambiguous` in status and `open` refuses.
 Remote `speaker` selection refuses in this mode. `travel` is supported for the

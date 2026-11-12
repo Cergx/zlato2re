@@ -14,3 +14,11 @@ closed-C216 reporter with fresh parent recorded_utc before1957. No C216 proof
 reacquisition or promotion. Background only; desktop terminally paused;
 STOP/mode/pause/owner/roles unchanged. No user-only prerequisite.
 Optimization UNMEASURED; project_complete:false.
+
+<!-- re-start {"iteration": 1957, "iteration_id": "Iteration1957", "cycle_id": "RE-C217", "started_utc": "2026-11-12T14:17:09.884590+00:00"} -->
+
+<!-- re-report {"iteration": 1957, "iteration_id": "Iteration1957", "cycle_id": "RE-C217", "outcome": "completed", "body_sha256": "ff2302c844e5b1d417efd78e215b8b2d521f1f0b614b47e87cb3f0a09a973470"} -->
+# Iteration1957 — Fixed 13x13 footprint map
+
+Added `map` for --walk: 13x13 around live walker, Player.blocked sampling, @ center, header center/step/PORT_ONLY/center_blocked, legend and nearest status. No mutation, open-page allowed, extra args/no-walk refuse. Regression verifies glyphs, determinism, page preservation. 195/195 tests in562.262s. Actual map-consumption main still pending; PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
