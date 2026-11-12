@@ -866,7 +866,7 @@ class PlacedTerminalSession(PlacedSession):
         print('Dismiss closes the open page; open re-evaluates the target from '
               'the packaged source. With --walk (l10_1, l10_2, l2_1 or l2_2_1) the session starts '
               'outside reach with no page; walk <dx> <dy> performs one bounded '
-              'PORT_ONLY Player step, status prints player cell/nearest, and open '
+              'PORT_ONLY Player step (optional count 1..256), status prints player cell/nearest, and open '
               'resolves only the nearest packaged speaker from live player XY. '
               'Remote speaker selection and travel refuse in walk mode; save '
               'requires the closed commander, the journey P552 end, or the closed '
@@ -1031,6 +1031,30 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'step outside the decoded level void or frame; position unchanged')
         return self.walk_status()
+
+    def walk_run(self, dx, dy, count=1):
+        """Run 1..256 bounded Player steps; stop at the first fully blocked one."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot walk while a page is open; dismiss it first')
+        if dx not in (-1, 0, 1) or dy not in (-1, 0, 1) or (dx == 0 and dy == 0):
+            raise PlacedSessionRefused('walk needs dx/dy in -1,0,1 and a direction')
+        if not isinstance(count, int) or isinstance(count, bool) or not 1 <= count <= 256:
+            raise PlacedSessionRefused('walk count must be between 1 and 256')
+        if count == 1:
+            return self.walk_step(dx, dy)
+        moved = 0
+        blocked = False
+        for _ in range(count):
+            if not self.walker.step(dx, dy):
+                blocked = True
+                break
+            moved += 1
+        status = self.walk_status()
+        if blocked:
+            return ('Walker batch: completed=%d requested=%d stopped=blocked; %s'
+                    % (moved, count, status))
+        return 'Walker batch: completed=%d requested=%d; %s' % (moved, count, status)
 
     def walk_open(self):
         if self.view is not None:
@@ -1449,14 +1473,27 @@ class PlacedTerminalSession(PlacedSession):
                           file=stdout)
                     continue
                 parts = command.split()
+                if len(parts) not in (3, 4):
+                    print('Refused: use walk <dx> <dy> [count] with count 1..256; '
+                          'state unchanged.', file=stdout)
+                    continue
                 try:
                     dx, dy = int(parts[1], 10), int(parts[2], 10)
-                except (IndexError, ValueError):
-                    print('Refused: use walk <dx> <dy> with -1,0,1; state unchanged.',
+                    count = 1 if len(parts) == 3 else int(parts[3], 10)
+                except ValueError:
+                    print('Refused: use walk <dx> <dy> [count] with decimal integers; '
+                          'state unchanged.', file=stdout)
+                    continue
+                if dx not in (-1, 0, 1) or dy not in (-1, 0, 1) or (dx == 0 and dy == 0):
+                    print('Refused: walk dx/dy must be -1,0,1 and nonzero; state unchanged.',
+                          file=stdout)
+                    continue
+                if count < 1 or count > 256:
+                    print('Refused: walk count must be between 1 and 256; state unchanged.',
                           file=stdout)
                     continue
                 try:
-                    status = self.walk_step(dx, dy)
+                    status = self.walk_run(dx, dy, count)
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:

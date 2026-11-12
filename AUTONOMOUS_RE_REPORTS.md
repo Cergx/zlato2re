@@ -13,3 +13,11 @@ activates NOT revises, then ONE verified acknowledged closed-C215 reporter with
 fresh parent recorded_utc before1954. No C215 proof reacquisition or promotion.
 Background only; desktop terminally paused; STOP/mode/pause/owner/roles unchanged.
 No user-only prerequisite. Optimization UNMEASURED; project_complete:false.
+
+<!-- re-start {"iteration": 1954, "iteration_id": "Iteration1954", "cycle_id": "RE-C216", "started_utc": "2026-11-12T13:58:13.567935+00:00"} -->
+
+<!-- re-report {"iteration": 1954, "iteration_id": "Iteration1954", "cycle_id": "RE-C216", "outcome": "completed", "body_sha256": "83ce0cc38487a9037a08923ae63a0addec622c4aef924c949cb963fe278b6f0a"} -->
+# Iteration1954 — Optional bounded repeat walk
+
+Implemented `walk <dx> <dy> [count]`, count1..256, validating grammar/count before movement, reusing the same Player and stopping at the first fully blocked step. Omitted count preserves one-step output; batch reports completed/requested and `stopped=blocked` partial movement. Added regression for movement, one-step equivalence, invalid counts, and blocked batch. 194/194 tests pass in551.975s. No joined P344/P543 route yet; PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->

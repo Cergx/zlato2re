@@ -1,0 +1,29 @@
+{
+  "iteration": 1954,
+  "cycle_id": "RE-C216",
+  "revision": 1,
+  "recorded_utc": "2026-11-13T00:20:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1954
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "Optional walk <dx> <dy> [count] executes 1..256 bounded Player steps on the same Player, stopping at first fully blocked step; omitted count retains one-step behavior."
+  },
+  "measured": {
+    "test": "test_walk_optional_count_runs_bounded_same_player_steps",
+    "behavior": "count4 moves1248,567; count1 equivalence; zero/negative/257/extra-token refusals preserve state; 256-step block returns stopped=blocked, not unchanged.",
+    "tests": "194/194 in551.975s",
+    "limits": [
+      "No joined actual P543 route/verifier yet; C216 criteria2-3 pending.",
+      "PORT_ONLY; optimization UNMEASURED."
+    ]
+  },
+  "late_begin_disclosed": true,
+  "note": "Late begin recorded after product/test work; never backdated."
+}

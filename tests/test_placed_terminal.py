@@ -236,6 +236,31 @@ class PlacedTerminalTest(unittest.TestCase):
                               'flags': {'L2_1.P143_Zemfira': 1}})
             self.assertIsNone(loader.view)
 
+    def test_walk_optional_count_runs_bounded_same_player_steps(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.walk_enable()
+        code, text = _run(session, 'walk 1 0 4\nstatus\nwalk 0 0\nwalk 1 0 0\nwalk 1 0 257\nwalk 1 0 1 2\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('completed=4 requested=4', text)
+        self.assertIn('cell=104,63', text)
+        self.assertIn('walk count must be between 1 and 256', text)
+        self.assertIn('walk dx/dy must be -1,0,1 and nonzero', text)
+        self.assertIn('use walk <dx> <dy> [count] with count 1..256', text)
+        self.assertEqual((session.walker.x, session.walker.y), (1248, 567))
+        self.assertEqual(session.walker.scene, session.walk_scene)
+
+        single = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        single.walk_enable()
+        for _ in range(4):
+            single.walk_step(1, 0)
+        self.assertEqual((single.walker.x, single.walker.y), (1248, 567))
+
+        session.walker.x, session.walker.y = 0, 0
+        code, text = _run(session, 'walk 1 0 256\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('stopped=blocked', text)
+        self.assertNotIn('state unchanged', text)
+
     def test_walk_travel_stages_l2_forward_and_refuses_blocked_reverse_entry(self):
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.walk_enable()
