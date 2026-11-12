@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C218",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T15:34:02.729019+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Read-only speaker route planner consumed by actual commander/P543/return/Restart walking works PORT_ONLY; original full1-4 incomplete: refusal/frontier/limit/geometry controls, P543 reentry/fresh offered play, declaration/Player identity/guarded semantic-byte and read-mutation envelope missing. Close without proof extension; new exact walk-position owner checkpoint selected.",
+  "baseline_iteration": 1959,
+  "review_baseline": 1959,
+  "review_budget": 4,
+  "iteration_range": [
+    1960,
+    1962
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1960,
+    1961,
+    1962
+  ],
+  "counted_iterations": 3,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1960,
+    1961,
+    1962
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1960,
+      "iteration_id": "Iteration1960",
+      "cycle_id": "RE-C218",
+      "started_utc": "2026-11-12T14:48:30.176011+00:00"
+    },
+    {
+      "iteration": 1961,
+      "iteration_id": "Iteration1961",
+      "cycle_id": "RE-C218",
+      "started_utc": "2026-11-12T15:21:19.501822+00:00"
+    },
+    {
+      "iteration": 1962,
+      "iteration_id": "Iteration1962",
+      "cycle_id": "RE-C218",
+      "started_utc": "2026-11-12T15:25:29.624421+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1960,
+      "iteration_id": "Iteration1960",
+      "cycle_id": "RE-C218",
+      "outcome": "completed",
+      "body_sha256": "214ae5a943394a1482381f9e9fff5fef0a16c9793a51a6ac7e7af120ee439a3e"
+    },
+    {
+      "iteration": 1961,
+      "iteration_id": "Iteration1961",
+      "cycle_id": "RE-C218",
+      "outcome": "completed",
+      "body_sha256": "0ded6fb4bbc9bf65549920df01797446f05e64fd08e6f7dd91fe130e0794a8e4"
+    },
+    {
+      "iteration": 1962,
+      "iteration_id": "Iteration1962",
+      "cycle_id": "RE-C218",
+      "outcome": "completed",
+      "body_sha256": "d7a32e20f0c89d780e56bee9cacf3249211fd08fda2a6555356f5ce04a179a45"
+    }
+  ],
+  "review_path": "reviews/review-RE-C218-r1.md",
+  "review_sha256": "5a3a874b6112462f43306d733b0b8a815381cca67aa39aa93f9a99a52d0a0c27",
+  "reviewer_verification_path": "reviews/archive/RE-C218/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "3173f059e843411e39dcbaa6040cdb9314371e5961f6a4712cf185e69b31b209",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C218/task-plan-r1.md",
+      "sha256": "e12e7f4e97b5c1e785821e1ca6d2c542472b852874fd22fba22ff9a23ce80576"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C218/iteration-reports.md",
+      "sha256": "56e43e58160ffe4d821affe75fe40375574a5552810ba97b6191dcb857916023"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at exercised PORT_ONLY route scope; full criterion partial: uncertain geometry/refusal/frontier/limit coverage absent",
+    "2": "partial: complete body preparation supported and all13 recorded reads equal; complete independent state/file/object declaration and Player identity absent",
+    "3": "partial: actual displayed-ID route/ordinary walks/reward/P543 transfer/return/Restart/open supported; P543 move/reentry and fresh offered choice after Restart absent",
+    "4": "partial: present-run physical/route/read/file/pin audit agrees; retained semantic-byte, typed/successor/all-read/independent population and required read-mutation control incomplete"
+  },
+  "preservation": "Final plan/all three starts and report bodies byte-verbatim; normalized canonical body hashes independently checked; product/evidence/raw/control/prior-verdict bytes untouched. Pending reason1963 is not a fourth start.",
+  "successor": {
+    "cycle_id": "RE-C219",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded exact walk-position owner checkpoint and passive ordinary resume",
+    "global_milestone": "G5",
+    "baseline_iteration": 1962,
+    "review_baseline": 1962,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C218-r1.md"
+  },
+  "successor_next_iteration": 1963,
+  "successor_review_by": 1966
+}

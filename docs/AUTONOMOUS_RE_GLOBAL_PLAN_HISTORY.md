@@ -1,3 +1,58 @@
+# Autonomous RE global plan (2026-11-12 — RE-C218 CLOSED PARTIAL; C219 r1/N4)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+Three COMPLETED starts1960–1962 preserved verbatim, finalr1, baseline/review1959,
+interval3/4,cycle3/10; seven ceiling starts unused. Pending reason's1963 is not
+an actual start; factual high-water1962. Close without a proof extension.
+
+Source-backed PORT_ONLY route speaker-id uses live Player.blocked/12px cardinal
+BFS/65536 cap/unchanged exact nearest6 goal and prepares the entire command body.
+Actual main27120/34 obtains displayed IDs/routes and executes five emitted walk
+runs across four paths4/126/47/4 steps. Commander reward, l10_2/P5437741->7742->7750,
+public995/sword1/recipient5, exact listed return, commander7807/7628/dismiss,
+Restart/route/fresh7807/Quit. Missing P543 move-reroute/nonpaying reentry and
+offered choice after Restart. No external geometry/BFS/teleport or radius exception.
+
+Original1 exercised supported but full1–4 PARTIAL: missing refusal/frontier/limit
+and uncertain detour/tie/lattice/cap coverage; seven-key launch declaration does
+not declare finite live state/files/object populations; no Player identity.
+Independent34 physical+decoded spans/full hashes/coverage/launch identity/four
+actual route trajectories/five offers/13 equal reads/33 adjacencies/68 exact
+ten-save maps/39 current matching stable pins agree at27-key/four-Pak projection.
+No ordinary refusal. Retained route_read_only repeatedly selects FIRST commander
+boundary, not all three; decoded raw not bound to physical slice; typed/nested/
+successor/all-read/adjacency predicates missing. Three decoded-record witnesses
+are endpoint/commands-list segment/inventory, not required route-mutates-state or
+product ablations. Stored10/10,3/3 do not complete original acceptance.
+
+Parent terminal196/196 in561.237s from1960, no reviewer rerun. Full discover1200s
+TIMEOUT not pass. Producer future timestamps retained, not chronology. Optimization
+UNMEASURED. One product and two consumer/declaration starts; inherited C209 fault
+scaffolding/minimal declaration do not justify another proof interval.
+Freeze canonical/control/evidence/report bytes/all earlier verdicts.
+
+Select **C219 r1/G5/N4**, baseline/review1962,next1963,review by1966/before1967:
+NEW exact walk-position owner checkpoint at existing CLOSED fresh l10_1 commander
+boundary. Explicit strict versioned profile records actual XY+earned owner/state;
+two legal positions with equivalent owner/progression, ordinary discriminating
+A/B Loads and distinct passive-before-open --walk resume, continuation/Restart/
+fresh offered play, reached writer/decoded-reader geometry failure and immediate
+same-child identical retries. Preserve legacy schema3 non-positional semantics;
+no expanded save admission/journey/P543/companion/sidecar/native-world claims.
+New persisted behavior, not C218 finalizer or C214 reacceptance.
+
+Review reviews/review-RE-C218-r1.md; immutable plan/reports/closure/audit/packet
+reviews/archive/RE-C218/. Ready reviews/transitions/RE-C218-r1-to-RE-C219.receipt.json
+LAST after verified archives and empty successor REPORTS. Parent verifies bridge,
+verify-transition, aligns sole compact factual NEXT preserving Iteration1962/
+history/lessons/all starts/C218 PARTIAL, activates NOT revises, ONE verified
+acknowledged C218 reporter with fresh parent recorded_utc before1963.
+Background only; desktop terminally paused; STOP/mode/pause/owner/roles unchanged.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled; no user-only prerequisite.
+LOOP/STATE/status/RESULTS_RU/product/evidence untouched by strategist; project incomplete.
+
+---
+
 # Autonomous RE global plan (2026-11-12 — RE-C217 CLOSED PARTIAL; C218 r1/N4)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.

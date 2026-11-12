@@ -1,0 +1,179 @@
+{
+  "scope": "Read-only retained-artifact analysis; no product/harness/tests/game launched",
+  "canonical": "runs/iteration1962-c218/canonical-r2",
+  "pid": 27120,
+  "exit": 0,
+  "commands": 34,
+  "boundaries": 34,
+  "physical_and_decoded_span_issues": [],
+  "full_coverage": true,
+  "stream_hashes_match": true,
+  "empty_stderr": true,
+  "raw_bytes": {
+    "stdout": 20135,
+    "stdin": 431,
+    "startup": 6365
+  },
+  "model_keys": 27,
+  "source_receivers": 4,
+  "read_pairs": 13,
+  "read_pair_issues": [],
+  "refusals": 0,
+  "adjacencies": 33,
+  "adjacency_issues": [],
+  "exact_ten_save_maps": 68,
+  "file_population_issues": [],
+  "pins": 39,
+  "pins_stable": true,
+  "current_pin_issues": [],
+  "routes": [
+    {
+      "command_number": 2,
+      "header": "Route: level=l10_1 source=2400,1125 speaker=L10.P540_Turbernian_Commander packaged=210,125 endpoint=2448,1125 steps=4 PORT_ONLY footprint-only",
+      "emitted": [
+        "walk 1 0 4"
+      ],
+      "source_matches_boundary": true,
+      "exact_input_join": true,
+      "steps": 4,
+      "actual_walks": [
+        {
+          "command": "walk 1 0 4",
+          "xy_delta_matches": true
+        }
+      ],
+      "endpoint_matches_boundary": true,
+      "endpoint_nearest_matches": true
+    },
+    {
+      "command_number": 13,
+      "header": "Route: level=l10_2 source=312,2493 speaker=L10.P543_Anarchists_Agent packaged=158,283 endpoint=1824,2493 steps=126 PORT_ONLY footprint-only",
+      "emitted": [
+        "walk 1 0 126"
+      ],
+      "source_matches_boundary": true,
+      "exact_input_join": true,
+      "steps": 126,
+      "actual_walks": [
+        {
+          "command": "walk 1 0 126",
+          "xy_delta_matches": true
+        }
+      ],
+      "endpoint_matches_boundary": true,
+      "endpoint_nearest_matches": true
+    },
+    {
+      "command_number": 23,
+      "header": "Route: level=l10_1 source=2676,594 speaker=L10.P540_Turbernian_Commander packaged=210,125 endpoint=2592,1074 steps=47 PORT_ONLY footprint-only",
+      "emitted": [
+        "walk 0 1 40",
+        "walk -1 0 7"
+      ],
+      "source_matches_boundary": true,
+      "exact_input_join": true,
+      "steps": 47,
+      "actual_walks": [
+        {
+          "command": "walk 0 1 40",
+          "xy_delta_matches": true
+        },
+        {
+          "command": "walk -1 0 7",
+          "xy_delta_matches": true
+        }
+      ],
+      "endpoint_matches_boundary": true,
+      "endpoint_nearest_matches": true
+    },
+    {
+      "command_number": 30,
+      "header": "Route: level=l10_1 source=2400,1125 speaker=L10.P540_Turbernian_Commander packaged=210,125 endpoint=2448,1125 steps=4 PORT_ONLY footprint-only",
+      "emitted": [
+        "walk 1 0 4"
+      ],
+      "source_matches_boundary": true,
+      "exact_input_join": true,
+      "steps": 4,
+      "actual_walks": [
+        {
+          "command": "walk 1 0 4",
+          "xy_delta_matches": true
+        }
+      ],
+      "endpoint_matches_boundary": true,
+      "endpoint_nearest_matches": true
+    }
+  ],
+  "offered_choices": [
+    {
+      "command_number": 6,
+      "ordinal": 2,
+      "page_before": 7807,
+      "reply_after": 7629,
+      "prior_choices_line": [
+        "Choices: choose 1=7628, choose 2=7629, choose 3=7630"
+      ]
+    },
+    {
+      "command_number": 7,
+      "ordinal": 1,
+      "page_before": 8390,
+      "reply_after": 7634,
+      "prior_choices_line": [
+        "Choices: choose 1=7634, choose 2=7635"
+      ]
+    },
+    {
+      "command_number": 8,
+      "ordinal": 1,
+      "page_before": 10433,
+      "reply_after": 7637,
+      "prior_choices_line": [
+        "Choices: choose 1=7637, choose 2=7638"
+      ]
+    },
+    {
+      "command_number": 17,
+      "ordinal": 1,
+      "page_before": 7741,
+      "reply_after": 7742,
+      "prior_choices_line": [
+        "Choices: choose 1=7742, choose 2=7289"
+      ]
+    },
+    {
+      "command_number": 27,
+      "ordinal": 1,
+      "page_before": 7807,
+      "reply_after": 7628,
+      "prior_choices_line": [
+        "Choices: choose 1=7628, choose 2=7629, choose 3=7630"
+      ]
+    }
+  ],
+  "canonical_report_body_hashes": [
+    {
+      "iteration": 1960,
+      "matches": true
+    },
+    {
+      "iteration": 1961,
+      "matches": true
+    },
+    {
+      "iteration": 1962,
+      "matches": true
+    }
+  ],
+  "limitations": [
+    "No route refusal, frontier exhaustion or limit exercised in ordinary consumer.",
+    "No P543 nonpaying reentry or move/reroute; post-Restart stops at open7807 before offered choice.",
+    "27-key projection lacks Player identity and complete session/evaluation/person/text/owner-world/RNG state; declaration has seven outer keys but no declared state/files/receiver populations.",
+    "Retained route_read_only uses next(command==...) and rechecks the FIRST commander boundary for all three repeated commander routes. Reviewer joins all four by sequence, not repairing retained predicate.",
+    "Verifier trusts decoded span raw without binding it to physical slice text; physical hash checks alone do not bind semantic assertions.",
+    "Missing typed/nested/population/successor guards; pins_stable trusts boolean and does not rehash bytes.",
+    "Three controls mutate decoded records only; wrong_inventory is not required route-mutates-state control.",
+    "Producer evidence timestamps in1960/1962 are future-dated and preserved, not used as review chronology."
+  ]
+}
