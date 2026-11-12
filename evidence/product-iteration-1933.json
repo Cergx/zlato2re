@@ -1,0 +1,38 @@
+{
+  "iteration": 1933,
+  "cycle_id": "RE-C212",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T04:00:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1933},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {"files": [], "note": "No product change. Route acquisition disproved ordinary nearest access to the exact packaged P72 placement from the existing l2_2_1 outside/Zemfira walker."},
+  "measured": {
+    "source": {
+      "person": "L2_2.P72_Alfey at l2_2_1 cell(39,18), direction DOWN_RIGHT, dialog l2_1\\l2_2.p72_alfey.d72.age",
+      "outside_start": "x1200,y567 cell100,63",
+      "zemfira": "cell104,63 after four right steps, nearest distance6",
+      "p72_goal_blocked": true,
+      "reachable_component": {
+        "algorithm": "Four- and then eight-neighbour BFS over exact scene_render.Player.blocked at PERSON_UNIT(12,9); no teleport or nearest-free spawn.",
+        "reachable_cells": 4755,
+        "nearest_reachable_cell": [49, 28],
+        "chebyshev_distance_to_p72": 10,
+        "path_length_to_nearest": 55,
+        "admission_rule": "walk_open requires nearest_placed_person within 6 cells; distance10 is out of reach."
+      },
+      "conclusion": "No finite ordinary path from the existing outside start through the reachable component reaches within the shared 6-cell admission radius of P72. The P72 cell itself fails the same Player footprint test. Remote selection/XY injection is forbidden by the cycle plan."
+    },
+    "artifacts": {
+      "tests": "No new test; product unchanged from C211 fail-closed final (190/190 in536.453s).",
+      "commands": "Acquisition only; no new canonical child, no overwrite of C211 runs."
+    },
+    "limits": [
+      "This disproves the current PORT_ONLY Player/path route, not all possible native/other-level access. A door/transition or different exact placement source is not established here.",
+      "No landing/navigation subsystem, actor injection or remote speaker shortcut is claimed."
+    ]
+  },
+  "self_corrections": [
+    "C212's assumed same-level ordinary route is blocked by the exact current placement and footprint; further consumer proof would require a source-supported access mechanism not present in the plan."
+  ]
+}
