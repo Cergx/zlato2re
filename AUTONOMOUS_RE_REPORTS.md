@@ -17,3 +17,11 @@ Background only; desktop paused; STOP/mode/pause/owner/roles unchanged.
 
 Added strict schema13 profile wrapping unchanged schema8 companion roster/result/orders plus exact walker origin/XY/step, restricted to the closed l2_2_1 Zemfira boundary. Walk Save selects it, ordinary Load and checkpoint-only startup restore roster/orders and page-free XY after local validation, and schema8 remains non-positional. Observed A1192B current code1 at1248,567 and B1197B removed result3 order1 at1248,579; A/B loads discriminate both dimensions; startup B exact; non-walk refuses. Connected harness/faults pending. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1973, "iteration_id": "Iteration1973", "cycle_id": "RE-C223", "started_utc": "2026-11-12T18:37:00.269180+00:00"} -->
+
+<!-- re-report {"iteration": 1973, "iteration_id": "Iteration1973", "cycle_id": "RE-C223", "outcome": "completed", "body_sha256": "544e1213c181e609b8161da6eddb8aa31d5a61d803553688cdc59b98be768a4e"} -->
+# Iteration1973 — Actual schema13 companion lifecycle
+
+Held main gave A current code1 at1248,567 and B removed result3/order1 at1248,579 with discriminating Loads. Writer fault preserved sentinel then retried; reader fault refused decode and geometry then third identical Load restored579. Distinct checkpoint-only reader observed B page-free, opened reunion15090, took15088, changed order via offered4391/4462/568 to code0flag1, Restarted to1200 and opened fresh886/offered play. Main30384/20, writer24424/4, reader_fault30284/8, reader30592/20; verifier9/9;controls3/3; tests201/201 retained. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
