@@ -1,3 +1,41 @@
+# Autonomous RE global plan (2026-11-12 — RE-C222 CLOSED BLOCKED; C223 r1/N4)
+
+Decision **close_blocked;acceptance_met:false;cycle_closed:true;project_complete:false**.
+ONE durable start1971/canonical COMPLETED report preserved verbatim; body/evidence
+research-only, no product. Finalr1/G4,baseline/review1970/N4,cycle1/10,interval1/4,
+nine ceiling starts unused. Late begin disclosed, not backdated.
+
+Reported forward l10_1 tg_exit_L10_2.scr -> L10_1_T0_L10_2 stored2528,261 accepted
+by footprint; reverse l10_2 tg_exit_L10_1.scr -> L10_2_T2_L10_1 stored-1,2380
+out-of-frame, nearby0/12,2380 blocked. No supported projection/object-shape/consumer
+goal or alternative acquired. Original1/2/3 UNMET; no route-exit/ordinary exit
+consumer or new gameplay. Report-only retained run and thin evidence do not prove
+all-edge absence/native impossibility. Even forward footprint acceptance is not
+a connected Player route. No clamp/substitute radius/fallback/forward-only rename.
+Evidence1971 future timestamp requires parent provenance correction without
+invented historical time/canonical report rewrite. Optimization UNMEASURED.
+
+Successor **C223 r1/G5/N4**,baseline/review1971,cycle0/10,next1972,review by1975/
+before1976: exact-position companion checkpoint continuity. Schema8 already carries
+authored current/removed roster/orders but not XY; terminal closed companion Save
+uses it, ordinary Load keeps XY and fresh walk_enable starts at outside anchor.
+Schema12 position format is owner-only. Reuse these strict producers/validators
+and live Player geometry to represent companion XY in a distinct bounded profile;
+no new level/owner/native landing. Actual held-main walked A/B Save/Load, distinct
+passive B startup/reunion/order change, Restart/fresh offered play and immediate
+same-command writer/reader fault recovery are required. C215/C219 verdicts remain
+frozen, no proof-only finalizer. N4 groups dependent work, not one-query milestones.
+
+Finalr1 plan/ALL reports/global/actions/closure archive: reviews/archive/RE-C222/.
+Ready receipt LAST: reviews/transitions/RE-C222-r1-to-RE-C223.receipt.json.
+Parent verifies bridge/verify-transition, aligns factual sole NEXT preserving
+Iteration1971/history/lessons/start, activates NOT revises and obtains ONE verified
+acknowledged @task C222 reporter before1972. Reporter inputs in archive; parent
+supplies fresh recorded_utc. STATE/status/RESULTS_RU/LOOP/product/tests/evidence/
+canonical files untouched by strategist. Desktop paused; STOP/mode/pause/owner/
+roles unchanged; no user-only blocker. UA-C023-ATTACH optional/deferred;
+UA-OMO-VERSION fulfilled. Review reviews/review-RE-C222-r1.md.
+
 # Autonomous RE global plan (2026-11-12 — RE-C221 CLOSED PARTIAL; C222 r1/N4)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.

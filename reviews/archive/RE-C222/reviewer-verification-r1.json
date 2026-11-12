@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C222",
+  "recorded_utc": "2026-11-12T18:18:10.316646+00:00",
+  "method": "Bounded read-only supplied evidence/report review and selective existing consumer source inspection; no product execution/research.",
+  "exact_archive_hashes": {
+    "reviews/archive/RE-C222/task-plan-r1.md": "471132f941a2f1e3d95b2c1d83e81c74628f851fc51f50e94c20e995722d6527",
+    "reviews/archive/RE-C222/iteration-reports.md": "f250e478921e18962f6bfde7c114593beb0634974a125b2e91719cb012d6cd6b",
+    "reviews/archive/RE-C222/global-plan-before-close.md": "c4563e050fd308ebe7aa59efe7f6bb64f00dfbbbcf09c3c824fdb9f7fead827d",
+    "reviews/archive/RE-C222/user-actions-before-close.md": "47a751daf33e47d5ee75d1fb232043f84a512456f5a7f183134ab7a5d27086f2"
+  },
+  "normalized_report_body_sha256": "2d59ad446f4aadfa982de7a909056f8c59127b2da790fa9b1aad380a8917b631",
+  "report_hash_rule": "UTF-8 after universal-newline normalization and strip, matching re_workflow.finish",
+  "durable_start_ids": [
+    1971
+  ],
+  "canonical_marker_outcomes": [
+    "completed"
+  ],
+  "semantic_outcome": "research-only; no product",
+  "global_edit_boundaries_verified": true,
+  "history_old_bytes_preserved": true,
+  "evidence_sha256": "8334195457eb8fe0fd1f8a0d405809e6eb717dbb3c3659ad1cdb0c8b96eec52c",
+  "raw_geometry_proof_supplied": false,
+  "reported_reverse_goal_supported": false,
+  "universal_no_route_claim_verified": false,
+  "consumer_scope_source_pins": {
+    "replay/placed_terminal.py": "fe6779edaf2c6949b980464d317882c77ccc649a9a648a91f1ee02a1887176d4",
+    "replay/placed_session.py": "e574455004a0b003053b89f5cda801724866d4bdd5ffa341472164f7e78a9bed",
+    "replay/placed_checkpoint.py": "3ed4ee4a27313fa9cb7126f36ee744df2ac1b221733a4fcb6c399533e15afa0c",
+    "replay/README.md": "59cd2c380b122a81c5ebdd17fad31d57c6ed6a42ebc601fdd4390e273d91645a"
+  },
+  "tests_builds_game_desktop_agents_launched": false
+}

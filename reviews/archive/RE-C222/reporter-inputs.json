@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C222",
+  "kind": "cycle_result",
+  "final_revision": 1,
+  "iteration_range": [
+    1971,
+    1971
+  ],
+  "status": "blocked",
+  "read_required": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C222-r1.md",
+  "closure_path": "reviews/archive/RE-C222/closure.json",
+  "archived_task_plan": "reviews/archive/RE-C222/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C222/iteration-reports.md",
+  "reviewer_verification": "reviews/archive/RE-C222/reviewer-verification-r1.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1971.json"
+  ],
+  "iteration_report": "runs/iteration1971-c222/iteration-report.md",
+  "successor_context_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "write_only": "AUTONOMOUS_RE_RESULTS_RU.md",
+  "recorded_utc_policy": "Parent supplies fresh system-clock UTC recorded_utc immediately before the single reporter dispatch; do not reuse close timestamp.",
+  "parent_gate": "After verified strategist bridge and verify-transition/activate, ONE fresh @task reporter; verify role/identity/execution/usage/nonempty result and acknowledge before1972.",
+  "facts_ru": "C222 закрыт BLOCKED после одного исследовательского старта1971: нового игрового поведения нет. Прямой выход по отчёту связан с точкой2528,261, обратный имеет-1,2380 вне кадра; допустимая цель Player/проекция не восстановлена. Round-trip route-exit не реализован, исходные три критерия не выполнены. Поздний begin раскрыт, отчёт сохранён. Сырых геометрических доказательств нет: это ограничение текущего маршрута, не доказательство нативной невозможности. C223 — новая точная позиция вместе с состоянием спутника через checkpoint. PORT_ONLY; ускорение не измерено; проект не завершён.",
+  "warnings": [
+    "Canonical completed marker denotes completed research iteration, not completed product/cycle.",
+    "Evidence future timestamp stale; do not invent historical time or promote universal negative.",
+    "No raw geometry/known-positive/source-pin proof supplied.",
+    "No clamp, forward-only replacement or retrospective C215/C218-C222 acceptance.",
+    "Reporter runs no tests/game/research and changes no plans/evidence/STATE."
+  ]
+}

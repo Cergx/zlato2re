@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C222",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T18:18:10.316646+00:00",
+  "status": "blocked",
+  "decision": "close_blocked",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Research only: reported reverse l10_2 exit has no supported Player goal/projection; original round-trip route-exit acceptance1/2/3 unmet. No product/new gameplay; no native/all-edge impossibility claim.",
+  "baseline_iteration": 1970,
+  "review_baseline": 1970,
+  "review_budget": 4,
+  "iteration_range": [
+    1971,
+    1971
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1971
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1971
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1971,
+      "iteration_id": "Iteration1971",
+      "cycle_id": "RE-C222",
+      "started_utc": "2026-11-12T18:10:21.750607+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1971,
+      "iteration_id": "Iteration1971",
+      "cycle_id": "RE-C222",
+      "outcome": "completed",
+      "body_sha256": "2d59ad446f4aadfa982de7a909056f8c59127b2da790fa9b1aad380a8917b631"
+    }
+  ],
+  "semantic_report_outcome": "research-only; canonical completed marker preserved verbatim",
+  "late_begin": "Inspection preceded durable begin1971; disclosed, not backdated.",
+  "original_acceptance": {
+    "1": "UNMET",
+    "2": "UNMET",
+    "3": "UNMET"
+  },
+  "review_path": "reviews/review-RE-C222-r1.md",
+  "review_sha256": "ff6ccb40400f8339bc54b07b9663e2e87fb7a35acc5d122cd41bc4b857a90144",
+  "reviewer_verification_path": "reviews/archive/RE-C222/reviewer-verification-r1.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C222/task-plan-r1.md",
+      "sha256": "471132f941a2f1e3d95b2c1d83e81c74628f851fc51f50e94c20e995722d6527"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C222/iteration-reports.md",
+      "sha256": "f250e478921e18962f6bfde7c114593beb0634974a125b2e91719cb012d6cd6b"
+    }
+  ],
+  "evidence_limit": "Report/thin evidence only, no raw geometry/source/control trace; no universal negative certification.",
+  "stale_metadata": "Evidence1971 recorded_utc future2026-11-13; parent provenance correction without fabricated historical time or canonical report rewrite.",
+  "successor": {
+    "cycle_id": "RE-C223",
+    "revision": 1,
+    "global_milestone": "G5",
+    "N": 4,
+    "baseline_iteration": 1971,
+    "review_baseline": 1971,
+    "type": "exact-position companion checkpoint continuity"
+  },
+  "successor_next_iteration": 1972,
+  "successor_review_by": 1975,
+  "preservation": "Final task plan and REPORTS byte-verbatim archived; normalized canonical body digest verified before reset."
+}
