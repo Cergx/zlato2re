@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C214",
+  "revision": 5,
+  "next_revision": 6,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-12T10:11:42.214990+00:00",
+  "baseline_iteration": 1934,
+  "old_review_baseline": 1938,
+  "old_review_budget": 3,
+  "next_review_baseline": 1940,
+  "next_review_budget": 3,
+  "cycle_started_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "preserved_iterations": [
+    1935,
+    1936,
+    1937,
+    1938,
+    1939,
+    1940
+  ],
+  "iteration_range": [
+    1935,
+    1940
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1935,
+      "iteration_id": "Iteration1935",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T04:48:24.802444+00:00"
+    },
+    {
+      "iteration": 1936,
+      "iteration_id": "Iteration1936",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T06:38:52.952947+00:00"
+    },
+    {
+      "iteration": 1937,
+      "iteration_id": "Iteration1937",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T07:10:07.325556+00:00"
+    },
+    {
+      "iteration": 1938,
+      "iteration_id": "Iteration1938",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T07:55:52.325737+00:00"
+    },
+    {
+      "iteration": 1939,
+      "iteration_id": "Iteration1939",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T08:07:43.282482+00:00"
+    },
+    {
+      "iteration": 1940,
+      "iteration_id": "Iteration1940",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T08:42:32.633073+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1935,
+      "iteration_id": "Iteration1935",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "0d519b3f5a30321e71cc899e2a3d2e6dfc0b453b435e7d385d0e93d9b012f30f"
+    },
+    {
+      "iteration": 1936,
+      "iteration_id": "Iteration1936",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "20988c4c8fb5f2bc8dfa2348a100ad6b97a754dcc8c43250790b037b14f8c226"
+    },
+    {
+      "iteration": 1937,
+      "iteration_id": "Iteration1937",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "f8191152044389a5e97c42dd644a8a6b705c2c370c0e348efb0694153777d7d3"
+    },
+    {
+      "iteration": 1938,
+      "iteration_id": "Iteration1938",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "6ca8c283eb80bc5dcc5f53765b3b03aff82cbf7bc62263a744a7e0a9758f47d7"
+    },
+    {
+      "iteration": 1939,
+      "iteration_id": "Iteration1939",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "529cfbfb91d08f2ef64fbbe55f3bd1a2c0c44faf4d559dc08835597f3d76e4e8"
+    },
+    {
+      "iteration": 1940,
+      "iteration_id": "Iteration1940",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "10af0c64471486b3729de35e6dac9bbbce6ec30e165e6da6ed0486517b133801"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r5.md",
+      "sha256": "d51301cfdf1fdaabb9bebf5bb42f4406756f251ad8afaea3fe8839e5d6bed276"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports-before-r6.md",
+      "sha256": "c2f5f39b76146641875739855dd8c88db76aadceb800a2cb37e280f459ded02c"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C214/global-plan-before-r6.md",
+      "sha256": "d29679d2e686b89b9fdb57983261d5f5f5e0d74dc194f9a854c26450341f31d6"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C214/user-actions-before-r6.md",
+      "sha256": "1b2ace2109392c95357d2454a31522759f2f24edae46d0201cddb3672ea21596"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C214/reviewer-verification-r5.json",
+  "audit_sha256": "f8009f8f543ac4688a482a50d4115b5bbd18d6d8d48d6fa232902230dab733d6",
+  "original_acceptance": {
+    "1": "partial: ordinary legal/schema3 and open/proximity refusals observed; outside-project attempted when proximity already fails, no path-guard claim; complete original source/context matrix unjoined",
+    "2": "supported at exercised PORT_ONLY scope",
+    "3": "partial: 27-key projection, not independently declared full state; 16 read and 5 refusal pairs compare equal only within recorded projection",
+    "4": "partial: 1075 physical/decoded spans, 1071 adjacency joins, 42 pins/process and payloads match; source/nested/dependent guards and per-process prelaunch populations incomplete"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "next_iteration": 1941,
+  "review_by_iteration": 1943
+}

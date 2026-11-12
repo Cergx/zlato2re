@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C214-r5-to-r6",
+  "cycle_id": "RE-C214",
+  "next_cycle": "RE-C214",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 5,
+  "next_revision": 6,
+  "baseline_iteration": 1934,
+  "old_review_baseline": 1938,
+  "review_baseline": 1940,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1935,
+    1936,
+    1937,
+    1938,
+    1939,
+    1940
+  ],
+  "cycle_started_iterations": 6,
+  "remaining_ceiling_starts": 4,
+  "next_iteration": 1941,
+  "review_by_iteration": 1943,
+  "review_path": "reviews/review-RE-C214-r5.md",
+  "review_sha256": "508442523499cd23d525b45195eae216f0e72c1375ba9dd402611eb6f249a5ea",
+  "next_plan_sha256": "d51b5ed555efe68609df4a09c1987711a19c213ebdbef20e03f95642369e64c7",
+  "global_plan_sha256": "0034bc41f09355d8f3e56dab35406b97abe38e294b47ec4ddd8bb81c3935fa87",
+  "user_actions_sha256": "3c907f2f64c8ecb20a6af6d0004999d8f3bed66e24ec7dac2c9dfc38e7d0fb59",
+  "reports_sha256": "6559b24c4751331fd0cbe280ed822c5bba4b4fae0fce3363c8308b16760f8fa9",
+  "disposition_path": "reviews/archive/RE-C214/revision5-closure.json",
+  "disposition_sha256": "7cdfedabc3450d555f46e205c42b2d54203737598de447ecad43115939b1fabd",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r5.md",
+      "sha256": "d51301cfdf1fdaabb9bebf5bb42f4406756f251ad8afaea3fe8839e5d6bed276"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports-before-r6.md",
+      "sha256": "c2f5f39b76146641875739855dd8c88db76aadceb800a2cb37e280f459ded02c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C214/revision5-closure.json",
+      "sha256": "7cdfedabc3450d555f46e205c42b2d54203737598de447ecad43115939b1fabd"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C214/global-plan-before-r6.md",
+      "sha256": "d29679d2e686b89b9fdb57983261d5f5f5e0d74dc194f9a854c26450341f31d6"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C214/user-actions-before-r6.md",
+      "sha256": "1b2ace2109392c95357d2454a31522759f2f24edae46d0201cddb3672ea21596"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C214/reviewer-verification-r5.json",
+  "audit_sha256": "f8009f8f543ac4688a482a50d4115b5bbd18d6d8d48d6fa232902230dab733d6",
+  "recovery_path": "reviews/transitions/RE-C214-r5-to-r6.pre-revision.json",
+  "recovery_sha256": "a369826d797792dee5fd643b30477855ecac236b363ffa1725fce9e84e62842d",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "a852168e60d52773e255f27a89838651592baa3e4342f423eef82c594306abfd",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C214-r5.md",
+    "reviews/archive/RE-C214/task-plan-r5.md",
+    "reviews/archive/RE-C214/iteration-reports-before-r6.md",
+    "reviews/archive/RE-C214/global-plan-before-r6.md",
+    "reviews/archive/RE-C214/user-actions-before-r6.md",
+    "reviews/archive/RE-C214/reviewer-verification-r5.json",
+    "reviews/archive/RE-C214/revision5-closure.json",
+    "reviews/transitions/RE-C214-r5-to-r6.pre-revision.json",
+    "reviews/transitions/RE-C214-r5-to-r6.json"
+  ],
+  "recommended_state_next": "RE-C214 r6/G5/N3;baseline1934/review1940,cycle6/10,next1941,review after1943/before1944;TASK_PLAN/review-r5. Preserve Iteration1940, all history/lessons/starts/reports. Keep NEXT compact. Record outside-path refusal masked by proximity and unsafe conditional external cleanup, without claiming deletion. Fixed schema3/local preparation retained. No reporter/reset; desktop paused.",
+  "parent_required": "Verify exact bridge role/definition identity/success/actual usage/nonempty result; verify-revision, align factual STATE/sole NEXT, revise NOT activate. No closed-cycle reporter. Durable begin before work; fix unsafe setup and finish declarations/predicates before NEW joined acquisition. This receipt does not attest specialist role execution.",
+  "unresolved_blocker": "No user-only blocker. Before reuse remove unsafe external-path conditional unlink. Original1/3/4 remain partial; executable same-cycle integration retained.",
+  "preservation_verified": {
+    "archives_byte_identical": true,
+    "all_six_starts_reports_preserved_verbatim": true,
+    "reports_changed_metadata_only": true,
+    "original_acceptance_byte_identical": true,
+    "history_old_bytes_preserved": true,
+    "workflow_status_unchanged": true,
+    "plan_report_metadata_agree": true,
+    "global_changes_scoped": true,
+    "A_and_schema3_payload_events_join_saved_bytes": true,
+    "next_iteration": 1941,
+    "review_by_iteration": 1943,
+    "cycle_count": 6,
+    "no_product_checks_run": true
+  },
+  "recorded_utc": "2026-11-12T10:15:57.093551+00:00"
+}
