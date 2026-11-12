@@ -1,3 +1,38 @@
+# Autonomous RE global plan (2026-11-12 — RE-C215 r1 checkpoint; same-cycle r2)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+All FOUR COMPLETED starts/reports1944–1947 remain verbatim at4/10, cycle baseline1943.
+R1 N4 interval exhausted; r2/G5/N3 review baseline1947 authorizes1948–1950,
+review by1950/before1951; six hard-ceiling starts remain. No cycle rename/reset,
+closed-cycle activation or reporter. Archives/recovery/audit/review preserve r1.
+
+Actual main4660/24 and distinct reader24528/26 support schema8 current A1044B/
+removed B1049B, walker-preserving Loads, passive outside resume, four-step
+authored open15090 add-back, offered15088, changed code1 and Restart/fresh.
+Independent retained50 physical+decoded spans,10 prior offered choices,11 read+
+4 refusal pairs,48 adjacency joins,100 exact12-path maps and42 current pins/process
+match the recorded27-key projection. Parent193/193 unchanged since1944; no rerun.
+
+Original1 supported at exercised scope;2 incomplete fresh-after-Restart offered
+play in final joined run (Load precedes next open);3/4 partial. A declaration says
+absent while sentinel87B already exists, is rewritten before reader, and does not
+bind all relevant live derived inputs/origin identity or immutable exclusions.
+Reader20 fault→21 status→22 Load is eventual identical recovery, NOT immediate.
+Retained15/15 omits raw-span/offer/all-read/reader-prelaunch/current-pin-content
+and full nested/dependent/source/receiver guards. Nine controls=one baseline+
+seven ordinary record mutations+one caught KeyError14 artifact guard; no required
+same-size set or otherwise-unsampled read control. Review does not accept counts
+as original acceptance or demand native-world/full-subsystem declaration.
+
+R2 groups finite declarations+predicates first, NEW ordinary writer/reader with
+fresh offered play before Load and immediately next identical read retry, then
+narrow same-size/all-read/dependent controls. No one-field acquisition treadmill,
+new format/XY/AI/world/blocked-return target or retrospective C214/C210 acceptance.
+Review reviews/review-RE-C215-r1.md; archives reviews/archive/RE-C215/;
+ready revision reviews/transitions/RE-C215-r1-to-r2.json. Parent verify-revision,
+STATE/NEXT alignment, revise NOT activate. No user-only blocker;desktop paused;
+STOP/mode/pause/owner/roles unchanged;optimization UNMEASURED.
+
 # Autonomous RE global plan (2026-11-12 — RE-C214 CLOSED PARTIAL; RE-C215 selected)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.

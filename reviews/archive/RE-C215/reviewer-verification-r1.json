@@ -1,0 +1,634 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C215",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T12:50:04.173478+00:00",
+  "method": "Read-only analysis of retained artifacts and source; no product, harness, tests, builds, game, debugger, new research or agents executed. Workflow status only.",
+  "process_analysis": {
+    "main": {
+      "pid": 4660,
+      "exit": 0,
+      "commands": 24,
+      "stream_sha_sizes": true,
+      "startup_equal": true,
+      "physical_spans": 24,
+      "spans_total": 24,
+      "span_complete": true,
+      "offered_choices": [
+        {
+          "seq": 8,
+          "ordinal": 3,
+          "reply": 4391,
+          "offered": true
+        },
+        {
+          "seq": 9,
+          "ordinal": 2,
+          "reply": 4462,
+          "offered": true
+        },
+        {
+          "seq": 10,
+          "ordinal": 1,
+          "reply": 568,
+          "offered": true
+        },
+        {
+          "seq": 15,
+          "ordinal": 2,
+          "reply": 6645,
+          "offered": true
+        },
+        {
+          "seq": 16,
+          "ordinal": 1,
+          "reply": 900,
+          "offered": true
+        }
+      ],
+      "read_sequences": [
+        11,
+        17,
+        20,
+        22,
+        23
+      ],
+      "read_pairs_equal": true,
+      "refusal_sequences": [
+        1,
+        7,
+        12
+      ],
+      "refusal_pairs_equal": true,
+      "adjacency_equal": 23,
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed",
+        "walker"
+      ],
+      "receiver_keys": [
+        "levels",
+        "scripts",
+        "sdb",
+        "items"
+      ],
+      "source_keys": [
+        "levels",
+        "scripts",
+        "sdb",
+        "items"
+      ],
+      "files_before_first": {
+        "C:\\re\\zlato2game\\Saves\\slot0.sav": {
+          "present": true,
+          "bytes": 159522,
+          "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot1.sav": {
+          "present": true,
+          "bytes": 495544,
+          "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot2.sav": {
+          "present": true,
+          "bytes": 485433,
+          "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot3.sav": {
+          "present": true,
+          "bytes": 510851,
+          "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot4.sav": {
+          "present": true,
+          "bytes": 200091,
+          "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot5.sav": {
+          "present": true,
+          "bytes": 296462,
+          "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot6.sav": {
+          "present": true,
+          "bytes": 417845,
+          "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot7.sav": {
+          "present": true,
+          "bytes": 52716,
+          "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot8.sav": {
+          "present": true,
+          "bytes": 341782,
+          "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot9.sav": {
+          "present": true,
+          "bytes": 160032,
+          "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+        },
+        "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json": {
+          "present": true,
+          "bytes": 87,
+          "sha256": "ef1f798682324ba351c6c2c36886fb06704fa64a3626623ebf6b770a0f01dafd"
+        },
+        "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-removed-B.json": {
+          "present": false,
+          "bytes": null,
+          "sha256": null
+        }
+      },
+      "payloads": [
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json",
+          "bytes": 1044,
+          "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+        },
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-removed-B.json",
+          "bytes": 1049,
+          "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"
+        }
+      ],
+      "pin_count": 42,
+      "current_pin_failures": [],
+      "pin_maps_equal": true
+    },
+    "reader": {
+      "pid": 24528,
+      "exit": 0,
+      "commands": 26,
+      "stream_sha_sizes": true,
+      "startup_equal": true,
+      "physical_spans": 26,
+      "spans_total": 26,
+      "span_complete": true,
+      "offered_choices": [
+        {
+          "seq": 8,
+          "ordinal": 1,
+          "reply": 15088,
+          "offered": true
+        },
+        {
+          "seq": 10,
+          "ordinal": 3,
+          "reply": 4391,
+          "offered": true
+        },
+        {
+          "seq": 11,
+          "ordinal": 1,
+          "reply": 4443,
+          "offered": true
+        },
+        {
+          "seq": 12,
+          "ordinal": 1,
+          "reply": 568,
+          "offered": true
+        },
+        {
+          "seq": 25,
+          "ordinal": 1,
+          "reply": 892,
+          "offered": true
+        }
+      ],
+      "read_sequences": [
+        1,
+        7,
+        13,
+        15,
+        21,
+        23
+      ],
+      "read_pairs_equal": true,
+      "refusal_sequences": [
+        20
+      ],
+      "refusal_pairs_equal": true,
+      "adjacency_equal": 25,
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed",
+        "walker"
+      ],
+      "receiver_keys": [
+        "levels",
+        "scripts",
+        "sdb",
+        "items"
+      ],
+      "source_keys": [
+        "levels",
+        "scripts",
+        "sdb",
+        "items"
+      ],
+      "files_before_first": {
+        "C:\\re\\zlato2game\\Saves\\slot0.sav": {
+          "present": true,
+          "bytes": 159522,
+          "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot1.sav": {
+          "present": true,
+          "bytes": 495544,
+          "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot2.sav": {
+          "present": true,
+          "bytes": 485433,
+          "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot3.sav": {
+          "present": true,
+          "bytes": 510851,
+          "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot4.sav": {
+          "present": true,
+          "bytes": 200091,
+          "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot5.sav": {
+          "present": true,
+          "bytes": 296462,
+          "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot6.sav": {
+          "present": true,
+          "bytes": 417845,
+          "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot7.sav": {
+          "present": true,
+          "bytes": 52716,
+          "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot8.sav": {
+          "present": true,
+          "bytes": 341782,
+          "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+        },
+        "C:\\re\\zlato2game\\Saves\\slot9.sav": {
+          "present": true,
+          "bytes": 160032,
+          "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+        },
+        "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json": {
+          "present": true,
+          "bytes": 1044,
+          "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+        },
+        "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-removed-B.json": {
+          "present": true,
+          "bytes": 1049,
+          "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"
+        }
+      },
+      "payloads": [
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-removed-B.json",
+          "bytes": 1049,
+          "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"
+        },
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json",
+          "bytes": 1044,
+          "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+        },
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json",
+          "bytes": 1044,
+          "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+        }
+      ],
+      "pin_count": 42,
+      "current_pin_failures": [],
+      "pin_maps_equal": true,
+      "fault_and_successor": [
+        {
+          "seq": 20,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json"
+        },
+        {
+          "seq": 21,
+          "command": "status"
+        },
+        {
+          "seq": 22,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json"
+        }
+      ]
+    }
+  },
+  "file_population_analysis": {
+    "main": {
+      "exact_file_maps": 48,
+      "file_errors": [],
+      "prelaunch": [
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json",
+          "exists_before": true
+        },
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-removed-B.json",
+          "exists_before": false
+        }
+      ]
+    },
+    "reader": {
+      "exact_file_maps": 52,
+      "file_errors": [],
+      "prelaunch": [
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json",
+          "exists_before": true
+        },
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-removed-B.json",
+          "exists_before": true
+        }
+      ]
+    }
+  },
+  "controls_full_failure_details": {
+    "A_eq_B": [
+      {
+        "check": "B_removed_schema8",
+        "passed": false,
+        "detail": "1044B"
+      },
+      {
+        "check": "A_B_byte_distinct",
+        "passed": false,
+        "detail": "A05d6a292 B05d6a292"
+      },
+      {
+        "check": "strict_payload_A_B_hashes",
+        "passed": false,
+        "detail": "5 events"
+      }
+    ],
+    "base": [],
+    "decl_callable": [
+      {
+        "check": "finite_companion_state_declaration",
+        "passed": false,
+        "detail": "main initial and reader B"
+      }
+    ],
+    "decl_party": [
+      {
+        "check": "finite_companion_state_declaration",
+        "passed": false,
+        "detail": "main initial and reader B"
+      }
+    ],
+    "fault_missing": [
+      {
+        "check": "writer_pre_replace_fault_retry",
+        "passed": false,
+        "detail": "boundary12/13"
+      }
+    ],
+    "loadA_state": [
+      {
+        "check": "main_load_A_then_B_changed_state",
+        "passed": false,
+        "detail": "A19/B21"
+      },
+      {
+        "check": "all_command_adjacency",
+        "passed": false,
+        "detail": "main/reader"
+      }
+    ],
+    "missing_boundary": [
+      {
+        "check": "artifact_structure",
+        "passed": false,
+        "detail": "KeyError: 14"
+      }
+    ],
+    "reader_pre_party": [
+      {
+        "check": "passive_reader_B_before_open",
+        "passed": false,
+        "detail": "reader pre"
+      },
+      {
+        "check": "finite_companion_state_declaration",
+        "passed": false,
+        "detail": "main initial and reader B"
+      }
+    ],
+    "read_fault_missing": [
+      {
+        "check": "reader_companion_read_fault_retry_once",
+        "passed": false,
+        "detail": "A payload restored; boundary20/21 equal;22 installs"
+      }
+    ]
+  },
+  "canonical_verifier": {
+    "passed": 15,
+    "failures": 0,
+    "failed": [],
+    "checks": [
+      {
+        "check": "A_current_schema8",
+        "passed": true,
+        "detail": "1044B"
+      },
+      {
+        "check": "B_removed_schema8",
+        "passed": true,
+        "detail": "1049B"
+      },
+      {
+        "check": "A_B_byte_distinct",
+        "passed": true,
+        "detail": "A05d6a292 B2edd6d91"
+      },
+      {
+        "check": "writer_pre_replace_fault_retry",
+        "passed": true,
+        "detail": "boundary12/13"
+      },
+      {
+        "check": "main_load_A_then_B_changed_state",
+        "passed": true,
+        "detail": "A19/B21"
+      },
+      {
+        "check": "passive_reader_B_before_open",
+        "passed": true,
+        "detail": "reader pre"
+      },
+      {
+        "check": "finite_companion_state_declaration",
+        "passed": true,
+        "detail": "main initial and reader B"
+      },
+      {
+        "check": "all_save_load_refusal_pairs_preserve_state",
+        "passed": true,
+        "detail": "main1/7/12 reader20/21"
+      },
+      {
+        "check": "reader_companion_read_fault_retry_once",
+        "passed": true,
+        "detail": "A payload restored; boundary20/21 equal;22 installs"
+      },
+      {
+        "check": "reader_open15090_reunion_and_code1",
+        "passed": true,
+        "detail": "reader 6/8/13/14"
+      },
+      {
+        "check": "exact_ten_saves_A_B_both_processes",
+        "passed": true,
+        "detail": "12 paths"
+      },
+      {
+        "check": "strict_payload_A_B_hashes",
+        "passed": true,
+        "detail": "5 events"
+      },
+      {
+        "check": "all_command_adjacency",
+        "passed": true,
+        "detail": "main/reader"
+      },
+      {
+        "check": "prelaunch_pins_argv",
+        "passed": true,
+        "detail": "main"
+      },
+      {
+        "check": "distinct_processes_and_spans",
+        "passed": true,
+        "detail": "main4660 reader24528"
+      }
+    ]
+  },
+  "durable_starts": [
+    {
+      "iteration": 1944,
+      "iteration_id": "Iteration1944",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:08:18.938928+00:00"
+    },
+    {
+      "iteration": 1945,
+      "iteration_id": "Iteration1945",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:37:01.442316+00:00"
+    },
+    {
+      "iteration": 1946,
+      "iteration_id": "Iteration1946",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:42:15.399148+00:00"
+    },
+    {
+      "iteration": 1947,
+      "iteration_id": "Iteration1947",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:46:03.629407+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1944,
+      "iteration_id": "Iteration1944",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "3035c0dcd8a1c969ee5e244b8b2961d99b5767d1be8788e2dd3bf1a533be69ef"
+    },
+    {
+      "iteration": 1945,
+      "iteration_id": "Iteration1945",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "88bff865072b8ac874edd55179c378ad45e297f51d1abf489febd485aeb232b4"
+    },
+    {
+      "iteration": 1946,
+      "iteration_id": "Iteration1946",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "18f292f334e7292864d1d02d9b2abaf5f4bd9d4fde4e209c1aa2fb9ff59b706e"
+    },
+    {
+      "iteration": 1947,
+      "iteration_id": "Iteration1947",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "87a67c773310db246f7d2adf56b926c1ace9d8fe8b6bb8df0b3084a9268abda4"
+    }
+  ],
+  "original_acceptance": {
+    "1": "Supported at exercised current/removed spatial Save/Load scope; no exhaustive malformed/source-context coverage.",
+    "2": "Supported PORT_ONLY by distinct passive walking reader, authored reunion, order change, Restart/fresh and offered892 execution.",
+    "3": "PARTIAL: contradictory A absence; shared declaration overwritten before reader; omitted finite live fields/exclusions; all-read assertions absent; read retry has intervening status.",
+    "4": "PARTIAL: retained raw joins and current pins independently match, but verifier does not enforce them or full per-process declarations, nested/dependent guards, declared receiver populations or required same-size and otherwise-unsampled read controls."
+  },
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false
+}

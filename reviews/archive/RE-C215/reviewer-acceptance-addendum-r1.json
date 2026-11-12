@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C215",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T12:53:40.879701+00:00",
+  "corrects": "reviewer-verification-r1.json original_acceptance.2 shorthand: supported restored/reunion/Restart components do not establish fresh offered play in final joined run.",
+  "criterion2": "PARTIAL for fresh-after-Restart offered execution; substantial passive resume/reunion/change and Restart freshness supported PORT_ONLY.",
+  "reader_sequences_after_restart": [
+    {
+      "seq": 14,
+      "command": "restart"
+    },
+    {
+      "seq": 15,
+      "command": "party"
+    },
+    {
+      "seq": 16,
+      "command": "walk 1 0"
+    },
+    {
+      "seq": 17,
+      "command": "walk 1 0"
+    },
+    {
+      "seq": 18,
+      "command": "walk 1 0"
+    },
+    {
+      "seq": 19,
+      "command": "walk 1 0"
+    },
+    {
+      "seq": 20,
+      "command": "load C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json"
+    },
+    {
+      "seq": 21,
+      "command": "status"
+    },
+    {
+      "seq": 22,
+      "command": "load C:\\re\\zlato2re\\runs\\iteration1947-c215\\canonical\\companion-current-A.json"
+    },
+    {
+      "seq": 23,
+      "command": "party"
+    },
+    {
+      "seq": 24,
+      "command": "open"
+    },
+    {
+      "seq": 25,
+      "command": "choose 1"
+    },
+    {
+      "seq": 26,
+      "command": "quit"
+    }
+  ],
+  "required_in_cycle_repair": "After Restart and approach, execute fresh offered play before Load; then a legally closed consumed decoder fault followed by the very next identical Load.",
+  "review_path": "reviews/review-RE-C215-r1.md"
+}

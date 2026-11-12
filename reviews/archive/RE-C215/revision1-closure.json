@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C215",
+  "revision": 1,
+  "next_revision": 2,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-12T12:53:40.894923+00:00",
+  "baseline_iteration": 1943,
+  "old_review_baseline": 1943,
+  "old_review_budget": 4,
+  "next_review_baseline": 1947,
+  "next_review_budget": 3,
+  "cycle_started_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "preserved_iterations": [
+    1944,
+    1945,
+    1946,
+    1947
+  ],
+  "iteration_range": [
+    1944,
+    1947
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1944,
+      "iteration_id": "Iteration1944",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:08:18.938928+00:00"
+    },
+    {
+      "iteration": 1945,
+      "iteration_id": "Iteration1945",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:37:01.442316+00:00"
+    },
+    {
+      "iteration": 1946,
+      "iteration_id": "Iteration1946",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:42:15.399148+00:00"
+    },
+    {
+      "iteration": 1947,
+      "iteration_id": "Iteration1947",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:46:03.629407+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1944,
+      "iteration_id": "Iteration1944",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "3035c0dcd8a1c969ee5e244b8b2961d99b5767d1be8788e2dd3bf1a533be69ef"
+    },
+    {
+      "iteration": 1945,
+      "iteration_id": "Iteration1945",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "88bff865072b8ac874edd55179c378ad45e297f51d1abf489febd485aeb232b4"
+    },
+    {
+      "iteration": 1946,
+      "iteration_id": "Iteration1946",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "18f292f334e7292864d1d02d9b2abaf5f4bd9d4fde4e209c1aa2fb9ff59b706e"
+    },
+    {
+      "iteration": 1947,
+      "iteration_id": "Iteration1947",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "87a67c773310db246f7d2adf56b926c1ace9d8fe8b6bb8df0b3084a9268abda4"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C215/task-plan-r1.md",
+      "sha256": "21b0daeb8a78afca961e4244cb9caa03c2aea73416fb1df20f5c056e884853ef"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C215/iteration-reports-before-r2.md",
+      "sha256": "d91e5e350c575517d8b18cabeb2c8d58c34ceeade4921001a10318407a9213c2"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C215/global-plan-before-r2.md",
+      "sha256": "d30c82f469f1c7161e45e58e43e0bb089c18443298358086dabd254693c5d855"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C215/user-actions-before-r2.md",
+      "sha256": "5bfda2986e10586ca95dfd04c3603eb8da84364411531854d1dce42e97c10bbb"
+    }
+  ],
+  "review_path": "reviews/review-RE-C215-r1.md",
+  "review_sha256": "2ed04638851c495f5e2d75eeae4d3fa7694dca5da5120856999c93e7776bcbfa",
+  "audit": {
+    "path": "reviews/archive/RE-C215/reviewer-verification-r1.json",
+    "sha256": "4c7694d15c968f0fac86c8404f56b0a30d3813aecbd0dc3fb55a957162888002"
+  },
+  "acceptance_addendum": {
+    "path": "reviews/archive/RE-C215/reviewer-acceptance-addendum-r1.json",
+    "sha256": "558830832e7cee2c0b481826a0e47ebcbe1d5307e7aa7c8d88a507238620bbdf"
+  },
+  "original_acceptance": {
+    "1": "Supported at exercised PORT_ONLY spatial current/removed Save/Load scope.",
+    "2": "PARTIAL: passive reunion/change/Restart supported, final fresh offered play occurs only after Load.",
+    "3": "PARTIAL: contradictory/overwritten prelaunch declaration, missing live finite binding/all reads, intervening status before retry.",
+    "4": "PARTIAL: retained raw artifact joins independently match but verifier lacks original exact/typed/population/all-read/prelaunch predicates and required controls."
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "next_iteration": 1948,
+  "review_by_iteration": 1950
+}

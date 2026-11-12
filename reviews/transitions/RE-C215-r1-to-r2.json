@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C215-r1-to-r2",
+  "cycle_id": "RE-C215",
+  "next_cycle": "RE-C215",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1943,
+  "old_review_baseline": 1943,
+  "review_baseline": 1947,
+  "old_review_budget": 4,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1944,
+    1945,
+    1946,
+    1947
+  ],
+  "cycle_started_iterations": 4,
+  "remaining_ceiling_starts": 6,
+  "next_iteration": 1948,
+  "review_by_iteration": 1950,
+  "review_path": "reviews/review-RE-C215-r1.md",
+  "review_sha256": "2ed04638851c495f5e2d75eeae4d3fa7694dca5da5120856999c93e7776bcbfa",
+  "next_plan_sha256": "66dddb3dc3c4dce77be4388ea9129df48b0a80adc5b12e57b083e323bcdd726e",
+  "global_plan_sha256": "3054c1626690b957f1f2964230d1ff2dc149f5edff18849a0743e12ae9487545",
+  "user_actions_sha256": "e1958e9055df71f71665fd333d29eb9696c4257a2c65439d9f29ce4fa4902f9d",
+  "reports_sha256": "75c92716bfed47086428f6ac37a4b26f64688d7381b22a8e0881085a18ac6243",
+  "disposition_path": "reviews/archive/RE-C215/revision1-closure.json",
+  "disposition_sha256": "f466d980e286e42eeb8ccab812d5685f6fc7f031c40ed604b2ec456362f3e955",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C215/task-plan-r1.md",
+      "sha256": "21b0daeb8a78afca961e4244cb9caa03c2aea73416fb1df20f5c056e884853ef"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C215/iteration-reports-before-r2.md",
+      "sha256": "d91e5e350c575517d8b18cabeb2c8d58c34ceeade4921001a10318407a9213c2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C215/revision1-closure.json",
+      "sha256": "f466d980e286e42eeb8ccab812d5685f6fc7f031c40ed604b2ec456362f3e955"
+    }
+  ],
+  "supplemental_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C215/global-plan-before-r2.md",
+      "sha256": "d30c82f469f1c7161e45e58e43e0bb089c18443298358086dabd254693c5d855"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C215/user-actions-before-r2.md",
+      "sha256": "5bfda2986e10586ca95dfd04c3603eb8da84364411531854d1dce42e97c10bbb"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C215/reviewer-verification-r1.json",
+  "audit_sha256": "4c7694d15c968f0fac86c8404f56b0a30d3813aecbd0dc3fb55a957162888002",
+  "acceptance_addendum_path": "reviews/archive/RE-C215/reviewer-acceptance-addendum-r1.json",
+  "acceptance_addendum_sha256": "558830832e7cee2c0b481826a0e47ebcbe1d5307e7aa7c8d88a507238620bbdf",
+  "recovery_path": "reviews/transitions/RE-C215-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "9242ea1b344bcf1115fdd811d9a60f0e84554dc6bd33f1d7a4a4d2cd0e080262",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "3e6ba094a695c392744180990b3768ede435d03b47e31ce8c858aac396ef543e",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C215-r1.md",
+    "reviews/archive/RE-C215/task-plan-r1.md",
+    "reviews/archive/RE-C215/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C215/global-plan-before-r2.md",
+    "reviews/archive/RE-C215/user-actions-before-r2.md",
+    "reviews/archive/RE-C215/reviewer-verification-r1.json",
+    "reviews/archive/RE-C215/reviewer-acceptance-addendum-r1.json",
+    "reviews/archive/RE-C215/revision1-closure.json",
+    "reviews/transitions/RE-C215-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C215-r1-to-r2.json"
+  ],
+  "recommended_state_next": "RE-C215 r2/G5/N3; baseline1943/review1947; cycle4/10; next1948, review by1950/before1951; AUTONOMOUS_RE_TASK_PLAN.md and reviews/review-RE-C215-r1.md. Same-cycle revision pending parent verification; background only/desktop paused.",
+  "parent_required": "Verify exact bridge role/definition identity/success/actual usage/nonempty result. verify-revision; align factual compact STATE/NEXT preserving Iteration1947/full history/lessons/all four starts and all prior verdicts. Record original1 exercised supported;2 fresh-after-Restart offered play incomplete in final joined run;3/4 partial. Use revise NOT activate. No reporter or REPORTS reset. Group declarations/predicates before NEW acquisition; fresh play before Load and immediately next identical read retry. Receipt does not attest specialist role execution.",
+  "unresolved_blocker": "No user-only blocker. Original acceptance remains unmet by concrete finite declaration/retry/fresh-play/predicate/control gaps; actionable same-cycle grouped plan supplied.",
+  "preservation_verified": {
+    "verbatim_r1_archives": true,
+    "start_report_suffix_byte_identical": true,
+    "original_four_acceptance_criteria_byte_identical": true,
+    "prior_history_bytes_suffix_unchanged": true,
+    "all_four_starts_and_bodies_preserved": true,
+    "report_reset": false,
+    "cycle_rename": false,
+    "new_re_start": false,
+    "reporter_required": false
+  },
+  "recorded_utc": "2026-11-12T12:54:44.679975+00:00"
+}

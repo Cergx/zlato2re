@@ -1,26 +1,24 @@
-<!-- re-reports {"cycle_id":"RE-C215","revision":1,"review_baseline":1943,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C215","revision":2,"review_baseline":1947,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C215 r1/G5/N4 — walked current/removed companion schema8 persistence and
-ordinary resumed reunion. Baseline/review1943;cycle0/10;next1944;review by1947
-before1948. No substantive C215 start recorded.
+RE-C215 r2/G5/N3 — same walked current/removed schema8 outcome, not a new cycle.
+Cycle baseline1943;review baseline1947;cycle4/10;next1948;review by1950/before1951.
+All FOUR COMPLETED starts/reports1944–1947 below remain verbatim; no reset.
+R1 inputs archived in reviews/archive/RE-C215/iteration-reports-before-r2.md.
 
-Begin only after verified C214 transition/activation and ONE verified acknowledged
-C214 closed-cycle reporter. Parent owns begin/finish and STATE/NEXT/status.
+Checkpoint decision revise_approach; acceptance_met:false; cycle_closed:false;
+project_complete:false. Actual spatial A/B persistence and passive reunion/order
+work PORT_ONLY. Declaration incorrectly says A absent despite87B sentinel; reader
+fault has intervening status before retry; final Restart/fresh has Load before
+next offered play. Finite live/declaration/population/raw/dependent assertions
+and required same-size/all-read controls remain. Group repairs BEFORE acquisition.
 
-C214 CLOSED PARTIAL finalr6/G5/N3 at9/10: all NINE COMPLETED1935–1943 starts/report
-bodies archived verbatim in reviews/archive/RE-C214/iteration-reports.md. Original1
-exercised supported/2 PORT_ONLY supported,3/4 partial; full finite declaration still
-absent. Freeze its canonical/controls/evidence/revisions and raw-overwrite/late-start
-disclosures. No C214 proof finalizer or retrospective prior acceptance.
-
-C215 joins existing C210 spatial interaction/C184 strict schema8, not a new format
-or persisted XY/native AI/world parity. Distinct passive removed reader must walk
-before authored open15090 adds exactly one member;15088 is not the add-back producer.
-
+Parent verifies specialist bridge and reviews/transitions/RE-C215-r1-to-r2.json,
+aligns compact factual NEXT and uses verify-revision/revise NOT activate.
+No closed-cycle reporter or REPORTS reset. C214 and all prior verdicts unchanged.
 Background only;desktop terminally paused;STOP/mode/pause/owner/roles/authorization
-unchanged. No user-only prerequisite;project_complete:false;optimization UNMEASURED.
+unchanged. No user-only prerequisite;optimization UNMEASURED.
 
 <!-- re-start {"iteration": 1944, "iteration_id": "Iteration1944", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:08:18.938928+00:00"} -->
 

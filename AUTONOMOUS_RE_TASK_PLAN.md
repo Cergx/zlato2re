@@ -1,6 +1,6 @@
-<!-- re-plan {"cycle_id":"RE-C215","revision":1,"status":"active","type":"spatial current and removed companion checkpoints with ordinary walking reunion","global_milestone":"G5","baseline_iteration":1943,"review_baseline":1943,"N":4,"latest_review":"reviews/review-RE-C214-r6.md"} -->
+<!-- re-plan {"cycle_id":"RE-C215","revision":2,"status":"active","type":"spatial current and removed companion checkpoints with ordinary walking reunion","global_milestone":"G5","baseline_iteration":1943,"review_baseline":1947,"N":3,"latest_review":"reviews/review-RE-C215-r1.md"} -->
 
-# RE-C215 r1 — Walked companion persistence and resumed reunion
+# RE-C215 r2 — Walked companion persistence and resumed reunion
 
 ## Outcome and accounting
 
@@ -11,18 +11,19 @@ resume a removed document in a distinct production walking main, remain passive
 outside reach, then walk/open the authored reunion and execute a changed order.
 No new schema/profile/persisted XY or native roster/AI/world-save claim.
 
-G5; baseline/review1943; N4 authorizes1944–1947, next1944, review by1947/before1948;
-cycle0/10. N is a maximum, not a quota. Begin only after verified C214 transition/
-activation and ONE verified acknowledged closed-C214 reporter. C214 is CLOSED
-PARTIAL at9/10, not renamed/extended. Never use C215 to complete its declaration,
-reacquire its long l10 route, or promote C210/C184/C214 retrospectively.
+G5; cycle baseline1943; review baseline1947; N3 authorizes1948–1950, next1948,
+review by1950/before1951; cycle4/10, six ceiling starts remain. All FOUR COMPLETED
+starts/reports1944–1947 remain verbatim. R1 interval is superseded, NOT closed.
+Apply verified same-cycle revision; no activation, REPORTS reset or reporter.
+C214 remains CLOSED PARTIAL; do not reacquire its long l10 route, complete its
+declaration, or promote C210/C184/C214 retrospectively.
 
 ## Necessary concrete reuse
 
 - replay/placed_terminal.py: walk_enable/WALK_ANCHORS, walk_nearest/walk_open,
   walk_require_save_context/walk_require_commander, run Save/Load/main/Restart.
-  Current Save admits only commander/P552; Load requires commander: this is the
-  new consumer gap. Preserve existing l10 and unsupported-context guards.
+  R1 added exact Zemfira companion Save/Load; keep that supported integration.
+  Preserve existing l10 and unsupported-context guards; no new profile/format.
 - replay/placed_session.py: companion profile/save/resume, strict current/removed
   roster+stored-order state, source-backed roster admission, delivery lifetime.
 - replay/placed_checkpoint.py: EXISTING companion schema8, atomic writer/strict
@@ -39,48 +40,69 @@ reacquire its long l10 route, or promote C210/C184/C214 retrospectively.
 - reviews/review-RE-C214-r6.md: reuse lessons about prelaunch finite declarations,
   raw bytes, safety and named guards; NOT its unresolved acceptance as a new target.
 
-## Dependent execution, normally 3–4 substantive milestones
+## Completed play and remaining dependent work
 
-1. **Bind the required inputs and reproduce the actual gap together.** Existing
-   schema8 writer/reader context must match the actual spatial Zemfira selection;
-   identify relevant fixed identity/area/session/evaluation/resource inputs and
-   current/removed accepted domains. Run the ordinary short l2 route and show
-   the current walk Save/Load guard refusing its earned supported state, rather
-   than injecting policy/roster or testing a helper alone. Durable begin first.
-   Fix local harness/query issues without an early strategic round trip.
-2. **Integrate the bounded consumer coherently.** Admit closed reachable EXACT
-   Zemfira companion context for Save AND Load while preserving open/out-of-reach/
-   wrong-profile refusals. Reuse strict schema8, not another serialization layer.
-   Loading replaces roster/orders/scalars/results as represented, never grants a
-   Hero owner, duplicates a member, silently re-admits removed roster, or shifts
-   walker XY. Retire discarded presentation/result state as necessary; preserve
-   schema3/l10 journey behavior and existing invocation/Restart policy. Update
-   actual help/docs and only consumer-visible observing regressions if needed.
-3. **Earn, save and discriminate in the actual held main.** Start page-free
-   outside; four steps; offered code0/flag1; save current A at a legal closed
-   context. Author removal through6645/900; save removed B with inactive retained
-   order. A/B byte-distinct and strict-decoded. Load A while removed and observe
-   exactly one current member/code0; Load B while current and observe no current
-   member, inactive code0, no stale page/reward/result. Actual party/order public
-   readouts join saved versus live meaning. At least one reachable failed writer
-   over existing bytes restores exact binding BEFORE raise; identical immediate
-   same-PID retry publishes the earned changed document. No harness rollback.
-4. **Distinct passive reader and offered continuation, joined recovery.** Launch
-   production main with --walk, explicit source-backed l2 companion context and
-   --resume-checkpoint B. Record installed empty roster/retained order BEFORE any
-   open; walker at declared outside start, no page. Read public inactive state,
-   take actual steps, open15090 (one authored add-back), select offered15088,
-   then offered changed order code1/flag1; public current state, Restart outside/
-   fresh roster/no saved order, fresh offered play, Quit/EOF. In this held reader
-   reach a real consumed strict-companion decode then pre-install read fault,
-   restore exact callable/receiver BEFORE raise, preserve all declared state/files,
-   and identical immediate Load retry installs once. Reach Load legally; if
-   continuation changes state, document exact accepted saved/live differences.
+R1 already integrates walk Save/Load with existing schema8. Main4660/24 earns
+A1044B current and B1049B removed, replaces represented state page-free and keeps
+the walker. Distinct24528/26 starts passive/removed outside; walks, opens15090,
+accepts15088, changes code1/flag1 and Restarts fresh. Real writer and consumed
+decoder faults restore exact callables. Fifty physical spans, eleven read pairs,
+four refusal pairs,48 adjacency joins and100 twelve-path file maps independently
+join within the recorded27-key projection;42 current pins/process match.
 
-Group declarations/observation/predicates before the joined acquisition; do not
-spend one start per field or rerun a long unchanged route for one assertion.
-If all acceptance is reached sooner, review early with actual outcome. A local
-method problem is not a new approval gate or reason to rename the cycle.
+Original acceptance remains UNMET, not a full-subsystem demand: declaration
+incorrectly says A absent despite87B sentinel and is rewritten before reader;
+live session/rows/counts/text/person data and origin/Player identity exclusions
+are not bound. Reader20 Load failure is followed by21 status, then22 Load:
+same-action eventual recovery, NOT the required immediately next retry.
+Restart14/fresh15 is followed by Load before next open, so fresh offered play
+without restored state is not shown in the final joined route. Retained15/15
+does not assert physical spans, prior offers, all reads, complete per-process
+launches or guarded declared source/receiver/nested populations. Nine controls
+are baseline+seven ordinary record mutations+one named malformed boundary.
+
+Use N3 for THREE GROUPED milestones, not one field per start:
+
+1. **Finish finite declarations and verifier together BEFORE acquisition.**
+   Use NEW run paths; freeze1944–1947. Make per-process declarations immutable
+   after writing, each before its own Popen; main A=present87B sentinel/B=absent,
+   reader A/B=earned present. Declare all ten consumed configured saves and A/B
+   paths/bytes/hashes/presence. Match every declared value, not a hand-picked
+   subset. Include relevant session/party/policy/results/committed, delivery AND
+   presentation, invocation, walker/start/live+origin scene/Player and callable/
+   receiver dimensions; explicit actual owner/entry/optional-handle absence.
+   For rows/counts/session inputs/text/person maps, either observe stable live
+   content identity/digest in read/refusal pairs or justify immutability from
+   concrete consumer code and bind its actual live value to source identity.
+   Pinning source files alone does NOT make mutable derived dictionaries
+   immutable. No native-world inventory, owner RNG for an absent owner, generic
+   framework, representation expansion or new profile is required.
+   Guard exact keys/types, ordered receiver/source/file populations and required
+   successors before dependent indexing; validate both launches including actual
+   argv/cwd/pins/file states. Join ALL physical startup/input/output/Quit/EOF
+   bytes, decoded spans, prior offered ordinals and exact successful/faulted
+   payload path/bytes/SHA/multiplicity, not len>=5 and a stable boolean.
+   Enumerate ALL actual reads/refusals over the complete declared projection.
+2. **Acquire the coherent ordinary writer AND reader once after those changes.**
+   Preserve original A/B earn/save/load/party meaning, outside/open-page guards,
+   old-target writer fault and immediately next identical Save retry. Distinct
+   production reader stays passive until actual walking/open15090;15088 is not
+   the add-back producer. After Restart/fresh, walk/open and execute a fresh
+   offered choice BEFORE any Load. Close legally, reach consumed decoder fault,
+   restore exact callable/receiver before raise; the VERY NEXT physical command
+   is identical Load, with no status in between. Then inspect public restored
+   state, open/offered continuation and Quit. Observe boundaries passively;
+   no rollback, policy/roster injection, direct speaker selection or XY exception.
+   Repair local harness issues in-plan. Retire copied inactive l10 probes/wrong
+   decoder-cleanup guard if reusing that observer; do not run stale reader_driver.
+3. **Validate the ORIGINAL finite acceptance with narrowly named controls.**
+   Use same-cardinality wrong key/path for exact-set predicates, one otherwise-
+   unsampled read-only pair changed on one side for all-read preservation, and
+   malformed dependent shape/missing required successor with named failure,
+   not catch-all-only unchecked indexing. Read every retained failure detail.
+   Keep controls distinct from canonical/live faults; no broad mutation campaign
+   or proof-only field/hash finalizers. If the joined run and controls satisfy
+   all original criteria earlier, review then; N is a maximum, not a quota.
 
 ## Observable acceptance (all required at stated finite scope)
 
@@ -130,11 +152,12 @@ quest engine/reputation/equipment/combat/trade/AI/follow/formation/ending scope.
 Static packaged speaker/starting roster/debug mover remain explicit PORT_ONLY.
 No full-subsystem requirement. No measured optimization claim; project_complete:false.
 
-Review before1948 at latest; early only achieved acceptance/material route
+Review by1950/before1951 at latest; early only achieved acceptance/material route
 invalidation/necessary protected-file change/repeated equivalent failures with
-no useful in-plan alternative. Hard10 starts including failed/interrupted work.
-Default may follow concrete dependencies/repair methods within this outcome;
+no useful in-plan alternative. Hard10 starts including failed/interrupted work;
+four consumed starts remain counted, no cycle rename or accounting reset.
+Default may repair methods/follow concrete dependencies within this outcome;
 no one-query reviews, new driver, role mapping, STOP/pause/ownership change or
 user-approval gate. Only operator clears STOP. No user-only prerequisite;
 UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Parent alone aligns
-STATE/NEXT/status and verifies/acknowledges required reporter before1944.
+STATE/NEXT/status, verifies bridge+revision and applies revise NOT activate.
