@@ -890,6 +890,7 @@ class PlacedTerminalSession(PlacedSession):
         x = self.COMMANDER[0] * PERSON_UNIT[0] - steps * Player.STEP
         y = self.COMMANDER[1] * PERSON_UNIT[1]
         self.walk_scene = scene
+        self.walk_origin_scene = scene
         self.walker = Player(scene, x, y)
         self.walk_start = (x, y)
         self.walk_mode = True
@@ -948,11 +949,45 @@ class PlacedTerminalSession(PlacedSession):
                 % (operation, 'none' if row is None else row[0]))
         return row
 
+    def walk_travel(self, target_level, script_name=None):
+        """Prepare a supported destination scene/player, then install it."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot travel while a page is open; dismiss it first')
+        target = str(target_level).casefold()
+        if target not in ('l10_1', 'l10_2'):
+            raise PlacedSessionRefused(
+                'walk mode supports only l10_1/l10_2, not %s' % target)
+        if not isinstance(script_name, str) or not script_name:
+            raise PlacedSessionRefused(
+                'walk travel needs the exact packaged script token')
+        from scene_render import Player, PERSON_UNIT
+        from travel import destination_entry_point, load_destination_scene
+        edge = self._travel_edge(target, script_name)
+        entry = destination_entry_point(self.levels, edge)
+        if entry is None:
+            raise PlacedSessionRefused(
+                'destination entry %s is unavailable' % edge.entry)
+        scene = load_destination_scene(
+            self.levels, edge, scripts_pak=self.scripts, persons_pak=None)
+        player = Player(scene, entry.x * PERSON_UNIT[0],
+                        entry.y * PERSON_UNIT[1])
+        if player.blocked(player.x, player.y):
+            raise PlacedSessionRefused(
+                'destination entry %s has a blocked/out-of-frame debug footprint; '
+                'session/scene/player unchanged' % entry.name)
+        entry_result = self.travel_to(target, script_name)
+        self.walk_scene = scene
+        self.walker = player
+        return entry_result
+
     def walk_restart(self):
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot restart while a page is open; dismiss it first')
         fresh = self.restart(open_page=False)
+        self.walk_scene = self.walk_origin_scene
+        self.walker.scene = self.walk_origin_scene
         self.walker.x, self.walker.y = self.walk_start
         return self.walk_status()
 
@@ -1132,17 +1167,15 @@ class PlacedTerminalSession(PlacedSession):
                           % exc, file=stdout)
                 continue
             if folded == 'travel' or folded.startswith('travel '):
-                if getattr(self, 'walk_mode', False):
-                    print('Refused: walk mode supports only l10_1 and does not '
-                          'travel; state unchanged.', file=stdout)
-                    continue
                 parts = command.split()
                 if len(parts) not in (2, 3):
                     print('Refused: use travel <target-level> [<script-name>]; '
                           'state unchanged.', file=stdout)
                     continue
                 try:
-                    entry = self.travel_to(*parts[1:])
+                    entry = (self.walk_travel(*parts[1:])
+                             if getattr(self, 'walk_mode', False)
+                             else self.travel_to(*parts[1:]))
                 except (OSError, KeyError, ValueError) as exc:
                     print('Refused: travel source read failed: %s; state unchanged.'
                           % exc, file=stdout)
@@ -1154,6 +1187,8 @@ class PlacedTerminalSession(PlacedSession):
                           % (self.level, entry['name'], entry['x'], entry['y'],
                              entry['direction'], entry['script_name']),
                           file=stdout)
+                    if getattr(self, 'walk_mode', False):
+                        print(self.walk_status(), file=stdout)
                 continue
             if folded == 'speakers':
                 try:

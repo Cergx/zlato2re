@@ -304,8 +304,10 @@ PORT_ONLY outside-reach player position with no page: `status` prints player
 pixel/cell and the nearest packaged speaker, `walk <dx> <dy>` performs one
 bounded `scene_render.Player` step over the decoded level frame/void mask, and
 `open` resolves only the nearest speaker within the shared 6-cell rule. Remote
-`speaker` selection and `travel` refuse in this mode. `save`/`load` additionally
-require the closed l10_1 commander context within reach; `restart` returns to
+`speaker` selection refuses in this mode. `travel` is supported only for the
+exact packaged l10_1<->l10_2 edges: destination scene/player are prepared and
+footprint-validated before the coherent session install. `save`/`load`
+additionally require the closed l10_1 commander context within reach; `restart` returns to
 the outside start without publishing a page and without touching the checkpoint
 file. Player coordinates are a PORT_ONLY debug mover, not native collision,
 pathfinding or actor admission; schema-3 restore does not rewind player XY.

@@ -1702,19 +1702,8 @@ class PlacedSession:
             'area_key': self.area_key, 'seed': self.seed}
 
     # -- packaged load-area travel ----------------------------------------
-    def travel_to(self, target_level, script_name=None):
-        """Set one exact packaged outgoing level/entry, without opening a page.
-
-        `script_name`, when given, is the exact outgoing script token that
-        `exits` prints (case-sensitive; no substring or casefold guessing). It
-        must name a packaged outgoing edge of THIS level AND that edge must lead
-        to `target_level`; both identifiers constrain the one selected edge,
-        whose own named destination entry is then used. Without it the
-        bare-target semantics are unchanged (a unique edge, else a refusal).
-        """
-        if self.view is not None:
-            raise PlacedSessionRefused(
-                'cannot travel while a page is open; dismiss it first')
+    def _travel_edge(self, target_level, script_name=None):
+        """Select the one exact packaged outgoing edge without mutating."""
         want = str(target_level).casefold()
         outgoing = exits_from(self.level, load_exits(self.levels)[0])
         if script_name is None:
@@ -1744,7 +1733,22 @@ class PlacedSession:
                 'multiple packaged outgoing edges from %s to %s%s; ambiguous'
                 % (self.level, target_level,
                    '' if script_name is None else ' via ' + script_name))
-        edge = exits[0]
+        return exits[0]
+
+    def travel_to(self, target_level, script_name=None):
+        """Set one exact packaged outgoing level/entry, without opening a page.
+
+        `script_name`, when given, is the exact outgoing script token that
+        `exits` prints (case-sensitive; no substring or casefold guessing). It
+        must name a packaged outgoing edge of THIS level AND that edge must lead
+        to `target_level`; both identifiers constrain the one selected edge,
+        whose own named destination entry is then used. Without it the
+        bare-target semantics are unchanged (a unique edge, else a refusal).
+        """
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot travel while a page is open; dismiss it first')
+        edge = self._travel_edge(target_level, script_name)
         entry = destination_entry_point(self.levels, edge)
         if entry is None:
             raise PlacedSessionRefused(

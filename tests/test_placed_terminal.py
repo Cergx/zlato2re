@@ -141,6 +141,26 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual(session.walker.x, session.walk_start[0])
         self.assertIn('"page": null', text)
 
+    def test_walk_travel_stages_destination_and_restart_restores_origin(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.walk_enable()
+        before = (session.level, session.target, session.walker.x, session.walker.y)
+        with self.assertRaises(PlacedSessionRefused):
+            session.walk_travel('L10_5', 'tg_exit_L10_5.scr')
+        self.assertEqual((session.level, session.target, session.walker.x,
+                          session.walker.y), before)
+        entry = session.walk_travel('L10_2', 'tg_exit_L10_2.scr')
+        self.assertEqual(entry['name'], 'L10_2_e_L10_1')
+        self.assertEqual(session.level, 'l10_2')
+        self.assertEqual((session.walker.x, session.walker.y), (26 * 12, 277 * 9))
+        self.assertIsNone(session.view)
+        status = session.walk_restart()
+        self.assertIn('nearest=none', status)
+        self.assertEqual(session.level, 'l10_1')
+        self.assertEqual((session.walker.x, session.walker.y),
+                         (session.walk_start[0], session.walk_start[1]))
+        self.assertIsNone(session.view)
+
     def test_the_authored_page_opens_and_shows_its_lines(self):
         session = _session()
         code, text = _run(session, 'quit\n')

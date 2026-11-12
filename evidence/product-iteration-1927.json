@@ -1,0 +1,48 @@
+{
+  "iteration": 1927,
+  "cycle_id": "RE-C208",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T00:10:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1927},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_session.py", "replay/placed_terminal.py", "tests/test_placed_terminal.py", "replay/README.md"],
+    "note": "Existing --walk now supports the exact packaged l10_1<->l10_2 edges. walk_travel prepares destination scene and footprint-validated Player before travel_to installs the coherent session/scene/player; blocked/out-of-frame entries refuse with no partial install. travel_to edge selection is factored into _travel_edge. walk_restart reloads the original l10_1 scene and outside start after page-free restart. Direct-mode travel is unchanged."
+  },
+  "measured": {
+    "edges": {
+      "outward": "l10_1 tg_exit_L10_2.scr -> L10_2_e_L10_1 (26,277,direction7)",
+      "reverse": "l10_2 tg_exit_L10_1.scr -> L10_1_e_L10_2 (223,66,direction3)",
+      "scenes": "l10_1 2880x2160 grid120 void120 SHA9202e6.../light e2ebc9...; l10_2 3600x2700 grid150 void150 SHA3ad5ca.../light 0b7021..."
+    },
+    "writer": {
+      "pid": 16156, "exit": 0, "commands": 105,
+      "route": "Actual --walk main earned exact owner812/1000+532/1, saved A1583B SHA6dd630..., discovered outward travel, staged l10_2 entry with player312/2493 and no page, refused destination save/load/remote speaker, walked nine left and thirteen up to nearest L0.P728_bandit4, opened page4894, executed offered4900 ->7966, dismissed, inventory owner unchanged, discovered reverse travel, installed l10_1 entry2676/594, walked thirteen left and forty-four down, opened commander page7807, executed7628 ->7631, and retained the exact two-row owner.",
+      "presentation": "Successful travel retired source closed_view/trade_preview/last_reply; no auto-open."
+    },
+    "resumed": {
+      "pid": 26976, "exit": 0, "commands": 39,
+      "pre_open": "viewNone, resumedTrue, exact two-row owner, walker x2400 on l10_1 scene2880, player_scene_id equal to scene id",
+      "route": "Outside walk four; open7807; offered7628 ->7631 without 7629 regrant; first travel reached destination geometry preparation, restored load_destination_scene before raising and left state_before==state_after; identical retry installed l10_2 entry312/2493; walked to page4894; offered4900 ->7966; inventory owner2; restart returned l10_1 outside x2400 with no page/owner and original scene; A unchanged."
+    },
+    "artifacts": {
+      "spans": "105 writer +39 resumed =144 physical command spans including quit.",
+      "pins": "40 necessary product/harness/Pak/Saves/host paths including persons.pak, inv_reader, host_data, sdb_text and scene/parser/evaluator/owner modules.",
+      "model": "Every boundary has the exact declared 27-key model, 7-key walker and 9-key scene maps; player-scene id binding, frame bounds, dimensions/grid/void/light digests match per level.",
+      "files": "Every boundary has A plus ten configured saves; published A hash equals the final A after save and stays immutable.",
+      "verifier": {"path": "runs/iteration1927-c208/canonical/verify.json", "passed": 8, "failures": 0},
+      "controls": {"path": "runs/iteration1927-c208/controls/controls.json", "count": 19, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus eighteen mutations"},
+      "tests": {"placed_terminal": "187/187 OK in 539.974s"}
+    },
+    "limits": [
+      "Player is a PORT_ONLY debug mover with fixed STEP/frame/void bounds, not native collision/pathfinding/admission. Travel is explicit packaged-edge switching, not a native exit trigger.",
+      "Only l10_1/l10_2 are supported in walk mode. Destination Save/Load refuse; schema3 restores progression only, never XY/world.",
+      "The destination geometry fault is an injected reached preparation failure before session install; the identical immediate retry is real.",
+      "PORT_ONLY; no native AI/world-save/commerce/combat/ending. Optimization UNMEASURED."
+    ]
+  },
+  "self_corrections": [
+    "Late durable begin 2026-11-12T00:22:43Z is disclosed: product edits and canonical runs preceded it; no earlier start is claimed. Harness-only format/path corrections also preceded final artifacts."
+  ]
+}
