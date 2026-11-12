@@ -141,3 +141,32 @@ Packaged text/source/evaluation remain excluded by pin identity; broader finite
 scope partial. PORT_ONLY; no new schema/XY/world/native parity; optimization
 UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1948, "iteration_id": "Iteration1948", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:56:31.927923+00:00"} -->
+
+<!-- re-report {"iteration": 1948, "iteration_id": "Iteration1948", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "f499ce7cb6bc10d380b8305a11657efa685a7a9dbdf386da878bc2216dc6999b"} -->
+# Iteration1948 — Declaration correction, fresh play, immediate retry
+
+**Cycle:** RE-C215 r2/G5/N3. **Outcome:** completed.
+
+## Harness
+
+Declaration now states main A present87B/SHAef1f7986... and B absent; reader A/B
+present; declaration is read-only after writing. Per-process launches remain
+before each Popen.
+
+Reader after Restart/fresh walks four steps, opens886 and executes offered892
+BEFORE any Load. Then companion Load A post-decode fault restores exact callable;
+the VERY NEXT physical command is identical Load A, with no status between.
+Boundary22 is state-equal;23 installs code0/flag1/no page;24 public party.
+
+## Consumer
+
+Main28092/24; reader11400/25; A1044B/B1049B unchanged; verifier16/16; controls9/9
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+## Limits
+
+Broader derived-session dimension declaration remains outside; PORT_ONLY; no new
+schema/XY/world/native parity; optimization UNMEASURED.
+<!-- /re-report -->

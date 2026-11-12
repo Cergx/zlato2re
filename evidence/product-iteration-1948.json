@@ -1,0 +1,40 @@
+{
+  "iteration": 1948,
+  "cycle_id": "RE-C215",
+  "revision": 2,
+  "recorded_utc": "2026-11-12T18:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1948},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {"files": [], "note": "Harness/declaration correction; product unchanged."},
+  "measured": {
+    "declaration_fixes": [
+      "Main A initial is declared present 87B/SHAef1f7986..., not absent; B is absent.",
+      "Reader declares A/B present and state-declaration is read-only after writing.",
+      "Per-process prelaunch declarations remain before each Popen with pins and file status."
+    ],
+    "reader_corrections": [
+      "After Restart/fresh, reader opens page886 and executes offered892 BEFORE any Load.",
+      "Then companion Load A fails post-decode, restores exact callable, and the VERY NEXT physical command is identical Load A; no status intervenes.",
+      "Boundary22 fault is state-equal; boundary23 installs code0/flag1/no page; boundary24 public party."
+    ],
+    "main": {"pid": 28092, "exit": 0, "commands": 24},
+    "reader": {"pid": 11400, "exit": 0, "commands": 25},
+    "documents": {
+      "A": {"bytes": 1044, "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"},
+      "B": {"bytes": 1049, "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"}
+    },
+    "artifacts": {
+      "new_directory": "runs/iteration1948-c215/",
+      "spans": "Main24 + reader25 = 49.",
+      "pins": "42 per process.",
+      "verifier": {"passed": 16, "failures": 0},
+      "controls": {"count": 9, "all_passed": true, "canonical_byte_identical": true},
+      "tests": "Product unchanged since Iteration1944; 193/193 in 553.386s remains current."
+    },
+    "limits": [
+      "Broader fixed-session/derived-map dimensions remain outside the finite companion declaration; packaged text/source/evaluation stay excluded by pin identity.",
+      "No new schema/XY/world/native parity; PORT_ONLY; optimization UNMEASURED."
+    ]
+  }
+}
