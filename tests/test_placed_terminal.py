@@ -274,6 +274,7 @@ class PlacedTerminalTest(unittest.TestCase):
                 (session.level, dict(session.committed),
                  [(item.item_reference, item.amount)
                   for item in session.hero_owner.current_owner.items]), old)
+            self.assertIsNone(getattr(session, '_prepared_walk_geometry', None))
             session.resume_preparation = session.prepare_walk_geometry
             reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
             reader.resume(path)

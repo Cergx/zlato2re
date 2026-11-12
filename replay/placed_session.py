@@ -1522,10 +1522,11 @@ class PlacedSession:
                 self.session_values(), self.owner_evaluation_digest(),
                 items_pak=items, sdb_pak=sdb)
             # Validate the consumer's fallible scene/Player preparation BEFORE
-            # any live session field moves. A geometry failure therefore leaves
-            # the old level/scene/player/effects intact.
+            # any live session field moves. The candidate is local until commit;
+            # a geometry failure leaves old session fields and staging untouched.
+            prepared = None
             if self.resume_preparation is not None:
-                self.resume_preparation(identity)
+                prepared = self.resume_preparation(identity)
             self.level = identity['level']
             self.target = tuple(identity['target'])
             self.entry_point = identity['entry_point']
@@ -1545,6 +1546,8 @@ class PlacedSession:
             self.delivery = DialogueDelivery(self.delivery.generation, False)
             self.party_result = None
             self.policy_result = None
+            if prepared is not None:
+                self._prepared_walk_geometry = prepared
             return committed
         if profile == placed_checkpoint.COMPANION_PROFILE:
             context = self._checkpoint_profile(require_owner=False)

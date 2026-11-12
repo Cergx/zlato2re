@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C214","revision":2,"review_baseline":1935,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C214","revision":3,"review_baseline":1936,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -100,4 +100,39 @@ byte-identical; tests191/191 in551.344s.
 
 PORT_ONLY entry re-entry, not native XY. No new schema/world/paid/AI/commerce.
 Prelaunch/all-pair guards bounded. Desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1937, "iteration_id": "Iteration1937", "cycle_id": "RE-C214", "started_utc": "2026-11-12T07:10:07.325556+00:00"} -->
+
+<!-- re-report {"iteration": 1937, "iteration_id": "Iteration1937", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "f8191152044389a5e97c42dd644a8a6b705c2c370c0e348efb0694153777d7d3"} -->
+# Iteration1937 — Local staging and exact callback restoration
+
+**Cycle:** RE-C214 r3/G5/N3. **Outcome:** completed. Premature r3/late begin disclosed.
+
+## Product
+
+`prepare_walk_geometry` now returns a local scene/Player candidate without
+mutating session state. The session stores it only after a successful install;
+a geometry failure leaves no staged cache. The read-fault wrapper restores both
+the class method and the captured instance callback before raising. A regression
+asserts the staging cache is None after failure.
+
+## Consumer
+
+Main PID7788/557 keeps A/B Save (2027B/2041B), old-target writer fault/retry,
+read-side geometry fault at boundary283 (prepared l10_2/3600/312,2493 while live
+l10_1/2592,1074), identical retry installs once at284 with receipt retirement.
+P552/3285, return/7645=2, restart/fresh, Quit. Reader PID24804/483 passive resume;
+explicit PID23012/10 keeps l10_1 outside Restart.
+
+## Verification
+
+New directory `runs/iteration1937-c214-r3/`;1050 spans;42 pins/process;
+verifier10/10;controls29/29;tests191/191 in550.485s.
+
+## Limits
+
+PORT_ONLY entry re-entry; no new schema/world/native parity. Prelaunch/all-pair
+guards bounded. R2's overwrite of r1 raw is recorded, not reconstructed. Desktop
+paused; optimization UNMEASURED.
 <!-- /re-report -->

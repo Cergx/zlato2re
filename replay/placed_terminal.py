@@ -940,7 +940,6 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'resumed entry %s has a blocked/out-of-frame debug footprint'
                 % cell['name'])
-        self._prepared_walk_geometry = (scene, player)
         return scene, player
 
     def walk_resume_layout(self):

@@ -1,0 +1,60 @@
+{
+  "iteration": 1937,
+  "cycle_id": "RE-C214",
+  "revision": 3,
+  "recorded_utc": "2026-11-12T07:35:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1937},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_terminal.py", "replay/placed_session.py", "tests/test_placed_terminal.py"],
+    "note": "R3 makes the walking journey staging candidate local: prepare_walk_geometry returns scene/Player without mutating session state. The session hook result is stored only after the successful install. The read-fault wrapper restores both the class method and the captured instance callback before raising. A regression asserts no staged cache after geometry failure."
+  },
+  "measured": {
+    "read_fault": {
+      "event": "journey_geometry_preparation_fault",
+      "identity_level": "l10_2",
+      "prepared_scene_width": 3600,
+      "prepared_player": [312, 2493],
+      "old_live_level": "l10_1",
+      "old_live_player": [2592, 1074],
+      "callback_module": "placed_terminal",
+      "callback_qualname": "PlacedTerminalSession.prepare_walk_geometry",
+      "restored_before_raise": true,
+      "state_before_equals_after": true,
+      "staging_cache_after_failure": null,
+      "retry": "Identical next Load in the same PID installs once at boundary284."
+    },
+    "main": {
+      "pid": 7788, "exit": 0, "commands": 557,
+      "route": "Writer A2027B/B2041B through the old-target writer fault; read geometry fault/identical retry; Load A installs l10_2 entry312,2493, owner+1/L12=1, no page and receipt/presentation retired; P552/3285, return/7645=2, Restart/fresh, Quit."
+    },
+    "reader": {"pid": 24804, "exit": 0, "commands": 483, "route": "Distinct passive resume at entry, P552/3285, return/7645=2, restart entry-cleared, fresh P552 play."},
+    "explicit": {"pid": 23012, "exit": 0, "commands": 10, "route": "Live entry but Restart returns explicit l10_1 outside x2400,1125 with no progress; fresh play."},
+    "documents": {
+      "A": {"bytes": 2027, "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"},
+      "B": {"bytes": 2041, "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"},
+      "distinct": true
+    },
+    "artifacts": {
+      "new_directory": "runs/iteration1937-c214-r3/",
+      "spans": "Main557 + reader483 + explicit10 = 1050 physical spans.",
+      "pins": "42 exact current product/harness/Pak/Saves/host pins per process.",
+      "verifier": {"path": "runs/iteration1937-c214-r3/canonical/verify.json", "passed": 10, "failures": 0},
+      "controls": {"path": "runs/iteration1937-c214-r3/controls/controls.json", "count": 29, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus twenty-eight mutations"},
+      "tests": {"placed_terminal": "191/191 OK in 550.485s"}
+    },
+    "limits": [
+      "Player re-entry is PORT_ONLY at the packaged entry, not native XY/location restoration.",
+      "No new schema/profile, world/paid persistence, native AI/world/commerce, P72 or landing adjustment.",
+      "Prelaunch full dimension declaration and all-pair/raw-byte verifier guards remain bounded.",
+      "R2 overwrote the r1 canonical paths; that provenance loss is recorded and the r3 data uses a new directory. No r1 raw reconstruction is claimed.",
+      "R3 substantive work began before applying the revision/begin1937; the late begin and premature crossing are disclosed."
+    ]
+  },
+  "self_corrections": [
+    "R2 preparation mutated a session staging cache before failure; r3 keeps the candidate local until successful install, and the regression asserts the cache is absent after failure.",
+    "The read-fault wrapper previously restored only the class method; r3 restores the captured instance callback too and records its module/qualname.",
+    "R2 reused the r1 canonical directory and overwrote r1 raw artifacts; r3 uses a new directory and records the loss without reconstruction."
+  ]
+}
