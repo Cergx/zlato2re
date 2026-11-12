@@ -21,3 +21,11 @@ No user-only prerequisite. Optimization UNMEASURED; project_complete:false.
 
 Implemented `walk <dx> <dy> [count]`, count1..256, validating grammar/count before movement, reusing the same Player and stopping at the first fully blocked step. Omitted count preserves one-step output; batch reports completed/requested and `stopped=blocked` partial movement. Added regression for movement, one-step equivalence, invalid counts, and blocked batch. 194/194 tests pass in551.975s. No joined P344/P543 route yet; PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1955, "iteration_id": "Iteration1955", "cycle_id": "RE-C216", "started_utc": "2026-11-12T13:59:39.177692+00:00"} -->
+
+<!-- re-report {"iteration": 1955, "iteration_id": "Iteration1955", "cycle_id": "RE-C216", "outcome": "completed", "body_sha256": "7ee31ca82baaa0ecda7212dd625a2b64e5874a1b0864f7fbddd64adf2c891cb2"} -->
+# Iteration1955 — Batched actual P543 route
+
+Actual main uses bounded batches (4/132/5/7/13/44) through commander reward, l10_2 P543 transfer and return. Writer18720/32 commands; resumed22976/23; verifier7/7; controls18/18; paired owner995/recipient5/sword1 observed. Protocol counts are a proxy, not timing. 194/194 tests from1954. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
