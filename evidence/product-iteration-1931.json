@@ -1,0 +1,49 @@
+{
+  "iteration": 1931,
+  "cycle_id": "RE-C211",
+  "revision": 2,
+  "recorded_utc": "2026-11-12T03:15:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1931},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_terminal.py", "tests/test_placed_terminal.py", "replay/README.md"],
+    "note": "R2 adds the source-order first-ring landing adjustment to walk travel. When the exact named entry footprint is blocked, the walker probes Server FUN_1400fccc's eight immediate neighbours in its recovered order, installs the first passing PORT_ONLY Player footprint, and otherwise refuses. The l2_2_1 return entry 32,94 lands at 32,93; the actual main now carries the code0 order back to Zemfira, re-admits exactly one packaged member, changes to code1/retained1, and restarts fresh."
+  },
+  "measured": {
+    "source": {
+      "lead": "runs/iteration845-entry-key-consumer/existing-actor-coordinate-path.log: Server FUN_1400fccc probes (-1,0),(0,-1),(1,0),(0,1),(1,1),(1,-1),(-1,1),(-1,-1), then expands radius through FUN_140029dc.",
+      "implementation_scope": "Only the finite first ring is ported; no recursive radius expansion, native occupancy bitmap or object-blocker semantics are claimed.",
+      "return_entry": "l2_1 tg_exit_L2_2_1.scr -> l2_2_1 L2_2_1_e_L2_1(32,94,7); exact footprint blocked, first passing ordered neighbour (0,-1) gives cell32,93 / Player384,837.",
+      "reunion": "Return install admits exactly one L2_1.P143_Zemfira member; 78 right/23 up reaches distance1; page886 offered4391/6645/892; 4391->4394,4443->9741,568 closes with stored code1/flag1."
+    },
+    "main": {
+      "pid": 23656, "exit": 0, "commands": 375,
+      "route": "Outside l2_2_1 -> 4 steps Zemfira distance6 -> page886 code0/flag1 -> exits-derived forward travel after reached destination-geometry fault/identical retry -> l2_1 entry49,83 at588,747, party unavailable/retained policy -> 184 right/54 down to P55 distance0 -> page11654 choose4293; preview-derived trade-page1/trade-row1 MON_1_0_1 -> exits-derived reverse travel -> adjusted landing32,93 at384,837 with one admitted Zemfira member and carried policy -> 78 right/23 up to distance1 -> page886 4391/4443/568 -> public code1/flag1 -> restart outside x1200 no page/fresh roster/empty policy -> 4 steps/open886/offered892/quit."
+    },
+    "fault": {
+      "event": "destination_geometry_fault",
+      "restored_before_raise": true,
+      "state_before_equals_after": true,
+      "retry": "Immediate identical forward travel installs exactly once; the return uses the adjusted landing path."
+    },
+    "artifacts": {
+      "spans": "375 physical command spans including quit; raw stdout41411 bytes, stdin3423 bytes.",
+      "pins": "41 exact current product/harness/Pak/Saves/host pins including dialogue_delivery.py.",
+      "verifier": {"path": "runs/iteration1930-c211/canonical/verify.json", "passed": 10, "failures": 0},
+      "controls": {"path": "runs/iteration1930-c211/controls/controls.json", "count": 21, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus twenty mutations"},
+      "tests": {"placed_terminal": "190/190 OK in 545.252s"}
+    },
+    "limits": [
+      "The first-ring order is source-derived, but its occupancy/object-blocker predicate is approximated by the PORT_ONLY Player footprint; the native occupancy bitmap and recursive radius expansion are not ported, so this is not native landing parity.",
+      "Walking and explicit travel remain PORT_ONLY; no native exit trigger, collision/pathfinding, live NPC motion or actor persistence.",
+      "P55 is a resource preview only; no stock, price, purchase, ownership, commerce or AI behavior.",
+      "Criterion3/4 remain bounded: owner absence is not an explicit full owner/handle sample; evaluation caches/session text dimensions and all-pair/type/exact-path/raw-byte guards are incomplete.",
+      "Reviewer r1 noted hardcoded travel commands/page/row; r2 derives forward/reverse travel from the preceding exits output and page/row from the preview output."
+    ]
+  },
+  "self_corrections": [
+    "R2 substantive product/harness work was performed while the r1 review remained pending and before applying revise/begin1931; the premature interval crossing and late begin03:01:14Z are disclosed, not backdated.",
+    "Iteration1930/r1 evidence is preserved; this record is the distinct r2 iteration1931 product/consumer result."
+  ]
+}

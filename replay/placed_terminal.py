@@ -957,6 +957,12 @@ class PlacedTerminalSession(PlacedSession):
                 % (operation, 'none' if row is None else row[0]))
         return row
 
+    # Server FUN_1400fccc probes the eight immediate neighbours in this exact
+    # order after the requested tile fails its occupancy test; the walker uses
+    # only this finite first ring and refuses when none passes its footprint.
+    WALK_LANDING_ORDER = ((-1, 0), (0, -1), (1, 0), (0, 1),
+                          (1, 1), (1, -1), (-1, 1), (-1, -1))
+
     def walk_travel(self, target_level, script_name=None):
         """Prepare a supported destination scene/player, then install it."""
         if self.view is not None:
@@ -980,11 +986,25 @@ class PlacedTerminalSession(PlacedSession):
             self.levels, edge, scripts_pak=self.scripts, persons_pak=None)
         player = Player(scene, entry.x * PERSON_UNIT[0],
                         entry.y * PERSON_UNIT[1])
+        adjusted_from = None
         if player.blocked(player.x, player.y):
-            raise PlacedSessionRefused(
-                'destination entry %s has a blocked/out-of-frame debug footprint; '
-                'session/scene/player unchanged' % entry.name)
+            for dx, dy in self.WALK_LANDING_ORDER:
+                candidate = Player(scene, (entry.x + dx) * PERSON_UNIT[0],
+                                   (entry.y + dy) * PERSON_UNIT[1])
+                if not candidate.blocked(candidate.x, candidate.y):
+                    adjusted_from = [entry.x, entry.y]
+                    entry = entry._replace(x=entry.x + dx, y=entry.y + dy)
+                    player = candidate
+                    break
+            else:
+                raise PlacedSessionRefused(
+                    'destination entry %s has a blocked/out-of-frame debug '
+                    'footprint and no first-ring landing; '
+                    'session/scene/player unchanged' % entry.name)
         entry_result = self.travel_to(target, script_name)
+        if adjusted_from is not None:
+            entry_result = dict(entry_result)
+            entry_result['landing_adjusted_from'] = adjusted_from
         self.walk_scene = scene
         self.walker = player
         return entry_result
@@ -1191,9 +1211,12 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
                     print('Travelled to %s entry=%s x=%d y=%d direction=%d '
-                          'script=%s (PORT_ONLY; entry is not an actor).'
+                          'script=%s%s (PORT_ONLY; entry is not an actor).'
                           % (self.level, entry['name'], entry['x'], entry['y'],
-                             entry['direction'], entry['script_name']),
+                             entry['direction'], entry['script_name'],
+                             '' if 'landing_adjusted_from' not in entry else
+                             ' adjusted_from=%d,%d first_ring'
+                             % tuple(entry['landing_adjusted_from'])),
                           file=stdout)
                     if getattr(self, 'walk_mode', False):
                         print(self.walk_status(), file=stdout)

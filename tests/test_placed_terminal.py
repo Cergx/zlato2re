@@ -182,7 +182,7 @@ class PlacedTerminalTest(unittest.TestCase):
         view = session.walk_open()
         self.assertEqual(view['person_id'], 'L2_1.P143_Zemfira')
 
-    def test_walk_travel_stages_l2_forward_and_refuses_blocked_reverse_entry(self):
+    def test_walk_travel_stages_l2_round_trip_with_first_ring_return_landing(self):
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.walk_enable()
         for _ in range(4):
@@ -203,14 +203,26 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual(session.policy_state.stored(),
                          {'policies': {'L2_1.P143_Zemfira': 0},
                           'flags': {'L2_1.P143_Zemfira': 1}})
-        with self.assertRaisesRegex(PlacedSessionRefused,
-                                    'blocked/out-of-frame debug footprint'):
-            session.walk_travel('L2_2_1', 'tg_exit_L2_2_1.scr')
+        reverse = session.walk_travel('L2_2_1', 'tg_exit_L2_2_1.scr')
+        self.assertEqual(reverse['landing_adjusted_from'], [32, 94])
         self.assertEqual((session.level, session.walker.x, session.walker.y),
-                         ('l2_1', 588, 747))
-        self.assertIsNone(session.view)
+                         ('l2_2_1', 384, 837))
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
         self.assertEqual(session.policy_state.stored(),
                          {'policies': {'L2_1.P143_Zemfira': 0},
+                          'flags': {'L2_1.P143_Zemfira': 1}})
+        for _ in range(78):
+            session.walk_step(1, 0)
+        for _ in range(23):
+            session.walk_step(0, -1)
+        self.assertIn('nearest=L2_1.P143_Zemfira@110,63 distance=1',
+                      session.walk_status())
+        session.walk_open()
+        session.select_ordinal(str(session.view['reply_keys'].index(4391) + 1))
+        session.select_ordinal(str(session.view['reply_keys'].index(4443) + 1))
+        session.select_ordinal(str(session.view['reply_keys'].index(568) + 1))
+        self.assertEqual(session.policy_state.stored(),
+                         {'policies': {'L2_1.P143_Zemfira': 1},
                           'flags': {'L2_1.P143_Zemfira': 1}})
 
     def test_the_authored_page_opens_and_shows_its_lines(self):

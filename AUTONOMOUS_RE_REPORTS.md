@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C211","revision":1,"review_baseline":1929,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C211","revision":2,"review_baseline":1930,"N":4} -->
 
 # Active autonomous RE iteration reports
 
@@ -84,4 +84,44 @@ Acceptance2 unmet: blocked exact reverse entry prevents carrying the order back 
 Zemfira; Restart is fresh, not reunion. PORT_ONLY mover/travel; no native exit
 trigger/collision/AI/commerce. Criterion3/4 bounded. Desktop paused; optimization
 UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1931, "iteration_id": "Iteration1931", "cycle_id": "RE-C211", "started_utc": "2026-11-12T03:01:14.266205+00:00"} -->
+
+<!-- re-report {"iteration": 1931, "iteration_id": "Iteration1931", "cycle_id": "RE-C211", "outcome": "completed", "body_sha256": "04b2053596d65eb9dbc4a34a89e629f8a0c07b0daf48ac23a8c017e017620195"} -->
+# Iteration1931 — First-ring landing completes the l2 round trip
+
+**Cycle:** RE-C211 r2/G4/N4. **Outcome:** completed. Premature interval crossing and late begin03:01:14Z disclosed.
+
+## Product
+
+Walk travel now uses Server FUN_1400fccc's recovered eight-neighbour order when
+the exact named entry footprint is blocked, installing the first passing
+PORT_ONLY footprint and refusing after one ring. Only the finite first ring is
+ported; native occupancy bitmap/recursion are not.
+
+## Consumer
+
+Actual main PID23656/375 starts outside l2_2_1, earns code0/flag1, derives
+forward travel from exits, survives the real destination-geometry fault and
+identical retry, reaches l2_1 entry49,83, retains policy with unavailable party,
+walks 184/54 to P55 distance0, opens11654/chooses4293, derives trade-page1/row1
+from the preview and binds MON_1_0_1. It derives reverse travel from l2_1 exits;
+the blocked entry32,94 lands at32,93 with one admitted Zemfira member and
+carried policy. 78/23 ordinary steps reach distance1; page886 4391/4443/568
+stores code1/flag1 and the public body shows it. Restart returns outside x1200
+no page/fresh roster/empty policy; 4 steps/open886/offered892/quit.
+
+## Verification
+
+375 spans; stdout41411/stdin3423;41 pins incl dialogue_delivery and evaluator/
+travel inputs; both exact scenes/digests; verifier10/10; controls21/21
+(1 baseline+20 mutations), canonical byte-identical; focused tests190/190 in545.252s.
+
+## Limits
+
+First-ring validation uses the PORT_ONLY footprint, not the native occupancy/
+object-blocker bitmap or recursive expansion: no native landing parity. PORT_ONLY
+mover/travel/resource preview; no native exit/AI/commerce/ownership. Criterion3/4
+bounded. Desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
