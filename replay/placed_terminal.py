@@ -1216,7 +1216,8 @@ class PlacedTerminalSession(PlacedSession):
                         path, preparation=(self.prepare_walk_geometry
                                           if getattr(self, 'walk_mode', False)
                                           else None))
-                    if getattr(self, 'walk_mode', False):
+                    if (getattr(self, 'walk_mode', False)
+                            and self.entry_point is not None):
                         self.walk_resume_layout()
                 except (OSError, ValueError, PlacedSessionRefused,
                         placed_checkpoint.PlacedCheckpointError) as exc:

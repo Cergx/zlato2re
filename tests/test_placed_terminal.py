@@ -280,6 +280,40 @@ class PlacedTerminalTest(unittest.TestCase):
                              ('l10_2', 312, 2493))
             self.assertEqual(reader.walk_start, (312, 2493))
 
+    def test_walk_mode_owner_only_load_does_not_require_a_journey_entry(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.walk_enable()
+        for _ in range(4):
+            session.walk_step(1, 0)
+        session.walk_open()
+        for key in (7629, 7634, 7637):
+            session.select_ordinal(str(session.view['reply_keys'].index(key) + 1))
+        session.dismiss()
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as td:
+            path = os.path.join(td, 'owner-schema3.json')
+            saved = session.save(path)
+            self.assertEqual(saved['profile'], 'owner')
+            loader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            loader.walk_enable()
+            for _ in range(4):
+                loader.walk_step(1, 0)
+            out = io.StringIO()
+            code = loader.run(
+                stdin=io.StringIO('load "%s"\ninventory\nquit\n' % path),
+                stdout=out)
+            text = out.getvalue()
+            self.assertEqual(code, 0)
+            self.assertNotIn('Refused', text)
+            self.assertIn('Resumed committed: none.', text)
+            self.assertIn('812', text)
+            self.assertEqual((loader.walker.x, loader.walker.y), (2448, 1125))
+            self.assertEqual(loader.level, 'l10_1')
+            self.assertIsNone(loader.entry_point)
+            self.assertEqual(
+                [(row.item_reference, row.amount)
+                 for row in loader.hero_owner.current_owner.items],
+                [(812, 1000), (532, 1)])
+
     def test_the_authored_page_opens_and_shows_its_lines(self):
         session = _session()
         code, text = _run(session, 'quit\n')

@@ -1,0 +1,51 @@
+{
+  "iteration": 1940,
+  "cycle_id": "RE-C214",
+  "revision": 5,
+  "recorded_utc": "2026-11-12T10:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1940},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_terminal.py", "tests/test_placed_terminal.py"],
+    "note": "A walk-mode Load now calls walk_resume_layout only when the resumed document carries an entry. Owner-only schema3 has no entry; it now installs the saved owner at the reachable commander and leaves the live walker unchanged instead of refusing the document."
+  },
+  "measured": {
+    "schema3": {
+      "path": "runs/iteration1940-c214-r5/canonical/owner-schema3.json",
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "saved_profile": "owner/schema3",
+      "live_after_load": "level l10_1, no page, owner 812/1000 + 532/1, walker cell204,125 (within reach), entry_point absent",
+      "product_before": "walk-mode Load refused any owner-only document after restore because walk_resume_layout required entry_point"
+    },
+    "ordinary_save_contexts": [
+      "save outside any journey context refused; refused.json absent",
+      "save to a path outside the project refused; escape.json absent",
+      "save while page7807 is open refused; refused.json absent",
+      "save at earned commander produced owner/schema3 1583B",
+      "Restart cleared owner; load of schema3 installed the owner without page"
+    ],
+    "main": {"pid": 25924, "exit": 0, "commands": 556},
+    "reader": {"pid": 18528, "exit": 0, "commands": 483},
+    "explicit": {"pid": 25752, "exit": 0, "commands": 10},
+    "legal": {"pid": 10700, "exit": 0, "commands": 26},
+    "documents": {
+      "A": {"bytes": 2027, "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"},
+      "B": {"bytes": 2041, "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"}
+    },
+    "artifacts": {
+      "new_directory": "runs/iteration1940-c214-r5/",
+      "spans": "Main556 + reader483 + explicit10 + legal26 = 1075.",
+      "pins": "42 exact current product/harness/Pak/Saves/host pins per process.",
+      "verifier": {"passed": 14, "failures": 0},
+      "controls": {"count": 29, "all_passed": true, "composition": "one baseline plus twenty-eight record mutations", "canonical_byte_identical": true},
+      "tests": "192/192 OK in 568.758s"
+    },
+    "limits": [
+      "The full finite declaration (complete session/evaluation/text/person/cache/RNG/owner/world dimensions and all read/refusal pairs) remains incomplete; criterion3 stays partial.",
+      "Schema3 is exercised by a bounded actual --walk sibling, not by the main journey route.",
+      "No new schema/profile/XY/world/native parity; PORT_ONLY; optimization UNMEASURED."
+    ]
+  }
+}

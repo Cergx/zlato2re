@@ -203,3 +203,37 @@ Ordinary Save refusal/schema3 and the full finite declaration remain absent;
 criteria1/3 partial. PORT_ONLY; no new schema/world/native parity; optimization
 UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1940, "iteration_id": "Iteration1940", "cycle_id": "RE-C214", "started_utc": "2026-11-12T08:42:32.633073+00:00"} -->
+
+<!-- re-report {"iteration": 1940, "iteration_id": "Iteration1940", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "10af0c64471486b3729de35e6dac9bbbce6ec30e165e6da6ed0486517b133801"} -->
+# Iteration1940 — Walk-mode schema3 owner Load and ordinary Save contexts
+
+**Cycle:** RE-C214 r5/G5/N3. **Outcome:** completed.
+
+## Product
+
+A walk-mode Load calls `walk_resume_layout` only when the resumed document has an
+entry. Owner-only schema3 (no entry) now installs at the reachable commander and
+leaves the walker in place instead of refusing. Regression added.
+
+## Actual consumers
+
+Legal process PID10700/26: Save outside journey, outside project, and while page
+7807 is open all refuse and leave no file; earned commander Save writes schema3
+1583B/SHA`6dd63036…`; Restart clears owner; four steps then Load installs owner
+812/1000+532/1 with no page and no entry; inventory confirms. Main25924/556,
+reader18528/483, explicit25752/10; A2027B/B2041B unchanged.
+
+## Checks
+
+New dir;1075 spans;42 pins/process; verifier14/14; controls29/29; tests192/192 in
+568.758s.
+
+## Limits
+
+Full finite declaration/all-read pairs remain incomplete; criterion3 partial.
+Criterion1 now has ordinary legal/refused Save and schema3 preservation through an
+actual --walk sibling. PORT_ONLY; no new schema/world/native parity; optimization
+UNMEASURED.
+<!-- /re-report -->
