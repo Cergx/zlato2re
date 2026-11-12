@@ -117,3 +117,29 @@ byte-identical; product/tests unchanged (193/193 in553.386s).
 Companion-route declaration only; packaged text/source/evaluation excluded by pin
 identity. Broader finite scope remains partial; PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1947, "iteration_id": "Iteration1947", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:46:03.629407+00:00"} -->
+
+<!-- re-report {"iteration": 1947, "iteration_id": "Iteration1947", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "87a67c773310db246f7d2adf56b926c1ace9d8fe8b6bb8df0b3084a9268abda4"} -->
+# Iteration1947 — Callable/delivery declaration and all refusal pairs
+
+**Cycle:** RE-C215 r1/G5/N4. **Outcome:** completed.
+
+## Harness
+
+Declaration now includes publish callable module/qualname and closed delivery
+fields, matched against reader pre-state. Verifier asserts every main refusal/
+writer-fault boundary1/7/12 and reader load-fault/status20/21 preserves whole
+state. A callable-declaration mutation control was added.
+
+## Consumer
+
+Main4660/24; reader24528/26; A1044B/B1049B unchanged; verifier15/15; controls9/9
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+## Limits
+
+Packaged text/source/evaluation remain excluded by pin identity; broader finite
+scope partial. PORT_ONLY; no new schema/XY/world/native parity; optimization
+UNMEASURED.
+<!-- /re-report -->
