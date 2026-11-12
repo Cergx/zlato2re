@@ -89,3 +89,31 @@ unchanged (193/193 in553.386s).
 Post-decode companion recovery only; complete finite declaration remains partial;
 PORT_ONLY; no new schema/XY/world/native parity; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1946, "iteration_id": "Iteration1946", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:42:15.399148+00:00"} -->
+
+<!-- re-report {"iteration": 1946, "iteration_id": "Iteration1946", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "18f292f334e7292864d1d02d9b2abaf5f4bd9d4fde4e209c1aa2fb9ff59b706e"} -->
+# Iteration1946 — Finite companion declaration and ordinary Save refusals
+
+**Cycle:** RE-C215 r1/G5/N4. **Outcome:** completed.
+
+## Harness
+
+Retained `state-declaration.json` before launch: main initial l2_2_1 party/committed/
+policy/result/view/owner/entry/walker and reader-B initial empty party/result3/
+committed4/code0-flag1/no view/entry/walker1200,567. Verifier matches actual
+pre-run states and includes a declaration-mutation control.
+
+Main now also refuses Save outside the boundary and while page886 is open, with
+the 87B sentinel unchanged before the legal current save.
+
+## Consumer
+
+Main26936/24; reader26004/26; A1044B/B1049B unchanged; verifier14/14; controls8/8
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+## Limits
+
+Companion-route declaration only; packaged text/source/evaluation excluded by pin
+identity. Broader finite scope remains partial; PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
