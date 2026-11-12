@@ -345,6 +345,30 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('go is available only with --walk', text)
 
+    def test_walk_go_chunks_runs_and_reports_a_blocked_step_as_partial(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.walk_enable()
+        plan = {'level': 'l10_1', 'source': (2400, 1125),
+                'speaker': 'X', 'packaged': (210, 125),
+                'endpoint': (2400 + 300 * 12, 1125), 'steps': 300,
+                'runs': [[1, 0, 300]]}
+        calls = []
+        with patch.object(session, 'walk_plan', return_value=plan), \
+                patch.object(session, 'walk_run',
+                             side_effect=lambda dx, dy, n: (calls.append(n), setattr(session.walker, 'x', session.walker.x + n * 12), 'Walker batch')[2]):
+            out = io.StringIO()
+            session.walk_go('X', out)
+        self.assertEqual(calls, [256, 44])
+        self.assertIn('Arrived:', out.getvalue())
+        calls.clear()
+        blocked_plan = dict(plan, steps=1, runs=[[1, 0, 1]], endpoint=(2412, 1125))
+        with patch.object(session, 'walk_plan', return_value=blocked_plan), \
+                patch.object(session, 'walk_run', side_effect=lambda *a: 'Walker: unchanged'):
+            out = io.StringIO()
+            session.walk_go('X', out)
+        self.assertIn('Go stopped: speaker=X requested_steps=1 moved_steps=0', out.getvalue())
+        self.assertNotIn('Arrived:', out.getvalue())
+
     def test_walk_checkpoint_info_is_saved_read_only_and_positional(self):
         import shutil
         import tempfile

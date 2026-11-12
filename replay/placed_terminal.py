@@ -1174,17 +1174,24 @@ class PlacedTerminalSession(PlacedSession):
     def walk_go(self, speaker_id, stream):
         """Consume the shared plan as explicit bounded product movement."""
         plan = self.walk_plan(speaker_id)
+        moved = 0
         for dx, dy, count in plan['runs']:
-            result = self.walk_run(dx, dy, count)
-            if 'stopped=blocked' in result:
-                moved = ((abs(self.walker.x - plan['source'][0])
-                          + abs(self.walker.y - plan['source'][1])) // 12)
-                print('Go stopped: speaker=%s requested_steps=%d moved_steps=%d '
-                      'endpoint=%d,%d; %s'
-                      % (speaker_id, plan['steps'], moved,
-                         plan['endpoint'][0], plan['endpoint'][1],
-                         self.walk_status()), file=stream)
-                return
+            remaining = count
+            while remaining:
+                chunk = min(remaining, 256)
+                before = (self.walker.x, self.walker.y)
+                result = self.walk_run(dx, dy, chunk)
+                after = (self.walker.x, self.walker.y)
+                moved += ((abs(after[0] - before[0])
+                           + abs(after[1] - before[1])) // 12)
+                if 'stopped=blocked' in result or before == after:
+                    print('Go stopped: speaker=%s requested_steps=%d moved_steps=%d '
+                          'endpoint=%d,%d; %s'
+                          % (speaker_id, plan['steps'], moved,
+                             plan['endpoint'][0], plan['endpoint'][1],
+                             self.walk_status()), file=stream)
+                    return
+                remaining -= chunk
         print('Arrived: speaker=%s source=%d,%d endpoint=%d,%d steps=%d PORT_ONLY footprint-only; %s'
               % (speaker_id, plan['source'][0], plan['source'][1],
                  plan['endpoint'][0], plan['endpoint'][1], plan['steps'],
