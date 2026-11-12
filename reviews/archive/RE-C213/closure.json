@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C213",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T04:43:24.351083+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Original spatial circuit and authored consequence supported at bounded PORT_ONLY scope; full preservation/envelope partial. Named pre-install fault is actually successful live open plus harness rollback; no product change. Select missing walking journey persistence consumer, not retrospective proof finalization.",
+  "baseline_iteration": 1933,
+  "review_baseline": 1933,
+  "review_budget": 4,
+  "iteration_range": [
+    1934,
+    1934
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1934
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1934
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1934,
+      "iteration_id": "Iteration1934",
+      "cycle_id": "RE-C213",
+      "started_utc": "2026-11-12T04:08:11.178705+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1934,
+      "iteration_id": "Iteration1934",
+      "cycle_id": "RE-C213",
+      "outcome": "completed",
+      "body_sha256": "7fa3ffafad8171353b10ad3443bffc2ef6b986db50fc8cb68f2a7e88f15aba57"
+    }
+  ],
+  "review_path": "reviews/review-RE-C213-r1.md",
+  "review_sha256": "6e621f356e15588015ce56e70a38760d86fb382d74004848f869b0d589bdba4d",
+  "reviewer_verification_path": "reviews/archive/RE-C213/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "4c81901e36f30ad50b0c4934b0b0152758893294d04a5ccdff9787eb295cf50f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C213/task-plan-r1.md",
+      "sha256": "f79710076d5e06381d8a1c11ff06c47c82b3ceb7f10ca91f3176b3ebbc921849"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C213/iteration-reports.md",
+      "sha256": "b28c462c0f0412a6a36d10764d84ba419a810a2a17e1b6da82009e67ada788bd"
+    }
+  ],
+  "original_acceptance": {
+    "1_spatial_p552_circuit": "bounded supported; actual paths replayed in one main, existing guards retained but not all negatives exercised",
+    "2_joined_authored_consequence": "bounded supported; exact owner+1/P552 close/return2/repeat/Restart/fresh play; slava47 uncommitted",
+    "3_finite_preservation_recovery": "partial; projected pairs equal, but fault is post-install harness rollback and full live input dimensions absent",
+    "4_attributable_finite_envelope": "partial; independent retained byte/pin/file joins agree, retained verifier structural/prelaunch/all-pair/exact-path predicates incomplete"
+  },
+  "limits": [
+    "PORT_ONLY, no native navigation/AI/world/commerce/quest completion/ending.",
+    "No product change or reviewer tests; parent reports190/190.",
+    "Current journey schema5, not historical C164 schema4; successor reuses existing profile, no XY persistence.",
+    "C211/C212 and all prior verdicts/accounting unchanged."
+  ],
+  "successor": {
+    "cycle_id": "RE-C214",
+    "revision": 1,
+    "status": "active",
+    "type": "spatial l10 P552 journey Save Load and distinct walking resume through existing profile",
+    "global_milestone": "G5",
+    "baseline_iteration": 1934,
+    "review_baseline": 1934,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C213-r1.md"
+  },
+  "fixed_limits": "BACKGROUND ONLY;desktop terminally paused;STOP/mode/pause/owner/roles/authorization unchanged;parent activation and ONE acknowledged C213 reporter before1935."
+}

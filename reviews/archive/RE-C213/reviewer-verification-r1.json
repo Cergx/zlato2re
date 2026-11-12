@@ -1,0 +1,498 @@
+{
+  "scope": "Read-only retained-artifact arithmetic/hash audit; no game/research/test execution. All equality is observer projection only.",
+  "pid": 15972,
+  "exit": 0,
+  "rows": 291,
+  "spans": 291,
+  "stdin_bytes": 2732,
+  "stdout_bytes": 34495,
+  "stderr_bytes": 0,
+  "stream_or_decoded_raw_mismatches": [],
+  "output_derived_mappings": [
+    [
+      6,
+      "choose 2",
+      7629
+    ],
+    [
+      7,
+      "choose 1",
+      7634
+    ],
+    [
+      8,
+      "choose 1",
+      7637
+    ],
+    [
+      11,
+      "choose 1",
+      7628
+    ],
+    [
+      12,
+      "choose 1",
+      7632
+    ],
+    [
+      16,
+      "travel L10_2 tg_exit_L10_2.scr",
+      true
+    ],
+    [
+      234,
+      "choose 1",
+      3285
+    ],
+    [
+      237,
+      "travel L10_1 tg_exit_L10_1.scr",
+      true
+    ],
+    [
+      279,
+      "choose 1",
+      7645
+    ],
+    [
+      289,
+      "choose 1",
+      7628
+    ],
+    [
+      290,
+      "choose 1",
+      7632
+    ]
+  ],
+  "read_pairs": [
+    [
+      13,
+      "inventory",
+      true
+    ],
+    [
+      14,
+      "owners",
+      true
+    ],
+    [
+      15,
+      "exits",
+      true
+    ],
+    [
+      235,
+      "inventory",
+      true
+    ],
+    [
+      236,
+      "exits",
+      true
+    ],
+    [
+      283,
+      "party",
+      true
+    ]
+  ],
+  "refusal_pairs": [
+    [
+      232,
+      "open",
+      true,
+      "Refused: simulated P552 admission/publication preparation failure; restored; state unchanged; state unchanged.\r\nsession> "
+    ]
+  ],
+  "adjacent_pairs": 290,
+  "adjacent_mismatches": [],
+  "exact_file_maps": 582,
+  "file_mismatches": [],
+  "pins_count": 41,
+  "pin_mismatches": [],
+  "events": {
+    "child_startup": 1,
+    "pre_run_state": 1,
+    "command_boundary": 291,
+    "p552_preparation_fault": 1,
+    "post_run_state": 1,
+    "main_return": 1
+  },
+  "fault_events": [
+    {
+      "event": "p552_preparation_fault",
+      "pid": 15972,
+      "cell": [
+        241,
+        135
+      ],
+      "row": {
+        "person": "L10.P552_Debtor",
+        "position": [
+          247,
+          129
+        ]
+      },
+      "prepared": {
+        "view": {
+          "kind": "placed_dialogue",
+          "trade_panel_requested": false,
+          "inventory_reference": "inv004_maceman",
+          "position": [
+            247,
+            129
+          ],
+          "ally_policy_commands": [],
+          "tribe_relations": [],
+          "person_parameters_set": [],
+          "item_commands": [],
+          "party_commands": [],
+          "audio_commands": [],
+          "deferred_commands": [],
+          "state_writes": [
+            [
+              "slava",
+              47.0
+            ]
+          ],
+          "person_id": "L10.P552_Debtor",
+          "display_name": "Кетиль",
+          "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p552_debtor.d552.age.cs",
+          "phrase_key": 1620,
+          "reply_keys": [
+            3285
+          ],
+          "selectable_keys": [
+            3285
+          ],
+          "speaker": "Кетиль",
+          "lines": [
+            "Чего?",
+            "1. Да так, ничего..."
+          ],
+          "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+        },
+        "committed": {
+          "L12_Colonel_povtor": 1.0
+        },
+        "hero_owner": [
+          {
+            "kind": 18,
+            "reference": 812,
+            "amount": 1000
+          },
+          {
+            "kind": 0,
+            "reference": 532,
+            "amount": 1
+          }
+        ]
+      },
+      "state_before_equals_after": true,
+      "restored_before_raise": true
+    }
+  ],
+  "command_counts": {
+    "walk": 263,
+    "open": 7,
+    "choose": 9,
+    "dismiss": 2,
+    "inventory": 2,
+    "owners": 1,
+    "exits": 2,
+    "travel": 2,
+    "restart": 1,
+    "party": 1,
+    "quit": 1
+  },
+  "observer_model_keys": [
+    "allow_journey",
+    "area_key",
+    "checkpoint_path",
+    "closed_view",
+    "committed",
+    "delivery",
+    "entry_point",
+    "hero_owner_items",
+    "invocation_identity",
+    "last_clear_header",
+    "last_reply",
+    "level",
+    "party",
+    "party_result",
+    "policy_result",
+    "policy_state",
+    "presentation",
+    "publish_callable",
+    "published",
+    "quest_requests",
+    "resumed",
+    "script_owners",
+    "seed",
+    "target",
+    "trade_preview",
+    "view",
+    "walker"
+  ],
+  "full_controls": {
+    "cycle": "RE-C213",
+    "controls": [
+      {
+        "name": "base",
+        "expected_failure": null,
+        "actual_failed": [],
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "name": "span_offset",
+        "expected_failure": "artifact_physical_streams_and_boundaries_join",
+        "actual_failed": [
+          "artifact_physical_streams_and_boundaries_join"
+        ],
+        "expected_detail": "out gap 2; digest 2",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "span_digest",
+        "expected_failure": "artifact_physical_streams_and_boundaries_join",
+        "actual_failed": [
+          "artifact_physical_streams_and_boundaries_join"
+        ],
+        "expected_detail": "digest 4",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "pin_pop",
+        "expected_failure": "independent_exact_pin_population_includes_commander_p552_and_owner",
+        "actual_failed": [
+          "independent_exact_pin_population_includes_commander_p552_and_owner"
+        ],
+        "expected_detail": "41 pins; ['before', 'C:\\\\re\\\\zlato2re\\\\replay\\\\dialogue_delivery.py']",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "scene_width",
+        "expected_failure": "exact_both_scene_keys_digests_and_player_binding",
+        "actual_failed": [
+          "exact_both_scene_keys_digests_and_player_binding"
+        ],
+        "expected_detail": "[(16, 'scene'), (16, 'player')]",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "scene_digest",
+        "expected_failure": "exact_both_scene_keys_digests_and_player_binding",
+        "actual_failed": [
+          "exact_both_scene_keys_digests_and_player_binding"
+        ],
+        "expected_detail": "[(16, 'scene')]",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "binding",
+        "expected_failure": "exact_both_scene_keys_digests_and_player_binding",
+        "actual_failed": [
+          "exact_both_scene_keys_digests_and_player_binding"
+        ],
+        "expected_detail": "[(16, 'binding')]",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "commander_page",
+        "expected_failure": "commander_owner_and_authored_scalar1",
+        "actual_failed": [
+          "commander_owner_and_authored_scalar1"
+        ],
+        "expected_detail": "seq5-12",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "owner_amount",
+        "expected_failure": "commander_owner_and_authored_scalar1",
+        "actual_failed": [
+          "commander_owner_and_authored_scalar1"
+        ],
+        "expected_detail": "seq5-12",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "scalar1",
+        "expected_failure": "commander_owner_and_authored_scalar1",
+        "actual_failed": [
+          "commander_owner_and_authored_scalar1"
+        ],
+        "expected_detail": "seq5-12",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "p552_travel",
+        "expected_failure": "outward_travel_reached_p552_fault_retry_exchange_and_owner",
+        "actual_failed": [
+          "outward_travel_reached_p552_fault_retry_exchange_and_owner"
+        ],
+        "expected_detail": "seq16-234",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "p552_fault_state",
+        "expected_failure": "outward_travel_reached_p552_fault_retry_exchange_and_owner",
+        "actual_failed": [
+          "outward_travel_reached_p552_fault_retry_exchange_and_owner"
+        ],
+        "expected_detail": "seq16-234",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "p552_page",
+        "expected_failure": "outward_travel_reached_p552_fault_retry_exchange_and_owner",
+        "actual_failed": [
+          "outward_travel_reached_p552_fault_retry_exchange_and_owner"
+        ],
+        "expected_detail": "seq16-234",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "p552_owner",
+        "expected_failure": "outward_travel_reached_p552_fault_retry_exchange_and_owner",
+        "actual_failed": [
+          "outward_travel_reached_p552_fault_retry_exchange_and_owner"
+        ],
+        "expected_detail": "seq16-234",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_missing",
+        "expected_failure": "p552_prepared_fault_restored_before_raise_state_equal",
+        "actual_failed": [
+          "p552_prepared_fault_restored_before_raise_state_equal"
+        ],
+        "expected_detail": "page1620/slava47",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_restore",
+        "expected_failure": "p552_prepared_fault_restored_before_raise_state_equal",
+        "actual_failed": [
+          "p552_prepared_fault_restored_before_raise_state_equal"
+        ],
+        "expected_detail": "page1620/slava47",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_page",
+        "expected_failure": "p552_prepared_fault_restored_before_raise_state_equal",
+        "actual_failed": [
+          "p552_prepared_fault_restored_before_raise_state_equal"
+        ],
+        "expected_detail": "page1620/slava47",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_write",
+        "expected_failure": "p552_prepared_fault_restored_before_raise_state_equal",
+        "actual_failed": [
+          "p552_prepared_fault_restored_before_raise_state_equal"
+        ],
+        "expected_detail": "page1620/slava47",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "return_level",
+        "expected_failure": "return_commander2_repeat_restart_fresh_and_play",
+        "actual_failed": [
+          "exact_both_scene_keys_digests_and_player_binding",
+          "return_commander2_repeat_restart_fresh_and_play"
+        ],
+        "expected_detail": "seq236-290",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "scalar2",
+        "expected_failure": "return_commander2_repeat_restart_fresh_and_play",
+        "actual_failed": [
+          "return_commander2_repeat_restart_fresh_and_play"
+        ],
+        "expected_detail": "seq236-290",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "restart_x",
+        "expected_failure": "return_commander2_repeat_restart_fresh_and_play",
+        "actual_failed": [
+          "return_commander2_repeat_restart_fresh_and_play"
+        ],
+        "expected_detail": "seq236-290",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "restart_owner",
+        "expected_failure": "return_commander2_repeat_restart_fresh_and_play",
+        "actual_failed": [
+          "return_commander2_repeat_restart_fresh_and_play"
+        ],
+        "expected_detail": "seq236-290",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "file_extra",
+        "expected_failure": "exact_ten_save_boundary_files",
+        "actual_failed": [
+          "exact_ten_save_boundary_files"
+        ],
+        "expected_detail": "ten saves",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "identity",
+        "expected_failure": "single_actual_main_identity",
+        "actual_failed": [
+          "single_actual_main_identity"
+        ],
+        "expected_detail": "15972",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "dup_seq",
+        "expected_failure": "artifact_physical_streams_and_boundaries_join",
+        "actual_failed": [
+          "artifact_physical_streams_and_boundaries_join"
+        ],
+        "expected_detail": "boundaries",
+        "exit": 1,
+        "passed": true
+      }
+    ],
+    "canonical_byte_identical": true,
+    "all_passed": true
+  },
+  "corrections": [
+    "File comparison first used exists instead of observer present; corrected exact-key comparison has no mismatches.",
+    "P552 fault is after successful live walk_open plus harness _restore_transition, NOT pre-install refusal. Event state_before_equals_after compares view only. Full boundary projection equality independently holds.",
+    "Current JOURNEY_SCHEMA=5; historical C164 schema4 is not current format. No new format is needed for successor."
+  ]
+}

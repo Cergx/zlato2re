@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C213-r1-to-RE-C214",
+  "closed_cycle": "RE-C213",
+  "next_cycle": "RE-C214",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C213-r1.md",
+  "review_sha256": "6e621f356e15588015ce56e70a38760d86fb382d74004848f869b0d589bdba4d",
+  "next_plan_sha256": "e978ab0c4fd4ccff587814a3fabfb23b5978793d508b9a2a9a934a68e3b1b908",
+  "global_plan_sha256": "daf01ab39ac627e8df7c5226013882d5a2b744d7e829379b510a0d4e2d0cfe42",
+  "user_actions_sha256": "60553f25827d817eec34ac48f70d1fffda287a8659f104ddb8f312e063c095a8",
+  "reports_sha256": "8a1210fb0a3ac31cbe185663be2107b71bb37c7aaefbd75f681381cca9e6f039",
+  "closure_path": "reviews/archive/RE-C213/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C213/task-plan-r1.md",
+      "sha256": "f79710076d5e06381d8a1c11ff06c47c82b3ceb7f10ca91f3176b3ebbc921849"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C213/iteration-reports.md",
+      "sha256": "b28c462c0f0412a6a36d10764d84ba419a810a2a17e1b6da82009e67ada788bd"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C213/closure.json",
+      "sha256": "5a021322ddb8646b36c7d8f45dd5adde5e8264cf3a74a4fa585a2555405ded65"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C213/reporter-inputs.json",
+  "reporter_inputs_sha256": "145ce6d4c7eb45a356cf20a9ff8faf18e5abd76ef4d201ed20c5c16f9e3f2974",
+  "recorded_utc": "2026-11-12T04:43:49.253602+00:00",
+  "preserved_iterations": [
+    1934
+  ],
+  "next_iteration": 1935,
+  "review_by_iteration": 1938,
+  "recommended_state_next": "RE-C214 r1/G5/N4 — spatial l10 journey Save/Load and distinct walking resume;first earned-source/profile/entry/scene constraints,then coherent implementation and actual writer/reader;baseline/review1934,cycle0/10,next1935/review by1938;TASK_PLAN. After verified C213 activation and ONE acknowledged reporter. Background only;desktop paused.",
+  "parent_required": "Independently verify exact bridge role/identity/success/actual usage/nonempty result;verify-transition,align compact factual STATE/NEXT preserving Iteration1934/history/lessons and prior verdicts,append CLOSED PARTIAL original1/2 bounded supported3/4 partial plus POST-INSTALL HARNESS rollback correction and uncommitted slava;activate NOT revise;ONE verified acknowledged C213 reporter with fresh parent recorded_utc before1935. No duplicate C212 reporter. Receipt does not attest specialist role execution."
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C213",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1934,
+    1934
+  ],
+  "preserved_iterations": [
+    1934
+  ],
+  "review_path": "reviews/review-RE-C213-r1.md",
+  "closure_path": "reviews/archive/RE-C213/closure.json",
+  "archived_plan": "reviews/archive/RE-C213/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C213/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C213/reviewer-verification-r1.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1934.json"
+  ],
+  "consumer_manifest": "runs/iteration1934-c213/canonical/main.manifest.json",
+  "transition_receipt": "reviews/transitions/RE-C213-r1-to-RE-C214.receipt.json",
+  "successor": {
+    "cycle_id": "RE-C214",
+    "revision": 1,
+    "status": "active",
+    "type": "spatial l10 P552 journey Save Load and distinct walking resume through existing profile",
+    "global_milestone": "G5",
+    "baseline_iteration": 1934,
+    "review_baseline": 1934,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C213-r1.md"
+  },
+  "supported": [
+    "One actual walking main15972/291 completes commander owner+scalar1/P552 exchange/return scalar2/repeat/Restart/fresh play without product changes.",
+    "BFS is finite driver-side actual Player path production, not navigation.",
+    "Reviewer independently joins291 physical+decoded spans,9 choices+2 travel commands,6 reads+1 refusal,290 adjacent joins,582 exact maps,41 current pins."
+  ],
+  "corrections": [
+    "P552 fault wrapper calls live walk_open then itself restores installed state: not before-install product recovery. Event equality is view-only, independent full recorded projection equal.",
+    "P552 prepared slava47 is not committed; do not claim its exchange unlocks commander progression.",
+    "Current journey schema5 differs from historical C164 schema4; successor uses existing profile."
+  ],
+  "verification_limits": [
+    "Parent verifier9/9,controls25=baseline+24 record mutations,tests190/190 in537.994s; reviewer did not rerun.",
+    "Original criteria1/2 bounded supported,3/4 partial; no native navigation/AI/world/commerce/quest or whole-game parity.",
+    "No retrospective C164/C211/C212 acceptance; freeze all canonical artifacts and original report."
+  ],
+  "parent_reporting_protocol": "After exact bridge verification, verify-transition, factual STATE alignment and activate, dispatch ONE re-results-reporter via existing @task; assignment explicitly reads AGENTS.md and cycle workflow, carries FRESH parent-sampled recorded_utc. Verify receipt role/identity/success/usage/nonempty result, then acknowledge before1935. This packet timestamp is not the reporter assignment timestamp.",
+  "user_actions": "No user-only prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. Desktop terminally paused; STOP/mode/pause/owner/roles/authorization unchanged."
+}

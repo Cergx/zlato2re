@@ -3,10 +3,15 @@
   "cycle_id": "RE-C213",
   "revision": 1,
   "recorded_utc": "2026-11-12T04:30:00+00:00",
-  "state_integrity": {"recorded_at_iteration": 1934},
+  "state_integrity": {
+    "recorded_at_iteration": 1934
+  },
   "status": "REPORTED",
   "outcome": "completed",
-  "product_change": {"files": [], "note": "No product change. The existing walker, travel, session/delivery and owner/public authorities compose the l10 commander/P552 circuit."},
+  "product_change": {
+    "files": [],
+    "note": "No product change. The existing walker, travel, session/delivery and owner/public authorities compose the l10 commander/P552 circuit."
+  },
   "measured": {
     "source": {
       "commander": "L10.P540_Turbernian_Commander at l10_1(210,125); outside start x2400,y1125 cell200,125; four ordinary right steps to cell204,125 distance6.",
@@ -15,25 +20,49 @@
       "return": "Reverse entry(223,66) returns; finite executable path ends cell216,119 distance6; page7644 offered7645/7646; 7645 closes and writes L12=2.0; reopen page7649, dismiss. Restart returns outside x2400/y1125, no page, empty committed, owner None; fresh four steps/open7807/7628/7632 writes1 and Quit."
     },
     "main": {
-      "pid": 15972, "exit": 0, "commands": 291,
+      "pid": 15972,
+      "exit": 0,
+      "commands": 291,
       "route": "One actual production --walk child executes the full circuit. It derives both travel tokens from public exits and selects every reply from the immediately preceding offered Choices. The first P552 open reaches a real prepared page (1620/slava47) and is refused after exact transition restoration; the immediately identical open succeeds once."
     },
     "fault": {
       "event": "p552_preparation_fault",
-      "cell": [241, 135],
+      "cell": [
+        241,
+        135
+      ],
       "person": "L10.P552_Debtor",
       "prepared_page": 1620,
-      "prepared_state_writes": [["slava", 47.0]],
-      "prepared_committed": {"L12_Colonel_povtor": 1.0},
+      "prepared_state_writes": [
+        [
+          "slava",
+          47.0
+        ]
+      ],
+      "prepared_committed": {
+        "L12_Colonel_povtor": 1.0
+      },
       "restored_before_raise": true,
       "state_before_equals_after": true
     },
     "artifacts": {
       "spans": "291 physical command spans including quit; stdout34495 bytes, stdin2732 bytes.",
       "pins": "41 exact current product/harness/Pak/Saves/host pins including dialogue_delivery.py.",
-      "verifier": {"path": "runs/iteration1934-c213/canonical/verify.json", "passed": 9, "failures": 0},
-      "controls": {"path": "runs/iteration1934-c213/controls/controls.json", "count": 25, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus twenty-four mutations"},
-      "tests": {"placed_terminal": "190/190 OK in 537.994s"}
+      "verifier": {
+        "path": "runs/iteration1934-c213/canonical/verify.json",
+        "passed": 9,
+        "failures": 0
+      },
+      "controls": {
+        "path": "runs/iteration1934-c213/controls/controls.json",
+        "count": 25,
+        "all_passed": true,
+        "canonical_byte_identical": true,
+        "composition": "one baseline plus twenty-four mutations"
+      },
+      "tests": {
+        "placed_terminal": "190/190 OK in 537.994s"
+      }
     },
     "limits": [
       "The path search is a driver-side finite BFS over the same Player step/blocked authority, not a navigation subsystem; it uses diagonal commands whose axis-by-axis semantics were replayed by the actual child.",
@@ -41,5 +70,13 @@
       "No save/Load, native AI/world, companion, landing or commerce parity is claimed.",
       "The prelaunch dimension declaration and all-pair/type/raw-byte verifier guards remain incomplete; the retained verifier checks selected boundaries and the full public output is joined only at span level."
     ]
-  }
+  },
+  "factual_corrections": [
+    {
+      "kind": "fault_scope_correction",
+      "field": "p552 fault",
+      "as_recorded": "prepared P552 page before install",
+      "actual": "The wrapper called the real walk_open, which installed/published page1620 and moved live presentation/delivery handles; it then restored the pre-call transition before raising. This proves a rolled-back installed page, not pre-install atomicity or a fault before installation."
+    }
+  ]
 }
