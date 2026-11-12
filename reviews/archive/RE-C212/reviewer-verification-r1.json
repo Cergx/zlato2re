@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "read_only_strategic_review",
+  "cycle_id": "RE-C212",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T04:02:15.268952+00:00",
+  "decision": "close_blocked",
+  "acceptance_met": false,
+  "project_complete": false,
+  "preserved_iterations": [
+    1933
+  ],
+  "archive_byte_equality": {
+    "reviews/archive/RE-C212/task-plan-r1.md": "af3addd9abbe127f00938e845106795f6b97f00c312dfbb41fa9c54f63d00533",
+    "reviews/archive/RE-C212/iteration-reports.md": "4ef019bf8705542db8ac5a407ccce4cb23b8cf110b87d4fb9f0f6828ec99cf51",
+    "reviews/archive/RE-C212/global-plan-before-close.md": "bbe9d28735f9ec6aa4999be6413629686f936d0cdf361fbf32b1d5c1f25dac44",
+    "reviews/archive/RE-C212/user-actions-before-close.md": "e26fcef0cfd38f04fdf8e2289c97a3ce9cfe9a2c0dc9068a2f35ec72fb3bebdf"
+  },
+  "canonical_body_sha256": "ed660d754fd27d8e1c1d183444ad0d81bb82c3ef736c74b0d7fd3ba33c1b7c02",
+  "canonical_body_digest_semantics": "UTF-8 stripped report text; raw report and active REPORTS archived verbatim",
+  "reviewed_input_sha256": {
+    "evidence/product-iteration-1933.json": "36a779f2936b387208d82f8a3e44caccc5994e989f94323207c77d4c7e7e5638",
+    "runs/iteration1933-c212/iteration-report.md": "5d151f7f94643ee60ea8f7f2f8eaec6630cb1294e31d47f27c04f75f304cb80b",
+    "replay/placed_terminal.py": "c29d9b45cb5fa1b14568b5bc82026117cb34fbf1d4c7692a89062af15f56f9cf",
+    "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+    "evidence/product-iteration-1729.json": "3f60508135458e480eba0f83cb15a56eae5b28047aed30f471ccb7249af264f6",
+    "evidence/product-iteration-1730.json": "3f4be8d91f2deadcd3e5aba000dd1bb528e752afddfb5844e5af6cffc08fb07c",
+    "evidence/product-iteration-1927.json": "b5b479b420b95af66124c4bf84d4ceb52292b0c6a737b830757ff143766be6b5",
+    "reviews/review-RE-C211-r3.md": "57a6cd5f3a1710c4b0a68f871223128d667eaca8ff73b6a10aba68a62a42b88a"
+  },
+  "original_acceptance": {
+    "1_spatial_two_speaker": "unmet; parent-reported required route refuted under current footprint/admission",
+    "2_same_main_consequence": "unmet; no main launched",
+    "3_finite_atomicity": "unmet; no C212 fault/retry or full pairs",
+    "4_consumer_envelope": "unmet; no C212 streams/pins/verifier/controls"
+  },
+  "search_numbers_status": "Parent acquisition report/evidence/assignment agree; not recomputed by reviewer. No BFS program/visited-set/pins/raw search witness in retained run listing. Native/all-source impossibility not claimed.",
+  "source_contract_checks": [
+    "walk_nearest uses cell(x//12,y//9), max_distance=6",
+    "walk_open only selects current nearest placement",
+    "walk_step delegates actual axis-by-axis Player.step",
+    "Player.blocked uses full sprite/frame/void footprint, not native navigation"
+  ],
+  "successor_preconditions": {
+    "supported": "existing l10 exact edges/landings; C164 direct P552 and commander source/consumer leads",
+    "unproved": "finite ordinary actual-Player route to exact P552/current nearest; grouped producer is mandatory before canonical",
+    "new_consumer": "same actual-main walked P552 exchange and carried commander return progression, not a save/proof finalizer"
+  },
+  "verification_executed": "Read-only workflow status; archive byte equality/report accounting/body digest/source inspection/history suffix and owned document boundary checks. No product/tests/builds/game/research execution. Parent verifies role usage and activates.",
+  "inherited_checks_only": "C211 terminal190/190 in536.453s; not rerun and not C212 acceptance",
+  "specialist_execution_verification": "Not attested by this artifact; parent must verify actual bridge receipt/OMP role/usage/nonempty result."
+}
