@@ -24,3 +24,11 @@ No user-only prerequisite; optimization UNMEASURED; project_complete:false.
 
 Added `route <speaker-id>`: exact current-level ID, read-only deterministic cardinal BFS on the same12px `Player.blocked` footprint, fixed cap65536, exact-nearest goal, zero steps at goal, coalesced `walk` commands<=256. Open-page/no-walk/unknown/extra/start-blocked/frontier/limit refusals distinct. Focused regression and README. Terminal module196/196 in561.237s; full discover timed out at1200s and is not claimed. Actual held consumer pending. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1961, "iteration_id": "Iteration1961", "cycle_id": "RE-C218", "started_utc": "2026-11-12T15:21:19.501822+00:00"} -->
+
+<!-- re-report {"iteration": 1961, "iteration_id": "Iteration1961", "cycle_id": "RE-C218", "outcome": "completed", "body_sha256": "0ded6fb4bbc9bf65549920df01797446f05e64fd08e6f7dd91fe130e0794a8e4"} -->
+# Iteration1961 — Actual route consumer
+
+Held --walk l10_1 main extracts commander ID from speakers, requests route, executes emitted walk commands only, earns commander reward, travels l10_2, extracts P543 ID, routes/executes, performs paired P543 transfer (995/sword1; owner812 amount5), returns, routes commander, opens continuation, Restarts, routes from original source, opens fresh page, quits. PID27688/33; verifier8/8; controls3/3; physical spans/read-only routes joined. PORT_ONLY; optimization UNMEASURED. Declaration/complete census pending.
+<!-- /re-report -->
