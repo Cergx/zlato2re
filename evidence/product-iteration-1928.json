@@ -1,0 +1,49 @@
+{
+  "iteration": 1928,
+  "cycle_id": "RE-C209",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T01:05:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1928},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_terminal.py", "tests/test_placed_terminal.py", "replay/README.md"],
+    "note": "Walk status now reports an equal-distance nearest tie as nearest=ambiguous instead of aborting the walk command; walk_open still refuses the tie through the shared nearest rule. No new transfer/ledger/profile authority; the existing P543 paired item preparation and script-owner ledger are consumed unchanged."
+  },
+  "measured": {
+    "source": {
+      "placement": "L10.P543_Anarchists_Agent l10_2(158,283)",
+      "member": "scripts\\dialogs\\l10_1\\l10.p543_anarchists_agent.d543.age.cs",
+      "initial_page": 7741, "offers": [7742, 7289],
+      "transfer": "7742 -> page7750; remove Hero MON_1_0_1/5 and ADD 5 to L10.P543_Anarchists_Agent"
+    },
+    "writer": {
+      "pid": 15620, "exit": 0, "commands": 237,
+      "route": "Actual --walk main earned owner812/1000+532/1, saved schema3 A1583B SHA6dd630..., travelled exact l10_1->l10_2, walked 132 right and 5 down only by Player steps (status crossed nearest=ambiguous at cell124,277), opened P543 page7741, executed offered7742 ->7750. Inventory showed 812=995 and 532=1; item532 detail and owners ledger recipient amount5. Dismissed, walked 7 left/back, reopened7741, chose7289 (non-payment) with no automatic debit. Returned reverse entry2676/594, walked to commander page7807, chose7628 ->7631, and retained 995/532+ledger5.",
+      "A": {"bytes": 1583, "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d", "schema": 3, "prepayment_owner": [{"reference": 812, "amount": 1000}, {"reference": 532, "amount": 1}]}
+    },
+    "resumed": {
+      "pid": 25184, "exit": 0, "commands": 216,
+      "pre_open": "viewNone, resumedTrue, owner812/1000+532/1 exact, walker outside x2400",
+      "route": "Actual --walk resumed A, crossed and walked to P543; first offered7742 reached _owners_after_item_commands, which prepared owner995/ledger5 then restored the exact method before raising; boundary state_before==state_after, only refusal output. Identical immediate choose7742 succeeded page7750; inventory995/sword1, owners recipient5; returned to commander page7807; A immutable."
+    },
+    "artifacts": {
+      "spans": "237 writer + 216 resumed = 453 physical command spans including quit.",
+      "pins": "40 product/harness/Pak/Saves/host pins including persons.pak/inv_reader/host_data/sdb_text.",
+      "fault": "item_owner_preparation_fault records both authored item commands, prepared owner995/ledger5, view_before7741 and restored_before_raise true.",
+      "verifier": {"path": "runs/iteration1928-c209/canonical/verify.json", "passed": 7, "failures": 0},
+      "controls": {"path": "runs/iteration1928-c209/controls/controls.json", "count": 19, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus eighteen mutations"},
+      "tests": {"placed_terminal": "188/188 OK in 543.574s"}
+    },
+    "limits": [
+      "Walking is PORT_ONLY fixed STEP/frame/void; no native collision/pathfinding/admission. The tie status is presentation only; open refuses the tie.",
+      "Transfer uses existing paired item preparation/ledger; no commerce engine, NPC stock or once-per-game lockout claim.",
+      "A remains the original schema3 prepayment document; it is not a paid995/ledger checkpoint. Destination Save/Load still refuse.",
+      "The item preparation fault is injected after real preparation and before install; identical immediate retry is real.",
+      "PORT_ONLY; no native AI/world-save/equipment/combat/ending. Optimization UNMEASURED."
+    ]
+  },
+  "self_corrections": [
+    "Durable begin 2026-11-12T00:38:17Z preceded product/harness work this iteration."
+  ]
+}

@@ -50,3 +50,41 @@ controls/tests/build/desktop/agent and edited no STATE/status/RESULTS_RU/evidenc
 implementation/LOOP. Mode/STOP/pause/owner/roles/standing authorization unchanged;
 only operator clears STOP. No user-only prerequisite; UA-C023-ATTACH optional/
 deferred; UA-OMO-VERSION fulfilled. Project incomplete; optimization UNMEASURED.
+
+<!-- re-start {"iteration": 1928, "iteration_id": "Iteration1928", "cycle_id": "RE-C209", "started_utc": "2026-11-12T00:38:17.614414+00:00"} -->
+
+<!-- re-report {"iteration": 1928, "iteration_id": "Iteration1928", "cycle_id": "RE-C209", "outcome": "completed", "body_sha256": "7c552dc3f58da877bc475e95a076c0baba73d060a8faa64dcb0e95331589f16c"} -->
+# Iteration1928 — Walking reaches P543's paired debit and carries it home
+
+**Cycle:** RE-C209 r1/G3/N1. **Begin:** 2026-11-12T00:38:17Z. **Outcome:** completed.
+
+## Product
+
+Walk status now reports an equal-distance nearest tie as `nearest=ambiguous`
+instead of aborting the step; `open` still refuses the tie. Existing paired item
+preparation and script-owner ledger are consumed unchanged.
+
+## Consumers
+
+- Writer PID15620/237 earned owner812/1000+532/1, saved schema3 A1583B
+  SHA`6dd630…a0d`, travelled to l10_2, walked 132 right/5 down by Player steps
+  (crossing `nearest=ambiguous`), opened P543 page7741, executed offered7742→7750.
+  Inventory showed812=995/sword532=1; item detail and owners recipient5.
+  Walked away/back, reopened7741 and chose7289 without another debit; returned
+  to commander7807, chose7628→7631, retaining995/ledger5.
+- Resumed PID25184/216 resumed A passively with exact1000/sword1, crossed to P543;
+  first7742 reached `_owners_after_item_commands`, prepared995/ledger5, restored
+  the method before raising, left state_before==state_after and refusal output;
+  identical retry succeeded7750, inventory995/owners5, returned commander7807.
+  A immutable.
+
+## Verification
+
+453 spans;40 pins including persons.pak/inv_reader/host_data/sdb_text; exact
+27/7/9 model/walker/scene contracts; A+ten-save maps; verifier7/7; controls19/19
+(1 baseline+18), canonical byte-identical; focused terminal suite188/188 in543.574s.
+
+Player is a PORT_ONLY mover; transfer is the existing packaged paired action, not
+commerce/merchant stock. A is prepayment only, not paid/world persistence. Desktop
+paused; optimization UNMEASURED.
+<!-- /re-report -->

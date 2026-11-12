@@ -161,6 +161,16 @@ class PlacedTerminalTest(unittest.TestCase):
                          (session.walk_start[0], session.walk_start[1]))
         self.assertIsNone(session.view)
 
+    def test_walk_status_reports_ambiguous_nearest_and_open_refuses(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.walk_enable()
+        session.walk_travel('L10_2', 'tg_exit_L10_2.scr')
+        for _ in range(98):
+            session.walk_step(1, 0)
+        self.assertIn('nearest=ambiguous', session.walk_status())
+        with self.assertRaises(Exception):
+            session.walk_open()
+
     def test_the_authored_page_opens_and_shows_its_lines(self):
         session = _session()
         code, text = _run(session, 'quit\n')

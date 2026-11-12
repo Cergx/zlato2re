@@ -904,16 +904,21 @@ class PlacedTerminalSession(PlacedSession):
         return cell, nearest_placed_person(rows, cell, max_distance=6)
 
     def walk_status(self):
-        cell, row = self.walk_nearest()
+        x, y = self.walker.x, self.walker.y
+        try:
+            cell, row = self.walk_nearest()
+        except DialogueEntryError:
+            return ('Walker: x=%d y=%d cell=%d,%d blocked=%s nearest=ambiguous'
+                    % (x, y, x // 12, y // 9,
+                       self.walker.blocked(x, y)))
         if row is None:
             return ('Walker: x=%d y=%d cell=%d,%d blocked=%s nearest=none'
-                    % (self.walker.x, self.walker.y, cell[0], cell[1],
-                       self.walker.blocked(self.walker.x, self.walker.y)))
+                    % (x, y, cell[0], cell[1],
+                       self.walker.blocked(x, y)))
         distance = max(abs(row[1][0] - cell[0]), abs(row[1][1] - cell[1]))
         return ('Walker: x=%d y=%d cell=%d,%d blocked=%s nearest=%s@%d,%d '
                 'distance=%d'
-                % (self.walker.x, self.walker.y, cell[0], cell[1],
-                   self.walker.blocked(self.walker.x, self.walker.y),
+                % (x, y, cell[0], cell[1], self.walker.blocked(x, y),
                    row[0], row[1][0], row[1][1], distance))
 
     def walk_step(self, dx, dy):
