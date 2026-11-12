@@ -869,9 +869,10 @@ class PlacedTerminalSession(PlacedSession):
               'PORT_ONLY Player step, status prints player cell/nearest, and open '
               'resolves only the nearest packaged speaker from live player XY. '
               'Remote speaker selection and travel refuse in walk mode; save '
-              'requires the closed commander or the journey P552 end within reach, '
-              'and load re-enters a resumed journey at its packaged entry with no '
-              'page; restart returns to the declared start without opening a page.', file=stream)
+              'requires the closed commander, the journey P552 end, or the closed '
+              'Zemfira companion boundary within reach, and load re-enters a '
+              'resumed journey at its packaged entry with no page (a companion '
+              'document keeps the live walker and opens no page); restart returns to the declared start without opening a page.', file=stream)
 
     # -- loop --------------------------------------------------------------
     # -- opt-in PORT_ONLY walking mode ------------------------------------
@@ -962,8 +963,18 @@ class PlacedTerminalSession(PlacedSession):
             self.walk_start = (player.x, player.y)
         return self.walk_status()
 
+    def walk_companion_context(self):
+        """The exact closed Zemfira companion boundary, if currently in reach."""
+        if (self.level.casefold() == 'l2_2_1'
+                and tuple(self.target) == (110, 63)):
+            cell, row = self.walk_nearest()
+            if (row is not None and row[0] == 'L2_1.P143_Zemfira'
+                    and tuple(row[1]) == (110, 63)):
+                return row
+        return None
+
     def walk_require_save_context(self):
-        """Save at the exact commander, or at the journey P552 end."""
+        """Save at the commander, journey P552 end, or companion boundary."""
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot save while a page is open; dismiss it first')
@@ -976,9 +987,13 @@ class PlacedTerminalSession(PlacedSession):
                 and self.entry_point is not None
                 and self._checkpoint_profile(require_owner=True) == 'journey'):
             return row
+        if (self.walk_companion_context() is not None
+                and self._checkpoint_profile(require_owner=True) == 'companion'):
+            return row
         raise PlacedSessionRefused(
-            'save requires the l10_1 commander or the journey P552 end within '
-            'reach; nearest is %s' % ('none' if row is None else row[0]))
+            'save requires the l10_1 commander, the journey P552 end, or the '
+            'closed Zemfira companion boundary within reach; nearest is %s'
+            % ('none' if row is None else row[0]))
 
     def walk_nearest(self):
         from placed_dialogue import nearest_placed_person
@@ -1211,7 +1226,8 @@ class PlacedTerminalSession(PlacedSession):
                     continue
                 try:
                     if getattr(self, 'walk_mode', False):
-                        self.walk_require_commander('load')
+                        if self.walk_companion_context() is None:
+                            self.walk_require_commander('load')
                     committed = self.resume(
                         path, preparation=(self.prepare_walk_geometry
                                           if getattr(self, 'walk_mode', False)

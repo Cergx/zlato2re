@@ -133,7 +133,7 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIn('reference=812 amount=1000', text)
         self.assertIn('reference=532 amount=1', text)
         self.assertIn('Saved ', text)
-        self.assertIn('save requires the l10_1 commander or the journey P552 end within reach', text)
+        self.assertIn('save requires the l10_1 commander, the journey P552 end, or the closed Zemfira companion boundary within reach', text)
         self.assertIn('load requires the l10_1 commander within reach', text)
         self.assertIn('Restarted at the declared outside walk start; no page',
                       text)
@@ -181,6 +181,60 @@ class PlacedTerminalTest(unittest.TestCase):
                       session.walk_status())
         view = session.walk_open()
         self.assertEqual(view['person_id'], 'L2_1.P143_Zemfira')
+
+    def test_walk_save_load_companion_current_and_removed_states(self):
+        writer = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        writer.walk_enable()
+        for _ in range(4):
+            writer.walk_step(1, 0)
+        writer.walk_open()
+        writer.choose(4391)
+        writer.choose(4462)
+        writer.choose(568)
+        self.assertEqual(writer.policy_state.stored(),
+                         {'policies': {'L2_1.P143_Zemfira': 0},
+                          'flags': {'L2_1.P143_Zemfira': 1}})
+        self.assertIsNotNone(writer.walk_require_save_context())
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as td:
+            a = os.path.join(td, 'companion-current.json')
+            b = os.path.join(td, 'companion-removed.json')
+            saved = writer.save(a)
+            self.assertEqual(saved['profile'], 'companion')
+            writer.walk_open()
+            self.assertEqual(writer.choose(6645)['phrase_key'], 899)
+            writer.choose(900)
+            self.assertEqual(writer.party.members, ())
+            self.assertEqual(writer.party_result, 3.0)
+            self.assertEqual(writer.committed, {'L23_zevfira_povtor': 4.0})
+            self.assertIsNotNone(writer.walk_require_save_context())
+            saved_b = writer.save(b)
+            self.assertEqual(saved_b['profile'], 'companion')
+            self.assertNotEqual(open(a, 'rb').read(), open(b, 'rb').read())
+
+            loader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            loader.walk_enable()
+            for _ in range(4):
+                loader.walk_step(1, 0)
+            code, text = _run(loader, 'load "%s"\nparty\nstatus\nquit\n' % a)
+            self.assertEqual(code, 0)
+            self.assertNotIn('Refused', text)
+            self.assertIn('Resumed committed: none.', text)
+            self.assertEqual(loader.party.members, ('L2_1.P143_Zemfira',))
+            self.assertEqual(loader.policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            self.assertIsNone(loader.view)
+            self.assertEqual((loader.walker.x, loader.walker.y), (1248, 567))
+            self.assertIn('nearest=L2_1.P143_Zemfira@110,63 distance=6', text)
+
+            self.assertIsNotNone(loader.walk_companion_context())
+            self.assertEqual(loader.resume(b), {'L23_zevfira_povtor': 4.0})
+            self.assertEqual(loader.party.members, ())
+            self.assertEqual(loader.party_result, 3.0)
+            self.assertEqual(loader.policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            self.assertIsNone(loader.view)
 
     def test_walk_travel_stages_l2_forward_and_refuses_blocked_reverse_entry(self):
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
@@ -240,7 +294,7 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual(saved['profile'], 'journey')
             self.assertGreater(saved['bytes'], 0)
             session.walker.x, session.walker.y = 312, 2493
-            with self.assertRaisesRegex(PlacedSessionRefused, 'P552 end within reach'):
+            with self.assertRaisesRegex(PlacedSessionRefused, 'P552 end'):
                 session.walk_require_save_context()
             session.walker.x, session.walker.y = 2892, 1221
             session.resume(path)

@@ -21,3 +21,40 @@ before authored open15090 adds exactly one member;15088 is not the add-back prod
 
 Background only;desktop terminally paused;STOP/mode/pause/owner/roles/authorization
 unchanged. No user-only prerequisite;project_complete:false;optimization UNMEASURED.
+
+<!-- re-start {"iteration": 1944, "iteration_id": "Iteration1944", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:08:18.938928+00:00"} -->
+
+<!-- re-report {"iteration": 1944, "iteration_id": "Iteration1944", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "3035c0dcd8a1c969ee5e244b8b2961d99b5767d1be8788e2dd3bf1a533be69ef"} -->
+# Iteration1944 — Walked companion Save/Load and passive reunion
+
+**Cycle:** RE-C215 r1/G5/N4. **Outcome:** completed.
+
+## Product
+
+Walk Save admits the exact closed l2_2_1 Zemfira companion boundary when the
+schema8 companion profile is source-backed. Walk Load admits the same companion
+boundary instead of requiring the l10_1 commander; companion documents keep the
+live walker and open no page. Journey/owner guards remain. Help updated and
+existing message assertions adjusted.
+
+## Actual consumers
+
+Main19052/22: outside x1200, four steps, code0/flag1, writer pre-replace fault
+preserves87B sentinel then identical retry saves A1044B; removal6645/900; B1049B
+with empty roster/result3/committed4; Load A restores current, Load B restores
+removed, walker stays. Reader25860/22: production resume B, outside/no page/empty
+roster/inactive code0 before open; four steps; open15090 adds one; offered15088;
+page886 changed4391/4443/568 gives code1/flag1; Restart outside/fresh roster;
+next page886 offer; Quit.
+
+## Checks
+
+New dir;44 spans;42 pins/process; verifier12/12; controls6/6 byte-identical;
+tests193/193 in553.386s.
+
+## Limits
+
+Reader-side reached strict-companion read fault and full finite declaration remain
+for later milestones; criterion3/4 partial. PORT_ONLY; no new schema/XY/world/
+native parity; optimization UNMEASURED.
+<!-- /re-report -->

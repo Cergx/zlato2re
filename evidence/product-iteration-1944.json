@@ -1,0 +1,34 @@
+{
+  "iteration": 1944,
+  "cycle_id": "RE-C215",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T14:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1944},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": ["replay/placed_terminal.py", "tests/test_placed_terminal.py"],
+    "note": "Walk Save now admits the exact closed l2_2_1 Zemfira companion boundary when the schema8 companion profile is source-backed. Walk Load admits that same companion boundary instead of requiring the l10_1 commander; it retains the entry-only journey layout policy, so a companion document keeps the live walker and opens no page."
+  },
+  "measured": {
+    "regression": "test_walk_save_load_companion_current_and_removed_states",
+    "A_current": {"bytes": 1044, "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189", "schema": 8, "profile": "companion", "party": ["L2_1.P143_Zemfira"], "orders": [{"person": "L2_1.P143_Zemfira", "policy_code": 0, "state_flag": 1}], "committed": {}, "party_result": null},
+    "B_removed": {"bytes": 1049, "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb", "schema": 8, "profile": "companion", "party": [], "orders": [{"person": "L2_1.P143_Zemfira", "policy_code": 0, "state_flag": 1}], "committed": {"L23_zevfira_povtor": 4.0}, "party_result": 3.0},
+    "main": {"pid": 19052, "exit": 0, "commands": 22, "route": "Outside x1200,y567; four steps; page886 code0/flag1; pre-replace writer fault preserves 87B sentinel then identical retry saves A; removal6645/900; save B; Load A restores current roster/empty committed; Load B restores empty roster/result3/committed4; walker stays at Zemfira; Quit."},
+    "reader": {"pid": 25860, "exit": 0, "commands": 22, "route": "Production --walk --resume-checkpoint B with explicit l2 anchor: outside x1200, no page, empty roster/retained code0/flag1 before open; four steps; open15090 adds one member; offered15088; page886 changed4391/4443/568 gives code1/flag1; Restart outside with fresh admitted roster/no orders; next page886 offer; Quit."},
+    "artifacts": {
+      "new_directory": "runs/iteration1944-c215/",
+      "spans": "Main22 + reader22 = 44.",
+      "pins": "42 per process.",
+      "verifier": {"passed": 12, "failures": 0},
+      "controls": {"count": 6, "all_passed": true, "composition": "one baseline plus A_eq_B, fault_missing, loadA_state, reader_pre_party, missing_boundary", "canonical_byte_identical": true},
+      "tests": "193/193 OK in 553.386s"
+    },
+    "limits": [
+      "Only companion Save/Load is integrated; l10 journey behavior is preserved.",
+      "No new schema/profile/XY/world/native parity; schema8 is reused unchanged.",
+      "Restart's fresh admitted roster is source-backed, not an empty roster; this is the existing l2 admission.",
+      "Precise full finite declaration remains partial; PORT_ONLY; optimization UNMEASURED."
+    ]
+  }
+}
