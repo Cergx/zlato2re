@@ -1,0 +1,27 @@
+{
+  "iteration": 1963,
+  "cycle_id": "RE-C219",
+  "revision": 1,
+  "recorded_utc": "2026-11-13T09:20:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1963
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py",
+      "replay/README.md"
+    ],
+    "note": "Schema12 walker-owner profile exact XY; ordinary save/load and explicit --walk --resume-checkpoint startup; schema3 unchanged."
+  },
+  "measured": {
+    "observed": "A/B1688B distinct positions2448,1125 and2448,1137 with same owner; scripted loads restore each; startup status before open restored A; non-walk refusal.",
+    "limits": [
+      "No actual connected harness/faults yet; no no-context adoption. PORT_ONLY."
+    ],
+    "checks": "197/197 terminal tests in567.574s."
+  }
+}

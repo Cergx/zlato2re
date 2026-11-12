@@ -275,6 +275,37 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('map is available only with --walk', text)
 
+    def test_walk_position_owner_checkpoint_restores_exact_xy_after_load(self):
+        import shutil
+        import tempfile
+        tmp = tempfile.mkdtemp(dir=os.path.join(ROOT, 'runs'))
+        try:
+            a = os.path.join(tmp, 'A.json')
+            b = os.path.join(tmp, 'B.json')
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            session.walk_enable()
+            code, text = _run(
+                session,
+                'walk 1 0 4\nopen\nchoose 2\nchoose 1\nchoose 1\ndismiss\n'
+                'save "%s"\nwalk 0 1\nstatus\nsave "%s"\n'
+                'load "%s"\nstatus\nload "%s"\nstatus\nquit\n' % (a, b, a, b))
+            self.assertEqual(code, 0)
+            self.assertIn('Saved 1688 bytes', text)
+            self.assertEqual(os.path.getsize(a), os.path.getsize(b))
+            self.assertIn('x=2448 y=1125 cell=204,125', text)
+            self.assertIn('x=2448 y=1137 cell=204,126', text)
+            self.assertEqual((session.walker.x, session.walker.y), (2448, 1137))
+            self.assertIsNotNone(session.hero_owner)
+            self.assertIsNone(session.view)
+            # The new positional profile is explicit: a non-walk consumer refuses it.
+            outside = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            code, text = _run(outside, 'load "%s"\nquit\n' % a)
+            self.assertEqual(code, 0)
+            self.assertIn('walker-position profile requires --walk', text)
+            self.assertEqual((outside.walker.x if getattr(outside, 'walker', None) else None), None)
+        finally:
+            shutil.rmtree(tmp)
+
     def test_walk_route_plans_exact_speaker_as_executable_cardinal_commands(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         session.walk_enable()

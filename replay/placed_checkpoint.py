@@ -44,6 +44,8 @@ SCALAR_RETURN_ENTRY = {
     'target_level': 'L2_1'}
 SCALAR_RETURN_COMMITTED = {'L23_alfey_povtor': 3.0}
 JOINT_RETURN_SCHEMA = 11
+WALKER_OWNER_SCHEMA = 12
+WALKER_OWNER_PROFILE = 'calculated-placed-walker-owner-position-v1'
 JOINT_RETURN_PROFILE = 'calculated-placed-joint-scalar-order-return-v1'
 JOINT_RETURN_POINT = {'level': 'l2_2_1', 'target': [110, 63],
                       'area_key': 'RL_5', 'seed': 12345}
@@ -834,6 +836,75 @@ def decode_companion_checkpoint(payload, expected_identity, admitted_members,
             tuple(members),
             None if party_result is None else float(party_result),
             tuple(dict(entry) for entry in orders))
+
+
+
+def encode_walker_owner_checkpoint(identity, committed, owner, walker,
+                                   resource_blobs, session_values,
+                                   evaluation_digest, items_pak, sdb_pak):
+    """Owner checkpoints plus the exact PORT_ONLY walker anchor (schema 12)."""
+    base = json.loads(encode_owner_checkpoint(
+        identity, committed, owner, resource_blobs, session_values,
+        evaluation_digest, items_pak, sdb_pak).decode('utf-8'))
+    base['schema'] = WALKER_OWNER_SCHEMA
+    base['profile'] = WALKER_OWNER_PROFILE
+    base['walker'] = _walker_block(walker)
+    return json.dumps(base, sort_keys=True, ensure_ascii=False).encode('utf-8')
+
+
+def _walker_block(walker):
+    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    for key in ('x', 'y', 'step'):
+        if not isinstance(walker[key], int) or isinstance(walker[key], bool):
+            raise PlacedCheckpointError('walker %s is not an integer' % key)
+    if walker['step'] != 12:
+        raise PlacedCheckpointError('walker step is not the supported 12px lattice')
+    if (not isinstance(walker['level'], str) or not walker['level']
+            or not isinstance(walker['target'], (list, tuple))
+            or len(walker['target']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool)
+                       and v >= 0 for v in walker['target'])
+            or not isinstance(walker['start'], (list, tuple))
+            or len(walker['start']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool)
+                       and v >= 0 for v in walker['start'])):
+        raise PlacedCheckpointError('walker identity values are unsupported')
+    if walker['x'] < 0 or walker['y'] < 0:
+        raise PlacedCheckpointError('walker position is outside the supported range')
+    return {'level': walker['level'], 'target': [int(v) for v in walker['target']],
+            'start': [int(v) for v in walker['start']],
+            'x': walker['x'], 'y': walker['y'], 'step': 12}
+
+
+def decode_walker_owner_checkpoint(payload, expected_identity, resource_blobs,
+                                   expected_session, evaluation_digest,
+                                   items_pak, sdb_pak):
+    """Strict schema-12 decode; returns (committed, owner, walker)."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner',
+                     'walker'), 'checkpoint')
+    if document['schema'] != WALKER_OWNER_SCHEMA or document['profile'] != WALKER_OWNER_PROFILE:
+        raise PlacedCheckpointError('checkpoint is not the walker owner profile')
+    walker = _walker_block(document['walker'])
+    owner_payload = {k: v for k, v in document.items() if k != 'walker'}
+    owner_payload['schema'] = OWNER_SCHEMA
+    owner_payload['profile'] = OWNER_PROFILE
+    _doc, committed, owner = _decode_owner_document(
+        json.dumps(owner_payload, sort_keys=True, ensure_ascii=False).encode('utf-8'),
+        expected_identity, resource_blobs, expected_session, evaluation_digest,
+        items_pak, sdb_pak)
+    return committed, owner, walker
+
+
+def save_walker_owner_checkpoint(path, identity, committed, owner, walker,
+                                 resource_blobs, session_values,
+                                 evaluation_digest, items_pak, sdb_pak):
+    payload = encode_walker_owner_checkpoint(
+        identity, committed, owner, walker, resource_blobs, session_values,
+        evaluation_digest, items_pak, sdb_pak)
+    return _atomic_write(resolve_path(path), payload)
+    return len(payload)
 
 
 def save_companion_checkpoint(path, identity, committed, members, party_result,

@@ -975,6 +975,69 @@ class PlacedTerminalSession(PlacedSession):
                 return row
         return None
 
+    def walk_save_position(self, target):
+        """Save the exact live walker XY with the earned closed owner (schema 12)."""
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('walk position save requires --walk')
+        self.walk_require_save_context()
+        if self._checkpoint_profile(require_owner=True) != 'owner':
+            raise PlacedSessionRefused(
+                'walk position save requires the closed l10_1 commander owner')
+        x, y = self.walker.x, self.walker.y
+        if not isinstance(x, int) or isinstance(x, bool) or not isinstance(y, int) or isinstance(y, bool):
+            raise PlacedSessionRefused('the live walker position is not an integer pair')
+        if x < 0 or y < 0 or x >= self.walk_scene.width or y >= self.walk_scene.height:
+            raise PlacedSessionRefused('the live walker position is outside the frame')
+        if self.walker.blocked(x, y):
+            raise PlacedSessionRefused('the live walker position is blocked')
+        if x % 12 != self.walk_start[0] % 12 or y % 12 != self.walk_start[1] % 12:
+            raise PlacedSessionRefused('the live walker position is off the 12px lattice')
+        items, sdb = self._owner_paks()
+        walker = {'level': self.level, 'target': list(self.target),
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+        return placed_checkpoint.save_walker_owner_checkpoint(
+            target, self.identity(), self.committed, self.hero_owner, walker,
+            self.owner_resource_blobs(), self.session_values(),
+            evaluation_digest=self.owner_evaluation_digest(),
+            items_pak=items, sdb_pak=sdb)
+
+    def walk_load_position(self, path):
+        """Decode schema 12 and install its exact XY only after full preparation."""
+        payload = placed_checkpoint.read_payload(path)
+        if placed_checkpoint.document_profile(payload) != placed_checkpoint.WALKER_OWNER_PROFILE:
+            raise PlacedSessionRefused('not a walker owner checkpoint')
+        items, sdb = self._owner_paks()
+        committed, owner, walker = placed_checkpoint.decode_walker_owner_checkpoint(
+            payload, self.identity(), self.owner_resource_blobs(),
+            self.session_values(), evaluation_digest=self.owner_evaluation_digest(),
+            items_pak=items, sdb_pak=sdb)
+        if walker['level'] != self.level or tuple(walker['target']) != tuple(self.target):
+            raise PlacedSessionRefused('checkpoint walker target does not match this session')
+        if tuple(walker['start']) != tuple(self.walk_start):
+            raise PlacedSessionRefused('checkpoint walker origin does not match this session')
+        x, y = walker['x'], walker['y']
+        from scene_render import Player as _Player
+        prepared = _Player(self.walk_scene, x, y)
+        if prepared.blocked(x, y):
+            raise PlacedSessionRefused('checkpoint walker position is blocked or outside the frame')
+        if x % 12 != self.walk_start[0] % 12 or y % 12 != self.walk_start[1] % 12:
+            raise PlacedSessionRefused('checkpoint walker position is off the 12px lattice')
+        self.hero_owner = owner
+        self.committed = committed
+        self.walker = prepared
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        from interaction import DialoguePresentation
+        from placed_session import DialogueDelivery
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        return committed
+
     def walk_require_save_context(self):
         """Save at the commander, journey P552 end, or companion boundary."""
         if self.view is not None:
@@ -1339,7 +1402,15 @@ class PlacedTerminalSession(PlacedSession):
                 try:
                     if getattr(self, 'walk_mode', False):
                         self.walk_require_save_context()
-                    saved = self.save(target)
+                        if self._checkpoint_profile(require_owner=True) == 'owner':
+                            size = self.walk_save_position(target)
+                            saved = {'path': str(target), 'bytes': size,
+                                     'committed': dict(self.committed),
+                                     'profile': 'walker_owner'}
+                        else:
+                            saved = self.save(target)
+                    else:
+                        saved = self.save(target)
                 except (PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError,
                         OSError, ValueError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
@@ -1363,13 +1434,21 @@ class PlacedTerminalSession(PlacedSession):
                     if getattr(self, 'walk_mode', False):
                         if self.walk_companion_context() is None:
                             self.walk_require_commander('load')
-                    committed = self.resume(
-                        path, preparation=(self.prepare_walk_geometry
-                                          if getattr(self, 'walk_mode', False)
-                                          else None))
-                    if (getattr(self, 'walk_mode', False)
-                            and self.entry_point is not None):
-                        self.walk_resume_layout()
+                    profile = placed_checkpoint.document_profile(
+                        placed_checkpoint.read_payload(path))
+                    if profile == placed_checkpoint.WALKER_OWNER_PROFILE:
+                        if not getattr(self, 'walk_mode', False):
+                            raise PlacedSessionRefused(
+                                'the walker-position profile requires --walk')
+                        committed = self.walk_load_position(path)
+                    else:
+                        committed = self.resume(
+                            path, preparation=(self.prepare_walk_geometry
+                                              if getattr(self, 'walk_mode', False)
+                                              else None))
+                        if (getattr(self, 'walk_mode', False)
+                                and self.entry_point is not None):
+                            self.walk_resume_layout()
                 except (OSError, ValueError, PlacedSessionRefused,
                         placed_checkpoint.PlacedCheckpointError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
@@ -1728,11 +1807,23 @@ def main(argv=None):
     except (OSError, ValueError, KeyError, DialogueEntryError) as exc:
         print('Placed terminal refused: %s' % exc, file=sys.stderr)
         return 2
+    resumed_walk = False
     if args.resume_checkpoint:
         try:
-            session.resume(
-                args.resume_checkpoint,
-                preparation=(session.prepare_walk_geometry if args.walk else None))
+            payload = placed_checkpoint.read_payload(args.resume_checkpoint)
+            walker_profile = (placed_checkpoint.document_profile(payload)
+                              == placed_checkpoint.WALKER_OWNER_PROFILE)
+            if walker_profile:
+                if not args.walk:
+                    raise PlacedSessionRefused(
+                        'the walker-position profile requires --walk')
+                session.walk_enable()
+                session.walk_load_position(args.resume_checkpoint)
+                resumed_walk = True
+            else:
+                session.resume(
+                    args.resume_checkpoint,
+                    preparation=(session.prepare_walk_geometry if args.walk else None))
         except (OSError, ValueError, PlacedSessionRefused,
                 placed_checkpoint.PlacedCheckpointError) as exc:
             # Strict: a refused resume publishes nothing and does not fall back
@@ -1743,7 +1834,7 @@ def main(argv=None):
             # An omitted-context checkpoint-only launch establishes its fresh
             # invocation from the strict resumed placement, before auto-open.
             session.adopt_resumed_invocation()
-    if args.walk:
+    if args.walk and not resumed_walk:
         try:
             session.walk_enable()
         except (PlacedSessionRefused, DialogueEntryError, OSError, KeyError,
