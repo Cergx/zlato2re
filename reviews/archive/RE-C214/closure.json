@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C214",
+  "final_revision": 6,
+  "recorded_utc": "2026-11-12T11:59:32.394181+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Walking journey persistence/restored play and schema3 consumer work at exercised PORT_ONLY scope; original full finite state declaration and attributable envelope remain partial after nine starts. Close honestly; select distinct spatial companion schema8 integration, not C214 proof finalization.",
+  "baseline_iteration": 1934,
+  "review_baseline": 1940,
+  "review_budget": 3,
+  "iteration_range": [
+    1935,
+    1943
+  ],
+  "cycle_started_iterations": 9,
+  "cycle_started_iteration_ids": [
+    1935,
+    1936,
+    1937,
+    1938,
+    1939,
+    1940,
+    1941,
+    1942,
+    1943
+  ],
+  "counted_iterations": 9,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1941,
+    1942,
+    1943
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 1,
+  "durable_starts": [
+    {
+      "iteration": 1935,
+      "iteration_id": "Iteration1935",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T04:48:24.802444+00:00"
+    },
+    {
+      "iteration": 1936,
+      "iteration_id": "Iteration1936",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T06:38:52.952947+00:00"
+    },
+    {
+      "iteration": 1937,
+      "iteration_id": "Iteration1937",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T07:10:07.325556+00:00"
+    },
+    {
+      "iteration": 1938,
+      "iteration_id": "Iteration1938",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T07:55:52.325737+00:00"
+    },
+    {
+      "iteration": 1939,
+      "iteration_id": "Iteration1939",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T08:07:43.282482+00:00"
+    },
+    {
+      "iteration": 1940,
+      "iteration_id": "Iteration1940",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T08:42:32.633073+00:00"
+    },
+    {
+      "iteration": 1941,
+      "iteration_id": "Iteration1941",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T10:18:05.330912+00:00"
+    },
+    {
+      "iteration": 1942,
+      "iteration_id": "Iteration1942",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T10:31:44.428109+00:00"
+    },
+    {
+      "iteration": 1943,
+      "iteration_id": "Iteration1943",
+      "cycle_id": "RE-C214",
+      "started_utc": "2026-11-12T11:07:15.353931+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1935,
+      "iteration_id": "Iteration1935",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "0d519b3f5a30321e71cc899e2a3d2e6dfc0b453b435e7d385d0e93d9b012f30f"
+    },
+    {
+      "iteration": 1936,
+      "iteration_id": "Iteration1936",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "20988c4c8fb5f2bc8dfa2348a100ad6b97a754dcc8c43250790b037b14f8c226"
+    },
+    {
+      "iteration": 1937,
+      "iteration_id": "Iteration1937",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "f8191152044389a5e97c42dd644a8a6b705c2c370c0e348efb0694153777d7d3"
+    },
+    {
+      "iteration": 1938,
+      "iteration_id": "Iteration1938",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "6ca8c283eb80bc5dcc5f53765b3b03aff82cbf7bc62263a744a7e0a9758f47d7"
+    },
+    {
+      "iteration": 1939,
+      "iteration_id": "Iteration1939",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "529cfbfb91d08f2ef64fbbe55f3bd1a2c0c44faf4d559dc08835597f3d76e4e8"
+    },
+    {
+      "iteration": 1940,
+      "iteration_id": "Iteration1940",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "10af0c64471486b3729de35e6dac9bbbce6ec30e165e6da6ed0486517b133801"
+    },
+    {
+      "iteration": 1941,
+      "iteration_id": "Iteration1941",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "87e0d6a05ce6a464e7c5c57f3bacc5cc4b550e00dc373efb28c4e23e4c9d8a9d"
+    },
+    {
+      "iteration": 1942,
+      "iteration_id": "Iteration1942",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "b6bf5ad0bcba94f89e31605797b709154883a14f9fb2cb5b96f3b6875f6a6a93"
+    },
+    {
+      "iteration": 1943,
+      "iteration_id": "Iteration1943",
+      "cycle_id": "RE-C214",
+      "outcome": "completed",
+      "body_sha256": "c8fab3740c8a358fb0390cac12bc7fe9a66fc3723dde3a95d7f6c42cbde927bd"
+    }
+  ],
+  "review_path": "reviews/review-RE-C214-r6.md",
+  "review_sha256": "11337d86570055df22bbc83669344e0c590119a518ceea506016c8b391e5a1f7",
+  "reviewer_verification_path": "reviews/archive/RE-C214/reviewer-verification-r6.json",
+  "reviewer_verification_sha256": "5c7be3517b3e59b5122d6652069df272116f039a9d52a1ae8095ccaa406ce3e4",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r6.md",
+      "sha256": "d51b5ed555efe68609df4a09c1987711a19c213ebdbef20e03f95642369e64c7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports.md",
+      "sha256": "f8c7d5de70c491b3b848225d95de0402a77b7604db7334ba91e4d62cd54a0e9d"
+    }
+  ],
+  "original_acceptance": {
+    "1_spatial_journey_persistence": "supported at exercised scope; safe legal/refused Save plus schema3; not exhaustive source/context coverage",
+    "2_actual_restored_play": "supported PORT_ONLY entry re-entry, same-main and distinct walking reader; no native XY",
+    "3_finite_atomicity_recovery": "PARTIAL: full independently declared session/evaluation/text/person/cache/full-owner-RNG/origin dimensions absent; all16 reads/6 refusals equal only27-key projection",
+    "4_attributable_finite_envelope": "PARTIAL:1076 physical+decoded spans and42 pins current; per-process launch records/named artifact failures improved, complete prelaunch/boundary file populations and nested dependent guards absent"
+  },
+  "preservation": "All prior revisions/closures/verdicts and starts/report bodies preserved. Premature/late starts and r1 raw-overwrite disclosures unchanged; no reconstruction.",
+  "limits": [
+    "No schema/XY/world/native parity; PORT_ONLY; optimization UNMEASURED.",
+    "Reviewer read-only retained analysis/status; parent192/192 since1940, no rerun.",
+    "Desktop terminally paused; STOP/mode/pause/owner/roles/authorization unchanged."
+  ],
+  "successor": {
+    "cycle_id": "RE-C215",
+    "revision": 1,
+    "status": "active",
+    "type": "spatial current and removed companion checkpoints with ordinary walking reunion",
+    "global_milestone": "G5",
+    "baseline_iteration": 1943,
+    "review_baseline": 1943,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C214-r6.md"
+  }
+}

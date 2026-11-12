@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C214-r6-to-RE-C215",
+  "closed_cycle": "RE-C214",
+  "next_cycle": "RE-C215",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C214-r6.md",
+  "review_sha256": "11337d86570055df22bbc83669344e0c590119a518ceea506016c8b391e5a1f7",
+  "next_plan_sha256": "21b0daeb8a78afca961e4244cb9caa03c2aea73416fb1df20f5c056e884853ef",
+  "global_plan_sha256": "d30c82f469f1c7161e45e58e43e0bb089c18443298358086dabd254693c5d855",
+  "user_actions_sha256": "5bfda2986e10586ca95dfd04c3603eb8da84364411531854d1dce42e97c10bbb",
+  "reports_sha256": "f59b2392017ab33d740d618aafd53902222cb140e23696a4b275f9abfbad31a5",
+  "closure_path": "reviews/archive/RE-C214/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C214/task-plan-r6.md",
+      "sha256": "d51b5ed555efe68609df4a09c1987711a19c213ebdbef20e03f95642369e64c7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C214/iteration-reports.md",
+      "sha256": "f8c7d5de70c491b3b848225d95de0402a77b7604db7334ba91e4d62cd54a0e9d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C214/closure.json",
+      "sha256": "5b8c7e06da5214d81e371aa3ceca96ddbd6d3501706f4c10531b80a1ae218a06"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C214/reporter-inputs.json",
+  "reporter_inputs_sha256": "b2a12b9ec89684f7c5434b16e89d72e0d18594b233f992e35310bd53db585898",
+  "recorded_utc": "2026-11-12T12:02:36.071526+00:00",
+  "preserved_iterations": [
+    1935,
+    1936,
+    1937,
+    1938,
+    1939,
+    1940,
+    1941,
+    1942,
+    1943
+  ],
+  "next_iteration": 1944,
+  "review_by_iteration": 1947,
+  "recommended_state_next": "RE-C215 r1/G5/N4 — spatial current/removed companion schema8 Save/Load and distinct passive walking reunion; baseline/review1943,cycle0/10,next1944,review by1947; AUTONOMOUS_RE_TASK_PLAN.md. After verified C214 activation and ONE acknowledged C214 reporter. Background only;desktop paused.",
+  "parent_required": "Verify exact bridge role/definition identity/success/actual usage/nonempty result. verify-transition, compact factual STATE/NEXT alignment preserving Iteration1943/history/lessons/all starts and prior verdicts. Add CLOSED PARTIAL C214 original1 exercised/2 PORT_ONLY supported3/4 partial/full declaration absent; preserve r1 overwritten raw and premature/late accounting. Activate NOT revise, ONE verified acknowledged C214 reporter with fresh parent recorded_utc before1944. Do not resume C214 acquisitions or duplicate earlier reporters. Receipt does not attest specialist execution."
+}

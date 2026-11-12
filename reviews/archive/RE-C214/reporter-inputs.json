@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C214",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "final_revision": 6,
+  "iteration_range": [
+    1935,
+    1943
+  ],
+  "preserved_iterations": [
+    1935,
+    1936,
+    1937,
+    1938,
+    1939,
+    1940,
+    1941,
+    1942,
+    1943
+  ],
+  "counted_iterations": 9,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 1,
+  "review_path": "reviews/review-RE-C214-r6.md",
+  "closure_path": "reviews/archive/RE-C214/closure.json",
+  "archived_plan": "reviews/archive/RE-C214/task-plan-r6.md",
+  "archived_reports": "reviews/archive/RE-C214/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C214/reviewer-verification-r6.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1935.json",
+    "evidence/product-iteration-1936.json",
+    "evidence/product-iteration-1937.json",
+    "evidence/product-iteration-1938.json",
+    "evidence/product-iteration-1939.json",
+    "evidence/product-iteration-1940.json",
+    "evidence/product-iteration-1941.json",
+    "evidence/product-iteration-1942.json",
+    "evidence/product-iteration-1943.json"
+  ],
+  "consumer_manifests": [
+    "runs/iteration1943-c214-r6/canonical/main.manifest.json",
+    "runs/iteration1943-c214-r6/canonical/reader.manifest.json",
+    "runs/iteration1943-c214-r6/canonical/explicit.manifest.json",
+    "runs/iteration1943-c214-r6/canonical/legal.manifest.json"
+  ],
+  "transition_receipt": "reviews/transitions/RE-C214-r6-to-RE-C215.receipt.json",
+  "successor": {
+    "cycle_id": "RE-C215",
+    "revision": 1,
+    "status": "active",
+    "type": "spatial current and removed companion checkpoints with ordinary walking reunion",
+    "global_milestone": "G5",
+    "baseline_iteration": 1943,
+    "review_baseline": 1943,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C214-r6.md"
+  },
+  "supported": [
+    "Original1 at exercised scope: walked P552 A2027B/schema5/scalar1 and commander B2041B/scalar2; safe proximity/open-page/project-root refusals; schema3 owner1583B Save/info/Restart/Load.",
+    "Original2 PORT_ONLY: same-main changed-state journey Load, entry312,2493/no page/owner812/1000+532/1, P552 and return2/repeat/Restart/fresh, distinct passive walking resume and explicit invocation.",
+    "Real writer old84B restored fault/identical retry; real consumed geometry preparation with exact function/receiver restoration before identical same-child Load; genuine product fixes remain.",
+    "Read-only independent1076 physical+decoded spans,19 offers/4 travels,16 read+6 refusal pairs and1072 adjacency within27-key projection,2152 exercised file maps and42 current pins/process agree."
+  ],
+  "unmet_original_acceptance": [
+    "Criterion3 PARTIAL: no complete independently declared remaining session/evaluation/rows/counts/text/person/cache/full-owner-world-RNG/origin dimensions or justified exclusions. All-read preservation is independently observed, not fully asserted by retained verifier.",
+    "Criterion4 PARTIAL: per-process launches and named malformed failure reporting improve attribution, not complete prelaunch/immediate file populations or nested/source/receiver/dependent guarded shapes."
+  ],
+  "corrections": [
+    "External conditional unlink removed from current setup; no evidence earlier outside file deletion occurred; no speculative restoration. Outside command2 hits proximity; actual command17 reaches root-path guard at legal commander.",
+    "Original r1 raw overwritten by r2; preserve disclosure and surviving bytes, no reconstruction or retrospective acceptance. Premature revisions/late begins count.",
+    "17/17 verifier;31 controls=one baseline+28 record+2 malformed guards. Named KeyError/RuntimeError artifact_structure failures are scored reporting, not complete typed pre-index guards.",
+    "Actual single_owner_content_multiplicity checks exact rows; old distinct_single_owner_process_identity remains PID/pin-only. Identity mutation exercises explicit Restart, cardinality file controls not same-size set proof."
+  ],
+  "verification_limits": [
+    "Reviewer executed read-only retained analysis and workflow status only; no product/harness/tests/build/game/debugger/research/agents/git staging or commit.",
+    "Parent192/192 in568.758s unchanged since1940; do not claim reviewer reran it.",
+    "No new schema/persisted XY/world/native parity; PORT_ONLY, optimization UNMEASURED; project incomplete.",
+    "All previous C213/C212/C211 and other acceptance verdicts unchanged; freeze canonical/control/evidence/report/revision bytes."
+  ],
+  "next_playable_integration": "C215 existing schema8 current/removed companion persistence through ordinary Zemfira walking Save/Load; distinct passive removed reader outside reach, actual steps/open15090 adds one member, offered15088 and changed order, Restart/fresh/Quit. Not a renamed C214/C210/C184 proof finalizer.",
+  "parent_reporting_protocol": "After independently verified bridge role/identity/success/actual usage/nonempty result, verify-transition, align factual STATE/NEXT, activate NOT revise, dispatch ONE re-results-reporter through existing @task with explicit AGENTS.md and cycle-workflow reads and FRESH parent-sampled recorded_utc. Verify receipt/result, acknowledge before1944. Packet/closure timestamps are NOT the reporter assignment timestamp. Do not duplicate earlier reporters.",
+  "user_actions": "Сейчас помощь пользователя не требуется. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Desktop terminally paused; STOP/mode/pause/owner/roles/authorization unchanged."
+}

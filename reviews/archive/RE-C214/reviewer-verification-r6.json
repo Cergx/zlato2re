@@ -1,0 +1,1280 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C214",
+  "revision": 6,
+  "iteration": 1943,
+  "method": "Independent read-only retained-artifact analysis; no harness/product/test execution",
+  "per_process": {
+    "main": {
+      "pid": 13016,
+      "exit": 0,
+      "commands": 556,
+      "physical_decoded_join_errors": [],
+      "adjacency_count": 555,
+      "adjacency_errors": [],
+      "pins": 42,
+      "boundary_file_maps": 1112,
+      "prelaunch_file_statuses": [
+        {
+          "exists_before": true,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json"
+        },
+        {
+          "exists_before": true,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-B.json"
+        }
+      ],
+      "payloads": [
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json",
+          "bytes": 2027,
+          "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069",
+          "matches_current_document": true
+        },
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json",
+          "bytes": 2027,
+          "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069",
+          "matches_current_document": true
+        }
+      ],
+      "prelaunch_argv_matches_actual_main": true,
+      "prelaunch_cwd_matches_actual": true
+    },
+    "reader": {
+      "pid": 26868,
+      "exit": 0,
+      "commands": 483,
+      "physical_decoded_join_errors": [],
+      "adjacency_count": 482,
+      "adjacency_errors": [],
+      "pins": 42,
+      "boundary_file_maps": 966,
+      "prelaunch_file_statuses": [
+        {
+          "exists_before": true,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json"
+        },
+        {
+          "exists_before": true,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-B.json"
+        }
+      ],
+      "payloads": [
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json",
+          "bytes": 2027,
+          "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069",
+          "matches_current_document": true
+        }
+      ],
+      "prelaunch_argv_matches_actual_main": true,
+      "prelaunch_cwd_matches_actual": true
+    },
+    "explicit": {
+      "pid": 10876,
+      "exit": 0,
+      "commands": 10,
+      "physical_decoded_join_errors": [],
+      "adjacency_count": 9,
+      "adjacency_errors": [],
+      "pins": 42,
+      "boundary_file_maps": 20,
+      "prelaunch_file_statuses": [
+        {
+          "exists_before": true,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json"
+        },
+        {
+          "exists_before": true,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-B.json"
+        }
+      ],
+      "payloads": [
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json",
+          "bytes": 2027,
+          "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069",
+          "matches_current_document": true
+        }
+      ],
+      "prelaunch_argv_matches_actual_main": true,
+      "prelaunch_cwd_matches_actual": true
+    },
+    "legal": {
+      "pid": 17364,
+      "exit": 0,
+      "commands": 27,
+      "physical_decoded_join_errors": [],
+      "adjacency_count": 26,
+      "adjacency_errors": [],
+      "pins": 42,
+      "boundary_file_maps": 54,
+      "prelaunch_file_statuses": [
+        {
+          "exists_before": true,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json"
+        },
+        {
+          "exists_before": true,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-B.json"
+        },
+        {
+          "exists_before": false,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\owner-schema3.json"
+        },
+        {
+          "exists_before": false,
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\refused.json"
+        },
+        {
+          "exists_before": false,
+          "path": "C:\\re\\zlato2re\\..\\escape-c214-r6-probe.json"
+        },
+        {
+          "exists_before": false,
+          "path": "C:\\re\\zlato2re\\..\\c214-r6-outside-save.json"
+        }
+      ],
+      "payloads": [
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\owner-schema3.json",
+          "bytes": 1583,
+          "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+          "matches_current_document": true
+        },
+        {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\owner-schema3.json",
+          "bytes": 1583,
+          "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+          "matches_current_document": true
+        }
+      ],
+      "prelaunch_argv_matches_actual_main": true,
+      "prelaunch_cwd_matches_actual": true
+    }
+  },
+  "limitations": [
+    "Snapshots remain a 27-key model projection; session/evaluation/text/person/cache/full-owner-RNG/origin dimensions absent.",
+    "Expected pin list independently reconstructed from the retained literal product/harness/PAK inventory, not a new complete dependency census.",
+    "Only retained failing-artifact records inspected; no new mutation campaign."
+  ],
+  "read_pairs": [
+    {
+      "process": "main",
+      "seq": 13,
+      "command": "inventory",
+      "equal": true
+    },
+    {
+      "process": "main",
+      "seq": 14,
+      "command": "owners",
+      "equal": true
+    },
+    {
+      "process": "main",
+      "seq": 15,
+      "command": "exits",
+      "equal": true
+    },
+    {
+      "process": "main",
+      "seq": 236,
+      "command": "inventory",
+      "equal": true
+    },
+    {
+      "process": "main",
+      "seq": 237,
+      "command": "exits",
+      "equal": true
+    },
+    {
+      "process": "main",
+      "seq": 501,
+      "command": "exits",
+      "equal": true
+    },
+    {
+      "process": "main",
+      "seq": 548,
+      "command": "party",
+      "equal": true
+    },
+    {
+      "process": "reader",
+      "seq": 1,
+      "command": "inventory",
+      "equal": true
+    },
+    {
+      "process": "reader",
+      "seq": 219,
+      "command": "exits",
+      "equal": true
+    },
+    {
+      "process": "reader",
+      "seq": 264,
+      "command": "status",
+      "equal": true
+    },
+    {
+      "process": "reader",
+      "seq": 265,
+      "command": "inventory",
+      "equal": true
+    },
+    {
+      "process": "explicit",
+      "seq": 2,
+      "command": "status",
+      "equal": true
+    },
+    {
+      "process": "legal",
+      "seq": 16,
+      "command": "checkpoint-info",
+      "equal": true
+    },
+    {
+      "process": "legal",
+      "seq": 19,
+      "command": "inventory",
+      "equal": true
+    },
+    {
+      "process": "legal",
+      "seq": 25,
+      "command": "status",
+      "equal": true
+    },
+    {
+      "process": "legal",
+      "seq": 26,
+      "command": "inventory",
+      "equal": true
+    }
+  ],
+  "refusal_pairs": [
+    {
+      "process": "main",
+      "seq": 234,
+      "command": "save C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json",
+      "equal": true,
+      "output": "Refused: simulated pre-publication checkpoint replacement failure; restored; state unchanged.\r\nsession> "
+    },
+    {
+      "process": "main",
+      "seq": 282,
+      "command": "load C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json",
+      "equal": true,
+      "output": "Refused: simulated journey geometry preparation failure; restored; state unchanged; state unchanged.\r\nsession> "
+    },
+    {
+      "process": "legal",
+      "seq": 1,
+      "command": "save C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\refused.json",
+      "equal": true,
+      "output": "Refused: save requires the l10_1 commander or the journey P552 end within reach; nearest is none; state unchanged.\r\nsession> "
+    },
+    {
+      "process": "legal",
+      "seq": 2,
+      "command": "save C:\\re\\zlato2re\\..\\escape-c214-r6-probe.json",
+      "equal": true,
+      "output": "Refused: save requires the l10_1 commander or the journey P552 end within reach; nearest is none; state unchanged.\r\nsession> "
+    },
+    {
+      "process": "legal",
+      "seq": 8,
+      "command": "save C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\refused.json",
+      "equal": true,
+      "output": "Refused: cannot save while a page is open; dismiss it first; state unchanged.\r\nreply> "
+    },
+    {
+      "process": "legal",
+      "seq": 17,
+      "command": "save C:\\re\\zlato2re\\..\\c214-r6-outside-save.json",
+      "equal": true,
+      "output": "Refused: output must stay inside the resolved project root; state unchanged.\r\nsession> "
+    }
+  ],
+  "offer_travel_joins": [
+    {
+      "process": "main",
+      "seq": 6,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 7,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 8,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 11,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 12,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 16,
+      "kind": "travel",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 233,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 238,
+      "kind": "travel",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 280,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 500,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 502,
+      "kind": "travel",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 544,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 554,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "main",
+      "seq": 555,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "reader",
+      "seq": 218,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "reader",
+      "seq": 220,
+      "kind": "travel",
+      "joined": true
+    },
+    {
+      "process": "reader",
+      "seq": 262,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "reader",
+      "seq": 482,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "explicit",
+      "seq": 8,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "explicit",
+      "seq": 9,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "legal",
+      "seq": 11,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "legal",
+      "seq": 12,
+      "kind": "choose",
+      "joined": true
+    },
+    {
+      "process": "legal",
+      "seq": 13,
+      "kind": "choose",
+      "joined": true
+    }
+  ],
+  "pin_errors": [],
+  "file_population_errors": [],
+  "physical_spans": 1076,
+  "adjacency_joins": 1072,
+  "model_keys": [
+    "level",
+    "target",
+    "area_key",
+    "seed",
+    "allow_journey",
+    "publish_callable",
+    "invocation_identity",
+    "entry_point",
+    "committed",
+    "quest_requests",
+    "hero_owner_items",
+    "script_owners",
+    "party",
+    "party_result",
+    "policy_state",
+    "policy_result",
+    "view",
+    "closed_view",
+    "trade_preview",
+    "last_reply",
+    "published",
+    "last_clear_header",
+    "delivery",
+    "presentation",
+    "checkpoint_path",
+    "resumed",
+    "walker"
+  ],
+  "retained_control_full_failure_details": [
+    {
+      "name": "base",
+      "failed": []
+    },
+    {
+      "name": "missing_boundary",
+      "failed": [
+        {
+          "check": "artifact_structure",
+          "passed": false,
+          "detail": "RuntimeError: missing guarded boundary 283"
+        }
+      ]
+    },
+    {
+      "name": "malformed_state",
+      "failed": [
+        {
+          "check": "artifact_structure",
+          "passed": false,
+          "detail": "KeyError: 'state_after'"
+        }
+      ]
+    },
+    {
+      "name": "span_offset",
+      "failed": [
+        {
+          "check": "three_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "main:gap2; main:digest2"
+        }
+      ]
+    },
+    {
+      "name": "reader_gap",
+      "failed": [
+        {
+          "check": "three_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "reader:gap4; reader:digest4"
+        }
+      ]
+    },
+    {
+      "name": "pin_pop",
+      "failed": [
+        {
+          "check": "exact_pin_population_all_processes",
+          "passed": false,
+          "detail": "42 pins; ['main:before', 'main:C:\\\\re\\\\zlato2re\\\\replay\\\\dialogue_delivery.py']"
+        },
+        {
+          "check": "prelaunch_manifest_binds_current_iteration_pins",
+          "passed": false,
+          "detail": "before Popen"
+        },
+        {
+          "check": "distinct_single_owner_process_identity",
+          "passed": false,
+          "detail": "main/reader/explicit/legal"
+        }
+      ]
+    },
+    {
+      "name": "pin_reader",
+      "failed": [
+        {
+          "check": "exact_pin_population_all_processes",
+          "passed": false,
+          "detail": "42 pins; ['reader:before', 'reader:C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1943-c214-r6\\\\reader_driver.py']"
+        },
+        {
+          "check": "per_process_prelaunch_declarations",
+          "passed": false,
+          "detail": "reader/explicit/legal"
+        },
+        {
+          "check": "distinct_single_owner_process_identity",
+          "passed": false,
+          "detail": "main/reader/explicit/legal"
+        }
+      ]
+    },
+    {
+      "name": "A_eq_B",
+      "failed": [
+        {
+          "check": "byte_distinct_journey_A_and_B",
+          "passed": false,
+          "detail": "A=2027 B=2027"
+        }
+      ]
+    },
+    {
+      "name": "fault_missing",
+      "failed": [
+        {
+          "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "passed": false,
+          "detail": "old=None"
+        }
+      ]
+    },
+    {
+      "name": "fault_restore",
+      "failed": [
+        {
+          "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "passed": false,
+          "detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+        }
+      ]
+    },
+    {
+      "name": "fault_oldbytes",
+      "failed": [
+        {
+          "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "passed": false,
+          "detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+        }
+      ]
+    },
+    {
+      "name": "fault_state",
+      "failed": [
+        {
+          "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "passed": false,
+          "detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        },
+        {
+          "check": "all_failed_read_save_pairs_preserve_whole_state",
+          "passed": false,
+          "detail": "main writer/geometry, legal proximity/open/path"
+        }
+      ]
+    },
+    {
+      "name": "save_retry",
+      "failed": [
+        {
+          "check": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "passed": false,
+          "detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    },
+    {
+      "name": "load_level",
+      "failed": [
+        {
+          "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "passed": false,
+          "detail": "entry312,2493"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    },
+    {
+      "name": "load_x",
+      "failed": [
+        {
+          "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "passed": false,
+          "detail": "entry312,2493"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    },
+    {
+      "name": "load_owner",
+      "failed": [
+        {
+          "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "passed": false,
+          "detail": "entry312,2493"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        },
+        {
+          "check": "single_owner_content_multiplicity",
+          "passed": false,
+          "detail": "main/reader/legal exact two rows"
+        }
+      ]
+    },
+    {
+      "name": "load_page",
+      "failed": [
+        {
+          "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "passed": false,
+          "detail": "entry312,2493"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    },
+    {
+      "name": "geom_missing",
+      "failed": [
+        {
+          "check": "read_side_decoded_geometry_fault_before_install_retry_once",
+          "passed": false,
+          "detail": "prepared3600/312,2493"
+        }
+      ]
+    },
+    {
+      "name": "geom_restore",
+      "failed": [
+        {
+          "check": "read_side_decoded_geometry_fault_before_install_retry_once",
+          "passed": false,
+          "detail": "prepared3600/312,2493"
+        }
+      ]
+    },
+    {
+      "name": "geom_player",
+      "failed": [
+        {
+          "check": "read_side_decoded_geometry_fault_before_install_retry_once",
+          "passed": false,
+          "detail": "prepared3600/312,2493"
+        }
+      ]
+    },
+    {
+      "name": "geom_state",
+      "failed": [
+        {
+          "check": "read_side_decoded_geometry_fault_before_install_retry_once",
+          "passed": false,
+          "detail": "prepared3600/312,2493"
+        }
+      ]
+    },
+    {
+      "name": "load_receipt",
+      "failed": [
+        {
+          "check": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "passed": false,
+          "detail": "entry312,2493"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    },
+    {
+      "name": "reader_pre",
+      "failed": [
+        {
+          "check": "distinct_reader_passive_entry_route_and_restart_fresh",
+          "passed": false,
+          "detail": "reader 26868"
+        }
+      ]
+    },
+    {
+      "name": "reader_resumed",
+      "failed": [
+        {
+          "check": "distinct_reader_passive_entry_route_and_restart_fresh",
+          "passed": false,
+          "detail": "reader 26868"
+        }
+      ]
+    },
+    {
+      "name": "reader_restart",
+      "failed": [
+        {
+          "check": "distinct_reader_passive_entry_route_and_restart_fresh",
+          "passed": false,
+          "detail": "reader 26868"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    },
+    {
+      "name": "explicit_level",
+      "failed": [
+        {
+          "check": "explicit_invocation_restart_keeps_l10_1_outside",
+          "passed": false,
+          "detail": "explicit 10876"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    },
+    {
+      "name": "explicit_x",
+      "failed": [
+        {
+          "check": "explicit_invocation_restart_keeps_l10_1_outside",
+          "passed": false,
+          "detail": "explicit 10876"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    },
+    {
+      "name": "file_extra",
+      "failed": [
+        {
+          "check": "exact_ten_save_plus_A_B_every_process_boundary",
+          "passed": false,
+          "detail": "{'main': 556, 'reader': 483, 'explicit': 10, 'legal': 27}"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    },
+    {
+      "name": "file_missing",
+      "failed": [
+        {
+          "check": "exact_ten_save_plus_A_B_every_process_boundary",
+          "passed": false,
+          "detail": "{'main': 556, 'reader': 483, 'explicit': 10, 'legal': 27}"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    },
+    {
+      "name": "identity",
+      "failed": [
+        {
+          "check": "explicit_invocation_restart_keeps_l10_1_outside",
+          "passed": false,
+          "detail": "explicit 10876"
+        }
+      ]
+    },
+    {
+      "name": "dup_seq",
+      "failed": [
+        {
+          "check": "three_physical_streams_and_boundaries_join",
+          "passed": false,
+          "detail": "main:boundaries"
+        },
+        {
+          "check": "all_command_adjacency_and_contiguous_spans",
+          "passed": false,
+          "detail": "every process boundary"
+        }
+      ]
+    }
+  ],
+  "retained_control_summary": {
+    "cycle": "RE-C214",
+    "controls": [
+      {
+        "name": "base",
+        "expected_failure": null,
+        "actual_failed": [],
+        "exit": 0,
+        "passed": true
+      },
+      {
+        "name": "missing_boundary",
+        "expected_failure": "artifact_structure",
+        "actual_failed": [
+          "artifact_structure"
+        ],
+        "expected_detail": "RuntimeError: missing guarded boundary 283",
+        "exit": 2,
+        "passed": true
+      },
+      {
+        "name": "malformed_state",
+        "expected_failure": "artifact_structure",
+        "actual_failed": [
+          "artifact_structure"
+        ],
+        "expected_detail": "KeyError: 'state_after'",
+        "exit": 2,
+        "passed": true
+      },
+      {
+        "name": "span_offset",
+        "expected_failure": "three_physical_streams_and_boundaries_join",
+        "actual_failed": [
+          "three_physical_streams_and_boundaries_join"
+        ],
+        "expected_detail": "main:gap2; main:digest2",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "reader_gap",
+        "expected_failure": "three_physical_streams_and_boundaries_join",
+        "actual_failed": [
+          "three_physical_streams_and_boundaries_join"
+        ],
+        "expected_detail": "reader:gap4; reader:digest4",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "pin_pop",
+        "expected_failure": "exact_pin_population_all_processes",
+        "actual_failed": [
+          "exact_pin_population_all_processes",
+          "prelaunch_manifest_binds_current_iteration_pins",
+          "distinct_single_owner_process_identity"
+        ],
+        "expected_detail": "42 pins; ['main:before', 'main:C:\\\\re\\\\zlato2re\\\\replay\\\\dialogue_delivery.py']",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "pin_reader",
+        "expected_failure": "exact_pin_population_all_processes",
+        "actual_failed": [
+          "exact_pin_population_all_processes",
+          "per_process_prelaunch_declarations",
+          "distinct_single_owner_process_identity"
+        ],
+        "expected_detail": "42 pins; ['reader:before', 'reader:C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1943-c214-r6\\\\reader_driver.py']",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "A_eq_B",
+        "expected_failure": "byte_distinct_journey_A_and_B",
+        "actual_failed": [
+          "byte_distinct_journey_A_and_B"
+        ],
+        "expected_detail": "A=2027 B=2027",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_missing",
+        "expected_failure": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "actual_failed": [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "expected_detail": "old=None",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_restore",
+        "expected_failure": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "actual_failed": [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "expected_detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_oldbytes",
+        "expected_failure": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "actual_failed": [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A"
+        ],
+        "expected_detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "fault_state",
+        "expected_failure": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "actual_failed": [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "all_command_adjacency_and_contiguous_spans",
+          "all_failed_read_save_pairs_preserve_whole_state"
+        ],
+        "expected_detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "save_retry",
+        "expected_failure": "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+        "actual_failed": [
+          "writer_pre_replace_fault_preserves_old_target_and_retry_saves_A",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "old=0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "load_level",
+        "expected_failure": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "actual_failed": [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "entry312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "load_x",
+        "expected_failure": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "actual_failed": [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "entry312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "load_owner",
+        "expected_failure": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "actual_failed": [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "all_command_adjacency_and_contiguous_spans",
+          "single_owner_content_multiplicity"
+        ],
+        "expected_detail": "entry312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "load_page",
+        "expected_failure": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "actual_failed": [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "entry312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "geom_missing",
+        "expected_failure": "read_side_decoded_geometry_fault_before_install_retry_once",
+        "actual_failed": [
+          "read_side_decoded_geometry_fault_before_install_retry_once"
+        ],
+        "expected_detail": "prepared3600/312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "geom_restore",
+        "expected_failure": "read_side_decoded_geometry_fault_before_install_retry_once",
+        "actual_failed": [
+          "read_side_decoded_geometry_fault_before_install_retry_once"
+        ],
+        "expected_detail": "prepared3600/312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "geom_player",
+        "expected_failure": "read_side_decoded_geometry_fault_before_install_retry_once",
+        "actual_failed": [
+          "read_side_decoded_geometry_fault_before_install_retry_once"
+        ],
+        "expected_detail": "prepared3600/312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "geom_state",
+        "expected_failure": "read_side_decoded_geometry_fault_before_install_retry_once",
+        "actual_failed": [
+          "read_side_decoded_geometry_fault_before_install_retry_once"
+        ],
+        "expected_detail": "prepared3600/312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "load_receipt",
+        "expected_failure": "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+        "actual_failed": [
+          "same_main_Load_A_restores_entry_scene_player_owner_no_page",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "entry312,2493",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "reader_pre",
+        "expected_failure": "distinct_reader_passive_entry_route_and_restart_fresh",
+        "actual_failed": [
+          "distinct_reader_passive_entry_route_and_restart_fresh"
+        ],
+        "expected_detail": "reader 26868",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "reader_resumed",
+        "expected_failure": "distinct_reader_passive_entry_route_and_restart_fresh",
+        "actual_failed": [
+          "distinct_reader_passive_entry_route_and_restart_fresh"
+        ],
+        "expected_detail": "reader 26868",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "reader_restart",
+        "expected_failure": "distinct_reader_passive_entry_route_and_restart_fresh",
+        "actual_failed": [
+          "distinct_reader_passive_entry_route_and_restart_fresh",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "reader 26868",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "explicit_level",
+        "expected_failure": "explicit_invocation_restart_keeps_l10_1_outside",
+        "actual_failed": [
+          "explicit_invocation_restart_keeps_l10_1_outside",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "explicit 10876",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "explicit_x",
+        "expected_failure": "explicit_invocation_restart_keeps_l10_1_outside",
+        "actual_failed": [
+          "explicit_invocation_restart_keeps_l10_1_outside",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "explicit 10876",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "file_extra",
+        "expected_failure": "exact_ten_save_plus_A_B_every_process_boundary",
+        "actual_failed": [
+          "exact_ten_save_plus_A_B_every_process_boundary",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "{'main': 556, 'reader': 483, 'explicit': 10, 'legal': 27}",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "file_missing",
+        "expected_failure": "exact_ten_save_plus_A_B_every_process_boundary",
+        "actual_failed": [
+          "exact_ten_save_plus_A_B_every_process_boundary",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "{'main': 556, 'reader': 483, 'explicit': 10, 'legal': 27}",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "identity",
+        "expected_failure": "explicit_invocation_restart_keeps_l10_1_outside",
+        "actual_failed": [
+          "explicit_invocation_restart_keeps_l10_1_outside"
+        ],
+        "expected_detail": "explicit 10876",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "dup_seq",
+        "expected_failure": "three_physical_streams_and_boundaries_join",
+        "actual_failed": [
+          "three_physical_streams_and_boundaries_join",
+          "all_command_adjacency_and_contiguous_spans"
+        ],
+        "expected_detail": "main:boundaries",
+        "exit": 1,
+        "passed": true
+      }
+    ],
+    "canonical_byte_identical": true,
+    "all_passed": true
+  },
+  "documents": {
+    "journey-A.json": {
+      "bytes": 2027,
+      "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"
+    },
+    "journey-B.json": {
+      "bytes": 2041,
+      "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"
+    },
+    "owner-schema3.json": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    }
+  },
+  "fault_records": [
+    {
+      "event": "writer_replace_fault",
+      "pid": 13016,
+      "target": "C:\\re\\zlato2re\\runs\\iteration1943-c214-r6\\canonical\\journey-A.json",
+      "target_before_bytes": 84,
+      "target_before_sha256": "0884b693aae3444a5879ac8ecc3becd7d7bfa66fc34b1930fb1ba7adb2f583a1",
+      "temporary_bytes": 2027,
+      "temporary_sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069",
+      "restored_before_raise": true
+    },
+    {
+      "event": "journey_geometry_preparation_fault",
+      "pid": 13016,
+      "identity": {
+        "level": "l10_2",
+        "target": [
+          247,
+          129
+        ],
+        "area_key": "RL_5",
+        "seed": 12345,
+        "entry_point": {
+          "name": "L10_2_e_L10_1",
+          "x": 26,
+          "y": 277,
+          "direction": 7,
+          "source_level": "l10_1",
+          "script_name": "tg_exit_L10_2.scr",
+          "target_level": "L10_2"
+        }
+      },
+      "scene": {
+        "width": 3600,
+        "height": 2700,
+        "grid_n": 150,
+        "grid_rows": 150,
+        "void_rows": 150,
+        "void_sha256": "3ad5ca8cf4341294fb0e77c6324fcd4fcb5af2846e0e5a7d5a45d0e0d3537a8a",
+        "lightmap_sha256": "0b70213b0151e88d3bf9fc328c7e59a09e09f88c056cbc668703cfe1deefb3c4",
+        "id": 2323643197616,
+        "entry_point": null
+      },
+      "player": [
+        312,
+        2493
+      ],
+      "callback_module": "placed_terminal",
+      "callback_qualname": "PlacedTerminalSession.prepare_walk_geometry",
+      "callback_receiver_is_session": true,
+      "callback_func_is_real": true,
+      "obsolete_hook_present": false,
+      "restored_before_raise": true
+    }
+  ]
+}
