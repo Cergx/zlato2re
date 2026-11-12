@@ -20,3 +20,11 @@ explicit open/choice/travel remain separate; no new checkpoint schema.
 Background only; desktop terminally paused; STOP/mode/pause/owner/roles unchanged.
 No user-only prerequisite; optimization UNMEASURED;project_complete:false.
 No C221 substantive start during strategic review.
+
+<!-- re-start {"iteration": 1968, "iteration_id": "Iteration1968", "cycle_id": "RE-C221", "started_utc": "2026-11-12T17:01:20.202492+00:00"} -->
+
+<!-- re-report {"iteration": 1968, "iteration_id": "Iteration1968", "cycle_id": "RE-C221", "outcome": "completed", "body_sha256": "b4c47d03cf78978b0b589080f5bec2379904467355ebc3af891fc30481b24322"} -->
+# Iteration1968 — Explicit product go
+
+`walk_plan` is shared: `route` renders its commands and `go <speaker-id>` executes it as explicit product movement. Actual go-only child (no harness `walk` inputs) found commander/P543 from speakers, completed commander reward, P543 transfer995/sword1/owner5, returned, Restarted and re-ran fresh go; zero/unknown/open-page refusals preserved state. Main2960/35; real planning-source fault13356/3 restored then immediate identical go succeeded without intervening command. Verifier9/9; controls3/3; tests199/199 in575.500s. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->

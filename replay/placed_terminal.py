@@ -874,7 +874,8 @@ class PlacedTerminalSession(PlacedSession):
         print('Dismiss closes the open page; open re-evaluates the target from '
               'the packaged source. With --walk (l10_1, l10_2, l2_1 or l2_2_1) the session starts '
               'outside reach with no page; map prints a 13x13 current-footprint view, '
-              'route <speaker-id> plans a bounded cardinal walk-command route; '
+              'route <speaker-id> plans a bounded cardinal walk-command route; go <speaker-id> '
+              'executes the same plan as explicit product movement; '
               'walk <dx> <dy> [count] performs bounded '
               'PORT_ONLY Player step (optional count 1..256), status prints player cell/nearest, and open '
               'resolves only the nearest packaged speaker from live player XY. '
@@ -1076,8 +1077,8 @@ class PlacedTerminalSession(PlacedSession):
         cell = (self.walker.x // 12, self.walker.y // 9)
         return cell, nearest_placed_person(rows, cell, max_distance=6)
 
-    def walk_route(self, speaker_id):
-        """Plan a bounded cardinal route to an anchor whose open selects exactly speaker_id."""
+    def walk_plan(self, speaker_id):
+        """Structured bounded cardinal plan shared by route rendering and go."""
         if self.view is not None:
             raise PlacedSessionRefused('cannot route while a page is open; dismiss it first')
         from collections import deque
@@ -1149,18 +1150,45 @@ class PlacedTerminalSession(PlacedSession):
                 runs[-1][2] += 1
             else:
                 runs.append([dx, dy, 1])
+        return {'level': self.level, 'source': (sx, sy), 'speaker': speaker_id,
+                'packaged': (target_row[1][0], target_row[1][1]),
+                'endpoint': end, 'steps': len(steps), 'runs': runs}
+
+    def walk_route(self, speaker_id):
+        """Render the shared plan as existing read-only walk commands."""
+        plan = self.walk_plan(speaker_id)
         commands = []
-        for dx, dy, count in runs:
+        for dx, dy, count in plan['runs']:
             remaining = count
             while remaining:
                 n = min(remaining, 256)
                 commands.append('walk %d %d %d' % (dx, dy, n))
                 remaining -= n
         lines = ['Route: level=%s source=%d,%d speaker=%s packaged=%d,%d endpoint=%d,%d steps=%d PORT_ONLY footprint-only'
-                 % (self.level, sx, sy, speaker_id, target_row[1][0], target_row[1][1],
-                    end[0], end[1], len(steps))]
+                 % (plan['level'], plan['source'][0], plan['source'][1],
+                    plan['speaker'], plan['packaged'][0], plan['packaged'][1],
+                    plan['endpoint'][0], plan['endpoint'][1], plan['steps'])]
         lines.extend(commands)
         return '\n'.join(lines)
+
+    def walk_go(self, speaker_id, stream):
+        """Consume the shared plan as explicit bounded product movement."""
+        plan = self.walk_plan(speaker_id)
+        for dx, dy, count in plan['runs']:
+            result = self.walk_run(dx, dy, count)
+            if 'stopped=blocked' in result:
+                moved = ((abs(self.walker.x - plan['source'][0])
+                          + abs(self.walker.y - plan['source'][1])) // 12)
+                print('Go stopped: speaker=%s requested_steps=%d moved_steps=%d '
+                      'endpoint=%d,%d; %s'
+                      % (speaker_id, plan['steps'], moved,
+                         plan['endpoint'][0], plan['endpoint'][1],
+                         self.walk_status()), file=stream)
+                return
+        print('Arrived: speaker=%s source=%d,%d endpoint=%d,%d steps=%d PORT_ONLY footprint-only; %s'
+              % (speaker_id, plan['source'][0], plan['source'][1],
+                 plan['endpoint'][0], plan['endpoint'][1], plan['steps'],
+                 self.walk_status()), file=stream)
 
     def walk_map(self):
         """A fixed 13x13 PORT_ONLY footprint map around the current walker."""
@@ -1697,6 +1725,20 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
                     print(status, file=stdout)
+                continue
+            if folded == 'go' or folded.startswith('go '):
+                if not getattr(self, 'walk_mode', False):
+                    print('Refused: go is available only with --walk; state unchanged.',
+                          file=stdout)
+                    continue
+                parts = command.split()
+                if len(parts) != 2:
+                    print('Refused: use go <speaker-id>; state unchanged.', file=stdout)
+                    continue
+                try:
+                    self.walk_go(parts[1], stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue
             if folded == 'route' or folded.startswith('route '):
                 if not getattr(self, 'walk_mode', False):

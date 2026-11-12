@@ -308,7 +308,9 @@ pixel/cell and the nearest packaged speaker, `walk <dx> <dy> [count]` performs
 `.` accepted) with a separate center-blocked field,
 `route <speaker-id>` plans a deterministic bounded cardinal route on the same
 12px footprint lattice and prints executable `walk` commands (zero steps at an
-already-unambiguous goal; search limit is distinct from frontier exhaustion), and
+already-unambiguous goal; search limit is distinct from frontier exhaustion);
+`go <speaker-id>` consumes that same plan as explicit product movement and prints
+actual arrival or an unexpected blocked-stop with moved/requested steps, and
 `open` resolves only the nearest speaker within the shared 6-cell rule; an
 equal-distance tie prints `nearest=ambiguous` in status and `open` refuses.
 At the l10_1 commander owner boundary, `save` writes a new schema12 walker-owner profile carrying the exact live walker XY; `load` and an explicit `--walk --resume-checkpoint` startup restore those coordinates page-free after strict owner/geometry validation. `checkpoint-info` also accepts this profile under --walk and prints validated SAVED origin/XY/step plus the owner without installing or adopting anything. Existing schema3 documents remain non-positional. Remote `speaker` selection refuses in this mode. `travel` is supported for the

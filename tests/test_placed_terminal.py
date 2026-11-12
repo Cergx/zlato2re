@@ -315,6 +315,36 @@ class PlacedTerminalTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_walk_go_consumes_shared_plan_and_refuses_without_movement(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.walk_enable()
+        body = session.walk_route('L10.P540_Turbernian_Commander')
+        code, text = _run(session, 'go L10.P540_Turbernian_Commander\n'
+                                  'go L10.P540_Turbernian_Commander\nstatus\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Arrived: speaker=L10.P540_Turbernian_Commander '
+                      'source=2400,1125 endpoint=2448,1125 steps=4', text)
+        self.assertIn('source=2448,1125 endpoint=2448,1125 steps=0', text)
+        self.assertIn('x=2448 y=1125 cell=204,125', text)
+        self.assertEqual((session.walker.x, session.walker.y, session.view), (2448, 1125, None))
+        self.assertIn('walk 1 0 4', body)
+        before = (session.walker.x, session.walker.y, session.view)
+        code, text = _run(session, 'go L10.Nope\ngo\ngo L10.P540_Turbernian_Commander extra\n')
+        self.assertEqual(code, 0)
+        self.assertIn('is not present in the current level', text)
+        self.assertIn('use go <speaker-id>', text)
+        self.assertEqual((session.walker.x, session.walker.y, session.view), before)
+        view = session.walk_open()
+        key = view['phrase_key']
+        code, text = _run(session, 'go L10.P540_Turbernian_Commander\n')
+        self.assertEqual(code, 0)
+        self.assertIn('cannot route while a page is open', text)
+        self.assertEqual(session.view['phrase_key'], key)
+        outside = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        code, text = _run(outside, 'go L10.P540_Turbernian_Commander\n')
+        self.assertEqual(code, 0)
+        self.assertIn('go is available only with --walk', text)
+
     def test_walk_checkpoint_info_is_saved_read_only_and_positional(self):
         import shutil
         import tempfile
