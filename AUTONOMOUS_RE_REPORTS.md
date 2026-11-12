@@ -1,28 +1,29 @@
-<!-- re-reports {"cycle_id":"RE-C215","revision":3,"review_baseline":1950,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C215","revision":4,"review_baseline":1952,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C215 r3/G5/N3 — same walked current/removed schema8 outcome; cycle remains open.
-Cycle baseline1943; review baseline1950; cycle7/10; next1951; review by1953.
-ALL SEVEN COMPLETED starts/report bodies1944–1950 below remain verbatim; no reset.
-R2 inputs archived in reviews/archive/RE-C215/iteration-reports-before-r3.md.
+RE-C215 r4/G5/N1 — SAME walked current/removed schema8 outcome; cycle remains open.
+Cycle baseline1943; review baseline1952; cycle9/10; ONLY next1953, review/close1953
+before1954. ALL NINE COMPLETED starts/report bodies1944–1952 below remain VERBATIM.
+R3 inputs archived in reviews/archive/RE-C215/iteration-reports-before-r4.md.
 
 Checkpoint revise_approach; acceptance_met:false; cycle_closed:false;
-project_complete:false. Original1/2 supported at exercised PORT_ONLY scope:
-passive reunion/order, Restart/fresh offered892 BEFORE Load, fault22 followed
-immediately by identical Load23. Original3/4 remain partial: main derived values
-unasserted, finite origin/Player/dependency/file declarations incomplete; all-read,
-physical/raw/prelaunch/population/typed-successor predicates and named bites absent.
-Independent audit joins49 spans,ten reads/four refusals,47 adjacency,98 maps,
-five payloads,42 current pins/process. Retained17/17 and12 aggregate controls
-are not original acceptance. See reviews/review-RE-C215-r2.md.
+project_complete:false. Original1/2 supported finite PORT_ONLY. Main28032/24,
+reader10084/25: passive reunion/order, Restart/fresh offered892 BEFORE Load,
+consumed fault22 then IMMEDIATE identical Load23; no post-Load offered play claim.
+Original3/4 still PARTIAL despite real main-derived/all-read/raw-slice/path-order
+predicate improvements: duplicate declarations, Player/restored-dependency identity,
+independent exact populations, full launch/pin VALUES, typed pre-index successors
+and exact payload bytes/command/offer joins remain incomplete. Controls14 include
+baseline+11 ordinary records+KeyError23/14, NOT named typed-successor acceptance.
 
-FINAL three available ceiling starts1951–1953; close honestly at10, no rename.
-Parent verifies bridge and reviews/transitions/RE-C215-r2-to-r3.json, aligns
-compact factual NEXT and uses verify-revision/revise NOT activate.
-No reporter/REPORTS reset. C214/prior verdicts unchanged. Background only,
-desktop terminally paused; STOP/mode/pause/owner/roles/authorization unchanged.
-No user-only prerequisite; optimization UNMEASURED.
+R3 consumed2/3 interval starts, not N3 exhaustion. Final r4/N1 reserves the ONE
+remaining hard-ceiling start1953; group all remaining local dependencies before
+one fresh coherent acquisition/controls, then CLOSE HONESTLY at ten. No rename.
+Parent verifies bridge and reviews/transitions/RE-C215-r3-to-r4.json, aligns
+compact factual NEXT, verify-revision/revise NOT activate. No reporter/reset.
+Background only; desktop terminally paused; STOP/mode/pause/owner/roles unchanged.
+No user-only prerequisite; optimization UNMEASURED; C214/prior verdicts frozen.
 
 <!-- re-start {"iteration": 1944, "iteration_id": "Iteration1944", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:08:18.938928+00:00"} -->
 

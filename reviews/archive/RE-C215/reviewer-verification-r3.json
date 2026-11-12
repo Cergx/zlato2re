@@ -1,0 +1,550 @@
+{
+  "scope": "Read-only retained-artifact/source/byte/hash analysis; no product/harness/test/native execution",
+  "processes": {
+    "main": {
+      "pid": 28032,
+      "exit": 0,
+      "commands": 24,
+      "boundaries": 24,
+      "model_keys": 35,
+      "raw_span_bad": [],
+      "all_spans_count_equal": true,
+      "streams_current_hashes_match": true,
+      "startup_matches_prefix_and_hash": true,
+      "full_stream_coverage": true,
+      "last_command": "quit",
+      "stderr_bytes": 0,
+      "read_pairs": [
+        11,
+        17,
+        20,
+        22,
+        23
+      ],
+      "refusal_pairs": [
+        1,
+        7,
+        12
+      ],
+      "pair_mismatches": [],
+      "adjacency_mismatches": [],
+      "prior_offers": 5,
+      "prior_offer_bad": [],
+      "pins": 42,
+      "pins_bad": [],
+      "prelaunch_full_argv_match": true,
+      "prelaunch_cwd_match": true,
+      "prelaunch_pin_values_match": true,
+      "origin_live": true,
+      "walker_live": true,
+      "transitions": [
+        {
+          "i": 12,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-current-A.json",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {},
+          "policy": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "view": null
+        },
+        {
+          "i": 13,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-current-A.json",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {},
+          "policy": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "view": null
+        },
+        {
+          "i": 19,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-current-A.json",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {},
+          "policy": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "view": null
+        },
+        {
+          "i": 21,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-removed-B.json",
+          "members": [],
+          "committed": {
+            "L23_zevfira_povtor": 4.0
+          },
+          "policy": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "view": null
+        }
+      ]
+    },
+    "reader": {
+      "pid": 10084,
+      "exit": 0,
+      "commands": 25,
+      "boundaries": 25,
+      "model_keys": 35,
+      "raw_span_bad": [],
+      "all_spans_count_equal": true,
+      "streams_current_hashes_match": true,
+      "startup_matches_prefix_and_hash": true,
+      "full_stream_coverage": true,
+      "last_command": "quit",
+      "stderr_bytes": 0,
+      "read_pairs": [
+        1,
+        7,
+        13,
+        15,
+        24
+      ],
+      "refusal_pairs": [
+        22
+      ],
+      "pair_mismatches": [],
+      "adjacency_mismatches": [],
+      "prior_offers": 5,
+      "prior_offer_bad": [],
+      "pins": 42,
+      "pins_bad": [],
+      "prelaunch_full_argv_match": true,
+      "prelaunch_cwd_match": true,
+      "prelaunch_pin_values_match": true,
+      "origin_live": true,
+      "walker_live": true,
+      "transitions": [
+        {
+          "i": 6,
+          "command": "open",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {
+            "L23_zevfira_povtor": 4.0,
+            "HeroHasParty": 2.0
+          },
+          "policy": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "view": 15090
+        },
+        {
+          "i": 8,
+          "command": "choose 1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {
+            "L23_zevfira_povtor": 10.0,
+            "HeroHasParty": 2.0
+          },
+          "policy": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "view": null
+        },
+        {
+          "i": 13,
+          "command": "party",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {
+            "L23_zevfira_povtor": 10.0,
+            "HeroHasParty": 2.0
+          },
+          "policy": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "view": null
+        },
+        {
+          "i": 14,
+          "command": "restart",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {},
+          "policy": {
+            "policies": {},
+            "flags": {}
+          },
+          "view": null
+        },
+        {
+          "i": 20,
+          "command": "open",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {},
+          "policy": {
+            "policies": {},
+            "flags": {}
+          },
+          "view": 886
+        },
+        {
+          "i": 21,
+          "command": "choose 1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {},
+          "policy": {
+            "policies": {},
+            "flags": {}
+          },
+          "view": null
+        },
+        {
+          "i": 22,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-current-A.json",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {},
+          "policy": {
+            "policies": {},
+            "flags": {}
+          },
+          "view": null
+        },
+        {
+          "i": 23,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-current-A.json",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "committed": {},
+          "policy": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "view": null
+        }
+      ]
+    }
+  },
+  "files": {
+    "maps": 98,
+    "expected_paths": 12,
+    "bad": []
+  },
+  "payloads": [
+    {
+      "process": "main",
+      "event": "strict_read_payload",
+      "pid": 28032,
+      "path": "C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-current-A.json",
+      "bytes": 1044,
+      "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189",
+      "current_path_size_hash_match": true
+    },
+    {
+      "process": "main",
+      "event": "strict_read_payload",
+      "pid": 28032,
+      "path": "C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-removed-B.json",
+      "bytes": 1049,
+      "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb",
+      "current_path_size_hash_match": true
+    },
+    {
+      "process": "reader",
+      "event": "strict_read_payload",
+      "pid": 10084,
+      "path": "C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-removed-B.json",
+      "bytes": 1049,
+      "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb",
+      "current_path_size_hash_match": true
+    },
+    {
+      "process": "reader",
+      "event": "strict_read_payload",
+      "pid": 10084,
+      "path": "C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-current-A.json",
+      "bytes": 1044,
+      "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189",
+      "current_path_size_hash_match": true
+    },
+    {
+      "process": "reader",
+      "event": "strict_read_payload",
+      "pid": 10084,
+      "path": "C:\\re\\zlato2re\\runs\\iteration1952-c215\\canonical-r3\\companion-current-A.json",
+      "bytes": 1044,
+      "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189",
+      "current_path_size_hash_match": true
+    }
+  ],
+  "controls": [
+    {
+      "name": "base",
+      "exit": 0,
+      "failures": []
+    },
+    {
+      "name": "A_eq_B",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "B_removed_schema8",
+          "passed": false,
+          "detail": "1044B"
+        },
+        {
+          "check": "A_B_byte_distinct",
+          "passed": false,
+          "detail": "A05d6a292 B05d6a292"
+        },
+        {
+          "check": "strict_payload_A_B_hashes",
+          "passed": false,
+          "detail": "5 events"
+        },
+        {
+          "check": "exact_payload_path_order_multiplicity",
+          "passed": false,
+          "detail": "main A,B; reader B,A,A"
+        }
+      ]
+    },
+    {
+      "name": "fault_missing",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "writer_pre_replace_fault_retry",
+          "passed": false,
+          "detail": "boundary12/13"
+        }
+      ]
+    },
+    {
+      "name": "read_fault_missing",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "reader_companion_read_fault_retry_once",
+          "passed": false,
+          "detail": "A payload restored; boundary20/21 equal;22 installs"
+        }
+      ]
+    },
+    {
+      "name": "decl_party",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "finite_companion_state_declaration",
+          "passed": false,
+          "detail": "main initial and reader B"
+        }
+      ]
+    },
+    {
+      "name": "decl_callable",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "finite_companion_state_declaration",
+          "passed": false,
+          "detail": "main initial and reader B"
+        }
+      ]
+    },
+    {
+      "name": "reader_decl_party",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "reader_own_launch_declaration",
+          "passed": false,
+          "detail": "reader pre-state"
+        }
+      ]
+    },
+    {
+      "name": "main_decl_seed",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "finite_companion_state_declaration",
+          "passed": false,
+          "detail": "main initial and reader B"
+        }
+      ]
+    },
+    {
+      "name": "payload_path",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "strict_payload_A_B_hashes",
+          "passed": false,
+          "detail": "5 events"
+        },
+        {
+          "check": "exact_payload_path_order_multiplicity",
+          "passed": false,
+          "detail": "main A,B; reader B,A,A"
+        }
+      ]
+    },
+    {
+      "name": "unsampled_read",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "all_command_adjacency",
+          "passed": false,
+          "detail": "main/reader"
+        },
+        {
+          "check": "all_actual_read_pairs_preserve_state",
+          "passed": false,
+          "detail": "all read commands"
+        }
+      ]
+    },
+    {
+      "name": "missing_successor",
+      "exit": 2,
+      "failures": [
+        {
+          "check": "artifact_structure",
+          "passed": false,
+          "detail": "KeyError: 23"
+        }
+      ]
+    },
+    {
+      "name": "loadA_state",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "main_load_A_then_B_changed_state",
+          "passed": false,
+          "detail": "A19/B21"
+        },
+        {
+          "check": "all_command_adjacency",
+          "passed": false,
+          "detail": "main/reader"
+        }
+      ]
+    },
+    {
+      "name": "reader_pre_party",
+      "exit": 1,
+      "failures": [
+        {
+          "check": "passive_reader_B_before_open",
+          "passed": false,
+          "detail": "reader pre"
+        },
+        {
+          "check": "reader_own_launch_declaration",
+          "passed": false,
+          "detail": "reader pre-state"
+        },
+        {
+          "check": "finite_companion_state_declaration",
+          "passed": false,
+          "detail": "main initial and reader B"
+        }
+      ]
+    },
+    {
+      "name": "missing_boundary",
+      "exit": 2,
+      "failures": [
+        {
+          "check": "artifact_structure",
+          "passed": false,
+          "detail": "KeyError: 14"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "main_derived_match": true,
+    "master_reader_derived_match": true,
+    "reader_own_derived_match": true,
+    "main_file_contract_matches_pre_state": true,
+    "reader_file_contract_matches_pre_state": true
+  },
+  "recorded_utc": "2026-11-12T13:26:50.953954+00:00",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "original_acceptance": {
+    "1": "Supported at exercised spatial PORT_ONLY scope, with unchanged inherited 193-test basis; not exhaustive context/native world acceptance.",
+    "2": "Supported finite passive B resume, actual walking/open15090 add-back, offered continuation/order, Restart/fresh offered892 before Load, Quit/EOF.",
+    "3": "Partial: 35-key projection, new origin/presence/main-derived/file declarations and all-read equality improve proof, but duplicate values and Player/restored-dependency identities remain unasserted or unobserved without explicit finite exclusions.",
+    "4": "Partial: raw span equality and exact path sequence now asserted; typed/population/dependent guards, exact launch/pin value and bytes/command payload joins and named controls remain incomplete."
+  },
+  "remaining_ceiling_starts": 1,
+  "next_iteration": 1953,
+  "retained_verifier": {
+    "reported_passed": 22,
+    "actual_all_read_predicate": true,
+    "actual_raw_slice_predicate": true,
+    "actual_main_derived_predicate": true,
+    "reader_prelaunch_compares_pin_values": false,
+    "missing_successor_pre_index_guard": false,
+    "missing_successor_detail": "KeyError: 23",
+    "same_cardinality_independent_path_control": false,
+    "malformed_nested_type_control": false
+  }
+}

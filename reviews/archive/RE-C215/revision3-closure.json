@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C215",
+  "revision": 3,
+  "next_revision": 4,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-12T13:31:11.788819+00:00",
+  "baseline_iteration": 1943,
+  "old_review_baseline": 1950,
+  "old_review_budget": 3,
+  "old_interval_started": 2,
+  "next_review_baseline": 1952,
+  "next_review_budget": 1,
+  "cycle_started_iterations": 9,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 1,
+  "preserved_iterations": [
+    1944,
+    1945,
+    1946,
+    1947,
+    1948,
+    1949,
+    1950,
+    1951,
+    1952
+  ],
+  "iteration_range": [
+    1944,
+    1952
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1944,
+      "iteration_id": "Iteration1944",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:08:18.938928+00:00"
+    },
+    {
+      "iteration": 1945,
+      "iteration_id": "Iteration1945",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:37:01.442316+00:00"
+    },
+    {
+      "iteration": 1946,
+      "iteration_id": "Iteration1946",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:42:15.399148+00:00"
+    },
+    {
+      "iteration": 1947,
+      "iteration_id": "Iteration1947",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:46:03.629407+00:00"
+    },
+    {
+      "iteration": 1948,
+      "iteration_id": "Iteration1948",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T12:56:31.927923+00:00"
+    },
+    {
+      "iteration": 1949,
+      "iteration_id": "Iteration1949",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:01:02.064921+00:00"
+    },
+    {
+      "iteration": 1950,
+      "iteration_id": "Iteration1950",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:04:50.980846+00:00"
+    },
+    {
+      "iteration": 1951,
+      "iteration_id": "Iteration1951",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:17:21.746935+00:00"
+    },
+    {
+      "iteration": 1952,
+      "iteration_id": "Iteration1952",
+      "cycle_id": "RE-C215",
+      "started_utc": "2026-11-12T13:22:39.452652+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1944,
+      "iteration_id": "Iteration1944",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "3035c0dcd8a1c969ee5e244b8b2961d99b5767d1be8788e2dd3bf1a533be69ef"
+    },
+    {
+      "iteration": 1945,
+      "iteration_id": "Iteration1945",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "88bff865072b8ac874edd55179c378ad45e297f51d1abf489febd485aeb232b4"
+    },
+    {
+      "iteration": 1946,
+      "iteration_id": "Iteration1946",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "18f292f334e7292864d1d02d9b2abaf5f4bd9d4fde4e209c1aa2fb9ff59b706e"
+    },
+    {
+      "iteration": 1947,
+      "iteration_id": "Iteration1947",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "87a67c773310db246f7d2adf56b926c1ace9d8fe8b6bb8df0b3084a9268abda4"
+    },
+    {
+      "iteration": 1948,
+      "iteration_id": "Iteration1948",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "f499ce7cb6bc10d380b8305a11657efa685a7a9dbdf386da878bc2216dc6999b"
+    },
+    {
+      "iteration": 1949,
+      "iteration_id": "Iteration1949",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "9b673a2174386819cc833224be08ce68bb6ce879ea8671e4aa84cdf3946f5a4a"
+    },
+    {
+      "iteration": 1950,
+      "iteration_id": "Iteration1950",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "1937aec20423ef00ea2116b6d6474cbc9d69c8d6fee216068c92e34e536a4540"
+    },
+    {
+      "iteration": 1951,
+      "iteration_id": "Iteration1951",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "0262261895e0901fb2c239cf331e65e3df02c9bbc4b698c23b522eeba22a534c"
+    },
+    {
+      "iteration": 1952,
+      "iteration_id": "Iteration1952",
+      "cycle_id": "RE-C215",
+      "outcome": "completed",
+      "body_sha256": "4d0a423c052e2762fff674920d218323d2ed58bf1f92eb741447b63622a37425"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C215/task-plan-r3.md",
+      "sha256": "e63fbb61a1cace3817ed60eb9602174ac8ca76399d8951955fa3f2db9e2005cc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C215/iteration-reports-before-r4.md",
+      "sha256": "0e92c6179822e700db1297b3fb4032c45dbcee2b99cb0b1135e886d687add06a"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C215/global-plan-before-r4.md",
+      "sha256": "af1b37e581dc7788cb1832d2dd668341b134d4c6b6652261cfb3798cc7e4b6d8"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C215/user-actions-before-r4.md",
+      "sha256": "779fc260b9ce42f2c7b8d75004d8cb1cf41a2c67fd668ec6151a8a776deecc87"
+    }
+  ],
+  "review_path": "reviews/review-RE-C215-r3.md",
+  "review_sha256": "2580944c75e97e984f7c4e301c3822cf44f137ddaefa4247b1baa5cab8d593c7",
+  "audit": {
+    "path": "reviews/archive/RE-C215/reviewer-verification-r3.json",
+    "sha256": "f48ae91aa18cd0d434d20402efd2d23e04bdc3f33c27845ce7dace6eacbbd37c"
+  },
+  "original_acceptance": {
+    "1": "Supported at exercised spatial PORT_ONLY scope, with unchanged inherited 193-test basis; not exhaustive context/native world acceptance.",
+    "2": "Supported finite passive B resume, actual walking/open15090 add-back, offered continuation/order, Restart/fresh offered892 before Load, Quit/EOF.",
+    "3": "Partial: 35-key projection, new origin/presence/main-derived/file declarations and all-read equality improve proof, but duplicate values and Player/restored-dependency identities remain unasserted or unobserved without explicit finite exclusions.",
+    "4": "Partial: raw span equality and exact path sequence now asserted; typed/population/dependent guards, exact launch/pin value and bytes/command payload joins and named controls remain incomplete."
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "next_iteration": 1953,
+  "review_by_iteration": 1953
+}

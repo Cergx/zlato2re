@@ -1,3 +1,45 @@
+# Autonomous RE global plan (2026-11-12 — RE-C215 r3 checkpoint; final r4/N1)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+ALL NINE COMPLETED starts/reports1944–1952 preserved verbatim at9/10,
+baseline1943. R3 used2/3 interval starts; pending acceptance review now reserves
+the ONLY remaining start1953 under r4/G5/N1, review baseline1952. Mandatory honest
+closure/reselection after1953/before1954; no extension at ten or renamed proof.
+No cycle close/reset/activation/reporter at this revision.
+
+Main28032/24 and reader10084/25 preserve schema8 A1044B/current/code0flag1,
+B1049B/removed/result3/committed4, changed-state mover-preserving Loads, passive
+outside/walk/open15090 add-back/offered order, Restart/fresh offered892 BEFORE
+Load, real decoded fault22 then IMMEDIATE identical Load23 and Quit/EOF.
+Writer pre-replace fault12 restores exact binding, identical Save13 replaces87B.
+Original1/2 supported PORT_ONLY,3/4 partial; no post-Load offered play claim.
+
+Independent49 physical+decoded spans/startup/full coverage,ten prior offers,
+ten reads/four refusals,47 adjacencies,98 exact12-path maps/A+B lifecycles,five
+ordered exact payloads,42 current pins/process and actual full launch values
+join. Both own file declarations match pre-state. Main-derived/all-read/raw-slice/
+path-sequence predicates are now real, not complete original acceptance.
+
+Missing finite Player/restored-dependency identities or exclusions; duplicate
+unasserted declaration fields; exact independent declaration/before-file sets/
+sentinel digest join; full launch/pin VALUES and actual child association;
+typed nested/population/successor guards before indexing, payload bytes/command/
+offer/raw coverage predicates. Controls14=baseline+11 ordinary records+TWO
+caught KeyErrors23/14. Unsampled read validly bites all-read; wrong payload path
+still has inconsistent hash. No same-size independent path/nested-type control.
+
+Eight harness-only starts after initial integration demonstrate fragmentation;
+optimization UNMEASURED. Final1953 groups finite observer+contract+verifier
+before one fresh connected acquisition and narrow named controls. At ten close
+honestly, even partial. No new schema/XY/native world/full-subsystem demand.
+
+Review reviews/review-RE-C215-r3.md; audit/revision3-closure and verbatim inputs
+under reviews/archive/RE-C215/. Ready reviews/transitions/RE-C215-r3-to-r4.json;
+parent verify bridge/revision, compact factual STATE/NEXT, revise NOT activate.
+193/193 since1944 unchanged; reviewer ran no product/harness/test/native/research
+or agent. Desktop paused; STOP/mode/pause/owner/roles unchanged; no user-only
+blocker. C214/prior verdicts and all pre-existing history bytes preserved.
+
 # Autonomous RE global plan (2026-11-12 — RE-C215 r2 checkpoint; final same-cycle r3)
 
 Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.

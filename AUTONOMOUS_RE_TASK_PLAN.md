@@ -1,117 +1,94 @@
-<!-- re-plan {"cycle_id":"RE-C215","revision":3,"status":"active","type":"spatial current and removed companion checkpoints with ordinary walking reunion","global_milestone":"G5","baseline_iteration":1943,"review_baseline":1950,"N":3,"latest_review":"reviews/review-RE-C215-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C215","revision":4,"status":"active","type":"spatial current and removed companion checkpoints with ordinary walking reunion","global_milestone":"G5","baseline_iteration":1943,"review_baseline":1952,"N":1,"latest_review":"reviews/review-RE-C215-r3.md"} -->
 
-# RE-C215 r3 — Complete the finite walking companion transaction
+# RE-C215 r4 — Final finite companion transaction interval
 
 ## Outcome and accounting
 
-Same outcome: ordinary l2_2_1 walking earns existing strict schema8 current A
-and removed retained-order B; discriminating walk Load preserves the mover;
-a distinct production B reader remains passive outside, walks to authored
-reunion, changes an order, Restarts and executes fresh offered play.
-No new schema/profile, persisted XY, native AI, world save or natural recruitment.
+UNCHANGED outcome: ordinary l2_2_1 walking earns existing strict schema8 current A
+and removed retained-order B; discriminating walk Load preserves the mover; a
+distinct production B reader starts passive outside, walks to authored reunion,
+changes an order, Restarts and executes fresh offered play. No new profile/schema,
+persisted XY, native AI/world save or natural recruitment.
 
-G5; cycle baseline1943; review baseline1950; N3 permits1951–1953, next1951,
-review by1953/before1954. ALL SEVEN COMPLETED starts/reports1944–1950 remain
-verbatim at7/10. This is the FINAL available interval: three ceiling starts,
-including any failed/interrupted work. Close honestly at ten; never rename this
-outcome or start a successor to finish its proof. Review earlier if achieved.
-R2 is superseded, not a closed cycle; no REPORTS reset, activation or reporter.
+G5; cycle baseline1943; review baseline1952; N1 permits ONLY1953. ALL NINE
+COMPLETED starts/reports1944–1952 remain verbatim at9/10. Review/close after1953,
+before1954, including any failed/interrupted result. R3 consumed2/3 interval
+starts; this is a pending acceptance checkpoint, NOT an exhausted N3 or extra
+allowance. One ceiling start remains. NO extension at ten, renamed proof cycle,
+accounting reset or new user gate. R3 superseded, not closed; no reporter/reset.
 
-## Supported behavior and concrete remaining defects
+## Actual behavior and remaining local defects
 
-Latest main24732/24 earns A1044B current/code0/flag1 and B1049B removed/result3/
-committed4. Main Load A/B installs represented state page-free, retaining XY.
-Reader27212/25 resumes B passive outside, four steps/open15090 adds one member,
-offered15088 and code1/flag1 execute. Restart14/fresh15 precedes walk/open886/
-offered892 at20/21 BEFORE Load. Real companion decoder22 restores its exact
-callable before raising; VERY NEXT identical Load23 installs A, party24/Quit25.
-Writer fault12/immediate identical Save13 preserves then replaces87B sentinel.
+Main28032/24 authors A1044B current/code0flag1 and B1049B removed/result3/
+committed4; Loads19/21 page-free/mover preserved. Reader10084/25 passive B;
+four steps/open15090 add one, offered15088 then code1flag1; Restart14/fresh15,
+open886/892 at20/21 BEFORE Load. Consumed companion fault22 restores exact binding;
+VERY NEXT identical Load23 installs A, party24/Quit25. Writer fault12 preserves87B
+sentinel then identical Save13 publishes A. Original1/2 exercised supported,
+original3/4 PARTIAL. No new product defect/user-only prerequisite established.
 
-Original1/2 supported at exercised PORT_ONLY scope. Original3/4 remain PARTIAL.
-Independent review joins49 physical+decoded spans,ten prior offers,ALL ten reads
-and four refusals,47 adjacency joins,98 exact12-path maps,five exact payloads,
-42 current matching pins/process. These observations are NOT the retained17/17
-predicates. Canonical controls12 = one baseline+ten ordinary record mutations+
-one caught KeyError14. No new product defect or user-only prerequisite established.
+Independent49 physical/decoded spans,ten prior offers,ten reads/four refusals,
+47 adjacency joins,98 exact12-path maps/five exact payloads/42 current pins per
+process match35 model keys. Actual prelaunch full argv/cwd/pin values and both
+own file declarations match. Main-derived comparison, all-read equality, raw slice
+comparison and payload path/order sequence are NOW real retained predicates.
+These improvements do not cure the remaining concrete gaps:
 
-Specific gaps to finish TOGETHER before another acquisition:
+- Declare relevant actual Player/restored dependency identities or explicit
+  source-backed exclusions. Presence/alias is not Player identity. Owner absent:
+  no owner RNG or native-world inventory required.
+- Collapse duplicate declaration fields into ONE finite contract (or verify every
+  retained duplicate). Main sentinel SHA must match observed initial file, not
+  merely a87B length. Compare both processes' exact independent twelve-path file
+  contracts to prelaunch/pre-state; all before AND after maps, values and absences.
+- Main/reader prelaunch compare complete argv/cwd/pin VALUES and actual child
+  startup, not two tokens/pin names. Verify current before/after pins, not just
+  producer pins_stable. Assert payload bytes/path/order/command occurrence and
+  every raw span/size/hash/offset/coverage/startup/offer/boundary/Quit/EOF join.
+- Guard exact declared keys/types/ordered source+receiver populations and every
+  required boundary/successor BEFORE indexing. bnd() must not hide duplicates.
+  A caught KeyError is not a typed artifact assertion. No generic framework.
+- Controls14=baseline+11 ordinary records+2 caught KeyErrors. missing_successor
+  is KeyError23; missing_boundary KeyError14. payload_path retains B hash on A
+  path. Same-size independent set/path and malformed nested-type named controls
+  remain absent. unsampled_read validly bites all-read plus adjacency.
 
-- verify.py never compares declaration.derived.main (nor its reader duplicate)
-  to live pre-state; only reader's own derived_initial participates. Both actual
-  values match independently. Do not claim main declaration completeness from17/17.
-- Snapshot observes live scene/start and Player.scene id, not actual
-  walk_origin_scene, Player object identity, walk_mode or optional prepared-
-  geometry absence; only publish callable is observed. Bind relevant actual
-  identities/restored dependencies for this route, or justify a concrete immutable
-  exclusion. Owner is absent: no owner RNG/world inventory demand.
-- Declaration files do not declare complete path/bytes/hash/status for all ten
-  configured saves+A/B; prelaunch records A/B existence only. A sentinel bytes/
-  SHA and reader A/B fields are not compared. Some duplicated declaration fields
-  remain unasserted. Use one exact finite contract, not decorative duplicate fields.
-- all_save_load_refusal_pairs checks four selected refusals, not ten read pairs.
-  all_physical_spans_present counts spans and nonempty streams; it does not join
-  any bytes. prelaunch_pins_argv checks only main pin names/two argv tokens.
-  strict_payload_A_B_hashes checks five allowed paths/current hashes, not exact
-  per-event path/order/bytes/command. File keys are after-only. Schema/types/
-  ordered receiver/source populations and successors are indexed before guarding.
-- payload_path changes B's path to A while retaining B's hash: failure is
-  path-content hash inconsistency, NOT an expected-path-population bite.
-  missing_boundary catches KeyError14, not a pre-index successor predicate.
-  Same-cardinality wrong expected key/path, otherwise-unsampled read preservation,
-  and typed dependent/successor controls are still absent.
+Read reviews/review-RE-C215-r3.md and its reviewer-verification-r3.json for exact
+source locations/observations. Optimization UNMEASURED; eight harness-only starts
+after initial integration demonstrate fragmentation, not a product speed gain.
 
-## Necessary concrete reuse
+## Necessary reuse and one grouped execution milestone
 
-Reuse replay/placed_terminal.py walk_companion_context, walk_require_save_context,
-walk_require_commander, walk_enable/walk_restart and ordinary run/main Save/Load;
-replay/placed_session.py existing companion save/resume/admission/delivery;
-replay/placed_checkpoint.py strict schema8 and atomic writer/decoder.
-Preserve l10 owner/journey behavior and existing unsupported-context guards.
+Reuse replay/placed_terminal.py walk_companion_context/walk_require_save_context/
+walk_require_commander/walk_enable/walk_restart and existing run/main Save/Load;
+placed_session companion save/resume/admission/delivery and placed_checkpoint
+strict schema8/atomic writer/decoder. Preserve l10 owner/journey contracts.
+Freeze runs/iteration1952-c215 and ALL prior canonical/control/evidence paths;
+use a NEW project-local directory. Regression basis unchanged193/193 since1944.
 
-Read reviews/review-RE-C215-r2.md and
-reviews/archive/RE-C215/reviewer-verification-r2.json; retain r1 review/verdict.
-Reuse runs/iteration1950-c215 as READ-ONLY leads, not a run destination.
-Freeze1944–1950 canonical/controls, C214 and all prior verdicts. New project-local
-run paths only. Source-backed add-back is open15090, NOT reply15088.
-Current regression basis remains193/193 in553.386s since1944, not a new test run.
-Legacy leads read-only only when concrete touched code requires them.
+In ONE substantive1953 start:
 
-## Dependent execution — grouped milestones, not one field per start
+1. Finish finite observer/contracts AND all listed verifier dependencies BEFORE
+   acquiring again. Use a local staged shape/population/successor gate before any
+   dependent indexed assertion. Remove decorative duplicates or verify them.
+   Correct copied metadata/companion-decoder cleanup guard; retire unused copied
+   l10 probes/reader_driver without executing them. Pin final predicate helpers.
+2. ONE fresh ordinary writer+production reader preserves earned A/B, outside and
+   open-page refusals, changed-state Loads, passive B approach/open15090 reunion,
+   offered order change, Restart/fresh offered execution BEFORE Load, reached
+   writer/read faults with exact restoration and IMMEDIATE identical retries,
+   public state/Quit/EOF. Passive observation; no rollback, speaker/roster/policy
+   injection or XY/radius fix. Product edits only for a reproduced consumer defect.
+3. Narrow record controls prove exact named dimensions: same-size wrong independent
+   key/path with internally consistent payload hash/bytes; malformed nested type;
+   missing consumed successor fails its guard, not a catch-all; preserve valid
+   all-read bite. Inspect ALL failure details; retain old invalid attempts as such.
+   Baseline separate. No broad fault campaign, new proof schema or hash finalizer.
 
-1. **Finish the existing finite consumer observer/declaration AND verifier.**
-   Enumerate exact relevant keys/types/source/receiver/file populations once,
-   bind their actual values and justified exclusions; declare each process before
-   its Popen and verify every declared value. Include actual invocation, delivery/
-   presentation, absent owner/entry/handles, origin+live scene/Player and restored
-   dependencies. Validate both launch argv/cwd/pins/statuses and current pin values.
-   Stage shape and required-successor validation BEFORE dependent accesses.
-   Assert all actual read/refusal pairs across the finite projection, all command
-   adjacency, complete startup/input/output/Quit/EOF physical/decoded joins, prior
-   offers and exact payload occurrence/path/bytes/hash/command. Correct copied
-   revision1 metadata and wrong joint-decoder cleanup guard; retire inactive l10
-   probes/reader_driver rather than running them. No generic framework.
-2. **Acquire ONE new coherent ordinary writer+reader after finalizing those
-   dependencies.** Preserve supported A/B authoring, changed-state loads, outside/
-   open-page refusals, nonvacuous writer fault→immediate identical retry, passive
-   B launch/walk/reunion/order, Restart/fresh offered execution BEFORE Load,
-   consumed decoder fault→immediately identical Load/public state/Quit/EOF.
-   If post-Load offered continuation is claimed, actually execute it; current
-   final reader ends party24/Quit25, not a post-Load open. Observe passively; no
-   rollback, direct speaker selection, roster/policy injection or XY/radius fix.
-   Product changes only for a demonstrated intended-consumer defect.
-3. **Prove the named finite predicates with narrow retained record controls.**
-   Same-size wrong independent key/path and expected occurrence (keep payload
-   content/hash internally consistent), one otherwise-unsampled read changed
-   only on one side, malformed nested type and missing consumed successor.
-   Require the named predicate, not adjacent count/hash/continuity/catch-all;
-   inspect ALL failure details and retain failed attempts honestly.
-   Baseline separate; no broad mutation campaign, new proof-only schema, or
-   per-field/hash finalizer. Review immediately on actual original acceptance.
-
-These are dependent work groups, not mandatory separate starts or a quota.
-Finish all reachable dependencies in one substantive milestone when possible;
-local harness repairs/queries need no new strategic review. Do not reacquire
-the same route separately for a field, then a hash, then a declaration.
+These are dependent parts of ONE milestone, not starts. Local repairs/queries
+need no strategic review. At the resulting hard ceiling close honestly completed/
+partial/blocked and select a genuinely different playable outcome; do not rename
+remaining proof. No optional post-Load continuation demand: if claimed, execute it.
 
 ## Observable acceptance — unchanged original finite scope
 
@@ -134,19 +111,18 @@ the same route separately for a field, then a hash, then a declaration.
    successors before indexing; narrowly named controls fail as artifact assertions,
    not harness crashes. Tests do not replace ordinary walking acceptance.
 
-## Boundaries and review
+## Boundaries and parent handoff
 
 BACKGROUND ONLY; desktop terminally paused: no Tk/game/DXWnd/focus/input/capture/
-native-memory/debugger/audio or renewed attempt. Machine roots through host_paths;
-verify every intentional destination under resolved project_root/outside protected
-roots. No external cleanup/resource swap/full copy. No l2 blocked-return/landing/
-P72 hunt, owner/world/XY serialization, AI/commerce/equipment/combat/quest engine.
-No native-world/full-subsystem declaration or retrospective acceptance demand.
+native-memory/debugger/audio/renewed attempt. Resolve roots with host_paths;
+check every intentional destination under project_root/outside protected roots.
+No external cleanup/full copy/resource swap, l2 landing/blocked return/P72 hunt,
+owner/world/XY serialization, AI/commerce/equipment/combat/quest engine or demand
+for full-subsystem/native-world parity. Original prior verdicts remain frozen.
 
-Review by1953/before1954, or earlier achieved outcome/materially invalidated route/
-necessary protected-file change/repeated equivalent failures without useful
-in-plan alternative. Ten-start ceiling forces honest closure/reselection.
-STOP/mode/pause/owner/roles/standing authorization unchanged; only operator clears
-STOP. No new user gate; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
-Optimization UNMEASURED; project_complete:false. Parent alone aligns compact
-STATE/NEXT/status, verifies bridge+revision, and applies revise NOT activate.
+Review after1953/before1954; immediate safety stops remain. STOP/mode/pause/owner/
+roles/authorization unchanged; only operator clears STOP. No user-only blocker;
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. project_complete:false.
+Parent alone preserves Iteration1952/history/lessons/compact sole NEXT, verifies
+bridge+revision receipt reviews/transitions/RE-C215-r3-to-r4.json, applies revise
+NOT activate. No closed-cycle reporter yet. Ready receipt is not execution proof.
