@@ -198,3 +198,27 @@ Session-internal derived maps/text are not exposed by the current observer and
 remain source-pinned exclusions; PORT_ONLY; no new schema/XY/world parity;
 optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1950, "iteration_id": "Iteration1950", "cycle_id": "RE-C215", "started_utc": "2026-11-12T13:04:50.980846+00:00"} -->
+
+<!-- re-report {"iteration": 1950, "iteration_id": "Iteration1950", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "1937aec20423ef00ea2116b6d6474cbc9d69c8d6fee216068c92e34e536a4540"} -->
+# Iteration1950 — Derived-state digests in declarations
+
+**Cycle:** RE-C215 r2/G5/N3. **Outcome:** completed.
+
+## Harness
+
+Snapshot now includes stable digests over counts, persons, rows, texts, text_blobs
+and session. A prelaunch l2_2_1 probe supplies the expected digests for both
+main and reader declarations; verifier matches pre-run derived identity.
+
+## Consumer
+
+Main24732/24; reader27212/25; A1044B/B1049B unchanged; verifier17/17; controls12/12
+byte-identical; product/tests unchanged (193/193 in553.386s).
+
+## Limits
+
+Derived maps are digest-bound at pre-run identity, not expanded per entry.
+PORT_ONLY; no new schema/XY/world/native parity; optimization UNMEASURED.
+<!-- /re-report -->
