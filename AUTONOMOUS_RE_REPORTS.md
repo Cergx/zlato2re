@@ -171,3 +171,35 @@ PORT_ONLY entry re-entry; no new schema/world/native parity. Prelaunch/full
 dimensions/all-pair guards bounded; manifest after exit. r1 raw overwrite recorded.
 Desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1939, "iteration_id": "Iteration1939", "cycle_id": "RE-C214", "started_utc": "2026-11-12T08:07:43.282482+00:00"} -->
+
+<!-- re-report {"iteration": 1939, "iteration_id": "Iteration1939", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "529cfbfb91d08f2ef64fbbe55f3bd1a2c0c44faf4d559dc08835597f3d76e4e8"} -->
+# Iteration1939 — R5 harness declaration and all-process A+B envelope
+
+**Cycle:** RE-C214 r5/G5/N3. **Outcome:** completed.
+
+## Change
+
+Removed the obsolete HARNESS main_child write of `self.resume_preparation`.
+The geometry-fault record now binds the actual restored receiver/function and
+reports `obsolete_hook_present=false`. Reader and explicit receive exact A+B
+maps. A prelaunch manifest is retained before Popen. Verifier adds exact A+B
+maps for every boundary in all processes, strict `read_payload` exact A
+path/bytes/SHA per consumer (2/1/1), contiguous/adjacency joins, distinct
+PID/pin populations, and a prelaunch binding check.
+
+## Actual consumer
+
+Main19440/556 earns A2027B/B2041B, writer fault/retry, read geometry
+fault/retry, Load283 entry312,2493/no page/scalar1, P552/return7645=2/Restart/
+fresh/Quit. Reader16660/483 passive; explicit4168/10 outside. 1049 spans,42
+pins, verifier13/13, controls29/29. No product/test change; prior product
+191/191 remains the unchanged measurement.
+
+## Limits
+
+Ordinary Save refusal/schema3 and the full finite declaration remain absent;
+criteria1/3 partial. PORT_ONLY; no new schema/world/native parity; optimization
+UNMEASURED.
+<!-- /re-report -->

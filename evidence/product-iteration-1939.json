@@ -1,0 +1,40 @@
+{
+  "iteration": 1939,
+  "cycle_id": "RE-C214",
+  "revision": 5,
+  "recorded_utc": "2026-11-12T09:10:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1939},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {"files": [], "note": "Harness/verifier-only r5 milestone; accepted product local preparation and callback behavior unchanged."},
+  "measured": {
+    "main": {"pid": 19440, "exit": 0, "commands": 556, "route": "Earned A2027B/scalar1, writer fault/retry, first P552 open normal, read geometry fault/retry, Load283 entry/no page/receipt retired, P552/return7645=2/Restart/fresh/Quit."},
+    "reader": {"pid": 16660, "exit": 0, "commands": 483},
+    "explicit": {"pid": 4168, "exit": 0, "commands": 10},
+    "documents": {
+      "A": {"bytes": 2027, "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"},
+      "B": {"bytes": 2041, "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"},
+      "distinct": true
+    },
+    "harness_repairs": [
+      "Obsolete main_child self.resume_preparation assignment removed; fault records actual bound receiver, real function, restored class callback and obsolete_hook_present=false.",
+      "Reader and explicit now receive exact A+B file maps, so every command boundary in all three processes contains ten saves + A+B.",
+      "Prelaunch.json is retained in canonical before Popen with iteration/cycle/argv/cwd/expected_files/pins/env and is bound by verifier.",
+      "Verifier asserts exact A+B maps every boundary, strict_read_payload exact A path/bytes/SHA per consumer (2/1/1), contiguous sequences and all adjacent before/after joins, and distinct PID/pin populations.",
+      "Control copies rewrite only JSON path fields, never raw spans; base and mutations preserve byte-identical canonical streams."
+    ],
+    "artifacts": {
+      "new_directory": "runs/iteration1939-c214-r5/",
+      "spans": "Main556 + reader483 + explicit10 = 1049.",
+      "pins": "42 per process.",
+      "verifier": {"passed": 13, "failures": 0},
+      "controls": {"count": 29, "all_passed": true, "composition": "one baseline plus twenty-eight record mutations", "canonical_byte_identical": true},
+      "tests": "No product/test change this iteration; unchanged product previously measured 191/191 in 556.019s at Iteration1938."
+    },
+    "limits": [
+      "Ordinary open/outside/unsupported Save refusal and schema3 preservation remain absent from the actual-main acquisition; original criterion1 stays partial.",
+      "Full finite 27-key-plus declaration remains incomplete; criterion3 stays partial.",
+      "No new schema/profile/XY/world/native parity; PORT_ONLY; optimization UNMEASURED."
+    ]
+  }
+}
