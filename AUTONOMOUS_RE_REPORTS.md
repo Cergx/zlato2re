@@ -25,3 +25,11 @@ Added strict schema13 profile wrapping unchanged schema8 companion roster/result
 
 Held main gave A current code1 at1248,567 and B removed result3/order1 at1248,579 with discriminating Loads. Writer fault preserved sentinel then retried; reader fault refused decode and geometry then third identical Load restored579. Distinct checkpoint-only reader observed B page-free, opened reunion15090, took15088, changed order via offered4391/4462/568 to code0flag1, Restarted to1200 and opened fresh886/offered play. Main30384/20, writer24424/4, reader_fault30284/8, reader30592/20; verifier9/9;controls3/3; tests201/201 retained. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1974, "iteration_id": "Iteration1974", "cycle_id": "RE-C223", "started_utc": "2026-11-12T18:44:09.909631+00:00"} -->
+
+<!-- re-report {"iteration": 1974, "iteration_id": "Iteration1974", "cycle_id": "RE-C223", "outcome": "completed", "body_sha256": "6c684cce1c033bb49131fee22aaeeaf9caf95546fc442b6760d614a78aa2c610"} -->
+# Iteration1974 — Schema13 refusal/startup envelope
+
+Added focused regressions: explicit matching schema13 startup restores B exact, mismatching level refuses with exit2, off-lattice and blocked documents refuse without install. Current harness recanonicalized with prelaunch declaration: main29980/20, reader13224/20; verifier10/10; controls3/3; full tests pending. PORT_ONLY.
+<!-- /re-report -->

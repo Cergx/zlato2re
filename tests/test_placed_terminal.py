@@ -388,6 +388,47 @@ class PlacedTerminalTest(unittest.TestCase):
             code, text = _run(outside, 'dismiss\nload "%s"\nquit\n' % b)
             self.assertEqual(code, 0)
             self.assertIn('walker companion profile requires --walk', text)
+            # Explicit matching context works; mismatching context refuses.
+            output = io.StringIO()
+            with patch('sys.stdin', io.StringIO('status\nquit\n')), \
+                    contextlib.redirect_stdout(output):
+                code = placed_terminal.main(
+                    ['--walk', '--level', 'l2_2_1', '--x', '110', '--y', '63',
+                     '--resume-checkpoint', b])
+            self.assertEqual(code, 0)
+            self.assertIn('x=1248 y=579', output.getvalue())
+            output = io.StringIO()
+            with patch('sys.stdin', io.StringIO('quit\n')), \
+                    contextlib.redirect_stdout(output), \
+                    contextlib.redirect_stderr(output):
+                code = placed_terminal.main(
+                    ['--walk', '--level', 'l10_1', '--x', '210', '--y', '125',
+                     '--resume-checkpoint', b])
+            self.assertEqual(code, 2)
+            self.assertIn('refused resume', output.getvalue())
+            # Off-lattice and blocked positional documents refuse without install.
+            bad = json.loads(pathlib.Path(b).read_bytes())
+            bad['walker']['x'] = 1249
+            bad_path = os.path.join(tmp, 'off-lattice.json')
+            with open(bad_path, 'w', encoding='utf-8') as stream:
+                json.dump(bad, stream)
+            loader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            loader.walk_enable()
+            loader.walk_step(1, 0); loader.walk_step(1, 0)
+            loader.walk_step(1, 0); loader.walk_step(1, 0)
+            before = (loader.walker.x, loader.walker.y, loader.party.members)
+            code, text = _run(loader, 'load "%s"\nstatus\nquit\n' % bad_path)
+            self.assertEqual(code, 0)
+            self.assertIn('off the 12px lattice', text)
+            self.assertEqual((loader.walker.x, loader.walker.y, loader.party.members), before)
+            blocked = dict(bad, walker=dict(bad['walker'], x=0, y=0))
+            blocked_path = os.path.join(tmp, 'blocked.json')
+            with open(blocked_path, 'w', encoding='utf-8') as stream:
+                json.dump(blocked, stream)
+            code, text = _run(loader, 'load "%s"\nstatus\nquit\n' % blocked_path)
+            self.assertEqual(code, 0)
+            self.assertIn('blocked or outside the frame', text)
+            self.assertEqual((loader.walker.x, loader.walker.y), before[:2])
         finally:
             shutil.rmtree(tmp)
 
