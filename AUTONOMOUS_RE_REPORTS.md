@@ -245,3 +245,18 @@ byte-identical; product/tests unchanged (193/193 in553.386s).
 Limits: all-read named predicate and further same-size/dependent-successor controls
 remain. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1952, "iteration_id": "Iteration1952", "cycle_id": "RE-C215", "started_utc": "2026-11-12T13:22:39.452652+00:00"} -->
+
+<!-- re-report {"iteration": 1952, "iteration_id": "Iteration1952", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "4d0a423c052e2762fff674920d218323d2ed58bf1f92eb741447b63622a37425"} -->
+# Iteration1952 — All-read, exact payload order, named controls
+
+**Cycle:** RE-C215 r3/G5/N3. **Outcome:** completed.
+
+Verifier asserts all read commands preserve state, exact payload path/order
+(main A,B; reader B,A,A), reader prelaunch argv/cwd/pins, raw spans and 14
+controls including unsampled read and missing successor. Main28032/24;
+reader10084/25; verifier22/22; controls14/14; product/tests unchanged193/193.
+
+Limits: finite companion-route declaration; PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
