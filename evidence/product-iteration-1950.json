@@ -3,30 +3,59 @@
   "cycle_id": "RE-C215",
   "revision": 2,
   "recorded_utc": "2026-11-12T20:20:00+00:00",
-  "state_integrity": {"recorded_at_iteration": 1950},
+  "state_integrity": {
+    "recorded_at_iteration": 1950
+  },
   "status": "REPORTED",
   "outcome": "completed",
-  "product_change": {"files": [], "note": "Derived-state declaration/observer extension; product/tests unchanged."},
+  "product_change": {
+    "files": [],
+    "note": "Derived-state declaration/observer extension; product/tests unchanged."
+  },
   "measured": {
     "derived_state": "Snapshot now digests counts, persons, rows, texts, text_blobs and session; writer declares expected digests from a prelaunch l2_2_1 probe and verifier matches main/reader pre-state.",
     "declarations": "Main and reader own declarations remain exact; derived digests bind the previously unexposed derived maps.",
-    "main": {"pid": 24732, "exit": 0, "commands": 24},
-    "reader": {"pid": 27212, "exit": 0, "commands": 25},
+    "main": {
+      "pid": 24732,
+      "exit": 0,
+      "commands": 24
+    },
+    "reader": {
+      "pid": 27212,
+      "exit": 0,
+      "commands": 25
+    },
     "documents": {
-      "A": {"bytes": 1044, "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"},
-      "B": {"bytes": 1049, "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"}
+      "A": {
+        "bytes": 1044,
+        "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+      },
+      "B": {
+        "bytes": 1049,
+        "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"
+      }
     },
     "artifacts": {
       "new_directory": "runs/iteration1950-c215/canonical-run2/",
       "spans": "Main24 + reader25 = 49.",
       "pins": "42 per process.",
-      "verifier": {"passed": 17, "failures": 0},
-      "controls": {"count": 12, "all_passed": true, "canonical_byte_identical": true},
+      "verifier": {
+        "passed": 17,
+        "failures": 0
+      },
+      "controls": {
+        "count": 12,
+        "all_passed": true,
+        "canonical_byte_identical": true
+      },
       "tests": "Product unchanged since Iteration1944; 193/193 in 553.386s remains current."
     },
     "limits": [
       "Derived maps are bound by digest at pre-run identity, not expanded into per-entry declarations.",
       "No new schema/XY/world/native parity; PORT_ONLY; optimization UNMEASURED."
     ]
-  }
+  },
+  "self_corrections": [
+    "Correction: retained verify.py at1950 matched reader derived_initial but did NOT reference main derived declaration in decl_ok. Iteration1951 added the main derived check. The earlier report claim was not silently rewritten."
+  ]
 }
