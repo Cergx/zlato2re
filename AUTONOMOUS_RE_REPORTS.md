@@ -22,3 +22,11 @@ Optimization UNMEASURED; project_complete:false.
 
 Added `map` for --walk: 13x13 around live walker, Player.blocked sampling, @ center, header center/step/PORT_ONLY/center_blocked, legend and nearest status. No mutation, open-page allowed, extra args/no-walk refuse. Regression verifies glyphs, determinism, page preservation. 195/195 tests in562.262s. Actual map-consumption main still pending; PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1958, "iteration_id": "Iteration1958", "cycle_id": "RE-C217", "started_utc": "2026-11-12T14:28:54.900530+00:00"} -->
+
+<!-- re-report {"iteration": 1958, "iteration_id": "Iteration1958", "cycle_id": "RE-C217", "outcome": "completed", "body_sha256": "ab57fcef30af0fe6341d00fc022fdbfaa5ce5b5731e9b8df62d1a68a5a513e08"} -->
+# Iteration1958 — Actual map-consumption route
+
+Actual main uses map output: center1200,567; five up; map edge center1200,507 with adjacent blocked; blocked step refused/unchanged; return; clear step; batch to Zemfira; open886/4391/4462/568; open-page map center1248,567; restart map1200,567; batch4; open886/892; quit. PID28224/22; verifier8/8; controls3/3; tests195/195. Map remains footprint-only, not pathfinding; PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
