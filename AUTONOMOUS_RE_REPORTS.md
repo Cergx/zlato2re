@@ -26,3 +26,11 @@ project_complete:false. No C219 substantive start during strategic review.
 
 Added strict schema12 profile at l10_1 commander owner boundary. Save carries exact live XY/start/step/target after frame/blocked/lattice checks; ordinary Load and explicit `--walk --resume-checkpoint` startup decode owner+geometry before install, page-free. Schema3 untouched. Scripted A/B 1688B saves at2448,1125 and2448,1137 restore exact XY with same owner; non-walk refuses. Actual connected lifecycle/faults pending. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1964, "iteration_id": "Iteration1964", "cycle_id": "RE-C219", "started_utc": "2026-11-12T15:54:16.059933+00:00"} -->
+
+<!-- re-report {"iteration": 1964, "iteration_id": "Iteration1964", "cycle_id": "RE-C219", "outcome": "completed", "body_sha256": "34bbf210b309b1c4cec468f4bf9e493d37dd15018e552e45fcfb1319ff7099c3"} -->
+# Iteration1964 — Connected schema12 lifecycle and reached faults
+
+Actual main A/B saves same owner at exact2448,1125 and2448,1137, discriminating loads. Writer replace fault preserved73B sentinel then same-child retry succeeded. Same reader: decode refusal, geometry refusal, third immediate load restored exact XY with callables restored. Distinct startup recorded restored XY before open, played page7807, Restarted to2400, routed/opened fresh. Malformed blocked document refused without install. Main29496/16, writer29608/3, reader_fault28888/9, reader14376/12, bad29076/5. Verifier9/9; controls3/3; declaration joined. No-context adoption remains absent. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
