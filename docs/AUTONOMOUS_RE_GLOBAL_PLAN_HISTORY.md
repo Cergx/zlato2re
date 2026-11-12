@@ -1,3 +1,57 @@
+# Autonomous RE global plan (2026-11-12 — RE-C216 CLOSED PARTIAL; C217 r1/N3)
+
+Final decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+Three COMPLETED starts1954–1956 preserved verbatim, finalr1, baseline/review1953,
+final interval3/3, cycle3/10; seven ceiling starts unused. Late1954 stays disclosed.
+No proof extension/renaming or retrospective promotion of earlier verdicts.
+
+Optional1..256 repeat walk uses the current Player.step and honest first-block
+progress. Writer27444/32 earns1000+sword1, actual walk/travel→P5437742→7750,
+public995/sword1/recipient5, nonpaying reentry and commander return/offered7628.
+Reader27972/23 passively restores owner, repeats real prepared item fault10/
+restoration/unchanged refusal/immediate identical retry11, then returns. PORT_ONLY.
+Original1–4 PARTIAL: full named malformed/disabled/open-page preservation,
+slide/first/midway-block equivalence/same-Player observation absent; neither
+ordinary route performs Restart/fresh play, reachable block or common executed
+single-step control. Test assigns XY=(0,0) for its blocked case; README one-step.
+
+Independent retained audit joins55 physical+decoded command/Quit/EOF spans,
+ten offered ordinals, launch/full hashes+coverage,13 reads+one refusal/53 adjacency/
+110 exact11-path maps/40 current pins per process over27 recorded model keys.
+Seven writer/five reader batch deltas match12px*count without other projection/
+file changes. Retained8/8;18=one baseline+17 record mutations, not movement-product
+ablations. All failed details read, no recorded structural exceptions. Retained
+all-pair/declaration/prelaunch/nested/dependent/raw-decoded/progress/XY/stop checks
+remain partial; owners_raw edits only decoded manifest, not physical output.
+Audit reviews/archive/RE-C216/reviewer-verification-r1.json.
+
+Future producer timestamps in evidence1954/1956 preserved, not chronology.
+Parent194/194 in551.975s from1954, no reviewer rerun.132+5 requested steps in two
+commands is protocol proxy; historical237/216 vs32/23 not like-for-like timing.
+Optimization UNMEASURED. One product+two copied C209 harness starts displaced
+explicit new-consumer criteria. Close honestly rather than another proof ladder.
+
+Select **C217 r1/G2/N3**, baseline/review1956,next1957,review by1959/before1960:
+fixed13x13 local ASCII footprint map on actual Player12px lattice using blocked,
+separate from packaged12x9 speaker coordinates. Read-only source-exact body used
+to select real cardinal steps/approach offered speaker, open-page display,
+Restart/map/fresh play. No pathfinder/teleport/GUI/native collision/saved XY/profile.
+Declare finite observer/predicates before one joined acquisition; avoid old harness
+copy/checkpoint/fault campaigns or field-sized reacquisition.
+
+Final plan/all three starts/reports/pre-close global/actions archived verbatim
+before replacement; closure and reporter inputs precede empty C217 REPORTS;
+ready transition LAST: reviews/transitions/RE-C216-r1-to-RE-C217.receipt.json.
+Parent verifies bridge exact role/identity/success/actual usage/nonempty result,
+verify-transition, aligns compact factual STATE/NEXT preserving Iteration1956/
+history/lessons/C216 PARTIAL, activates NOT revises, then ONE verified acknowledged
+C216 reporter with FRESH parent recorded_utc before1957.
+Background only; desktop paused; STOP/mode/pause/owner/roles unchanged.
+No user-only prerequisite. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+No product/evidence/STATE/RESULTS_RU/status/LOOP edit or substantive start by reviewer.
+
+---
+
 # Autonomous RE global plan (2026-11-12 — RE-C215 CLOSED PARTIAL; C216 r1/N3)
 
 Final decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.

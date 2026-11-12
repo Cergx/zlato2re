@@ -1,0 +1,596 @@
+{
+  "recorded_utc": "2026-11-12T14:07:59.149960+00:00",
+  "method": "Read-only retained artifact analysis; no product, harness, tests, game or research executed.",
+  "processes": {
+    "writer": {
+      "pid": 27444,
+      "exit": 0,
+      "commands": 32,
+      "stream_failures": [],
+      "full_coverage": true,
+      "startup_hash_matches": true,
+      "stream_hashes_match": true,
+      "launch_matches": true,
+      "pins": 40,
+      "pins_mismatch": [],
+      "boundary_count": 32,
+      "model_keys": 27,
+      "read_sequences": [
+        8,
+        14,
+        15,
+        16,
+        22,
+        23,
+        28,
+        29
+      ],
+      "unequal_read_sequences": [],
+      "refusal_sequences": [],
+      "unequal_refusal_sequences": [],
+      "adjacency_count": 31,
+      "unequal_adjacencies": [],
+      "offers": [
+        {
+          "seq": 3,
+          "ordinal": 2,
+          "reply": 7629
+        },
+        {
+          "seq": 4,
+          "ordinal": 1,
+          "reply": 7634
+        },
+        {
+          "seq": 5,
+          "ordinal": 1,
+          "reply": 7637
+        },
+        {
+          "seq": 13,
+          "ordinal": 1,
+          "reply": 7742
+        },
+        {
+          "seq": 21,
+          "ordinal": 2,
+          "reply": 7289
+        },
+        {
+          "seq": 30,
+          "ordinal": 1,
+          "reply": 7628
+        }
+      ],
+      "batches": [
+        {
+          "seq": 1,
+          "command": "walk 1 0 4",
+          "before": [
+            2400,
+            1125
+          ],
+          "after": [
+            2448,
+            1125
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=4 requested=4; Walker: x=2448 y=1125 cell=204,125 blocked=False nearest=L10.P540_Turbernian_Commander@210,125 distance=6\r\nsession>"
+        },
+        {
+          "seq": 10,
+          "command": "walk 1 0 132",
+          "before": [
+            312,
+            2493
+          ],
+          "after": [
+            1896,
+            2493
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=132 requested=132; Walker: x=1896 y=2493 cell=158,277 blocked=False nearest=L10.P544_Anarchists_Peredast@161,277 distance=3\r\nsession>"
+        },
+        {
+          "seq": 11,
+          "command": "walk 0 1 5",
+          "before": [
+            1896,
+            2493
+          ],
+          "after": [
+            1896,
+            2553
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=5 requested=5; Walker: x=1896 y=2553 cell=158,283 blocked=False nearest=L10.P543_Anarchists_Agent@158,283 distance=0\r\nsession>"
+        },
+        {
+          "seq": 18,
+          "command": "walk -1 0 7",
+          "before": [
+            1896,
+            2553
+          ],
+          "after": [
+            1812,
+            2553
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=7 requested=7; Walker: x=1812 y=2553 cell=151,283 blocked=False nearest=none\r\nsession>"
+        },
+        {
+          "seq": 19,
+          "command": "walk 1 0 7",
+          "before": [
+            1812,
+            2553
+          ],
+          "after": [
+            1896,
+            2553
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=7 requested=7; Walker: x=1896 y=2553 cell=158,283 blocked=False nearest=L10.P543_Anarchists_Agent@158,283 distance=0\r\nsession>"
+        },
+        {
+          "seq": 25,
+          "command": "walk -1 0 13",
+          "before": [
+            2676,
+            594
+          ],
+          "after": [
+            2520,
+            594
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=13 requested=13; Walker: x=2520 y=594 cell=210,66 blocked=False nearest=none\r\nsession>"
+        },
+        {
+          "seq": 26,
+          "command": "walk 0 1 44",
+          "before": [
+            2520,
+            594
+          ],
+          "after": [
+            2520,
+            1122
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=44 requested=44; Walker: x=2520 y=1122 cell=210,124 blocked=False nearest=L10.P540_Turbernian_Commander@210,125 distance=1\r\nsession>"
+        }
+      ],
+      "restart_commands": [],
+      "invalid_walk_commands": [],
+      "final_command": "quit",
+      "file_path_sets": 1,
+      "exact_11_path_maps": true,
+      "file_map_observations": 64,
+      "walk_unexpected_nonwalker_changes": [],
+      "last_page": null
+    },
+    "resumed": {
+      "pid": 27972,
+      "exit": 0,
+      "commands": 23,
+      "stream_failures": [],
+      "full_coverage": true,
+      "startup_hash_matches": true,
+      "stream_hashes_match": true,
+      "launch_matches": true,
+      "pins": 40,
+      "pins_mismatch": [],
+      "boundary_count": 23,
+      "model_keys": 27,
+      "read_sequences": [
+        5,
+        12,
+        13,
+        15,
+        22
+      ],
+      "unequal_read_sequences": [],
+      "refusal_sequences": [
+        10
+      ],
+      "unequal_refusal_sequences": [],
+      "adjacency_count": 22,
+      "unequal_adjacencies": [],
+      "offers": [
+        {
+          "seq": 3,
+          "ordinal": 1,
+          "reply": 7628
+        },
+        {
+          "seq": 10,
+          "ordinal": 1,
+          "reply": 7742
+        },
+        {
+          "seq": 11,
+          "ordinal": 1,
+          "reply": 7742
+        },
+        {
+          "seq": 20,
+          "ordinal": 1,
+          "reply": 7628
+        }
+      ],
+      "batches": [
+        {
+          "seq": 1,
+          "command": "walk 1 0 4",
+          "before": [
+            2400,
+            1125
+          ],
+          "after": [
+            2448,
+            1125
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=4 requested=4; Walker: x=2448 y=1125 cell=204,125 blocked=False nearest=L10.P540_Turbernian_Commander@210,125 distance=6\r\nsession>"
+        },
+        {
+          "seq": 7,
+          "command": "walk 1 0 132",
+          "before": [
+            312,
+            2493
+          ],
+          "after": [
+            1896,
+            2493
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=132 requested=132; Walker: x=1896 y=2493 cell=158,277 blocked=False nearest=L10.P544_Anarchists_Peredast@161,277 distance=3\r\nsession>"
+        },
+        {
+          "seq": 8,
+          "command": "walk 0 1 5",
+          "before": [
+            1896,
+            2493
+          ],
+          "after": [
+            1896,
+            2553
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=5 requested=5; Walker: x=1896 y=2553 cell=158,283 blocked=False nearest=L10.P543_Anarchists_Agent@158,283 distance=0\r\nsession>"
+        },
+        {
+          "seq": 17,
+          "command": "walk -1 0 13",
+          "before": [
+            2676,
+            594
+          ],
+          "after": [
+            2520,
+            594
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=13 requested=13; Walker: x=2520 y=594 cell=210,66 blocked=False nearest=none\r\nsession>"
+        },
+        {
+          "seq": 18,
+          "command": "walk 0 1 44",
+          "before": [
+            2520,
+            594
+          ],
+          "after": [
+            2520,
+            1122
+          ],
+          "delta_matches_requested_12px": true,
+          "output": "Walker batch: completed=44 requested=44; Walker: x=2520 y=1122 cell=210,124 blocked=False nearest=L10.P540_Turbernian_Commander@210,125 distance=1\r\nsession>"
+        }
+      ],
+      "restart_commands": [],
+      "invalid_walk_commands": [],
+      "final_command": "quit",
+      "file_path_sets": 1,
+      "exact_11_path_maps": true,
+      "file_map_observations": 46,
+      "walk_unexpected_nonwalker_changes": [],
+      "last_page": null
+    }
+  },
+  "controls": [
+    {
+      "name": "base",
+      "exit_recorded": 0,
+      "failed": [],
+      "all_failed_details": []
+    },
+    {
+      "name": "span_offset",
+      "exit_recorded": 1,
+      "failed": [
+        "artifact_physical_streams_and_boundaries_join"
+      ],
+      "all_failed_details": [
+        "writer:out gap 2; writer:digest 2"
+      ]
+    },
+    {
+      "name": "span_digest",
+      "exit_recorded": 1,
+      "failed": [
+        "artifact_physical_streams_and_boundaries_join"
+      ],
+      "all_failed_details": [
+        "resumed:digest 5"
+      ]
+    },
+    {
+      "name": "pin_pop",
+      "exit_recorded": 1,
+      "failed": [
+        "exact_pin_population_includes_scene_persons_and_item_sources"
+      ],
+      "all_failed_details": [
+        "40 pins; [('writer', 'before'), ('writer', 'C:\\\\re\\\\zlato2game\\\\Data\\\\persons.pak')]"
+      ]
+    },
+    {
+      "name": "scene_width",
+      "exit_recorded": 1,
+      "failed": [
+        "exact_model_walker_scene_keys_and_scene_digests"
+      ],
+      "all_failed_details": [
+        "[('writer', 13, 'scene')]"
+      ]
+    },
+    {
+      "name": "scene_digest",
+      "exit_recorded": 1,
+      "failed": [
+        "exact_model_walker_scene_keys_and_scene_digests"
+      ],
+      "all_failed_details": [
+        "[('writer', 13, 'scene')]"
+      ]
+    },
+    {
+      "name": "binding",
+      "exit_recorded": 1,
+      "failed": [
+        "exact_model_walker_scene_keys_and_scene_digests"
+      ],
+      "all_failed_details": [
+        "[('writer', 13, 'binding')]"
+      ]
+    },
+    {
+      "name": "A_amount",
+      "exit_recorded": 1,
+      "failed": [
+        "writer_walked_P543_paired_debit_public_consumers_and_reentry",
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair",
+        "exact_A_plus_ten_save_boundary_files"
+      ],
+      "all_failed_details": [
+        "A=d8e690f445b10ed9e884ca4f8c2745faaf81bf3f03369fa7f77561151b32b879",
+        "fault=True retry=True",
+        "A+ten saves per boundary"
+      ]
+    },
+    {
+      "name": "transfer_amount",
+      "exit_recorded": 1,
+      "failed": [
+        "writer_walked_P543_paired_debit_public_consumers_and_reentry"
+      ],
+      "all_failed_details": [
+        "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      ]
+    },
+    {
+      "name": "ledger",
+      "exit_recorded": 1,
+      "failed": [
+        "writer_walked_P543_paired_debit_public_consumers_and_reentry"
+      ],
+      "all_failed_details": [
+        "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      ]
+    },
+    {
+      "name": "owners_raw",
+      "exit_recorded": 1,
+      "failed": [
+        "writer_walked_P543_paired_debit_public_consumers_and_reentry"
+      ],
+      "all_failed_details": [
+        "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      ]
+    },
+    {
+      "name": "fault_missing",
+      "exit_recorded": 1,
+      "failed": [
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair"
+      ],
+      "all_failed_details": [
+        "fault=False retry=True"
+      ]
+    },
+    {
+      "name": "fault_restore",
+      "exit_recorded": 1,
+      "failed": [
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair"
+      ],
+      "all_failed_details": [
+        "fault=True retry=True"
+      ]
+    },
+    {
+      "name": "fault_state",
+      "exit_recorded": 1,
+      "failed": [
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair"
+      ],
+      "all_failed_details": [
+        "fault=True retry=True"
+      ]
+    },
+    {
+      "name": "retry_page",
+      "exit_recorded": 1,
+      "failed": [
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair"
+      ],
+      "all_failed_details": [
+        "fault=True retry=True"
+      ]
+    },
+    {
+      "name": "pre_owner",
+      "exit_recorded": 1,
+      "failed": [
+        "resumed_reached_item_preparation_fault_retry_and_changed_pair"
+      ],
+      "all_failed_details": [
+        "fault=True retry=True"
+      ]
+    },
+    {
+      "name": "A_file",
+      "exit_recorded": 1,
+      "failed": [
+        "exact_A_plus_ten_save_boundary_files"
+      ],
+      "all_failed_details": [
+        "A+ten saves per boundary"
+      ]
+    },
+    {
+      "name": "dup_seq",
+      "exit_recorded": 1,
+      "failed": [
+        "artifact_physical_streams_and_boundaries_join"
+      ],
+      "all_failed_details": [
+        "writer:boundaries"
+      ]
+    }
+  ],
+  "retained_verifier": {
+    "passed": 8,
+    "failures": 0,
+    "failed": [],
+    "checks": [
+      {
+        "check": "artifact_physical_streams_and_boundaries_join",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "exact_pin_population_includes_scene_persons_and_item_sources",
+        "passed": true,
+        "detail": "40 pins; []"
+      },
+      {
+        "check": "exact_model_walker_scene_keys_and_scene_digests",
+        "passed": true,
+        "detail": "[]"
+      },
+      {
+        "check": "batch_commands_and_protocol_count",
+        "passed": true,
+        "detail": "32 commands; batches ['walk -1 0 13', 'walk -1 0 7', 'walk 0 1 44', 'walk 0 1 5', 'walk 1 0 132', 'walk 1 0 4', 'walk 1 0 7']"
+      },
+      {
+        "check": "writer_walked_P543_paired_debit_public_consumers_and_reentry",
+        "passed": true,
+        "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      },
+      {
+        "check": "resumed_reached_item_preparation_fault_retry_and_changed_pair",
+        "passed": true,
+        "detail": "fault=True retry=True"
+      },
+      {
+        "check": "exact_A_plus_ten_save_boundary_files",
+        "passed": true,
+        "detail": "A+ten saves per boundary"
+      },
+      {
+        "check": "distinct_actual_main_identity",
+        "passed": true,
+        "detail": "27444/27972"
+      }
+    ]
+  },
+  "limitations": [
+    "No restart/fresh play, invalid-count/open-page walk refusal or reachable blocked batch in either ordinary run.",
+    "No slide/first-block/midway equivalence case or live Player identity recorded by current movement test/observer.",
+    "No all-read/adjacency predicates in retained verifier; before-state and nested types indexed before complete guards; boundary file population is suffix/count based.",
+    "18 controls = 1 baseline + 17 record mutations; none ablates repeat-step implementation, ignored count, stop continuation or false unchanged; owners_raw mutates manifest decoded raw only, not stored stdout bytes.",
+    "Evidence1954 and1956 timestamps are future relative to this review; do not use as chronology."
+  ],
+  "accounting": {
+    "starts": [
+      {
+        "iteration": 1954,
+        "iteration_id": "Iteration1954",
+        "cycle_id": "RE-C216",
+        "started_utc": "2026-11-12T13:58:13.567935+00:00"
+      },
+      {
+        "iteration": 1955,
+        "iteration_id": "Iteration1955",
+        "cycle_id": "RE-C216",
+        "started_utc": "2026-11-12T13:59:39.177692+00:00"
+      },
+      {
+        "iteration": 1956,
+        "iteration_id": "Iteration1956",
+        "cycle_id": "RE-C216",
+        "started_utc": "2026-11-12T14:04:32.548697+00:00"
+      }
+    ],
+    "canonical_reports": [
+      {
+        "iteration": 1954,
+        "iteration_id": "Iteration1954",
+        "cycle_id": "RE-C216",
+        "outcome": "completed",
+        "body_sha256": "83ce0cc38487a9037a08923ae63a0addec622c4aef924c949cb963fe278b6f0a",
+        "body_hash_verified": true
+      },
+      {
+        "iteration": 1955,
+        "iteration_id": "Iteration1955",
+        "cycle_id": "RE-C216",
+        "outcome": "completed",
+        "body_sha256": "7ee31ca82baaa0ecda7212dd625a2b64e5874a1b0864f7fbddd64adf2c891cb2",
+        "body_hash_verified": true
+      },
+      {
+        "iteration": 1956,
+        "iteration_id": "Iteration1956",
+        "cycle_id": "RE-C216",
+        "outcome": "completed",
+        "body_sha256": "0c06eceac549c5882077abdbea508ddf46bf1f85c5f71209f38152a81502df14",
+        "body_hash_verified": true
+      }
+    ],
+    "all_three_body_hashes_verified": true
+  },
+  "acceptance": {
+    "1": "partial: grammar source and selected tests support count; full refused dimensions absent",
+    "2": "partial: real-step source and straight ordinary batches support movement; slide/first/mid-block/same-Player observing equivalence incomplete",
+    "3": "partial: reward/paired transfer/return/offered continuation works; no Restart/fresh play or executed common single-step control",
+    "4": "partial: full retained stream/pin/pair audit useful; finite declaration/guards/all-pair/movement-behavior controls incomplete"
+  }
+}

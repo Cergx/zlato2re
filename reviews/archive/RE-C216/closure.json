@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C216",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T14:13:04.963950+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Public bounded repeat walk and ordinary commander/P543 paired transfer/return work at exercised PORT_ONLY scope; full named grammar/preservation/movement equivalence, Restart/fresh play and finite attributable verification are incomplete. Close without proof extension; select distinct local footprint map consumer.",
+  "baseline_iteration": 1953,
+  "review_baseline": 1953,
+  "review_budget": 3,
+  "iteration_range": [
+    1954,
+    1956
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1954,
+    1955,
+    1956
+  ],
+  "counted_iterations": 3,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1954,
+    1955,
+    1956
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1954,
+      "iteration_id": "Iteration1954",
+      "cycle_id": "RE-C216",
+      "started_utc": "2026-11-12T13:58:13.567935+00:00"
+    },
+    {
+      "iteration": 1955,
+      "iteration_id": "Iteration1955",
+      "cycle_id": "RE-C216",
+      "started_utc": "2026-11-12T13:59:39.177692+00:00"
+    },
+    {
+      "iteration": 1956,
+      "iteration_id": "Iteration1956",
+      "cycle_id": "RE-C216",
+      "started_utc": "2026-11-12T14:04:32.548697+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1954,
+      "iteration_id": "Iteration1954",
+      "cycle_id": "RE-C216",
+      "outcome": "completed",
+      "body_sha256": "83ce0cc38487a9037a08923ae63a0addec622c4aef924c949cb963fe278b6f0a",
+      "body_hash_verified": true
+    },
+    {
+      "iteration": 1955,
+      "iteration_id": "Iteration1955",
+      "cycle_id": "RE-C216",
+      "outcome": "completed",
+      "body_sha256": "7ee31ca82baaa0ecda7212dd625a2b64e5874a1b0864f7fbddd64adf2c891cb2",
+      "body_hash_verified": true
+    },
+    {
+      "iteration": 1956,
+      "iteration_id": "Iteration1956",
+      "cycle_id": "RE-C216",
+      "outcome": "completed",
+      "body_sha256": "0c06eceac549c5882077abdbea508ddf46bf1f85c5f71209f38152a81502df14",
+      "body_hash_verified": true
+    }
+  ],
+  "review_path": "reviews/review-RE-C216-r1.md",
+  "review_sha256": "a29b682e396e7d6c99794fc730f11b3e98a4ef52bc6da368d8adf11a1305e6a7",
+  "reviewer_verification_path": "reviews/archive/RE-C216/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "eac1ae035d6781b58c8b0cd5411b71703c40a64f99cf41295c54a4b0fd61271a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C216/task-plan-r1.md",
+      "sha256": "c76e624bd845f95babb1a85192c087cc3a62cc3592e84c055ca1e2b4bc44c4fc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C216/iteration-reports.md",
+      "sha256": "1acaf28201678189d1afaaf35b298a0009149ca5377051f52c05bfe1ec93d8c6"
+    }
+  ],
+  "original_acceptance": {
+    "1": "partial: grammar source and selected tests support count; full refused dimensions absent",
+    "2": "partial: real-step source and straight ordinary batches support movement; slide/first/mid-block/same-Player observing equivalence incomplete",
+    "3": "partial: reward/paired transfer/return/offered continuation works; no Restart/fresh play or executed common single-step control",
+    "4": "partial: full retained stream/pin/pair audit useful; finite declaration/guards/all-pair/movement-behavior controls incomplete"
+  },
+  "preservation": "Final plan and all three starts/reports byte-verbatim; strip-normalized canonical body digests verified. Late1954 retained; all earlier canonical/control/evidence/verdict bytes untouched.",
+  "controls": {
+    "reported_passes": 18,
+    "baseline": 1,
+    "record_mutations": 17,
+    "movement_product_ablations": 0,
+    "all_failed_details_inspected": true,
+    "recorded_exception_text": false
+  },
+  "limits": [
+    "No restart/fresh play, invalid-count/open-page walk refusal or reachable blocked batch in either ordinary run.",
+    "No slide/first-block/midway equivalence case or live Player identity recorded by current movement test/observer.",
+    "No all-read/adjacency predicates in retained verifier; before-state and nested types indexed before complete guards; boundary file population is suffix/count based.",
+    "18 controls = 1 baseline + 17 record mutations; none ablates repeat-step implementation, ignored count, stop continuation or false unchanged; owners_raw mutates manifest decoded raw only, not stored stdout bytes.",
+    "Evidence1954 and1956 timestamps are future relative to this review; do not use as chronology.",
+    "README has not documented count/progress/early-stop contract.",
+    "194/194 in551.975s is parent1954 verification, not a reviewer rerun; optimization UNMEASURED."
+  ],
+  "successor": {
+    "cycle_id": "RE-C217",
+    "revision": 1,
+    "status": "active",
+    "type": "read-only local footprint map through ordinary walking and offered interaction",
+    "global_milestone": "G2",
+    "baseline_iteration": 1956,
+    "review_baseline": 1956,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C216-r1.md"
+  },
+  "successor_next_iteration": 1957,
+  "successor_review_by": 1959
+}

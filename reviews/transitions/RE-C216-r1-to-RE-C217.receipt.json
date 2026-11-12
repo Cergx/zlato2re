@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C216-r1-to-RE-C217",
+  "closed_cycle": "RE-C216",
+  "next_cycle": "RE-C217",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C216-r1.md",
+  "review_sha256": "a29b682e396e7d6c99794fc730f11b3e98a4ef52bc6da368d8adf11a1305e6a7",
+  "next_plan_sha256": "9733826869c6c3eb40208f2c824ba60b9baea98e49693284a64871885425f5b3",
+  "global_plan_sha256": "6b09d4b23ff17afbac9aaa64c5cbd347f1370c45fb647ee0073a13255b3b175d",
+  "user_actions_sha256": "dd7887ce9f0384a4bdfd04ad18bb7498a557fd4a6985cc133b85a04ed604d9d8",
+  "reports_sha256": "c530629e786cde7e98af3a8974eeba9c1b2f637d8bfd872392f17370b3b44cd7",
+  "closure_path": "reviews/archive/RE-C216/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C216/task-plan-r1.md",
+      "sha256": "c76e624bd845f95babb1a85192c087cc3a62cc3592e84c055ca1e2b4bc44c4fc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C216/iteration-reports.md",
+      "sha256": "1acaf28201678189d1afaaf35b298a0009149ca5377051f52c05bfe1ec93d8c6"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C216/closure.json",
+      "sha256": "00eafbb2a3aa9ab95c278fdfe10b92df5960773d87b19ce5d7500e95940d8df0"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C216/reporter-inputs.json",
+  "reporter_inputs_sha256": "0957b1c5eae10b9ce53fbf22d2e238437bdc12f1ed382bbbbe8ee30879332615",
+  "recorded_utc": "2026-11-12T14:13:05.012885+00:00",
+  "preserved_iterations": [
+    1954,
+    1955,
+    1956
+  ],
+  "next_iteration": 1957,
+  "review_by_iteration": 1959,
+  "recommended_state_next": "RE-C217 r1/G2/N3 — local13x13 footprint map for actual ordinary walking/offered interaction; baseline/review1956,cycle0/10,next1957,review by1959. AUTONOMOUS_RE_TASK_PLAN.md. After verified C216 activation and ONE acknowledged C216 reporter. Background only; desktop paused.",
+  "parent_required": "Verify exact bridge role/definition identity/success/actual usage/nonempty result. verify-transition, compact STATE/NEXT preserving Iteration1956/history/lessons/all starts; record C216 CLOSED PARTIAL original1-4 partial, supported repeat walk and P543/return with no Restart/fresh/complete movement envelope claim. Activate NOT revise. ONE verified acknowledged @task C216 reporter with fresh parent recorded_utc before1957. No C216 proof extension/old-verdict promotion. Ready does not attest specialist execution."
+}

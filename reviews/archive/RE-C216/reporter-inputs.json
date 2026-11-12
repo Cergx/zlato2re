@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C216",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1954,
+    1956
+  ],
+  "preserved_iterations": [
+    1954,
+    1955,
+    1956
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "review_path": "reviews/review-RE-C216-r1.md",
+  "closure_path": "reviews/archive/RE-C216/closure.json",
+  "archived_plan": "reviews/archive/RE-C216/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C216/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C216/reviewer-verification-r1.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1954.json",
+    "evidence/product-iteration-1955.json",
+    "evidence/product-iteration-1956.json"
+  ],
+  "consumer_manifests": [
+    "runs/iteration1956-c216/canonical/writer.manifest.json",
+    "runs/iteration1956-c216/canonical/resumed.manifest.json"
+  ],
+  "transition_receipt": "reviews/transitions/RE-C216-r1-to-RE-C217.receipt.json",
+  "successor": {
+    "cycle_id": "RE-C217",
+    "revision": 1,
+    "status": "active",
+    "type": "read-only local footprint map through ordinary walking and offered interaction",
+    "global_milestone": "G2",
+    "baseline_iteration": 1956,
+    "review_baseline": 1956,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C216-r1.md"
+  },
+  "supported": [
+    "Public walk dx dy optional count1..256 validates before movement, repeatedly uses current Player.step and reports first-block completed/requested.",
+    "Actual main27444/32 earns1000/sword1, batches to P543, offered7742->7750 gives995/recipient5, public inventory/item/owners, nonpaying reentry and commander return/offered7628.",
+    "Distinct actual main27972/23 resumes owner passively, prepared item-owner fault10 restored before refusal with state-equal pair, identical immediate choose11 succeeds and return continues.",
+    "Independent55 physical/decoded spans,ten offered ordinals,13 reads/one refusal/53 adjacencies/110 exact11-path maps/40 current pins per process/launch hashes agree at finite27-key projection."
+  ],
+  "unmet_original_acceptance": [
+    "partial: grammar source and selected tests support count; full refused dimensions absent",
+    "partial: real-step source and straight ordinary batches support movement; slide/first/mid-block/same-Player observing equivalence incomplete",
+    "partial: reward/paired transfer/return/offered continuation works; no Restart/fresh play or executed common single-step control",
+    "partial: full retained stream/pin/pair audit useful; finite declaration/guards/all-pair/movement-behavior controls incomplete"
+  ],
+  "corrections": [
+    "18 controls = ONE baseline + SEVENTEEN record mutations, not repeat-movement product ablations.",
+    "No Restart/fresh play or reachable early-stop in either actual run. Test blocked case sets XY=(0,0); slide/first-block/midway equivalence and complete refused dimensions unobserved.",
+    "owners_raw changes manifest decoded text only; no stored stdout mutation or isolated physical-byte binding proof.",
+    "README one-step-only, help mentions count but not complete stop/progress semantics.",
+    "Evidence1954/1956 future producer timestamps are not chronology. Evidence1954 negative-count coverage exceeds the actual new regression.",
+    "Late1954 begin remains disclosed; neither old raw artifacts nor verdicts are rewritten."
+  ],
+  "verification_limits": [
+    "Reviewer performed retained source/artifact/hash analysis and workflow commands only; no product/harness/tests/build/game/debugger/research/agent launches.",
+    "Parent194/194 in551.975s from1954 unchanged, not newly exercised by reviewer.",
+    "132+5 actual requested steps in two stdin commands is protocol proxy; historical237/216 vs32/23 is not identical route/timing benchmark. Optimization UNMEASURED."
+  ],
+  "next_playable_integration": "C217 r1/G2/N3 read-only fixed13x13 map of exact current Player.blocked samples on12px lattice; consume displayed clear/blocked cardinal candidate to walk/open offered speaker, open-page preservation, Restart/map/fresh play. Not a repeat-walk proof finalizer.",
+  "parent_reporting_protocol": "Verify exact bridge role/definition identity/success/actual usage/nonempty result, verify-transition, align compact factual STATE/NEXT preserving Iteration1956/history/lessons and C216 CLOSED PARTIAL original1-4 partial, activate NOT revise. ONE existing @task re-results-reporter with explicit AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md reads and FRESH parent-sampled recorded_utc; verify receipt/result and acknowledge before1957. Packet timestamp is not assignment recorded_utc.",
+  "user_actions": "Сейчас помощь пользователя не требуется. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Desktop terminally paused; STOP/mode/pause/owner/roles unchanged."
+}
