@@ -1,0 +1,39 @@
+{
+  "iteration": 1945,
+  "cycle_id": "RE-C215",
+  "revision": 1,
+  "recorded_utc": "2026-11-12T15:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1945},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {"files": [], "note": "Harness-only reader recovery milestone; product unchanged."},
+  "measured": {
+    "reader_read_fault": {
+      "event": "reader_companion_decode_fault",
+      "payload": "A 1044B SHA 05d6a292...",
+      "restored_before_raise": true,
+      "boundary20_load_state_equal": true,
+      "boundary21_status_state_equal": true,
+      "boundary22_retry": "installs A once with code0/flag1, no page",
+      "boundary24": "page886 offered after retry"
+    },
+    "main": {"pid": 12952, "exit": 0, "commands": 22},
+    "reader": {"pid": 25416, "exit": 0, "commands": 26},
+    "documents": {
+      "A": {"bytes": 1044, "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"},
+      "B": {"bytes": 1049, "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"}
+    },
+    "artifacts": {
+      "new_directory": "runs/iteration1945-c215/",
+      "spans": "Main22 + reader26 = 48.",
+      "pins": "42 per process.",
+      "verifier": {"passed": 13, "failures": 0},
+      "controls": {"count": 7, "all_passed": true, "composition": "baseline plus A_eq_B, fault_missing, read_fault_missing, loadA_state, reader_pre_party, missing_boundary", "canonical_byte_identical": true},
+      "tests": "Product unchanged since Iteration1944; 193/193 in 553.386s remains current."
+    },
+    "limits": [
+      "The reader fault is a post-decode/pre-install failure over the companion decoder; it is not a broad transaction system.",
+      "Complete finite declaration remains partial; criterion4 partial. PORT_ONLY; optimization UNMEASURED."
+    ]
+  }
+}

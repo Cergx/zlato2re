@@ -58,3 +58,34 @@ Reader-side reached strict-companion read fault and full finite declaration rema
 for later milestones; criterion3/4 partial. PORT_ONLY; no new schema/XY/world/
 native parity; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1945, "iteration_id": "Iteration1945", "cycle_id": "RE-C215", "started_utc": "2026-11-12T12:37:01.442316+00:00"} -->
+
+<!-- re-report {"iteration": 1945, "iteration_id": "Iteration1945", "cycle_id": "RE-C215", "outcome": "completed", "body_sha256": "88bff865072b8ac874edd55179c378ad45e297f51d1abf489febd485aeb232b4"} -->
+# Iteration1945 — Reader companion decode fault and identical retry
+
+**Cycle:** RE-C215 r1/G5/N4. **Outcome:** completed.
+
+## Harness
+
+Reader route now reaches the companion Load A after Restart/four steps. The
+companion decoder is replaced by a fault that calls the real decoder, restores
+the exact module callable before raise, logs the consumed A payload, and leaves
+boundary20/21 state equal. The immediate identical Load22 installs A once with
+code0/flag1, no page; page886 remains offered at24. Controls add a missing
+read-fault mutation.
+
+## Consumer
+
+Main12952/22 unchanged; reader25416/26; A1044B/B1049B SHA unchanged.
+
+## Checks
+
+New dir;48 spans;42 pins;verifier13/13;controls7/7 byte-identical; product/tests
+unchanged (193/193 in553.386s).
+
+## Limits
+
+Post-decode companion recovery only; complete finite declaration remains partial;
+PORT_ONLY; no new schema/XY/world/native parity; optimization UNMEASURED.
+<!-- /re-report -->
