@@ -363,7 +363,7 @@ class PlacedTerminalTest(unittest.TestCase):
         calls.clear()
         blocked_plan = dict(plan, steps=1, runs=[[1, 0, 1]], endpoint=(2412, 1125))
         with patch.object(session, 'walk_plan', return_value=blocked_plan), \
-                patch.object(session, 'walk_run', side_effect=lambda *a: 'Walker: unchanged'):
+                patch.object(session, 'walk_run', side_effect=placed_session.PlacedSessionRefused('step is blocked')):
             out = io.StringIO()
             session.walk_go('X', out)
         self.assertIn('Go stopped: speaker=X requested_steps=1 moved_steps=0', out.getvalue())

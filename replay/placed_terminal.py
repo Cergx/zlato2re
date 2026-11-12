@@ -1180,7 +1180,20 @@ class PlacedTerminalSession(PlacedSession):
             while remaining:
                 chunk = min(remaining, 256)
                 before = (self.walker.x, self.walker.y)
-                result = self.walk_run(dx, dy, chunk)
+                try:
+                    result = self.walk_run(dx, dy, chunk)
+                except PlacedSessionRefused:
+                    after = (self.walker.x, self.walker.y)
+                    moved += ((abs(after[0] - before[0])
+                               + abs(after[1] - before[1])) // 12)
+                    if before == after:
+                        print('Go stopped: speaker=%s requested_steps=%d '
+                              'moved_steps=%d endpoint=%d,%d; %s'
+                              % (speaker_id, plan['steps'], moved,
+                                 plan['endpoint'][0], plan['endpoint'][1],
+                                 self.walk_status()), file=stream)
+                        return
+                    raise
                 after = (self.walker.x, self.walker.y)
                 moved += ((abs(after[0] - before[0])
                            + abs(after[1] - before[1])) // 12)
