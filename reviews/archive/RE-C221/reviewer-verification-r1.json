@@ -1,0 +1,282 @@
+{
+  "kind": "read_only_artifact_review",
+  "tests_or_game_launched": false,
+  "runs": {
+    "main": {
+      "pid": 2960,
+      "exit": 0,
+      "stale_manifest_labels": [
+        "RE-C218",
+        1961
+      ],
+      "commands": 35,
+      "physical_and_utf8_span_failures": [],
+      "raw_hashes_match": true,
+      "read_pairs": [
+        {
+          "seq": 1,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 3,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 10,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 12,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 14,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 17,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 18,
+          "command": "owners",
+          "equal": true
+        },
+        {
+          "seq": 20,
+          "command": "exits",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 30,
+          "command": "go L10.Nope",
+          "equal": true
+        },
+        {
+          "seq": 31,
+          "command": "go",
+          "equal": true
+        },
+        {
+          "seq": 33,
+          "command": "go L10.P540_Turbernian_Commander",
+          "equal": true
+        }
+      ],
+      "successful_go_pairs": [
+        {
+          "seq": 2,
+          "command": "go L10.P540_Turbernian_Commander",
+          "changed_model_keys": [
+            "walker"
+          ],
+          "walker_changes": [
+            "x",
+            "status"
+          ],
+          "independent_sections_equal": true
+        },
+        {
+          "seq": 4,
+          "command": "go L10.P540_Turbernian_Commander",
+          "changed_model_keys": [],
+          "walker_changes": [],
+          "independent_sections_equal": true
+        },
+        {
+          "seq": 13,
+          "command": "go L10.P543_Anarchists_Agent",
+          "changed_model_keys": [
+            "walker"
+          ],
+          "walker_changes": [
+            "x",
+            "status"
+          ],
+          "independent_sections_equal": true
+        },
+        {
+          "seq": 22,
+          "command": "go L10.P540_Turbernian_Commander",
+          "changed_model_keys": [
+            "walker"
+          ],
+          "walker_changes": [
+            "x",
+            "y",
+            "status"
+          ],
+          "independent_sections_equal": true
+        },
+        {
+          "seq": 27,
+          "command": "go L10.P540_Turbernian_Commander",
+          "changed_model_keys": [
+            "walker"
+          ],
+          "walker_changes": [
+            "x",
+            "status"
+          ],
+          "independent_sections_equal": true
+        }
+      ],
+      "adjacency_pairs": 34,
+      "adjacency_equal": true,
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed",
+        "walker"
+      ],
+      "file_population_counts": [
+        10
+      ],
+      "pin_count": 39,
+      "pins_before_after_equal": true,
+      "current_pins_match": true,
+      "all_boundary_file_maps_equal": true,
+      "all_read_and_refusal_pairs_equal": true
+    },
+    "go_fault": {
+      "pid": 13356,
+      "exit": 0,
+      "stale_manifest_labels": [
+        "RE-C218",
+        1961
+      ],
+      "commands": 3,
+      "physical_and_utf8_span_failures": [],
+      "raw_hashes_match": true,
+      "read_pairs": [],
+      "refusal_pairs": [
+        {
+          "seq": 1,
+          "command": "go L10.P540_Turbernian_Commander",
+          "equal": true
+        }
+      ],
+      "successful_go_pairs": [
+        {
+          "seq": 2,
+          "command": "go L10.P540_Turbernian_Commander",
+          "changed_model_keys": [
+            "walker"
+          ],
+          "walker_changes": [
+            "x",
+            "status"
+          ],
+          "independent_sections_equal": true
+        }
+      ],
+      "adjacency_pairs": 2,
+      "adjacency_equal": true,
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed",
+        "walker"
+      ],
+      "file_population_counts": [
+        10
+      ],
+      "pin_count": 39,
+      "pins_before_after_equal": true,
+      "current_pins_match": true,
+      "all_boundary_file_maps_equal": true,
+      "all_read_and_refusal_pairs_equal": true
+    }
+  },
+  "planning_source_fault": {
+    "event": "go_source_fault",
+    "pid": 13356,
+    "rows": 17,
+    "restored_before_raise": true
+  },
+  "stored_counts": {
+    "verifier": "9/9",
+    "artifact_controls": "3/3",
+    "test_log": "199 tests / 575.500s / OK; read not rerun"
+  },
+  "scope_limits": [
+    "Prelaunch only action/iteration/level/start/pins, not full independent mutable-state/file declaration.",
+    "27-key model omits Player identity, complete owner world/RNG, origin scene/session/evaluation inputs.",
+    "No unexpected execution-block acquisition or post-Restart offered choice.",
+    "Source callable restoration observed by boolean, not persistent callable identity declaration.",
+    "Verifier does not guard nested/typed/successor input or join all reads, sources/files and semantic raw bytes; no pin of verifier/controls."
+  ],
+  "recorded_utc": "2026-11-12T17:21:56.843536+00:00",
+  "execution_defects": [
+    {
+      "symbol": "walk_go -> walk_run",
+      "lines": "replay/placed_terminal.py:1177-1178,1252-1253",
+      "fact": "Planner compresses runs without a 256 cap; go passes count unchanged to bounded walk_run. A run above256 raises a refusal; reachability in current corpus unmeasured."
+    },
+    {
+      "symbol": "walk_run -> walk_step -> go CLI catch",
+      "lines": "replay/placed_terminal.py:1239-1242,1254-1255,1740-1741",
+      "fact": "A blocked one-step run raises PlacedSessionRefused; after earlier runs, CLI appends state unchanged despite prior movement. No runtime blocked execution acquired."
+    },
+    {
+      "symbol": "walk_go moved_steps",
+      "lines": "replay/placed_terminal.py:1180-1181",
+      "fact": "Manhattan displacement divided by literal12 measures net displacement, not actual cardinal executed steps on detours."
+    }
+  ],
+  "all_boundary_files_exact_configured_ten": true
+}

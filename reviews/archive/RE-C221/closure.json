@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C221",
+  "final_revision": 3,
+  "recorded_utc": "2026-11-12T18:00:07.929363+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Explicit shared-planner go, commander/P543/return/Restart/fresh offered action and real planning-source immediate retry supported PORT_ONLY; real blocked-step catch fixed, original1/3 execution-edge/declaration/preservation/guarded-envelope requirements incomplete. No proof-only extension. New source-exit goal/route-to-travel outcome selected.",
+  "baseline_iteration": 1967,
+  "review_baseline": 1969,
+  "review_budget": 2,
+  "iteration_range": [
+    1968,
+    1970
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1968,
+    1969,
+    1970
+  ],
+  "counted_iterations": 3,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1970
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1968,
+      "iteration_id": "Iteration1968",
+      "cycle_id": "RE-C221",
+      "started_utc": "2026-11-12T17:01:20.202492+00:00"
+    },
+    {
+      "iteration": 1969,
+      "iteration_id": "Iteration1969",
+      "cycle_id": "RE-C221",
+      "started_utc": "2026-11-12T17:26:40.080138+00:00"
+    },
+    {
+      "iteration": 1970,
+      "iteration_id": "Iteration1970",
+      "cycle_id": "RE-C221",
+      "started_utc": "2026-11-12T17:46:45.338892+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1968,
+      "iteration_id": "Iteration1968",
+      "cycle_id": "RE-C221",
+      "outcome": "completed",
+      "body_sha256": "b4c47d03cf78978b0b589080f5bec2379904467355ebc3af891fc30481b24322"
+    },
+    {
+      "iteration": 1969,
+      "iteration_id": "Iteration1969",
+      "cycle_id": "RE-C221",
+      "outcome": "completed",
+      "body_sha256": "af20aa28dfdb5d73d973db778b8ea04cfa66d5bf05e3ec3080dd76ec9b5be13e"
+    },
+    {
+      "iteration": 1970,
+      "iteration_id": "Iteration1970",
+      "cycle_id": "RE-C221",
+      "outcome": "completed",
+      "body_sha256": "b4b480c1c96ee75c6b62e7e8327b9fe17e754ce5fd63ee370f3c6f4b4bb120f9"
+    }
+  ],
+  "review_path": "reviews/review-RE-C221-r3.md",
+  "review_sha256": "facfe5008a05b35e5f13a2c51d6c1080360a0c3f00653aa04d20772aa8675173",
+  "reviewer_verification_path": "reviews/archive/RE-C221/reviewer-verification-r3.json",
+  "reviewer_verification_sha256": "6eedf0a62df4af028bdf4be8220c79d0ee297cf90712943d9885a59dd1605ec7",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C221/task-plan-r3.md",
+      "sha256": "e60e338ea93e8b704747b11ad70f361f3cb53f4a67d0f307c464dd929fb1c51f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C221/iteration-reports.md",
+      "sha256": "256bc1487decde1e0ab0d3f327a2704c4fc2108ee51016a33625be9c37d07b63"
+    }
+  ],
+  "original_acceptance": {
+    "1": "PARTIAL: named single-step exception catch fixed; shared normal product movement/chunking supported, real long-run/earlier-leg/detour stop and final endpoint guard incomplete; test mocks planner/executor.",
+    "2": "SUPPORTED at exercised PORT_ONLY scope: current held main output-derived speaker/exit/go/effect/return/Restart/fresh offered reply; no native navigation/AI/commerce.",
+    "3": "PARTIAL: real inhabitants call/restoration/immediate identical go retry and all recorded pairs independently equal; full independent declaration/Player/owner world-RNG/session/evaluation/typed successor/all-pair/raw semantic verifier incomplete."
+  },
+  "preservation": "Finalr3 task plan/active REPORTS archived byte-verbatim; all three canonical report body SHA256 values verified after canonical LF/strip normalization. Prior r1/r2 archives/verdicts, product/test/evidence/canonical/control bytes untouched. At1971 status phrase is deadline, not a fourth start.",
+  "successor": {
+    "cycle_id": "RE-C222",
+    "revision": 1,
+    "status": "active",
+    "type": "source-bound exit routing and explicit spatial travel",
+    "global_milestone": "G4",
+    "baseline_iteration": 1970,
+    "review_baseline": 1970,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C221-r3.md"
+  },
+  "successor_next_iteration": 1971,
+  "successor_review_by": 1974,
+  "stale_metadata": "Canonical labels C218/1961; evidence1970 PENDING_TESTS/full suite pending/future2026-11-13. Actual completed log200/200 OK579.833s; parent factual correction under evidence ownership only."
+}

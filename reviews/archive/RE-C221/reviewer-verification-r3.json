@@ -1,0 +1,285 @@
+{
+  "read_only": true,
+  "products_tests_desktop_launched": false,
+  "processes": {
+    "main": {
+      "pid": 28604,
+      "exit": 0,
+      "commands": 36,
+      "boundaries": 36,
+      "physical_spans_all_join": true,
+      "raw_tails_join": true,
+      "read_pairs": [
+        {
+          "seq": 1,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 3,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 10,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 12,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 14,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 17,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 18,
+          "command": "owners",
+          "equal": true
+        },
+        {
+          "seq": 20,
+          "command": "exits",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 31,
+          "command": "go L10.Nope",
+          "equal": true
+        },
+        {
+          "seq": 32,
+          "command": "go",
+          "equal": true
+        },
+        {
+          "seq": 34,
+          "command": "go L10.P540_Turbernian_Commander",
+          "equal": true
+        }
+      ],
+      "successful_go": [
+        {
+          "seq": 2,
+          "xy": [
+            2448,
+            1125
+          ],
+          "endpoint_matches": true,
+          "only_recorded_xy_status": true
+        },
+        {
+          "seq": 4,
+          "xy": [
+            2448,
+            1125
+          ],
+          "endpoint_matches": true,
+          "only_recorded_xy_status": true
+        },
+        {
+          "seq": 13,
+          "xy": [
+            1824,
+            2493
+          ],
+          "endpoint_matches": true,
+          "only_recorded_xy_status": true
+        },
+        {
+          "seq": 22,
+          "xy": [
+            2592,
+            1074
+          ],
+          "endpoint_matches": true,
+          "only_recorded_xy_status": true
+        },
+        {
+          "seq": 27,
+          "xy": [
+            2448,
+            1125
+          ],
+          "endpoint_matches": true,
+          "only_recorded_xy_status": true
+        }
+      ],
+      "choices": [
+        {
+          "seq": 6,
+          "ordinal": 2,
+          "offered_key": 7629,
+          "page": [
+            "8390"
+          ]
+        },
+        {
+          "seq": 7,
+          "ordinal": 1,
+          "offered_key": 7634,
+          "page": [
+            "10433"
+          ]
+        },
+        {
+          "seq": 8,
+          "ordinal": 1,
+          "offered_key": 7637,
+          "page": [
+            "7640"
+          ]
+        },
+        {
+          "seq": 16,
+          "ordinal": 1,
+          "offered_key": 7742,
+          "page": [
+            "7750"
+          ]
+        },
+        {
+          "seq": 24,
+          "ordinal": 1,
+          "offered_key": 7628,
+          "page": [
+            "7631"
+          ]
+        },
+        {
+          "seq": 29,
+          "ordinal": 2,
+          "offered_key": 7629,
+          "page": [
+            "8390"
+          ]
+        }
+      ],
+      "adjacency_count": 35,
+      "all_adjacent_equal": true,
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed",
+        "walker"
+      ],
+      "pins": 39,
+      "all_pins_current": true,
+      "file_maps": 72,
+      "exact_ten_paths": true,
+      "fault_events": [],
+      "manifest_labels": {
+        "cycle": "RE-C218",
+        "iteration": 1961
+      }
+    },
+    "go_fault": {
+      "pid": 27504,
+      "exit": 0,
+      "commands": 3,
+      "boundaries": 3,
+      "physical_spans_all_join": true,
+      "raw_tails_join": true,
+      "read_pairs": [],
+      "refusal_pairs": [
+        {
+          "seq": 1,
+          "command": "go L10.P540_Turbernian_Commander",
+          "equal": true
+        }
+      ],
+      "successful_go": [
+        {
+          "seq": 2,
+          "xy": [
+            2448,
+            1125
+          ],
+          "endpoint_matches": true,
+          "only_recorded_xy_status": true
+        }
+      ],
+      "choices": [],
+      "adjacency_count": 2,
+      "all_adjacent_equal": true,
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed",
+        "walker"
+      ],
+      "pins": 39,
+      "all_pins_current": true,
+      "file_maps": 6,
+      "exact_ten_paths": true,
+      "fault_events": [
+        {
+          "event": "go_source_fault",
+          "pid": 27504,
+          "rows": 17,
+          "restored_before_raise": true
+        }
+      ],
+      "manifest_labels": {
+        "cycle": "RE-C218",
+        "iteration": 1961
+      }
+    }
+  }
+}

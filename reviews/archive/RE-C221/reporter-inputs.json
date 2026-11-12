@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C221",
+  "kind": "cycle_result",
+  "final_revision": 3,
+  "iteration_range": [
+    1968,
+    1970
+  ],
+  "status": "partial",
+  "read_required": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C221-r3.md",
+  "closure_path": "reviews/archive/RE-C221/closure.json",
+  "archived_task_plan": "reviews/archive/RE-C221/task-plan-r3.md",
+  "archived_reports": "reviews/archive/RE-C221/iteration-reports.md",
+  "reviewer_verification": "reviews/archive/RE-C221/reviewer-verification-r3.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1970.json"
+  ],
+  "canonical_path": "runs/iteration1970-c221/canonical-r1970",
+  "successor_context_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "write_only": "AUTONOMOUS_RE_RESULTS_RU.md",
+  "recorded_utc_policy": "Parent supplies fresh system-clock UTC recorded_utc in the single reporter assignment immediately before dispatch; do not reuse this close timestamp.",
+  "parent_gate": "After verified strategist bridge and verify-transition/activate, ONE fresh @task re-results-reporter; verify exact role/identity/execution/usage/nonempty result and acknowledge before1971 substantive work.",
+  "facts_ru": "C221 закрыт PARTIAL, три старта1968–1970 сохранены. Явный go использует общий планировщик: командир/награда/P543/995+меч1/получатель5/возврат/Restart/свежий ответ. Исправлен перехват отказа одиночного шага; тест всё ещё подменяет планировщик и исполнитель, реальная остановка после движения не наблюдалась. Настоящий источник восстановлен до отказа, идентичный go сразу успешен. Полная декларация/сохранность/защитные проверки неполны. PORT_ONLY; нативная навигация/AI/торговля не доказаны; ускорение не измерено.",
+  "measurements": "Current main28604/36/fault27504/3; stored10/10,three named artifact controls,200-test completed log579.833s read not rerun; independent39 physical/decoded spans,8 reads+4 refusals,37 adjacency,78 exact maps,39 current pins/process.",
+  "warnings": [
+    "Evidence1970 pending/future timestamp is stale; completed log is authoritative for test result.",
+    "Canonical manifest cycle/iteration labels C218/1961 copied; identify actual run by path/PID/digests.",
+    "No natural execution-block witness; actual exception class in mocked test is not real Player execution.",
+    "No retrospective C218/C221 completion, new cycle is source-exit goal acquisition/route consumer.",
+    "No desktop/game/tests/other agents or owner-plan changes by reporter."
+  ]
+}

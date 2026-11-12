@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-12 — Iteration1967 — C220 CLOSED PARTIAL; C221 r1/N3 staged
+# Autonomous RE global plan — Last reconciled: 2026-11-12 — Iteration1970 — C221 CLOSED PARTIAL; C222 r1/N4
 
 ## Authority and read path
 
@@ -28,27 +28,61 @@ Deliver a finished runnable behavioral reimplementation of GoldenLand2, playable
 | G5 | Save/load resumes integrated progression | PARTIAL | C156/C164/C165/C167 owner/journey, C184 companion/C185 outward journey and C193 saved-P551 inspection completed at bounded scope. C192/C197/C198/C202–C206/C214/C215 remain PARTIAL. C219 exact-position schema12 A/B restore/passive startup work PORT_ONLY with incomplete recovery/declaration. C220 saved schema12 inspection works independently of live XY; immediate retry/full declaration/guards remain partial. No native-world saving or earlier acceptance promotion. |
 | G6 | Whole-game fidelity and usable presentation | PARTIAL | C183 CLOSED COMPLETED:20-row/21-page stateless trade-resource browsing, global details, whole-page preparation, reached AFTER-content fault and identical same-child recovery accepted PORT_ONLY. C170 sourced atlas useful but whole immediate pairs/held-loop recovery/canonical attribution partial. No native/graphical map/whole-game parity. C154 is not blanket desktop/suite safety. |
 
+C221 explicit product-executed speaker go is CLOSED PARTIAL, not native navigation.
+Actual commander/P543/return/Restart/fresh offered play and immediate planning-source
+retry are supported. The blocked-step catch is fixed; real execution-edge coverage,
+structured completion/endpoint confirmation and full preservation remain incomplete.
+
 As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193 CLOSED COMPLETED. C166/C168/C169/C212 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
 
 ## Current strategy
 
-**RE-C220 CLOSED PARTIAL r1; close_partial; acceptance_met:false/cycle_closed:true/project_complete:false.** Two COMPLETED starts/reports1966–1967 preserved verbatim, baseline/review1965, interval2/3,cycle2/10; eight unused ceiling starts. Status reason says1968, but factual high-water1967;1968 is not a consumed start. No proof extension.
+**RE-C221 CLOSED PARTIAL finalr3; acceptance_met:false/project_complete:false.**
+All THREE COMPLETED starts1968–1970 and canonical reports preserved verbatim;
+cycle3/10, final interval1/2, seven unused ceiling starts. No proof-only extension.
+Current main28604/36 reaches commander2448,1125, P5431824,2493/paired transfer995/
+sword1/recipient5, returns commander2592,1074 and offered7628; Restart/go/open/
+fresh7629 ->8390. Fault27504/3 calls real inhabitants17/restores exact callable
+before refusal and immediately identical go succeeds, no status. PORT_ONLY.
 
-Schema12 saved checkpoint-info uses strict owner/walker/read-only source validation and prints SAVED XY/origin/step/identity/owner/world/RNG/committed/path/bytes/SHA before output. Current main20276/24 earns812/1000+532/1, saves A1688B at2448,1125, moves to2448,1137 and inspects A twice without installation. Load A page-free1125 -> open7807/offered7629/7634/7637; B Load1137. Distinct reader28484/13 and implicit adopt26920/4 inspect same immutable A before opening. All six successful bodies identical. PORT_ONLY, not native/world save or once-only reward proof.
+Original2 bounded supported,1/3 PARTIAL. Count1 exception catch now prints Go
+stopped, but retained test still mocks planner/walk_run, injects XY in its long
+case, and has no earlier moving leg/detour/real post-plan block witness. Display-
+text parsing and lack of explicit final-XY guard remain. No demonstrated natural
+unexpected obstruction. Do not invent another defect or proof-only interval.
+Independent39 physical+decoded UTF8 spans,8 reads+4 refusals,37 adjacency,78 exact
+ten-save maps,39 current pins/process and6 successful go XY-only pairs join the
+27-key observed projection. Six choices match immediate offers. Full independent
+declaration/Player identity/owner world-RNG/session/evaluation/type/successor/all-
+pair/raw-semantic verifier incomplete. Stored10/10,3 named record controls and
+200-test OK579.833s read, not rerun, do not override those original requirements.
+Manifest C218/1961 and evidence1970 PENDING_TESTS/future timestamp remain stale;
+parent factual correction only, preserving canonical/report/evidence provenance.
 
-Inspection fault29536/5 consumes exact A1688B/SHA66e8eecf8497a080a1d7aa8700ad973629ff1c366dcffca2f29c7974f9fe4db4 and restores exact decoder before raise. But checkpoint-info, STATUS, checkpoint-info does NOT meet planned immediate next-command recovery; report1966 states same-child retry only. No-current/open-page9468/7 and wrong-profile29672/4 preserve observed state and leak no saved-success body. Wrong-profile fulfills the malformed/wrong-profile alternative; blocked.json is a Load case, not malformed inspection proof.
+**Selected RE-C222 r1/G4/N4 — source-bound exit routing and explicit spatial travel.**
+Baseline/review1970,cycle0/10,next1971,review by1974/before1975. New source-exit
+goal/producer, not another speaker-go executor or retrospective C218/C221 repair.
+Join exact single-player SEF transition/resource/script -> source .lvl TDSC
+geometry -> defensible same-Player goal before implementing read-only route-exit.
+travel.exit_positions does NOT establish projection/walkable point; no clamping,
+speaker radius6, first-ring fallback or invented native trigger rule. Reuse
+readers/resolver/planner, inspect concrete read-only legacy leads as applicable.
+Consume actual displayed route walk commands in one held production-main child,
+then separate explicit travel/destination offered effect/source-bound return and
+fresh play. No automatic exit or new checkpoint/mover. If the geometry join cannot
+support a goal, close honestly rather than substitute a coordinate fixture.
 
-Independent read-only audit joins74 physical+UTF8 spans/commands, allTEN info pairs,27 read pairs,65 adjacencies and39 current matching pre/post pins/process. All inspection pairs equal27-key recorded projection, not full declaration: absent Player identity/full owner world-RNG/origin/session/evaluation caches; six-key prelaunch only positions/profile/pins. Files vary10..12; A/B tracked only while adopted and A absent from wrong-child watched set. End manifest hash is not all-boundary immutability.
-
-Stored11/11 and controls3/3 read, not rerun; existing198/198 tests571.864s log read. Retained verifier lacks typed/nested/successor/all-pair and raw-to-semantic/successful-Load-payload joins, trusts pins_stable, can match pre-Load choices. Controls are decoded XY/after-state/removed-reader-manifest witnesses; no actual missing-observer structural guard. Verifier/controls unpinned; C218/1962 manifest labels and dormant writer/Load/geometry campaigns retained. Inherited Load faults populate sdb/items; not a checkpoint-info defect or C219 repair. Optimization UNMEASURED.
-
-Freeze both1966/1967 canonical/control/evidence/report bytes and all prior verdicts. One implementation/acquisition start plus refusal coverage produced useful inspection, but repeated retry/declaration/guard gaps do not justify another proof-only interval.
-
-**Select RE-C221 r1/G2/N3**, baseline/review1967,cycle0/10,next1968,review by1970/before1971. NEW explicit `go <speaker-id>` consumes the existing bounded structured route inside product, moving same live Player to requested nearest-speaker endpoint without opening/evaluating/traveling. Reuse one planner for route/go; no display parsing or second BFS. Actual ordinary go/open/reward -> displayed travel/go/P543 transfer -> return/go/commander -> Restart/go/fresh offered play. Planning failure preserves state; unexpected execution stop reports actual count/XY honestly. PORT_ONLY debug navigation, not native pathfinding/AI/trigger parity. No checkpoint expansion or C218–C220 proof finalizer.
-
-Verbatim finalr1/allTWO1966–1967 starts/reports/pre-close global/actions/read-only audit under reviews/archive/RE-C220/. Closure/reporter packet verified before empty C221 REPORTS; ready transition LAST. Parent verifies bridge/verify-transition, aligns compact sole STATE/NEXT preserving Iteration1967/history/lessons/all starts/C220 PARTIAL, activates NOT revises, then ONE verified acknowledged C220 reporter with fresh parent recorded_utc before1968. Receipt reviews/transitions/RE-C220-r1-to-RE-C221.receipt.json; packet reviews/archive/RE-C220/reporter-inputs.json.
-
-Prior verdicts frozen. Background only; desktop terminally paused; STOP/mode/pause/owner/roles/authorization unchanged. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. No user-only blocker. LOOP/STATE/status/RESULTS_RU/product/evidence unchanged by strategist; project incomplete.
+Finalr3 plan/ALL1968–1970 reports/global/actions/audit/closure are archived under
+reviews/archive/RE-C221/. Ready close receipt LAST:
+reviews/transitions/RE-C221-r3-to-RE-C222.receipt.json. Parent verifies bridge and
+verify-transition, aligns compact sole factual STATE/NEXT preserving Iteration1970/
+history/lessons/all starts, activates NOT revises, then ONE verified acknowledged
+@task C221 reporter before1971. Reporter inputs in the archive; parent supplies
+fresh actual recorded_utc. STATE/status/RESULTS_RU/LOOP/product/tests/evidence/
+canonical/control artifacts remain strategist-untouched. Desktop paused;
+STOP/mode/pause/owner/roles unchanged; no user-only blocker. UA-C023-ATTACH optional/
+deferred; UA-OMO-VERSION fulfilled. Optimization UNMEASURED. Review:
+reviews/review-RE-C221-r3.md. Earlier partial verdicts remain frozen.
 
 **C186 CLOSED PARTIAL finalr6:** allTEN1865–1874 starts/reports preserved verbatim, nine COMPLETED/1870 PARTIAL; final interval1/1, no ceiling starts unused. Original groups1/3 supported for the measured route/two edges;2/4 partial. Canonical writer17936/reader16552 retain real outward/return/known-roster Save, distinct passive resume/offered change and both recovery edges. Independent refusal19→20/4→5 and allTHREE party-read pairs equal31 model/seven receiver/14 raw-file entries; all boundaries match independently reconstructed expected paths. Both raw50-entry maps equal internally with fresh stamps and actual seven-name sink/control records. Other49 current digests match, but verify.py differs from its canonical pin. Reported150 tests OK/381.569s and retained59/59 supplement, not certify, acceptance.
 
@@ -127,6 +161,7 @@ C181's copied launcher initially retained stale Load narrative/C180 pins and omi
 - **C218 CLOSED PARTIAL finalr1:** allTHREE1960–1962 starts/report bodies preserved at3/10, final interval3/4; seven unused ceiling starts. Core bounded route/actual commander-P543-return-Restart-open supported PORT_ONLY; original1–4 incomplete in full: refusal/frontier/limit and uncertain geometry, P543 move/reentry and post-Restart offered play, full declaration/Player identity/guarded all-read/physical-semantic/control envelope absent. Independent34 spans/four exact route trajectories/five offers/13 reads/33 adjacencies/68 ten-save maps/39 matching pins agree at27-key projection. Stored10/10 and3 decoded-record witnesses do not cure predicates. Freeze artifacts; C219 exact walk-position owner persistence is new behavior, not route-proof repair or C214 reacceptance.
 - **C219 CLOSED PARTIAL finalr1:** allTHREE1963–1965 starts/reports preserved at3/10, interval3/4; seven unused ceiling starts. Schema12 A/B exact XY+owner restore and passive explicit/implicit startups work PORT_ONLY;2–4 partial. Reader status-interleaved two-failure recovery; decode/blocked refusals mutate sdb/items; A/B/blocked not fully watched; declaration/Player identity incomplete;typed/successor/all-pair and named owner/reader-boundary controls incomplete. Independent48 physical spans/14 equal reads/42 adjacencies/39 pins;10/10,4 artifact controls do not cure gaps. No proof finalizer; C220 saved-info is new behavior.
 - **C220 CLOSED PARTIAL finalr1:** bothCOMPLETED1966–1967 starts/reports preserved at2/10,interval2/3;eight ceiling starts unused. Saved schema12 info independent of live XY/connected Load/offered play/readers work PORT_ONLY. Immediate retry missing (status intervenes); full declared state/files/object populations and guarded all-pair/semantic-byte/control envelope incomplete. All74 spans/27 reads/10 info pairs/65 adjacency/39 pins independently join; stored11/11,3 record controls do not cure predicates. No inspection/retry/count/pin proof finalizer or C219 reacceptance; C221 adds new explicit product route execution.
+- **C221 CLOSED PARTIAL finalr3:** allTHREE1968–1970 starts/reports preserved,cycle3/10,interval1/2,seven unused ceiling starts. Explicit shared-planner go and actual reward/P543/return/Restart/fresh offered choice supported PORT_ONLY; original1/3 incomplete: mocked executor edge, no real earlier-leg/detour stop, string-parsed completion/no endpoint guard and incomplete full declaration/preservation/typed/raw predicates.39 spans/8 reads/4 refusals/37 adjacency/78 exact maps/39 pins independently join. Stored10/10,3 artifact controls,200 tests579.833s do not complete acceptance. Freeze canonical/control/evidence/revisions/reports; no go/pin/count/fault finalizer or C218 reacceptance. C222 introduces a new source-exit goal and explicit route-to-travel consumer, conditional on supported geometry.
 - **C194:** CLOSED PARTIAL finalr2 at2/10, COMPLETED1911–1912/canonical reports and r1 verdict preserved. Source-script selection/continuation and real entry-reader exact-restoration/identical immediate retry supported. Full model/source/file/structural envelope incomplete;1912 owner532 claim contradicted by raw null owner/unavailable inventory. Freeze canonical/control/evidence bytes; no proof-finalizer/retrospective acceptance under C195's distinct source-bound presentation lifetime repair.
 - **C153/C154:** complete consumed evaluation and same-child source recovery still unjoined; C154's pre-spawn/pre-root containment/eight skips not blanket abstention or assertion propagation certification.1770 TOTAL948 included8 skips; inherited1798 log95 focused OK not final-tree full suite. Tests never replace consumer evidence.
 - Natural fresh identity/admission/native occlusion, general equipment/combat/trade, quest continuity and native save/world parity remain material whole-game gaps. Parked C017/C023 remain deferred, not silently reopened.
@@ -135,6 +170,6 @@ Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, cal
 
 ## History and updates
 
-Latest deciding review C220 r1 **close_partial**, acceptance_met:false/cycle_closed:true/project_complete:false. Verbatim final plan/both1966–1967 starts/reports/pre-close global/actions/read-only audit under reviews/archive/RE-C220/. Closure and ONE reporter packet recorded. C221 r1/G2/N3 staged: baseline/review1967,cycle0/10,next1968,review by1970/before1971. Parent verifies bridge/verify-transition, aligns compact sole factual NEXT retaining Iteration1967/history/lessons/all starts/prior verdicts, activates NOT revises, then ONE verified acknowledged C220 reporter before1968. Ready reviews/transitions/RE-C220-r1-to-RE-C221.receipt.json LAST; no old proof finalizer.
+Latest deciding review C221 r3 **close_partial**, acceptance_met:false/cycle_closed:true/project_complete:false. AllTHREE1968–1970 starts/reports preserved verbatim,cycle3/10,interval1/2. Successor C222 r1/G4/N4,baseline/review1970,next1971,review by1974/before1975. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration1970/history/lessons/all starts, then activate NOT revise and ONE verified acknowledged C221 reporter. Ready reviews/transitions/RE-C221-r3-to-RE-C222.receipt.json LAST. Source-bound exit goal/route consumer is NEW work, not retrospective acceptance; no proof-only interval.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.

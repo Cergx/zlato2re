@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C221-r3-to-RE-C222",
+  "closed_cycle": "RE-C221",
+  "next_cycle": "RE-C222",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C221-r3.md",
+  "review_sha256": "facfe5008a05b35e5f13a2c51d6c1080360a0c3f00653aa04d20772aa8675173",
+  "next_plan_sha256": "471132f941a2f1e3d95b2c1d83e81c74628f851fc51f50e94c20e995722d6527",
+  "global_plan_sha256": "c4563e050fd308ebe7aa59efe7f6bb64f00dfbbbcf09c3c824fdb9f7fead827d",
+  "user_actions_sha256": "47a751daf33e47d5ee75d1fb232043f84a512456f5a7f183134ab7a5d27086f2",
+  "reports_sha256": "24a2082c5a19caf2ccd2ef5a22272b5e82479b56dea61435d34f9c572cb60e64",
+  "closure_path": "reviews/archive/RE-C221/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C221/task-plan-r3.md",
+      "sha256": "e60e338ea93e8b704747b11ad70f361f3cb53f4a67d0f307c464dd929fb1c51f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C221/iteration-reports.md",
+      "sha256": "256bc1487decde1e0ab0d3f327a2704c4fc2108ee51016a33625be9c37d07b63"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C221/closure.json",
+      "sha256": "f0dca6223de1ee6945c00a36afe8e13df66e8bb7774e1c09158874057b69f076"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C221/reporter-inputs.json",
+  "reporter_inputs_sha256": "806dc6eff548a0371ccf4c07d2311fb93792b00b7af9d70a4d204e541ab59aa0",
+  "recorded_utc": "2026-11-12T18:04:03.377689+00:00",
+  "preserved_iterations": [
+    1968,
+    1969,
+    1970
+  ],
+  "next_iteration": 1971,
+  "review_by_iteration": 1974,
+  "recommended_state_next": "RE-C222 r1/G4/N4 — source-bound exit routing feeds explicit movement/travel; baseline/review1970,cycle0/10,next1971,review by1974/before1975. AUTONOMOUS_RE_TASK_PLAN.md. After verified C221 activation and ONE acknowledged reporter. PORT_ONLY; desktop paused; optimization UNMEASURED.",
+  "parent_required": "Verify bridge exact role/definition identity/success/actual usage/nonempty result, then verify-transition. Align compact sole factual STATE/NEXT preserving Iteration1970/history/lessons/all starts. Record C221 CLOSED PARTIAL: original2 bounded supported,1/3 partial; real blocked count1 catch fixed but mock-only stop regression/no real earlier-leg/detour stop witness. Source immediate retry supported. Canonical C218/1961 labels and evidence1970 pending/future timestamp stale: parent factual correction, no raw/report overwrite or fabricated historical instant. Activate NOT revise. ONE verified acknowledged @task C221 reporter explicitly reads AGENTS.md and workflow, parent fresh recorded_utc, before1971 substantive work. Ready receipt does not attest specialist role execution. STOP/mode/pause/owner/roles unchanged."
+}

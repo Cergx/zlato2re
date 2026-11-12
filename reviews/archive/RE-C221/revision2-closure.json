@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "cycle_id": "RE-C221",
+  "revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-12T17:45:39.224122+00:00",
+  "baseline_iteration": 1967,
+  "review_baseline": 1968,
+  "review_budget": 2,
+  "iteration_range": [
+    1968,
+    1969
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1968,
+    1969
+  ],
+  "counted_iterations": 2,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1969
+  ],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "durable_starts": [
+    {
+      "iteration": 1968,
+      "iteration_id": "Iteration1968",
+      "cycle_id": "RE-C221",
+      "started_utc": "2026-11-12T17:01:20.202492+00:00"
+    },
+    {
+      "iteration": 1969,
+      "iteration_id": "Iteration1969",
+      "cycle_id": "RE-C221",
+      "started_utc": "2026-11-12T17:26:40.080138+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1968,
+      "iteration_id": "Iteration1968",
+      "cycle_id": "RE-C221",
+      "outcome": "completed",
+      "body_sha256": "b4c47d03cf78978b0b589080f5bec2379904467355ebc3af891fc30481b24322"
+    },
+    {
+      "iteration": 1969,
+      "iteration_id": "Iteration1969",
+      "cycle_id": "RE-C221",
+      "outcome": "completed",
+      "body_sha256": "af20aa28dfdb5d73d973db778b8ea04cfa66d5bf05e3ec3080dd76ec9b5be13e"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C221/task-plan-r2.md",
+      "sha256": "9a733aee69b201703c74d866c1b69998837ac38b46be702bd3bcacd75bc02484"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C221/iteration-reports-before-r3.md",
+      "sha256": "92329407307e28954177154c36d363bfb98d234a3c5b38358ddc006492b4bf9b"
+    }
+  ],
+  "review_path": "reviews/review-RE-C221-r2.md",
+  "review_sha256": "43574dabf666f13029e32751a4f0c58b08ebaec0e96fbab8587de1cb1b7cbbc6",
+  "audit_path": "reviews/archive/RE-C221/reviewer-verification-r2.json",
+  "audit_sha256": "c469a45e1f65f7e63a4e25529a95b6d74f78fa6a7300801134442632810e6f6b",
+  "original_acceptance": {
+    "1": "PARTIAL: real blocked count1 raises after prior movement and CLI falsely says unchanged; mock regression bypasses exception. Chunking source change present; structured execution/final endpoint confirmation missing.",
+    "2": "SUPPORTED at exercised PORT_ONLY scope: actual commander/P543/paired transfer/return and Restart-go-open-fresh offered7629 to8390.",
+    "3": "PARTIAL: real planning source/exact restoration/immediate identical retry and finite recorded pair joins supported; complete independent declaration/typed guarded all-pair/raw-semantic verifier absent."
+  },
+  "reason": "Concrete SAME named product defect remains unfixed, not proof extension; reviewer did not execute product reproduction or prove natural current-corpus unexpected blocking.",
+  "next_review_baseline": 1969,
+  "next_N": 2,
+  "next_iteration": 1970,
+  "review_by_iteration": 1971,
+  "preservation": "ALL1968\u20131969 starts/report suffix and canonical body hashes byte-verified; original acceptance unchanged; prior history suffix hash verified. Existing product/tests/evidence/canonical/control bytes untouched."
+}

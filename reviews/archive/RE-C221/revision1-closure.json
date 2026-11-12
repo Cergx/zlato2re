@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "cycle_id": "RE-C221",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-12T17:21:56.843536+00:00",
+  "baseline_iteration": 1967,
+  "review_baseline": 1967,
+  "review_budget": 3,
+  "iteration_range": [
+    1968,
+    1968
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1968
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1968
+  ],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1968,
+      "iteration_id": "Iteration1968",
+      "cycle_id": "RE-C221",
+      "started_utc": "2026-11-12T17:01:20.202492+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1968,
+      "iteration_id": "Iteration1968",
+      "cycle_id": "RE-C221",
+      "outcome": "completed",
+      "body_sha256": "b4c47d03cf78978b0b589080f5bec2379904467355ebc3af891fc30481b24322"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C221/task-plan-r1.md",
+      "sha256": "d3d44944d0a7e4fec75585e997def3d18e31e54d659584563d9800ee8d4914e5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C221/iteration-reports-before-r2.md",
+      "sha256": "6eecb54352f247d494399b40ab457e7b862206f88468f5673650d8f44f58004f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C221-r1.md",
+  "review_sha256": "a5edba7e1be18f8ee3cefed1432945fd82690249fb706914600e44e415a3577a",
+  "audit_path": "reviews/archive/RE-C221/reviewer-verification-r1.json",
+  "audit_sha256": "ff7849c24b94db49b2bb5fee44eaa4dd699838e49019561dfa2bf887fab98dc6",
+  "original_acceptance": {
+    "1": "PARTIAL: acquired normal and refusal behavior; unchunked long-run mismatch, blocked single-step false unchanged after prior movement, and net-displacement stop count violate execution contract; execution-stop not acquired.",
+    "2": "PARTIAL: actual commander/P543/paired transfer/return and Restart-go-open; fresh offered choice after Restart missing.",
+    "3": "PARTIAL: real planning source/exact restoration/immediate identical go supported; full independent declaration/typed guarded all-pair/raw-semantic proof incomplete."
+  },
+  "reason": "Concrete go product executor correction, not proof extension. No runtime edge reproduction claimed by reviewer. No closed cycle/reporting/reset/activation.",
+  "next_review_baseline": 1968,
+  "next_N": 2,
+  "next_iteration": 1969,
+  "review_by_iteration": 1970,
+  "preservation": "All1968 durable start/report blocks and canonical body hash preserved byte-verbatim; raw canonical-r1/canonical-r2/controls/evidence untouched."
+}

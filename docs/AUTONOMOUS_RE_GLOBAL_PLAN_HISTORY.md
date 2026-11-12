@@ -1,3 +1,123 @@
+# Autonomous RE global plan (2026-11-12 — RE-C221 CLOSED PARTIAL; C222 r1/N4)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+THREE COMPLETED1968–1970 starts/reports preserved verbatim; finalr3/G2,
+baseline1967/review1969/N2,cycle3/10,interval1/2; seven ceiling starts unused.
+At1971 status wording is a review deadline, not an additional consumed start.
+
+Current main28604/36 discovers IDs, goes commander/P543/return, earns owner and
+paired transfer995/sword1/recipient5, Restart/go/open/fresh7629 ->8390. Original2
+bounded supported PORT_ONLY. Fault27504/3 consumes inhabitants17, restores exact
+callable before refusal, immediately identical go arrives; no status. No native
+navigation/collision/AI/commerce or whole-world acceptance.
+
+Original1/3 PARTIAL. Count1 refusal catch fixed; real planner/Player >256,
+single-block-after-prior-movement/detour/ordinary CLI stop witness absent. Test
+still mocks plan/walk_run and injects XY; result text parsing/final-XY guard
+requirements remain.27-key projection/five-key declaration omit full Player/
+owner-world-RNG/origin/session/evaluation. Typed/successor/all-pair/raw-semantic
+retained verification incomplete. Read-only independent39 physical+decoded spans,
+8 reads+4 refusals,37 adjacency,78 exact ten-save maps,39 current pins/process,
+6 XY-only successful go pairs and6 immediate offered choices join. Stored10/10,
+3 actual named record-control bites,200-test OK579.833s read, not rerun.
+Manifest C218/1961 and evidence1970 pending/future timestamp stale; parent factual
+correction without canonical/report/provenance rewrite. No proof-only extension.
+
+New **C222 r1/G4/N4**,baseline/review1970,cycle0/10,next1971,review by1974/
+before1975: source-bound exit routing consumed by explicit movement and travel.
+Join exact single-player SEF resource/script/source TDSC geometry to defensible
+Player goal before read-only route-exit. Stored coordinates do not prove
+projection/walkability; no clamping/speaker radius/first-ring/native-rule guess.
+Reuse readers/planner; actual output-derived walks -> separate explicit travel/
+offered destination effect/source-bound return/Restart/fresh play. Unsupported
+geometry means honest blocked/partial outcome, not fixture-only acceptance.
+No new mover/checkpoint/auto-exit or C221/C218 retrospective finalization.
+
+Finalr3 plan/ALL reports/global/actions/audit/closure archived under RE-C221.
+Close receipt reviews/transitions/RE-C221-r3-to-RE-C222.receipt.json LAST.
+Parent verifies bridge/verify-transition, aligns compact sole factual STATE/NEXT
+retaining Iteration1970/history/lessons/all accounting, activates NOT revises,
+then ONE verified acknowledged C221 reporter before1971. Reporter inputs in
+archive; parent supplies fresh recorded_utc. No STATE/status/RESULTS_RU/LOOP/
+product/tests/evidence/canonical/control changes by strategist. Desktop paused;
+STOP/mode/pause/owner/roles unchanged. No user-only blocker; UA-C023-ATTACH
+optional/deferred; UA-OMO-VERSION fulfilled. Optimization UNMEASURED.
+
+# Autonomous RE global plan (2026-11-12 — RE-C221 remains OPEN; r3/N2)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+TWO COMPLETED1968–1969 starts/reports preserved verbatim;baseline1967,cycle2/10.
+r3/G2/N2/review1969 permits1970–1971, review by1971/before1972; eight ceiling starts.
+No close/reporter/report reset/new cycle/proof-only extension/two-start quota.
+
+Main29256/36 goes commander/P543/return, reward and transfer995/sword1/recipient5,
+Restart/go/open AND fresh offered7629/Page8390. Original2 bounded supported.
+Fault13224/3 consumes real inhabitants17, restores exact callable before refusal,
+identical immediate next go arrives; no status. PORT_ONLY, no native navigation/AI.
+
+Original1/3 PARTIAL. Concrete SAME r1 defect persists despite r2 claim:
+walk_go1183 -> walk_run1261–1262 -> walk_step1246–1249 raises on real count1 block.
+Before==after branch cannot run; after prior moving leg CLI1747–1748 falsely says
+state unchanged. New test348 mocks plan/walk_run and returns rather than raises;
+no earlier leg/detour/real Player execution. Chunk<=256 present; count across
+cardinal legs improves, but string-parsed result/final endpoint check remain.
+R3 fixes counted real execution, preserves public walk contract, and groups real
+planner/Player >256/single-block-after-movement/detour regressions with ONE fresh
+ordinary integrated route and same-action source recovery. No injected XY/fake
+plan or native claim. Remaining envelope gaps after fix mean PARTIAL close.
+
+Read-only audit39 physical+decoded UTF8 spans,8 reads+4 refusals,37 adjacency,
+78 exact ten-save maps,39 matching current pins/process; six go successes change
+only recorded XY/status and six ordinal choices join immediate offers.27-key model/
+five-key prelaunch declaration still incomplete for full owner world-RNG/Player/
+origin/session/evaluation. Stored10/10,three named artifact bites,200-test
+OK579.306s read not rerun. Verifier skips bare go, lacks full typed/successor/
+all-pair/raw semantic guards. Manifest C218/1961/evidence pending/future timestamp
+remain stale; parent factual correction, no canonical/report rewrite.
+
+Verbatim r2 plan/pre-revision reports/global/actions/audit/revision2-closure under
+reviews/archive/RE-C221/; pre-revision recovery then LAST ready revision receipt
+reviews/transitions/RE-C221-r2-to-r3.json. Parent verifies bridge/verify-revision,
+aligns compact sole factual NEXT preserving Iteration1969/history/lessons/all starts,
+then revise NOT activate. STATE/status/RESULTS_RU/LOOP/product/evidence unchanged.
+Desktop paused; STOP/mode/pause/owner/roles unchanged; no user-only blocker.
+UA-C023-ATTACH deferred/optional; UA-OMO-VERSION fulfilled. Optimization UNMEASURED.
+
+# Autonomous RE global plan (2026-11-12 — RE-C221 remains OPEN; r2/N2)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+ONE COMPLETED1968 start/report preserved verbatim;baseline1967,cycle1/10.
+r2/G2/N2/review1968 permits1969–1970, review by1970/before1971. No reporter,
+report reset, new cycle or proof-only extension; not a two-start quota.
+
+Actual main2960/35 shared-planner go reaches commander/P543/return, earns reward
+and paired transfer995/sword1/recipient5; Restart/go/open but no fresh offered
+choice. Source fault13356/3 executes inhabitants17/restores then immediate
+identical go succeeds. No replacement harness walk. PORT_ONLY footprint movement.
+
+Original1–3 PARTIAL. Concrete executor defects: whole planner runs can exceed
+walk_run256 contract; blocked count1 raises unchanged-state refusal after prior
+movement; stop count measures net Manhattan displacement, not travelled steps.
+Source contradictions, not acquired native/current-corpus blocked observations.
+Repair structured bounded execution/true count/final XY and actual fresh
+consumer continuation; no string-parsed movement authority or false arrival.
+
+Read-only audit38 physical UTF8 spans/8 reads+4 refusals/36 adjacencies/76 exact
+ten-save boundary maps/39 current pins per process joins the finite27-key model.
+Prelaunch five keys omit full independent state/files; Player identity/full owner
+world-RNG/origin/session/evaluation missing. Retained9/9 and3 named record bites,
+not complete all-pair/nested/successor/raw-semantic proof;199 tests575.500s log read,
+not rerun. Manifest C218/1961 labels and evidence PENDING_TESTS remain stale.
+
+Verbatim r1 plan/pre-revision reports/global/actions, audit and revision closure
+under reviews/archive/RE-C221/; recovery and ready revision receipt under
+reviews/transitions/RE-C221-r1-to-r2*. Parent verifies bridge/verify-revision,
+aligns sole compact factual NEXT retaining Iteration1968/history/lessons/all starts,
+then revise NOT activate. No reporter. If original envelope still incomplete at
+review, close honestly PARTIAL without another proof-only interval.
+No user-only blocker; UA-C023-ATTACH deferred/optional; UA-OMO-VERSION fulfilled.
+Desktop paused; STOP/mode/pause/owner/roles unchanged. Optimization UNMEASURED.
+
 # Autonomous RE global plan (2026-11-12 — RE-C220 CLOSED PARTIAL; C221 r1/N3)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.

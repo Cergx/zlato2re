@@ -1,0 +1,345 @@
+{
+  "scope": "Read-only existing artifacts/source; no product, tests, game, desktop or research launched",
+  "processes": {
+    "main": {
+      "pid": 29256,
+      "commands": 36,
+      "spans": 36,
+      "physical_and_decoded_joins": 36,
+      "adjacency": 35,
+      "all_read_pairs": [
+        1,
+        3,
+        10,
+        12,
+        14,
+        17,
+        18,
+        20
+      ],
+      "all_refusals": [
+        {
+          "seq": 31,
+          "command": "go L10.Nope"
+        },
+        {
+          "seq": 32,
+          "command": "go"
+        },
+        {
+          "seq": 34,
+          "command": "go L10.P540_Turbernian_Commander"
+        }
+      ],
+      "go_successes": [
+        {
+          "seq": 2,
+          "command": "go L10.P540_Turbernian_Commander",
+          "before": [
+            2400,
+            1125
+          ],
+          "after": [
+            2448,
+            1125
+          ],
+          "output": "Arrived: speaker=L10.P540_Turbernian_Commander source=2400,1125 endpoint=2448,1125 steps=4 PORT_ONLY footprint-only; Walker: x=2448 y=1125 cell=204,125 blocked=False nearest=L10.P540_Turbernian_Commander@210,125 distance=6"
+        },
+        {
+          "seq": 4,
+          "command": "go L10.P540_Turbernian_Commander",
+          "before": [
+            2448,
+            1125
+          ],
+          "after": [
+            2448,
+            1125
+          ],
+          "output": "Arrived: speaker=L10.P540_Turbernian_Commander source=2448,1125 endpoint=2448,1125 steps=0 PORT_ONLY footprint-only; Walker: x=2448 y=1125 cell=204,125 blocked=False nearest=L10.P540_Turbernian_Commander@210,125 distance=6"
+        },
+        {
+          "seq": 13,
+          "command": "go L10.P543_Anarchists_Agent",
+          "before": [
+            312,
+            2493
+          ],
+          "after": [
+            1824,
+            2493
+          ],
+          "output": "Arrived: speaker=L10.P543_Anarchists_Agent source=312,2493 endpoint=1824,2493 steps=126 PORT_ONLY footprint-only; Walker: x=1824 y=2493 cell=152,277 blocked=False nearest=L10.P543_Anarchists_Agent@158,283 distance=6"
+        },
+        {
+          "seq": 22,
+          "command": "go L10.P540_Turbernian_Commander",
+          "before": [
+            2676,
+            594
+          ],
+          "after": [
+            2592,
+            1074
+          ],
+          "output": "Arrived: speaker=L10.P540_Turbernian_Commander source=2676,594 endpoint=2592,1074 steps=47 PORT_ONLY footprint-only; Walker: x=2592 y=1074 cell=216,119 blocked=False nearest=L10.P540_Turbernian_Commander@210,125 distance=6"
+        },
+        {
+          "seq": 27,
+          "command": "go L10.P540_Turbernian_Commander",
+          "before": [
+            2400,
+            1125
+          ],
+          "after": [
+            2448,
+            1125
+          ],
+          "output": "Arrived: speaker=L10.P540_Turbernian_Commander source=2400,1125 endpoint=2448,1125 steps=4 PORT_ONLY footprint-only; Walker: x=2448 y=1125 cell=204,125 blocked=False nearest=L10.P540_Turbernian_Commander@210,125 distance=6"
+        }
+      ],
+      "offered_choices": [
+        {
+          "seq": 6,
+          "key": "7629",
+          "output": "Choice 2 -> reply 7629."
+        },
+        {
+          "seq": 7,
+          "key": "7634",
+          "output": "Choice 1 -> reply 7634."
+        },
+        {
+          "seq": 8,
+          "key": "7637",
+          "output": "Choice 1 -> reply 7637."
+        },
+        {
+          "seq": 16,
+          "key": "7742",
+          "output": "Choice 1 -> reply 7742."
+        },
+        {
+          "seq": 24,
+          "key": "7628",
+          "output": "Choice 1 -> reply 7628."
+        },
+        {
+          "seq": 29,
+          "key": "7629",
+          "output": "Choice 2 -> reply 7629."
+        }
+      ],
+      "file_maps": 72,
+      "file_population": "exact ten configured saves",
+      "pins": 39,
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed",
+        "walker"
+      ],
+      "events": []
+    },
+    "go_fault": {
+      "pid": 13224,
+      "commands": 3,
+      "spans": 3,
+      "physical_and_decoded_joins": 3,
+      "adjacency": 2,
+      "all_read_pairs": [],
+      "all_refusals": [
+        {
+          "seq": 1,
+          "command": "go L10.P540_Turbernian_Commander"
+        }
+      ],
+      "go_successes": [
+        {
+          "seq": 2,
+          "command": "go L10.P540_Turbernian_Commander",
+          "before": [
+            2400,
+            1125
+          ],
+          "after": [
+            2448,
+            1125
+          ],
+          "output": "Arrived: speaker=L10.P540_Turbernian_Commander source=2400,1125 endpoint=2448,1125 steps=4 PORT_ONLY footprint-only; Walker: x=2448 y=1125 cell=204,125 blocked=False nearest=L10.P540_Turbernian_Commander@210,125 distance=6"
+        }
+      ],
+      "offered_choices": [],
+      "file_maps": 6,
+      "file_population": "exact ten configured saves",
+      "pins": 39,
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed",
+        "walker"
+      ],
+      "events": [
+        {
+          "event": "go_source_fault_armed",
+          "pid": 13224,
+          "cmd_seq": 1
+        },
+        {
+          "event": "go_source_fault",
+          "pid": 13224,
+          "rows": 17,
+          "restored_before_raise": true
+        }
+      ]
+    }
+  },
+  "source_defect": {
+    "blocked_single_step": "walk_go 1183 -> walk_run 1261-1262 -> walk_step 1246-1249 raises; CLI1747-1748 prints state unchanged after earlier runs may move",
+    "regression_limit": "test348 mocks walk_plan and walk_run, never executes real blocked Player step; no prior-leg movement in stop case",
+    "other_limits": "walk_go parses stopped=blocked text and has no final XY equality check"
+  },
+  "current_matching_unique_pins": 39,
+  "stored_verifier": {
+    "passed": 10,
+    "failures": 0,
+    "failed": [],
+    "checks": [
+      {
+        "check": "physical_streams_pins",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "product_go_not_harness_walks",
+        "passed": true,
+        "detail": "go commands only"
+      },
+      {
+        "check": "commander_arrival_and_zero",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "p543_arrival_and_transfer",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "return_restart_fresh",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "all_go_boundaries_present",
+        "passed": true,
+        "detail": "go<->boundary"
+      },
+      {
+        "check": "go_changes_only_walker_or_refuses_without_change",
+        "passed": true,
+        "detail": "success XY-only; zero/refusals equal"
+      },
+      {
+        "check": "planning_source_fault_immediate_retry",
+        "passed": true,
+        "detail": "no intervening command"
+      },
+      {
+        "check": "prelaunch_declaration_joined",
+        "passed": true,
+        "detail": "go route declaration"
+      },
+      {
+        "check": "post_restart_offered_reply",
+        "passed": true,
+        "detail": "fresh choice"
+      }
+    ]
+  },
+  "stored_controls": {
+    "controls": [
+      {
+        "name": "wrong_endpoint",
+        "expected": "commander_arrival_and_zero",
+        "actual": [
+          "commander_arrival_and_zero"
+        ],
+        "passed": true
+      },
+      {
+        "name": "nonxy_go_mutation",
+        "expected": "go_changes_only_walker_or_refuses_without_change",
+        "actual": [
+          "go_changes_only_walker_or_refuses_without_change"
+        ],
+        "passed": true
+      },
+      {
+        "name": "removed_go_boundary",
+        "expected": "all_go_boundaries_present",
+        "actual": [
+          "all_go_boundaries_present"
+        ],
+        "passed": true
+      }
+    ],
+    "all_passed": true
+  },
+  "stored_tests": {
+    "ran": 200,
+    "seconds": 579.306,
+    "conclusion": "OK",
+    "source": "runs/iteration1969-c221/tests.log",
+    "rerun": false
+  },
+  "artifact_control_failure_lists_independently_read": true,
+  "artifact_control_limit": "decoded-record witnesses, not product execution controls; wrong_endpoint edits manifest raw, not physical bytes",
+  "acquisition_correction": "Initial reviewer parse used locale default; reloaded JSON/JSONL explicitly UTF-8 before all successful joins. No artifact changed."
+}
