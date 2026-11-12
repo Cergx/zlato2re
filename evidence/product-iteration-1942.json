@@ -1,0 +1,42 @@
+{
+  "iteration": 1942,
+  "cycle_id": "RE-C214",
+  "revision": 6,
+  "recorded_utc": "2026-11-12T12:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1942},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {"files": [], "note": "Harness declaration/guard milestone; product/tests unchanged."},
+  "measured": {
+    "per_process_declarations": {
+      "main": "canonical/prelaunch.json plus prelaunch-main.json with argv/cwd/env/pins and A-present/B-absent status before Popen",
+      "reader": "canonical/prelaunch-reader.json",
+      "explicit": "canonical/prelaunch-explicit.json",
+      "legal": "canonical/prelaunch-legal.json with A/B present and owner-schema3 absent before launch"
+    },
+    "artifact_guard": "Verifier exceptions are converted to a named artifact_structure failure instead of a traceback/crash.",
+    "owner_multiplicity": "Main Load state, reader pre-page state and legal post-Load state assert the exact two owner rows 812/1000 and 532/1.",
+    "main": {"pid": 10472, "exit": 0, "commands": 556},
+    "reader": {"pid": 20852, "exit": 0, "commands": 483},
+    "explicit": {"pid": 7176, "exit": 0, "commands": 10},
+    "legal": {"pid": 17972, "exit": 0, "commands": 27},
+    "documents": {
+      "A": {"bytes": 2027, "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"},
+      "B": {"bytes": 2041, "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"},
+      "schema3": {"bytes": 1583, "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"}
+    },
+    "artifacts": {
+      "new_directory": "runs/iteration1942-c214-r6/",
+      "spans": "Main556 + reader483 + explicit10 + legal27 = 1076.",
+      "pins": "42 per process.",
+      "verifier": {"passed": 16, "failures": 0},
+      "controls": {"count": 29, "all_passed": true, "composition": "one baseline plus twenty-eight record mutations", "canonical_byte_identical": true},
+      "tests": "Product/tests unchanged since Iteration1940; 192/192 in 568.758s remains current."
+    },
+    "limits": [
+      "The finite declaration is still not complete for all 27+ session/evaluation/text/person/cache/RNG/origin dimensions; criterion3 remains partial.",
+      "Only per-process launch identities, file-presence statuses, owner multiplicity and a structural guard were added.",
+      "No new schema/XY/world/native parity; PORT_ONLY; optimization UNMEASURED."
+    ]
+  }
+}

@@ -271,3 +271,35 @@ since Iteration1940 (192/192 in568.758s).
 Full finite declaration/all-read pairs remain incomplete; criterion3 partial.
 PORT_ONLY; no new schema/world/native parity; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1942, "iteration_id": "Iteration1942", "cycle_id": "RE-C214", "started_utc": "2026-11-12T10:31:44.428109+00:00"} -->
+
+<!-- re-report {"iteration": 1942, "iteration_id": "Iteration1942", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "b6bf5ad0bcba94f89e31605797b709154883a14f9fb2cb5b96f3b6875f6a6a93"} -->
+# Iteration1942 — Per-process launch declarations and guarded verifier
+
+**Cycle:** RE-C214 r6/G5/N3. **Outcome:** completed.
+
+## Harness
+
+Each process now retains its own prelaunch declaration with argv/cwd/env, exact
+file paths and pre-launch presence, and pins before Popen. Legal declares A/B
+present and owner-schema3 absent before launch. Verifier exceptions become a
+named artifact_structure failure. Main Load, reader pre-page and legal post-Load
+assert the exact two owner rows 812/1000 and 532/1.
+
+## Consumer
+
+Main10472/556, reader20852/483, explicit7176/10, legal17972/27; A2027B/B2041B/
+schema3 1583B unchanged; 27+ sequence.
+
+## Checks
+
+New dir;1076 spans;42 pins;verifier16/16;controls29/29 (base+28 record
+mutations); product/tests unchanged (192/192 in568.758s).
+
+## Limits
+
+The full finite declaration for all session/evaluation/text/person/cache/RNG/
+origin dimensions remains incomplete; criterion3 partial. PORT_ONLY; no new
+schema/world/native parity; optimization UNMEASURED.
+<!-- /re-report -->
