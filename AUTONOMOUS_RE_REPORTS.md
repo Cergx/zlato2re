@@ -303,3 +303,34 @@ The full finite declaration for all session/evaluation/text/person/cache/RNG/
 origin dimensions remains incomplete; criterion3 partial. PORT_ONLY; no new
 schema/world/native parity; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1943, "iteration_id": "Iteration1943", "cycle_id": "RE-C214", "started_utc": "2026-11-12T11:07:15.353931+00:00"} -->
+
+<!-- re-report {"iteration": 1943, "iteration_id": "Iteration1943", "cycle_id": "RE-C214", "outcome": "completed", "body_sha256": "c8fab3740c8a358fb0390cac12bc7fe9a66fc3723dde3a95d7f6c42cbde927bd"} -->
+# Iteration1943 — Guarded boundaries, refusal pairs, malformed controls
+
+**Cycle:** RE-C214 r6/G5/N3. **Outcome:** completed.
+
+## Harness
+
+Fixed boundary accesses now resolve through a named missing-boundary guard.
+Every actual failed Save/Load pair preserves the whole declared state. Two new
+controls remove boundary283 and its state_after: both yield a named
+artifact_structure failure instead of a crash, and guard output is written to the
+requested out directory.
+
+## Consumer
+
+Main13016/556, reader26868/483, explicit10876/10, legal17364/27; A2027B/B2041B/
+schema3 1583B unchanged.
+
+## Checks
+
+New dir;1076 spans;42 pins;verifier17/17;controls31/31 (base+28 record+2 guard);
+canonical byte-identical. Product/tests unchanged (192/192 in568.758s).
+
+## Limits
+
+The complete finite declaration remains incomplete; criterion3 partial. PORT_ONLY;
+no new schema/world/native parity; optimization UNMEASURED.
+<!-- /re-report -->

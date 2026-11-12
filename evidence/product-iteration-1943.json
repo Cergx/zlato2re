@@ -1,0 +1,40 @@
+{
+  "iteration": 1943,
+  "cycle_id": "RE-C214",
+  "revision": 6,
+  "recorded_utc": "2026-11-12T13:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1943},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {"files": [], "note": "Harness guard/predicate milestone; product/tests unchanged."},
+  "measured": {
+    "guarded_boundaries": "main fixed boundaries 234/235/282/283, reader 263/265, explicit 1 and legal 1/2/8/15/17/18/24 resolve through a named missing-boundary helper.",
+    "refusal_pairs": "Main writer/geometry failures and legal proximity/open/path refusals each preserve the whole declared state before/after.",
+    "guard_controls": [
+      "missing boundary 283 -> named artifact_structure failure, not a crash",
+      "boundary 283 missing state_after -> named artifact_structure failure with KeyError detail, not a crash"
+    ],
+    "main": {"pid": 13016, "exit": 0, "commands": 556},
+    "reader": {"pid": 26868, "exit": 0, "commands": 483},
+    "explicit": {"pid": 10876, "exit": 0, "commands": 10},
+    "legal": {"pid": 17364, "exit": 0, "commands": 27},
+    "documents": {
+      "A": {"bytes": 2027, "sha256": "2ef3923c24fe258679655e403aae6c98033de181b8328b7dafef3cd45151b069"},
+      "B": {"bytes": 2041, "sha256": "286a061348a72dad696dacecb2850735af7506f61c49691e5c28b37698b0c660"},
+      "schema3": {"bytes": 1583, "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"}
+    },
+    "artifacts": {
+      "new_directory": "runs/iteration1943-c214-r6/",
+      "spans": "Main556 + reader483 + explicit10 + legal27 = 1076.",
+      "pins": "42 per process.",
+      "verifier": {"passed": 17, "failures": 0},
+      "controls": {"count": 31, "all_passed": true, "composition": "one baseline plus twenty-eight record mutations plus two malformed-artifact guards", "canonical_byte_identical": true},
+      "tests": "Product/tests unchanged since Iteration1940; 192/192 in 568.758s remains current."
+    },
+    "limits": [
+      "The complete finite declaration for all remaining session/evaluation/text/person/cache/RNG/origin dimensions is still absent; criterion3 remains partial.",
+      "Guard controls prove named structural failure behavior, not full semantic coverage.",
+      "No new schema/XY/world/native parity; PORT_ONLY; optimization UNMEASURED."
+    ]
+  }
+}
