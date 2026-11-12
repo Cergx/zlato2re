@@ -32,3 +32,11 @@ Added `route <speaker-id>`: exact current-level ID, read-only deterministic card
 
 Held --walk l10_1 main extracts commander ID from speakers, requests route, executes emitted walk commands only, earns commander reward, travels l10_2, extracts P543 ID, routes/executes, performs paired P543 transfer (995/sword1; owner812 amount5), returns, routes commander, opens continuation, Restarts, routes from original source, opens fresh page, quits. PID27688/33; verifier8/8; controls3/3; physical spans/read-only routes joined. PORT_ONLY; optimization UNMEASURED. Declaration/complete census pending.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1962, "iteration_id": "Iteration1962", "cycle_id": "RE-C218", "started_utc": "2026-11-12T15:25:29.624421+00:00"} -->
+
+<!-- re-report {"iteration": 1962, "iteration_id": "Iteration1962", "cycle_id": "RE-C218", "outcome": "completed", "body_sha256": "d7a32e20f0c89d780e56bee9cacf3249211fd08fda2a6555356f5ce04a179a45"} -->
+# Iteration1962 — Finite declaration and route joins
+
+Current-cycle prelaunch declaration (product/harness hashes, start, Player level, cap65536) written before main; verifier joins declaration to pins, every emitted route command sum to its header endpoint, all spans/read-only route boundaries; final x2448 nearest commander. Main27120/34; verifier10/10; controls3/3. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
