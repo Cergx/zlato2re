@@ -1,0 +1,920 @@
+{
+  "kind": "read_only_retained_artifact_review",
+  "cycle": "RE-C219",
+  "processes": {
+    "main": {
+      "pid": 28076,
+      "exit": 0,
+      "commands": 16,
+      "boundaries": 16,
+      "physical_spans": 16,
+      "all_physical_and_decoded": true,
+      "stderr_empty": true,
+      "pins": 39,
+      "current_matching_pins": 39,
+      "raw_pin_maps_equal": true,
+      "copied_labels": [
+        "RE-C218",
+        1962
+      ],
+      "pre_run": {
+        "xy": [
+          2400,
+          1125
+        ],
+        "view": null,
+        "resumed": false,
+        "owner": null,
+        "invocation": {
+          "level": "l10_1",
+          "target": [
+            210,
+            125
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        }
+      },
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "file_populations": [
+        10,
+        11
+      ],
+      "read_pairs": [
+        {
+          "seq": 8,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 11,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 13,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 15,
+          "command": "status",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [],
+      "adjacency_count": 15,
+      "adjacencies_equal": true,
+      "offers": [
+        {
+          "command": "choose 2",
+          "prior_choices": "choose 1=7628, choose 2=7629, choose 3=7630\r",
+          "offered": true
+        },
+        {
+          "command": "choose 1",
+          "prior_choices": "choose 1=7634, choose 2=7635\r",
+          "offered": true
+        },
+        {
+          "command": "choose 1",
+          "prior_choices": "choose 1=7637, choose 2=7638\r",
+          "offered": true
+        }
+      ],
+      "span_details": [],
+      "all_physical_hashes_offsets": true
+    },
+    "writer_fault": {
+      "pid": 23636,
+      "exit": 0,
+      "commands": 3,
+      "boundaries": 3,
+      "physical_spans": 3,
+      "all_physical_and_decoded": true,
+      "stderr_empty": true,
+      "pins": 39,
+      "current_matching_pins": 39,
+      "raw_pin_maps_equal": true,
+      "copied_labels": [
+        "RE-C218",
+        1962
+      ],
+      "pre_run": {
+        "xy": [
+          2448,
+          1137
+        ],
+        "view": null,
+        "resumed": true,
+        "owner": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          },
+          {
+            "kind": 0,
+            "item_reference": 532,
+            "amount": 1,
+            "raw_flags": 132,
+            "stack_limit": 1
+          }
+        ],
+        "invocation": {
+          "level": "l10_1",
+          "target": [
+            210,
+            125
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        }
+      },
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "file_populations": [
+        12
+      ],
+      "read_pairs": [],
+      "refusal_pairs": [
+        {
+          "seq": 1,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1964-c219\\canonical-r2\\C.json",
+          "equal": true
+        }
+      ],
+      "adjacency_count": 2,
+      "adjacencies_equal": true,
+      "offers": [],
+      "span_details": [],
+      "refusal_differences": [
+        {
+          "seq": 1,
+          "output": "Refused: simulated pre-publication checkpoint replacement failure; restored; state unchanged.\r\nsession> ",
+          "different_dimensions": {}
+        }
+      ],
+      "all_physical_hashes_offsets": true
+    },
+    "reader_fault": {
+      "pid": 29320,
+      "exit": 0,
+      "commands": 9,
+      "boundaries": 9,
+      "physical_spans": 9,
+      "all_physical_and_decoded": true,
+      "stderr_empty": true,
+      "pins": 39,
+      "current_matching_pins": 39,
+      "raw_pin_maps_equal": true,
+      "copied_labels": [
+        "RE-C218",
+        1962
+      ],
+      "pre_run": {
+        "xy": [
+          2400,
+          1125
+        ],
+        "view": null,
+        "resumed": false,
+        "owner": null,
+        "invocation": {
+          "level": "l10_1",
+          "target": [
+            210,
+            125
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        }
+      },
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "file_populations": [
+        10,
+        11
+      ],
+      "read_pairs": [
+        {
+          "seq": 2,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 4,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 6,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 8,
+          "command": "status",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 3,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1964-c219\\canonical-r2\\A.json",
+          "equal": false
+        },
+        {
+          "seq": 5,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1964-c219\\canonical-r2\\A.json",
+          "equal": true
+        }
+      ],
+      "adjacency_count": 8,
+      "adjacencies_equal": true,
+      "offers": [],
+      "span_details": [],
+      "refusal_differences": [
+        {
+          "seq": 3,
+          "output": "Refused: simulated walker decode failure; callable restored; state unchanged.\r\nsession> ",
+          "different_dimensions": {
+            "receivers": [
+              "sdb",
+              "items"
+            ],
+            "sources": [
+              "sdb",
+              "items"
+            ]
+          }
+        },
+        {
+          "seq": 5,
+          "output": "Refused: simulated preinstall geometry failure; callable restored; state unchanged.\r\nsession> ",
+          "different_dimensions": {}
+        }
+      ],
+      "all_physical_hashes_offsets": true
+    },
+    "reader": {
+      "pid": 28148,
+      "exit": 0,
+      "commands": 12,
+      "boundaries": 12,
+      "physical_spans": 12,
+      "all_physical_and_decoded": true,
+      "stderr_empty": true,
+      "pins": 39,
+      "current_matching_pins": 39,
+      "raw_pin_maps_equal": true,
+      "copied_labels": [
+        "RE-C218",
+        1962
+      ],
+      "pre_run": {
+        "xy": [
+          2448,
+          1125
+        ],
+        "view": null,
+        "resumed": true,
+        "owner": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          },
+          {
+            "kind": 0,
+            "item_reference": 532,
+            "amount": 1,
+            "raw_flags": 132,
+            "stack_limit": 1
+          }
+        ],
+        "invocation": {
+          "level": "l10_1",
+          "target": [
+            210,
+            125
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        }
+      },
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "file_populations": [
+        11
+      ],
+      "read_pairs": [
+        {
+          "seq": 1,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 8,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 9,
+          "command": "route L10.P540_Turbernian_Commander",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [],
+      "adjacency_count": 11,
+      "adjacencies_equal": true,
+      "offers": [
+        {
+          "command": "choose 2",
+          "prior_choices": "choose 1=7628, choose 2=7629, choose 3=7630\r",
+          "offered": true
+        },
+        {
+          "command": "choose 1",
+          "prior_choices": "choose 1=7634, choose 2=7635\r",
+          "offered": true
+        },
+        {
+          "command": "choose 1",
+          "prior_choices": "choose 1=7637, choose 2=7638\r",
+          "offered": true
+        }
+      ],
+      "span_details": [],
+      "all_physical_hashes_offsets": true
+    },
+    "bad": {
+      "pid": 24236,
+      "exit": 0,
+      "commands": 5,
+      "boundaries": 5,
+      "physical_spans": 5,
+      "all_physical_and_decoded": true,
+      "stderr_empty": true,
+      "pins": 39,
+      "current_matching_pins": 39,
+      "raw_pin_maps_equal": true,
+      "copied_labels": [
+        "RE-C218",
+        1962
+      ],
+      "pre_run": {
+        "xy": [
+          2400,
+          1125
+        ],
+        "view": null,
+        "resumed": false,
+        "owner": null,
+        "invocation": {
+          "level": "l10_1",
+          "target": [
+            210,
+            125
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        }
+      },
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "file_populations": [
+        10
+      ],
+      "read_pairs": [
+        {
+          "seq": 2,
+          "command": "status",
+          "equal": true
+        },
+        {
+          "seq": 4,
+          "command": "status",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 3,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1964-c219\\canonical-r2\\blocked.json",
+          "equal": false
+        }
+      ],
+      "adjacency_count": 4,
+      "adjacencies_equal": true,
+      "offers": [],
+      "span_details": [],
+      "refusal_differences": [
+        {
+          "seq": 3,
+          "output": "Refused: checkpoint walker position is blocked or outside the frame; state unchanged.\r\nsession> ",
+          "different_dimensions": {
+            "receivers": [
+              "sdb",
+              "items"
+            ],
+            "sources": [
+              "sdb",
+              "items"
+            ]
+          }
+        }
+      ],
+      "all_physical_hashes_offsets": true
+    },
+    "adopt": {
+      "pid": 23304,
+      "exit": 0,
+      "commands": 3,
+      "boundaries": 3,
+      "physical_spans": 3,
+      "all_physical_and_decoded": true,
+      "stderr_empty": true,
+      "pins": 39,
+      "current_matching_pins": 39,
+      "raw_pin_maps_equal": true,
+      "copied_labels": [
+        "RE-C218",
+        1962
+      ],
+      "pre_run": {
+        "xy": [
+          2448,
+          1125
+        ],
+        "view": null,
+        "resumed": true,
+        "owner": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          },
+          {
+            "kind": 0,
+            "item_reference": 532,
+            "amount": 1,
+            "raw_flags": 132,
+            "stack_limit": 1
+          }
+        ],
+        "invocation": {
+          "level": "l10_1",
+          "target": [
+            210,
+            125
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        }
+      },
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view",
+        "walker"
+      ],
+      "file_populations": [
+        11
+      ],
+      "read_pairs": [
+        {
+          "seq": 1,
+          "command": "status",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [],
+      "adjacency_count": 2,
+      "adjacencies_equal": true,
+      "offers": [],
+      "span_details": [],
+      "all_physical_hashes_offsets": true
+    }
+  },
+  "faults": {
+    "writer_replace_fault": {
+      "event": "writer_replace_fault",
+      "pid": 23636,
+      "target": "C:\\re\\zlato2re\\runs\\iteration1964-c219\\canonical-r2\\C.json",
+      "target_before_bytes": 73,
+      "target_before_sha256": "9b1b93664c0b969a31127e41e1e4daa10fd611c3d62ff7f3bcd26d44d19c00ab",
+      "temporary_bytes": 1688,
+      "temporary_sha256": "7b2292c078e8a7a9a5db94ce65ca0375a8d224a7b45dc8253ae8e8238b14fc39",
+      "restored_before_raise": true
+    },
+    "reader_decode_fault": {
+      "event": "reader_decode_fault",
+      "pid": 29320,
+      "payload_bytes": 1688,
+      "payload_sha256": "66e8eecf8497a080a1d7aa8700ad973629ff1c366dcffca2f29c7974f9fe4db4",
+      "decoded": [
+        {},
+        "ScriptPersonOwnerBinding(person_name='Hero', current_owner=CurrentInventory(items=(CurrentItem(kind=18, item_reference=812, amount=1000, raw_flags=3221225472, stack_limit=100000000), CurrentItem(kind=0, item_reference=532, amount=1, raw_flags=132, stack_limit=1)), world_level=0, rng_state_after_fill=1255958651))",
+        {
+          "level": "l10_1",
+          "target": [
+            210,
+            125
+          ],
+          "start": [
+            2400,
+            1125
+          ],
+          "x": 2448,
+          "y": 1125,
+          "step": 12
+        }
+      ],
+      "restored_before_raise": true
+    },
+    "reader_geometry_fault": {
+      "event": "reader_geometry_fault",
+      "pid": 29320,
+      "cmd_seq": 5
+    }
+  },
+  "documents": {
+    "A": {
+      "bytes": 1688,
+      "sha256": "66e8eecf8497a080a1d7aa8700ad973629ff1c366dcffca2f29c7974f9fe4db4",
+      "walker": {
+        "level": "l10_1",
+        "start": [
+          2400,
+          1125
+        ],
+        "step": 12,
+        "target": [
+          210,
+          125
+        ],
+        "x": 2448,
+        "y": 1125
+      },
+      "owner": {
+        "items": [
+          {
+            "amount": 1000,
+            "item_reference": 812,
+            "kind_u32": 18,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000,
+            "technical_name": "MON_1_0_1",
+            "template_sha256": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091"
+          },
+          {
+            "amount": 1,
+            "item_reference": 532,
+            "kind_u32": 0,
+            "raw_flags": 132,
+            "stack_limit": 1,
+            "technical_name": "SWR_1_02_1",
+            "template_sha256": "f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25"
+          }
+        ],
+        "person_name": "Hero",
+        "rng_state_after_fill": 1255958651,
+        "world_level": 0
+      },
+      "committed": {}
+    },
+    "B": {
+      "bytes": 1688,
+      "sha256": "7b2292c078e8a7a9a5db94ce65ca0375a8d224a7b45dc8253ae8e8238b14fc39",
+      "walker": {
+        "level": "l10_1",
+        "start": [
+          2400,
+          1125
+        ],
+        "step": 12,
+        "target": [
+          210,
+          125
+        ],
+        "x": 2448,
+        "y": 1137
+      },
+      "owner": {
+        "items": [
+          {
+            "amount": 1000,
+            "item_reference": 812,
+            "kind_u32": 18,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000,
+            "technical_name": "MON_1_0_1",
+            "template_sha256": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091"
+          },
+          {
+            "amount": 1,
+            "item_reference": 532,
+            "kind_u32": 0,
+            "raw_flags": 132,
+            "stack_limit": 1,
+            "technical_name": "SWR_1_02_1",
+            "template_sha256": "f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25"
+          }
+        ],
+        "person_name": "Hero",
+        "rng_state_after_fill": 1255958651,
+        "world_level": 0
+      },
+      "committed": {}
+    },
+    "C": {
+      "bytes": 1688,
+      "sha256": "7b2292c078e8a7a9a5db94ce65ca0375a8d224a7b45dc8253ae8e8238b14fc39",
+      "walker": {
+        "level": "l10_1",
+        "start": [
+          2400,
+          1125
+        ],
+        "step": 12,
+        "target": [
+          210,
+          125
+        ],
+        "x": 2448,
+        "y": 1137
+      },
+      "owner": {
+        "items": [
+          {
+            "amount": 1000,
+            "item_reference": 812,
+            "kind_u32": 18,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000,
+            "technical_name": "MON_1_0_1",
+            "template_sha256": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091"
+          },
+          {
+            "amount": 1,
+            "item_reference": 532,
+            "kind_u32": 0,
+            "raw_flags": 132,
+            "stack_limit": 1,
+            "technical_name": "SWR_1_02_1",
+            "template_sha256": "f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25"
+          }
+        ],
+        "person_name": "Hero",
+        "rng_state_after_fill": 1255958651,
+        "world_level": 0
+      },
+      "committed": {}
+    },
+    "blocked": {
+      "bytes": 2102,
+      "sha256": "2b74caa597923df3b32b368af8b18afa8178d55502e1ad9906e39aa84b355ab9",
+      "walker": {
+        "level": "l10_1",
+        "start": [
+          2400,
+          1125
+        ],
+        "step": 12,
+        "target": [
+          210,
+          125
+        ],
+        "x": 0,
+        "y": 0
+      },
+      "owner": {
+        "items": [
+          {
+            "amount": 1000,
+            "item_reference": 812,
+            "kind_u32": 18,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000,
+            "technical_name": "MON_1_0_1",
+            "template_sha256": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091"
+          },
+          {
+            "amount": 1,
+            "item_reference": 532,
+            "kind_u32": 0,
+            "raw_flags": 132,
+            "stack_limit": 1,
+            "technical_name": "SWR_1_02_1",
+            "template_sha256": "f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25"
+          }
+        ],
+        "person_name": "Hero",
+        "rng_state_after_fill": 1255958651,
+        "world_level": 0
+      },
+      "committed": {}
+    }
+  },
+  "summary": {
+    "physical_spans": 48,
+    "decoded_text_mismatches": 0,
+    "equal_read_pairs": 14,
+    "equal_adjacencies": 42,
+    "refusal_pairs": 4,
+    "whole_projection_equal_refusals": 2,
+    "unequal_refusals": [
+      "reader_fault:3",
+      "bad:3"
+    ],
+    "pin_count_per_process": 39,
+    "pins_current_and_stable": true,
+    "projection_model_keys": 27,
+    "prelaunch_declaration_keys": [
+      "A",
+      "B",
+      "iteration",
+      "pins",
+      "profile",
+      "start"
+    ],
+    "limitations": [
+      "Player ID and origin-scene ID not observed",
+      "owner world_level and RNG omitted from live projection",
+      "A/B/blocked are not fixed watched populations",
+      "verifier/control files unpinned",
+      "all manifests copied RE-C218/1962 labels",
+      "reader failures interleaved with status; decode retry encounters second geometry fault",
+      "reader repeat reward raises sword amount1 to2; not once-only proof",
+      "post-Restart open but no offered choice"
+    ]
+  },
+  "recorded_utc": "2026-11-12T16:17:44.323254+00:00",
+  "reviewer_correction": "Preliminary reviewer reads used Windows cp1251 default and falsely suggested10 decoded-text mismatches. Re-reading JSON/JSONL explicitly as UTF8 proves all48 physical+decoded spans join. Rejected preliminary finding; artifacts not modified."
+}

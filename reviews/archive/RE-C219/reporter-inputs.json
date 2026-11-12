@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C219",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1963,
+    1965
+  ],
+  "preserved_iterations": [
+    1963,
+    1964,
+    1965
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "review_path": "reviews/review-RE-C219-r1.md",
+  "closure_path": "reviews/archive/RE-C219/closure.json",
+  "archived_plan": "reviews/archive/RE-C219/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C219/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C219/reviewer-verification-r1.json",
+  "consumer_manifests": [
+    "runs/iteration1964-c219/canonical-r2/main.manifest.json",
+    "runs/iteration1964-c219/canonical-r2/writer_fault.manifest.json",
+    "runs/iteration1964-c219/canonical-r2/reader_fault.manifest.json",
+    "runs/iteration1964-c219/canonical-r2/reader.manifest.json",
+    "runs/iteration1964-c219/canonical-r2/bad.manifest.json",
+    "runs/iteration1964-c219/canonical-r2/adopt.manifest.json"
+  ],
+  "transition_receipt": "reviews/transitions/RE-C219-r1-to-RE-C220.receipt.json",
+  "successor": {
+    "cycle_id": "RE-C220",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded read-only saved walker-owner checkpoint inspection",
+    "global_milestone": "G5",
+    "baseline_iteration": 1965,
+    "review_baseline": 1965,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C219-r1.md"
+  },
+  "original_acceptance": {
+    "1": "Supported at exercised exact-position owner scope: strict schema12 A/B1688B differ only walker y1125/1137 with same owner and committed{}; broad unsupported/malformed/schema3 compatibility envelope not acquired in this consumer run.",
+    "2": "PARTIAL: discriminating A/B Loads and both explicit/implicit distinct page-free passive startup restore exact XY+owner; continuation runs. Restart returns2400,1125 and fresh open7807, but no offered choice after Restart. Reward replay raises sword1 to2, not duplicate prevention proof.",
+    "3": "PARTIAL: writer replace fault/73B target and immediate same-child successful retry supported; reader real decode then preinstall Player-constructor fault reached, but status intervenes between retries and first retry hits another fault. Decode and blocked refusal populate sdb/items receivers. A/B/blocked not declared watched at every boundary; wrong-context/malformed envelope incomplete.",
+    "4": "PARTIAL: six-key launch declaration only; missing fixed state/file/object sets, Player identity, nested/successor/all-pair guards and owner-preservation/missing-reader-boundary controls. 48 physical+UTF8-decoded spans independently join; retained verifier lacks that semantic-byte predicate. 39 matching stable pins exclude verifier/control modules; copied C218/1962 labels."
+  },
+  "supported": [
+    "New strict schema12 A/B1688B with same owner812/1000+532/1 and committed{}, exact2448,1125 vs2448,1137; main28076 discriminating page-free restores.",
+    "Separate reader28148 and no-context adopt23304 install A page-free before opening. Reader offered continuation; Restart returns2400,1125 and routes/opens fresh7807.",
+    "Writer23636 real replace fault preserves73B and immediate identical same-child retry publishes1688B equal B. Reader29320 consumes real A decoder then geometry-constructor failure on next Load, later succeeds.",
+    "Read-only reviewer audit48 physical byte spans/full hashes,14 equal recorded read pairs,42 adjacencies,39 matching stable pins per process."
+  ],
+  "corrections": [
+    "Reader retries have intervening status; first retry fails geometry. Not immediate identical successful recovery.",
+    "Decode refusal reader_fault3 and blocked refusal bad3 install absent sdb/items receivers/sources. Full observed receiver preservation false.",
+    "Main A/B tracked only after path adoption; blocked.json unwatched. File populations not independently declared.",
+    "All48 physical and explicit-UTF8-decoded spans independently join; preliminary reviewer Windows-default mojibake finding rejected. All manifests retain copied C218/1962 labels; current PIDs supersede1964 earlier report.",
+    "After Restart only open, not an offered choice. Preloaded ordinals are offered, not output-derived. Resumed reward7629 raises sword1 to2; no once-only/native claim.",
+    "Four controls are artifact witnesses; writer_preserve is event bytes count, missing_adopt_status is a manifest span, not owner preservation/actual missing reader boundary.",
+    "Stored10/10 and4/4 read, not rerun. Parent terminal197/197 in568.016s reported, not reviewer-run."
+  ],
+  "verification_limits": [
+    "Current finite27-key/four-Pak state projection lacks Player/origin/full owner world-RNG/evaluation cache identity; six-key prelaunch only.",
+    "Typed/nested/successor/all-pair/exact ordered install/semantic-byte and required control predicates incomplete. Verifier/control files unpinned.",
+    "No tests/build/product/game/debugger/agents launched by reviewer; optimization UNMEASURED."
+  ],
+  "next_playable_integration": "NEW current schema12 checkpoint-info SAVED XY/origin/step/owner inspection distinct from live XY, with no installation/cache mutation. Not C219 reacceptance.",
+  "parent_reporting_protocol": "Verify bridge/verify-transition; align STATE/NEXT preserving Iteration1965/history/lessons/all starts and C219 PARTIAL; activate NOT revise. ONE @task reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Parent supplies fresh recorded_utc immediately before dispatch; verified nonempty usage/result/receipt and acknowledged result before1966. Packet timestamp is not assignment time.",
+  "user_actions": "Сейчас помощь пользователя не требуется. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Desktop terminally paused; STOP/mode/pause/owner/roles unchanged."
+}

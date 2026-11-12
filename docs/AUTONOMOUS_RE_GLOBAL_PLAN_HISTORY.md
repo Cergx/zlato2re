@@ -1,3 +1,31 @@
+# Autonomous RE global plan (2026-11-12 — RE-C219 CLOSED PARTIAL; C220 r1/N3)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+Three COMPLETED starts1963–1965 preserved verbatim, finalr1/G5, baseline/review1962,
+interval3/4,cycle3/10; seven unused ceiling starts.1966 was deadline, not a start.
+Early outcome review; no proof extension or old-cycle reacceptance.
+
+**RE-C219 CLOSED PARTIAL r1; close_partial; acceptance_met:false/cycle_closed:true/project_complete:false.** Three COMPLETED starts/reports1963–1965 preserved verbatim, baseline/review1962, interval3/4,cycle3/10; seven unused ceiling starts. Early outcome review;1966 was deadline, not a start. No proof extension.
+
+Schema12 calculated-placed-walker-owner-position-v1 adds exact XY to strict owner validation. Main28076/16 earns owner812/1000+532/1 and A2448,1125/B2448,1137 (both1688B; same owner/committed{}, differ only walker.y); ordinary discriminating Loads restore page-free. Reader28148/12 and implicit adopt23304/3 restore A passively before open7807. Reader repeats offered7629/7634/7637 to sword2, Restarts2400,1125/routes/fresh7807/Quit; no offered choice after Restart or once-only reward claim. Preloaded ordinals were offered, not output-derived. PORT_ONLY, not native/world save.
+
+Writer23636/3 replace fault preserves73B old C then immediate identical successful Save publishes1688B equal B. Reader_fault29320/9 consumes real A decoder then fails; second Load reaches preinstall Player constructor fault, third succeeds. Status commands intervene; first retry fails another guard, not immediate identical successful reader recovery. Decode refusal and bad24236/5 blocked0,0 refusal populate absent sdb/items receivers/sources. Geometry and writer refusals preserve recorded projection.
+
+Independent read-only audit:48 physical+UTF8-decoded spans/full byte hashes,14 equal full RECORDED read pairs,42 adjacencies,39 current matching stable pins/process. Explicit UTF8 decoding confirms manifest raw text equals physical bytes; reviewer Windows-default mojibake finding rejected. Current27-key/four-Pak projection omits Player/origin-scene IDs/full owner world/RNG/evaluation caches. Six-key prelaunch positions/start/pins is not fixed state/files/objects; A/B watched only after path adoption, blocked.json unwatched.
+
+Stored10/10 lacks all-pair, typed/nested/successor, ordered exact A/B install and semantic-byte guards. Four artifact controls: wrong A XY; writer event byte count73->72 (not owner preservation); removed adopt status manifest span (not actual reader boundary); removed geometry event. Required owner/reader-boundary controls absent; verifier/controls unpinned. All manifests copy C218/1962; report1964 old PIDs superseded. Parent terminal197/197 in568.016s reported, not rerun. Optimization UNMEASURED.
+
+Freeze canonical/control/evidence/reports and original C219 criteria. Three starts delivered integration/acquisition/implicit-startup fix, but copied dormant C209/C218 scaffolding retained labels/cleanup and repeated declaration/pair gaps. No field/count/pin/retry proof finalizer or C214/C215/C218 promotion.
+
+**Select RE-C220 r1/G5/N3**, baseline/review1965,cycle0/10,next1966,review by1968/before1969. NEW read-only schema12 saved-position checkpoint-info; inherited owner-only profile gate currently rejects walker Save output. Show validated SAVED XY/origin/step/identity/owner/progression/path/bytes/SHA independently of differing live XY; no Load/cache/path/delivery install. Reuse strict codecs/current geometry/read-only source access. New actual producer/inspect/repeat/Load/offered continuation and distinct reader, one reached inspection failure/immediate identical successful retry and small finite controls. No new profile/widened save context.
+
+Verbatim finalr1/allTHREE starts/reports/pre-close global/actions and reviewer audit under reviews/archive/RE-C219/. Closure/reporter packet before empty C220 REPORTS; ready transition LAST. Parent verifies bridge role/identity/success/actual usage/nonempty result and verify-transition; aligns compact STATE/NEXT preserving Iteration1965/history/lessons/all starts/C219 PARTIAL, activates NOT revises, then ONE verified acknowledged C219 reporter with fresh parent recorded_utc before1966. Receipt reviews/transitions/RE-C219-r1-to-RE-C220.receipt.json; packet reviews/archive/RE-C219/reporter-inputs.json.
+
+Background only; desktop terminally paused; STOP/mode/pause/owner/roles unchanged.
+No user-only prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+LOOP unchanged; no STATE/status/RESULTS/product/evidence changes by strategist.
+
+
 # Autonomous RE global plan (2026-11-12 — RE-C218 CLOSED PARTIAL; C219 r1/N4)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.

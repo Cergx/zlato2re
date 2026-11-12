@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C219",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T16:17:44.323254+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Schema12 exact A/B walker-owner restore and passive explicit/implicit startup work PORT_ONLY; original2-4 partial: reader status-interleaved failures, decode/blocked receiver mutation, missing fresh post-Restart reply, incomplete declared files/objects/all-pair/control and retained semantic-byte guard. Close without proof extension; new saved schema12 inspection selected.",
+  "baseline_iteration": 1962,
+  "review_baseline": 1962,
+  "review_budget": 4,
+  "iteration_range": [
+    1963,
+    1965
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1963,
+    1964,
+    1965
+  ],
+  "counted_iterations": 3,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1963,
+    1964,
+    1965
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1963,
+      "iteration_id": "Iteration1963",
+      "cycle_id": "RE-C219",
+      "started_utc": "2026-11-12T15:39:26.616334+00:00"
+    },
+    {
+      "iteration": 1964,
+      "iteration_id": "Iteration1964",
+      "cycle_id": "RE-C219",
+      "started_utc": "2026-11-12T15:54:16.059933+00:00"
+    },
+    {
+      "iteration": 1965,
+      "iteration_id": "Iteration1965",
+      "cycle_id": "RE-C219",
+      "started_utc": "2026-11-12T16:03:27.963689+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1963,
+      "iteration_id": "Iteration1963",
+      "cycle_id": "RE-C219",
+      "outcome": "completed",
+      "body_sha256": "18ab64bc8a18d1d22add7fded0896ec8048e988e3888df1e1e9e43d7d6e0ccda"
+    },
+    {
+      "iteration": 1964,
+      "iteration_id": "Iteration1964",
+      "cycle_id": "RE-C219",
+      "outcome": "completed",
+      "body_sha256": "34bbf210b309b1c4cec468f4bf9e493d37dd15018e552e45fcfb1319ff7099c3"
+    },
+    {
+      "iteration": 1965,
+      "iteration_id": "Iteration1965",
+      "cycle_id": "RE-C219",
+      "outcome": "completed",
+      "body_sha256": "b32ed3e554ef020ab4dcfe83cd629c5790ac46596c992c8517e78622a85e4d68"
+    }
+  ],
+  "review_path": "reviews/review-RE-C219-r1.md",
+  "review_sha256": "56e3e884a1b9e7db7bb44dcd480950ab67ea9c836905f361db9e7547e05a6906",
+  "reviewer_verification_path": "reviews/archive/RE-C219/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "26e334ad812ac47ff858ab444017fd5e78f39218036260002fd80f39dd812df3",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C219/task-plan-r1.md",
+      "sha256": "833e8941a9354f55943402a0d58cc7d8685c6adec3a61ddb8e1e22d7d7fe9cbb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C219/iteration-reports.md",
+      "sha256": "419745566a4be2cdede2e3aea563bebd0b6546ccee05457bc6d7b9393392ec31"
+    }
+  ],
+  "original_acceptance": {
+    "1": "Supported at exercised exact-position owner scope: strict schema12 A/B1688B differ only walker y1125/1137 with same owner and committed{}; broad unsupported/malformed/schema3 compatibility envelope not acquired in this consumer run.",
+    "2": "PARTIAL: discriminating A/B Loads and both explicit/implicit distinct page-free passive startup restore exact XY+owner; continuation runs. Restart returns2400,1125 and fresh open7807, but no offered choice after Restart. Reward replay raises sword1 to2, not duplicate prevention proof.",
+    "3": "PARTIAL: writer replace fault/73B target and immediate same-child successful retry supported; reader real decode then preinstall Player-constructor fault reached, but status intervenes between retries and first retry hits another fault. Decode and blocked refusal populate sdb/items receivers. A/B/blocked not declared watched at every boundary; wrong-context/malformed envelope incomplete.",
+    "4": "PARTIAL: six-key launch declaration only; missing fixed state/file/object sets, Player identity, nested/successor/all-pair guards and owner-preservation/missing-reader-boundary controls. 48 physical+UTF8-decoded spans independently join; retained verifier lacks that semantic-byte predicate. 39 matching stable pins exclude verifier/control modules; copied C218/1962 labels."
+  },
+  "preservation": "Final r1 plan and all three start/report blocks byte-verbatim; LF-normalized stripped canonical report-body hashes independently checked. Product/evidence/raw/control/prior-verdict bytes untouched. 1966 was the deadline, not a fourth start.",
+  "successor": {
+    "cycle_id": "RE-C220",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded read-only saved walker-owner checkpoint inspection",
+    "global_milestone": "G5",
+    "baseline_iteration": 1965,
+    "review_baseline": 1965,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C219-r1.md"
+  },
+  "successor_next_iteration": 1966,
+  "successor_review_by": 1968
+}
