@@ -22,3 +22,13 @@ The C227 native Kotar screenshot text matches packaged phrase **16546** in `sdb\
 
 No read-only native memory page/state sample or reply-key binding was obtained, and no product changed. The next start must scan native memory for phrase16546/its state with a positive control, then decide whether phrasing16546 can be opened by the port. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1987, "iteration_id": "Iteration1987", "cycle_id": "RE-C231", "started_utc": "2026-11-13T17:39:30.791920+00:00"} -->
+
+<!-- re-report {"iteration": 1987, "iteration_id": "Iteration1987", "cycle_id": "RE-C231", "outcome": "partial", "body_sha256": "2087b90a50aaa156afb5f8061682857f286e38d19eecbb04caf160f15404d770"} -->
+# Iteration1987 — native dialogue text scan (partial)
+
+Native PID18400 completed the opening flow with a 120s observation window and 239 entity samples. The full-address-space `VirtualQueryEx` text scan did not complete in-window (`text=null`), so no native page/state or reply-key memory join was obtained. The packaged phrase16546 text binding from1986 remains the strongest evidence; the port still opens Page10443.
+
+Cleanup: disposable reset true; no owned process. No product change. Next attempt must bound the scan to Client/heap regions and validate with a positive control (e.g. the entity resource string) before claiming hits. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
