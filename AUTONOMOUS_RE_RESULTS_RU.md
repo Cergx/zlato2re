@@ -2269,3 +2269,13 @@ RE-C184 r1/G5/N4 — отдельный план, не доставленный 
 
 **Ссылки.** Решение: `reviews/review-RE-C224-r2.md`; свидетельства: `evidence/product-iteration-1975.json`, `1976.json`; записанные тесты: `runs/iteration1975-c224/tests.log`. C225 r1/G5/N2 — только направление, не результат. STOP/mode/pause/owner/roles без изменений; user-only блокера нет.
 <!-- /re-result -->
+
+<!-- re-result {"kind":"cycle_result","cycle_id":"RE-C225","recorded_utc":"2026-11-13T12:06:55Z"} -->
+**RE-C225 final r1/G5/N2, итерация1977 (1/10 уникальных стартов, COMPLETED): CLOSED COMPLETED; `acceptance_met:true`; `cycle_closed:true`; `project_complete:false`; проект в целом не завершён; baseline/review1976, финальный интервал1/2, девять потолочных стартов не использованы. Канонический отчёт сохранён дословно.**
+
+**Цель и что теперь делает обычный терминал.** Цель — восстановить записанный контракт `resumed`/Save и снова сделать терминальный файл зелёным. Продуктовой семантики не добавлено: `save()` ставит только `checkpoint_path` (`replay/placed_session.py:1359`), `resumed=True` пишется только на resume/load (1424–1715), `restart()` очищает (1762), `checkpoint-info` только читает. Это исправление RED-контракта тестов, не новая игровая механика; **PORT_ONLY**, геймплей не добавлен, оптимизация **UNMEASURED**.
+
+**Наблюдённое и приёмка.** Четыре перевёрнутых C224 assertions возвращены в `assertFalse` (`tests/test_placed_terminal.py:523,1142,2728,3144`), легитимный `assertTrue` после `load` в345 сохранён; arity-тест `checkpoint-info` скорректирован под фактический текст диспетчера (commit `69939d37e`). Полный терминальный файл: **202/202 OK за599.855s** на HEAD (`runs/iteration1977-c225/tests-final.log`); промежуточный FAILED1 был тем же arity-текстом и исправлен в том же старте. Продуктовых изменений нет (commit `564236c44` — tests/STATE/REPORTS/evidence). Все три исходных критерия поддержаны. Проверка пользователем: `runs/iteration1977-c225/tests-final.log`.
+
+**Пределы и ссылки.** Это только RED-contract repair: без новой save-схемы, поведения, декларации или нативного/parity-утверждения. Открытые C223 output-derived choice и немедленная post-Load игра остаются у преемника; C224 declaration/all-pair/payload envelope заморожен как partial. Решение: `reviews/review-RE-C225-r1.md`; свидетельство: `evidence/product-iteration-1977.json`. C226 r1/G5/N3 — только направление, не результат. STOP/mode/pause/owner/roles без изменений; user-only блокера нет.
+<!-- /re-result -->
