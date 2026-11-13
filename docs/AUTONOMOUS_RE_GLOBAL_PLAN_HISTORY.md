@@ -1,3 +1,61 @@
+# Autonomous RE global plan (2026-11-13 — RE-C224 CLOSED PARTIAL; C225 r1/N2)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+Both COMPLETED1975–1976 starts/canonical reports preserved verbatim; finalr2/G5,
+baseline1974/review1975/N2,cycle2/10,interval2/2,eight ceiling starts unused.
+Interval-boundary review at exhausted N. Original1 supported at exercised scope,2/3 partial.
+
+Read-only schema13 SAVED body plus explicit-path `checkpoint-info [<path>]` recorded
+PORT_ONLY. Main21460/31 inspected saved B while live was A, alongside repeated
+savedA/liveB and Load/play; verifier15/15, controls3/3, focused test pass.
+1976 leg not independently verified (no canonical raw run); finite declaration/
+all-pair/payload/control envelope incomplete. Four198/202 resumed-assertion
+failures were introduced by C224 r1 commit adbec8811 (assertFalse→assertTrue
+while save() never sets resumed): suite red at HEAD, semantic question open,
+no product regression demonstrated. Recorded202 tests593.001s FAILED4.
+
+Successor **C225 r1/G5/N2**,baseline/review1976,next1977,review by1978/before1979:
+restore the recorded resumed/Save contract (one semantic, exact writer evidence)
+and re-green the full terminal file at a recorded count/time. No new schema,
+declaration rewrite or retrospective acceptance. Optimization UNMEASURED.
+
+Archives reviews/archive/RE-C224/; ready receipt LAST
+reviews/transitions/RE-C224-r2-to-RE-C225.receipt.json. Parent verifies bridge/
+verify-transition, aligns factual sole NEXT preserving Iteration1976/history/
+lessons/starts, activates NOT revises, obtains ONE verified acknowledged @task
+C224 reporter before1977. Review reviews/review-RE-C224-r2.md. LOOP/STATE/status/
+RESULTS_RU/product/tests/evidence/canonical bytes untouched. Desktop paused;
+STOP/mode/pause/owner/roles unchanged; no user-only blocker. UA-C023-ATTACH
+optional/deferred.
+
+# Autonomous RE global plan (2026-11-13 — RE-C224 r1 revise_approach; r2/N2)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+ONE COMPLETED1975 start/canonical report preserved verbatim; r1/G5,baseline1974/
+review1974/N3,cycle1/10,interval1/3,nine ceiling starts remain. Early review on
+parent's achieved-outcome claim; concrete same-outcome gap blocks close.
+
+Schema13 read-only SAVED inspection (origin/XY/step, roster/result/orders/committed,
+owner absence, path/bytes/SHA, no install) recorded at exercised scope. Main8860/30
+repeats saved-A/live-B identically then same-side saved-B; saved-B/live-A is
+admitted unproduced in canonical bytes. Reader7372/21 passive pre-open inspection
+plus reunion/order/Restart and info_fault18700/4 once-refused-then-immediate-success
+recorded. Criterion1 bounded supported;2/3 PARTIAL. Broad198/202 names four
+pre-existing uncommitted resumed-assertion mismatches, not a product defect.
+
+Successor **r2/G5/N2**,baseline1974/review1975,cycle1/10,next1976,review by1977/
+before1978: produce ONLY the held saved-B/live-A leg plus Load/play agreement,
+joining every ordinal to its live offer; retain1975 run, no broad rerun. Remaining
+envelope gaps then mean honest PARTIAL close. No reporter/reset/rename/proof-only
+interval or retrospective C215/C219/C220/C223 acceptance. Optimization UNMEASURED.
+
+Archives reviews/archive/RE-C224/; ready revision receipt LAST
+reviews/transitions/RE-C224-r1-to-r2.json. Parent verifies bridge/verify-revision,
+aligns factual sole NEXT preserving Iteration1975/history/lessons/starts, revises
+NOT activates. Review reviews/review-RE-C224-r1.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched. Desktop paused; STOP/mode/pause/
+owner/roles unchanged; no user-only blocker. UA-C023-ATTACH optional/deferred.
+
 # Autonomous RE global plan (2026-11-12 — RE-C223 CLOSED PARTIAL; C224 r1/N3)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
