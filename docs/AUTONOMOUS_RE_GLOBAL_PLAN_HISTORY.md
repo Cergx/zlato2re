@@ -1,3 +1,60 @@
+# Autonomous RE global plan (2026-11-13 — RE-C230 CLOSED COMPLETED finalr1; C231 r1/N4 native dialogue-state join)
+
+Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
+ONE COMPLETED1985 start/canonical report preserved verbatim;
+finalr1/G2,baseline/review1984/N4,cycle1/10,interval1/4,nine unused
+ceiling starts. Early review on achieved outcome at interval1/4.
+
+Original1 met: the native Kotar opening observation exists with
+owned-process provenance (runs/20261113T145709.838867Z-input-d33bb62f,
+PID14368, COMPLETED, no cleanup errors, HKCU restored, disposable
+reset), read-only ReadProcessMemory samples (arrival.json) plus
+target-window capture; no debugger attach. No new 1985 desktop run —
+reuse accepted because the existing data already proves the opening
+(C228 precedent). Original2 met: exact speaker row
+L1_3.P1_Kotar@284,68 plus initial script
+scripts\persons\l1_3.p1_kotar.scr bound to native id2 grid284,68
+(pixel3414,616, exact C228 center); the named missing page-ID/state
+join is documented, not filled. Original3 met: live port route from
+fresh l1_3 center3354,643 opens Page10443/offered13617 and closes on
+choice1 (closed_without_page, last_reply13617); focused test 1/1 OK
+in4.589s. No product change; the consumer already existed. PORT_ONLY;
+UNMEASURED.
+
+Explicitly not claimed: no native page-ID/dialogue-state read; the
+native opened-page text ("Доброе утро, Вертас...") visibly differs
+from port Page10443 text ("Я стар и умираю..."), so no text join;
+no native execution/AI claim. Falsification ledger (page-ID/state,
+text equality, reply execution) stays open. Evidence1985 "5.1s" is
+approximate; focused-test.log 4.589s governs.
+
+Operator dynamic-resumption envelope 2026-11-13
+(runs/opencode-migration/operator-desktop-resumption-20261113.md)
+remains authoritative; no 64-bit Python DebugActiveProcess/INT3
+against WOW64 GoldenLand until a proven 32-bit harness exists.
+
+Successor **C231 r1/G2/N4**,baseline/review1985,cycle0/10,next1986,
+review by1989/before1990: native dialogue-state join via read-only
+sampling. One owned-process dialogue-open run via menu input only
+(debugger attach/INT3/transient patches forbidden);
+ReadProcessMemory page/state sampling of the opened Kotar page with
+positive control; exact binding to packaged Page10443 or documented
+ABSENT with searched structures; one observed port-side consequence
+plus affected-scope tests. Reuse C230 speaker binding, C228 center
+rule, C227 arrival provenance; forbid re-deriving. No narrow
+schema/proof cycle.
+
+Archives reviews/archive/RE-C230/; closure + receipt LAST
+reviews/transitions/RE-C230-r1-to-RE-C231.receipt.json. Parent verifies
+bridge/verify-transition, aligns factual sole NEXT preserving
+Iteration1985/history/lessons, activates NOT revises, obtains ONE
+verified acknowledged @task C230 reporter with fresh recorded_utc
+before1986. Review reviews/review-RE-C230-r1-close.md. LOOP/STATE/
+status/RESULTS_RU/product/tests/evidence/canonical bytes untouched by
+strategist. STOP/mode/owner/roles unchanged; only operator clears STOP.
+No retrospective acceptance. UA-C023-ATTACH optional/deferred;
+UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-13 — RE-C229 CLOSED PARTIAL finalr1; C230 r1/N4 dialogue opening with read-only sampling)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
