@@ -32,3 +32,13 @@ Native PID18400 completed the opening flow with a 120s observation window and 23
 
 Cleanup: disposable reset true; no owned process. No product change. Next attempt must bound the scan to Client/heap regions and validate with a positive control (e.g. the entity resource string) before claiming hits. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1988, "iteration_id": "Iteration1988", "cycle_id": "RE-C231", "started_utc": "2026-11-13T17:52:50.270985+00:00"} -->
+
+<!-- re-report {"iteration": 1988, "iteration_id": "Iteration1988", "cycle_id": "RE-C231", "outcome": "partial", "body_sha256": "3a589dd6310f6ef65a22a2e46514888c69c4ced1b4c4975a1ed9918ca2f7cdb0"} -->
+# Iteration1988 — bounded native text scan (partial)
+
+Native PID15788 completed the opening flow with a 90s window and 180 entity samples. The bounded Client/heap `VirtualQueryEx` text scan still returned `null`; no native page/state or reply-key memory join was obtained. The packaged phrase16546 text binding from1986 remains.
+
+Cleanup: disposable reset true; no owned process. No product change. The in-process scanner is too slow/blocking; next attempt needs a standalone scanner against a held process or a known Client heap region list. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
