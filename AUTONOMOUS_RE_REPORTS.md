@@ -32,3 +32,15 @@ The manifest's cleanup saw `reset` refuse while PID12244 was still owned. Parent
 
 No native landing, Server inputs, blocked adjustment or product consequence was obtained. The next start must fix the debugger initial-breakpoint/continue path and log events before re-arming. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1984, "iteration_id": "Iteration1984", "cycle_id": "RE-C229", "started_utc": "2026-11-13T16:20:55.982417+00:00"} -->
+
+<!-- re-report {"iteration": 1984, "iteration_id": "Iteration1984", "cycle_id": "RE-C229", "outcome": "partial", "body_sha256": "c4a3a108d00b4de2f796eb5356e0afe57624794b98bc4e3bf5b9f76ba0270d61"} -->
+# Iteration1984 — debugger attach yields no events (partial)
+
+`DebugActiveProcess` on PID24872 returned true, but the debug loop received no event stream and never armed the Server INT3 targets. The owned game was left suspended; no menu click, landing observation or hit occurred. No input was delivered.
+
+After the run the process list was empty and disposable reset succeeded; no original writes. The 64-bit Python/WOW64 debug-attach path is not delivering events; a 32-bit debugger or different instrumentation is required.
+
+No product change. C229 has now consumed three partial starts without landing acceptance; review is requested to close partial and select a tractable native task. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
