@@ -1,3 +1,49 @@
+# Autonomous RE global plan (2026-11-13 — RE-C227 CLOSED COMPLETED finalr1; C228 r1/N5 landing/occupancy predicate)
+
+Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
+ONE COMPLETED1980 start/canonical report preserved verbatim; finalr1/G2,
+baseline/review1979/N5,cycle1/10,interval1/5,nine unused ceiling starts.
+Early review on achieved outcome at interval1/5.
+
+Original1 met: owned-process native arrival PID14368 (opening flow 2 steps,
+target-window capture, screenshots step-000/001/002, frame/memory
+arrival.json 41 samples/40 entity samples, cleanup_errors[], HKCU restored,
+disposable reset) with verified operator-away hook gate (idle176.71/
+198.73s, focus/window aborts left no owned process, SetCursorPos false
+positive fixed). Original2 met: entity id22 279,71/3354,643 (sentinel
+0x80000000) and Kotar id2 284,68 bound to l1_3 points_entrance 0 (279,71
+UP_RIGHT, entry3348,639) and L1_3.P1_Kotar SEF/script, no invented record;
+observed +6,+4 placement retained as one observation, not an algorithm.
+Original3 met: fresh-l1-3-Kotar PACKAGED producer row + travel.entry_point
+resolver; held --level l1_3 --walk consumer starts3348,639, opens
+Page10443/reply13617, consumes choice1 to closed_without_page
+last_reply=13617; walk scope20/20 OK in88.838s. No landing predicate,
+native AI/commerce; PORT_ONLY; optimization UNMEASURED.
+
+Operator dynamic-resumption envelope 2026-11-13
+(runs/opencode-migration/operator-desktop-resumption-20261113.md) remains
+authoritative; C227 verified the low-level hook gate. One unconfirmed
+native-OMP re-strategist dispatch (C059ScaleReview1250, no bridge receipt)
+is superseded by this verified review.
+
+Successor **C228 r1/G2/N5**,baseline/review1980,cycle0/10,next1981,review
+by1985/before1986: native landing/occupancy predicate recovery. One
+owned-process native landing observation with capture/frame/memory evidence
+and verified cleanup; exact-producer binding (Server inputs, packaged
+pointer, or documented ABSENT); one observed port-side consequence plus
+affected-scope tests. Reuse C227 arrival/C211r3/C212/C222/C226-C227 rows;
+forbid re-deriving. No narrow schema/proof cycle.
+
+Archives reviews/archive/RE-C227/; closure + receipt LAST
+reviews/transitions/RE-C227-r1-to-RE-C228.receipt.json. Parent verifies
+bridge/verify-transition, aligns factual sole NEXT preserving
+Iteration1980/history/lessons, activates NOT revises, obtains ONE verified
+acknowledged @task C227 reporter with fresh recorded_utc before1981.
+Review reviews/review-RE-C227-r1-close.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched by strategist. STOP/mode/
+owner/roles unchanged; only operator clears STOP. No retrospective
+acceptance. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-13 — RE-C226 CLOSED PARTIAL finalr2; C227 r1/N5 native admission/landing)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
