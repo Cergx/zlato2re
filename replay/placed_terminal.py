@@ -941,7 +941,30 @@ class PlacedTerminalSession(PlacedSession):
                 raise PlacedSessionRefused(
                     'resumed entry %s has a blocked/out-of-frame debug footprint'
                     % entry['name'])
-        if origin_level in self.WALK_ANCHORS:
+        packaged = None
+        if entry is None and origin_level not in self.WALK_ANCHORS:
+            from walk_admission import producer_rows
+            rows = producer_rows(self.levels, self.scripts)
+            claims = {}
+            for row in rows:
+                if row['level'].casefold() != origin_level:
+                    continue
+                best = row['best']
+                if best is not None:
+                    claims[(best['source_level'], best['entry'],
+                            best['x'], best['y'])] = best
+            if len(claims) > 1:
+                raise PlacedSessionRefused(
+                    'walk mode has ambiguous packaged admissions for %s: %s'
+                    % (origin_level, sorted(claims)))
+            if claims:
+                packaged = next(iter(claims.values()))
+        if packaged is not None:
+            origin_scene = load_scene(self.levels, origin_level, self.levels,
+                                      self.scripts, None)
+            origin_x = packaged['x'] * PERSON_UNIT[0]
+            origin_y = packaged['y'] * PERSON_UNIT[1]
+        elif origin_level in self.WALK_ANCHORS:
             anchor = self.WALK_ANCHORS[origin_level]
             origin_scene = load_scene(self.levels, origin_level, self.levels,
                                       self.scripts, None)

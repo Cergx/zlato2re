@@ -477,6 +477,52 @@ class PlacedTerminalTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_walk_l10_2_uses_the_packaged_admission_producer(self):
+        """l10_2 starts at the packaged l10_1 entry, not a manual anchor."""
+        session = PlacedTerminalSession(level='l10_2', target=(247, 129))
+        session.walk_enable()
+        self.assertEqual((session.walker.x, session.walker.y), (312, 2493))
+        plan = session.walk_plan('L10.P552_Debtor')
+        self.assertEqual(plan['source'], (312, 2493))
+        self.assertEqual(plan['packaged'], (247, 129))
+        self.assertEqual(plan['steps'], 321)
+        code, text = _run(session, 'go L10.P552_Debtor\nopen\n'
+                                  'choose 1\ninspect\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Page 1620 (L10.P552_Debtor)', text)
+        self.assertIn('choose 1=3285', text)
+        self.assertIn('closed_without_page', text)
+        self.assertIn('"last_reply": 3285', text)
+        self.assertIsNone(session.view)
+        self.assertEqual(session.committed, {})
+        self.assertFalse(session.resumed)
+
+    def test_walk_packaged_admission_fault_preserves_no_fallback_and_retries(self):
+        """A producer fault must not fall back to a manual anchor."""
+        import walk_admission
+        original = walk_admission.producer_rows
+        calls = {'n': 0}
+
+        def flaky(levels, scripts):
+            calls['n'] += 1
+            if calls['n'] == 1:
+                raise ValueError('injected packaged-admission fault')
+            return original(levels, scripts)
+
+        walk_admission.producer_rows = flaky
+        try:
+            session = PlacedTerminalSession(level='l10_2', target=(247, 129))
+            with self.assertRaisesRegex(ValueError, 'injected packaged-admission'):
+                session.walk_enable()
+            self.assertFalse(getattr(session, 'walk_mode', False))
+            self.assertFalse(hasattr(session, 'walker'))
+            session.walk_enable()
+            self.assertTrue(session.walk_mode)
+            self.assertEqual((session.walker.x, session.walker.y), (312, 2493))
+            self.assertEqual(session.walk_plan('L10.P552_Debtor')['steps'], 321)
+        finally:
+            walk_admission.producer_rows = original
+
     def test_walk_go_chunks_runs_and_reports_a_blocked_step_as_partial(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         session.walk_enable()

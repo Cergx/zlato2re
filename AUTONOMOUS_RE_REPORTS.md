@@ -21,3 +21,15 @@ Result: `l10_2` P552 is PACKAGED from `l10_1` entry `L10_2_e_L10_1` (26,277), 32
 
 Outputs: `runs/iteration1978-c226/admission.json` and `admission.tsv`; command recorded in evidence1978. No existing consumer/movement changed; no native landing, occupancy or nearby-cell adjustment claimed. The 321/228-step routes are footprint-only and not yet consumed by a held main. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1979, "iteration_id": "Iteration1979", "cycle_id": "RE-C226", "started_utc": "2026-11-13T13:02:45.892602+00:00"} -->
+
+<!-- re-report {"iteration": 1979, "iteration_id": "Iteration1979", "cycle_id": "RE-C226", "outcome": "completed", "body_sha256": "57d88f9f29b075f6a81c39cc5e076f4b7203f4de9aead3ed005bc1d78aa547f8"} -->
+# Iteration1979 — packaged admission consumer and fault recovery
+
+Late begin disclosed: the consumer edit and two CLI runs briefly preceded the durable 1979 start; no backdating.
+
+Fresh `l10_2` walk now resolves its unique packaged admission through `walk_admission.producer_rows` instead of a manual anchor. The held CLI started at `L10_2_e_L10_1` (26,277), walked 321 footprint-only steps to `L10.P552_Debtor`, opened Page1620 with offered reply3285, consumed choice1, and closed with `last_reply=3285`; no hardcoded anchor or radius exception was used.
+
+Fault test: injected `producer_rows` ValueError left no `walk_mode`, walker or fallback anchor; the identical retry in the same session used the same packaged entry and 321-step plan. Walk-scope tests: 19/19 OK in79.491s. No native landing/occupancy claim; l2_1 P55 and l10_2 P543 producer rows remain unconsumed. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
