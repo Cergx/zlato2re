@@ -1,3 +1,56 @@
+# Autonomous RE global plan (2026-11-13 — RE-C229 CLOSED PARTIAL finalr1; C230 r1/N4 dialogue opening with read-only sampling)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+THREE PARTIAL1982–1984 starts/canonical reports preserved verbatim;
+finalr1/G2,baseline/review1981/N5,cycle3/10,interval3/5,seven unused
+ceiling starts. Early review on repeated equivalent debugger failure.
+
+Original1 unmet: the 1982 native observation exists
+(runs/20261113T155642.489237Z-input-54b1b358, PID29780, COMPLETED, 40
+entity samples, three centers exact) but is a save-load, not a
+travel/blocked landing; 1983/1984 produced no observation. Load identity
+corrected to slot1/RL_5, not slot0/L1_3. Original2 unmet: no adjustment
+observed, so no exact-producer binding; the loaded scene's packaged
+producer stays unidentified. Original3 unmet: no port-side consequence
+on any consumer route; no product or test change. PORT_ONLY; UNMEASURED.
+
+1983 armed INT3 at Server.dll+0xfccc/+0xfb6c (PID12244,
+runs/20261113T161046.274335Z-input-5fd1ab0d) but recorded 0 hits with
+steps 2/3 visually unchanged, consistent with a frozen initial debug
+event; manifest COMPLETED with reset-refused-while-owned, parent
+recovered empty+reset-true. 1984 attached with DebugActiveProcess true
+(PID24872, runs/20261113T162408.740541Z-input-60e624dc) but received
+zero debug events and never armed INT3; manifest FAILED
+("landing debugger did not arm"), zero clicks, recovery empty+reset-true.
+The 64-bit Python/WOW64 debug path is blocked; no invented records.
+
+Operator dynamic-resumption envelope 2026-11-13
+(runs/opencode-migration/operator-desktop-resumption-20261113.md)
+remains authoritative; under it, no 64-bit Python DebugActiveProcess/
+INT3 against WOW64 GoldenLand until a proven 32-bit harness exists.
+A prior 900s re-strategist timeout with zero artifacts is superseded by
+this verified review.
+
+Successor **C230 r1/G2/N4**,baseline/review1984,cycle0/10,next1985,
+review by1988/before1989: native dialogue opening with read-only
+sampling. One owned-process load→NPC→dialogue-open observation via
+menu input only (debugger attach/INT3/transient patches forbidden);
+read-only frame/memory sampling; exact packaged producer binding or
+documented ABSENT; one observed port-side consequence plus
+affected-scope tests. Reuse C226–C229 rows, C228 center rule, 1982
+slot1/RL_5 identity; forbid re-deriving. No narrow schema/proof cycle.
+
+Archives reviews/archive/RE-C229/; closure + receipt LAST
+reviews/transitions/RE-C229-r1-to-RE-C230.receipt.json. Parent verifies
+bridge/verify-transition, aligns factual sole NEXT preserving
+Iteration1984/history/lessons, activates NOT revises, obtains ONE
+verified acknowledged @task C229 reporter with fresh recorded_utc
+before1985. Review reviews/review-RE-C229-r1-close.md. LOOP/STATE/
+status/RESULTS_RU/product/tests/evidence/canonical bytes untouched by
+strategist. STOP/mode/owner/roles unchanged; only operator clears STOP.
+No retrospective acceptance. UA-C023-ATTACH optional/deferred;
+UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-13 — RE-C228 CLOSED COMPLETED finalr1; C229 r1/N5 travel landing/blocked-cell adjustment)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
