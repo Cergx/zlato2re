@@ -42,3 +42,15 @@ Native PID15788 completed the opening flow with a 90s window and 180 entity samp
 
 Cleanup: disposable reset true; no owned process. No product change. The in-process scanner is too slow/blocking; next attempt needs a standalone scanner against a held process or a known Client heap region list. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1989, "iteration_id": "Iteration1989", "cycle_id": "RE-C231", "started_utc": "2026-11-13T17:59:46.342492+00:00"} -->
+
+<!-- re-report {"iteration": 1989, "iteration_id": "Iteration1989", "cycle_id": "RE-C231", "outcome": "partial", "body_sha256": "f7f88be71af13174b26279f5fd9f1ff9fb42ea5b327e2b97a178fc060ffb4aca"} -->
+# Iteration1989 — native phrase16546 text found (partial)
+
+Native PID23740 completed the opening with a 90s window and 180 samples. A bounded read-only scan (155,516,928 bytes) found the phrase16546 opening text at 8 addresses; the positive control `High_Priest_Cult_Heroes` hit52 and the negative control hit0. The first opening hit is at `0x3A6D308`.
+
+No numeric page-ID16546 was found within ±512 bytes of the text, and no reply key was identified. The native text is bound to packaged phrase16546, but the native page-ID/dialogue-state join remains open. No product change.
+
+Cleanup: disposable reset true; no owned process. Next step is pointer/state follow-up from the text hit, not another full scan. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
