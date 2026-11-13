@@ -329,7 +329,7 @@ class PlacedTerminalTest(unittest.TestCase):
                 'walk 1 0 4\nopen\nchoose 3\nchoose 1\nchoose 1\n'
                 'save "%s"\nwalk 0 1\ncheckpoint-info\ncheckpoint-info\n'
                 'open\nchoose 2\nchoose 1\nsave "%s"\ncheckpoint-info\n'
-                'load "%s"\ncheckpoint-info\n' % (a, b, a))
+                'load "%s"\ncheckpoint-info\ncheckpoint-info "%s"\n' % (a, b, a, b))
             self.assertEqual(code, 0)
             self.assertGreaterEqual(text.count('saved walker (SAVED, NOT LIVE):'), 3)
             self.assertIn('xy=1248,567 step=12', text)
@@ -338,6 +338,8 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertIn('saved party result: 3.0', text)
             self.assertIn('saved owner data: absent', text)
             self.assertIn('L23_zevfira_povtor=4', text)
+            self.assertIn('saved party members (document order): []', text)
+            
             self.assertEqual((session.walker.x, session.walker.y), (1248, 567))
             self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
             self.assertTrue(session.resumed)

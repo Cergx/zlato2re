@@ -707,9 +707,9 @@ class PlacedTerminalSession(PlacedSession):
         lines = self.quest_request_lines()
         print('\n'.join(lines), file=stream)
 
-    def print_checkpoint_info(self, stream):
+    def print_checkpoint_info(self, stream, path=None):
         """One complete SAVED, NOT LIVE inspection body, prepared before write."""
-        info = self.checkpoint_info()
+        info = self.checkpoint_info(path)
         document = info['document']
         identity = document['identity']
         lines = [
@@ -872,8 +872,8 @@ class PlacedTerminalSession(PlacedSession):
               'page, executes/mutates/deduplicates/reorders no request, changes '
               'no admission/path/resumed/page state and writes no file. Extra '
               'arguments and malformed records refuse by name.', file=stream)
-        print('checkpoint-info (no argument) reads the CURRENT checkpoint_path '
-              'at the original l10_1 commander context (schema3 owner) or the '
+        print('checkpoint-info [<path>] reads the CURRENT checkpoint_path or the explicit '
+              'read-only path at the original l10_1 commander context (schema3 owner) or the '
               'l10_1_4 P551 context (schema9 requests), validates the exact '
               'profile against the actual packaged resources and session '
               'inputs, and prints the guarded path, schema/profile, payload '
@@ -1552,12 +1552,13 @@ class PlacedTerminalSession(PlacedSession):
                 continue
             if folded == 'checkpoint-info' or folded.startswith('checkpoint-info '):
                 parts = command.split()
-                if len(parts) != 1:
-                    print('Refused: use checkpoint-info with no argument; state '
+                if len(parts) > 2:
+                    print('Refused: use checkpoint-info [<path>]; state '
                           'unchanged.', file=stdout)
                     continue
+                selected = None if len(parts) == 1 else parts[1].strip('"\'')
                 try:
-                    self.print_checkpoint_info(stdout)
+                    self.print_checkpoint_info(stdout, selected)
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 except (placed_checkpoint.PlacedCheckpointError, OSError,

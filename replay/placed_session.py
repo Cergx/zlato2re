@@ -1064,7 +1064,7 @@ class PlacedSession:
             sdb = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
         return items, sdb
 
-    def checkpoint_info(self):
+    def checkpoint_info(self, path=None):
         """Validate and return the CURRENT saved owner document; install nothing.
 
         The strict decoder is the same one `resume` uses, but its returned owner
@@ -1074,12 +1074,13 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'cannot inspect a checkpoint while a page is open; dismiss or '
                 'answer it first')
-        if self.checkpoint_path is None:
+        selected = self.checkpoint_path if path is None else path
+        if selected is None:
             raise PlacedSessionRefused(
                 'there is no current checkpoint path; save one explicitly first')
         context = self._checkpoint_profile(require_owner=False)
         if context == 'p551':
-            path = placed_checkpoint.resolve_path(self.checkpoint_path)
+            path = placed_checkpoint.resolve_path(selected)
             payload = placed_checkpoint.read_payload(path)
             profile = placed_checkpoint.document_profile(payload)
             if profile != placed_checkpoint.P551_REQUEST_PROFILE:
@@ -1096,7 +1097,7 @@ class PlacedSession:
             if not getattr(self, 'walk_mode', False):
                 raise PlacedSessionRefused(
                     'the walker companion profile requires --walk for inspection')
-            path = placed_checkpoint.resolve_path(self.checkpoint_path)
+            path = placed_checkpoint.resolve_path(selected)
             payload = placed_checkpoint.read_payload(path)
             profile = placed_checkpoint.document_profile(payload)
             if profile != placed_checkpoint.WALKER_COMPANION_PROFILE:
@@ -1138,7 +1139,7 @@ class PlacedSession:
                 'owner context, not %s'
                 % (self.OWNER_PROFILE['level'],
                    list(self.OWNER_PROFILE['target']), context))
-        path = placed_checkpoint.resolve_path(self.checkpoint_path)
+        path = placed_checkpoint.resolve_path(selected)
         payload = placed_checkpoint.read_payload(path)
         profile = placed_checkpoint.document_profile(payload)
         items, sdb = self._owner_paks_readonly()
