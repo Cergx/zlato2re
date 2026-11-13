@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-12 — Iteration1971 — C222 CLOSED BLOCKED; C223 r1/N4
+# Autonomous RE global plan — Last reconciled: 2026-11-12 — Iteration1974 — C223 CLOSED PARTIAL; C224 r1/N3
 
 ## Authority and read path
 
@@ -25,7 +25,7 @@ Deliver a finished runnable behavioral reimplementation of GoldenLand2, playable
 | G2 | Natural start/movement/actor interaction feeds dialogue/effects | PARTIAL | C155/C159/C160/C161/C167/C174 accepted PORT_ONLY. C207 walking/C210 companion/C216 repeat walking partial. C217 footprint map partial. C218 bounded read-only speaker routes are consumed by actual commander/P543/return/Restart walking; full refusal/frontier/limit, declaration and fresh-play/reentry acceptance incomplete. No native navigation/AI; admitted roster/static anchors remain. C212 blocked P72 reach stays closed. |
 | G3 | Owned item actions, combat and loot/trade | PARTIAL | Commander7629 earns532/1 SWR_1_02_1; C165 debit1000→995/agent5 accepted. C168 equipment/C169 requirements BLOCKED. C177/C182/C183 resource browsing/detail/paging accepted PORT_ONLY, not stock/commerce. C187 carry/C188 owners/C189 key discovery remain partial. C209 actual walkers reach P543 offered paired transfer, display995/sword1/recipient5 and return; original1/2 supported,3/4 incomplete. No new stock/commerce engine. Combat/loot/trade unintegrated. |
 | G4 | Travel/quests connect playable areas through ending | PARTIAL | C161/C185 accepted PORT_ONLY; C194–C196/C201/C204/C205/C206 partial. C213 actual-main walked commander/P552/commander circuit carries owner and authored1->2/repeat, Restart/fresh; original1/2 bounded supported,3/4 partial. C211 forward l2/P55/inactive policy remains, blocked return32,94 refuses after unsupported fallback removal. No native exit trigger, navigation/world save or connected ending. |
-| G5 | Save/load resumes integrated progression | PARTIAL | C156/C164/C165/C167 owner/journey, C184 companion/C185 outward journey and C193 saved-P551 inspection completed at bounded scope. C192/C197/C198/C202–C206/C214/C215 remain PARTIAL. C219 exact-position schema12 A/B restore/passive startup work PORT_ONLY with incomplete recovery/declaration. C220 saved schema12 inspection works independently of live XY; immediate retry/full declaration/guards remain partial. No native-world saving or earlier acceptance promotion. |
+| G5 | Save/load resumes integrated progression | PARTIAL | C156/C164/C165/C167 owner/journey, C184 companion/C185 outward journey and C193 saved-P551 inspection completed at bounded scope. C192/C197/C198/C202–C206/C214/C215 remain PARTIAL. C219 schema12 exact XY and C220 saved inspection remain partial. C223 schema13 exact companion XY/current-removed roster/orders and passive startup/reunion/Restart work PORT_ONLY; output-derived input, immediate reader recovery and full finite declaration remain incomplete. No native-world saving or earlier acceptance promotion. |
 | G6 | Whole-game fidelity and usable presentation | PARTIAL | C183 CLOSED COMPLETED:20-row/21-page stateless trade-resource browsing, global details, whole-page preparation, reached AFTER-content fault and identical same-child recovery accepted PORT_ONLY. C170 sourced atlas useful but whole immediate pairs/held-loop recovery/canonical attribution partial. No native/graphical map/whole-game parity. C154 is not blanket desktop/suite safety. |
 
 C221 explicit product-executed speaker go is CLOSED PARTIAL, not native navigation.
@@ -37,53 +37,53 @@ As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C1
 
 ## Current strategy
 
-**RE-C222 CLOSED BLOCKED finalr1; acceptance_met:false/project_complete:false.**
-ONE durable start1971 and canonical COMPLETED report retained verbatim; body and
-evidence are research-only, no new product. Cycle1/10,interval1/4,nine unused
-ceiling starts. Late begin disclosed: inspection preceded18:10:21Z start.
+**RE-C223 CLOSED PARTIAL finalr1; acceptance_met:false/project_complete:false.**
+THREE COMPLETED starts1972–1974/canonical reports preserved verbatim; finalr1/G5,
+baseline/review1971/N4,cycle3/10,interval3/4,seven unused ceiling starts. No1975
+start: pending reason names review deadline. Original1 supported at exercised
+strict-profile scope; original2/3 PARTIAL, no acceptance weakening/extension.
 
-Parent reports forward l10_1 tg_exit_L10_2.scr -> TDSC L10_1_T0_L10_2 at2528,261
-in-frame/Player-accepted; reverse l10_2 tg_exit_L10_1.scr -> L10_2_T2_L10_1
-at-1,2380 out-of-frame, neighbours0/12,2380 blocked. No supported projection/
-object-shape/consumer join or alternative was acquired. Original1/2/3 UNMET.
-Retained run contains report only, no raw query/source pins/positive-control
-trace; bounded reported limit, NOT independent all-edge/native impossibility.
-Forward acceptance alone is not lattice-connected route/trigger proof. No
-route-exit, ordinary exit journey or new gameplay. No forward-only relabelling,
-clamp, radius/fallback or coordinate fixture. Existing explicit travel and
-speaker routes unchanged PORT_ONLY; l2 return/P72 remain blocked as before.
-Evidence1971 future2026-11-13 timestamp requires parent provenance correction
-without fabricated historical instant or canonical/report rewrite.
+Main29980/20 earns A1192B current1248,567 and B1197B removed/result3 at1248,579;
+both order code1/flag:null, NOT planned code0/flag1. Loads discriminate XY/roster.
+Distinct reader13224/20 starts B page-free/removed/order1, reunites15090/15088,
+changes code0flag1 and Restart/fresh offered play. Writer29392/4 reaches real
+replace, preserves73B old target and immediately retries successfully. Reader
+22164/8 reaches real B decode then pre-call geometry faults with restoration;
+successful third Load follows STATUS, not an immediate successful reader retry.
+Main does not open/play after its discriminating Loads; choices are hardcoded
+although they independently match offers. Schema8/12 meanings intentionally unchanged.
 
-**Selected RE-C223 r1/G5/N4 — exact-position companion checkpoint continuity.**
-Baseline/review1971,cycle0/10,next1972,review by1975/before1976. NEW represented
-state: ordinary walked Zemfira exact XY together with current/removed membership
-and retained orders. Not C215/schema8 or C219/schema12 proof finalization.
-Concrete consumer gap: closed in-reach companion Save falls through to schema8,
-which has no XY; normal non-journey Load leaves walker unmoved and fresh
-walk_enable uses the outside anchor. Schema12 positional profile is owner-only.
-Reuse strict companion blocks/resources/evaluation, live Player lattice/footprint,
-existing closed boundary and authored order/removal/reunion producers. Separate
-strict positional-companion profile; preserve old schema8/schema12 meanings.
-No new dialogue research/level/owner injection/native landing or world schema.
+Independent retained audit: ALL52 physical/UTF-8 spans,17 recorded read/refusal
+pairs,48 adjacencies and39 current matching pins/process. Recorded projection
+omits full declaration/Player/session/evaluation/cache; A/B/C not uniformly
+watched. Verifier10/10 lacks all-pair/typed/dependent/payload/output predicates.
+Three targeted artifact controls bite their narrow predicates, not omitted ones.
+Manifests copy C218/1962 labels. Recorded terminal FILE201/201 OK592.243s, not
+whole suite; evidence1974/report pending-test metadata stays canonical, parent
+may append correction. No new native actor save/AI/world parity; PORT_ONLY.
+Broad terminal rerun and copied proof work were bottlenecks, not measured speedup.
+Freeze canonical/raw/control/evidence/report bytes; no C223 proof finalizer.
 
-Group producer+codec, terminal Save/Load/explicit and implicit startup, actual
-discriminating A/B writer and distinct passive B reader/reunion/order change,
-Restart/fresh offered play, reached writer/reader faults and identical immediate
-retries across at most4 dependent starts. Complete relevant prelaunch state/file/
-identity declaration and guarded raw/payload/offer joins are acceptance, not
-green-suite substitutes. No new checkpoint-info scope or proof-only interval.
+**Selected RE-C224 r1/G5/N3 — saved positional-companion inspection.**
+Baseline/review1974,cycle0/10,next1975,review by1977/before1978. NEW ordinary
+read-only consumer of schema13 saved origin/XY/membership/result/orders/scalars,
+independent of differing live A/B state, followed by deliberate Load/play.
+Source gap: checkpoint_info rejects companion context; terminal formatter only
+handles P551/owner. Reuse strict schema13 and readonly source/geometry validation,
+prepare complete body before write, never Load-then-rollback. No new schema/
+native research or old-profile widening. Group product, actual held/discrete
+main use and finite immediate one-fault recovery across at most3 starts.
 
-Finalr1 plan/ALL1971 reports/global/actions/closure archived under RE-C222.
-Ready close receipt LAST: reviews/transitions/RE-C222-r1-to-RE-C223.receipt.json.
-Parent verifies bridge and verify-transition, aligns compact sole factual NEXT
-preserving Iteration1971/history/lessons/start, activates NOT revises, then ONE
-verified acknowledged @task C222 reporter before1972. Reporter inputs in archive;
-parent supplies fresh actual recorded_utc. STATE/status/RESULTS_RU/LOOP/product/
-tests/evidence/canonical bytes remain strategist-untouched. Desktop paused;
-STOP/mode/pause/owner/roles unchanged. No user-only blocker; UA-C023-ATTACH optional/
-deferred, UA-OMO-VERSION fulfilled. Optimization UNMEASURED. Review:
-reviews/review-RE-C222-r1.md. Earlier partial/blocked verdicts frozen.
+Finalr1 task/ALL reports/global/actions/closure archived reviews/archive/RE-C223/.
+Receipt LAST: reviews/transitions/RE-C223-r1-to-RE-C224.receipt.json.
+Parent verifies bridge/verify-transition, aligns compact sole factual NEXT
+retaining Iteration1974/history/lessons/starts, activates NOT revises, obtains
+ONE verified acknowledged @task C223 reporter with fresh recorded_utc before1975.
+No retrospective C215/C219/C220/C223 acceptance or proof-only interval.
+LOOP/STATE/status/RESULTS_RU/product/tests/evidence/canonical bytes untouched by
+strategist. Desktop paused; STOP/mode/pause/owner/roles unchanged. No user-only
+blocker; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. Optimization
+UNMEASURED. Review reviews/review-RE-C223-r1.md.
 
 **C186 CLOSED PARTIAL finalr6:** allTEN1865–1874 starts/reports preserved verbatim, nine COMPLETED/1870 PARTIAL; final interval1/1, no ceiling starts unused. Original groups1/3 supported for the measured route/two edges;2/4 partial. Canonical writer17936/reader16552 retain real outward/return/known-roster Save, distinct passive resume/offered change and both recovery edges. Independent refusal19→20/4→5 and allTHREE party-read pairs equal31 model/seven receiver/14 raw-file entries; all boundaries match independently reconstructed expected paths. Both raw50-entry maps equal internally with fresh stamps and actual seven-name sink/control records. Other49 current digests match, but verify.py differs from its canonical pin. Reported150 tests OK/381.569s and retained59/59 supplement, not certify, acceptance.
 
@@ -164,6 +164,7 @@ C181's copied launcher initially retained stale Load narrative/C180 pins and omi
 - **C220 CLOSED PARTIAL finalr1:** bothCOMPLETED1966–1967 starts/reports preserved at2/10,interval2/3;eight ceiling starts unused. Saved schema12 info independent of live XY/connected Load/offered play/readers work PORT_ONLY. Immediate retry missing (status intervenes); full declared state/files/object populations and guarded all-pair/semantic-byte/control envelope incomplete. All74 spans/27 reads/10 info pairs/65 adjacency/39 pins independently join; stored11/11,3 record controls do not cure predicates. No inspection/retry/count/pin proof finalizer or C219 reacceptance; C221 adds new explicit product route execution.
 - **C221 CLOSED PARTIAL finalr3:** allTHREE1968–1970 starts/reports preserved,cycle3/10,interval1/2,seven unused ceiling starts. Explicit shared-planner go and actual reward/P543/return/Restart/fresh offered choice supported PORT_ONLY; original1/3 incomplete: mocked executor edge, no real earlier-leg/detour stop, string-parsed completion/no endpoint guard and incomplete full declaration/preservation/typed/raw predicates.39 spans/8 reads/4 refusals/37 adjacency/78 exact maps/39 pins independently join. Stored10/10,3 artifact controls,200 tests579.833s do not complete acceptance. Freeze canonical/control/evidence/revisions/reports; no go/pin/count/fault finalizer or C218 reacceptance. C222 introduces a new source-exit goal and explicit route-to-travel consumer, conditional on supported geometry.
 - **C222 CLOSED BLOCKED finalr1:** ONE durable1971 start/canonical COMPLETED research-only report preserved at1/10,interval1/4,nine unused ceiling starts; late begin disclosed. Reported forward stored2528,261 footprint-accepted, reverse-1,2380 unsupported/out-of-frame with blocked nearby probes. No projection/object-shape/consumer goal or alternative acquired; original1/2/3 UNMET, no route-exit/product/gameplay. Retained report/evidence lack raw geometry/source/control proof, so no all-edge/native impossibility claim. Future evidence timestamp requires parent factual correction. Freeze original bytes; no clamp/forward-only relabelling/exit-goal finalizer. C223 is NEW exact-position companion persistence, not C215/C219/C222 acceptance promotion.
+- **C223 CLOSED PARTIAL finalr1:** THREE COMPLETED1972–1974 starts/reports preserved,cycle3/10,interval3/4,seven unused ceiling starts. Schema13 exact A/B companion XY/current-removed state, distinct passive reunion/order change/Restart/fresh play supported PORT_ONLY. A/B code1/flag absent deviates planned code0flag1; choices hardcoded, main immediate post-Load play absent, reader decode/geometry faults followed by status before success.52 physical spans/17 recorded equal pairs/48 adjacency/39 matching pins/process; full declaration/watch population/guarded consumption incomplete. Stored10/10,3 controls,terminal201/201592.243s do not complete acceptance. Copied C218/1962 manifest labels and pending-test metadata retained/corrected only by parent factual append. Freeze artifacts/verdict; no companion persistence-proof finalizer. C224 adds NEW saved schema13 inspection.
 - **C194:** CLOSED PARTIAL finalr2 at2/10, COMPLETED1911–1912/canonical reports and r1 verdict preserved. Source-script selection/continuation and real entry-reader exact-restoration/identical immediate retry supported. Full model/source/file/structural envelope incomplete;1912 owner532 claim contradicted by raw null owner/unavailable inventory. Freeze canonical/control/evidence bytes; no proof-finalizer/retrospective acceptance under C195's distinct source-bound presentation lifetime repair.
 - **C153/C154:** complete consumed evaluation and same-child source recovery still unjoined; C154's pre-spawn/pre-root containment/eight skips not blanket abstention or assertion propagation certification.1770 TOTAL948 included8 skips; inherited1798 log95 focused OK not final-tree full suite. Tests never replace consumer evidence.
 - Natural fresh identity/admission/native occlusion, general equipment/combat/trade, quest continuity and native save/world parity remain material whole-game gaps. Parked C017/C023 remain deferred, not silently reopened.
@@ -172,6 +173,6 @@ Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, cal
 
 ## History and updates
 
-Latest deciding review C222 r1 **close_blocked**, acceptance_met:false/cycle_closed:true/project_complete:false. ONE durable1971 start/canonical COMPLETED research-only report preserved verbatim,cycle1/10,interval1/4. Successor C223 r1/G5/N4,baseline/review1971,next1972,review by1975/before1976. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration1971/history/lessons/start, then activate NOT revise and ONE verified acknowledged C222 reporter. Ready reviews/transitions/RE-C222-r1-to-RE-C223.receipt.json LAST. Exact-position companion continuity is NEW work, not retrospective acceptance; no proof-only interval.
+Latest deciding review C223 r1 **close_partial**, acceptance_met:false/cycle_closed:true/project_complete:false. THREE COMPLETED1972–1974 starts/reports preserved verbatim,cycle3/10,interval3/4. Successor C224 r1/G5/N3,baseline/review1974,next1975,review by1977/before1978. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration1974/history/lessons/starts, activates NOT revises then ONE verified acknowledged C223 reporter. Ready reviews/transitions/RE-C223-r1-to-RE-C224.receipt.json LAST. New saved companion inspection is not retrospective persistence acceptance or proof-only work.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.

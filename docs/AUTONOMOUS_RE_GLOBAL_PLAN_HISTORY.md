@@ -1,3 +1,43 @@
+# Autonomous RE global plan (2026-11-12 — RE-C223 CLOSED PARTIAL; C224 r1/N3)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+THREE COMPLETED1972–1974 starts/canonical reports preserved verbatim; finalr1/G5,
+baseline/review1971/N4,cycle3/10,interval3/4,seven ceiling starts unused. No1975
+start: pending reason is a review deadline. Original1 exercised supported,2/3 partial.
+
+New schema13 exact companion XY/current-removed roster/order persists PORT_ONLY.
+Main29980/20 discriminates A1192B current1248,567 vs B1197B removed/result3
+1248,579; both code1/flag absent, not planned code0flag1. Reader13224/20 starts
+B page-free/removed, reunites15090/15088, changes code0flag1, Restart/fresh play.
+Writer29392/4 preserves73B old target at real replace and immediately retries.
+Reader22164/8 consumes decode then faults geometry before construction; status
+intervenes before successful third Load. Hardcoded choices match real offers
+but are not output-derived; main does not play immediately after A/B Loads.
+
+Independent52 physical/UTF-8 spans,17 equal recorded pairs,48 adjacency joins,
+39 matching pins/process. Six-key declaration and changing checkpoint watch list
+omit full relevant state and both A/B.10/10 verifier/3 artifact controls do not
+cover omitted structural/preservation/payload predicates. Copied C218/1962
+manifest labels retained; terminal FILE201/201 OK592.243s is not whole suite.
+Canonical pending-test metadata stays verbatim; parent may append correction.
+No native save/world/AI parity; optimization UNMEASURED. No proof-only extension.
+
+Successor **C224 r1/G5/N3**,baseline/review1974,cycle0/10,next1975,review by1977/
+before1978: NEW read-only saved schema13 inspection, independent of live state,
+then intentional Load/play. Reuse strict decoder/readonly source preparation;
+checkpoint_info currently rejects companion context and formatter requires owner.
+No new schema/source research/native scope or retrospective old-cycle acceptance.
+Group implementation/actual main/finite immediate one-fault recovery, not queries.
+
+Archives reviews/archive/RE-C223/; ready receipt LAST
+reviews/transitions/RE-C223-r1-to-RE-C224.receipt.json. Parent verifies bridge/
+verify-transition, aligns factual sole NEXT preserving Iteration1974/history/
+lessons/starts, activates NOT revises and ONE verified acknowledged @task C223
+reporter with fresh recorded_utc before1975. Review reviews/review-RE-C223-r1.md.
+LOOP/STATE/status/RESULTS_RU/product/tests/evidence/canonical bytes untouched.
+Desktop paused; STOP/mode/pause/owner/roles unchanged; no user-only blocker.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-12 — RE-C222 CLOSED BLOCKED; C223 r1/N4)
 
 Decision **close_blocked;acceptance_met:false;cycle_closed:true;project_complete:false**.

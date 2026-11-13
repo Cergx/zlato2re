@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C223",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-12T19:01:49.587597+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Schema13 exact companion XY/roster/order Save/Load and passive reunion/Restart work PORT_ONLY; original2/3 partial: hardcoded input/no post-Load main play, status-interleaved reader recovery, incomplete declaration/watch/guarded consumption.",
+  "baseline_iteration": 1971,
+  "review_baseline": 1971,
+  "review_budget": 4,
+  "iteration_range": [
+    1972,
+    1974
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1972,
+    1973,
+    1974
+  ],
+  "counted_iterations": 3,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1972,
+    1973,
+    1974
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1972,
+      "iteration_id": "Iteration1972",
+      "cycle_id": "RE-C223",
+      "started_utc": "2026-11-12T18:23:40.855587+00:00"
+    },
+    {
+      "iteration": 1973,
+      "iteration_id": "Iteration1973",
+      "cycle_id": "RE-C223",
+      "started_utc": "2026-11-12T18:37:00.269180+00:00"
+    },
+    {
+      "iteration": 1974,
+      "iteration_id": "Iteration1974",
+      "cycle_id": "RE-C223",
+      "started_utc": "2026-11-12T18:44:09.909631+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1972,
+      "iteration_id": "Iteration1972",
+      "cycle_id": "RE-C223",
+      "outcome": "completed",
+      "body_sha256": "174cde6df5c4ba5fa4c133921f42588cb9956d48d54851f51013145f4e241027"
+    },
+    {
+      "iteration": 1973,
+      "iteration_id": "Iteration1973",
+      "cycle_id": "RE-C223",
+      "outcome": "completed",
+      "body_sha256": "544e1213c181e609b8161da6eddb8aa31d5a61d803553688cdc59b98be768a4e"
+    },
+    {
+      "iteration": 1974,
+      "iteration_id": "Iteration1974",
+      "cycle_id": "RE-C223",
+      "outcome": "completed",
+      "body_sha256": "6c684cce1c033bb49131fee22aaeeaf9caf95546fc442b6760d614a78aa2c610"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at exercised strict-profile scope; no broad atomicity certification",
+    "2": "partial",
+    "3": "partial"
+  },
+  "review_path": "reviews/review-RE-C223-r1.md",
+  "review_sha256": "8312a68e8ecdae2b3c51c98040369a8000febe49d3519eeeda2042ab393ec9a6",
+  "reviewer_verification_path": "reviews/archive/RE-C223/reviewer-verification-r1.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C223/task-plan-r1.md",
+      "sha256": "5873c242b430a736915d541c4702b4f8a87efa767df20933df4d1a56a71730df"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C223/iteration-reports.md",
+      "sha256": "0d262c3e9d344f8a1f5d8b35e25a96c7a5356b547a7b3673757fb1856ff23331"
+    }
+  ],
+  "successor": {
+    "cycle_id": "RE-C224",
+    "revision": 1,
+    "status": "active",
+    "type": "saved positional-companion inspection",
+    "global_milestone": "G5",
+    "baseline_iteration": 1974,
+    "review_baseline": 1974,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C223-r1.md"
+  },
+  "successor_next_iteration": 1975,
+  "successor_review_by": 1977,
+  "preservation": "Final task plan and all active REPORTS byte-verbatim archived and normalized canonical report digests verified before reset.",
+  "limits": [
+    "Recorded projection is not complete declared state.",
+    "A/B/C not uniformly independently watched.",
+    "Reader successful retry has intervening status.",
+    "Hardcoded choices matched offers but were not derived from output.",
+    "Manifest cycle/iteration labels copied RE-C218/1962."
+  ]
+}

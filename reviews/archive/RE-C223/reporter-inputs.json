@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C223",
+  "kind": "cycle_result",
+  "final_revision": 1,
+  "iteration_range": [
+    1972,
+    1974
+  ],
+  "status": "partial",
+  "read_required": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C223-r1.md",
+  "closure_path": "reviews/archive/RE-C223/closure.json",
+  "archived_task_plan": "reviews/archive/RE-C223/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C223/iteration-reports.md",
+  "reviewer_verification": "reviews/archive/RE-C223/reviewer-verification-r1.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1972.json",
+    "evidence/product-iteration-1973.json",
+    "evidence/product-iteration-1974.json"
+  ],
+  "canonical_run": "runs/iteration1974-c223/canonical-r1974",
+  "recorded_tests": "runs/iteration1974-c223/tests.log",
+  "successor_context_only": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "write_only": "AUTONOMOUS_RE_RESULTS_RU.md",
+  "recorded_utc_policy": "Parent supplies fresh system-clock UTC immediately before the single reporter dispatch, not close timestamp.",
+  "parent_gate": "After verified strategist bridge and verify-transition/activate, ONE fresh @task reporter; verify role/definition/execution/usage/nonempty result then acknowledge before1975.",
+  "facts_ru": "C223 закрыт PARTIAL после трёх стартов1972–1974. Schema13 сохраняет точные координаты вместе с составом/приказом Земфиры. A1192Б текущий1248,567, B1197Б удалённый1248,579/result3; оба code1/flag отсутствует. Обычные Load различают состояния; отдельный процесс возобновляет B без страницы, проходит воссоединение, меняет приказ, Restart и свежую игру. Полная приёмка неполна: команды выбора заранее заданы, в основном процессе нет игры сразу после Load, успешному retry чтения предшествует status, декларация/наблюдение всех файлов/проверки неполны.52 физических отрезка,17 равных записанных пар,48 стыков,39 pins на процесс;10/10 и3 контроля не заменяют пропущенные условия. Записано201 тест OK592.243s только файла terminal, не всей системы. C224 добавляет просмотр сохранённой schema13 без загрузки. PORT_ONLY; ускорение не измерено; проект не завершён.",
+  "warnings": [
+    "Do not promote original2/3 or prior partial cycles.",
+    "Retain canonical copied C218/1962 manifest labels and pending-test report metadata; append factual corrections only under parent ownership.",
+    "No native world saving/AI/parity or measured optimization.",
+    "Reporter does not run research/tests/game or edit plans/STATE/evidence."
+  ]
+}
