@@ -520,7 +520,7 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertNotIn('xy=2448,1137 step=12', text)
             self.assertIn('x=2448 y=1137', text)
             self.assertEqual(session.checkpoint_path, os.path.abspath(a))
-            self.assertTrue(session.resumed)
+            self.assertFalse(session.resumed)
             self.assertEqual((session.walker.x, session.walker.y), (2448, 1137))
             code, text = _run(session, 'load "%s"\ncheckpoint-info\nquit\n' % a)
             self.assertEqual(code, 0)
@@ -1139,7 +1139,7 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual(session.level, 'l10_1')
             self.assertEqual(tuple(session.target), (210, 125))
             self.assertIsNone(session.entry_point)
-            self.assertTrue(session.resumed)
+            self.assertFalse(session.resumed)
             self.assertEqual(session.committed, {})
             self.assertEqual(session.script_owners, {})
             self.assertIsNone(session.hero_owner)
@@ -2725,7 +2725,7 @@ else:
             self.assertIn('SAVED inspection only', text)
             self.assertEqual(_whole_transition_snapshot(session), before)
             self.assertEqual(session.checkpoint_path, path)
-            self.assertTrue(session.resumed)
+            self.assertFalse(session.resumed)
             self.assertEqual(session.committed, {'L12_Colonel_povtor': 1.0})
             # The ordinary command uses the SAME current path and body.
             command_stream = io.StringIO()
@@ -2805,10 +2805,10 @@ else:
                 wrong.print_checkpoint_info(io.StringIO())
             stream = io.StringIO()
             session.run(stdin=io.StringIO(
-                'checkpoint-info extra\ndismiss\ncheckpoint-info\nquit\n'),
+                'checkpoint-info extra more\ndismiss\ncheckpoint-info\nquit\n'),
                 stdout=stream)
             text = stream.getvalue()
-            self.assertIn('Refused: use checkpoint-info with no argument',
+            self.assertIn('Refused: use checkpoint-info [<path>]',
                           text)
             self.assertIn('Checkpoint info (SAVED, NOT LIVE)', text)
         finally:
@@ -3141,7 +3141,7 @@ else:
         self.assertIn('cannot load while a page is open', str(caught.exception))
         self.assertEqual(session.view['phrase_key'], 7807)
         self.assertIsNone(session.hero_owner)
-        self.assertTrue(session.resumed)
+        self.assertFalse(session.resumed)
 
     def test_l10_1_owner_writer_fault_preserves_the_previous_checkpoint(self):
         import shutil
