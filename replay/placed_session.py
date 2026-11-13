@@ -1092,6 +1092,46 @@ class PlacedSession:
             return {'path': str(path), 'payload': payload,
                     'document': document, 'committed': committed,
                     'requests': requests, 'profile': 'p551'}
+        if context == 'companion':
+            if not getattr(self, 'walk_mode', False):
+                raise PlacedSessionRefused(
+                    'the walker companion profile requires --walk for inspection')
+            path = placed_checkpoint.resolve_path(self.checkpoint_path)
+            payload = placed_checkpoint.read_payload(path)
+            profile = placed_checkpoint.document_profile(payload)
+            if profile != placed_checkpoint.WALKER_COMPANION_PROFILE:
+                raise placed_checkpoint.PlacedCheckpointError(
+                    'checkpoint profile %r is not supported' % profile)
+            admitted = admitted_party(self.levels, self.level)
+            admitted_members = () if admitted is None else admitted.members
+            committed, members, result, orders, walker = (
+                placed_checkpoint.decode_walker_companion_checkpoint(
+                    payload, self.identity(), admitted_members,
+                    self.resource_blobs(), self.session_values(),
+                    self.companion_evaluation_digest()))
+            if not self._companion_state_supported(members, committed):
+                raise PlacedSessionRefused(
+                    'saved companion state is not a supported closed state')
+            if walker['level'] != self.level or tuple(walker['target']) != tuple(self.target):
+                raise PlacedSessionRefused(
+                    'saved walker target does not match this session')
+            if tuple(walker['start']) != tuple(self.walk_start):
+                raise PlacedSessionRefused(
+                    'saved walker origin does not match this session')
+            from scene_render import Player
+            prepared = Player(self.walk_scene, walker['x'], walker['y'])
+            if prepared.blocked(walker['x'], walker['y']):
+                raise PlacedSessionRefused(
+                    'saved walker position is blocked or outside the frame')
+            if (walker['x'] % 12 != self.walk_start[0] % 12
+                    or walker['y'] % 12 != self.walk_start[1] % 12):
+                raise PlacedSessionRefused(
+                    'saved walker position is off the 12px lattice')
+            return {'path': str(path), 'payload': payload,
+                    'document': placed_checkpoint._json_loads(payload),
+                    'committed': committed, 'members': members,
+                    'party_result': result, 'orders': orders, 'walker': walker,
+                    'profile': 'walker_companion'}
         if context != 'owner':
             raise PlacedSessionRefused(
                 'checkpoint-info supports only the original %s at %s commander '

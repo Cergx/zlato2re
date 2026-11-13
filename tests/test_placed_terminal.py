@@ -315,6 +315,49 @@ class PlacedTerminalTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_walk_companion_checkpoint_info_is_saved_read_only(self):
+        import shutil
+        import tempfile
+        tmp = tempfile.mkdtemp(dir=os.path.join(ROOT, 'runs'))
+        try:
+            a = os.path.join(tmp, 'A.json')
+            b = os.path.join(tmp, 'B.json')
+            session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            session.walk_enable()
+            code, text = _run(
+                session,
+                'walk 1 0 4\nopen\nchoose 3\nchoose 1\nchoose 1\n'
+                'save "%s"\nwalk 0 1\ncheckpoint-info\ncheckpoint-info\n'
+                'open\nchoose 2\nchoose 1\nsave "%s"\ncheckpoint-info\n'
+                'load "%s"\ncheckpoint-info\n' % (a, b, a))
+            self.assertEqual(code, 0)
+            self.assertGreaterEqual(text.count('saved walker (SAVED, NOT LIVE):'), 3)
+            self.assertIn('xy=1248,567 step=12', text)
+            self.assertIn('xy=1248,579 step=12', text)
+            self.assertIn('saved party members (document order): []', text)
+            self.assertIn('saved party result: 3.0', text)
+            self.assertIn('saved owner data: absent', text)
+            self.assertIn('L23_zevfira_povtor=4', text)
+            self.assertEqual((session.walker.x, session.walker.y), (1248, 567))
+            self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+            self.assertTrue(session.resumed)
+            # No-current, open-page and non-walk refuse without body/state changes.
+            empty = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            empty.walk_enable()
+            code, text = _run(empty, 'walk 1 0 4\ncheckpoint-info\n')
+            self.assertIn('no current checkpoint path', text)
+            empty.checkpoint_path = b
+            view = empty.walk_open(); key = view['phrase_key']
+            code, text = _run(empty, 'checkpoint-info\n')
+            self.assertIn('page is open', text)
+            self.assertEqual(empty.view['phrase_key'], key)
+            outside = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            outside.checkpoint_path = b
+            code, text = _run(outside, 'dismiss\ncheckpoint-info\n')
+            self.assertIn('requires --walk for inspection', text)
+        finally:
+            shutil.rmtree(tmp)
+
     def test_walk_go_consumes_shared_plan_and_refuses_without_movement(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         session.walk_enable()
@@ -475,7 +518,7 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertNotIn('xy=2448,1137 step=12', text)
             self.assertIn('x=2448 y=1137', text)
             self.assertEqual(session.checkpoint_path, os.path.abspath(a))
-            self.assertFalse(session.resumed)
+            self.assertTrue(session.resumed)
             self.assertEqual((session.walker.x, session.walker.y), (2448, 1137))
             code, text = _run(session, 'load "%s"\ncheckpoint-info\nquit\n' % a)
             self.assertEqual(code, 0)
@@ -1094,7 +1137,7 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual(session.level, 'l10_1')
             self.assertEqual(tuple(session.target), (210, 125))
             self.assertIsNone(session.entry_point)
-            self.assertFalse(session.resumed)
+            self.assertTrue(session.resumed)
             self.assertEqual(session.committed, {})
             self.assertEqual(session.script_owners, {})
             self.assertIsNone(session.hero_owner)
@@ -2680,7 +2723,7 @@ else:
             self.assertIn('SAVED inspection only', text)
             self.assertEqual(_whole_transition_snapshot(session), before)
             self.assertEqual(session.checkpoint_path, path)
-            self.assertFalse(session.resumed)
+            self.assertTrue(session.resumed)
             self.assertEqual(session.committed, {'L12_Colonel_povtor': 1.0})
             # The ordinary command uses the SAME current path and body.
             command_stream = io.StringIO()
@@ -3096,7 +3139,7 @@ else:
         self.assertIn('cannot load while a page is open', str(caught.exception))
         self.assertEqual(session.view['phrase_key'], 7807)
         self.assertIsNone(session.hero_owner)
-        self.assertFalse(session.resumed)
+        self.assertTrue(session.resumed)
 
     def test_l10_1_owner_writer_fault_preserves_the_previous_checkpoint(self):
         import shutil

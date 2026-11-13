@@ -747,7 +747,7 @@ class PlacedTerminalSession(PlacedSession):
                          'progress is unchanged.')
             print('\n'.join(lines), file=stream)
             return
-        if info.get('profile') == 'walker_owner':
+        if info.get('profile') in ('walker_owner', 'walker_companion'):
             walker = info['walker']
             lines.extend([
                 '  saved walker (SAVED, NOT LIVE): level=%s target=%s '
@@ -755,6 +755,32 @@ class PlacedTerminalSession(PlacedSession):
                 % (walker['level'], walker['target'], walker['start'],
                    walker['x'], walker['y'], walker['step']),
             ])
+        if info.get('profile') == 'walker_companion':
+            lines.extend([
+                '  saved party members (document order): %s'
+                % (list(info['members']),),
+                '  saved party result: %s'
+                % ('null' if info['party_result'] is None else info['party_result']),
+                '  saved retained orders (person, policy_code, state_flag):',
+            ])
+            if not info['orders']:
+                lines.append('    (none)')
+            for order in info['orders']:
+                lines.append('    person=%s policy_code=%s state_flag=%s'
+                             % (order['person'], order['policy_code'],
+                                order['state_flag']))
+            lines.append('  saved committed (deterministic order):')
+            if info['committed']:
+                for name, value in sorted(info['committed'].items()):
+                    lines.append('    %s=%g' % (name, value))
+            else:
+                lines.append('    (none)')
+            lines.append('  saved owner data: absent (owner-free companion profile)')
+            lines.append('  SAVED inspection only: no roster/orders/overrides/'
+                         'walker installed, path not adopted, resumed not set, page '
+                         'not opened or retired, file not written; live state unchanged.')
+            print('\n'.join(lines), file=stream)
+            return
         owner = document['owner']
         lines.extend([
             '  saved owner: person=%s world_level=%s rng_state_after_fill=%s'
