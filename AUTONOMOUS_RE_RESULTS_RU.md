@@ -2291,3 +2291,13 @@ RE-C184 r1/G5/N4 — отдельный план, не доставленный 
 
 **Ссылки и границы.** Проверка пользователем: `runs/iteration1978-c226/admission.json`/`admission.tsv`, `runs/iteration1979-c226/walk-tests.log`. Решение: `reviews/review-RE-C226-r2-close.md`; свидетельства: `evidence/product-iteration-1978.json`, `evidence/product-iteration-1979.json`. Оптимизация UNMEASURED. C227 r1/G2/N5 (нативный actor/world admission и landing/occupancy recovery, baseline/review1979, next1980, review by1984/before1985) — только направление, не результат; динамический нативный RE под operator-away safety envelope. STOP/mode/owner/roles без изменений; user-only блокера нет.
 <!-- /re-result -->
+
+<!-- re-result {"kind":"cycle_result","cycle_id":"RE-C227","recorded_utc":"2026-11-13T15:12:21Z"} -->
+**RE-C227 final r1/G2/N5, итерация1980 (1/10 уникальных стартов, COMPLETED): CLOSED COMPLETED; `acceptance_met:true`; `cycle_closed:true`; `project_complete:false`; проект в целом не завершён; baseline/review1979, финальный интервал1/5, девять потолочных стартов не использованы. Канонический отчёт и план r1 сохранены дословно.**
+
+**Цель и что теперь делает обычный терминал.** Цель — связать нативное прибытие с точным производителем и получить одно наблюдаемое портовое следствие. `travel.entry_point` разрешает точный `points_entrance "0"`; `walk_admission` добавляет свежий контекст l1_3; удержанный `walk_enable` стартует с3348,639, открывает Page10443 с предложением13617 и закрывает choice1 с `last_reply=13617`. Это **PORT_ONLY** расчётный порт; новой игровой механики/контента не добавлено.
+
+**Наблюдённое и приёмка.** Нативный PID14368 прошёл открытие (2 шага, захват целевого окна, `cleanup_errors:[]`, сброс disposable, HKCU восстановлен); read-only выборка 41/40 нашла управляемую сущность id22 в клетке279,71/пиксели3354,643 с сентинелом `0x80000000` и Котара id2 `L0.P1161_High_Priest_Cult_Heroes1` в284,68. Привязка — к `levels\single\l1_3\l1_3.sef` `points_entrance "0"` (279,71, UP_RIGHT; вход3348,639) и `L1_3.P1_Kotar@284,68`/`scripts\persons\l1_3.p1_kotar.scr`; выдуманных записей нет. Все три критерия поддержаны в наблюдённом объёме; walk-тесты20/20 OK за88.838с прочитаны из лога.
+
+**Пределы и ссылки.** Смещение +6,+4 — одно наблюдение, не алгоритм; нативный предикат лендинга/занятости не восстановлен. Гейт operator-away игнорирует инжектированный ввод; финальные клики прошли на idle176.71/198.73с. Оптимизация UNMEASURED. Проверка: `runs/iteration1980-c227/arrival.json`, `runs/iteration1980-c227/fresh-port.log`. Решение: `reviews/review-RE-C227-r1-close.md`; свидетельство: `evidence/product-iteration-1980.json`. C228 r1/G2/N5 — только направление, не результат. STOP/mode/owner/roles без изменений; user-only блокера нет.
+<!-- /re-result -->
