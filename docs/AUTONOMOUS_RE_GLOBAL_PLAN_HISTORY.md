@@ -1,3 +1,49 @@
+# Autonomous RE global plan (2026-11-13 — RE-C231 r1 REVISED same-outcome; r2/G2/N3 pointer/state follow-up)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+FOUR PARTIAL1986–1989 starts/canonical reports preserved verbatim;
+r1/G2,baseline1985/review1985/N4,cycle4/10,interval4/4, N4 spent,
+six ceiling starts unused. Review on spent interval with a terminal
+validated anchor, not a repeated equivalent failure.
+
+R1 result: 1986 bound the native Kotar opening text to packaged
+phrase16546 in sdb\dialogs\dialogsphrases.sdb by screenshot-text
+match; 1987 full-space and 1988 bounded Client/heap scans returned
+null (scanner-limited, in-process VirtualQueryEx too slow for the
+live window — not evidence); 1989 standalone bounded scan of
+155,516,928 bytes found the phrase16546 text at 8 addresses with
+positive control High_Priest_Cult_Heroes52 and negative0, first
+opening hit 0x3A6D308, and no numeric page-ID16546 within ±512 bytes
+plus no reply key. Original1 partial (three owned-process runs with
+verified cleanup, one validated join); original2/3 unmet (no
+page-ID/state field, no reply key, no port consequence, no product).
+Page10443 confirmed as a different authored page. Scan phase closed
+by result; full/bounded memory text scans forbidden in r2.
+
+Method change only: r2 works exclusively by ReadProcessMemory
+pointer/state follow-up from the validated anchor — one
+anchor-reproducing owned-process run with the same controls, then
+±4KB-neighborhood reads (page-ID/state candidates, pointer chains,
+reply-key handles) with a positive control per read; binding or
+documented ABSENT plus one observed port consequence with
+affected-scope tests. Debugger attach/INT3 remain forbidden (C229
+block); no new schema, no unrelated deepening, no retrospective
+acceptance, no proof-only interval.
+
+Successor **r2/G2/N3**,baseline1985/review1989,cycle4/10,next1990,
+review by1992/before1993. Archives reviews/archive/RE-C231/
+(task-plan-r1, iteration-reports-before-r2, global/user-before-r2,
+revision1-closure with cycle_closed:false); recovery
+reviews/transitions/RE-C231-r1-to-r2.pre-revision.json; receipt LAST
+reviews/transitions/RE-C231-r1-to-r2.json. Parent verifies bridge/
+verify-revision, aligns factual sole NEXT preserving
+Iteration1989/history/lessons/ALL1986–1989, revises NOT activates,
+no reporter/reset/close/rename. Review reviews/review-RE-C231-r1.md.
+LOOP/STATE/status/RESULTS_RU/product/tests/evidence/canonical bytes
+untouched by strategist. STOP/mode/owner/roles unchanged; only
+operator clears STOP. UA-C023-ATTACH optional/deferred;
+UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-13 — RE-C230 CLOSED COMPLETED finalr1; C231 r1/N4 native dialogue-state join)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.

@@ -1,17 +1,25 @@
-<!-- re-reports {"cycle_id":"RE-C231","revision":1,"review_baseline":1985,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C231","revision":2,"review_baseline":1989,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C231 r1/G2/N4 — native dialogue-state join via read-only sampling.
-Baseline/review1985;cycle0/10;next1986;review by1989/before1990.
-RE-C230 CLOSED COMPLETED; durable start1985/canonical report
-preserved verbatim in reviews/archive/RE-C230/iteration-reports.md.
-No substantive work before verified activation and ONE acknowledged C230 reporter.
-One read-only native page/state sampling run with positive control,
-exact binding to packaged Page10443 (or documented ABSENT), plus one
-observed port-side consequence; debugger attach/INT3 forbidden. Dynamic
-envelope: operator-desktop-resumption-20261113.
+RE-C231 r2/G2/N3 — native dialogue-state join via read-only sampling, SAME outcome.
+Baseline1985/review1989;cycle4/10;next1990;review by1992/before1993.
+FOUR PARTIAL1986–1989 starts/reports below preserved byte-verbatim. Original1
+partial (three owned-process runs, one validated join); original2/3 unmet
+(no page-ID/state field, no reply key, no port consequence, no product).
+1989 standalone scan validated the phrase16546 opening text at 8 addresses
+(control52/negative0, first 0x3A6D308); no numeric page-ID16546 within ±512.
+Full/bounded memory text scans are exhausted and forbidden to repeat; r2 works
+exclusively by ReadProcessMemory pointer/state follow-up from the anchor.
+Prior r1 plan and pre-revision REPORTS archived verbatim before metadata
+changes under reviews/archive/RE-C231/; revision1-closure.json says
+cycle_closed:false. No reset, reporter, cycle rename or closed-cycle
+activation. Parent verifies specialist/verify-revision, aligns sole compact
+NEXT preserving Iteration1989/history/lessons/ALL1986–1989 accounting,
+then revise NOT activate before1990. Dynamic envelope:
+operator-desktop-resumption-20261113; debugger attach/INT3 forbidden.
 STOP/mode/owner/roles unchanged; only the operator clears STOP.
+No user-only blocker; optimization UNMEASURED;project_complete:false.
 
 <!-- re-start {"iteration": 1986, "iteration_id": "Iteration1986", "cycle_id": "RE-C231", "started_utc": "2026-11-13T17:35:32.517075+00:00"} -->
 

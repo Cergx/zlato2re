@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-13 — Iteration1985 — C230 CLOSED COMPLETED finalr1; C231 r1/N4 native dialogue-state join via read-only sampling
+# Autonomous RE global plan — Last reconciled: 2026-11-13 — Iteration1989 — C231 r1/N4 spent at4/10 (anchor validated, scans exhausted); r2/G2/N3 pointer/state follow-up from 0x3A6D308
 
 ## Authority and read path
 
@@ -8,7 +8,7 @@ This compact file owns current whole-project strategy, milestone status and comp
 
 | System | Port status | Native status | Exact blocker/unknown | Next falsifiable step | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| Natural start / world admission | Packaged producer (5 PACKAGED/1 ABSENT) + l10_2 P552, fresh l1_3, Zemfira consumers | Envelope AUTHORIZED; Kotar opening bound to P1_Kotar/script, Page10443/13617 port consumer | Native page-ID/state join open; native/port page-text mismatch; occupancy/virt-pred/descriptor unbound; 64-bit Python/WOW64 debug path blocked | C231: native dialogue-state join via read-only sampling, no debugger attach | C230 close; evidence1985 |
+| Natural start / world admission | Packaged producer (5 PACKAGED/1 ABSENT) + l10_2 P552, fresh l1_3, Zemfira consumers | Envelope AUTHORIZED; Kotar opening text bound to phrase16546 in native memory (8 hits, control52/negative0, 0x3A6D308) | Native page-ID/state field and reply key unbound; Page10443 is a different authored page; occupancy/virt-pred/descriptor unbound; 64-bit Python/WOW64 debug path blocked | C231r2: pointer/state follow-up from the validated anchor, scans forbidden | C231r1 review; evidence1986–1989 |
 | Movement / occupancy | Player footprint + staged travel; centers accepted | Envelope AUTHORIZED | Native occupancy/virt-pred/descriptor/WD_LoadArea+Client joins unbound; center rule is convention only; debugger instrumentation blocked | C231 targets dialogue state, not landing; landing deferred until proven 32-bit harness | evidence1932/1981/1984, review-RE-C211-r3 |
 | Dialogue / effects | Authored pages/effects, owner/journal continuity | Envelope AUTHORIZED (was paused) | Entry-consumer joins and remaining evaluator arms incomplete | One unmet arm or join per cycle, consumer-observed | G1 status; C157/C162 partial |
 | Inventory / equipment | Resource browse/detail/paging; owned debit/display | Envelope AUTHORIZED | Exact item source-to-row values, requirements, equipment product unbound | One exact row/purchase consumer, native-capable | C168/C169 BLOCKED; C179 partial |
@@ -54,17 +54,20 @@ As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C1
 
 ## Current strategy
 
-**RE-C230 CLOSED COMPLETED finalr1; acceptance_met:true/project_complete:false.**
-ONE COMPLETED start1985/canonical report preserved verbatim;
-finalr1/G2,baseline/review1984/N4,cycle1/10,interval1/4,nine unused
-ceiling starts. Early review on achieved outcome. Original1 met
-(owned-process Kotar opening, read-only samples + capture, C227
-evidence reuse under C228 precedent, no debugger); original2 met
-(exact SEF row + initial script, named missing page-ID/state join);
-original3 met (live port Page10443/13617 route + focused test 1/1 OK
-in4.589s). No page-ID join measured or accepted; native/port page
-texts visibly differ (open join); no product change. PORT_ONLY;
-UNMEASURED.
+**RE-C231 r1 REVISED (same outcome) finalr1→r2; acceptance_met:false/cycle_closed:false/project_complete:false.**
+FOUR PARTIAL starts1986–1989/canonical reports preserved verbatim;
+r1/G2,baseline1985/review1985/N4,cycle4/10,interval4/4, N4 spent.
+Review on spent interval with a terminal validated anchor: 1986 bound
+the native opening text to packaged phrase16546; 1987/1988 null scans
+(scanner-limited, not evidence); 1989 standalone scan found the
+phrase16546 text at 8 addresses (control52/negative0,
+first0x3A6D308) with no numeric page-ID16546 within ±512 and no reply
+key. Original1 partial (three owned-process runs, one validated
+join); original2/3 unmet (no page-ID/state field, no reply key, no
+port consequence, no product). The anchor plus controls is new
+capability with an explicit named follow-up, not a repeated
+equivalent failure — textbook revise_approach, not a close. Scan
+phase closed by result. PORT_ONLY; UNMEASURED.
 
 **Operator dynamic-resumption authorization 2026-11-13 supersedes all prior
 desktop-pause plan text** (`runs/opencode-migration/operator-desktop-
@@ -78,27 +81,29 @@ Native-status column reads AUTHORIZED. C229 adds: no 64-bit Python
 DebugActiveProcess/INT3 against WOW64 GoldenLand until a proven 32-bit
 harness exists.
 
-**Selected RE-C231 r1/G2/N4 — native dialogue-state join via read-only sampling.**
-Baseline/review1985,cycle0/10,next1986,review by1989/before1990. One
-owned-process dialogue-open run via menu input only; ReadProcessMemory
-page/state sampling of the opened Kotar page; native page-ID/state
-bound to packaged Page10443 or documented ABSENT with searched
-structures plus positive control; one observed port-side consequence
-tied to the binding plus affected-scope tests. Reuse C230 speaker
-binding, C228 center rule, C227 arrival provenance; forbid re-deriving
-them and forbid debugger attach. No narrow schema/proof cycle.
+**Selected RE-C231 r2/G2/N3 — pointer/state follow-up from the validated phrase16546 anchor.**
+Baseline1985/review1989,cycle4/10,next1990,review by1992/before1993.
+One owned-process dialogue-open run reproducing the 1989 anchor with
+the same controls; ReadProcessMemory-only follow-up within ±4KB of
+each opening hit (page-ID/state candidates, pointer chains, reply-key
+handles) with a positive control per read; native page-ID/state bound
+to its exact packaged page/state or documented ABSENT; one observed
+port-side consequence plus affected-scope tests. Full/bounded memory
+text scans forbidden — that phase is closed. Reuse C230 speaker
+binding, C228 center rule, C227 arrival, 1986 text binding, 1989
+anchor; forbid re-deriving them and forbid debugger attach. No narrow
+schema/proof cycle. At cycle10 only honest closure.
 
-Finalr1 task/ALL reports/global/actions/closure archived reviews/archive/RE-C230/.
-Receipt LAST: reviews/transitions/RE-C230-r1-to-RE-C231.receipt.json.
-Parent verifies bridge/verify-transition, aligns compact sole factual NEXT
-retaining Iteration1985/history/lessons/starts, activates NOT revises, obtains
-ONE verified acknowledged @task C230 reporter with fresh recorded_utc before1986.
-No retrospective C211/C212/C222/C226/C229/C230 acceptance or proof-only interval.
+Prior r1 task/pre-revision reports/global/actions archived reviews/archive/RE-C231/.
+Receipt LAST: reviews/transitions/RE-C231-r1-to-r2.json.
+Parent verifies bridge/verify-revision, aligns compact sole factual NEXT
+retaining Iteration1989/history/lessons/ALL1986–1989 accounting, revises
+NOT activates, no reporter/reset/close/rename. No retrospective
+C211/C212/C222/C226/C229/C230 acceptance or proof-only interval.
 LOOP/STATE/status/RESULTS_RU/product/tests/evidence/canonical bytes untouched by
 strategist. STOP/mode/owner/roles unchanged; only operator clears STOP. No
 user-only blocker; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
-Optimization UNMEASURED. Review reviews/review-RE-C230-r1-close.md.
-
+Optimization UNMEASURED. Review reviews/review-RE-C231-r1.md.
 
 ## Deferred limitations — not new targets or accepted behavior
 
