@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C226",
+  "active_cycle": "RE-C227",
   "last_transition": {
-    "id": "RE-C226-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C226-r1-revision.receipt.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C226-r2-to-RE-C227",
+    "receipt": "reviews/transitions/RE-C226-r2-to-RE-C227.receipt.json"
   },
   "review": null,
   "unconfirmed_review_dispatches": [
@@ -36,7 +34,14 @@
       "starts_preserved": []
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C226",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C226-r2-to-RE-C227.receipt.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C180",

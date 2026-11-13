@@ -1,3 +1,49 @@
+# Autonomous RE global plan (2026-11-13 — RE-C226 CLOSED PARTIAL finalr2; C227 r1/N5 native admission/landing)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+TWO COMPLETED1978–1979 starts/canonical reports preserved verbatim; finalr2/G2,
+baseline/review1977/N4,cycle2/10,interval2/4,eight unused ceiling starts.
+Early review on achieved core outcome at interval2/4.
+
+Original1 met: packaged-or-ABSENT producer covers five exercised contexts
+(l10_2 P552/P543 PACKAGED via L10_2_e_L10_1 26,277/tg_exit_L10_2.scr,
+321/126 steps; l2_1 P55 PACKAGED via L2_1_e_L2_2_1 49,83/tg_exit_L2_1.scr,
+228 steps; fresh-l10-1-commander + l2_2_1 Zemfira ABSENT), no invented
+record. Original2 exercised-scope: held l10_2 CLI from packaged (312,2493)
+walks 321 footprint steps to L10.P552_Debtor, opens Page1620/reply3285,
+consumes choice1, closes last_reply=3285; resolution only outside
+WALK_ANCHORS; P543/P55 rows unconsumed. Original3 NOT met: producer-fault
+retry runs only inside walk_enable (direct session calls), no held-route
+fault, no full named-input ledger. Walk scope 19/19 in79.491s; late1979
+begin disclosed. PORT_ONLY; optimization UNMEASURED.
+
+Binding operator dynamic-resumption authorization 2026-11-13
+(runs/opencode-migration/operator-desktop-resumption-20261113.md) supersedes
+all prior desktop-pause plan text: full dynamic native RE under the safety
+envelope (single primary, STOP/pending gates, immutable roots, disposable
+work runtime only, operator-away foreground/idle gates, abort on user
+activity, target-window capture, transient patches restored, no
+persistence/policy changes). No unverified close text existed (two 900s
+timeouts wrote nothing); two untracked byte-identical snapshot copies
+adopted as verified close archives.
+
+Successor **C227 r1/G2/N5**,baseline/review1979,cycle0/10,next1980,review
+by1984/before1985: native actor/world admission and landing recovery. One
+owned-process native arrival observation with capture/frame/memory evidence
+and verified cleanup; exact-producer binding (packaged pointer, Server
+inputs, or documented ABSENT); one observed port-side consequence plus
+affected-scope tests. Reuse C211r3/C212/C222/C226 inputs; forbid
+re-deriving. No narrow schema/proof cycle.
+
+Archives reviews/archive/RE-C226/; closure + receipt LAST
+reviews/transitions/RE-C226-r2-to-RE-C227.receipt.json. Parent verifies
+bridge/verify-transition, aligns factual sole NEXT preserving
+Iteration1979/history/lessons, activates NOT revises, obtains ONE verified
+acknowledged @task C226 reporter with fresh recorded_utc before1980.
+Review reviews/review-RE-C226-r2-close.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched. No retrospective
+acceptance. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-13 -- RE-C226 r1 revise_approach; r2/N4 packaged-admission producer)
 
 Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
