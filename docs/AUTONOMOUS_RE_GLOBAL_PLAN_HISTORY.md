@@ -1,3 +1,29 @@
+# Autonomous RE global plan (2026-11-13 -- RE-C226 r1 revise_approach; r2/N4 packaged-admission producer)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+C226 r1 superseded-before-iteration at baseline1977, zero starts, no product verdict.
+Binding operator strategy directive 2026-11-13: eliminate real full-reconstruction
+blockers, track system-state deltas not counts; narrow Load-continuation deepening
+banned after C225 green contract. Desktop pause REMAINS; native only after explicit
+operator resumption. Zero-start revision: NO iteration range, cycle0/10 preserved.
+
+Successor **r2/G2/N4**,baseline/review1977,cycle0/10,next1978,review by1981/
+before1982: packaged walk-admission producer. Exact packaged-or-ABSENT rows for
+every exercised walk context (manual WALK_ANCHORS/6-cell admission today), >=1
+formerly manual context bound to producer rows and walked by held main through
+offered play, falsification ledger for remaining gaps. Canonical run must show
+>=1 ABSENT row. No invented packaged records, no radius/spawn exceptions, no
+footprint change. Settled facts (C211 corrections, C212/C222 negatives, 0xa/0xe,
+polarity, sibling joins) are inputs, not targets. System/blocker ledger added to
+GLOBAL_PLAN. Verification budget: changed behavior + consumer only.
+
+Archives reviews/archive/RE-C226/; ready revision receipt LAST
+reviews/transitions/RE-C226-r1-to-r2.json. Parent verifies bridge/verify-revision,
+aligns factual sole NEXT preserving Iteration1977/history/lessons, revises NOT
+activates. Review reviews/review-RE-C226-r2.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched. No reporter/reset/close/rename.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-13 — RE-C225 CLOSED COMPLETED; C226 r1/N3)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.

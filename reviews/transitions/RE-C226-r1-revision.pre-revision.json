@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_recovery",
+  "status": "pre_revision_archives_verified",
+  "cycle_id": "RE-C226",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1977,
+  "review_baseline": 1977,
+  "review_budget": 4,
+  "next_iteration": 1978,
+  "review_by_iteration": 1981,
+  "preserved_iterations": [],
+  "reason": "Zero-start strategy revision per binding operator directive; r1 superseded-before-iteration, no iteration range.",
+  "recorded_utc": "2026-11-13T12:49:43.402319+00:00",
+  "archives": {
+    "reviews/archive/RE-C226/task-plan-r1.md": "412c929ff91ee716f97044c3ac810e6817a9b93ff8dbfb0834f6c9ed3644a2ae",
+    "reviews/archive/RE-C226/iteration-reports-before-r2.md": "81782343d1992c327145da97245e017e786664b1ae7c2042182b69a27acb1795",
+    "reviews/archive/RE-C226/global-plan-before-r2.md": "445f593ed38b86dd3f4993bc031ade36fb833b4054cccada3297888da8a98175",
+    "reviews/archive/RE-C226/user-actions-before-r2.md": "82a83e1553ced495a35887be4ef247bfc4b6ed93c1fd772ed0c119f6bfec18ae"
+  }
+}

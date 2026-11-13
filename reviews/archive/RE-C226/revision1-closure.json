@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C226",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "project_complete": false,
+  "baseline_iteration": 1977,
+  "review_baseline": 1977,
+  "review_budget": 3,
+  "next_review_baseline": 1977,
+  "next_N": 4,
+  "next_iteration": 1978,
+  "counted_iterations": 0,
+  "cycle_started_iterations": 0,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iterations": 0,
+  "final_interval_iteration_ids": [],
+  "iteration_range": null,
+  "durable_starts": [],
+  "canonical_reports": [],
+  "remaining_ceiling_starts": 10,
+  "cycle_hard_max": 10,
+  "reason": "Binding operator strategy directive 2026-11-13: supersede narrow Load-continuation deepening; replace with packaged walk-admission producer. Zero starts; no product verdict.",
+  "preservation": "r1 plan/reports/global/user archived verbatim before replacement; zero starts so no iteration range.",
+  "original_acceptance": {
+    "r1_Load_continuation": "SUPERSEDED before iteration; not attempted, not judged."
+  },
+  "review_path": "reviews/review-RE-C226-r2.md",
+  "review_sha256": "e438ff1e0e2362c8e9fe03a9c272d1147ef57ea4005948540693f0f257ca0239",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C226/task-plan-r1.md",
+      "sha256": "412c929ff91ee716f97044c3ac810e6817a9b93ff8dbfb0834f6c9ed3644a2ae"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C226/iteration-reports-before-r2.md",
+      "sha256": "81782343d1992c327145da97245e017e786664b1ae7c2042182b69a27acb1795"
+    }
+  ],
+  "recorded_utc": "2026-11-13T12:49:43.402319+00:00"
+}

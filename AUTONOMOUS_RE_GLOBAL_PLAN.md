@@ -1,8 +1,25 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-13 — Iteration1977 — C225 CLOSED COMPLETED; C226 r1/N3
+# Autonomous RE global plan — Last reconciled: 2026-11-13 — Iteration1977 — C226 r1 superseded-before-iteration; C226 r2/N4 packaged-admission producer
 
 ## Authority and read path
 
 This compact file owns current whole-project strategy, milestone status and completion criteria. `AUTONOMOUS_RE_STATE.md` is factual authority and contains the sole Current NEXT; active `AUTONOMOUS_RE_TASK_PLAN.md` owns the bounded cycle. Actual source/evidence/intended-consumer observations constrain all claims. Historical cycle details are in `docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md`, newest first, read selectively rather than as an entry requirement. Pre-close detailed strategy is preserved verbatim in `reviews/archive/RE-C176/global-plan-before-close.md`.
+
+## System/blocker ledger (operator directive 2026-11-13; progress = restored systems + eliminated blockers, not counts)
+
+| System | Port status | Native status | Exact blocker/unknown | Next falsifiable step | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| Natural start / world admission | Manual anchors (l10_1, l2_2_1) + 6-cell nearest | UNOBSERVED (gated) | Packaged outside/admission provenance unknown; no producer | r2: packaged-or-ABSENT producer table + ≥1 bound consumer | C211r3/C212/C222 reviews |
+| Movement / occupancy | Player footprint + staged travel; blocked refuses | UNOBSERVED (gated) | Native occupancy/virt-pred/descriptor/WD_LoadArea+Client joins unbound; polarity/args corrected | Static join completion only if gaps clear; else ABSENT ledger | evidence1932, review-RE-C211-r3 |
+| Dialogue / effects | Authored pages/effects, owner/journal continuity | Paused (gated) | Entry-consumer joins and remaining evaluator arms incomplete | One unmet arm or join per cycle, consumer-observed | G1 status; C157/C162 partial |
+| Inventory / equipment | Resource browse/detail/paging; owned debit/display | UNOBSERVED (gated) | Exact item source-to-row values, requirements, equipment product unbound | One exact row/purchase consumer, static-first | C168/C169 BLOCKED; C179 partial |
+| Travel | Packaged edges + staged scene install; fail-closed | UNOBSERVED (gated) | TDSC projection, trigger handoff, reverse goals (-1,2380; 32,94) | Producer rows for exercised edges; ABSENT stays honest | C211/C212/C222 closures |
+| Combat | None | UNOBSERVED (gated) | No grounded action/target/consumer | Deferred until admission/travel producer exists | LOOP spine |
+| Loot / trade | Preview/resource browse only; no stock/commerce | UNOBSERVED (gated) | Merchant owner, price, funds, paired transfer unbound | Exact row/purchase consumer on settled inventory step | C177/C182/C183 completed PORT_ONLY |
+| Quests / ending | Diagnostics (QuestEnable/StageEnable); no consumer chain | UNOBSERVED (gated) | Native P551 consumer chain unbound; no ending route | One authored quest consumer with observed effect | C158 partial |
+| Save / load | Schema13 XY/roster/orders, saved inspection, green contract | UNOBSERVED (gated) | Native save/world parity unknown; sufficient PORT_ONLY for now | No new schema until a system needs it | C223–C225 closures |
+| Rendering / camera / UI / audio | Manual scene/camera/HUD; PORT_ONLY audio | UNOBSERVED (gated) | Occlusion/draw order, camera transform, UI contracts, audio pipeline | Targeted static contract only when a system needs it | LOOP; legacy occlusion warning |
+
+Native runtime rows are gated by explicit operator resumption permission, never assumed. Every cycle plan names one game-system outcome or one decisive blocker fact; proof-only/read-only convenience cycles are disallowed unless they unblock integration. Verification budget: assert changed behavior + intended consumer only; full terminal file only for red contract/regression; reuse canonical evidence, forbid re-deriving settled facts.
 
 ## Whole-project completion criteria
 
@@ -174,7 +191,6 @@ C181's copied launcher initially retained stale Load narrative/C180 pins and omi
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-
-Latest deciding review C225 r1 **close_completed**, acceptance_met:true/cycle_closed:true/project_complete:false. ONE COMPLETED1977 start/report preserved verbatim,finalr1/G5,baseline/review1976/N2,cycle1/10,interval1/2,nine unused ceiling starts; early review on achieved outcome. Resumed/Save contract restored with exact writer evidence; terminal202/202 in599.855s green at HEAD; zero product diff. Successor C226 r1/G5/N3,baseline/review1977,next1978,review by1980/before1981. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration1977/history/lessons/starts, activates NOT revises, obtains ONE verified acknowledged @task C225 reporter before1978. Do NOT begin1978 before activate. Ready reviews/transitions/RE-C225-r1-to-RE-C226.receipt.json LAST. PORT_ONLY; optimization UNMEASURED.
+Latest deciding review C226 r2 **revise_approach**, acceptance_met:false/cycle_closed:false/project_complete:false. C226 r1 superseded-before-iteration at baseline1977, zero starts, no product verdict: narrow Load-continuation deepening banned by binding operator strategy directive 2026-11-13 (real blockers + system-state deltas, not counts). Successor C226 r2/G2/N4,baseline/review1977,cycle0/10,next1978,review by1981/before1982: packaged walk-admission producer (exact packaged-or-ABSENT rows for every exercised context + ≥1 bound held-main consumer through offered play). Parent verifies bridge/verify-revision, aligns sole compact factual NEXT retaining Iteration1977/history/lessons, revises NOT activates. No reporter/reset/close/rename. Ready reviews/transitions/RE-C226-r1-to-r2.json LAST. BACKGROUND ONLY; desktop pause REMAINS until operator explicitly authorizes resumption. Prior C225 close_completed (ONE COMPLETED1977, terminal202/202 green, zero product diff) preserved in history; its reporter remains parent-owned.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.
