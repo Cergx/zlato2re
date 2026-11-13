@@ -153,7 +153,8 @@ class PlacedTerminalTest(unittest.TestCase):
         entry = session.walk_travel('L10_2', 'tg_exit_L10_2.scr')
         self.assertEqual(entry['name'], 'L10_2_e_L10_1')
         self.assertEqual(session.level, 'l10_2')
-        self.assertEqual((session.walker.x, session.walker.y), (26 * 12, 277 * 9))
+        self.assertEqual((session.walker.x, session.walker.y),
+                         (26 * 12 + 6, 277 * 9 + 4))
         self.assertIsNone(session.view)
         status = session.walk_restart()
         self.assertIn('nearest=none', status)
@@ -481,8 +482,8 @@ class PlacedTerminalTest(unittest.TestCase):
         """New-game entrance 0 puts Kotar in immediate opening reach."""
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))
         session.walk_enable()
-        self.assertEqual((session.walker.x, session.walker.y), (3348, 639))
-        self.assertIn('Walker: x=3348 y=639 cell=279,71 blocked=False',
+        self.assertEqual((session.walker.x, session.walker.y), (3354, 643))
+        self.assertIn('Walker: x=3354 y=643 cell=279,71 blocked=False',
                       session.walk_status())
         self.assertEqual(session.walk_plan('L1_3.P1_Kotar')['steps'], 0)
         code, text = _run(session, 'open\nchoose 1\ninspect\n')
@@ -497,11 +498,11 @@ class PlacedTerminalTest(unittest.TestCase):
         """l10_2 starts at the packaged l10_1 entry, not a manual anchor."""
         session = PlacedTerminalSession(level='l10_2', target=(247, 129))
         session.walk_enable()
-        self.assertEqual((session.walker.x, session.walker.y), (312, 2493))
+        self.assertEqual((session.walker.x, session.walker.y), (318, 2497))
         plan = session.walk_plan('L10.P552_Debtor')
-        self.assertEqual(plan['source'], (312, 2493))
+        self.assertEqual(plan['source'], (318, 2497))
         self.assertEqual(plan['packaged'], (247, 129))
-        self.assertEqual(plan['steps'], 321)
+        self.assertEqual(plan['steps'], 322)
         code, text = _run(session, 'go L10.P552_Debtor\nopen\n'
                                   'choose 1\ninspect\n')
         self.assertEqual(code, 0)
@@ -534,8 +535,8 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertFalse(hasattr(session, 'walker'))
             session.walk_enable()
             self.assertTrue(session.walk_mode)
-            self.assertEqual((session.walker.x, session.walker.y), (312, 2493))
-            self.assertEqual(session.walk_plan('L10.P552_Debtor')['steps'], 321)
+            self.assertEqual((session.walker.x, session.walker.y), (318, 2497))
+            self.assertEqual(session.walk_plan('L10.P552_Debtor')['steps'], 322)
         finally:
             walk_admission.producer_rows = original
 
@@ -664,7 +665,7 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIn('stopped=blocked', text)
         self.assertNotIn('state unchanged', text)
 
-    def test_walk_travel_stages_l2_forward_and_refuses_blocked_reverse_entry(self):
+    def test_walk_travel_stages_l2_forward_and_accepts_center_landing(self):
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.walk_enable()
         for _ in range(4):
@@ -680,16 +681,15 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual((edge['name'], edge['x'], edge['y'],
                           edge['direction'], session.level),
                          ('L2_1_e_L2_2_1', 49, 83, 5, 'l2_1'))
-        self.assertEqual((session.walker.x, session.walker.y), (588, 747))
+        self.assertEqual((session.walker.x, session.walker.y), (594, 751))
         self.assertIsNone(session.party)
         self.assertEqual(session.policy_state.stored(),
                          {'policies': {'L2_1.P143_Zemfira': 0},
                           'flags': {'L2_1.P143_Zemfira': 1}})
-        with self.assertRaisesRegex(PlacedSessionRefused,
-                                    'blocked/out-of-frame debug footprint'):
-            session.walk_travel('L2_2_1', 'tg_exit_L2_2_1.scr')
-        self.assertEqual((session.level, session.walker.x, session.walker.y),
-                         ('l2_1', 588, 747))
+        reverse = session.walk_travel('L2_2_1', 'tg_exit_L2_2_1.scr')
+        self.assertEqual((reverse['name'], reverse['x'], reverse['y'],
+                          session.level), ('L2_2_1_e_L2_1', 32, 94, 'l2_2_1'))
+        self.assertEqual((session.walker.x, session.walker.y), (390, 850))
         self.assertIsNone(session.view)
         self.assertEqual(session.policy_state.stored(),
                          {'policies': {'L2_1.P143_Zemfira': 0},
@@ -721,14 +721,14 @@ class PlacedTerminalTest(unittest.TestCase):
             saved = session.save(path)
             self.assertEqual(saved['profile'], 'journey')
             self.assertGreater(saved['bytes'], 0)
-            session.walker.x, session.walker.y = 312, 2493
+            session.walker.x, session.walker.y = 318, 2497
             with self.assertRaisesRegex(PlacedSessionRefused, 'P552 end'):
                 session.walk_require_save_context()
             session.walker.x, session.walker.y = 2892, 1221
             session.resume(path)
             session.walk_resume_layout()
             self.assertEqual((session.level, session.walker.x, session.walker.y),
-                             ('l10_2', 312, 2493))
+                             ('l10_2', 318, 2497))
             self.assertIsNone(session.view)
             self.assertIsNone(session.closed_view)
             self.assertIsNone(session.last_reply)
@@ -759,8 +759,8 @@ class PlacedTerminalTest(unittest.TestCase):
             reader.adopt_resumed_invocation()
             reader.walk_enable()
             self.assertEqual((reader.level, reader.walker.x, reader.walker.y),
-                             ('l10_2', 312, 2493))
-            self.assertEqual(reader.walk_start, (312, 2493))
+                             ('l10_2', 318, 2497))
+            self.assertEqual(reader.walk_start, (318, 2497))
 
     def test_walk_mode_owner_only_load_does_not_require_a_journey_entry(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))

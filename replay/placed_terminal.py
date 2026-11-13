@@ -935,8 +935,9 @@ class PlacedTerminalSession(PlacedSession):
         if entry is not None:
             live_scene = load_scene(self.levels, walk_level, self.levels,
                                     self.scripts, None)
-            live_player = Player(live_scene, entry['x'] * PERSON_UNIT[0],
-                                 entry['y'] * PERSON_UNIT[1])
+            live_player = Player(live_scene,
+                                 entry['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
+                                 entry['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
             if live_player.blocked(live_player.x, live_player.y):
                 raise PlacedSessionRefused(
                     'resumed entry %s has a blocked/out-of-frame debug footprint'
@@ -962,8 +963,8 @@ class PlacedTerminalSession(PlacedSession):
         if packaged is not None:
             origin_scene = load_scene(self.levels, origin_level, self.levels,
                                       self.scripts, None)
-            origin_x = packaged['x'] * PERSON_UNIT[0]
-            origin_y = packaged['y'] * PERSON_UNIT[1]
+            origin_x = packaged['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2
+            origin_y = packaged['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2
         elif origin_level in self.WALK_ANCHORS:
             anchor = self.WALK_ANCHORS[origin_level]
             origin_scene = load_scene(self.levels, origin_level, self.levels,
@@ -996,8 +997,9 @@ class PlacedTerminalSession(PlacedSession):
         cell = identity['entry_point']
         scene = load_scene(self.levels, identity['level'].casefold(),
                            self.levels, self.scripts, None)
-        player = Player(scene, cell['x'] * PERSON_UNIT[0],
-                        cell['y'] * PERSON_UNIT[1])
+        player = Player(scene,
+                        cell['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
+                        cell['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
         if player.blocked(player.x, player.y):
             raise PlacedSessionRefused(
                 'resumed entry %s has a blocked/out-of-frame debug footprint'
@@ -1472,8 +1474,9 @@ class PlacedTerminalSession(PlacedSession):
                 'destination entry %s is unavailable' % edge.entry)
         scene = load_destination_scene(
             self.levels, edge, scripts_pak=self.scripts, persons_pak=None)
-        player = Player(scene, entry.x * PERSON_UNIT[0],
-                        entry.y * PERSON_UNIT[1])
+        player = Player(scene,
+                        entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
+                        entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
         if player.blocked(player.x, player.y):
             raise PlacedSessionRefused(
                 'destination entry %s has a blocked/out-of-frame debug footprint; '

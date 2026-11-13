@@ -87,7 +87,7 @@ def _search(player, goal):
 
 def _entry_rows(levels_pak, scripts_pak, level, speaker, origin):
     from travel import destination_entry_point, load_exits
-    from scene_render import Player, load_scene
+    from scene_render import PERSON_UNIT, Player, load_scene
     from sef_text import level_inhabitants
 
     from travel import entry_point
@@ -111,7 +111,8 @@ def _entry_rows(levels_pak, scripts_pak, level, speaker, origin):
             out.append(record)
             continue
         record.update(x=entry.x, y=entry.y, direction=entry.direction)
-        player = Player(scene, entry.x * 12, entry.y * 9)
+        player = Player(scene, entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
+                        entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
         if player.blocked(player.x, player.y):
             record.update(status='ENTRY_BLOCKED')
             out.append(record)
