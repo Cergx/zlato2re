@@ -1,3 +1,52 @@
+# Autonomous RE global plan (2026-11-13 — RE-C228 CLOSED COMPLETED finalr1; C229 r1/N5 travel landing/blocked-cell adjustment)
+
+Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
+ONE COMPLETED1981 start/canonical report preserved verbatim; finalr1/G2,
+baseline/review1980/N5,cycle1/10,interval1/5,nine unused ceiling starts.
+Early review on achieved outcome at interval1/5.
+
+Original1 met: native spawn rule pixel==cell*[12,9]+[6,4] proven 9/9 on
+first initialized sample (t1068754.4741884, ids0-7+22, exact
+grid/position/expected in center-rule.json); player id22 stable 40/40 at
+3354,643. Provenance inherited from owned-process PID14368 C227 run
+(runs/20261113T145709.838867Z-input-d33bb62f/, COMPLETED, no cleanup
+errors, HKCU restored, disposable reset); no new 1981 desktop run —
+reuse accepted because the existing data already proves the rule.
+Original2 met: +6,+4 bound to the coordinate convention (packaged
+top-left vs native center; l2_2_1 32,94: 384,846 blocked vs 390,850
+accepted), no invented record; occupancy/virt-predicate/descriptor joins
+explicitly open. Original3 met: port centers installed for
+packaged/resumed/travel; held reverse l2_1->l2_2_1 installs l2_2_1, routes
+91 steps to Zemfira, opens Page886/offers892/6645/4391, consumes choice1
+to closed_without_page; producer l2_2_1 Zemfira PACKAGED 91 steps;
+l10_1 fresh ABSENT; C222 TDSC(-1,2380) out-of-frame. Walk scope20/20 OK
+in88.831s. Manual anchors stay legacy top-left. PORT_ONLY; UNMEASURED.
+
+Operator dynamic-resumption envelope 2026-11-13
+(runs/opencode-migration/operator-desktop-resumption-20261113.md) remains
+authoritative; no redundant desktop run forced. One unconfirmed
+native-OMP re-strategist dispatch (C059ScaleReview1250, no bridge receipt)
+is superseded by this verified review.
+
+Successor **C229 r1/G2/N5**,baseline/review1981,cycle0/10,next1982,review
+by1986/before1987: native travel landing and blocked-cell adjustment
+recovery. One owned-process native landing observation with
+capture/frame/memory evidence and verified cleanup; exact-producer
+binding (Server inputs, packaged pointer, or documented ABSENT); one
+observed port-side consequence plus affected-scope tests. Reuse C228
+center rule/C227 arrival/C211r3/C212/C222/C226-C228 rows; forbid
+re-deriving. No narrow schema/proof cycle.
+
+Archives reviews/archive/RE-C228/; closure + receipt LAST
+reviews/transitions/RE-C228-r1-to-RE-C229.receipt.json. Parent verifies
+bridge/verify-transition, aligns factual sole NEXT preserving
+Iteration1981/history/lessons, activates NOT revises, obtains ONE verified
+acknowledged @task C228 reporter with fresh recorded_utc before1982.
+Review reviews/review-RE-C228-r1-close.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched by strategist. STOP/mode/
+owner/roles unchanged; only operator clears STOP. No retrospective
+acceptance. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-13 — RE-C227 CLOSED COMPLETED finalr1; C228 r1/N5 landing/occupancy predicate)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.

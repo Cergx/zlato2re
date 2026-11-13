@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-13 — Iteration1980 — C227 CLOSED COMPLETED finalr1; C228 r1/N5 landing/occupancy predicate recovery
+# Autonomous RE global plan — Last reconciled: 2026-11-13 — Iteration1981 — C228 CLOSED COMPLETED finalr1; C229 r1/N5 travel landing/blocked-cell adjustment recovery
 
 ## Authority and read path
 
@@ -8,11 +8,11 @@ This compact file owns current whole-project strategy, milestone status and comp
 
 | System | Port status | Native status | Exact blocker/unknown | Next falsifiable step | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| Natural start / world admission | Packaged producer (4 PACKAGED/2 ABSENT, incl fresh l1_3) + l10_2 P552 and fresh l1_3 consumers | Envelope AUTHORIZED; one l1_3 arrival bound (entity id22 279,71) | +6,+4 placement unexplained; ABSENT origins unresolved | C228: recover landing/occupancy predicate rule | C227 close; evidence1980 |
-| Movement / occupancy | Player footprint + staged travel; blocked refuses | Envelope AUTHORIZED | Native occupancy/virt-pred/descriptor/WD_LoadArea+Client joins unbound; polarity/args corrected | C228: bind one native landing adjustment | evidence1932/1980, review-RE-C211-r3 |
+| Natural start / world admission | Packaged producer (5 PACKAGED/1 ABSENT) + l10_2 P552, fresh l1_3, Zemfira consumers | Envelope AUTHORIZED; l1_3 arrival bound, center rule proven 9/9 | Occupancy/virt-pred/descriptor joins unbound; l10_1 ABSENT unresolved | C229: recover travel landing + blocked-cell adjustment | C228 close; evidence1981 |
+| Movement / occupancy | Player footprint + staged travel; centers accepted | Envelope AUTHORIZED | Native occupancy/virt-pred/descriptor/WD_LoadArea+Client joins unbound; center rule is convention only | C229: bind one native landing adjustment | evidence1932/1981, review-RE-C211-r3 |
 | Dialogue / effects | Authored pages/effects, owner/journal continuity | Envelope AUTHORIZED (was paused) | Entry-consumer joins and remaining evaluator arms incomplete | One unmet arm or join per cycle, consumer-observed | G1 status; C157/C162 partial |
 | Inventory / equipment | Resource browse/detail/paging; owned debit/display | Envelope AUTHORIZED | Exact item source-to-row values, requirements, equipment product unbound | One exact row/purchase consumer, native-capable | C168/C169 BLOCKED; C179 partial |
-| Travel | Packaged edges + staged scene install; fail-closed | Envelope AUTHORIZED | TDSC projection, trigger handoff, reverse goals (-1,2380; 32,94) | C227 native arrival may resolve one join; ABSENT stays honest | C211/C212/C222 closures |
+| Travel | Packaged edges + staged scene install; reverse l2_2_1 resolves at center | Envelope AUTHORIZED | TDSC projection, trigger handoff, reverse goal -1,2380 | C229 native landing observation may resolve one join; ABSENT stays honest | C211/C212/C222/C228 closures |
 | Combat | None | Envelope AUTHORIZED | No grounded action/target/consumer | Deferred until admission/travel join exists | LOOP spine |
 | Loot / trade | Preview/resource browse only; no stock/commerce | Envelope AUTHORIZED | Merchant owner, price, funds, paired transfer unbound | Exact row/purchase consumer on settled inventory step | C177/C182/C183 completed PORT_ONLY |
 | Quests / ending | Diagnostics (QuestEnable/StageEnable); no consumer chain | Envelope AUTHORIZED | Native P551 consumer chain unbound; no ending route | One authored quest consumer with observed effect | C158 partial |
@@ -39,9 +39,9 @@ Deliver a finished runnable behavioral reimplementation of GoldenLand2, playable
 | ID | Integrated outcome | Status | Accepted / remaining |
 | --- | --- | --- | --- |
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | PARTIAL | Kotar owner/Journal/repeat and C163 atomic close accepted; C175 roster/C176 orders/C181 inactive diagnostics accepted. C184 bounded companion checkpoint now accepts current/noncurrent orders, retired stale result, distinct resumed authored continuation and joined recovery PORT_ONLY. No native AI. C178 has relative writers, no carried scalar product; C171/C162 remain partial. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | PARTIAL | C155/C159/C160/C161/C167/C174 accepted PORT_ONLY. C207 walking/C210 companion/C216 repeat walking partial. C217 footprint map partial. C218 bounded read-only speaker routes are consumed by actual commander/P543/return/Restart walking; full refusal/frontier/limit, declaration and fresh-play/reentry acceptance incomplete. C226 packaged producer (l10_2 P552/P543, l2_1 P55 PACKAGED; l10_1 fresh + l2_2_1 Zemfira ABSENT) plus one held l10_2 P552 consumer through Page1620/3285; fault scope method-only. C227 native fresh-start arrival bound to l1_3 points_entrance 0 (entity id22 279,71; +6,+4 one observation) with fresh l1_3 producer row and Page10443/13617 consumer. No landing rule, native navigation/AI; anchors remain outside bound contexts. C212 blocked P72 reach stays closed. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | PARTIAL | C155/C159/C160/C161/C167/C174 accepted PORT_ONLY. C207 walking/C210 companion/C216 repeat walking partial. C217 footprint map partial. C218 bounded read-only speaker routes are consumed by actual commander/P543/return/Restart walking; full refusal/frontier/limit, declaration and fresh-play/reentry acceptance incomplete. C226 packaged producer plus one held l10_2 P552 consumer; fault scope method-only. C227 native fresh-start arrival bound to l1_3 points_entrance 0 with fresh l1_3 producer row and Page10443/13617 consumer. C228 center rule pixel==cell*[12,9]+[6,4] proven 9/9 (id22 40/40); reverse l2_2_1 now PACKAGED 91 steps via center 390,850 with Page886 consumer; occupancy predicate still open. No native navigation/AI; manual anchors stay top-left. C212 blocked P72 reach stays closed. |
 | G3 | Owned item actions, combat and loot/trade | PARTIAL | Commander7629 earns532/1 SWR_1_02_1; C165 debit1000→995/agent5 accepted. C168 equipment/C169 requirements BLOCKED. C177/C182/C183 resource browsing/detail/paging accepted PORT_ONLY, not stock/commerce. C187 carry/C188 owners/C189 key discovery remain partial. C209 actual walkers reach P543 offered paired transfer, display995/sword1/recipient5 and return; original1/2 supported,3/4 incomplete. No new stock/commerce engine. Combat/loot/trade unintegrated. |
-| G4 | Travel/quests connect playable areas through ending | PARTIAL | C161/C185 accepted PORT_ONLY; C194–C196/C201/C204/C205/C206 partial. C213 actual-main walked commander/P552/commander circuit carries owner and authored1->2/repeat, Restart/fresh; original1/2 bounded supported,3/4 partial. C211 forward l2/P55/inactive policy remains, blocked return32,94 refuses after unsupported fallback removal. No native exit trigger, navigation/world save or connected ending. |
+| G4 | Travel/quests connect playable areas through ending | PARTIAL | C161/C185 accepted PORT_ONLY; C194–C196/C201/C204/C205/C206 partial. C213 actual-main walked commander/P552/commander circuit carries owner and authored1->2/repeat, Restart/fresh; original1/2 bounded supported,3/4 partial. C211 forward l2/P55/inactive policy remains; C228 reverse l2_2_1 32,94 now resolves at center 390,850 (was blocked top-left384,846). No native exit trigger, navigation/world save or connected ending. |
 | G5 | Save/load resumes integrated progression | PARTIAL | C156/C164/C165/C167 owner/journey, C184 companion/C185 outward journey and C193 saved-P551 inspection completed at bounded scope. C192/C197/C198/C202–C206/C214/C215 remain PARTIAL. C219 schema12 exact XY and C220 saved inspection remain partial. C223 schema13 exact companion XY/current-removed roster/orders and passive startup/reunion/Restart work PORT_ONLY; output-derived input, immediate reader recovery and full finite declaration remain incomplete. C224 schema13 SAVED inspection plus explicit-path savedB/liveA discrimination recorded PORT_ONLY; 1976 leg and full pair/payload envelope unverified. C225 resumed/Save contract restored with exact writer evidence; terminal202/202 in599.855s green at HEAD, no product change. No native-world saving or earlier acceptance promotion. |
 | G6 | Whole-game fidelity and usable presentation | PARTIAL | C183 CLOSED COMPLETED:20-row/21-page stateless trade-resource browsing, global details, whole-page preparation, reached AFTER-content fault and identical same-child recovery accepted PORT_ONLY. C170 sourced atlas useful but whole immediate pairs/held-loop recovery/canonical attribution partial. No native/graphical map/whole-game parity. C154 is not blanket desktop/suite safety. |
 
@@ -50,21 +50,22 @@ Actual commander/P543/return/Restart/fresh offered play and immediate planning-s
 retry are supported. The blocked-step catch is fixed; real execution-edge coverage,
 structured completion/endpoint confirmation and full preservation remain incomplete.
 
-As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227 CLOSED COMPLETED. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
+As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228 CLOSED COMPLETED. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
 
 ## Current strategy
 
-**RE-C227 CLOSED COMPLETED finalr1; acceptance_met:true/project_complete:false.**
-ONE COMPLETED start1980/canonical report preserved verbatim; finalr1/G2,
-baseline/review1979/N5,cycle1/10,interval1/5,nine unused ceiling starts. Early
+**RE-C228 CLOSED COMPLETED finalr1; acceptance_met:true/project_complete:false.**
+ONE COMPLETED start1981/canonical report preserved verbatim; finalr1/G2,
+baseline/review1980/N5,cycle1/10,interval1/5,nine unused ceiling starts. Early
 review on achieved outcome at interval1/5. All three original criteria met at
-observed scope: owned-process native arrival (PID14368, target-window capture,
-frame/memory, verified cleanup) bound to exact packaged producer l1_3
-points_entrance 0 (279,71; entry3348,639; Kotar SEF/script), no invented
-record; one observed live port consequence (fresh l1_3 open Page10443/13617,
-choice1 close last_reply13617; walk20/20 in88.838s). Native placement +6,+4
-retained as one observation, not an algorithm. Landing/occupancy predicate,
-ABSENT-origin ledger, native AI/commerce remain open. PORT_ONLY; UNMEASURED.
+observed scope: native spawn rule pixel==cell*[12,9]+[6,4] proven 9/9 with
+id22 stable 40/40 (inherited C227 owned-process provenance; no new 1981
+desktop run); exact binding (packaged top-left vs native center; l2_2_1
+32,94 384,846 blocked vs 390,850 accepted), no invented record; one
+observed live port consequence (reverse travel now installs l2_2_1,
+91-step Zemfira route, Page886/offers, choose1 close; walk20/20
+in88.831s). Occupancy/virt-predicate/descriptor joins, manual anchors,
+l10_1 ABSENT, C222 out-of-frame remain open. PORT_ONLY; UNMEASURED.
 
 **Operator dynamic-resumption authorization 2026-11-13 supersedes all prior
 desktop-pause plan text** (`runs/opencode-migration/operator-desktop-
@@ -76,24 +77,24 @@ target-window capture preferred, transient patches restored, no persistence/
 policy changes). Low-level hook gate verified in C227. Global ledger
 Native-status column reads AUTHORIZED.
 
-**Selected RE-C228 r1/G2/N5 — native landing/occupancy predicate recovery.**
-Baseline/review1980,cycle0/10,next1981,review by1985/before1986. One
-owned-process native landing observation with capture/frame/memory evidence
-and verified cleanup; exact-producer binding (Server inputs, packaged
-pointer, or documented ABSENT); one observed port-side consequence plus
-affected-scope tests. Reuse C227 arrival/C211r3/C212/C222/C226-C227 rows;
-forbid re-deriving them. No narrow schema/proof cycle.
+**Selected RE-C229 r1/G2/N5 — native travel landing and blocked-cell adjustment recovery.**
+Baseline/review1981,cycle0/10,next1982,review by1986/before1987. One
+owned-process native travel/blocked landing observation with capture/frame/
+memory evidence and verified cleanup; exact-producer binding (Server inputs,
+packaged pointer, or documented ABSENT); one observed port-side consequence
+plus affected-scope tests. Reuse C228 center rule/C227 arrival/C211r3/
+C212/C222/C226-C228 rows; forbid re-deriving them. No narrow schema/proof cycle.
 
-Finalr1 task/ALL reports/global/actions/closure archived reviews/archive/RE-C227/.
-Receipt LAST: reviews/transitions/RE-C227-r1-to-RE-C228.receipt.json.
+Finalr1 task/ALL reports/global/actions/closure archived reviews/archive/RE-C228/.
+Receipt LAST: reviews/transitions/RE-C228-r1-to-RE-C229.receipt.json.
 Parent verifies bridge/verify-transition, aligns compact sole factual NEXT
-retaining Iteration1980/history/lessons/starts, activates NOT revises, obtains
-ONE verified acknowledged @task C227 reporter with fresh recorded_utc before1981.
-No retrospective C211/C212/C222/C226/C227 acceptance or proof-only interval.
+retaining Iteration1981/history/lessons/starts, activates NOT revises, obtains
+ONE verified acknowledged @task C228 reporter with fresh recorded_utc before1982.
+No retrospective C211/C212/C222/C226-C228 acceptance or proof-only interval.
 LOOP/STATE/status/RESULTS_RU/product/tests/evidence/canonical bytes untouched by
 strategist. STOP/mode/owner/roles unchanged; only operator clears STOP. No
 user-only blocker; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
-Optimization UNMEASURED. Review reviews/review-RE-C227-r1-close.md.
+Optimization UNMEASURED. Review reviews/review-RE-C228-r1-close.md.
 
 
 ## Deferred limitations — not new targets or accepted behavior
@@ -150,10 +151,11 @@ Optimization UNMEASURED. Review reviews/review-RE-C227-r1-close.md.
 
 - **C226:** CLOSED PARTIAL finalr2 at2/10; TWO COMPLETED1978–1979 preserved, late1979 begin disclosed. Packaged producer (3 PACKAGED/2 ABSENT) and one held l10_2 P552 consumer through Page1620/3285 supported at exercised scope; fault/retry method-scope only, P543/P55 rows unconsumed, full named-input ledger absent. Freeze artifacts/verdict; no fault/ledger finalizer or retrospective promotion. C227 native admission/landing recovery CLOSED COMPLETED under the operator dynamic envelope.
 - **C227:** CLOSED COMPLETED finalr1 at1/10; ONE COMPLETED1980 preserved. Native fresh-start arrival (entity id22 279,71/3354,643; Kotar id2 284,68) bound to l1_3 points_entrance 0 with fresh producer row and Page10443/13617 consumer. +6,+4 is one observation, not a landing algorithm; predicate/occupancy/ABSENT-origin ledger/AI/commerce remain open. Freeze artifacts/verdict; no landing-rule finalizer under C228's NEW predicate recovery.
+- **C228:** CLOSED COMPLETED finalr1 at1/10; ONE COMPLETED1981 preserved. Center rule pixel==cell*[12,9]+[6,4] proven 9/9 on spawn sample, id22 40/40 stable (inherited C227 provenance); reverse l2_2_1 resolves at center390,850 with91-step Page886 consumer. Rule is coordinate convention only; occupancy/virt-predicate/descriptor joins, manual anchors, l10_1 ABSENT, C222 remain open. Freeze artifacts/verdict; no predicate finalizer under C229's NEW travel/blocked adjustment recovery.
 
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest deciding review C227 r1 **close_completed**, acceptance_met:true/cycle_closed:true/project_complete:false. ONE COMPLETED1980 start/report preserved verbatim; finalr1/G2,baseline/review1979/N5,cycle1/10,interval1/5,nine unused ceiling starts. All three original criteria met at observed scope (owned-process arrival, exact points_entrance 0 binding, live Page10443/13617 consequence); +6,+4 one observation. Operator dynamic-resumption envelope 2026-11-13 with verified hook gate remains authoritative. Successor C228 r1/G2/N5,baseline/review1980,cycle0/10,next1981,review by1985/before1986: native landing/occupancy predicate recovery. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration1980/history/lessons, activates NOT revises, obtains ONE verified acknowledged @task C227 reporter with fresh recorded_utc before1981. Ready reviews/transitions/RE-C227-r1-to-RE-C228.receipt.json LAST.
+Latest deciding review C228 r1 **close_completed**, acceptance_met:true/cycle_closed:true/project_complete:false. ONE COMPLETED1981 start/report preserved verbatim; finalr1/G2,baseline/review1980/N5,cycle1/10,interval1/5,nine unused ceiling starts. All three original criteria met at observed scope (spawn rule 9/9+40/40 inherited provenance, exact center binding, reverse Page886 consequence); occupancy predicate open. Operator dynamic-resumption envelope 2026-11-13 remains authoritative. Successor C229 r1/G2/N5,baseline/review1981,cycle0/10,next1982,review by1986/before1987: native travel landing/blocked-cell adjustment recovery. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration1981/history/lessons, activates NOT revises, obtains ONE verified acknowledged @task C228 reporter with fresh recorded_utc before1982. LOOP/STATE/status/RESULTS_RU/product/tests/evidence/canonical bytes untouched by strategist. STOP/mode/owner/roles unchanged; only operator clears STOP. No user-only blocker; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. Project incomplete. Review reviews/review-RE-C228-r1-close.md. Ready reviews/transitions/RE-C228-r1-to-RE-C229.receipt.json LAST.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.
