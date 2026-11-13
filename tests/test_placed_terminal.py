@@ -477,6 +477,22 @@ class PlacedTerminalTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_walk_l1_3_fresh_start_uses_the_native_packaged_entry(self):
+        """New-game entrance 0 puts Kotar in immediate opening reach."""
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.walk_enable()
+        self.assertEqual((session.walker.x, session.walker.y), (3348, 639))
+        self.assertIn('Walker: x=3348 y=639 cell=279,71 blocked=False',
+                      session.walk_status())
+        self.assertEqual(session.walk_plan('L1_3.P1_Kotar')['steps'], 0)
+        code, text = _run(session, 'open\nchoose 1\ninspect\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Page 10443 (L1_3.P1_Kotar)', text)
+        self.assertIn('choose 1=13617', text)
+        self.assertIn('closed_without_page', text)
+        self.assertIn('"last_reply": 13617', text)
+        self.assertFalse(session.resumed)
+
     def test_walk_l10_2_uses_the_packaged_admission_producer(self):
         """l10_2 starts at the packaged l10_1 entry, not a manual anchor."""
         session = PlacedTerminalSession(level='l10_2', target=(247, 129))

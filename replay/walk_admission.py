@@ -16,6 +16,8 @@ EXERCISED = (
     # (context, level, speaker id, packaged origin note)
     ('fresh-l10-1-commander', 'l10_1', 'L2_1.P540_Turbernian_Commander',
      None, 'fresh start has no incoming packaged edge'),
+    ('fresh-l1-3-kotar', 'l1_3', 'L1_3.P1_Kotar',
+     'points:0', 'new-game packaged entrance 0'),
     ('l10-2-p552', 'l10_2', 'L10.P552_Debtor',
      'l10_1', 'journey arrival from l10_1'),
     ('l10-2-p543', 'l10_2', 'L10.P543_Anarchists_Agent',
@@ -88,20 +90,22 @@ def _entry_rows(levels_pak, scripts_pak, level, speaker, origin):
     from scene_render import Player, load_scene
     from sef_text import level_inhabitants
 
-    edges, _ = load_exits(levels_pak)
+    from travel import entry_point
     scene = load_scene(levels_pak, level, levels_pak, scripts_pak, None)
     rows = level_inhabitants(levels_pak, level)
     out = []
-    for edge in edges:
-        if edge.target_level.casefold() != level.casefold():
-            continue
-        if edge.source_level.casefold() != origin.casefold():
-            continue
-        record = {'source_level': edge.source_level,
-                  'script': edge.script_name,
-                  'entry': edge.entry,
-                  'target_level': edge.target_level}
-        entry = destination_entry_point(levels_pak, edge)
+    if origin.startswith('points:'):
+        candidates = [(origin[len('points:'):], 'fresh', '')]
+    else:
+        edges, _ = load_exits(levels_pak)
+        candidates = [(edge.entry, edge.source_level, edge.script_name)
+                      for edge in edges
+                      if edge.target_level.casefold() == level.casefold()
+                      and edge.source_level.casefold() == origin.casefold()]
+    for name, source, script in candidates:
+        record = {'source_level': source, 'script': script,
+                  'entry': name, 'target_level': level}
+        entry = entry_point(levels_pak, level, name)
         if entry is None:
             record.update(status='NO_ENTRY')
             out.append(record)

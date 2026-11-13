@@ -103,7 +103,15 @@ def load_exits(levels_pak=None):
                 continue
             cands = low.get(script.lower(), [])
             same = [c for c in cands if (chr(92) + level + chr(92)) in c]
-            target = _resolve_copy(pak, cands, same, level)
+            # The SEF's own packaged scripts directory is the exact source of
+            # its trigger script; only fall back to the entry-suffix heuristic
+            # when that directory has no such copy. The heuristic alone could
+            # pick a same-level copy from ANOTHER tree (e.g. multiplayer
+            # l10_1 for single l10_1_6, whose entry also contains "l10_1").
+            own = (key.rsplit(chr(92), 1)[0] + chr(92) + 'scripts' + chr(92)
+                   + script.lower())
+            target = own if own in pak.by_name else _resolve_copy(
+                pak, cands, same, level)
             if target is None:
                 continue
             seen.add((level, script))
@@ -123,16 +131,9 @@ def exits_from(source_level, loadarea_exits):
     return tuple(e for e in loadarea_exits if e.source_level.lower() == want)
 
 
-def destination_entry_point(levels_pak, exit_record):
-    """Resolve the exact named points_entrance record for one load-area edge.
-
-    This is the packaged Server spawn input (cell pair + direction enum), not
-    a screen coordinate or a simulated actor placement. The viewer currently
-    uses the single-player `.sef` resource paired with its `.lvl` scene.
-    """
-    if not isinstance(exit_record, LevelExit):
-        raise TypeError('exit_record must come from the parsed LoadArea graph')
-    target = exit_record.target_level.casefold()
+def entry_point(levels_pak, level, name):
+    """Resolve one exact named points_entrance record for a level."""
+    target = level.casefold()
     sep = chr(92)
     wanted = sep.join(('levels', 'single', target, target + '.sef')).casefold()
     sef_key = next((key for key in levels_pak.by_name
@@ -155,8 +156,20 @@ def destination_entry_point(levels_pak, exit_record):
             return next((
                 EntryPoint(record.name, record.x, record.y, record.direction)
                 for record in entrances.records
-                if record.name == exit_record.entry
+                if record.name == name
             ), None)
+
+
+def destination_entry_point(levels_pak, exit_record):
+    """Resolve the exact named points_entrance record for one load-area edge.
+
+    This is the packaged Server spawn input (cell pair + direction enum), not
+    a screen coordinate or a simulated actor placement. The viewer currently
+    uses the single-player `.sef` resource paired with its `.lvl` scene.
+    """
+    if not isinstance(exit_record, LevelExit):
+        raise TypeError('exit_record must come from the parsed LoadArea graph')
+    return entry_point(levels_pak, exit_record.target_level, exit_record.entry)
 
 
 def load_destination_scene(levels_pak, exit_record, scripts_pak=None,
