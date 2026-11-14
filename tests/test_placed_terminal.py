@@ -529,6 +529,21 @@ class PlacedTerminalTest(unittest.TestCase):
              for item in session.hero_owner.current_owner.items],
             [[18, 812, 1000], [25, 1019, 1]])
 
+    def test_walk_l1_3_post_close_reentry_refuses_without_a_page(self):
+        """After the farewell close the authored graph has no second dialogue page."""
+        from cs_dialogue import NoDialoguePage
+
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.walk_enable()
+        session.open()
+        session.choose(13649)
+        session.choose(15021)
+        session.choose(13699)
+        self.assertEqual(session.committed['L1_Svetlograd_s1_MainQuest'], 1.0)
+        with self.assertRaises(NoDialoguePage):
+            session.open()
+        self.assertIsNone(session.view)
+
     def test_walk_l10_2_uses_the_packaged_admission_producer(self):
         """l10_2 starts at the packaged l10_1 entry, not a manual anchor."""
         session = PlacedTerminalSession(level='l10_2', target=(247, 129))

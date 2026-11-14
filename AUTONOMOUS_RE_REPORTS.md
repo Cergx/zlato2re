@@ -24,3 +24,15 @@ Native PID4460 reproduced the 1999 route: generation0→1→2→3→4, D_Say emp
 
 The attempt bound was therefore not exhausted; this is not a resting-state conclusion. No product consequence. Cleanup true; no owned process; no debugger/scan/heap reuse. Next run must deliver the three bounded re-talk points sequentially before cleanup. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2001, "iteration_id": "Iteration2001", "cycle_id": "RE-C236", "started_utc": "2026-11-14T18:02:19.279852+00:00"} -->
+
+<!-- re-report {"iteration": 2001, "iteration_id": "Iteration2001", "cycle_id": "RE-C236", "outcome": "completed", "body_sha256": "175baf4f21825a0b0366935cbd7267a291fa3ada497da5df60ee3d22d7554e99"} -->
+# Iteration2001 — post-close world click opens trade panel, no dialogue page (completed)
+
+Native PID952 reproduced the 1999 close route (generation0→4, D_Say empty, bracelet notification). Two bounded post-close world clicks at563,285 and563,300 retained generation4 with an empty D_Say list; the second screenshot shows the native trade/inventory panel, not a dialogue page. The third planned point was not delivered because menu cleanup ended the run.
+
+The packaged Kotar graph also has no second dialogue page after the farewell close. The port now pins that absence: after the same close, `session.open()` raises `NoDialoguePage` and publishes no page (1/1 OK5.525s). The observed input route is therefore a trade-panel route, not a re-open; no D_Say key is invented.
+
+Cleanup true; no owned process; no debugger, scan or heap reuse. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
