@@ -36,3 +36,15 @@ Both decoded worlds contain the bracelet (kind25/reference1019/amount1) and `L1_
 
 Next: save at Page12711 before the branch click to locate the exact persistence edge. Cleanup true; no owned process; no debugger/scan/heap reuse. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2007, "iteration_id": "Iteration2007", "cycle_id": "RE-C238", "started_utc": "2026-11-14T21:11:46.271881+00:00"} -->
+
+<!-- re-report {"iteration": 2007, "iteration_id": "Iteration2007", "cycle_id": "RE-C238", "outcome": "partial", "body_sha256": "2a11d2c99bf7996490ab2cadcba40bb582b2bbd6c8c70fa4a63ba1630da783a1"} -->
+# Iteration2007 — reward persists before the reply1 branch (partial)
+
+Native PID16040 captured `mid_close.sav` on Page12711 (generation2, before the branch click) and `pre_close.sav` on Page15151 (generation3, before the close). Both are159,522 bytes and both decode to wallet `[[18,812,1000],[25,1019,1]]` with `L1_Svetlograd_s1_MainQuest=1` and `ZLATO_state=1`.
+
+The reward therefore persists at or before Page12711, not on the farewell close; the branch page and close add no decoded owner/quest delta. The post-close snapshot was cut off by cleanup.
+
+C235's port commits the reward and quest on the close reply, so its persistence timing is later than the native save. Pinpointing opening vs first-reply needs one save at generation1; that is outside C238's three-start budget. Cleanup true; no owned process; no debugger/scan/heap reuse. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
