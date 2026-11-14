@@ -24,3 +24,15 @@ The operator was active (idle6.1s), so no native launch occurred. Added a focuse
 
 The test passes1/1 in5.199s. The route is packaged-graph-derived and consistent with prior canonical native `LastPhrase/LastAnswer 15151/13699` evidence; it is not a new C234 native observation. Native reply1 click and post-click Server samples remain open. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1998, "iteration_id": "Iteration1998", "cycle_id": "RE-C234", "started_utc": "2026-11-14T17:06:51.524008+00:00"} -->
+
+<!-- re-report {"iteration": 1998, "iteration_id": "Iteration1998", "cycle_id": "RE-C234", "outcome": "completed", "body_sha256": "e343d9108ed021c2801dc6161dc1b51b20b2c68df1c94127d463993eebe95736"} -->
+# Iteration1998 — native reply1 branch bound to Page15151 (completed)
+
+Native PID13504 ran under the operator-away gate (idle188–233s), 75 Server samples: pointer66519040, `+0x2C4` head0/keys[]/close0 throughout, generation0→1→2→3. After reply13649 reached generation2, exactly one state-gated click at300,665 advanced to generation3.
+
+The captured `reply1.png` begins `Хм... Какой ты нетерпеливый. Короче говоря...` and offers `1. Прощайте.`, exactly packaged Page15151/reply13699. The D_Say list stayed empty, so the page is Client-side and is not claimed as D_Say-backed; reply13699 remains packaged/evaluator-derived.
+
+The Iteration1997 consumer test pins the same route and page (1/1 OK5.199s). Cleanup true; no owned process; no debugger, scan or heap reuse. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
