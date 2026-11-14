@@ -1,3 +1,64 @@
+# Autonomous RE global plan (2026-11-14 — RE-C236 CLOSED PARTIAL finalr1; C237 r1/N3 trade-panel join)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+TWO2000–2001 starts/canonical reports preserved verbatim;
+finalr1/G1,baseline1999/review1999/N3,cycle2/10,interval2/3,
+eight unused ceiling starts. Early review: criteria2/3 met,
+criterion1 unmet.
+
+R1 result: 2000 ran under the away gate: native PID4460
+reproduced the close (gen0->4, D_Say empty, close0) and
+delivered ONE re-talk click at570,300 with no visible
+change; the second point was scheduled but never clicked.
+2001 ran under the away gate (idle236–297s): native PID952
+reproduced the close route (branch300,665, farewell300,652,
+HWND2425638) with45 error-null dialog samples
+(pointer66191360, head0/keys[]/close0, gen0->1->2->3 in the
+sampler tail, gen4 via re-talk full after-reads); the
+viewed close.png shows the dialogue gone with HUD
+`Получен предмет: Браслет Алдана`. Two bounded world
+interactions at563,285/563,300 retained generation4 with an
+empty D_Say list; the viewed retalk1.png shows the native
+trade/inventory panel (coin rows91/1000), not a dialogue
+page. The committed port test replays the exact close then
+pins session.open() raising NoDialoguePage with no view
+(1/1 OK5.525s). The third planned point(570,290) was never
+delivered in either run — menu cleanup cut it both times:
+a probe-scheduling defect, not a game block. Evidence-only
+corrections: 2001 gen4 rests on after-reads, not the
+sampler tail; 2000's true delivered count is1, not2; 2001
+used move-then-hold world input. Full terminal suite not
+complete. PORT_ONLY; UNMEASURED.
+
+Blockers retired: post-close re-open page resolved as no
+authored page (viewed panel + retained gen4 + empty D_Say +
+packaged NoDialoguePage); re-entry D_Say keys resolved as
+controlled ABSENT. Attempt bound unmet as framed. Panel
+pixels stay visible-only: no panel-state memory join. The
+debugger/INT3 ban, scan ban and heap-reuse ban all stand;
+dialog-error-null control, full after-reads and the
+delivered-click count remain standing probe constraints.
+
+Successor **C237 r1/G1/N3**,baseline/review2001,cycle0/10,next2002,
+review by2004/before2005: trade-panel join — close the
+farewell via the 1999 route, then deliver the bounded panel
+probe BEFORE cleanup with fresh screenshot/state checks,
+sampling resting + panel Server state; bind via Server keys,
+the dialogue-silent resting state beside the visible panel,
+or ABSENT, plus one observed port trade-panel join
+consequence. Archives reviews/archive/RE-C236/ (task-plan-r1,
+iteration-reports, global/user-befores, closure,
+reporter-inputs, reviewer-verification-r1); receipt LAST
+reviews/transitions/RE-C236-r1-to-RE-C237.receipt.json. Parent
+verifies bridge/verify-transition, aligns sole factual NEXT
+preserving Iteration2001/history/lessons/ALL2000–2001,
+activates NOT revises, then ONE verified acknowledged @task
+C236 reporter with fresh recorded_utc before2002. Review
+reviews/review-RE-C236-r1-close.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched by strategist.
+STOP/mode/owner/roles unchanged; only operator clears STOP.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-14 — RE-C235 CLOSED COMPLETED finalr1; C236 r1/N3 post-close re-entry)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
