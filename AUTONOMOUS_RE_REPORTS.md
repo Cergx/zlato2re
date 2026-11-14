@@ -15,3 +15,13 @@ debugger attach/INT3, any memory text scan and raw heap-address reuse forbidden.
 Dynamic envelope: operator-desktop-resumption-20261113.
 STOP/mode/owner/roles unchanged; only the operator clears STOP.
 No user-only blocker; optimization UNMEASURED;project_complete:false.
+
+<!-- re-start {"iteration": 2002, "iteration_id": "Iteration2002", "cycle_id": "RE-C237", "started_utc": "2026-11-14T18:39:37.676436+00:00"} -->
+
+<!-- re-report {"iteration": 2002, "iteration_id": "Iteration2002", "cycle_id": "RE-C237", "outcome": "partial", "body_sha256": "a4f92f259aa48776d39bf6c491f95bead1cf03b7f7b4141c7d09d7872de3eb81"} -->
+# Iteration2002 — panel probe delivered, point missed the panel (partial)
+
+Native PID6704 reproduced the close and delivered exactly one bounded panel probe at563,290 before cleanup. Full Server reads before and after are identical: generation4, head0, keys[], close0. However `panel.png` shows no trade/inventory panel, only a small selection/pickup icon, so this point did not reproduce the C236 panel.
+
+No panel binding or port consequence. Cleanup true; no owned process; no debugger/scan/heap reuse. Next run retries the single point at563,300, which opened the panel in2001. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
