@@ -5,7 +5,12 @@
     "id": "RE-C233-r1-to-RE-C234",
     "receipt": "reviews/transitions/RE-C233-r1-to-RE-C234.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C234",
+    "reason": "RE-C234 achieved: native state-gated reply1 click300,665 advanced generation2→3; visible Page15151/reply13699 matches port; D_Say empty/Client-side; 1997 port test pinned.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -39,14 +44,7 @@
       ]
     }
   },
-  "reporting": {
-    "status": "pending",
-    "cycle_id": "RE-C233",
-    "kind": "cycle_result",
-    "agent_id": null,
-    "input_receipt": "reviews/transitions/RE-C233-r1-to-RE-C234.receipt.json",
-    "recorded_utc_required": true
-  },
+  "reporting": null,
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C180",

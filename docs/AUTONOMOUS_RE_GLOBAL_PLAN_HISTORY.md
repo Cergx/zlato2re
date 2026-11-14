@@ -1,3 +1,65 @@
+# Autonomous RE global plan (2026-11-14 — RE-C234 CLOSED COMPLETED finalr1; C235 r1/N3 farewell-page closure)
+
+Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
+TWO1997–1998 starts/canonical reports preserved verbatim;
+finalr1/G2,baseline1996/review1996/N3,cycle2/10,interval2/3,
+eight unused ceiling starts. Early review on achieved outcome;
+all three criteria met.
+
+R1 result: 1997 produced no native data — the operator-away
+gate refused (operator active, idle6.1s) — and instead landed
+the committed reply1-branch port pin (open16546/13649->choose1
+15021->Page15151/13699, 1/1 OK 5.199s); 1998 ran under the away
+gate (idle188–233s): native PID13504 took the reply1 click at
+client300,580 to generation2, then exactly one state-gated
+continuation-reply1 click at client300,665 (HWND984374, outside
+the sampler lock) and showed `Хм... Какой ты нетерпеливый...
+1. Прощайте.`, exactly the packaged Page15151 opening and the
+prior fixture scenarios/kotar-farewell-0x3b2f.json. The valid
+Server pointer 66519040 kept `+0x2C4` head0/keys[]/close0 with
+generation `+0x2C0` 0->1->2->3 (first gen1 sample3, gen2
+sample43, gen3 sample44) across75 dialog samples with zero
+errors: Page15151 Client-side, controlled-ABSENT D_Say join
+extended past C233. The port advances open/choose1/choose1 to
+Page15151/13699 with last_reply 15021; committed test pins
+Page16546/12711/15151, choose 1=13699, last_reply 15021 and
+the farewell text. One owned-process run, COMPLETED, disposable
+reset true, no owned process left; no debugger, no scan, no
+heap-anchor reuse. Evidence-only corrections: the 46 arrival
+errors are entity-channel OSError(299), not dialog failures
+(all75 dialog error:null); the plan label `Нет, не очень...`
+is not the clicked row (clicked-row text uncaptured, post-click
+page bound instead); gate sample44 is the first post-click gen3
+sample. Full terminal suite not complete. PORT_ONLY; UNMEASURED.
+
+Blockers retired: reply1-branch Server D_Say join resolved as
+controlled ABSENT; reply1-branch page identity resolved to
+packaged [15151,13699] via exact visible-text match plus the
+prior canonical farewell fixture; port reply1-branch
+consequence observed. The debugger/INT3 ban, scan ban and
+heap-reuse ban all stand; dialog-error-null control and the
+entity-error distinction are now standing probe constraints.
+
+Successor **C235 r1/G2/N3**,baseline/review1998,cycle0/10,next1999,
+review by2001/before2002: farewell-page close transition — one
+owned-process farewell run with pre/post deterministic Server
+samples, exactly one state-gated farewell click outside the
+sampler lock, post-click state binding via the +0x5528 close
+transition with control, Server keys, packaged text or ABSENT,
+plus one observed port consequence. Archives
+reviews/archive/RE-C234/ (task-plan-r1, iteration-reports,
+global/user-befores, closure, reporter-inputs,
+reviewer-verification-r1); receipt LAST
+reviews/transitions/RE-C234-r1-to-RE-C235.receipt.json. Parent
+verifies bridge/verify-transition, aligns sole factual NEXT
+preserving Iteration1998/history/lessons/ALL1997–1998, activates
+NOT revises, then ONE verified acknowledged @task C234 reporter
+with fresh recorded_utc before1999. Review
+reviews/review-RE-C234-r1-close.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched by strategist.
+STOP/mode/owner/roles unchanged; only operator clears STOP.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-14 — RE-C233 CLOSED COMPLETED finalr1; C234 r1/N3 reply1-branch continuation)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
