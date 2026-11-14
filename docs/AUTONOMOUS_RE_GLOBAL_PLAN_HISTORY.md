@@ -1,3 +1,93 @@
+# Autonomous RE global plan (2026-11-14 — RE-C238 CLOSED PARTIAL finalr2; C239 r1/N3 save-schema discipline)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+FOUR2005–2008 starts/canonical reports preserved verbatim;
+finalr2/G1,baseline2004/review2007,r2-interval1/2,cycle4/10,
+six unused ceiling starts. Early review on a materially
+invalidated route: criterion1 partial, criterion2 unmet
+(method closed), criterion3 unmet.
+
+R2 result: 2008 (PID17308) sent F5 at the opening
+(generation1), Page12711 and Page15151; all three copied
+saves are byte-identical to the pre-existing baseline slot0
+(6c838fdb…d3438, 159,522 bytes) — F5 does not write while a
+dialogue page is open. 2006 pre_close and 2007 mid/pre_close
+carry the same baseline hash/size: contamination, not native
+states. Only post-close F5 writes (2005 post 159,305 valid
+with HUD notification; 2006 post 159,586 mid-write-invalid).
+No valid native pre-close state exists, so the persistence
+edge is unresolved and no port timing move is evidenced. R1
+close/branch ABSENT verdicts and the port-late timing claim
+are withdrawn. All runs: disposable reset true, no owned
+process, ReadProcessMemory only. No product. PORT_ONLY;
+UNMEASURED.
+
+Successor RE-C239 r1/G5/N3,baseline/review2008,cycle0/10,
+next2009,review by2011/before2012: port native-authored
+save-schema discipline — capture-source equality control,
+invalid-header refusal with stable-copy retry, 2005-post/
+2006-post fixtures plus the 2008 contamination negative,
+affected-scope tests. Bans stand: no in-dialogue F5 rerun,
+no new save schema, debugger/INT3, text scans, heap-address
+reuse, panel chase.
+
+Review reviews/review-RE-C238-r2-close.md; verbatim r2
+plan/final reports/global/user snapshots, closure.json,
+reporter-inputs and reviewer-verification-r2 under
+reviews/archive/RE-C238/; ready transition receipt LAST
+reviews/transitions/RE-C238-r2-to-RE-C239.receipt.json.
+Parent verifies authentic bridge and verify-transition,
+aligns sole STATE/NEXT preserving Iteration2008/history/
+lessons/ALL2005–2008, then activates NOT revises, then
+dispatches ONE verified acknowledged @task C238 reporter
+before2009. Prior C238 r1 revision + C237 CLOSED PARTIAL
+preserved below. STOP/mode/owner/roles unchanged; only
+operator clears STOP. UA-C023-ATTACH optional/deferred,
+UA-OMO-VERSION fulfilled.
+
+# Autonomous RE global plan (2026-11-14 — RE-C238 same-cycle revision r1→r2)
+
+Decision **extend_budget;acceptance_met:false;cycle_closed:false;project_complete:false**.
+THREE PARTIAL2005–2007 starts/reports preserved verbatim at3/10;
+r1/G1,baseline2004/review2004/N3,interval3/3,seven unused ceiling
+starts. N-exhaustion review: criterion1 partial (three owned-process
+runs with provenance/cleanup, only 2006 a valid pre/post pair with
+invalid mid-write post header), criterion2 partial (close+branch
+deltas bound ABSENT, opening-vs-first-reply edge unmeasured),
+criterion3 unmet (no port consequence, no product).
+
+R1 result: 2005 (PID3816) reproduced the close and F5-saved after it
+(159,305 bytes, `Игра сохранена`, gen0->4, D_Say empty) but captured no
+pre-close snapshot. 2006 (PID9136) produced the same-process pair:
+pre159,522 valid + post159,586 mid-write-invalid, both wallet
+bracelet kind25/ref1019/1 and MainQuest1 — close delta ABSENT, reward
+at or before Page15151 entry. 2007 (PID16040) captured Page12711 gen2
++ Page15151 gen3, both 159,522 bytes with identical wallet/quest —
+branch+close add no delta, reward at or before Page12711. All runs:
+disposable reset true, no owned process, ReadProcessMemory only. C235
+port close-commit is later than native persistence. PORT_ONLY;
+UNMEASURED.
+
+Same outcome and same method: 2007 is a terminal measured lead, not an
+equivalent failure. R2/G1/N2,baseline2004/review2007,cycle3/10,
+next2008,review by2009/before2010: one write-stable gen1/opening save
+with the 2007 pair as controls, read-only diff through existing
+decoders (or documented ABSENT), then the minimal port timing
+consequence on a live consumer route. Bans stand: no new save schema,
+debugger/INT3, text scans, heap-address reuse, panel chase. No second
+extension for another edge.
+
+Review reviews/review-RE-C238-r1.md; verbatim r1 plan/pre-r2
+reports/global/user snapshots and revision1-closure.json under
+reviews/archive/RE-C238/; recovery
+reviews/transitions/RE-C238-r1-to-r2.pre-revision.json; ready revision
+receipt LAST reviews/transitions/RE-C238-r1-to-r2.json. Parent verifies
+authentic bridge and verify-revision, aligns sole STATE/NEXT preserving
+Iteration2007/history/lessons/ALL2005–2007, then revise NOT activate.
+No reporter/reset/close/rename. Prior C237 CLOSED PARTIAL preserved
+below. STOP/mode/owner/roles unchanged; only operator clears STOP.
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-14 — RE-C237 CLOSED PARTIAL finalr1; C238 r1/N3 persistence join)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.

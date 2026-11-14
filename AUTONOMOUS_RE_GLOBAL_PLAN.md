@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-14 — Iteration2004 — C237 CLOSED PARTIAL at3/10 (panel non-repeatable ABSENT, no port join); C238 r1/G1/N3 persistence join
+# Autonomous RE global plan — Last reconciled: 2026-11-14 — Iteration2008 — C238 CLOSED PARTIAL finalr2 at4/10 (in-dialogue F5 refuted, pre states baseline contamination, no valid pre-close save); C239 r1/G5/N3
 
 ## Authority and read path
 
@@ -8,9 +8,9 @@ This compact file owns current whole-project strategy, milestone status and comp
 
 | System | Port status | Native status | Exact blocker/unknown | Next falsifiable step | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| Natural start / world admission | Packaged producer (5 PACKAGED/1 ABSENT) + l10_2 P552, fresh l1_3 (packaged initials), Zemfira consumers | Envelope AUTHORIZED; opening16546/13649, post-reply12711/15021,12717, reply2 Page12723/12724,15021, reply1-branch Page15151/13699 and farewell close all Client-side (D_Say list empty under valid pointer, generation0->4, +0x5528 stayed0); C236 panel viewed once, C237 non-repeatable (gen4 silent, ABSENT); heap anchor refuted | Native owner/quest persistence unbound; Client intro state unbound; occupancy/virt-pred/descriptor unbound; debugger blocked | C238r1: pre/post-close save diff through existing decoders, read-only, or documented ABSENT | C237 close review; evidence2002/2003/2004 |
+| Natural start / world admission | Packaged producer (5 PACKAGED/1 ABSENT) + l10_2 P552, fresh l1_3 (packaged initials), Zemfira consumers | Envelope AUTHORIZED; opening16546/13649, post-reply12711/15021,12717, reply2 Page12723/12724,15021, reply1-branch Page15151/13699 and farewell close all Client-side (D_Say list empty under valid pointer, generation0->4, +0x5528 stayed0); C236 panel viewed once, C237 non-repeatable (gen4 silent, ABSENT); heap anchor refuted; C238 closed: in-dialogue F5 writes nothing, all pre/mid saves baseline contamination, only post-close saves native | Reward persistence edge unresolved (no valid pre-close comparator); Client intro state unbound; occupancy/virt-pred/descriptor unbound; debugger blocked | C239r1: port save-schema discipline — capture-source control + header refusal + native fixtures | Review-RE-C238-r2-close; evidence2005–2008 |
 | Movement / occupancy | Player footprint + staged travel; centers accepted | Envelope AUTHORIZED | Native occupancy/virt-pred/descriptor/WD_LoadArea+Client joins unbound; center rule is convention only; debugger instrumentation blocked | C231 targets dialogue state, not landing; landing deferred until proven 32-bit harness | evidence1932/1981/1984, review-RE-C211-r3 |
-| Dialogue / effects | Authored pages/effects, owner/journal continuity; farewell close commits reward+deferred quests; post-close re-open refuses NoDialoguePage | Envelope AUTHORIZED (was paused) | Native owner/quest persistence unbound; panel join closed ABSENT under probed input; entry-consumer joins and remaining evaluator arms incomplete | C238r1: pre/post-close save diff through existing decoders | C237 close review; evidence2002/2003/2004 |
+| Dialogue / effects | Authored pages/effects, owner/journal continuity; farewell close commits reward+deferred quests (no native timing comparator since C238); post-close re-open refuses NoDialoguePage | Envelope AUTHORIZED (was paused) | Reward persistence edge unresolved; panel join closed ABSENT under probed input; entry-consumer joins and remaining evaluator arms incomplete | C239r1: save-schema discipline for native-authored saves (contamination refusal) | Review-RE-C238-r2-close; evidence2008 |
 | Inventory / equipment | Resource browse/detail/paging; owned debit/display | Envelope AUTHORIZED | Exact item source-to-row values, requirements, equipment product unbound | One exact row/purchase consumer, native-capable | C168/C169 BLOCKED; C179 partial |
 | Travel | Packaged edges + staged scene install; reverse l2_2_1 resolves at center | Envelope AUTHORIZED | TDSC projection, trigger handoff, reverse goal -1,2380; native landing mechanism unrecovered (debugger blocked) | C230: dialogue opening, not travel; landing deferred until proven 32-bit harness | C211/C212/C222/C228/C229 closures |
 | Combat | None | Envelope AUTHORIZED | No grounded action/target/consumer | Deferred until admission/travel join exists | LOOP spine |
@@ -38,11 +38,11 @@ Deliver a finished runnable behavioral reimplementation of GoldenLand2, playable
 
 | ID | Integrated outcome | Status | Accepted / remaining |
 | --- | --- | --- | --- |
-| G1 | Dialogue closes/reopens with owner/world/journal continuity | PARTIAL | Kotar owner/Journal/repeat and C163 atomic close accepted; C175 roster/C176 orders/C181 inactive diagnostics accepted. C184 bounded companion checkpoint now accepts current/noncurrent orders, retired stale result, distinct resumed authored continuation and joined recovery PORT_ONLY. C235 farewell close commits Hero bracelet + MainQuest + 2 road requests on the native-bound close. C236 PARTIAL: post-close re-entry bound as trade-panel route (retained gen4, D_Say empty, viewed panel; port NoDialoguePage pin); three-point attempt bound unmet (1-of-3/2-of-3, third point cut). C237 PARTIAL: panel non-repeatable in three probed runs (gen4 silent, exact counts1/1/2, criterion2 ABSENT met, 1 partial, 3 unmet, no product). No native AI; panel chase closed; native owner/quest persistence open. C178 has relative writers, no carried scalar product; C171/C162 remain partial. |
+| G1 | Dialogue closes/reopens with owner/world/journal continuity | PARTIAL | Kotar owner/Journal/repeat and C163 atomic close accepted; C175 roster/C176 orders/C181 inactive diagnostics accepted. C184 bounded companion checkpoint now accepts current/noncurrent orders, retired stale result, distinct resumed authored continuation and joined recovery PORT_ONLY. C235 farewell close commits Hero bracelet + MainQuest + 2 road requests on the native-bound close. C236 PARTIAL: post-close re-entry bound as trade-panel route (retained gen4, D_Say empty, viewed panel; port NoDialoguePage pin); three-point attempt bound unmet (1-of-3/2-of-3, third point cut). C237 PARTIAL: panel non-repeatable in three probed runs (gen4 silent, exact counts1/1/2, criterion2 ABSENT met, 1 partial, 3 unmet, no product). C238 PARTIAL: in-dialogue F5 refuted (2008 triple baseline-equal); pre/mid saves contamination; no valid pre-close state; deltas and timing-mismatch withdrawn; no product. No native AI; panel chase closed; native owner/quest persistence open. C178 has relative writers, no carried scalar product; C171/C162 remain partial. |
 | G2 | Natural start/movement/actor interaction feeds dialogue/effects | PARTIAL | C155/C159/C160/C161/C167/C174 accepted PORT_ONLY. C207 walking/C210 companion/C216 repeat walking partial. C217 footprint map partial. C218 bounded read-only speaker routes are consumed by actual commander/P543/return/Restart walking; full refusal/frontier/limit, declaration and fresh-play/reentry acceptance incomplete. C226 packaged producer plus one held l10_2 P552 consumer; fault scope method-only. C227 native fresh-start arrival bound to l1_3 points_entrance 0 with fresh l1_3 producer row and Page10443/13617 consumer. C228 center rule pixel==cell*[12,9]+[6,4] proven 9/9 (id22 40/40); reverse l2_2_1 now PACKAGED 91 steps via center 390,850 with Page886 consumer; occupancy predicate still open. C229 PARTIAL: slot1/RL_5 load extends center to one save-load sample; debugger path blocked, no landing mechanism. C230 native Kotar opening (id2 284,68) bound to P1_Kotar row/script with screenshot + Page10443/13617 port consumer; page-ID/state join and text equality open. C231 PARTIAL: opening text is phrase16546 (screenshot+memory, control52/negative0); Server D_Say list controlled-ABSENT at opening; heap anchor refuted; no product. C232 COMPLETED: native reply advance16546/13649→12711/15021,12717 with empty D_Say list (Client-side); packaged fresh initials fix with live port consequence. C233 COMPLETED: native reply2 advance12711/15021,12717→12723/12724,15021 with empty D_Say list (Client-side, generation0->3); port choose2=12717 consumer with focused pin. C234 COMPLETED: native reply1-branch advance12711/15021,12717→15151/13699 with empty D_Say list (Client-side, generation0->3); port open/choose1/choose1 consumer with focused pin. C235 COMPLETED: farewell close300,652 gen3->4 with empty D_Say list + +0x5528 stayed0 (controlled ABSENT); visible close + HUD bracelet + packaged placed_close; port reward+deferred fix. No native navigation/AI; manual anchors stay top-left. C212 blocked P72 reach stays closed. |
 | G3 | Owned item actions, combat and loot/trade | PARTIAL | Commander7629 earns532/1 SWR_1_02_1; C165 debit1000→995/agent5 accepted. C168 equipment/C169 requirements BLOCKED. C177/C182/C183 resource browsing/detail/paging accepted PORT_ONLY, not stock/commerce. C187 carry/C188 owners/C189 key discovery remain partial. C209 actual walkers reach P543 offered paired transfer, display995/sword1/recipient5 and return; original1/2 supported,3/4 incomplete. No new stock/commerce engine. Combat/loot/trade unintegrated. |
 | G4 | Travel/quests connect playable areas through ending | PARTIAL | C161/C185 accepted PORT_ONLY; C194–C196/C201/C204/C205/C206 partial. C213 actual-main walked commander/P552/commander circuit carries owner and authored1->2/repeat, Restart/fresh; original1/2 bounded supported,3/4 partial. C211 forward l2/P55/inactive policy remains; C228 reverse l2_2_1 32,94 now resolves at center 390,850 (was blocked top-left384,846). No native exit trigger, navigation/world save or connected ending. |
-| G5 | Save/load resumes integrated progression | PARTIAL | C156/C164/C165/C167 owner/journey, C184 companion/C185 outward journey and C193 saved-P551 inspection completed at bounded scope. C192/C197/C198/C202–C206/C214/C215 remain PARTIAL. C219 schema12 exact XY and C220 saved inspection remain partial. C223 schema13 exact companion XY/current-removed roster/orders and passive startup/reunion/Restart work PORT_ONLY; output-derived input, immediate reader recovery and full finite declaration remain incomplete. C224 schema13 SAVED inspection plus explicit-path savedB/liveA discrimination recorded PORT_ONLY; 1976 leg and full pair/payload envelope unverified. C225 resumed/Save contract restored with exact writer evidence; terminal202/202 in599.855s green at HEAD, no product change. No native-world saving or earlier acceptance promotion. |
+| G5 | Save/load resumes integrated progression | PARTIAL | C156/C164/C165/C167 owner/journey, C184 companion/C185 outward journey and C193 saved-P551 inspection completed at bounded scope. C192/C197/C198/C202–C206/C214/C215 remain PARTIAL. C219 schema12 exact XY and C220 saved inspection remain partial. C223 schema13 exact companion XY/current-removed roster/orders and passive startup/reunion/Restart work PORT_ONLY; output-derived input, immediate reader recovery and full finite declaration remain incomplete. C224 schema13 SAVED inspection plus explicit-path savedB/liveA discrimination recorded PORT_ONLY; 1976 leg and full pair/payload envelope unverified. C225 resumed/Save contract restored with exact writer evidence; terminal202/202 in599.855s green at HEAD, no product change. C238 PARTIAL: in-dialogue F5 refuted, only post-close saves native; no pre-close comparator. C239 binds capture-source/header discipline. No native-world saving or earlier acceptance promotion. |
 | G6 | Whole-game fidelity and usable presentation | PARTIAL | C183 CLOSED COMPLETED:20-row/21-page stateless trade-resource browsing, global details, whole-page preparation, reached AFTER-content fault and identical same-child recovery accepted PORT_ONLY. C170 sourced atlas useful but whole immediate pairs/held-loop recovery/canonical attribution partial. No native/graphical map/whole-game parity. C154 is not blanket desktop/suite safety. |
 
 C221 explicit product-executed speaker go is CLOSED PARTIAL, not native navigation.
@@ -50,23 +50,20 @@ Actual commander/P543/return/Restart/fresh offered play and immediate planning-s
 retry are supported. The blocked-step catch is fixed; real execution-edge coverage,
 structured completion/endpoint confirmation and full preservation remain incomplete.
 
-As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228/C230/C232/C233/C234/C235 CLOSED COMPLETED. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226/C229/C231/C236/C237 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
+As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228/C230/C232/C233/C234/C235 CLOSED COMPLETED. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226/C229/C231/C236/C237/C238 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
 
 ## Current strategy
 
-**RE-C237 CLOSED PARTIAL finalr1; acceptance_met:false/cycle_closed:true/project_complete:false.**
-THREE2002–2004 starts/canonical reports preserved verbatim;
-finalr1/G1,baseline2001/review2001/N3,cycle3/10,interval3/3,
-seven ceiling starts unused. N-exhaustion review: criterion2
-met as documented ABSENT — three owned runs delivered the
-panel probe BEFORE cleanup with exact counts (2002:1 at
-563,290; 2003:1 at563,300; 2004:2 at563,285+563,300, the
-exact 2001 pair), every full Server read stayed gen4/head0/
-keys[]/close0, and the C236 panel never reappeared: a
-non-repeatable input route fact, not a panel-state model;
-criterion1 partial (probe/cleanup/controls hold, panel-half
-samples resting-only); criterion3 unmet (no port consequence).
-PORT_ONLY; UNMEASURED.
+**RE-C238 CLOSED PARTIAL; acceptance_met:false/cycle_closed:true/project_complete:false.**
+FOUR2005–2008 starts/canonical reports preserved verbatim;
+finalr2/G1,baseline2004/review2007,r2-interval1/2,cycle4/10,
+six ceiling starts unused. Early review on materially
+invalidated route: criterion1 partial (gen1+controls captured
+with provenance/cleanup but all baseline copies), criterion2
+unmet (edge not bound, quick-save method closed for dialogue),
+criterion3 unmet (no port consequence, no product). 2008
+proves in-dialogue F5 never writes — the r1 narrowing run
+compared baseline contamination. PORT_ONLY; UNMEASURED.
 **Operator dynamic-resumption authorization 2026-11-13 supersedes all prior
 desktop-pause plan text** (`runs/opencode-migration/operator-desktop-
 resumption-20261113.md`): full dynamic native RE authorized under the safety
@@ -78,32 +75,33 @@ policy changes). Low-level hook gate verified in C227. Global ledger
 Native-status column reads AUTHORIZED. C229 adds: no 64-bit Python
 DebugActiveProcess/INT3 against WOW64 GoldenLand until a proven 32-bit
 harness exists. C231 adds: no memory text scan of any scope; no raw
-heap-address reuse across processes.
-**Selected RE-C238 r1/G1/N3 — native farewell-close persistence join via read-only save diff.**
-Baseline/review2004,cycle0/10,next2005,review by2007/before2008.
-Capture pre- and post-close native saves around the 1999
-close route under the away gate, diff the bracelet/quest
-delta through EXISTING BT_* decoders read-only, or document
-ABSENT with searched structures and the generation control;
-plus one observed port persistence consequence with
-affected-scope tests. Reuse the C232–C237 probe/close route
-and existing decoders; forbid new save schema, debugger
-attach, scans, heap-anchor reuse, and any further panel-point
-chase. At cycle10 only honest closure.
+heap-address reuse across processes. C238 adds: no in-dialogue F5
+acquisition rerun; every native-authored save needs a
+capture-source equality control against the baseline.
+**Successor RE-C239 r1/G5/N3 — port native-authored save-schema discipline.**
+Baseline/review2008,cycle0/10,next2009,review by2011/before2012.
+Capture-source equality control (contamination refused with a
+named reason, no partial install), invalid-header refusal with
+stable-copy retry on the live consumer route, and the
+2005-post/2006-post native pair plus the 2008 negative as
+fixtures with affected-scope tests. Reuse C238 finding and
+existing decoders; forbid in-dialogue F5 rerun, new save schema,
+debugger attach, scans, heap-anchor reuse, and any panel chase.
 
-Archives reviews/archive/RE-C237/ (task-plan-r1, iteration-reports,
-global/user-befores, closure, reporter-inputs,
-reviewer-verification-r1). Receipt LAST:
-reviews/transitions/RE-C237-r1-to-RE-C238.receipt.json. Parent verifies
-bridge/verify-transition, aligns compact sole factual NEXT retaining
-Iteration2004/history/lessons/ALL2002–2004 accounting, activates NOT
-revises, then ONE verified acknowledged @task C237 reporter explicitly
-reading AGENTS.md/workflow with fresh recorded_utc before2005. Do NOT
-begin2005 before activate. LOOP/STATE/status/RESULTS_RU/product/tests/
-evidence/canonical bytes untouched by strategist. STOP/mode/owner/
-roles unchanged; only operator clears STOP. No user-only blocker;
-UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
-Optimization UNMEASURED. Review reviews/review-RE-C237-r1-close.md.
+Archives reviews/archive/RE-C238/ (task-plan-r1/r2,
+iteration-reports-before-r2 + final iteration-reports,
+global/user befores, revision1-closure + closure.json,
+reporter-inputs, reviewer-verification-r2); receipt LAST
+reviews/transitions/RE-C238-r2-to-RE-C239.receipt.json. Parent
+verifies bridge/verify-transition, aligns compact sole factual
+NEXT retaining Iteration2008/history/lessons/ALL2005–2008
+accounting, activates NOT revises, then dispatches ONE verified
+acknowledged @task C238 reporter before2009. LOOP/STATE/status/
+RESULTS_RU/product/tests/evidence/canonical bytes untouched by
+strategist. STOP/mode/owner/roles unchanged; only operator clears
+STOP. No user-only blocker; UA-C023-ATTACH optional/deferred,
+UA-OMO-VERSION fulfilled. Optimization UNMEASURED. Review
+reviews/review-RE-C238-r2-close.md.
 
 ## Deferred limitations — not new targets or accepted behavior
 
@@ -168,11 +166,12 @@ Optimization UNMEASURED. Review reviews/review-RE-C237-r1-close.md.
 - **C234:** CLOSED COMPLETED finalr1 at2/10; TWO1997–1998 starts/reports preserved. Gate refusal + port pin, then native reply1-branch advance with empty D_Say list/control and port open/choose1/choose1 consequence; evidence-only error-channel/branch-label/gate-index corrections recorded. Freeze artifacts/verdict; no page-ID/timing/audio or farewell-close claim under C235's NEW closure transition.
 - **C235:** CLOSED COMPLETED finalr1 at1/10; ONE COMPLETED1999/report preserved. Native farewell close with empty D_Say list + +0x5528 stayed0 (controlled ABSENT, gen0->4) bound to visible close + HUD bracelet + packaged placed_close; port mixed reward+deferred close with 3/3 pin. MainQuest/road requests packaged-authored (natively unobserved); still-refused families code-present unpinned; full terminal suite incomplete. Freeze artifacts/verdict; no guard/fixture finalizer under C236's NEW post-close re-entry.
 - **C236:** CLOSED PARTIAL finalr1 at2/10; ONE PARTIAL2000 + ONE COMPLETED2001/reports preserved. Native re-entry bound as trade/inventory-panel route (2001 retained gen4/D_Say empty, viewed panel; 2000 one click no change); port NoDialoguePage 1/1 pin. Attempt bound unmet (1-of-3/2-of-3, third point never delivered); sampler-tail/click-count/input-path corrections recorded; panel pixels visible only, no panel-state memory join; full terminal suite incomplete. Freeze artifacts/verdict; no close rerun chasing the missing point under C237's NEW trade-panel join.
+- **C238:** CLOSED PARTIAL finalr2 at4/10; FOUR PARTIAL2005–2008/reports preserved, r1 revised same-outcome. Only post-close F5 writes (2005 159305 valid, 2006 post 159586 mid-write); all in-dialogue copies baseline-equal (2008 triple 6c838fdb…d3438). R1 close/branch ABSENT verdicts and the port-late timing claim withdrawn as contamination comparisons; criterion1 partial, 2/3 unmet; no product. Freeze artifacts/verdict; no in-dialogue F5 rerun or retrospective promotion. C239 is NEW save-schema discipline, not persistence binding.
 - **C237:** CLOSED PARTIAL finalr1 at3/10; THREE PARTIAL2002–2004/reports preserved. Panel probe before cleanup all three (exact counts1/1/2, 2004 the exact 2001 pair); every full Server read gen4/head0/keys[]/close0; C236 panel never reappeared — non-repeatable input fact / criterion2 ABSENT met; criterion1 partial (resting-only), criterion3 unmet, no product. Freeze artifacts/verdict; no further panel-point chase under C238's NEW persistence join.
 
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest deciding review C237 r1 **close_partial**, acceptance_met:false/cycle_closed:true/project_complete:false. THREE2002–2004 starts/reports preserved verbatim; finalr1/G1,baseline2001/review2001/N3,cycle3/10,interval3/3,seven unused ceiling starts. N-exhaustion review: criterion2 met as documented ABSENT (panel probes1/1/2 gen4 silent, C236 panel never reappeared), criterion1 partial, criterion3 unmet. Successor C238 r1/G1/N3,baseline/review2004,cycle0/10,next2005,review by2007/before2008: persistence join, read-only save diff, no panel chase. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration2004/history/lessons, activates NOT revises, obtains ONE verified acknowledged @task C237 reporter with fresh recorded_utc before2005. LOOP/STATE/status/RESULTS_RU/product/tests/evidence/canonical bytes untouched by strategist. STOP/mode/owner/roles unchanged; only operator clears STOP. No user-only blocker; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. Project incomplete. Review reviews/review-RE-C237-r1-close.md. Ready reviews/transitions/RE-C237-r1-to-RE-C238.receipt.json LAST.
+Latest deciding review C238 r2 **close_partial**, acceptance_met:false/cycle_closed:true/project_complete:false. FOUR2005–2008 starts/reports preserved verbatim; finalr2/G1,baseline2004/review2007,r2-interval1/2,cycle4/10,six unused ceiling starts. Early review on materially invalidated route: criterion1 partial, criterion2 unmet (method closed), criterion3 unmet. Successor C239 r1/G5/N3,baseline/review2008,cycle0/10,next2009,review by2011/before2012: save-schema discipline. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration2008/history/lessons/ALL2005–2008, activates NOT revises, then ONE acknowledged C238 reporter before2009. Prior C238 r1 revision + C237 CLOSED PARTIAL preserved (history entries below).
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.
