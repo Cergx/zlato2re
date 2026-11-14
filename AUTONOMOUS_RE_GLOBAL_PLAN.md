@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-14 — Iteration1998 — C234 CLOSED COMPLETED at2/10 (reply1-branch farewell Page15151, Client-side, port fix); C235 r1/G2/N3 farewell-page closure
+# Autonomous RE global plan — Last reconciled: 2026-11-14 — Iteration1999 — C235 CLOSED COMPLETED at1/10 (farewell close, close-flag ABSENT, port reward+deferred fix); C236 r1/G1/N3 post-close re-entry
 
 ## Authority and read path
 
@@ -8,9 +8,9 @@ This compact file owns current whole-project strategy, milestone status and comp
 
 | System | Port status | Native status | Exact blocker/unknown | Next falsifiable step | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| Natural start / world admission | Packaged producer (5 PACKAGED/1 ABSENT) + l10_2 P552, fresh l1_3 (packaged initials), Zemfira consumers | Envelope AUTHORIZED; opening16546/13649, post-reply12711/15021,12717, reply2 Page12723/12724,15021 and reply1-branch Page15151/13699 all Client-side (D_Say list empty under valid pointer, generation0->3); heap anchor refuted | Farewell close transition (+0x5528), deeper Kotar continuation past15151 and Client intro state unbound; occupancy/virt-pred/descriptor unbound; debugger blocked | C235r1: one farewell-close run with pre/post Server samples, no debugger/scans/heap reuse | C234 close review; evidence1997–1998 |
+| Natural start / world admission | Packaged producer (5 PACKAGED/1 ABSENT) + l10_2 P552, fresh l1_3 (packaged initials), Zemfira consumers | Envelope AUTHORIZED; opening16546/13649, post-reply12711/15021,12717, reply2 Page12723/12724,15021, reply1-branch Page15151/13699 and farewell close all Client-side (D_Say list empty under valid pointer, generation0->4, +0x5528 stayed0); heap anchor refuted | Post-close re-entry and Client intro state unbound; occupancy/virt-pred/descriptor unbound; debugger blocked | C236r1: one re-entry run with resting + re-talk Server samples, no debugger/scans/heap reuse | C235 close review; evidence1999 |
 | Movement / occupancy | Player footprint + staged travel; centers accepted | Envelope AUTHORIZED | Native occupancy/virt-pred/descriptor/WD_LoadArea+Client joins unbound; center rule is convention only; debugger instrumentation blocked | C231 targets dialogue state, not landing; landing deferred until proven 32-bit harness | evidence1932/1981/1984, review-RE-C211-r3 |
-| Dialogue / effects | Authored pages/effects, owner/journal continuity | Envelope AUTHORIZED (was paused) | Entry-consumer joins and remaining evaluator arms incomplete | One unmet arm or join per cycle, consumer-observed | G1 status; C157/C162 partial |
+| Dialogue / effects | Authored pages/effects, owner/journal continuity; farewell close commits reward+deferred quests | Envelope AUTHORIZED (was paused) | Post-close re-entry state and native owner/quest internals unbound; entry-consumer joins and remaining evaluator arms incomplete | C236r1: one re-entry run with resting + re-talk Server samples | C235 close review; evidence1999 |
 | Inventory / equipment | Resource browse/detail/paging; owned debit/display | Envelope AUTHORIZED | Exact item source-to-row values, requirements, equipment product unbound | One exact row/purchase consumer, native-capable | C168/C169 BLOCKED; C179 partial |
 | Travel | Packaged edges + staged scene install; reverse l2_2_1 resolves at center | Envelope AUTHORIZED | TDSC projection, trigger handoff, reverse goal -1,2380; native landing mechanism unrecovered (debugger blocked) | C230: dialogue opening, not travel; landing deferred until proven 32-bit harness | C211/C212/C222/C228/C229 closures |
 | Combat | None | Envelope AUTHORIZED | No grounded action/target/consumer | Deferred until admission/travel join exists | LOOP spine |
@@ -38,8 +38,8 @@ Deliver a finished runnable behavioral reimplementation of GoldenLand2, playable
 
 | ID | Integrated outcome | Status | Accepted / remaining |
 | --- | --- | --- | --- |
-| G1 | Dialogue closes/reopens with owner/world/journal continuity | PARTIAL | Kotar owner/Journal/repeat and C163 atomic close accepted; C175 roster/C176 orders/C181 inactive diagnostics accepted. C184 bounded companion checkpoint now accepts current/noncurrent orders, retired stale result, distinct resumed authored continuation and joined recovery PORT_ONLY. No native AI. C178 has relative writers, no carried scalar product; C171/C162 remain partial. |
-| G2 | Natural start/movement/actor interaction feeds dialogue/effects | PARTIAL | C155/C159/C160/C161/C167/C174 accepted PORT_ONLY. C207 walking/C210 companion/C216 repeat walking partial. C217 footprint map partial. C218 bounded read-only speaker routes are consumed by actual commander/P543/return/Restart walking; full refusal/frontier/limit, declaration and fresh-play/reentry acceptance incomplete. C226 packaged producer plus one held l10_2 P552 consumer; fault scope method-only. C227 native fresh-start arrival bound to l1_3 points_entrance 0 with fresh l1_3 producer row and Page10443/13617 consumer. C228 center rule pixel==cell*[12,9]+[6,4] proven 9/9 (id22 40/40); reverse l2_2_1 now PACKAGED 91 steps via center 390,850 with Page886 consumer; occupancy predicate still open. C229 PARTIAL: slot1/RL_5 load extends center to one save-load sample; debugger path blocked, no landing mechanism. C230 native Kotar opening (id2 284,68) bound to P1_Kotar row/script with screenshot + Page10443/13617 port consumer; page-ID/state join and text equality open. C231 PARTIAL: opening text is phrase16546 (screenshot+memory, control52/negative0); Server D_Say list controlled-ABSENT at opening; heap anchor refuted; no product. C232 COMPLETED: native reply advance16546/13649→12711/15021,12717 with empty D_Say list (Client-side); packaged fresh initials fix with live port consequence. C233 COMPLETED: native reply2 advance12711/15021,12717→12723/12724,15021 with empty D_Say list (Client-side, generation0->3); port choose2=12717 consumer with focused pin. C234 COMPLETED: native reply1-branch advance12711/15021,12717→15151/13699 with empty D_Say list (Client-side, generation0->3); port open/choose1/choose1 consumer with focused pin. No native navigation/AI; manual anchors stay top-left. C212 blocked P72 reach stays closed. |
+| G1 | Dialogue closes/reopens with owner/world/journal continuity | PARTIAL | Kotar owner/Journal/repeat and C163 atomic close accepted; C175 roster/C176 orders/C181 inactive diagnostics accepted. C184 bounded companion checkpoint now accepts current/noncurrent orders, retired stale result, distinct resumed authored continuation and joined recovery PORT_ONLY. C235 farewell close commits Hero bracelet + MainQuest + 2 road requests on the native-bound close. No native AI; post-close re-entry and native owner/quest internals open. C178 has relative writers, no carried scalar product; C171/C162 remain partial. |
+| G2 | Natural start/movement/actor interaction feeds dialogue/effects | PARTIAL | C155/C159/C160/C161/C167/C174 accepted PORT_ONLY. C207 walking/C210 companion/C216 repeat walking partial. C217 footprint map partial. C218 bounded read-only speaker routes are consumed by actual commander/P543/return/Restart walking; full refusal/frontier/limit, declaration and fresh-play/reentry acceptance incomplete. C226 packaged producer plus one held l10_2 P552 consumer; fault scope method-only. C227 native fresh-start arrival bound to l1_3 points_entrance 0 with fresh l1_3 producer row and Page10443/13617 consumer. C228 center rule pixel==cell*[12,9]+[6,4] proven 9/9 (id22 40/40); reverse l2_2_1 now PACKAGED 91 steps via center 390,850 with Page886 consumer; occupancy predicate still open. C229 PARTIAL: slot1/RL_5 load extends center to one save-load sample; debugger path blocked, no landing mechanism. C230 native Kotar opening (id2 284,68) bound to P1_Kotar row/script with screenshot + Page10443/13617 port consumer; page-ID/state join and text equality open. C231 PARTIAL: opening text is phrase16546 (screenshot+memory, control52/negative0); Server D_Say list controlled-ABSENT at opening; heap anchor refuted; no product. C232 COMPLETED: native reply advance16546/13649→12711/15021,12717 with empty D_Say list (Client-side); packaged fresh initials fix with live port consequence. C233 COMPLETED: native reply2 advance12711/15021,12717→12723/12724,15021 with empty D_Say list (Client-side, generation0->3); port choose2=12717 consumer with focused pin. C234 COMPLETED: native reply1-branch advance12711/15021,12717→15151/13699 with empty D_Say list (Client-side, generation0->3); port open/choose1/choose1 consumer with focused pin. C235 COMPLETED: farewell close300,652 gen3->4 with empty D_Say list + +0x5528 stayed0 (controlled ABSENT); visible close + HUD bracelet + packaged placed_close; port reward+deferred fix. No native navigation/AI; manual anchors stay top-left. C212 blocked P72 reach stays closed. |
 | G3 | Owned item actions, combat and loot/trade | PARTIAL | Commander7629 earns532/1 SWR_1_02_1; C165 debit1000→995/agent5 accepted. C168 equipment/C169 requirements BLOCKED. C177/C182/C183 resource browsing/detail/paging accepted PORT_ONLY, not stock/commerce. C187 carry/C188 owners/C189 key discovery remain partial. C209 actual walkers reach P543 offered paired transfer, display995/sword1/recipient5 and return; original1/2 supported,3/4 incomplete. No new stock/commerce engine. Combat/loot/trade unintegrated. |
 | G4 | Travel/quests connect playable areas through ending | PARTIAL | C161/C185 accepted PORT_ONLY; C194–C196/C201/C204/C205/C206 partial. C213 actual-main walked commander/P552/commander circuit carries owner and authored1->2/repeat, Restart/fresh; original1/2 bounded supported,3/4 partial. C211 forward l2/P55/inactive policy remains; C228 reverse l2_2_1 32,94 now resolves at center 390,850 (was blocked top-left384,846). No native exit trigger, navigation/world save or connected ending. |
 | G5 | Save/load resumes integrated progression | PARTIAL | C156/C164/C165/C167 owner/journey, C184 companion/C185 outward journey and C193 saved-P551 inspection completed at bounded scope. C192/C197/C198/C202–C206/C214/C215 remain PARTIAL. C219 schema12 exact XY and C220 saved inspection remain partial. C223 schema13 exact companion XY/current-removed roster/orders and passive startup/reunion/Restart work PORT_ONLY; output-derived input, immediate reader recovery and full finite declaration remain incomplete. C224 schema13 SAVED inspection plus explicit-path savedB/liveA discrimination recorded PORT_ONLY; 1976 leg and full pair/payload envelope unverified. C225 resumed/Save contract restored with exact writer evidence; terminal202/202 in599.855s green at HEAD, no product change. No native-world saving or earlier acceptance promotion. |
@@ -50,22 +50,23 @@ Actual commander/P543/return/Restart/fresh offered play and immediate planning-s
 retry are supported. The blocked-step catch is fixed; real execution-edge coverage,
 structured completion/endpoint confirmation and full preservation remain incomplete.
 
-As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228/C230/C232/C233/C234 CLOSED COMPLETED. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226/C229/C231 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
+As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228/C230/C232/C233/C234/C235 CLOSED COMPLETED. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226/C229/C231 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
 
 ## Current strategy
 
-**RE-C234 CLOSED COMPLETED finalr1; acceptance_met:true/cycle_closed:true/project_complete:false.**
-TWO starts1997–1998/canonical reports preserved verbatim;
-finalr1/G2,baseline1996/review1996/N3,cycle2/10,interval2/3,
-eight ceiling starts unused. Early review on achieved outcome:
-1997 gate refusal (operator active) + committed reply1-branch
-port pin (open16546/13649->choose1 15021->Page15151/13699,
-1/1 in5.199s); 1998 native PID13504 single continuation-reply1
-click300,665 advanced the visible branch to15151/13699 while the
-valid Server D_Say list stayed empty with generation0->3
-across75 samples — Client-side. Port advances open/choose1/
-choose1 identically with focused pin. All three criteria met;
-full terminal file incomplete. PORT_ONLY; UNMEASURED.
+**RE-C235 CLOSED COMPLETED finalr1; acceptance_met:true/cycle_closed:true/project_complete:false.**
+ONE start1999/canonical report preserved verbatim;
+finalr1/G2,baseline1998/review1998/N3,cycle1/10,interval1/3,
+nine ceiling starts unused. Early review on achieved outcome:
+1999 native PID2832 branch click300,665 to gen3, exactly one
+farewell click300,652 to gen4 — visible close + HUD bracelet,
+65 Server samples, D_Say empty, +0x5528 stayed0: both joins
+controlled ABSENT, binding visible close + packaged
+placed_close. Port closes open/choose13649/choose15021/
+choose13699 to bracelet + MainQuest + 2 road requests via
+mixed reward+deferred fix; tests3/3 in13.633s. All three
+criteria met; full terminal file incomplete. PORT_ONLY;
+UNMEASURED.
 
 **Operator dynamic-resumption authorization 2026-11-13 supersedes all prior
 desktop-pause plan text** (`runs/opencode-migration/operator-desktop-
@@ -80,34 +81,32 @@ DebugActiveProcess/INT3 against WOW64 GoldenLand until a proven 32-bit
 harness exists. C231 adds: no memory text scan of any scope; no raw
 heap-address reuse across processes.
 
-**Selected RE-C235 r1/G2/N3 — native Kotar farewell-page closure transition via read-only sampling.**
-Baseline/review1998,cycle0/10,next1999,review by2001/before2002.
-One owned-process Kotar farewell run under the away gate with
-deterministic Server sampling (0.5s: pointer, +0x2C0, +0x2C4 walk,
-+0x5528); reproduce the 1998 pre-click control, then close the
-farewell exactly once (one state-gated click on `1. Прощайте.`,
-fresh state check, no burst; click outside the sampler lock) and
-bind the post-click state via the +0x5528 close transition with
-the generation control, else Server keys if the list populates,
-else packaged text with controls for a further page, else
+**Selected RE-C236 r1/G1/N3 — native Kotar post-close re-entry dialogue state via read-only sampling.**
+Baseline/review1999,cycle0/10,next2000,review by2002/before2003.
+Close the farewell via the 1999 route under the away gate, then
+attempt bounded state-gated re-talk with fresh screenshot/state
+checks (stop at first re-open, capped attempts, count recorded),
+sampling the deterministic Server state every 0.5s through the
+resting window and the re-talk. Bind the outcome via Server
+keys, packaged text with controls, the bound resting state, or
 documented ABSENT — plus one observed port consequence with
-affected-scope tests. Reuse the C232/C233/C234 probe/bindings;
-forbid re-deriving them, debugger attach, scans and heap-anchor
-reuse. No narrow schema/proof cycle. At cycle10 only honest closure.
+affected-scope tests. Reuse the C232–C235 probe/close route/
+fixtures; forbid re-deriving them, debugger attach, scans and
+heap-anchor reuse. No narrow schema/proof cycle. At cycle10 only honest closure.
 
-Archives reviews/archive/RE-C234/ (task-plan-r1, iteration-reports,
+Archives reviews/archive/RE-C235/ (task-plan-r1, iteration-reports,
 global/user-befores, closure, reporter-inputs,
 reviewer-verification-r1). Receipt LAST:
-reviews/transitions/RE-C234-r1-to-RE-C235.receipt.json. Parent verifies
+reviews/transitions/RE-C235-r1-to-RE-C236.receipt.json. Parent verifies
 bridge/verify-transition, aligns compact sole factual NEXT retaining
-Iteration1998/history/lessons/ALL1997–1998 accounting, activates NOT
-revises, then ONE verified acknowledged @task C234 reporter explicitly
-reading AGENTS.md/workflow with fresh recorded_utc before1999. Do NOT
-begin1999 before activate. LOOP/STATE/status/RESULTS_RU/product/tests/
+Iteration1999/history/lessons/ALL1999 accounting, activates NOT
+revises, then ONE verified acknowledged @task C235 reporter explicitly
+reading AGENTS.md/workflow with fresh recorded_utc before2000. Do NOT
+begin2000 before activate. LOOP/STATE/status/RESULTS_RU/product/tests/
 evidence/canonical bytes untouched by strategist. STOP/mode/owner/
 roles unchanged; only operator clears STOP. No user-only blocker;
 UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
-Optimization UNMEASURED. Review reviews/review-RE-C234-r1-close.md.
+Optimization UNMEASURED. Review reviews/review-RE-C235-r1-close.md.
 
 ## Deferred limitations — not new targets or accepted behavior
 
@@ -170,10 +169,11 @@ Optimization UNMEASURED. Review reviews/review-RE-C234-r1-close.md.
 - **C232:** CLOSED COMPLETED finalr1 at3/10; THREE1992–1994 starts/reports preserved. Gate refusal, packaged-initials port fix with live consequence, and native reply advance with empty D_Say list/control supported; full terminal file incomplete. Freeze artifacts/verdict; no page-ID/timing/audio or reply2 claim under C233's NEW branch continuation.
 - **C233:** CLOSED COMPLETED finalr1 at2/10; TWO1995–1996 starts/reports preserved. Probe deadlock + gate refusal, then native reply2 advance with empty D_Say list/control and port choose2=12717 consequence; evidence-only server/choices-test corrections recorded. Freeze artifacts/verdict; no page-ID/timing/audio or reply1 claim under C234's NEW branch continuation.
 - **C234:** CLOSED COMPLETED finalr1 at2/10; TWO1997–1998 starts/reports preserved. Gate refusal + port pin, then native reply1-branch advance with empty D_Say list/control and port open/choose1/choose1 consequence; evidence-only error-channel/branch-label/gate-index corrections recorded. Freeze artifacts/verdict; no page-ID/timing/audio or farewell-close claim under C235's NEW closure transition.
+- **C235:** CLOSED COMPLETED finalr1 at1/10; ONE COMPLETED1999/report preserved. Native farewell close with empty D_Say list + +0x5528 stayed0 (controlled ABSENT, gen0->4) bound to visible close + HUD bracelet + packaged placed_close; port mixed reward+deferred close with 3/3 pin. MainQuest/road requests packaged-authored (natively unobserved); still-refused families code-present unpinned; full terminal suite incomplete. Freeze artifacts/verdict; no guard/fixture finalizer under C236's NEW post-close re-entry.
 
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest deciding review C234 r1 **close_completed**, acceptance_met:true/cycle_closed:true/project_complete:false. TWO1997–1998 starts/reports preserved verbatim; finalr1/G2,baseline1996/review1996/N3,cycle2/10,interval2/3,eight unused ceiling starts. Early review on achieved outcome: all three criteria met (owned reply1-branch run, packaged farewell-page binding with Server-emptiness control, observed port consequence). Successor C235 r1/G2/N3,baseline/review1998,cycle0/10,next1999,review by2001/before2002: farewell-page closure, no debugger/scans/heap reuse. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration1998/history/lessons, activates NOT revises, obtains ONE verified acknowledged @task C234 reporter with fresh recorded_utc before1999. LOOP/STATE/status/RESULTS_RU/product/tests/evidence/canonical bytes untouched by strategist. STOP/mode/owner/roles unchanged; only operator clears STOP. No user-only blocker; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. Project incomplete. Review reviews/review-RE-C234-r1-close.md. Ready reviews/transitions/RE-C234-r1-to-RE-C235.receipt.json LAST.
+Latest deciding review C235 r1 **close_completed**, acceptance_met:true/cycle_closed:true/project_complete:false. ONE1999 start/report preserved verbatim; finalr1/G2,baseline1998/review1998/N3,cycle1/10,interval1/3,nine unused ceiling starts. Early review on achieved outcome: all three criteria met (owned farewell-close run, visible close + HUD notification + packaged placed_close binding with Server D_Say/close-flag ABSENT controls, observed port consequence). Successor C236 r1/G1/N3,baseline/review1999,cycle0/10,next2000,review by2002/before2003: post-close re-entry, no debugger/scans/heap reuse. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration1999/history/lessons, activates NOT revises, obtains ONE verified acknowledged @task C235 reporter with fresh recorded_utc before2000. LOOP/STATE/status/RESULTS_RU/product/tests/evidence/canonical bytes untouched by strategist. STOP/mode/owner/roles unchanged; only operator clears STOP. No user-only blocker; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. Project incomplete. Review reviews/review-RE-C235-r1-close.md. Ready reviews/transitions/RE-C235-r1-to-RE-C236.receipt.json LAST.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.

@@ -1,3 +1,64 @@
+# Autonomous RE global plan (2026-11-14 — RE-C235 CLOSED COMPLETED finalr1; C236 r1/N3 post-close re-entry)
+
+Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
+ONE1999 start/canonical report preserved verbatim;
+finalr1/G2,baseline1998/review1998/N3,cycle1/10,interval1/3,
+nine unused ceiling starts. Early review on achieved outcome;
+all three criteria met.
+
+R1 result: 1999 ran under the away gate (idle239–291s):
+native PID2832 took the branch click at client300,665 to
+generation3, then exactly one state-gated farewell click at
+client300,652 (HWND984020, outside the sampler lock) and
+closed the dialogue to generation4: branch.png viewed is
+the Page15151 farewell, close.png viewed shows the window
+gone with HUD `Получен предмет: Браслет Алдана`. The valid
+Server pointer 66322432 kept `+0x2C4` head0/keys[]/close0
+with generation `+0x2C0` 0->1->2->3->4 (first gen1 sample3,
+gen2 sample43, gen3 sample44, gen4 sample45) across65 dialog
+samples with zero errors: Client-side close, D_Say join and
++0x5528 transition both controlled-ABSENT. The port closes
+open/choose13649/choose15021/choose13699 to the Hero
+bracelet (kind25/ref1019/1), MainQuest=1 and two ordered road
+requests via the mixed reward+deferred fix; tests3/3 OK in
+13.633s. One owned-process run, COMPLETED, disposable reset
+true, no owned process left; no debugger, no scan, no
+heap-anchor reuse. Evidence-only corrections: the 46 arrival
+errors are entity-channel OSError(299), not dialog failures
+(all65 dialog error:null); MainQuest/road requests are
+packaged-authored, natively unobserved beyond the bracelet
+notification; the mixed-guard test pins unpackaged refusal,
+not the still-refused families sharing a close. Full
+terminal suite not complete. PORT_ONLY; UNMEASURED.
+
+Blockers retired: farewell-close Server D_Say join resolved as
+controlled ABSENT; +0x5528 close-flag transition resolved as
+controlled ABSENT; farewell-close identity resolved to visible
+close + HUD notification + packaged placed_close; port mixed
+reward+deferred consequence observed. The debugger/INT3 ban,
+scan ban and heap-reuse ban all stand; dialog-error-null
+control and the entity-error distinction remain standing probe
+constraints.
+
+Successor **C236 r1/G1/N3**,baseline/review1999,cycle0/10,next2000,
+review by2002/before2003: post-close re-entry — close the
+farewell via the 1999 route, then attempt bounded state-gated
+re-talk with fresh screenshot/state checks, sampling resting
++ re-talk Server state; bind via Server keys, packaged text,
+resting state or ABSENT, plus one observed port consequence.
+Archives reviews/archive/RE-C235/ (task-plan-r1,
+iteration-reports, global/user-befores, closure,
+reporter-inputs, reviewer-verification-r1); receipt LAST
+reviews/transitions/RE-C235-r1-to-RE-C236.receipt.json. Parent
+verifies bridge/verify-transition, aligns sole factual NEXT
+preserving Iteration1999/history/lessons/ALL1999, activates
+NOT revises, then ONE verified acknowledged @task C235 reporter
+with fresh recorded_utc before2000. Review
+reviews/review-RE-C235-r1-close.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched by strategist.
+STOP/mode/owner/roles unchanged; only operator clears STOP.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-14 — RE-C234 CLOSED COMPLETED finalr1; C235 r1/N3 farewell-page closure)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
