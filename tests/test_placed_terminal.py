@@ -511,6 +511,24 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIn('"last_reply": 15021', text)
         self.assertIn('Какой ты нетерпеливый', text)
 
+    def test_walk_l1_3_farewell_close_commits_reward_and_quest_requests(self):
+        """The native farewell close rewards the bracelet and advances the quest."""
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.walk_enable()
+        session.open()
+        session.choose(13649)
+        session.choose(15021)
+        closed = session.choose(13699)
+        self.assertEqual(closed['kind'], 'placed_close')
+        self.assertIsNone(session.view)
+        self.assertEqual(session.last_reply, 13699)
+        self.assertEqual(session.committed['L1_Svetlograd_s1_MainQuest'], 1.0)
+        self.assertEqual(len(session.quest_requests), 2)
+        self.assertEqual(
+            [[item.kind, item.item_reference, item.amount]
+             for item in session.hero_owner.current_owner.items],
+            [[18, 812, 1000], [25, 1019, 1]])
+
     def test_walk_l10_2_uses_the_packaged_admission_producer(self):
         """l10_2 starts at the packaged l10_1 entry, not a manual anchor."""
         session = PlacedTerminalSession(level='l10_2', target=(247, 129))

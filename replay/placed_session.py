@@ -385,9 +385,13 @@ class PlacedSession:
         commands = (candidate or {}).get('item_commands') or ()
         if not commands:
             return self.hero_owner, dict(self.script_owners)
+        # Deferred quest/stage requests are committed by the same close
+        # transition after this preparation, so they can share an authored
+        # reward move. The remaining families change live consumers outside
+        # that transaction and stay refused.
         unsupported = ('trade_panel_requested', 'party_commands',
-                       'deferred_commands', 'audio_commands',
-                       'tribe_relations', 'person_parameters_set')
+                       'audio_commands', 'tribe_relations',
+                       'person_parameters_set')
         if any((candidate or {}).get(key) for key in unsupported):
             raise PlacedSessionRefused(
                 'mixed item and unsupported effect families; no partial publication')
