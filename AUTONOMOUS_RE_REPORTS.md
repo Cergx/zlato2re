@@ -25,3 +25,13 @@ Native PID6704 reproduced the close and delivered exactly one bounded panel prob
 
 No panel binding or port consequence. Cleanup true; no owned process; no debugger/scan/heap reuse. Next run retries the single point at563,300, which opened the panel in2001. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2003, "iteration_id": "Iteration2003", "cycle_id": "RE-C237", "started_utc": "2026-11-14T18:44:09.125556+00:00"} -->
+
+<!-- re-report {"iteration": 2003, "iteration_id": "Iteration2003", "cycle_id": "RE-C237", "outcome": "partial", "body_sha256": "ccd753f16785e99c733d1643e2f4b7551aefc95a5e88551fa0af6424098a7f71"} -->
+# Iteration2003 — one click at563,300 still no panel (partial)
+
+Native PID10600 delivered exactly one bounded click at563,300. Full Server reads before/after stayed generation4, head0, keys[], close0. `panel.png` shows only the small selection icon, not the trade/inventory panel. In2001 the panel appeared only after a prior click at563,285, so opening likely needs two sequential clicks (select, then open).
+
+No panel binding or port consequence. Cleanup true; no owned process; no debugger/scan/heap reuse. Next run delivers two sequential clicks with exact count2. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
