@@ -62,3 +62,13 @@ No numeric page-ID16546 was found within ±512 bytes of the text, and no reply k
 
 Cleanup: disposable reset true; no owned process. Next step is pointer/state follow-up from the text hit, not another full scan. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1990, "iteration_id": "Iteration1990", "cycle_id": "RE-C231", "started_utc": "2026-11-14T05:51:43.606883+00:00"} -->
+
+<!-- re-report {"iteration": 1990, "iteration_id": "Iteration1990", "cycle_id": "RE-C231", "outcome": "partial", "body_sha256": "c4108e391abf0ba4a3f5d53c04b523ecba9a26ef41f98719743b59fd38003621"} -->
+# Iteration1990 — anchored text address unstable (partial)
+
+Native PID10116 completed the opening flow. A targeted read of `0x3A69308–0x3A71308` (32KB) contained neither phrase16546 text nor the control `High_Priest_Cult_Heroes`, despite the 1989 hit at `0x3A6D308`. The heap address is process-specific and not stable across runs.
+
+No page-ID/state, reply key or product change was obtained. A future attempt needs a deterministic anchor (module/RVA/pointer path) before any targeted read, otherwise the join must be documented ABSENT. Cleanup: disposable reset true; no owned process. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
