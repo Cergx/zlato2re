@@ -1,3 +1,49 @@
+# Autonomous RE global plan (2026-11-14 — RE-C237 CLOSED PARTIAL finalr1; C238 r1/N3 persistence join)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+THREE2002–2004 starts/canonical reports preserved verbatim;
+finalr1/G1,baseline2001/review2001/N3,cycle3/10,interval3/3,
+seven unused ceiling starts. N-exhaustion review: criterion2
+met as documented ABSENT, criterion1 partial, criterion3 unmet.
+
+R1 result: 2002 (PID6704) delivered one probe563,290 before
+cleanup, before/after identical gen4/head0/keys[]/close0,
+panel.png selection icon only. 2003 (PID10600) delivered one
+click563,300, gen4 silent, panel.png icon only, recording the
+two-click hypothesis. 2004 (PID2364) delivered the exact 2001
+pair563,285+563,300 before cleanup, gen4 silent, retalk1.png
+world only — falsifying the hypothesis for these points in a
+fresh process. The C236 panel (coin rows91/1000) never
+reappeared: a non-repeatable input route fact, not a
+panel-state model. All runs: disposable reset true, no owned
+process, ReadProcessMemory only. No port consequence; C236
+NoDialoguePage pin unchanged. PORT_ONLY; UNMEASURED.
+
+Blockers retired: panel dialogue-key join resolved as ABSENT
+under the probed input; silent-beside-panel unobserved. Panel
+chase closed — no further panel-point input. The debugger/INT3
+ban, scan ban and heap-reuse ban all stand; probe-before-
+cleanup sequencing and the delivered-click count remain
+standing constraints.
+
+Successor **C238 r1/G1/N3**,baseline/review2004,cycle0/10,next2005,
+review by2007/before2008: persistence join — pre/post-close
+native saves around the 1999 route, read-only diff through
+existing BT_* decoders for the bracelet/quest delta or
+documented ABSENT, plus one observed port consequence. No new
+save schema, no panel chase. Archives reviews/archive/RE-C237/
+(task-plan-r1, iteration-reports, global/user-befores, closure,
+reporter-inputs, reviewer-verification-r1); receipt LAST
+reviews/transitions/RE-C237-r1-to-RE-C238.receipt.json. Parent
+verifies bridge/verify-transition, aligns sole factual NEXT
+preserving Iteration2004/history/lessons/ALL2002–2004,
+activates NOT revises, then ONE verified acknowledged @task
+C237 reporter with fresh recorded_utc before2005. Review
+reviews/review-RE-C237-r1-close.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched by strategist.
+STOP/mode/owner/roles unchanged; only operator clears STOP.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-14 — RE-C236 CLOSED PARTIAL finalr1; C237 r1/N3 trade-panel join)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
