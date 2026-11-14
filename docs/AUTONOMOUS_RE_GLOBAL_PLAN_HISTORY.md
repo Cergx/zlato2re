@@ -1,3 +1,61 @@
+# Autonomous RE global plan (2026-11-14 — RE-C233 CLOSED COMPLETED finalr1; C234 r1/N3 reply1-branch continuation)
+
+Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
+TWO1995–1996 starts/canonical reports preserved verbatim;
+finalr1/G2,baseline1994/review1994/N3,cycle2/10,interval2/3,
+eight unused ceiling starts. Early review on achieved outcome;
+all three criteria met.
+
+R1 result: 1995 produced no reply2 data — two menu-completed
+probes deadlocked when the reply2 click re-entered the sampler
+lock, and the third attempt was refused by the operator-away
+gate (physical activity); 1996 ran the fixed probe (click
+outside the lock, HWND path) under the away gate: native
+PID6588 took the reply1 click at client300,580 to generation2,
+then exactly one state-gated reply2 click at client300,700 and
+showed `Верховный Жрец Котар: Перемены эти прошли не сразу...`,
+exactly the packaged Page12723 opening and the prior fixture
+verified-reply31b4. The valid Server pointer 0x3F00000 kept
+`+0x2C4` head0/keys[]/close0 with generation `+0x2C0` 0->1->2->3
+(first gen2 sample43, first gen3 sample44) across75 samples:
+Page12723 Client-side, controlled-ABSENT D_Say join extended
+past C232. The port advances choose 2=12717 to Page12723/12724,
+15021; committed test pins Page12723, choose 1=12724 and
+last_reply 12717 (1/1 OK 5.513s). One owned-process run,
+COMPLETED, disposable reset true, no owned process left; no
+debugger, no scan, no heap-anchor reuse. Evidence-only
+corrections: raw server is 66060288 (0x3F00000), not evidence
+66715648; the test pins one choice (15021 is packaged/
+evaluator context); gate sample44 is the first post-click gen3
+sample. Full terminal suite not complete. PORT_ONLY; UNMEASURED.
+
+Blockers retired: reply2-branch Server D_Say join resolved as
+controlled ABSENT; reply2-page identity resolved to packaged
+[12723,12724,15021] via exact visible-text match plus the prior
+canonical fixture; port reply2 consequence observed. The
+debugger/INT3 ban, scan ban and heap-reuse ban all stand; the
+sampler-lock click fix is now a standing probe constraint.
+
+Successor **C234 r1/G2/N3**,baseline/review1996,cycle0/10,next1997,
+review by1999/before2000: reply1-branch Server dialogue
+continuation — one owned-process continuation run with pre/post
+deterministic Server samples, exactly one state-gated reply1
+click outside the sampler lock, post-click state binding via
+Server keys/packaged text/close-flag or ABSENT, plus one
+observed port consequence. Archives
+reviews/archive/RE-C233/ (task-plan-r1, iteration-reports,
+global/user-befores, closure, reporter-inputs,
+reviewer-verification-r1); receipt LAST
+reviews/transitions/RE-C233-r1-to-RE-C234.receipt.json. Parent
+verifies bridge/verify-transition, aligns sole factual NEXT
+preserving Iteration1996/history/lessons/ALL1995–1996, activates
+NOT revises, then ONE verified acknowledged @task C233 reporter
+with fresh recorded_utc before1997. Review
+reviews/review-RE-C233-r1-close.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched by strategist.
+STOP/mode/owner/roles unchanged; only operator clears STOP.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-14 — RE-C232 CLOSED COMPLETED finalr1; C233 r1/N3 reply2-branch continuation)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
