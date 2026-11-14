@@ -72,3 +72,13 @@ Native PID10116 completed the opening flow. A targeted read of `0x3A69308–0x3A
 
 No page-ID/state, reply key or product change was obtained. A future attempt needs a deterministic anchor (module/RVA/pointer path) before any targeted read, otherwise the join must be documented ABSENT. Cleanup: disposable reset true; no owned process. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1991, "iteration_id": "Iteration1991", "cycle_id": "RE-C231", "started_utc": "2026-11-14T06:30:51.137061+00:00"} -->
+
+<!-- re-report {"iteration": 1991, "iteration_id": "Iteration1991", "cycle_id": "RE-C231", "outcome": "partial", "body_sha256": "eea07c141a99cdf10dce84f644faccecad62a31f9e62a81df38872fe0d154665"} -->
+# Iteration1991 — Server dialogue list is empty for the opening (partial)
+
+Native PID7484 opened the Kotar page. The deterministic Server dialogue pointer `[0x14088DE8]` was valid; its `+0x2C4` key list stayed empty (`head=0`, `keys=[]`), `+0x5528` close=0, while generation `+0x2C0` changed 0→1 across 41 samples. This is a controlled ABSENT for the Server D_Say page-list join: the native opening phrase16546 is not represented in that list and is Client-side/intro.
+
+No page-ID/state or reply key was obtained; port Page10443 remains unrelated. No product change. Cleanup: disposable reset true; no owned process. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
