@@ -35,3 +35,13 @@ Native PID10600 delivered exactly one bounded click at563,300. Full Server reads
 
 No panel binding or port consequence. Cleanup true; no owned process; no debugger/scan/heap reuse. Next run delivers two sequential clicks with exact count2. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2004, "iteration_id": "Iteration2004", "cycle_id": "RE-C237", "started_utc": "2026-11-14T18:49:33.134614+00:00"} -->
+
+<!-- re-report {"iteration": 2004, "iteration_id": "Iteration2004", "cycle_id": "RE-C237", "outcome": "partial", "body_sha256": "8d1a5c33918a1eb0e9b8140ba9957a56df39b288baecc900640b8f40b7b2beed"} -->
+# Iteration2004 — two clicks delivered, panel still not visible (partial)
+
+Native PID2364 reproduced the close and delivered exactly two bounded sequential clicks at563,285 and563,300 before cleanup. Full Server reads before and after are identical: generation4, head0, keys[], close0. `retalk1.png` shows the world after both clicks; the trade/inventory panel is still not visible.
+
+The C236 panel therefore did not reproduce with these points in a fresh process. This is a route fact / documented ABSENT for the panel under this input, not a panel-state model. No panel binding or port consequence. Cleanup true; no owned process; no debugger/scan/heap reuse. C237's three starts are exhausted; review required. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
