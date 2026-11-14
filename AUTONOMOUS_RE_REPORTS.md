@@ -28,3 +28,15 @@ Three attempts, no reply2 data:
 
 No reply2 click, post-reply2 page, server sample or product consequence. No game writes, no debugger, no scan. The sampler now appends under the lock but performs the state-gated click outside it; retry only in a new idle window. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1996, "iteration_id": "Iteration1996", "cycle_id": "RE-C233", "started_utc": "2026-11-14T15:45:49.094147+00:00"} -->
+
+<!-- re-report {"iteration": 1996, "iteration_id": "Iteration1996", "cycle_id": "RE-C233", "outcome": "completed", "body_sha256": "c04b3efbccb4d1c9b7f94328dacf6422ebdad9f028531abe4c89552794e20b5c"} -->
+# Iteration1996 — native reply2 branch bound to Page12723 (completed)
+
+The fixed probe ran under the operator-away gate (idle185–230s). Native PID6588 produced 75 Server samples: generation `0→1→2→3`, `+0x2C4` head0/keys[] and close0 throughout. After the reply1 click at300,580 reached generation2, exactly one state-gated reply2 click at300,700 advanced to generation3.
+
+The captured `reply2.png` shows the page beginning `Перемены эти прошли не сразу, а потому незаметно для большинства людей...`, exactly the packaged Page12723 text. The D_Say list remained empty, so this is a Client-side page and is not claimed as D_Say-backed; the reply keys12724,15021 remain packaged/evaluator-derived rather than native-list-observed.
+
+The live port consumer advances `choose 2=12717` to Page12723/replies12724,15021, matching the native page. The focused test now pins Page12723 and both choices:1/1 OK in5.513s. Cleanup true; no owned process; no debugger, scan or heap reuse. Earlier1995 attempts failed on the sampler-lock deadlock/gate; this run uses the HWND path and click outside the lock. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->

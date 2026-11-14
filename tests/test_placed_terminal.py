@@ -486,13 +486,16 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIn('Walker: x=3354 y=643 cell=279,71 blocked=False',
                       session.walk_status())
         self.assertEqual(session.walk_plan('L1_3.P1_Kotar')['steps'], 0)
-        code, text = _run(session, 'open\nchoose 1\ninspect\n')
+        code, text = _run(session, 'open\nchoose 1\nchoose 2\ninspect\n')
         self.assertEqual(code, 0)
         self.assertIn('Page 16546 (L1_3.P1_Kotar)', text)
         self.assertIn('choose 1=13649', text)
         self.assertIn('Page 12711 (L1_3.P1_Kotar)', text)
         self.assertIn('choose 1=15021', text)
-        self.assertIn('"last_reply": 13649', text)
+        self.assertIn('choose 2=12717', text)
+        self.assertIn('Page 12723 (L1_3.P1_Kotar)', text)
+        self.assertIn('choose 1=12724', text)
+        self.assertIn('"last_reply": 12717', text)
         self.assertFalse(session.resumed)
 
     def test_walk_l10_2_uses_the_packaged_admission_producer(self):
