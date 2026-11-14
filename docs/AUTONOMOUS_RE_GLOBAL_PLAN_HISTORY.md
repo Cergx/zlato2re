@@ -1,3 +1,49 @@
+# Autonomous RE global plan (2026-11-14 — RE-C231 CLOSED PARTIAL finalr2; C232 r1/N3 reply-driven Server join)
+
+Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
+SIX PARTIAL1986–1991 starts/canonical reports preserved verbatim;
+finalr2/G2,baseline1985/review1989/N3,cycle6/10,r2 interval2/3,
+four unused ceiling starts. Early review on a decisive ABSENT plus
+a materially invalidated method; no useful in-plan third start.
+
+R1 result: 1986 bound the opening text to packaged phrase16546 by
+screenshot match; 1987/1988 null scans (scanner-limited); 1989
+standalone scan found 8 opening hits with control52/negative0, first
+0x3A6D308, no page-ID within ±512. R2 result: 1990 targeted 32KB
+read at the 1989 window found neither text nor control — the heap
+anchor is process-specific and the follow-up route is invalidated;
+1991 sampled the valid deterministic Server pointer [0x14088DE8]
+with +0x2C4 empty (head0/keys[]), close0 and generation +0x2C0
+0->1 across41 samples: a controlled ABSENT proving phrase16546 is
+Client-side/intro, not D_Say-backed. Criterion2 met as ABSENT;
+criteria1/3 unmet (no anchor repro, no port consequence); no
+product/test/canonical change in any start. Page10443 unrelated.
+Five owned-process runs, all cleaned; no debugger at any point; no
+r2 scan. PORT_ONLY; UNMEASURED.
+
+Blockers retired: raw heap-address reuse across processes (1990
+refutation) and any memory text scan (phase closed by result) join
+the standing debugger/INT3 ban. Post-reply Server state and the
+Client-side intro state stay unbound.
+
+Successor **C232 r1/G2/N3**,baseline/review1991,cycle0/10,next1992,
+review by1994/before1995: reply-driven Server dialogue join — one
+owned-process opening run with pre/post deterministic Server
+samples, exactly one state-gated reply1 click, second-page binding
+via Server keys/packaged text or ABSENT, plus one observed port
+consequence. Archives reviews/archive/RE-C231/ (task-plan-r1/r2,
+iteration-reports, global/user-befores, revision1-closure, closure,
+reporter-inputs, reviewer-verification-r2); receipt LAST
+reviews/transitions/RE-C231-r2-to-RE-C232.receipt.json. Parent
+verifies bridge/verify-transition, aligns sole factual NEXT
+preserving Iteration1991/history/lessons/ALL1986–1991, activates
+NOT revises, then ONE verified acknowledged @task C231 reporter
+with fresh recorded_utc before1992. Review
+reviews/review-RE-C231-r2-close.md. LOOP/STATE/status/RESULTS_RU/
+product/tests/evidence/canonical bytes untouched by strategist.
+STOP/mode/owner/roles unchanged; only operator clears STOP.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-13 — RE-C231 r1 REVISED same-outcome; r2/G2/N3 pointer/state follow-up)
 
 Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
