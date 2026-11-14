@@ -498,6 +498,19 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIn('"last_reply": 12717', text)
         self.assertFalse(session.resumed)
 
+    def test_walk_l1_3_reply1_branch_opens_the_farewell_page(self):
+        """The first continuation reply reaches the authored farewell page."""
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.walk_enable()
+        code, text = _run(session, 'open\nchoose 1\nchoose 1\ninspect\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Page 16546 (L1_3.P1_Kotar)', text)
+        self.assertIn('Page 12711 (L1_3.P1_Kotar)', text)
+        self.assertIn('Page 15151 (L1_3.P1_Kotar)', text)
+        self.assertIn('choose 1=13699', text)
+        self.assertIn('"last_reply": 15021', text)
+        self.assertIn('Какой ты нетерпеливый', text)
+
     def test_walk_l10_2_uses_the_packaged_admission_producer(self):
         """l10_2 starts at the packaged l10_1 entry, not a manual anchor."""
         session = PlacedTerminalSession(level='l10_2', target=(247, 129))

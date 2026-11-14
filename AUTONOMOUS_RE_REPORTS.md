@@ -14,3 +14,13 @@ debugger attach/INT3, any memory text scan and raw heap-address reuse forbidden.
 Dynamic envelope: operator-desktop-resumption-20261113.
 STOP/mode/owner/roles unchanged; only the operator clears STOP.
 No user-only blocker; optimization UNMEASURED;project_complete:false.
+
+<!-- re-start {"iteration": 1997, "iteration_id": "Iteration1997", "cycle_id": "RE-C234", "started_utc": "2026-11-14T16:46:40.607053+00:00"} -->
+
+<!-- re-report {"iteration": 1997, "iteration_id": "Iteration1997", "cycle_id": "RE-C234", "outcome": "partial", "body_sha256": "8a5f1180d367770d7dfbba6bcc9bf7201f68beeca0122f13b82d642873f7a5d3"} -->
+# Iteration1997 — reply1 port branch pinned; native run deferred (partial)
+
+The operator was active (idle6.1s), so no native launch occurred. Added a focused live-consumer test for the reply1 branch: fresh l1_3 Kotar opens Page16546/reply13649, chooses reply13649 to Page12711, then chooses the first continuation reply15021 and reaches Page15151/reply13699 with `Какой ты нетерпеливый...`.
+
+The test passes1/1 in5.199s. The route is packaged-graph-derived and consistent with prior canonical native `LastPhrase/LastAnswer 15151/13699` evidence; it is not a new C234 native observation. Native reply1 click and post-click Server samples remain open. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
