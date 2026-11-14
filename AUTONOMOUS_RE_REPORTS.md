@@ -38,3 +38,15 @@ Observed live consumer: open → Page16546/reply13649/audio `Kotar\dobroe_utro.o
 
 Tests: cscript subset55/55 in2.766s; fresh Kotar1/1 in5.263s; restart selection8/8 in31.702s. The full placed-terminal file timed out at400s after more than100 passing tests; it is not complete, so no full-suite claim. No new native run: the1992 operator-away gate refused. Acceptance criterion1 remains unmet. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1994, "iteration_id": "Iteration1994", "cycle_id": "RE-C232", "started_utc": "2026-11-14T07:19:46.182419+00:00"} -->
+
+<!-- re-report {"iteration": 1994, "iteration_id": "Iteration1994", "cycle_id": "RE-C232", "outcome": "completed", "body_sha256": "dbbdba06b94feaf539fcbd2d62152a55a507872c95fe80e95d6b1fc574739691"} -->
+# Iteration1994 — Native reply advance matches the fixed port (completed)
+
+Native PID2264 opened the Kotar page under the operator-away gate (idle >1185s). Pre-reply screenshot shows `Доброе утро, Вертас...` and `1. Я слушаю.`; Server `[0x14088DE8]` was valid with an empty `+0x2C4` list and generation active.
+
+Exactly one reply click at300,580 (third and final click in the run) produced the continuation `Так вот. Намедни у нас в храме состоялся великий совет...` with two replies: `1. Мне все это не очень интересно...` and `2. Да, конечно. Продолжайте, учитель.` This matches prior observed page `[12711,15021,12717]`; the pre-page matches `[16546,13649]`. The Server D_Say list stayed empty (head0, keys[]), generation changed0→2, so the pages are Client-side and are not claimed as D_Say-backed.
+
+The fresh l1_3 port consumer (Iteration1993) now opens16546/13649 and advances to12711/15021,12717 with the same texts. Tests: cscript subset55/55 in2.766s, fresh Kotar1/1 in5.263s, restart selection8/8 in31.702s. Full terminal file is not complete (earlier400s timeout). Cleanup true; no owned process; no debugger, text scan or heap reuse. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
