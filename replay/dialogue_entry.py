@@ -22,6 +22,7 @@ evidence/product-iteration-1049.json.
 """
 import math
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -360,6 +361,33 @@ def hero_parameters(world):
              'intelligence', 'wisdom', 'luck')
     return {name.upper(): float(sheet[ATTRIBUTE_DWORDS[name]])
             for name in names}
+
+
+def kotar_initial_world_inputs(pak_scripts):
+    """The packaged fresh-start numeric declarations of the l1_3 Kotar graph.
+
+    Native FUN_140017E0 registers kind0 then sets the declared value. These are
+    the initial inputs, not captured save slots or absent defaults.
+    """
+    required = {'L23_IvlisHome_HelpIvlis', 'Kotar_povtor',
+                'L1_Svetlograd_n1_GetWeapon'}
+    source = pak_scripts.read('scripts\\dialogs_special\\zlato_vars.scr')
+    result = {}
+    for line in source.decode('cp1251').splitlines():
+        tokens = line.partition('//')[0].split()
+        if len(tokens) < 2 or tokens[1] not in required:
+            continue
+        name = tokens[1]
+        if (name in result or len(tokens) != 3 or tokens[0] != 'int'
+                or re.fullmatch(r'[+-]?[0-9]+', tokens[2]) is None):
+            raise ValueError('unsupported initial int declaration: %s' % name)
+        value = int(tokens[2], 10)
+        if not -(1 << 31) <= value < (1 << 31):
+            raise ValueError('initial int outside native signed range: %s' % name)
+        result[name] = float(value)
+    if result.keys() != required:
+        raise ValueError('packaged initial Kotar declarations are incomplete')
+    return result
 
 
 def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,

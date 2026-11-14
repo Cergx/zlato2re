@@ -5978,31 +5978,9 @@ def _kotar_checkpoint_candidate(path, now_tick):
 
 
 def _kotar_initial_world_inputs(pak_scripts):
-    """Load the supported int declarations, not captured slots or absent defaults.
-
-    Native FUN_140017E0 registers kind0 then sets the declared numeric value.
-    This is the initial Kotar subset, not the complete native variable grammar.
-    """
-    import re
-    required = {'L23_IvlisHome_HelpIvlis', 'Kotar_povtor',
-                'L1_Svetlograd_n1_GetWeapon'}
-    source = pak_scripts.read('scripts\\dialogs_special\\zlato_vars.scr')
-    result = {}
-    for line in source.decode('cp1251').splitlines():
-        tokens = line.partition('//')[0].split()
-        if len(tokens) < 2 or tokens[1] not in required:
-            continue
-        name = tokens[1]
-        if (name in result or len(tokens) != 3 or tokens[0] != 'int'
-                or re.fullmatch(r'[+-]?[0-9]+', tokens[2]) is None):
-            raise ValueError('unsupported initial int declaration: %s' % name)
-        value = int(tokens[2], 10)
-        if not -(1 << 31) <= value < (1 << 31):
-            raise ValueError('initial int outside native signed range: %s' % name)
-        result[name] = float(value)
-    if result.keys() != required:
-        raise ValueError('packaged initial Kotar declarations are incomplete')
-    return result
+    """Delegate to the shared packaged fresh-start declaration reader."""
+    from dialogue_entry import kotar_initial_world_inputs
+    return kotar_initial_world_inputs(pak_scripts)
 
 
 def _kotar_initial_dismissal_ready(level, state, presentation):

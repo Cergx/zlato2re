@@ -15,7 +15,8 @@ if _REPLAY not in sys.path:
 
 from dialogue_delivery import DialogueDelivery  # noqa: E402
 from dialogue_entry import (DialogueEntryError,  # noqa: E402
-                            configured_area_save_inputs, level_person_names,
+                            configured_area_save_inputs,
+                            kotar_initial_world_inputs, level_person_names,
                             placed_person_entry)
 from interaction import DialoguePresentation  # noqa: E402
 from host_data import pak_data_dir  # noqa: E402
@@ -510,6 +511,16 @@ class PlacedSession:
     def _evaluate(self, overrides):
         """Evaluate a page privately; nothing published or committed here."""
         live = dict(overrides or {})
+        if (not live and not self.resumed and self.view is None
+                and self.closed_view is None and self.last_reply is None
+                and self.level.casefold() == 'l1_3'
+                and self.target == (284, 68)):
+            # A fresh l1_3 opening starts from the packaged declarations, not
+            # from the configured save's later Kotar values. Native FUN_140017E0
+            # registers these kind0 ints before the first dialogue evaluation;
+            # with the saved values the port opened the death monologue
+            # (10443/13617) instead of the native morning page (16546/13649).
+            live.update(kotar_initial_world_inputs(self.scripts))
         if self.party is not None and 'HeroHasParty' not in live:
             # The native reads the roster count; the configured save value is
             # only the initial positive control, not the live authority.
