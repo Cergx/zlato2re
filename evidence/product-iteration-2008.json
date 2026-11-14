@@ -1,0 +1,50 @@
+{
+ "iteration": 2008,
+ "cycle_id": "RE-C238",
+ "revision": 2,
+ "recorded_utc": "2026-11-14T21:26:00+00:00",
+ "state_integrity": {
+  "recorded_at_iteration": 2008
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "native_run": {
+  "pid": 17308,
+  "run": "runs/20261114T212203.199761Z-input-3356926d",
+  "status": "COMPLETED",
+  "cleanup": "disposable reset true; no owned process"
+ },
+ "saves": {
+  "opening": {
+   "path": "runs/iteration2008-c238/opening.sav",
+   "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+   "bytes": 159522,
+   "equals_baseline": true
+  },
+  "mid": {
+   "path": "runs/iteration2008-c238/mid_close.sav",
+   "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+   "bytes": 159522,
+   "equals_baseline": true
+  },
+  "pre": {
+   "path": "runs/iteration2008-c238/pre_close.sav",
+   "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+   "bytes": 159522,
+   "equals_baseline": true
+  }
+ },
+ "finding": "All three in-dialogue F5 snapshots are byte-identical to the pre-existing baseline slot0 (6c838f...d3438), so F5 did not write during the opening, Page12711 or Page15151. Only the post-close F5 writes a native save. C238 r1/r2 pre/mid states are therefore contaminated by the baseline file and cannot resolve the opening-vs-first-reply persistence edge.",
+ "corrections": [
+  "2006 pre_close and 2007 mid/pre_close are baseline copies, not native pre-close saves",
+  "No valid native pre-close save was captured"
+ ],
+ "not_done": [
+  "Valid pre-close native state",
+  "Persistence edge",
+  "Port timing change"
+ ],
+ "limits": [
+  "Quick-save is unavailable while a dialogue page is open. Existing BT_* decoders only. PORT_ONLY."
+ ]
+}

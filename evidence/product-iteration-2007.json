@@ -1,1 +1,76 @@
-{"iteration":2007,"cycle_id":"RE-C238","revision":1,"recorded_utc":"2026-11-14T21:16:00+00:00","state_integrity":{"recorded_at_iteration":2007},"status":"REPORTED","outcome":"partial","native_run":{"pid":16040,"run":"runs/20261114T211146.502409Z-input-a8d6b3cd","status":"COMPLETED","cleanup":"disposable reset true; no owned process"},"saves":{"mid_close":{"path":"runs/iteration2007-c238/mid_close.sav","bytes":159522,"page":"12711/generation2 before branch"},"pre_close":{"path":"runs/iteration2007-c238/pre_close.sav","bytes":159522,"page":"15151/generation3 before close"},"post_close":null},"decoded":{"wallet_mid":[[18,812,1000],[25,1019,1]],"wallet_pre":[[18,812,1000],[25,1019,1]],"MainQuest_mid":1.0,"MainQuest_pre":1.0},"finding":"The save taken on Page12711 before the branch click already contains the bracelet and MainQuest1; Page15151 and the farewell close add no decoded delta. The reward persists before Page12711, i.e. at or before the first reply/opening. C235's port commits the reward on close, so the port persistence timing is late.","not_done":["Save at opening/generation1 to distinguish opening vs first-reply persistence edge","Port timing consequence/fix"],"limits":["Post-close snapshot missed due menu cleanup. Existing BT_* decoders only. PORT_ONLY."]}
+{
+ "iteration": 2007,
+ "cycle_id": "RE-C238",
+ "revision": 1,
+ "recorded_utc": "2026-11-14T21:16:00+00:00",
+ "state_integrity": {
+  "recorded_at_iteration": 2007
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "native_run": {
+  "pid": 16040,
+  "run": "runs/20261114T211146.502409Z-input-a8d6b3cd",
+  "status": "COMPLETED",
+  "cleanup": "disposable reset true; no owned process"
+ },
+ "saves": {
+  "mid_close": {
+   "path": "runs/iteration2007-c238/mid_close.sav",
+   "bytes": 159522,
+   "page": "12711/generation2 before branch"
+  },
+  "pre_close": {
+   "path": "runs/iteration2007-c238/pre_close.sav",
+   "bytes": 159522,
+   "page": "15151/generation3 before close"
+  },
+  "post_close": null
+ },
+ "decoded": {
+  "wallet_mid": [
+   [
+    18,
+    812,
+    1000
+   ],
+   [
+    25,
+    1019,
+    1
+   ]
+  ],
+  "wallet_pre": [
+   [
+    18,
+    812,
+    1000
+   ],
+   [
+    25,
+    1019,
+    1
+   ]
+  ],
+  "MainQuest_mid": 1.0,
+  "MainQuest_pre": 1.0
+ },
+ "finding": "The save taken on Page12711 before the branch click already contains the bracelet and MainQuest1; Page15151 and the farewell close add no decoded delta. The reward persists before Page12711, i.e. at or before the first reply/opening. C235's port commits the reward on close, so the port persistence timing is late.",
+ "not_done": [
+  "Save at opening/generation1 to distinguish opening vs first-reply persistence edge",
+  "Port timing consequence/fix"
+ ],
+ "limits": [
+  "Post-close snapshot missed due menu cleanup. Existing BT_* decoders only. PORT_ONLY."
+ ],
+ "corrections": [
+  {
+   "field": "pre/branch saves",
+   "reason": "F5 quick-save does not write while a dialogue page is open; the copied slot0 is the pre-existing baseline file",
+   "baseline_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+   "baseline_bytes": 159522,
+   "valid_native_post_save": false,
+   "note": "2006 post_close is a native write (159586) but its header was copied mid-write; 2007 mid/pre are baseline copies, not native pre-close states"
+  }
+ ]
+}

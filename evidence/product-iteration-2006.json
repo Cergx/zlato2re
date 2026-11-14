@@ -1,1 +1,81 @@
-{"iteration":2006,"cycle_id":"RE-C238","revision":1,"recorded_utc":"2026-11-14T21:14:00+00:00","state_integrity":{"recorded_at_iteration":2006},"status":"REPORTED","outcome":"partial","native_run":{"pid":9136,"run":"runs/20261114T210727.224990Z-input-5e7aa3b4","status":"COMPLETED","cleanup":"disposable reset true; no owned process"},"saves":{"pre_close":{"path":"runs/iteration2006-c238/pre_close.sav","bytes":159522,"sha256":"6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438","header_valid":true,"world":839633},"post_close":{"path":"runs/iteration2006-c238/post_close.sav","bytes":159586,"sha256":"6254d1d5b27603eda6113339d6043f5d07f53f0d4086dd38497b0f2a2aa18a6b","header_valid":false,"note":"copied while the second quick-save write was incomplete; world still decodes","world":839633}},"decoded":{"wallet_pre":[[18,812,1000],[25,1019,1]],"wallet_post":[[18,812,1000],[25,1019,1]],"MainQuest_pre":1.0,"MainQuest_post":1.0},"finding":"Both the farewell-page pre-close save and the post-close save already contain the bracelet kind25/ref1019/1 and MainQuest1. The close itself adds no decoded owner/quest delta: the reward was persisted before the farewell close, at or before Page15151 entry. The post-close header is invalid because the file was copied mid-write.","not_done":["Save at Page12711 to locate the exact persistence edge","Post-close save copied after stable write","Port timing consequence"],"limits":["Existing BT_* decoders only; no schema change. PORT_ONLY."]}
+{
+ "iteration": 2006,
+ "cycle_id": "RE-C238",
+ "revision": 1,
+ "recorded_utc": "2026-11-14T21:14:00+00:00",
+ "state_integrity": {
+  "recorded_at_iteration": 2006
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "native_run": {
+  "pid": 9136,
+  "run": "runs/20261114T210727.224990Z-input-5e7aa3b4",
+  "status": "COMPLETED",
+  "cleanup": "disposable reset true; no owned process"
+ },
+ "saves": {
+  "pre_close": {
+   "path": "runs/iteration2006-c238/pre_close.sav",
+   "bytes": 159522,
+   "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+   "header_valid": true,
+   "world": 839633
+  },
+  "post_close": {
+   "path": "runs/iteration2006-c238/post_close.sav",
+   "bytes": 159586,
+   "sha256": "6254d1d5b27603eda6113339d6043f5d07f53f0d4086dd38497b0f2a2aa18a6b",
+   "header_valid": false,
+   "note": "copied while the second quick-save write was incomplete; world still decodes",
+   "world": 839633
+  }
+ },
+ "decoded": {
+  "wallet_pre": [
+   [
+    18,
+    812,
+    1000
+   ],
+   [
+    25,
+    1019,
+    1
+   ]
+  ],
+  "wallet_post": [
+   [
+    18,
+    812,
+    1000
+   ],
+   [
+    25,
+    1019,
+    1
+   ]
+  ],
+  "MainQuest_pre": 1.0,
+  "MainQuest_post": 1.0
+ },
+ "finding": "Both the farewell-page pre-close save and the post-close save already contain the bracelet kind25/ref1019/1 and MainQuest1. The close itself adds no decoded owner/quest delta: the reward was persisted before the farewell close, at or before Page15151 entry. The post-close header is invalid because the file was copied mid-write.",
+ "not_done": [
+  "Save at Page12711 to locate the exact persistence edge",
+  "Post-close save copied after stable write",
+  "Port timing consequence"
+ ],
+ "limits": [
+  "Existing BT_* decoders only; no schema change. PORT_ONLY."
+ ],
+ "corrections": [
+  {
+   "field": "pre/branch saves",
+   "reason": "F5 quick-save does not write while a dialogue page is open; the copied slot0 is the pre-existing baseline file",
+   "baseline_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+   "baseline_bytes": 159522,
+   "valid_native_post_save": true,
+   "note": "2006 post_close is a native write (159586) but its header was copied mid-write; 2007 mid/pre are baseline copies, not native pre-close states"
+  }
+ ]
+}
