@@ -1,1 +1,60 @@
-{"iteration":2015,"cycle_id":"RE-C243","revision":2,"recorded_utc":"2026-11-15T10:11:00+00:00","state_integrity":{"recorded_at_iteration":2015},"status":"REPORTED","outcome":"completed","test_added":"tests/test_native_diary_keyed_records.py","framing":{"BT_DIARY_world":836621,"body_world":836633,"body_length":188,"header":[1,2],"record_stride":88,"records":[{"body_offset":8,"key":482,"child":1,"value":0,"flag":1},{"body_offset":96,"key":482,"child":483,"value":0,"flag":4294967295}],"tail_bytes":4},"resolved_numbers":"Key482=road and key483=road_1 are present as numeric BT_DIARY fields; the r1 literal-string absence was not evidence of missing registrations.","discrepancy":"The native keyed population contains children [1,483] for key482; no root sentinel child=-1 record exists in this BT_DIARY population. The port close path queues root482 child=-1 plus stage482/483. Stage483 matches a native record, but the root request has no counterpart here. Population is identical in baseline and both post-close saves; only date/pointer regions differ. Exact observed gap: native root state may live outside this BT_DIARY population or in an undecoded header/field; no invented mapping.","tests":{"keyed_diary":"3/3 OK 0.032s","diary_surface+keyed+C242+C239":"14/14 OK 0.484s","existing_save_suite":"31/31 OK 1.737s"},"falsification_ledger":["Root child=-1 absent from the two-record BT_DIARY population; location unresolved.","Record0 child1 semantics not decoded beyond numeric fields.","Date/pointer regions differ but are not named.","Full terminal suite incomplete."],"limits":["PORT_ONLY; no product change; no new decoder/schema; no native acquisition. Optimization UNMEASURED."]}
+{
+ "iteration": 2015,
+ "cycle_id": "RE-C243",
+ "revision": 2,
+ "recorded_utc": "2026-11-15T10:11:00+00:00",
+ "state_integrity": {
+  "recorded_at_iteration": 2015
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "test_added": "tests/test_native_diary_keyed_records.py",
+ "framing": {
+  "BT_DIARY_world": 836621,
+  "body_world": 836633,
+  "body_length": 188,
+  "header": [
+   1,
+   2
+  ],
+  "record_stride": 88,
+  "records": [
+   {
+    "body_offset": 8,
+    "key": 482,
+    "child": 1,
+    "value": 0,
+    "flag": 1
+   },
+   {
+    "body_offset": 96,
+    "key": 482,
+    "child": 483,
+    "value": 0,
+    "flag": 4294967295
+   }
+  ],
+  "tail_bytes": 4
+ },
+ "resolved_numbers": "Key482=road and key483=road_1 are present as numeric BT_DIARY fields; the r1 literal-string absence was not evidence of missing registrations.",
+ "discrepancy": "The native keyed population contains children [1,483] for key482; no root sentinel child=-1 record exists in this BT_DIARY population. The port close path queues root482 child=-1 plus stage482/483. Stage483 matches a native record, but the root request has no counterpart here. Population is identical in baseline and both post-close saves; only date/pointer regions differ. Exact observed gap: native root state may live outside this BT_DIARY population or in an undecoded header/field; no invented mapping.",
+ "tests": {
+  "keyed_diary": "3/3 OK 0.032s",
+  "diary_surface+keyed+C242+C239": "14/14 OK 0.484s",
+  "existing_save_suite": "31/31 OK 1.737s"
+ },
+ "falsification_ledger": [
+  "Root child=-1 absent from the two-record BT_DIARY population; location unresolved.",
+  "Record0 child1 semantics not decoded beyond numeric fields.",
+  "Date/pointer regions differ but are not named.",
+  "Full terminal suite incomplete."
+ ],
+ "limits": [
+  "PORT_ONLY; no product change; no new decoder/schema; no native acquisition. Optimization UNMEASURED."
+ ],
+ "corrections": [
+  "Record0 word+4 is the stored root child-count (1), not a child key; the child is record1 key483.",
+  "The root is represented by the stored header at body+8; child=-1 sentinel absence is not a missing-root signal.",
+  "The keyed population agrees with port keys road482/road_1 483."
+ ]
+}
