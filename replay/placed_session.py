@@ -31,6 +31,8 @@ from sef_text import level_inhabitants  # noqa: E402
 from travel import (destination_entry_point, exits_from, load_exits)  # noqa: E402
 import placed_checkpoint  # noqa: E402
 import placed_dialogue  # noqa: E402
+from quest_registration import (DiaryRegistrations, QuestCatalog,  # noqa: E402
+                                QuestRegistrations)
 DEFAULT_LEVEL = 'l93_4'
 DEFAULT_TARGET = (103, 122)
 POLICY = ('PORT_ONLY calculated placed dialogue; the packaged page, replies, '
@@ -914,6 +916,15 @@ class PlacedSession:
 
     def _checkpoint_profile(self, require_owner=False):
         """Select one explicit profile; a mismatch refuses rather than guessing."""
+        if (self.level == 'l1_3' and tuple(self.target) == (284, 68)
+                and self.area_key == 'RL_5'):
+            if self.entry_point is not None:
+                raise PlacedSessionRefused(
+                    'the farewell checkpoint supports only the direct l1_3 target')
+            if require_owner and self.hero_owner is None:
+                raise PlacedSessionRefused(
+                    'no earned calculated Hero owner is available to save')
+            return 'farewell'
         if self.entry_point is not None:
             if self._joint_return_state():
                 return 'joint_return'
@@ -1032,6 +1043,24 @@ class PlacedSession:
                self.OWNER_PROFILE['level'], list(self.OWNER_PROFILE['target']),
                self.OWNER_PROFILE['area_key'], self.level,
                list(self.target), self.area_key))
+
+    def farewell_resource_blobs(self):
+        """The exact placed dialogue and owner sources for the l1_3 farewell."""
+        from dialogue_entry import placed_person_entry
+
+        items, sdb = self._owner_paks()
+        record = placed_person_entry(self.levels, self.scripts, 'l1_3',
+                                     position=(284, 68))
+        blobs = {
+            'levels\\lvl\\l1_3.lvl': self.levels.read('levels\\lvl\\l1_3.lvl'),
+            record['dialogue_member']: self.scripts.read(record['dialogue_member']),
+        }
+        blobs.update(self.save_blobs(self.area_key))
+        blobs.update(self.text_blobs)
+        blobs[r'scripts\inventory\hero_items.inv'] = self.scripts.read(
+            r'scripts\inventory\hero_items.inv')
+        blobs[r'sdb\items\tech_names.sdb'] = sdb.read(r'sdb\items\tech_names.sdb')
+        return blobs
 
     def owner_resource_blobs(self, readonly=False):
         """Base sources needed to decode this calculated Hero owner."""
@@ -1205,7 +1234,7 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'cannot save while a page is open; dismiss or answer it first')
         profile = self._checkpoint_profile(require_owner=True)
-        if self.quest_requests and profile != 'p551':
+        if self.quest_requests and profile not in ('p551', 'farewell'):
             raise PlacedSessionRefused(
                 'the progress checkpoint does not represent committed quest/stage requests')
         # Schema 8 represents stored companion orders; the owner and journey
@@ -1218,7 +1247,28 @@ class PlacedSession:
         target = path or self.checkpoint_path
         if not target:
             raise PlacedSessionRefused('no checkpoint path was selected')
-        if profile == 'joint_return':
+        if profile == 'farewell':
+            diary = getattr(self, 'calculated_diary', None)
+            if diary is None:
+                raise PlacedSessionRefused(
+                    'the farewell checkpoint needs one installed calculated diary')
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the farewell checkpoint does not represent script-person item moves')
+            if self.party is not None or self.party_result is not None \
+                    or self.policy_result is not None \
+                    or self.policy_state.has_orders():
+                raise PlacedSessionRefused(
+                    'the farewell checkpoint does not represent party or order state')
+            items, sdb = self._owner_paks()
+            size = placed_checkpoint.save_farewell_checkpoint(
+                target, self.identity(), self.committed, self.hero_owner,
+                self.farewell_resource_blobs(), self.session_values(),
+                evaluation_digest=self.owner_evaluation_digest(),
+                items_pak=items, sdb_pak=sdb,
+                requests=self.quest_requests, diary=diary,
+                script_owners=self.script_owners)
+        elif profile == 'joint_return':
             identity = dict(self.identity(), entry_point=self.entry_point)
             try:
                 blobs = self.joint_return_resource_blobs(identity)
@@ -1382,7 +1432,9 @@ class PlacedSession:
                 'cannot load while a page is open; dismiss it first')
         payload = placed_checkpoint.read_payload(path)
         profile = placed_checkpoint.document_profile(payload)
-        if self.quest_requests and profile != placed_checkpoint.P551_REQUEST_PROFILE:
+        if self.quest_requests and profile not in (
+                placed_checkpoint.P551_REQUEST_PROFILE,
+                placed_checkpoint.FAREWELL_PROFILE):
             raise PlacedSessionRefused(
                 'the live quest/stage requests are not representable by this checkpoint')
         if self.policy_state.has_orders() and profile not in (
@@ -1394,6 +1446,54 @@ class PlacedSession:
             # carry the live map, so loading them beside it refuses.
             raise PlacedSessionRefused(
                 'the checkpoint schema does not represent stored ally orders')
+        if profile == placed_checkpoint.FAREWELL_PROFILE:
+            identity = placed_checkpoint.read_farewell_identity(payload)
+            items, sdb = self._owner_paks()
+            try:
+                blobs = self.farewell_resource_blobs()
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'farewell sources refused: %s' % exc) from exc
+            try:
+                committed, owner, requests, diary = (
+                    placed_checkpoint.decode_farewell_checkpoint(
+                        payload, identity, blobs, self.session_values(),
+                        self.owner_evaluation_digest(), items, sdb))
+                catalog = QuestCatalog.from_pak(sdb)
+                rows = diary.storyline_rows(catalog)
+            except placed_checkpoint.PlacedCheckpointError as exc:
+                raise PlacedSessionRefused(
+                    'farewell checkpoint refused: %s' % exc) from exc
+            except (OSError, KeyError, ValueError, TypeError) as exc:
+                raise PlacedSessionRefused(
+                    'farewell diary source refused: %s' % exc) from exc
+            self.level = identity['level']
+            self.target = tuple(identity['target'])
+            self.entry_point = None
+            self.committed = committed
+            self.hero_owner = owner
+            self.script_owners = {}
+            self.party = None
+            self.party_result = None
+            self.policy_state = AllyPolicyState()
+            self.policy_result = None
+            self.quest_requests = list(requests)
+            self.calculated_quests = QuestRegistrations(tuple(diary.roots), ())
+            self.calculated_diary = diary
+            self.calculated_diary_rows = rows
+            self._loaded_farewell = True
+            self.checkpoint_path = path
+            self.resumed = True
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
+            return committed
         if profile == placed_checkpoint.JOINT_RETURN_PROFILE:
             if not self.allow_journey:
                 raise PlacedSessionRefused(

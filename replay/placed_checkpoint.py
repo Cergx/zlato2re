@@ -22,7 +22,7 @@ import json
 import os
 import tempfile
 
-from cs_dialogue import RS_QUEST_ENABLE, RS_STAGE_ENABLE
+from cs_dialogue import RS_QUEST_ENABLE, RS_STAGE_ENABLE, RS_STORYLINE_ENABLE
 
 SCHEMA = 2
 PROFILE = 'calculated-placed-guardian-closed-progress-v2'
@@ -1729,6 +1729,239 @@ def save_scalar_return_checkpoint(path, identity, committed, resource_blobs,
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.placed-scalar-return-checkpoint-',
+                                     suffix='.tmp', dir=directory)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(payload)
+
+
+
+FAREWELL_SCHEMA = 14
+FAREWELL_PROFILE = 'calculated-placed-farewell-closed-progress-v1'
+FAREWELL_POINT = {'level': 'l1_3', 'target': [284, 68],
+                  'area_key': 'RL_5', 'seed': 12345}
+FAREWELL_COMMITTED = {'Kotar_povtor': 1.0,
+                      'L1_Svetlograd_s1_MainQuest': 1.0}
+FAREWELL_ITEMS = ((18, 812, 1000, 3221225472, 100000000),
+                  (25, 1019, 1, 40, 1))
+FAREWELL_REQUESTS = (
+    {'command_id': RS_STORYLINE_ENABLE, 'reference': 'road'},
+    {'command_id': RS_STAGE_ENABLE, 'reference': 'road',
+     'stage_reference': 'road_1'},
+)
+FAREWELL_ROOT = {
+    'key': 482, 'value_word': 0, 'flag_word': 1, 'selector': 255,
+    'date_words': [1124, 5, 11], 'children': [483],
+    'completed_children': [], 'end_date_words': None,
+}
+
+
+def _farewell_requests_block(requests):
+    if not isinstance(requests, (list, tuple)) or len(requests) != 2:
+        raise PlacedCheckpointError(
+            'the farewell checkpoint needs the exact two carried requests')
+    rows = []
+    for request in requests:
+        if not isinstance(request, dict):
+            raise PlacedCheckpointError('farewell request is not an object')
+        _keys(request, tuple(FAREWELL_REQUESTS[0]) if request.get('command_id')
+              == RS_STORYLINE_ENABLE else tuple(FAREWELL_REQUESTS[1]),
+              'farewell request')
+        rows.append(dict(request))
+    if tuple(rows) != FAREWELL_REQUESTS:
+        raise PlacedCheckpointError(
+            'farewell requests are not the exact authored road pair')
+    return [dict(row) for row in rows]
+
+
+def _farewell_diary_block(diary):
+    from quest_registration import DiaryRegistrations
+    if not isinstance(diary, DiaryRegistrations) or len(diary.roots) != 1:
+        raise PlacedCheckpointError(
+            'the farewell checkpoint needs one calculated diary root')
+    root = diary.roots[0]
+    block = {
+        'key': root.key, 'value_word': root.value_word,
+        'flag_word': root.flag_word, 'selector': root.selector,
+        'date_words': list(root.date_words),
+        'children': list(root.children),
+        'completed_children': list(root.completed_children),
+        'end_date_words': (None if root.end_date_words is None
+                           else list(root.end_date_words)),
+    }
+    if block != FAREWELL_ROOT:
+        raise PlacedCheckpointError(
+            'the calculated diary is not the exact farewell root/child state')
+    return {'root': block, 'pending': []}
+
+
+def _decode_farewell_diary_block(block):
+    from quest_registration import DiaryRegistrations, RegisteredQuest
+    _keys(block, ('root', 'pending'), 'farewell diary')
+    if block['pending'] != []:
+        raise PlacedCheckpointError('farewell diary pending requests must be empty')
+    root = block['root']
+    _keys(root, ('key', 'value_word', 'flag_word', 'selector', 'date_words',
+                 'children', 'completed_children', 'end_date_words'),
+          'farewell diary root')
+    if root != FAREWELL_ROOT:
+        raise PlacedCheckpointError(
+            'farewell diary root is not the authored root/child state')
+    decoded = RegisteredQuest(482, 0, 1, 255, (1124, 5, 11), (483,), (),
+                              None)
+    return DiaryRegistrations((decoded,))
+
+
+def encode_farewell_checkpoint(identity, committed, owner, resource_blobs,
+                               session_values, evaluation_digest, items_pak,
+                               sdb_pak, requests, diary, script_owners=None):
+    if _owner_identity_block(identity) != FAREWELL_POINT:
+        raise PlacedCheckpointError(
+            'the farewell checkpoint supports only l1_3 at [284, 68]')
+    if _owner_committed_block(committed) != FAREWELL_COMMITTED:
+        raise PlacedCheckpointError(
+            'the farewell committed overrides are not the earned close state')
+    if _script_owners_block(script_owners or {}, sdb_pak):
+        raise PlacedCheckpointError(
+            'the farewell checkpoint cannot carry script-person item moves')
+    document = {
+        'schema': FAREWELL_SCHEMA,
+        'profile': FAREWELL_PROFILE,
+        'boundary': 'closed',
+        'identity': _owner_identity_block(identity),
+        'committed': _owner_committed_block(committed),
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': _script_owners_block(script_owners or {}, sdb_pak),
+        'requests': _farewell_requests_block(requests),
+        'diary': _farewell_diary_block(diary),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_farewell_identity(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner',
+                     'script_owners', 'requests', 'diary'), 'checkpoint')
+    if document['schema'] != FAREWELL_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != FAREWELL_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    identity = _owner_identity_block(document['identity'])
+    if identity != FAREWELL_POINT:
+        raise PlacedCheckpointError(
+            'farewell checkpoint identity is not l1_3 at [284, 68]')
+    return identity
+
+
+def _decode_farewell_document(payload, expected_identity, resource_blobs,
+                              expected_session, evaluation_digest, items_pak,
+                              sdb_pak):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner',
+                     'script_owners', 'requests', 'diary'), 'checkpoint')
+    if document['schema'] != FAREWELL_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != FAREWELL_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    if _owner_identity_block(document['identity']) != FAREWELL_POINT:
+        raise PlacedCheckpointError('farewell checkpoint identity is unsupported')
+    if _owner_identity_block(document['identity']) != _owner_identity_block(
+            expected_identity):
+        raise PlacedCheckpointError(
+            'checkpoint farewell identity does not match the requested target')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the configured packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    committed = _owner_committed_block(document['committed'])
+    if committed != FAREWELL_COMMITTED:
+        raise PlacedCheckpointError(
+            'farewell committed overrides are not the earned close state')
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    items = tuple((item.kind, item.item_reference, item.amount,
+                   item.raw_flags, item.stack_limit)
+                  for item in owner.current_owner.items)
+    if items != FAREWELL_ITEMS:
+        raise PlacedCheckpointError(
+            'farewell Hero owner is not the exact earned bracelet state')
+    script_owners = _decode_script_owners_block(
+        document['script_owners'], sdb_pak)
+    if script_owners:
+        raise PlacedCheckpointError(
+            'the farewell checkpoint cannot carry script-person item moves')
+    requests = _farewell_requests_block(document['requests'])
+    diary = _decode_farewell_diary_block(document['diary'])
+    return document, committed, owner, script_owners, requests, diary
+
+
+def decode_farewell_checkpoint(payload, expected_identity, resource_blobs,
+                               expected_session, evaluation_digest, items_pak,
+                               sdb_pak):
+    _document, committed, owner, _script_owners, requests, diary = (
+        _decode_farewell_document(
+            payload, expected_identity, resource_blobs, expected_session,
+            evaluation_digest, items_pak, sdb_pak))
+    return committed, owner, requests, diary
+
+
+def decode_farewell_checkpoint_info(payload, expected_identity, resource_blobs,
+                                    expected_session, evaluation_digest,
+                                    items_pak, sdb_pak):
+    return _decode_farewell_document(
+        payload, expected_identity, resource_blobs, expected_session,
+        evaluation_digest, items_pak, sdb_pak)
+
+
+def save_farewell_checkpoint(path, identity, committed, owner, resource_blobs,
+                             session_values, evaluation_digest, items_pak,
+                             sdb_pak, requests, diary, script_owners=None):
+    path = resolve_path(path)
+    payload = encode_farewell_checkpoint(
+        identity, committed, owner, resource_blobs, session_values,
+        evaluation_digest, items_pak, sdb_pak, requests, diary,
+        script_owners=script_owners)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.placed-farewell-checkpoint-',
                                      suffix='.tmp', dir=directory)
     try:
         with os.fdopen(fd, 'wb') as stream:

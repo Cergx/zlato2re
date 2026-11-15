@@ -133,10 +133,12 @@ class PlacedTerminalSession(PlacedSession):
         self.calculated_quests, self.calculated_diary, self.calculated_diary_rows = prepared
 
     def resume(self, *args, **kwargs):
+        self._loaded_farewell = False
         result = super().resume(*args, **kwargs)
-        self.calculated_quests = None
-        self.calculated_diary = None
-        self.calculated_diary_rows = ()
+        if not self._loaded_farewell:
+            self.calculated_quests = None
+            self.calculated_diary = None
+            self.calculated_diary_rows = ()
         return result
 
     def restart(self, open_page=True):
@@ -1605,10 +1607,15 @@ class PlacedTerminalSession(PlacedSession):
             print(self.walk_status(), file=stdout)
             opened = None
             self._print_walk_opened = False
+        elif self.resumed and getattr(self, 'calculated_diary', None) is not None:
+            print('Resumed closed calculated diary; no page auto-opened. '
+                  'Use diary, open or restart.', file=stdout)
+            opened = None
         else:
             try:
                 opened = self.open()
-            except (DialogueEntryError, PlacedSessionRefused, OSError, KeyError) as exc:
+            except (DialogueEntryError, UnsupportedDialogueScript,
+                    PlacedSessionRefused, OSError, KeyError) as exc:
                 print('Refused: %s; state unchanged.' % exc, file=stdout)
                 opened = None
         if opened is not None and self.view is not None:
@@ -2134,6 +2141,17 @@ def main(argv=None):
     x = DEFAULT_TARGET[0] if args.x is None else args.x
     y = DEFAULT_TARGET[1] if args.y is None else args.y
     area_key = 'RL_5' if args.area_key is None else args.area_key
+    if args.resume_checkpoint and not explicit_context:
+        try:
+            payload = placed_checkpoint.read_payload(args.resume_checkpoint)
+            if (placed_checkpoint.document_profile(payload)
+                    == placed_checkpoint.FAREWELL_PROFILE):
+                stored = placed_checkpoint.read_farewell_identity(payload)
+                level = stored['level']
+                x, y = stored['target']
+                area_key = stored['area_key']
+        except (OSError, ValueError, placed_checkpoint.PlacedCheckpointError):
+            pass
     if args.resume_checkpoint and not explicit_context and args.walk:
         try:
             payload = placed_checkpoint.read_payload(args.resume_checkpoint)
