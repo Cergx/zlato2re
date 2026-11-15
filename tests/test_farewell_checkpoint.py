@@ -237,6 +237,160 @@ class TestFarewellCheckpoint(unittest.TestCase):
             self.assertEqual(session.calculated_diary.roots[0].children, (483,))
             self.assertNotIn('Traceback', out.getvalue())
 
+    def test_actual_main_writer_fault_and_distinct_process_passive_startup(self):
+        import re
+        import replay.placed_terminal as terminal
+        holder = {}
+        choice_rows = []
+        writer_boundary = []
+        old = {}
+        armed = [False]
+
+        class SaveDriver:
+            def __init__(self, out):
+                self.out = out
+                self.stage = 0
+
+            def _choice(self, text):
+                line = [row for row in text.splitlines()
+                        if row.startswith('Choices:')][-1]
+                ordinal, key = re.findall(r'choose (\d+)=(\d+)', line)[0]
+                choice_rows.append((ordinal, int(key)))
+                return 'choose %s\n' % ordinal
+
+            def _state(self):
+                session = holder['session']
+                return json.loads(json.dumps({
+                    'view': session.view, 'closed_view': session.closed_view,
+                    'committed': session.committed,
+                    'quest_requests': session.quest_requests,
+                    'owner': session._owner_json(),
+                    'script_owners': session.script_owners,
+                    'calculated_quests': repr(session.calculated_quests),
+                    'calculated_diary': repr(session.calculated_diary),
+                    'calculated_diary_rows': repr(session.calculated_diary_rows),
+                    'party': session.party_json(),
+                    'party_result': session.party_result,
+                    'policy_state': session.policy_state.stored(),
+                    'policy_result': session.policy_result,
+                    'identity': session.identity(),
+                    'resumed': session.resumed,
+                    'checkpoint_path': session.checkpoint_path,
+                }, default=repr, sort_keys=True))
+
+            def readline(self):
+                text = self.out.getvalue()
+                if self.stage == 0:
+                    assert 'Page 16546' in text
+                    self.stage = 1
+                    return self._choice(text)
+                if self.stage == 1:
+                    assert 'Page 12711' in text
+                    self.stage = 2
+                    return self._choice(text)
+                if self.stage == 2:
+                    assert 'Page 15151' in text
+                    self.stage = 3
+                    return self._choice(text)
+                if self.stage == 3:
+                    assert 'Closed the conversation' in text
+                    writer_boundary.append(('before_first_save', self._state()))
+                    self.stage = 4
+                    return 'save %s\n' % target
+                if self.stage == 4:
+                    assert text.count('Saved ') == 1
+                    old['bytes'] = Path(target).read_bytes()
+                    old['path'] = holder['session'].checkpoint_path
+                    writer_boundary.append(('before_fault', self._state()))
+                    armed[0] = True
+                    self.stage = 5
+                    return 'save %s\n' % target
+                if self.stage == 5:
+                    assert 'Refused: injected replace; state unchanged.' in text
+                    writer_boundary.append(('after_fault', self._state()))
+                    assert Path(target).read_bytes() == old['bytes']
+                    assert holder['session'].checkpoint_path == old['path']
+                    self.stage = 6
+                    return 'save %s\n' % target
+                if self.stage == 6:
+                    assert text.count('Saved ') == 2
+                    self.stage = 7
+                    return 'quit\n'
+                raise AssertionError('driver stage overflow')
+
+        original_replace = placed_checkpoint.os.replace
+        original_run = terminal.PlacedTerminalSession.run
+
+        def fail_replace(src, dst):
+            if armed[0]:
+                armed[0] = False
+                placed_checkpoint.os.replace = original_replace
+                raise OSError('injected replace')
+            return original_replace(src, dst)
+
+        def observed_run(session, stdin=None, stdout=None):
+            stdout = sys.stdout if stdout is None else stdout
+            holder['session'] = session
+            return original_run(session, stdin=SaveDriver(stdout), stdout=stdout)
+
+        with tempfile.TemporaryDirectory(dir=ROOT / 'runs') as directory:
+            target = os.path.join(directory, 'joined.sav')
+            out = io.StringIO()
+            with mock.patch.object(terminal.PlacedTerminalSession, 'run',
+                                   observed_run), \
+                    mock.patch.object(placed_checkpoint.os, 'replace',
+                                      side_effect=fail_replace), \
+                    mock.patch.object(sys, 'stdin', io.StringIO('')), \
+                    mock.patch.object(sys, 'stdout', out):
+                code = terminal.main(['--level', 'l1_3', '--x', '284',
+                                      '--y', '68'])
+            self.assertEqual(code, 0)
+            self.assertEqual([key for _ordinal, key in choice_rows],
+                             [13649, 15021, 13699])
+            self.assertEqual(writer_boundary[1][1], writer_boundary[2][1])
+            self.assertEqual(Path(target).read_bytes(), old['bytes'])
+            document = json.loads(Path(target).read_text(encoding='utf-8'))
+            self.assertEqual(document['profile'],
+                             placed_checkpoint.FAREWELL_PROFILE)
+            env = {**os.environ,
+                   'PYTHONPATH': os.path.join(ROOT, 'replay')}
+            result = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal',
+                 '--resume-checkpoint', target],
+                input='inspect\ndiary\ndiary\nopen\ndiary\nrestart\n'
+                      'diary\nchoose 1\nquit\n',
+                text=True, capture_output=True, cwd=ROOT, env=env, timeout=90)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        line = next(row for row in result.stdout.splitlines()
+                    if '{"identity"' in row)
+        passive = json.loads(line[line.index('{'):])
+        self.assertTrue(passive['resumed'])
+        self.assertIsNone(passive['page'])
+        self.assertEqual(passive['checkpoint_identity'], {
+            'level': 'l1_3', 'target': [284, 68], 'area_key': 'RL_5',
+            'seed': 12345})
+        self.assertEqual(passive['committed_overrides'], {
+            'Kotar_povtor': 1.0, 'L1_Svetlograd_s1_MainQuest': 1.0})
+        self.assertEqual(passive['quest_requests'], [
+            {'command_id': 117440516, 'reference': 'road'},
+            {'command_id': 117440513, 'reference': 'road',
+             'stage_reference': 'road_1'}])
+        self.assertEqual([(item['kind_u32'], item['item_reference'],
+                           item['amount'])
+                          for item in passive['current_owner']['items']],
+                         [(18, 812, 1000), (25, 1019, 1)])
+        self.assertEqual(passive['calculated_diary']['pending'], [])
+        root = passive['calculated_diary']['roots'][0]
+        self.assertEqual((root['key'], root['value_word'], root['flag_word'],
+                          root['selector'], root['date_words'], root['children'],
+                          root['completed_children']),
+                         (482, 0, 1, 255, [1124, 5, 11], [483], []))
+        self.assertIn('title=Дорога в Марвию', result.stdout)
+        self.assertEqual(result.stdout.count('root key=482'), 3)
+        self.assertIn('Restarted at l1_3', result.stdout)
+        self.assertEqual(result.stdout.count('state: empty'), 1)
+        self.assertIn('Page 12711', result.stdout)
+
     def test_wrong_profile_malformed_and_open_page_loads_refuse_without_change(self):
         saved = earn()
         with tempfile.TemporaryDirectory(dir=ROOT / 'runs') as directory:

@@ -1,21 +1,25 @@
-<!-- re-reports {"cycle_id":"RE-C245","revision":1,"review_baseline":2024,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C245","revision":2,"review_baseline":2026,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C245 r1/G5/N4 — ordinary fresh Kotar farewell durable continuity.
-Baseline/review_baseline2024; next2025, review by2028/before2029.
-No C245 starts yet. N4 is a maximum; hard cycle ceiling10.
+RE-C245 r2/G5/N3 — ordinary fresh Kotar farewell durable continuity.
+Baseline2024 retained; review_baseline2026; next2027, review by2029/before2030.
+Two COMPLETED starts2025–2026 count; cycle2/10; eight ceiling starts remain.
 
-C244 CLOSED COMPLETED at2018–2024, seven completed starts/finalr5.
-Verbatim final plan and all canonical starts/reports/corrections were archived
-and byte/hash verified BEFORE this reset in reviews/archive/RE-C244/.
-Late begins2020–2022 remain disclosed there; no accounting was dropped.
-Review reviews/review-RE-C244-r5-close.md; closure reviews/archive/RE-C244/closure.json.
-Transition reviews/transitions/RE-C244-r5-to-RE-C245.receipt.json.
+Same-cycle revise_approach; no close, report reset, successor or reporter.
+Verbatim r1 plan and these pre-revision reports archived and byte/hash verified
+in reviews/archive/RE-C245/ before replacement. All starts/report bodies below
+remain verbatim; original acceptance unchanged. Review reviews/review-RE-C245-r1.md.
+Receipt reviews/transitions/RE-C245-r1-to-r2.json; default verifies bridge and
+verify-revision, aligns factual STATE and runs revise, NOT activate.
 
-Default verifies bridge+verify-transition, aligns factual STATE, activates, then
-awaits one verified C244 reporter before C245 RE. Pending gates parent-owned.
-PORT_ONLY; native Journal/timing/world UNKNOWN; optimization UNMEASURED;
+Review correction:2026 acceptance labels are partial, not joined completion.
+Direct literal-key earn/save and split readers do not prove emitted-choice main
+writer/exact passive startup. Startup root counts do not prove whole diary/state
+equality; literal choose1 is not parsed fresh input. Writer live-state and reader
+byte boundary comparisons and named alias-free refusal cases remain unjoined.
+Reader fault is post-decode/pre-catalog-call, not consumed-catalog failure.
+PORT_ONLY; native save/Journal/timing/world UNKNOWN; optimization UNMEASURED.
 project_complete:false. STOP/mode/owner/roles unchanged.
 
 <!-- re-start {"iteration": 2025, "iteration_id": "Iteration2025", "cycle_id": "RE-C245", "started_utc": "2026-11-15T13:07:07.394599+00:00"} -->
@@ -44,4 +48,16 @@ Reader fault: during terminal `load`, `QuestCatalog.from_pak` raised one OSError
 Also verified: wrong-profile JSON and malformed bytes refuse without moving identity, committed overrides, requests, diary or owner; active-page load refuses by name. Distinct-process `--resume-checkpoint` now continues after restart through Page16546, empty diary, and a fresh `choose 1` to Page12711.
 
 Tests: farewell6/6 in23.646s. Limits: reader fault is in-process, not an OS-child preload; `checkpoint-info` display for schema14 and a broader malformed/resource matrix remain; no native save/world/timing parity; full suite unrun. PORT_ONLY; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2027, "iteration_id": "Iteration2027", "cycle_id": "RE-C245", "started_utc": "2026-11-15T13:25:00.721407+00:00"} -->
+
+<!-- re-report {"iteration": 2027, "iteration_id": "Iteration2027", "cycle_id": "RE-C245", "outcome": "completed", "body_sha256": "dc2d1bbc02132cd4b157205dfbe7934c1f1aefd970205900d06afd9d4eabc83d"} -->
+# Iteration2027 — joined earned Save and passive startup restore (completed)
+
+The passive `inspect` body now includes installed calculated roots/pending and localized rows. A joined actual-main test parses emitted `Choices` [13649,15021,13699], earns the farewell, saves once, then reaches a real `os.replace` failure during the second Save. The exact replace callable is restored before raise; the terminal catch prints the refusal; frozen live state, old checkpoint bytes and adopted path are unchanged; an immediate identical Save writes one valid schema14 document.
+
+A distinct actual-main process resumes that document from default `l93_4`. Before any open it passively inspects: `resumed=true`, `page=null`, identity l1_3/[284,68], Kotar_povtor1/MainQuest1, exact two road requests, owner812x1000+1019x1, pending empty, root482 child483 selector255 date[1124,5,11], localized title. Three diary bodies follow, the post-close open refuses by name, restart returns Page16546 with empty diary, and parsed `choose 1` opens Page12711.
+
+Tests: farewell7/7 in27.173s; native diary/root16/16 in25.632s. Remaining limits: writer and reader fault proofs are in-process; consumer startup is a distinct OS process; schema14 `checkpoint-info` display absent; no broad malformed/resource matrix; no native save/world/timing parity; full suite unrun. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->

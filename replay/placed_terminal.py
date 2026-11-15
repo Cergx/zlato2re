@@ -652,6 +652,32 @@ class PlacedTerminalSession(PlacedSession):
             'script_owners': {person: dict(sorted(rows.items()))
                               for person, rows in
                               sorted(self.script_owners.items())},
+            'calculated_diary': (None if getattr(self, 'calculated_diary', None)
+                                 is None else {
+                'roots': [{
+                    'key': root.key, 'value_word': root.value_word,
+                    'flag_word': root.flag_word, 'selector': root.selector,
+                    'date_words': list(root.date_words),
+                    'children': list(root.children),
+                    'completed_children': list(root.completed_children),
+                    'end_date_words': (None if root.end_date_words is None
+                                       else list(root.end_date_words)),
+                } for root in self.calculated_diary.roots],
+                'pending': [{
+                    'key': request.key, 'child_key': request.child_key,
+                    'value_word': request.value_word,
+                    'flag_word': request.flag_word,
+                    'date_words': list(request.date_words),
+                    'end_date_words': (None if request.end_date_words is None
+                                       else list(request.end_date_words)),
+                } for request in self.calculated_quests.pending],
+            }),
+            'calculated_diary_rows': [{
+                'key': row.key, 'title': row.title,
+                'descriptions': list(row.descriptions),
+                'partition_word': row.partition_word,
+                'date_text': row.date_text,
+            } for row in getattr(self, 'calculated_diary_rows', ())],
             'last_reply': self.last_reply,
             'published': None if self.published is None else {
                 'phrase_key': self.published[0],
