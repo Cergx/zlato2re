@@ -1,24 +1,26 @@
-<!-- re-reports {"cycle_id":"RE-C245","revision":2,"review_baseline":2026,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C245","revision":3,"review_baseline":2027,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C245 r2/G5/N3 — ordinary fresh Kotar farewell durable continuity.
-Baseline2024 retained; review_baseline2026; next2027, review by2029/before2030.
-Two COMPLETED starts2025–2026 count; cycle2/10; eight ceiling starts remain.
+RE-C245 r3/G5/N3 — ordinary fresh Kotar farewell durable continuity.
+Baseline2024 retained; review_baseline2027; next2028, review by2030/before2031.
+Three COMPLETED starts2025–2027 count; cycle3/10; seven ceiling starts remain.
 
 Same-cycle revise_approach; no close, report reset, successor or reporter.
-Verbatim r1 plan and these pre-revision reports archived and byte/hash verified
-in reviews/archive/RE-C245/ before replacement. All starts/report bodies below
-remain verbatim; original acceptance unchanged. Review reviews/review-RE-C245-r1.md.
-Receipt reviews/transitions/RE-C245-r1-to-r2.json; default verifies bridge and
+Verbatim r2 plan and pre-revision reports archived and byte/hash verified under
+reviews/archive/RE-C245/ before replacement. All start/report bodies below
+remain verbatim; original acceptance unchanged. Review reviews/review-RE-C245-r2.md.
+Receipt reviews/transitions/RE-C245-r2-to-r3.json; default verifies bridge and
 verify-revision, aligns factual STATE and runs revise, NOT activate.
 
-Review correction:2026 acceptance labels are partial, not joined completion.
-Direct literal-key earn/save and split readers do not prove emitted-choice main
-writer/exact passive startup. Startup root counts do not prove whole diary/state
-equality; literal choose1 is not parsed fresh input. Writer live-state and reader
-byte boundary comparisons and named alias-free refusal cases remain unjoined.
-Reader fault is post-decode/pre-catalog-call, not consumed-catalog failure.
+Review correction2027: emitted-choice main writer/Save and exact passive first-root
+startup improved; original acceptance1–3 remains PARTIAL. Joined writer has no
+in-session Load; child counts roots, not complete diary/state pairs/localized rows;
+fresh choose1 is literal. Reader bytes are checked after run, not at fault catch.
+Wrong/malformed snapshots alias mutable fields; open-page refusal is bare raises;
+resource-mismatch case absent. Catalog edge is post-decode/pre-real-catalog-call.
+Finish this same lifecycle once, not a new proof campaign. Prior canonical claims
+below remain verbatim and are qualified by this explicit correction.
 PORT_ONLY; native save/Journal/timing/world UNKNOWN; optimization UNMEASURED.
 project_complete:false. STOP/mode/owner/roles unchanged.
 
@@ -60,4 +62,18 @@ The passive `inspect` body now includes installed calculated roots/pending and l
 A distinct actual-main process resumes that document from default `l93_4`. Before any open it passively inspects: `resumed=true`, `page=null`, identity l1_3/[284,68], Kotar_povtor1/MainQuest1, exact two road requests, owner812x1000+1019x1, pending empty, root482 child483 selector255 date[1124,5,11], localized title. Three diary bodies follow, the post-close open refuses by name, restart returns Page16546 with empty diary, and parsed `choose 1` opens Page12711.
 
 Tests: farewell7/7 in27.173s; native diary/root16/16 in25.632s. Remaining limits: writer and reader fault proofs are in-process; consumer startup is a distinct OS process; schema14 `checkpoint-info` display absent; no broad malformed/resource matrix; no native save/world/timing parity; full suite unrun. PORT_ONLY; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2028, "iteration_id": "Iteration2028", "cycle_id": "RE-C245", "started_utc": "2026-11-15T13:34:27.881830+00:00"} -->
+
+<!-- re-report {"iteration": 2028, "iteration_id": "Iteration2028", "cycle_id": "RE-C245", "outcome": "completed", "body_sha256": "6d5aad55e076999214670113a556bc55ce31992e849c2f42bf8fc3edd6b06447"} -->
+# Iteration2028 — joined earned durability lifecycle (completed)
+
+No product change. The joined actual-main writer now completes the whole saved lifecycle: parsed Choices earn the farewell, one Save succeeds, a real `os.replace` fault leaves live state/bytes/path unchanged and the identical Save retries to one valid document, `restart` returns fresh Kotar, `dismiss` produces a differing fresh closed state, and an ordinary `load` of the same document decodes and restores the earned owner/scalars/requests/root. Repeated diary reads are equal, open refuses by name, and the next read preserves the installed body.
+
+Distinct-process startup is now driven interactively. Two passive `inspect` bodies before open and after the named refusal compare exactly; the document has exactly one root and the exact localized title/description/date; three rooted diary bodies are equal; restart is empty; the fresh emitted `Choices` mapping is parsed and its ordinal executed to Page12711.
+
+Atomicity evidence was tightened: the reader catch itself asserts unchanged checkpoint bytes; wrong-profile, malformed, one changed resource fingerprint and active-page refusals each compare a declared 25-key alias-free state map before/after.
+
+Tests: farewell7/7 in29.663s; native diary/root16/16 in25.730s. Limits: actual-main writer and reader fault are in-process while startup is a distinct OS process; no schema14 checkpoint-info display or broad malformed matrix; no native save/world/timing parity; full suite unrun. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->

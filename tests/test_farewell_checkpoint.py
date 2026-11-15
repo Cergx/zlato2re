@@ -182,6 +182,7 @@ class TestFarewellCheckpoint(unittest.TestCase):
                     if self.stage == 2:
                         assert ('Refused: farewell diary source refused: injected '
                                 'catalog source failure; state unchanged.' in text)
+                        assert Path(path).read_bytes() == before_bytes
                         boundary.append(('after', frozen()))
                         self.stage = 3
                         return 'load %s\n' % path
@@ -315,6 +316,32 @@ class TestFarewellCheckpoint(unittest.TestCase):
                 if self.stage == 6:
                     assert text.count('Saved ') == 2
                     self.stage = 7
+                    return 'restart\n'
+                if self.stage == 7:
+                    assert text.count('Page 16546') == 2
+                    self.stage = 8
+                    return 'dismiss\n'
+                if self.stage == 8:
+                    assert 'Dismissed; the page is closed.' in text
+                    self.stage = 9
+                    return 'load %s\n' % target
+                if self.stage == 9:
+                    assert ('Resumed committed: Kotar_povtor=1, '
+                            'L1_Svetlograd_s1_MainQuest=1.' in text)
+                    self.stage = 10
+                    return 'diary\n'
+                if self.stage == 10:
+                    assert text.count('root key=482') == 1
+                    self.stage = 11
+                    return 'open\n'
+                if self.stage == 11:
+                    assert ('Refused: path produced neither D_Say nor close '
+                            'request; state unchanged.' in text)
+                    self.stage = 12
+                    return 'diary\n'
+                if self.stage == 12:
+                    assert text.count('root key=482') == 2
+                    self.stage = 13
                     return 'quit\n'
                 raise AssertionError('driver stage overflow')
 
@@ -349,21 +376,58 @@ class TestFarewellCheckpoint(unittest.TestCase):
                              [13649, 15021, 13699])
             self.assertEqual(writer_boundary[1][1], writer_boundary[2][1])
             self.assertEqual(Path(target).read_bytes(), old['bytes'])
+            writer_text = out.getvalue()
+            self.assertIn('Resumed committed: Kotar_povtor=1, '
+                          'L1_Svetlograd_s1_MainQuest=1.', writer_text)
+            self.assertEqual(writer_text.count('root key=482'), 2)
+            self.assertIn('Refused: path produced neither D_Say nor close '
+                          'request; state unchanged.', writer_text)
             document = json.loads(Path(target).read_text(encoding='utf-8'))
             self.assertEqual(document['profile'],
                              placed_checkpoint.FAREWELL_PROFILE)
             env = {**os.environ,
                    'PYTHONPATH': os.path.join(ROOT, 'replay')}
-            result = subprocess.run(
+            proc = subprocess.Popen(
                 [sys.executable, '-m', 'replay.placed_terminal',
                  '--resume-checkpoint', target],
-                input='inspect\ndiary\ndiary\nopen\ndiary\nrestart\n'
-                      'diary\nchoose 1\nquit\n',
-                text=True, capture_output=True, cwd=ROOT, env=env, timeout=90)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        line = next(row for row in result.stdout.splitlines()
-                    if '{"identity"' in row)
-        passive = json.loads(line[line.index('{'):])
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE, text=True, bufsize=1,
+                cwd=ROOT, env=env)
+            proc.stdin.write('inspect\ndiary\ndiary\nopen\ninspect\n'
+                             'diary\nrestart\ndiary\n')
+            proc.stdin.flush()
+            lines = []
+            fresh_choice = None
+            while True:
+                line = proc.stdout.readline()
+                if not line:
+                    break
+                lines.append(line)
+                if line.startswith('Choices:'):
+                    fresh_choice = re.findall(r'choose (\d+)=(\d+)', line)[0]
+                    proc.stdin.write('choose %s\n' % fresh_choice[0])
+                    proc.stdin.flush()
+                    break
+            while True:
+                line = proc.stdout.readline()
+                if not line:
+                    break
+                lines.append(line)
+                if 'Page 12711' in line:
+                    break
+            proc.stdin.write('quit\n')
+            proc.stdin.flush()
+            rest, err = proc.communicate(timeout=60)
+            text = ''.join(lines) + rest
+        self.assertEqual(proc.returncode, 0, err)
+        self.assertIsNotNone(fresh_choice)
+        self.assertEqual(fresh_choice[1], '13649')
+        inspects = [json.loads(row[row.index('{'):])
+                    for row in text.splitlines()
+                    if '{"identity"' in row]
+        self.assertEqual(len(inspects), 2)
+        passive, after_open = inspects
+        self.assertEqual(passive, after_open)
         self.assertTrue(passive['resumed'])
         self.assertIsNone(passive['page'])
         self.assertEqual(passive['checkpoint_identity'], {
@@ -385,11 +449,28 @@ class TestFarewellCheckpoint(unittest.TestCase):
                           root['selector'], root['date_words'], root['children'],
                           root['completed_children']),
                          (482, 0, 1, 255, [1124, 5, 11], [483], []))
-        self.assertIn('title=Дорога в Марвию', result.stdout)
-        self.assertEqual(result.stdout.count('root key=482'), 3)
-        self.assertIn('Restarted at l1_3', result.stdout)
-        self.assertEqual(result.stdout.count('state: empty'), 1)
-        self.assertIn('Page 12711', result.stdout)
+        self.assertEqual(len(passive['calculated_diary']['roots']), 1)
+        row = passive['calculated_diary_rows'][0]
+        self.assertEqual(row['title'], 'Дорога в Марвию')
+        self.assertEqual(row['date_text'], '11.05.1124')
+        self.assertEqual(row['partition_word'], 0)
+        self.assertEqual(row['descriptions'], [
+            'Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо '
+            'узнать, где находятся ворота, которые туда ведут. '])
+        self.assertIn('title=Дорога в Марвию', text)
+        self.assertEqual(text.count('root key=482'), 3)
+        bodies = [block.strip() for block in
+                  re.findall(r'Diary \(PORT_ONLY.*?(?=\nsession>|\nreply>)',
+                             text, re.S)]
+        rooted = [body for body in bodies if 'root key=482' in body]
+        empty = [body for body in bodies if 'state: empty' in body]
+        self.assertEqual(len(rooted), 3)
+        self.assertEqual(len(empty), 1)
+        self.assertEqual(rooted[0], rooted[1])
+        self.assertEqual(rooted[0], rooted[2])
+        self.assertIn('Restarted at l1_3', text)
+        self.assertEqual(text.count('state: empty'), 1)
+        self.assertIn('Page 12711', text)
 
     def test_wrong_profile_malformed_and_open_page_loads_refuse_without_change(self):
         saved = earn()
@@ -403,21 +484,55 @@ class TestFarewellCheckpoint(unittest.TestCase):
                                    encoding='utf-8')
             malformed = os.path.join(directory, 'malformed.sav')
             Path(malformed).write_bytes(b'{not-json')
+            resource = os.path.join(directory, 'resource.sav')
+            changed = json.loads(json.dumps(valid))
+            first = sorted(changed['resource_sha256'])[0]
+            digest = changed['resource_sha256'][first]
+            changed['resource_sha256'][first] = (
+                ('0' if digest[0] != '0' else '1') + digest[1:])
+            Path(resource).write_text(json.dumps(changed, ensure_ascii=False),
+                                      encoding='utf-8')
+
+            def frozen():
+                return json.loads(json.dumps({
+                    'view': session.view, 'closed_view': session.closed_view,
+                    'last_reply': session.last_reply,
+                    'last_clear_header': session.last_clear_header,
+                    'trade_preview': session.trade_preview,
+                    'published': session.published,
+                    'committed': session.committed,
+                    'quest_requests': session.quest_requests,
+                    'owner': session._owner_json(),
+                    'script_owners': session.script_owners,
+                    'calculated_quests': repr(session.calculated_quests),
+                    'calculated_diary': repr(session.calculated_diary),
+                    'calculated_diary_rows': repr(session.calculated_diary_rows),
+                    'party': session.party_json(),
+                    'party_result': session.party_result,
+                    'policy_state': session.policy_state.stored(),
+                    'policy_result': session.policy_result,
+                    'identity': session.identity(), 'level': session.level,
+                    'target': list(session.target),
+                    'entry_point': session.entry_point,
+                    'resumed': session.resumed,
+                    'checkpoint_path': session.checkpoint_path,
+                    'delivery': vars(session.delivery),
+                    'presentation': vars(session.presentation),
+                }, default=repr, sort_keys=True))
+
             session = PlacedTerminalSession(level='l93_4', target=(103, 122))
             session.open()
+            before = frozen()
             with self.assertRaises(PlacedSessionRefused):
                 session.resume(path)
+            self.assertEqual(frozen(), before)
             session.dismiss()
-            before = (session.identity(), session.committed, session.quest_requests,
-                      session.calculated_diary, session.hero_owner)
-            for bad in (wrong, malformed):
+            before = frozen()
+            for bad in (wrong, malformed, resource):
                 with self.assertRaises((PlacedSessionRefused,
                                         placed_checkpoint.PlacedCheckpointError)):
                     session.resume(bad)
-                self.assertEqual(
-                    (session.identity(), session.committed,
-                     session.quest_requests, session.calculated_diary,
-                     session.hero_owner), before)
+                self.assertEqual(frozen(), before)
 
     def test_save_refuses_open_page_and_write_fault_preserves_old_bytes(self):
         session = earn()
