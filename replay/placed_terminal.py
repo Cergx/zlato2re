@@ -83,7 +83,7 @@ class _ReloadingPak:
         return Pak(self.path).read(name)
 
 
-WALK_DESTINATIONS = ('l10_1', 'l10_2', 'l2_1', 'l2_2_1', 'l1_2')
+WALK_DESTINATIONS = ('l10_1', 'l10_2', 'l2_1', 'l2_2_1', 'l1_2', 'l1_1')
 
 
 class PlacedTerminalSession(PlacedSession):
