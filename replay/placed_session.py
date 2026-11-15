@@ -1886,7 +1886,7 @@ class PlacedSession:
     # -- same-level speaker selection -------------------------------------
     def _snapshot_transition(self):
         """Retain live handles; prepared transitions replace their effects."""
-        return {
+        snapshot = {
             'target': self.target,
             'entry_point': self.entry_point,
             'view': self.view,
@@ -1908,6 +1908,13 @@ class PlacedSession:
             'last_reply': self.last_reply,
             'resumed': self.resumed,
         }
+        if hasattr(self, 'calculated_quests'):
+            snapshot.update({
+                'calculated_quests': self.calculated_quests,
+                'calculated_diary': self.calculated_diary,
+                'calculated_diary_rows': self.calculated_diary_rows,
+            })
+        return snapshot
 
     def _restore_transition(self, snapshot):
         for key, value in snapshot.items():

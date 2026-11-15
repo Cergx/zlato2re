@@ -1,11 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C244","revision":1,"review_baseline":2017,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C244","revision":2,"review_baseline":2020,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C244 r1/G1/N3 — ordinary terminal calculated farewell diary integration.
-Baseline/review2017; next2018; review by2020/before2021; new cycle0/10.
-No substantive start before parent verifies bridge/transition, aligns STATE,
-activates and verifies one closed-C243 reporter.
+RE-C244 r2/G1/N3 — same ordinary calculated diary integration, review at2020.
+Original baseline2017; review_baseline2020; next2021, review by2023/before2024.
+Three starts2018–2020 preserved below;2020 late begin remains disclosed.
+Parent verifies bridge/verify-revision, aligns STATE, then revise; no activation,
+cycle close, REPORTS reset or closed-cycle reporter for this revision.
 
 C243 CLOSED COMPLETED at pinned-field/exact-gap scope, not installed diary or
 native timing parity. FOUR starts2014–2017 and canonical reports archived
@@ -60,4 +61,18 @@ Acceptance mapping: calculated root482 value0 flag1 one child483 incomplete/no p
 Tests: root group11/11 in21.688s; save contracts8/8 in0.450s and31/31 in1.678s. PORT_ONLY; UNMEASURED.
 
 Late begin disclosed: substantive iteration-2020 work preceded the durable start; the start was recorded at reconciliation with its actual current UTC timestamp, not backdated. No second begin or report exists.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2021, "iteration_id": "Iteration2021", "cycle_id": "RE-C244", "started_utc": "2026-11-15T11:04:19.881246+00:00"} -->
+
+<!-- re-report {"iteration": 2021, "iteration_id": "Iteration2021", "cycle_id": "RE-C244", "outcome": "completed", "body_sha256": "b44b3af9a20fdaac50c398e1b58f53aeda986381e5b5521b91a3818889be6e65"} -->
+# Iteration2021 — atomic refusal proof and snapshot lifecycle (completed, late begin)
+
+The held-loop fault now restores the exact `QuestCatalog.from_pak` callable before raising, and records that restoration at the failure point. A pre-failure state tuple (view, closed view, carried requests, committed overrides, script owners, calculated quests/diary/rows) is captured inside the fault hook and equals the refused state after the close refuses. The identical second close then installs root482/child483 once.
+
+`_snapshot_transition` now conditionally retains `calculated_quests`, `calculated_diary`, and `calculated_diary_rows`; `_restore_transition` restores them. A test clears the fields, restores the snapshot, and recovers roots/rows exactly.
+
+Late begin disclosed: substantive repair preceded the durable start; the start was recorded at its actual current UTC timestamp, not backdated, with no second begin/report.
+
+Tests: root group12/12 in23.750s. Limitation: the fault is a same held Python run, not an OS child/preload harness; no broad checkpoint stale-state audit; full terminal suite unrun. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->

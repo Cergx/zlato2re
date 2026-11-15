@@ -164,27 +164,46 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
 
     def test_held_loop_source_fault_refuses_then_installs_on_identical_retry(self):
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.open()
+        session.choose(13649)
+        session.choose(15021)
+        before = self._diary_session_state(session)
         original = QuestCatalog.from_pak
         calls = []
+        refused_state = []
+        restored_at_failure = []
 
         def fail_once(pak):
             if not calls:
                 calls.append(1)
+                refused_state.append(self._diary_session_state(session))
+                QuestCatalog.from_pak = original
+                restored_at_failure.append(QuestCatalog.from_pak is original)
                 raise OSError('injected catalog source failure')
             return original(pak)
 
         out = io.StringIO()
         with mock.patch.object(QuestCatalog, 'from_pak', side_effect=fail_once):
             code = session.run(
-                stdin=io.StringIO('13649\n15021\n13699\n13699\ndiary\nquit\n'),
-                stdout=out)
+                stdin=io.StringIO('13699\n13699\ndiary\nquit\n'), stdout=out)
         self.assertEqual(code, 0)
+        self.assertEqual(refused_state, [before])
+        self.assertEqual(restored_at_failure, [True])
         text = out.getvalue()
         self.assertEqual(text.count('Refused: calculated diary preparation refused: '
                                     'injected catalog source failure; state unchanged.'), 1)
         self.assertEqual(text.count('Closed the conversation'), 1)
         self.assertEqual(text.count('root key=482'), 1)
         self.assertIsNotNone(session.calculated_diary)
+
+    @staticmethod
+    def _diary_session_state(session):
+        return (session.view, session.closed_view,
+                list(session.quest_requests), session.committed,
+                {person: dict(rows) for person, rows in
+                 session.script_owners.items()},
+                session.calculated_quests, session.calculated_diary,
+                session.calculated_diary_rows)
 
     def test_post_close_open_refuses_and_keeps_installed_diary(self):
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))
@@ -199,6 +218,25 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
         self.assertIn('Restarted at l1_3', text)
         self.assertIsNone(session.calculated_diary)
         self.assertIsNotNone(session.view)
+
+    def test_transition_snapshot_retains_and_restores_calculated_diary(self):
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.open()
+        session.choose(13649)
+        session.choose(15021)
+        session.choose(13699)
+        roots = session.calculated_diary.roots
+        rows = session.calculated_diary_rows
+        snapshot = session._snapshot_transition()
+        self.assertIn('calculated_diary', snapshot)
+        self.assertIn('calculated_quests', snapshot)
+        self.assertIn('calculated_diary_rows', snapshot)
+        session.calculated_diary = None
+        session.calculated_quests = None
+        session.calculated_diary_rows = ()
+        session._restore_transition(snapshot)
+        self.assertEqual(session.calculated_diary.roots, roots)
+        self.assertEqual(session.calculated_diary_rows, rows)
 
     def test_group_key_and_child_are_identical_in_all_three_files(self):
         base = self._body(FILES['baseline'])
