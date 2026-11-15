@@ -642,6 +642,10 @@ class PlacedTerminalSession(PlacedSession):
             'identity': self.present_identity(),
             'checkpoint_identity': self.identity(),
             'resumed': self.resumed,
+            'walker': (None if not getattr(self, 'walk_mode', False) else {
+                'level': self.level, 'x': self.walker.x, 'y': self.walker.y,
+                'start': list(self.walk_start), 'step': 12,
+            }),
             'page': None if self.view is None else self.view['phrase_key'],
             'replies': [] if self.view is None else list(self.view['reply_keys']),
             'committed_overrides': self.committed,
@@ -1258,9 +1262,10 @@ class PlacedTerminalSession(PlacedSession):
         if not getattr(self, 'walk_mode', False):
             raise PlacedSessionRefused('walk position save requires --walk')
         self.walk_require_save_context()
-        if self._checkpoint_profile(require_owner=True) != 'owner':
+        profile = self._checkpoint_profile(require_owner=True)
+        if profile not in ('owner', 'farewell'):
             raise PlacedSessionRefused(
-                'walk position save requires the closed l10_1 commander owner')
+                'walk position save requires the closed commander or farewell owner')
         x, y = self.walker.x, self.walker.y
         if not isinstance(x, int) or isinstance(x, bool) or not isinstance(y, int) or isinstance(y, bool):
             raise PlacedSessionRefused('the live walker position is not an integer pair')
@@ -1273,6 +1278,17 @@ class PlacedTerminalSession(PlacedSession):
         items, sdb = self._owner_paks()
         walker = {'level': self.level, 'target': list(self.target),
                   'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+        if profile == 'farewell':
+            diary = getattr(self, 'calculated_diary', None)
+            if diary is None:
+                raise PlacedSessionRefused(
+                    'the spatial farewell needs one installed calculated diary')
+            return placed_checkpoint.save_farewell_walk_checkpoint(
+                target, self.identity(), self.committed, self.hero_owner, walker,
+                self.farewell_walk_resource_blobs(), self.session_values(),
+                evaluation_digest=self.owner_evaluation_digest(),
+                items_pak=items, sdb_pak=sdb,
+                requests=self.quest_requests, diary=diary)
         return placed_checkpoint.save_walker_owner_checkpoint(
             target, self.identity(), self.committed, self.hero_owner, walker,
             self.owner_resource_blobs(), self.session_values(),
@@ -1280,9 +1296,63 @@ class PlacedTerminalSession(PlacedSession):
             items_pak=items, sdb_pak=sdb)
 
     def walk_load_position(self, path):
-        """Decode schema 12 and install its exact XY only after full preparation."""
+        """Decode schema 12/15 and install exact XY only after full preparation."""
         payload = placed_checkpoint.read_payload(path)
-        if placed_checkpoint.document_profile(payload) != placed_checkpoint.WALKER_OWNER_PROFILE:
+        profile = placed_checkpoint.document_profile(payload)
+        if profile == placed_checkpoint.FAREWELL_WALK_PROFILE:
+            items, sdb = self._owner_paks()
+            try:
+                blobs = self.farewell_walk_resource_blobs()
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'farewell walk sources refused: %s' % exc) from exc
+            try:
+                committed, owner, requests, diary, walker = (
+                    placed_checkpoint.decode_farewell_walk_checkpoint(
+                        payload, self.identity(), blobs, self.session_values(),
+                        self.owner_evaluation_digest(), items, sdb))
+                from quest_registration import QuestCatalog
+                rows = diary.storyline_rows(QuestCatalog.from_pak(sdb))
+            except placed_checkpoint.PlacedCheckpointError as exc:
+                raise PlacedSessionRefused(
+                    'farewell walker checkpoint refused: %s' % exc) from exc
+            except (OSError, KeyError, ValueError, TypeError) as exc:
+                raise PlacedSessionRefused(
+                    'farewell walker diary source refused: %s' % exc) from exc
+            if walker['level'] != self.level or tuple(walker['target']) != tuple(self.target):
+                raise PlacedSessionRefused(
+                    'checkpoint walker target does not match this session')
+            if tuple(walker['start']) != tuple(self.walk_start):
+                raise PlacedSessionRefused(
+                    'checkpoint walker origin does not match this session')
+            x, y = walker['x'], walker['y']
+            from scene_render import Player as _Player
+            prepared = _Player(self.walk_scene, x, y)
+            if prepared.blocked(x, y):
+                raise PlacedSessionRefused(
+                    'checkpoint walker position is blocked or outside the frame')
+            self.hero_owner = owner
+            self.committed = committed
+            self.quest_requests = list(requests)
+            self.calculated_quests = QuestRegistrations(tuple(diary.roots), ())
+            self.calculated_diary = diary
+            self.calculated_diary_rows = rows
+            self.walker = prepared
+            self.checkpoint_path = path
+            self.resumed = True
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            from interaction import DialoguePresentation
+            from placed_session import DialogueDelivery
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
+            return committed
+        if profile != placed_checkpoint.WALKER_OWNER_PROFILE:
             raise PlacedSessionRefused('not a walker owner checkpoint')
         items, sdb = self._owner_paks()
         committed, owner, walker = placed_checkpoint.decode_walker_owner_checkpoint(
@@ -1317,10 +1387,14 @@ class PlacedTerminalSession(PlacedSession):
         return committed
 
     def walk_require_save_context(self):
-        """Save at the commander, journey P552 end, or companion boundary."""
+        """Save at the commander, journey P552 end, companion or farewell."""
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot save while a page is open; dismiss it first')
+        if (self.level.casefold() == 'l1_3'
+                and tuple(self.target) == (284, 68)
+                and self._checkpoint_profile(require_owner=True) == 'farewell'):
+            return None
         cell, row = self.walk_nearest()
         if row is not None and tuple(row[1]) == self.COMMANDER:
             return row
@@ -1750,6 +1824,12 @@ class PlacedTerminalSession(PlacedSession):
                             saved = {'path': str(target), 'bytes': size,
                                      'committed': dict(self.committed),
                                      'profile': 'walker_owner'}
+                        elif self._checkpoint_profile(require_owner=True) == 'farewell':
+                            size = self.walk_save_position(target)
+                            self.checkpoint_path = str(target)
+                            saved = {'path': str(target), 'bytes': size,
+                                     'committed': dict(self.committed),
+                                     'profile': 'farewell_walk'}
                         elif (self.walk_companion_context() is not None
                               and self._checkpoint_profile(require_owner=True) == 'companion'):
                             size = self.walk_save_companion_position(target)
@@ -1782,7 +1862,12 @@ class PlacedTerminalSession(PlacedSession):
                     continue
                 try:
                     if getattr(self, 'walk_mode', False):
-                        if self.walk_companion_context() is None:
+                        hinted = placed_checkpoint.document_profile(
+                            placed_checkpoint.read_payload(path))
+                        if (hinted not in (
+                                placed_checkpoint.WALKER_COMPANION_PROFILE,
+                                placed_checkpoint.FAREWELL_WALK_PROFILE)
+                                and self.walk_companion_context() is None):
                             self.walk_require_commander('load')
                     profile = placed_checkpoint.document_profile(
                         placed_checkpoint.read_payload(path))
@@ -1796,6 +1881,11 @@ class PlacedTerminalSession(PlacedSession):
                             raise PlacedSessionRefused(
                                 'the walker companion profile requires --walk')
                         committed = self.walk_load_companion_position(path)
+                    elif profile == placed_checkpoint.FAREWELL_WALK_PROFILE:
+                        if not getattr(self, 'walk_mode', False):
+                            raise PlacedSessionRefused(
+                                'the farewell walker profile requires --walk')
+                        committed = self.walk_load_position(path)
                     else:
                         committed = self.resume(
                             path, preparation=(self.prepare_walk_geometry
@@ -2170,9 +2260,14 @@ def main(argv=None):
     if args.resume_checkpoint and not explicit_context:
         try:
             payload = placed_checkpoint.read_payload(args.resume_checkpoint)
-            if (placed_checkpoint.document_profile(payload)
-                    == placed_checkpoint.FAREWELL_PROFILE):
+            profile = placed_checkpoint.document_profile(payload)
+            if profile == placed_checkpoint.FAREWELL_PROFILE:
                 stored = placed_checkpoint.read_farewell_identity(payload)
+            elif profile == placed_checkpoint.FAREWELL_WALK_PROFILE:
+                stored = placed_checkpoint.read_farewell_walk_identity(payload)
+            else:
+                stored = None
+            if stored is not None:
                 level = stored['level']
                 x, y = stored['target']
                 area_key = stored['area_key']
@@ -2182,7 +2277,9 @@ def main(argv=None):
         try:
             payload = placed_checkpoint.read_payload(args.resume_checkpoint)
             profile = placed_checkpoint.document_profile(payload)
-            if profile == placed_checkpoint.WALKER_COMPANION_PROFILE:
+            if profile == placed_checkpoint.FAREWELL_WALK_PROFILE:
+                adopted = None
+            elif profile == placed_checkpoint.WALKER_COMPANION_PROFILE:
                 adopted = placed_checkpoint.read_walker_companion_position(payload)
             else:
                 adopted = placed_checkpoint.read_walker_position(payload)
@@ -2206,7 +2303,8 @@ def main(argv=None):
             payload = placed_checkpoint.read_payload(args.resume_checkpoint)
             walker_profile = (placed_checkpoint.document_profile(payload)
                               in (placed_checkpoint.WALKER_OWNER_PROFILE,
-                                  placed_checkpoint.WALKER_COMPANION_PROFILE))
+                                  placed_checkpoint.WALKER_COMPANION_PROFILE,
+                                  placed_checkpoint.FAREWELL_WALK_PROFILE))
             if walker_profile:
                 if not args.walk:
                     raise PlacedSessionRefused(

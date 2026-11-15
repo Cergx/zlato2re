@@ -1044,6 +1044,16 @@ class PlacedSession:
                self.OWNER_PROFILE['area_key'], self.level,
                list(self.target), self.area_key))
 
+    def farewell_walk_resource_blobs(self):
+        """The farewell sources plus the l1_3 scene admission for spatial saves."""
+        blobs = self.farewell_resource_blobs()
+        for prefix in ('levels\\single\\', 'levels\\multiplayer\\'):
+            member = prefix + 'l1_3\\l1_3.sef'
+            if member in self.levels.by_name:
+                blobs[member] = self.levels.read(member)
+                break
+        return blobs
+
     def farewell_resource_blobs(self):
         """The exact placed dialogue and owner sources for the l1_3 farewell."""
         from dialogue_entry import placed_person_entry

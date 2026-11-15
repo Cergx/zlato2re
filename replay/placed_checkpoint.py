@@ -1978,6 +1978,108 @@ def save_farewell_checkpoint(path, identity, committed, owner, resource_blobs,
     return len(payload)
 
 
+
+FAREWELL_WALK_SCHEMA = 15
+FAREWELL_WALK_PROFILE = 'calculated-placed-farewell-walk-closed-progress-v1'
+
+
+def _farewell_walker_block(walker):
+    if not isinstance(walker, dict):
+        raise PlacedCheckpointError('farewell walker must be an object')
+    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    if (walker['level'] != 'l1_3'
+            or list(walker['target']) != [284, 68]
+            or not isinstance(walker['start'], (list, tuple))
+            or len(walker['start']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool)
+                       and v >= 0 for v in walker['start'])):
+        raise PlacedCheckpointError('farewell walker identity is unsupported')
+    x = _u32(walker['x'], 'farewell walker x')
+    y = _u32(walker['y'], 'farewell walker y')
+    if _u32(walker['step'], 'farewell walker step') != 12:
+        raise PlacedCheckpointError('farewell walker step must be 12')
+    start = [int(walker['start'][0]), int(walker['start'][1])]
+    if ((x - start[0]) % 12 or (y - start[1]) % 12):
+        raise PlacedCheckpointError('farewell walker is off the 12px lattice')
+    return {'level': 'l1_3', 'target': [284, 68], 'start': start,
+            'x': x, 'y': y, 'step': 12}
+
+
+def _farewell_base_payload(document):
+    base = dict(document)
+    base.pop('walker', None)
+    base['schema'] = FAREWELL_SCHEMA
+    base['profile'] = FAREWELL_PROFILE
+    return json.dumps(base, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_farewell_walk_identity(payload):
+    document = _json_loads(payload)
+    if (document.get('schema') != FAREWELL_WALK_SCHEMA
+            or document.get('profile') != FAREWELL_WALK_PROFILE):
+        raise PlacedCheckpointError('checkpoint is not a farewell walker document')
+    _farewell_walker_block(document.get('walker'))
+    return read_farewell_identity(_farewell_base_payload(document))
+
+
+def encode_farewell_walk_checkpoint(identity, committed, owner, walker,
+                                    resource_blobs, session_values,
+                                    evaluation_digest, items_pak, sdb_pak,
+                                    requests, diary, script_owners=None):
+    base = _json_loads(encode_farewell_checkpoint(
+        identity, committed, owner, resource_blobs, session_values,
+        evaluation_digest, items_pak, sdb_pak, requests, diary,
+        script_owners=script_owners))
+    base['schema'] = FAREWELL_WALK_SCHEMA
+    base['profile'] = FAREWELL_WALK_PROFILE
+    base['walker'] = _farewell_walker_block(walker)
+    return json.dumps(base, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def decode_farewell_walk_checkpoint(payload, expected_identity,
+                                    resource_blobs, expected_session,
+                                    evaluation_digest, items_pak, sdb_pak):
+    document = _json_loads(payload)
+    if (document.get('schema') != FAREWELL_WALK_SCHEMA
+            or document.get('profile') != FAREWELL_WALK_PROFILE):
+        raise PlacedCheckpointError('checkpoint is not a farewell walker document')
+    walker = _farewell_walker_block(document.get('walker'))
+    committed, owner, requests, diary = decode_farewell_checkpoint(
+        _farewell_base_payload(document), expected_identity, resource_blobs,
+        expected_session, evaluation_digest, items_pak, sdb_pak)
+    return committed, owner, requests, diary, walker
+
+
+def save_farewell_walk_checkpoint(path, identity, committed, owner, walker,
+                                  resource_blobs, session_values,
+                                  evaluation_digest, items_pak, sdb_pak,
+                                  requests, diary, script_owners=None):
+    path = resolve_path(path)
+    payload = encode_farewell_walk_checkpoint(
+        identity, committed, owner, walker, resource_blobs, session_values,
+        evaluation_digest, items_pak, sdb_pak, requests, diary,
+        script_owners=script_owners)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.placed-farewell-walk-checkpoint-',
+                                     suffix='.tmp', dir=directory)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(payload)
+
+
 def save_journey_checkpoint(path, identity, committed, owner, resource_blobs,
                             session_values, evaluation_digest, items_pak, sdb_pak,
                             script_owners=None):
