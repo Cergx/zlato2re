@@ -1,1 +1,41 @@
-{"iteration":2011,"cycle_id":"RE-C240","revision":1,"recorded_utc":"2026-11-15T00:48:00+00:00","state_integrity":{"recorded_at_iteration":2011},"status":"REPORTED","outcome":"completed","native_run":{"pid":null,"run":"runs/20261115T004453.444874Z-input-70f3ef6d","status":"COMPLETED","cleanup":"disposable reset true; no owned process","screenshot":"runs/iteration2011-c240/gameplay_menu.png"},"control":"ESC after the Kotar farewell close opens the native game menu (`Сохранить/Загрузить/Настройки/Меню/Выход/Назад`), proving scan-key injection and menu rendering work in gameplay.","dialogue_attempt":{"iteration":2010,"pid":9288,"esc":"no menu; opening_menu.png still dialogue","save_clicks":"no menu present; no candidate save"},"verdict":"BASELINE_EQUAL / method closed: the game menu cannot be entered from the dialogue page, so a menu save cannot be invoked while a page is open. No in-dialogue save candidate was produced; slot0 remained the baseline. The remaining acquisition for a native pre-close state is the read-only memory join.","falsification_ledger":["ESC injection works in gameplay but yields no menu on the dialogue page.","No menu-save candidate exists; baseline slot0 unchanged.","No pre-close native save; C238 persistence edge remains open."],"limits":["No product claim. PORT_ONLY; optimization UNMEASURED."]}
+{
+ "iteration": 2011,
+ "cycle_id": "RE-C240",
+ "revision": 1,
+ "recorded_utc": "2026-11-15T00:48:00+00:00",
+ "state_integrity": {
+  "recorded_at_iteration": 2011
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "native_run": {
+  "pid": null,
+  "run": "runs/20261115T004453.444874Z-input-70f3ef6d",
+  "status": "COMPLETED",
+  "cleanup": "disposable reset true; no owned process",
+  "screenshot": "runs/iteration2011-c240/gameplay_menu.png"
+ },
+ "control": "ESC after the Kotar farewell close opens the native game menu (`Сохранить/Загрузить/Настройки/Меню/Выход/Назад`), proving scan-key injection and menu rendering work in gameplay.",
+ "dialogue_attempt": {
+  "iteration": 2010,
+  "pid": 9288,
+  "esc": "no menu; opening_menu.png still dialogue",
+  "save_clicks": "no menu present; no candidate save"
+ },
+ "verdict": "BASELINE_EQUAL / method closed: the game menu cannot be entered from the dialogue page, so a menu save cannot be invoked while a page is open. No in-dialogue save candidate was produced; slot0 remained the baseline. The remaining acquisition for a native pre-close state is the read-only memory join.",
+ "falsification_ledger": [
+  "ESC injection works in gameplay but yields no menu on the dialogue page.",
+  "No menu-save candidate exists; baseline slot0 unchanged.",
+  "No pre-close native save; C238 persistence edge remains open."
+ ],
+ "limits": [
+  "No product claim. PORT_ONLY; optimization UNMEASURED."
+ ],
+ "corrections": {
+  "pid": 11380,
+  "note": "review found the controller PID; evidence run block had null",
+  "runs_owned": 2,
+  "candidate": "none; no menu and no file",
+  "opening_page_only": true
+ }
+}

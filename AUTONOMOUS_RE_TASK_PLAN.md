@@ -1,87 +1,88 @@
-<!-- re-plan {"cycle_id":"RE-C240","revision":1,"status":"active","type":"native menu-save-vs-dialogue acquisition discriminator","global_milestone":"G1","baseline_iteration":2009,"review_baseline":2009,"N":2,"latest_review":"reviews/review-RE-C239-r1-close.md"} -->
+<!-- re-plan {"cycle_id":"RE-C241","revision":1,"status":"active","type":"minimal day0 header relaxation with named live consumer","global_milestone":"G5","baseline_iteration":2011,"review_baseline":2011,"N":3,"latest_review":"reviews/review-RE-C240-r1-close.md"} -->
 
-# RE-C240 — Native menu-save-vs-dialogue acquisition discriminator
+# RE-C241 — Minimal day0 header relaxation with named live consumer
 
 ## Coherent outcome and budget
 
-One owned native run decides whether the menu save
-writes while a dialogue page is open. WRITES pins one
-valid native in-dialogue save and names the
-edge-resolution follow-up; BASELINE_EQUAL closes the
-menu-save method and leaves the read-only memory join
-as the only remaining acquisition. C238 closed F5; C239
-bound the port discipline; this cycle binds the last
-cheap native acquisition before the persistence edge
-goes memory-only.
+Take both pinned native post-close fixtures
+(2005-post 159305 bytes, 2006-post 159586 bytes)
+GREEN through the minimal day0 header join on
+the live save-browser route, with every C239
+refusal intact. C239 proved the fixtures carry
+a day0/day-of-week0 header variant the current
+parser rejects; C240 closed the last cheap native
+in-dialogue acquisition. This cycle binds the
+minimal join — no native run, no new decoder —
+or honestly records why the join is not minimal.
 
-G1, baseline/review2009; cycle0/10; N2 permits2010–2011,
-review by2011/before2012. N is a maximum, not a quota;
+G5, baseline/review2011; cycle0/10; N3 permits2012–2014,
+review by2014/before2015. N is a maximum, not a quota;
 all failed/research/interrupted starts count; hard10.
 Begin BEFORE substantive work. Whole project incomplete.
 
 ## Required inputs and reuse
 
-Reuse the C238 route (owned Kotar close under the away
-gate, ReadProcessMemory only), the C239 capture-source
-control (every candidate save equality-checked against
-baseline slot0 sha6c838f…d3438 before any claim), the
-existing BT_* decoders and the C224/C225 read-only
-inspection contract. Forbid deriving any new save
-schema or decoder unless an existing one provably
-cannot parse a captured WRITES fixture — and then only
-the minimal field join. Forbid any in-dialogue F5
-acquisition rerun. Forbid debugger attach/INT3 (C229
-block stands). Forbid any memory text scan (C231 scan
-phase closed). Forbid raw heap-address reuse (1990
+Reuse the C239 fixtures (`fixtures/native-saves/`
+2005-post/2006-post + provenance), the C239
+capture-source control (baseline slot0 sha6c838f…d3438),
+the existing BT_* decoders and `configured_save_slots`
+with its named-refusal contract. The join is one
+minimal predicate: accept the measured day0 variant
+and nothing else. Forbid any new native acquisition:
+no owned run, no menu-save or F5 probe of any kind
+(C238/C240 both closed). Forbid debugger attach/INT3
+(C229 block stands). Forbid any memory text scan (C231
+scan phase closed). Forbid raw heap-address reuse (1990
 refuted it). Forbid any post-close world/panel input
-chase (C237 closed it).
+chase (C237 closed it). Forbid weakening any C239
+refusal (contamination, missing baseline, non-day0
+invalid headers) — a relaxation that silences a refusal
+is a defect, not a fix.
 
 ## Dependent work/checkpoints
 
-1. One owned run, away gate, verified cleanup: open the
-   Kotar dialogue, invoke the native menu save while
-   the page is open, copy the candidate save with
-   capture-point provenance (page, generation, HUD
-   state) and exact byte digest; probe at most two
-   pages (opening + one post-reply) in the same run.
-2. Read-only verdict through the C239 control: candidate
-   WRITES (differs from baseline, valid header under
-   an existing decoder) or BASELINE_EQUAL (byte-equal
-   to slot0); record the exact digests either way.
-3. Minimal consequence: on WRITES pin the fixture and
-   name the edge-resolution follow-up; on BASELINE_EQUAL
-   record the closed method with no product claim. A
-   falsification ledger names every still-open join.
+1. Characterize the exact day0 variant from both
+   fixtures: byte offsets, header fields, and the
+   precise `load_header` rejection point; write the
+   minimal join predicate plus one named live-route
+   consumer function.
+2. Wire the join into the live save-browser route so
+   both fixtures load GREEN end to end while every
+   C239 named refusal still fires on its own negative
+   (2008 contamination, missing baseline, invalid
+   non-day0 header) with no partial install.
+3. Regression envelope: affected-scope tests for the
+   join plus the full existing save-consumer suite;
+   falsification ledger names every still-open join
+   (remaining header variants, pre-close state).
 
 ## Observable acceptance — all required for COMPLETED
 
-1. One owned-process native run with provenance,
-   capture, the candidate save plus exact digests and
-   verified cleanup holds; no debugger/scan/heap
-   reuse/panel chase.
-2. The verdict WRITES or BASELINE_EQUAL is bound with
-   exact digests: WRITES pins one valid native
-   in-dialogue save, BASELINE_EQUAL closes the
-   menu-save method for dialogue snapshots.
-3. On WRITES the fixture is pinned and the follow-up
-   named; on BASELINE_EQUAL the closure is recorded
-   with no invented state; a falsification ledger
-   names every still-open join.
+1. Both native post fixtures decode GREEN through the
+   live route with provenance and exact digests; the
+   join accepts the measured day0 variant and rejects
+   every other invalid header tried.
+2. Every C239 refusal is preserved on the live route:
+   in-dialogue contamination, missing baseline and
+   invalid non-day0 headers still refuse by name with
+   no partial install; stable-copy retry intact.
+3. Affected-scope tests plus the existing save suite
+   are green with measured times; a falsification
+   ledger names every still-open join.
 
 ## Boundaries and review
 
-PORT_ONLY consequence; at most one owned native run in
-the first interval, only while the operator is away
-(foreground/idle gates, abort on user activity).
-Project-root writes only. No second autonomous process,
-no new driver/user gate. No new save schema; no
-unrelated subsystem deepening; no retrospective
+PORT_ONLY; no native acquisition of any kind. Project-
+root writes only. No second autonomous process,
+no new driver/user gate. No new save schema beyond
+the single day0 join predicate; no unrelated subsystem
+deepening; no retrospective
 C211/C212/C222/C226/C229/C230/C231/C232/C233/C234/C235/
-C236/C237/C238/C239 acceptance; no proof-only interval
-or count/pin-only finalizer.
+C236/C237/C238/C239/C240 acceptance; no proof-only
+interval or count/pin-only finalizer.
 
-System-delta framing: this cycle binds the last cheap
-native in-dialogue acquisition or closes it, not an
+System-delta framing: this cycle binds the minimal
+day0 join against its named live consumer, not an
 iteration/test count. Assert only changed behavior
 plus its intended consumer.
 
@@ -92,4 +93,4 @@ no useful alternative; local repairs/dependencies need
 no review. STOP/mode/owner/roles unchanged; operator
 alone clears STOP.
 No user-only blocker. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
-Latest review: reviews/review-RE-C239-r1-close.md; C239 closed COMPLETED, successor active.
+Latest review: reviews/review-RE-C240-r1-close.md; C240 closed COMPLETED, successor active.

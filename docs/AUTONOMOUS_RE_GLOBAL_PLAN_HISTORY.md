@@ -1,3 +1,50 @@
+# Autonomous RE global plan (2026-11-15 — RE-C240 CLOSED COMPLETED finalr1; C241 r1/N3 minimal day0 join)
+
+Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
+TWO2010–2011 starts/canonical reports preserved verbatim;
+finalr1/G1,baseline2009/review2009,r1-interval2/2,cycle2/10,
+eight unused ceiling starts. Review at N on achieved
+outcome: criterion1 met with deviations, criterion2 met,
+criterion3 met.
+
+R1 result: 2010 (PID9288) sent ESC on the Kotar opening
+(Server 67436544, head0/keys[]/close0, generation0->1):
+no menu on three screenshots, Save/slot/OK clicks reached
+no menu, no candidate save. 2011 (PID11380) drove branch
+gen2 + farewell close gen3, then gameplay ESC opened the
+native six-button menu — scan injection proven, dialogue
+ESC suppression isolated. Verdict BASELINE_EQUAL / method
+closed: the game menu cannot be entered from a dialogue
+page. Corrections: no fresh candidate digest (no menu, no
+file); two owned runs not one; opening page only; 2011
+PID11380; 2010 harness defect after OK, verdict unaffected.
+Both runs away-gated, ReadProcessMemory only, disposable
+reset true, no owned process. No product. PORT_ONLY;
+UNMEASURED.
+
+Successor RE-C241 r1/G5/N3,baseline/review2011,cycle0/10,
+next2012,review by2014/before2015: minimal day0 header
+relaxation with a named live consumer — both native post
+fixtures GREEN through the live save-browser route with
+every C239 refusal intact. PORT_ONLY. Bans stand: no
+native acquisition of any kind, no schema beyond the
+join, debugger/INT3, text scans, heap-address reuse,
+panel chase, no refusal weakening.
+
+Review reviews/review-RE-C240-r1-close.md; verbatim r1
+plan/final reports/global/user snapshots, closure.json,
+reporter-inputs and reviewer-verification-r1 under
+reviews/archive/RE-C240/; ready transition receipt LAST
+reviews/transitions/RE-C240-r1-to-RE-C241.receipt.json.
+Parent verifies authentic bridge and verify-transition,
+aligns sole STATE/NEXT preserving Iteration2011/history/
+lessons/2010–2011, then activates NOT revises, then
+dispatches ONE verified acknowledged @task C240 reporter
+before2012. Prior C239 CLOSED COMPLETED preserved below.
+STOP/mode/owner/roles unchanged; only operator clears
+STOP. UA-C023-ATTACH optional/deferred, UA-OMO-VERSION
+fulfilled.
+
 # Autonomous RE global plan (2026-11-15 — RE-C239 CLOSED COMPLETED finalr1; C240 r1/N2 menu-save discriminator)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
