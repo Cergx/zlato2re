@@ -31,3 +31,17 @@ Observed on the ordinary fresh l1_3 farewell (13649/15021/13699): fields start N
 
 Tests: root group6/6 in7.769s; targeted terminal5/5 in18.339s. Not yet exposed through ordinary terminal output, no calculation-source fault/retry proof, no full snapshot/checkpoint re-exercise, full suite not run. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2019, "iteration_id": "Iteration2019", "cycle_id": "RE-C244", "started_utc": "2026-11-15T10:51:22.567215+00:00"} -->
+
+<!-- re-report {"iteration": 2019, "iteration_id": "Iteration2019", "cycle_id": "RE-C244", "outcome": "completed", "body_sha256": "ffd58a2e5e644dc5a15ccb774242c0ae0e5eaf21ef54f6aeaae734e80bda1743"} -->
+# Iteration2019 — ordinary diary readout and pre-install refusal (completed)
+
+The terminal now prepares localized diary rows in the same pre-install calculation and stores them with the installed roots. A read-only `diary` command prints explicit empty state or root key/title/value/flag/partition/selector/date plus every child key/title and completed yes/no. It reads installed state, not the carried requests; extra arguments refuse.
+
+Actual ordinary run (13649/15021/13699/diary/diary/restart/diary/quit): close once, two identical reads of root482 `Дорога в Марвию` value0 flag1 partition0 selector255 date11.05.1124 with child483 completed=no, then restart reopened Page16546 and the next diary read was empty.
+
+Source-fault test replaced `QuestCatalog.from_pak` with an OSError before the farewell close. The close refused; view, closed_view, requests and diary remained unchanged; the exact callable was restored; the identical choose then installed root482/child483. This is in-process direct choose, not yet a held ordinary CLI child.
+
+Tests: root group9/9 in15.858s; P551 request-only/restart contracts5/5 in20.432s. Post-close reentry, held-child fault and broader checkpoint stale-state audit remain. PORT_ONLY; UNMEASURED.
+<!-- /re-report -->

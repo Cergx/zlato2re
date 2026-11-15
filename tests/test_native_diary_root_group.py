@@ -1,5 +1,7 @@
 """Stored root-group framing in BT_DIARY (C243 r3)."""
+import io
 import struct
+from unittest import mock
 import sys
 import unittest
 from pathlib import Path
@@ -12,7 +14,8 @@ from automation.host_paths import resolve_host_path  # noqa: E402
 from quest_registration import DiaryRegistrations, QuestCatalog, QuestRegistrations  # noqa: E402
 from game_clock import GameClock  # noqa: E402
 from kotar_session import drain_calculated_quest_registrations  # noqa: E402
-from replay.placed_terminal import PlacedTerminalSession  # noqa: E402
+from replay.placed_terminal import (PlacedTerminalSession,  # noqa: E402
+                                    PlacedSessionRefused)
 
 FILES = {
     'baseline': ROOT / 'runtime' / 'disposable' / 'base' / 'game' / 'Saves' / 'slot0.sav',
@@ -104,6 +107,60 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
         session.restart(open_page=False)
         self.assertIsNone(session.calculated_quests)
         self.assertIsNone(session.calculated_diary)
+
+    def test_diary_readout_empty_and_installed(self):
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        empty = io.StringIO()
+        session.print_calculated_diary(empty)
+        self.assertIn('state: empty', empty.getvalue())
+        session.open()
+        session.choose(13649)
+        session.choose(15021)
+        session.choose(13699)
+        first = io.StringIO()
+        second = io.StringIO()
+        session.print_calculated_diary(first)
+        session.print_calculated_diary(second)
+        self.assertEqual(first.getvalue(), second.getvalue())
+        text = first.getvalue()
+        self.assertIn('root key=482 title=Дорога в Марвию', text)
+        self.assertIn('value_word=0 flag_word=1', text)
+        self.assertIn('child key=483', text)
+        self.assertIn('completed=no', text)
+
+    def test_calculation_source_fault_refuses_before_close_and_retries(self):
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.open()
+        session.choose(13649)
+        session.choose(15021)
+        before = (session.view, session.closed_view, session.quest_requests,
+                  session.calculated_diary)
+        original = QuestCatalog.from_pak
+
+        def fail(_pak):
+            raise OSError('injected catalog source failure')
+
+        with mock.patch.object(QuestCatalog, 'from_pak', staticmethod(fail)):
+            with self.assertRaises(PlacedSessionRefused):
+                session.choose(13699)
+        self.assertEqual(
+            (session.view, session.closed_view, session.quest_requests,
+             session.calculated_diary), before)
+        self.assertEqual(QuestCatalog.from_pak, original)
+        session.choose(13699)
+        self.assertIsNotNone(session.calculated_diary)
+        self.assertEqual(session.calculated_diary.roots[0].children, (483,))
+
+    def test_ordinary_terminal_reads_installed_diary_twice_and_clears_on_restart(self):
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        script = '13649\n15021\n13699\ndiary\ndiary\nrestart\ndiary\nquit\n'
+        out = io.StringIO()
+        self.assertEqual(session.run(stdin=io.StringIO(script), stdout=out), 0)
+        text = out.getvalue()
+        self.assertEqual(text.count('root key=482 title=Дорога в Марвию'), 2)
+        self.assertEqual(text.count('child key=483'), 2)
+        self.assertEqual(text.count('state: empty'), 1)
+        self.assertEqual(text.count('Closed the conversation'), 1)
 
     def test_group_key_and_child_are_identical_in_all_three_files(self):
         base = self._body(FILES['baseline'])

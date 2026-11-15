@@ -96,6 +96,7 @@ class PlacedTerminalSession(PlacedSession):
         self.allow_journey = True
         self.calculated_quests = None
         self.calculated_diary = None
+        self.calculated_diary_rows = ()
 
     def _prepare_calculated_close(self, view, requests):
         supported = {RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, D_QUEST_COMPLETE}
@@ -111,24 +112,27 @@ class PlacedTerminalSession(PlacedSession):
                 requests, catalog, GameClock.fresh())
             quests, diary, _notifications = drain_calculated_quest_registrations(
                 packed, DiaryRegistrations())
+            rows = diary.storyline_rows(catalog)
         except UnsupportedQuestRegistration:
             return None
         except (OSError, PakError, ValueError, KeyError, TypeError) as exc:
             raise PlacedSessionRefused(
                 'calculated diary preparation refused: %s' % exc) from exc
-        return quests, diary
+        return quests, diary, rows
 
     def _install_calculated_close(self, prepared):
         if prepared is None:
             self.calculated_quests = None
             self.calculated_diary = None
+            self.calculated_diary_rows = ()
             return
-        self.calculated_quests, self.calculated_diary = prepared
+        self.calculated_quests, self.calculated_diary, self.calculated_diary_rows = prepared
 
     def restart(self, open_page=True):
         result = super().restart(open_page=open_page)
         self.calculated_quests = None
         self.calculated_diary = None
+        self.calculated_diary_rows = ()
         return result
 
     def print_exits(self, stream):
@@ -744,6 +748,38 @@ class PlacedTerminalSession(PlacedSession):
                      'resumed/page change or file write.')
         return lines
 
+    def print_calculated_diary(self, stream):
+        """Print only the installed closed-session diary projection."""
+        header = ('Diary (PORT_ONLY calculated installed state; not a native '
+                  'Journal; read-only):')
+        if self.calculated_diary is None:
+            print(header, file=stream)
+            print('  state: empty (no calculated diary installed by a close)', file=stream)
+            print('  carried quest requests remain a separate diagnostic; '
+                  'they are not executed or shown as diary state.', file=stream)
+            return
+        roots = {root.key: root for root in self.calculated_diary.roots}
+        lines = [header]
+        if not self.calculated_diary_rows:
+            lines.append('  state: installed, no supported localizable root rows')
+        for row in self.calculated_diary_rows:
+            root = roots.get(row.key)
+            if root is None:
+                raise PlacedSessionRefused(
+                    'installed diary row %r has no matching root state' % row.key)
+            lines.append('  root key=%d title=%s value_word=%d flag_word=%d '
+                         'partition=%d selector=%d date=%s'
+                         % (row.key, row.title, root.value_word, root.flag_word,
+                            row.partition_word, root.selector,
+                            row.date_text if row.date_text is not None else '(absent)'))
+            if not row.descriptions:
+                lines.append('    children: none')
+            for child, description in zip(root.children, row.descriptions):
+                lines.append('    child key=%d title=%s completed=%s'
+                             % (child, description,
+                                'yes' if child in root.completed_children else 'no'))
+        print('\n'.join(lines), file=stream)
+
     def print_quest_requests(self, stream):
         """One complete request-only readout; stateless and non-mutating."""
         lines = self.quest_request_lines()
@@ -852,7 +888,7 @@ class PlacedTerminalSession(PlacedSession):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level> [<script-name>], speakers, speaker <x> <y>, inventory, '
               'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, party, owners, atlas, '
-              'restart, save [<path>], checkpoint-info, quest-requests, '
+              'restart, save [<path>], checkpoint-info, diary, quest-requests, '
               'load <path>, choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
               'the session.', file=stream)
@@ -904,6 +940,12 @@ class PlacedTerminalSession(PlacedSession):
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
               file=stream)
+        print('diary (no argument) prints only the installed calculated diary '
+              'state of the last ordinary close: localized root title, '
+              'value/flag/partition/selector/date and each child title with '
+              'completed yes/no; an empty state says so. It is PORT_ONLY, not '
+              'a native Journal, reads installed state rather than converting '
+              'the carried requests on demand, and is read-only.', file=stream)
         print('quest-requests (no argument) prints the CURRENT carried authored '
               'quest/stage requests in stored order, with a 1-based ordinal, the '
               'exact command id/name and both literal arguments (or an explicit '
@@ -1603,6 +1645,16 @@ class PlacedTerminalSession(PlacedSession):
                 if key is not None:
                     print('Choice %s -> reply %d.' % (token, key), file=stdout)
                 self._print_reply_result(result, stdout)
+                continue
+            if folded == 'diary' or folded.startswith('diary '):
+                if len(command.split()) != 1:
+                    print('Refused: use diary with no argument; state unchanged.',
+                          file=stdout)
+                    continue
+                try:
+                    self.print_calculated_diary(stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue
             if folded == 'quest-requests' or folded.startswith('quest-requests '):
                 parts = command.split()
