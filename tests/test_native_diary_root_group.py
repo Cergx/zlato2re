@@ -355,6 +355,113 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
         self.assertIsNone(session.calculated_diary)
         self.assertEqual(session.calculated_diary_rows, ())
 
+    def test_actual_main_output_driven_refusal_retry_diary_restart_fresh(self):
+        import replay.placed_terminal as terminal
+        holder = {}
+        boundary = []
+
+        class Driver:
+            def __init__(self, out):
+                self.out = out
+                self.stage = 0
+
+            def readline(self):
+                text = self.out.getvalue()
+                if self.stage == 0:
+                    assert 'Page 16546' in text and 'Choices:' in text
+                    self.stage = 1
+                    return 'choose 1\n'
+                if self.stage == 1:
+                    assert 'Page 12711' in text and 'Choices:' in text
+                    self.stage = 2
+                    return 'choose 1\n'
+                if self.stage == 2:
+                    assert 'Page 15151' in text and 'Replies: 13699' in text
+                    boundary.append(('before', self._state()))
+                    self.stage = 3
+                    return 'choose 1\n'
+                if self.stage == 3:
+                    assert ('Refused: calculated diary preparation refused: '
+                            'injected catalog source failure; state unchanged.'
+                            in text)
+                    boundary.append(('after_catch', self._state()))
+                    self.stage = 4
+                    return 'choose 1\n'
+                if self.stage == 4:
+                    assert 'Closed the conversation' in text
+                    self.stage = 5
+                    return 'diary\n'
+                if self.stage == 5:
+                    assert text.count('root key=482') == 1
+                    self.stage = 6
+                    return 'diary\n'
+                if self.stage == 6:
+                    assert text.count('root key=482') == 2
+                    self.stage = 7
+                    return 'restart\n'
+                if self.stage == 7:
+                    assert 'Restarted at l1_3' in text
+                    assert text.count('Page 16546') == 2
+                    self.stage = 8
+                    return 'diary\n'
+                if self.stage == 8:
+                    assert text.count('state: empty') == 1
+                    self.stage = 9
+                    return 'choose 1\n'
+                if self.stage == 9:
+                    assert text.count('Page 12711') == 2
+                    self.stage = 10
+                    return 'quit\n'
+                raise AssertionError('driver stage overflow')
+
+            def _state(self):
+                return self.owner._frozen_state(holder['session'])
+
+        def state_wrapper(terminal_session, out):
+            driver = Driver(out)
+            driver.owner = self
+            holder['session'] = terminal_session
+            return driver
+
+        original_run = terminal.PlacedTerminalSession.run
+        original_catalog = QuestCatalog.from_pak
+        calls = []
+        restored = []
+
+        def observed_run(session, stdin=None, stdout=None):
+            stdout = sys.stdout if stdout is None else stdout
+            holder['session'] = session
+            return original_run(session, stdin=state_wrapper(session, stdout),
+                                stdout=stdout)
+
+        def fail_once(pak):
+            if not calls:
+                calls.append(1)
+                QuestCatalog.from_pak = original_catalog
+                restored.append(QuestCatalog.from_pak is original_catalog)
+                raise OSError('injected catalog source failure')
+            return original_catalog(pak)
+
+        out = io.StringIO()
+        with mock.patch.object(terminal.PlacedTerminalSession, 'run', observed_run), \
+                mock.patch.object(QuestCatalog, 'from_pak', side_effect=fail_once), \
+                mock.patch.object(sys, 'stdin', io.StringIO('')), \
+                mock.patch.object(sys, 'stdout', out):
+            code = terminal.main(['--level', 'l1_3', '--x', '284', '--y', '68'])
+        self.assertEqual(code, 0)
+        self.assertEqual(restored, [True])
+        self.assertEqual([label for label, _ in boundary],
+                         ['before', 'after_catch'])
+        self.assertEqual(boundary[0][1], boundary[1][1])
+        text = out.getvalue()
+        self.assertEqual(text.count('Refused: calculated diary preparation refused: '
+                                    'injected catalog source failure; state unchanged.'), 1)
+        self.assertEqual(text.count('Closed the conversation'), 1)
+        self.assertEqual(text.count('root key=482'), 2)
+        self.assertGreaterEqual(text.count('Page 16546'), 2)
+        self.assertIn('Restarted at l1_3', text)
+        self.assertEqual(text.count('state: empty'), 1)
+
     def test_group_key_and_child_are_identical_in_all_three_files(self):
         base = self._body(FILES['baseline'])
         for label in ('2005', '2006'):

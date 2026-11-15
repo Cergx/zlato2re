@@ -1,11 +1,11 @@
-<!-- re-reports {"cycle_id":"RE-C244","revision":3,"review_baseline":2021,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C244","revision":4,"review_baseline":2022,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C244 r3/G1/N3 — same ordinary calculated diary integration, reviewed at2021.
-Original baseline2017; review_baseline2021; next2022, review by2024/before2025.
-FOUR starts2018–2021 preserved below; late begins2020/2021 remain disclosed.
-Review reviews/review-RE-C244-r2.md; receipt reviews/transitions/RE-C244-r2-to-r3.json.
+RE-C244 r4/G1/N3 — same ordinary calculated diary integration, reviewed at2022.
+Original baseline2017; review_baseline2022; next2023, review by2025/before2026.
+FIVE starts2018–2022 preserved below; late begins2020–2022 remain disclosed.
+Review reviews/review-RE-C244-r3.md; receipt reviews/transitions/RE-C244-r3-to-r4.json.
 Parent verifies bridge/verify-revision, aligns STATE, then revise, NOT activate.
 No cycle close, REPORTS reset or closed-cycle reporter for this revision.
 
@@ -14,6 +14,14 @@ inside fail_once BEFORE raise, not after consumer refusal; equality is pre-fault
 only. Callable restoration before raise and snapshot retention are real repairs.
 Close admission/cumulative rebuilding/destructive None and actual-main consumer
 observation remain incomplete. Finish the same product integration.
+
+Correction to2022 claim (canonical report preserved): actual main uses prerecorded
+choose1 inputs, not output-derived driving, and reads diary once before quit.
+Repeated read/reentry/Restart belong to separate run() tests. Frozen state really
+is post-exception but before terminal catch/refusal output; omitted clear-header/
+preview/party/policy/results/lifecycle fields remain outside that comparison.
+Load test mocks base resume; it is not an executed decoded Load. Close-only delta/
+no-op repairs are real. Finish one joined output-driven production-main lifecycle.
 
 C243 closed at pinned-field/exact-gap scope; its immutable archives and receipt
 remain reviews/archive/RE-C243/ and
@@ -91,4 +99,16 @@ Late begin disclosed: substantive repair preceded the durable start; it was reco
 Acceptance: calculated root482 value0 flag1 child483 incomplete/no pending/localized; actual main observes close, repeated read, post-close named refusal, restart empty/fresh and load lifecycle; boundary refusal/retry and zero-delta/non-close preservation have scoped regressions. Limitation: fault remains an in-process held main, not an OS child/preload harness; no broad checkpoint campaign; full terminal suite unrun.
 
 Tests: root group16/16 in31.796s; P551/restart4/4 in18.825s; save contracts31/31 in1.518s. PORT_ONLY; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2023, "iteration_id": "Iteration2023", "cycle_id": "RE-C244", "started_utc": "2026-11-15T11:23:35.724557+00:00"} -->
+
+<!-- re-report {"iteration": 2023, "iteration_id": "Iteration2023", "cycle_id": "RE-C244", "outcome": "completed", "body_sha256": "6fa8b50d224ca314eb476a0e5004685d5160f0dde95a7a493bc62ea08a859408"} -->
+# Iteration2023 — output-driven actual-main lifecycle (completed)
+
+A test-local stdin driver now feeds the actual in-process `main` only after observing the emitted page/choice markers. It waits for Page16546/12711/15151, records frozen consumer state before the farewell action, triggers one real catalog source failure, waits for the terminal's refusal line (after its catch), records frozen state again, and immediately retries the identical offered action. It then reads the installed diary twice, restarts, reads the empty diary, and takes a fresh offered action.
+
+Observed: before/after-catch frozen states equal without mutable aliases; one refusal, one close, two root482 reads, restart Page16546, one empty state, fresh Page12711. The exact `QuestCatalog.from_pak` callable was restored before the exception escaped. Existing close-only delta, non-close catalog independence, zero-delta preservation, load clear/preserve, and snapshot/restart regressions remain.
+
+Tests: root group17/17 in35.597s. Limitation: in-process held main, not an OS child/preload harness; no broad checkpoint campaign; full terminal suite unrun. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->
