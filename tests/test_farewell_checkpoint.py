@@ -244,6 +244,7 @@ class TestFarewellCheckpoint(unittest.TestCase):
         holder = {}
         choice_rows = []
         writer_boundary = []
+        reader_boundary = []
         old = {}
         armed = [False]
 
@@ -328,19 +329,29 @@ class TestFarewellCheckpoint(unittest.TestCase):
                 if self.stage == 9:
                     assert ('Resumed committed: Kotar_povtor=1, '
                             'L1_Svetlograd_s1_MainQuest=1.' in text)
+                    holder['loaded_relevant'] = {
+                        key: self._state()[key] for key in
+                        ('committed', 'quest_requests', 'owner', 'script_owners',
+                         'calculated_quests', 'calculated_diary',
+                         'calculated_diary_rows', 'party', 'party_result',
+                         'policy_state', 'policy_result', 'identity')}
+                    reader_boundary.append(('before_diary', self._state()))
                     self.stage = 10
                     return 'diary\n'
                 if self.stage == 10:
                     assert text.count('root key=482') == 1
+                    reader_boundary.append(('after_first_diary', self._state()))
                     self.stage = 11
                     return 'open\n'
                 if self.stage == 11:
                     assert ('Refused: path produced neither D_Say nor close '
                             'request; state unchanged.' in text)
+                    reader_boundary.append(('after_open', self._state()))
                     self.stage = 12
                     return 'diary\n'
                 if self.stage == 12:
                     assert text.count('root key=482') == 2
+                    reader_boundary.append(('after_second_diary', self._state()))
                     self.stage = 13
                     return 'quit\n'
                 raise AssertionError('driver stage overflow')
@@ -382,6 +393,23 @@ class TestFarewellCheckpoint(unittest.TestCase):
             self.assertEqual(writer_text.count('root key=482'), 2)
             self.assertIn('Refused: path produced neither D_Say nor close '
                           'request; state unchanged.', writer_text)
+            earned = writer_boundary[0][1]
+            loaded = holder['loaded_relevant']
+            for key in ('committed', 'quest_requests', 'owner',
+                        'script_owners', 'calculated_quests',
+                        'calculated_diary', 'calculated_diary_rows', 'party',
+                        'party_result', 'policy_state', 'policy_result',
+                        'identity'):
+                self.assertEqual(loaded[key], earned[key])
+            self.assertEqual(reader_boundary[0][1], reader_boundary[1][1])
+            self.assertEqual(reader_boundary[1][1], reader_boundary[2][1])
+            self.assertEqual(reader_boundary[2][1], reader_boundary[3][1])
+            joined_bodies = [block.strip() for block in
+                             re.findall(r'Diary \(PORT_ONLY.*?'
+                                        r'(?=\nsession>|\nreply>)',
+                                        writer_text, re.S)]
+            self.assertEqual(len(joined_bodies), 2)
+            self.assertEqual(joined_bodies[0], joined_bodies[1])
             document = json.loads(Path(target).read_text(encoding='utf-8'))
             self.assertEqual(document['profile'],
                              placed_checkpoint.FAREWELL_PROFILE)
@@ -393,8 +421,10 @@ class TestFarewellCheckpoint(unittest.TestCase):
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE, text=True, bufsize=1,
                 cwd=ROOT, env=env)
-            proc.stdin.write('inspect\ndiary\ndiary\nopen\ninspect\n'
-                             'diary\nrestart\ndiary\n')
+            proc.stdin.write(
+                'inspect\ndiary\ninspect\ndiary\ninspect\nopen\n'
+                'inspect\ndiary\ninspect\nrestart\ninspect\ndiary\n'
+                'inspect\n')
             proc.stdin.flush()
             lines = []
             fresh_choice = None
@@ -425,9 +455,15 @@ class TestFarewellCheckpoint(unittest.TestCase):
         inspects = [json.loads(row[row.index('{'):])
                     for row in text.splitlines()
                     if '{"identity"' in row]
-        self.assertEqual(len(inspects), 2)
-        passive, after_open = inspects
-        self.assertEqual(passive, after_open)
+        self.assertEqual(len(inspects), 7)
+        passive = inspects[0]
+        for adjacent in inspects[:5]:
+            self.assertEqual(adjacent, passive)
+        self.assertNotEqual(inspects[5], inspects[4])
+        self.assertEqual(inspects[5]['page'], 16546)
+        self.assertIsNone(inspects[5]['calculated_diary'])
+        self.assertEqual(inspects[5]['quest_requests'], [])
+        self.assertEqual(inspects[6], inspects[5])
         self.assertTrue(passive['resumed'])
         self.assertIsNone(passive['page'])
         self.assertEqual(passive['checkpoint_identity'], {
@@ -477,15 +513,16 @@ class TestFarewellCheckpoint(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=ROOT / 'runs') as directory:
             path = os.path.join(directory, 'farewell.sav')
             saved.save(path)
-            valid = json.loads(Path(path).read_text(encoding='utf-8'))
+            original = json.loads(Path(path).read_text(encoding='utf-8'))
             wrong = os.path.join(directory, 'wrong.sav')
-            valid['profile'] = placed_checkpoint.OWNER_PROFILE
-            Path(wrong).write_text(json.dumps(valid, ensure_ascii=False),
+            wrong_doc = json.loads(json.dumps(original))
+            wrong_doc['profile'] = placed_checkpoint.OWNER_PROFILE
+            Path(wrong).write_text(json.dumps(wrong_doc, ensure_ascii=False),
                                    encoding='utf-8')
             malformed = os.path.join(directory, 'malformed.sav')
             Path(malformed).write_bytes(b'{not-json')
             resource = os.path.join(directory, 'resource.sav')
-            changed = json.loads(json.dumps(valid))
+            changed = json.loads(json.dumps(original))
             first = sorted(changed['resource_sha256'])[0]
             digest = changed['resource_sha256'][first]
             changed['resource_sha256'][first] = (
@@ -523,14 +560,22 @@ class TestFarewellCheckpoint(unittest.TestCase):
             session = PlacedTerminalSession(level='l93_4', target=(103, 122))
             session.open()
             before = frozen()
-            with self.assertRaises(PlacedSessionRefused):
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'cannot load while a page is open'):
                 session.resume(path)
             self.assertEqual(frozen(), before)
             session.dismiss()
             before = frozen()
-            for bad in (wrong, malformed, resource):
-                with self.assertRaises((PlacedSessionRefused,
-                                        placed_checkpoint.PlacedCheckpointError)):
+            cases = (
+                (wrong, PlacedSessionRefused,
+                 'describes the l10_1 commander owner'),
+                (malformed, placed_checkpoint.PlacedCheckpointError,
+                 'not complete UTF-8 JSON'),
+                (resource, PlacedSessionRefused,
+                 'resource identity does not match'),
+            )
+            for bad, error, message in cases:
+                with self.assertRaisesRegex(error, message):
                     session.resume(bad)
                 self.assertEqual(frozen(), before)
 

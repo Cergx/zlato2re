@@ -1,27 +1,28 @@
-<!-- re-reports {"cycle_id":"RE-C245","revision":3,"review_baseline":2027,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C245","revision":4,"review_baseline":2028,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C245 r3/G5/N3 — ordinary fresh Kotar farewell durable continuity.
-Baseline2024 retained; review_baseline2027; next2028, review by2030/before2031.
-Three COMPLETED starts2025–2027 count; cycle3/10; seven ceiling starts remain.
+RE-C245 r4/G5/N3 — ordinary fresh Kotar farewell durable continuity.
+Baseline2024 retained; review_baseline2028; next2029, review by2031/before2032.
+Four COMPLETED starts2025–2028 count; cycle4/10; six ceiling starts remain.
 
 Same-cycle revise_approach; no close, report reset, successor or reporter.
-Verbatim r2 plan and pre-revision reports archived and byte/hash verified under
+Verbatim r3 plan and pre-revision REPORTS archived and byte/hash verified under
 reviews/archive/RE-C245/ before replacement. All start/report bodies below
-remain verbatim; original acceptance unchanged. Review reviews/review-RE-C245-r2.md.
-Receipt reviews/transitions/RE-C245-r2-to-r3.json; default verifies bridge and
+remain verbatim. Review reviews/review-RE-C245-r3.md.
+Receipt reviews/transitions/RE-C245-r3-to-r4.json; default verifies bridge and
 verify-revision, aligns factual STATE and runs revise, NOT activate.
 
-Review correction2027: emitted-choice main writer/Save and exact passive first-root
-startup improved; original acceptance1–3 remains PARTIAL. Joined writer has no
-in-session Load; child counts roots, not complete diary/state pairs/localized rows;
-fresh choose1 is literal. Reader bytes are checked after run, not at fault catch.
-Wrong/malformed snapshots alias mutable fields; open-page refusal is bare raises;
-resource-mismatch case absent. Catalog edge is post-decode/pre-real-catalog-call.
-Finish this same lifecycle once, not a new proof campaign. Prior canonical claims
-below remain verbatim and are qualified by this explicit correction.
-PORT_ONLY; native save/Journal/timing/world UNKNOWN; optimization UNMEASURED.
+Review correction2028: ordinary earned-main Save/Restart/dismiss/Load and exact
+interactive child startup/three equal full bodies/NEW parsed fresh action work.
+Reader bytes now compared at catch; negatives now frozen25-key comparisons.
+Resource fixture copies `valid` AFTER OWNER_PROFILE mutation, so it never reaches
+farewell resource validation. Broad exception assertions do not name guards.
+Joined writer counts roots without exact restored-state/body/read-pair assertions;
+child inspect equality brackets several commands, not each read. Original
+criteria1–3 remain not fully established. Repair these assertions once in SAME
+lifecycle; no new proof campaign. Canonical claims remain verbatim below and are
+qualified by this correction. PORT_ONLY; native timing/world UNKNOWN; UNMEASURED.
 project_complete:false. STOP/mode/owner/roles unchanged.
 
 <!-- re-start {"iteration": 2025, "iteration_id": "Iteration2025", "cycle_id": "RE-C245", "started_utc": "2026-11-15T13:07:07.394599+00:00"} -->
@@ -76,4 +77,21 @@ Distinct-process startup is now driven interactively. Two passive `inspect` bodi
 Atomicity evidence was tightened: the reader catch itself asserts unchanged checkpoint bytes; wrong-profile, malformed, one changed resource fingerprint and active-page refusals each compare a declared 25-key alias-free state map before/after.
 
 Tests: farewell7/7 in29.663s; native diary/root16/16 in25.730s. Limits: actual-main writer and reader fault are in-process while startup is a distinct OS process; no schema14 checkpoint-info display or broad malformed matrix; no native save/world/timing parity; full suite unrun. PORT_ONLY; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2029, "iteration_id": "Iteration2029", "cycle_id": "RE-C245", "started_utc": "2026-11-15T13:43:54.267578+00:00"} -->
+
+<!-- re-report {"iteration": 2029, "iteration_id": "Iteration2029", "cycle_id": "RE-C245", "outcome": "completed", "body_sha256": "d8945144b1d7d827d1a95e08ce8273c432c2d6861c80d07e5ff1b88c06c928a2"} -->
+# Iteration2029 — repaired durability assertions (completed)
+
+No product change. Corrections to the previous evidence and tests:
+
+- The resource-mismatch fixture is now derived from the untouched schema14 document. Its profile remains `calculated-placed-farewell-closed-progress-v1`; exactly one resource digest changes. The refused load names the resource-identity guard.
+- Wrong profile, malformed bytes, changed resource and active-page loads each assert a specific guard message and compare the full 25-key alias-free state before/after.
+- The joined actual-main writer now compares the post-Load committed values, owner, requests, root, rows, party/policy and identity to the earned close; two complete rooted diary bodies are equal, and adjacent states across two reads and the open refusal are equal.
+- The interactive child inserts seven passive inspections across the initial empty read, two installed reads, the named open refusal, a post-open read, restart and the empty read. The five pre-restart bodies are equal; restart differs with Page16546, null diary and empty requests; the post-empty-read inspect equals restart.
+
+Corrected claim: Iteration2028's resource fixture did not exercise the resource guard, and its joined/startup comparisons were aggregate rather than adjacent-state/bodily. Those claims are superseded here.
+
+Tests: farewell7/7 in29.157s. Limits unchanged: in-process writer/reader faults, distinct-process startup, no schema14 checkpoint-info/broad matrix, no native save/world/timing parity, full suite unrun. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->
