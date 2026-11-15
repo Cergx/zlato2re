@@ -1,86 +1,88 @@
-<!-- re-plan {"cycle_id":"RE-C239","revision":1,"status":"active","type":"port native-authored save-schema discipline","global_milestone":"G5","baseline_iteration":2008,"review_baseline":2008,"N":3,"latest_review":"reviews/review-RE-C238-r2-close.md"} -->
+<!-- re-plan {"cycle_id":"RE-C240","revision":1,"status":"active","type":"native menu-save-vs-dialogue acquisition discriminator","global_milestone":"G1","baseline_iteration":2009,"review_baseline":2009,"N":2,"latest_review":"reviews/review-RE-C239-r1-close.md"} -->
 
-# RE-C239 — Port native-authored save-schema discipline
+# RE-C240 — Native menu-save-vs-dialogue acquisition discriminator
 
 ## Coherent outcome and budget
 
-No native-authored save enters the port without a
-capture-source equality control: every fixture pins the
-native capture point, baseline contamination is refused
-with a named reason, invalid headers refuse with a
-stable-copy retry, and the two real native writes
-(2005 post 159,305 valid + 2006 post 159,586
-mid-write-invalid) become regression fixtures. C238
-proved in-dialogue F5 never writes, so the port must
-never again treat a baseline copy as a native state.
+One owned native run decides whether the menu save
+writes while a dialogue page is open. WRITES pins one
+valid native in-dialogue save and names the
+edge-resolution follow-up; BASELINE_EQUAL closes the
+menu-save method and leaves the read-only memory join
+as the only remaining acquisition. C238 closed F5; C239
+bound the port discipline; this cycle binds the last
+cheap native acquisition before the persistence edge
+goes memory-only.
 
-G5, baseline/review2008; cycle0/10; N3 permits2009–2011,
+G1, baseline/review2009; cycle0/10; N2 permits2010–2011,
 review by2011/before2012. N is a maximum, not a quota;
 all failed/research/interrupted starts count; hard10.
 Begin BEFORE substantive work. Whole project incomplete.
 
 ## Required inputs and reuse
 
-Reuse the C238 finding (2008 triple baseline-equal,
-only post-close F5 native), the 2005-post valid and
-2006-post mid-write native pair, existing BT_* decoders
-and schema fixtures, and the C224/C225 saved-inspection
-read-only contract. Forbid deriving any new save schema
-or decoder unless an existing one provably cannot parse
-a captured fixture — and then only the minimal field
-join. Forbid any in-dialogue F5 acquisition rerun. Forbid
-debugger attach/INT3 (C229 block stands). Forbid any
-memory text scan (C231 scan phase closed). Forbid raw
-heap-address reuse (1990 refuted it). Forbid any
-post-close world/panel input chase (C237 closed it).
+Reuse the C238 route (owned Kotar close under the away
+gate, ReadProcessMemory only), the C239 capture-source
+control (every candidate save equality-checked against
+baseline slot0 sha6c838f…d3438 before any claim), the
+existing BT_* decoders and the C224/C225 read-only
+inspection contract. Forbid deriving any new save
+schema or decoder unless an existing one provably
+cannot parse a captured WRITES fixture — and then only
+the minimal field join. Forbid any in-dialogue F5
+acquisition rerun. Forbid debugger attach/INT3 (C229
+block stands). Forbid any memory text scan (C231 scan
+phase closed). Forbid raw heap-address reuse (1990
+refuted it). Forbid any post-close world/panel input
+chase (C237 closed it).
 
 ## Dependent work/checkpoints
 
-1. Pin the 2005-post and 2006-post native writes as
-   read-only regression fixtures with capture-point
-   provenance (page, generation, HUD state) and exact
-   byte digests; add the 2008 baseline-equal triple as
-   the contamination negative.
-2. Add the capture-source equality control on the live
-   consumer route: a native-authored save that equals
-   the baseline at an in-dialogue capture point is
-   refused with a named reason and no partial install;
-   an invalid-header save refuses, and a stable-copy
-   retry succeeds on the same route.
-3. Affected-scope tests with exact count/time for the
-   refusal, the retry and the two fixtures; full
-   terminal file only if a red contract/regression
-   appears. A falsification ledger names every
-   still-open save join.
+1. One owned run, away gate, verified cleanup: open the
+   Kotar dialogue, invoke the native menu save while
+   the page is open, copy the candidate save with
+   capture-point provenance (page, generation, HUD
+   state) and exact byte digest; probe at most two
+   pages (opening + one post-reply) in the same run.
+2. Read-only verdict through the C239 control: candidate
+   WRITES (differs from baseline, valid header under
+   an existing decoder) or BASELINE_EQUAL (byte-equal
+   to slot0); record the exact digests either way.
+3. Minimal consequence: on WRITES pin the fixture and
+   name the edge-resolution follow-up; on BASELINE_EQUAL
+   record the closed method with no product claim. A
+   falsification ledger names every still-open join.
 
 ## Observable acceptance — all required for COMPLETED
 
-1. The two native post-close fixtures and the 2008
-   contamination negative exist with provenance and
-   exact digests; no invented record.
-2. The live consumer refuses baseline contamination
-   with a named reason and no partial install, and
-   recovers from an invalid header via stable-copy
-   retry on the same route.
-3. Affected-scope tests pass with exact count/time;
-   a falsification ledger names every still-open join.
+1. One owned-process native run with provenance,
+   capture, the candidate save plus exact digests and
+   verified cleanup holds; no debugger/scan/heap
+   reuse/panel chase.
+2. The verdict WRITES or BASELINE_EQUAL is bound with
+   exact digests: WRITES pins one valid native
+   in-dialogue save, BASELINE_EQUAL closes the
+   menu-save method for dialogue snapshots.
+3. On WRITES the fixture is pinned and the follow-up
+   named; on BASELINE_EQUAL the closure is recorded
+   with no invented state; a falsification ledger
+   names every still-open join.
 
 ## Boundaries and review
 
-PORT_ONLY fixtures and consumer; no new native
-acquisition in the first interval except the explicit
-menu-save-vs-dialogue-save discriminator if it stays
-cheap (one owned run, away gate, verified cleanup).
+PORT_ONLY consequence; at most one owned native run in
+the first interval, only while the operator is away
+(foreground/idle gates, abort on user activity).
 Project-root writes only. No second autonomous process,
 no new driver/user gate. No new save schema; no
 unrelated subsystem deepening; no retrospective
 C211/C212/C222/C226/C229/C230/C231/C232/C233/C234/C235/
-C236/C237/C238 acceptance; no proof-only interval or
-count/pin-only finalizer.
+C236/C237/C238/C239 acceptance; no proof-only interval
+or count/pin-only finalizer.
 
-System-delta framing: this cycle binds save-schema
-discipline for native-authored saves or closes it, not
-an iteration/test count. Assert only changed behavior
+System-delta framing: this cycle binds the last cheap
+native in-dialogue acquisition or closes it, not an
+iteration/test count. Assert only changed behavior
 plus its intended consumer.
 
 Optimization UNMEASURED absent a like-for-like baseline.
@@ -90,4 +92,4 @@ no useful alternative; local repairs/dependencies need
 no review. STOP/mode/owner/roles unchanged; operator
 alone clears STOP.
 No user-only blocker. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
-Latest review: reviews/review-RE-C238-r2-close.md; C238 closed PARTIAL, successor active.
+Latest review: reviews/review-RE-C239-r1-close.md; C239 closed COMPLETED, successor active.

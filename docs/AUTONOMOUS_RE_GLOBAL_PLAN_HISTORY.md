@@ -1,3 +1,48 @@
+# Autonomous RE global plan (2026-11-15 — RE-C239 CLOSED COMPLETED finalr1; C240 r1/N2 menu-save discriminator)
+
+Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
+ONE2009 start/canonical report preserved verbatim;
+finalr1/G5,baseline2008/review2008,r1-interval1/3,cycle1/10,
+nine unused ceiling starts. Early review on achieved
+outcome: criterion1 met, criterion2 met, criterion3 met.
+
+R1 result: 2009 added capture-source discipline to
+`configured_save_slots` (baseline_dir/capture_point/
+retry_seconds): in-dialogue baseline equality refuses by
+name with no partial install, missing baseline refuses,
+invalid header names the file with a stable-copy retry
+to deadline. Fixtures 2005-post 159,305 sha297f9f…d784
+and 2006-post 159,586 sha6254d1…8a6b plus the 2008
+triple-baseline-equal negative 6c838f…d3438 pinned with
+provenance and exact digests. Correction: both native
+headers are day0 variants rejected by the current
+parser; stable-copy control is baseline slot0. Late
+begin disclosed. Tests5/5 in0.369s + existing save
+consumers31/31 in1.921s; falsification ledger. No new
+schema. PORT_ONLY; UNMEASURED.
+
+Successor RE-C240 r1/G1/N2,baseline/review2009,cycle0/10,
+next2010,review by2011/before2012: native menu-save-vs-
+dialogue acquisition discriminator — one owned run
+decides WRITES vs BASELINE_EQUAL. Bans stand: no
+in-dialogue F5 rerun, no new save schema,
+debugger/INT3, text scans, heap-address reuse, panel
+chase.
+
+Review reviews/review-RE-C239-r1-close.md; verbatim r1
+plan/final reports/global/user snapshots, closure.json,
+reporter-inputs and reviewer-verification-r1 under
+reviews/archive/RE-C239/; ready transition receipt LAST
+reviews/transitions/RE-C239-r1-to-RE-C240.receipt.json.
+Parent verifies authentic bridge and verify-transition,
+aligns sole STATE/NEXT preserving Iteration2009/history/
+lessons/2009, then activates NOT revises, then
+dispatches ONE verified acknowledged @task C239 reporter
+before2010. Prior C238 CLOSED PARTIAL preserved below.
+STOP/mode/owner/roles unchanged; only operator clears
+STOP. UA-C023-ATTACH optional/deferred, UA-OMO-VERSION
+fulfilled.
+
 # Autonomous RE global plan (2026-11-14 — RE-C238 CLOSED PARTIAL finalr2; C239 r1/N3 save-schema discipline)
 
 Decision **close_partial;acceptance_met:false;cycle_closed:true;project_complete:false**.
