@@ -231,6 +231,78 @@ def exit_source_goal(levels_pak, source_level, script_name):
             'extent': 'unbound; stored position only, no native radius'}
 
 
+def native_trigger_domain(levels_pak, source_level, script_name):
+    """Static source activation domain for one transition script.
+
+    Joins the exact BLK_TDSC record (the second word is the trigger asset
+    index, not the SEF registry ordinal) to its packaged trigger CSX and
+    decodes the stored rectangle. Native Client activation
+    (Client.dll 0x12039244) accepts a strict interior point and samples the
+    mask at (point - rectangle origin); the point is a mouse-derived map
+    pixel from 0x120c86b8 -> 0x1202eaf4, not a Player anchor or footprint.
+    This function returns geometry and mask counts only; it makes no claim
+    that a Player movement endpoint exists inside the domain.
+    """
+    from lvl_reader import load_level
+    from tdsc_reader import read_tdsc
+    from csx import decode
+
+    from sef_text import parse_persons
+    want = source_level.casefold()
+    resources = set()
+    for key in levels_pak.by_name:
+        if not key.endswith('.sef') or key.split(chr(92))[-2].casefold() != want:
+            continue
+        src = levels_pak.read(key).decode('cp1251', 'replace')
+        if 'triggers:' not in src:
+            continue
+        for person in parse_persons(src.split('triggers:')[-1]):
+            if (person.get('is_transition') and person.get('script_name') == script_name
+                    and person.get('resource')):
+                resources.add(person['resource'])
+    if len(resources) != 1:
+        raise KeyError('expected one transition resource for %s in %s, found %d'
+                       % (script_name, source_level, len(resources)))
+    resource_name = resources.pop()
+    level = load_level(levels_pak, 'levels\\lvl\\' + source_level.casefold() + '.lvl')
+    records = [rec for rec in read_tdsc(level) if rec[5] == resource_name]
+    if len(records) != 1:
+        raise KeyError('expected one BLK_TDSC record for %s in %s, found %d'
+                       % (resource_name, source_level, len(records)))
+    _param1, asset_index, left, top, _number, _name = records[0]
+    resource = ('levels\\pack\\%s\\bitmaps\\triggers\\trigger_%d.csx'
+                % (source_level.casefold(), asset_index))
+    mask = decode(levels_pak.read(resource))
+    fill_index = next((i for i, color in enumerate(mask.palette)
+                       if color == mask.fill), None)
+    if fill_index is None:
+        raise ValueError('mask fill colour is absent from its palette')
+    active = []
+    for dy in range(mask.height):
+        for dx in range(mask.width):
+            index = mask.pixels[dy * mask.width + dx]
+            # Native activation is strict inside the rectangle, so dx==0 and
+            # dx==width-1 cannot satisfy the point test. A skipped pixel is
+            # inactive; a palette pixel equal to the fill/key index is
+            # inactive; every other palette index is active.
+            if not (0 < dx < mask.width):
+                continue
+            if index < 0 or index == fill_index:
+                continue
+            active.append((left + dx, top + dy))
+    if not active:
+        raise ValueError('mask has no strict-interior active pixels')
+    return {'script_name': script_name, 'asset_index': asset_index,
+            'stored_origin': [left, top],
+            'rectangle': [left, top, mask.width, mask.height],
+            'resource': resource, 'mask_size': [mask.width, mask.height],
+            'fill_index': fill_index, 'active_pixels': len(active),
+            'active_bbox': [min(p[0] for p in active), min(p[1] for p in active),
+                            max(p[0] for p in active), max(p[1] for p in active)],
+            'point_space': 'client-map-pixel',
+            'boundary': 'strict rectangle interior AND mask index != fill index'}
+
+
 def transition_resources(levels_pak, source_level):
     """{TDSC resource name} with is_transition in the level's SEF."""
     import sys

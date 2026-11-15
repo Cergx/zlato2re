@@ -10,7 +10,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay')]
 from replay.placed_terminal import (PlacedTerminalSession,  # noqa: E402
                                     PlacedSessionRefused)
 from tests.test_farewell_walk_checkpoint import FROZEN_KEYS, frozen  # noqa: E402
-from travel import exit_source_goal  # noqa: E402
+from travel import exit_source_goal, native_trigger_domain  # noqa: E402
 
 
 class TestExitGoal(unittest.TestCase):
@@ -36,6 +36,30 @@ class TestExitGoal(unittest.TestCase):
         self.assertEqual(set(before), FROZEN_KEYS)
         self.assertEqual(frozen(session), before)
         self.assertEqual(session.level, 'l1_3')
+
+    def test_native_trigger_domain_is_cursor_mask_not_player_footprint(self):
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.walk_enable()
+        domain = native_trigger_domain(
+            session.levels, 'l1_3', 'tg_exit_L1_2.scr')
+        self.assertEqual(domain['asset_index'], 11)
+        self.assertEqual(domain['stored_origin'], [-1, 2933])
+        self.assertEqual(domain['rectangle'], [-1, 2933, 72, 97])
+        self.assertEqual(domain['mask_size'], [72, 97])
+        self.assertEqual(domain['fill_index'], 0)
+        self.assertEqual(domain['active_pixels'], 4565)
+        self.assertEqual(domain['active_bbox'], [0, 2935, 69, 3027])
+        self.assertEqual(domain['point_space'], 'client-map-pixel')
+        # Native activation consumes a mouse-derived map pixel through the
+        # strict interior + mask predicate. Every active domain pixel is
+        # blocked for the port Player footprint, so no movement endpoint is
+        # substituted or snapped.
+        for x in range(domain['active_bbox'][0], domain['active_bbox'][2] + 1):
+            for y in range(domain['active_bbox'][1], domain['active_bbox'][3] + 1):
+                if session.walker.blocked(x, y):
+                    continue
+                self.fail('active-domain pixel %d,%d is passable' % (x, y))
+        self.assertTrue(session.walker.blocked(6, 2938))
 
     def test_ordinary_exit_go_refuses_without_handoff_or_partial_install(self):
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))
