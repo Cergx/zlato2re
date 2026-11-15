@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C247",
+  "revision": 2,
+  "recorded_utc": "2026-11-15T16:57:47.062505+00:00",
+  "method": "Selective final code/evidence reads, workflow status, byte-equal archives and SHA-256; no tests/game/build/research rerun",
+  "files": {
+    "tests/test_farewell_handoff.py": {
+      "sha256": "e6532d5091e4ee1cd9de74cac68357797099facd2150829da81c3810d94175fb",
+      "bytes": 10537
+    },
+    "replay/placed_terminal.py": {
+      "sha256": "f8669d5a379a93cf5daf0e3436c4950e293aab66e0e8c37963990bbcbe8e5eb7",
+      "bytes": 125381
+    },
+    "replay/travel.py": {
+      "sha256": "836e6d628355dd053e47fdfaf994efd4d168d18c8fd6cb43a33e431161fc2d02",
+      "bytes": 10273
+    },
+    "evidence/product-iteration-2033.json": {
+      "sha256": "db6a2dd271578ad8ba06df2ce4095fb3ed094e60485d32a741c417fee731ca79",
+      "bytes": 1987
+    },
+    "evidence/product-iteration-2034.json": {
+      "sha256": "698e2093682fba001c7c2528cc648b262312f742e4620b8a202d618be41507de",
+      "bytes": 1684
+    },
+    "reviews/review-RE-C247-r2-close.md": {
+      "sha256": "a0823087ca00b2ac78a09519bec43932030ca3154ff72ba15420e77d88da1b83",
+      "bytes": 6296
+    },
+    "AUTONOMOUS_RE_TASK_PLAN.md": {
+      "sha256": "29f877de6178cd0a0ae08f0440c6171646cdbe7aaab7f4a79d05a4c368734b6f",
+      "bytes": 5199
+    },
+    "reviews/archive/RE-C247/task-plan-r2.md": {
+      "sha256": "29f877de6178cd0a0ae08f0440c6171646cdbe7aaab7f4a79d05a4c368734b6f",
+      "bytes": 5199
+    },
+    "AUTONOMOUS_RE_REPORTS.md": {
+      "sha256": "0c47f2223ec0e9d78b0fa4f3ef715dcb442f39cc92301c1091b96409883b435e",
+      "bytes": 4290
+    },
+    "reviews/archive/RE-C247/iteration-reports.md": {
+      "sha256": "0c47f2223ec0e9d78b0fa4f3ef715dcb442f39cc92301c1091b96409883b435e",
+      "bytes": 4290
+    },
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": {
+      "sha256": "7b90a2bfdaebe5b273e0c05eec75a68800404a6dc9e0b016f4bf953ffca87392",
+      "bytes": 59013
+    },
+    "reviews/archive/RE-C247/global-plan-before-close.md": {
+      "sha256": "7b90a2bfdaebe5b273e0c05eec75a68800404a6dc9e0b016f4bf953ffca87392",
+      "bytes": 59013
+    },
+    "AUTONOMOUS_RE_USER_ACTIONS.md": {
+      "sha256": "a2af12fa419353930fef55a85413bbb6b4bc6793174c359a12b5f297081e4b35",
+      "bytes": 1578
+    },
+    "reviews/archive/RE-C247/user-actions-before-close.md": {
+      "sha256": "a2af12fa419353930fef55a85413bbb6b4bc6793174c359a12b5f297081e4b35",
+      "bytes": 1578
+    }
+  },
+  "archives_byte_equal": true,
+  "started_iterations": [
+    2033,
+    2034
+  ],
+  "reported_outcomes": [
+    "completed",
+    "completed"
+  ],
+  "criteria": {
+    "1": "exact exercised resolver/entry/scene/priest offer supported PORT_ONLY",
+    "2": "independent exact earned assertions and detached earned/arrival/close progress equality; arrival context and scene identity; emitted destination offer executed",
+    "3": "31-key ordinary catch equality/exact callable restoration/immediate identical retry; pre-scene-call only; named wrong-script guard"
+  },
+  "limits": [
+    "No file-byte/consumed-scene fault proof",
+    "Unchanged blocked guard not newly exercised",
+    "In-process one-edge PORT_ONLY; no native trigger/landing/world parity",
+    "Parent test outcomes read from evidence, not rerun by reviewer"
+  ]
+}

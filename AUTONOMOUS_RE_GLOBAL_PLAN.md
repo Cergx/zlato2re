@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-15 — Iteration2032 — C246 closed COMPLETED; C247 r1/G4/N4 prepared
+# Autonomous RE global plan — Last reconciled: 2026-11-15 — Iteration2034 — C247 CLOSED COMPLETED; C248 r1/G4/N4 prepared
 
 ## Authority and read path
 
@@ -8,14 +8,14 @@ This compact file owns current whole-project strategy, milestone status and comp
 
 | System | Port status | Native status | Exact blocker/unknown | Next falsifiable step | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| Natural start / world admission | Packaged fresh l1_3 and schema15 exact farewell spatial Save/Load/same-document startup accepted PORT_ONLY | Native intro/farewell and C241/C243 fixtures retained | First post-farewell area handoff unintegrated; native occupancy/descriptor unbound | Resolve one actual l1_3 outgoing edge and required destination producers | reviews/review-RE-C246-r3-close.md; C247 plan |
+| Natural start / world admission | Fresh l1_3 farewell -> exact L1_2 install -> priest568 retains full progress PORT_ONLY | Native intro/farewell and C241/C243 fixtures retained | Transition remains coordinate-free diagnostic; native occupancy/descriptor unbound | Bind one packaged l1_3 source exit position to actual walking and gated handoff | reviews/review-RE-C247-r2-close.md; C248 |
 | Movement / occupancy | Player footprint + staged travel; centers accepted | Envelope AUTHORIZED | Native occupancy/virt-pred/descriptor/WD_LoadArea+Client joins unbound; center rule is convention only; debugger instrumentation blocked | C231 targets dialogue state, not landing; landing deferred until proven 32-bit harness | evidence1932/1981/1984, review-RE-C211-r3 |
-| Dialogue / effects | Exact writer/child identity/owner/requests/root/rows and fresh Restart supported | Native close and C241/C243 framing retained | Earned farewell progress not yet joined to first destination speaker; no native timing parity | Carry progress through one sourced handoff and new emitted destination reply | tests/test_farewell_walk_checkpoint.py; C247 plan |
+| Dialogue / effects | Exact owner/scalars/ordered requests/full diary+rows at earned/arrival/priest-close | Native close and C241/C243 framing retained | No native source-trigger/landing parity or connected ending | Preserve C247 contract in movement-to-exit integration | evidence2034; C248 |
 | Inventory / equipment | Resource browse/detail/paging; owned debit/display | Envelope AUTHORIZED | Exact item source-to-row values, requirements, equipment product unbound | One exact row/purchase consumer, native-capable | C168/C169 BLOCKED; C179 partial |
-| Travel | Packaged edges + staged scene install; reverse l2_2_1 resolves at center | Envelope AUTHORIZED | Fresh l1_3 post-farewell handoff unintegrated; native trigger/landing mechanism unbound; C222 reverse goal unsupported | C247 resolves one actual edge/entry/scene/speaker and consumes it with carried progress | C247 plan; C211/C212/C222/C228/C229 closures |
+| Travel | l1_3 -> L1_2 exact packaged edge/entry, coherent center/scene and fresh destination offer supported PORT_ONLY | Envelope AUTHORIZED | No source-position gate; native trigger extent/landing unbound | Consume exact source producer through a supported explicit exit-goal route | C248; travel.exit_positions; C247 closure |
 | Combat | None | Envelope AUTHORIZED | No grounded action/target/consumer | Deferred until admission/travel join exists | LOOP spine |
 | Loot / trade | Preview/resource browse only; no stock/commerce | Envelope AUTHORIZED | Merchant owner, price, funds, paired transfer unbound | Exact row/purchase consumer on settled inventory step | C177/C182/C183 completed PORT_ONLY |
-| Quests / ending | Root482/child483/date/incomplete/pending-empty and full localized rows survive spatial Load/distinct startup | Pinned native root482/child_count1/child483/pending0 | Cross-area installed diary continuity and ending unknown | Preserve exact installed diary through one supported post-farewell handoff | review-RE-C246-r3-close; C247 plan |
+| Quests / ending | Root482/child483 persisted by C246 and exactly retained across C247 handoff/close | Pinned native root482/child_count1/child483/pending0 | No connected ending or native event/timing parity | Carry full existing quest progress through source-position-gated travel | evidence2034; C248 |
 | Save / load | Schemas12/13 spatial owner/companion, schema14 direct farewell; schema15 exact joined spatial continuity accepted PORT_ONLY | Native envelope authorized; no native world parity | General world persistence remains absent; no new checkpoint profile needed for C247 | Freeze C246 acceptance; integrate next playable travel boundary | evidence2032; reviews/review-RE-C246-r3-close.md |
 | Rendering / camera / UI / audio | Manual scene/camera/HUD; PORT_ONLY audio | Envelope AUTHORIZED | Occlusion/draw order, camera transform, UI contracts, audio pipeline | Targeted contract only when a system needs it | LOOP; legacy occlusion warning |
 
@@ -52,71 +52,72 @@ finite preinstall refusal/retry. Original criteria1–3 supported PORT_ONLY;
 native landing/collision/timing/world parity unknown. No whole milestone complete
 and no earlier partial-cycle acceptance is promoted.
 
+C247 CLOSED COMPLETED at2033–2034/two starts, final r2 interval1/3.
+Original finite criteria1–3 supported PORT_ONLY: exact edge/entry/scene/priest,
+full detached earned/immediate-install/destination-close progress equality,
+arrival center3714,463/new coherent scene, output-parsed568 close, and reached
+31-key pre-scene-call refusal/exact restoration/immediate identical retry.
+No consumed-scene/file-byte proof, return route or native trigger/landing parity.
+
 C221 explicit product-executed speaker go is CLOSED PARTIAL, not native navigation.
 Actual commander/P543/return/Restart/fresh offered play and immediate planning-source
 retry are supported. The blocked-step catch is fixed; real execution-edge coverage,
 structured completion/endpoint confirmation and full preservation remain incomplete.
 
-As-of basis adds C246 CLOSED COMPLETED to the previously accepted C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228/C230/C232/C233/C234/C235/C239/C240/C241/C242/C243/C244/C245. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226/C229/C231/C236/C237/C238 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. Original verdicts and canonical start/report bodies remain intact.
+As-of basis adds C247 CLOSED COMPLETED to the previously accepted C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228/C230/C232/C233/C234/C235/C239/C240/C241/C242/C243/C244/C245/C246. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226/C229/C231/C236/C237/C238 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. Original verdicts and canonical start/report bodies remain intact.
 
 ## Current strategy
 
-**C246 CLOSED COMPLETED; C247 r1/G4/N4 prepared at2032.**
-All THREE COMPLETED starts2030–2032 retained, cycle3/10; final r3 interval1/3,
-no failed/interrupted IDs, seven ceiling starts unused. Final plan and REPORTS
-archived verbatim, range[2030,2032]; prior r1/r2 dispositions remain immutable.
+**C247 CLOSED COMPLETED; C248 r1/G4/N4 prepared at2034.**
+Two COMPLETED starts2033–2034, cycle2/10, final review_baseline2033/N3 used1/3;
+no failed/interrupted starts, eight ceiling starts unused. Final r2 and full
+REPORTS archived verbatim before reset; closure range[2033,2034]. Earlier r1
+correction remains:2033 had not asserted full successful progress continuity;
+2034 resolves it, without product change or rewriting canonical report bytes.
 
-2032 supports original spatial criteria1–3: earned/saved/loaded progress and exact
-geometry, SAME ordinary writer document into distinct --walk child with full
-portable identity/owner/scalars/ordered requests/root/rows equality and complete
-diary-body join. Child four pre-Restart snapshots give THREE equality joins;
-Restart clears progress/page and returns fresh3354/643 before emitted fresh play.
-Active-page Save sentinel and direct-schema14 spatial Load refuse unchanged.
-Held ordinary Load pre-catalog fault after real decode restores exact binding,
-compares detached state/bytes at terminal catch and retries immediately.
+Accepted route: packaged fresh l1_3 farewell -> exact tg_exit_L1_2.scr ->
+L1_2_e_L1_3,309,51,dir3 -> go L0.P741_priest1 -> Page5224/emitted568 close.
+Exact owner812x1000+1019x1, Kotar1/MainQuest1, ordered road/road_1 requests,
+root482/child483/date/pending/completion and full localized rows are independently
+asserted and equal at earned/immediate-install/destination-close. Center3714,463,
+retained start3354,643, walker.scene identity and distinct destination scene
+bind coherent install.31-key ordinary fault pair/exact callable/immediate
+identical retry remains PRE real scene call after edge resolution; no bytes
+or consumed-scene proof. Wrong script named/atomic; blocked guard unchanged,
+not newly exercised. One in-process edge only; no native trigger/landing/world
+parity. Parent reports2/2 10.791s and28/28 95.278s; reviewer read/status/hash only,
+no tests/game/research rerun. Full suite unrun; optimization UNMEASURED.
 
-Reviewer AST counts **31** FROZEN_KEYS, not reported29; empty localized rows are
-[], not null. Default appends correction preserving canonical bodies. Writer
-read commands have equal diary bodies but no exhaustive full per-command state
-pairs; child finite inspect pairs are supported. Refusal probes are direct
-methods; source-fault/retry is ordinary run(). Writer/fault in-process; startup
-distinct OS process. No consumed-catalog/geometry fault or blanket schema12/13
-acceptance. Parent reports3/3 29.213s,23/23 52.593s,3/3 14.478s; reviewer did
-not rerun tests/game/research. Full suite unrun; optimization UNMEASURED.
+NEW C248 outcome: connect actual walking to the SAME source exit and supported
+handoff. Current travel resolves a script but ignores departure Player position.
+Reuse travel.exit_positions SEF->TDSC producer, bounded planner/Player, staged
+walk_travel and C247 progress expectations. Establish the exact l1_3 source
+coordinate frame/lattice/footprint and reachable goal BEFORE caller changes;
+stored TDSC x/y alone proves no projection/activation radius. No arbitrary
+radius, clamp/snap/nearest-passable fallback or automatic native-trigger claim.
+Then one explicit PORT_ONLY source-goal consumer gates the intended handoff,
+with joined ordinary farewell/approach/arrival/fresh priest action and reached
+source/preinstall refusal/immediate retry. Diagnostic free travel stays labelled
+diagnostic; it is not evidence for reaching an exit. Unsupported exact geometry
+means controlled finite blocker and honest review, not all-game impossibility.
+Do not reopen C222 l10 geometry or turn a producer fixture into acceptance.
 
-Next coherent outcome is NEW post-farewell area handoff, not another checkpoint
-or proof finalizer. C247/G4/N4 baseline/review_baseline2032, next2033/review by2036/
-before2037. Recover ONE actual outgoing l1_3 WD_LoadArea edge and its exact
-caller/script/target/entry/scene/speaker producers; no destination is assumed.
-Existing walk_travel only admits l10_1/l10_2/l2_1/l2_2_1 targets, already stages
-destination geometry and rejects blocked footprints. Reuse travel.py resolvers,
-staged install and effect/diary authorities. Inspect concrete legacy travel as
-read-only leads before implementation, never as native authority.
+C248 baseline/review_baseline2034/N4; next2035/review by2038 before2039,
+zero starts initially/hard max10. N is a maximum, not a per-query quota.
+No new area/return/checkpoint schema, broad suite/mutation framework, native
+debugger/panel/F5 chase or retrospective promotion. Background producer/caller
+integration first; necessary native input only under live operator-away gates.
+No optimization claim without measured baseline/proxy.
 
-One joined ordinary route earns farewell, consumes the sourced explicit edge,
-retains exact owner/scalars/ordered road requests/root482/child483/full rows,
-then reaches an actual destination speaker and executes its newly emitted reply.
-One reached preinstall source fault preserves declared finite affected receivers
-at terminal catch and immediately retries identically with exact callable restore.
-Source acquisition -> bounded caller change -> intended destination consumer in
-the SAME cycle. Explicit PORT_ONLY travel, not native automatic trigger/landing
-or quest-stage completion. If no supported handoff, record exact controlled
-blocker honestly; no fake landing, radius, page or all-game impossibility claim.
-
-Operational bottleneck was optimistic acceptance ahead of predicates, corrected
-within C246. Do not repeat proof/schema escalation: no schema16, checkpoint-info,
-world serializer, return trip, broad pin/mutation matrix or full-suite gate.
-No panel/menu/F5/heap/debugger chase or retrospective partial-cycle promotion.
-Background acquisition/integration first; native only for a named necessary
-contract under live away/foreground/idle/STOP gates. No user-only prerequisite.
-
-Receipt LAST reviews/transitions/RE-C246-r3-to-RE-C247.receipt.json.
+Ready transition receipt LAST reviews/transitions/RE-C247-r2-to-RE-C248.receipt.json.
 Parent verifies exact bridge execution and verify-transition, aligns factual
-STATE retaining2032/full history/lessons and corrections, activates, then ONE
-verified C246 reporter before C247 RE. Specialist leaves STATE/status/RESULTS_RU/
-LOOP/product/tests/evidence unchanged. STOP/mode/owner/roles/sole OMP driver
-unchanged; only operator clears STOP. UA-C023-ATTACH optional/deferred;
-UA-OMO-VERSION fulfilled; project_complete:false; no whole milestone complete.
+STATE2034/full history/lessons, activates, then waits for ONE verified C247
+results reporter before C248 RE. Reporter inputs are final review/closure/
+archived task-plan-r2/iteration-reports. Specialist leaves STATE/status/
+RESULTS_RU/LOOP/product/tests/evidence unchanged. STOP/mode/owner/roles/sole OMP
+driver unchanged; only operator clears STOP. No user-only prerequisite;
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+project_complete:false; no whole milestone complete.
 
 ## Deferred limitations — not new targets or accepted behavior
 
@@ -194,11 +195,12 @@ UA-OMO-VERSION fulfilled; project_complete:false; no whole milestone complete.
 - **C244 CLOSED COMPLETED finalr5:** SEVEN completed2018–2024 starts/reports retained at7/10, final interval1/3; late2020–2022 and prior acceptance corrections preserved. Original criteria1–3 supported at finite PORT_ONLY actual in-process-main scope: installed root482/child483, parsed offers, declared25-key post-catch equality/immediate retry, equal complete diary bodies through no-dialogue refusal, Restart/empty/fresh. Parent16/16 in33.892s; mocked Load wrapper-only/full terminal unrun/native timing unknown. Freeze archives/verdict; no C244 proof finalizer. C245 adds NEW ordinary durable farewell Save/Load/startup behavior.
 - **C245 CLOSED COMPLETED finalr4:** FIVE COMPLETED2025–2029 starts/reports preserved at5/10, final interval1/3. Original criteria1–3 supported at direct schema14 PORT_ONLY scope: parsed earned Save/decoded differing-state Load/distinct exact closed startup; localized root482/child483; equal diary/read/open state and Restart/new parsed play; reached writer/reader preinstall fault/immediate retry; independent named wrong/malformed/resource/open guards. Writer16/reader25 finite projections; evidence2029 four snapshots mean THREE joined equality pairs. Parent7/7 in29.157s; full suite/schema14 info/broad matrix absent; native timing/world UNKNOWN. Freeze canonical/revisions/corrections; C246 adds NEW spatial farewell Player XY/origin/scene continuity, not C245 proof finalization.
 - **C246 CLOSED COMPLETED finalr3:** all THREE COMPLETED2030–2032 starts/reports preserved at3/10, final interval1/3. Original criteria1–3 supported PORT_ONLY: exact earned/saved/loaded spatial progress; SAME-document distinct --walk portable identity/owner/scalars/ordered requests/full root/rows and diary-body join; fresh Restart/new emitted play; finite held ordinary pre-catalog Load fault/restoration/immediate retry plus named direct refusal/file pairs. Reviewer AST count31 corrects canonical29; empty rows=[] not null. No exhaustive writer read-state pairs, native landing/collision/world-save parity or speedup; full suite unrun. Parent3/3+23/23+3/3. Freeze canonical/revisions/corrections; C247 is NEW post-farewell packaged area handoff, not checkpoint/proof finalization.
+- **C247 CLOSED COMPLETED finalr2:** TWO COMPLETED2033–2034 starts/reports retained at2/10, final interval1/3. Exact edge/entry/scene/priest handoff, independent full earned/arrival/close progress equality and finite31-key pre-scene-call fault/restoration/immediate retry supported PORT_ONLY.2034 resolves r1 premature continuity claim; no bytes/consumed-scene/native trigger/landing/world parity. Parent2/2+28/28; full suite unrun; UNMEASURED. C248 adds NEW source-position-gated exit approach, not C247 proof finalization.
 
 
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest review C246 r3 **close_completed** at2032; project_complete:false. All THREE COMPLETED2030–2032 and prior revisions/corrections preserved; closure range[2030,2032], final interval[2032,2032]. C247 r1/G4/N4 prepared, baseline/review_baseline2032, next2033/review by2036. Parent verifies bridge/verify-transition, aligns STATE and activates, then waits for ONE verified C246 reporter before successor RE. Prior closed-cycle verdicts unchanged.
+Latest review C247 r2 **close_completed** at2034; project_complete:false. Both COMPLETED2033–2034 and prior revision/correction retained; closure range[2033,2034], final interval[2034,2034]. C248 r1/G4/N4 prepared, baseline/review_baseline2034, next2035/review by2038. Parent verifies bridge/verify-transition, aligns STATE and activates, then waits for ONE verified C247 reporter before successor RE. Prior closed-cycle verdicts unchanged.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.

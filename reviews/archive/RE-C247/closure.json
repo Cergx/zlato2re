@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C247",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3 at finite PORT_ONLY exact edge/entry/scene/priest handoff, full earned/arrival/close progress and reached pre-scene-call refusal/retry scope.",
+  "project_complete": false,
+  "baseline_iteration": 2032,
+  "review_baseline": 2033,
+  "review_budget": 3,
+  "iteration_range": [
+    2033,
+    2034
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2033,
+    2034
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2033,
+      "iteration_id": "Iteration2033",
+      "cycle_id": "RE-C247",
+      "started_utc": "2026-11-15T16:43:07.153905+00:00"
+    },
+    {
+      "iteration": 2034,
+      "iteration_id": "Iteration2034",
+      "cycle_id": "RE-C247",
+      "started_utc": "2026-11-15T16:52:09.593623+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2033,
+      "iteration_id": "Iteration2033",
+      "cycle_id": "RE-C247",
+      "outcome": "completed",
+      "body_sha256": "06ae6746d3560911f254f2353f5e05f49ab7a33f0002d54209a000487d0131db"
+    },
+    {
+      "iteration": 2034,
+      "iteration_id": "Iteration2034",
+      "cycle_id": "RE-C247",
+      "outcome": "completed",
+      "body_sha256": "9606578a79a00ead4781a1c12760fb650d7d4d9b0d4c7796cae7ee838461e46b"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "final_interval_iteration_ids": [
+    2034
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "outcome": "Earned fresh farewell crosses exact packaged l1_3 -> L1_2 edge, coherently installs destination, retains exact owner/scalars/ordered requests/full diary and localized rows at immediate arrival and priest close, and executes fresh emitted568 with finite atomic refusal/retry.",
+  "criteria": {
+    "1": "exact exercised resolver/entry/scene/priest offer supported PORT_ONLY",
+    "2": "independent exact earned assertions and detached earned/arrival/close progress equality; arrival context and scene identity; emitted destination offer executed",
+    "3": "31-key ordinary catch equality/exact callable restoration/immediate identical retry; pre-scene-call only; named wrong-script guard"
+  },
+  "limits": [
+    "No file-byte/consumed-scene fault proof",
+    "Unchanged blocked guard not newly exercised",
+    "In-process one-edge PORT_ONLY; no native trigger/landing/world parity",
+    "Parent test outcomes read from evidence, not rerun by reviewer"
+  ],
+  "corrections": [
+    "2033 exact successful progress continuity claim was premature;2034 supplies the missing proof. Canonical r1 reports/evidence remain unchanged.",
+    "Fault is pre-call, not consumed scene or file bytes."
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C247/task-plan-r2.md",
+      "sha256": "29f877de6178cd0a0ae08f0440c6171646cdbe7aaab7f4a79d05a4c368734b6f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C247/iteration-reports.md",
+      "sha256": "0c47f2223ec0e9d78b0fa4f3ef715dcb442f39cc92301c1091b96409883b435e"
+    }
+  ],
+  "review_path": "reviews/review-RE-C247-r2-close.md",
+  "reviewer_verification_path": "reviews/archive/RE-C247/reviewer-verification-r2.json",
+  "successor": {
+    "cycle_id": "RE-C248",
+    "revision": 1,
+    "type": "source-position-gated first exit approach",
+    "global_milestone": "G4",
+    "baseline_iteration": 2034,
+    "review_baseline": 2034,
+    "N": 4
+  },
+  "successor_next_iteration": 2035,
+  "successor_review_by": 2038,
+  "recorded_utc": "2026-11-15T16:57:47.062505+00:00"
+}

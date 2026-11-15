@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C247-r2-to-RE-C248",
+  "closed_cycle": "RE-C247",
+  "next_cycle": "RE-C248",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3 at finite PORT_ONLY exact edge/entry/scene/priest handoff, full earned/arrival/close progress and reached pre-scene-call refusal/retry scope.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C247-r2-close.md",
+  "review_sha256": "a0823087ca00b2ac78a09519bec43932030ca3154ff72ba15420e77d88da1b83",
+  "next_plan_sha256": "e807ebea8a20b415c0fc11f3791c9b80de92cae71f751cb0a6253d9d7bb72e6e",
+  "global_plan_sha256": "3819454c0266c63c0a30486afa776c42131b717783a8330f4d35c06f4e5d1036",
+  "user_actions_sha256": "ca9f026bb5dc50d5d734b9a0fc27ca2d3af009a6c91703620436b1028b2d93fc",
+  "reports_sha256": "bf801116603e22f141cf16dfbdc47a6f2898ed5d5b893e06b92c02c2a2e054af",
+  "closure_path": "reviews/archive/RE-C247/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C247/task-plan-r2.md",
+      "sha256": "29f877de6178cd0a0ae08f0440c6171646cdbe7aaab7f4a79d05a4c368734b6f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C247/iteration-reports.md",
+      "sha256": "0c47f2223ec0e9d78b0fa4f3ef715dcb442f39cc92301c1091b96409883b435e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C247/closure.json",
+      "sha256": "55457b89d0c7ea6775d3cc516708abb7bff6c9cdcdaca4da7a0bb679a326d3fb"
+    }
+  ],
+  "iteration_range": [
+    2033,
+    2034
+  ],
+  "preserved_iterations": [
+    2033,
+    2034
+  ],
+  "next_iteration": 2035,
+  "next_review_by": 2038,
+  "reviewer_verification_path": "reviews/archive/RE-C247/reviewer-verification-r2.json",
+  "reporter_input_paths": [
+    "reviews/review-RE-C247-r2-close.md",
+    "reviews/archive/RE-C247/closure.json",
+    "reviews/archive/RE-C247/task-plan-r2.md",
+    "reviews/archive/RE-C247/iteration-reports.md"
+  ],
+  "recommended_state_alignment": "Retain Iteration2034/full history/lessons. Record C247 CLOSED COMPLETED original finite PORT_ONLY criteria1–3, starts2033–2034.2034 resolves r1 missing full successful progress comparisons; do not retroactively promote2033 assertions. No bytes/consumed-scene/native trigger/landing parity. Sole NEXT C248 r1/G4/N4 next2035/review by2038, source-position-gated first exit, after verified activation and ONE verified C247 reporter.",
+  "application": "Parent independently verifies exact bridge role/identity/success/actual usage/nonempty result and verify-transition, aligns STATE, activates then waits for ONE C247 reporter before successor RE. Specialist has not activated or modified pending/ack status.",
+  "recorded_utc": "2026-11-15T17:00:22.628181+00:00"
+}

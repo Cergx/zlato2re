@@ -1,3 +1,71 @@
+# Autonomous RE global plan (2026-11-15 — RE-C247 r2 CLOSED COMPLETED; C248 prepared)
+
+C247 closes COMPLETED at original finite PORT_ONLY criteria1–3. Both COMPLETED
+starts2033–2034 retained; baseline2032, final review_baseline2033/N3 used1/3,
+cycle2/10, no failed/interrupted starts, eight unused ceiling starts.
+Exact l1_3/tg_exit_L1_2.scr -> L1_2_e_L1_3,309,51,dir3 -> priest5224/emitted568
+works with independent exact owner/scalars/ordered road requests/root482/
+child483/full localized rows and detached earned/arrival/close equality.
+Immediate arrival center3714,463/start3354,643/coherent new scene asserted.
+31-key ordinary catch/exact callable/immediate identical retry is pre-scene-call,
+not consumed source or file-byte proof. Wrong script named/atomic; unchanged
+blocked guard not newly exercised. One in-process edge, no return/native
+trigger/landing/world parity.2034 fixes r1 missing assertions without product
+change;2033 premature continuity claim remains historically corrected.
+Parent tests2/2 10.791s +28/28 95.278s; reviewer read/status/hash only, no rerun.
+Full suite unrun; optimization UNMEASURED; project_complete:false.
+
+Review reviews/review-RE-C247-r2-close.md; final r2/full REPORTS archived
+verbatim before reset; closure range[2033,2034]. Ready receipt LAST
+reviews/transitions/RE-C247-r2-to-RE-C248.receipt.json. Parent verifies bridge
+and verify-transition, aligns STATE2034/history/lessons, activates, waits for
+ONE verified C247 reporter before C248 RE. Reporter uses review, closure,
+archived task-plan-r2 and iteration-reports.
+
+C248 r1/G4/N4 baseline/review_baseline2034, next2035/review by2038 before2039.
+NEW coherent outcome: actual source-exit walking and position-gated SAME
+handoff. Bind exact SEF->TDSC source position/frame/lattice/footprint/reachability
+first, then reuse planner/Player/staged travel in one explicit PORT_ONLY
+consumer with full carried progress/fresh priest offer and reached refusal/
+immediate retry. No assumed radius/projection, snap/clamp/fallback, automatic
+native trigger, new area/profile, C222 l10 chase or producer-only completion.
+Controlled unsupported geometry is a finite blocker, not native/all-game
+inaccessibility. No whole milestone complete. STOP/mode/owner/roles/sole OMP
+driver unchanged; no required user help; UA-C023-ATTACH optional/deferred,
+UA-OMO-VERSION fulfilled.
+
+# Autonomous RE global plan (2026-11-15 — RE-C247 r1 superseded; same-cycle r2)
+
+C247 OPEN after ONE COMPLETED2033 start, cycle1/10; baseline2032 unchanged.
+r1 used1/4; no failed/interrupted IDs, nine ceiling starts remain. r2/G4/N3,
+review_baseline2033, next2034/review by2036/before2037. No close/reset/reporter.
+
+Exact packaged tg_exit_L1_2.scr -> L1_2_e_L1_3,309,51,dir3, ordinary fresh
+farewell/priest Page5224/new emitted568/close supported PORT_ONLY. Final exact
+owner/scalars plus request/root counts do not prove full successful continuity:
+no arrival/close full ordered-request/root/rows snapshot equality. Fault31-key
+catch pair/exact binding/immediate identical retry is PRE real destination-scene
+call after edge/entry resolution, not consumed scene; no byte/file-map pair.
+Default appends correction preserving canonical2033 evidence/report bytes.
+
+One remaining connected action: existing joined consumer earned/arrival-before-
+go/close-before-quit detached full progress comparisons, exact schema14 expected
+requests/root/pending/rows and coherent arrival center3714,463/new Player/scene/
+retained origin/start. No new acquisition/schema/harness/native run/OS-child
+requirement. Keep supported endpoint3546,487/priest568 and fault/wrong-script
+proof. Same outcome, not one cycle per missing edge or proof finalizer.
+
+Review reviews/review-RE-C247-r1.md; revision1 disposition range[2033,2033],
+cycle_closed:false; final r1/pre-r2 REPORTS/global/actions archived verbatim.
+Ready revision receipt LAST reviews/transitions/RE-C247-r1-to-r2.json.
+Parent verifies bridge and verify-revision, aligns STATE2033/history/lessons,
+applies revise NOT activate. No closed-cycle reporter input paths.
+Parent reports2/2 11.028s+26/26 84.978s; reviewer read/status/hash only, no game/
+tests/research. Full suite unrun; optimization UNMEASURED; native landing/
+trigger/occupancy/world parity unknown; project_complete:false.
+STOP/mode/owner/roles/sole OMP driver unchanged. No required user assistance;
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
 # Autonomous RE global plan (2026-11-15 — RE-C246 r3 CLOSED COMPLETED; C247 prepared)
 
 All THREE COMPLETED2030–2032 starts/reports retained, baseline2029, final
