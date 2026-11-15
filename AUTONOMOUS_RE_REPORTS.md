@@ -1,26 +1,29 @@
-<!-- re-reports {"cycle_id":"RE-C243","revision":3,"review_baseline":2015,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C243","revision":4,"review_baseline":2016,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C243 r3/G5/N3 — same quest-request close persistence outcome.
-Cycle baseline2013/review2015;cycle2/10;next2016;review by2018/before2019.
-TWO completed2014–2015 starts/reports below retained verbatim; NO reset.
-R2 plan/pre-revision reports: reviews/archive/RE-C243/.
+RE-C243 r4/G5/N3 — same quest-request close persistence outcome.
+Cycle baseline2013/review2016;cycle3/10;next2017;review by2019/before2020.
+THREE completed2014–2016 starts/reports below retained verbatim; NO reset.
+R3 plan/pre-revision reports: reviews/archive/RE-C243/.
 No new start before verified bridge/verify-revision and parent revise, NOT activate.
-No closed-cycle reporter. Review: reviews/review-RE-C243-r2.md.
-Review correction to preserved2015: numeric prefixes are valid, but root+4
-is a stored child count under the existing serializer, not pending child1.
-The saved root group is distinct from pending requests; -1 absence among two
-selected second dwords does NOT prove missing native root or consumer defect.
-The trailing pending count is unasserted; prefix tests do not prove an exhaustive
-only-date/pointer differential. Apply existing nested/pending framing, then
-compare actual consumed farewell root/children/pending state. Keep opaque bytes
-opaque, same-run pre-close comparator/full terminal suite explicitly open.
-Keep C239 refusals/C241 weekday-zero join/C242 spans green; PORT_ONLY.
-No native acquisition/new schema/source-string census/debugger/text scans/
-heap reuse/panel chase/refusal weakening. Project-root writes only.
-STOP/mode/owner/roles unchanged. No user-only blocker; optimization UNMEASURED.
-project_complete:false;acceptance_met:false;cycle_closed:false.
+No closed-cycle reporter. Review: reviews/review-RE-C243-r3.md.
+R3 correctly pins grouped root482/child_count1/child483/pending0 with exact closure.
+2015 child1/missing-root inference is superseded; numeric raw prefixes remain.
+2014 literal/opcode absence did not prove numeric registration absence.
+2016 consumer test stops at emitted request keys; it does NOT consume that actual
+batch or install diary state. Generic hardcoded-batch coverage is separate.
+Complete one comparison: actual farewell-emitted batch -> existing enqueue/consume/
+diary conversion -> normalized supported native fields and localized row.
+Record terminal request-only versus converted/installed distinction honestly.
+No product discrepancy or native close timing is proved. Prefix comparisons
+do not prove exhaustive only-date/pointer changes. Same-run pre-close, opaque/
+unpinned fields and full terminal suite remain open. Keep C239/C241/C242 green.
+No native acquisition/F5/menu-save/debugger/text scans/heap reuse/panel chase/
+broad census/new schema/standalone inspector/speculative production diary wiring.
+Project-root writes only; STOP/mode/owner/roles unchanged; no user-only blocker.
+Optimization UNMEASURED;PORT_ONLY;project_complete:false;
+acceptance_met:false;cycle_closed:false.
 
 <!-- re-start {"iteration": 2014, "iteration_id": "Iteration2014", "cycle_id": "RE-C243", "started_utc": "2026-11-15T09:59:34.551225+00:00"} -->
 
@@ -65,4 +68,16 @@ Correction: 2015 interpreted root word+4 as child1 and inferred a missing root f
 Port farewell close requests resolve `road`→482 and `road_1`→483 and are ordered root road then stage road/road_1. The stored native root482 has exactly one child483, so the keyed identity/structure agrees with the port consumer. Baseline and both post-close fixtures carry the same root/child; only date/pointer regions differ. The remaining gap is timing: baseline is not a same-run pre-close state, so no close delta can be inferred.
 
 Tests: root group4/4 in1.880s; diary surface+C242+C239 11/11 in0.467s; existing save suite31/31 in1.641s. No product change. Falsification ledger: no same-run pre-close state, opaque date/pointer bytes, full terminal suite incomplete. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2017, "iteration_id": "Iteration2017", "cycle_id": "RE-C243", "started_utc": "2026-11-15T10:24:08.294880+00:00"} -->
+
+<!-- re-report {"iteration": 2017, "iteration_id": "Iteration2017", "cycle_id": "RE-C243", "outcome": "completed", "body_sha256": "766d2c1412a1a793c5fb3d08ca208bb9fd1744fdd13144dfa561e6406c83eb4e"} -->
+# Iteration2017 — consumed diary root matches stored child (completed)
+
+The actual port close consumer now completes the chain: farewell close requests → `QuestRegistrations.enqueue` (road482 root, road_1 483 stage) → `drain_calculated_quest_registrations` → `DiaryRegistrations` roots. The consumed root482 has `children=(483,)` and `completed_children=()`, matching the stored native BT_DIARY root header (key482, child count1) and child record (482→483). Pending count is0.
+
+The stored group is identical in baseline and both post-close fixtures; only date/pointer regions differ. No bounded keyed/consumer discrepancy remains. The exact remaining gap is timing: baseline is not a same-run pre-close state, so no close delta can be inferred.
+
+New test5/5 in3.902s. No product change, no new decoder/schema, no native acquisition. Falsification ledger: no same-run pre-close state, opaque date/pointer fields, full terminal suite incomplete. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->

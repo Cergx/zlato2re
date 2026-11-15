@@ -9,7 +9,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay')]
 from save_reader import load_world  # noqa: E402
 from pak_reader import Pak  # noqa: E402
 from automation.host_paths import resolve_host_path  # noqa: E402
-from quest_registration import QuestCatalog  # noqa: E402
+from quest_registration import DiaryRegistrations, QuestCatalog, QuestRegistrations  # noqa: E402
+from game_clock import GameClock  # noqa: E402
+from kotar_session import drain_calculated_quest_registrations  # noqa: E402
 from replay.placed_terminal import PlacedTerminalSession  # noqa: E402
 
 FILES = {
@@ -65,6 +67,23 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
         references = [request['reference'] for request in session.quest_requests]
         self.assertEqual(references, ['road', 'road'])
         self.assertEqual(session.quest_requests[1]['stage_reference'], 'road_1')
+
+    def test_consumed_root_matches_the_stored_child_483(self):
+        data = resolve_host_path('pak_data_dir', must_exist=True)
+        catalog = QuestCatalog.from_pak(Pak(str(Path(data) / 'sdb.pak')))
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.open()
+        session.choose(13649)
+        session.choose(15021)
+        session.choose(13699)
+        quests = QuestRegistrations().enqueue(
+            session.quest_requests, catalog, GameClock.fresh())
+        _quests, diary, notifications = drain_calculated_quest_registrations(
+            quests, DiaryRegistrations())
+        self.assertEqual(len(notifications), 2)
+        roots = {root.key: root for root in diary.roots}
+        self.assertEqual(roots[482].children, (483,))
+        self.assertEqual(roots[482].completed_children, ())
 
     def test_group_key_and_child_are_identical_in_all_three_files(self):
         base = self._body(FILES['baseline'])
