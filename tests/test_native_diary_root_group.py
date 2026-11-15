@@ -1,6 +1,8 @@
 """Stored root-group framing in BT_DIARY (C243 r3)."""
 import io
+import json
 import struct
+import sys
 from unittest import mock
 import sys
 import unittest
@@ -237,6 +239,121 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
         session._restore_transition(snapshot)
         self.assertEqual(session.calculated_diary.roots, roots)
         self.assertEqual(session.calculated_diary_rows, rows)
+
+    def _frozen_state(self, session):
+        return json.loads(json.dumps({
+            'view': session.view, 'closed_view': session.closed_view,
+            'last_reply': session.last_reply, 'published': session.published,
+            'committed': session.committed,
+            'quest_requests': session.quest_requests,
+            'script_owners': {person: dict(rows)
+                              for person, rows in session.script_owners.items()},
+            'owner': session._owner_json(),
+            'delivery': vars(session.delivery),
+            'presentation': vars(session.presentation),
+            'calculated_quests': repr(session.calculated_quests),
+            'calculated_diary': repr(session.calculated_diary),
+            'calculated_diary_rows': repr(session.calculated_diary_rows),
+        }, default=repr, sort_keys=True))
+
+    def test_non_close_choose_does_not_require_catalog_or_clear_diary(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        original = QuestCatalog.from_pak
+
+        def fail(_pak):
+            raise AssertionError('non-close acquired catalog dependency')
+
+        with mock.patch.object(QuestCatalog, 'from_pak', staticmethod(fail)):
+            session.choose(7629)
+        self.assertIsNone(session.calculated_diary)
+        self.assertEqual(QuestCatalog.from_pak, original)
+
+    def test_actual_main_held_loop_boundary_fault_and_retry(self):
+        import replay.placed_terminal as terminal
+        original_choose = terminal.PlacedTerminalSession.choose
+        original_catalog = QuestCatalog.from_pak
+        boundary = []
+        calls = []
+        restored = []
+
+        def observed(session, key):
+            before = self._frozen_state(session)
+            try:
+                return original_choose(session, key)
+            except Exception:
+                boundary.append((before, self._frozen_state(session)))
+                raise
+
+        def fail_once(pak):
+            if not calls:
+                calls.append(1)
+                QuestCatalog.from_pak = original_catalog
+                restored.append(QuestCatalog.from_pak is original_catalog)
+                raise OSError('injected catalog source failure')
+            return original_catalog(pak)
+
+        out = io.StringIO()
+        with mock.patch.object(terminal.PlacedTerminalSession, 'choose', observed), \
+                mock.patch.object(QuestCatalog, 'from_pak', side_effect=fail_once), \
+                mock.patch.object(sys, 'stdin', io.StringIO(
+                    'choose 1\nchoose 1\nchoose 1\nchoose 1\ndiary\nquit\n')), \
+                mock.patch.object(sys, 'stdout', out):
+            code = terminal.main(['--level', 'l1_3', '--x', '284', '--y', '68'])
+        self.assertEqual(code, 0)
+        self.assertEqual(restored, [True])
+        self.assertEqual(len(boundary), 1)
+        self.assertEqual(boundary[0][0], boundary[0][1])
+        text = out.getvalue()
+        self.assertEqual(text.count('Refused: calculated diary preparation refused: '
+                                    'injected catalog source failure; state unchanged.'), 1)
+        self.assertEqual(text.count('Closed the conversation'), 1)
+        self.assertEqual(text.count('root key=482'), 1)
+        self.assertIn('Page 16546', text)
+        self.assertIn('Page 12711', text)
+        self.assertIn('Page 15151', text)
+
+    def test_zero_delta_close_preserves_installed_diary_without_catalog(self):
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.open()
+        session.choose(13649)
+        session.choose(15021)
+        session.choose(13699)
+        quests = session.calculated_quests
+        diary = session.calculated_diary
+        rows = session.calculated_diary_rows
+        original = QuestCatalog.from_pak
+
+        def fail(_pak):
+            raise AssertionError('zero-delta close acquired catalog dependency')
+
+        with mock.patch.object(QuestCatalog, 'from_pak', staticmethod(fail)):
+            prepared = session._prepare_calculated_close(
+                {'kind': 'placed_close'}, list(session.quest_requests))
+        self.assertIsNone(prepared)
+        session._install_calculated_close(prepared)
+        self.assertIs(session.calculated_quests, quests)
+        self.assertIs(session.calculated_diary, diary)
+        self.assertEqual(session.calculated_diary_rows, rows)
+        self.assertEqual(QuestCatalog.from_pak, original)
+
+    def test_successful_load_clears_calculated_state_failed_load_preserves(self):
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        session.open()
+        session.choose(13649)
+        session.choose(15021)
+        session.choose(13699)
+        with mock.patch.object(type(session).__bases__[0], 'resume',
+                               side_effect=PlacedSessionRefused('failed load')):
+            with self.assertRaises(PlacedSessionRefused):
+                session.resume('checkpoint')
+        self.assertIsNotNone(session.calculated_diary)
+        with mock.patch.object(type(session).__bases__[0], 'resume',
+                               return_value={}):
+            session.resume('checkpoint')
+        self.assertIsNone(session.calculated_quests)
+        self.assertIsNone(session.calculated_diary)
+        self.assertEqual(session.calculated_diary_rows, ())
 
     def test_group_key_and_child_are_identical_in_all_three_files(self):
         base = self._body(FILES['baseline'])

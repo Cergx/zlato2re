@@ -1,25 +1,25 @@
-<!-- re-reports {"cycle_id":"RE-C244","revision":2,"review_baseline":2020,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C244","revision":3,"review_baseline":2021,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C244 r2/G1/N3 — same ordinary calculated diary integration, review at2020.
-Original baseline2017; review_baseline2020; next2021, review by2023/before2024.
-Three starts2018–2020 preserved below;2020 late begin remains disclosed.
-Parent verifies bridge/verify-revision, aligns STATE, then revise; no activation,
-cycle close, REPORTS reset or closed-cycle reporter for this revision.
+RE-C244 r3/G1/N3 — same ordinary calculated diary integration, reviewed at2021.
+Original baseline2017; review_baseline2021; next2022, review by2024/before2025.
+FOUR starts2018–2021 preserved below; late begins2020/2021 remain disclosed.
+Review reviews/review-RE-C244-r2.md; receipt reviews/transitions/RE-C244-r2-to-r3.json.
+Parent verifies bridge/verify-revision, aligns STATE, then revise, NOT activate.
+No cycle close, REPORTS reset or closed-cycle reporter for this revision.
 
-C243 CLOSED COMPLETED at pinned-field/exact-gap scope, not installed diary or
-native timing parity. FOUR starts2014–2017 and canonical reports archived
-byte-verbatim in reviews/archive/RE-C243/iteration-reports.md; final plan
-task-plan-r4.md; actual iteration_range[2014,2017] in closure.json.
-Review reviews/review-RE-C243-r4-close.md.
-Receipt reviews/transitions/RE-C243-r4-to-RE-C244.receipt.json.
+Correction to2021 claim (canonical report preserved): refused_state was captured
+inside fail_once BEFORE raise, not after consumer refusal; equality is pre-fault
+only. Callable restoration before raise and snapshot retention are real repairs.
+Close admission/cumulative rebuilding/destructive None and actual-main consumer
+observation remain incomplete. Finish the same product integration.
 
-New outcome: supported ordinary farewell installs existing calculated quest/
-diary state, visible localized diary and atomic close/Restart-fresh lifecycle.
-Request diagnostics/unsupported families and prior save contracts preserved.
-No native acquisition/schema/inspector/proof finalizer. PORT_ONLY; optimization
-UNMEASURED; project_complete:false. STOP/mode/owner/roles unchanged.
+C243 closed at pinned-field/exact-gap scope; its immutable archives and receipt
+remain reviews/archive/RE-C243/ and
+reviews/transitions/RE-C243-r4-to-RE-C244.receipt.json.
+PORT_ONLY; native timing/Journal open; optimization UNMEASURED;
+project_complete:false. STOP/mode/owner/roles unchanged.
 
 <!-- re-start {"iteration": 2018, "iteration_id": "Iteration2018", "cycle_id": "RE-C244", "started_utc": "2026-11-15T10:35:57.609923+00:00"} -->
 
@@ -75,4 +75,20 @@ The held-loop fault now restores the exact `QuestCatalog.from_pak` callable befo
 Late begin disclosed: substantive repair preceded the durable start; the start was recorded at its actual current UTC timestamp, not backdated, with no second begin/report.
 
 Tests: root group12/12 in23.750s. Limitation: the fault is a same held Python run, not an OS child/preload harness; no broad checkpoint stale-state audit; full terminal suite unrun. PORT_ONLY; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2022, "iteration_id": "Iteration2022", "cycle_id": "RE-C244", "started_utc": "2026-11-15T11:16:53.209471+00:00"} -->
+
+<!-- re-report {"iteration": 2022, "iteration_id": "Iteration2022", "cycle_id": "RE-C244", "outcome": "completed", "body_sha256": "8cf5d96007c10c137e00f8394555074116f03a086c2576ef64e6551a3c9bce5c"} -->
+# Iteration2022 — close-only diary lifetime and actual-main atomic refusal (completed, late begin)
+
+Calculated preparation now runs only for an accepted `placed_close`. Non-close choices acquire no catalog dependency and cannot clear or rebuild installed progress. Preparation consumes only the append-only delta beyond the previous carried ledger and enqueues that delta onto installed calculated quests; a zero-delta close returns no change and installation preserves quests/diary/rows without loading the catalog. Successful `resume` clears calculated state; a failed resume preserves it.
+
+Actual in-process main at fresh l1_3/284,68 with offer-derived `choose 1` ordinals displayed Pages16546/12711/15151. A one-shot `QuestCatalog.from_pak` OSError restored the exact callable before raising. Consumer-boundary frozen state captured immediately before and after the refusal compares equal without mutable aliases. The immediate identical choose installed root482 once; one diary read followed. A non-close l10_1 `choose 7629` succeeded while the catalog patched to fail, proving no non-close dependency.
+
+Late begin disclosed: substantive repair preceded the durable start; it was recorded at its actual current UTC timestamp during reconciliation, not backdated.
+
+Acceptance: calculated root482 value0 flag1 child483 incomplete/no pending/localized; actual main observes close, repeated read, post-close named refusal, restart empty/fresh and load lifecycle; boundary refusal/retry and zero-delta/non-close preservation have scoped regressions. Limitation: fault remains an in-process held main, not an OS child/preload harness; no broad checkpoint campaign; full terminal suite unrun.
+
+Tests: root group16/16 in31.796s; P551/restart4/4 in18.825s; save contracts31/31 in1.518s. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->

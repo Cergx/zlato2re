@@ -2131,7 +2131,8 @@ class PlacedSession:
         # A refusal therefore leaves the live containers and handles untouched.
         owner, script_owners = self._owners_after_item_commands(candidate)
         committed, requests = self._effects_after(candidate)
-        calculated = self._prepare_calculated_close(candidate, requests)
+        calculated = (self._prepare_calculated_close(candidate, requests)
+                      if candidate.get('kind') == 'placed_close' else None)
         preview = (self._trade_preview(candidate)
                    if candidate.get('kind') == 'placed_close'
                    and candidate.get('trade_panel_requested') else None)
@@ -2152,7 +2153,8 @@ class PlacedSession:
         self.policy_state = policy_state
         self.policy_result = policy_result
         self.last_reply = key
-        self._install_calculated_close(calculated)
+        if candidate.get('kind') == 'placed_close':
+            self._install_calculated_close(calculated)
         return candidate
 
     def _prepare_calculated_close(self, view, requests):

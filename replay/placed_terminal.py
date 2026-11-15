@@ -101,18 +101,24 @@ class PlacedTerminalSession(PlacedSession):
 
     def _prepare_calculated_close(self, view, requests):
         supported = {RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, D_QUEST_COMPLETE}
-        if not requests or any(
+        previous = self.quest_requests
+        if requests[:len(previous)] != previous:
+            raise PlacedSessionRefused(
+                'calculated diary request ledger is not an append-only prefix')
+        delta = requests[len(previous):]
+        if not delta or any(
                 not isinstance(request, dict)
                 or request.get('command_id') not in supported
-                for request in requests):
+                for request in delta):
             return None
+        base_quests = self.calculated_quests or QuestRegistrations()
+        base_diary = self.calculated_diary or DiaryRegistrations()
         try:
             catalog = QuestCatalog.from_pak(
                 Pak(os.path.join(pak_data_dir(), 'sdb.pak')))
-            packed = QuestRegistrations().enqueue(
-                requests, catalog, GameClock.fresh())
+            packed = base_quests.enqueue(delta, catalog, GameClock.fresh())
             quests, diary, _notifications = drain_calculated_quest_registrations(
-                packed, DiaryRegistrations())
+                packed, base_diary)
             rows = diary.storyline_rows(catalog)
         except UnsupportedQuestRegistration:
             return None
@@ -123,11 +129,15 @@ class PlacedTerminalSession(PlacedSession):
 
     def _install_calculated_close(self, prepared):
         if prepared is None:
-            self.calculated_quests = None
-            self.calculated_diary = None
-            self.calculated_diary_rows = ()
             return
         self.calculated_quests, self.calculated_diary, self.calculated_diary_rows = prepared
+
+    def resume(self, *args, **kwargs):
+        result = super().resume(*args, **kwargs)
+        self.calculated_quests = None
+        self.calculated_diary = None
+        self.calculated_diary_rows = ()
+        return result
 
     def restart(self, open_page=True):
         result = super().restart(open_page=open_page)
