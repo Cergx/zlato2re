@@ -13,7 +13,7 @@
    "pid": 3816,
    "capture_point": "post-close",
    "generation": 4,
-   "header": "invalid under current parser: native day0/day-of-week0 timestamp variant (year2026 month11 hour15)"
+   "header": "valid native weekday-zero variant: day_of_week0, day15, month11"
   },
   "2006-post-close-midwrite.sav": {
    "bytes": 159586,
@@ -22,11 +22,11 @@
    "pid": 9136,
    "capture_point": "post-close",
    "generation": 4,
-   "header": "invalid under current parser; copied mid-write and also day0 variant"
+   "header": "valid native weekday-zero variant; the historical midwrite label is not proof of corruption"
   }
  },
  "negative": {
   "triple_baseline_equal": "2008 opening/Page12711/Page15151 copies all sha256 6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
  },
- "correction": "Both native post-close writes carry day0/day-of-week0 timestamps; neither is a stable-header fixture. The valid stable-copy control is the baseline slot0."
+ "correction": "Both native post-close fixtures load green through load_header with day_of_week0/day15; C239 labeled them invalid because the parser required day_of_week>=1. The 2006 file is not proven mid-write."
 }

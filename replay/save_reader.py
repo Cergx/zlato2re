@@ -42,6 +42,11 @@ class SaveHeader(NamedTuple):
     millis: int
     row_tag: bytes
 
+    @property
+    def weekday_zero(self):
+        """Native post-close quick-save variant: day-of-week is absent (0)."""
+        return self.day_of_week == 0
+
 
 def load_header(buf):
     """Return the 104-byte file header's row-display fields.
@@ -62,7 +67,7 @@ def load_header(buf):
      millis) = struct.unpack_from('<10H', buf, 20)
     if version != 17 or _pad != 0:
         raise SavError('header version/pad mismatch')
-    if not (1 <= month <= 12 and 1 <= dow <= 7 and 1 <= day <= 31
+    if not (1 <= month <= 12 and dow <= 7 and 1 <= day <= 31
             and hour < 24 and minute < 60 and second < 62):
         raise SavError('header timestamp is outside calendar range')
     tag = bytes(buf[40:50])
