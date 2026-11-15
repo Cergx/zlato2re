@@ -83,6 +83,9 @@ class _ReloadingPak:
         return Pak(self.path).read(name)
 
 
+WALK_DESTINATIONS = ('l10_1', 'l10_2', 'l2_1', 'l2_2_1', 'l1_2')
+
+
 class PlacedTerminalSession(PlacedSession):
     """Line consumer with an unconditional Tk-import refusal."""
 
@@ -149,11 +152,14 @@ class PlacedTerminalSession(PlacedSession):
         return result
 
     def print_exits(self, stream):
+        from travel import native_trigger_domain
         exits = exits_from(self.level, load_exits(self.levels)[0])
-        # Prepare the complete body before the first write. A late entry
-        # resolution failure must leave no header or partial listing behind.
-        lines = ['Exits from %s (packaged WD_LoadArea; PORT_ONLY travel):'
-                 % self.level]
+        # Prepare the complete body before the first write. A late entry or
+        # mask read failure leaves no header or partial listing behind.
+        walk = getattr(self, 'walk_mode', False)
+        lines = ['Exits from %s (packaged WD_LoadArea; PORT_ONLY %s):'
+                 % (self.level,
+                    'walk point selection' if walk else 'diagnostic travel')]
         if not exits:
             lines.append('  (no outgoing packaged LoadArea edge)')
         else:
@@ -164,12 +170,41 @@ class PlacedTerminalSession(PlacedSession):
                         '  (entry unavailable; no executable command) '
                         'target=%s script=%s entry=%s'
                         % (edge.target_level, edge.script_name, edge.entry))
-                else:
+                    continue
+                if not walk:
                     lines.append('  travel %s %s'
                                  % (edge.target_level, edge.script_name))
                     lines.append(
                         '    entry=%s x=%d y=%d direction=%d'
                         % (entry.name, entry.x, entry.y, entry.direction))
+                    continue
+                if edge.target_level.casefold() not in WALK_DESTINATIONS:
+                    lines.append(
+                        '  (walk travel unsupported target=%s; packaged '
+                        'diagnostic only) script=%s entry=%s'
+                        % (edge.target_level, edge.script_name, edge.entry))
+                    continue
+                try:
+                    domain = native_trigger_domain(
+                        self.levels, self.level, edge.script_name)
+                except OSError:
+                    raise
+                except (KeyError, ValueError) as exc:
+                    lines.append(
+                        '  (walk point unavailable: %s; no executable '
+                        'exit-select) target=%s script=%s entry=%s'
+                        % (exc, edge.target_level, edge.script_name, edge.entry))
+                    continue
+                point = domain['representative_point']
+                lines.append('  exit-select %s %d %d'
+                             % (edge.script_name, point[0], point[1]))
+                lines.append(
+                    '    point=%s resource=%s rectangle=%s key=%d '
+                    'active=%d entry=%s direction=%d target=%s; PORT_ONLY '
+                    'strict-interior/fill-key policy, not native hover'
+                    % (point, domain['resource'], domain['rectangle'],
+                       domain['fill_index'], domain['active_pixels'],
+                       entry.name, entry.direction, edge.target_level))
         stream.write('\n'.join(lines) + '\n')
 
     def _print_reply_result(self, result, stream):
@@ -1767,7 +1802,7 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'cannot travel while a page is open; dismiss it first')
         target = str(target_level).casefold()
-        if target not in ('l10_1', 'l10_2', 'l2_1', 'l2_2_1', 'l1_2'):
+        if target not in WALK_DESTINATIONS:
             raise PlacedSessionRefused(
                 'walk mode supports only l10_1/l10_2/l2_1/l2_2_1/l1_2, not %s'
                 % target)

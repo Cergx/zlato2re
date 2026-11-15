@@ -1,35 +1,34 @@
-<!-- re-reports {"cycle_id":"RE-C249","revision":1,"review_baseline":2036,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C250","revision":1,"review_baseline":2037,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C249 r1/G4/N3 — explicit PORT_ONLY map-point exit interaction.
-Baseline/review_baseline2036; no starts yet; next2037/review by2039 before2040.
+RE-C250 r1/G4/N3 — discoverable PORT_ONLY point-exit corridor.
+Baseline/review_baseline2037; no starts yet; next2038/review by2040 before2041.
 
-C248 CLOSED PARTIAL: both PARTIAL2035–2036 starts and canonical reports preserved
-verbatim in reviews/archive/RE-C248/iteration-reports.md; final r2 task plan and
-closure.json archived/verified before this reset. Original movement criteria1/3
-PARTIAL,2 UNMET; no source approach or movement-gated handoff. Cursor-domain summary
-is not native hover/key/event parity or a complete pointwise predicate.
+C249 CLOSED COMPLETED: one COMPLETED2037 start, late begin/reason and canonical
+report preserved verbatim in reviews/archive/RE-C249/iteration-reports.md.
+Final r1 task plan/reports hashes and closure verified before this reset.
+Original finite PORT_ONLY criteria1–3 supported; no native c2/event/landing/
+world parity. C248 movement verdict unchanged:1/3 PARTIAL,2 UNMET.
 
-Review reviews/review-RE-C248-r2-close.md; ready receipt LAST
-reviews/transitions/RE-C248-r2-to-RE-C249.receipt.json. Parent verifies bridge and
-verify-transition, aligns STATE, activates, then waits for ONE verified C248
-closed-cycle reporter before successor RE. Do not begin from prepared files alone.
+Review reviews/review-RE-C249-r1-close.md; ready receipt LAST
+reviews/transitions/RE-C249-r1-to-RE-C250.receipt.json. Parent verifies bridge/
+verify-transition, aligns STATE, activates, then waits for ONE verified C249
+closed-cycle reporter before successor RE. Prepared files alone do not activate.
 
-PORT_ONLY; native hover/click/landing/world parity UNKNOWN;
-optimization UNMEASURED; project_complete:false; no whole milestone complete.
-STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
+PORT_ONLY; optimization UNMEASURED; project_complete:false; no whole milestone
+complete. STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
 
-<!-- re-start {"iteration": 2037, "iteration_id": "Iteration2037", "cycle_id": "RE-C249", "started_utc": "2026-11-15T21:43:55+00:00", "late_begin": true, "late_reason": "Substantive C249 work began before the durable start was recorded; disclosed and not backdated to work time."} -->
+<!-- re-start {"iteration": 2038, "iteration_id": "Iteration2038", "cycle_id": "RE-C250", "started_utc": "2026-11-15T21:58:39.067873+00:00"} -->
 
-<!-- re-report {"iteration": 2037, "iteration_id": "Iteration2037", "cycle_id": "RE-C249", "outcome": "completed", "body_sha256": "6011736c7f1cc23cfe09ba2ac75db381b35936519882fc9bf7be0c6440f734ab"} -->
-# Iteration2037 — point-selected source exit completes C249 acceptance
+<!-- re-report {"iteration": 2038, "iteration_id": "Iteration2038", "cycle_id": "RE-C250", "outcome": "completed", "body_sha256": "07e1b937ab485abe210acd6364f6eef40697bf6ff608fed73d2751326991b7e2"} -->
+# Iteration2038 — discoverable point-exit corridor completes C250 acceptance
 
-Added one per-point predicate shared by readout and action. `native_trigger_point` joins the exact outgoing script, TDSC word 11 -> `trigger_11.csx`, and the decoded mask; it classifies strict both-axis boundaries, actual active pixels, skipped/transparent pixels and outside points without bbox shortcuts. Runtime c2 remains unread; the fill/palette key index 0 is an explicit PORT_ONLY policy. No encoded fill-index0 pixel exists in the strict interior, so the transparent control is a skipped pixel.
+Walk-mode `exits` now prepares the whole listing before publishing and emits an executable command from the authored mask: for l1_3 it prints `exit-select tg_exit_L1_2.scr 28 2935` with the actual point, resource, rectangle, key index, active count, destination entry/direction and an explicit PORT_ONLY policy note. The point is the first deterministic strict-interior active pixel, not a bbox guess. Unsupported destinations and unavailable domains are named without executable-looking commands; non-walk diagnostic travel is unchanged.
 
-In the ordinary walk loop, `exit-point` prints hit/miss, resource, local coordinate and pixel index with frozen state. `exit-select` rechecks the same source identity and membership, refuses open-page/wrong-script/outside/transparent/boundary points atomically, and only then invokes staged travel. It does not move the source Player or claim native hover.
+Ordinary play derives everything from emitted output: fresh farewell `13649/15021/13699`; `exits`; the emitted script/point; read-only `exit-point` hit `pixel=61`; `exit-select`; staged `L1_2_e_L1_3` at `309,51` direction3/center `3714,463`; `speakers` lists `L0.P741_priest1`, which is used for `go`; Page5224; emitted `568`. Five-field progress (owner, scalars, ordered requests, diary root/children, rows) is equal at earned, arrival and close.
 
-Joined route: fresh farewell `13649/15021/13699`; readout-derived point `[28,2935]`; an injected destination-source preparation `OSError` leaves earned state equal and restores the callable; the immediate identical retry installs `L1_2_e_L1_3` at `309,51` direction3, center `3714,463`; `go` to priest `289,59`; Page5224; emitted `568` closes. Owner, scalars, ordered requests, root/children and full rows are equal at earned, arrival and close, and the destination action is output-derived.
+One injected mask-source listing `OSError` publishes no header or offer; the 31-key state is equal at catch, the callable is restored, and the immediate identical `exits` retry supplies the offer that is then consumed. The fault is listing preparation before publication, not consumed-byte parity. Late durable begin2038 is disclosed.
 
-Tests: point3/3 in15.922s; combined34/34 in126.329s. Limit: fault is pre-install destination preparation, not consumed-source/file-byte parity; no native mouse/event/landing parity. PORT_ONLY; UNMEASURED.
+Tests: discovery3/3 in12.137s; combined44/44 in148.472s. PORT_ONLY; c2/hover/event/landing parity unknown; full suite unrun; optimization UNMEASURED.
 <!-- /re-report -->
