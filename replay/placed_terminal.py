@@ -958,6 +958,15 @@ class PlacedTerminalSession(PlacedSession):
               'literal name/description (or a source-backed unavailable field) '
               'and recorded amount, read-only and with no NPC-stock, price or '
               'native-owner claim.', file=stream)
+        print('exit-point <script-name> <x> <y> queries one authored map '
+              'pixel against the exact packaged mask under an explicit '
+              'PORT_ONLY strict-interior/fill-key policy. It is read-only and '
+              'does not prove native mouse hover.', file=stream)
+        print('exit-select <script-name> <x> <y> rechecks that same point and, '
+              'only when it is an active mask pixel, invokes the existing '
+              'staged destination handoff. The source Player need not enter '
+              'the mask; no movement or native event parity is claimed.',
+              file=stream)
         print('exit-go <script-name> plans to the exact stored source goal of '
               'one outgoing transition script, walks there, refuses if the '
               'player cell does not equal the packaged goal, and only then '
@@ -1508,16 +1517,53 @@ class PlacedTerminalSession(PlacedSession):
         return self._walk_plan_goal(
             goal, speaker_id, (target_row[1][0], target_row[1][1]))
 
-    def walk_exit_plan(self, script_name):
-        """Plan to the exact stored source goal of one outgoing exit script."""
-        from travel import exit_source_goal, exits_from, load_exits
+    def _walk_exit_edge(self, script_name):
+        """One exact packaged outgoing edge from the current walk level."""
+        from travel import exits_from, load_exits
         outgoing = [edge for edge in exits_from(self.level, load_exits(self.levels)[0])
                     if edge.script_name == script_name]
         if len(outgoing) != 1:
             raise PlacedSessionRefused(
                 'expected one packaged outgoing exit script %r from %s, found %d'
                 % (script_name, self.level, len(outgoing)))
-        edge = outgoing[0]
+        return outgoing[0]
+
+    def exit_point(self, script_name, x, y):
+        """Read-only per-point query against the authored trigger mask."""
+        from travel import native_trigger_point
+        edge = self._walk_exit_edge(script_name)
+        result = native_trigger_point(self.levels, self.level, script_name, x, y)
+        result.update({'target_level': edge.target_level, 'entry': edge.entry})
+        return result
+
+    def walk_exit_select(self, script_name, x, y, stream):
+        """Explicit PORT_ONLY point-selected exit through staged travel."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot select an exit while a page is open; dismiss it first')
+        edge = self._walk_exit_edge(script_name)
+        point = self.exit_point(script_name, x, y)
+        if point['status'] != 'hit':
+            raise PlacedSessionRefused(
+                'source point %s on %s is %s, not an active mask pixel; no handoff'
+                % ([x, y], script_name, point['status']))
+        domain = point['domain']
+        print('Exit point selected: script=%s resource=%s point=%s local=%s '
+              'pixel=%s target=%s entry=%s PORT_ONLY strict-interior/fill-key '
+              'policy; no mouse/native hover parity'
+              % (script_name, domain['resource'], point['point'],
+                 point['local'], point['pixel_index'], edge.target_level,
+                 edge.entry), file=stream)
+        entry = self.walk_travel(edge.target_level, script_name)
+        print('Exit handoff: %s entry=%s x=%d y=%d direction=%d'
+              % (edge.target_level, entry['name'], entry['x'], entry['y'],
+                 entry['direction']), file=stream)
+        return entry
+
+    def walk_exit_plan(self, script_name):
+        """Plan to the exact stored source goal of one outgoing exit script."""
+        from travel import exit_source_goal
+        edge = self._walk_exit_edge(script_name)
         goal = exit_source_goal(self.levels, self.level, script_name)
         cell = tuple(goal['cell'])
         center = (cell[0] * 12 + 6, cell[1] * 9 + 4)
@@ -2199,6 +2245,52 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
                     print(status, file=stdout)
+                continue
+            if folded == 'exit-point' or folded.startswith('exit-point '):
+                if not getattr(self, 'walk_mode', False):
+                    print('Refused: exit-point is available only with --walk; '
+                          'state unchanged.', file=stdout)
+                    continue
+                parts = command.split()
+                if len(parts) != 4:
+                    print('Refused: use exit-point <script-name> <x> <y>; '
+                          'state unchanged.', file=stdout)
+                    continue
+                try:
+                    x, y = int(parts[2]), int(parts[3])
+                    point = self.exit_point(parts[1], x, y)
+                except (PlacedSessionRefused, OSError, KeyError, ValueError) as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                    continue
+                domain = point['domain']
+                print('Exit point: script=%s resource=%s point=%s local=%s '
+                      'status=%s pixel=%s active=%d bbox=%s target=%s entry=%s '
+                      'PORT_ONLY strict-interior/fill-key policy; no mouse/'
+                      'native hover parity'
+                      % (parts[1], domain['resource'], point['point'],
+                         point['local'], point['status'],
+                         point.get('pixel_index'), domain['active_pixels'],
+                         domain['active_bbox'], point['target_level'],
+                         point['entry']), file=stdout)
+                continue
+            if folded == 'exit-select' or folded.startswith('exit-select '):
+                if not getattr(self, 'walk_mode', False):
+                    print('Refused: exit-select is available only with --walk; '
+                          'state unchanged.', file=stdout)
+                    continue
+                parts = command.split()
+                if len(parts) != 4:
+                    print('Refused: use exit-select <script-name> <x> <y>; '
+                          'state unchanged.', file=stdout)
+                    continue
+                try:
+                    self.walk_exit_select(parts[1], int(parts[2]),
+                                          int(parts[3]), stdout)
+                except (OSError, KeyError, ValueError) as exc:
+                    print('Refused: exit-select source/preparation failed: %s; '
+                          'state unchanged.' % exc, file=stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue
             if folded == 'exit-go' or folded.startswith('exit-go '):
                 if not getattr(self, 'walk_mode', False):

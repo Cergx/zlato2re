@@ -281,11 +281,13 @@ def native_trigger_domain(levels_pak, source_level, script_name):
     for dy in range(mask.height):
         for dx in range(mask.width):
             index = mask.pixels[dy * mask.width + dx]
-            # Native activation is strict inside the rectangle, so dx==0 and
-            # dx==width-1 cannot satisfy the point test. A skipped pixel is
-            # inactive; a palette pixel equal to the fill/key index is
-            # inactive; every other palette index is active.
-            if not (0 < dx < mask.width):
+            # Native activation 0x12039244 uses strict interior tests:
+            # left < x < left+width and top < y < top+height, so the first
+            # and last coordinate on BOTH axes cannot satisfy the caller's
+            # point test. A skipped pixel is inactive; a palette pixel equal
+            # to the fill/key index is inactive; every other palette index is
+            # active. PORT_ONLY: c2 is inferred from the fill/palette match.
+            if not (0 < dx < mask.width and 0 < dy < mask.height):
                 continue
             if index < 0 or index == fill_index:
                 continue
@@ -301,6 +303,25 @@ def native_trigger_domain(levels_pak, source_level, script_name):
                             max(p[0] for p in active), max(p[1] for p in active)],
             'point_space': 'client-map-pixel',
             'boundary': 'strict rectangle interior AND mask index != fill index'}
+
+
+def native_trigger_point(levels_pak, source_level, script_name, x, y):
+    """One point in the PORT_ONLY strict-interior trigger mask policy."""
+    domain = native_trigger_domain(levels_pak, source_level, script_name)
+    left, top, width, height = domain['rectangle']
+    dx, dy = int(x) - left, int(y) - top
+    if dx <= 0 or dx >= width or dy <= 0 or dy >= height:
+        boundary = (dx in (0, width) or dy in (0, height))
+        return {'status': 'boundary' if boundary else 'outside',
+                'script_name': script_name, 'point': [int(x), int(y)],
+                'local': [dx, dy], 'domain': domain}
+    from csx import decode
+    mask = decode(levels_pak.read(domain['resource']))
+    index = mask.pixels[dy * mask.width + dx]
+    active = index >= 0 and index != domain['fill_index']
+    return {'status': 'hit' if active else 'transparent',
+            'script_name': script_name, 'point': [int(x), int(y)],
+            'local': [dx, dy], 'pixel_index': index, 'domain': domain}
 
 
 def transition_resources(levels_pak, source_level):
