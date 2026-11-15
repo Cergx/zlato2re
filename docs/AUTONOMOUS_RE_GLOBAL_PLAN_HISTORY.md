@@ -1,3 +1,56 @@
+# Autonomous RE global plan (2026-11-15 — RE-C241 CLOSED COMPLETED finalr1; C242 r1/N3 wallet close differential)
+
+Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
+ONE2012 start/canonical report preserved verbatim;
+finalr1/G5,baseline2011/review2011,r1-interval1/3,cycle1/10,
+nine unused ceiling starts. Early review on achieved
+outcome: criterion1 met, criterion2 met, criterion3 met.
+
+R1 result: 2012 relaxed `save_reader.load_header` to
+accept `day_of_week=0` with day1..31 (new `weekday_zero`
+property) and left every other calendar bound unchanged.
+Both native post-close fixtures are valid weekday-zero
+saves of 2026-11-15 and load GREEN through the live
+`configured_save_slots` route: 2005 159,305 bytes
+sha297f9f…d784 saved 02:05:25, 2006 159,586
+sha6254d1…8a6b saved 02:09:33. Every C239 refusal still
+fires on the same route: in-dialogue baseline equality
+(named, no partial install), missing baseline, invalid
+non-day0 header (weekday8 control), stable-copy retry.
+Corrections: the 2006 midwrite filename is historical
+only (valid header, world decodes); the join is
+calendar-minimal (variant byte/tag/BT_* framing
+unchanged); weekday8 is a port-mutated control, not a
+native discriminator; late begin disclosed and counted.
+Tests6/6 in0.403s + existing save consumers31/31 in
+2.255s; falsification ledger. No native acquisition,
+no new schema. PORT_ONLY; UNMEASURED.
+
+Successor RE-C242 r1/G5/N3,baseline/review2012,cycle0/10,
+next2013,review by2015/before2016: Hero wallet close
+differential — earned bracelet ref1019 and MainQuest=1
+from both pinned fixtures versus pre-close baseline,
+one bounded discrepancy to a code-level cause or the
+exact observed gap. Bans stand: no native acquisition
+of any kind, no schema beyond a named exact-span
+decoder repair on proven parse failure, debugger/INT3,
+text scans, heap-address reuse, panel chase, no refusal
+weakening.
+
+Review reviews/review-RE-C241-r1-close.md; verbatim r1
+plan/final reports/global/user snapshots, closure.json,
+reporter-inputs and reviewer-verification-r1 under
+reviews/archive/RE-C241/; ready transition receipt LAST
+reviews/transitions/RE-C241-r1-to-RE-C242.receipt.json.
+Parent verifies authentic bridge and verify-transition,
+aligns sole STATE/NEXT preserving Iteration2012/history/
+lessons/2012, then activates NOT revises, then
+dispatches ONE verified acknowledged @task C241 reporter
+before2013. Prior C240 CLOSED COMPLETED preserved below.
+STOP/mode/owner/roles unchanged; only operator clears
+STOP. UA-C023-ATTACH optional/deferred, UA-OMO-VERSION
+fulfilled.
+
 # Autonomous RE global plan (2026-11-15 — RE-C240 CLOSED COMPLETED finalr1; C241 r1/N3 minimal day0 join)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
