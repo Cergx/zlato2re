@@ -1,20 +1,19 @@
-<!-- re-reports {"cycle_id":"RE-C246","revision":2,"review_baseline":2030,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C246","revision":3,"review_baseline":2031,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C246 r2/G5/N3 — same spatial fresh Kotar farewell continuity.
-Baseline2029 retained; review_baseline2030; next2031, review by2033/before2034.
-One COMPLETED start2030, cycle1/10; no failed/interrupted IDs. r1 used1/4.
-No cycle close/reset/reporter. r1 and this pre-r2 file archived verbatim in
-reviews/archive/RE-C246/; canonical2030 start/report bytes below unchanged.
+RE-C246 r3/G5/N3 — SAME spatial fresh Kotar farewell continuity.
+Baseline2029 retained; review_baseline2031; next2032, review by2034/before2035.
+Both COMPLETED starts2030–2031 retained, cycle2/10; no failed/interrupted IDs.
+r2 interval1/3 superseded, not closed; no reset/reporter. Verbatim pre-r3
+reports/final r2 archived in reviews/archive/RE-C246/.
 
-Review reviews/review-RE-C246-r1.md: exact joined progress/body/preservation
-claims exceed predicates. Default appends factual correction without rewriting
-canonical evidence/report. Finish the SAME ordinary writer/Load/document/child
-route with frozen finite comparisons and reached terminal-catch fault/retry.
-Ready revision receipt LAST reviews/transitions/RE-C246-r1-to-r2.json.
-Default verifies bridge and verify-revision, aligns STATE keeping2030/history/
-lessons, then revise NOT activate. No specialist workflow-status change.
+Review reviews/review-RE-C246-r2.md: joined saved==loaded and same-document child/
+ordinary fault are supported; exact child identity/root/rows-to-writer, immediate
+Restart empty-state and active-page Save file pair remain unasserted.
+Default appends factual evidence2031 correction; canonical bodies below unchanged.
+Ready receipt LAST reviews/transitions/RE-C246-r2-to-r3.json.
+Parent verifies bridge/verify-revision, aligns STATE, then revise NOT activate.
 PORT_ONLY; native landing/collision/world/timing UNKNOWN; UNMEASURED.
 project_complete:false. STOP/mode/owner/roles/sole OMP driver unchanged.
 
@@ -44,4 +43,19 @@ The distinct actual `--walk --resume-checkpoint` child now consumes the SAME wri
 The one-shot catalog source fault is now injected into ordinary Load inside the held run. After real decode, the exact callable is restored before raise; the terminal catch is followed by comparison of a declared 29-key alias-free frozen map and checkpoint bytes, then an immediate identical Load with no intervening status. Retry installs3414 and the diary. Named active-page Save and direct-schema14 spatial Load refusals compare full state/path/bytes.
 
 Tests: spatial3/3 in32.698s; C245/root23/23 in65.077s; walk l1_3 contracts3/3 in14.548s. Limits: writer/fault in-process, child distinct OS process; no native landing/collision/world-save parity; full suite unrun. PORT_ONLY; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2032, "iteration_id": "Iteration2032", "cycle_id": "RE-C246", "started_utc": "2026-11-15T15:27:32.035981+00:00"} -->
+
+<!-- re-report {"iteration": 2032, "iteration_id": "Iteration2032", "cycle_id": "RE-C246", "outcome": "completed", "body_sha256": "251053800101c91057849a2d6975cb190e57de26b1c0116f1719c0f70eb42a0b"} -->
+# Iteration2032 — exact spatial startup/restart/refusal predicates (completed)
+
+No product change. Corrections to the joined spatial proof:
+
+- Writer and child now compare a full portable inspect projection: checkpoint identity, full Hero owner812x1000+1019x1, Kotar1/MainQuest1, exact two ordered road request dictionaries, root482/value0/flag1/selector255/date[1124,5,11]/child483/incomplete/no-end/pending-empty, and full localized rows. The child's complete rooted diary body equals the writer's.
+- Writer Restart is inspected immediately: page-free walker3354/643/start3354, null view/owner/diary/rows, empty committed/requests, null closed/last_reply/published; then fresh parsed13649 opens12711. Child post-Restart asserts page-free, owner/rows/diary null, requests/scalars empty.
+- Active-page Save now watches an owned sentinel file: named refusal leaves its bytes/presence and checkpoint_path unchanged. Direct-schema14 spatial Load remains named and state/bytes-preserving.
+- The held ordinary Load catalog fault freezes walk_player_id in the declared 29-key map, so Player, scene and origin receiver identities plus geometry are compared before/after terminal catch; bytes are equal and immediate retry installs3414/diary.
+
+Tests: spatial3/3 in29.213s; C245/root23/23 in52.593s; walk l1_3 contracts3/3 in14.478s. Limits: writer/fault in-process, child distinct OS process; no native landing/collision/world-save parity; full suite unrun. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->

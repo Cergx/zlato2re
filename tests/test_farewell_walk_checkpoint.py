@@ -25,7 +25,7 @@ FROZEN_KEYS = {
     'party', 'party_result', 'policy_state', 'policy_result',
     'calculated_quests', 'calculated_diary', 'calculated_diary_rows',
     'walker', 'walk_start', 'walk_scene_id', 'walk_origin_id',
-    'walk_scene_is_origin',
+    'walk_scene_is_origin', 'walk_player_id',
 }
 
 
@@ -66,6 +66,8 @@ def frozen(session):
         'walk_scene_is_origin': (session.walk_scene is session.walk_origin_scene
                                  if getattr(session, 'walk_mode', False)
                                  else None),
+        'walk_player_id': (id(session.walker)
+                           if getattr(session, 'walk_mode', False) else None),
     }, default=repr, sort_keys=True))
 
 
@@ -165,6 +167,9 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
                             'L1_Svetlograd_s1_MainQuest=1.' in seg)
                     assert 'x=' not in seg
                     writer['loaded'] = progress(session)
+                    buf = io.StringIO()
+                    session.print_inspect(buf)
+                    writer['inspect'] = json.loads(buf.getvalue())
                     self.stage = 9
                     return 'status\n'
                 if self.stage == 9:
@@ -188,6 +193,9 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
                     return 'restart\n'
                 if self.stage == 13:
                     assert 'Restarted at the declared outside walk start' in seg
+                    buf = io.StringIO()
+                    session.print_inspect(buf)
+                    writer['restart'] = json.loads(buf.getvalue())
                     self.stage = 14
                     return 'diary\n'
                 if self.stage == 14:
@@ -233,6 +241,48 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
             self.assertIsNone(session.hero_owner)
             self.assertEqual(Path(target).read_bytes(), writer['bytes'])
             before_bytes = writer['bytes']
+            portable = {key: writer['inspect'][key] for key in (
+                'checkpoint_identity', 'committed_overrides', 'quest_requests',
+                'current_owner', 'calculated_diary', 'calculated_diary_rows',
+                'walker', 'resumed', 'page')}
+            self.assertEqual(portable['checkpoint_identity'], {
+                'level': 'l1_3', 'target': [284, 68], 'area_key': 'RL_5',
+                'seed': 12345})
+            self.assertEqual(portable['committed_overrides'], {
+                'Kotar_povtor': 1.0, 'L1_Svetlograd_s1_MainQuest': 1.0})
+            self.assertEqual(portable['quest_requests'], [
+                {'command_id': 117440516, 'reference': 'road'},
+                {'command_id': 117440513, 'reference': 'road',
+                 'stage_reference': 'road_1'}])
+            self.assertEqual([(item['kind_u32'], item['item_reference'],
+                               item['amount'])
+                              for item in portable['current_owner']['items']],
+                             [(18, 812, 1000), (25, 1019, 1)])
+            self.assertEqual(portable['calculated_diary']['pending'], [])
+            self.assertEqual(portable['calculated_diary']['roots'], [{
+                'key': 482, 'value_word': 0, 'flag_word': 1, 'selector': 255,
+                'date_words': [1124, 5, 11], 'children': [483],
+                'completed_children': [], 'end_date_words': None}])
+            self.assertEqual(portable['calculated_diary_rows'], [{
+                'key': 482, 'title': 'Дорога в Марвию',
+                'descriptions': [
+                    'Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, '
+                    'необходимо узнать, где находятся ворота, которые туда '
+                    'ведут. '],
+                'partition_word': 0, 'date_text': '11.05.1124'}])
+            self.assertEqual(portable['walker'], {
+                'level': 'l1_3', 'x': 3414, 'y': 643,
+                'start': [3354, 643], 'step': 12})
+            restart = writer['restart']
+            self.assertIsNone(restart['page'])
+            self.assertIsNone(restart['current_owner'])
+            self.assertEqual(restart['committed_overrides'], {})
+            self.assertEqual(restart['quest_requests'], [])
+            self.assertIsNone(restart['calculated_diary'])
+            self.assertEqual(restart['calculated_diary_rows'], [])
+            self.assertIsNone(restart['closed_kind'])
+            self.assertIsNone(restart['last_reply'])
+            self.assertIsNone(restart['published'])
 
             env = {**os.environ, 'PYTHONPATH': os.path.join(ROOT, 'replay')}
             proc = subprocess.Popen(
@@ -278,35 +328,26 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
         before_restart, after_restart = inspects[:4], inspects[4]
         for adjacent in before_restart[1:]:
             self.assertEqual(adjacent, before_restart[0])
+        portable_child = {key: inspects[0][key] for key in portable}
+        self.assertEqual(portable_child, portable)
         self.assertEqual(inspects[0]['walker'], writer['saved']['walker'])
         self.assertIsNone(inspects[0]['page'])
         self.assertTrue(inspects[0]['resumed'])
-        self.assertEqual(inspects[0]['committed_overrides'],
-                         writer['saved']['committed'])
-        self.assertEqual(inspects[0]['quest_requests'],
-                         writer['saved']['quest_requests'])
-        self.assertEqual(inspects[0]['calculated_diary']['pending'], [])
-        self.assertEqual(len(inspects[0]['calculated_diary']['roots']), 1)
-        self.assertEqual([(item['kind_u32'], item['item_reference'],
-                            item['amount'])
-                          for item in inspects[0]['current_owner']['items']],
-                         [(18, 812, 1000), (25, 1019, 1)])
-        row = inspects[0]['calculated_diary_rows'][0]
-        self.assertEqual(row['title'], 'Дорога в Марвию')
-        self.assertEqual(row['date_text'], '11.05.1124')
-        self.assertEqual(row['descriptions'], [
-            'Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо '
-            'узнать, где находятся ворота, которые туда ведут. '])
         self.assertEqual(after_restart['walker'], {
             'level': 'l1_3', 'x': 3354, 'y': 643,
             'start': [3354, 643], 'step': 12})
         self.assertIsNone(after_restart['calculated_diary'])
+        self.assertEqual(after_restart['calculated_diary_rows'], [])
+        self.assertIsNone(after_restart['current_owner'])
+        self.assertEqual(after_restart['committed_overrides'], {})
         self.assertEqual(after_restart['quest_requests'], [])
+        self.assertIsNone(after_restart['page'])
         self.assertEqual(child_text.count('root key=482'), 2)
         child_bodies = [body for body in diary_bodies(child_text)
                         if 'root key=482' in body]
         self.assertEqual(len(child_bodies), 2)
         self.assertEqual(child_bodies[0], child_bodies[1])
+        self.assertEqual(child_bodies[0], rooted[0])
         self.assertIn('Page 12711', child_text)
         self.assertNotIn('Traceback', err)
 
@@ -395,10 +436,16 @@ class TestFarewellWalkCheckpoint(unittest.TestCase):
         session.walk_enable()
         session.walk_open()
         before = frozen(session)
-        with self.assertRaisesRegex(PlacedSessionRefused,
-                                    'cannot save while a page is open'):
-            session.walk_save_position(os.path.join(ROOT, 'runs', 'unused.sav'))
-        self.assertEqual(frozen(session), before)
+        with tempfile.TemporaryDirectory(dir=ROOT / 'runs') as directory:
+            sentinel = os.path.join(directory, 'sentinel.sav')
+            Path(sentinel).write_bytes(b'SENTINEL-BYTES')
+            before_path = session.checkpoint_path
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'cannot save while a page is open'):
+                session.walk_save_position(sentinel)
+            self.assertEqual(Path(sentinel).read_bytes(), b'SENTINEL-BYTES')
+            self.assertEqual(session.checkpoint_path, before_path)
+            self.assertEqual(frozen(session), before)
 
         with tempfile.TemporaryDirectory(dir=ROOT / 'runs') as directory:
             target = os.path.join(directory, 'direct.sav')
