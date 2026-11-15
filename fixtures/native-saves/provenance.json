@@ -1,0 +1,32 @@
+{
+ "source": "zlato2re disposable native Kotar close runs",
+ "baseline": {
+  "path": "runtime/disposable/base/game/Saves/slot0.sav",
+  "bytes": 159522,
+  "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+ },
+ "fixtures": {
+  "2005-post-close.sav": {
+   "bytes": 159305,
+   "sha256": "297f9fd8087ca0c5a7eac9ee1018b15b07d1ee9b4c2220888fc940ec19d8d784",
+   "run": "runs/20261114T210317.450122Z-input-48a3b198",
+   "pid": 3816,
+   "capture_point": "post-close",
+   "generation": 4,
+   "header": "invalid under current parser: native day0/day-of-week0 timestamp variant (year2026 month11 hour15)"
+  },
+  "2006-post-close-midwrite.sav": {
+   "bytes": 159586,
+   "sha256": "6254d1d5b27603eda6113339d6043f5d07f53f0d4086dd38497b0f2a2aa18a6b",
+   "run": "runs/20261114T210727.224990Z-input-5e7aa3b4",
+   "pid": 9136,
+   "capture_point": "post-close",
+   "generation": 4,
+   "header": "invalid under current parser; copied mid-write and also day0 variant"
+  }
+ },
+ "negative": {
+  "triple_baseline_equal": "2008 opening/Page12711/Page15151 copies all sha256 6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+ },
+ "correction": "Both native post-close writes carry day0/day-of-week0 timestamps; neither is a stable-header fixture. The valid stable-copy control is the baseline slot0."
+}

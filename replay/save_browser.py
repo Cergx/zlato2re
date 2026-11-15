@@ -1,9 +1,11 @@
 """Read-only summaries for saves in the configured authoritative game tree."""
 import re
+import time
+from pathlib import Path
 from typing import NamedTuple
 
 from automation.host_paths import resolve_host_path
-from save_reader import SavError, load, load_info_area_key
+from save_reader import SavError, load, load_header, load_info_area_key
 
 _SLOT_RE = re.compile(r"slot([0-9]+)\.sav\Z", re.IGNORECASE)
 
@@ -75,14 +77,48 @@ def _decode_identity_text(raw, field, file_name):
         raise SavError('%s BT_INFO %s is not cp1251' % (file_name, field)) from exc
 
 
-def configured_save_slots(save_dir=None):
+def _capture_bytes(path, baseline_path, capture_point, retry_seconds):
+    """Read a captured save with baseline and mid-write controls.
+
+    A copy byte-identical to the baseline at an in-dialogue capture point is
+    baseline contamination: F5 does not write while a dialogue page is open.
+    An invalid header is retried only when the caller allows a stable-copy
+    window; the final invalid bytes are named by the existing SavError.
+    """
+    data = path.read_bytes()
+    if baseline_path is not None and capture_point == 'in-dialogue':
+        if not baseline_path.is_file():
+            raise SavError('%s has no baseline %s; in-dialogue capture cannot '
+                           'be distinguished from contamination'
+                           % (path.name, baseline_path.name))
+        if data == baseline_path.read_bytes():
+            raise SavError('%s equals the baseline %s at in-dialogue capture; '
+                           'F5 does not write during dialogue, so this is not a '
+                           'native state' % (path.name, baseline_path.name))
+    deadline = time.monotonic() + max(0.0, float(retry_seconds))
+    while True:
+        try:
+            load_header(data)
+            return data
+        except SavError as exc:
+            if time.monotonic() >= deadline:
+                raise SavError('%s has no usable header after the stable-copy '
+                               'window: %s' % (path.name, exc)) from exc
+            time.sleep(0.1)
+            refreshed = path.read_bytes()
+            if refreshed != data:
+                data = refreshed
+
+
+def configured_save_slots(save_dir=None, *, baseline_dir=None,
+                         capture_point=None, retry_seconds=0.0):
     """Read verified per-level records plus BT_INFO area/name/caption identity.
 
     `save_dir` is a guarded test/refusal override: callers pass a project-local
     directory of copied saves. Default reads the configured authoritative tree.
     """
-    save_dir = save_dir or (resolve_host_path(
-        'authoritative_zlato2', must_exist=True) / 'Saves')
+    save_dir = (Path(save_dir) if save_dir is not None else
+                resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves')
 
     paths = []
     for path in save_dir.iterdir():
@@ -92,8 +128,11 @@ def configured_save_slots(save_dir=None):
 
     summaries = []
     for number, path in sorted(paths, key=lambda item: (item[0], item[1].name)):
+        baseline_path = (Path(baseline_dir) / path.name
+                         if baseline_dir is not None else None)
+        data = _capture_bytes(path, baseline_path, capture_point, retry_seconds)
         try:
-            (world_tag, world), records = load(path.read_bytes())
+            (world_tag, world), records = load(data)
         except (OSError, SavError) as exc:
             # The unreadable save is NAMED: a caller that refuses on a bad
             # source must be able to say which file was bad.
@@ -116,7 +155,7 @@ def configured_save_slots(save_dir=None):
             raise SavError('%s has no usable BT_INFO identity: %s'
                            % (path.name, exc)) from exc
         try:
-            header = load_header(path.read_bytes())
+            header = load_header(data)
         except SavError as exc:
             raise SavError('%s has no usable header row fields: %s'
                            % (path.name, exc)) from exc
