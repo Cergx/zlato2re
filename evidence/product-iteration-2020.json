@@ -1,0 +1,31 @@
+{
+ "iteration": 2020,
+ "cycle_id": "RE-C244",
+ "revision": 1,
+ "recorded_utc": "2026-11-15T10:59:00+00:00",
+ "state_integrity": {
+  "recorded_at_iteration": 2020
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/placed_terminal.py",
+  "tests/test_native_diary_root_group.py"
+ ],
+ "implementation": "Post-close reentry now refuses by name inside the ordinary consumer instead of escaping as an uncaught UnsupportedDialogueScript: open/choose catch it with the existing refusal set, preserving installed diary and closed state. Added a held ordinary run with a one-shot QuestCatalog.from_pak OSError: first farewell close refused before install, state unchanged; identical retry installed once; diary read exactly one root. Post-close open refused, installed diary remained readable, restart reopened Page16546 and cleared state.",
+ "observed": "Held script source fault: one Refused line, one Closed, one root482 read, calculated_diary installed; retry succeeds. Post-close open: Refused path produced neither D_Say nor close request; state unchanged; root482 still readable; restart fresh Page16546 and diary empty.",
+ "tests": {
+  "root_group": "11/11 OK 21.688s",
+  "save_contracts": "8/8 0.450s + 31/31 1.678s"
+ },
+ "acceptance": {
+  "1_calculated_install": "root482 value0 flag1 one child483 incomplete no pending localized",
+  "2_terminal_lifecycle": "empty/closed/repeated/post-close/restart observed through run output",
+  "3_atomic_retry": "held one-shot source fault refused before close with unchanged state, identical retry installed once",
+  "limitations": "Fault is injected in the same held Python run, not an OS child with a preload harness; no broad snapshot/checkpoint stale-state audit; full terminal suite not run."
+ },
+ "limits": [
+  "PORT_ONLY; no native Journal/timing; optimization UNMEASURED."
+ ],
+ "late_begin": "Substantive work preceded the durable start; start recorded during reconciliation at its actual UTC timestamp, not backdated; disclosed in the report body."
+}

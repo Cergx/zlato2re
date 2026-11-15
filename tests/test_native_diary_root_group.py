@@ -162,6 +162,44 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
         self.assertEqual(text.count('state: empty'), 1)
         self.assertEqual(text.count('Closed the conversation'), 1)
 
+    def test_held_loop_source_fault_refuses_then_installs_on_identical_retry(self):
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        original = QuestCatalog.from_pak
+        calls = []
+
+        def fail_once(pak):
+            if not calls:
+                calls.append(1)
+                raise OSError('injected catalog source failure')
+            return original(pak)
+
+        out = io.StringIO()
+        with mock.patch.object(QuestCatalog, 'from_pak', side_effect=fail_once):
+            code = session.run(
+                stdin=io.StringIO('13649\n15021\n13699\n13699\ndiary\nquit\n'),
+                stdout=out)
+        self.assertEqual(code, 0)
+        text = out.getvalue()
+        self.assertEqual(text.count('Refused: calculated diary preparation refused: '
+                                    'injected catalog source failure; state unchanged.'), 1)
+        self.assertEqual(text.count('Closed the conversation'), 1)
+        self.assertEqual(text.count('root key=482'), 1)
+        self.assertIsNotNone(session.calculated_diary)
+
+    def test_post_close_open_refuses_and_keeps_installed_diary(self):
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO(
+            '13649\n15021\n13699\nopen\ndiary\nrestart\nquit\n'), stdout=out)
+        self.assertEqual(code, 0)
+        text = out.getvalue()
+        self.assertIn('Refused: path produced neither D_Say nor close request; '
+                      'state unchanged.', text)
+        self.assertIn('root key=482', text)
+        self.assertIn('Restarted at l1_3', text)
+        self.assertIsNone(session.calculated_diary)
+        self.assertIsNotNone(session.view)
+
     def test_group_key_and_child_are_identical_in_all_three_files(self):
         base = self._body(FILES['baseline'])
         for label in ('2005', '2006'):

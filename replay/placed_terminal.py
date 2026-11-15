@@ -35,7 +35,8 @@ if _REPLAY not in sys.path:
 
 from dialogue_entry import DialogueEntryError  # noqa: E402
 from cs_dialogue import (D_QUEST_COMPLETE, RS_STAGE_ENABLE,  # noqa: E402
-                         RS_STORYLINE_ENABLE, RS_QUEST_ENABLE)
+                         RS_STORYLINE_ENABLE, RS_QUEST_ENABLE,
+                         UnsupportedDialogueScript)
 from item_catalog import (ItemTemplateError, packaged_item_description,  # noqa: E402
                           packaged_item_name)
 from inventory import technical_item_references  # noqa: E402
@@ -2069,8 +2070,8 @@ class PlacedTerminalSession(PlacedSession):
                 try:
                     opened = (self.walk_open() if getattr(self, 'walk_mode', False)
                               else self.open())
-                except (DialogueEntryError, PlacedSessionRefused, OSError,
-                        KeyError) as exc:
+                except (DialogueEntryError, UnsupportedDialogueScript,
+                        PlacedSessionRefused, OSError, KeyError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                     continue
                 if opened is None or self.view is None:
@@ -2091,8 +2092,8 @@ class PlacedTerminalSession(PlacedSession):
                 continue
             try:
                 result = self.choose(key)
-            except (DialogueEntryError, PlacedSessionRefused, OSError,
-                    KeyError) as exc:
+            except (DialogueEntryError, UnsupportedDialogueScript,
+                    PlacedSessionRefused, OSError, KeyError) as exc:
                 print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue
             self._print_reply_result(result, stdout)

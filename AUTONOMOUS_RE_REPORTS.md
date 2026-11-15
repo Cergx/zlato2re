@@ -45,3 +45,19 @@ Source-fault test replaced `QuestCatalog.from_pak` with an OSError before the fa
 
 Tests: root group9/9 in15.858s; P551 request-only/restart contracts5/5 in20.432s. Post-close reentry, held-child fault and broader checkpoint stale-state audit remain. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2020, "iteration_id": "Iteration2020", "cycle_id": "RE-C244", "started_utc": "2026-11-15T10:56:10.910116+00:00"} -->
+
+<!-- re-report {"iteration": 2020, "iteration_id": "Iteration2020", "cycle_id": "RE-C244", "outcome": "completed", "body_sha256": "08095f53cb11715cc9fcbd813f7c87b373555e0f2df79d3cec0f8737a9780374"} -->
+# Iteration2020 — held fault, post-close refusal, restart lifecycle (completed)
+
+Post-close reentry previously escaped the ordinary consumer as an uncaught `UnsupportedDialogueScript`. `open`/`choose` now catch that source answer with the existing refusal set, print a named refusal, and preserve closed state plus installed diary.
+
+Held ordinary run with a one-shot `QuestCatalog.from_pak` OSError: first farewell close printed `Refused: calculated diary preparation refused: injected catalog source failure; state unchanged.`; the identical retry closed once and installed one root482. A following diary read printed exactly one root. Post-close `open` printed `Refused: path produced neither D_Say nor close request; state unchanged.` while the diary remained readable; `restart` reopened Page16546 and the diary became empty.
+
+Acceptance mapping: calculated root482 value0 flag1 one child483 incomplete/no pending/localized; ordinary output observes empty/closed/two identical reads/post-close/restart; held one-shot source fault refuses before close and identical retry installs once. Limitation: fault injection is in the same held Python run, not an OS child with a preload harness; no broad snapshot/checkpoint stale-state audit; full terminal suite not run.
+
+Tests: root group11/11 in21.688s; save contracts8/8 in0.450s and31/31 in1.678s. PORT_ONLY; UNMEASURED.
+
+Late begin disclosed: substantive iteration-2020 work preceded the durable start; the start was recorded at reconciliation with its actual current UTC timestamp, not backdated. No second begin or report exists.
+<!-- /re-report -->
