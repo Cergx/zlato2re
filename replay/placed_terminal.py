@@ -1656,9 +1656,10 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'cannot travel while a page is open; dismiss it first')
         target = str(target_level).casefold()
-        if target not in ('l10_1', 'l10_2', 'l2_1', 'l2_2_1'):
+        if target not in ('l10_1', 'l10_2', 'l2_1', 'l2_2_1', 'l1_2'):
             raise PlacedSessionRefused(
-                'walk mode supports only l10_1/l10_2/l2_1/l2_2_1, not %s' % target)
+                'walk mode supports only l10_1/l10_2/l2_1/l2_2_1/l1_2, not %s'
+                % target)
         if not isinstance(script_name, str) or not script_name:
             raise PlacedSessionRefused(
                 'walk travel needs the exact packaged script token')
