@@ -1,11 +1,11 @@
-<!-- re-reports {"cycle_id":"RE-C244","revision":4,"review_baseline":2022,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C244","revision":5,"review_baseline":2023,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C244 r4/G1/N3 — same ordinary calculated diary integration, reviewed at2022.
-Original baseline2017; review_baseline2022; next2023, review by2025/before2026.
-FIVE starts2018–2022 preserved below; late begins2020–2022 remain disclosed.
-Review reviews/review-RE-C244-r3.md; receipt reviews/transitions/RE-C244-r3-to-r4.json.
+RE-C244 r5/G1/N3 — same ordinary calculated diary integration, reviewed at2023.
+Baseline2017; review_baseline2023; next2024, review by2026/before2027.
+SIX starts2018–2023 preserved below; late begins2020–2022 remain disclosed.
+Review reviews/review-RE-C244-r4.md; receipt reviews/transitions/RE-C244-r4-to-r5.json.
 Parent verifies bridge/verify-revision, aligns STATE, then revise, NOT activate.
 No cycle close, REPORTS reset or closed-cycle reporter for this revision.
 
@@ -22,6 +22,16 @@ is post-exception but before terminal catch/refusal output; omitted clear-header
 preview/party/policy/results/lifecycle fields remain outside that comparison.
 Load test mocks base resume; it is not an executed decoded Load. Close-only delta/
 no-op repairs are real. Finish one joined output-driven production-main lifecycle.
+
+Correction to2023 acceptance (canonical report/evidence preserved): Driver gates
+literal choose1 on page markers; it never parses current emitted Choices mappings.
+Joined main omits initial diary empty and post-close open/refusal/read; two root
+counts do not compare whole readout bodies. First AFTER-CATCH boundary, immediate
+identical retry, exact restoration before raise and alias-free values are real.
+But _frozen_state still omits clear-header/preview/party/policy/results/identity/
+resume/checkpoint handles. Full affected-state equality is not established.
+Criterion1 bounded supported; criteria2/3 partial. One repair of existing main
+test/helper remains, not another subsystem or native prerequisite.
 
 C243 closed at pinned-field/exact-gap scope; its immutable archives and receipt
 remain reviews/archive/RE-C243/ and
@@ -111,4 +121,18 @@ A test-local stdin driver now feeds the actual in-process `main` only after obse
 Observed: before/after-catch frozen states equal without mutable aliases; one refusal, one close, two root482 reads, restart Page16546, one empty state, fresh Page12711. The exact `QuestCatalog.from_pak` callable was restored before the exception escaped. Existing close-only delta, non-close catalog independence, zero-delta preservation, load clear/preserve, and snapshot/restart regressions remain.
 
 Tests: root group17/17 in35.597s. Limitation: in-process held main, not an OS child/preload harness; no broad checkpoint campaign; full terminal suite unrun. PORT_ONLY; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2024, "iteration_id": "Iteration2024", "cycle_id": "RE-C244", "started_utc": "2026-11-15T11:32:20.686003+00:00"} -->
+
+<!-- re-report {"iteration": 2024, "iteration_id": "Iteration2024", "cycle_id": "RE-C244", "outcome": "completed", "body_sha256": "f2b43b3c53e2844b31ae8da6ddbfc27d4427dc4a975ff49e5300ad306f77a641"} -->
+# Iteration2024 — joined main parses offers and proves full boundary state (completed)
+
+The joined actual-main test now derives every reply command from the latest emitted `Choices: choose N=key` mapping; no literal `choose 1` remains. It reads the initial empty diary, records the emitted route keys `[13649,15021,13699]`, freezes a declared 25-key affected-state map, triggers one catalog source OSError with the exact callable restored before raise, and compares the full frozen map at the first readline after the terminal printed its refusal. It immediately retries the retained identical farewell command.
+
+After close the test reads two complete diary bodies and asserts equality, opens to the existing named no-dialogue refusal, compares the full frozen state before/after open, reads a third equal body, restarts, reads empty, parses a new offered action, executes it, and quits. Installed state at close is root482 children(483), incomplete child, pending empty.
+
+Registered 25 keys include view/closed/last reply/clear header/trade preview/publication/delivery/presentation/committed/requests/owners/owner/calculated fields/party/results/policies/identity/level/target/entry/resumed/checkpoint. Frozen values are JSON copies, not aliases.
+
+Tests: root group16/16 in33.892s. Limitation: in-process held main, not OS child/preload; no broad checkpoint campaign; full terminal suite unrun. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->

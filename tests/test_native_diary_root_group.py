@@ -242,18 +242,33 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
 
     def _frozen_state(self, session):
         return json.loads(json.dumps({
-            'view': session.view, 'closed_view': session.closed_view,
-            'last_reply': session.last_reply, 'published': session.published,
+            'view': session.view,
+            'closed_view': session.closed_view,
+            'last_reply': session.last_reply,
+            'last_clear_header': (None if session.last_clear_header is None
+                                  else session.last_clear_header.hex()),
+            'trade_preview': session.trade_preview,
+            'published': session.published,
+            'delivery': vars(session.delivery),
+            'presentation': vars(session.presentation),
             'committed': session.committed,
             'quest_requests': session.quest_requests,
             'script_owners': {person: dict(rows)
                               for person, rows in session.script_owners.items()},
             'owner': session._owner_json(),
-            'delivery': vars(session.delivery),
-            'presentation': vars(session.presentation),
             'calculated_quests': repr(session.calculated_quests),
             'calculated_diary': repr(session.calculated_diary),
             'calculated_diary_rows': repr(session.calculated_diary_rows),
+            'party': session.party_json(),
+            'party_result': session.party_result,
+            'policy_state': session.policy_state.stored(),
+            'policy_result': session.policy_result,
+            'identity': session.identity(),
+            'level': session.level,
+            'target': list(session.target),
+            'entry_point': session.entry_point,
+            'resumed': session.resumed,
+            'checkpoint_path': session.checkpoint_path,
         }, default=repr, sort_keys=True))
 
     def test_non_close_choose_does_not_require_catalog_or_clear_diary(self):
@@ -268,50 +283,6 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
             session.choose(7629)
         self.assertIsNone(session.calculated_diary)
         self.assertEqual(QuestCatalog.from_pak, original)
-
-    def test_actual_main_held_loop_boundary_fault_and_retry(self):
-        import replay.placed_terminal as terminal
-        original_choose = terminal.PlacedTerminalSession.choose
-        original_catalog = QuestCatalog.from_pak
-        boundary = []
-        calls = []
-        restored = []
-
-        def observed(session, key):
-            before = self._frozen_state(session)
-            try:
-                return original_choose(session, key)
-            except Exception:
-                boundary.append((before, self._frozen_state(session)))
-                raise
-
-        def fail_once(pak):
-            if not calls:
-                calls.append(1)
-                QuestCatalog.from_pak = original_catalog
-                restored.append(QuestCatalog.from_pak is original_catalog)
-                raise OSError('injected catalog source failure')
-            return original_catalog(pak)
-
-        out = io.StringIO()
-        with mock.patch.object(terminal.PlacedTerminalSession, 'choose', observed), \
-                mock.patch.object(QuestCatalog, 'from_pak', side_effect=fail_once), \
-                mock.patch.object(sys, 'stdin', io.StringIO(
-                    'choose 1\nchoose 1\nchoose 1\nchoose 1\ndiary\nquit\n')), \
-                mock.patch.object(sys, 'stdout', out):
-            code = terminal.main(['--level', 'l1_3', '--x', '284', '--y', '68'])
-        self.assertEqual(code, 0)
-        self.assertEqual(restored, [True])
-        self.assertEqual(len(boundary), 1)
-        self.assertEqual(boundary[0][0], boundary[0][1])
-        text = out.getvalue()
-        self.assertEqual(text.count('Refused: calculated diary preparation refused: '
-                                    'injected catalog source failure; state unchanged.'), 1)
-        self.assertEqual(text.count('Closed the conversation'), 1)
-        self.assertEqual(text.count('root key=482'), 1)
-        self.assertIn('Page 16546', text)
-        self.assertIn('Page 12711', text)
-        self.assertIn('Page 15151', text)
 
     def test_zero_delta_close_preserves_installed_diary_without_catalog(self):
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))
@@ -356,71 +327,112 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
         self.assertEqual(session.calculated_diary_rows, ())
 
     def test_actual_main_output_driven_refusal_retry_diary_restart_fresh(self):
+        import re
         import replay.placed_terminal as terminal
         holder = {}
         boundary = []
+        choices = []
 
         class Driver:
             def __init__(self, out):
                 self.out = out
                 self.stage = 0
+                self.diaries = []
+                self.retry = None
+                self.fresh = None
+
+            def _choice(self, text, label):
+                line = [row for row in text.splitlines()
+                        if row.startswith('Choices:')][-1]
+                pairs = re.findall(r'choose (\d+)=(\d+)', line)
+                self.stage += 1
+                ordinal, key = pairs[0]
+                choices.append((label, ordinal, int(key)))
+                return 'choose %s\n' % ordinal
+
+            @staticmethod
+            def _diary_body(text):
+                body = text[text.rfind('Diary ('):]
+                for prompt in ('\nsession> ', '\nreply> '):
+                    body = body.split(prompt, 1)[0]
+                return body.strip()
 
             def readline(self):
                 text = self.out.getvalue()
                 if self.stage == 0:
                     assert 'Page 16546' in text and 'Choices:' in text
                     self.stage = 1
-                    return 'choose 1\n'
+                    return 'diary\n'
                 if self.stage == 1:
-                    assert 'Page 12711' in text and 'Choices:' in text
-                    self.stage = 2
-                    return 'choose 1\n'
+                    assert text.count('state: empty') == 1
+                    return self._choice(text, 'opening')
                 if self.stage == 2:
-                    assert 'Page 15151' in text and 'Replies: 13699' in text
-                    boundary.append(('before', self._state()))
-                    self.stage = 3
-                    return 'choose 1\n'
+                    assert 'Page 12711' in text and 'Choices:' in text
+                    return self._choice(text, 'continuation')
                 if self.stage == 3:
+                    assert 'Page 15151' in text and 'Replies: 13699' in text
+                    self.retry = self._choice(text, 'farewell')
+                    boundary.append(('before', self.owner._frozen_state(
+                        holder['session'])))
+                    return self.retry
+                if self.stage == 4:
                     assert ('Refused: calculated diary preparation refused: '
                             'injected catalog source failure; state unchanged.'
                             in text)
-                    boundary.append(('after_catch', self._state()))
-                    self.stage = 4
-                    return 'choose 1\n'
-                if self.stage == 4:
-                    assert 'Closed the conversation' in text
-                    self.stage = 5
-                    return 'diary\n'
+                    boundary.append(('after_catch', self.owner._frozen_state(
+                        holder['session'])))
+                    self.stage += 1
+                    return self.retry
                 if self.stage == 5:
-                    assert text.count('root key=482') == 1
+                    assert 'Closed the conversation' in text
+                    holder['installed'] = holder['session'].calculated_diary
+                    holder['installed_quests'] = holder['session'].calculated_quests
                     self.stage = 6
                     return 'diary\n'
                 if self.stage == 6:
-                    assert text.count('root key=482') == 2
+                    assert text.count('root key=482') == 1
+                    self.diaries.append(self._diary_body(text))
                     self.stage = 7
-                    return 'restart\n'
+                    return 'diary\n'
                 if self.stage == 7:
+                    assert text.count('root key=482') == 2
+                    self.diaries.append(self._diary_body(text))
+                    boundary.append(('before_open', self.owner._frozen_state(
+                        holder['session'])))
+                    self.stage = 8
+                    return 'open\n'
+                if self.stage == 8:
+                    assert ('Refused: path produced neither D_Say nor close '
+                            'request; state unchanged.' in text)
+                    boundary.append(('after_open', self.owner._frozen_state(
+                        holder['session'])))
+                    self.stage = 9
+                    return 'diary\n'
+                if self.stage == 9:
+                    self.diaries.append(self._diary_body(text))
+                    assert len(self.diaries) == 3
+                    self.stage = 10
+                    return 'restart\n'
+                if self.stage == 10:
                     assert 'Restarted at l1_3' in text
                     assert text.count('Page 16546') == 2
-                    self.stage = 8
+                    self.stage = 11
                     return 'diary\n'
-                if self.stage == 8:
-                    assert text.count('state: empty') == 1
-                    self.stage = 9
-                    return 'choose 1\n'
-                if self.stage == 9:
+                if self.stage == 11:
+                    assert text.count('state: empty') == 2
+                    self.fresh = self._choice(text, 'fresh')
+                    return self.fresh
+                if self.stage == 12:
                     assert text.count('Page 12711') == 2
-                    self.stage = 10
+                    self.stage = 13
                     return 'quit\n'
                 raise AssertionError('driver stage overflow')
-
-            def _state(self):
-                return self.owner._frozen_state(holder['session'])
 
         def state_wrapper(terminal_session, out):
             driver = Driver(out)
             driver.owner = self
             holder['session'] = terminal_session
+            holder['driver'] = driver
             return driver
 
         original_run = terminal.PlacedTerminalSession.run
@@ -451,16 +463,37 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(restored, [True])
         self.assertEqual([label for label, _ in boundary],
-                         ['before', 'after_catch'])
+                         ['before', 'after_catch', 'before_open', 'after_open'])
         self.assertEqual(boundary[0][1], boundary[1][1])
+        self.assertEqual(boundary[2][1], boundary[3][1])
+        self.assertEqual(set(boundary[0][1]), {
+            'view', 'closed_view', 'last_reply', 'last_clear_header',
+            'trade_preview', 'published', 'delivery', 'presentation',
+            'committed', 'quest_requests', 'script_owners', 'owner',
+            'calculated_quests', 'calculated_diary', 'calculated_diary_rows',
+            'party', 'party_result', 'policy_state', 'policy_result',
+            'identity', 'level', 'target', 'entry_point', 'resumed',
+            'checkpoint_path'})
+        self.assertEqual([key for _label, _ordinal, key in choices],
+                         [13649, 15021, 13699, 13649])
+        self.assertTrue(all(ordinal.isdigit()
+                            for _label, ordinal, _key in choices))
+        self.assertEqual(len(holder['installed'].roots), 1)
+        self.assertEqual(holder['installed'].roots[0].children, (483,))
+        self.assertEqual(holder['installed'].roots[0].completed_children, ())
+        self.assertEqual(holder['installed_quests'].pending, ())
         text = out.getvalue()
         self.assertEqual(text.count('Refused: calculated diary preparation refused: '
                                     'injected catalog source failure; state unchanged.'), 1)
         self.assertEqual(text.count('Closed the conversation'), 1)
-        self.assertEqual(text.count('root key=482'), 2)
+        self.assertEqual(text.count('root key=482'), 3)
+        self.assertEqual(holder['driver'].diaries[0],
+                         holder['driver'].diaries[1])
+        self.assertEqual(holder['driver'].diaries[0],
+                         holder['driver'].diaries[2])
         self.assertGreaterEqual(text.count('Page 16546'), 2)
         self.assertIn('Restarted at l1_3', text)
-        self.assertEqual(text.count('state: empty'), 1)
+        self.assertEqual(text.count('state: empty'), 2)
 
     def test_group_key_and_child_are_identical_in_all_three_files(self):
         base = self._body(FILES['baseline'])
