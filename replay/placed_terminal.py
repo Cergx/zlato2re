@@ -958,6 +958,12 @@ class PlacedTerminalSession(PlacedSession):
               'literal name/description (or a source-backed unavailable field) '
               'and recorded amount, read-only and with no NPC-stock, price or '
               'native-owner claim.', file=stream)
+        print('exit-go <script-name> plans to the exact stored source goal of '
+              'one outgoing transition script, walks there, refuses if the '
+              'player cell does not equal the packaged goal, and only then '
+              'invokes the staged explicit handoff. The TDSC stored position is '
+              'used as a source coordinate; no native trigger extent or radius '
+              'is claimed. Coordinate-free travel remains diagnostic.', file=stream)
         print('choose <n> selects the displayed current-page choice by its 1..N '
               'ordinal (the Choices line maps it to the packaged source key); a bare '
               'reply key remains the advanced source-key interface.', file=stream)
@@ -1420,41 +1426,22 @@ class PlacedTerminalSession(PlacedSession):
         cell = (self.walker.x // 12, self.walker.y // 9)
         return cell, nearest_placed_person(rows, cell, max_distance=6)
 
-    def walk_plan(self, speaker_id):
-        """Structured bounded cardinal plan shared by route rendering and go."""
+    def _walk_plan_goal(self, goal, label, packaged):
+        """Structured bounded cardinal plan to one exact goal predicate."""
         if self.view is not None:
             raise PlacedSessionRefused('cannot route while a page is open; dismiss it first')
         from collections import deque
-        from placed_dialogue import nearest_placed_person
-        from sef_text import level_inhabitants
-        from dialogue_entry import DialogueEntryError
         from scene_render import Player
-        rows = level_inhabitants(self.levels, self.level)
-        matches = [row for row in rows if row[0] == speaker_id]
-        if not matches:
-            raise PlacedSessionRefused(
-                'speaker %r is not present in the current level' % speaker_id)
-        if len(matches) > 1:
-            raise PlacedSessionRefused(
-                'speaker %r is ambiguous in the current level' % speaker_id)
-        target_row = matches[0]
         sx, sy = self.walker.x, self.walker.y
         if self.walker.blocked(sx, sy):
             raise PlacedSessionRefused('the current player anchor is blocked')
-        def goal(x, y):
-            try:
-                row = nearest_placed_person(rows, (x // 12, y // 9), 6)
-            except DialogueEntryError:
-                return False
-            return row is not None and row[0] == speaker_id
         start = (sx, sy)
+        parent = {start: None}
+        end = None
         if goal(sx, sy):
-            parent = {start: None}
             end = start
         else:
-            parent = {start: None}
             queue = deque([start])
-            end = None
             limit = False
             while queue:
                 x, y = queue.popleft()
@@ -1479,12 +1466,13 @@ class PlacedTerminalSession(PlacedSession):
                     raise PlacedSessionRefused(
                         'route search reached the 65536-anchor limit; not proven impossible')
                 raise PlacedSessionRefused(
-                    'no cardinal route to speaker %r under the current footprint' % speaker_id)
+                    'no cardinal route to %s under the current footprint' % label)
         steps = []
         node = end
         while parent[node] is not None:
             px, py = parent[node]
-            steps.append(((node[0] - px) // Player.STEP, (node[1] - py) // Player.STEP))
+            steps.append(((node[0] - px) // Player.STEP,
+                          (node[1] - py) // Player.STEP))
             node = (px, py)
         steps.reverse()
         runs = []
@@ -1493,9 +1481,86 @@ class PlacedTerminalSession(PlacedSession):
                 runs[-1][2] += 1
             else:
                 runs.append([dx, dy, 1])
-        return {'level': self.level, 'source': (sx, sy), 'speaker': speaker_id,
-                'packaged': (target_row[1][0], target_row[1][1]),
-                'endpoint': end, 'steps': len(steps), 'runs': runs}
+        return {'level': self.level, 'source': start, 'speaker': label,
+                'packaged': packaged, 'endpoint': end, 'steps': len(steps),
+                'runs': runs}
+
+    def walk_plan(self, speaker_id):
+        """Structured bounded cardinal plan shared by route rendering and go."""
+        from placed_dialogue import nearest_placed_person
+        from sef_text import level_inhabitants
+        from dialogue_entry import DialogueEntryError
+        rows = level_inhabitants(self.levels, self.level)
+        matches = [row for row in rows if row[0] == speaker_id]
+        if not matches:
+            raise PlacedSessionRefused(
+                'speaker %r is not present in the current level' % speaker_id)
+        if len(matches) > 1:
+            raise PlacedSessionRefused(
+                'speaker %r is ambiguous in the current level' % speaker_id)
+        target_row = matches[0]
+        def goal(x, y):
+            try:
+                row = nearest_placed_person(rows, (x // 12, y // 9), 6)
+            except DialogueEntryError:
+                return False
+            return row is not None and row[0] == speaker_id
+        return self._walk_plan_goal(
+            goal, speaker_id, (target_row[1][0], target_row[1][1]))
+
+    def walk_exit_plan(self, script_name):
+        """Plan to the exact stored source goal of one outgoing exit script."""
+        from travel import exit_source_goal, exits_from, load_exits
+        outgoing = [edge for edge in exits_from(self.level, load_exits(self.levels)[0])
+                    if edge.script_name == script_name]
+        if len(outgoing) != 1:
+            raise PlacedSessionRefused(
+                'expected one packaged outgoing exit script %r from %s, found %d'
+                % (script_name, self.level, len(outgoing)))
+        edge = outgoing[0]
+        goal = exit_source_goal(self.levels, self.level, script_name)
+        cell = tuple(goal['cell'])
+        center = (cell[0] * 12 + 6, cell[1] * 9 + 4)
+        if self.walker.blocked(*center):
+            raise PlacedSessionRefused(
+                'source exit goal cell %s (stored %s) is blocked under the port '
+                'footprint; no source approach or handoff'
+                % (cell, goal['position']))
+        plan = self._walk_plan_goal(
+            lambda x, y: (x // 12, y // 9) == cell,
+            'exit:' + script_name, cell)
+        plan.update({'target_level': edge.target_level, 'source_goal': goal})
+        return plan
+
+    def walk_exit_go(self, script_name, stream):
+        """Walk to the source goal, gate on arrival, then invoke staged travel."""
+        plan = self.walk_exit_plan(script_name)
+        moved = 0
+        for dx, dy, count in plan['runs']:
+            remaining = count
+            while remaining:
+                chunk = min(remaining, 256)
+                before = (self.walker.x, self.walker.y)
+                self.walk_run(dx, dy, chunk)
+                after = (self.walker.x, self.walker.y)
+                moved += ((abs(after[0] - before[0])
+                           + abs(after[1] - before[1])) // 12)
+                remaining -= chunk
+        cell = (self.walker.x // 12, self.walker.y // 9)
+        if cell != tuple(plan['source_goal']['cell']):
+            raise PlacedSessionRefused(
+                'source exit goal not reached: player cell %s != packaged %s; '
+                'no handoff' % (cell, tuple(plan['source_goal']['cell'])))
+        print('Exit goal reached: script=%s stored=%s cell=%s endpoint=%d,%d '
+              'steps=%d PORT_ONLY source-position gate; %s'
+              % (script_name, plan['source_goal']['position'],
+                 plan['source_goal']['cell'], self.walker.x, self.walker.y,
+                 plan['steps'], self.walk_status()), file=stream)
+        entry = self.walk_travel(plan['target_level'], script_name)
+        print('Exit handoff: %s entry=%s x=%d y=%d direction=%d'
+              % (plan['target_level'], entry['name'], entry['x'], entry['y'],
+                 entry['direction']), file=stream)
+        return entry
 
     def walk_route(self, speaker_id):
         """Render the shared plan as existing read-only walk commands."""
@@ -2134,6 +2199,21 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
                     print(status, file=stdout)
+                continue
+            if folded == 'exit-go' or folded.startswith('exit-go '):
+                if not getattr(self, 'walk_mode', False):
+                    print('Refused: exit-go is available only with --walk; '
+                          'state unchanged.', file=stdout)
+                    continue
+                parts = command.split()
+                if len(parts) != 2:
+                    print('Refused: use exit-go <script-name>; state unchanged.',
+                          file=stdout)
+                    continue
+                try:
+                    self.walk_exit_go(parts[1], stdout)
+                except (PlacedSessionRefused, OSError, KeyError, ValueError) as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue
             if folded == 'go' or folded.startswith('go '):
                 if not getattr(self, 'walk_mode', False):

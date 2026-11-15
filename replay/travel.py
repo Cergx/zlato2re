@@ -196,6 +196,41 @@ def load_destination_scene(levels_pak, exit_record, scripts_pak=None,
     return scene
 
 
+def exit_source_goal(levels_pak, source_level, script_name):
+    """Derive the one bounded source goal for an outgoing transition script.
+
+    Uses the existing SEF transition resource -> BLK_TDSC stored position join
+    and the level's BLK_MPSZ map size. The TDSC position is a stored source
+    coordinate; this function does not claim a native trigger extent or
+    activation radius. The goal cell uses the engine's 12x9 cell rounding and
+    is clamped to the decoded frame, exactly once, rather than a nearest-cell
+    fallback search.
+    """
+    import math
+    import struct
+    from lvl_reader import load_level
+
+    positions = exit_positions(levels_pak, source_level)
+    if script_name not in positions:
+        raise KeyError('no packaged TDSC position for %s in %s'
+                       % (script_name, source_level))
+    x, y = positions[script_name]
+    level_key = 'levels\\lvl\\' + source_level.casefold() + '.lvl'
+    level = load_level(levels_pak, level_key)
+    size = level.first('BLK_MPSZ')
+    if size is None or len(size.data) < 8:
+        raise ValueError('BLK_MPSZ missing or too short')
+    width, height = struct.unpack_from('<2I', size.data, 0)
+    cx = int(math.floor(x / 12.0 + 0.5))
+    cy = int(math.floor(y / 9.0 + 0.5))
+    cx = max(0, min(cx, max(0, (width - 1) // 12)))
+    cy = max(0, min(cy, max(0, (height - 1) // 9)))
+    return {'script_name': script_name, 'position': [x, y],
+            'cell': [cx, cy], 'map_size': [width, height],
+            'coordinate_source': 'SEF transition resource + BLK_TDSC',
+            'extent': 'unbound; stored position only, no native radius'}
+
+
 def transition_resources(levels_pak, source_level):
     """{TDSC resource name} with is_transition in the level's SEF."""
     import sys
