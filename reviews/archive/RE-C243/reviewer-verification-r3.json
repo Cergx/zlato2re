@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C243",
+  "decision": "revise_approach",
+  "reviewer_checks": {
+    "verbatim_superseded_plan": true,
+    "verbatim_pre_revision_reports": true,
+    "all_start_report_bytes_preserved": true,
+    "canonical_body_hashes_valid": true,
+    "preserved_iterations": [
+      2014,
+      2015,
+      2016
+    ],
+    "history_previous_suffix_unchanged": true,
+    "active_revision": 4,
+    "review_baseline": 2016,
+    "N": 3,
+    "report_reset": false,
+    "cycle_closed": false
+  },
+  "assessment": "Read-only independent source/test/evidence assessment; no game, debugger, fixture decode, tests, builds or git mutation. Existing actual farewell test stops at requests; generic consume test uses hardcoded batch. Ready receipt follows owner-file/hash/accounting checks.",
+  "reported_tests_only": {
+    "root_group": "4/4 1.880s",
+    "combined": "11/11 0.467s",
+    "save_suite": "31/31 1.641s"
+  },
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-15T10:23:10.640918+00:00"
+}

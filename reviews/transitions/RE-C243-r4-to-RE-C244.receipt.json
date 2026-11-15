@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C243-r4-to-RE-C244",
+  "closed_cycle": "RE-C243",
+  "next_cycle": "RE-C244",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Pinned-field/exact-gap, not production diary installation or native timing parity.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C243-r4-close.md",
+  "review_sha256": "a2bf8f7d1405374c3c0fc97a1798464cab69243f3513420ca6de6b3ba1ee52e0",
+  "next_plan_sha256": "9ce048bd4d1f25876457fd6c3a6952bcb4b4db898caf3797411418d3c0b12683",
+  "global_plan_sha256": "c62eaf6de69e67fe78e2e0d2436a877dc1a2cf672436fdc1853dd849dc64a9b3",
+  "user_actions_sha256": "e5f006060ceee5a294668656929e80cba7f1e73913df50590508d016e7a73530",
+  "reports_sha256": "dd00f8e2eec3bb89e9f4e768de6e38b35f4c1bdfcd5a738576f090e1fd9c662b",
+  "closure_path": "reviews/archive/RE-C243/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C243/task-plan-r4.md",
+      "sha256": "850545a433c9f3baca505775019c85881d3b0f5012430f6b0415ac07ad297fcd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C243/iteration-reports.md",
+      "sha256": "15d75fdaa8688712a18639049a321ff3852f1747f16bbf788db4270280cf31d9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C243/closure.json",
+      "sha256": "8e0e3ee799deee685ab446b4efe3ca16a3935d7e7c7bd05d2719c67a7de4a23f"
+    }
+  ],
+  "iteration_range": [
+    2014,
+    2017
+  ],
+  "preserved_iterations": [
+    2014,
+    2015,
+    2016,
+    2017
+  ],
+  "next_iteration": 2018,
+  "next_review_by": 2020,
+  "reviewer_verification_path": "reviews/archive/RE-C243/reviewer-verification-r4.json",
+  "reporter_input_paths": [
+    "reviews/review-RE-C243-r4-close.md",
+    "reviews/archive/RE-C243/closure.json",
+    "reviews/archive/RE-C243/task-plan-r4.md",
+    "reviews/archive/RE-C243/iteration-reports.md"
+  ],
+  "application": "Parent verifies exact specialist bridge receipt and verify-transition, aligns factual STATE, activates, then one verified C243 reporter before C244 RE.",
+  "recorded_utc": "2026-11-15T10:32:21.845050+00:00"
+}

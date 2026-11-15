@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C243",
+  "revision": 1,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-15T10:02:40.983311+00:00",
+  "verification_kind": "selective source/evidence reading and mechanical preservation/hashing; no runtime/tests/build/research launch",
+  "checks": {
+    "archives_byte_verbatim": true,
+    "start_report_suffix_byte_verbatim": true,
+    "canonical_report_body_digest": true,
+    "all_starts_retained": [
+      2014
+    ],
+    "iteration_range": [
+      2014,
+      2014
+    ],
+    "history_previous_bytes_preserved": true,
+    "unchanged_global_boundaries_preserved": true,
+    "reports_reset": false,
+    "cycle_closed": false
+  },
+  "reported_not_rerun_tests": {
+    "diary_surface": "3/3 0.038s",
+    "C242+C239": "8/8 0.445s",
+    "save_suite": "31/31 1.657s"
+  },
+  "assessment_inputs": [
+    "tests/test_native_diary_surface.py",
+    "evidence/product-iteration-2014.json",
+    "evidence/product-iteration-801.json",
+    "evidence/product-iteration-803.json",
+    "replay/quest_registration.py",
+    "replay/kotar_checkpoint.py",
+    "replay/kotar_session.py"
+  ],
+  "limits": [
+    "No new fixture record decode; numeric482/483 presence remains untested.",
+    "No binary/VA revalidation performed; existing evidence reused as producer leads.",
+    "No specialist invocation claim; parent must verify bridge."
+  ]
+}

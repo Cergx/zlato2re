@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C243",
+  "revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "project_complete": false,
+  "baseline_iteration": 2013,
+  "review_baseline": 2014,
+  "review_budget": 3,
+  "iteration_range": [
+    2014,
+    2015
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2014,
+    2015
+  ],
+  "final_interval_iteration_ids": [
+    2015
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "next_iteration": 2016,
+  "next_N": 3,
+  "next_review_baseline": 2015,
+  "review_path": "reviews/review-RE-C243-r2.md",
+  "review_sha256": "8902e998f37efbc8fc44fc1ed8115a72e94e9c940537a596e26aebf34e652dca",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C243/task-plan-r2.md",
+      "sha256": "f5c6c54750fe6be4de74709a74493e2be6b3adb19098c7cd4013924f885230d3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C243/iteration-reports-before-r3.md",
+      "sha256": "dc7d80db190bbfe295e4ba0a5c7bdd5884bd97353778310ff936cec72157882d"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2014,
+      "iteration_id": "Iteration2014",
+      "cycle_id": "RE-C243",
+      "started_utc": "2026-11-15T09:59:34.551225+00:00"
+    },
+    {
+      "iteration": 2015,
+      "iteration_id": "Iteration2015",
+      "cycle_id": "RE-C243",
+      "started_utc": "2026-11-15T10:08:32.009125+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2014,
+      "iteration_id": "Iteration2014",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "ebe35719161a282f662df8f8690424c40956debc36b3b462ef578e27e7f38e0f"
+    },
+    {
+      "iteration": 2015,
+      "iteration_id": "Iteration2015",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "4c8de5fc985b2426bfbd27bd7072a5fc806573c3269b7882c5618956107af356"
+    }
+  ],
+  "original_acceptance": {
+    "1": "partial: numeric prefixes pinned; stored root-group and pending framing/exact closure not applied",
+    "2": "partial: sentinel absence compares saved roots to pending requests; no proven consumer defect or valid decoded gap",
+    "3": "reported scoped tests green; semantic assertions misbound; pre-close/opaque-fields/terminal limitations remain"
+  },
+  "reason": "Reader800/serializer801 separates keyed root groups from pending requests. Root second dword controls child count; missing -1 request sentinel does not prove root absence. Same outcome and accounting retained.",
+  "recorded_utc": "2026-11-15T10:14:33.168439+00:00"
+}

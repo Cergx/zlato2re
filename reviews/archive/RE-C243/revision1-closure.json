@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C243",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "project_complete": false,
+  "baseline_iteration": 2013,
+  "review_baseline": 2013,
+  "review_budget": 3,
+  "iteration_range": [
+    2014,
+    2014
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2014
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    2014
+  ],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 2015,
+  "next_N": 3,
+  "next_review_baseline": 2014,
+  "review_path": "reviews/review-RE-C243-r1.md",
+  "review_sha256": "31a25598481685630cae406a2e1ace56b5d59f42838821c04b601cce6eca2567",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C243/task-plan-r1.md",
+      "sha256": "94a27ed1ee4b2107af5c8464ff1e9fd0718f979a2273735e4e3f4545067eb31e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C243/iteration-reports-before-r2.md",
+      "sha256": "808bb64f975493b81a755788283a3b2808f0f2ec1823dffafc2463e98c3849cb"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2014,
+      "iteration_id": "Iteration2014",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "ebe35719161a282f662df8f8690424c40956debc36b3b462ef578e27e7f38e0f"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2014,
+      "iteration_id": "Iteration2014",
+      "cycle_id": "RE-C243",
+      "started_utc": "2026-11-15T09:59:34.551225+00:00"
+    }
+  ],
+  "original_acceptance": {
+    "1": "partial: candidate spans/raw words pinned; advertised native keyed registration population not decoded",
+    "2": "partial: no native decoder join is a true narrow gap; no-native-identity conclusion unsupported after existing reference conversion; no proven product defect",
+    "3": "scoped tests green as reported; ledger overstates absence and full terminal suite remains incomplete"
+  },
+  "reason": "Known801/803 producer/reference conversion was omitted; source-string/opcode absence is not numeric-registration absence. Same outcome, revised method, no cycle rename/reset.",
+  "preservation": "Final r1 plan and pre-revision reports byte-verbatim; canonical2014 completed report and all start/report bytes preserved; full historical suffix unchanged.",
+  "recorded_utc": "2026-11-15T10:02:40.983311+00:00"
+}

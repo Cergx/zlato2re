@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C243",
+  "final_revision": 4,
+  "recorded_utc": "2026-11-15T10:31:52.795703+00:00",
+  "reviewer_actions": "Read-only code/evidence assessment plus strategist-owned planning/closure writes; no game/tests/build/git.",
+  "archive_equality_before_replacement": "cp -n and cmp verified final r4 plan, active reports, global plan and user actions byte-verbatim before owner replacement. Active reports also equal archived reports immediately before reset.",
+  "canonical_digest_convention": "Universal-newline text body, stripped, UTF-8 SHA256, matching re_workflow.finish; immutable archives retain original CRLF bytes.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C243/task-plan-r4.md",
+      "sha256": "850545a433c9f3baca505775019c85881d3b0f5012430f6b0415ac07ad297fcd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C243/iteration-reports.md",
+      "sha256": "15d75fdaa8688712a18639049a321ff3852f1747f16bbf788db4270280cf31d9"
+    }
+  ],
+  "additional_archives": [
+    {
+      "path": "reviews/archive/RE-C243/global-plan-before-close.md",
+      "sha256": "308f0eef4715a85e2e1872ef17e68c455a6943e4899160d05c21a169d131d5e4"
+    },
+    {
+      "path": "reviews/archive/RE-C243/user-actions-before-close.md",
+      "sha256": "4f286e6da59b32f3db1c73d26d104c9f3f475a3fd002072e228294832e9ef007"
+    }
+  ],
+  "iteration_range": [
+    2014,
+    2017
+  ],
+  "started_iterations": [
+    2014,
+    2015,
+    2016,
+    2017
+  ],
+  "reported_iterations": [
+    2014,
+    2015,
+    2016,
+    2017
+  ],
+  "canonical_body_sha256_verified": true,
+  "canonical_reports": [
+    {
+      "iteration": 2014,
+      "iteration_id": "Iteration2014",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "ebe35719161a282f662df8f8690424c40956debc36b3b462ef578e27e7f38e0f"
+    },
+    {
+      "iteration": 2015,
+      "iteration_id": "Iteration2015",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "4c8de5fc985b2426bfbd27bd7072a5fc806573c3269b7882c5618956107af356"
+    },
+    {
+      "iteration": 2016,
+      "iteration_id": "Iteration2016",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "298e0b764f20dc8b23ea487ca654bd723d03d3a3a88a3f5f679f69b4ffd2835f"
+    },
+    {
+      "iteration": 2017,
+      "iteration_id": "Iteration2017",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "766d2c1412a1a793c5fb3d08ca208bb9fd1744fdd13144dfa561e6406c83eb4e"
+    }
+  ],
+  "source_review_scope": {
+    "actual_batch": "tests/test_native_diary_root_group.py:71-86 calls enqueue then existing drain on actual close requests; asserts diary children/completed_children.",
+    "native_pins": "Same file:33-47 pins all three native groups and closure.",
+    "conversion": "replay/quest_registration.py and replay/kotar_session.py; generic full-field/localized assertions are separate.",
+    "production_gap": "replay/placed_session.py _effects_after retains ledger; no production diary installation is established."
+  },
+  "tests": "Recorded2017 5/5 3.902s; retained2016 11/11 0.467s + save31/31 1.641s; not rerun. Final affected-scope pending; full terminal incomplete.",
+  "successor": {
+    "cycle_id": "RE-C244",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinary terminal calculated farewell diary integration",
+    "global_milestone": "G1",
+    "baseline_iteration": 2017,
+    "review_baseline": 2017,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C243-r4-close.md"
+  },
+  "reporting": "Only after parent bridge verification and transition activation."
+}

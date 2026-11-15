@@ -1,3 +1,181 @@
+# Autonomous RE global plan (2026-11-15 — RE-C243 r4 CLOSED COMPLETED; RE-C244 prepared)
+
+Decision close_completed at original pinned-field/exact-observed-gap scope.
+Four COMPLETED2014–2017 starts and canonical report bodies preserved verbatim;
+baseline2013/review2016, final interval1/3, cycle4/10, six ceiling starts unused.
+Exact iteration_range[2014,2017]. No RE start, native run, tests or git by reviewer.
+PORT_ONLY; optimization UNMEASURED; project_complete:false.
+
+Native BT_DIARY framing: body836633/188; outer1/group2; root836645 key482,
+child_count1/value0/flag1; child836733 key482/483/value0/flag0xffffffff;
+pending0 at836817; end836821.2015 child1/missing-root inference superseded.
+Actual farewell-emitted batch now passes enqueue/drain to DiaryRegistrations
+root482/children(483)/completed_children(). Criterion2 exact-gap alternative met:
+ordinary production remains request-only, while the test owns separate converted
+objects; baseline is not same-run pre-close. No native timing/installed diary or
+exhaustive diff claim. Generic all-field/localized-row tests remain separate.
+Opaque dates/pointers/selectors/tails open;2014 literal absence was not key absence.
+
+Reported2017 root-group5/5 in3.902s; retained2016 diary/C242/C23911/11 in0.467s,
+save31/31 in1.641s. Final affected-scope marked pending in evidence2017;
+full terminal suite incomplete. No product change. Strategist did not rerun.
+Parent verifies final narrow affected surface after owner completion.
+
+Operational bottleneck: four small representation milestones, now sufficient
+to stop proof finalizers and integrate the existing consumer. NEW C244 r1/G1/N3:
+ordinary terminal installs supported calculated farewell quest/diary state,
+prints localized installed row, stages failure before close, preserves request
+diagnostics/reward/MainQuest/unsupported families and Restart/fresh-play lifecycle.
+Baseline/review2017,next2018,checkpoint by2020/before2021. No new native acquisition,
+schema/inspector or old-cycle acceptance promotion. Whole project incomplete.
+STOP/mode/owner/roles/LOOP unchanged; no user-only blocker; UA-C023-ATTACH optional,
+UA-OMO-VERSION fulfilled.
+
+Review reviews/review-RE-C243-r4-close.md. Byte-verbatim final plan/reports and
+pre-close global/actions in reviews/archive/RE-C243/; closure.json records four
+starts/range; reviewer-verification-r4.json records hashes/accounting.
+Ready receipt LAST reviews/transitions/RE-C243-r4-to-RE-C244.receipt.json.
+Parent verifies bridge/verify-transition, aligns sole factual NEXT preserving
+Iteration2017/history/lessons/accounting, activates and verifies one C243 reporter
+before C244 RE. Earlier historical bytes follow unchanged.
+
+# Autonomous RE global plan (2026-11-15 — RE-C243 r3→r4 revise_approach; cycle OPEN)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+Same quest-request persistence outcome. THREE completed2014–2016 starts/reports
+preserved verbatim; baseline2013, final r3 interval1/3, cycle3/10, seven ceiling
+starts remain. R4/G5/N3, review baseline2016, next2017, checkpoint by2019/before2020.
+No reset/close/reporter or new RE start. N is a maximum, not a quota.
+
+Useful2016 result: native outer/per-group/root/child/pending framing pinned on
+all three inputs. Body836633/188, outer1/group records2, root836645
+(482,1,0,1), child836733(482,483,0,0xffffffff), pending0 at836817; end836821.
+Root word+4 is child count, not child key1;2015 root-absence inference corrected.
+2014 literal/opcode absence did not show numeric registration absence.
+No product change. Reported tests4/4 in1.880s, combined11/11 in0.467s,
+save31/31 in1.641s; strategist did not rerun game/tests or decode new bytes.
+
+Criterion1 supported at pinned-field scope; criterion2 remains partial.
+New actual farewell test reads emitted quest_requests, not consumed roots/diary.
+Generic consume test uses hardcoded commands; composing those tests is not an
+executed actual-batch join. PlacedSession retains a request ledger; no automatic
+diary drain/install established. Existing conversion is compatible with stored
+fields, not yet the demonstrated consumed-farewell comparison required by r3.
+Finish that single conversion/comparison using actual emitted batch and existing
+consumer, including normalized status/flag/pending and localized row. Record exact
+terminal request-only/converted/installed gap; no speculative production subsystem.
+Same-run pre-close, opaque date/pointer fields, exhaustive diff and full terminal
+suite remain open. PORT_ONLY; optimization UNMEASURED; no whole-project completion.
+
+Operational bottleneck: three short milestones moved from literals to flat
+prefixes to grouped framing without the named consumed join. No new binary/native
+acquisition or raw-pin/proof interval. Keep C239/C241/C242 and all prior closures.
+STOP/mode/owner/roles/LOOP unchanged; only operator clears STOP. No user-only blocker.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
+Verbatim archives reviews/archive/RE-C243/: task-plan-r3.md,
+iteration-reports-before-r4.md, global-plan-before-r4.md,
+user-actions-before-r4.md; revision3-closure.json declares cycle_closed:false
+and actual iteration_range[2014,2016]. Recovery:
+reviews/transitions/RE-C243-r3-to-r4.pre-revision.json.
+Ready receipt LAST reviews/transitions/RE-C243-r3-to-r4.json.
+Parent verifies bridge/verify-revision, aligns factual sole NEXT retaining
+Iteration2016/history/lessons/three starts, then revise NOT activate.
+Review reviews/review-RE-C243-r3.md. Earlier historical bytes follow unchanged.
+
+# Autonomous RE global plan (2026-11-15 — RE-C243 r2→r3 revise_approach; cycle OPEN)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+Same quest-request persistence outcome. TWO completed2014–2015 starts and
+canonical reports preserved verbatim; baseline2013, final r2 interval1/3,
+cycle2/10, eight ceiling starts remain. R3/G5/N3, review baseline2015,
+next2016, review by2018/before2019. No reset/close/reporter or new RE start.
+
+Useful2015 result: exact body/prefix pins, numeric483 present. Tests reported
+3/3 in0.032s, combined14/14 in0.484s, save31/31 in1.737s; not rerun here.
+No product change. Independent review reads existing serializer801/reader800:
+the format has keyed root groups with per-group record counts, then a
+separate pending section. Writer block size is (block[1]+1)*0x58.
+Root+4==1 controls child count; -1 is a pending-root request sentinel.
+Port consume() creates RegisteredQuest roots and empties pending. Comparing
+two saved second dwords to queued child_key does not prove missing root.
+The trailing count is unasserted; prefix equality is not an exhaustive
+changed-byte predicate. No fixture was newly decoded in this review.
+
+Original criteria1/2 remain partial; original outcome/acceptance unchanged.
+R3 finishes grouped/pending exact closure on all three files, then exercises
+the existing farewell-close consumer and compares consumed roots/children/
+pending, not pre-drain request bytes. Fix a proven bounded defect or record
+the exact supported-field gap. No invented mapping, second schema, standalone
+inspector, broad census, native acquisition, old F5/menu-save retry, debugger/
+INT3, text scan, heap reuse or panel chase. C239/C241/C242 stay required.
+Same-run pre-close/date-pointer/full-terminal limitations remain explicit.
+PORT_ONLY; optimization UNMEASURED; no whole-project completion claim.
+
+Operational bottleneck: twice substituting an adjacent predicate for the
+available serializer contract; do not rename this into another raw-pin cycle.
+No user-only blocker; UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+LOOP unchanged; STOP/mode/owner/roles unchanged; operator alone clears STOP.
+
+Verbatim archives reviews/archive/RE-C243/: task-plan-r2.md,
+iteration-reports-before-r3.md, global-plan-before-r3.md,
+user-actions-before-r3.md; revision2-closure.json declares cycle_closed:false.
+Recovery reviews/transitions/RE-C243-r2-to-r3.pre-revision.json.
+Ready receipt LAST reviews/transitions/RE-C243-r2-to-r3.json.
+Parent verifies bridge/verify-revision, aligns factual sole NEXT retaining
+Iteration2015/history/lessons/both starts, then revise NOT activate.
+Review reviews/review-RE-C243-r2.md. Earlier historical bytes follow unchanged.
+
+# Autonomous RE global plan (2026-11-15 — RE-C243 r1→r2 revise_approach; cycle OPEN)
+
+Decision **revise_approach;acceptance_met:false;cycle_closed:false;project_complete:false**.
+Same quest-request persistence outcome, not a closed/replaced cycle.
+ONE completed2014/start/report preserved verbatim; baseline2013,
+r1 interval1/3,cycle1/10,nine ceiling starts remain. R2/G5/N3,
+review baseline2014,next2015,review by2017/before2018.
+
+Useful2014 result: BT_DIARY at836621/body188/end836821,
+BT_HSTRY at836821/body384/end837217, eight raw u32 changes in
+duplicate blocks; full framed HSTRY byte-identical. No product change.
+Tests reported3/3 in0.038s,C242+C2398/8 in0.445s,save31/31 in1.657s;
+not rerun by strategist. Clock/timestamp semantics and two reported
+pointer-like dwords unproved; full terminal suite incomplete.
+
+Independent review correction: literal road and command-opcode absence
+does not establish missing registrations. Existing evidence801 already
+joins native command writers and BT_DIARY serializer/reader on the same
+manager with0x58-byte records;803 resolves road/road_1 to numeric482/483.
+The registration population in these files was not decoded.
+Port kotar_checkpoint already restores quest AND diary roots; “memory-only”
+is too broad. Missing native .sav join remains; no new decoded fixture
+or binary claim was made by review. Baseline slot0 is not same-run pre-close.
+Original criteria1/2 PARTIAL; scoped tests green, falsification ledger must
+scope its negatives. Completed iteration outcome is preserved, not rewritten.
+
+R2 reuses the existing writer/reader artifacts FIRST, follows keyed/nested/
+pending framing into all three pinned files, then compares supported fields
+against the existing QuestRegistrations/DiaryRegistrations close consumer.
+Fix a proven bounded mismatch or record the exact decoded gap. Same original
+acceptance, no literal-search substitute, new schema, standalone hex inspector
+or proof-only interval. No native acquisition, F5/menu-save rerun, debugger/
+INT3, memory text scan, heap reuse, panel chase or refusal weakening.
+C239/C241/C242 contracts retained; local dependency/query repair stays in-plan.
+
+Operational bottleneck: omitted known producer and adjacent-predicate test,
+not another acquisition/tool-performance problem. Optimization UNMEASURED;
+no user-only blocker; UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+Project incomplete. STOP/mode/owner/roles unchanged; only operator clears STOP.
+
+Archives under reviews/archive/RE-C243/: task-plan-r1.md,
+iteration-reports-before-r2.md, global-plan-before-r2.md,
+user-actions-before-r2.md and revision1-closure.json(cycle_closed:false).
+Recovery reviews/transitions/RE-C243-r1-to-r2.pre-revision.json;
+ready revision receipt LAST reviews/transitions/RE-C243-r1-to-r2.json.
+Parent verifies specialist bridge and verify-revision, aligns sole factual
+STATE/NEXT preserving Iteration2014/history/lessons/accounting, then revise,
+NOT activate. No report reset, cycle close/rename or reporter.
+Review reviews/review-RE-C243-r1.md. Existing historical bytes follow unchanged.
+
 # Autonomous RE global plan (2026-11-15 — RE-C242 CLOSED COMPLETED finalr1; C243 r1/N3 quest-request close differential)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C243",
+  "revision": 3,
+  "successor_revision": 4,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "project_complete": false,
+  "baseline_iteration": 2013,
+  "review_baseline": 2015,
+  "review_budget": 3,
+  "iteration_range": [
+    2014,
+    2016
+  ],
+  "counted_iterations": 3,
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    2014,
+    2015,
+    2016
+  ],
+  "final_interval_iteration_ids": [
+    2016
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "next_iteration": 2017,
+  "next_N": 3,
+  "next_review_baseline": 2016,
+  "review_path": "reviews/review-RE-C243-r3.md",
+  "review_sha256": "f5b793e237fa5e9fae5010e7d5959a7c8293a8ef1f2725b30410d78ead609ab6",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C243/task-plan-r3.md",
+      "sha256": "8483b722af7584d4e3848450e5df81ed738299fe48b063fddc4bd57baa840297"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C243/iteration-reports-before-r4.md",
+      "sha256": "21b7adc48b29487892c7d9e09bc4316cb45bda92814c62216371968647715d69"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2014,
+      "iteration_id": "Iteration2014",
+      "cycle_id": "RE-C243",
+      "started_utc": "2026-11-15T09:59:34.551225+00:00"
+    },
+    {
+      "iteration": 2015,
+      "iteration_id": "Iteration2015",
+      "cycle_id": "RE-C243",
+      "started_utc": "2026-11-15T10:08:32.009125+00:00"
+    },
+    {
+      "iteration": 2016,
+      "iteration_id": "Iteration2016",
+      "cycle_id": "RE-C243",
+      "started_utc": "2026-11-15T10:16:44.958454+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2014,
+      "iteration_id": "Iteration2014",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "ebe35719161a282f662df8f8690424c40956debc36b3b462ef578e27e7f38e0f"
+    },
+    {
+      "iteration": 2015,
+      "iteration_id": "Iteration2015",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "4c8de5fc985b2426bfbd27bd7072a5fc806573c3269b7882c5618956107af356"
+    },
+    {
+      "iteration": 2016,
+      "iteration_id": "Iteration2016",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "298e0b764f20dc8b23ea487ca654bd723d03d3a3a88a3f5f679f69b4ffd2835f"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at pinned native group/root/child/pending fields with exact closure",
+    "2": "partial: actual farewell-emitted batch never reaches existing consume/diary conversion; terminal remains request-only",
+    "3": "reported scoped checks green; actual-batch consumed join unverified; timing/opaque/exhaustive diff/full-terminal limitations explicit"
+  },
+  "reason": "R3 fixes framing but new consumer test stops at request keys. Complete actual emitted-batch conversion/normalized native comparison using existing consumer, recording request-only versus converted/installed gap. No new binary decode or production subsystem required.",
+  "recorded_utc": "2026-11-15T10:23:10.640903+00:00"
+}

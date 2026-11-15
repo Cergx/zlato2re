@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C243",
+  "final_revision": 4,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Pinned-field decode and exact observed consumer/timing gap, not all-field normalization or production diary installation.",
+  "project_complete": false,
+  "baseline_iteration": 2013,
+  "review_baseline": 2016,
+  "review_budget": 3,
+  "iteration_range": [
+    2014,
+    2017
+  ],
+  "counted_iterations": 4,
+  "cycle_started_iterations": 4,
+  "cycle_started_iteration_ids": [
+    2014,
+    2015,
+    2016,
+    2017
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2014,
+      "iteration_id": "Iteration2014",
+      "cycle_id": "RE-C243",
+      "started_utc": "2026-11-15T09:59:34.551225+00:00"
+    },
+    {
+      "iteration": 2015,
+      "iteration_id": "Iteration2015",
+      "cycle_id": "RE-C243",
+      "started_utc": "2026-11-15T10:08:32.009125+00:00"
+    },
+    {
+      "iteration": 2016,
+      "iteration_id": "Iteration2016",
+      "cycle_id": "RE-C243",
+      "started_utc": "2026-11-15T10:16:44.958454+00:00"
+    },
+    {
+      "iteration": 2017,
+      "iteration_id": "Iteration2017",
+      "cycle_id": "RE-C243",
+      "started_utc": "2026-11-15T10:24:08.294880+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2014,
+      "iteration_id": "Iteration2014",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "ebe35719161a282f662df8f8690424c40956debc36b3b462ef578e27e7f38e0f"
+    },
+    {
+      "iteration": 2015,
+      "iteration_id": "Iteration2015",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "4c8de5fc985b2426bfbd27bd7072a5fc806573c3269b7882c5618956107af356"
+    },
+    {
+      "iteration": 2016,
+      "iteration_id": "Iteration2016",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "298e0b764f20dc8b23ea487ca654bd723d03d3a3a88a3f5f679f69b4ffd2835f"
+    },
+    {
+      "iteration": 2017,
+      "iteration_id": "Iteration2017",
+      "cycle_id": "RE-C243",
+      "outcome": "completed",
+      "body_sha256": "766d2c1412a1a793c5fb3d08ca208bb9fd1744fdd13144dfa561e6406c83eb4e"
+    }
+  ],
+  "final_interval_iteration_ids": [
+    2017
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 6,
+  "outcome": "Pinned native root482/child_count1/child483/pending0 group agrees with actual farewell-emitted batch after existing calculated enqueue/consume/diary conversion; exact remaining gaps recorded: no same-run pre-close comparator and ordinary terminal remains request-only. No product defect proved or product change.",
+  "criteria": {
+    "1": "Supported at exact pinned-field/group-closure scope on baseline and both post fixtures. Opaque/unpinned tails remain.",
+    "2": "Met exact-gap alternative: actual emitted batch consumes to diary root482/child483; production installation and native timing explicitly absent. Generic flags/status/localized tests separate, no full all-field actual-batch claim.",
+    "3": "Scoped reported green checks retained:2017 5/5 3.902s,2016 11/11 0.467s + save31/31 1.641s, no intervening product change. Final affected-scope pending and terminal incomplete, not represented as new passes."
+  },
+  "limits": [
+    "PORT_ONLY; no native timing or native Journal acceptance.",
+    "No same-run pre-close comparator; dates/pointers/selectors/record tails opaque.",
+    "Prefix assertions do not prove exhaustive date/pointer-only differences.",
+    "Adapter conversion is not installed production terminal state.",
+    "Evidence2017 final affected scope pending; full terminal suite incomplete.",
+    "Optimization UNMEASURED; prior cycle verdicts unchanged."
+  ],
+  "corrections": [
+    "2014 literal/opcode absence did not establish absent numeric registrations.",
+    "2015 root word+4 is child count, not child key1; no missing-root inference.",
+    "2016/2017 broad date/pointer-only wording is unproven by prefix tests."
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C243/task-plan-r4.md",
+      "sha256": "850545a433c9f3baca505775019c85881d3b0f5012430f6b0415ac07ad297fcd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C243/iteration-reports.md",
+      "sha256": "15d75fdaa8688712a18639049a321ff3852f1747f16bbf788db4270280cf31d9"
+    }
+  ],
+  "review_path": "reviews/review-RE-C243-r4-close.md",
+  "reviewer_verification_path": "reviews/archive/RE-C243/reviewer-verification-r4.json",
+  "successor": {
+    "cycle_id": "RE-C244",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinary terminal calculated farewell diary integration",
+    "global_milestone": "G1",
+    "baseline_iteration": 2017,
+    "review_baseline": 2017,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C243-r4-close.md"
+  },
+  "successor_next_iteration": 2018,
+  "successor_review_by": 2020,
+  "recorded_utc": "2026-11-15T10:31:52.795703+00:00"
+}

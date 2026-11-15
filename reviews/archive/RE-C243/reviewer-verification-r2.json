@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C243",
+  "decision": "revise_approach",
+  "reviewer_checks": {
+    "verbatim_superseded_plan": true,
+    "verbatim_pre_revision_reports": true,
+    "all_start_report_bytes_preserved": true,
+    "canonical_body_hashes_valid": true,
+    "preserved_iterations": [
+      2014,
+      2015
+    ],
+    "history_previous_suffix_unchanged": true,
+    "global_authorization_and_deferred_boundaries_preserved": true,
+    "active_revision": 3,
+    "review_baseline": 2015,
+    "N": 3,
+    "report_reset": false,
+    "cycle_closed": false
+  },
+  "assessment": "Existing loader/serializer separates stored root groups from pending requests; parent must complete exact framing and compare consumed root state. No new binary/fixture research or test execution.",
+  "reported_tests_only": {
+    "keyed": "3/3 0.032s",
+    "combined": "14/14 0.484s",
+    "save_suite": "31/31 1.737s"
+  },
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-15T10:14:33.179528+00:00"
+}
