@@ -1,3 +1,64 @@
+# Autonomous RE global plan (2026-11-15 — RE-C242 CLOSED COMPLETED finalr1; C243 r1/N3 quest-request close differential)
+
+Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.
+ONE2013 start/canonical report preserved verbatim;
+finalr1/G5,baseline2012/review2012,r1-interval1/3,cycle1/10,
+nine unused ceiling starts. Early review on achieved
+outcome: criterion1 met, criterion2 met, criterion3 met.
+
+R1 result: 2013 pinned the earned Hero bracelet
+(ref1019) and MainQuest=1 at exact spans in the baseline
+slot0 and both native post-close fixtures — BT_HERO tag
+at world offset837217; ref1019 record at body offset2056
+(group1/index1, kind25, amount1); `L1_Svetlograd_s1_MainQuest`
+entry at766845 (26 name bytes) with value at766875=1.0
+flags0; `ZLATO_state`=1.0. The target-field differential
+is empty: post saves differ from baseline only outside
+these fields (header time and non-target world bytes).
+The exact observed gap is recorded: baseline slot0 is a
+configured post-dialogue-era save (LastPhrase15151
+corroborates), not a same-run pre-close capture, so the
+expected pre-close absence cannot be tested; no state
+invented, no port close-commit value changed.
+Corrections: the 4017 non-target-byte count is an
+unpinned falsification-ledger entry, not a proven
+census; full terminal suite incomplete; ZLATO_state is
+decoder-corroborated by name; late begin inferred by
+review (52s marker-to-commit), undisclosed in-report,
+counted normally. Tests differential2/2 in0.027s,
+capture-source6/6 in0.414s, existing save suite31/31 in
+1.634s; every C239 refusal and the C241 weekday-zero
+join stay green. Test pin only, no product change.
+No native acquisition, no new decoder/schema. PORT_ONLY;
+UNMEASURED.
+
+Successor RE-C243 r1/G5/N3,baseline/review2013,cycle0/10,
+next2014,review by2016/before2017: quest-request close
+persistence differential — quest-persistence surface
+(quest-related BT_VARS rows and/or registration spans)
+from both pinned fixtures versus the baseline with exact
+spans, one bounded discrepancy to the port
+QuestRegistrations/diary consumer or the exact observed
+gap. Bans stand: no native acquisition of any kind, no
+schema beyond a named exact-span decoder repair on
+proven parse failure, no C242 span re-probing, debugger/
+INT3, text scans, heap-address reuse, panel chase, no
+refusal weakening.
+
+Review reviews/review-RE-C242-r1-close.md; verbatim r1
+plan/final reports/global/user snapshots, closure.json,
+reporter-inputs and reviewer-verification-r1 under
+reviews/archive/RE-C242/; ready transition receipt LAST
+reviews/transitions/RE-C242-r1-to-RE-C243.receipt.json.
+Parent verifies authentic bridge and verify-transition,
+aligns sole STATE/NEXT preserving Iteration2013/history/
+lessons/2013, then activates NOT revises, then
+dispatches ONE verified acknowledged @task C242 reporter
+before2014. Prior C241 CLOSED COMPLETED preserved below.
+STOP/mode/owner/roles unchanged; only operator clears
+STOP. UA-C023-ATTACH optional/deferred, UA-OMO-VERSION
+fulfilled.
+
 # Autonomous RE global plan (2026-11-15 — RE-C241 CLOSED COMPLETED finalr1; C242 r1/N3 wallet close differential)
 
 Decision **close_completed;acceptance_met:true;cycle_closed:true;project_complete:false**.

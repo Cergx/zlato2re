@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-15 — Iteration2012 — C241 CLOSED COMPLETED finalr1 at1/10 (weekday-zero join, both fixtures GREEN, refusals intact); C242 r1/G5/N3
+# Autonomous RE global plan — Last reconciled: 2026-11-15 — Iteration2013 — C242 CLOSED COMPLETED finalr1 at1/10 (wallet spans pinned, no target differential, gap recorded); C243 r1/G5/N3
 
 ## Authority and read path
 
@@ -8,9 +8,9 @@ This compact file owns current whole-project strategy, milestone status and comp
 
 | System | Port status | Native status | Exact blocker/unknown | Next falsifiable step | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| Natural start / world admission | Packaged producer (5 PACKAGED/1 ABSENT) + l10_2 P552, fresh l1_3 (packaged initials), Zemfira consumers | Envelope AUTHORIZED; opening16546/13649, post-reply12711/15021,12717, reply2 Page12723/12724,15021, reply1-branch Page15151/13699 and farewell close all Client-side (D_Say list empty under valid pointer, generation0->4, +0x5528 stayed0); C236 panel viewed once, C237 non-repeatable (gen4 silent, ABSENT); heap anchor refuted; C238 closed: in-dialogue F5 writes nothing, all pre/mid saves baseline contamination, only post-close saves native; C240 closed: menu save unreachable from dialogue (BASELINE_EQUAL), only the memory join left; C241 closed: both post fixtures are valid weekday-zero saves loading GREEN | Reward persistence edge unresolved (no valid pre-close comparator); Client intro state unbound; occupancy/virt-pred/descriptor unbound; debugger blocked | C242r1: wallet close differential — MainQuest/bracelet from pinned fixtures vs baseline | Review-RE-C241-r1-close; evidence2012 |
+| Natural start / world admission | Packaged producer (5 PACKAGED/1 ABSENT) + l10_2 P552, fresh l1_3 (packaged initials), Zemfira consumers | Envelope AUTHORIZED; opening16546/13649, post-reply12711/15021,12717, reply2 Page12723/12724,15021, reply1-branch Page15151/13699 and farewell close all Client-side (D_Say list empty under valid pointer, generation0->4, +0x5528 stayed0); C236 panel viewed once, C237 non-repeatable (gen4 silent, ABSENT); heap anchor refuted; C238 closed: in-dialogue F5 writes nothing, all pre/mid saves baseline contamination, only post-close saves native; C240 closed: menu save unreachable from dialogue (BASELINE_EQUAL), only the memory join left; C241 closed: both post fixtures are valid weekday-zero saves loading GREEN; C242 closed: MainQuest/bracelet spans pinned in all three, no target differential | Reward persistence edge unresolved (no valid pre-close comparator); Client intro state unbound; occupancy/virt-pred/descriptor unbound; debugger blocked | C243r1: quest-request close persistence differential on pinned fixtures | Review-RE-C242-r1-close; evidence2013 |
 | Movement / occupancy | Player footprint + staged travel; centers accepted | Envelope AUTHORIZED | Native occupancy/virt-pred/descriptor/WD_LoadArea+Client joins unbound; center rule is convention only; debugger instrumentation blocked | C231 targets dialogue state, not landing; landing deferred until proven 32-bit harness | evidence1932/1981/1984, review-RE-C211-r3 |
-| Dialogue / effects | Authored pages/effects, owner/journal continuity; farewell close commits reward+deferred quests (no native timing comparator since C238); post-close re-open refuses NoDialoguePage | Envelope AUTHORIZED (was paused); C240: menu save unreachable from dialogue, only the memory join left; C241: native post saves now parse GREEN via the weekday-zero join | Reward persistence edge unresolved; panel join closed ABSENT under probed input; entry-consumer joins and remaining evaluator arms incomplete | Wallet diff needs MainQuest/bracelet decode from pinned fixtures; C242r1 binds one bounded discrepancy | Review-RE-C241-r1-close; evidence2012 |
+| Dialogue / effects | Authored pages/effects, owner/journal continuity; farewell close commits reward+deferred quests (no native timing comparator since C238); post-close re-open refuses NoDialoguePage | Envelope AUTHORIZED (was paused); C240: menu save unreachable from dialogue, only the memory join left; C241: native post saves now parse GREEN via the weekday-zero join; C242: wallet spans pinned, empty target differential | Reward persistence edge unresolved; panel join closed ABSENT under probed input; entry-consumer joins and remaining evaluator arms incomplete | Quest surface diff needs quest-row/registration decode from pinned fixtures; C243r1 binds one bounded discrepancy to QuestRegistrations/diary | Review-RE-C242-r1-close; evidence2013 |
 | Inventory / equipment | Resource browse/detail/paging; owned debit/display | Envelope AUTHORIZED | Exact item source-to-row values, requirements, equipment product unbound | One exact row/purchase consumer, native-capable | C168/C169 BLOCKED; C179 partial |
 | Travel | Packaged edges + staged scene install; reverse l2_2_1 resolves at center | Envelope AUTHORIZED | TDSC projection, trigger handoff, reverse goal -1,2380; native landing mechanism unrecovered (debugger blocked) | C230: dialogue opening, not travel; landing deferred until proven 32-bit harness | C211/C212/C222/C228/C229 closures |
 | Combat | None | Envelope AUTHORIZED | No grounded action/target/consumer | Deferred until admission/travel join exists | LOOP spine |
@@ -42,7 +42,7 @@ Deliver a finished runnable behavioral reimplementation of GoldenLand2, playable
 | G2 | Natural start/movement/actor interaction feeds dialogue/effects | PARTIAL | C155/C159/C160/C161/C167/C174 accepted PORT_ONLY. C207 walking/C210 companion/C216 repeat walking partial. C217 footprint map partial. C218 bounded read-only speaker routes are consumed by actual commander/P543/return/Restart walking; full refusal/frontier/limit, declaration and fresh-play/reentry acceptance incomplete. C226 packaged producer plus one held l10_2 P552 consumer; fault scope method-only. C227 native fresh-start arrival bound to l1_3 points_entrance 0 with fresh l1_3 producer row and Page10443/13617 consumer. C228 center rule pixel==cell*[12,9]+[6,4] proven 9/9 (id22 40/40); reverse l2_2_1 now PACKAGED 91 steps via center 390,850 with Page886 consumer; occupancy predicate still open. C229 PARTIAL: slot1/RL_5 load extends center to one save-load sample; debugger path blocked, no landing mechanism. C230 native Kotar opening (id2 284,68) bound to P1_Kotar row/script with screenshot + Page10443/13617 port consumer; page-ID/state join and text equality open. C231 PARTIAL: opening text is phrase16546 (screenshot+memory, control52/negative0); Server D_Say list controlled-ABSENT at opening; heap anchor refuted; no product. C232 COMPLETED: native reply advance16546/13649→12711/15021,12717 with empty D_Say list (Client-side); packaged fresh initials fix with live port consequence. C233 COMPLETED: native reply2 advance12711/15021,12717→12723/12724,15021 with empty D_Say list (Client-side, generation0->3); port choose2=12717 consumer with focused pin. C234 COMPLETED: native reply1-branch advance12711/15021,12717→15151/13699 with empty D_Say list (Client-side, generation0->3); port open/choose1/choose1 consumer with focused pin. C235 COMPLETED: farewell close300,652 gen3->4 with empty D_Say list + +0x5528 stayed0 (controlled ABSENT); visible close + HUD bracelet + packaged placed_close; port reward+deferred fix. No native navigation/AI; manual anchors stay top-left. C212 blocked P72 reach stays closed. |
 | G3 | Owned item actions, combat and loot/trade | PARTIAL | Commander7629 earns532/1 SWR_1_02_1; C165 debit1000→995/agent5 accepted. C168 equipment/C169 requirements BLOCKED. C177/C182/C183 resource browsing/detail/paging accepted PORT_ONLY, not stock/commerce. C187 carry/C188 owners/C189 key discovery remain partial. C209 actual walkers reach P543 offered paired transfer, display995/sword1/recipient5 and return; original1/2 supported,3/4 incomplete. No new stock/commerce engine. Combat/loot/trade unintegrated. |
 | G4 | Travel/quests connect playable areas through ending | PARTIAL | C161/C185 accepted PORT_ONLY; C194–C196/C201/C204/C205/C206 partial. C213 actual-main walked commander/P552/commander circuit carries owner and authored1->2/repeat, Restart/fresh; original1/2 bounded supported,3/4 partial. C211 forward l2/P55/inactive policy remains; C228 reverse l2_2_1 32,94 now resolves at center 390,850 (was blocked top-left384,846). No native exit trigger, navigation/world save or connected ending. |
-| G5 | Save/load resumes integrated progression | PARTIAL | C156/C164/C165/C167 owner/journey, C184 companion/C185 outward journey and C193 saved-P551 inspection completed at bounded scope. C192/C197/C198/C202–C206/C214/C215 remain PARTIAL. C219 schema12 exact XY and C220 saved inspection remain partial. C223 schema13 exact companion XY/current-removed roster/orders and passive startup/reunion/Restart work PORT_ONLY; output-derived input, immediate reader recovery and full finite declaration remain incomplete. C224 schema13 SAVED inspection plus explicit-path savedB/liveA discrimination recorded PORT_ONLY; 1976 leg and full pair/payload envelope unverified. C225 resumed/Save contract restored with exact writer evidence; terminal202/202 in599.855s green at HEAD, no product change. C238 PARTIAL: in-dialogue F5 refuted, only post-close saves native; no pre-close comparator. C239 CLOSED COMPLETED: capture-source/header discipline with native post pair pinned (both day0-invalid, control is baseline slot0), 5/5+31/31. C241 CLOSED COMPLETED: weekday-zero join — both post fixtures GREEN via live route, refusals intact, 6/6+31/31. No native-world saving or earlier acceptance promotion. |
+| G5 | Save/load resumes integrated progression | PARTIAL | C156/C164/C165/C167 owner/journey, C184 companion/C185 outward journey and C193 saved-P551 inspection completed at bounded scope. C192/C197/C198/C202–C206/C214/C215 remain PARTIAL. C219 schema12 exact XY and C220 saved inspection remain partial. C223 schema13 exact companion XY/current-removed roster/orders and passive startup/reunion/Restart work PORT_ONLY; output-derived input, immediate reader recovery and full finite declaration remain incomplete. C224 schema13 SAVED inspection plus explicit-path savedB/liveA discrimination recorded PORT_ONLY; 1976 leg and full pair/payload envelope unverified. C225 resumed/Save contract restored with exact writer evidence; terminal202/202 in599.855s green at HEAD, no product change. C238 PARTIAL: in-dialogue F5 refuted, only post-close saves native; no pre-close comparator. C239 CLOSED COMPLETED: capture-source/header discipline with native post pair pinned (both day0-invalid, control is baseline slot0), 5/5+31/31. C241 CLOSED COMPLETED: weekday-zero join — both post fixtures GREEN via live route, refusals intact, 6/6+31/31. C242 CLOSED COMPLETED: MainQuest/bracelet exact spans pinned in all three, empty target differential, configured-baseline gap, 2/2+6/6+31/31, no product. No native-world saving or earlier acceptance promotion. |
 | G6 | Whole-game fidelity and usable presentation | PARTIAL | C183 CLOSED COMPLETED:20-row/21-page stateless trade-resource browsing, global details, whole-page preparation, reached AFTER-content fault and identical same-child recovery accepted PORT_ONLY. C170 sourced atlas useful but whole immediate pairs/held-loop recovery/canonical attribution partial. No native/graphical map/whole-game parity. C154 is not blanket desktop/suite safety. |
 
 C221 explicit product-executed speaker go is CLOSED PARTIAL, not native navigation.
@@ -50,26 +50,32 @@ Actual commander/P543/return/Restart/fresh offered play and immediate planning-s
 retry are supported. The blocked-step catch is fixed; real execution-edge coverage,
 structured completion/endpoint confirmation and full preservation remain incomplete.
 
-As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228/C230/C232/C233/C234/C235/C239/C240/C241 CLOSED COMPLETED. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226/C229/C231/C236/C237/C238 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
+As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228/C230/C232/C233/C234/C235/C239/C240/C241/C242 CLOSED COMPLETED. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226/C229/C231/C236/C237/C238 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
 
 ## Current strategy
 
-**RE-C241 CLOSED COMPLETED; acceptance_met:true/cycle_closed:true/project_complete:false.**
-ONE2012 start/canonical report preserved verbatim;
-finalr1/G5,baseline2011/review2011,r1-interval1/3,cycle1/10,
+**RE-C242 CLOSED COMPLETED; acceptance_met:true/cycle_closed:true/project_complete:false.**
+ONE2013 start/canonical report preserved verbatim;
+finalr1/G5,baseline2012/review2012,r1-interval1/3,cycle1/10,
 nine ceiling starts unused. Early review on achieved
-outcome: criterion1 met (both fixtures GREEN via live
-route with provenance/digests, weekday8 negative
-refuses), criterion2 met (every C239 refusal preserved
-on the live route, stable-copy retry intact), criterion3
-met (6/6 + 31/31 with measured times, falsification
-ledger names all open joins).
-Corrections: 2006 midwrite label historical (valid
-weekday-zero header, world decodes); join is
-calendar-minimal (variant byte/tag/BT_* framing
-unchanged); weekday8 is a port-mutated control, not a
-native discriminator; late begin disclosed. Product:
-weekday_zero join + tests + provenance. PORT_ONLY;
+outcome: criterion1 met (MainQuest + Hero wallet decoded
+from baseline and both pinned fixtures with exact spans
+cited per file by byte offsets), criterion2 met (exact
+observed gap recorded — expected pre-close absence vs
+decoded presence at pinned spans with configured-baseline
+cause; no invented state, no port close-commit value
+changed), criterion3 met (2/2 + 6/6 + 31/31 with measured
+times, C239 refusals and C241 join intact, falsification
+ledger names every still-open differential).
+Corrections: baseline slot0 is post-dialogue-era
+(slot0 LastPhrase15151 corroborates), not pre-close — the
+verdict is "no differential versus baseline", not "the
+close persists nothing natively"; 4017 non-target count
+is an unpinned ledger entry, not a proven census; full
+terminal suite incomplete; ZLATO_state decoder-
+corroborated by name; late begin inferred by review
+(52s marker-to-commit), undisclosed in-report, counted
+normally. Test pin only, no product change. PORT_ONLY;
 UNMEASURED.
 **Operator dynamic-resumption authorization 2026-11-13 supersedes all prior
 desktop-pause plan text** (`runs/opencode-migration/operator-desktop-
@@ -96,31 +102,37 @@ weekday-zero saves (C239's invalid reading withdrawn;
 2006 midwrite label historical) — no parser relaxation
 without its own named consumer and provenance, and no
 join-minimality re-probe without a new native fixture.
-**Successor RE-C242 r1/G5/N3 — Hero wallet close differential on pinned weekday-zero fixtures.**
-Baseline/review2012,cycle0/10,next2013,review by2015/before2016.
-Decode the earned bracelet (ref1019) and MainQuest=1
-from both pinned fixtures versus the pre-close
-baseline, then bind one bounded discrepancy to a
-code-level cause or record the exact observed gap.
-PORT_ONLY; reuse fixtures/control/decoders; forbid any
-native acquisition, new schema beyond a named
+C242 adds: MainQuest/bracelet exact spans pinned in all
+three (BT_HERO tag837217, ref1019 body2056 kind25/amount1,
+MainQuest766845/766875=1.0, ZLATO_state1) with an empty
+target-field differential — no re-probing of these spans
+without a new native fixture.
+**Successor RE-C243 r1/G5/N3 — quest-request close persistence differential on pinned fixtures.**
+Baseline/review2013,cycle0/10,next2014,review by2016/before2017.
+Decode the quest-persistence surface (quest-related
+BT_VARS rows and/or registration spans) from both pinned
+fixtures versus the baseline with exact spans, then bind
+one bounded discrepancy to the port QuestRegistrations/
+diary consumer or record the exact observed gap.
+PORT_ONLY; reuse fixtures/control/pins/decoders; forbid
+any native acquisition, new schema beyond a named
 exact-span decoder repair only on proven parse
-failure, debugger, scans, heap-anchor reuse, panel
-chase, and any refusal weakening.
+failure, span re-probing, debugger, scans, heap-anchor
+reuse, panel chase, and any refusal weakening.
 
-Archives reviews/archive/RE-C241/ (task-plan-r1,
+Archives reviews/archive/RE-C242/ (task-plan-r1,
 iteration-reports, global/user befores, closure.json,
 reporter-inputs, reviewer-verification-r1); receipt LAST
-reviews/transitions/RE-C241-r1-to-RE-C242.receipt.json. Parent
+reviews/transitions/RE-C242-r1-to-RE-C243.receipt.json. Parent
 verifies bridge/verify-transition, aligns compact sole factual
-NEXT retaining Iteration2012/history/lessons/2012
+NEXT retaining Iteration2013/history/lessons/2013
 accounting, activates NOT revises, then dispatches ONE verified
-acknowledged @task C241 reporter before2013. LOOP/STATE/status/
+acknowledged @task C242 reporter before2014. LOOP/STATE/status/
 RESULTS_RU/product/tests/evidence/canonical bytes untouched by
 strategist. STOP/mode/owner/roles unchanged; only operator clears
 STOP. No user-only blocker; UA-C023-ATTACH optional/deferred,
 UA-OMO-VERSION fulfilled. Optimization UNMEASURED. Review
-reviews/review-RE-C241-r1-close.md.
+reviews/review-RE-C242-r1-close.md.
 
 ## Deferred limitations — not new targets or accepted behavior
 
@@ -193,9 +205,11 @@ reviews/review-RE-C241-r1-close.md.
 
 - **C241:** CLOSED COMPLETED finalr1 at1/10; ONE COMPLETED2012/report preserved, late begin disclosed. Weekday-zero join on the live save-browser consumer: both native post fixtures GREEN with provenance/digests, every C239 refusal preserved, tests6/6 +31/31; 2006 midwrite label historical, join calendar-minimal, weekday8 a port-mutated control. Freeze artifacts/verdict; no join-minimality re-probe without a new native fixture. C242 is NEW wallet close differential.
 
+- **C242:** CLOSED COMPLETED finalr1 at1/10; ONE COMPLETED2013/report preserved, late begin inferred by review (52s, undisclosed in-report). MainQuest/bracelet exact spans pinned in all three (BT_HERO837217, ref1019 body2056 kind25/amount1, MainQuest766845/766875=1.0, ZLATO_state1), empty target-field differential, configured-baseline gap recorded; 4017 non-target count unpinned, terminal incomplete, no product. Freeze artifacts/verdict; no span re-probe without a new native fixture. C243 is NEW quest-request close differential.
+
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest deciding review C241 r1 **close_completed**, acceptance_met:true/cycle_closed:true/project_complete:false. ONE2012 start/report preserved verbatim; finalr1/G5,baseline2011/review2011,r1-interval1/3,cycle1/10,nine unused ceiling starts. Early review on achieved outcome: criteria3/3 (both fixtures GREEN via live route, refusals preserved, 6/6+31/31+ledger); corrections (2006 midwrite historical, join calendar-minimal, weekday8 port-mutated control, late begin). Successor C242 r1/G5/N3,baseline/review2012,cycle0/10,next2013,review by2015/before2016: wallet close differential. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration2012/history/lessons/2012, activates NOT revises, then ONE acknowledged C241 reporter before2013. Prior C240 CLOSED COMPLETED preserved (history entries below).
+Latest deciding review C242 r1 **close_completed**, acceptance_met:true/cycle_closed:true/project_complete:false. ONE2013 start/report preserved verbatim; finalr1/G5,baseline2012/review2012,r1-interval1/3,cycle1/10,nine unused ceiling starts. Early review on achieved outcome: criteria3/3 (exact spans in all three, configured-baseline gap recorded, 2/2+6/6+31/31+ledger); corrections (baseline post-dialogue-era not pre-close, 4017 unpinned, terminal incomplete, ZLATO_state decoder-corroborated, late begin inferred). Successor C243 r1/G5/N3,baseline/review2013,cycle0/10,next2014,review by2016/before2017: quest-request close differential. Parent verifies bridge/verify-transition, aligns sole compact factual NEXT retaining Iteration2013/history/lessons/2013, activates NOT revises, then ONE acknowledged C242 reporter before2014. Prior C241 CLOSED COMPLETED preserved (history entries below).
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.
