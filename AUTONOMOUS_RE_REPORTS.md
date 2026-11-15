@@ -24,3 +24,15 @@ Native PID9288 sent ESC while the Kotar opening page was open. `opening_menu.png
 
 This does not yet distinguish ESC suppression during dialogue from unsupported scan injection. One gameplay ESC positive control is needed. Cleanup true; no owned process; no debugger/scan/heap reuse. PORT_ONLY; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2011, "iteration_id": "Iteration2011", "cycle_id": "RE-C240", "started_utc": "2026-11-15T00:44:23.247242+00:00"} -->
+
+<!-- re-report {"iteration": 2011, "iteration_id": "Iteration2011", "cycle_id": "RE-C240", "outcome": "completed", "body_sha256": "a2d87bc1c030367747ae1f4df7fb1752f54d6442e18972cfdede486b824a5b47"} -->
+# Iteration2011 — menu save cannot be invoked during dialogue (completed)
+
+ESC after the Kotar farewell close opens the native game menu (`Сохранить`, `Загрузить`, `Настройки`, `Меню`, `Выход`, `Назад`), proving scan-key injection and menu rendering work in gameplay. The 2010 run sent the same ESC on the opening dialogue page and produced no menu; its Save/slot/OK clicks therefore never reached a menu save.
+
+Verdict: **BASELINE_EQUAL / method closed**. The game menu cannot be entered from a dialogue page, so a menu save cannot capture an in-dialogue state. No candidate save was produced and slot0 remained the baseline. The remaining acquisition for a native pre-close state is the read-only memory join.
+
+No product claim. Falsification ledger records the gameplay/dialogue ESC control, the absent candidate and the still-open C238 persistence edge. Cleanup true; no owned process; no debugger/scan/heap reuse. PORT_ONLY; optimization UNMEASURED.
+<!-- /re-report -->
