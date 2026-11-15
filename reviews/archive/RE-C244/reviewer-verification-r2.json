@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C244",
+  "reviewed_revision": 2,
+  "prepared_revision": 3,
+  "recorded_utc": "2026-11-15T11:06:31.213595+00:00",
+  "verification": {
+    "destinations_contained": true,
+    "four_archives_byte_identical": true,
+    "all_start_report_suffix_bytes_unchanged": true,
+    "canonical_report_body_hashes_valid_after_workflow_newline_normalization": true,
+    "history_prior_bytes_retained_as_suffix": true,
+    "all_unowned_files_unchanged": true,
+    "plan_report_metadata_agrees": true,
+    "preserved_iterations": [
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "iteration_range": [
+      2018,
+      2021
+    ]
+  },
+  "untouched_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "b744c4d4160bd540701273787efaafba64fa7bccdf79f1ebc88edf61fc85e76a",
+    "reviews/workflow-status.json": "6e83fc5af0b5f29e3575982f23e272f53c2cf08d2dbf1fb1a70dcd7f46d87814",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "68980b4bbd187cd2b09c46fcffd597d464100dec0f94df2c12a34220c135c0b5",
+    "replay/placed_session.py": "86304292fc61b0af2fad9f389cbdfadd9dbab3cda0363029735057bc7c0b042c",
+    "replay/placed_terminal.py": "fb9d84ddfe4b28f01400354369a25a9179ecdf0632cb27fbe41e122417030b65",
+    "tests/test_native_diary_root_group.py": "d3f876bb0597b301dcc7e0353eeffa3068e43d16ca1c6e091b7b4fe4df241858",
+    "evidence/product-iteration-2020.json": "5ae19316f2184deed47c7225a45cb8c93e1b1f8534061c7798b95f62de90d967",
+    "evidence/product-iteration-2021.json": "e9bd396f7ee182410649f9edfc1db5b7ca067a32150a6f49217b1101d5f3104d"
+  },
+  "source_findings": {
+    "snapshot_fields_repaired": "replay/placed_session.py1911–1917",
+    "non_close_calculation_remains": "replay/placed_session.py2134/2155",
+    "cumulative_rebuild_and_destructive_none": "replay/placed_terminal.py102–130",
+    "refusal_observer_is_pre_raise": "tests/test_native_diary_root_group.py179/182/190",
+    "tuple_incomplete_and_aliased": "tests/test_native_diary_root_group.py200–206"
+  },
+  "runtime_tests_builds_agents_git_executed": false,
+  "workflow_status": "review_pending",
+  "reported_tests_only": "2021 root12/12 23.750s; full terminal unrun",
+  "optimization": "UNMEASURED"
+}

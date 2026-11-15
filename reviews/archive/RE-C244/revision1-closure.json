@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C244",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "project_complete": false,
+  "baseline_iteration": 2017,
+  "review_baseline": 2017,
+  "review_budget": 3,
+  "iteration_range": [
+    2018,
+    2020
+  ],
+  "counted_iterations": 3,
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    2018,
+    2019,
+    2020
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2018,
+    2019,
+    2020
+  ],
+  "final_interval_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "next_iteration": 2021,
+  "next_N": 3,
+  "next_review_baseline": 2020,
+  "review_path": "reviews/review-RE-C244-r1.md",
+  "review_sha256": "8426a56e4f54f1286b808ea223b993476c3a1c72746fe376d986b9668cea515f",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C244/task-plan-r1.md",
+      "sha256": "9ce048bd4d1f25876457fd6c3a6952bcb4b4db898caf3797411418d3c0b12683"
+    },
+    {
+      "path": "reviews/archive/RE-C244/iteration-reports-before-r2.md",
+      "sha256": "f1f774003f044838a0e89e8a4636261ef4593696e788891c269818ba76f6d283"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2018,
+      "iteration_id": "Iteration2018",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:35:57.609923+00:00"
+    },
+    {
+      "iteration": 2019,
+      "iteration_id": "Iteration2019",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:51:22.567215+00:00"
+    },
+    {
+      "iteration": 2020,
+      "iteration_id": "Iteration2020",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:56:10.910116+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2018,
+      "iteration_id": "Iteration2018",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "f5993bb252aacae9f3e15ec243c4c80156f2b845b2a9ad2e8db209a8f3e5b20d"
+    },
+    {
+      "iteration": 2019,
+      "iteration_id": "Iteration2019",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "ffd58a2e5e644dc5a15ccb774242c0ae0e5eaf21ef54f6aeaae734e80bda1743"
+    },
+    {
+      "iteration": 2020,
+      "iteration_id": "Iteration2020",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "08095f53cb11715cc9fcbd813f7c87b373555e0f2df79d3cec0f8737a9780374"
+    }
+  ],
+  "original_acceptance": {
+    "1": "bounded close installation supported; full caller/lifecycle ownership incomplete",
+    "2": "bounded run output supported; production main/output-derived fresh continuation incomplete",
+    "3": "partial: no exact pre-raise callable restoration or whole affected fault-boundary observation"
+  },
+  "late_begin_iteration_ids": [
+    2020
+  ],
+  "reason": "Finish the same calculated diary integration: close admission and transactional derived-state ownership plus ordinary-main preinstall source-fault refusal/immediate restored retry.",
+  "recorded_utc": "2026-11-15T10:59:25.227429+00:00"
+}

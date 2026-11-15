@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C244",
+  "reviewed_revision": 3,
+  "successor_revision": 4,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-15T11:22:25.104062+00:00",
+  "scope": "Read-only source/evidence/test-assertion review plus owner-file accounting/hash verification; no tests, builds, game/debugger, agents, git or implementation/evidence changes.",
+  "verification": {
+    "four_archives_byte_identical": true,
+    "all_five_canonical_start_report_suffix_bytes_preserved": true,
+    "history_prior_bytes_preserved_as_suffix": true,
+    "original_acceptance_and_boundaries_byte_identical": true,
+    "plan_reports_metadata_agree": true,
+    "factual_high_water_matches_2022": true,
+    "unowned_files_unchanged": {
+      "AUTONOMOUS_RE_STATE.md": "b9550f19a8ef45654973c07421677c3b5908d8e52898a4b6f7628d2c13b0557d",
+      "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+      "AUTONOMOUS_RE_RESULTS_RU.md": "68980b4bbd187cd2b09c46fcffd597d464100dec0f94df2c12a34220c135c0b5",
+      "reviews/workflow-status.json": "32d68c8133d6ca904a32d0e03a581fac9d0b0588151c21223b5cc27a6cd2ed8a",
+      "replay/placed_session.py": "12d75046279c90aa44080523ca6509dbfd47f6e5d0e9f67a226e4cae1024eea0",
+      "replay/placed_terminal.py": "2d7ffa6880170beebaf26b56225d64c89ec7ae592f747f3f4796b1fd16dcc9b4",
+      "tests/test_native_diary_root_group.py": "433693764f5bdaa29f661ee1aded25cd37a636d5e9a26cdff789cc6af54e8e20",
+      "evidence/product-iteration-2021.json": "e9bd396f7ee182410649f9edfc1db5b7ca067a32150a6f49217b1101d5f3104d",
+      "evidence/product-iteration-2022.json": "d157a59ac4a79db7c4be5318b6ea229a2a48df12b0445ae2d7b794af851e269a"
+    },
+    "preserved_iterations": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "iteration_range": [
+      2018,
+      2022
+    ]
+  },
+  "independent_findings": {
+    "source_repairs": "placed_terminal102-146 and placed_session2134-2157: close-only delta/no-op, clear only after base resume returns",
+    "main_input": "test_native_diary_root_group299-302: prerecorded four choose1 commands; no emitted-output consumption",
+    "main_lifetime": "same299-314: one diary then quit, no repeated read/reentry/Restart/fresh action",
+    "refusal_boundary": "same280-286: after choose raises but before run catches at placed_terminal1652-1655",
+    "projection_gaps": "same243-257 omits clear header, preview, party/policy/results and relevant lifecycle identity handles",
+    "load_scope": "same340-356 mocks superclass resume; not decoded Load",
+    "older_fault_test": "same167-198 remains pre-raise-only; corrected separately, not used for full atomicity"
+  },
+  "reported_tests_not_rerun": {
+    "root_group": "16/16 31.796s",
+    "p551_restart": "4/4 18.825s",
+    "save_contracts": "31/31 1.518s"
+  },
+  "full_terminal_suite": "unrun",
+  "optimization": "UNMEASURED",
+  "ablations": "none supplied or executed",
+  "cycle_closed": false,
+  "report_reset": false,
+  "reporter_inputs": null,
+  "parent_must_verify_bridge": true
+}

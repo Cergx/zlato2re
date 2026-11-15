@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C244",
+  "revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2017,
+  "review_baseline": 2020,
+  "review_budget": 3,
+  "iteration_range": [
+    2018,
+    2021
+  ],
+  "counted_iterations": 4,
+  "cycle_started_iterations": 4,
+  "cycle_started_iteration_ids": [
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2021
+  ],
+  "final_interval_iterations": 1,
+  "late_begin_iteration_ids": [
+    2020,
+    2021
+  ],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "next_iteration": 2022,
+  "next_N": 3,
+  "next_review_baseline": 2021,
+  "review_path": "reviews/review-RE-C244-r2.md",
+  "review_sha256": "97a507485cc5220a520155d60bb19c191cd3aad10d101e6ccaf5257b46f2c037",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C244/task-plan-r2.md",
+      "sha256": "da988ef73d933db051fea4344e5ba21fcf64d262209d67bd6ea4e30869b60f3e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C244/iteration-reports-before-r3.md",
+      "sha256": "7c0ce0ee6ad0f222805a08c4241952de228ef1c6440c357e9907a8ccb11f5bb3"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2018,
+      "iteration_id": "Iteration2018",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:35:57.609923+00:00"
+    },
+    {
+      "iteration": 2019,
+      "iteration_id": "Iteration2019",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:51:22.567215+00:00"
+    },
+    {
+      "iteration": 2020,
+      "iteration_id": "Iteration2020",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:56:10.910116+00:00"
+    },
+    {
+      "iteration": 2021,
+      "iteration_id": "Iteration2021",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T11:04:19.881246+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2018,
+      "iteration_id": "Iteration2018",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "f5993bb252aacae9f3e15ec243c4c80156f2b845b2a9ad2e8db209a8f3e5b20d"
+    },
+    {
+      "iteration": 2019,
+      "iteration_id": "Iteration2019",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "ffd58a2e5e644dc5a15ccb774242c0ae0e5eaf21ef54f6aeaae734e80bda1743"
+    },
+    {
+      "iteration": 2020,
+      "iteration_id": "Iteration2020",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "08095f53cb11715cc9fcbd813f7c87b373555e0f2df79d3cec0f8737a9780374"
+    },
+    {
+      "iteration": 2021,
+      "iteration_id": "Iteration2021",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "b44b3af9a20fdaac50c398e1b58f53aeda986381e5b5521b91a3818889be6e65"
+    }
+  ],
+  "original_acceptance": {
+    "1": "bounded installation supported; close admission/lifetime incomplete",
+    "2": "run lifecycle supported; actual main/output-derived fresh play unobserved",
+    "3": "callable restoration repaired; pre-raise state compared, not first post-refusal; affected fields omitted"
+  },
+  "reason": "Finish same close-only non-destructive installed diary integration and actual-main refusal/immediate retry; no new native inputs or proof-only successor.",
+  "recorded_utc": "2026-11-15T11:06:31.213595+00:00"
+}

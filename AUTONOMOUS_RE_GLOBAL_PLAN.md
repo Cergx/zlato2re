@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-15 — Iteration2017 — C243 CLOSED COMPLETED; C244 r1/G1/N3 prepared (ordinary calculated diary integration)
+# Autonomous RE global plan — Last reconciled: 2026-11-15 — Iteration2024 — C244 CLOSED COMPLETED; C245 r1/G5/N4 prepared
 
 ## Authority and read path
 
@@ -8,15 +8,15 @@ This compact file owns current whole-project strategy, milestone status and comp
 
 | System | Port status | Native status | Exact blocker/unknown | Next falsifiable step | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| Natural start / world admission | Packaged producer + l10_2 P552, fresh l1_3 packaged initials, Zemfira consumers | Envelope AUTHORIZED; native intro/farewell retained; C241 fixtures readable; C242 targets equal; C243 actual-batch root/child conversion matches | No same-run pre-close comparator; Client state/occupancy/virt-pred/descriptor unbound; debugger blocked | Use existing fresh Kotar producer for installed calculated diary, not another acquisition | reviews/review-RE-C243-r4-close.md; evidence2017 |
+| Natural start / world admission | Packaged producer + l10_2 P552, fresh l1_3 packaged initials, Zemfira consumers | Envelope AUTHORIZED; native intro/farewell retained; C241 fixtures readable; C243 root/child conversion matches | No same-run pre-close comparator; occupancy/virt-pred/descriptor unbound; debugger blocked | Preserve supported fresh Kotar admission while adding durable farewell progress | reviews/review-RE-C244-r5-close.md; evidence2018–2024 |
 | Movement / occupancy | Player footprint + staged travel; centers accepted | Envelope AUTHORIZED | Native occupancy/virt-pred/descriptor/WD_LoadArea+Client joins unbound; center rule is convention only; debugger instrumentation blocked | C231 targets dialogue state, not landing; landing deferred until proven 32-bit harness | evidence1932/1981/1984, review-RE-C211-r3 |
-| Dialogue / effects | Authored pages/effects, owner/journal continuity; farewell reward+deferred request ledger PORT_ONLY; post-close NoDialoguePage | Envelope AUTHORIZED; C241 post saves readable; C243 root482/child483/pending0 framing retained | Actual farewell batch converts to diary only in adapter test; ordinary production remains request-only; timing unbound | C244: atomic installed calculated diary on supported farewell, visible ordinary terminal row and Restart/fresh play | reviews/review-RE-C243-r4-close.md; replay/placed_session.py; replay/quest_registration.py |
+| Dialogue / effects | Farewell reward/MainQuest/ledger and installed calculated diary; joined parsed-offer main close/read/refusal/Restart supported PORT_ONLY | Envelope AUTHORIZED; C241 post saves/C243 framing retained | No ordinary l1_3 durable profile; current resume clears calculated fields; native timing unknown | C245: join Save/real decoded Load/startup to existing closed farewell | reviews/review-RE-C244-r5-close.md; replay/placed_session.py; replay/placed_terminal.py |
 | Inventory / equipment | Resource browse/detail/paging; owned debit/display | Envelope AUTHORIZED | Exact item source-to-row values, requirements, equipment product unbound | One exact row/purchase consumer, native-capable | C168/C169 BLOCKED; C179 partial |
 | Travel | Packaged edges + staged scene install; reverse l2_2_1 resolves at center | Envelope AUTHORIZED | TDSC projection, trigger handoff, reverse goal -1,2380; native landing mechanism unrecovered (debugger blocked) | C230: dialogue opening, not travel; landing deferred until proven 32-bit harness | C211/C212/C222/C228/C229 closures |
 | Combat | None | Envelope AUTHORIZED | No grounded action/target/consumer | Deferred until admission/travel join exists | LOOP spine |
 | Loot / trade | Preview/resource browse only; no stock/commerce | Envelope AUTHORIZED | Merchant owner, price, funds, paired transfer unbound | Exact row/purchase consumer on settled inventory step | C177/C182/C183 completed PORT_ONLY |
-| Quests / ending | Existing registration/diary projection; actual farewell batch consumed to root482/child483; port checkpoint restores calculated roots in existing consumers | Envelope AUTHORIZED; pinned native group root482/child_count1/child483/pending0 | Placed terminal has no installed calculated diary; native timing and ending unbound | C244: reuse existing conversion for installed ordinary-session state, not another proof fixture | evidence2017; reviews/review-RE-C243-r4-close.md; tests/test_native_diary_root_group.py |
-| Save / load | Schema13 XY/roster/orders, saved inspection, green contract | Envelope AUTHORIZED | Native save/world parity unknown; sufficient PORT_ONLY for now | No new schema until a system needs it | C223–C225 closures |
+| Quests / ending | Farewell installs root482/child483, pending empty/localized rows; declared25-key refusal/retry and equal diary bodies through reentry/Restart | Envelope AUTHORIZED; native pinned root482/child_count1/child483/pending0 | Durable ordinary placed-session diary not supported; Load test wrapper-only; native timing/ending unknown | C245: restore earned diary/date with owner/scalars/ledger, no re-enqueue/reward | evidence2018–2024; reviews/review-RE-C244-r5-close.md |
+| Save / load | Schema13 XY/roster/orders, saved inspection, green existing contracts; old calculated Kotar serializer separate | Envelope AUTHORIZED | Ordinary fresh placed-Kotar earned close has no durable profile; native save/world parity unknown | C245: bounded farewell writer/decoded reader/startup, reuse compatible existing serializers without forcing old phases | C223–C225 closures; reviews/review-RE-C244-r5-close.md |
 | Rendering / camera / UI / audio | Manual scene/camera/HUD; PORT_ONLY audio | Envelope AUTHORIZED | Occlusion/draw order, camera transform, UI contracts, audio pipeline | Targeted contract only when a system needs it | LOOP; legacy occlusion warning |
 
 Dynamic native RE is AUTHORIZED under the operator envelope 2026-11-13 (`runs/opencode-migration/operator-desktop-resumption-20261113.md`), which supersedes all prior desktop-pause plan text: single primary, STOP/pending gates authoritative, authoritative/legacy roots immutable, executable runtime only `runtime/disposable/work`, active desktop work only while the operator is away (foreground/idle gates, abort on user activity), target-window capture preferred, transient patches restored, no persistence/policy changes. Every cycle plan names one game-system outcome or one decisive blocker fact; proof-only/read-only convenience cycles are disallowed unless they unblock integration. Verification budget: assert changed behavior + intended consumer only; full terminal file only for red contract/regression; reuse canonical evidence, forbid re-deriving settled facts.
@@ -45,65 +45,62 @@ Deliver a finished runnable behavioral reimplementation of GoldenLand2, playable
 | G5 | Save/load resumes integrated progression | PARTIAL | C156/C164/C165/C167 owner/journey, C184 companion/C185 outward journey and C193 saved-P551 inspection completed at bounded scope. C192/C197/C198/C202–C206/C214/C215 remain PARTIAL. C219 schema12 exact XY and C220 saved inspection remain partial. C223 schema13 exact companion XY/current-removed roster/orders and passive startup/reunion/Restart work PORT_ONLY; output-derived input, immediate reader recovery and full finite declaration remain incomplete. C224 schema13 SAVED inspection plus explicit-path savedB/liveA discrimination recorded PORT_ONLY; 1976 leg and full pair/payload envelope unverified. C225 resumed/Save contract restored with exact writer evidence; terminal202/202 in599.855s green at HEAD, no product change. C238 PARTIAL: in-dialogue F5 refuted, only post-close saves native; no pre-close comparator. C239 CLOSED COMPLETED: capture-source/header discipline with native post pair pinned (both day0-invalid, control is baseline slot0), 5/5+31/31. C241 CLOSED COMPLETED: weekday-zero join — both post fixtures GREEN via live route, refusals intact, 6/6+31/31. C242 CLOSED COMPLETED: MainQuest/bracelet exact spans pinned in all three, empty target differential, configured-baseline gap, 2/2+6/6+31/31, no product. C243 CLOSED COMPLETED at pinned-field/exact-gap scope: grouped diary framing and actual farewell-batch conversion agree on root482/child483; production installation and same-run timing remain open. No native-world saving or earlier acceptance promotion. |
 | G6 | Whole-game fidelity and usable presentation | PARTIAL | C183 CLOSED COMPLETED:20-row/21-page stateless trade-resource browsing, global details, whole-page preparation, reached AFTER-content fault and identical same-child recovery accepted PORT_ONLY. C170 sourced atlas useful but whole immediate pairs/held-loop recovery/canonical attribution partial. No native/graphical map/whole-game parity. C154 is not blanket desktop/suite safety. |
 
+C244 CLOSED COMPLETED adds bounded G1 calculated diary continuity through actual
+in-process main; it completes no whole milestone. C245 targets the distinct G5
+durable farewell gap. Native Journal/timing and ordinary decoded l1_3 restore are
+not accepted by C244.
+
 C221 explicit product-executed speaker go is CLOSED PARTIAL, not native navigation.
 Actual commander/P543/return/Restart/fresh offered play and immediate planning-source
 retry are supported. The blocked-step catch is fixed; real execution-edge coverage,
 structured completion/endpoint confirmation and full preservation remain incomplete.
 
-As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228/C230/C232/C233/C234/C235/C239/C240/C241/C242/C243 CLOSED COMPLETED. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226/C229/C231/C236/C237/C238 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
+As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167/C174/C175/C176/C177/C180/C181/C182/C183/C184/C185/C193/C225/C227/C228/C230/C232/C233/C234/C235/C239/C240/C241/C242/C243/C244 CLOSED COMPLETED. C166/C168/C169/C212/C222 BLOCKED. C157/C158/C162/C170/C171/C172/C173/C178/C179/C186/C187/C188/C189/C190/C191/C192/C194–C211/C213–C221/C223/C224/C226/C229/C231/C236/C237/C238 PARTIAL remain deferred. C150–C154 historical PARTIAL unchanged. All original acceptance verdicts and canonical start/report bodies remain intact in their reviews/archives.
 
 ## Current strategy
 
-**RE-C243 CLOSED COMPLETED at pinned-field/exact-gap scope; project_complete:false.**
-Four COMPLETED2014–2017 starts/reports archived verbatim; baseline2013,
-final r4 review2016/interval1-of-3, cycle4/10, six ceiling starts unused.
-Actual emitted farewell batch -> enqueue -> drain -> DiaryRegistrations now
-observes root482/children(483)/completed_children(). Stored body836633/188
-pins outer1/group2/root836645/child836733/pending836817/end836821 on all three files.
-2015's child1/missing-root inference is corrected;2014 literal/opcode absence
-did not prove absent numeric registrations. No product change.
+**RE-C244 finalr5 CLOSED COMPLETED at2024; RE-C245 r1/G5/N4 prepared.**
+Seven completed starts2018–2024 retained verbatim; late begins2020–2022 and all
+earlier overclaim corrections remain archived. Original criteria1–3 supported
+at planned PORT_ONLY/in-process-main scope, not native Journal/timing or decoded
+Load. Actual main parses offered ordinal/key mappings, reads initial empty,
+observes post-catch25-key frozen equality and immediate identical farewell retry,
+compares two complete diary bodies plus a third after state-preserving no-dialogue
+open refusal, then Restart/empty/new offered play. Parent reported16/16 in33.892s;
+reviewer did not rerun. Full terminal suite unrun; optimization UNMEASURED.
 
-Criterion2's exact-gap alternative is satisfied, NOT full field/timing parity:
-ordinary PlacedSession still stores requests without installing that converted
-diary. Baseline is not same-run pre-close. Opaque dates/pointers/selectors/tails
-remain unbound; prefix tests are not an exhaustive changed-byte predicate.
-Generic normalized flags/value/pending/localized-row coverage is separate from
-the actual-batch root/child test. Reported2017 tests5/5 in3.902s; retained2016
-11/11 in0.467s plus save31/31 in1.641s; reviewer did not rerun. Evidence2017
-full_affected_scope pending and incomplete terminal suite remain explicit.
-PORT_ONLY; optimization UNMEASURED; no retrospective C238/older acceptance.
+New outcome C245: earned ordinary fresh Kotar farewell survives project-local
+Save, real decoded Load and distinct-process actual-main --resume-checkpoint,
+retaining Hero812/1000 +1019/1, MainQuest1, exact two requests, installed root482/
+child483 incomplete/pending empty and equal localized diary/date without replay.
+Baseline/review_baseline2024, N4; next2025, review by2028/before2029; zero new starts.
+Checkpoint identity and closed startup must be handled together with intended
+consumer reads/reentry/Restart/fresh play, writer old-byte preservation and real
+decoded reader-source refusal/immediate retry. No copied-wrapper proof substitute.
 
-**RE-C244 r1/G1/N3 prepared:** NEW installed calculated farewell quest/diary in
-ordinary play, not another representation proof or native Journal acceptance.
-Baseline/review2017; next2018; checkpoint by2020/before2021, cycle0/10.
-Reuse actual fresh Kotar commands and catalog/clock/registration/diary producers;
-prepare before close install, display installed localized diary in ordinary main,
-retain reward/MainQuest and request diagnostics, verify repeated read, real
-preparation failure/immediate identical retry, Restart clears and fresh offered play.
-Preserve P551 request-only persistence, other command families and unsupported
-semantics; no RS_QuestEnable relabeling, synthetic root seeding or new schema.
-N is a maximum, not a quota; local dependency/harness repairs need no review.
+Current _checkpoint_profile has no l1_3 support; save rejects non-P551 live quest
+requests and terminal resume clears calculated state. The old kotar_checkpoint
+is a reuse lead with different phase/script/clock assumptions, not compatible by
+name. Inspect concrete serializers/source binding and reuse compatible typed
+fields/path/atomic mechanisms; never invent repeat scalar or active clock. An
+explicit bounded profile is allowed for this new behavior; preserve P551 and
+unrelated schemas. No generalized serializer or proof-only follow-on cycle.
 
-Operator dynamic-resumption authorization2026-11-13 remains in force under
-runs/opencode-migration/operator-desktop-resumption-20261113.md: single primary,
-STOP/pending gates, protected inputs immutable, runtime only disposable/work,
-operator-away/foreground/idle gates and abort on user activity; restore transient
-patches, no persistence/security-policy changes. C244 needs no native runtime.
-Retain prohibitions: no WOW64 debug/INT3 until a proven32-bit harness exists,
-memory text scans, cross-process raw heap reuse, in-dialogue F5 or menu-save
-acquisition retries. C241's weekday-zero join supersedes C239's invalid-header
-interpretation; do not relax parsers or re-probe C241/C242/C243 spans without a
-new fixture and named consumer. Native same-run pre-close remains unobserved.
+Operational bottleneck was repeated partial snapshots/premature acceptance, not
+missing native data; C244 is finished at its original finite scope. No further
+full-source/file/mutation campaign. Native pre-close timing remains unknown; no
+F5/menu-save/WOW64 INT3/text/heap/panel chase. Dynamic authorization2026-11-13
+unchanged under runs/opencode-migration/operator-desktop-resumption-20261113.md.
 
-Archives reviews/archive/RE-C243/: task-plan-r4.md, iteration-reports.md,
-global-plan-before-close.md, user-actions-before-close.md, closure.json,
-reviewer-verification-r4.json; prior revision archives unchanged.
-Ready receipt LAST reviews/transitions/RE-C243-r4-to-RE-C244.receipt.json.
-Parent verifies bridge and verify-transition, aligns sole factual NEXT preserving
-Iteration2017/history/lessons/four starts, then activate and one verified C243
-reporter before C244 RE. Review reviews/review-RE-C243-r4-close.md.
-STATE/status/RESULTS_RU/LOOP/product/tests/evidence remain strategist-untouched.
-STOP/mode/owner/roles unchanged; only operator clears STOP.
+Close archives reviews/archive/RE-C244/: task-plan-r5.md, iteration-reports.md,
+closure.json, reviewer-verification-r5.json and global/user-action preimages.
+Review reviews/review-RE-C244-r5-close.md; ready receipt LAST
+reviews/transitions/RE-C244-r5-to-RE-C245.receipt.json.
+Default verifies bridge+verify-transition, aligns factual STATE retaining
+Iteration2024/history/lessons/seven starts/late begins, then activates; one verified
+C244 reporter follows activation before C245 RE. REPORTS resets only after exact
+archives verified. Specialist leaves STATE/status/RESULTS_RU/LOOP/product/tests/
+evidence unchanged. STOP/mode/owner/roles/sole OMP driver unchanged.
 No user-only blocker; UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
 
 ## Deferred limitations — not new targets or accepted behavior
@@ -179,11 +176,12 @@ No user-only blocker; UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled
 
 - **C242:** CLOSED COMPLETED finalr1 at1/10; ONE COMPLETED2013/report preserved, late begin inferred by review (52s, undisclosed in-report). MainQuest/bracelet exact spans pinned in all three (BT_HERO837217, ref1019 body2056 kind25/amount1, MainQuest766845/766875=1.0, ZLATO_state1), empty target-field differential, configured-baseline gap recorded; 4017 non-target count unpinned, terminal incomplete, no product. Freeze artifacts/verdict; no span re-probe without a new native fixture. C243 is NEW quest-request close differential.
 - **C243 CLOSED COMPLETED finalr4:** FOUR COMPLETED2014–2017 starts/reports preserved at4/10, final interval1/3, six unused ceiling starts. Native group root482/child_count1/child483/pending0 and actual farewell-batch consume/diary root-child comparison supported; exact-gap alternative met. Ordinary terminal remains request-only, not installed diary; no same-run pre-close, opaque-field or exhaustive-diff parity. Report2017 tests5/5 in3.902s, retained2016 11/11+31/31, final affected-scope pending/full terminal incomplete; no product. Freeze archives/verdict; no raw-pin/proof finalizer or retrospective acceptance. C244 is NEW installed calculated diary integration through ordinary play.
+- **C244 CLOSED COMPLETED finalr5:** SEVEN completed2018–2024 starts/reports retained at7/10, final interval1/3; late2020–2022 and prior acceptance corrections preserved. Original criteria1–3 supported at finite PORT_ONLY actual in-process-main scope: installed root482/child483, parsed offers, declared25-key post-catch equality/immediate retry, equal complete diary bodies through no-dialogue refusal, Restart/empty/fresh. Parent16/16 in33.892s; mocked Load wrapper-only/full terminal unrun/native timing unknown. Freeze archives/verdict; no C244 proof finalizer. C245 adds NEW ordinary durable farewell Save/Load/startup behavior.
 
 
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest deciding review C243 r4 **close_completed**, acceptance_met:true at pinned-field/exact-gap scope; cycle_closed:true/project_complete:false. Four starts2014–2017 and all canonical reports archived; actual iteration_range[2014,2017]. C244 r1/G1/N3 prepared, baseline/review2017, next2018, review by2020/before2021. Parent verifies bridge/verify-transition, aligns sole factual NEXT preserving Iteration2017/history/lessons/four starts, activates and verifies one C243 reporter before RE. Prior closures unchanged.
+Latest deciding review C244 finalr5 **close_completed**, acceptance_met:true/cycle_closed:true/project_complete:false at planned PORT_ONLY scope. C245 r1/G5/N4, baseline/review2024, next2025/review by2028; all SEVEN2018–2024 starts/reports/late begins archived before reset. Default verifies bridge/verify-transition, aligns STATE, activates and awaits one verified C244 reporter before C245 RE. Prior closures unchanged.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.

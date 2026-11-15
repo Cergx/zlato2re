@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C244",
+  "revision": 3,
+  "successor_revision": 4,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2017,
+  "review_baseline": 2021,
+  "review_budget": 3,
+  "iteration_range": [
+    2018,
+    2022
+  ],
+  "counted_iterations": 5,
+  "cycle_started_iterations": 5,
+  "cycle_started_iteration_ids": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2022
+  ],
+  "final_interval_iterations": 1,
+  "late_begin_iteration_ids": [
+    2020,
+    2021,
+    2022
+  ],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "next_iteration": 2023,
+  "next_N": 3,
+  "next_review_baseline": 2022,
+  "next_review_by": 2025,
+  "review_path": "reviews/review-RE-C244-r3.md",
+  "review_sha256": "4986d89bfca941fa5266a44eeb8be8957f9c2a1930b5e6fe945f946d4ab3bdf4",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C244/task-plan-r3.md",
+      "sha256": "8551bbe538ec99b41d73dcdea5f37059cbdcd0fab991138c7b7ad1e83dd460e5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C244/iteration-reports-before-r4.md",
+      "sha256": "6cc0e7a6e64ea4ea7613fafc0dd23f72d6b08c580e95507d45ddb176a86e72d8"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2018,
+      "iteration_id": "Iteration2018",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:35:57.609923+00:00"
+    },
+    {
+      "iteration": 2019,
+      "iteration_id": "Iteration2019",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:51:22.567215+00:00"
+    },
+    {
+      "iteration": 2020,
+      "iteration_id": "Iteration2020",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:56:10.910116+00:00"
+    },
+    {
+      "iteration": 2021,
+      "iteration_id": "Iteration2021",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T11:04:19.881246+00:00"
+    },
+    {
+      "iteration": 2022,
+      "iteration_id": "Iteration2022",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T11:16:53.209471+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2018,
+      "iteration_id": "Iteration2018",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "f5993bb252aacae9f3e15ec243c4c80156f2b845b2a9ad2e8db209a8f3e5b20d"
+    },
+    {
+      "iteration": 2019,
+      "iteration_id": "Iteration2019",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "ffd58a2e5e644dc5a15ccb774242c0ae0e5eaf21ef54f6aeaae734e80bda1743"
+    },
+    {
+      "iteration": 2020,
+      "iteration_id": "Iteration2020",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "08095f53cb11715cc9fcbd813f7c87b373555e0f2df79d3cec0f8737a9780374"
+    },
+    {
+      "iteration": 2021,
+      "iteration_id": "Iteration2021",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "b44b3af9a20fdaac50c398e1b58f53aeda986381e5b5521b91a3818889be6e65"
+    },
+    {
+      "iteration": 2022,
+      "iteration_id": "Iteration2022",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "8cf5d96007c10c137e00f8394555074116f03a086c2576ef64e6551a3c9bce5c"
+    }
+  ],
+  "original_acceptance": {
+    "1": "bounded calculated product supported",
+    "2": "partial: actual main input prerecorded; repeated read/reentry/Restart/fresh split across run-only tests",
+    "3": "partial: genuine post-exception freeze before terminal catch/output, finite affected lifecycle fields missing"
+  },
+  "reason": "One joined output-driven production-main lifecycle remains; product close-only/delta/no-op repairs retained. No new native prerequisite, subsystem, cycle or proof framework.",
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-15T11:22:25.091758+00:00"
+}

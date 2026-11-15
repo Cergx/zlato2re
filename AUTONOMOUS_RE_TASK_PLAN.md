@@ -1,98 +1,100 @@
-<!-- re-plan {"cycle_id":"RE-C244","revision":1,"status":"active","type":"ordinary terminal calculated farewell diary integration","global_milestone":"G1","baseline_iteration":2017,"review_baseline":2017,"N":3,"latest_review":"reviews/review-RE-C243-r4-close.md"} -->
+<!-- re-plan {"cycle_id":"RE-C245","revision":1,"status":"active","type":"ordinary fresh Kotar farewell durable continuity","global_milestone":"G5","baseline_iteration":2024,"review_baseline":2024,"N":4,"latest_review":"reviews/review-RE-C244-r5-close.md"} -->
 
-# RE-C244 r1 — Installed calculated farewell diary in ordinary play
+# RE-C245 r1 — Save and resume the earned farewell
 
-## Coherent outcome and accounting
+## Outcome and accounting
 
-The supported fresh Kotar farewell must produce calculated registered quest and
-localized diary state in the ordinary terminal session, not only carried requests
-or an adapter-only test. Close, visible diary and Restart/fresh play form one
-bounded system integration. PORT_ONLY; not native Journal or close-timing parity.
+One new playable outcome: ordinary fresh l1_3 Kotar farewell progress survives
+project-local Save, real decoded Load and a fresh-process startup, retaining one
+bracelet, MainQuest1, two carried requests and the same installed localized diary.
+PORT_ONLY calculated progress, not native save/world/timing parity.
 
-G1; baseline/review2017; N3, next2018, checkpoint by2020/before2021. New cycle0/10.
-Every substantive start counts, including failed/research/interrupted work; begin
-BEFORE work. N is a maximum, not a quota. No manufactured proof/pin milestones.
-Latest review: reviews/review-RE-C243-r4-close.md. C243 is CLOSED COMPLETED at
-pinned-field/exact-gap scope, four starts2014–2017; its archives remain immutable.
-Parent verifies bridge/verify-transition, aligns STATE, activates, then verifies
-one C243 reporter BEFORE C244 RE. Whole project incomplete.
+G5; baseline/review_baseline2024; N4. Next2025, review by2028/before2029.
+No C245 starts yet; hard maximum10. C244 genuinely CLOSED COMPLETED at2018–2024,
+seven starts/finalr5; its late begins2020–2022 and canonical corrections preserved.
+Review reviews/review-RE-C244-r5-close.md; closure reviews/archive/RE-C244/closure.json.
+Default must verify bridge+transition, align STATE, activate, then await one
+verified C244 reporter BEFORE C245 RE. This is not an in-cycle revision.
+Record begin BEFORE substantive work. N is a maximum, not a quota.
 
-## Required producers and reuse
+## Established inputs and necessary reuse
 
-- Actual fresh l1_3 Kotar placed entry (284,68), packaged initial state, offers
-  13649 ->15021 ->13699/farewell. Discover choices from the live page/output,
-  not a hand-written synthetic command batch or a substitute close.
-- PlacedSession._effects_after/open/choose staging and transition snapshots;
-  ordinary PlacedTerminalSession.run, help/inspect/readout and Restart lifecycle.
-  Existing close carries reward/MainQuest plus deferred root/stage requests.
-- QuestCatalog.from_pak on the existing configured sdb source; GameClock and
-  QuestRegistrations/DiaryRegistrations; drain_calculated_quest_registrations.
-  Resolve references from actual commands. Do not seed root482/child483 manually.
-  Date is calculated from an explicit existing port clock source, not a native
-  fixture timestamp or a claim about effect timing.
-- C243 test_native_diary_root_group.py demonstrates actual emitted-batch
-  conversion to root482/child483. test_quest_registration.py covers supported
-  flags/pending/localized rows. Reuse these implementations, not another parser.
-- Preserve quest-requests as a carried diagnostic, P551 request-only persistence,
-  existing unsupported command families/refusals, and C235 reward/close behavior.
-  RS_QuestEnable is not RS_StorylineEnable. Do not silently execute, discard,
-  relabel or newly refuse unrelated supported production routes.
+C244 installed root482/value0/flag1, child483 incomplete, pending empty/localized
+rows from GameClock.fresh. Joined actual main parses emitted offers, proves catalog
+refusal/retry and post-close open refusal, equal diary reads, Restart/empty/fresh.
+C235 reward is Hero812/1000 +1019/1 and MainQuest1; two road requests.
+C243 stored native keys agree but no same-run pre-close/timing comparator exists.
+
+Current PlacedSession._checkpoint_profile has no l1_3 profile; save refuses other
+request-bearing profiles; PlacedTerminalSession.resume clears calculated fields.
+The existing mocked base-resume test is wrapper-only, NOT decoded Load evidence.
+This cycle adds durable behavior; it does not relabel those old tests.
+
+Inspect concrete existing checkpoint code first: replay/placed_session.py,
+replay/placed_terminal.py, replay/placed_checkpoint.py, replay/kotar_checkpoint.py,
+tests/test_kotar_terminal_checkpoint.py and current checkpoint consumers. The older
+Kotar serializer has different closed phase/script/clock assumptions: reuse only
+compatible typed fields/path/atomic/source-binding patterns, never fabricate
+Kotar_povtor or an active clock to pass it. Follow read-only configured legacy
+reference policy where concrete subsystem leads exist. No second serializer
+convention or generic new framework. A bounded explicit profile/version is allowed
+because this newly integrated system needs it; retain unrelated profile contracts.
 
 ## Dependent work/checkpoints
 
-1. Bind the actual command/clock/catalog producers to one bounded production
-   calculation admission. Reuse supported registration semantics; stage all
-   fallible catalog/enqueue/consume/diary work before publication/close install.
-   The calculation applies only to supported complete batches; unmodeled families
-   stay explicitly request-only under their existing contracts. No pretend diary
-   state for them, no broad fallback or guessed semantics. Extend the session
-   lifecycle coherently: snapshots, accepted close, repeats, Restart and every
-   affected restore/caller must not retain or duplicate stale derived state.
-2. Expose the session's installed localized calculated diary through the ordinary
-   terminal. Show calculated/PORT_ONLY labeling, empty versus root/child state and
-   supported status; retain the request-only diagnostic distinction. The output
-   reads installed state, not a fresh off-to-the-side conversion per read. Reuse
-   the existing line-consumer conventions; no standalone inspector or new schema.
-3. Exercise one held ordinary main: empty diary -> offered farewell route ->
-   visible installed root/title/description with reward/MainQuest retained ->
-   repeated read/no duplicate -> source-derived post-close/reentry behavior ->
-   Restart clears calculated state -> fresh offered play. Inject one real
-   calculation-source/consumer preparation failure before install, restore the
-   exact callable before raise, prove whole affected state/output unchanged and
-   retry the identical action immediately in the same child. No harness rollback.
-   Verify affected registration/terminal/restart and retained save contracts once.
+1. Bind the actual earned close's required identity, owner, committed scalars,
+   ordered ledger, calculated roots/diary/date and source dependencies to existing
+   writer/reader/startup callers. Observe existing refusal through the intended
+   terminal path once; no fabricated input state as the acceptance route.
+2. Implement coherent writer/reader parity for that settled close. Validate finite
+   supported state and resources before publication/install. Rebuild localized
+   rows from retained supported data/catalog before touching live handles; do not
+   replay rewards/requests or re-enqueue the cumulative ledger on restore.
+3. Exercise ordinary Save and Load plus a DIFFERENT process using actual main
+   --resume-checkpoint. Preserve closed state before any optional open; do not let
+   unconditional auto-open discard/refuse the otherwise valid closed restore.
+   Consume restored diary/inventory/scalars; verify source-derived reentry refusal,
+   Restart/empty/fresh offered play. Include writer/read source faults below.
+4. Run only changed consumer/uncertain-edge regressions and directly affected
+   existing contracts once; record scope/time honestly. No mandatory full terminal
+   suite or broad all-file/pin/mutation campaign. Review early when outcome met.
 
 ## Observable acceptance
 
-1. Ordinary production close installs the existing calculated quest AND diary
-   projection from its actual emitted batch: root482/value0/flag1, one child483,
-   incomplete child, no pending after drain, localized title/description. Session
-   clock provenance and supported admission are explicit. No native timing claim.
-2. Actual ordinary terminal output observes installed state before/after close,
-   repeated read, post-close continuation and Restart/fresh offered play; no
-   duplicate root/child/reward and no stale state. A helper-only test or copied
-   request list is not consumer acceptance.
-3. Atomic prepare/refusal and immediate same-child identical retry are observed
-   over the affected state, not merely a return value. Scoped observing regressions
-   catch missing drain/install, duplicated application or stale Restart state.
-   Existing P551 request-only/checkpoint, C235 mixed close and C239/C241/C242/C243
-   save/refusal/span contracts remain intact. Report measured scopes/times and
-   unexecuted suites honestly; no aggregate suite just to increase counts.
+1. Earn via emitted Choices in ordinary actual main, Save at the closed boundary;
+   a real decoded Load from differing fresh state and a distinct-process startup
+   restore the same identity, owner812/1000 +1019/1, MainQuest1, exact two requests,
+   calculated root482/child483 incomplete/pending empty and equal complete diary
+   readout/date. Inspect before auto-open; no wrapper mock or manually seeded owner.
+2. In the resumed intended consumer, repeated diary reads are equal and state-
+   preserving; attempted open produces the supported no-dialogue refusal without
+   duplicate reward/request/root/child. Restart clears restored progress/diary,
+   returns fresh Kotar, and a NEW currently emitted offered action is executed.
+   Existing contexts retain their own startup identity/Restart semantics.
+3. At one reached writer prepublication fault old checkpoint bytes/path/live state
+   remain unchanged; immediate identical Save retry publishes one valid document.
+   At one real decoded reader/source preparation fault, declared finite affected
+   state and checkpoint bytes remain unchanged after terminal catch; exact callable
+   restored BEFORE raise; immediate identical Load retry succeeds in the same held
+   process, without status/rollback/restart. Wrong profile/resource/malformed or
+   open-page refusal stays named and atomic. Compare declared keys including empty
+   handles, not two equally incomplete observed maps.
 
-## Boundaries, early review and recommendations
+## Boundaries, review and continuation
 
-This is NEW calculated session integration, not retrospective C243 acceptance or
-native Journal implementation. No native acquisition, F5/menu-save, debugger/INT3,
-memory text scan, heap reuse, panel chase, broad census, serializer/checkpoint
-schema or standalone inspector. No speculative dates/selector/tail decoding.
-Native same-run pre-close timing and opaque saved fields stay open. Do not
-re-probe frozen native spans without a new fixture.
+No native save writer/parser relaxation, F5/menu-save/debugger/INT3/heap/panel chase,
+new world serializer, global quest-family support, inventory/equipment/trade engine,
+artificial second close or fixture-only finalizer. No need to prove every schema.
+Preserve C244 close-only delta/no-op/snapshot/Restart, C235 mixed reward, P551
+request-only and all unrelated checkpoint/source/refusal contracts. Adapt obsolete
+wrapper-only expectations only when the new supported profile changes the contract;
+do not silently weaken incompatible-profile clearing/refusal.
 
-Project-root implementation/output only; authoritative/legacy roots immutable.
-No game copies/runtime input needed. STOP/mode/owner/roles unchanged; no new
-driver/primary/user gate. Review at N, achieved outcome, materially invalidated
-scope, protected-file need or equivalent failures without a useful in-plan
-alternative; local dependency/harness repairs need no review. Hard maximum10.
-No user-only blocker. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
-Optimization UNMEASURED. acceptance_met:false/cycle_closed:false/
-project_complete:false.
+Project-root writes only; authoritative/legacy immutable; no runtime copy/input.
+Native Journal/timing/date/world parity UNKNOWN; optimization UNMEASURED.
+project_complete:false. STOP/mode/owner/roles/sole OMP driver unchanged; only operator
+clears STOP. No user-only blocker. UA-C023-ATTACH optional/deferred;
+UA-OMO-VERSION fulfilled. Review at N, achieved outcome, material invalidation/
+protected-file need, repeated equivalent failure without useful alternative or
+safety stop. Default may follow required dependencies/repair local harnesses
+within this outcome without reviewing each obstacle; max10 unique starts.

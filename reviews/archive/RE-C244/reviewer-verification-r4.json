@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C244",
+  "reviewed_revision": 4,
+  "iteration_range": [
+    2018,
+    2023
+  ],
+  "method": "Read-only source/AST/evidence/accounting/hash inspection. No tests/build/native execution.",
+  "criteria": {
+    "1": "bounded supported",
+    "2": "partial",
+    "3": "partial"
+  },
+  "source_observations": {
+    "frozen_state_keys": [
+      "view",
+      "closed_view",
+      "last_reply",
+      "published",
+      "committed",
+      "quest_requests",
+      "script_owners",
+      "owner",
+      "delivery",
+      "presentation",
+      "calculated_quests",
+      "calculated_diary",
+      "calculated_diary_rows"
+    ],
+    "required_fields_absent": [
+      "last_clear_header",
+      "trade_preview",
+      "party",
+      "party_result",
+      "policy_state",
+      "policy_result",
+      "target",
+      "entry_point",
+      "resumed",
+      "checkpoint_path"
+    ],
+    "joined_readline_literal_returns": [
+      "choose 1\n",
+      "choose 1\n",
+      "choose 1\n",
+      "choose 1\n",
+      "diary\n",
+      "diary\n",
+      "restart\n",
+      "diary\n",
+      "choose 1\n",
+      "quit\n"
+    ],
+    "literal_choose1_returns": 5,
+    "joined_open_command_present": false,
+    "initial_command_is_diary": false,
+    "first_after_catch_boundary": "Present; equality compares incomplete frozen map.",
+    "exact_callable_restored_before_raise": "Present in fail_once; no observer rollback."
+  },
+  "reported_verification": {
+    "iteration2023": "17/17 in35.597s",
+    "prior2022": "P551/restart4/4 and save31/31",
+    "reviewer_reran_tests": false,
+    "full_terminal_suite": "unrun",
+    "performance": "UNMEASURED"
+  },
+  "preservation": {
+    "all_six_start_report_blocks_byte_equal": true,
+    "history_existing_bytes_unchanged_suffix": true,
+    "archives_byte_equal": true,
+    "unowned_sha256_unchanged": {
+      "AUTONOMOUS_RE_STATE.md": "121c1100539444900feabd47e0c94e29830eea2b85f9864977431e42d422bac3",
+      "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+      "AUTONOMOUS_RE_RESULTS_RU.md": "68980b4bbd187cd2b09c46fcffd597d464100dec0f94df2c12a34220c135c0b5",
+      "reviews/workflow-status.json": "029ded1edb9fae176a6122d63a01a0478305fba396411906b80aa6ced7ed3f7a",
+      "replay/placed_session.py": "12d75046279c90aa44080523ca6509dbfd47f6e5d0e9f67a226e4cae1024eea0",
+      "replay/placed_terminal.py": "2d7ffa6880170beebaf26b56225d64c89ec7ae592f747f3f4796b1fd16dcc9b4",
+      "tests/test_native_diary_root_group.py": "138aba8764606506b8ac93d1af4581035686b6e21e7b11748759460b6e72aa5c",
+      "evidence/product-iteration-2022.json": "d157a59ac4a79db7c4be5318b6ea229a2a48df12b0445ae2d7b794af851e269a",
+      "evidence/product-iteration-2023.json": "ecbb2b869ff38ef8314960da8e4e7a222285c9b320e3dc53347eff1307eeb6e8"
+    }
+  },
+  "limits": [
+    "PORT_ONLY; native timing/Journal unknown",
+    "Load test mocks base resume",
+    "No OS child/preload or broad checkpoint campaign"
+  ],
+  "recorded_utc": "2026-11-15T11:30:56.001646+00:00"
+}

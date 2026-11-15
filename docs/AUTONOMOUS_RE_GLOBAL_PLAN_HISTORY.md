@@ -1,3 +1,176 @@
+# Autonomous RE global plan (2026-11-15 — RE-C244 finalr5 CLOSED COMPLETED)
+
+Original criteria1–3 accepted at finite PORT_ONLY/in-process-main scope.
+Seven completed starts2018–2024 preserved, late begins2020–2022 disclosed;
+final interval1/3, three ceiling starts unused. Earlier overclaims/corrections
+remain verbatim in archived REPORTS;2024 resolves the missing joined observations.
+
+Actual main parses offered ordinal/key mappings, reads initial empty, proves
+declared25-key post-catch equality and immediate identical farewell retry after
+exact catalog callable restoration, then reads equal complete diary bodies through
+state-preserving no-dialogue open refusal and Restart/empty/new offered play.
+Installed root482/child483 incomplete/pending empty/localized, reward/scalar ledger
+retained. Parent reported16/16 in33.892s; reviewer did not run tests/game.
+No OS-child/preload, decoded Load, broad checkpoint/full-terminal-suite or native
+Journal/timing parity claimed; optimization UNMEASURED/project_complete:false.
+
+Next useful outcome RE-C245 r1/G5/N4: ordinary earned farewell persists through
+Save/real decoded Load/distinct-process actual-main startup, with one bracelet,
+MainQuest1, exact requests and equal installed localized diary/date, no replay.
+Baseline/review_baseline2024; next2025, review by2028/before2029. Reuse compatible
+existing checkpoint/path/atomic/source/datatype patterns; old Kotar phase/script/
+clock assumptions must not be fabricated. Bounded new profile allowed for this
+new behavior; unrelated schemas/P551 stay intact. Intended consumer continuity,
+writer old-byte fault/retry and decoded reader atomic retry, not a proof framework.
+
+Review reviews/review-RE-C244-r5-close.md; archives reviews/archive/RE-C244/
+task-plan-r5.md, iteration-reports.md, closure.json, reviewer-verification-r5.json
+and global/user-action preimages. Ready receipt LAST
+reviews/transitions/RE-C244-r5-to-RE-C245.receipt.json.
+Default verifies bridge/transition, aligns STATE, activates, awaits one verified
+C244 reporter before C245 RE. No specialist STATE/status/RESULTS_RU/LOOP/code/
+evidence edits; STOP/mode/owner/roles unchanged. No user-only blocker;
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+
+---
+
+# Autonomous RE global plan (2026-11-15 — RE-C244 r4 reviewed; same-cycle r5)
+
+Decision revise_approach; acceptance_met:false/cycle_closed:false/
+project_complete:false. SIX completed starts2018–2023 retained verbatim;
+late begins2020–2022 disclosed. Baseline2017, review_baseline2023, r5/G1/N3;
+next2024, review by2026/before2027; cycle6/10, four ceiling starts remain.
+
+Criterion1 bounded supported: close-only delta/no-op lifetime and installed
+root482/child483/pending empty/localized diary, PORT_ONLY. 2023 actual main
+reaches first post-catch refusal boundary and immediate identical retry, exact
+callable restored before raise, no frozen aliases; then two root readouts,
+Restart/empty/fresh12711. Reported17/17 in35.597s; reviewer did not rerun.
+
+Correction: output-gated literal choose1 is not current-offer parsing; initial
+diary empty and post-close open/refusal/read are absent from the joined route.
+Two root counts are not whole-body equality. Frozen helper still omits clear-
+header/preview/party/policy/results/identity/resume/checkpoint fields. Criteria2/3
+partial; Load mock remains wrapper-only. No new product defect established.
+Preserve canonical evidence/reports; append correction, never rewrite outcomes.
+
+One concrete next action: repair EXISTING joined-main test/helper with parsed
+current Choices mappings, explicit finite affected keys and missing complete
+read/reentry/Restart/fresh legs. Keep first post-catch boundary and immediate
+identical retry; no rollback, OS-child/preload, new schema, source/file proof
+envelope or native acquisition. N is a maximum; finish in one start if possible.
+Bottleneck is copied helper/acceptance wording, not missing native data.
+Full terminal suite unrun; native timing/Journal open; optimization UNMEASURED.
+No user-only blocker; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+
+Review reviews/review-RE-C244-r4.md; archives reviews/archive/RE-C244/:
+task-plan-r4.md, iteration-reports-before-r5.md, global-plan-before-r5.md,
+user-actions-before-r5.md, revision4-closure.json (cycle_closed:false).
+Recovery reviews/transitions/RE-C244-r4-to-r5.pre-revision.json;
+ready receipt LAST reviews/transitions/RE-C244-r4-to-r5.json.
+Parent verifies bridge/verify-revision, aligns STATE and revise, NOT activate.
+No reset/close/reporter/user gate. STATE/status/LOOP/RESULTS_RU/product/tests/
+evidence untouched by strategist; STOP/mode/owner/roles unchanged.
+
+---
+
+# Autonomous RE global plan (2026-11-15 — RE-C244 r3 reviewed; same-cycle r4)
+
+Decision revise_approach; acceptance_met:false/cycle_closed:false/
+project_complete:false. FIVE completed starts2018–2022 retained verbatim;
+late begins2020–2022 disclosed. Baseline2017, review_baseline2022, r4/G1/N3;
+next2023, review by2025/before2026; cycle5/10, five ceiling starts remain.
+
+Close-only/delta/no-op product defects repaired; farewell root482/child483/
+pending empty/localized installed state supported PORT_ONLY. Actual main now
+executes fault/retry and one diary read. Correction: inputs are prerecorded
+choose1, not output-derived; reentry/Restart/repeated read are separate run()
+tests. Frozen snapshot is genuinely after choose raises, but before terminal
+catch/output and omits affected clear-header/preview/party/policy/lifecycle
+fields. Load base is mocked, not decoded. Criteria2/3 partial; criterion1 bounded
+supported. No new product defect or missing native prerequisite established.
+
+One concrete action: ONE actual-main loop driven from emitted offers, first
+handled-refusal input boundary, immediate exact retry with restored callable,
+one reward/root/child, repeated diary/reentry/Restart/empty/fresh offered play.
+No new native acquisition/schema/OS-child/proof framework or cycle rename.
+Reported2022 root16/16 in31.796s; P551/restart4/4 in18.825s; save31/31 in1.518s.
+Full terminal suite unrun; optimization UNMEASURED. No user-only blocker.
+
+Review reviews/review-RE-C244-r3.md; archives reviews/archive/RE-C244/:
+task-plan-r3.md, iteration-reports-before-r4.md, global-plan-before-r4.md,
+user-actions-before-r4.md, revision3-closure.json (cycle_closed:false).
+Recovery reviews/transitions/RE-C244-r3-to-r4.pre-revision.json;
+ready receipt LAST reviews/transitions/RE-C244-r3-to-r4.json.
+Parent verifies bridge/verify-revision, aligns STATE and revise, NOT activate.
+No reset/close/reporter/user gate. STATE/status/LOOP/RESULTS_RU/product/tests/
+evidence untouched by strategist; STOP/mode/owner/roles unchanged.
+
+---
+
+# Autonomous RE global plan (2026-11-15 — RE-C244 r2 reviewed; same-cycle r3)
+
+Decision revise_approach; acceptance_met:false/cycle_closed:false/
+project_complete:false. FOUR completed starts2018–2021 retained verbatim;
+late begins2020/2021 disclosed. Baseline2017, review_baseline2021, r3/G1/N3;
+next2022, review by2024/before2025; cycle4/10, six ceiling starts remain.
+
+Exact callable restoration before raise and calculated snapshot retention repaired.
+Correction:2021 refused_state is captured before raise; no first post-refusal
+observation exists. Equality compares two pre-fault states and omits affected
+owner/publication/delivery/presentation/lifecycle dimensions. Ordinary tests use
+run/fixed keys, not main/output-derived fresh play. Source still calculates on
+non-close, rebuilds cumulative ledger and clears calculated state on None.
+
+Same coherent product action: close-only non-destructive installed diary lifetime
+plus actual production-main pre-install refusal/immediate identical restored retry.
+Use independent pre-fault/FIRST post-refusal state, no rollback/status; continue
+installed repeated read/reentry refusal/Restart empty/fresh offered action.
+No new native/schema/generic proof envelope or cycle rename. PORT_ONLY, native
+Journal/timing unproved. Reported2021 root12/12 in23.750s; retained2020
+save8/8+31/31;2019 P551/restart5/5; full terminal unrun. Optimization UNMEASURED.
+
+Review reviews/review-RE-C244-r2.md. Archives reviews/archive/RE-C244/:
+task-plan-r2.md, iteration-reports-before-r3.md, global-plan-before-r3.md,
+user-actions-before-r3.md, revision2-closure.json (cycle_closed:false).
+Recovery reviews/transitions/RE-C244-r2-to-r3.pre-revision.json;
+ready revision receipt LAST reviews/transitions/RE-C244-r2-to-r3.json.
+Parent verifies bridge/verify-revision, aligns STATE and revise, NOT activate.
+No reset/close/reporter/user gate. STATE/status/LOOP/RESULTS_RU/product/tests/
+evidence untouched by strategist. STOP/mode/owner/roles unchanged.
+
+---
+
+# Autonomous RE global plan (2026-11-15 — RE-C244 r1 reviewed; same-cycle r2)
+
+Decision revise_approach; acceptance_met:false/cycle_closed:false/
+project_complete:false. Three COMPLETED starts2018–2020 preserved verbatim;
+late2020 begin disclosed. Baseline2017, review_baseline2020, r2/G1/N3,
+next2021, review by2023/before2024, cycle3/10/seven ceiling starts remain.
+
+Installed farewell calculated root482/child483/pending empty/localized rows,
+ordinary run read/reentry-refusal/Restart supported at bounded scope. Full
+held-main criterion and atomic affected-state observation incomplete: existing
+fault mock remains installed until run exits; no full boundary state comparison.
+Source: non-close choose calls calculation from cumulative requests; all three
+calculated fields absent from transition snapshot. Reachable Load audit needed,
+not a claim of observed stale successful Load. No new native data needed.
+
+Same outcome: enforce calculated close/lifecycle ownership and prove ordinary-main
+pre-install refusal with exact callable restored before raise, immediate identical
+same-process retry, installed/repeated reads, reentry refusal, Restart/fresh play.
+No new schema/native acquisition/generic envelope or renamed proof cycle.
+Retained reports11/11 21.688s, save8/8 0.450s +31/31 1.678s; full terminal unrun.
+Reviewer ran no game/tests/build/RE/agents/git. Optimization UNMEASURED; PORT_ONLY.
+
+Review reviews/review-RE-C244-r1.md; disposition
+reviews/archive/RE-C244/revision1-closure.json (cycle_closed:false). Verbatim
+task-plan-r1.md/iteration-reports-before-r2.md plus pre-revision global/actions.
+Recovery reviews/transitions/RE-C244-r1-to-r2.pre-revision.json; ready receipt
+LAST reviews/transitions/RE-C244-r1-to-r2.json. Parent verifies bridge and
+verify-revision, aligns factual STATE and uses revise, not activate. No report
+reset, closure or reporter. STOP/mode/owner/roles unchanged; no user blocker.
+
 # Autonomous RE global plan (2026-11-15 — RE-C243 r4 CLOSED COMPLETED; RE-C244 prepared)
 
 Decision close_completed at original pinned-field/exact-observed-gap scope.

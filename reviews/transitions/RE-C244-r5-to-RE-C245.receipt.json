@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C244-r5-to-RE-C245",
+  "closed_cycle": "RE-C244",
+  "next_cycle": "RE-C245",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3: calculated close/diary with joined actual in-process main, declared25-key refusal/retry and Restart lifetime. Not native parity or decoded checkpoint continuity.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C244-r5-close.md",
+  "review_sha256": "acccfa3a5c6b190d8870b8815668d642b5a2ca2796e1214474c467411d04511b",
+  "next_plan_sha256": "336f3353c39813c89364f0298dd809597ac02993c9a5157f3399a47c5152c287",
+  "global_plan_sha256": "86d78409057ba17f7b3dc4b6eacbf97db60a7c6e0687773721e3ac44c796db22",
+  "user_actions_sha256": "f12bc2ea567745fcaed118e6a816d312c5ee20e59c450a3df9924f2011deb76b",
+  "reports_sha256": "2f6d2fc37eb25d9084c82dbdcac4257b78ff68d21066dff81912f86cb268964c",
+  "closure_path": "reviews/archive/RE-C244/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C244/task-plan-r5.md",
+      "sha256": "f5b5f5940a195ade42dae512b915e5b00ef3bea335d6cbade82a754952a163b4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C244/iteration-reports.md",
+      "sha256": "89143efa58ad82c02714a96d7a55aa249d9cb976ddb66715f604f9b3defd4eac"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C244/closure.json",
+      "sha256": "3a5127497b0791039434c40dccf1193c9f1609da607a9546c847e21d354a528a"
+    }
+  ],
+  "iteration_range": [
+    2018,
+    2024
+  ],
+  "preserved_iterations": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "next_iteration": 2025,
+  "next_review_by": 2028,
+  "reviewer_verification_path": "reviews/archive/RE-C244/reviewer-verification-r5.json",
+  "reporter_input_paths": [
+    "reviews/review-RE-C244-r5-close.md",
+    "reviews/archive/RE-C244/closure.json",
+    "reviews/archive/RE-C244/task-plan-r5.md",
+    "reviews/archive/RE-C244/iteration-reports.md"
+  ],
+  "recommended_state_alignment": "Retain Iteration2024/full history/lessons, record C244 COMPLETED at original finite PORT_ONLY scope; NEXT C245 r1/G5/N4 next2025/review by2028 only after transition activation and verified C244 reporter. No native parity or decoded Load claim for C244.",
+  "application": "Parent independently verifies exact bridge role/identity/success/usage/nonempty result and verify-transition, aligns STATE, activates, then dispatches one C244 reporter and waits before C245 RE. Specialist has not activated or changed pending status.",
+  "recorded_utc": "2026-11-15T11:41:49.489698+00:00"
+}

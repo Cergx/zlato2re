@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C244",
+  "revision": 4,
+  "successor_revision": 5,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2017,
+  "review_baseline": 2022,
+  "review_budget": 3,
+  "iteration_range": [
+    2018,
+    2023
+  ],
+  "counted_iterations": 6,
+  "cycle_started_iterations": 6,
+  "cycle_started_iteration_ids": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2023
+  ],
+  "final_interval_iterations": 1,
+  "late_begin_iteration_ids": [
+    2020,
+    2021,
+    2022
+  ],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "next_iteration": 2024,
+  "next_N": 3,
+  "next_review_baseline": 2023,
+  "next_review_by": 2026,
+  "review_path": "reviews/review-RE-C244-r4.md",
+  "review_sha256": "267209e450bd5056a939aa236fe5a4b8c94f90ac3dee6da7b5909dc2531938ef",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C244/task-plan-r4.md",
+      "sha256": "456c1dc0a8d1a9541bc05dda6cbca897a9ee6ae204c6e57b9f5b4e2600c829fe"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C244/iteration-reports-before-r5.md",
+      "sha256": "846153e1ded96cb2c658f58910dcffdafac5244528acf48246adbd835b2c20c0"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2018,
+      "iteration_id": "Iteration2018",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:35:57.609923+00:00"
+    },
+    {
+      "iteration": 2019,
+      "iteration_id": "Iteration2019",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:51:22.567215+00:00"
+    },
+    {
+      "iteration": 2020,
+      "iteration_id": "Iteration2020",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:56:10.910116+00:00"
+    },
+    {
+      "iteration": 2021,
+      "iteration_id": "Iteration2021",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T11:04:19.881246+00:00"
+    },
+    {
+      "iteration": 2022,
+      "iteration_id": "Iteration2022",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T11:16:53.209471+00:00"
+    },
+    {
+      "iteration": 2023,
+      "iteration_id": "Iteration2023",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T11:23:35.724557+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2018,
+      "iteration_id": "Iteration2018",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "f5993bb252aacae9f3e15ec243c4c80156f2b845b2a9ad2e8db209a8f3e5b20d"
+    },
+    {
+      "iteration": 2019,
+      "iteration_id": "Iteration2019",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "ffd58a2e5e644dc5a15ccb774242c0ae0e5eaf21ef54f6aeaae734e80bda1743"
+    },
+    {
+      "iteration": 2020,
+      "iteration_id": "Iteration2020",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "08095f53cb11715cc9fcbd813f7c87b373555e0f2df79d3cec0f8737a9780374"
+    },
+    {
+      "iteration": 2021,
+      "iteration_id": "Iteration2021",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "b44b3af9a20fdaac50c398e1b58f53aeda986381e5b5521b91a3818889be6e65"
+    },
+    {
+      "iteration": 2022,
+      "iteration_id": "Iteration2022",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "8cf5d96007c10c137e00f8394555074116f03a086c2576ef64e6551a3c9bce5c"
+    },
+    {
+      "iteration": 2023,
+      "iteration_id": "Iteration2023",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "6fa8b50d224ca314eb476a0e5004685d5160f0dde95a7a493bc62ea08a859408"
+    }
+  ],
+  "original_acceptance": {
+    "1": "bounded supported",
+    "2": "partial",
+    "3": "partial"
+  },
+  "reason": "Repair existing joined main test: parse current offer mappings, complete initial/reentry/equal-read route and declare all finite affected fields. No new subsystem or native prerequisite.",
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-15T11:30:56.012646+00:00"
+}

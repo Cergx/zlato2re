@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C244",
+  "revision": 5,
+  "recorded_utc": "2026-11-15T11:39:04.168237+00:00",
+  "method": "Read-only independent source/evidence review; archive byte/hash verification. No game/tests/build/agents rerun.",
+  "criteria": {
+    "1": "supported PORT_ONLY calculated close and installed diary",
+    "2": "supported joined actual in-process main lifecycle",
+    "3": "supported declared25-key post-catch/open equality with immediate identical retry"
+  },
+  "reviewed_sources": {
+    "tests/test_native_diary_root_group.py": "06bf2ff93fb4999b5baae6b571157411cd5e685383fdeda698d83ec44a813213",
+    "tests/test_placed_terminal.py": "acab51e2fc21c4329113054de5721d153b9f0c3d45b580ce41d2fbe80398121c",
+    "replay/placed_terminal.py": "2d7ffa6880170beebaf26b56225d64c89ec7ae592f747f3f4796b1fd16dcc9b4",
+    "replay/placed_session.py": "12d75046279c90aa44080523ca6509dbfd47f6e5d0e9f67a226e4cae1024eea0",
+    "evidence/product-iteration-2023.json": "ecbb2b869ff38ef8314960da8e4e7a222285c9b320e3dc53347eff1307eeb6e8",
+    "evidence/product-iteration-2024.json": "afbcada12a3423d230fc7cd67215d50d7dfd84d7dc6190b61bd733a6aaba09b3",
+    "runs/iteration2024-c244/report.md": "d2b32198296c10ea0ab373ccdf6ae51758136b0552f8875567bea37a37a64949"
+  },
+  "archive_preimage_equality": {
+    "reviews/archive/RE-C244/task-plan-r5.md": "f5b5f5940a195ade42dae512b915e5b00ef3bea335d6cbade82a754952a163b4",
+    "reviews/archive/RE-C244/iteration-reports.md": "89143efa58ad82c02714a96d7a55aa249d9cb976ddb66715f604f9b3defd4eac",
+    "reviews/archive/RE-C244/global-plan-before-close.md": "b890ed28acd57c7a3a6aaa3e3cf1c35fb1e4908cc976c00c4e8bd597b446c26b",
+    "reviews/archive/RE-C244/user-actions-before-close.md": "c3d7d055d7ba29c746cb526342443fcaf34de82647d484554f11d9a1650118d9"
+  },
+  "reported_tests": {
+    "root_group": "16/16 in33.892s; parent report, not reviewer execution"
+  },
+  "limits": [
+    "In-process held main, not OS child/preload.",
+    "Load test is mocked-base wrapper only.",
+    "No full terminal suite or broad checkpoint proof.",
+    "No native Journal/timing/date/world parity.",
+    "Optimization UNMEASURED."
+  ],
+  "iteration_ids": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "canonical_reports_preserved": [
+    {
+      "iteration": 2018,
+      "iteration_id": "Iteration2018",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "f5993bb252aacae9f3e15ec243c4c80156f2b845b2a9ad2e8db209a8f3e5b20d"
+    },
+    {
+      "iteration": 2019,
+      "iteration_id": "Iteration2019",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "ffd58a2e5e644dc5a15ccb774242c0ae0e5eaf21ef54f6aeaae734e80bda1743"
+    },
+    {
+      "iteration": 2020,
+      "iteration_id": "Iteration2020",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "08095f53cb11715cc9fcbd813f7c87b373555e0f2df79d3cec0f8737a9780374"
+    },
+    {
+      "iteration": 2021,
+      "iteration_id": "Iteration2021",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "b44b3af9a20fdaac50c398e1b58f53aeda986381e5b5521b91a3818889be6e65"
+    },
+    {
+      "iteration": 2022,
+      "iteration_id": "Iteration2022",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "8cf5d96007c10c137e00f8394555074116f03a086c2576ef64e6551a3c9bce5c"
+    },
+    {
+      "iteration": 2023,
+      "iteration_id": "Iteration2023",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "6fa8b50d224ca314eb476a0e5004685d5160f0dde95a7a493bc62ea08a859408"
+    },
+    {
+      "iteration": 2024,
+      "iteration_id": "Iteration2024",
+      "cycle_id": "RE-C244",
+      "outcome": "completed",
+      "body_sha256": "f2b43b3c53e2844b31ae8da6ddbfc27d4427dc4a975ff49e5300ad306f77a641"
+    }
+  ],
+  "durable_starts_preserved": [
+    {
+      "iteration": 2018,
+      "iteration_id": "Iteration2018",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:35:57.609923+00:00"
+    },
+    {
+      "iteration": 2019,
+      "iteration_id": "Iteration2019",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:51:22.567215+00:00"
+    },
+    {
+      "iteration": 2020,
+      "iteration_id": "Iteration2020",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T10:56:10.910116+00:00"
+    },
+    {
+      "iteration": 2021,
+      "iteration_id": "Iteration2021",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T11:04:19.881246+00:00"
+    },
+    {
+      "iteration": 2022,
+      "iteration_id": "Iteration2022",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T11:16:53.209471+00:00"
+    },
+    {
+      "iteration": 2023,
+      "iteration_id": "Iteration2023",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T11:23:35.724557+00:00"
+    },
+    {
+      "iteration": 2024,
+      "iteration_id": "Iteration2024",
+      "cycle_id": "RE-C244",
+      "started_utc": "2026-11-15T11:32:20.686003+00:00"
+    }
+  ],
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false
+}
