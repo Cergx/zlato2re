@@ -1044,6 +1044,52 @@ class PlacedSession:
                self.OWNER_PROFILE['area_key'], self.level,
                list(self.target), self.area_key))
 
+    def journey_walk_origin(self):
+        """The invocation fresh-start origin a destination Restart returns to."""
+        identity = self.invocation_identity
+        return {'level': identity['level'],
+                'target': list(identity['target']),
+                'area_key': identity['area_key'],
+                'seed': identity['seed'],
+                'start': list(self.walk_start)}
+
+    def journey_walk_resource_blobs(self, identity):
+        """Origin farewell sources plus exact destination scene/entry/priest."""
+        from dialogue_entry import placed_person_entry
+        from placed_checkpoint import JOURNEY_WALK_CONTINUATION
+
+        blobs = dict(self.farewell_walk_resource_blobs())
+        level = identity['level'].casefold()
+        level_key = 'levels\\lvl\\%s.lvl' % level
+        if level_key not in self.levels.by_name:
+            raise PlacedSessionRefused(
+                'the destination scene %s is not packaged' % level_key)
+        blobs[level_key] = self.levels.read(level_key)
+        for prefix in ('levels\\single\\', 'levels\\multiplayer\\'):
+            member = prefix + level + '\\' + level + '.sef'
+            if member in self.levels.by_name:
+                blobs[member] = self.levels.read(member)
+                break
+        record = placed_person_entry(
+            self.levels, self.scripts,
+            JOURNEY_WALK_CONTINUATION['level'],
+            position=tuple(JOURNEY_WALK_CONTINUATION['target']))
+        blobs[record['dialogue_member']] = self.scripts.read(
+            record['dialogue_member'])
+        script = identity['entry_point']['script_name'].casefold()
+        source = identity['entry_point']['source_level'].casefold()
+        members = sorted(name for name in self.levels.by_name
+                         if name.casefold().endswith('\\scripts\\' + script)
+                         and ('\\' + source + '\\') in name.casefold())
+        if not members or len(members) > 4:
+            raise PlacedSessionRefused(
+                'entry script %s is not finitely packaged for %s'
+                % (identity['entry_point']['script_name'],
+                   identity['entry_point']['source_level']))
+        for member in members:
+            blobs[member] = self.levels.read(member)
+        return blobs
+
     def farewell_walk_resource_blobs(self):
         """The farewell sources plus the l1_3 scene admission for spatial saves."""
         blobs = self.farewell_resource_blobs()
