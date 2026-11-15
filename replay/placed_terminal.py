@@ -39,6 +39,12 @@ from cs_dialogue import (D_QUEST_COMPLETE, RS_STAGE_ENABLE,  # noqa: E402
 from item_catalog import (ItemTemplateError, packaged_item_description,  # noqa: E402
                           packaged_item_name)
 from inventory import technical_item_references  # noqa: E402
+from game_clock import GameClock  # noqa: E402
+from host_data import pak_data_dir  # noqa: E402
+from quest_registration import (DiaryRegistrations, QuestCatalog,  # noqa: E402
+                                QuestRegistrations,
+                                UnsupportedQuestRegistration)
+from kotar_session import drain_calculated_quest_registrations  # noqa: E402
 from pak_reader import Pak, PakError  # noqa: E402
 from travel import destination_entry_point, exits_from, load_exits  # noqa: E402
 import placed_checkpoint  # noqa: E402
@@ -88,6 +94,42 @@ class PlacedTerminalSession(PlacedSession):
         # graphical l10_1 session keeps refusing it (it must not re-place the
         # displayed scene/target).
         self.allow_journey = True
+        self.calculated_quests = None
+        self.calculated_diary = None
+
+    def _prepare_calculated_close(self, view, requests):
+        supported = {RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, D_QUEST_COMPLETE}
+        if not requests or any(
+                not isinstance(request, dict)
+                or request.get('command_id') not in supported
+                for request in requests):
+            return None
+        try:
+            catalog = QuestCatalog.from_pak(
+                Pak(os.path.join(pak_data_dir(), 'sdb.pak')))
+            packed = QuestRegistrations().enqueue(
+                requests, catalog, GameClock.fresh())
+            quests, diary, _notifications = drain_calculated_quest_registrations(
+                packed, DiaryRegistrations())
+        except UnsupportedQuestRegistration:
+            return None
+        except (OSError, PakError, ValueError, KeyError, TypeError) as exc:
+            raise PlacedSessionRefused(
+                'calculated diary preparation refused: %s' % exc) from exc
+        return quests, diary
+
+    def _install_calculated_close(self, prepared):
+        if prepared is None:
+            self.calculated_quests = None
+            self.calculated_diary = None
+            return
+        self.calculated_quests, self.calculated_diary = prepared
+
+    def restart(self, open_page=True):
+        result = super().restart(open_page=open_page)
+        self.calculated_quests = None
+        self.calculated_diary = None
+        return result
 
     def print_exits(self, stream):
         exits = exits_from(self.level, load_exits(self.levels)[0])

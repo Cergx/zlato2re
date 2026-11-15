@@ -2032,6 +2032,7 @@ class PlacedSession:
         policy_state, policy_result = self._apply_policy(candidate)
         if candidate.get('kind') == 'placed_close':
             committed, requests = self._effects_after(candidate)
+            calculated = self._prepare_calculated_close(candidate, requests)
             # Prepared before any live handle moves: a person-bound resource
             # that cannot be resolved refuses the whole transition instead of
             # publishing an unrelated one.
@@ -2046,6 +2047,7 @@ class PlacedSession:
             self.policy_result = policy_result
             self.closed_view = candidate
             self.trade_preview = preview
+            self._install_calculated_close(calculated)
             return candidate
         if candidate.get('party_commands') or candidate.get('ally_policy_commands'):
             # An entry page may carry the native per-tick roster or ally-order
@@ -2122,6 +2124,7 @@ class PlacedSession:
         # A refusal therefore leaves the live containers and handles untouched.
         owner, script_owners = self._owners_after_item_commands(candidate)
         committed, requests = self._effects_after(candidate)
+        calculated = self._prepare_calculated_close(candidate, requests)
         preview = (self._trade_preview(candidate)
                    if candidate.get('kind') == 'placed_close'
                    and candidate.get('trade_panel_requested') else None)
@@ -2142,7 +2145,16 @@ class PlacedSession:
         self.policy_state = policy_state
         self.policy_result = policy_result
         self.last_reply = key
+        self._install_calculated_close(calculated)
         return candidate
+
+    def _prepare_calculated_close(self, view, requests):
+        """Pure close-time progression hook; the ordinary base owns none."""
+        return None
+
+    def _install_calculated_close(self, prepared):
+        """Publish a prepared calculated close only after live state moves."""
+        return None
 
     def _effects_after(self, view):
         """Prepare accepted writes/diagnostics without editing live containers."""

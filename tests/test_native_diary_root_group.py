@@ -85,6 +85,26 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
         self.assertEqual(roots[482].children, (483,))
         self.assertEqual(roots[482].completed_children, ())
 
+    def test_ordinary_close_installs_calculated_diary_once(self):
+        session = PlacedTerminalSession(level='l1_3', target=(284, 68))
+        self.assertIsNone(session.calculated_diary)
+        session.open()
+        session.choose(13649)
+        session.choose(15021)
+        session.choose(13699)
+        diary = session.calculated_diary
+        self.assertIsNotNone(diary)
+        roots = {root.key: root for root in diary.roots}
+        self.assertEqual(roots[482].children, (483,))
+        self.assertEqual(roots[482].completed_children, ())
+        self.assertEqual(roots[482].value_word, 0)
+        self.assertEqual(roots[482].flag_word, 1)
+        self.assertEqual(session.calculated_quests.pending, ())
+        self.assertEqual(session.calculated_diary.roots, diary.roots)
+        session.restart(open_page=False)
+        self.assertIsNone(session.calculated_quests)
+        self.assertIsNone(session.calculated_diary)
+
     def test_group_key_and_child_are_identical_in_all_three_files(self):
         base = self._body(FILES['baseline'])
         for label in ('2005', '2006'):
