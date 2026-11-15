@@ -30,6 +30,15 @@ def inspect(session):
     return json.loads(buf.getvalue())
 
 
+def journey_frozen(session):
+    state = frozen(session)
+    state['invocation_identity'] = dict(session.invocation_identity)
+    state['journey_origin_start'] = (list(session._journey_origin_start)
+                                     if hasattr(session, '_journey_origin_start')
+                                     else None)
+    return state
+
+
 def choice_from(segment, label, choices):
     line = [row for row in segment.splitlines()
             if row.startswith('Choices:')][-1]
@@ -183,6 +192,8 @@ class TestJourneyWalk(unittest.TestCase):
                 'level': 'l1_3', 'x': 3354, 'y': 643,
                 'start': [3354, 643], 'step': 12})
             self.assertIsNone(driver.boundary['restart']['current_owner'])
+            self.assertEqual(driver.boundary['restart']['committed_overrides'],
+                             {})
             self.assertEqual(driver.boundary['restart']['quest_requests'], [])
             self.assertIsNone(driver.boundary['restart']['calculated_diary'])
             self.assertEqual(driver.boundary['restart']['calculated_diary_rows'],
@@ -194,18 +205,35 @@ class TestJourneyWalk(unittest.TestCase):
                 'start': [3354, 643], 'step': 12})
             self.assertEqual(Path(path).read_bytes(),
                              driver.boundary['document_bytes'])
+            parent_diary = io.StringIO()
+            session.print_calculated_diary(parent_diary)
             child = self._run_child(path)
             self.assertEqual(child['exit_code'], 0, child['stderr'])
             self.assertTrue(child['startup'])
             self.assertNotIn('Page ', child['startup'])
             self.assertEqual(child['speaker'], 'L0.P741_priest1')
             self.assertEqual(child['choice'], ('1', '568'))
-            self.assertEqual(child['inspect']['committed_overrides'], {
-                'Kotar_povtor': 1.0, 'L1_Svetlograd_s1_MainQuest': 1.0})
-            self.assertEqual(len(child['inspect']['quest_requests']), 2)
+            passive = {key: child['passive'][key] for key in PROGRESS_KEYS}
+            final = {key: child['inspect'][key] for key in PROGRESS_KEYS}
+            self.assertEqual(passive, earned)
+            self.assertEqual(final, earned)
+            self.assertEqual(child['passive']['identity']['level'], 'l1_2')
+            self.assertEqual(child['passive']['identity']['entry_point'], {
+                'name': 'L1_2_e_L1_3', 'x': 309, 'y': 51,
+                'direction': 3, 'source_level': 'l1_3',
+                'script_name': 'tg_exit_L1_2.scr',
+                'target_level': 'L1_2'})
+            self.assertEqual(child['passive']['walker'], {
+                'level': 'l1_2', 'x': 3714, 'y': 463,
+                'start': [3354, 643], 'step': 12})
             self.assertEqual(child['inspect']['walker'], {
                 'level': 'l1_2', 'x': 3546, 'y': 487,
                 'start': [3354, 643], 'step': 12})
+            self.assertIn('root key=482 title=Дорога в Марвию', child['diary'])
+            self.assertIn('child key=483 title=Шурба-Хал живет в Марвии.',
+                          child['diary'])
+            self.assertIn('date=11.05.1124', child['diary'])
+            self.assertIn(parent_diary.getvalue().strip(), child['diary'])
 
     def _run_child(self, path):
         env = {**os.environ, 'PYTHONPATH': os.path.join(ROOT, 'replay')}
@@ -236,6 +264,12 @@ class TestJourneyWalk(unittest.TestCase):
         try:
             until(lambda line: 'Walker: x=3714 y=463' in line)
             startup = ''.join(lines)
+            proc.stdin.write('inspect\n')
+            proc.stdin.flush()
+            until(lambda line: '{"identity"' in line)
+            passive = next(json.loads(line[line.index('{'):])
+                           for line in reversed(lines)
+                           if '{"identity"' in line)
             proc.stdin.write('speakers\n')
             proc.stdin.flush()
             speaker_line = until(
@@ -252,17 +286,23 @@ class TestJourneyWalk(unittest.TestCase):
             proc.stdin.write('choose %s\n' % choice[0])
             proc.stdin.flush()
             until(lambda line: 'Closed without a page' in line)
-            proc.stdin.write('inspect\nquit\n')
+            proc.stdin.write('inspect\n')
+            proc.stdin.flush()
+            until(lambda line: '{"identity"' in line)
+            final = next(json.loads(line[line.index('{'):])
+                         for line in reversed(lines)
+                         if '{"identity"' in line)
+            mark = len(lines)
+            proc.stdin.write('diary\nquit\n')
             proc.stdin.flush()
             until(lambda line: 'Session closed' in line)
+            diary = ''.join(lines[mark:])
             proc.wait(timeout=60)
             stderr = proc.stderr.read()
-            inspections = [json.loads(line[line.index('{'):])
-                           for line in lines if '{"identity"' in line]
-            self.assertTrue(inspections)
             return {'exit_code': proc.returncode, 'stderr': stderr,
                     'startup': startup, 'speaker': speaker,
-                    'choice': choice, 'inspect': inspections[-1]}
+                    'choice': choice, 'passive': passive,
+                    'inspect': final, 'diary': diary}
         finally:
             if proc.poll() is None:
                 proc.kill()
@@ -300,19 +340,52 @@ class TestJourneyWalk(unittest.TestCase):
 
             class Driver:
                 stage = 0
+                mark = 0
+                speaker = None
+
+                def _take(self):
+                    text = out.getvalue()
+                    segment = text[self.mark:]
+                    self.mark = len(text)
+                    return segment
 
                 def readline(self):
+                    seg = self._take()
                     if self.stage == 0:
-                        boundary['before'] = frozen(session)
+                        boundary['before'] = journey_frozen(session)
                         self.stage = 1
                         return 'load %s\n' % path
                     if self.stage == 1:
-                        boundary['after_fault'] = frozen(session)
+                        boundary['after_fault'] = journey_frozen(session)
+                        boundary['after_fault_bytes'] = Path(path).read_bytes()
                         self.stage = 2
                         return 'load %s\n' % path
                     if self.stage == 2:
-                        boundary['after_retry'] = frozen(session)
+                        boundary['after_retry'] = journey_frozen(session)
                         self.stage = 3
+                        return 'speakers\n'
+                    if self.stage == 3:
+                        line = next(row for row in seg.splitlines()
+                                    if 'person=L0.P741_priest1' in row)
+                        self.speaker = re.search(
+                            r'select=speaker (\S+)', line).group(1)
+                        self.stage = 4
+                        return 'go %s\n' % self.speaker
+                    if self.stage == 4:
+                        self.stage = 5
+                        return 'open\n'
+                    if self.stage == 5:
+                        assert 'Page 5224' in seg
+                        line = [row for row in seg.splitlines()
+                                if row.startswith('Choices:')][-1]
+                        ordinal, key = re.findall(
+                            r'choose (\d+)=(\d+)', line)[0]
+                        self.stage = 6
+                        return 'choose %s\n' % ordinal
+                    if self.stage == 6:
+                        assert 'Closed without a page (closed_without_page)' in seg
+                        boundary['played'] = inspect(session)
+                        self.stage = 7
                         return 'quit\n'
                     raise AssertionError('driver stage overflow')
 
@@ -324,27 +397,54 @@ class TestJourneyWalk(unittest.TestCase):
             self.assertIn('Refused: injected destination preparation failure; '
                           'state unchanged.', text)
             self.assertEqual(boundary['before'], boundary['after_fault'])
+            self.assertEqual(boundary['after_fault_bytes'], before_bytes)
             self.assertEqual(boundary['after_retry']['identity']['level'], 'l1_2')
             self.assertEqual(Path(path).read_bytes(), before_bytes)
             self.assertEqual(session.level, 'l1_2')
-            self.assertEqual((session.walker.x, session.walker.y), (3714, 463))
-            # Open-page and malformed-document refusals stay atomic.
-            session.walk_go('L0.P741_priest1', io.StringIO())
-            session.walk_open()
-            page_open = frozen(session)
+            self.assertEqual((session.walker.x, session.walker.y), (3546, 487))
+            self.assertEqual([(row['command_id'], row['reference'])
+                              for row in boundary['played']['quest_requests']],
+                             [(117440516, 'road'), (117440513, 'road')])
+            self.assertEqual([(item['kind_u32'], item['item_reference'],
+                               item['amount'])
+                              for item in boundary['played']['current_owner']['items']],
+                             [(18, 812, 1000), (25, 1019, 1)])
+            self.assertEqual(boundary['played']['calculated_diary']['roots'], [{
+                'key': 482, 'value_word': 0, 'flag_word': 1, 'selector': 255,
+                'date_words': [1124, 5, 11], 'children': [483],
+                'completed_children': [], 'end_date_words': None}])
+            # Restart to the legal l1_3 origin, then exercise each separate
+            # refusal predicate from that closed context.
+            session.walk_restart()
+            origin_state = journey_frozen(session)
             bad = os.path.join(directory, 'bad.json')
             Path(bad).write_text('{"schema":16}', encoding='utf-8')
-            try:
-                session.walk_load_journey_position(path)
-            except Exception:
-                pass
-            else:
-                self.fail('open-page journey load was admitted')
-            self.assertEqual(frozen(session), page_open)
-            with self.assertRaises(Exception):
+            with self.assertRaisesRegex(Exception, 'journey|checkpoint|missing'):
                 session.walk_load_journey_position(bad)
-            self.assertEqual(frozen(session), page_open)
-
+            self.assertEqual(journey_frozen(session), origin_state)
+            wrong = os.path.join(directory, 'wrong-entry.json')
+            document = json.loads(Path(path).read_text(encoding='utf-8'))
+            document['identity']['entry_point']['name'] = 'WRONG_ENTRY'
+            Path(wrong).write_text(json.dumps(document), encoding='utf-8')
+            with self.assertRaisesRegex(Exception, 'packaged edge|destination|'
+                                                   'geometry'):
+                session.walk_load_journey_position(wrong)
+            self.assertEqual(journey_frozen(session), origin_state)
+            resource = os.path.join(directory, 'resource.json')
+            document = json.loads(Path(path).read_text(encoding='utf-8'))
+            key = next(iter(document['resource_sha256']))
+            document['resource_sha256'][key] = '0' * 64
+            Path(resource).write_text(json.dumps(document), encoding='utf-8')
+            with self.assertRaisesRegex(Exception, 'resource identity'):
+                session.walk_load_journey_position(resource)
+            self.assertEqual(journey_frozen(session), origin_state)
+            session.walk_open()
+            page_open = journey_frozen(session)
+            with self.assertRaisesRegex(
+                    Exception, 'cannot load while a page is open'):
+                session.walk_load_journey_position(path)
+            self.assertEqual(journey_frozen(session), page_open)
+            self.assertEqual(Path(path).read_bytes(), before_bytes)
 
 if __name__ == '__main__':
     unittest.main()

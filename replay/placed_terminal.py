@@ -1544,6 +1544,9 @@ class PlacedTerminalSession(PlacedSession):
 
     def walk_load_journey_position(self, path):
         """Decode schema16 and install exact destination only after preparation."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
         payload = placed_checkpoint.read_payload(path)
         stored = placed_checkpoint.read_journey_walk_identity(payload)
         stored_identity = stored['identity']
