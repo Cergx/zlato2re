@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C245",
+  "revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2024,
+  "review_baseline": 2026,
+  "review_budget": 3,
+  "iteration_range": [
+    2025,
+    2027
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    2025,
+    2026,
+    2027
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "revision_iteration_range": [
+    2027,
+    2027
+  ],
+  "final_interval_iteration_ids": [
+    2027
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "next_iteration": 2028,
+  "next_N": 3,
+  "next_review_baseline": 2027,
+  "next_review_by": 2030,
+  "review_path": "reviews/review-RE-C245-r2.md",
+  "review_sha256": "298fdaf7fe4a04f4635615503b4fd30a409c139985e65c85094121f8635456c7",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C245/task-plan-r2.md",
+      "sha256": "bb508a694d6d7ed15bad0ac62f5f757bd50a380ef5bdc8533e36451c132d1990"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C245/iteration-reports-before-r3.md",
+      "sha256": "12fe39c8f90c6861c5e6cd8b92cd17bbe89ba5e58ac901dcc5609d62bb589fe4"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2025,
+      "iteration_id": "Iteration2025",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:07:07.394599+00:00"
+    },
+    {
+      "iteration": 2026,
+      "iteration_id": "Iteration2026",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:15:16.029568+00:00"
+    },
+    {
+      "iteration": 2027,
+      "iteration_id": "Iteration2027",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:25:00.721407+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2025,
+      "iteration_id": "Iteration2025",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "e2f572d6e256fb0c13106cc5e07023ff83f14cab8acff5d1c69a13f960a27ccb"
+    },
+    {
+      "iteration": 2026,
+      "iteration_id": "Iteration2026",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "11ade045136e79053cbfc0548fdd9dd5f942ca292801c65de064fefe477330e9"
+    },
+    {
+      "iteration": 2027,
+      "iteration_id": "Iteration2027",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "dc2d1bbc02132cd4b157205dfbe7934c1f1aefd970205900d06afd9d4eabc83d"
+    }
+  ],
+  "original_acceptance": {
+    "1": "partial: main emitted-choice writer Save now joins exact passive first-root startup, but ordinary Load remains separately earned and localized rows/root multiplicity/full diary unasserted",
+    "2": "partial: child root counts, no complete diary/state preservation pairs; literal fresh choose1",
+    "3": "partial: writer publication fault finite state/bytes/path/immediate retry accepted; reader bytes not at catch; aliasing and unnamed refusal/resource case gaps remain"
+  },
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-15T13:33:02.362514+00:00"
+}

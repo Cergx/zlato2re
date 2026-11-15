@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C245",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2024,
+  "review_baseline": 2024,
+  "review_budget": 4,
+  "iteration_range": [
+    2025,
+    2026
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2025,
+    2026
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2025,
+    2026
+  ],
+  "final_interval_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "next_iteration": 2027,
+  "next_N": 3,
+  "next_review_baseline": 2026,
+  "next_review_by": 2029,
+  "review_path": "reviews/review-RE-C245-r1.md",
+  "review_sha256": "afe2391f35669731c1d85a1e67331fc7f73ac4014ab465f3c1231d52ea0ceb71",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C245/task-plan-r1.md",
+      "sha256": "336f3353c39813c89364f0298dd809597ac02993c9a5157f3399a47c5152c287"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C245/iteration-reports-before-r2.md",
+      "sha256": "7932189482ac0cd720989b94646c3dd5f758afe6cf20ba96414081f291e97041"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2025,
+      "iteration_id": "Iteration2025",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:07:07.394599+00:00"
+    },
+    {
+      "iteration": 2026,
+      "iteration_id": "Iteration2026",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:15:16.029568+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2025,
+      "iteration_id": "Iteration2025",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "e2f572d6e256fb0c13106cc5e07023ff83f14cab8acff5d1c69a13f960a27ccb"
+    },
+    {
+      "iteration": 2026,
+      "iteration_id": "Iteration2026",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "11ade045136e79053cbfc0548fdd9dd5f942ca292801c65de064fefe477330e9"
+    }
+  ],
+  "original_acceptance": {
+    "1": "partial: exact direct decoded restore exists; emitted-choice main writer and exact passive startup join absent",
+    "2": "partial: separate useful reads/refusal/restart; child full-body/state preservation and parsed fresh choice absent",
+    "3": "partial: reached direct writer and held run reader recovery; writer live-state/reader-byte catch boundaries and named alias-free refusals incomplete"
+  },
+  "reason": "Extend existing output-driven actual-main driver into the original earned Save/decoded Load/distinct-startup lifecycle; no new outcome or generic proof campaign.",
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-15T13:24:26.763637+00:00"
+}

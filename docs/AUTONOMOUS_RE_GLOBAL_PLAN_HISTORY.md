@@ -1,3 +1,131 @@
+# Autonomous RE global plan (2026-11-15 — RE-C245 CLOSED COMPLETED; C246 r1 prepared)
+
+C245 original criteria1–3 supported at bounded direct-farewell PORT_ONLY scope.
+Five COMPLETED starts2025–2029 retained; baseline2024, finalr4/review_baseline2028/
+N3, final interval1/3, cycle5/10. No failed/interrupted IDs. Prior revisions,
+canonical reports and corrections preserved; closure range[2025,2029].
+
+Actual main parses earned choices, Saves, reaches replace fault and immediately
+retries identically, Restarts/dismisses and ordinarily Loads SAME document.
+Loaded earned state/localized diary matches; two complete bodies and three
+adjacent finite-state joins equal. Distinct actual-main startup checks exact
+identity/owner/scalars/requests/one root/rows/date; seven passive inspections bind
+each read/open/Restart, three diary bodies equal, NEW parsed action reaches12711.
+Held reader pre-catalog-call fault preserves25-key state/bytes and retries after
+exact callable restore; named wrong/malformed/resource/open guards now valid.
+2029 evidence four adjacent pairs means FOUR snapshots/THREE joins, writer16 is
+not reader25: default appends factual correction, keeps canonical bytes unchanged.
+
+Parent farewell7/7 in29.157s at2029; root16/16 in25.730s at2028. Reviewer inspected
+source/evidence/accounting, no test/game/build rerun. Full suite/schema14 info/
+broad matrix absent; native Journal/date/timing/world UNKNOWN; UNMEASURED.
+No milestone or whole-project completion; no prior partial acceptance promotion.
+
+C246 NEW spatial fresh Kotar farewell continuity r1/G5/N4, baseline/review2029,
+next2030, review by2033/before2034. Packaged points:0 walker reaches Kotar, earns
+farewell, moves to differing XY, Saves/restores exact spatial AND earned progress
+in ordinary Load/distinct --walk startup, Restarts fresh/page-free/empty then
+executes new offered play. Existing walk Save/Load guards and absent schema14 XY
+are concrete integration boundaries. Reuse staged schema12/13 geometry and strict
+farewell validation; one explicit versioned spatial profile, no schema14 widening.
+No C245 proof finalizer, broad harness, native debugger/F5/menu/heap/panel chase,
+new quest family, world serializer or full-suite prerequisite.
+
+Review reviews/review-RE-C245-r4-close.md; archives reviews/archive/RE-C245/;
+receipt LAST reviews/transitions/RE-C245-r4-to-RE-C246.receipt.json. Parent verifies
+bridge/verify-transition, aligns STATE keeping2029/history/lessons/corrections,
+activates, then ONE verified C245 reporter before C246 RE. No specialist STATE/
+status/RESULTS_RU/LOOP/product/test/evidence edit. STOP/mode/owner/roles unchanged;
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled; project_complete:false.
+Historical bytes below retained verbatim.
+
+# Autonomous RE global plan (2026-11-15 — RE-C245 r3 superseded by r4; cycle OPEN)
+
+Four COMPLETED starts2025–2028 retained; baseline2024 unchanged.
+Same-outcome revise_approach, review_baseline2028/N3; next2029, review by2031/
+before2032; cycle4/10/six ceiling starts remain. No close/reset/reporter.
+
+Earned actual-main Save/replace-fault/immediate retry now joins Restart/dismiss/
+ordinary Load of SAME document. Distinct actual-main startup checks exact closed
+identity/owner/scalars/requests/one root/localized row/date, three equal diary
+bodies, aggregate inspect equality, Restart empty and NEW parsed action to12711.
+Reader catch compares25-key frozen state/bytes then immediately retries identical
+Load after exact callable restore. Parent7/7 in29.663s and16/16 in25.730s; reviewer
+did not rerun game/tests/build.
+
+Original acceptance not fully established: resource fixture copies `valid` AFTER
+OWNER_PROFILE mutation and cannot reach farewell resource guard. Broad exceptions
+do not name refusal predicates. Joined writer counts roots without exact restored
+state/body/read-pair assertions; child's aggregate state comparison does not bind
+each read. Evidence2028 overclaims remain verbatim with explicit correction.
+One action: repair assertions in SAME lifecycle, deriving independent valid
+resource fixture/named refusals and full joined/adjacent read-state/body checks.
+No new framework, broad matrix, native probe, full suite or checkpoint-info gate.
+
+Review reviews/review-RE-C245-r3.md; preimages/disposition under
+reviews/archive/RE-C245/; ready revision reviews/transitions/RE-C245-r3-to-r4.json.
+Default verifies bridge/revision, aligns STATE keeping Iteration2028/history/
+lessons/four starts plus correction, then revise NOT activate. PORT_ONLY;
+native timing/world UNKNOWN; UNMEASURED; project_complete:false. No user-only
+blocker. STOP/mode/owner/roles unchanged. Historical bytes below retained verbatim.
+
+# Autonomous RE global plan (2026-11-15 — RE-C245 r2 superseded by r3; cycle OPEN)
+
+Three COMPLETED starts2025–2027 retained; baseline2024 unchanged.
+Revise_approach, review_baseline2027/N3; next2028, review by2030/before2031;
+cycle3/10/seven ceiling starts remain. No close/reset/reporter.
+
+Actual in-process main now parses earned farewell Choices and Saves, reaches
+os.replace publication fault with restored exact binding, frozen16-key state/
+old-byte/path preservation and immediate identical retry. A distinct main process
+consumes that document and passively checks exact identity/scalars/owner/request
+order/first root/date/pending before open. Parent farewell7/7 in27.173s and
+diary/root16/16 in25.632s; reviewer did not rerun tests/game/build/git.
+
+Original criteria1–3 remain PARTIAL: joined writer has no in-session Load;
+child root counts do not assert complete equal diary/state pairs/localized rows/
+root multiplicity; fresh choose1 is literal. Reader byte check is at run end;
+wrong/malformed comparisons retain aliases; active-page refusal is bare raises;
+resource mismatch case absent. Evidence2027 acceptance labels overstate source.
+One concrete action: finish SAME earned main lifecycle with fresh-state Load,
+catch-time state/bytes and immediate retry, named atomic refusals, exact diary/
+passive startup and Restart/new parsed play. No generic proof campaign.
+
+Review reviews/review-RE-C245-r2.md; verbatim r2/pre-r3 reports and disposition
+under reviews/archive/RE-C245/; ready revision reviews/transitions/RE-C245-r2-to-r3.json.
+Default verifies bridge/revision, aligns STATE keeping Iteration2027/history/
+lessons/all starts, then revise NOT activate. PORT_ONLY; native timing/world
+UNKNOWN; optimization UNMEASURED; project_complete:false. No required user action.
+STOP/mode/owner/roles unchanged. Existing historical bytes below retained verbatim.
+
+# Autonomous RE global plan (2026-11-15 — RE-C245 r1 superseded by r2; cycle OPEN)
+
+Two COMPLETED starts2025–2026 retained; baseline2024 unchanged.
+Revision decision revise_approach; review_baseline2026/N3; next2027,
+review by2029/before2030; cycle2/10. No close/reset/reporter.
+
+Schema14 adds bounded calculated farewell Save/decoded Load/closed startup with
+owner812/1000+1019/1, Kotar_povtor1/MainQuest1, two road requests, root482/child483
+incomplete/selector255/date11.05.1124/pending empty and localized rebuild.
+Direct exact restore, distinct actual-main startup and held run() reader-source
+fault/immediate retry are supported. Parent farewell6/6 in23.646s; no reviewer rerun.
+
+Original acceptance1–3 remains PARTIAL: literal direct writer is not emitted-choice
+main Save; child root counts do not prove exact installed state/complete diary;
+writer live-state and reader-byte refusal-boundary joins are absent; shallow
+wrong/malformed fields retain aliases; fresh choose1 is not parsed. Catalog fault
+is after decode/before real catalog call, not consumed-catalog evidence.
+One concrete action: extend existing C244 output-driven actual-main driver with
+earned Save/Load/refusal/retry and exact passive distinct-process restore, retaining
+original acceptance. No broad proof campaign or checkpoint-info prerequisite.
+
+Review reviews/review-RE-C245-r1.md; preimages and revision disposition under
+reviews/archive/RE-C245/; ready revision reviews/transitions/RE-C245-r1-to-r2.json.
+Default verifies bridge/revision, aligns STATE and applies revise, NOT activate.
+PORT_ONLY; native save/Journal/timing/world UNKNOWN; optimization UNMEASURED.
+project_complete:false; no required user action; STOP/mode/owner/roles unchanged.
+Existing historical bytes below retained verbatim.
+
 # Autonomous RE global plan (2026-11-15 — RE-C244 finalr5 CLOSED COMPLETED)
 
 Original criteria1–3 accepted at finite PORT_ONLY/in-process-main scope.

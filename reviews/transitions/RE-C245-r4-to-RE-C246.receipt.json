@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C245-r4-to-RE-C246",
+  "closed_cycle": "RE-C245",
+  "next_cycle": "RE-C246",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3 at direct farewell PORT_ONLY scope: earned actual-main Save/decoded Load, distinct closed startup, read/restart lifetime and finite atomic refusal/retry. Not spatial XY/native save parity.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C245-r4-close.md",
+  "review_sha256": "92ca6ff6df8aa8c07e5bb8a008e29b0fee8a8568195e8aa774c2ae8d4bea3ccb",
+  "next_plan_sha256": "a67cfe90227dbb8c56eea4f59a83136acd4453a60dc63ec7713782e04fb12bf9",
+  "global_plan_sha256": "c4a546dac969419616365964f3c29813f124bb2ae9ce4f5a32e5b89173b869e5",
+  "user_actions_sha256": "e691dc0a8d509d12894b22394970c114c3ee4f2c1050bad6ad1d012fd22557b9",
+  "reports_sha256": "d92f9bdb640b3c0f34cac7b4a14809eb923707c6b831b2d6d7a4e704044cb4c8",
+  "closure_path": "reviews/archive/RE-C245/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C245/task-plan-r4.md",
+      "sha256": "6cfe22493cd56019f5b138ff369c0eb9aafeb973fe21d72a36f50d3e44b00b08"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C245/iteration-reports.md",
+      "sha256": "007ef62f213f543df1b5a3c3247c2cead4554e9a755c93b0d8d4f0a355b4ef4b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C245/closure.json",
+      "sha256": "e147548988923ec152c1b93603eb82444fb227f3d9530f851acd42062cf8c966"
+    }
+  ],
+  "iteration_range": [
+    2025,
+    2029
+  ],
+  "preserved_iterations": [
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+  ],
+  "next_iteration": 2030,
+  "next_review_by": 2033,
+  "reviewer_verification_path": "reviews/archive/RE-C245/reviewer-verification-r4.json",
+  "reporter_input_paths": [
+    "reviews/review-RE-C245-r4-close.md",
+    "reviews/archive/RE-C245/closure.json",
+    "reviews/archive/RE-C245/task-plan-r4.md",
+    "reviews/archive/RE-C245/iteration-reports.md"
+  ],
+  "recommended_state_alignment": "Retain Iteration2029/full history/lessons, record C245 CLOSED COMPLETED at finite original direct-farewell PORT_ONLY criteria1–3; append evidence2029 pair-count correction (four boundaries/three joins; writer16 versus reader25). Sole NEXT C246 r1/G5/N4 next2030/review by2033, only after verified transition activation and one verified C245 reporter. New spatial XY/origin/scene integration, no native parity.",
+  "application": "Parent independently verifies bridge exact role/identity/success/actual usage/nonempty result and verify-transition, aligns STATE, activates, then dispatches ONE C245 reporter and waits before C246 RE. Specialist has not activated or modified workflow pending status.",
+  "recorded_utc": "2026-11-15T13:52:50.471511+00:00"
+}

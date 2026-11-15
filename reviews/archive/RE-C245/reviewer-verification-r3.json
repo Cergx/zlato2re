@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C245",
+  "revision": 3,
+  "decision": "revise_approach",
+  "source_review": "tests/test_farewell_checkpoint.py; replay/placed_session.py:1428-1496; replay/placed_checkpoint.py:1876-1933; evidence2025-2028",
+  "verification": "Selective source inspection and byte/hash/accounting comparison; no tests/game/build/git run",
+  "preserved_iterations": [
+    2025,
+    2026,
+    2027,
+    2028
+  ],
+  "report_body_suffix_byte_identical": true,
+  "preimages_hash_verified": true,
+  "current_plan_and_reports_metadata_match": true,
+  "factual_high_water": 2028,
+  "review_baseline": 2028,
+  "review_budget": 3,
+  "next_iteration": 2029,
+  "review_by": 2031,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "named_defects": [
+    "Resource fixture copied after valid profile mutated to OWNER_PROFILE; farewell resource guard bypassed",
+    "Negative refusal classes do not assert diagnostic names",
+    "Joined writer root counts do not assert full body/state preservation",
+    "Child aggregate inspect equality does not assert each read pair"
+  ],
+  "parent_reported_checks": {
+    "farewell": "7/7 29.663s",
+    "root": "16/16 25.730s"
+  },
+  "reviewer_reran_checks": false,
+  "cycle_closed": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-15T13:43:04.424310+00:00"
+}

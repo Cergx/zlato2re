@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C245",
+  "final_revision": 4,
+  "recorded_utc": "2026-11-15T13:52:50.445060+00:00",
+  "method": "Read-only source/evidence/accounting review plus exact bytes and SHA-256 archive/transition validation; no game, tests, builds, mutations, agents or git.",
+  "verdict": "completed",
+  "original_acceptance": {
+    "1": "supported at direct farewell PORT_ONLY scope",
+    "2": "supported within recorded finite projections",
+    "3": "supported at named preinstall/guard scope"
+  },
+  "archive_before_reset_verified": true,
+  "verbatim_archive_sha256": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C245/task-plan-r4.md",
+      "sha256": "6cfe22493cd56019f5b138ff369c0eb9aafeb973fe21d72a36f50d3e44b00b08"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C245/iteration-reports.md",
+      "sha256": "007ef62f213f543df1b5a3c3247c2cead4554e9a755c93b0d8d4f0a355b4ef4b"
+    }
+  ],
+  "iteration_ids": [
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+  ],
+  "iteration_range": [
+    2025,
+    2029
+  ],
+  "all_starts_settled": true,
+  "history_previous_bytes_preserved": true,
+  "existing_deferred_verdict_bytes_preserved": true,
+  "new_report_accounting_empty": true,
+  "next_plan": {
+    "cycle_id": "RE-C246",
+    "revision": 1,
+    "status": "active",
+    "type": "spatial fresh Kotar farewell continuity",
+    "global_milestone": "G5",
+    "baseline_iteration": 2029,
+    "review_baseline": 2029,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C245-r4-close.md"
+  },
+  "inspected_inputs": [
+    {
+      "path": "tests/test_farewell_checkpoint.py",
+      "sha256": "82b5a535f600e82b2e55e4dce900cf84dcfe4d778a00601ec7f00a1af63d9aec"
+    },
+    {
+      "path": "evidence/product-iteration-2028.json",
+      "sha256": "a5bb91af238eb9763b5c85c528a639e4d25745becf7ec93a45a7ee9e2b973115"
+    },
+    {
+      "path": "evidence/product-iteration-2029.json",
+      "sha256": "580176ba765e8b70e43de5ae8d472f0899b5824936c38865bdb46e2affcfb830"
+    },
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "a7ffa77ab3ea1b8bebf1ba5e934f99289ddf75571df302e5fa2c16a5b3d42a8b"
+    },
+    {
+      "path": "replay/placed_session.py",
+      "sha256": "3e45674217e47f155e9c24ffb706a916283e3b1b8dc2e9d87b6ff97947ce7701"
+    },
+    {
+      "path": "replay/placed_checkpoint.py",
+      "sha256": "72717cf620917912de1db518b7d8e7cde58c43c47c83047dcaba0ab4eefbe035"
+    },
+    {
+      "path": "replay/walk_admission.py",
+      "sha256": "99c74b76ee44cfa7274c1fcda1cec26f43e17129a1672e0db631aa2871e111ee"
+    }
+  ],
+  "parent_reported_verification": {
+    "2029_farewell": "7/7 OK 29.157s",
+    "2028_root": "16/16 OK 25.730s",
+    "reviewer_reran": false
+  },
+  "scope_corrections": [
+    "Joined writer16-field projection, reader and negative maps25 keys.",
+    "Four joined boundaries yield three adjacent state equality joins, not four pairs.",
+    "Reader fault occurs after decode before catalog call, not consumed-catalog fault; fault proofs in-process, startup distinct OS process."
+  ],
+  "limitations": [
+    "PORT_ONLY calculated direct farewell; schema14 stores no Player XY.",
+    "Writer/reader faults in-process; startup a distinct OS process; reader fault pre-catalog-call.",
+    "Joined writer finite16-field affected projection; reader/negative snapshots25 keys; no general whole-world state claim.",
+    "Schema14 checkpoint-info and broad malformed matrix absent; full suite unrun.",
+    "Native Journal/date/timing/world parity UNKNOWN; optimization UNMEASURED."
+  ],
+  "project_complete": false
+}

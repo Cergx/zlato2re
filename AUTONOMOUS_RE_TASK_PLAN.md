@@ -1,100 +1,96 @@
-<!-- re-plan {"cycle_id":"RE-C245","revision":1,"status":"active","type":"ordinary fresh Kotar farewell durable continuity","global_milestone":"G5","baseline_iteration":2024,"review_baseline":2024,"N":4,"latest_review":"reviews/review-RE-C244-r5-close.md"} -->
+<!-- re-plan {"cycle_id":"RE-C246","revision":1,"status":"active","type":"spatial fresh Kotar farewell continuity","global_milestone":"G5","baseline_iteration":2029,"review_baseline":2029,"N":4,"latest_review":"reviews/review-RE-C245-r4-close.md"} -->
 
-# RE-C245 r1 — Save and resume the earned farewell
+# RE-C246 r1 — Spatial fresh Kotar farewell continuity
 
-## Outcome and accounting
+## Coherent outcome and accounting
 
-One new playable outcome: ordinary fresh l1_3 Kotar farewell progress survives
-project-local Save, real decoded Load and a fresh-process startup, retaining one
-bracelet, MainQuest1, two carried requests and the same installed localized diary.
-PORT_ONLY calculated progress, not native save/world/timing parity.
+Packaged fresh l1_3 walking reaches Kotar, earns the supported farewell, and
+preserves exact Player position/origin/scene together with owner/scalars/requests/
+installed diary through ordinary Save/Load and a fresh --walk process. Restart
+returns to the packaged fresh origin with empty progress and new offered play.
+PORT_ONLY calculated spatial progress, not native landing/collision/world save.
 
-G5; baseline/review_baseline2024; N4. Next2025, review by2028/before2029.
-No C245 starts yet; hard maximum10. C244 genuinely CLOSED COMPLETED at2018–2024,
-seven starts/finalr5; its late begins2020–2022 and canonical corrections preserved.
-Review reviews/review-RE-C244-r5-close.md; closure reviews/archive/RE-C244/closure.json.
-Default must verify bridge+transition, align STATE, activate, then await one
-verified C244 reporter BEFORE C245 RE. This is not an in-cycle revision.
+G5; baseline/review_baseline2029; N4. Next2030, review by2033/before2034.
+New cycle0/10; every durable start, including failed/interrupted, counts.
 Record begin BEFORE substantive work. N is a maximum, not a quota.
+C245 CLOSED COMPLETED at2025–2029/5 starts, original bounded direct-farewell
+criteria1–3 met; final r4 and reports archived verbatim with corrections.
+Review reviews/review-RE-C245-r4-close.md. Default verifies bridge/transition,
+aligns STATE, activates and completes ONE verified C245 reporter before C246 RE.
+This is new spatial integration, NOT C245 assertion/guard/pin/count finalization.
 
-## Established inputs and necessary reuse
+## Established inputs, concrete gap and necessary reuse
 
-C244 installed root482/value0/flag1, child483 incomplete, pending empty/localized
-rows from GameClock.fresh. Joined actual main parses emitted offers, proves catalog
-refusal/retry and post-close open refusal, equal diary reads, Restart/empty/fresh.
-C235 reward is Hero812/1000 +1019/1 and MainQuest1; two road requests.
-C243 stored native keys agree but no same-run pre-close/timing comparator exists.
+walk_admission.EXERCISED includes fresh-l1-3-kotar from packaged points:0.
+walk_enable uses packaged cell centers; walk_open resolves the nearest speaker.
+C235/C244 support farewell reward/MainQuest/two requests/root482-child483;
+C245 schema14 supports direct earned Save/decoded Load/closed startup, no XY.
+Existing walk Save boundary is commander/P552/Zemfira; ordinary walk Load requires
+commander unless companion. Schema12/13 show versioned exact Player serialization
+and prepare-before-install geometry. Do not claim an observed spatial failure
+before exercising the actual consumer.
 
-Current PlacedSession._checkpoint_profile has no l1_3 profile; save refuses other
-request-bearing profiles; PlacedTerminalSession.resume clears calculated fields.
-The existing mocked base-resume test is wrapper-only, NOT decoded Load evidence.
-This cycle adds durable behavior; it does not relabel those old tests.
+Reuse replay/placed_terminal.py, replay/placed_session.py,
+replay/placed_checkpoint.py, replay/walk_admission.py, current scene/Player,
+producer/nearest rules, farewell decoder/catalog and the existing output-driven
+driver/snapshot patterns in tests/test_farewell_checkpoint.py and
+tests/test_placed_terminal.py. Inspect concrete configured legacy save/movement
+code read-only as leads before implementing an already-existing subsystem; no
+legacy behavior is authority. No second serializer/harness convention.
 
-Inspect concrete existing checkpoint code first: replay/placed_session.py,
-replay/placed_terminal.py, replay/placed_checkpoint.py, replay/kotar_checkpoint.py,
-tests/test_kotar_terminal_checkpoint.py and current checkpoint consumers. The older
-Kotar serializer has different closed phase/script/clock assumptions: reuse only
-compatible typed fields/path/atomic/source-binding patterns, never fabricate
-Kotar_povtor or an active clock to pass it. Follow read-only configured legacy
-reference policy where concrete subsystem leads exist. No second serializer
-convention or generic new framework. A bounded explicit profile/version is allowed
-because this newly integrated system needs it; retain unrelated profile contracts.
+## Dependent work / checkpoints
 
-## Dependent work/checkpoints
+1. Exercise actual --walk fresh l1_3 from its packaged producer, reach Kotar via
+   supported movement and emitted speaker/Choices, earn farewell, then move to a
+   different reachable XY. Bind exact origin/scene/lattice/identity and supported
+   earned-state inputs needed by persistence. No manual anchor or remote speaker.
+2. Add one explicit versioned spatial-farewell profile using existing strict
+   farewell validation and staged walker preparation. Preserve direct schema14;
+   never reinterpret its absent XY as a saved position. Save only representable
+   closed progress; decode and prepare scene/Player/diary before live installation.
+   Wire ordinary walking Save, Load, checkpoint-only startup and Restart together.
+3. In the SAME ordinary route, Save earned spatial A, change to differing reachable
+   XY/state, Load A and inspect exact spatial/progress equality. A distinct actual
+   --walk startup consumes A before open and shows the same XY/progress/diary.
+   Diary/open and further movement must not duplicate reward/request/root.
+   Restart is packaged fresh/page-free, clears progress, then reaches Kotar and
+   executes a NEW emitted offered action.
+4. Reach one geometry/source preparation failure after real decoding, preserve
+   declared affected live state/Player/scene/origin/path and bytes at terminal
+   catch, restore exact callable before raise, retry identical Load immediately
+   in the same held process. Assert changed consumer and directly affected
+   contracts once after final edits. Local repairs/dependencies need no review.
 
-1. Bind the actual earned close's required identity, owner, committed scalars,
-   ordered ledger, calculated roots/diary/date and source dependencies to existing
-   writer/reader/startup callers. Observe existing refusal through the intended
-   terminal path once; no fabricated input state as the acceptance route.
-2. Implement coherent writer/reader parity for that settled close. Validate finite
-   supported state and resources before publication/install. Rebuild localized
-   rows from retained supported data/catalog before touching live handles; do not
-   replay rewards/requests or re-enqueue the cumulative ledger on restore.
-3. Exercise ordinary Save and Load plus a DIFFERENT process using actual main
-   --resume-checkpoint. Preserve closed state before any optional open; do not let
-   unconditional auto-open discard/refuse the otherwise valid closed restore.
-   Consume restored diary/inventory/scalars; verify source-derived reentry refusal,
-   Restart/empty/fresh offered play. Include writer/read source faults below.
-4. Run only changed consumer/uncertain-edge regressions and directly affected
-   existing contracts once; record scope/time honestly. No mandatory full terminal
-   suite or broad all-file/pin/mutation campaign. Review early when outcome met.
+## Observable intended-consumer acceptance
 
-## Observable acceptance
+1. Actual packaged fresh walker, nearest Kotar and parsed farewell choices earn
+   one bracelet1019, owner812x1000, MainQuest1, two exact road requests and the same
+   localized root482/child483/incomplete/date/pending-empty diary; movement works
+   after close without losing or reapplying them.
+2. Ordinary Save/real decoded Load restores exact saved level/Player XY/step/
+   packaged origin plus identity/owner/scalars/requests/root/rows. Distinct actual
+   --walk process restores the SAME document before open; no implicit teleport
+   substitution or auto-open. Restart restores fresh packaged origin/page-free/
+   empty progress and NEW parsed offered play works. Existing direct schema14 and
+   schema12/13 startup/Restart semantics remain unchanged.
+3. Named active-page/unsupported-spatial refusal and reached preinstall source/
+   geometry fault preserve declared finite affected state, receiver geometry,
+   path and file bytes. Immediate identical Load retry succeeds without harness
+   rollback/seeding; no general malformed/file-pin/mutation framework required.
 
-1. Earn via emitted Choices in ordinary actual main, Save at the closed boundary;
-   a real decoded Load from differing fresh state and a distinct-process startup
-   restore the same identity, owner812/1000 +1019/1, MainQuest1, exact two requests,
-   calculated root482/child483 incomplete/pending empty and equal complete diary
-   readout/date. Inspect before auto-open; no wrapper mock or manually seeded owner.
-2. In the resumed intended consumer, repeated diary reads are equal and state-
-   preserving; attempted open produces the supported no-dialogue refusal without
-   duplicate reward/request/root/child. Restart clears restored progress/diary,
-   returns fresh Kotar, and a NEW currently emitted offered action is executed.
-   Existing contexts retain their own startup identity/Restart semantics.
-3. At one reached writer prepublication fault old checkpoint bytes/path/live state
-   remain unchanged; immediate identical Save retry publishes one valid document.
-   At one real decoded reader/source preparation fault, declared finite affected
-   state and checkpoint bytes remain unchanged after terminal catch; exact callable
-   restored BEFORE raise; immediate identical Load retry succeeds in the same held
-   process, without status/rollback/restart. Wrong profile/resource/malformed or
-   open-page refusal stays named and atomic. Compare declared keys including empty
-   handles, not two equally incomplete observed maps.
+## Boundaries / review / continuation
 
-## Boundaries, review and continuation
-
-No native save writer/parser relaxation, F5/menu-save/debugger/INT3/heap/panel chase,
-new world serializer, global quest-family support, inventory/equipment/trade engine,
-artificial second close or fixture-only finalizer. No need to prove every schema.
-Preserve C244 close-only delta/no-op/snapshot/Restart, C235 mixed reward, P551
-request-only and all unrelated checkpoint/source/refusal contracts. Adapt obsolete
-wrapper-only expectations only when the new supported profile changes the contract;
-do not silently weaken incompatible-profile clearing/refusal.
-
-Project-root writes only; authoritative/legacy immutable; no runtime copy/input.
-Native Journal/timing/date/world parity UNKNOWN; optimization UNMEASURED.
-project_complete:false. STOP/mode/owner/roles/sole OMP driver unchanged; only operator
-clears STOP. No user-only blocker. UA-C023-ATTACH optional/deferred;
-UA-OMO-VERSION fulfilled. Review at N, achieved outcome, material invalidation/
-protected-file need, repeated equivalent failure without useful alternative or
-safety stop. Default may follow required dependencies/repair local harnesses
-within this outcome without reviewing each obstacle; max10 unique starts.
+No native save parser relaxation, schema14 widening, synthetic landing adjustment,
+new quest family, commerce/combat/world serializer, checkpoint-info convenience,
+F5/menu-save/WOW64-debugger/heap/panel chase or full-suite prerequisite.
+Reuse captured native fresh-start/cell-center observations; these do not prove
+native collision/navigation/landing or native spatial checkpoint parity.
+Project-local writes only; configured authoritative/legacy roots immutable.
+No game/runtime/input needed for this port outcome; no runtime copy.
+Native Journal/date/timing/world parity UNKNOWN; optimization UNMEASURED.
+project_complete:false. No whole milestone complete. STOP/mode/owner/roles and
+sole OMP driver unchanged; only operator clears STOP. No user-only prerequisite.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+Review at N, achieved outcome, material route/scope invalidation, protected-file
+need, equivalent failures without useful in-plan alternative or safety stop.
+No review per local obstacle; hard max10 unique substantive starts.

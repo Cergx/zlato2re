@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C245",
+  "final_revision": 4,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3 at direct farewell PORT_ONLY scope: earned actual-main Save/decoded Load, distinct closed startup, read/restart lifetime and finite atomic refusal/retry. Not spatial XY/native save parity.",
+  "project_complete": false,
+  "baseline_iteration": 2024,
+  "review_baseline": 2028,
+  "review_budget": 3,
+  "iteration_range": [
+    2025,
+    2029
+  ],
+  "counted_iterations": 5,
+  "cycle_started_iterations": 5,
+  "cycle_started_iteration_ids": [
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2025,
+      "iteration_id": "Iteration2025",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:07:07.394599+00:00"
+    },
+    {
+      "iteration": 2026,
+      "iteration_id": "Iteration2026",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:15:16.029568+00:00"
+    },
+    {
+      "iteration": 2027,
+      "iteration_id": "Iteration2027",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:25:00.721407+00:00"
+    },
+    {
+      "iteration": 2028,
+      "iteration_id": "Iteration2028",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:34:27.881830+00:00"
+    },
+    {
+      "iteration": 2029,
+      "iteration_id": "Iteration2029",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:43:54.267578+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2025,
+      "iteration_id": "Iteration2025",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "e2f572d6e256fb0c13106cc5e07023ff83f14cab8acff5d1c69a13f960a27ccb"
+    },
+    {
+      "iteration": 2026,
+      "iteration_id": "Iteration2026",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "11ade045136e79053cbfc0548fdd9dd5f942ca292801c65de064fefe477330e9"
+    },
+    {
+      "iteration": 2027,
+      "iteration_id": "Iteration2027",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "dc2d1bbc02132cd4b157205dfbe7934c1f1aefd970205900d06afd9d4eabc83d"
+    },
+    {
+      "iteration": 2028,
+      "iteration_id": "Iteration2028",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "6d5aad55e076999214670113a556bc55ce31992e849c2f42bf8fc3edd6b06447"
+    },
+    {
+      "iteration": 2029,
+      "iteration_id": "Iteration2029",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "d8945144b1d7d827d1a95e08ce8273c432c2d6861c80d07e5ff1b88c06c928a2"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "final_interval_iteration_ids": [
+    2029
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 5,
+  "outcome": "Earned fresh Kotar farewell survives project-local Save, real decoded differing-state Load and distinct production-main closed startup; exact owner/scalars/requests/localized diary retained, reads/open preserve, Restart clears and new offered action executes; reached writer/reader faults retry identically.",
+  "criteria": {
+    "1": "supported exact earned/loaded/restored direct farewell state and localized diary",
+    "2": "supported complete equal diary bodies, finite adjacent state joins, closed open refusal, Restart/empty/new parsed play",
+    "3": "supported reached writer/reader preinstall faults with exact restoration and immediate identical retry; independent named wrong/malformed/resource/open guards"
+  },
+  "limits": [
+    "PORT_ONLY calculated direct farewell; schema14 stores no Player XY.",
+    "Writer/reader faults in-process; startup a distinct OS process; reader fault pre-catalog-call.",
+    "Joined writer finite16-field affected projection; reader/negative snapshots25 keys; no general whole-world state claim.",
+    "Schema14 checkpoint-info and broad malformed matrix absent; full suite unrun.",
+    "Native Journal/date/timing/world parity UNKNOWN; optimization UNMEASURED."
+  ],
+  "corrections": "Earlier optimistic claims/corrections remain verbatim. Evidence2029 four adjacent pairs means four boundaries/three equality joins; reader25-key projection must not be attributed to joined writer16 fields.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C245/task-plan-r4.md",
+      "sha256": "6cfe22493cd56019f5b138ff369c0eb9aafeb973fe21d72a36f50d3e44b00b08"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C245/iteration-reports.md",
+      "sha256": "007ef62f213f543df1b5a3c3247c2cead4554e9a755c93b0d8d4f0a355b4ef4b"
+    }
+  ],
+  "review_path": "reviews/review-RE-C245-r4-close.md",
+  "reviewer_verification_path": "reviews/archive/RE-C245/reviewer-verification-r4.json",
+  "successor": {
+    "cycle_id": "RE-C246",
+    "revision": 1,
+    "global_milestone": "G5",
+    "type": "spatial fresh Kotar farewell continuity",
+    "N": 4,
+    "baseline_iteration": 2029,
+    "review_baseline": 2029
+  },
+  "successor_next_iteration": 2030,
+  "successor_review_by": 2033,
+  "recorded_utc": "2026-11-15T13:49:49.419026+00:00"
+}

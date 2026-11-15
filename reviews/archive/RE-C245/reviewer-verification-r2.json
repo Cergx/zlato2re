@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C245",
+  "decision": "revise_approach",
+  "method": "read-only source/evidence inspection and byte/hash preservation; no tests/game/build/git",
+  "review_path": "reviews/review-RE-C245-r2.md",
+  "preserved_iterations": [
+    2025,
+    2026,
+    2027
+  ],
+  "iteration_range": [
+    2025,
+    2027
+  ],
+  "checks": {
+    "verbatim_plan_and_report_archives": true,
+    "all_start_report_bytes_preserved": true,
+    "original_acceptance_and_boundaries_bytes_preserved": true,
+    "global_deferred_history_unchanged": true,
+    "history_prepend_preserves_all_old_bytes": true,
+    "workflow_status_unchanged": true,
+    "state_unchanged": true,
+    "same_cycle_baseline_retained": true,
+    "preserved_ids_exact": [
+      2025,
+      2026,
+      2027
+    ],
+    "all_write_paths_guarded": true
+  },
+  "inspected_paths": [
+    "tests/test_farewell_checkpoint.py",
+    "replay/placed_session.py",
+    "replay/placed_terminal.py",
+    "evidence/product-iteration-2025.json",
+    "evidence/product-iteration-2026.json",
+    "evidence/product-iteration-2027.json"
+  ],
+  "parent_reported_tests": "farewell7/7 in27.173s; diary/root16/16 in25.632s; reviewer did not rerun",
+  "recorded_utc": "2026-11-15T13:33:02.362514+00:00"
+}

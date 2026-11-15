@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C245",
+  "revision": 3,
+  "successor_revision": 4,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2024,
+  "review_baseline": 2027,
+  "review_budget": 3,
+  "iteration_range": [
+    2025,
+    2028
+  ],
+  "revision_iteration_range": [
+    2028,
+    2028
+  ],
+  "cycle_started_iterations": 4,
+  "cycle_started_iteration_ids": [
+    2025,
+    2026,
+    2027,
+    2028
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2028
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "next_iteration": 2029,
+  "next_N": 3,
+  "next_review_baseline": 2028,
+  "next_review_by": 2031,
+  "review_path": "reviews/review-RE-C245-r3.md",
+  "review_sha256": "8d22f9dc8f795960f08b994365ac5efe8d7057cb6b7c4243bf697c2088b009e2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C245/task-plan-r3.md",
+      "sha256": "9bae97517e52c7b07509ea0a08fbbfc250ab255a2cb5f09c7b8a57045c3f9a5d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C245/iteration-reports-before-r4.md",
+      "sha256": "1aedaa496292271f5ed4961f32a7171fdf81d6b1b751a132a970a396b307c329"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2025,
+      "iteration_id": "Iteration2025",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:07:07.394599+00:00"
+    },
+    {
+      "iteration": 2026,
+      "iteration_id": "Iteration2026",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:15:16.029568+00:00"
+    },
+    {
+      "iteration": 2027,
+      "iteration_id": "Iteration2027",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:25:00.721407+00:00"
+    },
+    {
+      "iteration": 2028,
+      "iteration_id": "Iteration2028",
+      "cycle_id": "RE-C245",
+      "started_utc": "2026-11-15T13:34:27.881830+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2025,
+      "iteration_id": "Iteration2025",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "e2f572d6e256fb0c13106cc5e07023ff83f14cab8acff5d1c69a13f960a27ccb"
+    },
+    {
+      "iteration": 2026,
+      "iteration_id": "Iteration2026",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "11ade045136e79053cbfc0548fdd9dd5f942ca292801c65de064fefe477330e9"
+    },
+    {
+      "iteration": 2027,
+      "iteration_id": "Iteration2027",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "dc2d1bbc02132cd4b157205dfbe7934c1f1aefd970205900d06afd9d4eabc83d"
+    },
+    {
+      "iteration": 2028,
+      "iteration_id": "Iteration2028",
+      "cycle_id": "RE-C245",
+      "outcome": "completed",
+      "body_sha256": "6d5aad55e076999214670113a556bc55ce31992e849c2f42bf8fc3edd6b06447"
+    }
+  ],
+  "original_acceptance": {
+    "1": "Lifecycle supported; exact joined restored state and complete writer bodies not asserted",
+    "2": "Exact startup and fresh parsed play supported; per-read state pairs incomplete",
+    "3": "Recovery supported; resource negative inherits wrong profile; refusal guards unnamed"
+  },
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-15T13:43:04.424310+00:00"
+}
