@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C246",
+  "revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2029,
+  "review_baseline": 2030,
+  "review_budget": 3,
+  "iteration_range": [
+    2030,
+    2031
+  ],
+  "revision_iteration_range": [
+    2031,
+    2031
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2030,
+    2031
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2031
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "next_iteration": 2032,
+  "next_N": 3,
+  "next_review_baseline": 2031,
+  "next_review_by": 2034,
+  "review_path": "reviews/review-RE-C246-r2.md",
+  "review_sha256": "17d8030394004745539e54b1661392620ed5b9dd34ba26c5c755c472dd85ed09",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C246/task-plan-r2.md",
+      "sha256": "79403c1f901221c7a7d4647579a440d34b31995c950303c75f9ca158b7c91adf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C246/iteration-reports-before-r3.md",
+      "sha256": "ea67991fc0f55b9fc2c168d395d1803ae4d9861b9572993b9d9e2a8e8af1e79e"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2030,
+      "iteration_id": "Iteration2030",
+      "cycle_id": "RE-C246",
+      "started_utc": "2026-11-15T15:05:57.133200+00:00"
+    },
+    {
+      "iteration": 2031,
+      "iteration_id": "Iteration2031",
+      "cycle_id": "RE-C246",
+      "started_utc": "2026-11-15T15:16:55.114869+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2030,
+      "iteration_id": "Iteration2030",
+      "cycle_id": "RE-C246",
+      "outcome": "completed",
+      "body_sha256": "ef47c3904d11b8bf0de4859631eeb5ab9ee8b3d6589be917e47ba4de0d510782"
+    },
+    {
+      "iteration": 2031,
+      "iteration_id": "Iteration2031",
+      "cycle_id": "RE-C246",
+      "outcome": "completed",
+      "body_sha256": "aa5af8aabca66946c3a03e54e908d538fef947e7071d36ca3abec6403704034b"
+    }
+  ],
+  "original_acceptance": {
+    "1": "substantial earn/move/saved==loaded support; exact ordered requests/full root expected record unasserted in spatial route",
+    "2": "partial: same-document startup and adjacent inspections supported; exact identity/full owner/root/rows-to-writer and immediate page-free/empty Restart assertions incomplete",
+    "3": "ordinary pre-catalog held Load fault/29-key equality/immediate retry supported; active-page Save file pair absent; scene IDs present, Player ID absent"
+  },
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-15T15:26:45.229248+00:00"
+}

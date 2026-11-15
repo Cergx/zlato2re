@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "plan_revision_disposition",
+  "status": "superseded",
+  "cycle_id": "RE-C246",
+  "revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2029,
+  "review_baseline": 2029,
+  "review_budget": 4,
+  "iteration_range": [
+    2030,
+    2030
+  ],
+  "revision_iteration_range": [
+    2030,
+    2030
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2030
+  ],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "final_interval_iteration_ids": [
+    2030
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "next_iteration": 2031,
+  "next_N": 3,
+  "next_review_baseline": 2030,
+  "next_review_by": 2033,
+  "review_path": "reviews/review-RE-C246-r1.md",
+  "review_sha256": "866aab4d8c6e2304bb25ad1b94e6c0568341c4db3169d56b0fc31668558d044e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C246/task-plan-r1.md",
+      "sha256": "a67cfe90227dbb8c56eea4f59a83136acd4453a60dc63ec7713782e04fb12bf9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C246/iteration-reports-before-r2.md",
+      "sha256": "4ee7c8989853c96cca8213d8c298c23c5f28afa7d7f0c56207bc4a53d72d4d8f"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2030,
+      "iteration_id": "Iteration2030",
+      "cycle_id": "RE-C246",
+      "started_utc": "2026-11-15T15:05:57.133200+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2030,
+      "iteration_id": "Iteration2030",
+      "cycle_id": "RE-C246",
+      "outcome": "completed",
+      "body_sha256": "ef47c3904d11b8bf0de4859631eeb5ab9ee8b3d6589be917e47ba4de0d510782"
+    }
+  ],
+  "original_acceptance": {
+    "1": "partial: offered earn/movement exercised, exact joined progress/body comparisons absent",
+    "2": "partial: actual distinct startup geometry supported, same ordinary document and full progress comparisons absent",
+    "3": "partial: direct post-decode pre-catalog restoration/retry supported, ordinary catch/frozen state and named-refusal preservation incomplete"
+  },
+  "closed_cycle_reporter_inputs": null,
+  "recorded_utc": "2026-11-15T15:16:30.652686+00:00"
+}

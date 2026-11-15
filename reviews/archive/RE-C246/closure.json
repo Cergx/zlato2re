@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C246",
+  "final_revision": 3,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3, finite PORT_ONLY spatial farewell continuity: exact earned/saved/loaded progress+geometry; same-document distinct --walk startup; fresh Restart/play; reached ordinary pre-catalog Load fault/immediate retry and named direct refusal/state/file pairs.",
+  "project_complete": false,
+  "baseline_iteration": 2029,
+  "review_baseline": 2031,
+  "review_budget": 3,
+  "iteration_range": [
+    2030,
+    2032
+  ],
+  "counted_iterations": 3,
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    2030,
+    2031,
+    2032
+  ],
+  "durable_starts": [
+    {
+      "iteration": 2030,
+      "iteration_id": "Iteration2030",
+      "cycle_id": "RE-C246",
+      "started_utc": "2026-11-15T15:05:57.133200+00:00"
+    },
+    {
+      "iteration": 2031,
+      "iteration_id": "Iteration2031",
+      "cycle_id": "RE-C246",
+      "started_utc": "2026-11-15T15:16:55.114869+00:00"
+    },
+    {
+      "iteration": 2032,
+      "iteration_id": "Iteration2032",
+      "cycle_id": "RE-C246",
+      "started_utc": "2026-11-15T15:27:32.035981+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 2030,
+      "iteration_id": "Iteration2030",
+      "cycle_id": "RE-C246",
+      "outcome": "completed",
+      "body_sha256": "ef47c3904d11b8bf0de4859631eeb5ab9ee8b3d6589be917e47ba4de0d510782"
+    },
+    {
+      "iteration": 2031,
+      "iteration_id": "Iteration2031",
+      "cycle_id": "RE-C246",
+      "outcome": "completed",
+      "body_sha256": "aa5af8aabca66946c3a03e54e908d538fef947e7071d36ca3abec6403704034b"
+    },
+    {
+      "iteration": 2032,
+      "iteration_id": "Iteration2032",
+      "cycle_id": "RE-C246",
+      "outcome": "completed",
+      "body_sha256": "251053800101c91057849a2d6975cb190e57de26b1c0116f1719c0f70eb42a0b"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "final_interval_iteration_ids": [
+    2032
+  ],
+  "final_interval_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "outcome": "Exact fresh-l1_3 farewell progress and spatial position survive ordinary Save/decoded Load and distinct same-document --walk startup, with fresh Restart/new offered play and finite atomic refusal/retry.",
+  "criteria": {
+    "1": "supported: packaged walk/parsed farewell/exact earned owner/scalars/ordered requests/root/rows retained after movement",
+    "2": "supported: same-document writer Load and distinct child portable identity/owner/root/rows/body equal; fresh Restart and new emitted play",
+    "3": "supported: ordinary held Load source-fault detached31-key state/bytes and exact immediate retry; named direct Save/schema14-Load file/state pairs"
+  },
+  "limits": [
+    "PORT_ONLY; no native landing/collision/Journal/date/timing/world-save parity.",
+    "Writer/fault in-process; startup distinct OS process. Fault is pre-catalog-call after decode, not consumed-catalog or geometry.",
+    "Writer read-state pairs not exhaustive; child four pre-Restart snapshots yield three equality joins.",
+    "Refusal probes use direct methods, not ordinary dispatch.",
+    "No blanket schema12/13 completion; full suite unrun; optimization UNMEASURED."
+  ],
+  "corrections": [
+    "FROZEN_KEYS AST count31, not canonical reported29.",
+    "Empty localized diary rows are[], not null. Default appends correction, preserving evidence/report bodies."
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C246/task-plan-r3.md",
+      "sha256": "1b05c3963efad451e48c6b5da000642a2871821c4ca7f00f91559b3ab5c6570f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C246/iteration-reports.md",
+      "sha256": "81b9a06b8150d9764cc92b54c9636f9e75b62ab70333b6246becf380795489e0"
+    }
+  ],
+  "review_path": "reviews/review-RE-C246-r3-close.md",
+  "reviewer_verification_path": "reviews/archive/RE-C246/reviewer-verification-r3.json",
+  "successor": {
+    "cycle_id": "RE-C247",
+    "revision": 1,
+    "global_milestone": "G4",
+    "N": 4,
+    "baseline_iteration": 2032,
+    "review_baseline": 2032,
+    "outcome": "First sourced packaged post-farewell l1_3 area handoff carries progress into destination speaker/actual offered response"
+  },
+  "successor_next_iteration": 2033,
+  "successor_review_by": 2036,
+  "recorded_utc": "2026-11-15T15:36:56.343559+00:00"
+}

@@ -1,3 +1,103 @@
+# Autonomous RE global plan (2026-11-15 — RE-C246 r3 CLOSED COMPLETED; C247 prepared)
+
+All THREE COMPLETED2030–2032 starts/reports retained, baseline2029, final
+review_baseline2031/N3, final interval1/3, cycle3/10, no failed/interrupted IDs,
+seven ceiling starts unused. Original spatial-farewell criteria1–3 supported
+PORT_ONLY: exact earned/saved/decoded loaded progress/geometry, SAME ordinary
+writer document into distinct --walk child with full portable identity/owner/
+ordered requests/root/rows and rooted diary-body join, fresh Restart/new emitted
+play, reached ordinary pre-catalog Load fault with exact restoration and
+immediate retry, named direct refusal/state/file pairs. No product change2032.
+
+Corrections for default: AST FROZEN_KEYS count31, not29; empty localized rows
+are[], not null. Four child pre-Restart snapshots give THREE equality joins.
+No exhaustive writer read-state pairs, consumed-catalog/geometry fault or native
+landing/collision/Journal/date/timing/world-save parity. Parent3/3 29.213s,
+23/23 52.593s,3/3 14.478s; reviewer reads/status/AST/hash only, no test/game/
+research reruns. Optimization UNMEASURED; project_complete:false.
+
+Archive final r3/REPORTS verbatim before reset; closure[2030,2032].
+reviews/review-RE-C246-r3-close.md and
+reviews/transitions/RE-C246-r3-to-RE-C247.receipt.json document close and handoff.
+C247 r1/G4/N4 baseline/review_baseline2032, next2033/review by2036/before2037.
+NEW outcome: one exact post-farewell l1_3 packaged outgoing edge into a supported
+destination, retaining owner/scalars/requests/diary, then actual destination
+speaker/new emitted reply. Acquire required edge/entry/scene/speaker producers
+before caller change; existing staged travel target admission is the concrete
+boundary. No presumed destination, invented landing/page/radius, native automatic
+trigger claim, checkpoint/schema16/world save, return trip or proof finalizer.
+One joined ordinary consumer plus reached preinstall source fault/immediate retry.
+If unsupported, acquire exact controlled blocker and close honestly, not all-game
+impossibility. Background work first; native only for necessary named contract
+under live operator-away gates. No whole milestone complete.
+
+Parent verifies bridge and transition, aligns STATE2032/history/lessons plus
+count/empty-row corrections, activates, then waits for ONE verified C246 reporter
+before C247 RE. STOP/mode/owner/roles/sole OMP driver unchanged; no required user
+assistance; UA-C023-ATTACH optional, UA-OMO-VERSION fulfilled.
+
+# Autonomous RE global plan (2026-11-15 — RE-C246 r2 superseded; same-cycle r3)
+
+C246 remains OPEN at2031; both COMPLETED2030–2031 retained, cycle2/10.
+Baseline2029 unchanged, r2 interval1/3; r3/G5/N3 review_baseline2031,
+next2032/review by2034/before2035, eight ceiling starts remain. No failed or
+interrupted IDs; no close/reset/reporter. Original spatial-farewell outcome.
+
+2031 supports saved==loaded frozen progress/geometry, SAME ordinary writer
+document into distinct production child, four equal pre-restart child inspections,
+and reached held ordinary Load pre-catalog fault with detached29-key state/bytes,
+exact callable restoration and immediate identical retry. No product change.
+Still missing original exact child identity/full root/full rows/full owner join
+and diary body equality to writer, exact ordered request/root expectation,
+immediate Restart page-free/empty owner/scalars/rows/receipts, and active-page Save
+file-preservation pair. Scene/origin IDs present, Player ID absent. Evidence2031
+overclaims those predicates; default appends correction preserving canonical bytes.
+
+One connected repair in existing test using inherited finite snapshot/Driver/
+print_inspect and direct-schema14 exact expectations; no new acquisition/profile/
+framework/fault scope. Parent reports3/3 32.698s,23/23 65.077s,3/3 14.548s;
+reviewer read/status only, no reruns. PORT_ONLY; native parity UNKNOWN;
+optimization UNMEASURED; project_complete:false. Repeated optimistic acceptance
+prose is the bottleneck, not missing inputs.
+
+Verbatim final r2/pre-r3 reports/global/actions archived with revision2 disposition,
+cycle_closed:false and range[2030,2031]/interval[2031,2031]. Ready receipt LAST
+reviews/transitions/RE-C246-r2-to-r3.json. Parent verifies bridge/verify-revision,
+aligns STATE2031/history/lessons and applies revise NOT activate. No reporter.
+STOP/mode/owner/roles/sole OMP driver unchanged; no required user assistance.
+
+# Autonomous RE global plan (2026-11-15 — RE-C246 r1 superseded; same-cycle r2)
+
+C246 remains OPEN, baseline2029, one COMPLETED start2030; r1 interval1/4,
+cycle1/10, nine ceiling starts remain, no failed/interrupted IDs. r2/G5/N3,
+review_baseline2030, next2031/review by2033/before2034. No close/reset/reporter.
+Original spatial-farewell outcome and criteria1–3 retained, not accepted yet.
+
+Schema15 envelopes schema14 plus exact spatial fields/SEF; ordinary run() earns,
+moves3414, Saves2183B, moves3378, Loads, Restarts3354 and executes fresh parsed
+play. Distinct production --walk startup checks saved geometry/page-free/resumed.
+Direct post-decode/pre-catalog fault restores binding and retries. Exact full
+progress/diary/preservation claims exceed current token/count/aliased predicates;
+fault bypasses terminal catch. Reviewer findings in review-RE-C246-r1.md.
+
+One same-route repair: inherited frozen finite projection plus spatial receivers,
+exact earned/Load/child progress and full diary bodies, SAME ordinary document,
+adjacent read/refusal pairs, ordinary terminal-catch source fault/immediate retry.
+No new framework/profile/system, schema14 widening, native probe or full-suite gate.
+Parent reports4/4+23/23+3/3; reviewer only ran workflow status, no test/game/build.
+PORT_ONLY, native landing/collision/world/timing UNKNOWN, optimization UNMEASURED.
+No whole milestone/project completion or promotion of earlier partial cycles.
+
+Verbatim preimages archived before replacement; all2030 accounting retained.
+Revision disposition cycle_closed:false; ready receipt LAST
+reviews/transitions/RE-C246-r1-to-r2.json. Default verifies bridge/verify-revision,
+aligns STATE retaining2030/history/lessons and appends factual correction, then
+revise NOT activate. No reporter. LOOP/STATE/status/RESULTS_RU/product/tests/evidence
+untouched by strategist. No required user action; optional IDs retained.
+STOP/mode/owner/roles/sole OMP driver unchanged. project_complete:false.
+
+---
+
 # Autonomous RE global plan (2026-11-15 — RE-C245 CLOSED COMPLETED; C246 r1 prepared)
 
 C245 original criteria1–3 supported at bounded direct-farewell PORT_ONLY scope.

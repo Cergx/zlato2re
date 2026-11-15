@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C246-r3-to-RE-C247",
+  "closed_cycle": "RE-C246",
+  "next_cycle": "RE-C247",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Original criteria1–3, finite PORT_ONLY spatial farewell continuity: exact earned/saved/loaded progress+geometry; same-document distinct --walk startup; fresh Restart/play; reached ordinary pre-catalog Load fault/immediate retry and named direct refusal/state/file pairs.",
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C246-r3-close.md",
+  "review_sha256": "09681204e4616fea37353ed71786a246e8d160e4c7bf70ec7336bd0313d3c539",
+  "next_plan_sha256": "2c3ce70fec45c479eb16b048797676298d21c05d28800480e368d49025786150",
+  "global_plan_sha256": "0670a73b13c2d0ad4facabfde2487da16e96e7067387476de8f9218c053d4102",
+  "user_actions_sha256": "b5fd481d57417f30fe0fc15cf5a0a062bc3d4499f750a577a5f5a54d33e58a00",
+  "reports_sha256": "feaebf85c002c394c1a5a2b8b93c136c86bd927bcce81e0635fb235e8d9e681f",
+  "closure_path": "reviews/archive/RE-C246/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C246/task-plan-r3.md",
+      "sha256": "1b05c3963efad451e48c6b5da000642a2871821c4ca7f00f91559b3ab5c6570f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C246/iteration-reports.md",
+      "sha256": "81b9a06b8150d9764cc92b54c9636f9e75b62ab70333b6246becf380795489e0"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C246/closure.json",
+      "sha256": "b48efb35794b6859bbad5f875cc0340cfd649c0110a823e315425ad54112f135"
+    }
+  ],
+  "iteration_range": [
+    2030,
+    2032
+  ],
+  "preserved_iterations": [
+    2030,
+    2031,
+    2032
+  ],
+  "next_iteration": 2033,
+  "next_review_by": 2036,
+  "reviewer_verification_path": "reviews/archive/RE-C246/reviewer-verification-r3.json",
+  "reporter_input_paths": [
+    "reviews/review-RE-C246-r3-close.md",
+    "reviews/archive/RE-C246/closure.json",
+    "reviews/archive/RE-C246/task-plan-r3.md",
+    "reviews/archive/RE-C246/iteration-reports.md"
+  ],
+  "recommended_state_alignment": "Retain Iteration2032/full history/lessons; record C246 CLOSED COMPLETED at original finite PORT_ONLY spatial criteria1–3, three starts2030–2032. Append correction: FROZEN_KEYS31 not29; empty rows[] not null; four child pre-Restart snapshots give three joins. Sole NEXT C247 r1/G4/N4 next2033/review by2036, only after verified transition activation and ONE verified C246 reporter. First packaged post-farewell area handoff; no native landing/world parity.",
+  "application": "Parent independently verifies bridge exact role/identity/success/actual usage/nonempty result and verify-transition, aligns STATE, activates, then dispatches ONE C246 reporter and waits before C247 RE. Specialist has not activated or modified workflow pending status.",
+  "recorded_utc": "2026-11-15T15:37:18.464827+00:00"
+}

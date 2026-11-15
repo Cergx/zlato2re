@@ -1,96 +1,94 @@
-<!-- re-plan {"cycle_id":"RE-C246","revision":1,"status":"active","type":"spatial fresh Kotar farewell continuity","global_milestone":"G5","baseline_iteration":2029,"review_baseline":2029,"N":4,"latest_review":"reviews/review-RE-C245-r4-close.md"} -->
+<!-- re-plan {"cycle_id":"RE-C247","revision":1,"status":"active","type":"first packaged post-farewell area handoff","global_milestone":"G4","baseline_iteration":2032,"review_baseline":2032,"N":4,"latest_review":"reviews/review-RE-C246-r3-close.md"} -->
 
-# RE-C246 r1 — Spatial fresh Kotar farewell continuity
+# RE-C247 r1 — First packaged post-farewell area handoff
 
-## Coherent outcome and accounting
+## Outcome / accounting
 
-Packaged fresh l1_3 walking reaches Kotar, earns the supported farewell, and
-preserves exact Player position/origin/scene together with owner/scalars/requests/
-installed diary through ordinary Save/Load and a fresh --walk process. Restart
-returns to the packaged fresh origin with empty progress and new offered play.
-PORT_ONLY calculated spatial progress, not native landing/collision/world save.
+One NEW integrated outcome: earned fresh l1_3 farewell crosses one exact
+packaged outgoing WD_LoadArea edge into its supported destination, preserving
+owner/scalars/requests/installed diary across staged scene/Player install, then
+reaches one packaged destination speaker and executes one emitted offered reply.
+Explicit PORT_ONLY travel; no automatic/native trigger or landing parity claim.
+Destination level is an acquired input, not a presumed value.
 
-G5; baseline/review_baseline2029; N4. Next2030, review by2033/before2034.
-New cycle0/10; every durable start, including failed/interrupted, counts.
-Record begin BEFORE substantive work. N is a maximum, not a quota.
-C245 CLOSED COMPLETED at2025–2029/5 starts, original bounded direct-farewell
-criteria1–3 met; final r4 and reports archived verbatim with corrections.
-Review reviews/review-RE-C245-r4-close.md. Default verifies bridge/transition,
-aligns STATE, activates and completes ONE verified C245 reporter before C246 RE.
-This is new spatial integration, NOT C245 assertion/guard/pin/count finalization.
+G4; baseline/review_baseline2032; N4. Next2033, review by2036/before2037.
+Zero C247 starts; hard maximum10 including failed/research-only/interrupted work.
+C246 CLOSED COMPLETED at2030–2032/3 starts; final r3 interval1/3.
+Parent verifies bridge and transition, aligns STATE, activates, then waits for
+ONE verified C246 reporter BEFORE C247 substantive work. Receipt:
+reviews/transitions/RE-C246-r3-to-RE-C247.receipt.json.
+Durable begin BEFORE work; local queries/repairs/dependencies need no new review.
 
-## Established inputs, concrete gap and necessary reuse
+## Current boundary / necessary reuse
 
-walk_admission.EXERCISED includes fresh-l1-3-kotar from packaged points:0.
-walk_enable uses packaged cell centers; walk_open resolves the nearest speaker.
-C235/C244 support farewell reward/MainQuest/two requests/root482-child483;
-C245 schema14 supports direct earned Save/decoded Load/closed startup, no XY.
-Existing walk Save boundary is commander/P552/Zemfira; ordinary walk Load requires
-commander unless companion. Schema12/13 show versioned exact Player serialization
-and prepare-before-install geometry. Do not claim an observed spatial failure
-before exercising the actual consumer.
+C246 schema15 preserves exact fresh-l1_3 Player XY/origin and farewell progress;
+no new persistence work is needed. walk_travel in replay/placed_terminal.py
+currently admits only l10_1/l10_2/l2_1/l2_2_1 targets. It already selects the
+exact packaged edge/entry, prepares destination scene/center Player and refuses
+blocked/out-of-frame entries before install. replay/travel.py provides
+load_exits, exit_positions, destination_entry_point/load_destination_scene.
+Destination admission, source trigger geometry and progress-carrying caller
+inputs must be resolved, not inferred from a similarly named exit.
 
-Reuse replay/placed_terminal.py, replay/placed_session.py,
-replay/placed_checkpoint.py, replay/walk_admission.py, current scene/Player,
-producer/nearest rules, farewell decoder/catalog and the existing output-driven
-driver/snapshot patterns in tests/test_farewell_checkpoint.py and
-tests/test_placed_terminal.py. Inspect concrete configured legacy save/movement
-code read-only as leads before implementing an already-existing subsystem; no
-legacy behavior is authority. No second serializer/harness convention.
+Before changing an already implemented subsystem, inspect its concrete legacy
+travel code/resources read-only as leads; native/package evidence alone binds
+behavior. Reuse existing Pak/path resolvers, scene admission, staged travel,
+owner/scalar/request/diary authorities and ordinary terminal. No new harness or
+hand-rolled archive resolver.
 
-## Dependent work / checkpoints
+## Dependent work (not quotas or per-query review points)
 
-1. Exercise actual --walk fresh l1_3 from its packaged producer, reach Kotar via
-   supported movement and emitted speaker/Choices, earn farewell, then move to a
-   different reachable XY. Bind exact origin/scene/lattice/identity and supported
-   earned-state inputs needed by persistence. No manual anchor or remote speaker.
-2. Add one explicit versioned spatial-farewell profile using existing strict
-   farewell validation and staged walker preparation. Preserve direct schema14;
-   never reinterpret its absent XY as a saved position. Save only representable
-   closed progress; decode and prepare scene/Player/diary before live installation.
-   Wire ordinary walking Save, Load, checkpoint-only startup and Restart together.
-3. In the SAME ordinary route, Save earned spatial A, change to differing reachable
-   XY/state, Load A and inspect exact spatial/progress equality. A distinct actual
-   --walk startup consumes A before open and shows the same XY/progress/diary.
-   Diary/open and further movement must not duplicate reward/request/root.
-   Restart is packaged fresh/page-free, clears progress, then reaches Kotar and
-   executes a NEW emitted offered action.
-4. Reach one geometry/source preparation failure after real decoding, preserve
-   declared affected live state/Player/scene/origin/path and bytes at terminal
-   catch, restore exact callable before raise, retry identical Load immediately
-   in the same held process. Assert changed consumer and directly affected
-   contracts once after final edits. Local repairs/dependencies need no review.
+1. Recover ONE actual outgoing l1_3 edge: exact caller/script token, target,
+   named destination entrance, SEF/scene origin and packaged speaker. Retain
+   source identities and coordinate convention. Distinguish trigger position
+   from named entry and from the explicit terminal travel command.
+2. Resolve actual required inputs for that handoff: supported destination
+   footprint, staged scene/Player, offered speaker/entry context, and earned
+   farewell owner/scalars/requests/diary carry. Repair the bounded caller only
+   when supported; never substitute manual landing, radius or synthetic page.
+3. Implement the supported handoff in the existing ordinary path and run one
+   joined consumer: fresh packaged walk -> emitted farewell -> exact edge ->
+   destination -> actual packaged speaker -> new emitted response. Observe
+   owner812x1000+1019x1, Kotar1/MainQuest1, ordered road requests and full
+   root482/child483/rows across the transition without reapplying rewards.
+4. Exercise one reached destination-source preinstall fault in that SAME held
+   route: declared detached affected state/Player/scene/origin/path equal at
+   terminal catch, exact callable restored, immediate identical travel retry.
+   Run only changed consumer and directly affected travel/farewell contracts.
 
-## Observable intended-consumer acceptance
+## Observable acceptance
 
-1. Actual packaged fresh walker, nearest Kotar and parsed farewell choices earn
-   one bracelet1019, owner812x1000, MainQuest1, two exact road requests and the same
-   localized root482/child483/incomplete/date/pending-empty diary; movement works
-   after close without losing or reapplying them.
-2. Ordinary Save/real decoded Load restores exact saved level/Player XY/step/
-   packaged origin plus identity/owner/scalars/requests/root/rows. Distinct actual
-   --walk process restores the SAME document before open; no implicit teleport
-   substitution or auto-open. Restart restores fresh packaged origin/page-free/
-   empty progress and NEW parsed offered play works. Existing direct schema14 and
-   schema12/13 startup/Restart semantics remain unchanged.
-3. Named active-page/unsupported-spatial refusal and reached preinstall source/
-   geometry fault preserve declared finite affected state, receiver geometry,
-   path and file bytes. Immediate identical Load retry succeeds without harness
-   rollback/seeding; no general malformed/file-pin/mutation framework required.
+1. One exact l1_3 outgoing edge and its actual entry/scene/speaker producers are
+   sourced and consumed, not merely tabulated. Explicit command is labeled
+   PORT_ONLY; do not claim native automatic trigger activation.
+2. Ordinary joined route installs supported destination coherently, retains
+   exact earned owner/scalars/ordered requests/full diary+localized rows, and
+   executes a fresh destination offer derived from actual output. No duplicated
+   bracelet/request/root and no stale old page or reward replay.
+3. Reached preparation fault preserves declared finite affected receivers and
+   progress at ordinary terminal catch; no observer rollback. Exact binding is
+   restored and immediate identical command succeeds. Existing unsupported/
+   blocked entries still refuse without partial install.
 
-## Boundaries / review / continuation
+If no supported handoff exists, record the exact bounded blocker plus a working
+resolver/geometry positive control and review PARTIAL/BLOCKED honestly. Do not
+invent landing or claim all-source/all-game impossibility. Fixture acquisition
+alone is intermediate, not accepted consumer integration.
 
-No native save parser relaxation, schema14 widening, synthetic landing adjustment,
-new quest family, commerce/combat/world serializer, checkpoint-info convenience,
-F5/menu-save/WOW64-debugger/heap/panel chase or full-suite prerequisite.
-Reuse captured native fresh-start/cell-center observations; these do not prove
-native collision/navigation/landing or native spatial checkpoint parity.
-Project-local writes only; configured authoritative/legacy roots immutable.
-No game/runtime/input needed for this port outcome; no runtime copy.
-Native Journal/date/timing/world parity UNKNOWN; optimization UNMEASURED.
-project_complete:false. No whole milestone complete. STOP/mode/owner/roles and
-sole OMP driver unchanged; only operator clears STOP. No user-only prerequisite.
+## Reviews / boundaries
+
+N is a maximum, not a quota. Review at achieved outcome, N exhaustion, materially
+invalidated route/scope, necessary protected-file change, equivalent failures
+with no useful in-plan alternative, or safety stop; hard max10.
+
+No return trip, schema16/world-save/checkpoint-info, new quest-stage completion,
+equipment/combat/trade engine, debugger/panel/menu/F5/heap chase, broad pin/
+mutation framework or full-suite prerequisite. Do not reopen or promote earlier
+partial cycles. Native landing/occupancy/trigger/world parity UNKNOWN;
+optimization UNMEASURED; project_complete:false; no whole milestone complete.
+Background source/consumer work first. Native acquisition only for a named
+necessary unresolved contract under live operator-away/foreground/idle/STOP
+gates; runtime only runtime/disposable/work, owned outputs project-local.
+Authoritative/legacy inputs immutable. STOP/mode/owner/roles/sole OMP driver
+unchanged; only operator clears STOP. No user-only prerequisite.
 UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
-Review at N, achieved outcome, material route/scope invalidation, protected-file
-need, equivalent failures without useful in-plan alternative or safety stop.
-No review per local obstacle; hard max10 unique substantive starts.
