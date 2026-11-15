@@ -31,3 +31,17 @@ Observed direct decoded Load from l93_4, distinct-process `--resume-checkpoint`,
 
 Tests: farewell4/4 in16.713s; combined root+farewell20/20 in43.450s; targeted P551/restart3/3 in13.028s. Pending: reader/source fault with declared-state boundary proof, malformed/wrong-profile breadth, checkpoint-info display. PORT_ONLY; no native save/world/timing parity; full suite unrun; UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2026, "iteration_id": "Iteration2026", "cycle_id": "RE-C245", "started_utc": "2026-11-15T13:15:16.029568+00:00"} -->
+
+<!-- re-report {"iteration": 2026, "iteration_id": "Iteration2026", "cycle_id": "RE-C245", "outcome": "completed", "body_sha256": "11ade045136e79053cbfc0548fdd9dd5f942ca292801c65de064fefe477330e9"} -->
+# Iteration2026 — durable checkpoint refusal/retry boundaries (completed)
+
+Added no product behavior; expanded the farewell checkpoint acceptance evidence.
+
+Reader fault: during terminal `load`, `QuestCatalog.from_pak` raised one OSError after the document had decoded and before any live mutation. The exact callable was restored before the exception escaped. A declared 25-key alias-free frozen map compared at the first readline after the terminal printed its refusal equals the pre-load map, and the checkpoint bytes are unchanged. The identical load was retried immediately in the same held process, installed root482/child483 once, and the following post-close open/diary preserved the state.
+
+Also verified: wrong-profile JSON and malformed bytes refuse without moving identity, committed overrides, requests, diary or owner; active-page load refuses by name. Distinct-process `--resume-checkpoint` now continues after restart through Page16546, empty diary, and a fresh `choose 1` to Page12711.
+
+Tests: farewell6/6 in23.646s. Limits: reader fault is in-process, not an OS-child preload; `checkpoint-info` display for schema14 and a broader malformed/resource matrix remain; no native save/world/timing parity; full suite unrun. PORT_ONLY; UNMEASURED.
+<!-- /re-report -->

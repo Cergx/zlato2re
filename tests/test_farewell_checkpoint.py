@@ -87,7 +87,7 @@ class TestFarewellCheckpoint(unittest.TestCase):
             result = subprocess.run(
                 [sys.executable, '-m', 'replay.placed_terminal',
                  '--resume-checkpoint', path],
-                input='diary\ndiary\nopen\ndiary\nrestart\ndiary\nquit\n',
+                input='diary\ndiary\nopen\ndiary\nrestart\ndiary\nchoose 1\nquit\n',
                 text=True, capture_output=True, cwd=ROOT, env=env, timeout=90)
         self.assertEqual(result.returncode, 0, result.stderr)
         text = result.stdout
@@ -99,6 +99,7 @@ class TestFarewellCheckpoint(unittest.TestCase):
         self.assertIn('Restarted at l1_3', text)
         self.assertEqual(text.count('state: empty'), 1)
         self.assertIn('Page 16546', text)
+        self.assertIn('Page 12711', text)
         self.assertNotIn('Traceback', result.stderr)
 
     def test_terminal_load_restores_and_preserves_until_open_refusal(self):
@@ -120,6 +121,149 @@ class TestFarewellCheckpoint(unittest.TestCase):
         self.assertIn('Refused: path produced neither D_Say nor close request; '
                       'state unchanged.', text)
         self.assertNotIn('Traceback', result.stderr)
+
+    def test_terminal_load_source_fault_is_atomic_and_retries_immediately(self):
+        saved = earn()
+        with tempfile.TemporaryDirectory(dir=ROOT / 'runs') as directory:
+            path = os.path.join(directory, 'farewell.sav')
+            saved.save(path)
+            before_bytes = Path(path).read_bytes()
+            session = PlacedTerminalSession(level='l93_4', target=(103, 122))
+            original_catalog = __import__('quest_registration').QuestCatalog.from_pak
+            calls = []
+            restored = []
+            boundary = []
+
+            def frozen():
+                return json.loads(json.dumps({
+                    'view': session.view,
+                    'closed_view': session.closed_view,
+                    'last_reply': session.last_reply,
+                    'last_clear_header': (None if session.last_clear_header is None
+                                          else session.last_clear_header.hex()),
+                    'trade_preview': session.trade_preview,
+                    'published': session.published,
+                    'committed': session.committed,
+                    'quest_requests': session.quest_requests,
+                    'owner': session._owner_json(),
+                    'script_owners': session.script_owners,
+                    'calculated_quests': repr(session.calculated_quests),
+                    'calculated_diary': repr(session.calculated_diary),
+                    'calculated_diary_rows': repr(session.calculated_diary_rows),
+                    'party': session.party_json(),
+                    'party_result': session.party_result,
+                    'policy_state': session.policy_state.stored(),
+                    'policy_result': session.policy_result,
+                    'identity': session.identity(),
+                    'level': session.level,
+                    'target': list(session.target),
+                    'entry_point': session.entry_point,
+                    'resumed': session.resumed,
+                    'checkpoint_path': session.checkpoint_path,
+                    'delivery': vars(session.delivery),
+                    'presentation': vars(session.presentation),
+                }, default=repr, sort_keys=True))
+
+            class Driver:
+                def __init__(self, out):
+                    self.out = out
+                    self.stage = 0
+
+                def readline(self):
+                    text = self.out.getvalue()
+                    if self.stage == 0:
+                        assert 'Page 10082' in text
+                        self.stage = 1
+                        return 'dismiss\n'
+                    if self.stage == 1:
+                        boundary.append(('before', frozen()))
+                        self.stage = 2
+                        return 'load %s\n' % path
+                    if self.stage == 2:
+                        assert ('Refused: farewell diary source refused: injected '
+                                'catalog source failure; state unchanged.' in text)
+                        boundary.append(('after', frozen()))
+                        self.stage = 3
+                        return 'load %s\n' % path
+                    if self.stage == 3:
+                        assert ('Resumed committed: Kotar_povtor=1, '
+                                'L1_Svetlograd_s1_MainQuest=1.' in text)
+                        self.stage = 4
+                        return 'diary\n'
+                    if self.stage == 4:
+                        assert 'root key=482' in text
+                        self.stage = 5
+                        return 'open\n'
+                    if self.stage == 5:
+                        assert ('Refused: path produced neither D_Say nor close '
+                                'request; state unchanged.' in text)
+                        self.stage = 6
+                        return 'diary\n'
+                    if self.stage == 6:
+                        assert text.count('root key=482') == 2
+                        self.stage = 7
+                        return 'quit\n'
+                    raise AssertionError('driver stage overflow')
+
+            def fail_once(pak):
+                if not calls:
+                    calls.append(1)
+                    __import__('quest_registration').QuestCatalog.from_pak = original_catalog
+                    restored.append(
+                        __import__('quest_registration').QuestCatalog.from_pak
+                        is original_catalog)
+                    raise OSError('injected catalog source failure')
+                return original_catalog(pak)
+
+            out = io.StringIO()
+            with mock.patch.object(
+                    __import__('quest_registration').QuestCatalog,
+                    'from_pak', side_effect=fail_once):
+                code = session.run(stdin=Driver(out), stdout=out)
+            self.assertEqual(code, 0)
+            self.assertEqual(restored, [True])
+            self.assertEqual([label for label, _ in boundary], ['before', 'after'])
+            self.assertEqual(set(boundary[0][1]), {
+                'view', 'closed_view', 'last_reply', 'last_clear_header',
+                'trade_preview', 'published', 'committed', 'quest_requests',
+                'owner', 'script_owners', 'calculated_quests',
+                'calculated_diary', 'calculated_diary_rows', 'party',
+                'party_result', 'policy_state', 'policy_result', 'identity',
+                'level', 'target', 'entry_point', 'resumed',
+                'checkpoint_path', 'delivery', 'presentation'})
+            self.assertEqual(boundary[0][1], boundary[1][1])
+            self.assertEqual(Path(path).read_bytes(), before_bytes)
+            self.assertIsNotNone(session.calculated_diary)
+            self.assertEqual(session.calculated_diary.roots[0].children, (483,))
+            self.assertNotIn('Traceback', out.getvalue())
+
+    def test_wrong_profile_malformed_and_open_page_loads_refuse_without_change(self):
+        saved = earn()
+        with tempfile.TemporaryDirectory(dir=ROOT / 'runs') as directory:
+            path = os.path.join(directory, 'farewell.sav')
+            saved.save(path)
+            valid = json.loads(Path(path).read_text(encoding='utf-8'))
+            wrong = os.path.join(directory, 'wrong.sav')
+            valid['profile'] = placed_checkpoint.OWNER_PROFILE
+            Path(wrong).write_text(json.dumps(valid, ensure_ascii=False),
+                                   encoding='utf-8')
+            malformed = os.path.join(directory, 'malformed.sav')
+            Path(malformed).write_bytes(b'{not-json')
+            session = PlacedTerminalSession(level='l93_4', target=(103, 122))
+            session.open()
+            with self.assertRaises(PlacedSessionRefused):
+                session.resume(path)
+            session.dismiss()
+            before = (session.identity(), session.committed, session.quest_requests,
+                      session.calculated_diary, session.hero_owner)
+            for bad in (wrong, malformed):
+                with self.assertRaises((PlacedSessionRefused,
+                                        placed_checkpoint.PlacedCheckpointError)):
+                    session.resume(bad)
+                self.assertEqual(
+                    (session.identity(), session.committed,
+                     session.quest_requests, session.calculated_diary,
+                     session.hero_owner), before)
 
     def test_save_refuses_open_page_and_write_fault_preserves_old_bytes(self):
         session = earn()
