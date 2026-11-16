@@ -1,31 +1,32 @@
-<!-- re-reports {"cycle_id":"RE-C254","revision":6,"review_baseline":2047,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C254","revision":7,"review_baseline":2048,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C254 r6/G6/N3 — SAME graphical earned-journey integration outcome.
-Baseline2042/review_baseline2047; next2048/review by2050 before2051; hard max10.
-Five COMPLETED starts2043–2047 retained; late2043 disclosed, no failed/
-interrupted IDs. Cycle5/10, five ceiling starts remain; final r5 interval1/3.
+RE-C254 r7/G6/N3 — SAME graphical earned-journey integration outcome.
+Baseline2042/review_baseline2048; next2049/review by2051 before2052; hard max10.
+Six COMPLETED starts2043–2048 retained; late2043 disclosed, no failed/
+interrupted IDs. Cycle6/10, four ceiling starts remain; final r6 interval1/3.
 
-R5 reviewed PARTIAL: actual HUD/sink/W/clock and nonempty offered-control
-construction refusal now exercised. Route/progress/Restart/early-compose
-recovery supported PORT_ONLY. SAME remaining acceptance boundary: immediate
-root cleanup/fresh activation gates and finite control-fault restoration/
-affected-model/retained-callback proof. Do not redo cutover or add game research.
+R6 reviewed PARTIAL: route/progress/Restart/caller observations and substantive
+offered-control fault/play supported PORT_ONLY. Cleanup registration now at
+real root creation, final focus freshly gated. Criterion4 remains PARTIAL:
+deterministic pre-effect refusal and separate setup-failure cleanup unobserved;
+actual existing zoom/activation still lacks fresh gate. Finish SAME boundary,
+not gameplay research or new proof-only cycle. Reuse r9 gameplay acceptance.
 
-Append correction to2047: cleanup remains in fake_mainloop AFTER play setup,
-not immediately at root creation; focus lacks fresh post-setup gate. Button
-fault disarms but constructor restores only after caught refusal/context exit;
-model preservation unbracketed, old callback not played before redraw replacement.
-Deterministic gate refusal unobserved. Successful gates are not refusal proof.
-R7 boundary05:11:56Z preserved/new; evidence11:55Z not acquisition time;
-boundary.source literals not consumed-byte identity. Preserve current r3/r7
-and all canonical starts/report/evidence bodies; prior overwrite disclosures stay.
+Append2048 alignment: acceptance4 is structural/successful admission, not
+observed refusal/failure cleanup. Exact Button restore before raise is source-
+supported; identity assertion occurs after mock context exit. Model bracket is
+print_inspect+parent Player, not full hidden state. Old same-page redraw retry
+was replaced by retained offered play. R9 boundary05:20:28Z vs evidence12:30Z
+recording; expected source literals are not consumed-byte identity.
+Preserve r9/r7/current r3 and all canonical starts/reports/evidence; prior
+corrections, late-start and overwritten-directory disclosures remain.
 
-Review reviews/review-RE-C254-r5.md; r5 pre-edit plan/REPORTS/global/actions
-archived verbatim under reviews/archive/RE-C254/, revision5-closure.json OPEN.
-Ready receipt LAST reviews/transitions/RE-C254-r5-to-r6.json. Parent verifies
-bridge + verify-revision, aligns STATE2047/sole NEXT, then revise NOT activate.
+Review reviews/review-RE-C254-r6.md; r6 preimages archived verbatim before edits
+under reviews/archive/RE-C254/, revision6-closure.json cycle_closed:false.
+Ready receipt LAST reviews/transitions/RE-C254-r6-to-r7.json. Parent verifies
+bridge + verify-revision, aligns STATE2048/sole NEXT then revise NOT activate.
 No reporter/reset/new cycle. PORT_ONLY; native parity UNKNOWN; UNMEASURED;
 project_complete:false. Prior verdicts/STOP/mode/owner/roles/driver unchanged.
 
@@ -113,4 +114,18 @@ The gated Tk constructor registers cleanup immediately on real root creation, so
 Correction: iteration2047 claimed immediate cleanup and full control-fault model preservation; cleanup was still registered inside `mainloop`, focus had no fresh gate, and the fault did not restore the constructor or exercise the retained callback. Canonical 2047 bytes are preserved. The actual caller checks remain supported: HUD rect `[12,639,63,21]` and sink leave parent inventory false, W leaves Player `(2088,1566)`, clock identity is stable with no timer.
 
 A deterministic operator-gate refusal and a separate post-create/pre-mainloop setup-failure cleanup were not re-observed; the structural gate/cleanup registration is present and the live trial passed the actual control/idle/foreground gates. Direct callbacks are not physical input; Inventory/Journal are text readouts; native parity unclaimed. Tests: Tk1/1 in17.943s; combined10/10 in69.610s with default UI skip. Full suite unrun; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2049, "iteration_id": "Iteration2049", "cycle_id": "RE-C254", "started_utc": "2026-11-16T05:26:51.634784+00:00"} -->
+
+<!-- re-report {"iteration": 2049, "iteration_id": "Iteration2049", "cycle_id": "RE-C254", "outcome": "completed", "body_sha256": "9e16572956b252078c5c913be30a78267ea7896b33f5e8e62ada0a3cade2f980"} -->
+# Iteration2049 — observe the refusal and setup-cleanup envelope
+
+The gated Tk constructor now wraps both `root.focus_force` and `root.state` (the actual `state('zoomed')` activation) with a fresh STOP/active-owner/120s-idle check before the effect. The earlier constructor, action, entry, reply and capture gates remain.
+
+A separate deterministic probe mocks the control reader to a STOP state and calls the same gate ordering; it raises before any Tk import/root exists, and no action follows. A second bounded probe passes the real control/idle gate, creates a real withdrawn root, calls the registered cleanup function, and observes the root destroyed without `mainloop`, action or capture. The main fitted route then runs normally.
+
+The final trial uses a genuinely new `runs/tk-journey-r10` directory. Its boundary retains the actual HUD-rect click and sink with parent inventory false, W with Player `(2088,1566)`, stable parent clock with no timer, the control-preparation refusal with exact constructor/model/player/photo/choice retention and retained-callback play, the post-commit exit recovery, and the arrival/priest/inventory/Journal/restart route.
+
+Limits: gate refusal uses a mocked control read, not an operator STOP/activity event; no operator activity was generated. Callbacks/widget invokes are not physical Win32 input; Inventory/Journal remain PORT_ONLY text. Native parity unclaimed. Tests: gated 2/2 in17.841s; combined11/11 in69.659s with two default UI skips. Full suite unrun; optimization UNMEASURED.
 <!-- /re-report -->

@@ -1,4 +1,5 @@
 """RE-C254 gated real-Tk shared-session journey smoke."""
+import ctypes
 import io
 import json
 import os
@@ -13,8 +14,58 @@ sys.path.insert(0, os.path.join(ROOT, 'replay'))
 GATE = os.environ.get('ZLATO2RE_TK_UI') == '1'
 
 
+class _ProbeLastInput(ctypes.Structure):
+    _fields_ = [('cbSize', ctypes.c_uint), ('dwTime', ctypes.c_uint)]
+
+
+def _probe_gate(case, label):
+    from automation.control_state import (ControlRefused, read_control_state,
+                                           require_control_ready)
+    now = read_control_state(ROOT)
+    try:
+        require_control_ready(now, environment='OMP')
+    except ControlRefused as exc:
+        case.fail('%s: control gate refused: %s' % (label, exc))
+    last_now = _ProbeLastInput()
+    last_now.cbSize = ctypes.sizeof(last_now)
+    ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last_now))
+    idle_now = (ctypes.windll.kernel32.GetTickCount()
+                - last_now.dwTime) / 1000.0
+    if idle_now < 120.0:
+        case.fail('%s: operator activity latched (idle %.1fs)'
+                  % (label, idle_now))
+
+
+def _probe_cleanup(root):
+    try:
+        if root.winfo_exists():
+            root.destroy()
+    except Exception:
+        pass
+
+
+
 @unittest.skipUnless(GATE, 'real-Tk journey smoke requires ZLATO2RE_TK_UI=1')
 class TestTkJourneyPanel(unittest.TestCase):
+
+    def test_operator_refusal_and_setup_cleanup(self):
+        from unittest import mock
+        import automation.control_state as control
+        import tkinter
+
+        with mock.patch.object(control, 'read_control_state',
+                               return_value={'stop_marker': True}):
+            with self.assertRaises(AssertionError):
+                _probe_gate(self, 'deterministic STOP refusal')
+        _probe_gate(self, 'before cleanup root')
+        root = tkinter.Tk()
+        root.withdraw()
+        _probe_cleanup(root)
+        try:
+            alive = root.winfo_exists()
+        except tkinter.TclError:
+            alive = False
+        self.assertFalse(alive)
 
     def test_visible_journey_panel_route(self):
         import ctypes
@@ -68,7 +119,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r9')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r10')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -359,6 +410,13 @@ class TestTkJourneyPanel(unittest.TestCase):
                 return real_focus(*focus_args, **focus_kwargs)
 
             root.focus_force = gated_focus
+            real_state = root.state
+
+            def gated_state(*state_args, **state_kwargs):
+                control_gate('before window state')
+                return real_state(*state_args, **state_kwargs)
+
+            root.state = gated_state
             return root
 
         try:
