@@ -5376,7 +5376,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if session is None:
             return
         try:
-            rows = session._inventory_rows()
+            rows = session._inventory_rows() or []
         except Exception as exc:
             journey_panel['status'].configure(
                 text='Journey items refused: %s' % exc)

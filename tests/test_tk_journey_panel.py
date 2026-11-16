@@ -1140,6 +1140,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertIn(needle, observed['item_detail'])
             self.assertNotIn('packaged_description: unavailable',
                              observed['item_detail'])
+            self.assertEqual(snapshot(), item_model)
             shot('09c-item-detail')
             act('Inventory')
             self.assertIn('reference=1019', status())
@@ -1151,6 +1152,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['restart_state'] = snapshot()
             shot('09-restart')
             self.assertNotIn('page=', observed['restart'])
+            act('List items')
+            observed['stale_items'] = status()
+            self.assertIn('none', observed['stale_items'])
             act('Item detail')
             observed['stale_item'] = status()
             self.assertIn('Item unavailable: no earned or restored Hero owner',
