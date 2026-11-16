@@ -68,7 +68,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r7')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r9')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -115,7 +115,6 @@ class TestTkJourneyPanel(unittest.TestCase):
                 pass
 
         def fake_mainloop(root, *args, **kwargs):
-            self.addCleanup(cleanup_root, root)
             root.update()
             control_gate('before journey control')
             find_text(root, 'Open calculated journey').invoke()
@@ -224,25 +223,38 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertTrue(control_choices)
             real_button = tkinter.Button
             button_fault = {'armed': True}
+            control_model = snapshot()
+            control_player = (hooks['player'].x, hooks['player'].y)
 
             def fail_button(*args, **kwargs):
                 if button_fault['armed']:
                     button_fault['armed'] = False
+                    tkinter.Button = real_button
                     raise OSError('injected control preparation failure')
                 return real_button(*args, **kwargs)
 
             with mock.patch.object(tkinter, 'Button', side_effect=fail_button):
                 act('Open / nearest speaker')
                 panel.update()
+            self.assertIs(tkinter.Button, real_button)
             self.assertIn('Journey refused: injected control preparation '
                           'failure', status())
             self.assertIs(panel.winfo_children()[0].image, control_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
                              control_choices)
             self.assertTrue(choices())
+            self.assertEqual(snapshot(), control_model)
+            self.assertEqual((hooks['player'].x, hooks['player'].y),
+                             control_player)
             shot('01c-control-refused')
-            act('Open / nearest speaker')
-            self.assertIn('page=16546', status())
+            gate('before retained offered play')
+            old_command = choices()[0].cget('command')
+            choices()[0].invoke()
+            panel.update()
+            self.assertIn('page=12711', status())
+            self.assertTrue(choices())
+            self.assertNotEqual(choices()[0].cget('command'), old_command)
+            self.assertIn('page=12711', status())
             with mock.patch.object(created[0], 'choose',
                                    side_effect=OSError('injected choice failure')):
                 gate('before choice refusal')
@@ -250,7 +262,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.update()
             self.assertIn('Journey refused: injected choice failure', status())
             shot('01b-choice-refused')
-            for index in range(3):
+            for index in range(2):
                 act('Open / nearest speaker')
                 observed['farewell-%d' % (index + 1)] = status()
                 shot('0%d-farewell' % (index + 2))
@@ -338,7 +350,16 @@ class TestTkJourneyPanel(unittest.TestCase):
 
         def gated_tk(*args, **kwargs):
             control_gate('before Tk root creation')
-            return real_tk(*args, **kwargs)
+            root = real_tk(*args, **kwargs)
+            self.addCleanup(cleanup_root, root)
+            real_focus = root.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                control_gate('before focus_force')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            root.focus_force = gated_focus
+            return root
 
         try:
             with mock.patch.object(tkinter, 'Tk',
@@ -360,9 +381,8 @@ class TestTkJourneyPanel(unittest.TestCase):
 
         self.assertIn('cell=279,71', observed['fresh'])
         self.assertNotIn('page=', observed['fresh'])
-        self.assertIn('page=16546', observed['farewell-1'])
-        self.assertIn('page=12711', observed['farewell-2'])
-        self.assertIn('page=15151', observed['farewell-3'])
+        self.assertIn('page=12711', observed['farewell-1'])
+        self.assertIn('page=15151', observed['farewell-2'])
         self.assertIn('x=3714 y=463 cell=309,51', observed['arrival'])
         self.assertIn('page=5224', observed['priest'])
         self.assertIn('Inventory: Hero (calculated owner; PORT_ONLY)',
