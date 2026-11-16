@@ -75,58 +75,6 @@ def _probe_cleanup(root):
 @unittest.skipUnless(GATE, 'real-Tk journey smoke requires ZLATO2RE_TK_UI=1')
 class TestTkJourneyPanel(unittest.TestCase):
 
-    def test_operator_refusal_and_setup_cleanup(self):
-        from unittest import mock
-        import automation.control_state as control
-        import tkinter
-
-        with mock.patch.object(control, 'read_control_state',
-                               return_value={'stop_marker': True}):
-            with self.assertRaises(AssertionError):
-                _probe_gate(self, 'deterministic STOP refusal')
-        _probe_gate(self, 'before cleanup root')
-        root = tkinter.Tk()
-        root.withdraw()
-        _probe_cleanup(root)
-        try:
-            alive = root.winfo_exists()
-        except tkinter.TclError:
-            alive = False
-        self.assertFalse(alive)
-
-    def test_launch_refusal_zero_effects(self):
-        from unittest import mock
-        import automation.control_state as control
-        import tkinter
-        from pak_reader import Pak
-        from scene_render import load_scene
-        from automation.host_paths import resolve_host_path
-        import input_play
-
-        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
-        levels = Pak(os.path.join(base, 'levels.pak'))
-        scripts = Pak(os.path.join(base, 'scripts.pak'))
-        persons = Pak(os.path.join(base, 'persons.pak'))
-        sdb = Pak(os.path.join(base, 'sdb.pak'))
-        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
-        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
-        real_tk = tkinter.Tk
-        gated_tk = _make_gated_tk(
-            self, lambda label: _probe_gate(self, label), record, real_tk)
-        with mock.patch.object(control, 'read_control_state',
-                               return_value={'stop_marker': True}):
-            with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
-                with self.assertRaisesRegex(AssertionError,
-                                            'STOP marker present'):
-                    input_play.play(scene, scale=7, levels_pak=levels,
-                                    scripts_pak=scripts, persons_pak=persons,
-                                    sdb_pak=sdb, dialogue_pages=pages)
-        self.assertEqual(record['root_requests'], 0)
-        self.assertEqual(record['roots'], [])
-        self.assertEqual(record['focus'], 0)
-        self.assertEqual(record['state'], 0)
-
     def test_setup_failure_registered_cleanup(self):
         from unittest import mock
         import tkinter
@@ -142,11 +90,21 @@ class TestTkJourneyPanel(unittest.TestCase):
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
         pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
-        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0,
+                  'mainloop': 0, 'toplevel': 0}
         real_tk = tkinter.Tk
         gated_tk = _make_gated_tk(
             self, lambda label: _probe_gate(self, label), record, real_tk)
-        with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+        def sink_mainloop(*args, **kwargs):
+            record['mainloop'] += 1
+        def sink_toplevel(*args, **kwargs):
+            record['toplevel'] += 1
+            raise AssertionError('post-root failure created a Toplevel')
+        with mock.patch.object(tkinter.Tk, 'mainloop',
+                               side_effect=sink_mainloop):
+          with mock.patch.object(tkinter, 'Toplevel',
+                                 side_effect=sink_toplevel):
+           with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
             with mock.patch.object(input_play, '_overlay_static_hud',
                                    side_effect=OSError(
                                        'injected post-root setup failure')):
@@ -158,6 +116,8 @@ class TestTkJourneyPanel(unittest.TestCase):
         self.assertEqual(record['root_requests'], 1)
         self.assertEqual(len(record['roots']), 1)
         self.assertGreaterEqual(record['focus'], 1)
+        self.assertEqual(record['mainloop'], 0)
+        self.assertEqual(record['toplevel'], 0)
         root = record['roots'][0]
         self.doCleanups()
         try:
@@ -204,7 +164,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r11')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r13')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -584,3 +544,16 @@ class TestTkJourneyPanel(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestJourneyLaunchRefusal(unittest.TestCase):
+    def test_launch_refusal_zero_effects(self):
+        import subprocess
+        script = os.path.join(ROOT, 'tests', 'journey_launch_refusal_probe.py')
+        result = subprocess.run([sys.executable, script], cwd=ROOT,
+                                capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        record = json.loads(result.stdout.strip().splitlines()[-1])
+        self.assertEqual(record, {'focus': 0, 'mainloop': 0,
+                                  'root_requests': 0, 'roots': 0,
+                                  'state': 0, 'toplevel': 0})

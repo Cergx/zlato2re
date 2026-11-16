@@ -1,34 +1,37 @@
-<!-- re-reports {"cycle_id":"RE-C254","revision":8,"review_baseline":2049,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C254","revision":9,"review_baseline":2050,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C254 r8/G6/N3 — SAME graphical earned-journey integration outcome.
-Baseline2042/review_baseline2049; next2050/review by2052 before2053; hard max10.
-Seven COMPLETED starts2043–2049 retained; late2043 disclosed, no failed/
-interrupted IDs. Cycle7/10, three ceiling starts remain; final r7 interval1/3.
+RE-C254 r9/G6/N2 — SAME graphical earned-journey integration outcome.
+Baseline2042/review_baseline2050; next2051/review by2052 before2053; hard max10.
+Eight COMPLETED starts2043–2050 retained; late2043 disclosed, no failed/
+interrupted IDs. Cycle8/10; two ceiling starts remain; final r8 interval1/3.
 
-R7 reviewed PARTIAL: route/callers/progress/Restart and substantive control
-fault/retained play supported PORT_ONLY; actual zoom/state gate repaired.
-Criterion4 still incomplete: mocked refusal calls separate _probe_gate, not
-fitted launch; direct _probe_cleanup destroy does not execute registered cleanup
-following a post-root setup exception. Finish SAME original two observations,
-not new gameplay research. Reuse r10 gameplay/progress/pixels.
+R8 reviewed PARTIAL criterion4; original1/2 and substantive3 supported PORT_ONLY.
+Shared fitted constructor/root-focus-state gates/immediate registration, actual
+named mocked-STOP play refusal with zero root/focus/state and registered harness
+cleanup destroying exact root after setup OSError are supported. Do not repeat.
 
-Append2049 correction: Tk is imported BEFORE mocked refusal. The test catches
-helper AssertionError then separately creates a real root; no observing sinks
-prove terminal refused-launch noncontinuation. Cleanup probe has no injected
-setup failure or registered cleanup dispatch; actual fitted cleanup registration
-is structural. Preserve canonical2049 and all earlier corrections/disclosures.
-Button restore before raise source-supported; identity assertion after mock
-context, model bracket finite. R10 acquisition05:27:59Z vs evidence13:05Z;
-expected source literals not consumed-byte identity. Preserve r10/r9/r7/r3.
+Append2050 correction: no downstream mainloop/action/capture observing sinks;
+zero counters/root destruction do not prove those absent. Deterministic refusal
+still skipped behind live-Tk class. Old direct-helper test remains collected,
+creates root/withdraw without immediate registration, contrary to removal claim;
+local cleanup_root is dead. Retire these; ONE shared envelope.
 
-Review reviews/review-RE-C254-r7.md; r7 preimages archived verbatim before edits
-under reviews/archive/RE-C254/, revision7-closure.json cycle_closed:false.
-Ready receipt LAST reviews/transitions/RE-C254-r7-to-r8.json. Parent verifies
-bridge + verify-revision, aligns STATE2049/sole NEXT then revise NOT activate.
-No reporter/reset/new cycle. PORT_ONLY; native parity UNKNOWN; UNMEASURED;
-project_complete:false. STOP/mode/owner/roles/driver and prior verdicts unchanged.
+Finish SAME original lifecycle boundary together: background-safe actual-play
+mocked refusal with downstream observers, and existing registered setup-failure
+cleanup plus finite no-downstream-effects observations. Real-root gates remain;
+no real STOP/owner/activity changes or live-refusal retries. Reuse accepted r11
+gameplay; only rerun if affected, new directory. Preserve r11/r10/r9/r7/current r3.
+R11 acquired05:37:27Z vs evidence13:45Z; literals not consumed-byte identities.
+Harness cleanup not product try/finally; finite model/callback scope unchanged.
+
+Review reviews/review-RE-C254-r8.md; r8 preimages/revision8-closure.json under
+reviews/archive/RE-C254/. Ready receipt LAST reviews/transitions/RE-C254-r8-to-r9.json.
+Parent verifies bridge + verify-revision, aligns STATE2050/sole NEXT, then revise
+NOT activate. No reporter/reset/new cycle. At10 starts honest closure.
+PORT_ONLY; native parity UNKNOWN; UNMEASURED; project_complete:false.
+STOP/mode/owner/roles/driver and prior verdicts unchanged.
 
 <!-- re-start {"iteration": 2043, "iteration_id": "Iteration2043", "cycle_id": "RE-C254", "started_utc": "2026-11-16T04:22:39.747604+00:00"} -->
 
@@ -144,4 +147,18 @@ A post-root setup-failure test passes the real control/idle gate, creates the re
 The main fitted route retains r11 screenshots and boundary: HUD rect click/sink with parent inventory false, W leaves Player `(2088,1566)`, stable clock/no timer, control-preparation refusal with constructor/model/player/photo/choice retention and retained-callback play, exit recovery, arrival/priest/inventory/Journal/restart. The new `runs/tk-journey-r11` directory is preserved.
 
 Limits: refusal uses a mocked control read, not an operator STOP/activity event. Cleanup is unittest-registered harness cleanup, not a product `try/finally`. Callbacks/widget invokes are not physical input; Inventory/Journal text PORT_ONLY; native parity unclaimed. Tests: gated 4/4 in20.722s; combined13/13 in69.111s with four default UI skips. Full suite unrun; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2051, "iteration_id": "Iteration2051", "cycle_id": "RE-C254", "started_utc": "2026-11-16T05:50:10.177018+00:00"} -->
+
+<!-- re-report {"iteration": 2051, "iteration_id": "Iteration2051", "cycle_id": "RE-C254", "outcome": "completed", "body_sha256": "e5631608471ce6e6948e024aadbbbaae01abe048bca07462c92b0e0457fbfdf7"} -->
+# Iteration2051 — isolate refusal and observe downstream cleanup sinks
+
+Late begin disclosed: the implementation and tests below preceded the recorded start2051. The mocked-STOP fitted-launch refusal now runs in an isolated child process. It drives `input_play.play` through the same shared `_make_gated_tk` constructor/gate used by the fitted route, asserts the named `STOP marker present` refusal, and records zero root requests, roots, focus, state, mainloop and Toplevel effects. Because the child exits, the parent regression process remains free of Tk import contamination; the test runs without `ZLATO2RE_TK_UI`, while real-root tests remain gated. The obsolete in-process helper probe was removed.
+
+The post-root setup-failure test now patches mainloop and Toplevel sinks in addition to the registered cleanup. After `_overlay_static_hud` raises, the exact real root exists, mainloop/Toplevel counts are zero, and dispatching the unittest-registered cleanup destroys that root. No action or capture follows.
+
+The fitted r13 trial retains the actual HUD-rect click/sink with parent inventory false, W with Player `(2088,1566)`, stable clock/no timer, the control-preparation refusal with constructor/model/player/photo/choice retention and retained-callback play, exit recovery, arrival/priest/Inventory/Journal/restart. `runs/tk-journey-r13` is a genuinely new directory.
+
+Limits: refusal uses a mocked control read, not an operator STOP/activity event. Cleanup is unittest-registered harness cleanup, not a product `try/finally`. Callbacks/widget invokes are not physical input; Inventory/Journal are PORT_ONLY text; native parity unclaimed. Tests: gated 3/3 in20.952s; combined12/12 in70.647s with two default UI skips and the child refusal running. Full suite unrun; optimization UNMEASURED.
 <!-- /re-report -->
