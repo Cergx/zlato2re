@@ -705,7 +705,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             key_vk = {'Up': 0x26, 'Down': 0x28, 'Left': 0x25,
                       'Right': 0x27, 'm': 0x4D, 'Return': 0x0D,
                       '1': 0x31, 'Control': 0x11}
-            def key_ready(label):
+            def key_ready(label, focus=True):
                 if keyboard_baseline[0] is None:
                     gate('before real keyboard sequence')
                     keyboard_baseline[0] = last_input_tick(user32=user32)
@@ -713,28 +713,35 @@ class TestTkJourneyPanel(unittest.TestCase):
                                       environment='OMP')
                 require_no_new_input(keyboard_baseline[0], what=label,
                                      user32=user32)
+                if focus:
+                    raise_panel()
                 require_foreground(key_hwnd, os.getpid(), what=label,
                                    user32=user32)
 
-            def key_down(keysym, label, control=False):
-                key_ready(label)
+            def key_down(keysym, label, control=False, focus=True):
+                key_ready(label, focus=focus)
                 if control:
                     user32.keybd_event(key_vk['Control'], 0, 0, 0)
-                user32.keybd_event(key_vk[keysym], 0, 0, 0)
+                vk = key_vk[keysym]
+                scan = user32.MapVirtualKeyW(vk, 0)
+                user32.keybd_event(vk, scan, 0, 0)
                 panel.update()
                 keyboard_baseline[0] = last_input_tick(user32=user32)
 
-            def key_up(keysym, label, control=False):
-                key_ready(label)
-                user32.keybd_event(key_vk[keysym], 0, 2, 0)
+            def key_up(keysym, label, control=False, focus=True):
+                key_ready(label, focus=focus)
+                vk = key_vk[keysym]
+                scan = user32.MapVirtualKeyW(vk, 0)
+                user32.keybd_event(vk, scan, 2, 0)
                 if control:
                     user32.keybd_event(key_vk['Control'], 0, 2, 0)
                 panel.update()
                 keyboard_baseline[0] = last_input_tick(user32=user32)
 
-            def keypress(keysym, label, control=False):
-                key_down(keysym, label, control=control)
-                key_up(keysym, label + ' release', control=control)
+            def keypress(keysym, label, control=False, focus=True):
+                key_down(keysym, label, control=control, focus=focus)
+                key_up(keysym, label + ' release', control=control,
+                       focus=focus)
 
             def status():
                 labels = [c for c in panel.winfo_children()
@@ -1038,7 +1045,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             open_state = snapshot()
             open_photo = panel.winfo_children()[0].image
             open_choices = [child.winfo_id() for child in choices()]
-            act('Step right')
+            keypress('Right', 'open-page journey arrow')
             observed['step_open_refused'] = status()
             self.assertIn('cannot walk while a page is open',
                           observed['step_open_refused'])
@@ -1063,9 +1070,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                            (1, 0): 'Step right', (0, 1): 'Step down'}
             step_dirs = list(step_labels)
 
-            def map_state():
-                act('Local map')
-                text = status()
+            def parse_map(text):
                 lines = text.splitlines()
                 self.assertEqual(lines[0], 'Journey map (PORT_ONLY):')
                 self.assertIn('PORT_ONLY', lines[1])
@@ -1077,6 +1082,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertIn('Legend:', lines[15])
                 self.assertIn('Walker:', lines[16])
                 return text, rows
+
+            def map_state():
+                act('Local map')
+                return parse_map(status())
 
             def glyph(rows, direction):
                 return rows[6 + direction[1]][6 + direction[0]]
@@ -1105,6 +1114,14 @@ class TestTkJourneyPanel(unittest.TestCase):
                           render.winfo_rootx() + render.winfo_width(),
                           render.winfo_rooty() + render.winfo_height())
             gate('before step render baseline')
+            import copy
+            parent_movement = hooks.get('movement')
+            parent_camera = (copy.deepcopy(vars(parent_movement.camera))
+                             if parent_movement is not None else None)
+            parent_dialogue = {
+                key: hooks['state'].get(key) for key in (
+                    'dialogue_page', 'dialogue_admission',
+                    'dialogue_reply_selected', 'dialogue_callback_epoch')}
             before_render = _StepGrab.grab(bbox=render_box)
             keypress(key_name, 'clear journey arrow')
             observed['step_one'] = status()
@@ -1230,10 +1247,12 @@ class TestTkJourneyPanel(unittest.TestCase):
                 if blocked_search > 40:
                     self.fail('no map-shown blocked cardinal step reached')
             blocked_direction = blocked[0]
+            blocked_key = {(0, -1): 'Up', (-1, 0): 'Left',
+                           (1, 0): 'Right', (0, 1): 'Down'}[blocked_direction]
             blocked_state = snapshot()
             blocked_photo = panel.winfo_children()[0].image
             blocked_choices = [child.winfo_id() for child in choices()]
-            act(step_labels[blocked_direction])
+            keypress(blocked_key, 'blocked journey arrow')
             observed['step_blocked'] = status()
             self.assertIn('Journey step refused:', observed['step_blocked'])
             self.assertEqual(snapshot(), blocked_state)
@@ -1455,15 +1474,20 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['restart_state'] = snapshot()
             shot('09-restart')
             self.assertNotIn('page=', observed['restart'])
-            restart_map, restart_rows = map_state()
+            keypress('m', 'restart map key')
+            restart_map, restart_rows = parse_map(status())
             observed['restart_map'] = restart_map
             self.assertIn('center=3354,643', restart_map)
             self.assertEqual(restart_rows[6][6], '@')
             shot('09a-map-restart')
             assert_on_work_area(find_button(panel, 'Local map'),
                                 'Restart Local map control')
-            restart_direction = clear_direction()
-            act(step_labels[restart_direction])
+            restart_direction = next(
+                direction for direction in step_dirs
+                if glyph(restart_rows, direction) == '.')
+            restart_key = {(0, -1): 'Up', (-1, 0): 'Left',
+                           (1, 0): 'Right', (0, 1): 'Down'}[restart_direction]
+            keypress(restart_key, 'restart journey arrow')
             restarted_step = snapshot()
             self.assertEqual(restarted_step['walker']['x'],
                              observed['restart_state']['walker']['x']
@@ -1472,7 +1496,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                              observed['restart_state']['walker']['y']
                              + restart_direction[1] * 12)
             self.assertIn('Journey step', status())
-            restarted_map, _ = map_state()
+            keypress('m', 'restarted map key')
+            restarted_map, _ = parse_map(status())
             self.assertIn('center=%d,%d' % (restarted_step['walker']['x'],
                                             restarted_step['walker']['y']),
                           restarted_map)
@@ -1493,7 +1518,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             edit_parent = ((parent_player.x, parent_player.y)
                            if parent_player is not None else None)
             edit_before = edit_entry.get()
-            keypress('1', 'digit while editing item selector')
+            keypress('1', 'digit while editing item selector', focus=False)
             self.assertEqual(snapshot(), edit_state)
             self.assertEqual(edit_entry.get(), edit_before + '1')
             if edit_parent is not None:

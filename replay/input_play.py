@@ -5655,6 +5655,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             window.test_hooks = {
                 'state': state,
                 'player': player,
+                'movement': movement,
                 'on_image_click': on_image_click,
                 'toggle_inventory': toggle_inventory,
                 'on_key': on_key,
@@ -5708,6 +5709,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
         def journey_key_press(event):
             key = (getattr(event, 'keysym', '') or '').casefold()
+            # The physical M key reports keycode 77 but an untranslated '??'
+            # keysym on this Tk/host. Accept that layout-independent keycode
+            # only for the map action; this is not a native key-map claim.
+            if key not in journey_key_actions and getattr(
+                    event, 'keycode', None) == 77:
+                key = 'm'
             if key not in journey_key_actions:
                 return None
             try:
@@ -5728,6 +5735,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
         def journey_key_release(event):
             key = (getattr(event, 'keysym', '') or '').casefold()
+            if key not in journey_key_actions and getattr(
+                    event, 'keycode', None) == 77:
+                key = 'm'
             if key in journey_key_actions:
                 held_journey_keys.discard(key)
                 return 'break'
