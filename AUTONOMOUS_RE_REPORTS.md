@@ -1,42 +1,43 @@
-<!-- re-reports {"cycle_id":"RE-C258","revision":2,"review_baseline":2062,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C258","revision":3,"review_baseline":2063,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C258 r2/G5/N3 — SAME durable earned post-guardian L1_1 journey.
-Baseline2061 retained; review_baseline2062; next2063/review by2065 before2066.
-ONE COMPLETED2062 start/report preserved below, cycle1/10/nine ceiling starts.
+RE-C258 r3/G5/N3 — SAME durable earned guardian journey, OPEN.
+Baseline2061 retained; review_baseline2063; next2064/review by2066 before2067.
+BOTH COMPLETED2062/2063 starts/reports preserved below, cycle2/10/eight remaining.
 No failed/interrupted/late begin disclosed. N maximum, not quota; hard max10.
 
-r1 plan and pre-revision REPORTS archived verbatim:
-reviews/archive/RE-C258/task-plan-r1.md
-reviews/archive/RE-C258/iteration-reports-r1-pre-revision.md
-Revision disposition: reviews/archive/RE-C258/revision1-closure.json
-Review: reviews/review-RE-C258-r1.md. C258 remains OPEN; NO report reset/reporter.
+r1/r2 plan/pre-revision REPORTS/dispositions archived under reviews/archive/RE-C258.
+Current review: reviews/review-RE-C258-r2.md. NO cycle close/reset/reporter.
 
-Correction to historical2062 claims, NOT a replacement canonical report:
-schema17 earned Save2896B and same-window five-field+walker Load supported.
-Original1/2 PARTIAL: guardian reader calls a second play() in the SAME unittest
-process; no passive detached five-field comparison or restored interaction.
-Retained guardian-resume PNG shows parent controls, not journey scene/status.
-Reported fresh CLI smoke is not a graphical process-boundary substitute.
-Original3 INCOMPLETE: no new-profile writer/load fault injection; schema16
-faults/guard source alone do not establish guardian recovery/refusal matrix.
-Evidence23:20Z recording metadata conflicts with11:03Z acquisition chronology.
+Factual corrections to historical2062/2063 claims, NOT replacement reports:
+- Reader still calls a second play() in SAME unittest process; process-local
+  fallback reruns writer if absent. No distinct graphical OS reader/PID/hash join.
+- 2063 passive five-field+walker assertions and actual journey-panel PNG are
+  supported; local passive/same-window loaded snapshots are not retained.
+- Guardian Load exact pre-raise callable restore/snapshot/photo/choices and
+  immediate identical retry ARE supported. Guardian Save retry is NOT:
+  test1049–1070 saves, faults over same bytes, then Restart without another Save.
+- Reader2188/offered reply has unchanged committed assertion, not explicit
+  closed/full-state result; same-window Load has no restored continuation.
+- New-profile entry/origin/profile/source refusals remain unexecuted. Shared
+  schema16 coverage does not establish guardian-only predicates. Reader actions
+  and capture need existing fresh gates. Original1/2/3 PARTIAL; no product defect
+  presumed. Evidence2062 23:20Z/2063 23:55Z inconsistent with acquisition chronology.
 
-Finish same outcome: UI-earned SAME document/true graphical OS reader with
-PID/path/bytes/hash and passive five-field/identity/entry/XY/origin joins,
-actual target pixels, supported emitted continuation/no duplicate replay,
-Inventory/Journal/original empty Restart/fresh, reached guardian writer/load
-faults with exact restoration/immediate identical same-window retry and narrow
-refusals. Existing schema16 compatibility; no second codec/full-suite/framework.
+Finish SAME outcome: true graphical process and same-document PID/path/hash,
+retained passive+loaded identity/entry/XY/origin/five-field joins, both restored
+continuations/full effect, immediate Save retry with distinguishing old target,
+narrow guardian refusals and reader gates. Preserve fixed actual panel pixels/
+Load recovery, Inventory/Journal/empty Restart/fresh; retain actual CLI output.
+No new framework/full suite/world schema/quest/edge or earlier-proof promotion.
 
-Parent verifies bridge role/identity/success/usage/nonempty result, then
-verify-revision, aligns STATE and revise NOT activate:
-reviews/transitions/RE-C258-r1-to-r2.json. No new begin while review pending.
-C255/C256/C257 COMPLETED and C254 PARTIAL/frozen unchanged. PORT_ONLY calculated
-checkpoint/widgets/callbacks, not native world-save/physical-input parity.
+Parent verifies bridge then verify-revision, aligns factual STATE and revise NOT
+activate: reviews/transitions/RE-C258-r2-to-r3.json. No begin while pending.
+C255/C256/C257 COMPLETED, C254 PARTIAL/frozen unchanged. PORT_ONLY calculated
+checkpoint/widgets/callbacks, Inventory/Journal text; native/world-save UNKNOWN.
 Full suite unrun; UNMEASURED; project_complete:false. STOP/mode/owner/roles/
-sole OMP driver unchanged; only operator clears STOP. No user prerequisite.
+sole OMP driver unchanged; only operator clears STOP; no user prerequisite.
 
 <!-- re-start {"iteration": 2062, "iteration_id": "Iteration2062", "cycle_id": "RE-C258", "started_utc": "2026-11-16T10:57:00.976286+00:00"} -->
 
@@ -60,4 +61,14 @@ Guardian Save now exercises a writer fault over the existing 2896B document: `os
 The separate graphical guardian resume now captures the passive session before any action and compares owner, committed, ordered requests, diary, rows and walker to the writer boundary. Its retained PNG is the journey panel (raised/settled, not the parent) at `438,520`; current `List speakers` reopens the guardian greeting Page2188, an offered reply closes without changing `CryindgGuard_povtor=3.0`, and Inventory1019/Journal482/Restart3354,643/fresh16546 remain. CLI resume at l1_1/38,51 page-null 438,520 remains.
 
 Artifacts: `runs/c255-acq-20261116T111518Z-22256-509600`. Tests: gated5/5 in53.627s; combined15 collected/4 UI skips/11 OK in71.570s. PORT_ONLY calculated checkpoint, not native world save; widgets/callbacks not physical input; Inventory/Journal text; native parity unclaimed. Full suite unrun; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2064, "iteration_id": "Iteration2064", "cycle_id": "RE-C258", "started_utc": "2026-11-16T11:25:21.900672+00:00"} -->
+
+<!-- re-report {"iteration": 2064, "iteration_id": "Iteration2064", "cycle_id": "RE-C258", "outcome": "completed", "body_sha256": "df8abfde33ec671c2ca00ec5f5b60552a07b1b382e775c21ac243028cd083f61"} -->
+# Iteration2064 — immediate guardian Save retry
+
+The guardian writer fault now retries the identical Save immediately in the same window before Restart. At refusal the old 2896B document and session are unchanged; the retry succeeds and bytes remain exact. The guardian load compose fault still restores the exact callable/state/photo/choices and retries to the endpoint; passive graphical five-field joins, panel pixels, greeting2188 interaction, Inventory/Journal/Restart/fresh and CLI resume remain.
+
+Tests: gated5/5 in53.758s; combined15 collected/4 UI skips/11 OK in72.561s. Limits: the graphical reader remains a second `play()` in the same OS process, and guardian-specific refusal coverage was not expanded. PORT_ONLY calculated checkpoint, not native world save; widgets/callbacks not physical input; Inventory/Journal text; native parity unclaimed. Full suite unrun; UNMEASURED.
 <!-- /re-report -->

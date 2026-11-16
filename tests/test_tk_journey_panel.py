@@ -1067,6 +1067,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             with open(guardian_path, 'rb') as stream:
                 self.assertEqual(stream.read(), guardian_bytes)
             self.assertEqual(snapshot(), saved_guardian)
+            act('Save journey')
+            self.assertIn('Journey saved', status())
+            with open(guardian_path, 'rb') as stream:
+                self.assertEqual(stream.read(), guardian_bytes)
             act('Restart')
             observed['guardian_restart_state'] = snapshot()
             self.assertIn('x=3354 y=643', status())
