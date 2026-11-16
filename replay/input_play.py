@@ -5371,20 +5371,26 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey load refused: no checkpoint path')
             return
-        keys = ('level', 'target', 'entry_point', 'walk_scene', 'walker',
-                'walk_start', 'walk_origin_scene', 'hero_owner', 'committed',
-                'quest_requests', 'calculated_quests', 'calculated_diary',
+        keys = ('level', 'target', 'area_key', 'seed', 'entry_point',
+                'walk_scene', 'walker', 'walk_start', 'walk_origin_scene',
+                'hero_owner', 'committed', 'quest_requests',
+                'calculated_quests', 'calculated_diary',
                 'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
                 'closed_view', 'presentation', 'delivery', 'last_reply',
                 'last_clear_header', 'published', 'trade_preview',
                 'invocation_identity', '_journey_origin_start')
-        before = {key: getattr(session, key, None) for key in keys}
+        missing = object()
+        before = {key: getattr(session, key, missing) for key in keys}
         try:
             session.walk_load_journey_position(path)
             prepare_journey_panel()
         except Exception as exc:
             for key, value in before.items():
-                setattr(session, key, value)
+                if value is missing:
+                    if hasattr(session, key):
+                        delattr(session, key)
+                else:
+                    setattr(session, key, value)
             journey_panel['status'].configure(
                 text='Journey load refused: %s' % exc)
             return
@@ -5406,7 +5412,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         window = tkinter.Toplevel(root)
         window.title('zlato2re calculated journey (PORT_ONLY shared session)')
-        window.geometry('900x780')
+        window.geometry('1000x820')
         speaker_var = tkinter.StringVar(window)
         journey_default_path = (journey_resume_path or os.path.join(
             _REPO, 'runs', 'port-checkpoints', 'journey-l1_2-v1.json'))
@@ -5415,20 +5421,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         label.pack()
         status = tkinter.Label(window, justify='left', wraplength=1000)
         status.pack(fill='x')
+        path_controls = tkinter.Frame(window)
+        path_controls.pack(fill='x')
         controls = tkinter.Frame(window)
         controls.pack(fill='x')
         choices = tkinter.Frame(window)
         choices.pack(fill='x')
-        tkinter.Entry(controls, textvariable=path_var, width=44).pack(side='left')
-        tkinter.Button(controls, text='Save journey',
+        tkinter.Entry(path_controls, textvariable=path_var, width=54).pack(side='left')
+        tkinter.Button(path_controls, text='Save journey',
                        command=journey_save).pack(side='left')
-        tkinter.Button(controls, text='Load journey',
+        tkinter.Button(path_controls, text='Load journey',
                        command=journey_load).pack(side='left')
         tkinter.Button(controls, text='Open / nearest speaker',
                        command=journey_open_or_choose).pack(side='left')
         tkinter.Button(controls, text='Take first emitted exit',
                        command=journey_take_exit).pack(side='left')
-        tkinter.Entry(controls, textvariable=speaker_var, width=28).pack(side='left')
+        tkinter.Entry(controls, textvariable=speaker_var, width=18).pack(side='left')
         tkinter.Button(controls, text='Go to speaker id',
                        command=journey_speaker).pack(side='left')
         tkinter.Button(controls, text='List speakers',

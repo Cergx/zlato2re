@@ -162,11 +162,11 @@ class TestTkJourneyPanel(unittest.TestCase):
         import input_play
         import placed_terminal
 
-        path = os.path.join(ROOT, 'runs', 'iteration2053-c255',
+        path = os.path.join(ROOT, 'runs', 'iteration2054-c255',
                             'journey-save.json')
-        if not os.path.isfile(path):
-            self.skipTest('UI-earned journey save is absent')
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-resume')
+        self.assertTrue(os.path.isfile(path),
+                        'paired UI-earned journey save is absent')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-r2-resume')
         os.makedirs(out_dir, exist_ok=True)
         base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
         levels = Pak(os.path.join(base, 'levels.pak'))
@@ -205,8 +205,29 @@ class TestTkJourneyPanel(unittest.TestCase):
                 found.extend(entries(child))
             return found
 
-        def frame(self):
-            return tkinter.Toplevel
+        def snapshot():
+            buf = io.StringIO()
+            created[0].print_inspect(buf)
+            return json.loads(buf.getvalue())
+
+        with open(os.path.join(ROOT, 'runs', 'tk-journey-c255-r2-save',
+                               'boundary.json'), encoding='utf-8') as stream:
+            saved_boundary = json.load(stream)['observed']
+
+        panel_box = {}
+
+        def gate(label, widget=None):
+            widget = widget or panel_box['panel']
+            _probe_gate(self, label)
+            root_hwnd = ctypes.windll.user32.GetAncestor(
+                widget.winfo_id(), 2)
+            if ctypes.windll.user32.GetForegroundWindow() != root_hwnd:
+                self.fail('%s: resumed panel is not foreground' % label)
+
+        def act(text):
+            gate('before %s' % text)
+            find_text(panel_box['panel'], text).invoke()
+            panel_box['panel'].update()
 
         def fake_mainloop(root, *args, **kwargs):
             root.update()
@@ -217,22 +238,31 @@ class TestTkJourneyPanel(unittest.TestCase):
                     if isinstance(w, tkinter.Toplevel)]
             self.assertEqual(len(tops), 1)
             panel = tops[0]
+            panel_box['panel'] = panel
             roots.append(root)
             panel.lift()
             panel.focus_force()
+            root.update()
             panel.update()
+            time.sleep(0.15)
             labels = [c for c in panel.winfo_children()
                       if c.winfo_class() == 'Label']
             status = labels[1].cget('text')
             self.assertIn('x=3714 y=463 cell=309,51', status)
             self.assertNotIn('page=', status)
             start_walker = [created[0].walker.x, created[0].walker.y]
+            passive = snapshot()
+            for key in ('current_owner', 'committed_overrides', 'quest_requests',
+                        'calculated_diary', 'calculated_diary_rows', 'walker'):
+                self.assertEqual(passive[key],
+                                 saved_boundary['arrival_state'][key])
             panel.update()
+            gate('before resume capture')
             x, y = panel.winfo_rootx(), panel.winfo_rooty()
             w, h = panel.winfo_width(), panel.winfo_height()
             ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
                 os.path.join(out_dir, '01-resume-destination.png'))
-            find_text(panel, 'List speakers').invoke()
+            act('List speakers')
             panel.update()
             listing = labels[1].cget('text')
             priest = next(token for token in listing.split()
@@ -240,27 +270,34 @@ class TestTkJourneyPanel(unittest.TestCase):
             entry = entries(panel)[-1]
             entry.delete(0, 'end')
             entry.insert(0, priest)
-            find_text(panel, 'Go to speaker id').invoke()
+            act('Go to speaker id')
             panel.update()
             self.assertIn('page=5224', labels[1].cget('text'))
             choices = [c for c in panel.winfo_children()
                        if c.winfo_class() == 'Frame']
-            choice_frame = choices[1]
+            choice_frame = choices[-1]
             buttons = [c for c in choice_frame.winfo_children()
                        if c.winfo_class() == 'Button']
             self.assertTrue(buttons)
             buttons[0].invoke()
             panel.update()
-            find_text(panel, 'Inventory').invoke()
+            post_priest = snapshot()
+            for key in ('current_owner', 'committed_overrides', 'quest_requests',
+                        'calculated_diary', 'calculated_diary_rows', 'walker'):
+                self.assertEqual(post_priest[key],
+                                 saved_boundary['priest_state'][key])
+            act('Inventory')
             panel.update()
             self.assertIn('reference=1019', labels[1].cget('text'))
-            find_text(panel, 'Journal').invoke()
+            act('Journal')
             panel.update()
             self.assertIn('root key=482', labels[1].cget('text'))
             session = created[0]
             with open(os.path.join(out_dir, 'boundary.json'), 'w',
                       encoding='utf-8') as stream:
                 json.dump({'start': start_walker,
+                           'passive': passive,
+                           'post_priest': post_priest,
                            'destination': [session.walker.x, session.walker.y],
                            'owner': repr(session.hero_owner),
                            'committed': session.committed,
@@ -270,10 +307,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                            'rows': len(session.calculated_diary_rows),
                            'screenshots': ['01-resume-destination.png']},
                           stream, ensure_ascii=False, indent=2)
-            find_text(panel, 'Restart').invoke()
+            act('Restart')
             panel.update()
             self.assertIn('x=3354 y=643', labels[1].cget('text'))
-            find_text(panel, 'Open / nearest speaker').invoke()
+            act('Open / nearest speaker')
             panel.update()
             self.assertIn('page=16546', labels[1].cget('text'))
             panel.destroy()
@@ -294,7 +331,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                     sdb_pak=sdb, dialogue_pages=pages,
                     resume_checkpoint_path=path,
                     checkpoint_path=os.path.join(
-                        ROOT, 'runs', 'iteration2053-c255',
+                        ROOT, 'runs', 'iteration2054-c255',
                         'resume-checkpoint.json'))
         finally:
             tkinter.Tk.mainloop = original_mainloop
@@ -340,7 +377,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-save')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-r2-save')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -424,7 +461,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             def choices():
                 frames = [c for c in panel.winfo_children()
                           if c.winfo_class() == 'Frame']
-                frame = frames[1] if len(frames) > 1 else frames[0]
+                frame = frames[-1]
                 return [c for c in frame.winfo_children()
                         if c.winfo_class() == 'Button']
 
@@ -576,7 +613,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['arrival'] = status()
             observed['arrival_state'] = snapshot()
             shot('05-arrival')
-            save_dir = os.path.join(ROOT, 'runs', 'iteration2053-c255')
+            save_dir = os.path.join(ROOT, 'runs', 'iteration2054-c255')
             os.makedirs(save_dir, exist_ok=True)
             journey_path = os.path.join(save_dir, 'journey-save.json')
             if os.path.exists(journey_path):
@@ -591,11 +628,20 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertGreater(os.path.getsize(journey_path), 0)
             with open(journey_path, 'rb') as stream:
                 saved_bytes = stream.read()
+            real_replace = placed_checkpoint.os.replace
+
+            def fail_replace(*args, **kwargs):
+                placed_checkpoint.os.replace = real_replace
+                raise OSError('injected writer preparation failure')
+
             with mock.patch.object(placed_checkpoint.os, 'replace',
-                                   side_effect=OSError(
-                                       'injected writer preparation failure')):
+                                   side_effect=fail_replace):
                 act('Save journey')
+            self.assertIs(placed_checkpoint.os.replace, real_replace)
             observed['save_refused'] = status()
+            observed['save_refused_state'] = snapshot()
+            self.assertEqual(observed['save_refused_state'],
+                             observed['arrival_state'])
             self.assertIn('Journey save refused: injected writer preparation '
                           'failure', observed['save_refused'])
             with open(journey_path, 'rb') as stream:
@@ -608,16 +654,26 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['restart_after_save_state'] = snapshot()
             self.assertIn('x=3354 y=643', observed['restart_after_save'])
             empty_state = snapshot()
-            with mock.patch.object(placed_checkpoint,
-                                   'decode_journey_walk_checkpoint',
-                                   side_effect=OSError(
-                                       'injected reader preparation failure')):
+            load_photo = panel.winfo_children()[0].image
+            load_choices = [child.winfo_id() for child in choices()]
+            real_prepare = input_play.compose
+
+            def fail_prepare(*args, **kwargs):
+                input_play.compose = real_prepare
+                raise OSError('injected load presentation failure')
+
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_prepare):
                 act('Load journey')
+            self.assertIs(input_play.compose, real_prepare)
             observed['load_refused'] = status()
-            self.assertIn('injected reader preparation failure',
+            self.assertIn('injected load presentation failure',
                           observed['load_refused'])
             self.assertIn('Journey load refused:', observed['load_refused'])
             self.assertEqual(snapshot(), empty_state)
+            self.assertIs(panel.winfo_children()[0].image, load_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             load_choices)
             with open(journey_path, 'rb') as stream:
                 self.assertEqual(stream.read(), saved_bytes)
             shot('05b-load-refused')
