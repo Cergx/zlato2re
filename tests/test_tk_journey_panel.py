@@ -403,6 +403,23 @@ class TestTkJourneyPanel(unittest.TestCase):
                     return found
             return None
 
+        def entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(entries(child))
+            return found
+
+        def snapshot():
+            buf = io.StringIO()
+            created[0].print_inspect(buf)
+            return json.loads(buf.getvalue())
+
+        with open(os.path.join(_acquisition(), 'save-shots', 'boundary.json'),
+                  encoding='utf-8') as stream:
+            saved_boundary = json.load(stream)['observed']['guardian_state']
+
         def fake_mainloop(root, *args, **kwargs):
             root.update()
             _probe_gate(self, 'before guardian resume control')
@@ -422,10 +439,37 @@ class TestTkJourneyPanel(unittest.TestCase):
             status = labels[1].cget('text')
             self.assertIn('x=438 y=520', status)
             self.assertNotIn('page=', status)
+            passive = snapshot()
+            for key in ('current_owner', 'committed_overrides', 'quest_requests',
+                        'calculated_diary', 'calculated_diary_rows', 'walker'):
+                self.assertEqual(passive[key], saved_boundary[key])
             x, y = panel.winfo_rootx(), panel.winfo_rooty()
             w, h = panel.winfo_width(), panel.winfo_height()
+            time.sleep(0.15)
             ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
                 os.path.join(out_dir, '01-guardian-resume.png'))
+            find_text(panel, 'List speakers').invoke()
+            panel.update()
+            listing = labels[1].cget('text')
+            guardian = next(token for token in listing.split()
+                            if token.startswith('L1_1.')
+                            and 'P389_Crying_Guardian' in token)
+            entry = entries(panel)[-1]
+            entry.delete(0, 'end')
+            entry.insert(0, guardian)
+            find_text(panel, 'Go to speaker id').invoke()
+            panel.update()
+            self.assertIn('page=2188', labels[1].cget('text'))
+            pre_reply = snapshot()
+            self.assertTrue(pre_reply['replies'])
+            frames = [c for c in panel.winfo_children()
+                      if c.winfo_class() == 'Frame']
+            buttons = [c for c in frames[-1].winfo_children()
+                       if c.winfo_class() == 'Button']
+            buttons[0].invoke()
+            panel.update()
+            self.assertEqual(snapshot()['committed_overrides'],
+                             saved_boundary['committed_overrides'])
             self.assertIn('reference=1019',
                           self._journey_text(panel, 'Inventory'))
             self.assertIn('root key=482',
@@ -1006,9 +1050,43 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['guardian_saved'] = status()
             self.assertIn('Journey saved', observed['guardian_saved'])
             self.assertTrue(os.path.isfile(guardian_path))
+            with open(guardian_path, 'rb') as stream:
+                guardian_bytes = stream.read()
+            real_guardian_replace = placed_checkpoint.os.replace
+
+            def fail_guardian_replace(*args, **kwargs):
+                placed_checkpoint.os.replace = real_guardian_replace
+                raise OSError('injected guardian writer failure')
+
+            with mock.patch.object(placed_checkpoint.os, 'replace',
+                                   side_effect=fail_guardian_replace):
+                act('Save journey')
+            self.assertIs(placed_checkpoint.os.replace, real_guardian_replace)
+            self.assertIn('Journey save refused: injected guardian writer failure',
+                          status())
+            with open(guardian_path, 'rb') as stream:
+                self.assertEqual(stream.read(), guardian_bytes)
+            self.assertEqual(snapshot(), saved_guardian)
             act('Restart')
             observed['guardian_restart_state'] = snapshot()
             self.assertIn('x=3354 y=643', status())
+            guardian_photo = panel.winfo_children()[0].image
+            guardian_choices = [child.winfo_id() for child in choices()]
+            real_guardian_compose = input_play.compose
+
+            def fail_guardian_load(*args, **kwargs):
+                input_play.compose = real_guardian_compose
+                raise OSError('injected guardian load failure')
+
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_guardian_load):
+                act('Load journey')
+            self.assertIs(input_play.compose, real_guardian_compose)
+            self.assertIn('injected guardian load failure', status())
+            self.assertEqual(snapshot(), observed['guardian_restart_state'])
+            self.assertIs(panel.winfo_children()[0].image, guardian_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             guardian_choices)
             act('Load journey')
             observed['guardian_loaded'] = status()
             loaded_guardian = snapshot()
