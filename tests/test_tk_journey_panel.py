@@ -1100,6 +1100,47 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(loaded_guardian[key],
                                  saved_guardian[key])
             self.assertEqual(loaded_guardian['walker']['level'], 'l1_1')
+            act('List items')
+            item_lines = status().splitlines()
+            earned_row = next(line for line in item_lines
+                              if 'reference=1019' in line)
+            self.assertIn('amount=1', earned_row)
+            item_kind = next(part for part in earned_row.split()
+                             if part.startswith('kind=')).split('=', 1)[1]
+            item_entry = find_entries(panel)[2]
+            gate('before item selector')
+            item_entry.delete(0, 'end')
+            item_entry.insert(0, '%s:1019' % item_kind)
+            item_photo = panel.winfo_children()[0].image
+            item_choices = [child.winfo_id() for child in choices()]
+            item_model = snapshot()
+            real_item_description = placed_terminal.packaged_item_description
+
+            def fail_item_description(*args, **kwargs):
+                placed_terminal.packaged_item_description = real_item_description
+                raise OSError('injected item source failure')
+
+            with mock.patch.object(placed_terminal,
+                                   'packaged_item_description',
+                                   side_effect=fail_item_description):
+                act('Item detail')
+            self.assertIs(placed_terminal.packaged_item_description,
+                          real_item_description)
+            self.assertIn('Journey item refused:',
+                          status())
+            self.assertIn('injected item source failure', status())
+            self.assertEqual(snapshot(), item_model)
+            self.assertIs(panel.winfo_children()[0].image, item_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             item_choices)
+            act('Item detail')
+            observed['item_detail'] = status()
+            for needle in ('reference=1019', 'amount=1', 'packaged_name:',
+                           'packaged_description:', 'packaged_weight:'):
+                self.assertIn(needle, observed['item_detail'])
+            self.assertNotIn('packaged_description: unavailable',
+                             observed['item_detail'])
+            shot('09c-item-detail')
             act('Inventory')
             self.assertIn('reference=1019', status())
             act('Journal')
@@ -1110,6 +1151,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['restart_state'] = snapshot()
             shot('09-restart')
             self.assertNotIn('page=', observed['restart'])
+            act('Item detail')
+            observed['stale_item'] = status()
+            self.assertIn('Item unavailable: no earned or restored Hero owner',
+                          observed['stale_item'])
+            self.assertNotIn('reference=1019', observed['stale_item'])
             act('Open / nearest speaker')
             panel.update()
             observed['fresh_play'] = status()

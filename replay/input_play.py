@@ -5371,6 +5371,54 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(text='Journey %s refused: %s'
                                               % (action, exc))
 
+    def journey_list_items():
+        session = journey_panel['session']
+        if session is None:
+            return
+        try:
+            rows = session._inventory_rows()
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey items refused: %s' % exc)
+            return
+        lines = ['Journey items (PORT_ONLY):']
+        for ordinal, row in enumerate(rows, 1):
+            lines.append('%d: kind=%d reference=%d amount=%d'
+                         % (ordinal, row['kind'], row['reference'],
+                            row['amount']))
+        if not rows:
+            lines.append('none')
+        journey_panel['status'].configure(text='\n'.join(lines))
+
+    def journey_item_detail():
+        session = journey_panel['session']
+        if session is None:
+            return
+        wanted = journey_panel.get('item_var').get().strip()
+        if not wanted:
+            journey_panel['status'].configure(
+                text='Journey item refused: enter kind:reference or an ordinal')
+            return
+        out = io.StringIO()
+        try:
+            rows = session._inventory_rows()
+            if ':' in wanted:
+                kind_text, ref_text = wanted.split(':', 1)
+                kind, reference = int(kind_text), int(ref_text)
+            elif wanted.isdigit() and 1 <= int(wanted) <= len(rows):
+                row = rows[int(wanted) - 1]
+                kind, reference = row['kind'], row['reference']
+            else:
+                raise ValueError('item selector %r is not emitted by the '
+                                 'current inventory' % wanted)
+            session.print_item_detail(kind, reference, out)
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey item refused: %s' % exc)
+            return
+        journey_panel['status'].configure(
+            text='Journey item (PORT_ONLY):\n%s' % out.getvalue())
+
     def journey_list_speakers():
         session = journey_panel['session']
         if session is None:
@@ -5488,7 +5536,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         window = tkinter.Toplevel(root)
         window.title('zlato2re calculated journey (PORT_ONLY shared session)')
-        window.geometry('1000x860')
+        window.geometry('1000x900')
         speaker_var = tkinter.StringVar(window)
         if checkpoint_path_explicit:
             journey_default_path = checkpoint_path
@@ -5499,6 +5547,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 _REPO, 'runs', 'port-checkpoints', 'journey-l1_2-v1.json')
         path_var = tkinter.StringVar(window, value=journey_default_path)
         exit_var = tkinter.StringVar(window)
+        item_var = tkinter.StringVar(window)
         label = tkinter.Label(window)
         label.pack()
         status = tkinter.Label(window, justify='left', wraplength=1000)
@@ -5507,6 +5556,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         path_controls.pack(fill='x')
         exit_controls = tkinter.Frame(window)
         exit_controls.pack(fill='x')
+        item_controls = tkinter.Frame(window)
+        item_controls.pack(fill='x')
         controls = tkinter.Frame(window)
         controls.pack(fill='x')
         choices = tkinter.Frame(window)
@@ -5523,6 +5574,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_list_exits).pack(side='left')
         tkinter.Button(exit_controls, text='Take selected exit',
                        command=journey_take_selected_exit).pack(side='left')
+        tkinter.Entry(item_controls, textvariable=item_var, width=12).pack(side='left')
+        tkinter.Button(item_controls, text='List items',
+                       command=journey_list_items).pack(side='left')
+        tkinter.Button(item_controls, text='Item detail',
+                       command=journey_item_detail).pack(side='left')
         tkinter.Button(controls, text='Take first emitted exit',
                        command=journey_take_exit).pack(side='left')
         tkinter.Entry(controls, textvariable=speaker_var, width=18).pack(side='left')
@@ -5540,7 +5596,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'label': label, 'status': status,
                               'choices': choices, 'speaker_var': speaker_var,
                               'path_var': path_var, 'exit_var': exit_var,
-                              'last_exit': None})
+                              'item_var': item_var, 'last_exit': None})
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
             window.test_hooks = {
                 'state': state,
