@@ -5249,22 +5249,52 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         render_journey_panel()
 
-    def journey_take_exit():
+    def journey_exit_lines():
+        session = journey_panel['session']
+        out = io.StringIO()
+        session.print_exits(out)
+        return [row.strip() for row in out.getvalue().splitlines()
+                if row.strip().startswith('exit-select ')]
+
+    def journey_list_exits():
         session = journey_panel['session']
         if session is None:
             return
-        keys = ('level', 'target', 'entry_point', 'walk_scene', 'walker',
-                'walk_start', 'walk_origin_scene', 'hero_owner', 'committed',
-                'quest_requests', 'calculated_quests', 'calculated_diary',
+        try:
+            lines = journey_exit_lines()
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey exits refused: %s' % exc)
+            return
+        journey_panel['status'].configure(
+            text='Journey exits (PORT_ONLY):\n%s'
+                 % ('\n'.join(lines) if lines else 'none'))
+
+    def journey_take_exit(script=None):
+        session = journey_panel['session']
+        if session is None:
+            return
+        keys = ('level', 'target', 'area_key', 'seed', 'entry_point',
+                'walk_scene', 'walker', 'walk_start', 'walk_origin_scene',
+                'hero_owner', 'committed', 'quest_requests',
+                'calculated_quests', 'calculated_diary',
                 'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
                 'closed_view', 'presentation', 'delivery', 'last_reply',
-                'last_clear_header', 'published', 'trade_preview')
-        before = {key: getattr(session, key, None) for key in keys}
+                'last_clear_header', 'published', 'trade_preview',
+                'invocation_identity', '_journey_origin_start')
+        missing = object()
+        before = {key: getattr(session, key, missing) for key in keys}
         try:
-            out = io.StringIO()
-            session.print_exits(out)
-            line = next(row.strip() for row in out.getvalue().splitlines()
-                        if row.strip().startswith('exit-select '))
+            lines = journey_exit_lines()
+            if script:
+                line = next((row for row in lines
+                             if row.split()[1].casefold() == script.casefold()),
+                            None)
+                if line is None:
+                    raise ValueError('exit %r is not in the emitted listing'
+                                     % script)
+            else:
+                line = lines[0]
             parts = line.split()
             session.exit_point(parts[1], int(parts[2]), int(parts[3]))
             session.walk_exit_select(parts[1], int(parts[2]), int(parts[3]),
@@ -5272,11 +5302,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             prepare_journey_panel()
         except Exception as exc:
             for key, value in before.items():
-                setattr(session, key, value)
+                if value is missing:
+                    if hasattr(session, key):
+                        delattr(session, key)
+                else:
+                    setattr(session, key, value)
             # Rendering failed before replacing the visible frame/photo/controls;
             # restoring the model is enough, so their identities stay frozen.
             journey_panel['status'].configure(text='Journey exit refused: %s' % exc)
             return
+        journey_panel['last_exit'] = line
+        journey_panel['status'].configure(
+            text='Journey exit selected: %s\n%s'
+                 % (line, session.walk_status()))
+
+    def journey_take_selected_exit():
+        wanted = journey_panel.get('exit_var').get().strip()
+        if not wanted:
+            journey_panel['status'].configure(
+                text='Journey exit refused: select an emitted exit script')
+            return
+        journey_take_exit(wanted)
 
     def journey_speaker():
         session = journey_panel['session']
@@ -5413,7 +5459,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         window = tkinter.Toplevel(root)
         window.title('zlato2re calculated journey (PORT_ONLY shared session)')
-        window.geometry('1000x820')
+        window.geometry('1000x860')
         speaker_var = tkinter.StringVar(window)
         if checkpoint_path_explicit:
             journey_default_path = checkpoint_path
@@ -5423,12 +5469,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_default_path = os.path.join(
                 _REPO, 'runs', 'port-checkpoints', 'journey-l1_2-v1.json')
         path_var = tkinter.StringVar(window, value=journey_default_path)
+        exit_var = tkinter.StringVar(window)
         label = tkinter.Label(window)
         label.pack()
         status = tkinter.Label(window, justify='left', wraplength=1000)
         status.pack(fill='x')
         path_controls = tkinter.Frame(window)
         path_controls.pack(fill='x')
+        exit_controls = tkinter.Frame(window)
+        exit_controls.pack(fill='x')
         controls = tkinter.Frame(window)
         controls.pack(fill='x')
         choices = tkinter.Frame(window)
@@ -5440,6 +5489,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_load).pack(side='left')
         tkinter.Button(controls, text='Open / nearest speaker',
                        command=journey_open_or_choose).pack(side='left')
+        tkinter.Entry(exit_controls, textvariable=exit_var, width=24).pack(side='left')
+        tkinter.Button(exit_controls, text='List exits',
+                       command=journey_list_exits).pack(side='left')
+        tkinter.Button(exit_controls, text='Take selected exit',
+                       command=journey_take_selected_exit).pack(side='left')
         tkinter.Button(controls, text='Take first emitted exit',
                        command=journey_take_exit).pack(side='left')
         tkinter.Entry(controls, textvariable=speaker_var, width=18).pack(side='left')
@@ -5456,7 +5510,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel.update({'window': window, 'session': session,
                               'label': label, 'status': status,
                               'choices': choices, 'speaker_var': speaker_var,
-                              'path_var': path_var})
+                              'path_var': path_var, 'exit_var': exit_var,
+                              'last_exit': None})
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
             window.test_hooks = {
                 'state': state,

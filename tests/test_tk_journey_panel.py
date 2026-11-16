@@ -779,6 +779,71 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.update()
             observed['journal'] = status()
             shot('08-journal')
+            act('List exits')
+            observed['exits'] = status()
+            self.assertIn('tg_exit_L1_1.scr', observed['exits'])
+            exit_entry = find_entries(panel)[1]
+            gate('before selected exit path')
+            exit_entry.delete(0, 'end')
+            exit_entry.insert(0, 'tg_exit_L1_1.scr')
+            onward_state = snapshot()
+            onward_photo = panel.winfo_children()[0].image
+            onward_choices = [child.winfo_id() for child in choices()]
+            real_onward_compose = input_play.compose
+            onward_fault = {'armed': True}
+
+            def fail_onward_compose(*args, **kwargs):
+                if onward_fault['armed']:
+                    onward_fault['armed'] = False
+                    input_play.compose = real_onward_compose
+                    raise OSError('injected selected exit failure')
+                return real_onward_compose(*args, **kwargs)
+
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_onward_compose):
+                act('Take selected exit')
+            self.assertIs(input_play.compose, real_onward_compose)
+            self.assertIn('injected selected exit failure', status())
+            self.assertEqual(snapshot(), onward_state)
+            self.assertIs(panel.winfo_children()[0].image, onward_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             onward_choices)
+            shot('08b-onward-refused')
+            act('Take selected exit')
+            observed['onward'] = status()
+            self.assertIn('tg_exit_L1_1.scr', observed['onward'])
+            self.assertIn('x=438 y=544', status())
+            onward_state = snapshot()
+            shot('09-onward-l1_1')
+            act('List speakers')
+            listing = status()
+            guardian = next(token for token in listing.split()
+                            if token.startswith('L1_1.')
+                            and 'P389_Crying_Guardian' in token)
+            entry = find_entries(panel)[-1]
+            gate('before guardian entry')
+            entry.delete(0, 'end')
+            entry.insert(0, guardian)
+            act('Go to speaker id')
+            self.assertIn('page=2237', status())
+            shot('09b-guardian')
+            self.assertTrue(choices())
+            gate('before guardian reply')
+            choices()[0].invoke()
+            panel.update()
+            observed['guardian_state'] = snapshot()
+            self.assertEqual(
+                observed['guardian_state']['committed_overrides'],
+                {**onward_state['committed_overrides'],
+                 'CryindgGuard_povtor': 3.0})
+            for key in ('current_owner', 'quest_requests',
+                        'calculated_diary', 'calculated_diary_rows'):
+                self.assertEqual(observed['guardian_state'][key],
+                                 onward_state[key])
+            act('Inventory')
+            self.assertIn('reference=1019', status())
+            act('Journal')
+            self.assertIn('root key=482', status())
             act('Restart')
             panel.update()
             observed['restart'] = status()
