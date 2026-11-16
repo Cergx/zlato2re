@@ -681,6 +681,22 @@ class TestTkJourneyPanel(unittest.TestCase):
                 return [c for c in frame.winfo_children()
                         if c.winfo_class() == 'Button']
 
+            class _WorkArea(ctypes.Structure):
+                _fields_ = [('left', ctypes.c_long), ('top', ctypes.c_long),
+                            ('right', ctypes.c_long), ('bottom', ctypes.c_long)]
+
+            def assert_on_work_area(widget, label):
+                area = _WorkArea()
+                self.assertTrue(ctypes.windll.user32.SystemParametersInfoW(
+                    0x30, 0, ctypes.byref(area), 0))
+                top = widget.winfo_rooty()
+                bottom = top + widget.winfo_height()
+                self.assertGreaterEqual(top, area.top,
+                                        '%s starts above the work area' % label)
+                self.assertLessEqual(bottom, area.bottom,
+                                     '%s extends under the taskbar: %d > %d'
+                                     % (label, bottom, area.bottom))
+
             def shot(name):
                 time.sleep(0.15)
                 gate('before capture %s' % name)
@@ -972,6 +988,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([child.winfo_id() for child in choices()],
                              open_choices)
             shot('06b-map-open-page')
+            assert_on_work_area(choices()[0], 'open-page reply under Local map')
             self.assertTrue(choices())
             gate('before priest reply')
             choices()[0].invoke()
@@ -1045,6 +1062,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(moved_rows[6][6], '@')
             observed['map_moved'] = moved_map
             shot('07a2-map-moved')
+            assert_on_work_area(find_button(panel, 'Local map'),
+                                'Local map control')
+            assert_on_work_area(find_button(panel, 'Step down'),
+                                'Step down control')
             step_photo = panel.winfo_children()[0].image
             step_choices = [child.winfo_id() for child in choices()]
             real_walk_map = created[0].walk_map
@@ -1349,6 +1370,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('center=3354,643', restart_map)
             self.assertEqual(restart_rows[6][6], '@')
             shot('09a-map-restart')
+            assert_on_work_area(find_button(panel, 'Local map'),
+                                'Restart Local map control')
             restart_direction = clear_direction()
             act(step_labels[restart_direction])
             restarted_step = snapshot()
@@ -1388,6 +1411,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([child.winfo_id() for child in choices()],
                              fresh_choices)
             shot('10b-fresh-map')
+            assert_on_work_area(choices()[0],
+                                'fresh-page reply under Local map')
             panel.destroy()
             root.destroy()
 

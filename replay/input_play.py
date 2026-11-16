@@ -5415,7 +5415,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         journey_panel['status'].configure(
             text='Journey map (PORT_ONLY):\n%s' % body,
-            font=('Consolas', 8))
+            font=('Consolas', 7))
 
     def journey_list_items():
         session = journey_panel['session']
@@ -5582,7 +5582,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         window = tkinter.Toplevel(root)
         window.title('zlato2re calculated journey (PORT_ONLY shared session)')
-        window.geometry('1000x1000')
+        window.geometry('1000x990')
         speaker_var = tkinter.StringVar(window)
         if checkpoint_path_explicit:
             journey_default_path = checkpoint_path
@@ -5602,10 +5602,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         path_controls.pack(fill='x')
         exit_controls = tkinter.Frame(window)
         exit_controls.pack(fill='x')
-        item_controls = tkinter.Frame(window)
-        item_controls.pack(fill='x')
-        step_controls = tkinter.Frame(window)
-        step_controls.pack(fill='x')
         controls = tkinter.Frame(window)
         controls.pack(fill='x')
         choices = tkinter.Frame(window)
@@ -5622,21 +5618,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_list_exits).pack(side='left')
         tkinter.Button(exit_controls, text='Take selected exit',
                        command=journey_take_selected_exit).pack(side='left')
-        tkinter.Entry(item_controls, textvariable=item_var, width=12).pack(side='left')
-        tkinter.Button(item_controls, text='List items',
-                       command=journey_list_items).pack(side='left')
-        tkinter.Button(item_controls, text='Item detail',
-                       command=journey_item_detail).pack(side='left')
-        tkinter.Button(step_controls, text='Step up',
+        tkinter.Button(exit_controls, text='Step up',
                        command=lambda: journey_step(0, -1)).pack(side='left')
-        tkinter.Button(step_controls, text='Step left',
+        tkinter.Button(exit_controls, text='Step left',
                        command=lambda: journey_step(-1, 0)).pack(side='left')
-        tkinter.Button(step_controls, text='Step right',
+        tkinter.Button(exit_controls, text='Step right',
                        command=lambda: journey_step(1, 0)).pack(side='left')
-        tkinter.Button(step_controls, text='Step down',
+        tkinter.Button(exit_controls, text='Step down',
                        command=lambda: journey_step(0, 1)).pack(side='left')
-        tkinter.Button(step_controls, text='Local map',
+        tkinter.Button(exit_controls, text='Local map',
                        command=journey_local_map).pack(side='left')
+        tkinter.Entry(exit_controls, textvariable=item_var, width=12).pack(side='left')
+        tkinter.Button(exit_controls, text='List items',
+                       command=journey_list_items).pack(side='left')
+        tkinter.Button(exit_controls, text='Item detail',
+                       command=journey_item_detail).pack(side='left')
         tkinter.Button(controls, text='Take first emitted exit',
                        command=journey_take_exit).pack(side='left')
         tkinter.Entry(controls, textvariable=speaker_var, width=18).pack(side='left')
