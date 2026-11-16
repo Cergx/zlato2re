@@ -1335,6 +1335,8 @@ class PlacedTerminalSession(PlacedSession):
         items, sdb = self._owner_paks()
         walker = {'level': self.level, 'target': list(self.target),
                   'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+        if profile == 'guardian_walk':
+            return self.walk_save_guardian_position(target)
         if profile == 'journey':
             return self.walk_save_journey_position(target)
         if profile == 'farewell':
@@ -1448,7 +1450,10 @@ class PlacedTerminalSession(PlacedSession):
     def walk_adopt_journey_entry(self, path):
         """Adopt only the packaged destination entry before walk geometry."""
         payload = placed_checkpoint.read_payload(path)
-        stored = placed_checkpoint.read_journey_walk_identity(payload)
+        if placed_checkpoint.document_profile(payload) == placed_checkpoint.GUARDIAN_WALK_PROFILE:
+            stored = placed_checkpoint.read_guardian_walk_identity(payload)
+        else:
+            stored = placed_checkpoint.read_journey_walk_identity(payload)
         identity = stored['identity']
         if (identity['level'].casefold() != self.level.casefold()
                 or tuple(identity['target']) != tuple(self.target)):
@@ -1504,6 +1509,141 @@ class PlacedTerminalSession(PlacedSession):
                 'journey checkpoint destination geometry does not match the '
                 'packaged edge')
         return expected
+
+    def _guardian_walk_identity(self, stored):
+        if not isinstance(stored, dict) or stored.get('entry_point') is None:
+            raise PlacedSessionRefused(
+                'guardian checkpoint has no packaged destination entry')
+        entry = stored['entry_point']
+        if (stored['level'].casefold() != 'l1_1'
+                or list(stored['target']) != [38, 51]
+                or entry['name'] != 'L1_1_e_L1_2'
+                or entry['x'] != 36 or entry['y'] != 60
+                or entry['direction'] != 5):
+            raise PlacedSessionRefused(
+                'guardian checkpoint identity is not the earned L1_1 endpoint')
+        check = dict(stored)
+        check['target'] = [entry['x'], entry['y']]
+        expected = self._journey_walk_identity(check)
+        expected['target'] = [38, 51]
+        return expected
+
+    def walk_save_guardian_position(self, target):
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('guardian position save requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot save while a page is open; dismiss it first')
+        if (self.level.casefold() != 'l1_1'
+                or tuple(self.target) != (38, 51)
+                or self.entry_point is None
+                or self.entry_point.get('name') != 'L1_1_e_L1_2'):
+            raise PlacedSessionRefused(
+                'the guardian save requires the earned L1_1 endpoint')
+        if self._checkpoint_profile(require_owner=True) != 'guardian_walk':
+            raise PlacedSessionRefused(
+                'the guardian save requires the earned guardian close state')
+        x, y = self.walker.x, self.walker.y
+        if x < 0 or y < 0 or x >= self.walk_scene.width or y >= self.walk_scene.height:
+            raise PlacedSessionRefused('the live walker position is outside the frame')
+        if self.walker.blocked(x, y):
+            raise PlacedSessionRefused('the live walker position is blocked')
+        diary = getattr(self, 'calculated_diary', None)
+        if diary is None:
+            raise PlacedSessionRefused(
+                'the guardian save needs one installed calculated diary')
+        identity = dict(self.identity())
+        identity['entry_point'] = dict(self.entry_point)
+        walker = {'level': self.level, 'target': list(self.target),
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+        items, sdb = self._owner_paks()
+        return placed_checkpoint.save_guardian_walk_checkpoint(
+            target, identity, self.committed, self.hero_owner, walker,
+            self.journey_walk_origin(),
+            self.journey_walk_resource_blobs(identity), self.session_values(),
+            evaluation_digest=self.owner_evaluation_digest(),
+            items_pak=items, sdb_pak=sdb,
+            requests=self.quest_requests, diary=diary)
+
+    def walk_load_guardian_position(self, path):
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
+        payload = placed_checkpoint.read_payload(path)
+        stored = placed_checkpoint.read_guardian_walk_identity(payload)
+        expected = self._guardian_walk_identity(stored['identity'])
+        identity = dict(expected)
+        identity['entry_point'] = dict(expected['entry_point'])
+        origin = self.journey_walk_origin()
+        at_destination = (identity['level'].casefold() == self.level.casefold()
+                          and tuple(identity['target']) == tuple(self.target))
+        at_origin = (origin['level'].casefold() == self.level.casefold()
+                     and tuple(origin['target']) == tuple(self.target))
+        if not (at_destination or at_origin):
+            raise PlacedSessionRefused(
+                'guardian checkpoint destination matches neither this session '
+                'nor its restart origin')
+        items, sdb = self._owner_paks()
+        blobs = self.journey_walk_resource_blobs(identity)
+        committed, owner, requests, diary, walker, stored_origin = (
+            placed_checkpoint.decode_guardian_walk_checkpoint(
+                payload, identity, origin, blobs, self.session_values(),
+                self.owner_evaluation_digest(), items, sdb))
+        from quest_registration import QuestCatalog
+        rows = diary.storyline_rows(QuestCatalog.from_pak(sdb))
+        if tuple(walker['start']) != tuple(origin['start']):
+            raise PlacedSessionRefused(
+                'guardian checkpoint walker origin does not match this invocation')
+        x, y = walker['x'], walker['y']
+        from scene_render import Player as _Player, load_scene
+        if at_destination:
+            scene = self.walk_scene
+        else:
+            scene = load_scene(self.levels, identity['level'].casefold(),
+                               self.levels, self.scripts, None)
+        prepared = _Player(scene, x, y)
+        if prepared.blocked(x, y):
+            raise PlacedSessionRefused(
+                'guardian checkpoint walker position is blocked or outside the frame')
+        if at_origin:
+            origin_scene = self.walk_scene
+        else:
+            origin_scene = self.walk_origin_scene
+            if origin_scene is None:
+                origin_scene = load_scene(self.levels, origin['level'].casefold(),
+                                          self.levels, self.scripts, None)
+        self.level = identity['level'].casefold()
+        self.target = tuple(identity['target'])
+        self.area_key = identity['area_key']
+        self.entry_point = dict(identity['entry_point'])
+        self.walk_scene = scene
+        self.walker = prepared
+        self.walk_origin_scene = origin_scene
+        self.walk_start = tuple(origin['start'])
+        self.hero_owner = owner
+        self.committed = committed
+        self.quest_requests = list(requests)
+        self.calculated_quests = QuestRegistrations(tuple(diary.roots), ())
+        self.calculated_diary = diary
+        self.calculated_diary_rows = rows
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        from interaction import DialoguePresentation
+        from placed_session import DialogueDelivery
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        self.invocation_identity = {
+            'level': stored_origin['level'],
+            'target': tuple(stored_origin['target']),
+            'area_key': stored_origin['area_key'],
+            'seed': stored_origin['seed']}
+        self._journey_origin_start = tuple(stored_origin['start'])
+        return committed
 
     def walk_save_journey_position(self, target):
         """Save exact destination XY, carried progress and the l1_3 Restart origin."""
@@ -2258,6 +2398,11 @@ class PlacedTerminalSession(PlacedSession):
                             raise PlacedSessionRefused(
                                 'the journey walker profile requires --walk')
                         committed = self.walk_load_journey_position(path)
+                    elif profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:
+                        if not getattr(self, 'walk_mode', False):
+                            raise PlacedSessionRefused(
+                                'the guardian walker profile requires --walk')
+                        committed = self.walk_load_guardian_position(path)
                     else:
                         committed = self.resume(
                             path, preparation=(self.prepare_walk_geometry
@@ -2700,6 +2845,8 @@ def main(argv=None):
                 stored = placed_checkpoint.read_farewell_walk_identity(payload)
             elif profile == placed_checkpoint.JOURNEY_WALK_PROFILE:
                 stored = placed_checkpoint.read_journey_walk_identity(payload)['identity']
+            elif profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:
+                stored = placed_checkpoint.read_guardian_walk_identity(payload)['identity']
             else:
                 stored = None
             if stored is not None:
@@ -2741,12 +2888,15 @@ def main(argv=None):
                               in (placed_checkpoint.WALKER_OWNER_PROFILE,
                                   placed_checkpoint.WALKER_COMPANION_PROFILE,
                                   placed_checkpoint.FAREWELL_WALK_PROFILE,
-                                  placed_checkpoint.JOURNEY_WALK_PROFILE))
+                                  placed_checkpoint.JOURNEY_WALK_PROFILE,
+                                  placed_checkpoint.GUARDIAN_WALK_PROFILE))
             if walker_profile:
                 if not args.walk:
                     raise PlacedSessionRefused(
                         'the walker-position profile requires --walk')
-                if placed_checkpoint.document_profile(payload) == placed_checkpoint.JOURNEY_WALK_PROFILE:
+                if placed_checkpoint.document_profile(payload) in (
+                        placed_checkpoint.JOURNEY_WALK_PROFILE,
+                        placed_checkpoint.GUARDIAN_WALK_PROFILE):
                     session.walk_adopt_journey_entry(args.resume_checkpoint)
                 session.walk_enable()
                 profile = placed_checkpoint.document_profile(payload)
@@ -2754,6 +2904,8 @@ def main(argv=None):
                     session.walk_load_companion_position(args.resume_checkpoint, startup=True)
                 elif profile == placed_checkpoint.JOURNEY_WALK_PROFILE:
                     session.walk_load_journey_position(args.resume_checkpoint)
+                elif profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:
+                    session.walk_load_guardian_position(args.resume_checkpoint)
                 else:
                     session.walk_load_position(args.resume_checkpoint)
                 resumed_walk = True

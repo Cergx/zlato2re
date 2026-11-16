@@ -2395,3 +2395,157 @@ def save_journey_walk_checkpoint(path, identity, committed, owner, walker,
             pass
         raise
     return len(payload)
+
+
+GUARDIAN_WALK_SCHEMA = 17
+GUARDIAN_WALK_PROFILE = 'calculated-placed-guardian-walk-closed-progress-v1'
+GUARDIAN_WALK_DESTINATION = {'level': 'l1_1', 'target': [38, 51]}
+GUARDIAN_WALK_ENTRY = {
+    'name': 'L1_1_e_L1_2', 'x': 36, 'y': 60, 'direction': 5,
+    'source_level': 'l1_2', 'script_name': 'tg_exit_L1_1.scr',
+    'target_level': 'L1_1'}
+GUARDIAN_WALK_COMMITTED = dict(FAREWELL_COMMITTED,
+                               CryindgGuard_povtor=3.0)
+
+
+def _guardian_walker_block(walker):
+    if not isinstance(walker, dict):
+        raise PlacedCheckpointError('guardian walker must be an object')
+    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    if (str(walker['level']).casefold() != 'l1_1'
+            or list(walker['target']) != GUARDIAN_WALK_DESTINATION['target']
+            or not isinstance(walker['start'], (list, tuple))
+            or len(walker['start']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool)
+                       and v >= 0 for v in walker['start'])):
+        raise PlacedCheckpointError('guardian walker identity is unsupported')
+    x = _u32(walker['x'], 'guardian walker x')
+    y = _u32(walker['y'], 'guardian walker y')
+    if _u32(walker['step'], 'guardian walker step') != 12:
+        raise PlacedCheckpointError('guardian walker step must be 12')
+    start = [int(walker['start'][0]), int(walker['start'][1])]
+    return {'level': 'l1_1',
+            'target': list(GUARDIAN_WALK_DESTINATION['target']),
+            'start': start, 'x': x, 'y': y, 'step': 12}
+
+
+def encode_guardian_walk_checkpoint(identity, committed, owner, walker, origin,
+                                    resource_blobs, session_values,
+                                    evaluation_digest, items_pak, sdb_pak,
+                                    requests, diary, script_owners=None):
+    if _journey_identity_block(identity)['entry_point'] != GUARDIAN_WALK_ENTRY:
+        raise PlacedCheckpointError(
+            'guardian identity is not the packaged L1_1 entry')
+    if _owner_committed_block(committed) != GUARDIAN_WALK_COMMITTED:
+        raise PlacedCheckpointError(
+            'guardian committed overrides are not the earned close state')
+    document = {
+        'schema': GUARDIAN_WALK_SCHEMA,
+        'profile': GUARDIAN_WALK_PROFILE,
+        'boundary': 'closed',
+        'identity': _journey_identity_block(identity),
+        'origin': _journey_walk_origin_block(origin),
+        'committed': _owner_committed_block(committed),
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': _script_owners_block(script_owners or {}, sdb_pak),
+        'requests': _farewell_requests_block(requests),
+        'diary': _farewell_diary_block(diary),
+        'walker': _guardian_walker_block(walker),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_guardian_walk_identity(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'diary', 'walker'), 'checkpoint')
+    if (document['schema'] != GUARDIAN_WALK_SCHEMA
+            or document['profile'] != GUARDIAN_WALK_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a guardian walker document')
+    return {'identity': _journey_identity_block(document['identity']),
+            'origin': _journey_walk_origin_block(document['origin']),
+            'walker': _guardian_walker_block(document['walker'])}
+
+
+def decode_guardian_walk_checkpoint(payload, expected_identity,
+                                    expected_origin, resource_blobs,
+                                    expected_session, evaluation_digest,
+                                    items_pak, sdb_pak):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'diary', 'walker'), 'checkpoint')
+    if (document['schema'] != GUARDIAN_WALK_SCHEMA
+            or document['profile'] != GUARDIAN_WALK_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a guardian walker document')
+    if document['identity'] != _journey_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'checkpoint guardian identity does not match the reconstructed route')
+    if document['origin'] != _journey_walk_origin_block(expected_origin):
+        raise PlacedCheckpointError(
+            'checkpoint restart origin does not match this invocation')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the configured packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    committed = _owner_committed_block(document['committed'])
+    if committed != GUARDIAN_WALK_COMMITTED:
+        raise PlacedCheckpointError(
+            'guardian committed overrides are not the earned close state')
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    items = tuple((item.kind, item.item_reference, item.amount,
+                   item.raw_flags, item.stack_limit)
+                  for item in owner.current_owner.items)
+    if items != FAREWELL_ITEMS:
+        raise PlacedCheckpointError(
+            'guardian Hero owner is not the exact earned bracelet state')
+    script_owners = _decode_script_owners_block(
+        document['script_owners'], sdb_pak)
+    if script_owners:
+        raise PlacedCheckpointError(
+            'the guardian checkpoint cannot carry script-person item moves')
+    requests = _farewell_requests_block(document['requests'])
+    diary = _decode_farewell_diary_block(document['diary'])
+    walker = _guardian_walker_block(document['walker'])
+    origin = _journey_walk_origin_block(document['origin'])
+    identity = _journey_identity_block(document['identity'])
+    if identity['entry_point'] != GUARDIAN_WALK_ENTRY:
+        raise PlacedCheckpointError(
+            'guardian checkpoint entry is not the packaged L1_1 entry')
+    return committed, owner, requests, diary, walker, origin
+
+
+def save_guardian_walk_checkpoint(path, identity, committed, owner, walker,
+                                  origin, resource_blobs, session_values,
+                                  evaluation_digest, items_pak, sdb_pak,
+                                  requests, diary, script_owners=None):
+    path = resolve_path(path)
+    payload = encode_guardian_walk_checkpoint(
+        identity, committed, owner, walker, origin, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak, requests,
+        diary, script_owners=script_owners)
+    return _atomic_write(path, payload)

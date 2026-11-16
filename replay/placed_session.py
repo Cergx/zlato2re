@@ -989,6 +989,10 @@ class PlacedSession:
                                   or not self.hero_owner.current_owner.items):
                 raise PlacedSessionRefused(
                     'no earned calculated Hero owner is available to save')
+            if (self.level == 'l1_1' and tuple(self.target) == (38, 51)
+                    and self.entry_point.get('name') == 'L1_1_e_L1_2'
+                    and self.committed.get('CryindgGuard_povtor') == 3.0):
+                return 'guardian_walk'
             return 'journey'
         if (self.level == self.COMPANION_PROFILE['level']
                 and tuple(self.target) == self.COMPANION_PROFILE['target']

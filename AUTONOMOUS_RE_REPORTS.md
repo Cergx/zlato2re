@@ -1,43 +1,45 @@
-<!-- re-reports {"cycle_id":"RE-C257","revision":1,"review_baseline":2060,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C258","revision":1,"review_baseline":2061,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C257 r1/G6/N3 — complete readable dialogue in the shared graphical journey.
-Baseline/review_baseline2060; next2061/review by2063 before2064; hard max10.
+RE-C258 r1/G5/N4 — durable earned post-guardian L1_1 graphical journey.
+Baseline/review_baseline2061; next2062/review by2065 before2066; hard max10.
 No substantive starts yet. N maximum, not quota.
 
-C256 CLOSED COMPLETED finalr2: TWO COMPLETED2059–2060 starts and all canonical
-report bodies preserved verbatim in reviews/archive/RE-C256/iteration-reports.md.
-Final plan: reviews/archive/RE-C256/task-plan-r2.md.
-Closure/review: reviews/archive/RE-C256/closure.json and
-reviews/review-RE-C256-r2-close.md. Original finite acceptance1–3 supported
-PORT_ONLY; five fields independently compared in retained JSON (test loop
-asserts four). Guardian exact3.0 delta; stale refusal/reached recovery supported.
-C255 COMPLETED and C254 PARTIAL/frozen remain unchanged.
+C257 CLOSED COMPLETED finalr1: ONE COMPLETED2061 start and canonical report
+body preserved verbatim in reviews/archive/RE-C257/iteration-reports.md.
+Final plan: reviews/archive/RE-C257/task-plan-r1.md.
+Closure/review: reviews/archive/RE-C257/closure.json and
+reviews/review-RE-C257-r1-close.md. Original finite acceptance1–3 supported
+PORT_ONLY: readable supported Kotar/priest/guardian text/controls, carried
+progress/guardian3.0/Restart/fresh and existing staged refusal/retry.
+Parent gated4/4 40.990s; combined14 collected/3 UI skips/11 executed OK71.165s.
+Full suite unrun; optimization UNMEASURED; native/world-save UNKNOWN.
+C255/C256 COMPLETED, C254 PARTIAL/frozen and all earlier verdicts unchanged.
 
-Prepared transition is NOT activation. Parent verifies bridge/transition, aligns
-STATE and activates, then awaits ONE verified C256 closed-cycle reporter BEFORE
-substantive C257 work. Receipt:
-reviews/transitions/RE-C256-r2-to-RE-C257.receipt.json.
-Reporter inputs: reviews/archive/RE-C256/reporter-inputs.json.
+Prepared transition is NOT activation. Parent verifies bridge/transition,
+aligns factual STATE and activates, then awaits ONE verified C257 reporter
+BEFORE substantive C258 work. Receipt:
+reviews/transitions/RE-C257-r1-to-RE-C258.receipt.json.
+Reporter inputs: reviews/archive/RE-C257/reporter-inputs.json. NOT revise.
 
-NEW product outcome: fix visible dialogue clipping using actual current text/
-speaker/frame dimensions and existing measured layout, preserve offered actions/
-earned progress/original Restart in the SAME fresh/Kotar/priest/guardian route.
-Not a C254/C255/C256 proof finalizer, quest/edge hunt or schema expansion.
-PORT_ONLY; callbacks/widgets not physical input; Inventory/Journal text. Native
-parity UNKNOWN; full suite unrun, optimization UNMEASURED; project_complete:false.
+NEW product outcome: narrow closed post-guardian L1_1 Save/Load/startup through
+existing shared codec/CLI/Tk callers. Exact five-field progress/entry/XY/origin,
+same-document writer/in-window Load/fresh-process graphical passive resume,
+supported continuation/Inventory/Journal/original empty Restart/fresh.
+Changed-boundary writer/load recovery and narrow refusals; no full suite,
+new frontend, quest/edge/occupancy hunt or previous-proof finalization.
+PORT_ONLY widgets/callbacks, not physical input; project_complete:false.
+STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
 
-<!-- re-start {"iteration": 2061, "iteration_id": "Iteration2061", "cycle_id": "RE-C257", "started_utc": "2026-11-16T10:43:00.597284+00:00"} -->
+<!-- re-start {"iteration": 2062, "iteration_id": "Iteration2062", "cycle_id": "RE-C258", "started_utc": "2026-11-16T10:57:00.976286+00:00"} -->
 
-<!-- re-report {"iteration": 2061, "iteration_id": "Iteration2061", "cycle_id": "RE-C257", "outcome": "completed", "body_sha256": "7bc2ce731f54c8902170213fb8b9201a62a3cc726d1283b5cb66e859d0bcb8b0"} -->
-# Iteration2061 — readable fitted dialogue in the shared journey
+<!-- re-report {"iteration": 2062, "iteration_id": "Iteration2062", "cycle_id": "RE-C258", "outcome": "completed", "body_sha256": "9873092b1d1f20444022ded8dacdd487991874f4acce1f0763cb9709d8fcd47d"} -->
+# Iteration2062 — durable post-guardian L1_1 journey
 
-The journey panel now uses the existing measured `fit_to_content` dialogue path instead of the fixed 1010x235 box. The chosen readable font, wrapped lines and panel box are measured against the actual composed frame; the layout raises rather than clipping or dropping text. The same path is used for Kotar, priest and the narrower L1_1 guardian frame.
+Added a narrow schema17 profile `calculated-placed-guardian-walk-closed-progress-v1` for the earned L1_1 guardian endpoint: target `[38,51]`, packaged entry `L1_1_e_L1_2` (36,60/dir5), origin l1_3/3354,643, exact `{Kotar_povtor:1, L1_Svetlograd_s1_MainQuest:1, CryindgGuard_povtor:3}`, owner/requests/diary/rows and the actual post-guardian walker XY. The codec rejects wrong entry/profile/committed/session/resource/owner state; Save/Load/adopt dispatch is wired through the panel, CLI load and startup resume. Guardian save accepts the real `438,520` walker rather than assuming arrival lattice.
 
-Retained pixels show complete Council Kotar body/replies, the priest line/reply and the guardian body/reply inside the displayed frame, with no right-edge cut; the guardian frame wraps the long text at the smaller readable size inside 552x360. A focused non-desktop test calls the extracted layout helper on the actual long guardian lines and asserts the box fits and the wrapped words exactly equal the source words (font >8).
+UI-earned guardian Save wrote 2896 bytes schema17. Restart emptied; same-window Load restored l1_1 `438,520` with owner, committed, ordered requests, diary and rows exactly equal the saved detached state. A separate fitted graphical launch with the same document opened page-free at `438,520`, Inventory1019, Journal482, Restart3354,643 and fresh16546. An ordinary `--walk --resume-checkpoint` CLI process started `level=l1_1 target=[38,51]`, page null, `status x=438 y=520`, carried scalar3.0 and `resumed:true`.
 
-The route still uses current emitted exits/speakers/offered keys, closes guardian2238 with exactly `CryindgGuard_povtor=3.0`, carries owner/requests/diary/rows, keeps Inventory/Journal and Restart/fresh16546. Layout itself does not choose, commit, travel or change session state. Existing staged compose refusal/retry and selected-exit stale refusal remain.
-
-Artifacts: `runs/c255-acq-20261116T104510Z-18376-662100/save-shots`. Tests: gated4/4 in40.990s; combined14 collected/3 UI skips/11 OK in71.165s; layout1/1 0.011s. PORT_ONLY typography; widgets/callbacks not physical input; native typography/world-save parity unclaimed. Full suite unrun; UNMEASURED.
+Fresh route/farewell/priest/selected L1_1/guardian and readable fitted dialogue remain. Artifacts: `runs/c255-acq-20261116T110305Z-4392-258300` (`guardian-save.json`, `guardian-resume-shots/01-guardian-resume.png`). Tests: gated5/5 in52.945s; combined15 collected/4 UI skips/11 OK in71.005s; CLI smoke OK. PORT_ONLY calculated checkpoint, not native world save; no new-profile fault injection yet; widgets/callbacks not physical input; Inventory/Journal text; native/layout parity unclaimed. Full suite unrun; UNMEASURED.
 <!-- /re-report -->
