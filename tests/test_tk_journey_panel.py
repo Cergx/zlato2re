@@ -177,6 +177,8 @@ class TestTkJourneyPanel(unittest.TestCase):
         import placed_terminal
 
         path = os.path.join(_acquisition(), 'journey-save.json')
+        if not os.path.isfile(path):
+            self.test_visible_journey_panel_route()
         self.assertTrue(os.path.isfile(path),
                         'paired UI-earned journey save is absent')
         out_dir = os.path.join(_acquisition(), 'resume-shots')
@@ -401,6 +403,11 @@ class TestTkJourneyPanel(unittest.TestCase):
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
         out_dir = os.path.join(_acquisition(), 'save-shots')
+        self.assertFalse(os.path.exists(os.path.join(out_dir, 'boundary.json')),
+                         'acquisition output collision before desktop effects')
+        self.assertFalse(os.path.exists(
+            os.path.join(_acquisition(), 'journey-save.json')),
+            'acquisition document collision before desktop effects')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []

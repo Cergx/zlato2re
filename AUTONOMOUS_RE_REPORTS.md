@@ -1,22 +1,23 @@
-<!-- re-reports {"cycle_id":"RE-C255","revision":4,"review_baseline":2055,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C255","revision":5,"review_baseline":2056,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C255 r4/G5/N3 — SAME graphical earned journey persistence, REVISE_APPROACH.
-Baseline2052; review_baseline2055; next2056/review by2058 before2059; hard max10.
-THREE COMPLETED2053–2055 starts/reports below remain verbatim; no failed/
-interrupted/late start disclosed. Cycle3/10/seven ceiling starts remain.
+RE-C255 r5/G5/N3 — SAME graphical earned journey persistence, REVISE_APPROACH.
+Baseline2052; review_baseline2056; next2057/review by2059 before2060; hard max10.
+FOUR COMPLETED2053–2056 starts/reports below remain verbatim; no failed/
+interrupted/late start disclosed. Cycle4/10/six ceiling starts remain.
 No reset/close/reporter. Parent verifies bridge/revision, aligns STATE, revise
-NOT activate. Review: reviews/review-RE-C255-r3.md.
+NOT activate. Review: reviews/review-RE-C255-r4.md.
 
-Explicit displayed destination/actual Save, repaired resume gates, full progress/
-pixels, reached writer/post-install Load recovery and narrow UI invocations
-supported. Correction2055: fixed r3 paths/canonical unlink are NOT unique paired
-acquisitions; writer path edits still precede next gate; invalid-profile refusal
-does not assert photo/choice identity/profile-specific reason; open-page pair
-preservation measured jointly. Finish SAME boundaries together before drive.
-Preserve r1/r2/r3. C254 PARTIAL/frozen; C248/C252/C253 unchanged. PORT_ONLY;
-native parity UNKNOWN; full suite unrun; UNMEASURED; project_complete:false.
+Accepted r4: unique per-process artifacts, gated path edits, immediate EACH
+open-page refusal assertion and invalid-profile presentation/exact reason;
+full progress/pixels/explicit Save/recovery/priest/Restart remain.
+Correction2056: reader still depends on alphabetical writer ordering; writer
+collision check occurs after desktop effects, with unreachable unlink remaining.
+No canonical overwrite observed. Finish ONE explicit paired lifecycle with
+pre-effect collision refusal; retain accepted route, no new framework.
+Preserve all acquisitions. C254 PARTIAL/frozen; earlier verdicts unchanged.
+PORT_ONLY; native parity UNKNOWN; full suite unrun; UNMEASURED; project_complete:false.
 Factual corrections in STATE/new report, never rewrite canonical bodies.
 
 <!-- re-start {"iteration": 2053, "iteration_id": "Iteration2053", "cycle_id": "RE-C255", "started_utc": "2026-11-16T06:13:54.185020+00:00"} -->
@@ -75,4 +76,18 @@ Open-page Save and Load are now asserted immediately after each action: named pa
 The r4 acquisition is `runs/c255-acq-20261116T070213Z-20156-371700`; both documents are 2871B `calculated-placed-journey-walk-closed-progress-v1`. Passive/post-priest five-field joins, destination pixels, explicit Save, priest/Inventory/Journal/Restart/fresh play and the writer/post-install fault recovery remain.
 
 Limits: PORT_ONLY; callbacks/widgets are not physical input; Inventory/Journal text; distinct resume is a second fitted launch in the same process; native/world-save parity unclaimed. Tests: gated4/4 in37.235s; combined13 collected/3 UI skips/10 OK in70.544s. Full suite unrun; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2057, "iteration_id": "Iteration2057", "cycle_id": "RE-C255", "started_utc": "2026-11-16T07:09:46.480180+00:00"} -->
+
+<!-- re-report {"iteration": 2057, "iteration_id": "Iteration2057", "cycle_id": "RE-C255", "outcome": "completed", "body_sha256": "d8ee892625cf5ca1b09e766ab7a704a5fa1aaf3ed83a57dc968fda7ce0b1aece"} -->
+# Iteration2057 — order-independent paired acquisition
+
+The resume test now explicitly orchestrates the writer when its paired document is absent: running the reader alone drives the writer route in the same test process, then consumes that acquisition and retained boundary. It no longer depends on alphabetical method order or a stale fixed path. The reader-alone invocation passes 1/1 in33.940s; the full class also passes.
+
+The writer reserves its unique acquisition before any Tk root: it fails if the boundary or document already exists, before focus/input/capture. The unreachable unlink of a fixed journey path was removed; no canonical input is deleted. The acquisition directory is created with `exist_ok=False`.
+
+The r5 full acquisition is `runs/c255-acq-20261116T071156Z-11572-964400`; writer and explicit docs are both 2871B schema16. Full joins/pixels, explicit Save, priest/Inventory/Journal/Restart/fresh and the writer/post-install faults plus open-page/profile refusals remain.
+
+Tests: gated4/4 in37.143s; combined13 collected/3 UI skips/10 OK in70.380s. PORT_ONLY; callbacks/widgets not physical input, Inventory/Journal text, second fitted launch same process, native/world-save parity unclaimed. Full suite unrun; UNMEASURED.
 <!-- /re-report -->
