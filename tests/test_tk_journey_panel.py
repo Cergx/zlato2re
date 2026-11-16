@@ -80,6 +80,32 @@ _ACQ_DIR = None
 _KEYBOARD_BASELINE = [None]
 
 
+def _choose_actor(panel, needle):
+    def find(widget):
+        for child in widget.winfo_children():
+            if child.winfo_class() == 'TCombobox':
+                return child
+            found = find(child)
+            if found is not None:
+                return found
+        return None
+    combo = find(panel)
+    if combo is None:
+        raise AssertionError('journey actor selector is absent')
+    values = [str(value) for value in combo['values']]
+    index = next(i for i, value in enumerate(values) if needle in value)
+    combo.current(index)
+    combo.event_generate('<<ComboboxSelected>>')
+    panel.update()
+    panel.focus_force()
+    panel.tk.call('focus', '-force', panel._w)
+    panel.update()
+    if str(panel.focus_get()) != str(panel):
+        raise AssertionError('actor selector left focus on %r'
+                             % (panel.focus_get(),))
+    return combo
+
+
 def _acquisition():
     global _ACQ_DIR
     if _ACQ_DIR is None:
@@ -305,11 +331,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             listing = labels[1].cget('text')
             priest = next(token for token in listing.split()
                           if token.startswith('L0.') and 'P741_priest1' in token)
-            entry = entries(panel)[-1]
-            gate('before speaker entry')
-            entry.delete(0, 'end')
-            entry.insert(0, priest)
-            act('Go to speaker id')
+            _choose_actor(panel, 'P741_priest1')
+            act('Go to selected actor')
             panel.update()
             self.assertIn('page=5224', labels[1].cget('text'))
             choices = [c for c in panel.winfo_children()
@@ -468,10 +491,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             guardian = next(token for token in listing.split()
                             if token.startswith('L1_1.')
                             and 'P389_Crying_Guardian' in token)
-            entry = entries(panel)[-1]
-            entry.delete(0, 'end')
-            entry.insert(0, guardian)
-            find_text(panel, 'Go to speaker id').invoke()
+            _choose_actor(panel, 'P389_Crying_Guardian')
+            find_text(panel, 'Go to selected actor').invoke()
             panel.update()
             self.assertIn('page=2188', labels[1].cget('text'))
             pre_reply = snapshot()
@@ -783,6 +804,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             gate('before first read')
             observed['fresh'] = status()
             from types import SimpleNamespace
+            if not hasattr(panel, 'test_hooks'):
+                self.fail('first Toplevel %r (children %r) lacks test_hooks'
+                          % (panel.title(), [c.winfo_class() for c in panel.winfo_children()]))
             hooks = panel.test_hooks
             parent_state = hooks['state']
             gate('before parent HUD inventory')
@@ -1034,17 +1058,24 @@ class TestTkJourneyPanel(unittest.TestCase):
                              if token.startswith('L0.')
                              and 'P741_priest1' in token)
             self.assertEqual(priest_id, 'L0.P741_priest1')
-            entry = find_entries(panel)[-1]
-            gate('before speaker entry')
-            entry.delete(0, 'end')
-            entry.insert(0, priest_id)
-            act('Go to speaker id')
+            priest_combo = _choose_actor(panel, priest_id)
+            self.assertIn('P741_priest1', priest_combo.get())
+            shot('06a-priest-selected')
+            act('Go to selected actor')
             panel.update()
             observed['priest'] = status()
             shot('06-priest')
+            _choose_actor(panel, priest_id)
             open_state = snapshot()
             open_photo = panel.winfo_children()[0].image
             open_choices = [child.winfo_id() for child in choices()]
+            act('Go to selected actor')
+            observed['actor_open_refused'] = status()
+            self.assertIn('Journey actor refused:', observed['actor_open_refused'])
+            self.assertEqual(snapshot(), open_state)
+            self.assertIs(panel.winfo_children()[0].image, open_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             open_choices)
             keypress('Right', 'open-page journey arrow')
             observed['step_open_refused'] = status()
             self.assertIn('cannot walk while a page is open',
@@ -1334,16 +1365,46 @@ class TestTkJourneyPanel(unittest.TestCase):
                         'calculated_diary', 'calculated_diary_rows'):
                 self.assertEqual(onward_state[key], pre_onward_state[key])
             shot('09-onward-l1_1')
+            stale_state = snapshot()
+            stale_photo = panel.winfo_children()[0].image
+            stale_choices = [child.winfo_id() for child in choices()]
+            act('Go to selected actor')
+            observed['stale_actor'] = status()
+            self.assertIn('select a current-scene actor row',
+                          observed['stale_actor'])
+            self.assertEqual(snapshot(), stale_state)
+            self.assertIs(panel.winfo_children()[0].image, stale_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             stale_choices)
             act('List speakers')
             listing = status()
             guardian = next(token for token in listing.split()
                             if token.startswith('L1_1.')
                             and 'P389_Crying_Guardian' in token)
-            entry = find_entries(panel)[-1]
-            gate('before guardian entry')
-            entry.delete(0, 'end')
-            entry.insert(0, guardian)
-            act('Go to speaker id')
+            guardian_combo = _choose_actor(panel, guardian)
+            self.assertIn('P389_Crying_Guardian', guardian_combo.get())
+            shot('09a2-guardian-selected')
+            route_state = snapshot()
+            route_photo = panel.winfo_children()[0].image
+            route_choices = [child.winfo_id() for child in choices()]
+            real_actor_plan = created[0].walk_plan
+
+            def fail_actor_plan(*args, **kwargs):
+                created[0].walk_plan = real_actor_plan
+                raise OSError('injected actor route preparation failure')
+
+            with mock.patch.object(created[0], 'walk_plan',
+                                   side_effect=fail_actor_plan):
+                act('Go to selected actor')
+            self.assertEqual(created[0].walk_plan, real_actor_plan)
+            observed['actor_route_refused'] = status()
+            self.assertIn('injected actor route preparation failure',
+                          observed['actor_route_refused'])
+            self.assertEqual(snapshot(), route_state)
+            self.assertIs(panel.winfo_children()[0].image, route_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             route_choices)
+            act('Go to selected actor')
             self.assertIn('page=2237', status())
             pre_reply = snapshot()
             self.assertIn(2238, pre_reply['replies'])
@@ -1526,7 +1587,9 @@ class TestTkJourneyPanel(unittest.TestCase):
                                  edit_parent)
             panel.focus_force()
             panel.update()
-            keypress('Return', 'fresh nearest speaker key')
+            kotar_combo = _choose_actor(panel, 'P1_Kotar')
+            self.assertIn('P1_Kotar', kotar_combo.get())
+            act('Go to selected actor')
             observed['fresh_play'] = status()
             shot('10-fresh-play')
             assert_on_work_area(choices()[0], 'fresh offered reply')

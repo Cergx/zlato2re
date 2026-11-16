@@ -5223,6 +5223,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         panel['label'].configure(image=photo)
         panel['label'].image = photo
         panel['status'].configure(text=status)
+        if panel.get('actor_selector') is not None:
+            refresh_actor_selector()
         old_choices = panel['choices']
         new_choices.pack(fill='x')
         old_choices.destroy()
@@ -5329,32 +5331,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         journey_take_exit(wanted)
 
-    def journey_speaker():
-        session = journey_panel['session']
-        if session is None:
-            return
-        try:
-            wanted = journey_panel.get('speaker_var').get().strip()
-            out = io.StringIO()
-            session.print_speakers(out)
-            if wanted:
-                if ('person=%s ' % wanted) not in out.getvalue():
-                    raise ValueError('speaker %r is not in the emitted listing'
-                                     % wanted)
-                speaker = wanted
-            else:
-                line = next(row for row in out.getvalue().splitlines()
-                            if 'select=speaker ' in row)
-                import re as _re
-                speaker = _re.search(r'select=speaker (\S+)', line).group(1)
-            session.walk_go(speaker, io.StringIO())
-            session.walk_open()
-        except Exception as exc:
-            render_journey_panel()
-            journey_panel['status'].configure(text='Journey speaker refused: %s' % exc)
-            return
-        render_journey_panel()
-
     def journey_text(action):
         session = journey_panel['session']
         if session is None:
@@ -5370,6 +5346,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         except Exception as exc:
             journey_panel['status'].configure(text='Journey %s refused: %s'
                                               % (action, exc))
+
 
     def journey_step(dx, dy):
         session = journey_panel['session']
@@ -5464,6 +5441,91 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         journey_panel['status'].configure(
             text='Journey item (PORT_ONLY):\n%s' % out.getvalue())
+
+
+    def refresh_actor_selector(error=None):
+        combo = journey_panel.get('actor_selector')
+        if combo is None:
+            return
+        session = journey_panel['session']
+        journey_panel['actor_choice'] = None
+        journey_panel['actor_rows'] = []
+        try:
+            rows = session.speaker_rows() if session is not None else []
+        except Exception as exc:
+            journey_panel['actor_error'] = str(exc)
+            combo.configure(values=())
+            combo.set('')
+            return
+        journey_panel['actor_error'] = error
+        counts = {}
+        for row in rows:
+            counts[row['person_id']] = counts.get(row['person_id'], 0) + 1
+        labels = []
+        for row in rows:
+            label = '%d,%d %s | %s | %s' % (
+                row['position'][0], row['position'][1],
+                row['display_name'], row['person_id'],
+                row['dialogue_member'])
+            if counts[row['person_id']] > 1:
+                label += ' (duplicate person id)'
+            labels.append(label)
+        journey_panel['actor_rows'] = [dict(row) for row in rows]
+        combo.configure(values=tuple(labels))
+        combo.set('')
+
+    def journey_select_actor(_event=None):
+        combo = journey_panel.get('actor_selector')
+        if combo is None:
+            return
+        index = combo.current()
+        rows = journey_panel.get('actor_rows') or []
+        if not 0 <= index < len(rows):
+            journey_panel['actor_choice'] = None
+            return
+        row = rows[index]
+        journey_panel['actor_choice'] = {
+            'person_id': row['person_id'],
+            'position': list(row['position'])}
+        journey_panel['status'].configure(
+            text='Journey actor selected: %s at %d,%d'
+            % (row['display_name'], row['position'][0], row['position'][1]))
+
+    def journey_go_selected_actor():
+        session = journey_panel['session']
+        if session is None:
+            return
+        choice = journey_panel.get('actor_choice')
+        if not isinstance(choice, dict):
+            journey_panel['status'].configure(
+                text='Journey actor refused: select a current-scene actor row')
+            return
+        out = io.StringIO()
+        try:
+            rows = session.speaker_rows()
+            matches = [row for row in rows
+                       if row['person_id'] == choice['person_id']
+                       and list(row['position']) == choice['position']]
+            if not matches:
+                raise ValueError(
+                    'selected actor is no longer in the current scene')
+            if any(row['person_id'] == choice['person_id']
+                   for row in rows if row is not matches[0]):
+                raise ValueError(
+                    'person id %s is ambiguous in the current scene'
+                    % choice['person_id'])
+            session.walk_go(choice['person_id'], out)
+            _cell, nearest = session.walk_nearest()
+            if nearest is None or list(nearest[1]) != choice['position']:
+                raise ValueError(
+                    'approach stopped before the selected actor; nearest is %s'
+                    % ('none' if nearest is None else nearest[0]))
+            session.walk_open()
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey actor refused: %s' % exc)
+            return
+        render_journey_panel()
 
     def journey_list_speakers():
         session = journey_panel['session']
@@ -5635,9 +5697,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_item_detail).pack(side='left')
         tkinter.Button(controls, text='Take first emitted exit',
                        command=journey_take_exit).pack(side='left')
-        tkinter.Entry(controls, textvariable=speaker_var, width=18).pack(side='left')
-        tkinter.Button(controls, text='Go to speaker id',
-                       command=journey_speaker).pack(side='left')
+        from tkinter import ttk
+        actor_selector = ttk.Combobox(controls, textvariable=speaker_var,
+                                      state='readonly', width=52)
+        actor_selector.pack(side='left')
+        actor_selector.bind('<<ComboboxSelected>>', journey_select_actor)
+        tkinter.Button(controls, text='Go to selected actor',
+                       command=journey_go_selected_actor).pack(side='left')
         tkinter.Button(controls, text='List speakers',
                        command=journey_list_speakers).pack(side='left')
         tkinter.Button(controls, text='Inventory',
@@ -5650,12 +5716,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'label': label, 'status': status,
                               'choices': choices, 'speaker_var': speaker_var,
                               'path_var': path_var, 'exit_var': exit_var,
-                              'item_var': item_var, 'last_exit': None})
+                              'item_var': item_var, 'last_exit': None,
+                              'actor_selector': actor_selector,
+                              'actor_rows': [], 'actor_choice': None,
+                              'actor_error': None})
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
             window.test_hooks = {
                 'state': state,
                 'player': player,
-                'movement': movement,
+                'movement': locals().get('movement'),
                 'on_image_click': on_image_click,
                 'toggle_inventory': toggle_inventory,
                 'on_key': on_key,
