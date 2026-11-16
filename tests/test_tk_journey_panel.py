@@ -933,11 +933,115 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.update()
             observed['priest'] = status()
             shot('06-priest')
+            open_state = snapshot()
+            open_photo = panel.winfo_children()[0].image
+            open_choices = [child.winfo_id() for child in choices()]
+            act('Step right')
+            observed['step_open_refused'] = status()
+            self.assertIn('cannot walk while a page is open',
+                          observed['step_open_refused'])
+            self.assertEqual(snapshot(), open_state)
+            self.assertIs(panel.winfo_children()[0].image, open_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             open_choices)
             self.assertTrue(choices())
             gate('before priest reply')
             choices()[0].invoke()
             panel.update()
             observed['priest_state'] = snapshot()
+            step_labels = {(0, -1): 'Step up', (-1, 0): 'Step left',
+                           (1, 0): 'Step right', (0, 1): 'Step down'}
+            step_dirs = list(step_labels)
+
+            def step_candidates():
+                walker = created[0].walker
+                return {direction: walker.blocked(
+                            walker.x + direction[0] * walker.STEP,
+                            walker.y + direction[1] * walker.STEP)
+                        for direction in step_dirs}
+
+            def clear_direction():
+                return next(direction for direction, blocked
+                            in step_candidates().items() if not blocked)
+
+            move_state = snapshot()
+            observed['step_start'] = move_state
+            shot('07z-step-start')
+            from PIL import ImageChops
+            from PIL import ImageGrab as _StepGrab
+            render = panel.winfo_children()[0]
+            render_box = (render.winfo_rootx(), render.winfo_rooty(),
+                          render.winfo_rootx() + render.winfo_width(),
+                          render.winfo_rooty() + render.winfo_height())
+            before_render = _StepGrab.grab(bbox=render_box)
+            direction = clear_direction()
+            act(step_labels[direction])
+            observed['step_one'] = status()
+            moved = snapshot()
+            self.assertEqual(moved['walker']['x'],
+                             move_state['walker']['x'] + direction[0] * 12)
+            self.assertEqual(moved['walker']['y'],
+                             move_state['walker']['y'] + direction[1] * 12)
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(moved[key], move_state[key])
+            after_render = _StepGrab.grab(bbox=render_box)
+            self.assertIsNotNone(ImageChops.difference(
+                before_render, after_render).getbbox(),
+                'clear step changed reported XY but not rendered pixels')
+            shot('07a-step-moved')
+            step_photo = panel.winfo_children()[0].image
+            step_choices = [child.winfo_id() for child in choices()]
+            real_step_compose = input_play.compose
+            step_fault = {'armed': True}
+
+            def fail_step_compose(*args, **kwargs):
+                if step_fault['armed']:
+                    step_fault['armed'] = False
+                    input_play.compose = real_step_compose
+                    raise OSError('injected step presentation failure')
+                return real_step_compose(*args, **kwargs)
+
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_step_compose):
+                act(step_labels[direction])
+            self.assertIs(input_play.compose, real_step_compose)
+            observed['step_refused'] = status()
+            self.assertIn('injected step presentation failure',
+                          observed['step_refused'])
+            self.assertEqual(snapshot(), moved)
+            self.assertIs(panel.winfo_children()[0].image, step_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             step_choices)
+            shot('07b-step-refused')
+            act(step_labels[direction])
+            self.assertEqual(snapshot()['walker']['x'],
+                             moved['walker']['x'] + direction[0] * 12)
+            opposite = (-direction[0], -direction[1])
+            if not step_candidates()[opposite]:
+                act(step_labels[opposite])
+                self.assertEqual(snapshot()['walker'], moved['walker'])
+                observed['step_opposite'] = status()
+            blocked_search = 0
+            while not any(step_candidates().values()):
+                act(step_labels[clear_direction()])
+                blocked_search += 1
+                if blocked_search > 40:
+                    self.fail('no footprint-blocked cardinal step reached')
+            blocked_direction = next(direction for direction, blocked
+                                     in step_candidates().items() if blocked)
+            blocked_state = snapshot()
+            blocked_photo = panel.winfo_children()[0].image
+            blocked_choices = [child.winfo_id() for child in choices()]
+            act(step_labels[blocked_direction])
+            observed['step_blocked'] = status()
+            self.assertIn('Journey step refused:', observed['step_blocked'])
+            self.assertEqual(snapshot(), blocked_state)
+            self.assertIs(panel.winfo_children()[0].image, blocked_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             blocked_choices)
+            shot('07c-step-blocked')
             act('Inventory')
             panel.update()
             observed['inventory'] = status()
@@ -1152,6 +1256,16 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['restart_state'] = snapshot()
             shot('09-restart')
             self.assertNotIn('page=', observed['restart'])
+            restart_direction = clear_direction()
+            act(step_labels[restart_direction])
+            restarted_step = snapshot()
+            self.assertEqual(restarted_step['walker']['x'],
+                             observed['restart_state']['walker']['x']
+                             + restart_direction[0] * 12)
+            self.assertEqual(restarted_step['walker']['y'],
+                             observed['restart_state']['walker']['y']
+                             + restart_direction[1] * 12)
+            self.assertIn('Journey step', status())
             act('List items')
             observed['stale_items'] = status()
             self.assertIn('none', observed['stale_items'])

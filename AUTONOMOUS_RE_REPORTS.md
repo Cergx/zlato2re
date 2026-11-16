@@ -1,43 +1,37 @@
-<!-- re-reports {"cycle_id":"RE-C259","revision":2,"review_baseline":2065,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C260","revision":1,"review_baseline":2066,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C259 OPEN r2/G3/N3 — SAME earned owned-item selection/detail outcome.
-Baseline2064 unchanged; review_baseline2065; next2066/review by2068 before2069.
-ONE COMPLETED2065 start/report below preserved verbatim, late begin disclosed;
-cycle1/10/nine ceiling starts remain. N maximum, not quota.
+RE-C260 r1/G2/N4 — explicit local one-step movement in the shared journey.
+Baseline/review_baseline2066; next2067/review by2070 before2071; no starts yet.
+N maximum, not quota; hard maximum10 unique starts including failures/interruption.
 
-r1 superseded, NOT closed. Concrete fresh/Restart List items enumerate(None)
-caller defect; success-detail preservation and post-inspection carried-state
-continuation incomplete. Complete original acceptance1–3, not a new task.
-Review reviews/review-RE-C259-r1.md; verbatim preimages/disposition under
-reviews/archive/RE-C259/. Receipt reviews/transitions/RE-C259-r1-to-r2.json.
-Parent verifies bridge + verify-revision, aligns STATE, revise NOT activate.
-No REPORTS reset, new cycle or reporter; no begin while pending.
+RE-C259 CLOSED PARTIAL finalr2: TWO COMPLETED2065–2066 starts/report bodies
+archived verbatim in reviews/archive/RE-C259/iteration-reports.md. Final plan
+task-plan-r2.md; closure.json; prior r1 disposition untouched. Late2065 retained.
+Original1/2 PARTIAL, bounded3 supported: readable earned detail, snapshot
+preservation, Restart none/stale-key refusal and source retry useful; post-detail
+carried interaction and success presentation/active-dialogue/ordinal gaps frozen.
 
-C258 PARTIAL/frozen, C255/C256/C257 COMPLETED and C254 PARTIAL unchanged.
-PORT_ONLY calculated owner/text detail/widgets/callbacks; native inventory/
-equipment/world-save parity unknown. Full suite unrun; UNMEASURED.
+Review reviews/review-RE-C259-r2-close.md.
+Receipt reviews/transitions/RE-C259-r2-to-RE-C260.receipt.json.
+Parent verifies bridge + verify-transition, aligns factual STATE, activates,
+then ONE verified C259 reporter BEFORE C260 substantive work. No begin pending.
+C258/C254 PARTIAL, C255/C256/C257 COMPLETED unchanged; no acceptance promotion.
+PORT_ONLY widgets/callbacks/footprint movement; native parity unknown.
+Full suite unrun; optimization UNMEASURED; project_complete:false.
 STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
 
-<!-- re-start {"iteration": 2065, "iteration_id": "Iteration2065", "cycle_id": "RE-C259", "started_utc": "2026-11-16T14:15:48.050877+00:00"} -->
+<!-- re-start {"iteration": 2067, "iteration_id": "Iteration2067", "cycle_id": "RE-C260", "started_utc": "2026-11-16T15:05:05.169319+00:00"} -->
 
-<!-- re-report {"iteration": 2065, "iteration_id": "Iteration2065", "cycle_id": "RE-C259", "outcome": "completed", "body_sha256": "19fb4e9b29db0bdf1c58c7d3dbf9909e2f7c7fa0e28e43bbbb1370dddbcae516"} -->
-# Iteration2065 — inspect the earned bracelet in the shared journey
+<!-- re-report {"iteration": 2067, "iteration_id": "Iteration2067", "cycle_id": "RE-C260", "outcome": "completed", "body_sha256": "232339c47699e9c5e0511e78ddaf3bb02762bba8bd43c2b4c049186d109b6d0c"} -->
+# Iteration2067 — local cardinal steps in the shared journey
 
-The journey panel now has an item-controls row bound to the same live `PlacedTerminalSession`: a selector entry, `List items` and `Item detail`. `List items` emits current owner rows with kind/reference/amount. Detail accepts either `kind:reference` or the emitted ordinal and calls the session's existing `print_item_detail`, so packaged name/description/weight resolve from the current resource paths without a second resolver.
+Late begin2067 disclosed: implementation and checks preceded the recorded start.
 
-The actually earned bracelet row `kind=25 reference=1019 amount=1` publishes `Браслет Алдана`, the packaged description, weight `1 native unit (0.1 kg)` and the `items/data/1019.itm` provenance. Owner/scalars/requests/diary/scene/dialogue state are unchanged. A patched `packaged_item_description` failure restores the real callable before raising, shows a named refusal with unchanged session/PhotoImage/choices, and the identical retry publishes the full detail. After Restart the retained selector reports `Item unavailable: no earned or restored Hero owner exists` and never reaches removed inventory.
+Four explicit `Step up/left/right/down` controls now call the SAME live `PlacedTerminalSession.walk_step` and re-run `prepare_journey_panel`; one activation is one existing footprint step, with no timer, pathfinding, keyboard hijack or parent Player authority.
 
-Retained pixels: `runs/c255-acq-20261116T141142Z-4360-555100/save-shots/09c-item-detail.png`. Tests: gated5/5 in54.523s; combined15 collected/4 UI skips/11 OK in73.448s. PORT_ONLY text detail, not native inventory/grid/equipment/use; widgets/callbacks not physical input; native parity unclaimed. Full suite unrun; UNMEASURED.
-<!-- /re-report -->
+Observed on the actual fitted L1_2 panel: `step up` moved `3546,487 → 3546,475`, the captured render crop changed, and where the reverse target was unblocked the opposite step returned the walker; a compose fault published `Journey step refused: injected step presentation failure`, restored exact mutable walker XY plus PhotoImage/choice ids, and the identical retry moved once. Step during the priest page refused `cannot walk while a page is open` with snapshot/photo/choices unchanged; a dynamically reached genuine footprint-blocked cardinal step refused with unchanged state. Owner/committed/requests/diary/rows stayed equal, and the existing guardian/Inventory/Journal route remained playable. After Restart, Step moved the new walker from `3354,643`, not a stale instance.
 
-<!-- re-start {"iteration": 2066, "iteration_id": "Iteration2066", "cycle_id": "RE-C259", "started_utc": "2026-11-16T14:22:52.564482+00:00"} -->
-
-<!-- re-report {"iteration": 2066, "iteration_id": "Iteration2066", "cycle_id": "RE-C259", "outcome": "completed", "body_sha256": "d4d9210b21d29557b40dc2bb3250c25b5b4fe87a8ead77f672da2e65fde3c3d2"} -->
-# Iteration2066 — Restart-safe item list
-
-`journey_list_items` now normalizes a no-owner `_inventory_rows()` result to an empty list before enumerating, so `List items` after Restart publishes `none` instead of raising a Tk callback TypeError. The subsequent item detail still reports `Item unavailable: no earned or restored Hero owner exists`, with no `reference=1019`.
-
-Successful bracelet detail now also asserts the full session snapshot is unchanged by the read-only inspection. Source fault/retry, fitted detail pixels and the whole journey/guardian/persistence route remain. Tests: gated5/5 in56.265s; combined15 collected/4 UI skips/11 OK in72.271s. Artifact acquisition `runs/c255-acq-20261116T142304Z-8408-470000`. PORT_ONLY text detail; native grid/equipment parity unclaimed; full suite unrun; UNMEASURED.
+Artifacts: `runs/c255-acq-20261116T150317Z-18260-713100/save-shots/07z-step-start.png`, `07a-step-moved.png`, `07b-step-refused.png`, `07c-step-blocked.png`. Tests: gated5/5 in75.454s; combined15 collected/4 UI skips/11 OK in70.724s. PORT_ONLY footprint controls; widget/callback invocation is not physical input or native collision/navigation/animation parity; native occupancy/landing remains unbound. Full suite unrun; UNMEASURED.
 <!-- /re-report -->

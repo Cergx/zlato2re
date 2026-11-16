@@ -5371,6 +5371,38 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(text='Journey %s refused: %s'
                                               % (action, exc))
 
+    def journey_step(dx, dy):
+        session = journey_panel['session']
+        if session is None:
+            return
+        keys = ('level', 'target', 'area_key', 'seed', 'entry_point',
+                'walk_scene', 'walker', 'walk_start', 'walk_origin_scene',
+                'hero_owner', 'committed', 'quest_requests',
+                'calculated_quests', 'calculated_diary',
+                'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
+                'closed_view', 'presentation', 'delivery', 'last_reply',
+                'last_clear_header', 'published', 'trade_preview',
+                'invocation_identity', '_journey_origin_start')
+        missing = object()
+        before = {key: getattr(session, key, missing) for key in keys}
+        walker_x, walker_y = session.walker.x, session.walker.y
+        try:
+            status = session.walk_step(dx, dy)
+            prepare_journey_panel()
+        except Exception as exc:
+            session.walker.x, session.walker.y = walker_x, walker_y
+            for key, value in before.items():
+                if value is missing:
+                    if hasattr(session, key):
+                        delattr(session, key)
+                else:
+                    setattr(session, key, value)
+            journey_panel['status'].configure(
+                text='Journey step refused: %s' % exc)
+            return
+        journey_panel['status'].configure(
+            text='Journey step (%d,%d): %s' % (dx, dy, status))
+
     def journey_list_items():
         session = journey_panel['session']
         if session is None:
@@ -5536,7 +5568,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         window = tkinter.Toplevel(root)
         window.title('zlato2re calculated journey (PORT_ONLY shared session)')
-        window.geometry('1000x900')
+        window.geometry('1000x940')
         speaker_var = tkinter.StringVar(window)
         if checkpoint_path_explicit:
             journey_default_path = checkpoint_path
@@ -5558,6 +5590,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         exit_controls.pack(fill='x')
         item_controls = tkinter.Frame(window)
         item_controls.pack(fill='x')
+        step_controls = tkinter.Frame(window)
+        step_controls.pack(fill='x')
         controls = tkinter.Frame(window)
         controls.pack(fill='x')
         choices = tkinter.Frame(window)
@@ -5579,6 +5613,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_list_items).pack(side='left')
         tkinter.Button(item_controls, text='Item detail',
                        command=journey_item_detail).pack(side='left')
+        tkinter.Button(step_controls, text='Step up',
+                       command=lambda: journey_step(0, -1)).pack(side='left')
+        tkinter.Button(step_controls, text='Step left',
+                       command=lambda: journey_step(-1, 0)).pack(side='left')
+        tkinter.Button(step_controls, text='Step right',
+                       command=lambda: journey_step(1, 0)).pack(side='left')
+        tkinter.Button(step_controls, text='Step down',
+                       command=lambda: journey_step(0, 1)).pack(side='left')
         tkinter.Button(controls, text='Take first emitted exit',
                        command=journey_take_exit).pack(side='left')
         tkinter.Entry(controls, textvariable=speaker_var, width=18).pack(side='left')
