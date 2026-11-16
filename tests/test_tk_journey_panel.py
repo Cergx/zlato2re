@@ -604,6 +604,23 @@ class TestTkJourneyPanel(unittest.TestCase):
                     return found
             return None
 
+        def find_button(widget, text):
+            matches = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        label = child.cget('text')
+                    except Exception:
+                        label = ''
+                    if label.lower() == text.lower():
+                        return child
+                    if text.lower() in label.lower():
+                        matches.append(child)
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return matches[0] if matches else None
+
         def find_entries(widget):
             found = []
             for child in widget.winfo_children():
@@ -647,7 +664,9 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             def act(text):
                 gate('before %s' % text)
-                find_text(panel, text).invoke()
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, 'no journey button %r' % text)
+                button.invoke()
                 panel.update()
 
             def status():
@@ -944,6 +963,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIs(panel.winfo_children()[0].image, open_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
                              open_choices)
+            act('Local map')
+            observed['map_open_page'] = status()
+            self.assertIn('Journey map (PORT_ONLY):',
+                          observed['map_open_page'])
+            self.assertEqual(snapshot(), open_state)
+            self.assertIs(panel.winfo_children()[0].image, open_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             open_choices)
+            shot('06b-map-open-page')
             self.assertTrue(choices())
             gate('before priest reply')
             choices()[0].invoke()
@@ -953,19 +981,38 @@ class TestTkJourneyPanel(unittest.TestCase):
                            (1, 0): 'Step right', (0, 1): 'Step down'}
             step_dirs = list(step_labels)
 
-            def step_candidates():
-                walker = created[0].walker
-                return {direction: walker.blocked(
-                            walker.x + direction[0] * walker.STEP,
-                            walker.y + direction[1] * walker.STEP)
-                        for direction in step_dirs}
+            def map_state():
+                act('Local map')
+                text = status()
+                lines = text.splitlines()
+                self.assertEqual(lines[0], 'Journey map (PORT_ONLY):')
+                self.assertIn('PORT_ONLY', lines[1])
+                self.assertIn('x=columns y=rows', lines[1])
+                rows = lines[2:15]
+                self.assertEqual(len(rows), 13)
+                self.assertTrue(all(len(row) == 13 for row in rows))
+                self.assertEqual(rows[6][6], '@')
+                self.assertIn('Legend:', lines[15])
+                self.assertIn('Walker:', lines[16])
+                return text, rows
+
+            def glyph(rows, direction):
+                return rows[6 + direction[1]][6 + direction[0]]
 
             def clear_direction():
-                return next(direction for direction, blocked
-                            in step_candidates().items() if not blocked)
+                rows = map_state()[1]
+                return next(direction for direction in step_dirs
+                            if glyph(rows, direction) == '.')
 
             move_state = snapshot()
             observed['step_start'] = move_state
+            map_text, map_rows = map_state()
+            observed['map_start'] = map_text
+            self.assertIn('center=%d,%d' % (move_state['walker']['x'],
+                                            move_state['walker']['y']),
+                          map_text)
+            direction = next(direction for direction in step_dirs
+                             if glyph(map_rows, direction) == '.')
             shot('07z-step-start')
             from PIL import ImageChops
             from PIL import ImageGrab as _StepGrab
@@ -975,7 +1022,6 @@ class TestTkJourneyPanel(unittest.TestCase):
                           render.winfo_rooty() + render.winfo_height())
             gate('before step render baseline')
             before_render = _StepGrab.grab(bbox=render_box)
-            direction = clear_direction()
             act(step_labels[direction])
             observed['step_one'] = status()
             moved = snapshot()
@@ -993,8 +1039,35 @@ class TestTkJourneyPanel(unittest.TestCase):
                 before_render, after_render).getbbox(),
                 'clear step changed reported XY but not rendered pixels')
             shot('07a-step-moved')
+            moved_map, moved_rows = map_state()
+            self.assertIn('center=%d,%d' % (moved['walker']['x'],
+                                            moved['walker']['y']), moved_map)
+            self.assertEqual(moved_rows[6][6], '@')
+            observed['map_moved'] = moved_map
+            shot('07a2-map-moved')
             step_photo = panel.winfo_children()[0].image
             step_choices = [child.winfo_id() for child in choices()]
+            real_walk_map = created[0].walk_map
+
+            def fail_walk_map():
+                created[0].walk_map = real_walk_map
+                raise OSError('injected local map failure')
+
+            with mock.patch.object(created[0], 'walk_map',
+                                   side_effect=fail_walk_map):
+                act('Local map')
+            self.assertEqual(created[0].walk_map, real_walk_map)
+            observed['map_refused'] = status()
+            self.assertIn('Journey map refused: injected local map '
+                          'failure', observed['map_refused'])
+            self.assertEqual(snapshot(), moved)
+            self.assertIs(panel.winfo_children()[0].image, step_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             step_choices)
+            shot('07b-map-refused')
+            retry_map, _ = map_state()
+            self.assertIn('center=%d,%d' % (moved['walker']['x'],
+                                            moved['walker']['y']), retry_map)
             real_step_compose = input_play.compose
             step_fault = {'armed': True}
 
@@ -1016,7 +1089,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIs(panel.winfo_children()[0].image, step_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
                              step_choices)
-            shot('07b-step-refused')
+            shot('07c-step-refused')
             act(step_labels[direction])
             retried = snapshot()['walker']
             self.assertEqual(retried['x'],
@@ -1024,18 +1097,28 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(retried['y'],
                              moved['walker']['y'] + direction[1] * 12)
             opposite = (-direction[0], -direction[1])
-            if not step_candidates()[opposite]:
+            opposite_rows = map_state()[1]
+            if glyph(opposite_rows, opposite) == '.':
                 act(step_labels[opposite])
                 self.assertEqual(snapshot()['walker'], moved['walker'])
                 observed['step_opposite'] = status()
             blocked_search = 0
-            while not any(step_candidates().values()):
-                act(step_labels[clear_direction()])
+            while True:
+                rows = map_state()[1]
+                blocked = [direction for direction in step_dirs
+                           if glyph(rows, direction) == '#']
+                if blocked:
+                    break
+                clear = [direction for direction in step_dirs
+                         if glyph(rows, direction) == '.']
+                if not clear:
+                    self.fail('no map-shown clear step advances to a blocked '
+                              'cardinal glyph')
+                act(step_labels[clear[0]])
                 blocked_search += 1
                 if blocked_search > 40:
-                    self.fail('no footprint-blocked cardinal step reached')
-            blocked_direction = next(direction for direction, blocked
-                                     in step_candidates().items() if blocked)
+                    self.fail('no map-shown blocked cardinal step reached')
+            blocked_direction = blocked[0]
             blocked_state = snapshot()
             blocked_photo = panel.winfo_children()[0].image
             blocked_choices = [child.winfo_id() for child in choices()]
@@ -1046,7 +1129,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIs(panel.winfo_children()[0].image, blocked_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
                              blocked_choices)
-            shot('07c-step-blocked')
+            shot('07d-step-blocked')
             act('Inventory')
             panel.update()
             observed['inventory'] = status()
@@ -1261,6 +1344,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['restart_state'] = snapshot()
             shot('09-restart')
             self.assertNotIn('page=', observed['restart'])
+            restart_map, restart_rows = map_state()
+            observed['restart_map'] = restart_map
+            self.assertIn('center=3354,643', restart_map)
+            self.assertEqual(restart_rows[6][6], '@')
+            shot('09a-map-restart')
             restart_direction = clear_direction()
             act(step_labels[restart_direction])
             restarted_step = snapshot()
@@ -1271,6 +1359,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                              observed['restart_state']['walker']['y']
                              + restart_direction[1] * 12)
             self.assertIn('Journey step', status())
+            restarted_map, _ = map_state()
+            self.assertIn('center=%d,%d' % (restarted_step['walker']['x'],
+                                            restarted_step['walker']['y']),
+                          restarted_map)
+            shot('09b-map-restarted-step')
             act('List items')
             observed['stale_items'] = status()
             self.assertIn('none', observed['stale_items'])
@@ -1283,6 +1376,18 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.update()
             observed['fresh_play'] = status()
             shot('10-fresh-play')
+            fresh_state = snapshot()
+            fresh_photo = panel.winfo_children()[0].image
+            fresh_choices = [child.winfo_id() for child in choices()]
+            act('Local map')
+            observed['fresh_map'] = status()
+            self.assertIn('Journey map (PORT_ONLY):',
+                          observed['fresh_map'])
+            self.assertEqual(snapshot(), fresh_state)
+            self.assertIs(panel.winfo_children()[0].image, fresh_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             fresh_choices)
+            shot('10b-fresh-map')
             panel.destroy()
             root.destroy()
 

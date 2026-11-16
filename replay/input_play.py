@@ -5403,6 +5403,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['status'].configure(
             text='Journey step (%d,%d): %s' % (dx, dy, status))
 
+    def journey_local_map():
+        session = journey_panel['session']
+        if session is None:
+            return
+        try:
+            body = session.walk_map()
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey map refused: %s' % exc)
+            return
+        journey_panel['status'].configure(
+            text='Journey map (PORT_ONLY):\n%s' % body,
+            font=('Consolas', 8))
+
     def journey_list_items():
         session = journey_panel['session']
         if session is None:
@@ -5568,7 +5582,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         window = tkinter.Toplevel(root)
         window.title('zlato2re calculated journey (PORT_ONLY shared session)')
-        window.geometry('1000x940')
+        window.geometry('1000x1000')
         speaker_var = tkinter.StringVar(window)
         if checkpoint_path_explicit:
             journey_default_path = checkpoint_path
@@ -5621,6 +5635,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=lambda: journey_step(1, 0)).pack(side='left')
         tkinter.Button(step_controls, text='Step down',
                        command=lambda: journey_step(0, 1)).pack(side='left')
+        tkinter.Button(step_controls, text='Local map',
+                       command=journey_local_map).pack(side='left')
         tkinter.Button(controls, text='Take first emitted exit',
                        command=journey_take_exit).pack(side='left')
         tkinter.Entry(controls, textvariable=speaker_var, width=18).pack(side='left')

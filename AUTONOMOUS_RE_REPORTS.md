@@ -1,47 +1,35 @@
-<!-- re-reports {"cycle_id":"RE-C260","revision":2,"review_baseline":2067,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C261","revision":1,"review_baseline":2068,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C260 r2/G2/N3 — SAME explicit local movement in the shared journey.
-Baseline2066 unchanged; review_baseline2067; next2068/review by2070 before2071.
-ONE COMPLETED2067 start/report retained verbatim, late begin disclosed;
-cycle1/10/nine ceiling starts remain. N maximum, not quota.
+RE-C261 r1/G2/N3 — NEW current-footprint local map in the fitted journey.
+Baseline/review_baseline2068; next2069/review by2071 before2072.
+No substantive starts yet. N maximum, not quota; hard max10 unique starts.
 
-r1 movement/refusals/carried-state/Restart substantively supported PORT_ONLY.
-Review found two new crop captures without immediate gate, and X-only direct
-retry assertion for a vertical move. Finish locally in SAME outcome; no reset,
-new cycle, reporter, proof framework or broad suite. Archive r1/pre-r2 REPORTS:
-reviews/archive/RE-C260/task-plan-r1.md and iteration-reports-through-2067.md.
-Disposition revision1-closure.json declares cycle_closed:false.
-Review reviews/review-RE-C260-r1.md.
-Receipt reviews/transitions/RE-C260-r1-to-r2.json: parent verifies bridge and
-verify-revision, aligns factual STATE, then revise NOT activate before2068.
+C260 CLOSED COMPLETED finalr2 at2067–2068/two COMPLETED starts; late2067 retained.
+Final plan and all canonical starts/reports archived verbatim and hash-verified:
+reviews/archive/RE-C260/task-plan-r2.md and iteration-reports.md.
+Closure reviews/archive/RE-C260/closure.json; review reviews/review-RE-C260-r2-close.md.
+Finite original1–3 supported PORT_ONLY, not native/physical navigation parity.
+Prior C217/C254/C258/C259 gaps frozen; no retrospective acceptance promotion.
 
-C259/C258/C254 PARTIAL and C255/C256/C257 COMPLETED unchanged; old gaps frozen.
-PORT_ONLY widgets/callbacks/footprint movement; native parity unknown.
+Parent verifies bridge and ready transition receipt:
+reviews/transitions/RE-C260-r2-to-RE-C261.receipt.json.
+Then verify-transition + activate NOT revise, and ONE verified C260 reporter
+before2069. Reporter input reviews/archive/RE-C260/reporter-inputs.json.
+No begin while review/transition/reporting pending.
+
 Full suite unrun; optimization UNMEASURED; project_complete:false.
 STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
 
-<!-- re-start {"iteration": 2067, "iteration_id": "Iteration2067", "cycle_id": "RE-C260", "started_utc": "2026-11-16T15:05:05.169319+00:00"} -->
+<!-- re-start {"iteration": 2069, "iteration_id": "Iteration2069", "cycle_id": "RE-C261", "started_utc": "2026-11-16T15:23:21.487426+00:00"} -->
 
-<!-- re-report {"iteration": 2067, "iteration_id": "Iteration2067", "cycle_id": "RE-C260", "outcome": "completed", "body_sha256": "232339c47699e9c5e0511e78ddaf3bb02762bba8bd43c2b4c049186d109b6d0c"} -->
-# Iteration2067 — local cardinal steps in the shared journey
+<!-- re-report {"iteration": 2069, "iteration_id": "Iteration2069", "cycle_id": "RE-C261", "outcome": "completed", "body_sha256": "b6555da1295b4f8038452c75bed7a3a8c98cb79866976ce67c9f335666b06862"} -->
+# Iteration2069 — local footprint map guidance
 
-Late begin2067 disclosed: implementation and checks preceded the recorded start.
+One `Local map` control now publishes the existing `PlacedTerminalSession.walk_map()` unchanged in the same fitted journey panel, in monospaced text: full 13x13 rows, current center/level/step, `@` center, orientation, Legend and `walk_status`. Inspection is read-only; re-request always uses the live walker.
 
-Four explicit `Step up/left/right/down` controls now call the SAME live `PlacedTerminalSession.walk_step` and re-run `prepare_journey_panel`; one activation is one existing footprint step, with no timer, pathfinding, keyboard hijack or parent Player authority.
+At actual L1_2 `center=3546,475` the visible map showed an adjacent `.`; selecting that direction with `Step up` moved the same walker to `3546,463`, changed the render crop and refreshed the map centered on the new XY. Continuing with map-selected legal steps reached a shown adjacent `#`; the Step refusal left model/photo/choices unchanged. Local map while the priest page was open preserved the page snapshot, `PhotoImage` and choice ids, and the offered reply remained executable. A failed instance `walk_map` restored the exact callable before raising; `Journey map refused: injected local map failure` published no partial rows and preserved model/photo/choices, and the identical retry returned the map centered on the moved XY. After Restart the map centered on `3354,643`; a Step moved the new walker and refreshed the map; fresh offered play remained readable under Local map.
 
-Observed on the actual fitted L1_2 panel: `step up` moved `3546,487 → 3546,475`, the captured render crop changed, and where the reverse target was unblocked the opposite step returned the walker; a compose fault published `Journey step refused: injected step presentation failure`, restored exact mutable walker XY plus PhotoImage/choice ids, and the identical retry moved once. Step during the priest page refused `cannot walk while a page is open` with snapshot/photo/choices unchanged; a dynamically reached genuine footprint-blocked cardinal step refused with unchanged state. Owner/committed/requests/diary/rows stayed equal, and the existing guardian/Inventory/Journal route remained playable. After Restart, Step moved the new walker from `3354,643`, not a stale instance.
-
-Artifacts: `runs/c255-acq-20261116T150317Z-18260-713100/save-shots/07z-step-start.png`, `07a-step-moved.png`, `07b-step-refused.png`, `07c-step-blocked.png`. Tests: gated5/5 in75.454s; combined15 collected/4 UI skips/11 OK in70.724s. PORT_ONLY footprint controls; widget/callback invocation is not physical input or native collision/navigation/animation parity; native occupancy/landing remains unbound. Full suite unrun; UNMEASURED.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 2068, "iteration_id": "Iteration2068", "cycle_id": "RE-C260", "started_utc": "2026-11-16T15:11:29.405268+00:00"} -->
-
-<!-- re-report {"iteration": 2068, "iteration_id": "Iteration2068", "cycle_id": "RE-C260", "outcome": "completed", "body_sha256": "31515c27fc6f3671dd2fa39229fc009c4220cae1ae6d67ef4c6a8d0c23398f50"} -->
-# Iteration2068 — gated movement pixels and full-XY retry
-
-Both render-crop `ImageGrab` calls used as movement evidence now have an immediate `gate()` before the grab: STOP/owner/120s-idle plus foreground verification after raising/focusing the journey window. The post-compose-fault retry assertion now checks the complete walker XY, so the vertical delta is observed directly rather than inferred from X.
-
-The full gated panel suite still passes (5/5, 75.415s); narrow collected9/4 UI skips/5 OK in29.116s. Artifact acquisition `runs/c255-acq-20261116T151133Z-21800-846400`. LIMIT: PORT_ONLY footprint widget controls, not physical input or native collision/occupancy/navigation/animation parity; full suite unrun; UNMEASURED.
+Fitted artifacts: `runs/c255-acq-20261116T153128Z-10620-2100/save-shots/06b-map-open-page.png`, `07a2-map-moved.png`, `07b-map-refused.png`, `07d-step-blocked.png`, `09a-map-restart.png`, `10b-fresh-map.png`. Tests: gated5/5 in77.581s; narrow9 collected/4 UI skips/5 OK in30.034s. Explicit PORT_ONLY footprint guidance, not native input/collision/occupancy/navigation/animation parity or physical-input certification; no new schema/landing/pathfinder. Full suite unrun; UNMEASURED.
 <!-- /re-report -->
