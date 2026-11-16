@@ -1,33 +1,33 @@
-<!-- re-reports {"cycle_id":"RE-C254","revision":4,"review_baseline":2045,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C254","revision":5,"review_baseline":2046,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C254 r4/G6/N3 — SAME graphical earned-journey integration outcome.
-Baseline2042/review_baseline2045; next2046/review by2048 before2049; hard max10.
-Three COMPLETED starts2043–2045, late2043 begin disclosed, no failed/interrupted
-IDs. Cycle3/10; seven ceiling starts remain; r3 interval1/3.
+RE-C254 r5/G6/N3 — SAME graphical earned-journey integration outcome.
+Baseline2042/review_baseline2046; next2047/review by2049 before2050; hard max10.
+Four COMPLETED starts2043–2046 retained; late2043 begin disclosed, no failed/
+interrupted IDs. Cycle4/10, six ceiling starts remain; final r4 interval1/3.
 
-R3 reviewed PARTIAL. D/V/Player-key cutover and persistent reply refusal work;
-early-compose failure restores exact callable before raise, model/photo preserved.
-Visible fresh/farewell/L1_2/priest/inventory/Journal/Restart retained PORT_ONLY.
-Concrete remaining bypass: parent HUD inventory still calls toggle_inventory
-using independent owner; old handler guards absent, clock_tick still advances.
-Original UI-control staging remains incomplete; exit choices were empty.
-Gate raises/focuses BEFORE STOP/idle checks; some reply invokes bypass it.
-Finish SAME caller/lifecycle boundary, repair pre-effect gates before next UI run.
+R4 reviewed PARTIAL. Actual HUD/handler/clock guards and detached choice staging
+are supported by source. Visible route/five-field joins/Restart and early-compose
+recovery remain supported PORT_ONLY. ONE remaining acceptance-harness boundary:
+actual HUD/Player/tick callers and reached nonempty offered-control preparation
+are not exercised; root/focus precede fresh gate, cleanup registered too late.
+Entry writes bypass gate. Fix that existing root-to-cleanup envelope BEFORE
+another desktop trial, then one held fitted route/narrow checks, new directory.
 
-Review reviews/review-RE-C254-r3.md; r3 plan/pre-edit REPORTS/global/actions
-archived verbatim BEFORE replacement under reviews/archive/RE-C254/.
-Receipt LAST: reviews/transitions/RE-C254-r3-to-r4.json.
-Parent verifies bridge + verify-revision, aligns factual STATE/sole NEXT and
-appends corrections, then revise NOT activate. Cycle OPEN; no reporter/reset.
-Canonical start/report bodies below remain verbatim, including overbroad claims.
+Factual correction to2046: no actual HUD/tick regression in retained test;
+compose failure precedes frame/button preparation and old exit choices are empty.
+Current r3 boundary05:01:23Z/idle3882.359–3899.484 overwrote reviewed04:51:43Z
+bytes, not a separately preserved r4 trial. Do not fabricate recovery.
+boundary.source literals are expectations; evidence11:05Z not acquisition time.
+Preserve current artifacts/canonical evidence and every start/report body below.
 
-R3 source strings are expectations, not consumed-source identity; preserve fresh
-r3 artifacts. Narrow tests/one gated route only; no new content or full suite.
-Prior verdicts/project_complete:false unchanged; PORT_ONLY; native parity UNKNOWN;
-optimization UNMEASURED. No user-only prerequisite. STOP/mode/owner/roles/
-sole OMP driver unchanged.
+Review reviews/review-RE-C254-r4.md; r4 pre-edit plan/REPORTS/global/actions
+archived verbatim under reviews/archive/RE-C254/, revision4-closure.json OPEN.
+Ready receipt LAST reviews/transitions/RE-C254-r4-to-r5.json. Parent verifies
+bridge + verify-revision, aligns STATE2046/sole NEXT, then revise NOT activate.
+No reporter/reset/new cycle. PORT_ONLY; native parity UNKNOWN; UNMEASURED;
+project_complete:false. Prior verdicts/STOP/mode/owner/roles/driver unchanged.
 
 <!-- re-start {"iteration": 2043, "iteration_id": "Iteration2043", "cycle_id": "RE-C254", "started_utc": "2026-11-16T04:22:39.747604+00:00"} -->
 
@@ -85,4 +85,18 @@ Journey-panel publication now stages a new choices frame and all reply buttons b
 Test ordering now checks STOP/active owner/120s idle **before** raising or focusing; foreground is verified afterward without stealing it before the activity check. Every reply invoke, capture, D/V dispatch and the initial journey-control click is gated; Tk cleanup is registered and tolerant. The fresh `runs/tk-journey-r3` screenshots and boundary remain the retained trial.
 
 Correction: iteration2045 evidence claimed the handlers and per-action gates were already cut over; HUD/clock/handler guards and pre-effect gate ordering were actually absent until this iteration. Canonical 2045 bytes are preserved. Inventory/Journal are text readouts, `on_key` is invoked directly because synthetic Tk keys do not deliver in this background session, and native parity remains unclaimed. Tests: Tk1/1 in17.169s; combined10/10 in68.930s with default UI skip. Full suite unrun; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2047, "iteration_id": "Iteration2047", "cycle_id": "RE-C254", "started_utc": "2026-11-16T05:08:29.953761+00:00"} -->
+
+<!-- re-report {"iteration": 2047, "iteration_id": "Iteration2047", "cycle_id": "RE-C254", "outcome": "completed", "body_sha256": "7481d4c35dec2293620dd4aef07bc9967b6df876e5519d5770f5c83bbc6851b9"} -->
+# Iteration2047 — exercise the original caller and control-preparation boundary
+
+The ordinary fitted test now exercises the real parent callers. Through test-only hooks it clicks the actual inventory HUD rectangle `[12,639,63,21]` via `on_image_click`, invokes the `toggle_inventory` sink, sends W through `on_key`, and observes the parent clock for 0.25s. Parent `inventory_visible` stays false, Player stays `(2088,1566)`, the clock object is identity-stable and `clock_after_id` remains None. D/V and old handler refusal remain.
+
+Added one reached control-preparation refusal on an open page with nonempty offered choices. A `tkinter.Button` construction fault is caught by the staged publish wrapper after the new choices frame is created but before image/status publication; the staged frame is destroyed, the old `PhotoImage` and offered choice widget ids remain identical, the model is untouched, and `Journey refused: injected control preparation failure` is visible. The identical retry redraws page16546. The earlier post-commit compose refusal still restores the exact callable before raising and retries to L1_2/priest.
+
+Test admission now checks STOP/active OMP owner/120s idle before Tk root creation, cleanup is registered immediately on the owned root, entry deletion/insertion is gated, and the final trial writes a genuinely new `runs/tk-journey-r7` directory (screenshots plus `boundary.json`). No prior reviewed directory was overwritten.
+
+Limits: direct `on_key` event objects and widget invokes are not physical Win32 input; Inventory/Journal are PORT_ONLY text readouts; old inert state exists but is not exposed. A deterministic operator-gate refusal was not re-observed, though the real trial passed the actual control/idle/foreground gates. Native parity unclaimed. Tests: gated Tk1/1 in21.143s; combined10/10 in73.883s with default UI skip. Full suite unrun; optimization UNMEASURED.
 <!-- /re-report -->

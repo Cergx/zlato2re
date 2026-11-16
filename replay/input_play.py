@@ -5171,7 +5171,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     journey_panel = {'window': None, 'session': None, 'label': None,
                      'status': None, 'choices': None}
 
-    def render_journey_panel():
+    def prepare_journey_panel():
         panel = journey_panel
         if panel['window'] is None or panel['session'] is None:
             return
@@ -5214,6 +5214,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         old_choices.destroy()
         panel['choices'] = new_choices
 
+    def render_journey_panel():
+        try:
+            prepare_journey_panel()
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey refused: %s' % exc)
+            return False
+        return True
+
     def journey_open_or_choose():
         session = journey_panel['session']
         if session is None:
@@ -5251,7 +5260,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             session.exit_point(parts[1], int(parts[2]), int(parts[3]))
             session.walk_exit_select(parts[1], int(parts[2]), int(parts[3]),
                                      io.StringIO())
-            render_journey_panel()
+            prepare_journey_panel()
         except Exception as exc:
             for key, value in before.items():
                 setattr(session, key, value)
@@ -5368,6 +5377,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel.update({'window': window, 'session': session,
                               'label': label, 'status': status,
                               'choices': choices, 'speaker_var': speaker_var})
+        if os.environ.get('ZLATO2RE_TK_UI') == '1':
+            window.test_hooks = {
+                'state': state,
+                'player': player,
+                'on_image_click': on_image_click,
+                'toggle_inventory': toggle_inventory,
+                'on_key': on_key,
+                'inventory_hud_rect': inventory_hud_rect,
+                'frame_size': lambda: holder.get('display_size'),
+                'base_size': static_hud_layer.size,
+            }
         def journey_authority_key(event):
             key = (getattr(event, 'keysym', '') or '').casefold()
             if key == 'd':

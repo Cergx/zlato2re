@@ -36,6 +36,22 @@ class TestTkJourneyPanel(unittest.TestCase):
         idle = (ctypes.windll.kernel32.GetTickCount() - last.dwTime) / 1000.0
         if idle < 120.0:
             self.skipTest('operator-away idle gate refused: idle %.1fs' % idle)
+
+        def control_gate(label):
+            now = read_control_state(ROOT)
+            try:
+                require_control_ready(now, environment='OMP')
+            except ControlRefused as exc:
+                self.fail('%s: control gate refused: %s' % (label, exc))
+            last_now = _LastInput()
+            last_now.cbSize = ctypes.sizeof(last_now)
+            ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last_now))
+            idle_now = (ctypes.windll.kernel32.GetTickCount()
+                        - last_now.dwTime) / 1000.0
+            if idle_now < 120.0:
+                self.fail('%s: operator activity latched (idle %.1fs)'
+                          % (label, idle_now))
+
         import tkinter
         from PIL import ImageGrab
         from pak_reader import Pak
@@ -52,7 +68,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r3')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r7')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -91,24 +107,16 @@ class TestTkJourneyPanel(unittest.TestCase):
                     return found
             return None
 
+        def cleanup_root(root):
+            try:
+                if root.winfo_exists():
+                    root.destroy()
+            except Exception:
+                pass
+
         def fake_mainloop(root, *args, **kwargs):
+            self.addCleanup(cleanup_root, root)
             root.update()
-
-            def control_gate(label):
-                now = read_control_state(ROOT)
-                try:
-                    require_control_ready(now, environment='OMP')
-                except ControlRefused as exc:
-                    self.fail('%s: control gate refused: %s' % (label, exc))
-                last_now = _LastInput()
-                last_now.cbSize = ctypes.sizeof(last_now)
-                ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last_now))
-                idle_now = (ctypes.windll.kernel32.GetTickCount()
-                            - last_now.dwTime) / 1000.0
-                if idle_now < 120.0:
-                    self.fail('%s: operator activity latched (idle %.1fs)'
-                              % (label, idle_now))
-
             control_gate('before journey control')
             find_text(root, 'Open calculated journey').invoke()
             root.update()
@@ -116,13 +124,6 @@ class TestTkJourneyPanel(unittest.TestCase):
                     if isinstance(w, tkinter.Toplevel)]
             self.assertEqual(len(tops), 1)
             panel = tops[0]
-            def cleanup_root():
-                try:
-                    if root.winfo_exists():
-                        root.destroy()
-                except Exception:
-                    pass
-            self.addCleanup(cleanup_root)
 
             def raise_panel():
                 panel.lift()
@@ -166,12 +167,47 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             gate('before first read')
             observed['fresh'] = status()
+            from types import SimpleNamespace
+            hooks = panel.test_hooks
+            parent_state = hooks['state']
+            gate('before parent HUD inventory')
+            hooks['toggle_inventory']()
+            self.assertFalse(parent_state['inventory_visible'])
+            rect = hooks['inventory_hud_rect']
+            frame_size = hooks['frame_size']()
+            base_size = hooks['base_size']
+            self.assertIsNotNone(rect)
+            if rect is not None:
+                widget_x = ((rect[0] + rect[2] // 2) * frame_size[0]
+                            // base_size[0])
+                widget_y = ((rect[1] + rect[3] // 2) * frame_size[1]
+                            // base_size[1])
+                gate('before parent HUD click')
+                hooks['on_image_click'](SimpleNamespace(x=widget_x,
+                                                        y=widget_y))
+                self.assertFalse(parent_state['inventory_visible'])
+            player = hooks['player']
+            before_player = (player.x, player.y)
+            gate('before parent Player key')
+            hooks['on_key'](SimpleNamespace(keysym='w'))
+            self.assertEqual((player.x, player.y), before_player)
+            before_clock = parent_state['game_clock']
+            gate('before parent clock observation')
+            time.sleep(0.25)
+            gate('after parent clock observation')
+            self.assertIs(parent_state['game_clock'], before_clock)
+            self.assertIsNone(parent_state['clock_after_id'])
+            observed['parent_effects'] = {
+                'inventory_visible': parent_state['inventory_visible'],
+                'inventory_hud_rect': rect,
+                'player': [player.x, player.y],
+                'clock_ticking': parent_state['clock_after_id'] is not None,
+            }
             shot('01-fresh')
             self.assertIsNone(find_text(root, 'Start admitted Kotar'))
             self.assertEqual(find_text(root, 'Inventory is in the calculated '
                                              'journey panel').cget('state'),
                              'disabled')
-            from types import SimpleNamespace
             gate('before D')
             panel.on_key(SimpleNamespace(keysym='d'))
             self.assertIn('Progression is in the calculated journey panel.',
@@ -183,6 +219,30 @@ class TestTkJourneyPanel(unittest.TestCase):
                           find_text(panel, 'Inventory is in the calculated '
                                            'journey panel.').cget('text'))
             act('Open / nearest speaker')
+            control_photo = panel.winfo_children()[0].image
+            control_choices = [child.winfo_id() for child in choices()]
+            self.assertTrue(control_choices)
+            real_button = tkinter.Button
+            button_fault = {'armed': True}
+
+            def fail_button(*args, **kwargs):
+                if button_fault['armed']:
+                    button_fault['armed'] = False
+                    raise OSError('injected control preparation failure')
+                return real_button(*args, **kwargs)
+
+            with mock.patch.object(tkinter, 'Button', side_effect=fail_button):
+                act('Open / nearest speaker')
+                panel.update()
+            self.assertIn('Journey refused: injected control preparation '
+                          'failure', status())
+            self.assertIs(panel.winfo_children()[0].image, control_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             control_choices)
+            self.assertTrue(choices())
+            shot('01c-control-refused')
+            act('Open / nearest speaker')
+            self.assertIn('page=16546', status())
             with mock.patch.object(created[0], 'choose',
                                    side_effect=OSError('injected choice failure')):
                 gate('before choice refusal')
@@ -199,8 +259,6 @@ class TestTkJourneyPanel(unittest.TestCase):
                 gate('before reply %d' % (index + 1))
                 buttons[0].invoke()
                 panel.update()
-            observed['earned'] = snapshot()
-            observed['pre_exit_state'] = snapshot()
             observed['earned'] = snapshot()
             observed['pre_exit_state'] = snapshot()
             real_compose = input_play.compose
@@ -240,6 +298,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                              and 'P741_priest1' in token)
             self.assertEqual(priest_id, 'L0.P741_priest1')
             entry = find_class(panel, 'Entry')
+            gate('before speaker entry')
             entry.delete(0, 'end')
             entry.insert(0, priest_id)
             act('Go to speaker id')
@@ -274,8 +333,17 @@ class TestTkJourneyPanel(unittest.TestCase):
 
         pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
         tkinter.Tk.mainloop = fake_mainloop
+        control_gate('before ordinary launch')
+        real_tk = tkinter.Tk
+
+        def gated_tk(*args, **kwargs):
+            control_gate('before Tk root creation')
+            return real_tk(*args, **kwargs)
+
         try:
-            with mock.patch.object(placed_terminal, 'PlacedTerminalSession',
+            with mock.patch.object(tkinter, 'Tk',
+                                   side_effect=gated_tk):
+              with mock.patch.object(placed_terminal, 'PlacedTerminalSession',
                                    side_effect=capture_session):
                 input_play.play(scene, scale=7, levels_pak=levels,
                                 scripts_pak=scripts, persons_pak=persons,
