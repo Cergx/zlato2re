@@ -3,6 +3,7 @@ import io
 import json
 import os
 import sys
+import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -51,7 +52,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r1')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r3')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -99,7 +100,41 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(len(tops), 1)
             panel = tops[0]
             panel.lift()
+            panel.focus_force()
+            root.update()
             panel.update()
+
+            def raise_panel():
+                panel.lift()
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def gate(label):
+                raise_panel()
+                now = read_control_state(ROOT)
+                try:
+                    require_control_ready(now, environment='OMP')
+                except ControlRefused as exc:
+                    self.fail('%s: control gate refused: %s' % (label, exc))
+                last_now = _LastInput()
+                last_now.cbSize = ctypes.sizeof(last_now)
+                ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last_now))
+                idle_now = (ctypes.windll.kernel32.GetTickCount()
+                            - last_now.dwTime) / 1000.0
+                if idle_now < 120.0:
+                    self.fail('%s: operator activity latched (idle %.1fs)'
+                              % (label, idle_now))
+                root_hwnd = ctypes.windll.user32.GetAncestor(
+                    panel.winfo_id(), 2)
+                if ctypes.windll.user32.GetForegroundWindow() != root_hwnd:
+                    self.fail('%s: journey window is not foreground' % label)
+
+            def act(text):
+                raise_panel()
+                gate('before %s' % text)
+                find_text(panel, text).invoke()
+                panel.update()
 
             def status():
                 labels = [c for c in panel.winfo_children()
@@ -114,6 +149,9 @@ class TestTkJourneyPanel(unittest.TestCase):
                         if c.winfo_class() == 'Button']
 
             def shot(name):
+                raise_panel()
+                gate('before capture %s' % name)
+                time.sleep(0.15)
                 panel.update()
                 x, y = panel.winfo_rootx(), panel.winfo_rooty()
                 w, h = panel.winfo_width(), panel.winfo_height()
@@ -124,14 +162,34 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.update_idletasks()
             panel.update()
             observed['fresh'] = status()
+            shot('01-fresh')
             self.assertIsNone(find_text(root, 'Start admitted Kotar'))
             self.assertEqual(find_text(root, 'Inventory is in the calculated '
                                              'journey panel').cget('state'),
                              'disabled')
-            shot('01-fresh')
-            for index in range(3):
-                find_text(panel, 'Open / nearest speaker').invoke()
+            from types import SimpleNamespace
+            gate('before D')
+            raise_panel()
+            panel.on_key(SimpleNamespace(keysym='d'))
+            self.assertIn('Progression is in the calculated journey panel.',
+                          find_text(panel, 'Progression is in the calculated '
+                                           'journey panel.').cget('text'))
+            gate('before V')
+            raise_panel()
+            panel.on_key(SimpleNamespace(keysym='v'))
+            self.assertIn('Inventory is in the calculated journey panel.',
+                          find_text(panel, 'Inventory is in the calculated '
+                                           'journey panel.').cget('text'))
+            act('Open / nearest speaker')
+            with mock.patch.object(created[0], 'choose',
+                                   side_effect=OSError('injected choice failure')):
+                gate('before choice refusal')
+                choices()[0].invoke()
                 panel.update()
+            self.assertIn('Journey refused: injected choice failure', status())
+            shot('01b-choice-refused')
+            for index in range(3):
+                act('Open / nearest speaker')
                 observed['farewell-%d' % (index + 1)] = status()
                 shot('0%d-farewell' % (index + 2))
                 buttons = choices()
@@ -140,33 +198,48 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.update()
             observed['earned'] = snapshot()
             observed['pre_exit_state'] = snapshot()
+            observed['earned'] = snapshot()
+            observed['pre_exit_state'] = snapshot()
             real_compose = input_play.compose
+            old_photo = panel.winfo_children()[0].image
+            old_choices = [child.winfo_id() for child in choices()]
             fault = {'armed': True}
 
             def fail_compose(*args, **kwargs):
                 if fault['armed']:
                     fault['armed'] = False
+                    input_play.compose = real_compose
                     raise OSError('injected Tk presentation failure')
                 return real_compose(*args, **kwargs)
 
             with mock.patch.object(input_play, 'compose',
                                    side_effect=fail_compose):
-                find_text(panel, 'Take first emitted exit').invoke()
+                act('Take first emitted exit')
                 panel.update()
+            self.assertIs(input_play.compose, real_compose)
+            self.assertIs(panel.winfo_children()[0].image, old_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             old_choices)
             observed['refused'] = status()
             observed['refused_state'] = snapshot()
             shot('05-refused')
             self.assertIn('Journey exit refused: injected Tk presentation '
                           'failure', observed['refused'])
-            find_text(panel, 'Take first emitted exit').invoke()
+            act('Take first emitted exit')
             panel.update()
             observed['arrival'] = status()
             observed['arrival_state'] = snapshot()
             shot('05-arrival')
+            act('List speakers')
+            listing = status()
+            priest_id = next(token for token in listing.split()
+                             if token.startswith('L0.')
+                             and 'P741_priest1' in token)
+            self.assertEqual(priest_id, 'L0.P741_priest1')
             entry = find_class(panel, 'Entry')
             entry.delete(0, 'end')
-            entry.insert(0, 'L0.P741_priest1')
-            find_text(panel, 'Go to speaker id').invoke()
+            entry.insert(0, priest_id)
+            act('Go to speaker id')
             panel.update()
             observed['priest'] = status()
             shot('06-priest')
@@ -174,21 +247,21 @@ class TestTkJourneyPanel(unittest.TestCase):
             choices()[0].invoke()
             panel.update()
             observed['priest_state'] = snapshot()
-            find_text(panel, 'Inventory').invoke()
+            act('Inventory')
             panel.update()
             observed['inventory'] = status()
             shot('07-inventory')
-            find_text(panel, 'Journal').invoke()
+            act('Journal')
             panel.update()
             observed['journal'] = status()
             shot('08-journal')
-            find_text(panel, 'Restart').invoke()
+            act('Restart')
             panel.update()
             observed['restart'] = status()
             observed['restart_state'] = snapshot()
             shot('09-restart')
             self.assertNotIn('page=', observed['restart'])
-            find_text(panel, 'Open / nearest speaker').invoke()
+            act('Open / nearest speaker')
             panel.update()
             observed['fresh_play'] = status()
             shot('10-fresh-play')

@@ -1688,6 +1688,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def set_port_status(text):
         if status_label is not None:
             status_label.configure(text=text)
+        try:
+            panel_status = journey_panel.get('status')
+        except NameError:
+            panel_status = None
+        if panel_status is not None:
+            panel_status.configure(text=text)
 
     def inventory_preview_image():
         if state['inventory_panel'] is None:
@@ -4837,8 +4843,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         elif state['walking']:
             return
         elif key == 'd' and not state['scene_changed']:
+            if calculated_journey_available:
+                set_port_status('Progression is in the calculated journey panel.')
+                return 'break'
             start_kotar_dialogue()
         elif key == 'v':
+            if calculated_journey_available:
+                set_port_status('Inventory is in the calculated journey panel.')
+                return 'break'
             toggle_inventory()
         elif port_only_mode and key in ('return', 'r'):
             run_port_only_approach()
@@ -4849,7 +4861,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         elif key in PAN_KEYMAP:
             pan_dx, pan_dy = PAN_KEYMAP[key]
             pan_viewport(pan_dx * VIEWPORT_STEP, pan_dy * VIEWPORT_STEP)
-        elif key in KEYMAP and movement is None and player is not None:
+        elif (key in KEYMAP and movement is None and player is not None
+              and not calculated_journey_available):
             if placed_session is not None and state['placed_view'] is not None:
                 set_port_status('Dismiss the placed page before walking.')
                 return 'break'
@@ -5178,7 +5191,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     try:
                         session.choose(key)
                     except Exception as exc:
-                        panel['status'].configure(text='Journey refused: %s' % exc)
+                        panel['status'].configure(
+                            text='Journey refused: %s' % exc)
+                        return
                     render_journey_panel()
                 tkinter.Button(panel['choices'], text=text, command=choose,
                                wraplength=760).pack(anchor='w')
@@ -5224,10 +5239,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         except Exception as exc:
             for key, value in before.items():
                 setattr(session, key, value)
-            try:
-                render_journey_panel()
-            except Exception:
-                pass
+            # Rendering failed before replacing the visible frame/photo/controls;
+            # restoring the model is enough, so their identities stay frozen.
             journey_panel['status'].configure(text='Journey exit refused: %s' % exc)
             return
 
@@ -5339,6 +5352,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel.update({'window': window, 'session': session,
                               'label': label, 'status': status,
                               'choices': choices, 'speaker_var': speaker_var})
+        def journey_authority_key(event):
+            key = (getattr(event, 'keysym', '') or '').casefold()
+            if key == 'd':
+                status.configure(
+                    text='Progression is in the calculated journey panel.')
+                return 'break'
+            if key == 'v':
+                status.configure(
+                    text='Inventory is in the calculated journey panel.')
+                return 'break'
+            return None
+        window.bind('<KeyPress-d>', journey_authority_key)
+        window.bind('<KeyPress-v>', journey_authority_key)
+        window.on_key = on_key
         render_journey_panel()
 
     if scene.name.casefold() == 'l1_3' and levels_pak is not None:
@@ -5556,7 +5583,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=open_quest_journal)
         pack_content(quest_button,
                      side='left' if display_fit_mode else 'top')
-    if dialogue_pages and display_fit_mode:
+    if (dialogue_pages and display_fit_mode
+            and not calculated_journey_available):
         calculated_clock_status_label = tkinter.Label(
             primary_controls_frame, anchor='w', justify='left',
             wraplength=max(260, frame_width))
