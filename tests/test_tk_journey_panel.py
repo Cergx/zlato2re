@@ -36,6 +36,33 @@ def _probe_gate(case, label):
                   % (label, idle_now))
 
 
+def _make_gated_tk(case, gate, record, real_tk):
+    def gated_tk(*args, **kwargs):
+        gate('before Tk root creation')
+        record['root_requests'] += 1
+        root = real_tk(*args, **kwargs)
+        record['roots'].append(root)
+        case.addCleanup(_probe_cleanup, root)
+        real_focus = root.focus_force
+
+        def gated_focus(*focus_args, **focus_kwargs):
+            gate('before focus_force')
+            record['focus'] += 1
+            return real_focus(*focus_args, **focus_kwargs)
+
+        root.focus_force = gated_focus
+        real_state = root.state
+
+        def gated_state(*state_args, **state_kwargs):
+            gate('before window state')
+            record['state'] += 1
+            return real_state(*state_args, **state_kwargs)
+
+        root.state = gated_state
+        return root
+    return gated_tk
+
+
 def _probe_cleanup(root):
     try:
         if root.winfo_exists():
@@ -67,6 +94,78 @@ class TestTkJourneyPanel(unittest.TestCase):
             alive = False
         self.assertFalse(alive)
 
+    def test_launch_refusal_zero_effects(self):
+        from unittest import mock
+        import automation.control_state as control
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        real_tk = tkinter.Tk
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record, real_tk)
+        with mock.patch.object(control, 'read_control_state',
+                               return_value={'stop_marker': True}):
+            with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                with self.assertRaisesRegex(AssertionError,
+                                            'STOP marker present'):
+                    input_play.play(scene, scale=7, levels_pak=levels,
+                                    scripts_pak=scripts, persons_pak=persons,
+                                    sdb_pak=sdb, dialogue_pages=pages)
+        self.assertEqual(record['root_requests'], 0)
+        self.assertEqual(record['roots'], [])
+        self.assertEqual(record['focus'], 0)
+        self.assertEqual(record['state'], 0)
+
+    def test_setup_failure_registered_cleanup(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        real_tk = tkinter.Tk
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record, real_tk)
+        with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+            with mock.patch.object(input_play, '_overlay_static_hud',
+                                   side_effect=OSError(
+                                       'injected post-root setup failure')):
+                with self.assertRaisesRegex(OSError,
+                                            'injected post-root setup failure'):
+                    input_play.play(scene, scale=7, levels_pak=levels,
+                                    scripts_pak=scripts, persons_pak=persons,
+                                    sdb_pak=sdb, dialogue_pages=pages)
+        self.assertEqual(record['root_requests'], 1)
+        self.assertEqual(len(record['roots']), 1)
+        self.assertGreaterEqual(record['focus'], 1)
+        root = record['roots'][0]
+        self.doCleanups()
+        try:
+            alive = root.winfo_exists()
+        except tkinter.TclError:
+            alive = False
+        self.assertFalse(alive)
+
     def test_visible_journey_panel_route(self):
         import ctypes
         from automation.control_state import (ControlRefused,
@@ -88,21 +187,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         if idle < 120.0:
             self.skipTest('operator-away idle gate refused: idle %.1fs' % idle)
 
-        def control_gate(label):
-            now = read_control_state(ROOT)
-            try:
-                require_control_ready(now, environment='OMP')
-            except ControlRefused as exc:
-                self.fail('%s: control gate refused: %s' % (label, exc))
-            last_now = _LastInput()
-            last_now.cbSize = ctypes.sizeof(last_now)
-            ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last_now))
-            idle_now = (ctypes.windll.kernel32.GetTickCount()
-                        - last_now.dwTime) / 1000.0
-            if idle_now < 120.0:
-                self.fail('%s: operator activity latched (idle %.1fs)'
-                          % (label, idle_now))
-
+        control_gate = lambda label: _probe_gate(self, label)
         import tkinter
         from PIL import ImageGrab
         from pak_reader import Pak
@@ -119,7 +204,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r10')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r11')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -398,26 +483,8 @@ class TestTkJourneyPanel(unittest.TestCase):
         tkinter.Tk.mainloop = fake_mainloop
         control_gate('before ordinary launch')
         real_tk = tkinter.Tk
-
-        def gated_tk(*args, **kwargs):
-            control_gate('before Tk root creation')
-            root = real_tk(*args, **kwargs)
-            self.addCleanup(cleanup_root, root)
-            real_focus = root.focus_force
-
-            def gated_focus(*focus_args, **focus_kwargs):
-                control_gate('before focus_force')
-                return real_focus(*focus_args, **focus_kwargs)
-
-            root.focus_force = gated_focus
-            real_state = root.state
-
-            def gated_state(*state_args, **state_kwargs):
-                control_gate('before window state')
-                return real_state(*state_args, **state_kwargs)
-
-            root.state = gated_state
-            return root
+        launch_record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(self, control_gate, launch_record, real_tk)
 
         try:
             with mock.patch.object(tkinter, 'Tk',
