@@ -108,6 +108,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             raise AssertionError('post-root failure reached a capture')
         from PIL import Image
         import placed_terminal
+        import placed_checkpoint
         with mock.patch.object(placed_terminal, 'PlacedTerminalSession',
                                side_effect=sink_action):
             with mock.patch.object(Image.Image, 'save', sink_capture):
@@ -150,6 +151,156 @@ class TestTkJourneyPanel(unittest.TestCase):
             alive = False
         self.assertFalse(alive)
 
+
+    def test_zz_resume_saved_document(self):
+        from unittest import mock
+        from PIL import ImageGrab
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.path.join(ROOT, 'runs', 'iteration2053-c255',
+                            'journey-save.json')
+        if not os.path.isfile(path):
+            self.skipTest('UI-earned journey save is absent')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-resume')
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        original_mainloop = tkinter.Tk.mainloop
+        roots = []
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture_session(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in child.cget('text').lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(entries(child))
+            return found
+
+        def frame(self):
+            return tkinter.Toplevel
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before resume control')
+            find_text(root, 'Open calculated journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if isinstance(w, tkinter.Toplevel)]
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            roots.append(root)
+            panel.lift()
+            panel.focus_force()
+            panel.update()
+            labels = [c for c in panel.winfo_children()
+                      if c.winfo_class() == 'Label']
+            status = labels[1].cget('text')
+            self.assertIn('x=3714 y=463 cell=309,51', status)
+            self.assertNotIn('page=', status)
+            start_walker = [created[0].walker.x, created[0].walker.y]
+            panel.update()
+            x, y = panel.winfo_rootx(), panel.winfo_rooty()
+            w, h = panel.winfo_width(), panel.winfo_height()
+            ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
+                os.path.join(out_dir, '01-resume-destination.png'))
+            find_text(panel, 'List speakers').invoke()
+            panel.update()
+            listing = labels[1].cget('text')
+            priest = next(token for token in listing.split()
+                          if token.startswith('L0.') and 'P741_priest1' in token)
+            entry = entries(panel)[-1]
+            entry.delete(0, 'end')
+            entry.insert(0, priest)
+            find_text(panel, 'Go to speaker id').invoke()
+            panel.update()
+            self.assertIn('page=5224', labels[1].cget('text'))
+            choices = [c for c in panel.winfo_children()
+                       if c.winfo_class() == 'Frame']
+            choice_frame = choices[1]
+            buttons = [c for c in choice_frame.winfo_children()
+                       if c.winfo_class() == 'Button']
+            self.assertTrue(buttons)
+            buttons[0].invoke()
+            panel.update()
+            find_text(panel, 'Inventory').invoke()
+            panel.update()
+            self.assertIn('reference=1019', labels[1].cget('text'))
+            find_text(panel, 'Journal').invoke()
+            panel.update()
+            self.assertIn('root key=482', labels[1].cget('text'))
+            session = created[0]
+            with open(os.path.join(out_dir, 'boundary.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump({'start': start_walker,
+                           'destination': [session.walker.x, session.walker.y],
+                           'owner': repr(session.hero_owner),
+                           'committed': session.committed,
+                           'requests': session.quest_requests,
+                           'diary': session.calculated_diary.roots[0].key
+                           if session.calculated_diary.roots else None,
+                           'rows': len(session.calculated_diary_rows),
+                           'screenshots': ['01-resume-destination.png']},
+                          stream, ensure_ascii=False, indent=2)
+            find_text(panel, 'Restart').invoke()
+            panel.update()
+            self.assertIn('x=3354 y=643', labels[1].cget('text'))
+            find_text(panel, 'Open / nearest speaker').invoke()
+            panel.update()
+            self.assertIn('page=16546', labels[1].cget('text'))
+            panel.destroy()
+            root.destroy()
+
+        tkinter.Tk.mainloop = fake_mainloop
+        real_tk = tkinter.Tk
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record, real_tk)
+        try:
+            with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+              with mock.patch.object(placed_terminal, 'PlacedTerminalSession',
+                                     side_effect=capture_session):
+                input_play.play(
+                    scene, scale=7, levels_pak=levels,
+                    scripts_pak=scripts, persons_pak=persons,
+                    sdb_pak=sdb, dialogue_pages=pages,
+                    resume_checkpoint_path=path,
+                    checkpoint_path=os.path.join(
+                        ROOT, 'runs', 'iteration2053-c255',
+                        'resume-checkpoint.json'))
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+        self.assertEqual(len(record['roots']), 1)
+        self.assertGreaterEqual(record['focus'], 1)
+
     def test_visible_journey_panel_route(self):
         import ctypes
         from automation.control_state import (ControlRefused,
@@ -180,6 +331,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         import input_play
         import travel
         import placed_terminal
+        import placed_checkpoint
         from unittest import mock
 
         base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
@@ -188,7 +340,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r14')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-save')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -217,6 +369,14 @@ class TestTkJourneyPanel(unittest.TestCase):
                 if found is not None:
                     return found
             return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
 
         def find_class(widget, name):
             for child in widget.winfo_children():
@@ -416,13 +576,64 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['arrival'] = status()
             observed['arrival_state'] = snapshot()
             shot('05-arrival')
+            save_dir = os.path.join(ROOT, 'runs', 'iteration2053-c255')
+            os.makedirs(save_dir, exist_ok=True)
+            journey_path = os.path.join(save_dir, 'journey-save.json')
+            if os.path.exists(journey_path):
+                os.unlink(journey_path)
+            path_entry = find_entries(panel)[0]
+            gate('before journey save path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, journey_path)
+            act('Save journey')
+            observed['saved'] = status()
+            self.assertIn('Journey saved', observed['saved'])
+            self.assertGreater(os.path.getsize(journey_path), 0)
+            with open(journey_path, 'rb') as stream:
+                saved_bytes = stream.read()
+            with mock.patch.object(placed_checkpoint.os, 'replace',
+                                   side_effect=OSError(
+                                       'injected writer preparation failure')):
+                act('Save journey')
+            observed['save_refused'] = status()
+            self.assertIn('Journey save refused: injected writer preparation '
+                          'failure', observed['save_refused'])
+            with open(journey_path, 'rb') as stream:
+                self.assertEqual(stream.read(), saved_bytes)
+            shot('05b-save-refused')
+            act('Save journey')
+            self.assertIn('Journey saved', status())
+            act('Restart')
+            observed['restart_after_save'] = status()
+            observed['restart_after_save_state'] = snapshot()
+            self.assertIn('x=3354 y=643', observed['restart_after_save'])
+            empty_state = snapshot()
+            with mock.patch.object(placed_checkpoint,
+                                   'decode_journey_walk_checkpoint',
+                                   side_effect=OSError(
+                                       'injected reader preparation failure')):
+                act('Load journey')
+            observed['load_refused'] = status()
+            self.assertIn('injected reader preparation failure',
+                          observed['load_refused'])
+            self.assertIn('Journey load refused:', observed['load_refused'])
+            self.assertEqual(snapshot(), empty_state)
+            with open(journey_path, 'rb') as stream:
+                self.assertEqual(stream.read(), saved_bytes)
+            shot('05b-load-refused')
+            act('Load journey')
+            observed['loaded'] = status()
+            observed['loaded_state'] = snapshot()
+            self.assertIn('Journey loaded from', observed['loaded'])
+            self.assertEqual(observed['loaded_state']['walker'],
+                             observed['arrival_state']['walker'])
             act('List speakers')
             listing = status()
             priest_id = next(token for token in listing.split()
                              if token.startswith('L0.')
                              and 'P741_priest1' in token)
             self.assertEqual(priest_id, 'L0.P741_priest1')
-            entry = find_class(panel, 'Entry')
+            entry = find_entries(panel)[-1]
             gate('before speaker entry')
             entry.delete(0, 'end')
             entry.insert(0, priest_id)

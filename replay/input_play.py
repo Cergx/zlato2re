@@ -767,6 +767,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     items_pak = None
     resumed_session = None
     resumed_rl5_session = None
+    journey_resume_path = None
+    if (resume_checkpoint_path is not None
+            and scene.name.casefold() == 'l1_3' and dialogue_pages
+            and not port_only_mode):
+        from placed_checkpoint import (JOURNEY_WALK_PROFILE,
+                                       document_profile, read_payload)
+        if document_profile(read_payload(resume_checkpoint_path)) == JOURNEY_WALK_PROFILE:
+            journey_resume_path = resume_checkpoint_path
 
 
     if resume_checkpoint_path is not None and scene.name.casefold() == 'rl_5':
@@ -789,7 +797,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
         items_pak = Pak(os.path.join(pak_data_dir(), 'items.pak'))
         quest_catalog = QuestCatalog.from_pak(sdb_pak)
-        if resume_checkpoint_path is not None:
+        if resume_checkpoint_path is not None and journey_resume_path is None:
             resumed_session = load_checkpoint(
                 resume_checkpoint_path,
                 lambda references: _kotar_checkpoint_resource_blobs(
@@ -5250,7 +5258,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
                 'closed_view', 'presentation', 'delivery', 'last_reply',
                 'last_clear_header', 'published', 'trade_preview')
-        before = {key: getattr(session, key) for key in keys}
+        before = {key: getattr(session, key, None) for key in keys}
         try:
             out = io.StringIO()
             session.print_exits(out)
@@ -5336,6 +5344,53 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         render_journey_panel()
 
+    def journey_save():
+        session = journey_panel['session']
+        if session is None:
+            return
+        path = journey_panel['path_var'].get().strip()
+        if not path:
+            journey_panel['status'].configure(
+                text='Journey save refused: no checkpoint path')
+            return
+        try:
+            size = session.walk_save_journey_position(path)
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey save refused: %s' % exc)
+            return
+        journey_panel['status'].configure(
+            text='Journey saved %d bytes to %s' % (size, path))
+
+    def journey_load():
+        session = journey_panel['session']
+        if session is None:
+            return
+        path = journey_panel['path_var'].get().strip()
+        if not path:
+            journey_panel['status'].configure(
+                text='Journey load refused: no checkpoint path')
+            return
+        keys = ('level', 'target', 'entry_point', 'walk_scene', 'walker',
+                'walk_start', 'walk_origin_scene', 'hero_owner', 'committed',
+                'quest_requests', 'calculated_quests', 'calculated_diary',
+                'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
+                'closed_view', 'presentation', 'delivery', 'last_reply',
+                'last_clear_header', 'published', 'trade_preview',
+                'invocation_identity', '_journey_origin_start')
+        before = {key: getattr(session, key, None) for key in keys}
+        try:
+            session.walk_load_journey_position(path)
+            prepare_journey_panel()
+        except Exception as exc:
+            for key, value in before.items():
+                setattr(session, key, value)
+            journey_panel['status'].configure(
+                text='Journey load refused: %s' % exc)
+            return
+        journey_panel['status'].configure(
+            text='Journey loaded from %s' % path)
+
     def open_journey_panel():
         if journey_panel['window'] is not None:
             return
@@ -5344,6 +5399,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             session = PlacedTerminalSession(level='l1_3', target=(284, 68),
                                             allow_tk=True)
             session.walk_enable()
+            if journey_resume_path is not None:
+                session.walk_load_journey_position(journey_resume_path)
         except Exception as exc:
             set_port_status('Calculated journey refused: %s' % exc)
             return
@@ -5351,6 +5408,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.title('zlato2re calculated journey (PORT_ONLY shared session)')
         window.geometry('900x780')
         speaker_var = tkinter.StringVar(window)
+        journey_default_path = (journey_resume_path or os.path.join(
+            _REPO, 'runs', 'port-checkpoints', 'journey-l1_2-v1.json'))
+        path_var = tkinter.StringVar(window, value=journey_default_path)
         label = tkinter.Label(window)
         label.pack()
         status = tkinter.Label(window, justify='left', wraplength=1000)
@@ -5359,6 +5419,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         controls.pack(fill='x')
         choices = tkinter.Frame(window)
         choices.pack(fill='x')
+        tkinter.Entry(controls, textvariable=path_var, width=44).pack(side='left')
+        tkinter.Button(controls, text='Save journey',
+                       command=journey_save).pack(side='left')
+        tkinter.Button(controls, text='Load journey',
+                       command=journey_load).pack(side='left')
         tkinter.Button(controls, text='Open / nearest speaker',
                        command=journey_open_or_choose).pack(side='left')
         tkinter.Button(controls, text='Take first emitted exit',
@@ -5376,7 +5441,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_restart).pack(side='left')
         journey_panel.update({'window': window, 'session': session,
                               'label': label, 'status': status,
-                              'choices': choices, 'speaker_var': speaker_var})
+                              'choices': choices, 'speaker_var': speaker_var,
+                              'path_var': path_var})
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
             window.test_hooks = {
                 'state': state,
