@@ -782,11 +782,29 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('List exits')
             observed['exits'] = status()
             self.assertIn('tg_exit_L1_1.scr', observed['exits'])
+            emitted = next(row for row in observed['exits'].splitlines()
+                           if row.startswith('exit-select ')).split()
+            current_script = emitted[1]
             exit_entry = find_entries(panel)[1]
+            gate('before stale exit path')
+            exit_entry.delete(0, 'end')
+            exit_entry.insert(0, 'tg_exit_L1_3.scr')
+            stale_state = snapshot()
+            stale_photo = panel.winfo_children()[0].image
+            stale_choices = [child.winfo_id() for child in choices()]
+            act('Take selected exit')
+            observed['stale_refused'] = status()
+            self.assertIn("exit 'tg_exit_L1_3.scr' is not in the emitted listing",
+                          observed['stale_refused'])
+            self.assertEqual(snapshot(), stale_state)
+            self.assertIs(panel.winfo_children()[0].image, stale_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             stale_choices)
             gate('before selected exit path')
             exit_entry.delete(0, 'end')
-            exit_entry.insert(0, 'tg_exit_L1_1.scr')
-            onward_state = snapshot()
+            exit_entry.insert(0, current_script)
+            pre_onward_state = snapshot()
+            observed['pre_onward_state'] = pre_onward_state
             onward_photo = panel.winfo_children()[0].image
             onward_choices = [child.winfo_id() for child in choices()]
             real_onward_compose = input_play.compose
@@ -804,16 +822,28 @@ class TestTkJourneyPanel(unittest.TestCase):
                 act('Take selected exit')
             self.assertIs(input_play.compose, real_onward_compose)
             self.assertIn('injected selected exit failure', status())
-            self.assertEqual(snapshot(), onward_state)
+            self.assertEqual(snapshot(), pre_onward_state)
             self.assertIs(panel.winfo_children()[0].image, onward_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
                              onward_choices)
             shot('08b-onward-refused')
             act('Take selected exit')
             observed['onward'] = status()
-            self.assertIn('tg_exit_L1_1.scr', observed['onward'])
-            self.assertIn('x=438 y=544', status())
+            self.assertIn(current_script, observed['onward'])
+            self.assertIn('cell=36,60', status())
             onward_state = snapshot()
+            observed['onward_state'] = onward_state
+            self.assertEqual(onward_state['walker']['level'], 'l1_1')
+            self.assertEqual(onward_state['walker']['x'], 438)
+            self.assertEqual(onward_state['walker']['y'], 544)
+            self.assertEqual(onward_state['identity']['entry_point']['name'],
+                             'L1_1_e_L1_2')
+            self.assertEqual(onward_state['identity']['entry_point']['x'], 36)
+            self.assertEqual(onward_state['identity']['entry_point']['y'], 60)
+            self.assertEqual(onward_state['identity']['entry_point']['direction'], 5)
+            for key in ('current_owner', 'quest_requests',
+                        'calculated_diary', 'calculated_diary_rows'):
+                self.assertEqual(onward_state[key], pre_onward_state[key])
             shot('09-onward-l1_1')
             act('List speakers')
             listing = status()
@@ -826,6 +856,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             entry.insert(0, guardian)
             act('Go to speaker id')
             self.assertIn('page=2237', status())
+            pre_reply = snapshot()
+            self.assertIn(2238, pre_reply['replies'])
             shot('09b-guardian')
             self.assertTrue(choices())
             gate('before guardian reply')
