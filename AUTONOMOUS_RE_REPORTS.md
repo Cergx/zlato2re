@@ -1,30 +1,31 @@
-<!-- re-reports {"cycle_id":"RE-C254","revision":3,"review_baseline":2044,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C254","revision":4,"review_baseline":2045,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C254 r3/G6/N3 — SAME graphical earned-journey integration outcome.
-Baseline2042/review_baseline2044; next2045/review by2047 before2048; hard max10.
-Two COMPLETED starts2043–2044, late2043 begin disclosed; no failed/interrupted
-IDs. Cycle2/10; eight ceiling starts remain; r2 interval1/3.
+RE-C254 r4/G6/N3 — SAME graphical earned-journey integration outcome.
+Baseline2042/review_baseline2045; next2046/review by2048 before2049; hard max10.
+Three COMPLETED starts2043–2045, late2043 begin disclosed, no failed/interrupted
+IDs. Cycle3/10; seven ceiling starts remain; r3 interval1/3.
 
-R2 reviewed: useful ordinary-page panel route, old buttons/L13Movement retired,
-detached snapshots and post-model-commit compose refusal/retry supported. Original
-acceptance remains PARTIAL: D/V still reach old parent gameplay callbacks via
-bind_all; parent Player/clock paths survive. Button absence is not one authority.
-Frame/control identity preservation/staging and reply refusal incomplete.
-Initial control/idle gate exists; activity checked only after UI teardown, not
-immediate refusal/foreground gating. Current r2 run overwrote tk-journey-r1;
-literal source names are expectations, not acquired consumed-source identities.
+R3 reviewed PARTIAL. D/V/Player-key cutover and persistent reply refusal work;
+early-compose failure restores exact callable before raise, model/photo preserved.
+Visible fresh/farewell/L1_2/priest/inventory/Journal/Restart retained PORT_ONLY.
+Concrete remaining bypass: parent HUD inventory still calls toggle_inventory
+using independent owner; old handler guards absent, clock_tick still advances.
+Original UI-control staging remains incomplete; exit choices were empty.
+Gate raises/focuses BEFORE STOP/idle checks; some reply invokes bypass it.
+Finish SAME caller/lifecycle boundary, repair pre-effect gates before next UI run.
 
-Review reviews/review-RE-C254-r2.md; r2 plan/pre-edit REPORTS/global/actions
+Review reviews/review-RE-C254-r3.md; r3 plan/pre-edit REPORTS/global/actions
 archived verbatim BEFORE replacement under reviews/archive/RE-C254/.
-Receipt LAST: reviews/transitions/RE-C254-r2-to-r3.json.
+Receipt LAST: reviews/transitions/RE-C254-r3-to-r4.json.
 Parent verifies bridge + verify-revision, aligns factual STATE/sole NEXT and
 appends corrections, then revise NOT activate. Cycle OPEN; no reporter/reset.
 Canonical start/report bodies below remain verbatim, including overbroad claims.
 
-No new quest/edge/schema/evaluator/frontend or full-suite prerequisite. Prior
-verdicts/project_complete:false unchanged; PORT_ONLY; native parity UNKNOWN;
+R3 source strings are expectations, not consumed-source identity; preserve fresh
+r3 artifacts. Narrow tests/one gated route only; no new content or full suite.
+Prior verdicts/project_complete:false unchanged; PORT_ONLY; native parity UNKNOWN;
 optimization UNMEASURED. No user-only prerequisite. STOP/mode/owner/roles/
 sole OMP driver unchanged.
 
@@ -70,4 +71,18 @@ Reply refusal now remains visible instead of being overwritten by an uncondition
 The gated real-Tk test now checks STOP/active OMP owner/physical idle and panel foreground before every widget action and capture, and uses a fresh `runs/tk-journey-r3` directory. It derives the priest id from the current `List speakers` output. Screenshots show fresh3354,643, choice refusal, presentation refusal with old frame, three farewell pages, arrival3714,463, priest5224 close, inventory/Journal, page-free restart3354,643 and fresh16546. `boundary.json` retains the exact source identities and snapshots.
 
 Tk event generation does not deliver synthetic keys in this background Windows session, so the test invokes the actual `on_key` consumer directly with event objects rather than physical input. Inventory/Journal remain PORT_ONLY text readouts; old state objects remain in memory though no exposed caller. Native hover/landing/timing/audio/world-save parity unclaimed. Tests: gated Tk1/1 in17.247s; combined10/10 in68.889s with the default UI skip. Full suite unrun; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2046, "iteration_id": "Iteration2046", "cycle_id": "RE-C254", "started_utc": "2026-11-16T04:59:04.377861+00:00"} -->
+
+<!-- re-report {"iteration": 2046, "iteration_id": "Iteration2046", "cycle_id": "RE-C254", "outcome": "completed", "body_sha256": "960ce1b2c4eb66d8a0cd805b18353536da474c6c6a5a8a3b380fc06fdaa2e4f4"} -->
+# Iteration2046 — close the parent-effect and gate-order gaps
+
+The journey cutover now reaches the remaining parent callers. Inventory HUD admission excludes journey mode, and `toggle_inventory` itself refuses with a journey notice. `start_kotar_dialogue`, `toggle_inventory` and `toggle_calculated_clock` have actual sink guards (the 2045 claim was premature). Calculated clock availability excludes journey, and the parent `clock_tick` is neither scheduled nor rescheduled.
+
+Journey-panel publication now stages a new choices frame and all reply buttons before configuring the image/status and swapping frames. A construction failure destroys only the staged frame and leaves the old frame/photo/controls untouched. The compose-failure rollback still restores the exact real callable before raising, restores the model snapshot, preserves the old `PhotoImage`/choice ids, shows the visible refusal, and the identical retry installs L1_2 and reaches priest play.
+
+Test ordering now checks STOP/active owner/120s idle **before** raising or focusing; foreground is verified afterward without stealing it before the activity check. Every reply invoke, capture, D/V dispatch and the initial journey-control click is gated; Tk cleanup is registered and tolerant. The fresh `runs/tk-journey-r3` screenshots and boundary remain the retained trial.
+
+Correction: iteration2045 evidence claimed the handlers and per-action gates were already cut over; HUD/clock/handler guards and pre-effect gate ordering were actually absent until this iteration. Canonical 2045 bytes are preserved. Inventory/Journal are text readouts, `on_key` is invoked directly because synthetic Tk keys do not deliver in this background session, and native parity remains unclaimed. Tests: Tk1/1 in17.169s; combined10/10 in68.930s with default UI skip. Full suite unrun; optimization UNMEASURED.
 <!-- /re-report -->

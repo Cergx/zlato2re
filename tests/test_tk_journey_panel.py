@@ -93,25 +93,8 @@ class TestTkJourneyPanel(unittest.TestCase):
 
         def fake_mainloop(root, *args, **kwargs):
             root.update()
-            find_text(root, 'Open calculated journey').invoke()
-            root.update()
-            tops = [w for w in root.winfo_children()
-                    if isinstance(w, tkinter.Toplevel)]
-            self.assertEqual(len(tops), 1)
-            panel = tops[0]
-            panel.lift()
-            panel.focus_force()
-            root.update()
-            panel.update()
 
-            def raise_panel():
-                panel.lift()
-                panel.focus_force()
-                root.update()
-                panel.update()
-
-            def gate(label):
-                raise_panel()
+            def control_gate(label):
                 now = read_control_state(ROOT)
                 try:
                     require_control_ready(now, environment='OMP')
@@ -125,13 +108,37 @@ class TestTkJourneyPanel(unittest.TestCase):
                 if idle_now < 120.0:
                     self.fail('%s: operator activity latched (idle %.1fs)'
                               % (label, idle_now))
+
+            control_gate('before journey control')
+            find_text(root, 'Open calculated journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if isinstance(w, tkinter.Toplevel)]
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            def cleanup_root():
+                try:
+                    if root.winfo_exists():
+                        root.destroy()
+                except Exception:
+                    pass
+            self.addCleanup(cleanup_root)
+
+            def raise_panel():
+                panel.lift()
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def gate(label):
+                control_gate(label)
+                raise_panel()
                 root_hwnd = ctypes.windll.user32.GetAncestor(
                     panel.winfo_id(), 2)
                 if ctypes.windll.user32.GetForegroundWindow() != root_hwnd:
                     self.fail('%s: journey window is not foreground' % label)
 
             def act(text):
-                raise_panel()
                 gate('before %s' % text)
                 find_text(panel, text).invoke()
                 panel.update()
@@ -149,18 +156,15 @@ class TestTkJourneyPanel(unittest.TestCase):
                         if c.winfo_class() == 'Button']
 
             def shot(name):
-                raise_panel()
-                gate('before capture %s' % name)
                 time.sleep(0.15)
+                gate('before capture %s' % name)
                 panel.update()
                 x, y = panel.winfo_rootx(), panel.winfo_rooty()
                 w, h = panel.winfo_width(), panel.winfo_height()
                 ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
                     os.path.join(out_dir, name + '.png'))
 
-            panel.lift()
-            panel.update_idletasks()
-            panel.update()
+            gate('before first read')
             observed['fresh'] = status()
             shot('01-fresh')
             self.assertIsNone(find_text(root, 'Start admitted Kotar'))
@@ -169,13 +173,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                              'disabled')
             from types import SimpleNamespace
             gate('before D')
-            raise_panel()
             panel.on_key(SimpleNamespace(keysym='d'))
             self.assertIn('Progression is in the calculated journey panel.',
                           find_text(panel, 'Progression is in the calculated '
                                            'journey panel.').cget('text'))
             gate('before V')
-            raise_panel()
             panel.on_key(SimpleNamespace(keysym='v'))
             self.assertIn('Inventory is in the calculated journey panel.',
                           find_text(panel, 'Inventory is in the calculated '
@@ -194,6 +196,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 shot('0%d-farewell' % (index + 2))
                 buttons = choices()
                 self.assertTrue(buttons)
+                gate('before reply %d' % (index + 1))
                 buttons[0].invoke()
                 panel.update()
             observed['earned'] = snapshot()
@@ -244,6 +247,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['priest'] = status()
             shot('06-priest')
             self.assertTrue(choices())
+            gate('before priest reply')
             choices()[0].invoke()
             panel.update()
             observed['priest_state'] = snapshot()

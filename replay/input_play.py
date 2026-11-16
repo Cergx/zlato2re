@@ -3348,7 +3348,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def calculated_clock_session_available():
         return (
-            scene.name.casefold() == 'l1_3'
+            not calculated_journey_available
+            and scene.name.casefold() == 'l1_3'
             and not state['done'] and not state['scene_changed']
             and state['game_clock'] is not None
             and state['current_quests'] is not None
@@ -3381,6 +3382,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state='normal')
 
     def toggle_calculated_clock():
+        if calculated_journey_available:
+            return
         if not calculated_clock_session_available():
             refresh_calculated_clock_controls()
             return
@@ -4259,6 +4262,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             refresh()
 
     def start_kotar_dialogue():
+        if calculated_journey_available:
+            return
         admission = state['dialogue_admission']
         fresh_restart = (
             admission is None and state['fresh_restart_pending'])
@@ -4343,6 +4348,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['dialogue_error'] = str(exc)
             refresh()
     def toggle_inventory():
+        if calculated_journey_available:
+            set_port_status('Inventory is in the calculated journey panel.')
+            return
         if state['walking']:
             return
         show = not state['inventory_visible']
@@ -4990,7 +4998,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     inventory_hud_rect, image_point[0], image_point[1],
                     frame_size, static_hud_layer.size)):
             source_available = (
-                display_fit_mode and static_hud_layer is not None
+                not calculated_journey_available
+                and display_fit_mode and static_hud_layer is not None
                 and _inventory_hud_source_available(
                     scripts_pak, inventory_hud_rect))
             if _inventory_hud_action_allowed(
@@ -5176,27 +5185,34 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                      speaker=view.get('speaker'))
             status += ' | page=%s' % view.get('phrase_key')
         photo = ImageTk.PhotoImage(frame)
+        new_choices = tkinter.Frame(panel['choices'].master)
+        try:
+            if view is not None:
+                for ordinal, key in enumerate(view.get('selectable_keys') or ()):
+                    text = next((line for line in view.get('lines') or ()
+                                 if line.startswith('%d.' % (ordinal + 1))),
+                                'reply %d' % (ordinal + 1))
+
+                    def choose(key=key):
+                        try:
+                            session.choose(key)
+                        except Exception as exc:
+                            panel['status'].configure(
+                                text='Journey refused: %s' % exc)
+                            return
+                        render_journey_panel()
+                    tkinter.Button(new_choices, text=text, command=choose,
+                                   wraplength=760).pack(anchor='w')
+        except Exception:
+            new_choices.destroy()
+            raise
         panel['label'].configure(image=photo)
         panel['label'].image = photo
         panel['status'].configure(text=status)
-        for child in panel['choices'].winfo_children():
-            child.destroy()
-        if view is not None:
-            for ordinal, key in enumerate(view.get('selectable_keys') or ()):
-                text = next((line for line in view.get('lines') or ()
-                             if line.startswith('%d.' % (ordinal + 1))),
-                            'reply %d' % (ordinal + 1))
-
-                def choose(key=key):
-                    try:
-                        session.choose(key)
-                    except Exception as exc:
-                        panel['status'].configure(
-                            text='Journey refused: %s' % exc)
-                        return
-                    render_journey_panel()
-                tkinter.Button(panel['choices'], text=text, command=choose,
-                               wraplength=760).pack(anchor='w')
+        old_choices = panel['choices']
+        new_choices.pack(fill='x')
+        old_choices.destroy()
+        panel['choices'] = new_choices
 
     def journey_open_or_choose():
         session = journey_panel['session']
@@ -5619,7 +5635,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         compose_world_view(),
         static_hud_layer).save(os.path.join(output_dir, 'play_start.png'))
     def clock_tick():
-        if state['done'] or state['game_clock'] is None:
+        if (calculated_journey_available or state['done']
+                or state['game_clock'] is None):
             state['clock_after_id'] = None
             return
         state['game_clock'] = state['game_clock'].update(
@@ -5627,7 +5644,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         refresh_calculated_clock_controls()
         state['clock_after_id'] = root.after(50, clock_tick)
 
-    if current_clock is not None:
+    if current_clock is not None and not calculated_journey_available:
         state['clock_after_id'] = root.after(50, clock_tick)
 
     refresh()
