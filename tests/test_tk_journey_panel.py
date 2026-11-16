@@ -26,9 +26,22 @@ def _probe_gate(case, label):
         require_control_ready(now, environment='OMP')
     except ControlRefused as exc:
         case.fail('%s: control gate refused: %s' % (label, exc))
+    if _KEYBOARD_BASELINE[0] is not None:
+        from automation.input_gate import require_no_new_input
+        try:
+            require_no_new_input(_KEYBOARD_BASELINE[0], what=label)
+        except Exception as exc:
+            case.fail('%s: operator activity after injected keys: %s'
+                      % (label, exc))
+        return
     last_now = _ProbeLastInput()
     last_now.cbSize = ctypes.sizeof(last_now)
-    ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last_now))
+    getter = ctypes.windll.user32.GetLastInputInfo
+    try:
+        getter.argtypes = None
+    except (AttributeError, TypeError):
+        pass
+    getter(ctypes.byref(last_now))
     idle_now = (ctypes.windll.kernel32.GetTickCount()
                 - last_now.dwTime) / 1000.0
     if idle_now < 120.0:
@@ -64,6 +77,7 @@ def _make_gated_tk(case, gate, record, real_tk):
 
 
 _ACQ_DIR = None
+_KEYBOARD_BASELINE = [None]
 
 
 def _acquisition():
@@ -546,7 +560,9 @@ class TestTkJourneyPanel(unittest.TestCase):
                         ('dwTime', ctypes.c_uint)]
         last = _LastInput()
         last.cbSize = ctypes.sizeof(last)
-        ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last))
+        getter = ctypes.windll.user32.GetLastInputInfo
+        getter.argtypes = None
+        getter(ctypes.byref(last))
         idle = (ctypes.windll.kernel32.GetTickCount() - last.dwTime) / 1000.0
         if idle < 120.0:
             self.skipTest('operator-away idle gate refused: idle %.1fs' % idle)
@@ -654,8 +670,19 @@ class TestTkJourneyPanel(unittest.TestCase):
                 root.update()
                 panel.update()
 
+            keyboard_baseline = [None]
+
             def gate(label):
-                control_gate(label)
+                if keyboard_baseline[0] is None:
+                    control_gate(label)
+                else:
+                    from automation.control_state import (
+                        read_control_state, require_control_ready)
+                    from automation.input_gate import (
+                        require_no_new_input)
+                    require_control_ready(read_control_state(ROOT),
+                                          environment='OMP')
+                    require_no_new_input(keyboard_baseline[0], what=label)
                 raise_panel()
                 root_hwnd = ctypes.windll.user32.GetAncestor(
                     panel.winfo_id(), 2)
@@ -668,6 +695,46 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertIsNotNone(button, 'no journey button %r' % text)
                 button.invoke()
                 panel.update()
+
+            from automation.control_state import (
+                read_control_state, require_control_ready)
+            from automation.input_gate import (
+                last_input_tick, require_foreground, require_no_new_input)
+            user32 = ctypes.windll.user32
+            key_hwnd = user32.GetAncestor(panel.winfo_id(), 2)
+            key_vk = {'Up': 0x26, 'Down': 0x28, 'Left': 0x25,
+                      'Right': 0x27, 'm': 0x4D, 'Return': 0x0D,
+                      '1': 0x31, 'Control': 0x11}
+            def key_ready(label):
+                if keyboard_baseline[0] is None:
+                    gate('before real keyboard sequence')
+                    keyboard_baseline[0] = last_input_tick(user32=user32)
+                require_control_ready(read_control_state(ROOT),
+                                      environment='OMP')
+                require_no_new_input(keyboard_baseline[0], what=label,
+                                     user32=user32)
+                require_foreground(key_hwnd, os.getpid(), what=label,
+                                   user32=user32)
+
+            def key_down(keysym, label, control=False):
+                key_ready(label)
+                if control:
+                    user32.keybd_event(key_vk['Control'], 0, 0, 0)
+                user32.keybd_event(key_vk[keysym], 0, 0, 0)
+                panel.update()
+                keyboard_baseline[0] = last_input_tick(user32=user32)
+
+            def key_up(keysym, label, control=False):
+                key_ready(label)
+                user32.keybd_event(key_vk[keysym], 0, 2, 0)
+                if control:
+                    user32.keybd_event(key_vk['Control'], 0, 2, 0)
+                panel.update()
+                keyboard_baseline[0] = last_input_tick(user32=user32)
+
+            def keypress(keysym, label, control=False):
+                key_down(keysym, label, control=control)
+                key_up(keysym, label + ' release', control=control)
 
             def status():
                 labels = [c for c in panel.winfo_children()
@@ -990,9 +1057,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('06b-map-open-page')
             assert_on_work_area(choices()[0], 'open-page reply under Local map')
             self.assertTrue(choices())
-            gate('before priest reply')
-            choices()[0].invoke()
-            panel.update()
+            keypress('1', 'priest offered reply digit')
             observed['priest_state'] = snapshot()
             step_labels = {(0, -1): 'Step up', (-1, 0): 'Step left',
                            (1, 0): 'Step right', (0, 1): 'Step down'}
@@ -1030,6 +1095,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                           map_text)
             direction = next(direction for direction in step_dirs
                              if glyph(map_rows, direction) == '.')
+            key_name = {(0, -1): 'Up', (-1, 0): 'Left',
+                        (1, 0): 'Right', (0, 1): 'Down'}[direction]
             shot('07z-step-start')
             from PIL import ImageChops
             from PIL import ImageGrab as _StepGrab
@@ -1039,7 +1106,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                           render.winfo_rooty() + render.winfo_height())
             gate('before step render baseline')
             before_render = _StepGrab.grab(bbox=render_box)
-            act(step_labels[direction])
+            keypress(key_name, 'clear journey arrow')
             observed['step_one'] = status()
             moved = snapshot()
             self.assertEqual(moved['walker']['x'],
@@ -1061,12 +1128,35 @@ class TestTkJourneyPanel(unittest.TestCase):
                                             moved['walker']['y']), moved_map)
             self.assertEqual(moved_rows[6][6], '@')
             observed['map_moved'] = moved_map
+            keypress('m', 'refresh map key')
+            self.assertIn('center=%d,%d' % (moved['walker']['x'],
+                                            moved['walker']['y']), status())
             shot('07a2-map-moved')
+            parent_player = hooks.get('player')
+            parent_xy = ((parent_player.x, parent_player.y)
+                         if parent_player is not None else None)
+            key_down(key_name, 'held arrow first press')
+            held_once = snapshot()
+            self.assertEqual(held_once['walker']['x'],
+                             moved['walker']['x'] + direction[0] * 12)
+            key_down(key_name, 'held arrow repeat')
+            self.assertEqual(snapshot(), held_once)
+            key_up(key_name, 'held arrow release')
+            opposite = (-direction[0], -direction[1])
+            opposite_key = {(0, -1): 'Up', (-1, 0): 'Left',
+                            (1, 0): 'Right', (0, 1): 'Down'}[opposite]
+            keypress(opposite_key, 'opposite arrow after release')
+            self.assertEqual(snapshot()['walker'], moved['walker'])
+            before_modified = snapshot()
+            keypress(key_name, 'control-modified arrow', control=True)
+            self.assertEqual(snapshot(), before_modified)
+            if parent_xy is not None:
+                self.assertEqual((parent_player.x, parent_player.y), parent_xy)
+            step_photo = panel.winfo_children()[0].image
             assert_on_work_area(find_button(panel, 'Local map'),
                                 'Local map control')
             assert_on_work_area(find_button(panel, 'Step down'),
                                 'Step down control')
-            step_photo = panel.winfo_children()[0].image
             step_choices = [child.winfo_id() for child in choices()]
             real_walk_map = created[0].walk_map
 
@@ -1101,7 +1191,7 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             with mock.patch.object(input_play, 'compose',
                                    side_effect=fail_step_compose):
-                act(step_labels[direction])
+                keypress(key_name, 'faulted clear arrow')
             self.assertIs(input_play.compose, real_step_compose)
             observed['step_refused'] = status()
             self.assertIn('injected step presentation failure',
@@ -1111,7 +1201,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([child.winfo_id() for child in choices()],
                              step_choices)
             shot('07c-step-refused')
-            act(step_labels[direction])
+            keypress(key_name, 'retry clear arrow')
             retried = snapshot()['walker']
             self.assertEqual(retried['x'],
                              moved['walker']['x'] + direction[0] * 12)
@@ -1395,10 +1485,33 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('Item unavailable: no earned or restored Hero owner',
                           observed['stale_item'])
             self.assertNotIn('reference=1019', observed['stale_item'])
-            act('Open / nearest speaker')
+            edit_entry = find_entries(panel)[2]
+            gate('before editable item focus')
+            edit_entry.focus_force()
             panel.update()
+            edit_state = snapshot()
+            edit_parent = ((parent_player.x, parent_player.y)
+                           if parent_player is not None else None)
+            edit_before = edit_entry.get()
+            keypress('1', 'digit while editing item selector')
+            self.assertEqual(snapshot(), edit_state)
+            self.assertEqual(edit_entry.get(), edit_before + '1')
+            if edit_parent is not None:
+                self.assertEqual((parent_player.x, parent_player.y),
+                                 edit_parent)
+            panel.focus_force()
+            panel.update()
+            keypress('Return', 'fresh nearest speaker key')
             observed['fresh_play'] = status()
             shot('10-fresh-play')
+            assert_on_work_area(choices()[0], 'fresh offered reply')
+            fresh_state_view = created[0].view
+            key_down('1', 'fresh offered reply held press')
+            fresh_reply = snapshot()
+            key_down('1', 'fresh offered reply repeat')
+            self.assertEqual(snapshot(), fresh_reply)
+            key_up('1', 'fresh offered reply release')
+            self.assertNotEqual(created[0].view, fresh_state_view)
             fresh_state = snapshot()
             fresh_photo = panel.winfo_children()[0].image
             fresh_choices = [child.winfo_id() for child in choices()]
@@ -1411,8 +1524,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([child.winfo_id() for child in choices()],
                              fresh_choices)
             shot('10b-fresh-map')
-            assert_on_work_area(choices()[0],
-                                'fresh-page reply under Local map')
+            assert_on_work_area(find_button(panel, 'Local map'),
+                                'fresh Local map control')
+            observed['keyboard_baseline'] = keyboard_baseline[0]
+            _KEYBOARD_BASELINE[0] = keyboard_baseline[0]
             panel.destroy()
             root.destroy()
 
@@ -1433,11 +1548,20 @@ class TestTkJourneyPanel(unittest.TestCase):
                                 sdb_pak=sdb, dialogue_pages=pages)
         finally:
             tkinter.Tk.mainloop = original_mainloop
-        ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last))
-        final_idle = (ctypes.windll.kernel32.GetTickCount()
-                      - last.dwTime) / 1000.0
-        if final_idle < 5.0:
-            self.fail('operator activity started during the Tk run; aborting')
+        getter = ctypes.windll.user32.GetLastInputInfo
+        getter.argtypes = None
+        getter(ctypes.byref(last))
+        final_idle = None
+        if observed.get('keyboard_baseline') is not None:
+            if int(last.dwTime) != int(observed['keyboard_baseline']):
+                self.fail('operator activity after the final injected key; '
+                          'aborting')
+        else:
+            final_idle = (ctypes.windll.kernel32.GetTickCount()
+                          - last.dwTime) / 1000.0
+            if final_idle < 5.0:
+                self.fail('operator activity started during the Tk run; '
+                          'aborting')
         self.assertEqual(len(created), 1)
         self.assertEqual(created[0].level, 'l1_3')
 

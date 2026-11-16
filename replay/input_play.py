@@ -5675,6 +5675,70 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return None
         window.bind('<KeyPress-d>', journey_authority_key)
         window.bind('<KeyPress-v>', journey_authority_key)
+        held_journey_keys = set()
+        journey_key_actions = {
+            'up': lambda: journey_step(0, -1),
+            'down': lambda: journey_step(0, 1),
+            'left': lambda: journey_step(-1, 0),
+            'right': lambda: journey_step(1, 0),
+            'm': journey_local_map,
+            'return': journey_open_or_choose,
+        }
+        for digit in '123456789':
+            journey_key_actions[digit] = (
+                lambda digit=digit: journey_choose_ordinal(int(digit)))
+
+        def journey_choose_ordinal(ordinal):
+            current = journey_panel['session']
+            if current is None:
+                return
+            view = current.view
+            selectable = tuple((view or {}).get('selectable_keys') or ())
+            if view is None or not 1 <= ordinal <= len(selectable):
+                status.configure(
+                    text='Journey key refused: no current offered reply %d'
+                    % ordinal)
+                return
+            try:
+                current.choose(selectable[ordinal - 1])
+            except Exception as exc:
+                status.configure(text='Journey key refused: %s' % exc)
+                return
+            prepare_journey_panel()
+
+        def journey_key_press(event):
+            key = (getattr(event, 'keysym', '') or '').casefold()
+            if key not in journey_key_actions:
+                return None
+            try:
+                editable = str(event.widget.winfo_class()).casefold() in (
+                    'entry', 'tentry', 'text', 'ttext', 'spinbox', 'tspinbox',
+                    'tcombobox')
+            except Exception:
+                editable = True
+            if editable:
+                return None
+            if not _primary_key_event_allowed(event, window):
+                return 'break'
+            if key in held_journey_keys:
+                return 'break'
+            held_journey_keys.add(key)
+            journey_key_actions[key]()
+            return 'break'
+
+        def journey_key_release(event):
+            key = (getattr(event, 'keysym', '') or '').casefold()
+            if key in journey_key_actions:
+                held_journey_keys.discard(key)
+                return 'break'
+            return None
+
+        def journey_focus_out(_event):
+            held_journey_keys.clear()
+
+        window.bind('<KeyPress>', journey_key_press, add='+')
+        window.bind('<KeyRelease>', journey_key_release, add='+')
+        window.bind('<FocusOut>', journey_focus_out, add='+')
         window.on_key = on_key
         render_journey_panel()
 
