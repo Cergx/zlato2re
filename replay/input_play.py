@@ -33,6 +33,7 @@ separate and synthetic.
 Other modes use H/J/K/L for view-only pan; ordinary fitted `l1_3` reserves an
 unmodified `j`/`J` keysym for the guarded Journal action.
 """
+import io
 import os
 import sys
 import time
@@ -5139,7 +5140,195 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     calculated_clock_status_label = None
     calculated_clock_toggle_button = None
     travel_notice_label = None
-    if travel_edge is not None:
+    journey_panel = {'window': None, 'session': None, 'label': None,
+                     'status': None, 'choices': None}
+
+    def render_journey_panel():
+        panel = journey_panel
+        if panel['window'] is None or panel['session'] is None:
+            return
+        session = panel['session']
+        frame = compose(session.walk_scene, session.walker, sprite, scale=5)
+        view = session.view
+        status = session.walk_status()
+        if view is not None:
+            frame = overlay_dialogue(frame, tuple(view.get('lines') or ()),
+                                     box=(12, 12, 1010, 235),
+                                     speaker=view.get('speaker'))
+            status += ' | page=%s' % view.get('phrase_key')
+        photo = ImageTk.PhotoImage(frame)
+        panel['label'].configure(image=photo)
+        panel['label'].image = photo
+        panel['status'].configure(text=status)
+        for child in panel['choices'].winfo_children():
+            child.destroy()
+        if view is not None:
+            for ordinal, key in enumerate(view.get('selectable_keys') or ()):
+                text = next((line for line in view.get('lines') or ()
+                             if line.startswith('%d.' % (ordinal + 1))),
+                            'reply %d' % (ordinal + 1))
+
+                def choose(key=key):
+                    try:
+                        session.choose(key)
+                    except Exception as exc:
+                        panel['status'].configure(text='Journey refused: %s' % exc)
+                    render_journey_panel()
+                tkinter.Button(panel['choices'], text=text, command=choose,
+                               wraplength=760).pack(anchor='w')
+
+    def journey_open_or_choose():
+        session = journey_panel['session']
+        if session is None:
+            return
+        try:
+            if session.view is None:
+                row = session.walk_nearest()[1]
+                if row is None:
+                    raise ValueError('no packaged speaker is within reach')
+                session.walk_go(row[0], io.StringIO())
+                session.walk_open()
+        except Exception as exc:
+            render_journey_panel()
+            journey_panel['status'].configure(text='Journey refused: %s' % exc)
+            return
+        render_journey_panel()
+
+    def journey_take_exit():
+        session = journey_panel['session']
+        if session is None:
+            return
+        try:
+            out = io.StringIO()
+            session.print_exits(out)
+            line = next(row.strip() for row in out.getvalue().splitlines()
+                        if row.strip().startswith('exit-select '))
+            parts = line.split()
+            session.exit_point(parts[1], int(parts[2]), int(parts[3]))
+            session.walk_exit_select(parts[1], int(parts[2]), int(parts[3]),
+                                     io.StringIO())
+        except Exception as exc:
+            render_journey_panel()
+            journey_panel['status'].configure(text='Journey exit refused: %s' % exc)
+            return
+        render_journey_panel()
+
+    def journey_speaker():
+        session = journey_panel['session']
+        if session is None:
+            return
+        try:
+            wanted = journey_panel.get('speaker_var').get().strip()
+            out = io.StringIO()
+            session.print_speakers(out)
+            if wanted:
+                if ('person=%s ' % wanted) not in out.getvalue():
+                    raise ValueError('speaker %r is not in the emitted listing'
+                                     % wanted)
+                speaker = wanted
+            else:
+                line = next(row for row in out.getvalue().splitlines()
+                            if 'select=speaker ' in row)
+                import re as _re
+                speaker = _re.search(r'select=speaker (\S+)', line).group(1)
+            session.walk_go(speaker, io.StringIO())
+            session.walk_open()
+        except Exception as exc:
+            render_journey_panel()
+            journey_panel['status'].configure(text='Journey speaker refused: %s' % exc)
+            return
+        render_journey_panel()
+
+    def journey_text(action):
+        session = journey_panel['session']
+        if session is None:
+            return
+        out = io.StringIO()
+        try:
+            if action == 'inventory':
+                session.print_inventory(out)
+            else:
+                session.print_calculated_diary(out)
+            journey_panel['status'].configure(
+                text='Journey %s (PORT_ONLY):\n%s' % (action, out.getvalue()))
+        except Exception as exc:
+            journey_panel['status'].configure(text='Journey %s refused: %s'
+                                              % (action, exc))
+
+    def journey_list_speakers():
+        session = journey_panel['session']
+        if session is None:
+            return
+        out = io.StringIO()
+        try:
+            session.print_speakers(out)
+            journey_panel['status'].configure(
+                text='Journey speakers (PORT_ONLY):\n%s' % out.getvalue())
+        except Exception as exc:
+            journey_panel['status'].configure(text='Journey speakers refused: %s'
+                                              % exc)
+
+    def journey_restart():
+        session = journey_panel['session']
+        if session is None:
+            return
+        try:
+            session.walk_restart()
+        except Exception as exc:
+            render_journey_panel()
+            journey_panel['status'].configure(text='Journey restart refused: %s' % exc)
+            return
+        render_journey_panel()
+
+    def open_journey_panel():
+        if journey_panel['window'] is not None:
+            return
+        from placed_terminal import PlacedTerminalSession
+        try:
+            session = PlacedTerminalSession(level='l1_3', target=(284, 68),
+                                            allow_tk=True)
+            session.walk_enable()
+        except Exception as exc:
+            set_port_status('Calculated journey refused: %s' % exc)
+            return
+        window = tkinter.Toplevel(root)
+        window.title('zlato2re calculated journey (PORT_ONLY shared session)')
+        window.geometry('900x780')
+        speaker_var = tkinter.StringVar(window)
+        label = tkinter.Label(window)
+        label.pack()
+        status = tkinter.Label(window, justify='left', wraplength=1000)
+        status.pack(fill='x')
+        controls = tkinter.Frame(window)
+        controls.pack(fill='x')
+        choices = tkinter.Frame(window)
+        choices.pack(fill='x')
+        tkinter.Button(controls, text='Open / nearest speaker',
+                       command=journey_open_or_choose).pack(side='left')
+        tkinter.Button(controls, text='Take first emitted exit',
+                       command=journey_take_exit).pack(side='left')
+        tkinter.Entry(controls, textvariable=speaker_var, width=28).pack(side='left')
+        tkinter.Button(controls, text='Go to speaker id',
+                       command=journey_speaker).pack(side='left')
+        tkinter.Button(controls, text='List speakers',
+                       command=journey_list_speakers).pack(side='left')
+        tkinter.Button(controls, text='Inventory',
+                       command=lambda: journey_text('inventory')).pack(side='left')
+        tkinter.Button(controls, text='Journal',
+                       command=lambda: journey_text('journal')).pack(side='left')
+        tkinter.Button(controls, text='Restart',
+                       command=journey_restart).pack(side='left')
+        journey_panel.update({'window': window, 'session': session,
+                              'label': label, 'status': status,
+                              'choices': choices, 'speaker_var': speaker_var})
+        render_journey_panel()
+
+    if scene.name.casefold() == 'l1_3' and levels_pak is not None:
+        tkinter.Button(details_parent if display_fit_mode else root,
+                       text='Open calculated journey (PORT_ONLY shared session)',
+                       command=open_journey_panel).pack()
+
+    if travel_edge is not None and scene.name.casefold() != 'l1_3':
         travel_notice_label = tkinter.Label(
             details_parent if display_fit_mode else root,
             text=('PORT_ONLY explicit scene switch: loads packaged %s through '

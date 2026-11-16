@@ -90,9 +90,11 @@ class PlacedTerminalSession(PlacedSession):
     """Line consumer with an unconditional Tk-import refusal."""
 
     def __init__(self, *args, **kwargs):
-        if 'tkinter' in sys.modules:
+        allow_tk = kwargs.pop('allow_tk', False)
+        if not allow_tk and 'tkinter' in sys.modules:
             raise ValueError(
-                'the placed terminal refuses a process that has imported Tk')
+                'the placed terminal refuses a process that has imported Tk '
+                'unless the embedded viewer requests allow_tk')
         super().__init__(*args, **kwargs)
         # This consumer owns the bounded travel-aware journey profile; the
         # graphical l10_1 session keeps refusing it (it must not re-place the

@@ -1,38 +1,43 @@
-<!-- re-reports {"cycle_id":"RE-C253","revision":1,"review_baseline":2041,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C254","revision":1,"review_baseline":2042,"N":5} -->
 
 # Active autonomous RE iteration reports
 
-RE-C253 r1/G4/N4 — one authored local quest continuation in earned L1_1.
-Baseline/review_baseline2041; next2042/review by2045 before2046; hard max10.
+RE-C254 r1/G6/N5 — existing Tk earned farewell -> L1_2/priest integration.
+Baseline/review_baseline2042; next2043/review by2047 before2048; hard max10.
 
-C252 CLOSED COMPLETED at2041/one COMPLETED start, finalr1 interval1/4,
-cycle1/10; late begin disclosed and canonical start/report body preserved
-verbatim in reviews/archive/RE-C252/iteration-reports.md. Final plan/global/
-actions preimages and closure verified BEFORE this reset. Original finite
-criteria1–3 supported PORT_ONLY: exact onward edge/entry/scene/guardian2238,
-full carried progress plus only scalar3, pre-scene-call failure/identical retry
-then play and original fresh Restart. Not demonstrated road/MainQuest advance.
+C253 CLOSED BLOCKED at2042/one RESEARCH-ONLY start, finalr1 interval1/4,
+cycle1/10; late begin disclosed. Original criterion1 UNMET,2/3 NOT ATTEMPTED.
+Required local L1_1 road/MainQuest chain unbound; no new product. Bounded
+parent-reported source acquisition, not universal no-route proof. Retained run
+has report.md only; no raw population/control/candidate transcript.
 
-Review reviews/review-RE-C252-r1-close.md; ready transition receipt LAST
-reviews/transitions/RE-C252-r1-to-RE-C253.receipt.json. Parent verifies bridge
-and verify-transition, aligns STATE, activates, then waits for ONE verified
-C252 closed-cycle reporter before substantive C253 work.
+Canonical2042 start/report and final plan/global/actions archived verbatim in
+reviews/archive/RE-C253/ BEFORE replacement; hashes/accounting verified BEFORE
+this reset. Review reviews/review-RE-C253-r1-close.md; closure and pre-reset
+verification in that archive. Ready transition receipt LAST:
+reviews/transitions/RE-C253-r1-to-RE-C254.receipt.json.
 
-No substantive C253 starts or reports yet. Native parity UNKNOWN;
-optimization UNMEASURED. C248 stays PARTIAL1/3,UNMET2; no whole milestone/project
-complete or prior partial acceptance promoted. STOP/mode/owner/roles/sole OMP
-driver unchanged; only operator clears STOP. No user-only prerequisite.
+Parent verifies exact bridge role/identity/success/actual usage/nonempty result
+and verify-transition, aligns factual STATE/sole NEXT, activates, then waits
+for ONE verified C253 closed-cycle reporter before substantive C254 work.
+Successor uses already supported producers and actual graphical acceptance;
+no new quest/edge/schema/frontend, copied state bridge or source-walking claim.
 
-<!-- re-start {"iteration": 2042, "iteration_id": "Iteration2042", "cycle_id": "RE-C253", "started_utc": "2026-11-16T04:02:34.568147+00:00"} -->
+No substantive C254 starts or reports yet. PORT_ONLY; native parity UNKNOWN;
+optimization UNMEASURED. C248 stays PARTIAL1/3,UNMET2; prior verdicts and
+project_complete:false unchanged. STOP/mode/owner/roles/sole OMP driver
+unchanged; only operator clears STOP. No user-only prerequisite.
 
-<!-- re-report {"iteration": 2042, "iteration_id": "Iteration2042", "cycle_id": "RE-C253", "outcome": "research-only", "body_sha256": "61aa6c7dec15788b39d6550d6209103821851d6a7acb7154abd74c2023c6b29a"} -->
-# Iteration2042 — no L1_1 quest continuation tied to carried road/MainQuest
+<!-- re-start {"iteration": 2043, "iteration_id": "Iteration2043", "cycle_id": "RE-C254", "started_utc": "2026-11-16T04:22:39.747604+00:00"} -->
 
-Bounded source acquisition refuted the assigned local chain at current scope. A byte scan of every packaged L1_1 `.cs`/`.scr` found the carried symbols `L1_Svetlograd_s1_MainQuest` and `road`/`road_1` only in the L1_3 Kotar script; no L1_1 dialogue reads or writes them.
+<!-- re-report {"iteration": 2043, "iteration_id": "Iteration2043", "cycle_id": "RE-C254", "outcome": "completed", "body_sha256": "75b7dc59de5bf458d07eef27eeb5076da0a44930bfe94a5e893850f2ae77b2fb"} -->
+# Iteration2043 — shared-session graphical journey in the existing Tk viewer
 
-L1_1's own quest writers are independent `guard` and `mission` roots: P389/CityGuardLeader/RangerLeader write guard_1..guard_4, and the P402 leader writes mission_1/3/4, gated by `L1_Svetlograd_n4_HelpGuard` or `L1_Svetlograd_n7_Helper`, neither carried by the earned route. The guardian emits Page2237/reply2238 then a greeting Page2188/2201 and only `CryindgGuard_povtor=3.0`; the P402 leader path over the carried state raises `NoDialoguePage`; the P390/P392 guard chain is placed in L1_2_10, which has only `.sef`/`.sdb` and no `.lvl` scene source.
+Added one calculated-journey panel to the existing Tk launcher, backed by a single `PlacedTerminalSession(allow_tk=True)` authority. The panel renders that session's scene/player, authored pages and reply buttons; its "Take first emitted exit" consumes the current emitted mask-derived `exit-select` command; the speaker field reaches the emitted destination person; Inventory and Journal read the same session. The old l1_3 resource-only travel button is no longer created; l3_1 keeps its prior switch. The terminal's default Tk refusal remains for ordinary CLI callers.
 
-No source/caller/required-producer/offered-action/intended-reader chain exists for an L1_1 continuation tied to road/MainQuest. Seeding `HelpGuard`/`Helper` or substituting the unrelated guard/mission quest would violate the plan. No code, tests, game or native work was performed. This is a bounded blocker, not a universal no-route claim.
+Actual fitted Tk drive: fresh `3354,643`; visible farewell Pages16546/12711/15151; arrival at L1_2 walker `3714,463` entry309,51; speaker `L0.P741_priest1` -> Page5224; visible reply closes; inventory shows owner refs812/1019; Journal shows root482/child483/date; Restart returns page-free `3354,643`; Open gives fresh Page16546. Captured screenshots are under `runs/tk-journey-r1`.
 
-Recommendation: close C253 PARTIAL/BLOCKED and select a task whose required producer is actually available, or revise to a different carried-quest area with an authored reader. PORT_ONLY; project incomplete; optimization UNMEASURED.
+One captured session joins earned/arrival/priest states exactly for committed overrides, owner, ordered requests, diary roots and localized rows. An injected Tk-scene `OSError` during Take exit shows the visible refusal, leaves the session snapshot identical, installs nothing, and the immediately repeated identical button action reaches L1_2 and completes priest play. The real-Tk test is gated by `ZLATO2RE_TK_UI=1` and skipped by default; it uses widget invocation, not physical mouse/key input. Inventory/Journal are text readouts, not native panels.
+
+Tests: gated Tk journey1/1 in14.658s; default model/regression4/4 in28.418s with the UI case skipped; isolated terminal Tk-refusal guard passes. PORT_ONLY; native hover/landing/timing/audio/world-save parity unclaimed; full suite unrun; optimization UNMEASURED.
 <!-- /re-report -->
