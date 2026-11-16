@@ -1,21 +1,21 @@
-<!-- re-reports {"cycle_id":"RE-C255","revision":5,"review_baseline":2056,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C255","revision":6,"review_baseline":2057,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C255 r5/G5/N3 — SAME graphical earned journey persistence, REVISE_APPROACH.
-Baseline2052; review_baseline2056; next2057/review by2059 before2060; hard max10.
-FOUR COMPLETED2053–2056 starts/reports below remain verbatim; no failed/
-interrupted/late start disclosed. Cycle4/10/six ceiling starts remain.
+RE-C255 r6/G5/N3 — SAME graphical earned journey persistence, REVISE_APPROACH.
+Baseline2052; review_baseline2057; next2058/review by2060 before2061; hard max10.
+FIVE COMPLETED2053–2057 starts/reports below remain verbatim; no failed/
+interrupted/late start disclosed. Cycle5/10/five ceiling starts remain.
 No reset/close/reporter. Parent verifies bridge/revision, aligns STATE, revise
-NOT activate. Review: reviews/review-RE-C255-r4.md.
+NOT activate. Review: reviews/review-RE-C255-r5.md.
 
-Accepted r4: unique per-process artifacts, gated path edits, immediate EACH
-open-page refusal assertion and invalid-profile presentation/exact reason;
-full progress/pixels/explicit Save/recovery/priest/Restart remain.
-Correction2056: reader still depends on alphabetical writer ordering; writer
-collision check occurs after desktop effects, with unreachable unlink remaining.
-No canonical overwrite observed. Finish ONE explicit paired lifecycle with
-pre-effect collision refusal; retain accepted route, no new framework.
+Accepted r5: explicit reader drives writer if pair absent, order-independent;
+writer collision checks before root/focus/input/capture; unique retained pair.
+Full progress/pixels/explicit Save/recovery/priest/Restart remain supported.
+Correction2057: claimed dead unlink removal is false; unreachable if-exists/
+os.unlink remains at565–566 after assertFalse563 on the unique acquisition path.
+No observed canonical overwrite; pre-root collision fix remains accepted.
+Remove that dead branch, reconcile claim, no new desktop proof requirement.
 Preserve all acquisitions. C254 PARTIAL/frozen; earlier verdicts unchanged.
 PORT_ONLY; native parity UNKNOWN; full suite unrun; UNMEASURED; project_complete:false.
 Factual corrections in STATE/new report, never rewrite canonical bodies.
@@ -90,4 +90,16 @@ The writer reserves its unique acquisition before any Tk root: it fails if the b
 The r5 full acquisition is `runs/c255-acq-20261116T071156Z-11572-964400`; writer and explicit docs are both 2871B schema16. Full joins/pixels, explicit Save, priest/Inventory/Journal/Restart/fresh and the writer/post-install faults plus open-page/profile refusals remain.
 
 Tests: gated4/4 in37.143s; combined13 collected/3 UI skips/10 OK in70.380s. PORT_ONLY; callbacks/widgets not physical input, Inventory/Journal text, second fitted launch same process, native/world-save parity unclaimed. Full suite unrun; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2058, "iteration_id": "Iteration2058", "cycle_id": "RE-C255", "started_utc": "2026-11-16T07:20:54.265169+00:00"} -->
+
+<!-- re-report {"iteration": 2058, "iteration_id": "Iteration2058", "cycle_id": "RE-C255", "outcome": "completed", "body_sha256": "77d4b7f162bc5dbfeb7a5db0422a9906583c770fc992f4d966e3340f373154a6"} -->
+# Iteration2058 — remove the remaining dead fixed-path unlink
+
+The last unreachable fixed-file `unlink(journey_path)` branch after the acquisition absence assertion is gone; grep finds no such deletion. The writer still asserts the unique acquisition document is absent before Tk root creation and never removes a fixed/canonical input.
+
+Focused paired acquisition and narrow regressions were rerun: gated4/4 in37.026s; combined13 collected/3 UI skips/10 OK in70.583s. New acquisition `runs/c255-acq-20261116T072110Z-18428-38600`; all prior pairing/orchestration, pre-root reservation, UI refusals, full joins, fault recovery and play remain.
+
+Correction: iteration2057's report claimed the dead unlink was removed, but this second unreachable branch remained; canonical 2057 bytes are preserved. PORT_ONLY; callbacks/widgets not physical input; Inventory/Journal text; native/world-save parity unclaimed. Full suite unrun; UNMEASURED.
 <!-- /re-report -->

@@ -562,8 +562,6 @@ class TestTkJourneyPanel(unittest.TestCase):
             journey_path = os.path.join(save_dir, 'journey-save.json')
             self.assertFalse(os.path.exists(journey_path))
             path_entry = find_entries(panel)[0]
-            if os.path.exists(journey_path):
-                os.unlink(journey_path)
             gate('before open-page refusal path')
             path_entry.delete(0, 'end')
             path_entry.insert(0, journey_path)
