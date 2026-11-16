@@ -1153,6 +1153,25 @@ class TestTkJourneyPanel(unittest.TestCase):
                 key: hooks['state'].get(key) for key in (
                     'dialogue_page', 'dialogue_admission',
                     'dialogue_reply_selected', 'dialogue_callback_epoch')}
+            refresh_photo = panel.winfo_children()[0].image
+            refresh_choices = [child.winfo_id() for child in choices()]
+            real_actor_rows = created[0].speaker_rows
+
+            def fail_actor_rows():
+                created[0].speaker_rows = real_actor_rows
+                raise OSError('injected actor row refresh failure')
+
+            with mock.patch.object(created[0], 'speaker_rows',
+                                   side_effect=fail_actor_rows):
+                keypress(key_name, 'faulted actor refresh arrow')
+            self.assertEqual(created[0].speaker_rows, real_actor_rows)
+            observed['actor_refresh_refused'] = status()
+            self.assertIn('injected actor row refresh failure',
+                          observed['actor_refresh_refused'])
+            self.assertEqual(snapshot(), move_state)
+            self.assertIs(panel.winfo_children()[0].image, refresh_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             refresh_choices)
             before_render = _StepGrab.grab(bbox=render_box)
             keypress(key_name, 'clear journey arrow')
             observed['step_one'] = status()
@@ -1400,6 +1419,23 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['actor_route_refused'] = status()
             self.assertIn('injected actor route preparation failure',
                           observed['actor_route_refused'])
+            self.assertEqual(snapshot(), route_state)
+            self.assertIs(panel.winfo_children()[0].image, route_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             route_choices)
+            real_actor_open = created[0].walk_open
+
+            def fail_actor_open():
+                created[0].walk_open = real_actor_open
+                raise OSError('injected actor open failure')
+
+            with mock.patch.object(created[0], 'walk_open',
+                                   side_effect=fail_actor_open):
+                act('Go to selected actor')
+            self.assertEqual(created[0].walk_open, real_actor_open)
+            observed['actor_open_failure'] = status()
+            self.assertIn('injected actor open failure',
+                          observed['actor_open_failure'])
             self.assertEqual(snapshot(), route_state)
             self.assertIs(panel.winfo_children()[0].image, route_photo)
             self.assertEqual([child.winfo_id() for child in choices()],

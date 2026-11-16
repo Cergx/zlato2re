@@ -5193,6 +5193,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         frame = compose(session.walk_scene, session.walker, sprite, scale=5)
         view = session.view
         status = session.walk_status()
+        if panel.get('actor_selector') is not None:
+            refresh_actor_selector()
         if view is not None:
             frame = overlay_dialogue(frame, tuple(view.get('lines') or ()),
                                      speaker=view.get('speaker'),
@@ -5223,8 +5225,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         panel['label'].configure(image=photo)
         panel['label'].image = photo
         panel['status'].configure(text=status)
-        if panel.get('actor_selector') is not None:
-            refresh_actor_selector()
         old_choices = panel['choices']
         new_choices.pack(fill='x')
         old_choices.destroy()
@@ -5456,7 +5456,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['actor_error'] = str(exc)
             combo.configure(values=())
             combo.set('')
-            return
+            raise PlacedSessionRefused(
+                'actor row source failed: %s' % exc) from exc
         journey_panel['actor_error'] = error
         counts = {}
         for row in rows:
@@ -5501,6 +5502,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Journey actor refused: select a current-scene actor row')
             return
         out = io.StringIO()
+        keys = ('level', 'target', 'area_key', 'seed', 'entry_point',
+                'walk_scene', 'walker', 'walk_start', 'walk_origin_scene',
+                'hero_owner', 'committed', 'quest_requests',
+                'calculated_quests', 'calculated_diary',
+                'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
+                'closed_view', 'presentation', 'delivery', 'last_reply',
+                'last_clear_header', 'published', 'trade_preview',
+                'invocation_identity', '_journey_origin_start')
+        missing = object()
+        before = {key: getattr(session, key, missing) for key in keys}
+        walker_x, walker_y = session.walker.x, session.walker.y
         try:
             rows = session.speaker_rows()
             matches = [row for row in rows
@@ -5522,6 +5534,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     % ('none' if nearest is None else nearest[0]))
             session.walk_open()
         except Exception as exc:
+            session.walker.x, session.walker.y = walker_x, walker_y
+            for key, value in before.items():
+                if value is missing:
+                    if hasattr(session, key):
+                        delattr(session, key)
+                else:
+                    setattr(session, key, value)
             journey_panel['status'].configure(
                 text='Journey actor refused: %s' % exc)
             return
