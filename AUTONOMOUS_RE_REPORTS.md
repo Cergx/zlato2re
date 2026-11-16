@@ -1,24 +1,23 @@
-<!-- re-reports {"cycle_id":"RE-C255","revision":3,"review_baseline":2054,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C255","revision":4,"review_baseline":2055,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C255 r3/G5/N3 — SAME graphical earned journey persistence, REVISE_APPROACH.
-Baseline2052; review_baseline2054; next2055/review by2057 before2058; hard max10.
-TWO COMPLETED2053–2054 starts/reports below remain verbatim; no failed/interrupted/
-late start disclosed. Cycle2/10/eight ceiling starts remain. No reset/close/reporter.
-Parent verifies bridge/revision, aligns STATE and applies revise NOT activate.
+RE-C255 r4/G5/N3 — SAME graphical earned journey persistence, REVISE_APPROACH.
+Baseline2052; review_baseline2055; next2056/review by2058 before2059; hard max10.
+THREE COMPLETED2053–2055 starts/reports below remain verbatim; no failed/
+interrupted/late start disclosed. Cycle3/10/seven ceiling starts remain.
+No reset/close/reporter. Parent verifies bridge/revision, aligns STATE, revise
+NOT activate. Review: reviews/review-RE-C255-r3.md.
 
-Review: reviews/review-RE-C255-r2.md. Full same-window and passive/post-priest
-five-field joins, actual destination pixels/fitted controls and reached writer/
-post-install Load refusal retries supported. Correction2054: named resume buttons
-and capture gated, but Toplevel lift/focus, entry edits and priest reply are not
-fresh-gated; EVERY-action claim unsupported. Explicit checkpoint_path ignored by
-panel; narrow open-page/profile UI refusals unobserved. Finish SAME caller/safety/
-refusal route using unique paired acquisition, preserve current canonical runs.
-
-C254 PARTIAL/frozen; C248/C252/C253 unchanged. PORT_ONLY; native parity UNKNOWN;
-UNMEASURED; project_complete:false. Canonical bodies preserved; factual corrections
-belong in STATE/new report, never rewrite either canonical report.
+Explicit displayed destination/actual Save, repaired resume gates, full progress/
+pixels, reached writer/post-install Load recovery and narrow UI invocations
+supported. Correction2055: fixed r3 paths/canonical unlink are NOT unique paired
+acquisitions; writer path edits still precede next gate; invalid-profile refusal
+does not assert photo/choice identity/profile-specific reason; open-page pair
+preservation measured jointly. Finish SAME boundaries together before drive.
+Preserve r1/r2/r3. C254 PARTIAL/frozen; C248/C252/C253 unchanged. PORT_ONLY;
+native parity UNKNOWN; full suite unrun; UNMEASURED; project_complete:false.
+Factual corrections in STATE/new report, never rewrite canonical bodies.
 
 <!-- re-start {"iteration": 2053, "iteration_id": "Iteration2053", "cycle_id": "RE-C255", "started_utc": "2026-11-16T06:13:54.185020+00:00"} -->
 
@@ -62,4 +61,18 @@ The visible route adds the narrow admitted-context refusals. On the open Kotar p
 The panel remains 1000x820 with separate path and action rows; screenshots show all controls. Writer prepublication and post-install presentation faults still restore the exact callable before raising, preserve document/session/photo/choice identity, and retry identically. Passive and post-priest five-field joins, destination panel pixels, priest/Inventory/Journal/Restart/fresh play remain.
 
 New r3 artifacts: `runs/tk-journey-c255-r3-save`, `runs/tk-journey-c255-r3-resume`, `runs/iteration2055-c255/journey-save.json` and `resume-explicit.json`. Tests: gated4/4 in36.863s; combined13 collected/3 UI skips/10 OK in71.199s. PORT_ONLY; callbacks/widgets not physical input, Inventory/Journal text, second fitted launch same process, native/world-save parity unclaimed. Full suite unrun; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2056, "iteration_id": "Iteration2056", "cycle_id": "RE-C255", "started_utc": "2026-11-16T06:58:36.853986+00:00"} -->
+
+<!-- re-report {"iteration": 2056, "iteration_id": "Iteration2056", "cycle_id": "RE-C255", "outcome": "completed", "body_sha256": "4907a962305b6f43ee4f553766f7bae29f7527280db48ee58813d3a3e3c16832"} -->
+# Iteration2056 — unique paired acquisition and per-refusal presentation checks
+
+The Tk persistence tests now allocate one unique per-process acquisition directory. The writer document, explicit-resume document, invalid profile, boundary JSON and all screenshots live under it; the writer fails before effects if its document already exists and no fixed canonical path is unlinked or overwritten. Path edits are gated before mutation.
+
+Open-page Save and Load are now asserted immediately after each action: named page refusal, unchanged session projection, same PhotoImage, same offered-choice ids and no created file. The invalid-profile Load asserts the same presentation identities, unchanged `{}` bytes and the profile-specific `checkpoint has missing or unsupported fields` reason. Normal Save/Load follows.
+
+The r4 acquisition is `runs/c255-acq-20261116T070213Z-20156-371700`; both documents are 2871B `calculated-placed-journey-walk-closed-progress-v1`. Passive/post-priest five-field joins, destination pixels, explicit Save, priest/Inventory/Journal/Restart/fresh play and the writer/post-install fault recovery remain.
+
+Limits: PORT_ONLY; callbacks/widgets are not physical input; Inventory/Journal text; distinct resume is a second fitted launch in the same process; native/world-save parity unclaimed. Tests: gated4/4 in37.235s; combined13 collected/3 UI skips/10 OK in70.544s. Full suite unrun; optimization UNMEASURED.
 <!-- /re-report -->

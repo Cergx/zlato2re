@@ -63,6 +63,20 @@ def _make_gated_tk(case, gate, record, real_tk):
     return gated_tk
 
 
+_ACQ_DIR = None
+
+
+def _acquisition():
+    global _ACQ_DIR
+    if _ACQ_DIR is None:
+        stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
+        _ACQ_DIR = os.path.join(
+            ROOT, 'runs', 'c255-acq-%s-%d-%d'
+            % (stamp, os.getpid(), time.time_ns() % 1000000))
+        os.makedirs(_ACQ_DIR, exist_ok=False)
+    return _ACQ_DIR
+
+
 def _probe_cleanup(root):
     try:
         if root.winfo_exists():
@@ -162,11 +176,10 @@ class TestTkJourneyPanel(unittest.TestCase):
         import input_play
         import placed_terminal
 
-        path = os.path.join(ROOT, 'runs', 'iteration2055-c255',
-                            'journey-save.json')
+        path = os.path.join(_acquisition(), 'journey-save.json')
         self.assertTrue(os.path.isfile(path),
                         'paired UI-earned journey save is absent')
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-r3-resume')
+        out_dir = os.path.join(_acquisition(), 'resume-shots')
         os.makedirs(out_dir, exist_ok=True)
         base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
         levels = Pak(os.path.join(base, 'levels.pak'))
@@ -210,7 +223,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             created[0].print_inspect(buf)
             return json.loads(buf.getvalue())
 
-        with open(os.path.join(ROOT, 'runs', 'tk-journey-c255-r3-save',
+        with open(os.path.join(_acquisition(), 'save-shots',
                                'boundary.json'), encoding='utf-8') as stream:
             saved_boundary = json.load(stream)['observed']
 
@@ -252,8 +265,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('x=3714 y=463 cell=309,51', status)
             self.assertNotIn('page=', status)
             start_walker = [created[0].walker.x, created[0].walker.y]
-            explicit_path = os.path.join(
-                ROOT, 'runs', 'iteration2055-c255', 'resume-explicit.json')
+            explicit_path = os.path.join(_acquisition(),
+                                         'resume-explicit.json')
             path_entry = entries(panel)[0]
             gate('before explicit destination check')
             self.assertEqual(path_entry.get(), explicit_path)
@@ -342,8 +355,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                     sdb_pak=sdb, dialogue_pages=pages,
                     resume_checkpoint_path=path,
                     checkpoint_path=os.path.join(
-                        ROOT, 'runs', 'iteration2055-c255',
-                        'resume-explicit.json'))
+                        _acquisition(), 'resume-explicit.json'))
         finally:
             tkinter.Tk.mainloop = original_mainloop
         self.assertEqual(len(record['roots']), 1)
@@ -388,7 +400,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-r3-save')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -539,9 +551,9 @@ class TestTkJourneyPanel(unittest.TestCase):
                           find_text(panel, 'Inventory is in the calculated '
                                            'journey panel.').cget('text'))
             act('Open / nearest speaker')
-            save_dir = os.path.join(ROOT, 'runs', 'iteration2055-c255')
-            os.makedirs(save_dir, exist_ok=True)
+            save_dir = _acquisition()
             journey_path = os.path.join(save_dir, 'journey-save.json')
+            self.assertFalse(os.path.exists(journey_path))
             path_entry = find_entries(panel)[0]
             if os.path.exists(journey_path):
                 os.unlink(journey_path)
@@ -553,6 +565,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             open_state = snapshot()
             act('Save journey')
             self.assertIn('cannot save while a page is open', status())
+            self.assertEqual(snapshot(), open_state)
+            self.assertIs(panel.winfo_children()[0].image, open_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             open_choices)
+            self.assertFalse(os.path.exists(journey_path))
             act('Load journey')
             self.assertIn('cannot load while a page is open', status())
             self.assertEqual(snapshot(), open_state)
@@ -654,16 +671,21 @@ class TestTkJourneyPanel(unittest.TestCase):
             path_entry.delete(0, 'end')
             path_entry.insert(0, bad_path)
             bad_state = snapshot()
+            bad_photo = panel.winfo_children()[0].image
+            bad_choices = [child.winfo_id() for child in choices()]
             act('Load journey')
-            self.assertIn('Journey load refused', status())
+            observed['invalid_profile_refused'] = status()
+            self.assertIn('checkpoint has missing or unsupported fields',
+                          observed['invalid_profile_refused'])
             self.assertEqual(snapshot(), bad_state)
+            self.assertIs(panel.winfo_children()[0].image, bad_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             bad_choices)
             with open(bad_path, 'rb') as stream:
                 self.assertEqual(stream.read(), b'{}')
+            gate('before journey save path')
             path_entry.delete(0, 'end')
             path_entry.insert(0, journey_path)
-            if os.path.exists(journey_path):
-                os.unlink(journey_path)
-            gate('before journey save path')
             act('Save journey')
             observed['saved'] = status()
             self.assertIn('Journey saved', observed['saved'])
