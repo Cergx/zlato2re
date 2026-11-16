@@ -162,11 +162,11 @@ class TestTkJourneyPanel(unittest.TestCase):
         import input_play
         import placed_terminal
 
-        path = os.path.join(ROOT, 'runs', 'iteration2054-c255',
+        path = os.path.join(ROOT, 'runs', 'iteration2055-c255',
                             'journey-save.json')
         self.assertTrue(os.path.isfile(path),
                         'paired UI-earned journey save is absent')
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-r2-resume')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-r3-resume')
         os.makedirs(out_dir, exist_ok=True)
         base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
         levels = Pak(os.path.join(base, 'levels.pak'))
@@ -210,7 +210,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             created[0].print_inspect(buf)
             return json.loads(buf.getvalue())
 
-        with open(os.path.join(ROOT, 'runs', 'tk-journey-c255-r2-save',
+        with open(os.path.join(ROOT, 'runs', 'tk-journey-c255-r3-save',
                                'boundary.json'), encoding='utf-8') as stream:
             saved_boundary = json.load(stream)['observed']
 
@@ -240,6 +240,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel = tops[0]
             panel_box['panel'] = panel
             roots.append(root)
+            _probe_gate(self, 'before resume panel focus')
             panel.lift()
             panel.focus_force()
             root.update()
@@ -251,6 +252,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('x=3714 y=463 cell=309,51', status)
             self.assertNotIn('page=', status)
             start_walker = [created[0].walker.x, created[0].walker.y]
+            explicit_path = os.path.join(
+                ROOT, 'runs', 'iteration2055-c255', 'resume-explicit.json')
+            path_entry = entries(panel)[0]
+            gate('before explicit destination check')
+            self.assertEqual(path_entry.get(), explicit_path)
+            act('Save journey')
+            self.assertIn('Journey saved 2871 bytes', labels[1].cget('text'))
+            self.assertTrue(os.path.isfile(explicit_path))
             passive = snapshot()
             for key in ('current_owner', 'committed_overrides', 'quest_requests',
                         'calculated_diary', 'calculated_diary_rows', 'walker'):
@@ -268,6 +277,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             priest = next(token for token in listing.split()
                           if token.startswith('L0.') and 'P741_priest1' in token)
             entry = entries(panel)[-1]
+            gate('before speaker entry')
             entry.delete(0, 'end')
             entry.insert(0, priest)
             act('Go to speaker id')
@@ -279,6 +289,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             buttons = [c for c in choice_frame.winfo_children()
                        if c.winfo_class() == 'Button']
             self.assertTrue(buttons)
+            gate('before priest reply')
             buttons[0].invoke()
             panel.update()
             post_priest = snapshot()
@@ -331,8 +342,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                     sdb_pak=sdb, dialogue_pages=pages,
                     resume_checkpoint_path=path,
                     checkpoint_path=os.path.join(
-                        ROOT, 'runs', 'iteration2054-c255',
-                        'resume-checkpoint.json'))
+                        ROOT, 'runs', 'iteration2055-c255',
+                        'resume-explicit.json'))
         finally:
             tkinter.Tk.mainloop = original_mainloop
         self.assertEqual(len(record['roots']), 1)
@@ -377,7 +388,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-r2-save')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-c255-r3-save')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -528,6 +539,28 @@ class TestTkJourneyPanel(unittest.TestCase):
                           find_text(panel, 'Inventory is in the calculated '
                                            'journey panel.').cget('text'))
             act('Open / nearest speaker')
+            save_dir = os.path.join(ROOT, 'runs', 'iteration2055-c255')
+            os.makedirs(save_dir, exist_ok=True)
+            journey_path = os.path.join(save_dir, 'journey-save.json')
+            path_entry = find_entries(panel)[0]
+            if os.path.exists(journey_path):
+                os.unlink(journey_path)
+            gate('before open-page refusal path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, journey_path)
+            open_photo = panel.winfo_children()[0].image
+            open_choices = [child.winfo_id() for child in choices()]
+            open_state = snapshot()
+            act('Save journey')
+            self.assertIn('cannot save while a page is open', status())
+            act('Load journey')
+            self.assertIn('cannot load while a page is open', status())
+            self.assertEqual(snapshot(), open_state)
+            self.assertIs(panel.winfo_children()[0].image, open_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             open_choices)
+            self.assertFalse(os.path.exists(journey_path))
+            shot('01d-open-page-refused')
             control_photo = panel.winfo_children()[0].image
             control_choices = [child.winfo_id() for child in choices()]
             self.assertTrue(control_choices)
@@ -613,15 +646,24 @@ class TestTkJourneyPanel(unittest.TestCase):
             observed['arrival'] = status()
             observed['arrival_state'] = snapshot()
             shot('05-arrival')
-            save_dir = os.path.join(ROOT, 'runs', 'iteration2054-c255')
-            os.makedirs(save_dir, exist_ok=True)
-            journey_path = os.path.join(save_dir, 'journey-save.json')
-            if os.path.exists(journey_path):
-                os.unlink(journey_path)
+            bad_path = os.path.join(save_dir, 'invalid-profile.json')
+            with open(bad_path, 'wb') as stream:
+                stream.write(b'{}')
             path_entry = find_entries(panel)[0]
-            gate('before journey save path')
+            gate('before invalid profile path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, bad_path)
+            bad_state = snapshot()
+            act('Load journey')
+            self.assertIn('Journey load refused', status())
+            self.assertEqual(snapshot(), bad_state)
+            with open(bad_path, 'rb') as stream:
+                self.assertEqual(stream.read(), b'{}')
             path_entry.delete(0, 'end')
             path_entry.insert(0, journey_path)
+            if os.path.exists(journey_path):
+                os.unlink(journey_path)
+            gate('before journey save path')
             act('Save journey')
             observed['saved'] = status()
             self.assertIn('Journey saved', observed['saved'])

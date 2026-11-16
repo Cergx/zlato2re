@@ -641,6 +641,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     import tkinter
     from PIL import Image, ImageDraw, ImageTk
 
+    checkpoint_path_explicit = checkpoint_path is not None
     if scene.lightmap_bytes is None:
         raise ValueError('no layer.jpg for %s' % scene.name)
     port_only_mode = port_only_seed is not None
@@ -5414,8 +5415,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.title('zlato2re calculated journey (PORT_ONLY shared session)')
         window.geometry('1000x820')
         speaker_var = tkinter.StringVar(window)
-        journey_default_path = (journey_resume_path or os.path.join(
-            _REPO, 'runs', 'port-checkpoints', 'journey-l1_2-v1.json'))
+        if checkpoint_path_explicit:
+            journey_default_path = checkpoint_path
+        elif journey_resume_path is not None:
+            journey_default_path = journey_resume_path
+        else:
+            journey_default_path = os.path.join(
+                _REPO, 'runs', 'port-checkpoints', 'journey-l1_2-v1.json')
         path_var = tkinter.StringVar(window, value=journey_default_path)
         label = tkinter.Label(window)
         label.pack()

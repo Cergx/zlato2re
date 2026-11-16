@@ -1,23 +1,24 @@
-<!-- re-reports {"cycle_id":"RE-C255","revision":2,"review_baseline":2053,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C255","revision":3,"review_baseline":2054,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C255 r2/G5/N3 — SAME graphical earned journey persistence, REVISE_APPROACH.
-Baseline2052; review_baseline2053; next2054/review by2056 before2057; hard max10.
-ONE COMPLETED start2053 below remains verbatim; no failed/interrupted/late start
-disclosed. Cycle1/10; nine ceiling starts remain. No reset/close/reporter.
+RE-C255 r3/G5/N3 — SAME graphical earned journey persistence, REVISE_APPROACH.
+Baseline2052; review_baseline2054; next2055/review by2057 before2058; hard max10.
+TWO COMPLETED2053–2054 starts/reports below remain verbatim; no failed/interrupted/
+late start disclosed. Cycle2/10/eight ceiling starts remain. No reset/close/reporter.
 Parent verifies bridge/revision, aligns STATE and applies revise NOT activate.
 
-Review: reviews/review-RE-C255-r1.md. UI Save/Load and full five-field
-earned/arrival/loaded/priest join supported at retained scope; resume passive
-full state absent, PNG shows parent, controls clipped. New fault callable
-restoration-before-raise/presentation envelope and narrow UI refusals incomplete.
-Continue same outcome with fitted reachable controls, safe staged Load,
-per-action gated same-document graphical resume/full progress/pixels.
+Review: reviews/review-RE-C255-r2.md. Full same-window and passive/post-priest
+five-field joins, actual destination pixels/fitted controls and reached writer/
+post-install Load refusal retries supported. Correction2054: named resume buttons
+and capture gated, but Toplevel lift/focus, entry edits and priest reply are not
+fresh-gated; EVERY-action claim unsupported. Explicit checkpoint_path ignored by
+panel; narrow open-page/profile UI refusals unobserved. Finish SAME caller/safety/
+refusal route using unique paired acquisition, preserve current canonical runs.
 
-C254 CLOSED PARTIAL/frozen; C248/C252/C253 unchanged. PORT_ONLY; native parity
-UNKNOWN; UNMEASURED; project_complete:false. Canonical2053 body is preserved;
-append factual corrections in STATE/new report, never rewrite it.
+C254 PARTIAL/frozen; C248/C252/C253 unchanged. PORT_ONLY; native parity UNKNOWN;
+UNMEASURED; project_complete:false. Canonical bodies preserved; factual corrections
+belong in STATE/new report, never rewrite either canonical report.
 
 <!-- re-start {"iteration": 2053, "iteration_id": "Iteration2053", "cycle_id": "RE-C255", "started_utc": "2026-11-16T06:13:54.185020+00:00"} -->
 
@@ -47,4 +48,18 @@ The resume test now gates every action and capture with the existing STOP/owner/
 Writer `os.replace` failure restores the real callable before raising; the arrival session projection is unchanged and existing document bytes are equal. The load fault now occurs at presentation preparation **after** the schema16 document installs: it restores the exact compose callable before raising, the empty committed session, old PhotoImage and offered-choice ids remain unchanged, and document bytes are equal; the identical retry loads destination and plays priest. Narrow open-page behavior remains the session guard.
 
 Document: `runs/iteration2054-c255/journey-save.json`, 2871B, `calculated-placed-journey-walk-closed-progress-v1`. Artifacts: `runs/tk-journey-c255-r2-save` and `-resume`. Tests: gated4/4 in36.567s; combined13 collected/3 UI skips/10 OK in69.763s. PORT_ONLY; callbacks/widgets are not physical input, Inventory/Journal text, same-process second fitted launch, native/world-save parity unclaimed. Full suite unrun; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2055, "iteration_id": "Iteration2055", "cycle_id": "RE-C255", "started_utc": "2026-11-16T06:45:55.412439+00:00"} -->
+
+<!-- re-report {"iteration": 2055, "iteration_id": "Iteration2055", "cycle_id": "RE-C255", "outcome": "completed", "body_sha256": "b1ee65fe1c8f797a9e4f79df52acef4f6895cb7d4fcc86a0bf0495f87f25750b"} -->
+# Iteration2055 — honor explicit destination, gate resume effects, exercise narrow refusals
+
+The journey panel now honors an explicitly supplied `--checkpoint-path` over resumed input; with no explicit path it keeps the journey default. The resume test asserts that exact path and saves the destination document (2871B schema16) through it. Resume panel focus, speaker-entry mutation, priest reply, path inspection and capture all pass fresh STOP/owner/120s-idle/foreground gates.
+
+The visible route adds the narrow admitted-context refusals. On the open Kotar page, Save and Load both show the named `cannot ... while a page is open` refusal; the session projection, PhotoImage and choice widget ids are unchanged and no checkpoint file is created. At the closed arrival, an invalid `{}` profile Load shows a journey refusal; the session and bad-file bytes are unchanged. Normal Save/Load then proceeds.
+
+The panel remains 1000x820 with separate path and action rows; screenshots show all controls. Writer prepublication and post-install presentation faults still restore the exact callable before raising, preserve document/session/photo/choice identity, and retry identically. Passive and post-priest five-field joins, destination panel pixels, priest/Inventory/Journal/Restart/fresh play remain.
+
+New r3 artifacts: `runs/tk-journey-c255-r3-save`, `runs/tk-journey-c255-r3-resume`, `runs/iteration2055-c255/journey-save.json` and `resume-explicit.json`. Tests: gated4/4 in36.863s; combined13 collected/3 UI skips/10 OK in71.199s. PORT_ONLY; callbacks/widgets not physical input, Inventory/Journal text, second fitted launch same process, native/world-save parity unclaimed. Full suite unrun; UNMEASURED.
 <!-- /re-report -->
