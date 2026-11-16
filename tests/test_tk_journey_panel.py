@@ -91,7 +91,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
         pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
         record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0,
-                  'mainloop': 0, 'toplevel': 0}
+                  'mainloop': 0, 'toplevel': 0, 'action': 0, 'capture': 0}
         real_tk = tkinter.Tk
         gated_tk = _make_gated_tk(
             self, lambda label: _probe_gate(self, label), record, real_tk)
@@ -100,24 +100,48 @@ class TestTkJourneyPanel(unittest.TestCase):
         def sink_toplevel(*args, **kwargs):
             record['toplevel'] += 1
             raise AssertionError('post-root failure created a Toplevel')
-        with mock.patch.object(tkinter.Tk, 'mainloop',
-                               side_effect=sink_mainloop):
-          with mock.patch.object(tkinter, 'Toplevel',
-                                 side_effect=sink_toplevel):
-           with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
-            with mock.patch.object(input_play, '_overlay_static_hud',
-                                   side_effect=OSError(
-                                       'injected post-root setup failure')):
-                with self.assertRaisesRegex(OSError,
-                                            'injected post-root setup failure'):
-                    input_play.play(scene, scale=7, levels_pak=levels,
-                                    scripts_pak=scripts, persons_pak=persons,
-                                    sdb_pak=sdb, dialogue_pages=pages)
+        def sink_action(*args, **kwargs):
+            record['action'] += 1
+            raise AssertionError('post-root failure reached an action')
+        def sink_capture(*args, **kwargs):
+            record['capture'] += 1
+            raise AssertionError('post-root failure reached a capture')
+        from PIL import Image
+        import placed_terminal
+        with mock.patch.object(placed_terminal, 'PlacedTerminalSession',
+                               side_effect=sink_action):
+            with mock.patch.object(Image.Image, 'save', sink_capture):
+                with mock.patch.object(tkinter.Tk, 'mainloop',
+                                       side_effect=sink_mainloop):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=sink_toplevel):
+                        with mock.patch.object(tkinter, 'Tk',
+                                               side_effect=gated_tk):
+                            with mock.patch.object(
+                                    input_play, '_overlay_static_hud',
+                                    side_effect=OSError(
+                                        'injected post-root setup failure')):
+                                with self.assertRaisesRegex(
+                                        OSError,
+                                        'injected post-root setup failure'):
+                                    input_play.play(
+                                        scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
         self.assertEqual(record['root_requests'], 1)
         self.assertEqual(len(record['roots']), 1)
         self.assertGreaterEqual(record['focus'], 1)
         self.assertEqual(record['mainloop'], 0)
         self.assertEqual(record['toplevel'], 0)
+        self.assertEqual(record['action'], 0)
+        self.assertEqual(record['capture'], 0)
+        with self.assertRaisesRegex(AssertionError, 'reached an action'):
+            sink_action()
+        record['action'] = 0
+        with self.assertRaisesRegex(AssertionError, 'reached a capture'):
+            sink_capture()
+        record['capture'] = 0
         root = record['roots'][0]
         self.doCleanups()
         try:
@@ -164,7 +188,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r13')
+        out_dir = os.path.join(ROOT, 'runs', 'tk-journey-r14')
         os.makedirs(out_dir, exist_ok=True)
         observed = {}
         created = []
@@ -202,13 +226,6 @@ class TestTkJourneyPanel(unittest.TestCase):
                 if found is not None:
                     return found
             return None
-
-        def cleanup_root(root):
-            try:
-                if root.winfo_exists():
-                    root.destroy()
-            except Exception:
-                pass
 
         def fake_mainloop(root, *args, **kwargs):
             root.update()
@@ -542,9 +559,6 @@ class TestTkJourneyPanel(unittest.TestCase):
                 os.path.join(out_dir, name + '.png')), 1000)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
@@ -554,6 +568,10 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                                 capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stderr)
         record = json.loads(result.stdout.strip().splitlines()[-1])
-        self.assertEqual(record, {'focus': 0, 'mainloop': 0,
-                                  'root_requests': 0, 'roots': 0,
-                                  'state': 0, 'toplevel': 0})
+        self.assertEqual(record, {'action': 0, 'capture': 0, 'focus': 0,
+                                  'mainloop': 0, 'root_requests': 0,
+                                  'roots': 0, 'state': 0, 'toplevel': 0})
+
+
+if __name__ == '__main__':
+    unittest.main()

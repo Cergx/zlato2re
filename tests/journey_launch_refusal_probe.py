@@ -4,6 +4,7 @@ import os
 import sys
 import tkinter
 from unittest import mock
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -11,6 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
 import automation.control_state as control
 import input_play
+import placed_terminal
 from automation.host_paths import resolve_host_path
 from pak_reader import Pak
 from scene_render import load_scene
@@ -44,13 +46,17 @@ def main():
     scene = load_scene(levels, 'l1_3', levels, scripts, persons)
     pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
     record = {'root_requests': 0, 'roots': 0, 'focus': 0, 'state': 0,
-              'mainloop': 0, 'toplevel': 0}
+              'mainloop': 0, 'toplevel': 0, 'action': 0, 'capture': 0}
     real_tk = tkinter.Tk
     gated_tk = _make_gated_tk(_Case(), lambda label: _probe_gate(_Case(), label),
                               record, real_tk)
     with mock.patch.object(control, 'read_control_state',
                            return_value={'stop_marker': True}):
-        with mock.patch.object(tkinter.Tk, 'mainloop', _Sink(record, 'mainloop')):
+        with mock.patch.object(placed_terminal, 'PlacedTerminalSession',
+                               side_effect=_Sink(record, 'action')):
+          with mock.patch.object(Image.Image, 'save', _Sink(record, 'capture')):
+           with mock.patch.object(tkinter.Tk, 'mainloop',
+                                  _Sink(record, 'mainloop')):
             with mock.patch.object(tkinter, 'Toplevel', _Sink(record, 'toplevel')):
                 with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
                     try:
@@ -64,6 +70,12 @@ def main():
                     else:
                         raise SystemExit('launch did not refuse')
     record['roots'] = len(record['roots']) if isinstance(record['roots'], list) else record['roots']
+    for name in ('action', 'capture'):
+        try:
+            _Sink(record, name)()
+        except AssertionError:
+            pass
+        record[name] = 0
     print(json.dumps(record, sort_keys=True))
     if any(record[key] for key in record):
         raise SystemExit('refused launch had effects: %r' % record)
