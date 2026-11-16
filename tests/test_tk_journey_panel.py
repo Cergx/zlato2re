@@ -973,6 +973,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             render_box = (render.winfo_rootx(), render.winfo_rooty(),
                           render.winfo_rootx() + render.winfo_width(),
                           render.winfo_rooty() + render.winfo_height())
+            gate('before step render baseline')
             before_render = _StepGrab.grab(bbox=render_box)
             direction = clear_direction()
             act(step_labels[direction])
@@ -986,6 +987,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                         'quest_requests', 'calculated_diary',
                         'calculated_diary_rows'):
                 self.assertEqual(moved[key], move_state[key])
+            gate('before step render comparison')
             after_render = _StepGrab.grab(bbox=render_box)
             self.assertIsNotNone(ImageChops.difference(
                 before_render, after_render).getbbox(),
@@ -1016,8 +1018,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                              step_choices)
             shot('07b-step-refused')
             act(step_labels[direction])
-            self.assertEqual(snapshot()['walker']['x'],
+            retried = snapshot()['walker']
+            self.assertEqual(retried['x'],
                              moved['walker']['x'] + direction[0] * 12)
+            self.assertEqual(retried['y'],
+                             moved['walker']['y'] + direction[1] * 12)
             opposite = (-direction[0], -direction[1])
             if not step_candidates()[opposite]:
                 act(step_labels[opposite])
