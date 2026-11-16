@@ -291,6 +291,35 @@ def _wrap_dialogue(lines, font, width):
     return wrapped
 
 
+def fitted_dialogue_layout(lines, frame_size, speaker=None):
+    """Return the measured readable dialogue layout for a displayed frame."""
+    from PIL import Image
+    if not isinstance(frame_size, (tuple, list)) or len(frame_size) != 2:
+        raise ValueError('frame size must be a width/height pair')
+    frame = Image.new('RGB', (int(frame_size[0]), int(frame_size[1])))
+    font = ui_font()
+    margin = 8
+    width = max(1, min(frame.width - margin * 2, 720))
+    for size in range(getattr(font, 'size', 18) or 18, 9, -1):
+        candidate = ui_font(size)
+        wrapped = _wrap_dialogue(lines, candidate, max(1, width - 20))
+        line_height = max(12, int(round(size * 24 / 18.0)))
+        height = 8 + (line_height if speaker else 0) \
+            + len(wrapped) * line_height + 6
+        vertical_margin = margin
+        max_height = frame.height - margin * 2
+        if height > max_height:
+            vertical_margin = 0
+            max_height = frame.height
+        if height <= max_height:
+            box = (margin, vertical_margin, margin + width,
+                   vertical_margin + height)
+            return candidate, wrapped, box, line_height
+    raise ValueError(
+        'fitted dialogue content exceeds displayed frame: '
+        '%dpx required, %dpx available' % (height, max_height))
+
+
 def overlay_dialogue(frame, lines, box=(12, 12, 1010, 235), speaker=None,
                      fit_to_content=False):
     """Draw source-backed dialogue in the frame's own displayed pixel space.
@@ -303,34 +332,8 @@ def overlay_dialogue(frame, lines, box=(12, 12, 1010, 235), speaker=None,
         return frame
     font = ui_font()
     if fit_to_content:
-        margin = 8
-        width = max(1, min(frame.width - margin * 2, 720))
-        # The panel must show the WHOLE text inside the frame: a fitted frame can
-        # be as short as 109px while the page needs 206px, and both refusing and
-        # clipping hid a page the join had already resolved (found by sending the
-        # real `p` key to the real viewer). So the text is re-laid out with a
-        # smaller readable font until it fits, and every candidate is measured
-        # with the same wrapping the drawing below uses.
-        for size in range(getattr(font, 'size', 18) or 18, 9, -1):
-            candidate = ui_font(size)
-            wrapped = _wrap_dialogue(lines, candidate, max(1, width - 20))
-            line_height = max(12, int(round(size * 24 / 18.0)))
-            height = 8 + (line_height if speaker else 0) \
-                + len(wrapped) * line_height + 6
-            vertical_margin = margin
-            max_height = frame.height - margin * 2
-            if height > max_height:
-                vertical_margin = 0
-                max_height = frame.height
-            if height <= max_height:
-                font = candidate
-                break
-        else:
-            raise ValueError(
-                'fitted dialogue content exceeds displayed frame: '
-                '%dpx required, %dpx available' % (height, max_height))
-        box = (margin, vertical_margin, margin + width,
-               vertical_margin + height)
+        font, wrapped, box, line_height = fitted_dialogue_layout(
+            lines, frame.size, speaker)
     else:
         wrapped = _wrap_dialogue(lines, font, box[2] - box[0] - 20)
         line_height = 24
@@ -5190,8 +5193,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         status = session.walk_status()
         if view is not None:
             frame = overlay_dialogue(frame, tuple(view.get('lines') or ()),
-                                     box=(12, 12, 1010, 235),
-                                     speaker=view.get('speaker'))
+                                     speaker=view.get('speaker'),
+                                     fit_to_content=True)
             status += ' | page=%s' % view.get('phrase_key')
         photo = ImageTk.PhotoImage(frame)
         new_choices = tkinter.Frame(panel['choices'].master)
