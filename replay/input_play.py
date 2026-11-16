@@ -682,11 +682,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             1: checkpoint_path,
             2: slot2_path,
         }
+    calculated_journey_available = (
+        scene.name.casefold() == 'l1_3' and levels_pak is not None
+        and not port_only_mode)
     movement = None
     l13_movement = None
     if scene.name.casefold() == 'rl_5':
         movement = _new_rl5_movement(native_snapshot_id)
-    elif scene.name.casefold() == 'l1_3' and not port_only_mode:
+    elif (scene.name.casefold() == 'l1_3' and not port_only_mode
+          and not calculated_journey_available):
         from l13_movement import L13Movement
         l13_movement = L13Movement()
     if port_only_mode:
@@ -4507,6 +4511,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def journal_action_context_allowed():
         # Keyboard Journal actions depend on session state, not native HUD art.
+        if calculated_journey_available:
+            return False
         secondary_window_open = any(state[name] is not None for name in (
             'global_map_window', 'trade_window', 'save_window',
             'save_scene_window', 'spell_window', 'saved_owner_items_window'))
@@ -5198,6 +5204,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         session = journey_panel['session']
         if session is None:
             return
+        keys = ('level', 'target', 'entry_point', 'walk_scene', 'walker',
+                'walk_start', 'walk_origin_scene', 'hero_owner', 'committed',
+                'quest_requests', 'calculated_quests', 'calculated_diary',
+                'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
+                'closed_view', 'presentation', 'delivery', 'last_reply',
+                'last_clear_header', 'published', 'trade_preview')
+        before = {key: getattr(session, key) for key in keys}
         try:
             out = io.StringIO()
             session.print_exits(out)
@@ -5207,11 +5220,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             session.exit_point(parts[1], int(parts[2]), int(parts[3]))
             session.walk_exit_select(parts[1], int(parts[2]), int(parts[3]),
                                      io.StringIO())
-        except Exception as exc:
             render_journey_panel()
+        except Exception as exc:
+            for key, value in before.items():
+                setattr(session, key, value)
+            try:
+                render_journey_panel()
+            except Exception:
+                pass
             journey_panel['status'].configure(text='Journey exit refused: %s' % exc)
             return
-        render_journey_panel()
 
     def journey_speaker():
         session = journey_panel['session']
@@ -5377,7 +5395,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 primary_action_buttons, text='Load Hero session (PORT_ONLY)',
                 command=load_placed_session, state='disabled')
             checkpoint_load_button.pack(side='left')
-    elif movement is None:
+    elif movement is None and not calculated_journey_available:
         kotar_button = tkinter.Button(
             primary_action_buttons if display_fit_mode else details_parent,
             text='Start admitted Kotar (packaged initial world state)',
@@ -5522,12 +5540,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     inventory_button = tkinter.Button(
         details_parent, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)
+    if calculated_journey_available:
+        inventory_button.configure(
+            text='Inventory is in the calculated journey panel',
+            state='disabled')
     if dialogue_pages:
         pack_content(inventory_button)
     else:
         inventory_button.pack()
     quest_button = None
-    if current_quests is not None:
+    if current_quests is not None and not calculated_journey_available:
         quest_button = tkinter.Button(
             primary_action_buttons if display_fit_mode else details_parent,
             text='Open storyline journal (calculated registrations)',

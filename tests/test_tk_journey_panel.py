@@ -16,6 +16,25 @@ GATE = os.environ.get('ZLATO2RE_TK_UI') == '1'
 class TestTkJourneyPanel(unittest.TestCase):
 
     def test_visible_journey_panel_route(self):
+        import ctypes
+        from automation.control_state import (ControlRefused,
+                                               read_control_state,
+                                               require_control_ready)
+
+        state = read_control_state(ROOT)
+        try:
+            require_control_ready(state, environment='OMP')
+        except ControlRefused as exc:
+            self.skipTest('operator control gate refused: %s' % exc)
+        class _LastInput(ctypes.Structure):
+            _fields_ = [('cbSize', ctypes.c_uint),
+                        ('dwTime', ctypes.c_uint)]
+        last = _LastInput()
+        last.cbSize = ctypes.sizeof(last)
+        ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last))
+        idle = (ctypes.windll.kernel32.GetTickCount() - last.dwTime) / 1000.0
+        if idle < 120.0:
+            self.skipTest('operator-away idle gate refused: idle %.1fs' % idle)
         import tkinter
         from PIL import ImageGrab
         from pak_reader import Pak
@@ -105,6 +124,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.update_idletasks()
             panel.update()
             observed['fresh'] = status()
+            self.assertIsNone(find_text(root, 'Start admitted Kotar'))
+            self.assertEqual(find_text(root, 'Inventory is in the calculated '
+                                             'journey panel').cget('state'),
+                             'disabled')
             shot('01-fresh')
             for index in range(3):
                 find_text(panel, 'Open / nearest speaker').invoke()
@@ -117,24 +140,23 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.update()
             observed['earned'] = snapshot()
             observed['pre_exit_state'] = snapshot()
-            real_scene = travel.load_destination_scene
+            real_compose = input_play.compose
             fault = {'armed': True}
 
-            def fail_once(*args, **kwargs):
+            def fail_compose(*args, **kwargs):
                 if fault['armed']:
                     fault['armed'] = False
-                    travel.load_destination_scene = real_scene
-                    raise OSError('injected Tk journey scene failure')
-                return real_scene(*args, **kwargs)
+                    raise OSError('injected Tk presentation failure')
+                return real_compose(*args, **kwargs)
 
-            with mock.patch.object(travel, 'load_destination_scene',
-                                   side_effect=fail_once):
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_compose):
                 find_text(panel, 'Take first emitted exit').invoke()
                 panel.update()
             observed['refused'] = status()
             observed['refused_state'] = snapshot()
             shot('05-refused')
-            self.assertIn('Journey exit refused: injected Tk journey scene '
+            self.assertIn('Journey exit refused: injected Tk presentation '
                           'failure', observed['refused'])
             find_text(panel, 'Take first emitted exit').invoke()
             panel.update()
@@ -173,15 +195,21 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.destroy()
             root.destroy()
 
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
         tkinter.Tk.mainloop = fake_mainloop
         try:
             with mock.patch.object(placed_terminal, 'PlacedTerminalSession',
                                    side_effect=capture_session):
                 input_play.play(scene, scale=7, levels_pak=levels,
                                 scripts_pak=scripts, persons_pak=persons,
-                                sdb_pak=sdb, dialogue_pages=())
+                                sdb_pak=sdb, dialogue_pages=pages)
         finally:
             tkinter.Tk.mainloop = original_mainloop
+        ctypes.windll.user32.GetLastInputInfo(ctypes.byref(last))
+        final_idle = (ctypes.windll.kernel32.GetTickCount()
+                      - last.dwTime) / 1000.0
+        if final_idle < 5.0:
+            self.fail('operator activity started during the Tk run; aborting')
         self.assertEqual(len(created), 1)
         self.assertEqual(created[0].level, 'l1_3')
 
@@ -201,6 +229,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         self.assertIn('x=3354 y=643 cell=279,71', observed['restart'])
         self.assertIn('page=16546', observed['fresh_play'])
         earned = observed['earned']
+        self.maxDiff=None
         self.assertEqual(observed['refused_state'], observed['pre_exit_state'])
         arrival = observed['arrival_state']
         priest = observed['priest_state']
@@ -230,6 +259,32 @@ class TestTkJourneyPanel(unittest.TestCase):
         self.assertIsNone(restart['current_owner'])
         self.assertEqual(restart['committed_overrides'], {})
         self.assertEqual(restart['quest_requests'], [])
+        import datetime
+        boundary = {
+            'recorded_utc': datetime.datetime.now(
+                datetime.timezone.utc).isoformat(),
+            'operator_environment': state.get('owner_environment'),
+            'idle_seconds_initial': idle,
+            'idle_seconds_final': final_idle,
+            'source': {
+                'edge': 'tg_exit_L1_2.scr',
+                'entry': 'L1_2_e_L1_3',
+                'entry_cell': [309, 51],
+                'center': [3714, 463],
+                'source_point': [28, 2935],
+                'mask_resource': 'levels\\pack\\l1_3\\bitmaps\\triggers'
+                                 '\\trigger_11.csx',
+                'source_level': 'l1_3',
+                'source_walker_start': [3354, 643],
+            },
+            'screenshots': [name + '.png' for name in (
+                '01-fresh', '05-refused', '05-arrival', '06-priest',
+                '07-inventory', '08-journal', '09-restart', '10-fresh-play')],
+            'observed': observed,
+        }
+        with open(os.path.join(out_dir, 'boundary.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(boundary, stream, ensure_ascii=False, indent=2)
         for name in ('01-fresh', '05-refused', '05-arrival', '06-priest',
                      '07-inventory', '08-journal', '09-restart',
                      '10-fresh-play'):
