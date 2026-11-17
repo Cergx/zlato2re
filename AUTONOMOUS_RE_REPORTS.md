@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C280","revision":2,"review_baseline":2106,"N":3,"latest_review":"reviews/review-RE-C280-r1.md"} -->
+<!-- re-reports {"cycle_id":"RE-C280","revision":3,"review_baseline":2107,"N":1,"latest_review":"reviews/review-RE-C280-r2.md"} -->
 
 # Active autonomous RE iteration reports
 
@@ -29,4 +29,16 @@ Background-source re-check. The existing native L1_3 TDSC hover probe moved to c
 There is still no positioned native save/route to a source trigger, and no actual trigger-to-destination transition/landing observation. Client hover points or stored source positions cannot substitute. No production or consumer change was made; C279's Approach selected exit remains an explicitly PORT_ONLY footprint interaction and is not claimed as native.
 
 Next boundary: establish a native positioned route/save at a trigger and observe trigger/non-trigger and destination landing with scene/player identity, or recover the exact cursor/TDSC world projection and landing predicate. Until then fail closed. Research-only; native parity unknown; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2108, "iteration_id": "Iteration2108", "cycle_id": "RE-C280", "started_utc": "2026-11-17T18:15:02.669750+00:00"} -->
+
+<!-- re-report {"iteration": 2108, "iteration_id": "Iteration2108", "cycle_id": "RE-C280", "outcome": "partial", "body_sha256": "03cbd1cc44734df40dff2a341d83ebdfe5702f4958b77f29ebc9ea74aaa3a1cb"} -->
+# Iteration2108 — Native slot8 load attempt did not reach gameplay
+
+The read-only save inventory identified L1_3 slots0/7/9 and L1_2 slot8, with area only (no player XY). A gated native run then attempted the established load-menu flow: open load menu770,235, page II350,725, select row210,232, activate618,693. The operator-away gate passed (idle11360s at the clicks), all four steps were delivered, and disposable cleanup left no game process.
+
+The run did not enter gameplay: the final step-004 screenshot still shows the load screen (SHA256 `046234648934d5560b468a6c8b23b1bd5f16406a69fc099e1bbb4769e0abbb24`, `runs/20261117T181124.776148Z-input-acd40feb/screenshots/step-004-CLICK.png`), and all 41 post-activation samples had owner0x3ec94d8 with zero entities. No slot8 player position, scene transition or landing was observed. The load selection/activation flow is therefore not established for slot8; this does not invalidate C279's PORT_ONLY consumer but cannot support a native claim.
+
+No production change. The next boundary remains a working native save load/position sample followed by a routed trigger/landing observation, or the exact TDSC cursor/world projection and landing predicate. Native parity unknown; UNMEASURED.
 <!-- /re-report -->
