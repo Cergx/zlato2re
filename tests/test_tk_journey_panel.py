@@ -1964,9 +1964,19 @@ class TestTkJourneyPanel(unittest.TestCase):
                 if ctypes.windll.user32.GetForegroundWindow() != hwnd:
                     self.fail('%s: journey window is not foreground' % label)
 
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
             def act(text):
                 gate('before %s' % text)
-                button = find_text(panel, text)
+                button = find_button(panel, text)
                 self.assertIsNotNone(button, 'no button %r' % text)
                 button.invoke()
                 panel.update()
@@ -2247,6 +2257,302 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('page=7807',
                           child_result['restart_commander_status'])
             self.assertTrue(os.path.isfile(child_shot))
+            panel.destroy()
+            root.destroy()
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop',
+                                   autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture_session):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts, persons_pak=persons,
+                                        sdb_pak=sdb, dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
+    @unittest.skipUnless(GATE, 'real-Tk companion lifecycle requires ZLATO2RE_TK_UI=1')
+    def test_zzzzz_companion_lifecycle(self):
+        from unittest import mock
+        from PIL import ImageGrab
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        out_dir = os.path.join(_acquisition(), 'companion-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture_session(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def snapshot():
+            buf = io.StringIO()
+            created[0].print_inspect(buf)
+            return json.loads(buf.getvalue())
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in child.cget('text').lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before l2_2_1 companion launch')
+            find_text(root, 'Open l2_2_1 Zemfira companion journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if isinstance(w, tkinter.Toplevel)]
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.lift()
+                panel.focus_force()
+                root.update()
+                panel.update()
+                hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                if ctypes.windll.user32.GetForegroundWindow() != hwnd:
+                    self.fail('%s: journey window is not foreground' % label)
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, 'no button %r' % text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                labels = [c for c in panel.winfo_children()
+                          if c.winfo_class() == 'Label']
+                return labels[1].cget('text')
+
+            def choices():
+                frames = [c for c in panel.winfo_children()
+                          if c.winfo_class() == 'Frame']
+                return [c for c in frames[-1].winfo_children()
+                        if c.winfo_class() == 'Button']
+
+            def shot(name):
+                time.sleep(0.15)
+                gate('before capture %s' % name)
+                x, y = panel.winfo_rootx(), panel.winfo_rooty()
+                w, h = panel.winfo_width(), panel.winfo_height()
+                ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
+                    os.path.join(out_dir, name + '.png'))
+
+            stage_path = os.path.join(out_dir, 'stages.json')
+            stages = []
+
+            def stage(name):
+                session = created[0]
+                stages.append({
+                    'stage': name,
+                    'page': None if session.view is None else
+                            session.view['phrase_key'],
+                    'roster': list(session.party.members),
+                    'party_result': session.party_result,
+                    'policy': session.policy_state.stored(),
+                    'committed': dict(session.committed),
+                    'walker': [session.walker.x, session.walker.y],
+                    'selectable': [] if session.view is None else
+                                  list(session.view['selectable_keys']),
+                    'photo': str(panel.winfo_children()[0].image),
+                    'choices': [child.winfo_id() for child in choices()],
+                })
+                with open(stage_path, 'w', encoding='utf-8') as stream:
+                    json.dump({'stages': stages}, stream, ensure_ascii=False,
+                              indent=1, sort_keys=True)
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                buttons = choices()
+                self.assertEqual(len(buttons), len(keys))
+                gate('before reply %s' % key)
+                buttons[keys.index(key)].invoke()
+                panel.update()
+
+            gate('before first l2_2_1 read')
+            self.assertIn('x=1200 y=567', status())
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            stage('start')
+            shot('01-companion-start')
+            act('Party')
+            self.assertIn('1. L2_1.P143_Zemfira', status())
+            self.assertIn('companions: 1', status())
+            _choose_actor(panel, 'L2_1.P143_Zemfira')
+            act('Go to selected actor')
+            self.assertIn('page=886', status())
+            shot('02-zemfira-page886')
+            pick(4391)
+            self.assertIn('page=4394', status())
+            pick(4462)
+            self.assertIn('page=4512', status())
+            pick(568)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            stage('code0_flee')
+            act('Party')
+            self.assertIn('code=0', status())
+            self.assertIn('flag=1', status())
+            shot('03-code0-party')
+            act('Open / nearest speaker')
+            self.assertIn('page=886', status())
+            pick(6645)
+            self.assertIn('page=899', status())
+            before_fault = snapshot()
+            fault_policy = created[0].policy_state.stored()
+            fault_roster = created[0].party.members
+            fault_result = created[0].party_result
+            fault_photo = panel.winfo_children()[0].image
+            fault_choices = [child.winfo_id() for child in choices()]
+            real_party = created[0]._apply_party
+
+            def fail_after_party_prepare(candidate):
+                roster, result = real_party(candidate)
+                self.assertEqual(roster.members, ())
+                self.assertEqual(result, 3.0)
+                created[0]._apply_party = real_party
+                raise OSError('injected companion preparation failure')
+
+            with mock.patch.object(created[0], '_apply_party',
+                                   side_effect=fail_after_party_prepare):
+                pick(900)
+            self.assertEqual(created[0]._apply_party, real_party)
+            self.assertIn('injected companion preparation failure', status())
+            self.assertEqual(snapshot(), before_fault)
+            self.assertEqual(created[0].policy_state.stored(), fault_policy)
+            self.assertEqual(created[0].party.members, fault_roster)
+            self.assertEqual(created[0].party_result, fault_result)
+            self.assertIs(panel.winfo_children()[0].image, fault_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             fault_choices)
+            shot('04-companion-refused')
+            pick(900)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].party.members, ())
+            self.assertEqual(created[0].party_result, 3.0)
+            act('Party')
+            self.assertIn('members: (none)', status())
+            self.assertIn('companions: 0', status())
+            self.assertIn('retained orders', status())
+            self.assertIn('code=0', status())
+            self.assertIn('active=no', status())
+            self.assertIn('last authored result: 3.0', status())
+            stage('removed_empty_inactive')
+            shot('05-removed-empty-inactive')
+            act('Open / nearest speaker')
+            self.assertIn('page=15090', status())
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            self.assertEqual(created[0].party_result, 2.0)
+            self.assertEqual(created[0].committed.get('HeroHasParty'), 2.0)
+            act('Party')
+            self.assertIn('1. L2_1.P143_Zemfira', status())
+            self.assertIn('companions: 1', status())
+            self.assertIn('last authored result: 2.0', status())
+            stage('reunion_addback_before_reply')
+            shot('06-reunion-addback')
+            pick(15088)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed.get('L23_zevfira_povtor'),
+                             10.0)
+            act('Open / nearest speaker')
+            self.assertIn('page=886', status())
+            pick(4391)
+            pick(4443)
+            self.assertIn('page=9741', status())
+            pick(568)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].policy_state.stored()[
+                'policies']['L2_1.P143_Zemfira'], 1)
+            stage('changed_code1')
+            act('Open / nearest speaker')
+            self.assertIn('page=886', status())
+            stage('repeated_party_before')
+            before_reads = snapshot()
+            read_photo = panel.winfo_children()[0].image
+            read_choices = [child.winfo_id() for child in choices()]
+            act('Party')
+            self.assertIn('code=1', status())
+            self.assertIn('flag=1', status())
+            act('Party')
+            self.assertEqual(snapshot(), before_reads)
+            self.assertEqual(created[0].view['phrase_key'], 886)
+            self.assertIs(panel.winfo_children()[0].image, read_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             read_choices)
+            stage('repeated_party_after')
+            shot('07-changed-code1')
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
+            act('Restart')
+            self.assertIn('x=1200 y=567', status())
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            self.assertEqual(created[0].policy_state.stored(),
+                             {'policies': {}, 'flags': {}})
+            self.assertEqual(created[0].committed, {})
+            stage('restart_fresh')
+            shot('08-restart-fresh')
+            _choose_actor(panel, 'L2_1.P143_Zemfira')
+            act('Go to selected actor')
+            self.assertIn('page=886', status())
+            fresh_keys = list(created[0].view['selectable_keys'])
+            self.assertIn(892, fresh_keys)
+            pick(892)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            self.assertEqual(created[0].policy_state.stored(),
+                             {'policies': {}, 'flags': {}})
+            stage('fresh_offer_consumed')
+            shot('09-fresh-offer')
             panel.destroy()
             root.destroy()
 

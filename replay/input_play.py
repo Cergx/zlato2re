@@ -5435,6 +5435,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         prepare_journey_panel()
 
+    def journey_party():
+        session = journey_panel['session']
+        if session is None:
+            return
+        out = io.StringIO()
+        try:
+            session.print_party(out)
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey party refused: %s' % exc)
+            return
+        journey_panel['status'].configure(
+            text='Journey party (PORT_ONLY):\n%s' % out.getvalue())
+
     def journey_text(action):
         session = journey_panel['session']
         if session is None:
@@ -5761,6 +5775,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 session = PlacedTerminalSession(level='l10_1',
                                                 target=(210, 125),
                                                 allow_tk=True)
+            elif context == 'l2_2_1':
+                session = PlacedTerminalSession(level='l2_2_1',
+                                                target=(110, 63),
+                                                allow_tk=True)
             else:
                 session = PlacedTerminalSession(level='l1_3', target=(284, 68),
                                                 allow_tk=True)
@@ -5851,6 +5869,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_owners).pack(side='left')
         tkinter.Button(controls, text='Journal',
                        command=lambda: journey_text('journal')).pack(side='left')
+        tkinter.Button(controls, text='Party',
+                       command=journey_party).pack(side='left')
         tkinter.Button(controls, text='Dismiss',
                        command=journey_dismiss).pack(side='left')
         tkinter.Button(controls, text='Restart',
@@ -5974,6 +5994,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Button(details_parent if display_fit_mode else root,
                        text='Open l10_1 commander payment journey (PORT_ONLY)',
                        command=lambda: open_journey_panel('l10_1')).pack()
+        tkinter.Button(details_parent if display_fit_mode else root,
+                       text='Open l2_2_1 Zemfira companion journey (PORT_ONLY)',
+                       command=lambda: open_journey_panel('l2_2_1')).pack()
 
     if travel_edge is not None and scene.name.casefold() != 'l1_3':
         travel_notice_label = tkinter.Label(
