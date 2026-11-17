@@ -5226,8 +5226,46 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                            fill=(16, 16, 16))
             draw.text((text_x, text_y), label_text, fill=(255, 220, 150),
                       font=marker_font)
-            markers.append({'person_id': row['person_id'],
+            markers.append({'kind': 'actor',
+                            'person_id': row['person_id'],
                             'position': list(row['position']),
+                            'box': box, 'label': label_text,
+                            'label_box': [int(text_box[0]), int(text_box[1]),
+                                          int(text_box[2]), int(text_box[3])]})
+        for exit_row in session.exit_rows():
+            if not exit_row.get('executable') or not exit_row.get('point'):
+                continue
+            world_x, world_y = exit_row['point']
+            image_x, image_y = world_x // 5, world_y // 5
+            radius = 10
+            box = [max(0, image_x - radius), max(0, image_y - radius),
+                   min(frame.width - 1, image_x + radius),
+                   min(frame.height - 1, image_y + radius)]
+            draw.rectangle(box, outline=(70, 210, 235), width=2)
+            draw.line((box[0], box[1], box[2], box[3]), fill=(70, 210, 235))
+            draw.line((box[0], box[3], box[2], box[1]), fill=(70, 210, 235))
+            label_text = 'EXIT %s %s' % (exit_row['target'],
+                                         exit_row['script'])
+            text_width = draw.textlength(label_text, font=marker_font)
+            text_x = box[2] + 2
+            if text_x + text_width > frame.width - 1:
+                text_x = box[0] - 2 - text_width
+            text_x = max(0, min(int(text_x), int(frame.width - 1 - text_width)))
+            text_y = max(0, min(image_y - 7, frame.height - 12))
+            text_box = draw.textbbox((text_x, text_y), label_text,
+                                     font=marker_font)
+            draw.rectangle([text_box[0] - 1, text_box[1] - 1,
+                            min(frame.width - 1, text_box[2] + 1),
+                            min(frame.height - 1, text_box[3] + 1)],
+                           fill=(8, 20, 24))
+            draw.text((text_x, text_y), label_text, fill=(150, 235, 245),
+                      font=marker_font)
+            markers.append({'kind': 'exit',
+                            'script': exit_row['script'],
+                            'target': exit_row['target'],
+                            'entry_token': exit_row['entry_token'],
+                            'point': list(exit_row['point']),
+                            'command': list(exit_row['command']),
                             'box': box, 'label': label_text,
                             'label_box': [int(text_box[0]), int(text_box[1]),
                                           int(text_box[2]), int(text_box[3])]})
@@ -5322,12 +5360,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Journey exits (PORT_ONLY):\n%s'
                  % ('\n'.join(lines) if lines else 'none'))
 
+    def set_exit_choice(choice):
+        journey_panel['exit_choice'] = choice
+        window = journey_panel.get('window')
+        if window is not None:
+            window.journey_exit_choice = choice
+
     def refresh_exit_selector():
         combo = journey_panel.get('exit_selector')
         if combo is None:
             return
         session = journey_panel['session']
-        journey_panel['exit_choice'] = None
+        set_exit_choice(None)
         journey_panel['exit_rows'] = []
         if session is None:
             combo.configure(values=())
@@ -5358,24 +5402,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         index = combo.current()
         rows = journey_panel.get('exit_rows') or []
         if not 0 <= index < len(rows):
-            journey_panel['exit_choice'] = None
+            set_exit_choice(None)
             return
         row = rows[index]
-        journey_panel['exit_choice'] = {
+        set_exit_choice({
             'script': row['script'], 'target': row['target'],
             'entry_token': row['entry_token'], 'command': row['command'],
             'executable': row['executable'], 'support': row['support'],
-            'reason': row['reason']}
+            'reason': row['reason']})
         journey_panel['status'].configure(
             text='Journey exit selected: %s -> %s (%s)'
             % (row['target'], row['script'],
                'executable' if row['executable'] else 'unavailable'))
 
-    def journey_take_exit():
+    def journey_take_exit_choice(choice, previous_choice=None,
+                                 restore_previous=False):
         session = journey_panel['session']
         if session is None:
             return
-        choice = journey_panel.get('exit_choice')
         if not isinstance(choice, dict):
             journey_panel['status'].configure(
                 text='Journey exit refused: select a current-scene exit row')
@@ -5390,8 +5434,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'invocation_identity', '_journey_origin_start')
         missing = object()
         before = {key: getattr(session, key, missing) for key in keys}
+        before_choice = (previous_choice if restore_previous
+                         else journey_panel.get('exit_choice'))
         before_selector_state = {
-            'exit_choice': journey_panel.get('exit_choice'),
+            'exit_choice': before_choice,
             'actor_choice': journey_panel.get('actor_choice'),
             'exit_rows': journey_panel.get('exit_rows'),
             'actor_rows': journey_panel.get('actor_rows'),
@@ -5438,6 +5484,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 else:
                     setattr(session, key, value)
             journey_panel.update(before_selector_state)
+            set_exit_choice(before_choice)
             if exit_combo is not None:
                 exit_combo.configure(values=before_exit_values)
                 if before_exit_index >= 0:
@@ -5449,6 +5496,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey exit refused: %s' % exc)
             return
+
+    def journey_take_exit():
+        journey_take_exit_choice(journey_panel.get('exit_choice'))
 
     def journey_owners():
         session = journey_panel['session']
@@ -5779,6 +5829,31 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                       % (image_x, image_y)))
             return
         marker = hits[0]
+        if marker.get('kind') == 'exit':
+            rows = session.exit_rows()
+            matches = [row for row in rows
+                       if row['script'] == marker['script']
+                       and row['target'] == marker['target']
+                       and row['entry_token'] == marker['entry_token']
+                       and row['point'] == marker['point']
+                       and row['executable']]
+            if len(matches) != 1:
+                journey_panel['status'].configure(
+                    text='Journey marker refused: exit is no longer current')
+                return
+            previous_choice = getattr(journey_panel.get('window'),
+                                      'journey_exit_choice', None)
+            set_exit_choice({
+                'script': matches[0]['script'],
+                'target': matches[0]['target'],
+                'entry_token': matches[0]['entry_token'],
+                'command': matches[0]['command'],
+                'executable': True, 'support': matches[0]['support'],
+                'reason': matches[0]['reason']})
+            journey_take_exit_choice(journey_panel['exit_choice'],
+                                     previous_choice=previous_choice,
+                                     restore_previous=True)
+            return
         rows = session.speaker_rows()
         matches = [row for row in rows
                    if row['person_id'] == marker['person_id']
