@@ -1,20 +1,20 @@
-<!-- re-reports {"cycle_id":"RE-C285","revision":1,"review_baseline":2115,"N":3,"latest_review":"reviews/review-RE-C284-r2-close.md"} -->
+<!-- re-reports {"cycle_id":"RE-C286","revision":1,"review_baseline":2116,"N":3,"latest_review":"reviews/review-RE-C285-r1-close.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C285 r1/G5/N3 — moving exit journey snapshot; baseline2115;
-next2116; review by2118 before2119.
+RE-C286 r1/G4/N3 — moving route to selected exit retarget; baseline2116;
+next2117; review by2119 before2120.
 
-<!-- re-start {"iteration": 2116, "iteration_id": "Iteration2116", "cycle_id": "RE-C285", "started_utc": "2026-11-17T20:53:50.124926+00:00"} -->
+<!-- re-start {"iteration": 2117, "iteration_id": "Iteration2117", "cycle_id": "RE-C286", "started_utc": "2026-11-17T21:07:08.947472+00:00"} -->
 
-<!-- re-report {"iteration": 2116, "iteration_id": "Iteration2116", "cycle_id": "RE-C285", "outcome": "completed", "body_sha256": "25a9dce5d62813ca1e8d7c482157e5b966e3827643a5b5fe6b3b202a0a640604"} -->
-# Iteration2116 — Moving exit journey snapshot
+<!-- re-report {"iteration": 2117, "iteration_id": "Iteration2117", "cycle_id": "RE-C286", "outcome": "completed", "body_sha256": "4f2b82359b33205692b17bc45895401fd5cef8f88401dc2d766d4031250b62d3"} -->
+# Iteration2117 — Moving ground to selected-exit retarget
 
-`journey_save` now permits a MOVING exit approach in addition to ground and actor motion. It writes the same validated journey identity and live walker; no exit goal, motion token or callback is serialized.
+`journey_exit_approach` now accepts an active MOVING ground token and rejects other moving kinds. It plans from the live session and passes that ground token to `journey_publish_motion`, so the new exit is published before the old route is retired.
 
-During the real `tg_exit_L1_1.scr` approach an `os.replace` fault left the C285 sentinel bytes and the semantic receiver unchanged while the exit token remained MOVING `after#93` at3846,583/index37. The immediate retry wrote a document at3954,919, a position actually presented later on the same route while Save ran; the same token remained active. The original route then produced exactly one `exit_handoff` to l1_1 at438,544, where the guardian's page2237 was genuinely offered.
+The held journey had ground motion at3570,583/index2 with `after#108`. A one-shot publication-preparation failure left that exact token, callback and receiver active and created no exit token. The immediate identical Approach then published a 204-step exit from the live source3570,583 to endpoint3954,2647; the old ground token became `STOPPED` with reason `retargeted`. Exactly one `exit_handoff` reached l1_1, and after waiting1.4s (past the old callback's due interval) the old token had no new events and the level remained l1_1. The guardian's page2237 was offered at the destination.
 
-Restart returned to the l1_3 origin; Load of the exact document then restored l1_2 at3954,919 with no page, MOVING token or unsolicited travel. An actual priest approach opened page5224 and consumed an offered reply. A fresh exit approach retained the C279 planning-fault/retry handoff, and the same scenario retained C283/C284 snapshots, C278 ground Save, open-page/unsupported refusals and Restart/fresh play.
+The same scenario retained Restart+Load of the C285 exit document back to l1_2, the C279 exit planning fault/retry, C285 moving-exit Save/Load, C283/C284 snapshots, C278 ground Save, open-page/unsupported refusals, direct stopped exit, Stop and fresh play.
 
-Stages: `runs/c255-acq-20261117T204749Z-14648-334200/exit-marker-shots/stages.json` SHA256 `e53c8fd4f8956252ace8b0e3db68e8af94cb3e7e4c3029c5978603e0a207b376`. One held journey OK345.981s. PORT_ONLY finite checkpoint; Save can capture a later presented route position than the pre-call sample, Load occurs through the supported Restart origin, and no native save/world/motion parity is claimed. UNMEASURED.
+Stages: `runs/c255-acq-20261117T210034Z-15116-685000/exit-marker-shots/stages.json` SHA256 `9ba0f62507bd7623a3abd49aed94bef04170466953ca423a8c866c9922c941c2`. One held journey OK379.345s. PORT_ONLY finite retarget; the observed fault is publication preparation, not general atomicity; no native route/trigger/landing/timing parity. UNMEASURED.
 <!-- /re-report -->

@@ -6724,6 +6724,70 @@ class TestTkJourneyPanel(unittest.TestCase):
                 act('Dismiss')
             self.assertIsNone(created[0].view)
             stage('exit_save_reply')
+            # C286: a selected exit replaces a moving ground route without Stop.
+            c286_ground = ground_choice(distance=3)
+            click_ground(c286_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            c286_old_ground = panel.journey_motion
+            select_exit('tg_exit_L1_1.scr')
+            real_c286_compose = input_play.compose
+            c286_calls = {'count': 0}
+
+            def fail_c286_publication(*args, **kwargs):
+                c286_calls['count'] += 1
+                if c286_calls['count'] == 1:
+                    input_play.compose = real_c286_compose
+                    raise OSError('injected moving-ground exit publication failure')
+                return real_c286_compose(*args, **kwargs)
+
+            input_play.compose = fail_c286_publication
+            try:
+                act('Approach selected exit')
+            finally:
+                input_play.compose = real_c286_compose
+            self.assertIs(input_play.compose, real_c286_compose)
+            self.assertGreaterEqual(c286_calls['count'], 1)
+            self.assertIs(panel.journey_motion, c286_old_ground)
+            self.assertEqual(c286_old_ground['state'], 'MOVING')
+            self.assertIsNotNone(c286_old_ground['after_id'])
+            stage('exit_retarget_fault')
+            act('Approach selected exit')
+            wait_status('Journey exit moving')
+            c286_exit = panel.journey_motion
+            self.assertIsNot(c286_exit, c286_old_ground)
+            self.assertEqual(c286_old_ground['state'], 'STOPPED')
+            self.assertEqual(c286_old_ground['reason'], 'retargeted')
+            self.assertEqual(c286_exit['kind'], 'exit')
+            stage('exit_retarget_moving')
+            deadline = time.monotonic() + 90.0
+            while time.monotonic() < deadline and created[0].level != 'l1_1':
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(created[0].level, 'l1_1')
+            self.assertEqual(
+                len([event for event in c286_exit['events']
+                     if event['event'] == 'exit_handoff']), 1)
+            old_ground_events = len(c286_old_ground['events'])
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual(c286_old_ground['state'], 'STOPPED')
+            self.assertEqual(len(c286_old_ground['events']), old_ground_events)
+            self.assertEqual(created[0].level, 'l1_1')
+            c286_guardian = next(
+                marker for marker in markers()
+                if marker.get('person_id') == 'L1_1.P389_Crying_Guardian')
+            click_marker(c286_guardian)
+            wait_page(2237)
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
+            stage('exit_retarget_handoff')
+            # Return to l1_2 for the retained C279 planning fault.
+            act('Restart')
+            set_journey_path(exit_save_path)
+            act('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual(created[0].level, 'l1_2')
             set_journey_path(save_path)
             # Start a fresh exit approach for the retained planning fault.
             select_exit('tg_exit_L1_1.scr')

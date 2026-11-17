@@ -5896,7 +5896,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if session is None:
             return
         active = journey_panel.get('motion')
-        if active is not None and active.get('state') == 'MOVING':
+        moving = active is not None and active.get('state') == 'MOVING'
+        if moving and active.get('kind') != 'ground':
             journey_panel['status'].configure(
                 text='Journey exit approach refused: stop the active route first')
             return
@@ -5906,7 +5907,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey exit approach refused: %s' % exc)
             return
-        journey_publish_motion(plan, 'exit')
+        journey_publish_motion(plan, 'exit', active if moving else None)
 
     def journey_ground_plan(image_x, image_y):
         from scene_render import Player
