@@ -98,6 +98,12 @@ def main():
             combo.event_generate('<<ComboboxSelected>>')
             panel.update()
             find_text(panel, 'Go to selected actor').invoke()
+            deadline = time.monotonic() + 60.0
+            while time.monotonic() < deadline and session.view is None:
+                panel.update()
+                time.sleep(0.02)
+            if session.view is None:
+                raise RuntimeError('actor approach did not open a page')
             panel.update()
 
         result['passive'] = snap()

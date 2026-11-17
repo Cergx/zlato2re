@@ -2007,6 +2007,18 @@ class TestTkJourneyPanel(unittest.TestCase):
                 button.invoke()
                 panel.update()
 
+
+            def wait_page(page, timeout=40.0):
+                import time
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if created[0].view is not None:
+                        self.assertEqual(created[0].view['phrase_key'], page)
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached; %r' % (page, status()))
+
             def select_actor(name):
                 gate('before actor selection %s' % name)
                 _choose_actor(panel, name)
@@ -2035,14 +2047,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('01-l10_1-start')
             _choose_actor(panel, 'L10.P540_Turbernian_Commander')
             act('Go to selected actor')
-            self.assertIn('page=7807', status())
+            wait_page(7807)
             shot('02-commander')
             buttons = choices()
             self.assertGreaterEqual(len(buttons), 2)
             gate('before commander reward reply')
             buttons[1].invoke()
             panel.update()
-            self.assertIn('page=8390', status())
+            wait_page(8390)
             earned = snapshot()
             rows = {(row['reference'], row['amount'])
                     for row in created[0]._inventory_rows()}
@@ -2057,7 +2069,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('04-l10_2')
             _choose_actor(panel, 'L10.P543_Anarchists_Agent')
             act('Go to selected actor')
-            self.assertIn('page=7741', status())
+            wait_page(7741)
             shot('05-p543')
             payment_buttons = choices()
             self.assertTrue(payment_buttons)
@@ -2092,7 +2104,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('06-payment-refused')
             payment_button.invoke()
             panel.update()
-            self.assertIn('page=7750', status())
+            wait_page(7750)
             paid = snapshot()
             paid_rows = {(row['reference'], row['amount'])
                          for row in created[0]._inventory_rows()}
@@ -2214,9 +2226,43 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Item detail')
             self.assertIn('reference=532 amount=1', status())
             shot('10-paid-loaded')
+            import copy
+            duplicate_doc = json.loads(paid_bytes.decode('utf-8'))
+            duplicate_items = duplicate_doc['owner']['items']
+            duplicate_row = next(row for row in duplicate_items
+                                 if row['item_reference'] == 812)
+            duplicate_items.append(copy.deepcopy(duplicate_row))
+            duplicate_path = os.path.join(_acquisition(),
+                                          'paid-l10-duplicate.json')
+            with open(duplicate_path, 'w', encoding='utf-8') as stream:
+                json.dump(duplicate_doc, stream, sort_keys=True,
+                          ensure_ascii=False)
+            path_entry = find_entries(panel)[0]
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, duplicate_path)
+            before_duplicate = snapshot()
+            duplicate_photo = panel.winfo_children()[0].image
+            duplicate_choices = [child.winfo_id() for child in choices()]
+            act('Load journey')
+            self.assertIn('paid Hero owner is not exactly 812=995 and 532=1',
+                          status())
+            self.assertEqual(snapshot(), before_duplicate)
+            self.assertIs(panel.winfo_children()[0].image, duplicate_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             duplicate_choices)
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, paid_path)
+            act('Load journey')
+            self.assertIn('Journey loaded from', status())
+            reloaded = snapshot()
+            self.assertEqual(reloaded['walker']['level'], 'l10_2')
+            reloaded_rows = [(row['reference'], row['amount'])
+                             for row in created[0]._inventory_rows()]
+            self.assertEqual(sorted(reloaded_rows),
+                             sorted([(812, 995), (532, 1)]))
             _choose_actor(panel, 'L10.P543_Anarchists_Agent')
             act('Go to selected actor')
-            self.assertIn('page=7741', status())
+            wait_page(7741)
             nonpayment_buttons = choices()
             self.assertGreaterEqual(len(nonpayment_buttons), 2)
             gate('before loaded nonpayment reply')
@@ -2240,13 +2286,13 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('x=2400 y=1125', status())
             _choose_actor(panel, 'L10.P540_Turbernian_Commander')
             act('Go to selected actor')
-            self.assertIn('page=7807', status())
+            wait_page(7807)
             fresh_buttons = choices()
             self.assertGreaterEqual(len(fresh_buttons), 2)
             gate('before fresh commander reward reply')
             fresh_buttons[1].invoke()
             panel.update()
-            self.assertIn('page=8390', status())
+            wait_page(8390)
             fresh_rows = {(row['reference'], row['amount'])
                           for row in created[0]._inventory_rows()}
             self.assertIn((812, 1000), fresh_rows)

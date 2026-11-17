@@ -2762,9 +2762,9 @@ def _paid_l10_walker_block(walker):
 
 
 def _paid_l10_pair(owner, ledger):
-    rows = {(item.item_reference, item.amount)
-            for item in owner.current_owner.items}
-    if rows != {(812, 995), (532, 1)}:
+    rows = [(item.item_reference, item.amount)
+            for item in owner.current_owner.items]
+    if sorted(rows) != sorted([(812, 995), (532, 1)]):
         raise PlacedCheckpointError(
             'paid Hero owner is not exactly 812=995 and 532=1')
     if set(ledger) != {PAID_L10_RECIPIENT}:
