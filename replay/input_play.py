@@ -6261,6 +6261,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_finish_exit(motion)
             return True
         if not plan['steps']:
+            if previous_motion is not None and previous_motion is not motion:
+                journey_retire_token(previous_motion, 'retargeted')
             motion['state'] = 'REACHED'
             journey_motion_status('Journey ground reached')
             return True

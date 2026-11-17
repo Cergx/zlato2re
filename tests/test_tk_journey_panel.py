@@ -6921,6 +6921,80 @@ class TestTkJourneyPanel(unittest.TestCase):
                 act('Dismiss')
             self.assertIsNone(created[0].view)
             stage('ground_retarget_reply')
+            def click_current_ground():
+                session = created[0]
+                label = panel.winfo_children()[0]
+                image = label.image
+                offset_x = max(0, (label.winfo_width() - image.width()) // 2)
+                offset_y = max(0, (label.winfo_height() - image.height()) // 2)
+                cx, cy = session.walker.x // 12, session.walker.y // 9
+                ex = (cx * 12 + 11) // 5
+                ey = (cy * 9 + 8) // 5
+                boxes = [marker['box'] for marker in markers()]
+                for ix in range((cx * 12 + 4) // 5, ex + 1):
+                    for iy in range((cy * 9 + 4) // 5, ey + 1):
+                        if ix * 5 // 12 != cx or iy * 5 // 9 != cy:
+                            continue
+                        if any(box[0] <= ix <= box[2]
+                               and box[1] <= iy <= box[3] for box in boxes):
+                            continue
+                        gate('before current-cell ground click %d,%d' % (cx, cy))
+                        label.event_generate(
+                            '<Button-1>', x=offset_x + ix, y=offset_y + iy)
+                        panel.update()
+                        return {'cell': [cx, cy], 'image_point': [ix, iy]}
+                self.fail('no unmarked pixel in current walker cell')
+
+            # C288: a real current-cell ground click interrupts an active route.
+            c288_ground = ground_choice(distance=3)
+            click_ground(c288_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            c288_old_ground = panel.journey_motion
+            c288_old_xy = [created[0].walker.x, created[0].walker.y]
+            c288_click = click_current_ground()
+            c288_interrupt = panel.journey_motion
+            self.assertIsNot(c288_interrupt, c288_old_ground)
+            self.assertEqual(c288_interrupt['kind'], 'ground')
+            self.assertEqual(c288_interrupt['state'], 'REACHED')
+            self.assertEqual(c288_interrupt['steps'], [])
+            self.assertEqual(c288_old_ground['state'], 'STOPPED')
+            self.assertEqual(c288_old_ground['reason'], 'retargeted')
+            self.assertIsNone(c288_old_ground['after_id'])
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             c288_old_xy)
+            c288_old_events = len(c288_old_ground['events'])
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             c288_old_xy)
+            self.assertEqual(len(c288_old_ground['events']), c288_old_events)
+            stage('current_cell_interrupt')
+            # A new ordinary route must not be stepped by a surviving timer.
+            c288_next = ground_choice(distance=3)
+            click_ground(c288_next, label)
+            wait_status('Journey ground moving')
+            c288_new_token = panel.journey_motion
+            self.assertEqual(c288_new_token['index'], 0)
+            time.sleep(0.3)
+            panel.update()
+            self.assertEqual(c288_new_token['index'], 0)
+            wait_motion('REACHED', timeout=120.0)
+            c288_steps = [event for event in c288_new_token['events']
+                          if event['event'] == 'step']
+            self.assertEqual(len(c288_steps),
+                             len(c288_new_token['steps']))
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             c288_next['endpoint'])
+            stage('current_cell_new_route')
+            click_marker(priest)
+            wait_page(5224)
+            pick(created[0].view['selectable_keys'][0])
+            if created[0].view is not None:
+                act('Dismiss')
+            self.assertIsNone(created[0].view)
+            stage('current_cell_reply')
             # Start a fresh exit approach for the retained planning fault.
             select_exit('tg_exit_L1_1.scr')
             act('Approach selected exit')
