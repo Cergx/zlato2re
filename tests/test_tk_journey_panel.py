@@ -6354,14 +6354,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_motion('REACHED')
             self.assertIsNone(created[0].view)
             stage('actor_retarget_ground')
-            # Selected-actor Go replaces an active ground route; a failed
-            # replacement preserves the old token and selection, then retries.
-            replacement_ground = ground_choice(distance=3)
-            click_ground(replacement_ground, label)
-            wait_status('Journey ground moving')
+            # Actor A is moving; selected-actor Go replaces it with actor B.
+            click_marker(priest)
+            wait_status('Journey actor moving')
             wait_motion_index(1)
-            old_ground_replacement = panel.journey_motion
+            old_actor_replacement = panel.journey_motion
+            self.assertEqual(old_actor_replacement['person_id'],
+                             'L0.P741_priest1')
             choose_actor()
+            before_replacement = receiver()
             real_replacement_compose = input_play.compose
             replacement_calls = {'count': 0}
 
@@ -6379,18 +6380,34 @@ class TestTkJourneyPanel(unittest.TestCase):
                 input_play.compose = real_replacement_compose
             self.assertIs(input_play.compose, real_replacement_compose)
             self.assertGreaterEqual(replacement_calls['count'], 1)
-            self.assertIs(panel.journey_motion, old_ground_replacement)
-            self.assertEqual(old_ground_replacement['state'], 'MOVING')
-            self.assertIsNotNone(old_ground_replacement['after_id'])
+            self.assertIs(panel.journey_motion, old_actor_replacement)
+            self.assertEqual(old_actor_replacement['state'], 'MOVING')
+            self.assertIsNotNone(old_actor_replacement['after_id'])
+            self.assertIsNone(created[0].view)
+            after_replacement = receiver()
+            for key in ('identity', 'checkpoint_identity', 'current_owner',
+                        'committed_overrides', 'calculated_diary',
+                        'calculated_diary_rows', 'quest_requests', 'party',
+                        'party_result', 'script_owners', 'scene_id',
+                        'player_id', 'view_id', 'actor_selector',
+                        'exit_selector'):
+                self.assertEqual(after_replacement.get(key),
+                                 before_replacement.get(key), key)
             stage('actor_replacement_fault')
             act('Go to selected actor')
-            deadline = time.monotonic() + 60.0
+            seen_pages = []
+            deadline = time.monotonic() + 90.0
             while time.monotonic() < deadline and created[0].view is None:
                 panel.update()
+                if created[0].view is not None:
+                    seen_pages.append(created[0].view['phrase_key'])
                 time.sleep(0.02)
             self.assertIsNotNone(created[0].view)
-            self.assertEqual(old_ground_replacement['state'], 'STOPPED')
+            self.assertEqual(old_actor_replacement['state'], 'STOPPED')
             replacement_page = created[0].view['phrase_key']
+            seen_pages.append(replacement_page)
+            self.assertNotIn(5224, seen_pages)
+            self.assertEqual(seen_pages[-1], replacement_page)
             stage('actor_replacement_opened')
             act('Dismiss')
             self.assertIsNone(created[0].view)
