@@ -4925,6 +4925,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 copied = dict(record)
                 copied.pop('stage', None)
                 copied.pop('clicks', None)
+                copied.pop('ground_clicks', None)
                 return copied
 
             gate('before marker start')
@@ -4951,7 +4952,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             gate('before outside marker click')
             label.event_generate('<Button-1>', x=1, y=1)
             panel.update()
-            self.assertIn('Journey marker refused', status())
+            self.assertIn('Journey ground (PORT_ONLY) refused: click is outside the image',
+                          status())
             self.assertEqual(snapshot(), before_outside)
             # A reached action fault restores the exact callable and live boundary.
             self.assertIsNone(getattr(panel, 'journey_actor_choice', None))
@@ -5252,6 +5254,63 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.update()
                 return list(getattr(panel, 'journey_markers', ()))
 
+            def ground_candidates():
+                session = created[0]
+                label = panel.winfo_children()[0]
+                image = label.image
+                ox = max(0, (label.winfo_width() - image.width()) // 2)
+                oy = max(0, (label.winfo_height() - image.height()) // 2)
+                found = []
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    tx = session.walker.x + dx * 12
+                    ty = session.walker.y + dy * 12
+                    if session.walker.blocked(tx, ty):
+                        continue
+                    ix, iy = tx // 5, ty // 5
+                    if not (0 <= ix < image.width() and 0 <= iy < image.height()):
+                        continue
+                    if any(marker['box'][0] <= ix <= marker['box'][2]
+                           and marker['box'][1] <= iy <= marker['box'][3]
+                           for marker in markers()):
+                        continue
+                    found.append({'direction': [dx, dy], 'endpoint': [tx, ty],
+                                  'image_point': [ix, iy],
+                                  'event_point': [ox + ix, oy + iy]})
+                return found
+
+            ground_clicks = []
+
+            def click_ground(choice, label):
+                gate('before ground %s' % choice['endpoint'])
+                label.event_generate('<Button-1>', x=choice['event_point'][0],
+                                     y=choice['event_point'][1])
+                panel.update()
+                ground_clicks.append({
+                    'direction': list(choice['direction']),
+                    'endpoint': list(choice['endpoint']),
+                    'cell': [choice['endpoint'][0] // 12,
+                             choice['endpoint'][1] // 9],
+                    'image_point': list(choice['image_point']),
+                    'event_point': list(choice['event_point']),
+                    'image_offset': [max(0, (label.winfo_width()
+                                             - label.image.width()) // 2),
+                                     max(0, (label.winfo_height()
+                                             - label.image.height()) // 2)],
+                    'image_size': [label.image.width(), label.image.height()],
+                    'label_bounds': [label.winfo_rootx(), label.winfo_rooty(),
+                                     label.winfo_width(), label.winfo_height()],
+                    'client_bounds': [panel.winfo_rootx(), panel.winfo_rooty(),
+                                      panel.winfo_width(), panel.winfo_height()],
+                    'work_area': list(work),
+                    'after': [created[0].walker.x, created[0].walker.y],
+                })
+
+            def ground_choice(used=()):
+                choices_made = ground_candidates()
+                self.assertTrue(choices_made)
+                return next(choice for choice in choices_made
+                            if tuple(choice['endpoint']) not in used)
+
             clicks = []
 
             def click_marker(marker):
@@ -5331,6 +5390,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                                  'label_box': marker['label_box']}
                                 for marker in current],
                     'clicks': list(clicks),
+                    'ground_clicks': list(ground_clicks),
                     'actor_choice': getattr(panel, 'journey_actor_choice', None),
                     'exit_choice': getattr(panel, 'journey_exit_choice', None),
                     'actor_selector': {
@@ -5362,6 +5422,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                     'view_id': id(session.view),
                     'photo_id': id(panel.winfo_children()[0].image),
                     'choice_ids': [child.winfo_id() for child in choices()],
+                    'ground_goal': getattr(panel, 'ground_goal', None),
                     'work_area': list(work),
                 }
                 stages.append(item)
@@ -5375,6 +5436,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 copied = dict(record)
                 copied.pop('stage', None)
                 copied.pop('clicks', None)
+                copied.pop('ground_clicks', None)
                 return copied
 
             self.assertIn('x=3354 y=643', status())
@@ -5390,11 +5452,90 @@ class TestTkJourneyPanel(unittest.TestCase):
             gate('before outside exit-marker click')
             label.event_generate('<Button-1>', x=1, y=1)
             panel.update()
-            self.assertIn('Journey marker refused', status())
+            self.assertIn('Journey ground (PORT_ONLY) refused: click is outside the image', status())
             self.assertEqual(snapshot(), before_outside)
+            label = panel.winfo_children()[0]
+            first_ground = ground_choice()
+            before_ground_fault = stage('before_ground_fault')
+            real_walk_run = created[0].walk_run
+
+            def fail_ground_run(*args, **kwargs):
+                created[0].walk_run = real_walk_run
+                raise OSError('injected ground execution failure')
+
+            created[0].walk_run = fail_ground_run
+            try:
+                click_ground(first_ground, label)
+            finally:
+                created[0].walk_run = real_walk_run
+            self.assertIs(created[0].walk_run, real_walk_run)
+            self.assertIn('injected ground execution failure', status())
+            after_ground_fault = stage('after_ground_fault')
+            self.assertEqual(core(after_ground_fault), core(before_ground_fault))
+            click_ground(first_ground, label)
+            self.assertIn('Journey ground (PORT_ONLY) reached', status())
+            moved = snapshot()
+            self.assertEqual([moved['walker']['x'], moved['walker']['y']],
+                             first_ground['endpoint'])
+            self.assertEqual(panel.ground_goal['endpoint'],
+                             first_ground['endpoint'])
+            second_ground = ground_choice((tuple(first_ground['endpoint']),))
+            click_ground(second_ground, label)
+            twice = snapshot()
+            self.assertEqual([twice['walker']['x'], twice['walker']['y']],
+                             second_ground['endpoint'])
+            stage('ground_moved')
+            shot('01b-ground-moved')
+            session = created[0]
+            blocked_choice = None
+            for radius in range(1, 40):
+                for dx in range(-radius, radius + 1):
+                    for dy in range(-radius, radius + 1):
+                        if max(abs(dx), abs(dy)) != radius:
+                            continue
+                        tx, ty = session.walker.x + dx * 12, session.walker.y + dy * 12
+                        if not session.walker.blocked(tx, ty):
+                            continue
+                        ix, iy = tx // 5, ty // 5
+                        if not (0 <= ix < label.image.width()
+                                and 0 <= iy < label.image.height()):
+                            continue
+                        if any(marker['box'][0] <= ix <= marker['box'][2]
+                               and marker['box'][1] <= iy <= marker['box'][3]
+                               for marker in markers()):
+                            continue
+                        blocked_choice = {'endpoint': [tx, ty],
+                                          'image_point': [ix, iy]}
+                        break
+                    if blocked_choice:
+                        break
+                if blocked_choice:
+                    break
+            self.assertIsNotNone(blocked_choice)
+            before_blocked = stage('before_blocked_ground')
+            ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+            oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+            gate('before blocked ground')
+            label.event_generate('<Button-1>',
+                                 x=ox + blocked_choice['image_point'][0],
+                                 y=oy + blocked_choice['image_point'][1])
+            panel.update()
+            self.assertIn('chosen cell endpoint is blocked', status())
+            self.assertEqual(core(stage('after_blocked_ground')),
+                             core(before_blocked))
             click_marker(kotar)
             self.assertIn('page=16546', status())
             open_before = stage('open_before')
+            label = panel.winfo_children()[0]
+            open_ground = ground_choice()
+            ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+            oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+            gate('before open-page ground click')
+            label.event_generate('<Button-1>', x=ox + open_ground['image_point'][0],
+                                 y=oy + open_ground['image_point'][1])
+            panel.update()
+            self.assertIn('dismiss the open page first', status())
+            self.assertEqual(core(stage('open_ground_refused')), core(open_before))
             click_marker(exit_marker)
             self.assertIn('Journey marker refused', status())
             self.assertEqual(created[0].level, 'l1_3')
@@ -5443,6 +5584,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].level, 'l1_2')
             stage('arrived_l1_2')
             shot('02-arrived-l1_2')
+            label = panel.winfo_children()[0]
+            handoff_ground = ground_choice()
+            click_ground(handoff_ground, label)
+            self.assertIn('Journey ground (PORT_ONLY) reached', status())
+            handoff_state = snapshot()
+            self.assertEqual([handoff_state['walker']['x'],
+                              handoff_state['walker']['y']],
+                             handoff_ground['endpoint'])
+            stage('ground_l1_2')
             current_boxes = markers()
             ambiguous = None
             for i, left in enumerate(current_boxes):
@@ -5514,6 +5664,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Restart')
             self.assertIn('x=3354 y=643', status())
             self.assertEqual(created[0].committed, {})
+            label = panel.winfo_children()[0]
+            fresh_ground = ground_choice()
+            click_ground(fresh_ground, label)
+            self.assertIn('Journey ground (PORT_ONLY) reached', status())
+            fresh_state = snapshot()
+            self.assertEqual([fresh_state['walker']['x'],
+                              fresh_state['walker']['y']],
+                             fresh_ground['endpoint'])
             fresh = next(marker for marker in markers()
                          if marker.get('person_id') == 'L1_3.P1_Kotar')
             click_marker(fresh)
