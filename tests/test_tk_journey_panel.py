@@ -6964,23 +6964,22 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([created[0].walker.x, created[0].walker.y],
                              c288_old_xy)
             c288_old_events = len(c288_old_ground['events'])
-            time.sleep(1.4)
-            panel.update()
-            self.assertEqual(created[0].level, 'l1_2')
-            self.assertEqual([created[0].walker.x, created[0].walker.y],
-                             c288_old_xy)
-            self.assertEqual(len(c288_old_ground['events']), c288_old_events)
+            c288_old_deadline_upper = time.monotonic() + 1.2
             stage('current_cell_interrupt')
-            # A new ordinary route must not be stepped by a surviving timer.
+            # Start a new route immediately, before the old timer's upper
+            # deadline, and observe that deadline while it is active.
             c288_next = ground_choice(distance=3)
             click_ground(c288_next, label)
             wait_status('Journey ground moving')
             c288_new_token = panel.journey_motion
             self.assertEqual(c288_new_token['index'], 0)
-            time.sleep(0.3)
-            panel.update()
+            while time.monotonic() < c288_old_deadline_upper + 0.1:
+                panel.update()
+                time.sleep(0.02)
             self.assertEqual(c288_new_token['index'], 0)
             wait_motion('REACHED', timeout=120.0)
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual(len(c288_old_ground['events']), c288_old_events)
             c288_steps = [event for event in c288_new_token['events']
                           if event['event'] == 'step']
             self.assertEqual(len(c288_steps),
