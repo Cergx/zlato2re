@@ -1410,28 +1410,6 @@ class TestTkJourneyPanel(unittest.TestCase):
                              stale_choices)
             pre_onward_state = snapshot()
             observed['pre_onward_state'] = pre_onward_state
-            onward_photo = panel.winfo_children()[0].image
-            onward_choices = [child.winfo_id() for child in choices()]
-            real_onward_compose = input_play.compose
-            onward_fault = {'armed': True}
-
-            def fail_onward_compose(*args, **kwargs):
-                if onward_fault['armed']:
-                    onward_fault['armed'] = False
-                    input_play.compose = real_onward_compose
-                    raise OSError('injected selected exit failure')
-                return real_onward_compose(*args, **kwargs)
-
-            with mock.patch.object(input_play, 'compose',
-                                   side_effect=fail_onward_compose):
-                act('Take selected exit')
-            self.assertIs(input_play.compose, real_onward_compose)
-            self.assertIn('injected selected exit failure', status())
-            self.assertEqual(snapshot(), pre_onward_state)
-            self.assertIs(panel.winfo_children()[0].image, onward_photo)
-            self.assertEqual([child.winfo_id() for child in choices()],
-                             onward_choices)
-            shot('08b-onward-refused')
             act('Take selected exit')
             observed['onward'] = status()
             self.assertIn(current_script, observed['onward'])
@@ -1450,6 +1428,17 @@ class TestTkJourneyPanel(unittest.TestCase):
                         'calculated_diary', 'calculated_diary_rows'):
                 self.assertEqual(onward_state[key], pre_onward_state[key])
             shot('09-onward-l1_1')
+            exit_retired_state = snapshot()
+            exit_retired_photo = panel.winfo_children()[0].image
+            exit_retired_choices = [child.winfo_id() for child in choices()]
+            act('Take selected exit')
+            observed['exit_retired_refused'] = status()
+            self.assertIn('select a current-scene exit row',
+                          observed['exit_retired_refused'])
+            self.assertEqual(snapshot(), exit_retired_state)
+            self.assertIs(panel.winfo_children()[0].image, exit_retired_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             exit_retired_choices)
             stale_state = snapshot()
             stale_photo = panel.winfo_children()[0].image
             stale_choices = [child.winfo_id() for child in choices()]

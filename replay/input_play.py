@@ -5347,11 +5347,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'invocation_identity', '_journey_origin_start')
         missing = object()
         before = {key: getattr(session, key, missing) for key in keys}
-        before_exit_choice = journey_panel.get('exit_choice')
-        before_actor_choice = journey_panel.get('actor_choice')
+        before_selector_state = {
+            'exit_choice': journey_panel.get('exit_choice'),
+            'actor_choice': journey_panel.get('actor_choice'),
+            'exit_rows': journey_panel.get('exit_rows'),
+            'actor_rows': journey_panel.get('actor_rows'),
+            'actor_error': journey_panel.get('actor_error'),
+        }
         exit_combo = journey_panel.get('exit_selector')
+        actor_combo = journey_panel.get('actor_selector')
         before_exit_values = tuple(exit_combo['values']) if exit_combo else ()
         before_exit_index = exit_combo.current() if exit_combo else -1
+        before_actor_values = tuple(actor_combo['values']) if actor_combo else ()
+        before_actor_index = actor_combo.current() if actor_combo else -1
         try:
             rows = session.exit_rows()
             matches = [row for row in rows
@@ -5386,12 +5394,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         delattr(session, key)
                 else:
                     setattr(session, key, value)
-            journey_panel['exit_choice'] = before_exit_choice
-            journey_panel['actor_choice'] = before_actor_choice
+            journey_panel.update(before_selector_state)
             if exit_combo is not None:
                 exit_combo.configure(values=before_exit_values)
                 if before_exit_index >= 0:
                     exit_combo.current(before_exit_index)
+            if actor_combo is not None:
+                actor_combo.configure(values=before_actor_values)
+                if before_actor_index >= 0:
+                    actor_combo.current(before_actor_index)
             journey_panel['status'].configure(
                 text='Journey exit refused: %s' % exc)
             return
