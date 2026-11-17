@@ -6299,6 +6299,97 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_motion_index(8)
             stage('actor_approach_moving_2')
             shot('02d-actor-approach-2')
+            # C283: an actor-moving save snapshots position/progress only.
+            actor_save_path = os.path.join(out_dir, 'c283-actor-moving.journey')
+            with open(actor_save_path, 'wb') as stream:
+                stream.write(b'C283-ACTOR-SENTINEL')
+            set_journey_path(actor_save_path)
+            actor_save_token = panel.journey_motion
+            actor_save_after_id = actor_save_token['after_id']
+            actor_save_xy = [created[0].walker.x, created[0].walker.y]
+            before_actor_save_receiver = receiver()
+            with open(actor_save_path, 'rb') as stream:
+                before_actor_doc = stream.read()
+            real_actor_replace = placed_checkpoint.os.replace
+            actor_replace_calls = {'count': 0}
+
+            def fail_actor_save_replace(source, target):
+                actor_replace_calls['count'] += 1
+                if actor_replace_calls['count'] == 1:
+                    placed_checkpoint.os.replace = real_actor_replace
+                    raise OSError('injected actor save publish failure')
+                return real_actor_replace(source, target)
+
+            placed_checkpoint.os.replace = fail_actor_save_replace
+            try:
+                act('Save journey')
+            finally:
+                placed_checkpoint.os.replace = real_actor_replace
+            self.assertIs(placed_checkpoint.os.replace, real_actor_replace)
+            self.assertIn('injected actor save publish failure', status())
+            with open(actor_save_path, 'rb') as stream:
+                self.assertEqual(stream.read(), before_actor_doc)
+            self.assertIs(panel.journey_motion, actor_save_token)
+            self.assertEqual(actor_save_token['state'], 'MOVING')
+            self.assertEqual(actor_save_token['after_id'],
+                             actor_save_after_id)
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             actor_save_xy)
+            self.assertEqual(receiver(), before_actor_save_receiver)
+            self.assertIsNone(created[0].view)
+            stage('actor_save_fault')
+            act('Save journey')
+            self.assertIn('Journey saved', status())
+            actor_saved_bytes = placed_checkpoint.read_payload(actor_save_path)
+            actor_saved_document = json.loads(actor_saved_bytes.decode('utf-8'))
+            self.assertEqual([actor_saved_document['walker']['x'],
+                              actor_saved_document['walker']['y']],
+                             actor_save_xy)
+            self.assertEqual(actor_saved_document['profile'],
+                             'calculated-placed-journey-walk-closed-progress-v1')
+            self.assertIs(panel.journey_motion, actor_save_token)
+            self.assertEqual(actor_save_token['state'], 'MOVING')
+            stage('actor_save_moving')
+            wait_page(5224)
+            self.assertEqual(actor_save_token['state'], 'REACHED')
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
+            # Leave interaction reach before starting the stopped approach.
+            depart_ground = ground_choice(distance=10)
+            click_ground(depart_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion('REACHED')
+            # Stop a separate approach, Load the actor document, and consume
+            # an offered reply from the restored position.
+            click_marker(priest)
+            wait_status('Journey actor moving')
+            wait_motion_index(1)
+            act('Stop')
+            act('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             actor_save_xy)
+            self.assertIsNone(created[0].view)
+            self.assertNotEqual((panel.journey_motion or {}).get('state'),
+                                'MOVING')
+            stage('actor_save_load')
+            click_marker(priest)
+            wait_page(5224)
+            pick(created[0].view['selectable_keys'][0])
+            if created[0].view is not None:
+                act('Dismiss')
+            self.assertIsNone(created[0].view)
+            stage('actor_save_offered_reply')
+            # Move out of reach before restarting the actor route below.
+            far_ground = ground_choice(distance=10)
+            click_ground(far_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion('REACHED')
+            # Restart the route for the actor retarget fault below. Start the
+            # fault early enough that the short priest route is still moving.
+            click_marker(priest)
+            wait_status('Journey actor moving')
+            wait_motion_index(1)
             active_actor_token = panel.journey_motion
             real_retarget_compose = input_play.compose
             retarget_calls = {'count': 0}

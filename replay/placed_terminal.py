@@ -1974,8 +1974,11 @@ class PlacedTerminalSession(PlacedSession):
         identity = dict(expected)
         identity['entry_point'] = dict(expected['entry_point'])
         origin = self.journey_walk_origin()
+        same_entry = (self.entry_point is not None
+                      and self.entry_point == identity['entry_point'])
         at_destination = (identity['level'].casefold() == self.level.casefold()
-                          and tuple(identity['target']) == tuple(self.target))
+                          and (tuple(identity['target']) == tuple(self.target)
+                               or same_entry))
         at_origin = (origin['level'].casefold() == self.level.casefold()
                      and tuple(origin['target']) == tuple(self.target))
         if not (at_destination or at_origin):
