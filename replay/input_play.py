@@ -5449,6 +5449,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['status'].configure(
             text='Journey party (PORT_ONLY):\n%s' % out.getvalue())
 
+    def journey_trade_preview():
+        session = journey_panel['session']
+        if session is None:
+            return
+        out = io.StringIO()
+        try:
+            session.print_trade_page(1, out)
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey trade preview refused: %s' % exc)
+            return
+        journey_panel['status'].configure(
+            text='Journey trade preview (PORT_ONLY):\n%s' % out.getvalue())
+
     def journey_text(action):
         session = journey_panel['session']
         if session is None:
@@ -5871,6 +5885,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=lambda: journey_text('inventory')).pack(side='left')
         tkinter.Button(actions, text='Recipient owners',
                        command=journey_owners).pack(side='left')
+        tkinter.Button(actions, text='Trade preview',
+                       command=journey_trade_preview).pack(side='left')
         tkinter.Button(actions, text='Journal',
                        command=lambda: journey_text('journal')).pack(side='left')
         tkinter.Button(actions, text='Dismiss',

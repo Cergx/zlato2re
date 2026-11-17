@@ -2348,25 +2348,55 @@ class TestTkJourneyPanel(unittest.TestCase):
                     return found
             return None
 
+        def work_area():
+            class RECT(ctypes.Structure):
+                _fields_ = [('left', ctypes.c_long), ('top', ctypes.c_long),
+                            ('right', ctypes.c_long), ('bottom', ctypes.c_long)]
+            rect = RECT()
+            if not ctypes.windll.user32.SystemParametersInfoW(
+                    0x0030, 0, ctypes.byref(rect), 0):
+                raise AssertionError('SPI_GETWORKAREA failed')
+            return [rect.left, rect.top, rect.right, rect.bottom]
+
         def fake_mainloop(root, *args, **kwargs):
             root.update()
             _probe_gate(self, 'before l2_2_1 companion launch')
             find_text(root, 'Open l2_2_1 Zemfira companion journey').invoke()
             root.update()
             tops = [w for w in root.winfo_children()
-                    if isinstance(w, tkinter.Toplevel)]
+                    if w.winfo_class() == 'Toplevel']
             self.assertEqual(len(tops), 1)
             panel = tops[0]
 
             def gate(label):
-                _probe_gate(self, label)
+                _probe_gate(self, label + ': before lift')
                 panel.lift()
+                _probe_gate(self, label + ': before focus_force')
                 panel.focus_force()
+                _probe_gate(self, label + ': before Tcl focus')
+                panel.tk.call('focus', '-force', panel._w)
                 root.update()
                 panel.update()
+                _probe_gate(self, label + ': after focus before foreground')
                 hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
                 if ctypes.windll.user32.GetForegroundWindow() != hwnd:
                     self.fail('%s: journey window is not foreground' % label)
+                _probe_gate(self, label + ': after foreground before effect')
+
+            work = work_area()
+            panel.update_idletasks()
+            width = min(1000, work[2] - work[0])
+            height = min(990, work[3] - work[1])
+            gate('before panel work-area placement')
+            panel.geometry('%dx%d+%d+%d' % (width, height, work[0], work[1]))
+            panel.update()
+            work = work_area()
+            self.assertGreaterEqual(panel.winfo_rootx(), work[0])
+            self.assertGreaterEqual(panel.winfo_rooty(), work[1])
+            self.assertLessEqual(panel.winfo_rootx() + panel.winfo_width(),
+                                 work[2])
+            self.assertLessEqual(panel.winfo_rooty() + panel.winfo_height(),
+                                 work[3])
 
             def find_button(widget, text):
                 for child in widget.winfo_children():
@@ -2404,9 +2434,28 @@ class TestTkJourneyPanel(unittest.TestCase):
                 button.invoke()
                 panel.update()
 
+            def find_actor_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if values and not any('executable' in value or
+                                              'unavailable:' in value
+                                              for value in values):
+                            return child
+                    found = find_actor_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
             def select_actor(name):
-                gate('before actor selection %s' % name)
-                _choose_actor(panel, name)
+                combo = find_actor_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if name in value)
+                gate('before actor selector current %s' % name)
+                combo.current(index)
+                gate('before actor selector event %s' % name)
+                combo.event_generate('<<ComboboxSelected>>')
                 panel.update()
 
             def status():
@@ -2446,6 +2495,18 @@ class TestTkJourneyPanel(unittest.TestCase):
                                   list(session.view['selectable_keys']),
                     'photo': str(panel.winfo_children()[0].image),
                     'choices': [child.winfo_id() for child in choices()],
+                    'work_area': list(work),
+                    'panel_bounds': [panel.winfo_rootx(),
+                                     panel.winfo_rooty(),
+                                     panel.winfo_width(),
+                                     panel.winfo_height()],
+                    'control_bounds': {
+                        name: [button.winfo_rootx(),
+                               button.winfo_rooty(),
+                               button.winfo_width(),
+                               button.winfo_height()]
+                        for name in ('Party', 'Dismiss', 'Restart')
+                        if (button := find_button(panel, name)) is not None},
                 })
                 with open(stage_path, 'w', encoding='utf-8') as stream:
                     json.dump({'stages': stages}, stream, ensure_ascii=False,
@@ -2609,17 +2670,451 @@ class TestTkJourneyPanel(unittest.TestCase):
         gated_tk = _make_gated_tk(
             self, lambda label: _probe_gate(self, label), record,
             tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before Toplevel creation')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before Toplevel focus_force')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
         try:
             with mock.patch.object(tkinter.Tk, 'mainloop',
                                    autospec=True,
                                    side_effect=fake_mainloop):
                 with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
-                    with mock.patch.object(placed_terminal,
-                                           'PlacedTerminalSession',
-                                           side_effect=capture_session):
-                        input_play.play(scene, scale=7, levels_pak=levels,
-                                        scripts_pak=scripts, persons_pak=persons,
-                                        sdb_pak=sdb, dialogue_pages=pages)
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture_session):
+                            input_play.play(scene, scale=7, levels_pak=levels,
+                                            scripts_pak=scripts,
+                                            persons_pak=persons,
+                                            sdb_pak=sdb, dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
+    @unittest.skipUnless(GATE, 'real-Tk companion excursion requires ZLATO2RE_TK_UI=1')
+    def test_zzzzzz_companion_excursion(self):
+        from unittest import mock
+        from PIL import ImageGrab
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        import scene_render
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        out_dir = os.path.join(_acquisition(), 'excursion-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture_session(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def snapshot():
+            buf = io.StringIO()
+            created[0].print_inspect(buf)
+            return json.loads(buf.getvalue())
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in child.cget('text').lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def work_area():
+            class RECT(ctypes.Structure):
+                _fields_ = [('left', ctypes.c_long), ('top', ctypes.c_long),
+                            ('right', ctypes.c_long), ('bottom', ctypes.c_long)]
+            rect = RECT()
+            if not ctypes.windll.user32.SystemParametersInfoW(
+                    0x0030, 0, ctypes.byref(rect), 0):
+                raise AssertionError('SPI_GETWORKAREA failed')
+            return [rect.left, rect.top, rect.right, rect.bottom]
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before l2_2_1 excursion launch')
+            find_text(root, 'Open l2_2_1 Zemfira companion journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+
+            def gate(label):
+                _probe_gate(self, label + ': before lift')
+                panel.lift()
+                _probe_gate(self, label + ': before focus_force')
+                panel.focus_force()
+                _probe_gate(self, label + ': before Tcl focus')
+                panel.tk.call('focus', '-force', panel._w)
+                root.update()
+                panel.update()
+                _probe_gate(self, label + ': after focus before foreground')
+                hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                if ctypes.windll.user32.GetForegroundWindow() != hwnd:
+                    self.fail('%s: journey window is not foreground' % label)
+                _probe_gate(self, label + ': after foreground before effect')
+
+            work = work_area()
+            panel.update_idletasks()
+            width = min(1000, work[2] - work[0])
+            height = min(990, work[3] - work[1])
+            gate('before excursion panel work-area placement')
+            panel.geometry('%dx%d+%d+%d' % (width, height, work[0], work[1]))
+            panel.update()
+            work = work_area()
+            self.assertLessEqual(panel.winfo_rootx() + panel.winfo_width(),
+                                 work[2])
+            self.assertLessEqual(panel.winfo_rooty() + panel.winfo_height(),
+                                 work[3])
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def assert_visible(button, label):
+                self.assertTrue(button.winfo_viewable(),
+                                '%s is not viewable' % label)
+                left = button.winfo_rootx()
+                top = button.winfo_rooty()
+                right = left + button.winfo_width()
+                bottom = top + button.winfo_height()
+                self.assertGreaterEqual(left, panel.winfo_rootx())
+                self.assertGreaterEqual(top, panel.winfo_rooty())
+                self.assertLessEqual(
+                    right, panel.winfo_rootx() + panel.winfo_width() + 1)
+                self.assertLessEqual(
+                    bottom, panel.winfo_rooty() + panel.winfo_height() + 1)
+                self.assertGreaterEqual(left, work[0])
+                self.assertGreaterEqual(top, work[1])
+                self.assertLessEqual(right, work[2])
+                self.assertLessEqual(bottom, work[3])
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, 'no button %r' % text)
+                assert_visible(button, text)
+                button.invoke()
+                panel.update()
+
+            def find_actor_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if values and not any('executable' in value or
+                                              'unavailable:' in value
+                                              for value in values):
+                            return child
+                    found = find_actor_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
+            def select_actor(name):
+                combo = find_actor_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if name in value)
+                gate('before actor selector current %s' % name)
+                combo.current(index)
+                gate('before actor selector event %s' % name)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
+            def find_exit_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if any('tg_' in value for value in values):
+                            return child
+                    found = find_exit_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
+            def select_exit(needle):
+                combo = find_exit_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if needle in value)
+                gate('before exit selector current %s' % needle)
+                combo.current(index)
+                gate('before exit selector event %s' % needle)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+                return combo
+
+            def status():
+                labels = [c for c in panel.winfo_children()
+                          if c.winfo_class() == 'Label']
+                return labels[1].cget('text')
+
+            def choices():
+                frames = [c for c in panel.winfo_children()
+                          if c.winfo_class() == 'Frame']
+                return [c for c in frames[-1].winfo_children()
+                        if c.winfo_class() == 'Button']
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                buttons = choices()
+                self.assertEqual(len(buttons), len(keys))
+                gate('before reply %s' % key)
+                buttons[keys.index(key)].invoke()
+                panel.update()
+
+            def shot(name):
+                time.sleep(0.15)
+                gate('before capture %s' % name)
+                x, y = panel.winfo_rootx(), panel.winfo_rooty()
+                w, h = panel.winfo_width(), panel.winfo_height()
+                ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
+                    os.path.join(out_dir, name + '.png'))
+
+            stage_path = os.path.join(out_dir, 'stages.json')
+            stages = []
+
+            def stage(name):
+                session = created[0]
+                stages.append({
+                    'stage': name,
+                    'page': None if session.view is None else
+                            session.view['phrase_key'],
+                    'roster': None if session.party is None else
+                              list(session.party.members),
+                    'party_result': session.party_result,
+                    'policy': session.policy_state.stored(),
+                    'committed': dict(session.committed),
+                    'walker': [session.walker.x, session.walker.y],
+                    'level': session.level,
+                    'entry': session.entry_point,
+                    'selectable': [] if session.view is None else
+                                  list(session.view['selectable_keys']),
+                    'replies': [] if session.view is None else
+                               list(session.view['reply_keys']),
+                    'photo': str(panel.winfo_children()[0].image),
+                    'choices': [child.winfo_id() for child in choices()],
+                    'work_area': list(work),
+                    'panel_bounds': [panel.winfo_rootx(),
+                                     panel.winfo_rooty(),
+                                     panel.winfo_width(),
+                                     panel.winfo_height()],
+                    'control_bounds': {
+                        label: [button.winfo_rootx(),
+                                button.winfo_rooty(),
+                                button.winfo_width(),
+                                button.winfo_height()]
+                        for label in ('Party', 'Trade preview', 'Dismiss',
+                                      'Restart')
+                        if (button := find_button(panel, label)) is not None},
+                })
+                with open(stage_path, 'w', encoding='utf-8') as stream:
+                    json.dump({'stages': stages}, stream, ensure_ascii=False,
+                              indent=1, sort_keys=True)
+
+            gate('before excursion start read')
+            self.assertIn('x=1200 y=567', status())
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            stage('start')
+            shot('01-start')
+            select_actor('L2_1.P143_Zemfira')
+            act('Go to selected actor')
+            self.assertIn('page=886', status())
+            pick(4391)
+            pick(4462)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            stage('code0_flee')
+            shot('02-code0')
+
+            combo = select_exit('tg_exit_L2_1.scr')
+            exit_values = tuple(combo['values'])
+            exit_index = combo.current()
+            self.assertIn('executable exit-select', exit_values[exit_index])
+            before_fault = snapshot()
+            fault_photo = panel.winfo_children()[0].image
+            fault_choices = [child.winfo_id() for child in choices()]
+            real_player_init = scene_render.Player.__init__
+
+            def fail_after_player(self, *args, **kwargs):
+                real_player_init(self, *args, **kwargs)
+                if self.scene.name.casefold() == 'l2_1':
+                    scene_render.Player.__init__ = real_player_init
+                    raise OSError('injected destination preparation failure')
+
+            scene_render.Player.__init__ = fail_after_player
+            try:
+                act('Take selected exit')
+            finally:
+                scene_render.Player.__init__ = real_player_init
+            self.assertIs(scene_render.Player.__init__, real_player_init)
+            self.assertIn('injected destination preparation failure', status())
+            self.assertEqual(snapshot(), before_fault)
+            self.assertEqual(tuple(combo['values']), exit_values)
+            self.assertEqual(combo.current(), exit_index)
+            self.assertIs(panel.winfo_children()[0].image, fault_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             fault_choices)
+            stage('outward_fault')
+            shot('03-outward-fault')
+            act('Take selected exit')
+            self.assertEqual(created[0].level, 'l2_1')
+            self.assertEqual((created[0].walker.x, created[0].walker.y),
+                             (594, 751))
+            self.assertEqual(created[0].entry_point['name'],
+                             'L2_1_e_L2_2_1')
+            stage('arrived_l2_1')
+            shot('04-arrived-l2_1')
+            act('Party')
+            self.assertIn('roster: unavailable', status())
+            self.assertIn('retained orders', status())
+            self.assertIn('code=0', status())
+            self.assertIn('active=no', status())
+            stage('l2_1_party_retained')
+            shot('05-party-unavailable-retained')
+            act('Inventory')
+            self.assertIn('Journey inventory', status())
+            inventory_rows = created[0]._inventory_rows()
+            owner_before = snapshot()['current_owner']
+            select_actor('L2_1.P55_Korchma_Trader1')
+            act('Go to selected actor')
+            self.assertIn('page=11654', status())
+            shot('06-p55')
+            pick(4293)
+            self.assertIsNone(created[0].view)
+            self.assertIsNotNone(created[0].trade_preview)
+            self.assertEqual(created[0].trade_preview['inventory_reference'],
+                             'inv009_armor_trader')
+            preview_text = json.dumps(created[0].trade_preview, sort_keys=True)
+            act('Trade preview')
+            self.assertIn('Trade request from', status())
+            self.assertIn('inv009_armor_trader', status())
+            self.assertIn('rows:', status())
+            self.assertEqual(json.dumps(created[0].trade_preview,
+                                        sort_keys=True), preview_text)
+            self.assertEqual(snapshot()['current_owner'], owner_before)
+            self.assertEqual(created[0]._inventory_rows(), inventory_rows)
+            stage('p55_preview_readonly')
+            shot('07-p55-preview')
+
+            select_exit('tg_exit_L2_2_1.scr')
+            act('Take selected exit')
+            self.assertEqual(created[0].level, 'l2_2_1')
+            self.assertEqual(created[0].entry_point['name'],
+                             'L2_2_1_e_L2_1')
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            members_before = created[0].party.members
+            stage('returned_l2_2_1')
+            shot('08-returned')
+            select_actor('L2_1.P143_Zemfira')
+            act('Go to selected actor')
+            self.assertIn('page=886', status())
+            self.assertEqual(created[0].party.members, members_before)
+            stage('returned_page886_no_duplicate')
+            pick(4391)
+            pick(4443)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].policy_state.stored()[
+                'policies']['L2_1.P143_Zemfira'], 1)
+            stage('changed_code1')
+            shot('09-changed-code1')
+            act('Restart')
+            self.assertIn('x=1200 y=567', status())
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            self.assertEqual(created[0].policy_state.stored(),
+                             {'policies': {}, 'flags': {}})
+            self.assertEqual(created[0].committed, {})
+            stage('restart')
+            shot('10-restart')
+            select_actor('L2_1.P143_Zemfira')
+            act('Go to selected actor')
+            self.assertIn('page=886', status())
+            fresh_keys = list(created[0].view['selectable_keys'])
+            self.assertIn(892, fresh_keys)
+            pick(892)
+            self.assertIsNone(created[0].view)
+            stage('fresh_offer')
+            shot('11-fresh-offer')
+            panel.destroy()
+            root.destroy()
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before Toplevel creation')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before Toplevel focus_force')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop',
+                                   autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture_session):
+                            input_play.play(scene, scale=7, levels_pak=levels,
+                                            scripts_pak=scripts,
+                                            persons_pak=persons,
+                                            sdb_pak=sdb, dialogue_pages=pages)
         finally:
             tkinter.Tk.mainloop = original_mainloop
 

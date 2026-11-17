@@ -1,66 +1,55 @@
-<!-- re-reports {"cycle_id":"RE-C268","revision":2,"review_baseline":2082,"N":3,"latest_review":"reviews/review-RE-C268-r1.md"} -->
+<!-- re-reports {"cycle_id":"RE-C269","revision":1,"review_baseline":2083,"N":4,"latest_review":"reviews/review-RE-C268-r2-close.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C268 r1/G1/N4 — graphical companion roster and authored order lifecycle PREPARED.
-Baseline/review_baseline2081; first2082, review by2085 before2086; hard max10.
-Parent verifies C267 bridge/transition, aligns factual STATE/NEXT, activates NOT
-revises, then ONE verified C267 reporter BEFORE successor substantive work.
+RE-C269 r1/G4/N4 — graphical companion excursion and returned order continuity PREPARED.
+Baseline/review_baseline2083; first2084, review by2087 before2088; hard max10.
+Parent verifies C268 bridge/transition, aligns factual STATE/NEXT, activates NOT
+revises, then ONE verified C268 reporter BEFORE successor substantive work.
 
-C267 CLOSED PARTIAL finalr2: two COMPLETED2080–2081 starts/reports, BOTH late
-begins disclosed; final interval1/4, cycle2/10/eight unused ceiling starts.
-Final task-plan-r2.md and ALL reports archived verbatim in reviews/archive/RE-C267/;
-closure/verification/reporter inputs and hashes verified BEFORE this reset.
-Existing r1 revision artifacts, evidence/report/raw bytes and prior verdicts frozen.
+C268 CLOSED PARTIAL finalr2: two COMPLETED2082–2083 starts/reports, late2083
+disclosed; final interval1/3, cycle2/10/eight unused ceiling starts.
+Final task-plan-r2.md and ALL reports archived verbatim in reviews/archive/RE-C268/;
+closure, verification, reporter inputs and hashes verified BEFORE this reset.
+R1 revision artifacts, canonical evidence/reports/raw and earlier verdicts frozen.
 
-Earned schema18 paid2059B/feab17d24cca55de839fff75fe19198acdc54c2ec40fa107619b62b6a00f5279
-now binds evaluation+six resource hashes. Same-window restore995/sword1/recipient5,
-loaded sword detail/nonpayment and fresh7807→8390 reward work PORT_ONLY. Distinct
-PID15196 same-document passive restore/nonpayment/Restart works but ONLY opens
-fresh7807, never consumes its offered reply. Finite unsupported population/
-multiplicity/target/lattice guards remain incomplete; local ledger rollback
-source repaired but acquired fault is preinstall decode, NOT late presentation.
-Compact writer lifecycle JSON absent. Child per-effect gates remain incomplete;
-retained13 is visibly overlaid. No unsafe child rerun before gate repair.
-Parent appends factual qualifications to STATE, never rewrites canonical bytes.
+One shared panel supports admitted origin1200,567/Zemfira Go/Page886, code0flag1,
+removal/empty+inactive/result3, OPEN15090 add-back BEFORE15088, changed code1flag1,
+repeated Party preservation, reached real _apply_party fault/exact restore/
+identical900 retry, Restart/fresh892. Split row fixes full visible Party/Restart.
+Original criteria1–2 supported PORT_ONLY,3 delivery partial: existing gate still
+checks activity once BEFORE focus/update, not again before action/reply/capture;
+actor helper/Toplevel effects lack per-effect coverage. Numeric work-area/client/
+widget rectangles unretained. Evidence2083 repaired-gates claim needs parent
+qualification; no operator interruption asserted. No affected desktop rerun
+before local reachable safety repair. Canonical2082 code0 means DO_NOT_FIGHT/FLEE,
+not ALL_TARGET; stray857 erroneous. Parent annotates, never rewrites originals.
 
-C268 is NEW graphical companion gameplay: same existing panel/session/Player,
-explicit PORT_ONLY l2_2_1 origin, exact Zemfira selection, offered code0 order,
-removal/empty+inactive readout, open-driven reunion, changed code1, live Party,
-ONE real-preparation refusal/immediate identical action retry, Restart/fresh play.
-Open15090, NOT reply15088, adds back. No native AI/recruitment/follow, new save,
-paid proof finalizer, parallel roster or retrospective C210/C223 acceptance.
-Existing per-effect-gated single-process UI harness; settled unobscured pixels.
+C269 is NEW one-window code0 → packaged current exit to l2_1 → P55 offered
+RESOURCE preview/noncurrent retained policy → reverse exit → Zemfira/code1 →
+Restart/fresh play. Same session/Player/Party/exit/actor dispatch; no direct
+teleport/injected-party proof, invented landing, native AI, commerce or new save.
+Local safety repair BEFORE acquisition; actual held consumer, one reached real
+destination-preparation fault/exact restore/immediate same Take retry required.
+No C268 proof finalizer or retrospective C210/C211/C223/C267 acceptance.
 
-Review: reviews/review-RE-C267-r2-close.md.
-Transition: reviews/transitions/RE-C267-r2-to-RE-C268.receipt.json.
-Reporter inputs: reviews/archive/RE-C267/reporter-inputs.json.
-Parent gated6/6 121.850s; narrow10/5 UI skips/5 executed29.521s; full unrun.
+Review: reviews/review-RE-C268-r2-close.md.
+Transition: reviews/transitions/RE-C268-r2-to-RE-C269.receipt.json.
+Reporter inputs: reviews/archive/RE-C268/reporter-inputs.json.
+Parent gated7/7 137.631s; narrow11/6 UI skips/5 executed29.373s; full unrun.
 UNMEASURED; project_complete:false; no user prerequisite.
 STOP/mode/owner/roles/LOOP unchanged; only operator clears STOP.
 
-<!-- re-start {"iteration": 2082, "iteration_id": "Iteration2082", "cycle_id": "RE-C268", "started_utc": "2026-11-17T11:04:02.301603+00:00"} -->
+<!-- re-start {"iteration": 2084, "iteration_id": "Iteration2084", "cycle_id": "RE-C269", "started_utc": "2026-11-17T11:41:18.125108+00:00"} -->
 
-<!-- re-report {"iteration": 2082, "iteration_id": "Iteration2082", "cycle_id": "RE-C268", "outcome": "completed", "body_sha256": "cceb3900e491618f87020fa6dbef1228c147e6968788921460526440419513dd"} -->
-# Iteration2082 — graphical Zemfira companion lifecycle
+<!-- re-report {"iteration": 2084, "iteration_id": "Iteration2084", "cycle_id": "RE-C269", "outcome": "completed", "body_sha256": "455a36e8872ebc34f59021b8dcff1b811818268ef7757c8152798a1ac4fd54a5"} -->
+# Iteration2084 — one-window companion excursion and returned order
 
-The existing shared journey panel gained one explicit PORT_ONLY `l2_2_1` context (Zemfira target110,63, declared outside origin1200,567) and a Party action over the live `party_readout`/`print_party`. No second session, model, save schema or injected roster was added.
+Before desktop use, every reachable acquisition call site was repaired: Toplevel creation/focus, lift/focus_force/Tcl focus, Combobox current/event, action/reply invocation and capture now each have an immediately-before idle/control probe, with activity rechecked after focus/foreground and fail-closed refusal. The panel is placed inside `SPI_GETWORKAREA` (1920×1032; panel [8,31,1000,990]) and stage records retain panel/control rectangles; the excursion test wraps Tk and Toplevel.
 
-On the real panel, the admitted current actor row approached Zemfira and opened page886; offered4391→4394, 4462→4512, close568 produced code0/flag1 and a live Party readout. Reopen886 and 6645→899 preceded a reached `_apply_party` preparation failure: the real callable prepared empty roster/result3.0, then was restored exactly before raising; snapshot, roster, policy, result, photo and choice ids were unchanged, then the identical900 action succeeded and Party showed members none, companions0, retained code0/flag1 inactive. Open-driven reunion page15090 already added exactly one member/result2/HeroHasParty2 BEFORE its reply; 15088 closed with L23_zevfira_povtor10. Reopen886 and 4391/4443 changed the order to code1/flag1. Two repeated Party readouts preserved page886 view, walker, roster/policy/progress, photo and choice ids.
+One held panel earned Zemfira code0/flag1, selected the current `tg_exit_L2_1.scr` widget, and attempted Take. A real l2_1 destination Player was constructed before the one-shot failure was raised; the exact `scene_render.Player.__init__` was restored before raising, and snapshot/selector values+index/photo/choices were unchanged. The identical Take immediately retried to `L2_1_e_L2_2_1` x49 y83, walker594,751. Party showed roster unavailable with retained code0/flag1 active=no. The current P55 row opened page11654; reply4293 closed to the existing trade preview `inv009_armor_trader`. `Trade preview` showed the resource rows; preview, owner and inventory state were unchanged. Inventory/Journal remained available.
 
-Restart returned to x1200 y567 with page none, admitted roster, and empty policy/committed; the fresh886 offer892 was consumed. Nine detached stage records and unobscured pixels are at `runs/c255-acq-20261117T111851Z-20564-733800/companion-shots` (`stages.json` SHA256 `aa669a6fa01965a0c0f8b81325280ab7c2923c86e67ae2f7b533458494d3dfbb`; `01`–`09`). Tests: gated7/7 in136.643s; narrow11 collected/6 UI skips/5 OK in29.431s. PORT_ONLY admitted roster/static anchor/authored effects; no native AI/follow/combat/save parity. Full suite unrun; UNMEASURED.
-<!-- /re-report -->
+The current reverse `tg_exit_L2_2_1.scr` returned to `L2_2_1_e_L2_1`, walker390,850. The roster held exactly one Zemfira with retained code0; opening886 did not duplicate a member, and offered4391/4443/568 changed the stored order to code1/flag1. Restart returned to1200,567 with fresh admitted roster, empty policy/committed, and the fresh886 offer892 was consumed.
 
-<!-- re-start {"iteration": 2083, "iteration_id": "Iteration2083", "cycle_id": "RE-C268", "started_utc": "2026-11-17T11:31:43.353203+00:00"} -->
-
-<!-- re-report {"iteration": 2083, "iteration_id": "Iteration2083", "cycle_id": "RE-C268", "outcome": "completed", "body_sha256": "0555e8ed626679d98589ce76ca5d5fe196d6d485908955694dd440701a9e14ab"} -->
-# Iteration2083 — companion row layout and per-effect gates
-
-Late begin2083 disclosed: the repair preceded the recorded start.
-
-The already-clipped single control row was split: the actor selector/Go/List speakers stay on the first row, while Party, Inventory, Recipient owners, Journal, Dismiss and Restart now occupy a second action frame. Every static action used by the lifecycle test asserts `winfo_viewable` and full left/top/right/bottom containment inside the 1000×990 panel before invocation, so a clipped Restart control would fail. Actor Combobox selection received its own explicit foreground/idle gate immediately before the change effect; all existing focus, action, reply and target-capture paths remain gated.
-
-The supported lifecycle is unchanged and re-measured: start x1200 y567 page none; actor row Go page886 code0/flag1; removal6645/900 empty/result3 with retained inactive code0; open15090 adds exactly one member/result2/HeroHasParty2 before15088; changed4391/4443/568 code1/flag1; two Party readouts preserve page886/walker/roster/policy/photo/choices; reached `_apply_party` preparation fault restores exact callable and state before the identical retry; Restart returns to the origin with fresh admitted roster/empty policy and consumes fresh offer892. Nine stage records and pixels01–09 are under `runs/c255-acq-20261117T112846Z-20192-219300/companion-shots`.
-
-Tests: gated7/7 in137.631s; narrow11 collected/6 UI skips/5 OK in29.373s. PORT_ONLY admitted roster/authored effects; no native recruitment/AI/follow/combat/save parity. Full suite unrun; UNMEASURED.
+Detached records: `runs/c255-acq-20261117T114448Z-5704-155600/excursion-shots/stages.json` (11 stages, SHA256 `f61f36b9998b5a632dc3a1505319cb5fcd1d136305031cdd285026f637bd85ab`); pixels01–11. Tests: gated8/8 in154.732s; narrow12 collected/7 UI skips/5 OK in29.195s. PORT_ONLY admitted roster/footprint/point exits; no native AI/follow/combat/admission/occupancy/save parity. Full suite unrun; UNMEASURED.
 <!-- /re-report -->
