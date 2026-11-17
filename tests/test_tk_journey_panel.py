@@ -6339,7 +6339,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIsNone(created[0].view)
             stage('actor_save_fault')
             act('Save journey')
-            self.assertIn('Journey saved', status())
+            wait_status('Journey saved')
             actor_saved_bytes = placed_checkpoint.read_payload(actor_save_path)
             actor_saved_document = json.loads(actor_saved_bytes.decode('utf-8'))
             self.assertEqual([actor_saved_document['walker']['x'],
@@ -6352,8 +6352,80 @@ class TestTkJourneyPanel(unittest.TestCase):
             stage('actor_save_moving')
             wait_page(5224)
             self.assertEqual(actor_save_token['state'], 'REACHED')
-            act('Dismiss')
+            pick(created[0].view['selectable_keys'][0])
+            dismiss_deadline = time.monotonic() + 5.0
+            while created[0].view is not None and time.monotonic() < dismiss_deadline:
+                act('Dismiss')
+                panel.update()
+                time.sleep(0.02)
             self.assertIsNone(created[0].view)
+            self.assertEqual(tuple(created[0].target), (289, 59))
+            # C284: closed post-dialogue Save at the speaker target.
+            post_save_path = os.path.join(out_dir, 'c284-post-dialogue.journey')
+            with open(post_save_path, 'wb') as stream:
+                stream.write(b'C284-POST-SENTINEL')
+            set_journey_path(post_save_path)
+            post_save_xy = [created[0].walker.x, created[0].walker.y]
+            post_committed = dict(created[0].committed)
+            post_requests = list(created[0].quest_requests)
+            with open(post_save_path, 'rb') as stream:
+                before_post_doc = stream.read()
+            real_post_replace = placed_checkpoint.os.replace
+            post_replace_calls = {'count': 0}
+
+            def fail_post_save_replace(source, target):
+                post_replace_calls['count'] += 1
+                if post_replace_calls['count'] == 1:
+                    placed_checkpoint.os.replace = real_post_replace
+                    raise OSError('injected post-dialogue save publish failure')
+                return real_post_replace(source, target)
+
+            placed_checkpoint.os.replace = fail_post_save_replace
+            try:
+                act('Save journey')
+            finally:
+                placed_checkpoint.os.replace = real_post_replace
+            self.assertIs(placed_checkpoint.os.replace, real_post_replace)
+            self.assertIn('injected post-dialogue save publish failure', status())
+            with open(post_save_path, 'rb') as stream:
+                self.assertEqual(stream.read(), before_post_doc)
+            stage('post_dialogue_save_fault')
+            act('Save journey')
+            wait_status('Journey saved')
+            post_document = json.loads(
+                placed_checkpoint.read_payload(post_save_path).decode('utf-8'))
+            self.assertEqual(post_document['identity']['target'], [309, 51])
+            self.assertEqual(len(post_document['identity']['entry_point']['name']),
+                             len('L1_2_e_L1_3'))
+            self.assertEqual([post_document['walker']['x'],
+                              post_document['walker']['y']], post_save_xy)
+            self.assertEqual(created[0].target, (289, 59))
+            stage('post_dialogue_save')
+            # Change position, then Load the exact closed post-dialogue document.
+            depart_ground = ground_choice(distance=10)
+            click_ground(depart_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion('REACHED')
+            act('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             post_save_xy)
+            self.assertEqual(dict(created[0].committed), post_committed)
+            self.assertEqual(list(created[0].quest_requests), post_requests)
+            self.assertIsNone(created[0].view)
+            self.assertNotEqual((panel.journey_motion or {}).get('state'),
+                                'MOVING')
+            stage('post_dialogue_load')
+            click_marker(priest)
+            wait_page(5224)
+            pick(created[0].view['selectable_keys'][0])
+            dismiss_deadline = time.monotonic() + 5.0
+            while created[0].view is not None and time.monotonic() < dismiss_deadline:
+                act('Dismiss')
+                panel.update()
+                time.sleep(0.02)
+            self.assertIsNone(created[0].view)
+            stage('post_dialogue_reply')
             # Leave interaction reach before starting the stopped approach.
             depart_ground = ground_choice(distance=10)
             click_ground(depart_ground, label)
@@ -6365,6 +6437,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_status('Journey actor moving')
             wait_motion_index(1)
             act('Stop')
+            set_journey_path(actor_save_path)
             act('Load journey')
             self.assertIn('Journey loaded', status())
             self.assertEqual([created[0].walker.x, created[0].walker.y],

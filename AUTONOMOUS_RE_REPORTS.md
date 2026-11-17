@@ -1,20 +1,20 @@
-<!-- re-reports {"cycle_id":"RE-C283","revision":1,"review_baseline":2112,"N":3,"latest_review":"reviews/review-RE-C282-r2-close.md"} -->
+<!-- re-reports {"cycle_id":"RE-C284","revision":1,"review_baseline":2113,"N":3,"latest_review":"reviews/review-RE-C283-r1-close.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C283 r1/G5/N3 — moving-actor position snapshot; baseline2112;
-next2113; review by2115 before2116.
+RE-C284 r1/G5/N3 — closed post-dialogue journey snapshot; baseline2113;
+next2114; review by2116 before2117.
 
-<!-- re-start {"iteration": 2113, "iteration_id": "Iteration2113", "cycle_id": "RE-C283", "started_utc": "2026-11-17T19:40:46.150597+00:00"} -->
+<!-- re-start {"iteration": 2114, "iteration_id": "Iteration2114", "cycle_id": "RE-C284", "started_utc": "2026-11-17T20:23:17.858878+00:00"} -->
 
-<!-- re-report {"iteration": 2113, "iteration_id": "Iteration2113", "cycle_id": "RE-C283", "outcome": "completed", "body_sha256": "aaf6a65a3d6b70a7a666d9eb15957804366150b3d36b846f0da29a101fe40934"} -->
-# Iteration2113 — Actor-moving journey snapshot
+<!-- re-report {"iteration": 2114, "iteration_id": "Iteration2114", "cycle_id": "RE-C284", "outcome": "completed", "body_sha256": "1bd648805214ddab0bafa6cb45a0080fa471deb3675eb695c26e7850d5d9b820"} -->
+# Iteration2114 — Closed post-dialogue journey snapshot
 
-`journey_save` now admits a MOVING `actor` route alongside the existing moving ground route, while still refusing other moving route kinds. The save is the same earned journey walker document: current presented position, committed progress, owner/resources/session; no callback, target route or motion promise is serialized.
+The journey Save now derives a validated packaged destination identity from the adopted l1_2 entry. It accepts either the entry target or a target that is currently one of this scene's speaker rows, and always serializes the packaged destination target with the live walker position. Load applies the same narrower rule: same adopted entry plus destination or current speaker target; an arbitrary same-level target is refused.
 
-The held journey saved at3690,487 during the priest approach. A one-shot `placed_checkpoint.os.replace` fault left the target sentinel bytes unchanged and preserved the same actor token, `after#30`, index8, position and receiver; the callable was restored before raising. The immediate retry wrote the `calculated-placed-journey-walk-closed-progress-v1` document with walker3690,487, and the unchanged live token continued to offered page5224.
+After consuming the priest's offered reply and closing the page, the live target was289,59 and the walker3546,487. A one-shot `placed_checkpoint.os.replace` fault left the C284 sentinel bytes unchanged; the immediate retry wrote the supported journey profile with identity target309,51, validated `L1_2_e_L1_3` entry and walker3546,487, plus the live committed/requests state. After a ground route changed position, Load restored3546,487 with identical committed and quest_requests, no page and no MOVING token; an actual priest approach then opened page5224 and consumed another offered reply.
 
-A separate approach was stopped and the saved document loaded. Opening that actor page had legitimately changed the session target to the selected speaker at289,59, while the document still identified the destination by its adopted packaged entry `L1_2_e_L1_3`; `walk_load_journey_position` now accepts that identical adopted entry as destination identity (mismatched entry geometry is still refused). Load restored3690,487 with no stale page or automatic motion, and a later actual approach opened page5224 and consumed an offered reply. The open-page Save refusal, ground Save, Stop and Restart/fresh behavior remained intact.
+The same held scenario retained the C283 actor-moving Save/writer fault/page5224/stopped Load, C278 ground Save and Stop, and the open-page Save refusal. One held journey OK299.917s; returned-commander persistence OK71.688s. `test_zzz_guardian_resume` still fails its pre-existing immediate actor-open/fault expectations because supported routes move asynchronously; the temporary test-only timing edits were reverted and are not claimed.
 
-Stages: `runs/c255-acq-20261117T193548Z-16328-880600/exit-marker-shots/stages.json` SHA256 `a99caffa389fb62bfb262dbfbd8c345a2269773a77ba3dd42cbc43812167c1ac`. One held journey OK267.696s, including the C278 ground moving Save and C274 consumer. PORT_ONLY finite checkpoint; no native movement/world-save parity. Full suite not rerun. UNMEASURED.
+Stages: `runs/c255-acq-20261117T200237Z-14532-250400/exit-marker-shots/stages.json` SHA256 `44e5ab0d213a1f88dc4f24011bc15c788ecf21ca8e50285c1fef63b8d19d95f1`. PORT_ONLY finite checkpoint; unsupported-entry/profile not independently exercised; no native save/world parity. Full suite not rerun. UNMEASURED.
 <!-- /re-report -->

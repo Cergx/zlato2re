@@ -1824,6 +1824,26 @@ class PlacedTerminalSession(PlacedSession):
         self._journey_origin_start = tuple(stored['origin']['start'])
         return decoded['committed']
 
+    def _journey_snapshot_identity(self):
+        """Packaged l1_2 entry identity for a live entry or speaker target."""
+        if (self.level.casefold() != 'l1_2'
+                or self.entry_point is None):
+            raise PlacedSessionRefused(
+                'the walk journey save requires the earned l1_2 entry state')
+        entry = dict(self.entry_point)
+        expected = self._journey_walk_identity({
+            'level': 'l1_2',
+            'target': [entry['x'], entry['y']],
+            'entry_point': entry})
+        if tuple(self.target) == tuple(expected['target']):
+            return expected
+        if any(tuple(row['position']) == tuple(self.target)
+               for row in self.speaker_rows()):
+            return expected
+        raise PlacedSessionRefused(
+            'the walk journey save requires the adopted entry or a current '
+            'speaker target')
+
     def walk_save_journey_position(self, target):
         """Save exact destination XY, carried progress and the l1_3 Restart origin."""
         if not getattr(self, 'walk_mode', False):
@@ -1831,11 +1851,7 @@ class PlacedTerminalSession(PlacedSession):
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot save while a page is open; dismiss it first')
-        if (self.level.casefold() != 'l1_2'
-                or tuple(self.target) != (309, 51)
-                or self.entry_point is None):
-            raise PlacedSessionRefused(
-                'the walk journey save requires the earned l1_2 entry state')
+        identity = self._journey_snapshot_identity()
         if self._checkpoint_profile(require_owner=True) != 'journey':
             raise PlacedSessionRefused(
                 'the walk journey save requires the earned destination journey')
@@ -1850,9 +1866,9 @@ class PlacedTerminalSession(PlacedSession):
         if diary is None:
             raise PlacedSessionRefused(
                 'the journey save needs one installed calculated diary')
-        identity = dict(self.identity())
+        identity = dict(identity)
         identity['entry_point'] = dict(self.entry_point)
-        walker = {'level': self.level, 'target': list(self.target),
+        walker = {'level': self.level, 'target': list(identity['target']),
                   'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_journey_walk_checkpoint(
@@ -1976,9 +1992,12 @@ class PlacedTerminalSession(PlacedSession):
         origin = self.journey_walk_origin()
         same_entry = (self.entry_point is not None
                       and self.entry_point == identity['entry_point'])
+        speaker_target = (same_entry
+                          and any(tuple(row['position']) == tuple(self.target)
+                                  for row in self.speaker_rows()))
         at_destination = (identity['level'].casefold() == self.level.casefold()
                           and (tuple(identity['target']) == tuple(self.target)
-                               or same_entry))
+                               or speaker_target))
         at_origin = (origin['level'].casefold() == self.level.casefold()
                      and tuple(origin['target']) == tuple(self.target))
         if not (at_destination or at_origin):
