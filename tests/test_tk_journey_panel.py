@@ -2237,6 +2237,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             with open(duplicate_path, 'w', encoding='utf-8') as stream:
                 json.dump(duplicate_doc, stream, sort_keys=True,
                           ensure_ascii=False)
+            with open(duplicate_path, 'rb') as stream:
+                duplicate_bytes = stream.read()
+            saved_paid_identity = placed_checkpoint.read_paid_l10_identity(
+                placed_checkpoint.read_payload(paid_path))
             path_entry = find_entries(panel)[0]
             path_entry.delete(0, 'end')
             path_entry.insert(0, duplicate_path)
@@ -2250,6 +2254,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIs(panel.winfo_children()[0].image, duplicate_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
                              duplicate_choices)
+            with open(duplicate_path, 'rb') as stream:
+                self.assertEqual(stream.read(), duplicate_bytes)
             path_entry.delete(0, 'end')
             path_entry.insert(0, paid_path)
             act('Load journey')
@@ -2258,8 +2264,16 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(reloaded['walker']['level'], 'l10_2')
             reloaded_rows = [(row['reference'], row['amount'])
                              for row in created[0]._inventory_rows()]
-            self.assertEqual(sorted(reloaded_rows),
-                             sorted([(812, 995), (532, 1)]))
+            from collections import Counter
+            self.assertEqual(Counter(reloaded_rows),
+                             Counter({(812, 995): 1, (532, 1): 1}))
+            for key in ('level', 'target', 'seed', 'area_key'):
+                self.assertEqual(reloaded['identity'].get(key),
+                                 saved_paid_identity['identity'].get(key))
+            self.assertEqual([reloaded['walker']['x'],
+                              reloaded['walker']['y']],
+                             [saved_paid_identity['walker']['x'],
+                              saved_paid_identity['walker']['y']])
             _choose_actor(panel, 'L10.P543_Anarchists_Agent')
             act('Go to selected actor')
             wait_page(7741)
@@ -2269,9 +2283,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             nonpayment_buttons[1].invoke()
             panel.update()
             after_nonpayment = snapshot()
-            after_rows = {(row['reference'], row['amount'])
-                          for row in created[0]._inventory_rows()}
-            self.assertEqual(after_rows, loaded_rows)
+            after_rows = Counter(
+                (row['reference'], row['amount'])
+                for row in created[0]._inventory_rows())
+            self.assertEqual(after_rows, Counter(loaded_rows))
             self.assertEqual(created[0].script_owners.get(
                 'L10.P543_Anarchists_Agent'), recipient)
             self.assertEqual(after_nonpayment['current_owner'],
