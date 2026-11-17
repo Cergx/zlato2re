@@ -6312,27 +6312,28 @@ class TestTkJourneyPanel(unittest.TestCase):
                              stopped_exit_xy)
             self.assertEqual(created[0].level, 'l1_2')
             stage('exit_approach_stopped')
-            real_exit_select = created[0].walk_exit_select
+            before_plan_fault = receiver()
+            failed_token = panel.journey_motion
+            real_exit_rows = created[0].exit_rows
 
-            def fail_exit_select(*args, **kwargs):
-                created[0].walk_exit_select = real_exit_select
-                raise OSError('injected exit approach handoff failure')
+            def fail_exit_rows(*args, **kwargs):
+                result = real_exit_rows(*args, **kwargs)
+                created[0].exit_rows = real_exit_rows
+                raise OSError('injected exit approach planning failure')
+                return result
 
-            created[0].walk_exit_select = fail_exit_select
+            created[0].exit_rows = fail_exit_rows
             try:
                 act('Approach selected exit')
-                deadline = time.monotonic() + 60.0
-                while (time.monotonic() < deadline
-                       and 'handoff refused' not in status()):
-                    panel.update()
-                    time.sleep(0.02)
             finally:
-                created[0].walk_exit_select = real_exit_select
-            self.assertIs(created[0].walk_exit_select, real_exit_select)
-            self.assertIn('injected exit approach handoff failure', status())
+                created[0].exit_rows = real_exit_rows
+            self.assertIs(created[0].exit_rows, real_exit_rows)
+            self.assertIn('injected exit approach planning failure', status())
             self.assertEqual(created[0].level, 'l1_2')
+            self.assertIs(panel.journey_motion, failed_token)
             self.assertEqual(panel.journey_motion['state'], 'STOPPED')
-            stage('exit_handoff_fault')
+            self.assertEqual(receiver(), before_plan_fault)
+            stage('exit_planning_fault')
             act('Approach selected exit')
             deadline = time.monotonic() + 60.0
             while time.monotonic() < deadline and created[0].level != 'l1_1':
