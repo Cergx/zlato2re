@@ -4661,6 +4661,386 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original_mainloop
 
+    @unittest.skipUnless(GATE, 'real-Tk actor markers require ZLATO2RE_TK_UI=1')
+    def test_zzzzzzzzzz_actor_markers(self):
+        from unittest import mock
+        from PIL import ImageGrab
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        out_dir = os.path.join(_acquisition(), 'actor-marker-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture_session(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def snapshot():
+            buf = io.StringIO()
+            created[0].print_inspect(buf)
+            return json.loads(buf.getvalue())
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in child.cget('text').lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def work_area():
+            class RECT(ctypes.Structure):
+                _fields_ = [('left', ctypes.c_long), ('top', ctypes.c_long),
+                            ('right', ctypes.c_long), ('bottom', ctypes.c_long)]
+            rect = RECT()
+            if not ctypes.windll.user32.SystemParametersInfoW(
+                    0x0030, 0, ctypes.byref(rect), 0):
+                raise AssertionError('SPI_GETWORKAREA failed')
+            return [rect.left, rect.top, rect.right, rect.bottom]
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before actor marker launch')
+            find_text(root, 'Open calculated journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+
+            def gate(label):
+                _probe_gate(self, label + ': before lift')
+                panel.lift()
+                _probe_gate(self, label + ': before focus_force')
+                panel.focus_force()
+                _probe_gate(self, label + ': before Tcl focus')
+                panel.tk.call('focus', '-force', panel._w)
+                root.update()
+                panel.update()
+                _probe_gate(self, label + ': after focus before foreground')
+                hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                if ctypes.windll.user32.GetForegroundWindow() != hwnd:
+                    self.fail('%s: journey window is not foreground' % label)
+                _probe_gate(self, label + ': after foreground before effect')
+
+            work = work_area()
+            panel.update_idletasks()
+            width = min(1000, work[2] - work[0])
+            height = min(990, work[3] - work[1])
+            gate('before marker panel placement')
+            panel.geometry('%dx%d+%d+%d' % (width, height, work[0], work[1]))
+            panel.update()
+            work = work_area()
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, 'no button %r' % text)
+                button.invoke()
+                panel.update()
+
+            def find_exit_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if any('tg_' in value for value in values):
+                            return child
+                    found = find_exit_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
+            def choose_exit(needle):
+                combo = find_exit_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if needle in value)
+                gate('before exit current %s' % needle)
+                combo.current(index)
+                gate('before exit event %s' % needle)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def choices():
+                frames = [c for c in panel.winfo_children()
+                          if c.winfo_class() == 'Frame']
+                return [c for c in frames[-1].winfo_children()
+                        if c.winfo_class() == 'Button']
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                buttons = choices()
+                gate('before reply %s' % key)
+                buttons[keys.index(key)].invoke()
+                panel.update()
+
+            def markers():
+                panel.update_idletasks()
+                panel.update()
+                return list(getattr(panel, 'journey_markers', ()))
+
+            def marker_center(marker):
+                box = marker['box']
+                return ((box[0] + box[2]) // 2, (box[1] + box[3]) // 2)
+
+            def click_marker(marker):
+                label = panel.winfo_children()[0]
+                image = label.image
+                offset_x = max(0, (label.winfo_width() - image.width()) // 2)
+                offset_y = max(0, (label.winfo_height() - image.height()) // 2)
+                x, y = marker_center(marker)
+                gate('before marker click %s' % marker['person_id'])
+                label.event_generate('<Button-1>', x=offset_x + x,
+                                     y=offset_y + y)
+                panel.update()
+
+            def shot(name):
+                time.sleep(0.15)
+                gate('before capture %s' % name)
+                panel.update_idletasks()
+                panel.update()
+                x, y = panel.winfo_rootx(), panel.winfo_rooty()
+                w, h = panel.winfo_width(), panel.winfo_height()
+                ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
+                    os.path.join(out_dir, name + '.png'))
+
+            stages = []
+
+            def stage(name):
+                session = created[0]
+                label = panel.winfo_children()[0]
+                current_markers = markers()
+                item = {
+                    'stage': name,
+                    'level': session.level,
+                    'page': None if session.view is None else
+                            session.view['phrase_key'],
+                    'walker': [session.walker.x, session.walker.y],
+                    'committed': dict(session.committed),
+                    'owner': sorted([row['reference'], row['amount']]
+                                    for row in (session._inventory_rows()
+                                                if session.hero_owner else [])),
+                    'diary': None if getattr(session, 'calculated_diary', None)
+                             is None else [root.key for root in
+                                           session.calculated_diary.roots],
+                    'markers': [{'person_id': marker['person_id'],
+                                 'position': marker['position'],
+                                 'box': marker['box']}
+                                for marker in current_markers],
+                    'image_size': [label.image.width(), label.image.height()],
+                    'label_size': [label.winfo_width(), label.winfo_height()],
+                    'photo': str(label.image),
+                    'choices': [child.winfo_id() for child in choices()],
+                    'work_area': list(work),
+                }
+                stages.append(item)
+                with open(os.path.join(out_dir, 'stages.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump({'stages': stages}, stream, ensure_ascii=False,
+                              indent=1, sort_keys=True)
+                return item
+
+            def core(record):
+                copied = dict(record)
+                copied.pop('stage', None)
+                return copied
+
+            gate('before marker start')
+            self.assertIn('x=3354 y=643', status())
+            current = markers()
+            self.assertGreaterEqual(len(current), 3)
+            kotar = next(marker for marker in current
+                         if marker['person_id'] == 'L1_3.P1_Kotar')
+            image_width, image_height = panel.journey_image_size
+            for marker in current:
+                self.assertTrue(0 <= marker['box'][0] < marker['box'][2]
+                                < image_width)
+                self.assertTrue(0 <= marker['box'][1] < marker['box'][3]
+                                < image_height)
+                self.assertTrue(0 <= marker['label_box'][0]
+                                < marker['label_box'][2] < image_width)
+                self.assertTrue(0 <= marker['label_box'][1]
+                                < marker['label_box'][3] < image_height)
+            stage('start')
+            shot('01-markers')
+            # Outside-marker click must not move or open.
+            label = panel.winfo_children()[0]
+            before_outside = snapshot()
+            gate('before outside marker click')
+            label.event_generate('<Button-1>', x=1, y=1)
+            panel.update()
+            self.assertIn('Journey marker refused', status())
+            self.assertEqual(snapshot(), before_outside)
+            # A reached action fault restores the exact callable and live boundary.
+            before_fault = stage('before_fault')
+            real_go = created[0].walk_go
+
+            def fail_after_go(*args, **kwargs):
+                real_go(*args, **kwargs)
+                created[0].walk_go = real_go
+                raise OSError('injected marker action failure')
+
+            created[0].walk_go = fail_after_go
+            try:
+                click_marker(kotar)
+            finally:
+                created[0].walk_go = real_go
+            self.assertIs(created[0].walk_go, real_go)
+            self.assertIn('injected marker action failure', status())
+            self.assertEqual(core(stage('after_fault')), core(before_fault))
+            shot('02-marker-fault')
+            click_marker(kotar)
+            self.assertIn('page=16546', status())
+            stage('kotar_page')
+            shot('03-kotar-page')
+            open_before = stage('open_page_before')
+            other = next(marker for marker in markers()
+                         if marker['person_id'] != 'L1_3.P1_Kotar')
+            click_marker(other)
+            self.assertIn('Journey marker refused', status())
+            self.assertEqual(core(stage('open_page_after')), core(open_before))
+            pick(13649)
+            pick(15021)
+            pick(13699)
+            self.assertIsNone(created[0].view)
+            self.assertIn([1019, 1], [[row['reference'], row['amount']]
+                                      for row in created[0]._inventory_rows()])
+            self.assertEqual(created[0].committed.get('Kotar_povtor'), 1.0)
+            self.assertEqual(created[0].calculated_diary.roots[0].key, 482)
+            stage('kotar_earned')
+            act('Inventory')
+            self.assertIn('reference=1019', status())
+            act('Journal')
+            self.assertIn('root key=482', status())
+            shot('04-kotar-earned')
+            choose_exit('tg_exit_L1_2.scr')
+            act('Take selected exit')
+            self.assertEqual(created[0].level, 'l1_2')
+            stage('arrived_l1_2')
+            self.assertTrue(markers())
+            # Ambiguous marker boxes are rejected, not first-selected.
+            boxes = markers()
+            ambiguous = None
+            for i, left in enumerate(boxes):
+                for right in boxes[i + 1:]:
+                    if (left['box'][0] <= right['box'][2]
+                            and right['box'][0] <= left['box'][2]
+                            and left['box'][1] <= right['box'][3]
+                            and right['box'][1] <= left['box'][3]):
+                        ambiguous = (left, right)
+                        break
+                if ambiguous is not None:
+                    break
+            self.assertIsNotNone(ambiguous)
+            intersect_x = ((max(ambiguous[0]['box'][0], ambiguous[1]['box'][0])
+                            + min(ambiguous[0]['box'][2], ambiguous[1]['box'][2])) // 2)
+            intersect_y = ((max(ambiguous[0]['box'][1], ambiguous[1]['box'][1])
+                            + min(ambiguous[0]['box'][3], ambiguous[1]['box'][3])) // 2)
+            label = panel.winfo_children()[0]
+            offset_x = max(0, (label.winfo_width() - label.image.width()) // 2)
+            offset_y = max(0, (label.winfo_height() - label.image.height()) // 2)
+            before_ambiguous = snapshot()
+            gate('before ambiguous marker click')
+            label.event_generate('<Button-1>', x=offset_x + intersect_x,
+                                 y=offset_y + intersect_y)
+            panel.update()
+            self.assertIn('ambiguous actor markers', status())
+            self.assertEqual(snapshot(), before_ambiguous)
+            priest = next(marker for marker in markers()
+                          if marker['person_id'] == 'L0.P741_priest1')
+            click_marker(priest)
+            self.assertIn('page=5224', status())
+            stage('priest_page')
+            shot('05-priest-page')
+            pick(created[0].view['selectable_keys'][0])
+            self.assertEqual(created[0].committed.get('Kotar_povtor'), 1.0)
+            self.assertIn([1019, 1], [[row['reference'], row['amount']]
+                                      for row in created[0]._inventory_rows()])
+            shot('06-priest-reply')
+            act('Restart')
+            self.assertIn('x=3354 y=643', status())
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed, {})
+            fresh = next(marker for marker in markers()
+                         if marker['person_id'] == 'L1_3.P1_Kotar')
+            click_marker(fresh)
+            self.assertIn('page=16546', status())
+            fresh_offers = list(created[0].view['selectable_keys'])
+            self.assertTrue(fresh_offers)
+            pick(fresh_offers[0])
+            self.assertNotEqual(created[0].view, None)
+            stage('fresh_play')
+            shot('07-fresh-play')
+            panel.destroy()
+            root.destroy()
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before Toplevel creation')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before Toplevel focus_force')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop',
+                                   autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture_session):
+                            input_play.play(scene, scale=7, levels_pak=levels,
+                                            scripts_pak=scripts,
+                                            persons_pak=persons,
+                                            sdb_pak=sdb, dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess

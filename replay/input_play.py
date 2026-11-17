@@ -5196,6 +5196,44 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         session = panel['session']
         frame = compose(session.walk_scene, session.walker, sprite, scale=5)
+        from PIL import ImageDraw
+        from ui_font import ui_font
+        draw = ImageDraw.Draw(frame)
+        marker_font = ui_font(10)
+        markers = []
+        rows = session.speaker_rows()
+        for row in rows:
+            world_x = row['position'][0] * 12 + 6
+            world_y = row['position'][1] * 9 + 4
+            image_x, image_y = world_x // 5, world_y // 5
+            radius = 8
+            box = [max(0, image_x - radius), max(0, image_y - radius),
+                   min(frame.width - 1, image_x + radius),
+                   min(frame.height - 1, image_y + radius)]
+            draw.rectangle(box, outline=(255, 170, 40), width=2)
+            label_text = row['display_name'][:28]
+            text_width = draw.textlength(label_text, font=marker_font)
+            text_x = box[2] + 2
+            if text_x + text_width > frame.width - 1:
+                text_x = box[0] - 2 - text_width
+            text_x = max(0, min(int(text_x), int(frame.width - 1 - text_width)))
+            text_y = max(0, min(image_y - 7, frame.height - 12))
+            text_box = draw.textbbox((text_x, text_y), label_text,
+                                     font=marker_font)
+            draw.rectangle([text_box[0] - 1, text_box[1] - 1,
+                            min(frame.width - 1, text_box[2] + 1),
+                            min(frame.height - 1, text_box[3] + 1)],
+                           fill=(16, 16, 16))
+            draw.text((text_x, text_y), label_text, fill=(255, 220, 150),
+                      font=marker_font)
+            markers.append({'person_id': row['person_id'],
+                            'position': list(row['position']),
+                            'box': box, 'label': label_text,
+                            'label_box': [int(text_box[0]), int(text_box[1]),
+                                          int(text_box[2]), int(text_box[3])]})
+        panel['markers'] = markers
+        panel['window'].journey_markers = markers
+        panel['window'].journey_image_size = (frame.width, frame.height)
         view = session.view
         status = session.walk_status()
         if panel.get('actor_selector') is not None:
@@ -5627,14 +5665,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Journey actor selected: %s at %d,%d'
             % (row['display_name'], row['position'][0], row['position'][1]))
 
-    def journey_go_selected_actor():
+    def journey_go_actor_choice(choice):
         session = journey_panel['session']
         if session is None:
             return
-        choice = journey_panel.get('actor_choice')
         if not isinstance(choice, dict):
             journey_panel['status'].configure(
                 text='Journey actor refused: select a current-scene actor row')
+            return
+        if session.view is not None:
+            journey_panel['status'].configure(
+                text='Journey actor refused: dismiss the open page first')
             return
         out = io.StringIO()
         keys = ('level', 'target', 'area_key', 'seed', 'entry_point',
@@ -5680,6 +5721,56 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Journey actor refused: %s' % exc)
             return
         render_journey_panel()
+
+    def journey_go_selected_actor():
+        journey_go_actor_choice(journey_panel.get('actor_choice'))
+
+    def journey_marker_click(event):
+        session = journey_panel['session']
+        if session is None:
+            return
+        if session.view is not None:
+            journey_panel['status'].configure(
+                text='Journey marker refused: dismiss the open page first')
+            return
+        label = journey_panel.get('image_label')
+        markers = journey_panel.get('markers') or ()
+        if label is None or not markers:
+            journey_panel['status'].configure(
+                text='Journey marker refused: no current actor markers')
+            return
+        image = getattr(label, 'image', None)
+        if image is None:
+            journey_panel['status'].configure(
+                text='Journey marker refused: no current marker image')
+            return
+        offset_x = max(0, (label.winfo_width() - image.width()) // 2)
+        offset_y = max(0, (label.winfo_height() - image.height()) // 2)
+        image_x = int(event.x) - offset_x
+        image_y = int(event.y) - offset_y
+        hits = [marker for marker in markers
+                if (marker['box'][0] <= image_x <= marker['box'][2]
+                    and marker['box'][1] <= image_y <= marker['box'][3])]
+        if len(hits) != 1:
+            journey_panel['status'].configure(
+                text=('Journey marker refused: no actor marker at %d,%d'
+                      % (image_x, image_y) if not hits else
+                      'Journey marker refused: ambiguous actor markers at %d,%d'
+                      % (image_x, image_y)))
+            return
+        marker = hits[0]
+        rows = session.speaker_rows()
+        matches = [row for row in rows
+                   if row['person_id'] == marker['person_id']
+                   and list(row['position']) == list(marker['position'])]
+        if len(matches) != 1:
+            journey_panel['status'].configure(
+                text='Journey marker refused: actor row is no longer current')
+            return
+        journey_panel['actor_choice'] = {
+            'person_id': matches[0]['person_id'],
+            'position': list(matches[0]['position'])}
+        journey_go_actor_choice(journey_panel['actor_choice'])
 
     def journey_list_speakers():
         session = journey_panel['session']
@@ -5945,8 +6036,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_dismiss).pack(side='left')
         tkinter.Button(actions, text='Restart',
                        command=journey_restart).pack(side='left')
+        label.bind('<Button-1>', journey_marker_click)
         journey_panel.update({'window': window, 'session': session,
-                              'label': label, 'status': status,
+                              'label': label, 'image_label': label,
+                              'status': status,
                               'choices': choices, 'speaker_var': speaker_var,
                               'path_var': path_var, 'exit_var': exit_var,
                               'item_var': item_var, 'last_exit': None,
