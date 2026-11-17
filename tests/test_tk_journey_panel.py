@@ -5157,6 +5157,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         import input_play
         import placed_terminal
         import scene_render
+        import placed_checkpoint
 
         out_dir = os.path.join(_acquisition(), 'exit-marker-shots')
         os.makedirs(out_dir, exist_ok=True)
@@ -5375,6 +5376,14 @@ class TestTkJourneyPanel(unittest.TestCase):
                                                                    session.walker.y]:
                         return candidate
                 return None
+
+            def set_journey_path(path):
+                entry = next(child for frame in panel.winfo_children()
+                             for child in frame.winfo_children()
+                             if child.winfo_class() == 'Entry')
+                entry.delete(0, 'end')
+                entry.insert(0, path)
+                panel.update()
 
             def find_blocked_choice():
                 session = created[0]
@@ -5704,6 +5713,19 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([created[0].walker.x, created[0].walker.y],
                              initial_xy)
             stage('scheduling_refused')
+            unsupported_path = os.path.join(out_dir, 'c278-unsupported.journey')
+            set_journey_path(unsupported_path)
+            unsupported_ground = ground_choice(distance=2)
+            click_ground(unsupported_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            unsupported_token = panel.journey_motion
+            act('Save journey')
+            self.assertIn('earned l1_2 entry state', status())
+            self.assertIs(panel.journey_motion, unsupported_token)
+            self.assertEqual(unsupported_token['state'], 'MOVING')
+            stage('unsupported_profile_save_refused')
+            act('Stop')
             first_ground = ground_choice(distance=4)
             click_ground(first_ground, label)
             wait_status('Journey ground moving')
@@ -5785,8 +5807,6 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Step up')
             self.assertIn('stop the active ground route first', status())
             act('Open / nearest speaker')
-            self.assertIn('stop the active ground route first', status())
-            act('Save journey')
             self.assertIn('stop the active ground route first', status())
             act('Load journey')
             self.assertIn('stop the active ground route first', status())
@@ -6064,6 +6084,64 @@ class TestTkJourneyPanel(unittest.TestCase):
                              handoff_ground['endpoint'])
             stage('ground_l1_2')
             shot('02b-arrived-l1_2-ground')
+            # Save the last presented intermediate position during a live route.
+            save_path = os.path.join(out_dir, 'c278-moving.journey')
+            with open(save_path, 'wb') as stream:
+                stream.write(b'C278-SENTINEL')
+            set_journey_path(save_path)
+            save_ground = ground_choice(distance=3)
+            click_ground(save_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            save_token = panel.journey_motion
+            save_index = save_token['index']
+            save_xy = [created[0].walker.x, created[0].walker.y]
+            with open(save_path, 'rb') as stream:
+                before_save_doc = stream.read()
+            self.assertEqual(before_save_doc, b'C278-SENTINEL')
+            real_replace = placed_checkpoint.os.replace
+            replace_calls = {'count': 0}
+
+            def fail_save_replace(source, target):
+                replace_calls['count'] += 1
+                if replace_calls['count'] == 1:
+                    placed_checkpoint.os.replace = real_replace
+                    raise OSError('injected save publish failure')
+                return real_replace(source, target)
+
+            placed_checkpoint.os.replace = fail_save_replace
+            try:
+                act('Save journey')
+            finally:
+                placed_checkpoint.os.replace = real_replace
+            self.assertIs(placed_checkpoint.os.replace, real_replace)
+            self.assertIn('injected save publish failure', status())
+            with open(save_path, 'rb') as stream:
+                self.assertEqual(stream.read(), before_save_doc)
+            self.assertIs(panel.journey_motion, save_token)
+            self.assertEqual(save_token['state'], 'MOVING')
+            self.assertIsNotNone(save_token['after_id'])
+            self.assertEqual([created[0].walker.x, created[0].walker.y], save_xy)
+            stage('save_fault')
+            act('Save journey')
+            self.assertIn('Journey saved', status())
+            with open(save_path, 'rb') as stream:
+                saved_bytes = stream.read()
+            self.assertNotEqual(saved_bytes, before_save_doc)
+            saved_profile = placed_checkpoint.document_profile(
+                placed_checkpoint.read_payload(save_path))
+            self.assertIs(panel.journey_motion, save_token)
+            self.assertEqual(save_token['state'], 'MOVING')
+            wait_motion_index(save_index + 1)
+            self.assertEqual(save_token['index'], save_index + 1)
+            act('Stop')
+            act('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual([created[0].walker.x, created[0].walker.y], save_xy)
+            self.assertEqual(created[0].committed.get('Kotar_povtor'), 1.0)
+            self.assertIn([1019, 1], [[row['reference'], row['amount']]
+                                      for row in created[0]._inventory_rows()])
+            stage('save_load_resume')
             current_boxes = markers()
             ambiguous = None
             for i, left in enumerate(current_boxes):
@@ -6176,6 +6254,12 @@ class TestTkJourneyPanel(unittest.TestCase):
             click_marker(priest)
             wait_page(5224)
             self.assertIn('page=5224', status())
+            with open(save_path, 'rb') as stream:
+                open_save_bytes = stream.read()
+            act('Save journey')
+            self.assertIn('cannot save while a page is open', status())
+            with open(save_path, 'rb') as stream:
+                self.assertEqual(stream.read(), open_save_bytes)
             pick(created[0].view['selectable_keys'][0])
             exit_l1_1 = next(marker for marker in markers()
                              if marker.get('kind') == 'exit'
