@@ -6315,7 +6315,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['window'].journey_actor_choice = {
                 'person_id': plan['person_id'],
                 'position': list(plan['position'])}
-        journey_publish_motion(plan, 'actor')
+        if not journey_publish_motion(plan, 'actor', previous_motion):
+            journey_panel['actor_choice'] = before_choice
+            if journey_panel.get('window') is not None:
+                journey_panel['window'].journey_actor_choice = before_choice
+            if combo is not None:
+                combo.configure(values=before_values)
+                if before_index >= 0:
+                    combo.current(before_index)
+                else:
+                    combo.set(before_value)
+            return False
+        return True
 
     def journey_ground_move(image_x, image_y):
         session = journey_panel['session']
@@ -6657,6 +6668,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         controls.pack(fill='x')
         actions = tkinter.Frame(window)
         actions.pack(fill='x')
+        motion_controls = tkinter.Frame(window)
+        motion_controls.pack(fill='x')
         choices = tkinter.Frame(window)
         choices.pack(fill='x')
         tkinter.Entry(path_controls, textvariable=path_var, width=54).pack(side='left')
@@ -6675,10 +6688,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_list_exits).pack(side='left')
         tkinter.Button(exit_controls, text='Take selected exit',
                        command=journey_take_exit).pack(side='left')
-        tkinter.Button(exit_controls, text='Approach selected exit',
-                       command=journey_exit_approach).pack(side='left')
-        tkinter.Button(exit_controls, text='Stop',
+        tkinter.Button(motion_controls, text='Stop',
                        command=journey_stop_motion).pack(side='left')
+        tkinter.Button(motion_controls, text='Approach selected exit',
+                       command=journey_exit_approach).pack(side='left')
         tkinter.Button(exit_controls, text='Step up',
                        command=lambda: journey_step(0, -1)).pack(side='left')
         tkinter.Button(exit_controls, text='Step left',

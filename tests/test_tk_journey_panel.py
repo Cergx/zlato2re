@@ -5368,6 +5368,23 @@ class TestTkJourneyPanel(unittest.TestCase):
                 combo.event_generate('<<ComboboxSelected>>')
                 panel.update()
 
+            def choose_actor(person=None):
+                combo = find_actor_combo(panel)
+                values = [str(value) for value in combo['values']]
+                if person is not None:
+                    matches = [i for i, value in enumerate(values)
+                               if person in value]
+                    index = matches[0] if matches else next(
+                        i for i, value in enumerate(values)
+                        if 'L0.P741_priest1' not in value)
+                else:
+                    index = next(i for i, value in enumerate(values)
+                                 if 'L0.P741_priest1' not in value)
+                gate('before select actor %s' % person)
+                combo.current(index)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
             def markers():
                 panel.update_idletasks()
                 panel.update()
@@ -6337,8 +6354,47 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_motion('REACHED')
             self.assertIsNone(created[0].view)
             stage('actor_retarget_ground')
-            # Approach the selected actor again through its marker after the
-            # ground retarget; actor Go is exercised by C271/C272.
+            # Selected-actor Go replaces an active ground route; a failed
+            # replacement preserves the old token and selection, then retries.
+            replacement_ground = ground_choice(distance=3)
+            click_ground(replacement_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            old_ground_replacement = panel.journey_motion
+            choose_actor()
+            real_replacement_compose = input_play.compose
+            replacement_calls = {'count': 0}
+
+            def fail_replacement_prepare(*args, **kwargs):
+                replacement_calls['count'] += 1
+                if replacement_calls['count'] == 1:
+                    input_play.compose = real_replacement_compose
+                    raise OSError('injected actor replacement preparation failure')
+                return real_replacement_compose(*args, **kwargs)
+
+            input_play.compose = fail_replacement_prepare
+            try:
+                act('Go to selected actor')
+            finally:
+                input_play.compose = real_replacement_compose
+            self.assertIs(input_play.compose, real_replacement_compose)
+            self.assertGreaterEqual(replacement_calls['count'], 1)
+            self.assertIs(panel.journey_motion, old_ground_replacement)
+            self.assertEqual(old_ground_replacement['state'], 'MOVING')
+            self.assertIsNotNone(old_ground_replacement['after_id'])
+            stage('actor_replacement_fault')
+            act('Go to selected actor')
+            deadline = time.monotonic() + 60.0
+            while time.monotonic() < deadline and created[0].view is None:
+                panel.update()
+                time.sleep(0.02)
+            self.assertIsNotNone(created[0].view)
+            self.assertEqual(old_ground_replacement['state'], 'STOPPED')
+            replacement_page = created[0].view['phrase_key']
+            stage('actor_replacement_opened')
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
+            # Approach the selected priest again through its marker.
             click_marker(priest)
             wait_page(5224)
             self.assertIn('page=5224', status())
