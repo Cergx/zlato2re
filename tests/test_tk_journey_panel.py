@@ -5112,6 +5112,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         from automation.host_paths import resolve_host_path
         import input_play
         import placed_terminal
+        import scene_render
 
         out_dir = os.path.join(_acquisition(), 'exit-marker-shots')
         os.makedirs(out_dir, exist_ok=True)
@@ -5223,6 +5224,29 @@ class TestTkJourneyPanel(unittest.TestCase):
                 choices()[keys.index(key)].invoke()
                 panel.update()
 
+            def find_actor_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if values and not any('tg_' in value
+                                              for value in values):
+                            return child
+                    found = find_actor_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
+            def find_exit_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if any('tg_' in value for value in values):
+                            return child
+                    found = find_exit_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
             def markers():
                 panel.update_idletasks()
                 panel.update()
@@ -5281,6 +5305,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             def stage(name):
                 session = created[0]
                 current = markers()
+                actor_combo = find_actor_combo(panel)
+                exit_combo = find_exit_combo(panel)
                 item = {
                     'stage': name,
                     'level': session.level,
@@ -5307,9 +5333,35 @@ class TestTkJourneyPanel(unittest.TestCase):
                     'clicks': list(clicks),
                     'actor_choice': getattr(panel, 'journey_actor_choice', None),
                     'exit_choice': getattr(panel, 'journey_exit_choice', None),
-                    'exit_values': list(panel.journey_exit_choice.get('command', [])
-                                        if getattr(panel, 'journey_exit_choice', None)
-                                        else []),
+                    'actor_selector': {
+                        'values': list(actor_combo['values'])
+                                  if actor_combo else [],
+                        'index': actor_combo.current() if actor_combo else -1,
+                        'value': actor_combo.get() if actor_combo else '',
+                    },
+                    'exit_selector': {
+                        'values': list(exit_combo['values'])
+                                  if exit_combo else [],
+                        'index': exit_combo.current() if exit_combo else -1,
+                        'value': exit_combo.get() if exit_combo else '',
+                    },
+                    'requests': session.quest_requests,
+                    'calculated_quests': [
+                        {'key': request.key, 'child': request.child_key,
+                         'value': request.value_word, 'flag': request.flag_word}
+                        for request in getattr(session.calculated_quests,
+                                               'pending', ())],
+                    'calculated_diary': None
+                    if getattr(session, 'calculated_diary', None) is None
+                    else [{'key': root.key, 'value': root.value_word,
+                           'flag': root.flag_word,
+                           'children': list(root.children)} for root in
+                          session.calculated_diary.roots],
+                    'scene_id': id(session.walk_scene),
+                    'player_id': id(session.walker),
+                    'view_id': id(session.view),
+                    'photo_id': id(panel.winfo_children()[0].image),
+                    'choice_ids': [child.winfo_id() for child in choices()],
                     'work_area': list(work),
                 }
                 stages.append(item)
@@ -5353,25 +5405,40 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn([1019, 1], [[row['reference'], row['amount']]
                                       for row in created[0]._inventory_rows()])
             stage('earned')
+            # A nonblank existing selector selection must survive the pointer refusal.
+            exit_combo = find_exit_combo(panel)
+            values = [str(value) for value in exit_combo['values']]
+            selected_index = next(i for i, value in enumerate(values)
+                                  if 'tg_exit_L1_2.scr' in value)
+            gate('before preselected exit')
+            exit_combo.current(selected_index)
+            gate('before preselected exit event')
+            exit_combo.event_generate('<<ComboboxSelected>>')
+            panel.update()
+            self.assertIsNotNone(getattr(panel, 'journey_exit_choice', None))
             before_fault = stage('before_exit_fault')
-            self.assertIsNone(getattr(panel, 'journey_exit_choice', None))
-            real_point = created[0].exit_point
+            real_player_init = scene_render.Player.__init__
 
-            def fail_exit(*args, **kwargs):
-                real_point(*args, **kwargs)
-                created[0].exit_point = real_point
-                raise OSError('injected exit preparation failure')
+            def fail_after_destination(player_self, *args, **kwargs):
+                real_player_init(player_self, *args, **kwargs)
+                if player_self.scene.name.casefold() == 'l1_2':
+                    scene_render.Player.__init__ = real_player_init
+                    raise OSError('injected destination preparation failure')
 
-            created[0].exit_point = fail_exit
+            scene_render.Player.__init__ = fail_after_destination
             try:
                 click_marker(exit_marker)
             finally:
-                created[0].exit_point = real_point
-            self.assertIn('injected exit preparation failure', status())
+                scene_render.Player.__init__ = real_player_init
+            self.assertIs(scene_render.Player.__init__, real_player_init)
+            self.assertIn('injected destination preparation failure', status())
             after_fault = stage('after_exit_fault')
             self.assertEqual(core(after_fault), core(before_fault))
-            self.assertIsNone(getattr(panel, 'journey_exit_choice', None))
-            self.assertIsNone(getattr(panel, 'journey_actor_choice', None))
+            self.assertIsNotNone(getattr(panel, 'journey_exit_choice', None))
+            self.assertEqual(after_fault['exit_selector']['index'],
+                             before_fault['exit_selector']['index'])
+            self.assertEqual(after_fault['exit_selector']['value'],
+                             before_fault['exit_selector']['value'])
             click_marker(exit_marker)
             self.assertEqual(created[0].level, 'l1_2')
             stage('arrived_l1_2')
