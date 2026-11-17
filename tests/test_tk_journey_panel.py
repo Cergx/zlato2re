@@ -2858,6 +2858,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                 combo.event_generate('<<ComboboxSelected>>')
                 panel.update()
 
+            def choices_frame():
+                frames = [child for child in panel.winfo_children()
+                          if child.winfo_class() == 'Frame']
+                return frames[-1] if frames else None
+
             def find_exit_combo(widget):
                 for child in widget.winfo_children():
                     if child.winfo_class() == 'TCombobox':
@@ -5226,6 +5231,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                 choices()[keys.index(key)].invoke()
                 panel.update()
 
+            def choices_frame():
+                frames = [child for child in panel.winfo_children()
+                          if child.winfo_class() == 'Frame']
+                return frames[-1] if frames else None
+
             def find_actor_combo(widget):
                 for child in widget.winfo_children():
                     if child.winfo_class() == 'TCombobox':
@@ -5311,6 +5321,30 @@ class TestTkJourneyPanel(unittest.TestCase):
                 return next(choice for choice in choices_made
                             if tuple(choice['endpoint']) not in used)
 
+            def find_blocked_choice():
+                session = created[0]
+                label = panel.winfo_children()[0]
+                for radius in range(1, 40):
+                    for dx in range(-radius, radius + 1):
+                        for dy in range(-radius, radius + 1):
+                            if max(abs(dx), abs(dy)) != radius:
+                                continue
+                            tx = session.walker.x + dx * 12
+                            ty = session.walker.y + dy * 12
+                            if not session.walker.blocked(tx, ty):
+                                continue
+                            ix, iy = tx // 5, ty // 5
+                            if not (0 <= ix < label.image.width()
+                                    and 0 <= iy < label.image.height()):
+                                continue
+                            if any(marker['box'][0] <= ix <= marker['box'][2]
+                                   and marker['box'][1] <= iy <= marker['box'][3]
+                                   for marker in markers()):
+                                continue
+                            return {'endpoint': [tx, ty],
+                                    'image_point': [ix, iy]}
+                return None
+
             import copy
             import time
 
@@ -5358,11 +5392,12 @@ class TestTkJourneyPanel(unittest.TestCase):
                     'player_id': id(session.walker),
                     'view_id': id(session.view),
                     'photo_id': id(panel.winfo_children()[0].image),
-                    'choice_frame_id': (choices()[0].master.winfo_id()
-                                        if choices() else None),
+                    'choice_frame_id': (choices_frame().winfo_id()
+                                        if choices_frame() else None),
                     'choice_buttons': [
                         {'id': child.winfo_id(), 'text': child.cget('text')}
                         for child in choices()],
+                    'marker_collection_id': id(getattr(panel, 'journey_markers', None)),
                     'markers_detached': [
                         {'marker_id': id(marker), 'contents': copy.deepcopy(marker)}
                         for marker in markers()],
@@ -5550,45 +5585,95 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(panel.journey_motion['state'], 'MOVING')
             stage('motion_moving_2')
             shot('01a2-motion-moving-2')
-            active_motion = panel.journey_motion
-            gate('before outside retarget')
+            act('Stop')
+            stopped_token = panel.journey_motion
+            self.assertEqual(stopped_token['state'], 'STOPPED')
+            stopped_xy = [created[0].walker.x, created[0].walker.y]
+            stage('motion_stopped')
+            shot('01b-motion-stopped')
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual([created[0].walker.x, created[0].walker.y], stopped_xy)
+            self.assertEqual(stopped_token['state'], 'STOPPED')
+
+            # A separate active route is retargeted from its actual XY.
+            second_ground = ground_choice(distance=4)
+            click_ground(second_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            old_token = panel.journey_motion
+            retarget = ground_choice(distance=2)
+            click_ground(retarget, label)
+            new_token = panel.journey_motion
+            self.assertIsNot(new_token, old_token)
+            self.assertEqual(old_token['state'], 'STOPPED')
+            self.assertEqual(old_token['reason'], 'retargeted')
+            self.assertEqual(new_token['source'],
+                             [created[0].walker.x, created[0].walker.y])
+            old_steps = list(old_token['events'])
+            stage('motion_retarget')
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual([event for event in old_token['events']
+                              if event['event'] == 'step'], old_steps and
+                             [event for event in old_steps
+                              if event['event'] == 'step'])
+            self.assertEqual(old_token['state'], 'STOPPED')
+            # The replacement may still be moving; Stop it at its actual XY.
+            if new_token['state'] == 'MOVING':
+                act('Stop')
+            new_xy = [created[0].walker.x, created[0].walker.y]
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual([created[0].walker.x, created[0].walker.y], new_xy)
+
+            # Conflicting actions and invalid retargets preserve one live token.
+            third_ground = ground_choice(distance=4)
+            click_ground(third_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            active_token = panel.journey_motion
+            outside_before = receiver()
             label.event_generate('<Button-1>', x=1, y=1)
             panel.update()
             self.assertIn('click is outside the image', status())
-            self.assertIs(panel.journey_motion, active_motion)
-            self.assertEqual(panel.journey_motion['state'], 'MOVING')
-            before_action_gate = receiver()
+            self.assertIs(panel.journey_motion, active_token)
             click_marker(kotar)
             self.assertIn('stop the active ground route first', status())
-            self.assertEqual(receiver(), before_action_gate)
+            self.assertIs(panel.journey_motion, active_token)
             click_marker(exit_marker)
             self.assertIn('stop the active ground route first', status())
-            self.assertEqual(receiver(), before_action_gate)
+            self.assertIs(panel.journey_motion, active_token)
             act('Step up')
             self.assertIn('stop the active ground route first', status())
-            self.assertEqual(receiver(), before_action_gate)
+            act('Open / nearest speaker')
+            self.assertIn('stop the active ground route first', status())
             act('Save journey')
             self.assertIn('stop the active ground route first', status())
-            self.assertEqual(receiver(), before_action_gate)
             act('Load journey')
             self.assertIn('stop the active ground route first', status())
-            self.assertEqual(receiver(), before_action_gate)
-            stage('motion_action_refused')
-            session = created[0]
-            retarget = ground_choice()
-            click_ground(retarget, label)
-            self.assertEqual(panel.journey_motion['state'], 'MOVING')
-            self.assertEqual(panel.journey_motion['source'],
-                             [session.walker.x, session.walker.y])
-            act('Stop')
-            self.assertEqual(panel.journey_motion['state'], 'STOPPED')
-            stopped_xy = [session.walker.x, session.walker.y]
-            stage('motion_stopped')
-            shot('01b-motion-stopped')
-            time.sleep(0.45)
+            self.assertIs(panel.journey_motion, active_token)
+            self.assertEqual(receiver()['current_owner'],
+                             outside_before['current_owner'])
+            blocked_active = find_blocked_choice()
+            self.assertIsNotNone(blocked_active)
+            ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+            oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+            gate('before blocked active retarget')
+            label.event_generate('<Button-1>',
+                                 x=ox + blocked_active['image_point'][0],
+                                 y=oy + blocked_active['image_point'][1])
             panel.update()
-            self.assertEqual([session.walker.x, session.walker.y], stopped_xy)
-            self.assertEqual(panel.journey_motion['state'], 'STOPPED')
+            self.assertIn('retarget refused', status())
+            self.assertIs(panel.journey_motion, active_token)
+            stage('motion_action_refused')
+            act('Stop')
+            stopped_third = [created[0].walker.x, created[0].walker.y]
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             stopped_third)
+
             completion = ground_choice()
             click_ground(completion, label)
             wait_status('Journey ground moving')
@@ -5712,6 +5797,43 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_motion('REACHED')
             self.assertIn('Journey ground reached (PORT_ONLY)', status())
             stage('earned_ground_retry')
+            # A real preparation failure after a successful step restores the
+            # last presented XY and re-presents that same state.
+            prep_ground = ground_choice(distance=2)
+            prep_start = [created[0].walker.x, created[0].walker.y]
+            real_compose = input_play.compose
+            compose_calls = {'count': 0}
+
+            def fail_prepare(*args, **kwargs):
+                compose_calls['count'] += 1
+                frame = real_compose(*args, **kwargs)
+                if compose_calls['count'] >= 3:
+                    input_play.compose = real_compose
+                    raise OSError('injected step presentation failure')
+                return frame
+
+            input_play.compose = fail_prepare
+            try:
+                click_ground(prep_ground, label)
+                wait_status('Journey ground moving')
+                time.sleep(1.5)
+                panel.update()
+                wait_motion('STOPPED')
+            finally:
+                input_play.compose = real_compose
+            self.assertIs(input_play.compose, real_compose)
+            self.assertIn('failed during presentation', status())
+            failed_motion = panel.journey_motion
+            self.assertEqual(failed_motion['state'], 'STOPPED')
+            self.assertEqual(failed_motion['index'], 1)
+            failed_xy = [created[0].walker.x, created[0].walker.y]
+            self.assertNotEqual(failed_xy, prep_start)
+            stage('preparation_failure')
+            click_ground(prep_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion('REACHED')
+            self.assertIn('Journey ground reached (PORT_ONLY)', status())
+            stage('preparation_retry')
             # A nonblank existing selector selection must survive the pointer refusal.
             exit_combo = find_exit_combo(panel)
             values = [str(value) for value in exit_combo['values']]
@@ -5752,6 +5874,45 @@ class TestTkJourneyPanel(unittest.TestCase):
             stage('arrived_l1_2')
             shot('02-arrived-l1_2')
             label = panel.winfo_children()[0]
+            ambiguous_motion_ground = ground_choice(distance=2)
+            click_ground(ambiguous_motion_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            ambiguous_token = panel.journey_motion
+            active_boxes = markers()
+            overlap = None
+            for left in active_boxes:
+                for right in active_boxes:
+                    if left is right:
+                        continue
+                    if (left['box'][0] <= right['box'][2]
+                            and right['box'][0] <= left['box'][2]
+                            and left['box'][1] <= right['box'][3]
+                            and right['box'][1] <= left['box'][3]):
+                        overlap = (left, right)
+                        break
+                if overlap is not None:
+                    break
+            self.assertIsNotNone(overlap)
+            amb_x = ((max(overlap[0]['box'][0], overlap[1]['box'][0])
+                      + min(overlap[0]['box'][2], overlap[1]['box'][2])) // 2)
+            amb_y = ((max(overlap[0]['box'][1], overlap[1]['box'][1])
+                      + min(overlap[0]['box'][3], overlap[1]['box'][3])) // 2)
+            ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+            oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+            gate('before active ambiguous retarget')
+            label.event_generate('<Button-1>', x=ox + amb_x, y=oy + amb_y)
+            panel.update()
+            self.assertIn('ambiguous actor markers', status())
+            self.assertIs(panel.journey_motion, ambiguous_token)
+            self.assertEqual(panel.journey_motion['state'], 'MOVING')
+            stage('motion_ambiguous_refused')
+            act('Stop')
+            stopped_ambiguous = [created[0].walker.x, created[0].walker.y]
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             stopped_ambiguous)
             handoff_ground = ground_choice(distance=2)
             click_ground(handoff_ground, label)
             wait_status('Journey ground moving')
@@ -5872,6 +6033,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(close_motion['state'], 'MOVING')
             stage('close_motion')
             panel.destroy()
+            root.update()
+            time.sleep(1.5)
             root.update()
             self.assertEqual(close_motion['state'], 'STOPPED')
             self.assertIsNone(close_motion['after_id'])

@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C276","revision":1,"review_baseline":2097,"N":4,"latest_review":"reviews/review-RE-C275-r2-close.md"} -->
+<!-- re-reports {"cycle_id":"RE-C276","revision":2,"review_baseline":2098,"N":3,"latest_review":"reviews/review-RE-C276-r1.md"} -->
 
 # Active autonomous RE iteration reports
 
@@ -50,4 +50,18 @@ Ground clicks now stage the existing bounded plan and publish one panel-owned mo
 After Kotar was earned, a two-step route moved 3342→3354 before a one-shot `walk_run` wrapper restored the exact callable and raised before the second step. The product stopped at the last presented XY3354, preserved the full earned receiver (owner812/1000+1019/1, committed rows, diary482/date, requests), and fabricated no arrival. The identical ground click replanned from3354 and reached3366 exactly once. The held panel retained both exits, an after-handoff multi-step l1_2 route 3714→3726→3738, priest5224, guardian2237/2238 `CryindgGuard_povtor=3.0`, Inventory/Journal and fresh Kotar12711.
 
 Stages: `runs/c255-acq-20261117T145911Z-16568-543100/exit-marker-shots/stages.json` SHA256 `703a7f06c3669581d372c7e4bd7fb009bd6bde3d7b13d3a835a69c0b1e19b3f0`; pixels01,01a,01a2,01b,02,02b,03–05. Changed held journey OK40.355s; affected C273/C271/C272 OK73.716s. PORT_ONLY reconstructed motion; native navigation/occupancy/masks/landing/timing/animation/physical input parity unknown. Full suite not rerun. UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2099, "iteration_id": "Iteration2099", "cycle_id": "RE-C276", "started_utc": "2026-11-17T15:14:45.152231+00:00"} -->
+
+<!-- re-report {"iteration": 2099, "iteration_id": "Iteration2099", "cycle_id": "RE-C276", "outcome": "completed", "body_sha256": "3c8a06e912f5033a5225bcf63fe5e8aff824eff01e3ad9b7eec942e8f47109b9"} -->
+# Iteration2099 — atomic cancellable motion boundaries
+
+Step publication is now atomic. A scheduled tick snapshots the Player XY and motion index, executes one `walk_run`, then repaints. Any walk or presentation exception restores that source XY/index, records whether the walk or presentation failed, and re-presents the last successfully presented position through the now-restored callable before stopping. No arrival is fabricated and no executed leg is replayed.
+
+The held journey corrected and extended C276 r1 observations: the first four-step route goal is3306 (not3318); Stop retired it at the actually presented3330/index2, and 1.4s beyond the due time produced no move. A separate active route was retargeted at3318: the old token became STOPPED with reason `retargeted`, the new plan source was the actual3318, and 1.4s later the retired token had no added step event. Outside, actor, exit, Step, Open, Save and Load actions preserved that token; a blocked retarget refused; and in l1_2 an ambiguous marker click at3726 preserved the active route from3714 to3738. The receiver now identifies the real empty choices Frame and the actual marker collection.
+
+After Kotar was earned, a two-step route presented3342→3354; a one-shot `walk_run` restored the exact callable and raised before the next step, leaving STOPPED at3354/index1 and retrying to3366. A separate presentation fault raised from the real compose after a successful step at3354; product restored3354/index1, re-presented that state and reported failure during presentation, then the identical click replanned to3342. Restart during guardian motion cancelled to STOPPED and built fresh l1_3; closing during fresh motion left STOPPED/`after_id=None` with 1.5s beyond due time and no callback into destroyed widgets.
+
+Stages: `runs/c255-acq-20261117T151316Z-8004-293300/exit-marker-shots/stages.json` SHA256 `d85b480e86ed2144762d12b0e41429491034a177dfe0cc626689c40f5b4d1ba5`; pixels01,01a,01a2,01b,02,02b,03–05. Changed held journey OK71.353s; affected C273/C271/C272 OK74.048s. PORT_ONLY reconstructed motion; native navigation/occupancy/masks/landing/timing/animation/physical input parity unknown. Full suite not rerun. UNMEASURED.
 <!-- /re-report -->

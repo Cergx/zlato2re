@@ -5948,35 +5948,38 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_motion_status('Journey ground reached')
             return
         dx, dy = motion['steps'][index]
+        before_x, before_y = session.walker.x, session.walker.y
+        before_index = motion['index']
+        error_stage = 'walk'
         try:
             session.walk_run(dx, dy, 1)
+            motion['index'] = before_index + 1
+            error_stage = 'presentation'
+            prepare_journey_panel()
         except Exception as exc:
+            session.walker.x, session.walker.y = before_x, before_y
+            motion['index'] = before_index
             motion['state'] = 'STOPPED'
             motion['after_id'] = None
             motion['reason'] = str(exc)
+            motion['error_stage'] = error_stage
             motion.setdefault('events', []).append({
-                'event': 'failure', 'index': index,
-                'xy': [session.walker.x, session.walker.y],
-                'error': str(exc)})
+                'event': 'failure', 'stage': error_stage,
+                'index': before_index,
+                'xy': [before_x, before_y], 'error': str(exc)})
+            try:
+                prepare_journey_panel()
+            except Exception:
+                pass
             journey_panel['status'].configure(
-                text='Journey ground (PORT_ONLY) failed after %d/%d steps at '
-                '%d,%d: %s' % (index, len(motion['steps']), session.walker.x,
-                               session.walker.y, exc))
+                text='Journey ground (PORT_ONLY) failed during %s after '
+                '%d/%d steps at %d,%d: %s'
+                % (error_stage, before_index, len(motion['steps']),
+                   before_x, before_y, exc))
             return
-        motion['index'] = index + 1
         motion.setdefault('events', []).append({
             'event': 'step', 'index': motion['index'],
             'xy': [session.walker.x, session.walker.y]})
-        try:
-            prepare_journey_panel()
-        except Exception as exc:
-            motion['state'] = 'STOPPED'
-            motion['after_id'] = None
-            motion['reason'] = str(exc)
-            journey_panel['status'].configure(
-                text='Journey ground (PORT_ONLY) presentation failed at %d,%d: %s'
-                % (session.walker.x, session.walker.y, exc))
-            return
         if motion['index'] >= len(motion['steps']):
             actual_cell = (session.walker.x // 12, session.walker.y // 9)
             if (actual_cell == tuple(motion['cell'])
@@ -5998,7 +6001,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 else 'Journey ground stopped')
             return
         journey_motion_status('Journey ground moving')
-        motion['after_id'] = window.after(350, journey_motion_tick)
+        motion['after_id'] = window.after(1200, journey_motion_tick)
 
     def journey_ground_move(image_x, image_y):
         session = journey_panel['session']
@@ -6038,7 +6041,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_motion_status('Journey ground moving')
         window = journey_panel['window']
         if plan['steps']:
-            motion['after_id'] = window.after(350, journey_motion_tick)
+            motion['after_id'] = window.after(1200, journey_motion_tick)
         else:
             motion['state'] = 'REACHED'
             journey_motion_status('Journey ground reached')
