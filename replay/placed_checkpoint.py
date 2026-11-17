@@ -2549,3 +2549,135 @@ def save_guardian_walk_checkpoint(path, identity, committed, owner, walker,
         session_values, evaluation_digest, items_pak, sdb_pak, requests,
         diary, script_owners=script_owners)
     return _atomic_write(path, payload)
+
+
+PAID_L10_SCHEMA = 18
+PAID_L10_PROFILE = 'calculated-placed-paid-l10-journey-v1'
+PAID_L10_ORIGIN = {'level': 'l10_1', 'target': [210, 125]}
+PAID_L10_RECIPIENT = 'L10.P543_Anarchists_Agent'
+PAID_L10_ITEM = 'MON_1_0_1'
+
+
+def _paid_l10_origin_block(origin):
+    if not isinstance(origin, dict):
+        raise PlacedCheckpointError('paid origin must be an object')
+    _keys(origin, ('level', 'target', 'area_key', 'seed', 'start'), 'origin')
+    block = _owner_identity_block({key: origin[key] for key in
+                                   ('level', 'target', 'area_key', 'seed')})
+    if (block['level'].casefold() != PAID_L10_ORIGIN['level']
+            or list(block['target']) != PAID_L10_ORIGIN['target']):
+        raise PlacedCheckpointError('paid restart origin is not l10_1 commander')
+    if (not isinstance(origin['start'], (list, tuple))
+            or len(origin['start']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0
+                       for v in origin['start'])):
+        raise PlacedCheckpointError('paid origin start is invalid')
+    return {'level': block['level'], 'target': block['target'],
+            'area_key': block['area_key'], 'seed': block['seed'],
+            'start': [int(origin['start'][0]), int(origin['start'][1])]}
+
+
+def _paid_l10_walker_block(walker):
+    if not isinstance(walker, dict):
+        raise PlacedCheckpointError('paid walker must be an object')
+    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    if (str(walker['level']).casefold() != 'l10_2'
+            or not isinstance(walker['target'], (list, tuple))
+            or len(walker['target']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0
+                       for v in walker['target'])
+            or not isinstance(walker['start'], (list, tuple))
+            or len(walker['start']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0
+                       for v in walker['start'])):
+        raise PlacedCheckpointError('paid walker identity is unsupported')
+    x = _u32(walker['x'], 'paid walker x')
+    y = _u32(walker['y'], 'paid walker y')
+    if _u32(walker['step'], 'paid walker step') != 12:
+        raise PlacedCheckpointError('paid walker step must be 12')
+    return {'level': 'l10_2', 'target': [int(walker['target'][0]),
+                                         int(walker['target'][1])],
+            'start': [int(walker['start'][0]), int(walker['start'][1])],
+            'x': x, 'y': y, 'step': 12}
+
+
+def _paid_l10_pair(owner, ledger):
+    rows = {(item.item_reference, item.amount)
+            for item in owner.current_owner.items}
+    if rows != {(812, 995), (532, 1)}:
+        raise PlacedCheckpointError(
+            'paid Hero owner is not exactly 812=995 and 532=1')
+    if set(ledger) != {PAID_L10_RECIPIENT}:
+        raise PlacedCheckpointError('paid recipient ledger has unsupported persons')
+    rows = ledger.get(PAID_L10_RECIPIENT) or {}
+    if set(rows) != {PAID_L10_ITEM} or int(rows.get(PAID_L10_ITEM)) != 5:
+        raise PlacedCheckpointError('paid recipient is not MON_1_0_1=5')
+
+
+def encode_paid_l10_checkpoint(identity, committed, owner, script_owners,
+                               walker, origin, session_values, items_pak, sdb_pak):
+    _paid_l10_pair(owner, script_owners)
+    document = {
+        'schema': PAID_L10_SCHEMA,
+        'profile': PAID_L10_PROFILE,
+        'boundary': 'closed',
+        'identity': _journey_identity_block(identity),
+        'origin': _paid_l10_origin_block(origin),
+        'committed': _owner_committed_block(committed),
+        'session': _session_block(session_values),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': _script_owners_block(script_owners, sdb_pak),
+        'walker': _paid_l10_walker_block(walker),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_paid_l10_identity(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'owner', 'script_owners',
+                     'walker'), 'checkpoint')
+    if (document['schema'] != PAID_L10_SCHEMA
+            or document['profile'] != PAID_L10_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError('checkpoint is not a paid l10 document')
+    return {'identity': _journey_identity_block(document['identity']),
+            'origin': _paid_l10_origin_block(document['origin']),
+            'walker': _paid_l10_walker_block(document['walker'])}
+
+
+def decode_paid_l10_checkpoint(payload, expected_identity, expected_origin,
+                               expected_session, items_pak, sdb_pak):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'owner', 'script_owners',
+                     'walker'), 'checkpoint')
+    if (document['schema'] != PAID_L10_SCHEMA
+            or document['profile'] != PAID_L10_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError('checkpoint is not a paid l10 document')
+    if document['identity'] != _journey_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'paid identity does not match the reconstructed route')
+    if document['origin'] != _paid_l10_origin_block(expected_origin):
+        raise PlacedCheckpointError(
+            'paid restart origin does not match this invocation')
+    if document['session'] != _session_block(expected_session):
+        raise PlacedCheckpointError('paid session values do not match')
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    ledger = _decode_script_owners_block(document['script_owners'], sdb_pak)
+    _paid_l10_pair(owner, ledger)
+    return {'committed': _owner_committed_block(document['committed']),
+            'owner': owner, 'script_owners': ledger,
+            'walker': _paid_l10_walker_block(document['walker']),
+            'origin': _paid_l10_origin_block(document['origin'])}
+
+
+def save_paid_l10_checkpoint(path, identity, committed, owner, script_owners,
+                             walker, origin, session_values, items_pak, sdb_pak):
+    path = resolve_path(path)
+    payload = encode_paid_l10_checkpoint(
+        identity, committed, owner, script_owners, walker, origin,
+        session_values, items_pak, sdb_pak)
+    return _atomic_write(path, payload)

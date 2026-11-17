@@ -777,9 +777,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and not port_only_mode):
         from placed_checkpoint import (GUARDIAN_WALK_PROFILE,
                                        JOURNEY_WALK_PROFILE,
+                                       PAID_L10_PROFILE,
                                        document_profile, read_payload)
         if document_profile(read_payload(resume_checkpoint_path)) in (
-                JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE):
+                JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE,
+                PAID_L10_PROFILE):
             journey_resume_path = resume_checkpoint_path
 
 
@@ -5687,6 +5689,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     and tuple(session.target) == (38, 51)
                     and session.committed.get('CryindgGuard_povtor') == 3.0):
                 size = session.walk_save_guardian_position(path)
+            elif session.level.casefold() == 'l10_2':
+                size = session.walk_save_paid_l10_position(path)
             else:
                 size = session.walk_save_journey_position(path)
         except Exception as exc:
@@ -5722,6 +5726,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         before = {key: getattr(session, key, missing) for key in keys}
         try:
             from placed_checkpoint import (GUARDIAN_WALK_PROFILE,
+                                           PAID_L10_PROFILE,
                                            document_profile, read_payload)
             try:
                 profile = document_profile(read_payload(path))
@@ -5729,6 +5734,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 profile = None
             if profile == GUARDIAN_WALK_PROFILE:
                 session.walk_load_guardian_position(path)
+            elif profile == PAID_L10_PROFILE:
+                session.walk_load_paid_l10_position(path)
             else:
                 session.walk_load_journey_position(path)
             prepare_journey_panel()
@@ -5761,8 +5768,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if journey_resume_path is not None:
                 from placed_checkpoint import (GUARDIAN_WALK_PROFILE,
                                                document_profile, read_payload)
-                if document_profile(read_payload(journey_resume_path)) == GUARDIAN_WALK_PROFILE:
+                from placed_checkpoint import PAID_L10_PROFILE
+                profile = document_profile(read_payload(journey_resume_path))
+                if profile == GUARDIAN_WALK_PROFILE:
                     session.walk_load_guardian_position(journey_resume_path)
+                elif profile == PAID_L10_PROFILE:
+                    session.walk_load_paid_l10_position(journey_resume_path)
                 else:
                     session.walk_load_journey_position(journey_resume_path)
         except Exception as exc:
@@ -5857,6 +5868,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
             window.test_hooks = {
                 'state': state,
+                'session': session,
                 'player': player,
                 'movement': locals().get('movement'),
                 'on_image_click': on_image_click,

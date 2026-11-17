@@ -993,6 +993,18 @@ class PlacedSession:
                     and self.entry_point.get('name') == 'L1_1_e_L1_2'
                     and self.committed.get('CryindgGuard_povtor') == 3.0):
                 return 'guardian_walk'
+            if (self.level == 'l10_2'
+                    and self.entry_point.get('name') == 'L10_2_e_L10_1'
+                    and self.hero_owner is not None):
+                rows = {(item.item_reference, item.amount)
+                        for item in self.hero_owner.current_owner.items}
+                ledger = self.script_owners.get('L10.P543_Anarchists_Agent') or {}
+                if (rows == {(812, 995), (532, 1)}
+                        and set(ledger) == {'MON_1_0_1'}
+                        and int(ledger['MON_1_0_1']) == 5):
+                    return 'paid_l10'
+                raise PlacedSessionRefused(
+                    'the l10_2 journey owner/ledger is not the earned paid pair')
             return 'journey'
         if (self.level == self.COMPANION_PROFILE['level']
                 and tuple(self.target) == self.COMPANION_PROFILE['target']

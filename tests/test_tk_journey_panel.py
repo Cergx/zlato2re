@@ -2093,15 +2093,138 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'L10.P543_Anarchists_Agent'), recipient)
             self.assertEqual(post_dismiss['current_owner'],
                              paid['current_owner'])
+            import placed_checkpoint
+            paid_path = os.path.join(_acquisition(), 'paid-l10.json')
+            self.assertFalse(os.path.exists(paid_path))
+            path_entry = find_entries(panel)[0]
+            gate('before paid save path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, paid_path)
+            act('Save journey')
+            self.assertIn('Journey saved', status())
+            self.assertTrue(os.path.isfile(paid_path))
+            with open(paid_path, 'rb') as stream:
+                paid_bytes = stream.read()
+            self.assertGreater(len(paid_bytes), 0)
+            saved_paid = snapshot()
+            real_replace = placed_checkpoint.os.replace
+
+            def fail_paid_replace(*args, **kwargs):
+                placed_checkpoint.os.replace = real_replace
+                raise OSError('injected paid writer failure')
+
+            with mock.patch.object(placed_checkpoint.os, 'replace',
+                                   side_effect=fail_paid_replace):
+                act('Save journey')
+            self.assertEqual(placed_checkpoint.os.replace, real_replace)
+            self.assertIn('injected paid writer failure', status())
+            with open(paid_path, 'rb') as stream:
+                self.assertEqual(stream.read(), paid_bytes)
+            self.assertEqual(snapshot(), saved_paid)
+            act('Save journey')
+            with open(paid_path, 'rb') as stream:
+                self.assertEqual(stream.read(), paid_bytes)
             act('Restart')
             restarted = snapshot()
             self.assertIsNone(restarted['current_owner'])
             self.assertEqual(created[0].script_owners, {})
             self.assertIn('x=2400 y=1125', status())
+            pre_load_state = snapshot()
+            pre_load_photo = panel.winfo_children()[0].image
+            pre_load_choices = [child.winfo_id() for child in choices()]
+            real_paid_decode = placed_checkpoint.decode_paid_l10_checkpoint
+
+            def fail_paid_decode(*args, **kwargs):
+                decoded = real_paid_decode(*args, **kwargs)
+                placed_checkpoint.decode_paid_l10_checkpoint = real_paid_decode
+                raise OSError('injected paid reader preparation failure')
+
+            with mock.patch.object(placed_checkpoint,
+                                   'decode_paid_l10_checkpoint',
+                                   side_effect=fail_paid_decode):
+                act('Load journey')
+            self.assertEqual(placed_checkpoint.decode_paid_l10_checkpoint,
+                             real_paid_decode)
+            self.assertIn('injected paid reader preparation failure', status())
+            self.assertEqual(snapshot(), pre_load_state)
+            self.assertIs(panel.winfo_children()[0].image, pre_load_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             pre_load_choices)
+            act('Load journey')
+            self.assertIn('Journey loaded from', status())
+            loaded = snapshot()
+            self.assertEqual(loaded['walker']['level'], 'l10_2')
+            loaded_rows = {(row['reference'], row['amount'])
+                           for row in created[0]._inventory_rows()}
+            self.assertIn((812, 995), loaded_rows)
+            self.assertIn((532, 1), loaded_rows)
+            self.assertEqual(created[0].script_owners.get(
+                'L10.P543_Anarchists_Agent'), recipient)
+            act('Inventory')
+            self.assertIn('reference=812 amount=995', status())
+            act('Recipient owners')
+            self.assertIn('amount=5', status())
+            shot('10-paid-loaded')
+            _choose_actor(panel, 'L10.P543_Anarchists_Agent')
+            act('Go to selected actor')
+            self.assertIn('page=7741', status())
+            nonpayment_buttons = choices()
+            self.assertGreaterEqual(len(nonpayment_buttons), 2)
+            gate('before loaded nonpayment reply')
+            nonpayment_buttons[1].invoke()
+            panel.update()
+            after_nonpayment = snapshot()
+            after_rows = {(row['reference'], row['amount'])
+                          for row in created[0]._inventory_rows()}
+            self.assertEqual(after_rows, loaded_rows)
+            self.assertEqual(created[0].script_owners.get(
+                'L10.P543_Anarchists_Agent'), recipient)
+            self.assertEqual(after_nonpayment['current_owner'],
+                             loaded['current_owner'])
+            shot('11-loaded-nonpayment')
+            if 'page=' in status():
+                act('Dismiss')
+            act('Restart')
+            final_state = snapshot()
+            self.assertIsNone(final_state['current_owner'])
+            self.assertEqual(created[0].script_owners, {})
+            self.assertIn('x=2400 y=1125', status())
             _choose_actor(panel, 'L10.P540_Turbernian_Commander')
             act('Go to selected actor')
             self.assertIn('page=7807', status())
-            shot('09-restart-fresh-commander')
+            shot('12-final-fresh-commander')
+            import subprocess
+            child_out = os.path.join(_acquisition(), 'paid-child.json')
+            child_shot = os.path.join(out_dir, '13-paid-child.png')
+            env = dict(os.environ)
+            env['ZLATO2RE_TK_UI'] = '1'
+            child = subprocess.run(
+                [sys.executable, os.path.join(ROOT, 'tests',
+                                              'paid_gui_reader.py'),
+                 paid_path, child_out, child_shot],
+                cwd=ROOT, env=env, capture_output=True, text=True,
+                timeout=180)
+            self.assertEqual(child.returncode, 0,
+                             child.stderr or child.stdout)
+            with open(child_out, encoding='utf-8') as stream:
+                child_result = json.load(stream)
+            self.assertNotEqual(child_result['pid'], os.getpid())
+            self.assertEqual(child_result['doc_sha256'],
+                             __import__('hashlib').sha256(paid_bytes).hexdigest())
+            self.assertEqual(child_result['passive_page'], None)
+            self.assertEqual(child_result['passive']['walker']['level'], 'l10_2')
+            self.assertEqual(child_result['passive_owner'],
+                             [[812, 995], [532, 1]])
+            self.assertEqual(child_result['passive_ledger'].get(
+                'L10.P543_Anarchists_Agent', {}).get('MON_1_0_1'), 5)
+            self.assertIn('page=7741', child_result['p543_status'])
+            self.assertEqual(child_result['nonpayment_owner'],
+                             [[812, 995], [532, 1]])
+            self.assertEqual(child_result['nonpayment_ledger'].get(
+                'L10.P543_Anarchists_Agent', {}).get('MON_1_0_1'), 5)
+            self.assertIn('page=7807',
+                          child_result['restart_commander_status'])
+            self.assertTrue(os.path.isfile(child_shot))
             panel.destroy()
             root.destroy()
 
