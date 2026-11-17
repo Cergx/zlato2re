@@ -1,69 +1,59 @@
-<!-- re-reports {"cycle_id":"RE-C269","revision":2,"review_baseline":2084,"N":3,"latest_review":"reviews/review-RE-C269-r1.md"} -->
+<!-- re-reports {"cycle_id":"RE-C270","revision":1,"review_baseline":2085,"N":4,"latest_review":"reviews/review-RE-C269-r2-close.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C269 r1/G4/N4 — graphical companion excursion and returned order continuity PREPARED.
-Baseline/review_baseline2083; first2084, review by2087 before2088; hard max10.
-Parent verifies C268 bridge/transition, aligns factual STATE/NEXT, activates NOT
-revises, then ONE verified C268 reporter BEFORE successor substantive work.
+RE-C270 r1/G5/N4 — graphical companion position persistence and resumed reunion PREPARED.
+Baseline/review_baseline2085; first2086, review by2089 before2090; hard max10.
+Parent verifies C269 bridge/transition, aligns factual STATE/NEXT, activates NOT
+revises, then ONE verified C269 reporter AFTER activation BEFORE substantive work.
 
-C268 CLOSED PARTIAL finalr2: two COMPLETED2082–2083 starts/reports, late2083
-disclosed; final interval1/3, cycle2/10/eight unused ceiling starts.
-Final task-plan-r2.md and ALL reports archived verbatim in reviews/archive/RE-C268/;
-closure, verification, reporter inputs and hashes verified BEFORE this reset.
-R1 revision artifacts, canonical evidence/reports/raw and earlier verdicts frozen.
+C269 CLOSED PARTIAL finalr2: two COMPLETED2084–2085 starts/reports; late2085
+disclosed; final interval1/3, cycle2/10/eight unused ceiling starts. Finalr2
+task plan and ALL reports archived verbatim in reviews/archive/RE-C269/;
+closure, review, verification, reporter inputs and hashes verified BEFORE reset.
+R1 revision artifacts, canonical evidence/report/raw and earlier verdicts frozen.
 
-One shared panel supports admitted origin1200,567/Zemfira Go/Page886, code0flag1,
-removal/empty+inactive/result3, OPEN15090 add-back BEFORE15088, changed code1flag1,
-repeated Party preservation, reached real _apply_party fault/exact restore/
-identical900 retry, Restart/fresh892. Split row fixes full visible Party/Restart.
-Original criteria1–2 supported PORT_ONLY,3 delivery partial: existing gate still
-checks activity once BEFORE focus/update, not again before action/reply/capture;
-actor helper/Toplevel effects lack per-effect coverage. Numeric work-area/client/
-widget rectangles unretained. Evidence2083 repaired-gates claim needs parent
-qualification; no operator interruption asserted. No affected desktop rerun
-before local reachable safety repair. Canonical2082 code0 means DO_NOT_FIGHT/FLEE,
-not ALL_TARGET; stray857 erroneous. Parent annotates, never rewrites originals.
+One held companion GUI supports code0flag1, exact current widget exit to l2_1
+entry49,83/walker594,751, unavailable roster/retained inactive policy, P55
+page11654/reply4293 RESOURCE preview, reverse center390,850/one Zemfira,
+open886/no duplicate, code1flag1, real Player-preparation fault/exact pre-raise
+callable restore/immediate same Take retry, Restart1200,567/fresh892.
 
-C269 is NEW one-window code0 → packaged current exit to l2_1 → P55 offered
-RESOURCE preview/noncurrent retained policy → reverse exit → Zemfira/code1 →
-Restart/fresh play. Same session/Player/Party/exit/actor dispatch; no direct
-teleport/injected-party proof, invented landing, native AI, commerce or new save.
-Local safety repair BEFORE acquisition; actual held consumer, one reached real
-destination-preparation fault/exact restore/immediate same Take retry required.
-No C268 proof finalizer or retrospective C210/C211/C223/C267 acceptance.
+R2 fixes long-preview overflow with bounded Canvas104/full Label/Scrollbar;
+current exit combo/Take visible BEFORE reverse selection, settled boxes/pixels.
+Inventory/Journal invoked;12 stages retain owner/quest/diary/script-owner values,
+scene/walker.scene association and selector value projections. Original1 finite
+supported;2 route/value continuity supported;3 recovery/Restart/layout supported
+but named Player/internal panel row/selected-choice identity proof incomplete.
+No Player id/is check in fault/stage, no exact selected-exit pre-fault detached
+pair. Scene association is not Player identity. Parent qualifies evidence2085
+full-acceptance language without rewriting canonical evidence/reports/raw.
+End-of-text scroll input unacquired. Freeze gaps, no renamed proof finalizer.
 
-Review: reviews/review-RE-C268-r2-close.md.
-Transition: reviews/transitions/RE-C268-r2-to-RE-C269.receipt.json.
-Reporter inputs: reviews/archive/RE-C268/reporter-inputs.json.
-Parent gated7/7 137.631s; narrow11/6 UI skips/5 executed29.373s; full unrun.
+C270 is NEW GUI persistence through existing schema13, not a new schema:
+earn active code0flag1 A/removed-result3 retained-order B; Save/Load differing
+state via actual controls; distinct production graphical startup passively
+restores EXACT B before open; reunion/change/Restart/fresh offered play.
+Reuse strict existing companion writer/decoder/evaluation/resource identity,
+legal fresh l2_2_1 boundary and coherent GUI publication. Finite writer/read
+fault retry and relevant refusals; no noncurrent/excursion save/world expansion,
+native AI/commerce, full suite, generic framework, debugger or new driver.
+
+Review: reviews/review-RE-C269-r2-close.md.
+Transition: reviews/transitions/RE-C269-r2-to-RE-C270.receipt.json.
+Reporter inputs: reviews/archive/RE-C269/reporter-inputs.json.
+Parent gated8/8 154.382s; narrow12/7 UI skips/5 executed29.164s; full unrun.
 UNMEASURED; project_complete:false; no user prerequisite.
 STOP/mode/owner/roles/LOOP unchanged; only operator clears STOP.
 
-<!-- re-start {"iteration": 2084, "iteration_id": "Iteration2084", "cycle_id": "RE-C269", "started_utc": "2026-11-17T11:41:18.125108+00:00"} -->
+<!-- re-start {"iteration": 2086, "iteration_id": "Iteration2086", "cycle_id": "RE-C270", "started_utc": "2026-11-17T12:21:22.706086+00:00"} -->
 
-<!-- re-report {"iteration": 2084, "iteration_id": "Iteration2084", "cycle_id": "RE-C269", "outcome": "completed", "body_sha256": "455a36e8872ebc34f59021b8dcff1b811818268ef7757c8152798a1ac4fd54a5"} -->
-# Iteration2084 — one-window companion excursion and returned order
+<!-- re-report {"iteration": 2086, "iteration_id": "Iteration2086", "cycle_id": "RE-C270", "outcome": "completed", "body_sha256": "8f921dd18f7c1a0d4720f1d00ab423812ce78cf302c473d65e02a52826be2703"} -->
+# Iteration2086 — graphical companion schema13 persistence
 
-Before desktop use, every reachable acquisition call site was repaired: Toplevel creation/focus, lift/focus_force/Tcl focus, Combobox current/event, action/reply invocation and capture now each have an immediately-before idle/control probe, with activity rechecked after focus/foreground and fail-closed refusal. The panel is placed inside `SPI_GETWORKAREA` (1920×1032; panel [8,31,1000,990]) and stage records retain panel/control rectangles; the excursion test wraps Tk and Toplevel.
+The existing journey Save/Load controls now route the companion boundary to the existing schema13 writer/reader, and `--resume-checkpoint` detects `WALKER_COMPANION_PROFILE` and loads with `startup=True`. Load rollback includes party/result/policy/result fields; there is no new schema, state authority or injected fixture.
 
-One held panel earned Zemfira code0/flag1, selected the current `tg_exit_L2_1.scr` widget, and attempted Take. A real l2_1 destination Player was constructed before the one-shot failure was raised; the exact `scene_render.Player.__init__` was restored before raising, and snapshot/selector values+index/photo/choices were unchanged. The identical Take immediately retried to `L2_1_e_L2_2_1` x49 y83, walker594,751. Party showed roster unavailable with retained code0/flag1 active=no. The current P55 row opened page11654; reply4293 closed to the existing trade preview `inv009_armor_trader`. `Trade preview` showed the resource rows; preview, owner and inventory state were unchanged. Inventory/Journal remained available.
+The held panel earned A (Zemfira code0/flag1) and removed B (empty roster, result3.0, retained code0/flag1). A is 1189 bytes SHA256 `9f3decccdfcbe3ef2d3a0478f32a9d81ecd50fbc7c82134ab4600b717c11ecba`; B is 1194 bytes SHA256 `f24b62112a345a54313cc86fdf8dcf0d9ee0977fd8d6c43875d4fae619c97459`. Load A from B restored the member, result None, committed{} and walker1248,567; Load B from A restored empty/result3/committed4. A writer `os.replace` fault left the old A target byte-exact with all named UI/session identities unchanged before the identical Save retried to exact B bytes. A reader decode-before-install fault called the real decoder, restored it exactly before raising, and preserved scene/Player/party/policy object identities, stage values, actor index, photo and choice ids; the identical Load installed A. Open-page Save/Load and an unsupported document refused unchanged.
 
-The current reverse `tg_exit_L2_2_1.scr` returned to `L2_2_1_e_L2_1`, walker390,850. The roster held exactly one Zemfira with retained code0; opening886 did not duplicate a member, and offered4391/4443/568 changed the stored order to code1/flag1. Restart returned to1200,567 with fresh admitted roster, empty policy/committed, and the fresh886 offer892 was consumed.
-
-Detached records: `runs/c255-acq-20261117T114448Z-5704-155600/excursion-shots/stages.json` (11 stages, SHA256 `f61f36b9998b5a632dc3a1505319cb5fcd1d136305031cdd285026f637bd85ab`); pixels01–11. Tests: gated8/8 in154.732s; narrow12 collected/7 UI skips/5 OK in29.195s. PORT_ONLY admitted roster/footprint/point exits; no native AI/follow/combat/admission/occupancy/save parity. Full suite unrun; UNMEASURED.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 2085, "iteration_id": "Iteration2085", "cycle_id": "RE-C269", "started_utc": "2026-11-17T12:03:21.761986+00:00"} -->
-
-<!-- re-report {"iteration": 2085, "iteration_id": "Iteration2085", "cycle_id": "RE-C269", "outcome": "completed", "body_sha256": "920ac7f32ed37a322afc66b77d2a44ec8f642ac50713ebe6b802945339967a88"} -->
-# Iteration2085 — bounded preview and settled continuity
-
-Late begin2085 disclosed: the repair preceded the recorded start.
-
-The journey status is now a fixed-height (104 px) scrollable Canvas holding the same Label plus a vertical Scrollbar, so long P55 RESOURCE text remains fully reachable without displacing selectors/actions/replies. The exposed Label/canvas let tests read the status and verify that the label is taller than the viewport and the scrollregion extends beyond it. At the settled P55 preview, `Party`, `Trade preview`, `Journal`, `Dismiss` and `Restart` are at y829 inside panel [8,31,1000,990] and work area [0,0,1920,1032]; the exit selector and `Take selected exit` are visible before the reverse selection. Screenshot07 shows the preview rows and all controls.
-
-Detached stages now settle `update_idletasks/update` before recording rectangles. Each stage retains owner/quest/diary/script-owner inspect state, scene name/id and walker-scene identity, actor and exit row/value/index projections, offered keys/photo/choice ids and control bounds, at start, code0, fault, arrival, Party-retained, P55 pre/post preview, return, pre-open/post-open, changed order, restart and fresh offer. Inventory and Journal are invoked read-only on the excursion. The original fault/exact restore/immediate same-Take retry, no-duplicate return, changed code1 and Restart/fresh892 remain.
-
-Stages: `runs/c255-acq-20261117T120001Z-11060-40600/excursion-shots/stages.json` SHA256 `55a33c1eedb5ffc6941334d046803a3a488dd1a34968dd8e0b4bb1c3754c74e0`. Tests: gated8/8 in154.382s; narrow12 collected/7 UI skips/5 OK in29.164s. PORT_ONLY admitted roster/footprint/point exits; no native AI/follow/combat/admission/occupancy/save parity. Full suite unrun; UNMEASURED.
+The distinct graphical child (PID11884) consumed the exact B hash, passively showed page None, empty roster/result3/retained code0 at walker1248,567, then opened page15090 reunion, consumed15088, changed to code1/flag1, Restart returned1200,567 with empty policy/committed, and fresh886 offered892 was consumed. Inventory/Journal remained usable. Stages: `runs/c255-acq-20261117T121735Z-9304-803500/companion-persistence-shots/stages.json` SHA256 `64de763ecc9a176e05c4b2738e20f8ba0cd832ec8f2c7154397d10429ea07964`; pixels01–05. Tests: gated9/9 in176.288s; narrow13 collected/8 UI skips/5 OK in29.263s. PORT_ONLY admitted roster/footprint/schema13, not native world save or recruitment/AI. Full suite unrun; UNMEASURED.
 <!-- /re-report -->

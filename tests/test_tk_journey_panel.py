@@ -3166,6 +3166,465 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original_mainloop
 
+    @unittest.skipUnless(GATE, 'real-Tk companion persistence requires ZLATO2RE_TK_UI=1')
+    def test_zzzzzzz_companion_persistence(self):
+        from unittest import mock
+        from PIL import ImageGrab
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_checkpoint
+        import placed_terminal
+
+        out_dir = os.path.join(_acquisition(), 'companion-persistence-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture_session(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def read_bytes(path):
+            with open(path, 'rb') as stream:
+                return stream.read()
+
+        def snapshot():
+            buf = io.StringIO()
+            created[0].print_inspect(buf)
+            return json.loads(buf.getvalue())
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in child.cget('text').lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def work_area():
+            class RECT(ctypes.Structure):
+                _fields_ = [('left', ctypes.c_long), ('top', ctypes.c_long),
+                            ('right', ctypes.c_long), ('bottom', ctypes.c_long)]
+            rect = RECT()
+            if not ctypes.windll.user32.SystemParametersInfoW(
+                    0x0030, 0, ctypes.byref(rect), 0):
+                raise AssertionError('SPI_GETWORKAREA failed')
+            return [rect.left, rect.top, rect.right, rect.bottom]
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before l2_2_1 persistence launch')
+            find_text(root, 'Open l2_2_1 Zemfira companion journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+
+            def gate(label):
+                _probe_gate(self, label + ': before lift')
+                panel.lift()
+                _probe_gate(self, label + ': before focus_force')
+                panel.focus_force()
+                _probe_gate(self, label + ': before Tcl focus')
+                panel.tk.call('focus', '-force', panel._w)
+                root.update()
+                panel.update()
+                _probe_gate(self, label + ': after focus before foreground')
+                hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                if ctypes.windll.user32.GetForegroundWindow() != hwnd:
+                    self.fail('%s: journey window is not foreground' % label)
+                _probe_gate(self, label + ': after foreground before effect')
+
+            work = work_area()
+            panel.update_idletasks()
+            width = min(1000, work[2] - work[0])
+            height = min(990, work[3] - work[1])
+            gate('before persistence panel placement')
+            panel.geometry('%dx%d+%d+%d' % (width, height, work[0], work[1]))
+            panel.update()
+            work = work_area()
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, 'no button %r' % text)
+                button.invoke()
+                panel.update()
+
+            def find_actor_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if values and not any('executable' in value or
+                                              'unavailable:' in value
+                                              for value in values):
+                            return child
+                    found = find_actor_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
+            def select_actor(name):
+                combo = find_actor_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if name in value)
+                gate('before actor selection %s' % name)
+                combo.current(index)
+                gate('before actor event %s' % name)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def choices():
+                frames = [c for c in panel.winfo_children()
+                          if c.winfo_class() == 'Frame']
+                return [c for c in frames[-1].winfo_children()
+                        if c.winfo_class() == 'Button']
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                buttons = choices()
+                index = keys.index(key)
+                gate('before reply %s' % key)
+                buttons[index].invoke()
+                panel.update()
+
+            def find_entries(widget):
+                found = []
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'Entry':
+                        found.append(child)
+                    found.extend(find_entries(child))
+                return found
+
+            def shot(name):
+                time.sleep(0.15)
+                gate('before capture %s' % name)
+                panel.update_idletasks()
+                panel.update()
+                x, y = panel.winfo_rootx(), panel.winfo_rooty()
+                w, h = panel.winfo_width(), panel.winfo_height()
+                ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
+                    os.path.join(out_dir, name + '.png'))
+
+            def stage(name):
+                panel.update_idletasks()
+                panel.update()
+                session = created[0]
+                actor = find_actor_combo(panel)
+                return {
+                    'stage': name,
+                    'page': None if session.view is None else
+                            session.view['phrase_key'],
+                    'roster': list(session.party.members),
+                    'party_result': session.party_result,
+                    'policy': session.policy_state.stored(),
+                    'committed': dict(session.committed),
+                    'walker': [session.walker.x, session.walker.y],
+                    'scene_id': id(session.walk_scene),
+                    'player_id': id(session.walker),
+                    'party_id': id(session.party),
+                    'policy_id': id(session.policy_state),
+                    'actor_index': actor.current() if actor else -1,
+                    'actor_values': list(actor['values']) if actor else [],
+                    'photo': str(panel.winfo_children()[0].image),
+                    'choices': [child.winfo_id() for child in choices()],
+                }
+
+            stages = []
+
+            def record(name):
+                stages.append(stage(name))
+                with open(os.path.join(out_dir, 'stages.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump({'stages': stages}, stream, ensure_ascii=False,
+                              indent=1, sort_keys=True)
+
+            select_actor('L2_1.P143_Zemfira')
+            act('Go to selected actor')
+            self.assertIn('page=886', status())
+            pick(4391)
+            pick(4462)
+            pick(568)
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            self.assertEqual(created[0].policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            record('earned_A')
+            path_entry = find_entries(panel)[0]
+            a_path = os.path.join(_acquisition(), 'companion-a.json')
+            fault_path = os.path.join(_acquisition(), 'companion-fault.json')
+            b_path = os.path.join(_acquisition(), 'companion-b.json')
+            unsupported = os.path.join(_acquisition(), 'unsupported.json')
+            with open(unsupported, 'w', encoding='utf-8') as stream:
+                json.dump({'schema': 99, 'profile': 'unsupported'}, stream)
+            gate('before A save path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, a_path)
+            act('Save journey')
+            self.assertIn('Journey saved', status())
+            a_bytes = read_bytes(a_path)
+            self.assertIn(placed_checkpoint.WALKER_COMPANION_PROFILE,
+                          a_bytes.decode('utf-8'))
+            gate('before fault-path save')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, fault_path)
+            act('Save journey')
+            fault_bytes = read_bytes(fault_path)
+            self.assertEqual(fault_bytes, a_bytes)
+
+            act('Open / nearest speaker')
+            self.assertIn('page=886', status())
+            pick(6645)
+            pick(900)
+            self.assertEqual(created[0].party.members, ())
+            self.assertEqual(created[0].party_result, 3.0)
+            record('removed_B')
+            gate('before B save path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, b_path)
+            act('Save journey')
+            self.assertIn('Journey saved', status())
+            b_bytes = read_bytes(b_path)
+            self.assertNotEqual(a_bytes, b_bytes)
+            shot('01-removed-B-saved')
+
+            real_replace = placed_checkpoint.os.replace
+
+            def fail_replace(*args, **kwargs):
+                placed_checkpoint.os.replace = real_replace
+                raise OSError('injected companion writer failure')
+
+            before_writer = stage('before_writer_fault')
+            gate('before writer-fault path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, fault_path)
+            with mock.patch.object(placed_checkpoint.os, 'replace',
+                                   side_effect=fail_replace):
+                act('Save journey')
+            self.assertIs(placed_checkpoint.os.replace, real_replace)
+            self.assertIn('injected companion writer failure', status())
+            self.assertEqual(read_bytes(fault_path), a_bytes)
+            after_writer = stage('after_writer_fault')
+            before_writer.pop('stage')
+            after_writer.pop('stage')
+            self.assertEqual(after_writer, before_writer)
+            act('Save journey')
+            self.assertIn('Journey saved', status())
+            self.assertEqual(read_bytes(fault_path), b_bytes)
+
+            open_page = stage('open_page_before_load')
+            act('Open / nearest speaker')
+            self.assertIn('page=15090', status())
+            before_open_load = stage('page_open_load_refused')
+            act('Load journey')
+            self.assertIn('cannot load while a page is open', status())
+            after_open_load = stage('page_open_load_after')
+            before_open_load.pop('stage')
+            after_open_load.pop('stage')
+            self.maxDiff = None
+            self.assertEqual(after_open_load, before_open_load)
+            act('Save journey')
+            self.assertIn('cannot save while a page is open', status())
+            act('Dismiss')
+
+            gate('before A load path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, a_path)
+            before_reader = stage('before_reader_fault')
+            fault_scene = created[0].walk_scene
+            fault_player = created[0].walker
+            fault_party = created[0].party
+            fault_policy = created[0].policy_state
+            fault_photo = panel.winfo_children()[0].image
+            fault_choices = [child.winfo_id() for child in choices()]
+            real_decode = placed_checkpoint.decode_walker_companion_checkpoint
+
+            def fail_decode(*args, **kwargs):
+                decoded = real_decode(*args, **kwargs)
+                placed_checkpoint.decode_walker_companion_checkpoint = real_decode
+                raise OSError('injected companion reader failure')
+
+            placed_checkpoint.decode_walker_companion_checkpoint = fail_decode
+            try:
+                act('Load journey')
+            finally:
+                placed_checkpoint.decode_walker_companion_checkpoint = real_decode
+            self.assertIn('injected companion reader failure', status())
+            after_reader = stage('after_reader_fault')
+            self.assertEqual(after_reader['roster'], before_reader['roster'])
+            self.assertEqual(after_reader['party_result'],
+                             before_reader['party_result'])
+            self.assertEqual(after_reader['policy'], before_reader['policy'])
+            self.assertEqual(after_reader['committed'],
+                             before_reader['committed'])
+            self.assertEqual(after_reader['walker'], before_reader['walker'])
+            self.assertEqual(after_reader['actor_index'],
+                             before_reader['actor_index'])
+            self.assertIs(created[0].walk_scene, fault_scene)
+            self.assertIs(created[0].walker, fault_player)
+            self.assertIs(created[0].party, fault_party)
+            self.assertIs(created[0].policy_state, fault_policy)
+            self.assertIs(panel.winfo_children()[0].image, fault_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             fault_choices)
+            act('Load journey')
+            self.assertIn('Journey loaded from', status())
+            loaded_a = stage('loaded_A')
+            self.assertEqual(loaded_a['roster'],
+                             ['L2_1.P143_Zemfira'])
+            self.assertEqual(loaded_a['party_result'], None)
+            self.assertEqual(loaded_a['policy'],
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            self.assertEqual(loaded_a['committed'], {})
+            self.assertEqual(loaded_a['walker'], [1248, 567])
+            shot('02-loaded-A')
+
+            gate('before B load path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, b_path)
+            act('Load journey')
+            self.assertIn('Journey loaded from', status())
+            loaded_b = stage('loaded_B')
+            self.assertEqual(loaded_b['roster'], [])
+            self.assertEqual(loaded_b['party_result'], 3.0)
+            self.assertEqual(loaded_b['committed'],
+                             {'L23_zevfira_povtor': 4.0})
+            act('Party')
+            self.assertIn('members: (none)', status())
+            self.assertIn('last authored result: 3.0', status())
+            act('Inventory')
+            act('Journal')
+            shot('03-loaded-B-party')
+
+            act('Open / nearest speaker')
+            self.assertIn('page=15090', status())
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            pick(15088)
+            self.assertEqual(created[0].party_result, 2.0)
+            record('reunion_after_B')
+            shot('04-reunion')
+
+            gate('before unsupported load path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, unsupported)
+            before_bad = stage('before_unsupported')
+            act('Load journey')
+            self.assertIn('Journey load refused', status())
+            after_bad = stage('after_unsupported')
+            before_bad.pop('stage')
+            after_bad.pop('stage')
+            self.assertEqual(after_bad, before_bad)
+
+            import subprocess
+            child_out = os.path.join(_acquisition(), 'companion-child.json')
+            child_shot = os.path.join(out_dir, '05-companion-child.png')
+            env = dict(os.environ)
+            env['ZLATO2RE_TK_UI'] = '1'
+            from automation.input_gate import last_input_tick
+            child = subprocess.run(
+                [sys.executable, os.path.join(ROOT, 'tests',
+                                              'companion_gui_reader.py'),
+                 b_path, child_out, child_shot,
+                 str(last_input_tick(user32=ctypes.windll.user32))],
+                cwd=ROOT, env=env, capture_output=True, text=True,
+                timeout=240)
+            self.assertEqual(child.returncode, 0,
+                             child.stderr or child.stdout)
+            with open(child_out, encoding='utf-8') as stream:
+                child_result = json.load(stream)
+            self.assertNotEqual(child_result['pid'], os.getpid())
+            self.assertEqual(child_result['doc_sha256'],
+                             __import__('hashlib').sha256(b_bytes).hexdigest())
+            self.assertEqual(child_result['passive_page'], None)
+            self.assertEqual(child_result['passive_stage']['roster'], [])
+            self.assertEqual(child_result['passive_stage']['party_result'], 3.0)
+            self.assertEqual(child_result['passive_stage']['policy'],
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            self.assertEqual(child_result['passive_stage']['walker'],
+                             [1248, 567])
+            self.assertEqual(child_result['reunion_page']['page'], 15090)
+            self.assertEqual(child_result['changed_code1']['policy'],
+                             {'policies': {'L2_1.P143_Zemfira': 1},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            self.assertEqual(child_result['restart']['walker'], [1200, 567])
+            self.assertEqual(child_result['restart']['policy'],
+                             {'policies': {}, 'flags': {}})
+            self.assertEqual(child_result['fresh_page']['page'], 886)
+            self.assertTrue(os.path.isfile(child_shot))
+            record('loaded_B_child_complete')
+            panel.destroy()
+            root.destroy()
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before Toplevel creation')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before Toplevel focus_force')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop',
+                                   autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture_session):
+                            input_play.play(scene, scale=7, levels_pak=levels,
+                                            scripts_pak=scripts,
+                                            persons_pak=persons,
+                                            sdb_pak=sdb, dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess
