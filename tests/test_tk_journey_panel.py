@@ -1889,6 +1889,215 @@ class TestTkJourneyPanel(unittest.TestCase):
 
 
 
+    @unittest.skipUnless(GATE, 'real-Tk commander payment requires ZLATO2RE_TK_UI=1')
+    def test_zzzz_commander_payment(self):
+        from unittest import mock
+        from PIL import ImageGrab
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        out_dir = os.path.join(_acquisition(), 'commander-payment-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture_session(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def snapshot():
+            buf = io.StringIO()
+            created[0].print_inspect(buf)
+            return json.loads(buf.getvalue())
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in child.cget('text').lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before l10_1 journey launch')
+            find_text(root, 'Open l10_1 commander payment journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if isinstance(w, tkinter.Toplevel)]
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.lift()
+                panel.focus_force()
+                root.update()
+                panel.update()
+                hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                if ctypes.windll.user32.GetForegroundWindow() != hwnd:
+                    self.fail('%s: journey window is not foreground' % label)
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_text(panel, text)
+                self.assertIsNotNone(button, 'no button %r' % text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                labels = [c for c in panel.winfo_children()
+                          if c.winfo_class() == 'Label']
+                return labels[1].cget('text')
+
+            def choices():
+                frames = [c for c in panel.winfo_children()
+                          if c.winfo_class() == 'Frame']
+                return [c for c in frames[-1].winfo_children()
+                        if c.winfo_class() == 'Button']
+
+            def shot(name):
+                time.sleep(0.15)
+                gate('before capture %s' % name)
+                x, y = panel.winfo_rootx(), panel.winfo_rooty()
+                w, h = panel.winfo_width(), panel.winfo_height()
+                ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
+                    os.path.join(out_dir, name + '.png'))
+
+            gate('before first l10_1 read')
+            self.assertIn('x=2400 y=1125', status())
+            self.assertIsNone(snapshot()['current_owner'])
+            shot('01-l10_1-start')
+            _choose_actor(panel, 'L10.P540_Turbernian_Commander')
+            act('Go to selected actor')
+            self.assertIn('page=7807', status())
+            shot('02-commander')
+            buttons = choices()
+            self.assertGreaterEqual(len(buttons), 2)
+            gate('before commander reward reply')
+            buttons[1].invoke()
+            panel.update()
+            self.assertIn('page=8390', status())
+            earned = snapshot()
+            rows = {(row['reference'], row['amount'])
+                    for row in created[0]._inventory_rows()}
+            self.assertIn((812, 1000), rows)
+            self.assertIn((532, 1), rows)
+            shot('03-commander-earned')
+            act('Dismiss')
+            self.assertNotIn('page=', status())
+            _choose_exit(panel, 'tg_exit_L10_2.scr')
+            act('Take selected exit')
+            self.assertEqual(snapshot()['walker']['level'], 'l10_2')
+            shot('04-l10_2')
+            _choose_actor(panel, 'L10.P543_Anarchists_Agent')
+            act('Go to selected actor')
+            self.assertIn('page=7741', status())
+            shot('05-p543')
+            payment_buttons = choices()
+            self.assertTrue(payment_buttons)
+            payment_button = payment_buttons[0]
+            before_fault = snapshot()
+            fault_photo = panel.winfo_children()[0].image
+            fault_choices = [child.winfo_id() for child in choices()]
+            real_prepare = created[0]._owners_after_item_commands
+
+            def fail_after_prepare(candidate):
+                owner, ledger = real_prepare(candidate)
+                prepared = {(item.item_reference, item.amount)
+                            for item in owner.current_owner.items}
+                self.assertIn((812, 995), prepared)
+                self.assertIn((532, 1), prepared)
+                recipient = ledger.get('L10.P543_Anarchists_Agent') or {}
+                self.assertEqual(recipient.get('MON_1_0_1'), 5)
+                created[0]._owners_after_item_commands = real_prepare
+                raise OSError('injected paired payment failure')
+
+            with mock.patch.object(created[0], '_owners_after_item_commands',
+                                   side_effect=fail_after_prepare):
+                payment_button.invoke()
+                panel.update()
+            self.assertEqual(created[0]._owners_after_item_commands,
+                             real_prepare)
+            self.assertIn('injected paired payment failure', status())
+            self.assertEqual(snapshot(), before_fault)
+            self.assertIs(panel.winfo_children()[0].image, fault_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             fault_choices)
+            shot('06-payment-refused')
+            payment_button.invoke()
+            panel.update()
+            self.assertIn('page=7750', status())
+            paid = snapshot()
+            paid_rows = {(row['reference'], row['amount'])
+                         for row in created[0]._inventory_rows()}
+            self.assertIn((812, 995), paid_rows)
+            self.assertIn((532, 1), paid_rows)
+            recipient = created[0].script_owners.get(
+                'L10.P543_Anarchists_Agent') or {}
+            self.assertEqual(recipient.get('MON_1_0_1'), 5)
+            shot('07-payment')
+            act('Inventory')
+            self.assertIn('reference=812 amount=995', status())
+            act('Recipient owners')
+            self.assertIn('L10.P543_Anarchists_Agent', status())
+            self.assertIn('amount=5', status())
+            shot('08-owners')
+            act('Inventory')
+            self.assertIn('reference=812 amount=995', status())
+            self.assertEqual({(row['reference'], row['amount'])
+                              for row in created[0]._inventory_rows()},
+                             paid_rows)
+            self.assertEqual(created[0].script_owners.get(
+                'L10.P543_Anarchists_Agent'), recipient)
+            act('Dismiss')
+            act('Restart')
+            restarted = snapshot()
+            self.assertIsNone(restarted['current_owner'])
+            self.assertEqual(created[0].script_owners, {})
+            self.assertIn('x=2400 y=1125', status())
+            _choose_actor(panel, 'L10.P540_Turbernian_Commander')
+            act('Go to selected actor')
+            self.assertIn('page=7807', status())
+            shot('09-restart-fresh-commander')
+            panel.destroy()
+            root.destroy()
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop',
+                                   autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture_session):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts, persons_pak=persons,
+                                        sdb_pak=sdb, dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess

@@ -5407,6 +5407,32 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Journey exit refused: %s' % exc)
             return
 
+    def journey_owners():
+        session = journey_panel['session']
+        if session is None:
+            return
+        out = io.StringIO()
+        try:
+            session.print_owners(out)
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey owners refused: %s' % exc)
+            return
+        journey_panel['status'].configure(
+            text='Journey recipient owners (PORT_ONLY):\n%s' % out.getvalue())
+
+    def journey_dismiss():
+        session = journey_panel['session']
+        if session is None:
+            return
+        try:
+            session.dismiss()
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey dismiss refused: %s' % exc)
+            return
+        prepare_journey_panel()
+
     def journey_text(action):
         session = journey_panel['session']
         if session is None:
@@ -5719,13 +5745,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['status'].configure(
             text='Journey loaded from %s' % path)
 
-    def open_journey_panel():
+    def open_journey_panel(context='l1_3'):
         if journey_panel['window'] is not None:
             return
         from placed_terminal import PlacedTerminalSession
         try:
-            session = PlacedTerminalSession(level='l1_3', target=(284, 68),
-                                            allow_tk=True)
+            if context == 'l10_1':
+                session = PlacedTerminalSession(level='l10_1',
+                                                target=(210, 125),
+                                                allow_tk=True)
+            else:
+                session = PlacedTerminalSession(level='l1_3', target=(284, 68),
+                                                allow_tk=True)
             session.walk_enable()
             if journey_resume_path is not None:
                 from placed_checkpoint import (GUARDIAN_WALK_PROFILE,
@@ -5805,8 +5836,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_list_speakers).pack(side='left')
         tkinter.Button(controls, text='Inventory',
                        command=lambda: journey_text('inventory')).pack(side='left')
+        tkinter.Button(controls, text='Recipient owners',
+                       command=journey_owners).pack(side='left')
         tkinter.Button(controls, text='Journal',
                        command=lambda: journey_text('journal')).pack(side='left')
+        tkinter.Button(controls, text='Dismiss',
+                       command=journey_dismiss).pack(side='left')
         tkinter.Button(controls, text='Restart',
                        command=journey_restart).pack(side='left')
         journey_panel.update({'window': window, 'session': session,
@@ -5924,6 +5959,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Button(details_parent if display_fit_mode else root,
                        text='Open calculated journey (PORT_ONLY shared session)',
                        command=open_journey_panel).pack()
+        tkinter.Button(details_parent if display_fit_mode else root,
+                       text='Open l10_1 commander payment journey (PORT_ONLY)',
+                       command=lambda: open_journey_panel('l10_1')).pack()
 
     if travel_edge is not None and scene.name.casefold() != 'l1_3':
         travel_notice_label = tkinter.Label(

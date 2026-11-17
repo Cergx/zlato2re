@@ -1,43 +1,51 @@
-<!-- re-reports {"cycle_id":"RE-C265","revision":1,"review_baseline":2076,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C266","revision":1,"review_baseline":2077,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C265 r1/G4/N3 — earned same-session graphical return journey PREPARED.
-Baseline/review_baseline2076; first2077, review by2079 before2080; hard max10.
-Parent verifies C264 bridge/transition, aligns STATE/NEXT, activates NOT revises,
-then ONE verified C264 reporter before successor substantive work.
+RE-C266 r1/G3/N4 — graphical earned paired payment and recipient-owner readout PREPARED.
+Baseline/review_baseline2077; first2078, review by2081 before2082; hard max10.
+Parent verifies C265 bridge/transition, aligns STATE/NEXT, activates NOT revises,
+then ONE verified C265 reporter before successor substantive work.
 
-C264 CLOSED PARTIAL finalr2: TWO COMPLETED2075–2076 starts/reports preserved
-verbatim in reviews/archive/RE-C264/iteration-reports.md. Final task-plan-r2.md,
-closure.json, verification and reporter inputs verified before this reset.
-Two exact widget handoffs/current priest/guardian effects, expanded actor/exit
-selector rollback, immediate identical source-fault retry and no-selection
-retirement refusal useful PORT_ONLY. Original1 exercised supported;2/3 PARTIAL:
-no explicit selector rows/choice/error/widget values/index/text or actual Player/
-session identity at fault; required nonempty actor choice absent, Load/Restart
-current selector populations not observed. Default appends factual2076 correction;
-canonical2075/2076 evidence/reports/raw unchanged. Earlier verdicts stay frozen.
+C265 CLOSED PARTIAL finalr1: ONE COMPLETED2077 start/report preserved verbatim
+in reviews/archive/RE-C265/iteration-reports.md. Final task-plan-r1.md,
+closure.json, independent verification and reporter inputs checked before reset.
+Both exact widget reverse handoffs, current priest5224/reply, five-field
+nonduplication/bracelet1 and fresh Restart supported PORT_ONLY. Returned Kotar
+authored result UNMET: cardinal route exhausted under current footprint/start
+lattice, not native/all-game impossibility; no packaged alternative established.
+Criterion1 finite supported;2/3 PARTIAL. Return fault replaces walk_travel before
+real scene/Player preparation; inspect19/photo/reply IDs not full selector/
+actual object identity. Parent appends factual2077 correction; canonical
+evidence/report/raw unchanged. Post-return Inventory/Journal use not retained.
+Priest test's if-page guard can silently skip elsewhere; current raw record
+supports this actual run only. All earlier verdicts remain frozen.
 
-C265 is NEW reverse L1_1→L1_2→L1_3 travel/current interactions/nonduplication in
-the same earned session, not a C264/C263 selector/identity/fault proof finalizer.
-Current l1_3 target unsupported; exact return-entry/scene/footprint inputs needed.
-No fresh-start substitution, clamp/snap/fallback, forced Kotar opening or fake trade.
+C266 is NEW graphical paired payment, not Kotar/selector/old-owner-proof repair:
+explicit existing admitted l10_1 commander origin → earned8121000+5321 →
+supported packaged l10_2/P543 offered7742→7750 → Hero995/sword1 AND recipient
+MON_1_0_1=5 read from live executed ledger → inspect/re-render without replay →
+Restart/empty/new commander play. Reuse ONE shared journey panel and existing
+terminal pair authority; no new wallet/transaction model, native fresh-start
+claim, stock/purchase/commerce, persistence expansion or old-cycle promotion.
+One reached AFTER-real paired preparation/preinstall fault, exact pre-raise
+callable restoration and immediate identical successful payment required.
 
-Review: reviews/review-RE-C264-r2-close.md.
-Transition: reviews/transitions/RE-C264-r2-to-RE-C265.receipt.json.
-Reporter inputs: reviews/archive/RE-C264/reporter-inputs.json.
-Parent reports gated5/5 86.931s; narrow9/4 UI skips/5 executed OK28.367s.
-Full suite unrun; PORT_ONLY; UNMEASURED; project_complete:false.
+Review: reviews/review-RE-C265-r1-close.md.
+Transition: reviews/transitions/RE-C265-r1-to-RE-C266.receipt.json.
+Reporter inputs: reviews/archive/RE-C265/reporter-inputs.json.
+Parent gated5/5 94.817s; narrow9/4 UI skips/5 executed OK29.175s; full unrun.
+PORT_ONLY; UNMEASURED; project_complete:false; no user prerequisite.
 STOP/mode/owner/roles/LOOP unchanged; only operator clears STOP.
 
-<!-- re-start {"iteration": 2077, "iteration_id": "Iteration2077", "cycle_id": "RE-C265", "started_utc": "2026-11-17T09:12:53.406998+00:00"} -->
+<!-- re-start {"iteration": 2078, "iteration_id": "Iteration2078", "cycle_id": "RE-C266", "started_utc": "2026-11-17T09:45:33.880697+00:00"} -->
 
-<!-- re-report {"iteration": 2077, "iteration_id": "Iteration2077", "cycle_id": "RE-C265", "outcome": "completed", "body_sha256": "cedf4d36e693969e03eb9ca0f7489b6f6b4376265eff87fc84ceb6426aeac5e4"} -->
-# Iteration2077 — earned graphical return journey
+<!-- re-report {"iteration": 2078, "iteration_id": "Iteration2078", "cycle_id": "RE-C266", "outcome": "completed", "body_sha256": "03410652a538b56b05b857afe2b3a9ced467dc995b038c96d916df88443d06b7"} -->
+# Iteration2078 — graphical commander paired payment
 
-Packaged `l1_3` is now an accepted walk destination, so the existing shared exit selector exposes the exact reverse edges. In the held journey, widget-selected `tg_exit_L1_2.scr` returned L1_1→L1_2 at entry `L1_2_e_L1_1` 312,302 direction1, walker3750,2722; `tg_exit_L1_3.scr` then returned L1_2→L1_3 at `L1_3_e_L1_2` 8,324 direction7, walker102,2920. A one-shot `walk_travel` failure on the first return restored the exact callable, session/selection/photo/choices, and the identical Take succeeded.
+The existing journey launcher now has an explicit PORT_ONLY l10_1 commander context; the default l1_3 journey remains separate. The same wave exposes `Dismiss` and a read-only `Recipient owners` consumer alongside Inventory. No second owner/wallet model was added.
 
-After return to L1_2, auto-selected actor preimages still drove `L0.P741_priest1`: page5224 opened and its current offered reply was invoked, ending page-free. Owner/requests/diary/rows stayed equal and the bracelet amount remained1. After L1_2→L1_3, Kotar was selected and the action was actually invoked, but refused `no cardinal route to L1_3.P1_Kotar under the current footprint`; no fresh dialogue or fake trade was substituted. Restart remained fresh3354,643 with empty progress and fresh Kotar offered play, distinct from the return entry.
+Observed in the fitted panel: l10_1 opens at walker2400,1125 with no owner; selecting `L10.P540_Turbernian_Commander` opens page7807; offered7629 reaches page8390 and earns Hero812/1000+532/1. After Dismiss, exact `tg_exit_L10_2.scr` moves to l10_2; selecting `L10.P543_Anarchists_Agent` opens page7741. The offered payment's real preparation produced Hero812/995+532/1 and recipient `MON_1_0_1=5`; the one-shot wrapper restored the exact callable before raising, leaving the prepayment owner/page/photo/choices untouched, and the identical button retry installed page7750. Inventory and Recipient owners display the live 995/532/recipient5 values; re-reading neither debits nor grants again. Dismiss + Restart returned l10_1 x2400 y1125 with ownerNone/ledger empty and fresh commander page7807.
 
-Pixels: `runs/c255-acq-20261117T092222Z-12636-63300/save-shots/11-return-exit-selected.png`, `11a-return-l1_2.png`, `11b-return-priest.png`, `11c-return-l1_3.png`, `11d-return-kotar.png`. Tests: gated5/5 in94.817s; narrow9 collected/4 UI skips/5 OK in29.175s. PORT_ONLY point-selected reverse travel; returned Kotar is unreachable by footprint from the packaged return entry, so its authored post-close result is not invoked. Full suite unrun; UNMEASURED.
+Pixels: `runs/c255-acq-20261117T094909Z-9664-36900/commander-payment-shots/01-l10_1-start.png` through `09-restart-fresh-commander.png`. Tests: gated6/6 in107.211s; narrow10 collected/5 UI skips/5 OK in29.536s. PORT_ONLY authored payment/ledger, not stock, purchase, commerce or native admission/AI/world parity. Full suite unrun; UNMEASURED.
 <!-- /re-report -->
