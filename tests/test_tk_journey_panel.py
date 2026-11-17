@@ -6095,7 +6095,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_motion_index(1)
             save_token = panel.journey_motion
             save_index = save_token['index']
+            save_after_id = save_token['after_id']
             save_xy = [created[0].walker.x, created[0].walker.y]
+            before_save_receiver = receiver()
             with open(save_path, 'rb') as stream:
                 before_save_doc = stream.read()
             self.assertEqual(before_save_doc, b'C278-SENTINEL')
@@ -6120,8 +6122,9 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(stream.read(), before_save_doc)
             self.assertIs(panel.journey_motion, save_token)
             self.assertEqual(save_token['state'], 'MOVING')
-            self.assertIsNotNone(save_token['after_id'])
+            self.assertEqual(save_token['after_id'], save_after_id)
             self.assertEqual([created[0].walker.x, created[0].walker.y], save_xy)
+            self.assertEqual(receiver(), before_save_receiver)
             stage('save_fault')
             act('Save journey')
             self.assertIn('Journey saved', status())
@@ -6132,8 +6135,22 @@ class TestTkJourneyPanel(unittest.TestCase):
                 placed_checkpoint.read_payload(save_path))
             self.assertIs(panel.journey_motion, save_token)
             self.assertEqual(save_token['state'], 'MOVING')
-            wait_motion_index(save_index + 1)
-            self.assertEqual(save_token['index'], save_index + 1)
+            wait_motion('REACHED')
+            self.assertEqual(save_token['state'], 'REACHED')
+            self.assertEqual(save_token['index'], len(save_token['steps']))
+            step_events = [event for event in save_token['events']
+                           if event['event'] == 'step']
+            self.assertEqual(len(step_events), len(save_token['steps']))
+            self.assertEqual(
+                len([event for event in save_token['events']
+                     if event['event'] == 'reached']), 1)
+            stage('save_route_completed')
+            # A separate route is stopped at its first presented position, then
+            # the saved intermediate document is loaded at the normal boundary.
+            stop_ground = ground_choice(distance=2)
+            click_ground(stop_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
             act('Stop')
             act('Load journey')
             self.assertIn('Journey loaded', status())
