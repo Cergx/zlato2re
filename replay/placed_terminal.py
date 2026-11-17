@@ -83,7 +83,7 @@ class _ReloadingPak:
         return Pak(self.path).read(name)
 
 
-WALK_DESTINATIONS = ('l10_1', 'l10_2', 'l2_1', 'l2_2_1', 'l1_2', 'l1_1')
+WALK_DESTINATIONS = ('l10_1', 'l10_2', 'l2_1', 'l2_2_1', 'l1_2', 'l1_1', 'l1_3')
 
 
 class PlacedTerminalSession(PlacedSession):
@@ -2211,7 +2211,7 @@ class PlacedTerminalSession(PlacedSession):
         target = str(target_level).casefold()
         if target not in WALK_DESTINATIONS:
             raise PlacedSessionRefused(
-                'walk mode supports only l10_1/l10_2/l2_1/l2_2_1/l1_2, not %s'
+                'walk mode supports only l10_1/l10_2/l2_1/l2_2_1/l1_1/l1_2/l1_3, not %s'
                 % target)
         if not isinstance(script_name, str) or not script_name:
             raise PlacedSessionRefused(

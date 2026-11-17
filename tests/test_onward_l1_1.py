@@ -51,7 +51,8 @@ class OnwardDriver:
 
     def _exit(self, segment, expected_script):
         line = next(row.strip() for row in segment.splitlines()
-                    if row.strip().startswith('exit-select '))
+                    if row.strip().startswith('exit-select ')
+                    and row.split()[1] == expected_script)
         parts = line.split()
         assert parts[0] == 'exit-select' and len(parts) == 4, line
         assert parts[1] == expected_script, line

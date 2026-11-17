@@ -1,51 +1,43 @@
-<!-- re-reports {"cycle_id":"RE-C264","revision":2,"review_baseline":2075,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C265","revision":1,"review_baseline":2076,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C264 r2/G4/N3 — SAME current-exit widget selection/handoff outcome OPEN.
-Baseline2074; review_baseline2075; ONE COMPLETED2075 start/report preserved.
-Next2076, review by2078 before2079. Parent verifies bridge/verify-revision,
-aligns STATE/NEXT and applies revise NOT activate; no reset or reporter.
+RE-C265 r1/G4/N3 — earned same-session graphical return journey PREPARED.
+Baseline/review_baseline2076; first2077, review by2079 before2080; hard max10.
+Parent verifies C264 bridge/transition, aligns STATE/NEXT, activates NOT revises,
+then ONE verified C264 reporter before successor substantive work.
 
-C263 CLOSED PARTIAL finalr2: TWO COMPLETED2073–2074 starts/reports and late2073
-retained verbatim in reviews/archive/RE-C263/iteration-reports.md. Final plan
-task-plan-r2.md, closure.json and reporter-inputs.json verified before this reset.
-Selected priest/guardian/current replies and Step/pre-open rollback useful PORT_ONLY.
-Original selector preservation/destination-row/post-open presentation/explicit
-same-walker/parent-boundary/duplicate-vanished identity joins incomplete and frozen.
-Row refresh clears choice/rows/values before source succeeds; Go rendering outside
-rollback. Acquired walk_open fault raises before real open; inspect omits selector.
-Default appends correction; canonical2073/2074 evidence/reports/raw stay unchanged.
-C264 replaces typed exit script/implicit first action with visible current exit
-choice and existing packaged handoff; not a C263 actor/fault proof finalizer.
-All earlier verdicts unchanged.
+C264 CLOSED PARTIAL finalr2: TWO COMPLETED2075–2076 starts/reports preserved
+verbatim in reviews/archive/RE-C264/iteration-reports.md. Final task-plan-r2.md,
+closure.json, verification and reporter inputs verified before this reset.
+Two exact widget handoffs/current priest/guardian effects, expanded actor/exit
+selector rollback, immediate identical source-fault retry and no-selection
+retirement refusal useful PORT_ONLY. Original1 exercised supported;2/3 PARTIAL:
+no explicit selector rows/choice/error/widget values/index/text or actual Player/
+session identity at fault; required nonempty actor choice absent, Load/Restart
+current selector populations not observed. Default appends factual2076 correction;
+canonical2075/2076 evidence/reports/raw unchanged. Earlier verdicts stay frozen.
 
-Review: reviews/review-RE-C263-r2-close.md.
-Transition: reviews/transitions/RE-C263-r2-to-RE-C264.receipt.json.
-Reporter inputs: reviews/archive/RE-C263/reporter-inputs.json.
+C265 is NEW reverse L1_1→L1_2→L1_3 travel/current interactions/nonduplication in
+the same earned session, not a C264/C263 selector/identity/fault proof finalizer.
+Current l1_3 target unsupported; exact return-entry/scene/footprint inputs needed.
+No fresh-start substitution, clamp/snap/fallback, forced Kotar opening or fake trade.
+
+Review: reviews/review-RE-C264-r2-close.md.
+Transition: reviews/transitions/RE-C264-r2-to-RE-C265.receipt.json.
+Reporter inputs: reviews/archive/RE-C264/reporter-inputs.json.
+Parent reports gated5/5 86.931s; narrow9/4 UI skips/5 executed OK28.367s.
 Full suite unrun; PORT_ONLY; UNMEASURED; project_complete:false.
 STOP/mode/owner/roles/LOOP unchanged; only operator clears STOP.
 
-<!-- re-start {"iteration": 2075, "iteration_id": "Iteration2075", "cycle_id": "RE-C264", "started_utc": "2026-11-17T06:52:30.394001+00:00"} -->
+<!-- re-start {"iteration": 2077, "iteration_id": "Iteration2077", "cycle_id": "RE-C265", "started_utc": "2026-11-17T09:12:53.406998+00:00"} -->
 
-<!-- re-report {"iteration": 2075, "iteration_id": "Iteration2075", "cycle_id": "RE-C264", "outcome": "completed", "body_sha256": "508be10afa7ef93b62f1d52727757881e674a9e52b1a7a5428600fefbcd54d7b"} -->
-# Iteration2075 — current-exit widget selection and handoff
+<!-- re-report {"iteration": 2077, "iteration_id": "Iteration2077", "cycle_id": "RE-C265", "outcome": "completed", "body_sha256": "cedf4d36e693969e03eb9ca0f7489b6f6b4376265eff87fc84ceb6426aeac5e4"} -->
+# Iteration2077 — earned graphical return journey
 
-`PlacedTerminalSession.exit_rows()` is now the one structured current-exit producer; `print_exits` formats its rows and preserves the CLI executable/unsupported/entry-unavailable distinctions. The journey panel removes the technical exit Entry and implicit first-exit button, exposes all current rows in a readonly Combobox, stores exact `script`+`target`+`entry_token`+`command` identity, revalidates that identity against current rows, rejects non-executable rows, and publishes a named refusal instead of an empty list on source failure.
+Packaged `l1_3` is now an accepted walk destination, so the existing shared exit selector exposes the exact reverse edges. In the held journey, widget-selected `tg_exit_L1_2.scr` returned L1_1→L1_2 at entry `L1_2_e_L1_1` 312,302 direction1, walker3750,2722; `tg_exit_L1_3.scr` then returned L1_2→L1_3 at `L1_3_e_L1_2` 8,324 direction7, walker102,2920. A one-shot `walk_travel` failure on the first return restored the exact callable, session/selection/photo/choices, and the identical Take succeeded.
 
-Observed: widget-selected `tg_exit_L1_2.scr` from L1_3 moved through the exact exit to L1_2; current rows then selected `tg_exit_L1_1.scr` and moved to L1_1 entry36,60 walker438,544, where priest/guardian offers remained playable. Take with a page open refused unchanged. A controlled empty current-row set refused `selected exit is no longer in the current scene`; a second-call `exit_rows` failure after destination preparation restored the exact callable, session fields, exit/actor selection, photo and choice ids, and identical Take succeeded once. Owner/scalars/requests/diary stayed equal except the declared guardian effect; Restart3354,643 current Kotar fresh, map/keys/Inventory/Journal retained.
+After return to L1_2, auto-selected actor preimages still drove `L0.P741_priest1`: page5224 opened and its current offered reply was invoked, ending page-free. Owner/requests/diary/rows stayed equal and the bracelet amount remained1. After L1_2→L1_3, Kotar was selected and the action was actually invoked, but refused `no cardinal route to L1_3.P1_Kotar under the current footprint`; no fresh dialogue or fake trade was substituted. Restart remained fresh3354,643 with empty progress and fresh Kotar offered play, distinct from the return entry.
 
-Pixels: `runs/c255-acq-20261117T071621Z-20704-202800/save-shots/04a-first-exit-selected.png`, `08a-exit-selected.png`, `08b-onward-refused.png`, `09-onward-l1_1.png`, `09b-guardian.png`. Tests: gated5/5 in88.006s; narrow9 collected/4 UI skips/5 OK in28.382s. PORT_ONLY explicit point selection via Tk widget, not physical pointer/native hover/landing/walk-to-exit parity. Full suite unrun; UNMEASURED.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 2076, "iteration_id": "Iteration2076", "cycle_id": "RE-C264", "started_utc": "2026-11-17T07:25:27.544236+00:00"} -->
-
-<!-- re-report {"iteration": 2076, "iteration_id": "Iteration2076", "cycle_id": "RE-C264", "outcome": "completed", "body_sha256": "29a24fc44cf6db2f5c8928e60a7f563e3bd1eb4133210319e9e9080529c75969"} -->
-# Iteration2076 — complete exit-selector rollback
-
-Exit failure rollback now restores the whole touched selector surface: `exit_rows`, `actor_rows`, `actor_error`, both choices, and both Combobox values/indexes, in addition to session fields, walker, photo and choice ids. A destination-prepared `exit_rows` failure therefore leaves the exact callable, model and presentation intact.
-
-The source-fault check now retries immediately outside the fault context and succeeds once to L1_1 entry36,60 walker438,544; no later duplicate presentation fault intervenes. After arrival the L1_2 exit choice is retired, so Take refuses `select a current-scene exit row` with unchanged model/photo/choices. The two widget handoffs, open-page refusal, Guardian current reply/scalar3.0, Restart Kotar fresh play, keys/map/Inventory/Journal remain.
-
-Artifacts: `runs/c255-acq-20261117T072918Z-15692-527400/save-shots`. Tests: gated5/5 in86.931s; narrow9 collected/4 UI skips/5 OK in28.367s. PORT_ONLY Tk widget point selection, not physical pointer/native hover/landing/walk-to-exit parity. Full suite unrun; UNMEASURED.
+Pixels: `runs/c255-acq-20261117T092222Z-12636-63300/save-shots/11-return-exit-selected.png`, `11a-return-l1_2.png`, `11b-return-priest.png`, `11c-return-l1_3.png`, `11d-return-kotar.png`. Tests: gated5/5 in94.817s; narrow9 collected/4 UI skips/5 OK in29.175s. PORT_ONLY point-selected reverse travel; returned Kotar is unreachable by footprint from the packaged return entry, so its authored post-close result is not invoked. Full suite unrun; UNMEASURED.
 <!-- /re-report -->

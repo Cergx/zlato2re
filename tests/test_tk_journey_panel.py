@@ -1366,9 +1366,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('List exits')
             observed['exits'] = status()
             self.assertIn('tg_exit_L1_1.scr', observed['exits'])
-            emitted = next(row for row in observed['exits'].splitlines()
-                           if row.startswith('exit-select ')).split()
-            current_script = emitted[1]
+            current_script = 'tg_exit_L1_1.scr'
+            self.assertIn('exit-select tg_exit_L1_1.scr',
+                          observed['exits'])
             exit_combo = _choose_exit(panel, current_script)
             self.assertIn('executable', exit_combo.get())
             observed['exit_selected'] = exit_combo.get()
@@ -1620,6 +1620,72 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('reference=1019', status())
             act('Journal')
             self.assertIn('root key=482', status())
+            reverse_before = snapshot()
+            observed['reverse_before'] = reverse_before
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            observed['return_exit_selected'] = status()
+            shot('11-return-exit-selected')
+            return_state = snapshot()
+            return_photo = panel.winfo_children()[0].image
+            return_choices = [child.winfo_id() for child in choices()]
+            real_return_travel = created[0].walk_travel
+
+            def fail_return_travel(*args, **kwargs):
+                created[0].walk_travel = real_return_travel
+                raise OSError('injected return travel failure')
+
+            with mock.patch.object(created[0], 'walk_travel',
+                                   side_effect=fail_return_travel):
+                act('Take selected exit')
+            self.assertEqual(created[0].walk_travel, real_return_travel)
+            observed['return_refused'] = status()
+            self.assertIn('injected return travel failure',
+                          observed['return_refused'])
+            self.assertEqual(snapshot(), return_state)
+            self.assertIs(panel.winfo_children()[0].image, return_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             return_choices)
+            act('Take selected exit')
+            observed['return_l1_2'] = status()
+            self.assertIn('tg_exit_L1_2.scr', observed['return_l1_2'])
+            self.assertIn('cell=312,302', status())
+            return_l1_2 = snapshot()
+            observed['return_l1_2_state'] = return_l1_2
+            self.assertEqual(return_l1_2['walker']['level'], 'l1_2')
+            self.assertEqual(return_l1_2['walker']['x'], 3750)
+            self.assertEqual(return_l1_2['walker']['y'], 2722)
+            shot('11a-return-l1_2')
+            _choose_actor(panel, 'P741_priest1')
+            act('Go to selected actor')
+            observed['return_priest'] = status()
+            if 'page=' in status():
+                self.assertTrue(choices())
+                gate('before return priest reply')
+                choices()[0].invoke()
+                panel.update()
+                observed['return_priest_reply'] = status()
+            shot('11b-return-priest')
+            _choose_exit(panel, 'tg_exit_L1_3.scr')
+            act('Take selected exit')
+            observed['return_l1_3'] = status()
+            self.assertIn('tg_exit_L1_3.scr', observed['return_l1_3'])
+            self.assertIn('cell=8,324', status())
+            return_l1_3 = snapshot()
+            observed['return_l1_3_state'] = return_l1_3
+            self.assertEqual(return_l1_3['walker']['level'], 'l1_3')
+            self.assertEqual(return_l1_3['walker']['x'], 102)
+            self.assertEqual(return_l1_3['walker']['y'], 2920)
+            shot('11c-return-l1_3')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            observed['return_kotar'] = status()
+            shot('11d-return-kotar')
+            reverse_after = snapshot()
+            observed['reverse_after'] = reverse_after
+            for key in ('current_owner', 'quest_requests',
+                        'calculated_diary', 'calculated_diary_rows'):
+                self.assertEqual(reverse_after[key], reverse_before[key])
+            self.assertEqual(reverse_after['current_owner'], return_l1_2['current_owner'])
             act('Restart')
             panel.update()
             observed['restart'] = status()
