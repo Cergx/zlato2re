@@ -6846,7 +6846,16 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_status('Journey exit moving')
             wait_motion_index(1)
             c287_old_exit = panel.journey_motion
+            c287_old_after_id = c287_old_exit['after_id']
             c287_before_receiver = receiver()
+            # The same exit action while its own route is moving refuses and
+            # does not cancel the active exit.
+            act('Approach selected exit')
+            self.assertIn('stop the active route first', status())
+            self.assertIs(panel.journey_motion, c287_old_exit)
+            self.assertEqual(c287_old_exit['state'], 'MOVING')
+            self.assertEqual(c287_old_exit['after_id'], c287_old_after_id)
+            stage('exit_redirect_refusal')
             c287_ground = ground_choice(distance=3)
             real_c287_compose = input_play.compose
             c287_calls = {'count': 0}
@@ -6860,13 +6869,18 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             input_play.compose = fail_c287_publication
             try:
-                click_ground(c287_ground, label)
+                gate('before C287 raw ground fault click')
+                label = panel.winfo_children()[0]
+                label.event_generate('<Button-1>',
+                                     x=c287_ground['event_point'][0],
+                                     y=c287_ground['event_point'][1])
             finally:
                 input_play.compose = real_c287_compose
             self.assertIs(input_play.compose, real_c287_compose)
             self.assertGreaterEqual(c287_calls['count'], 1)
             self.assertIs(panel.journey_motion, c287_old_exit)
             self.assertEqual(c287_old_exit['state'], 'MOVING')
+            self.assertEqual(c287_old_exit['after_id'], c287_old_after_id)
             self.assertIsNotNone(c287_old_exit['after_id'])
             c287_fault_receiver = receiver()
             for key in ('identity', 'checkpoint_identity', 'current_owner',
