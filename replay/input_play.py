@@ -5195,6 +5195,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         status = session.walk_status()
         if panel.get('actor_selector') is not None:
             refresh_actor_selector()
+        if panel.get('exit_selector') is not None:
+            refresh_exit_selector()
         if view is not None:
             frame = overlay_dialogue(frame, tuple(view.get('lines') or ()),
                                      speaker=view.get('speaker'),
@@ -5277,9 +5279,63 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Journey exits (PORT_ONLY):\n%s'
                  % ('\n'.join(lines) if lines else 'none'))
 
-    def journey_take_exit(script=None):
+    def refresh_exit_selector():
+        combo = journey_panel.get('exit_selector')
+        if combo is None:
+            return
+        session = journey_panel['session']
+        journey_panel['exit_choice'] = None
+        journey_panel['exit_rows'] = []
+        if session is None:
+            combo.configure(values=())
+            combo.set('')
+            return
+        rows = session.exit_rows()
+        labels = []
+        for row in rows:
+            label = '%s %s | entry=%s @%s' % (
+                row['target'], row['script'], row['entry_token'],
+                ('%d,%d' % tuple(row['entry_position']))
+                if row['entry_position'] else 'unavailable')
+            if row['executable']:
+                label += ' | executable %s' % (row['command'][0],)
+            else:
+                label += ' | unavailable: %s%s' % (
+                    row['support'],
+                    (': ' + row['reason']) if row['reason'] else '')
+            labels.append(label)
+        journey_panel['exit_rows'] = [dict(row) for row in rows]
+        combo.configure(values=tuple(labels))
+        combo.set('')
+
+    def journey_select_exit(_event=None):
+        combo = journey_panel.get('exit_selector')
+        if combo is None:
+            return
+        index = combo.current()
+        rows = journey_panel.get('exit_rows') or []
+        if not 0 <= index < len(rows):
+            journey_panel['exit_choice'] = None
+            return
+        row = rows[index]
+        journey_panel['exit_choice'] = {
+            'script': row['script'], 'target': row['target'],
+            'entry_token': row['entry_token'], 'command': row['command'],
+            'executable': row['executable'], 'support': row['support'],
+            'reason': row['reason']}
+        journey_panel['status'].configure(
+            text='Journey exit selected: %s -> %s (%s)'
+            % (row['target'], row['script'],
+               'executable' if row['executable'] else 'unavailable'))
+
+    def journey_take_exit():
         session = journey_panel['session']
         if session is None:
+            return
+        choice = journey_panel.get('exit_choice')
+        if not isinstance(choice, dict):
+            journey_panel['status'].configure(
+                text='Journey exit refused: select a current-scene exit row')
             return
         keys = ('level', 'target', 'area_key', 'seed', 'entry_point',
                 'walk_scene', 'walker', 'walk_start', 'walk_origin_scene',
@@ -5291,22 +5347,38 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'invocation_identity', '_journey_origin_start')
         missing = object()
         before = {key: getattr(session, key, missing) for key in keys}
+        before_exit_choice = journey_panel.get('exit_choice')
+        before_actor_choice = journey_panel.get('actor_choice')
+        exit_combo = journey_panel.get('exit_selector')
+        before_exit_values = tuple(exit_combo['values']) if exit_combo else ()
+        before_exit_index = exit_combo.current() if exit_combo else -1
         try:
-            lines = journey_exit_lines()
-            if script:
-                line = next((row for row in lines
-                             if row.split()[1].casefold() == script.casefold()),
-                            None)
-                if line is None:
-                    raise ValueError('exit %r is not in the emitted listing'
-                                     % script)
-            else:
-                line = lines[0]
-            parts = line.split()
-            session.exit_point(parts[1], int(parts[2]), int(parts[3]))
-            session.walk_exit_select(parts[1], int(parts[2]), int(parts[3]),
-                                     io.StringIO())
+            rows = session.exit_rows()
+            matches = [row for row in rows
+                       if row['script'] == choice['script']
+                       and row['target'] == choice['target']
+                       and row['entry_token'] == choice['entry_token']
+                       and row['command'] == choice['command']]
+            if not matches:
+                raise ValueError(
+                    'selected exit is no longer in the current scene')
+            row = matches[0]
+            if not row['executable']:
+                raise ValueError(
+                    'selected exit is unsupported: %s%s'
+                    % (row['support'],
+                       (': ' + row['reason']) if row['reason'] else ''))
+            command = row['command']
+            if command[0] != 'exit-select':
+                raise ValueError(
+                    'selected exit has no walk point command: %s' % (command,))
+            session.exit_point(command[1], int(command[2]), int(command[3]))
+            session.walk_exit_select(command[1], int(command[2]),
+                                     int(command[3]), io.StringIO())
             prepare_journey_panel()
+            journey_panel['status'].configure(
+                text='Journey exit %s -> %s; %s'
+                % (choice['target'], command[1], session.walk_status()))
         except Exception as exc:
             for key, value in before.items():
                 if value is missing:
@@ -5314,22 +5386,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         delattr(session, key)
                 else:
                     setattr(session, key, value)
-            # Rendering failed before replacing the visible frame/photo/controls;
-            # restoring the model is enough, so their identities stay frozen.
-            journey_panel['status'].configure(text='Journey exit refused: %s' % exc)
-            return
-        journey_panel['last_exit'] = line
-        journey_panel['status'].configure(
-            text='Journey exit selected: %s\n%s'
-                 % (line, session.walk_status()))
-
-    def journey_take_selected_exit():
-        wanted = journey_panel.get('exit_var').get().strip()
-        if not wanted:
+            journey_panel['exit_choice'] = before_exit_choice
+            journey_panel['actor_choice'] = before_actor_choice
+            if exit_combo is not None:
+                exit_combo.configure(values=before_exit_values)
+                if before_exit_index >= 0:
+                    exit_combo.current(before_exit_index)
             journey_panel['status'].configure(
-                text='Journey exit refused: select an emitted exit script')
+                text='Journey exit refused: %s' % exc)
             return
-        journey_take_exit(wanted)
 
     def journey_text(action):
         session = journey_panel['session']
@@ -5694,11 +5759,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_load).pack(side='left')
         tkinter.Button(controls, text='Open / nearest speaker',
                        command=journey_open_or_choose).pack(side='left')
-        tkinter.Entry(exit_controls, textvariable=exit_var, width=24).pack(side='left')
+        from tkinter import ttk
+        exit_selector = ttk.Combobox(exit_controls, textvariable=exit_var,
+                                     state='readonly', width=52)
+        exit_selector.pack(side='left')
+        exit_selector.bind('<<ComboboxSelected>>', journey_select_exit)
         tkinter.Button(exit_controls, text='List exits',
                        command=journey_list_exits).pack(side='left')
         tkinter.Button(exit_controls, text='Take selected exit',
-                       command=journey_take_selected_exit).pack(side='left')
+                       command=journey_take_exit).pack(side='left')
         tkinter.Button(exit_controls, text='Step up',
                        command=lambda: journey_step(0, -1)).pack(side='left')
         tkinter.Button(exit_controls, text='Step left',
@@ -5714,8 +5783,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_list_items).pack(side='left')
         tkinter.Button(exit_controls, text='Item detail',
                        command=journey_item_detail).pack(side='left')
-        tkinter.Button(controls, text='Take first emitted exit',
-                       command=journey_take_exit).pack(side='left')
         from tkinter import ttk
         actor_selector = ttk.Combobox(controls, textvariable=speaker_var,
                                       state='readonly', width=52)
@@ -5738,7 +5805,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'item_var': item_var, 'last_exit': None,
                               'actor_selector': actor_selector,
                               'actor_rows': [], 'actor_choice': None,
-                              'actor_error': None})
+                              'actor_error': None,
+                              'exit_selector': exit_selector,
+                              'exit_rows': [], 'exit_choice': None})
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
             window.test_hooks = {
                 'state': state,

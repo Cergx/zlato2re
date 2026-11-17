@@ -153,60 +153,114 @@ class PlacedTerminalSession(PlacedSession):
         self.calculated_diary_rows = ()
         return result
 
-    def print_exits(self, stream):
+    def exit_rows(self):
+        """Structured current outgoing exits for CLI formatting and GUI selection."""
         from travel import native_trigger_domain
         exits = exits_from(self.level, load_exits(self.levels)[0])
+        walk = getattr(self, 'walk_mode', False)
+        rows = []
+        for edge in exits:
+            entry = destination_entry_point(self.levels, edge)
+            row = {
+                'target': edge.target_level,
+                'script': edge.script_name,
+                'entry_token': edge.entry,
+                'entry_name': entry.name if entry is not None else None,
+                'entry_position': [entry.x, entry.y] if entry is not None else None,
+                'direction': entry.direction if entry is not None else None,
+                'point': None,
+                'resource': None,
+                'rectangle': None,
+                'fill_index': None,
+                'active_pixels': None,
+                'executable': False,
+                'command': None,
+                'support': None,
+                'reason': None,
+            }
+            if entry is None:
+                row['support'] = 'entry-unavailable'
+                rows.append(row)
+                continue
+            if not walk:
+                row.update(executable=True, support='diagnostic',
+                           command=('travel', edge.target_level,
+                                    edge.script_name))
+                rows.append(row)
+                continue
+            if edge.target_level.casefold() not in WALK_DESTINATIONS:
+                row['support'] = 'unsupported-target'
+                rows.append(row)
+                continue
+            try:
+                domain = native_trigger_domain(
+                    self.levels, self.level, edge.script_name)
+            except OSError:
+                raise
+            except (KeyError, ValueError) as exc:
+                row.update(support='point-unavailable', reason=str(exc))
+                rows.append(row)
+                continue
+            point = domain['representative_point']
+            row.update(
+                point=list(point), resource=domain['resource'],
+                rectangle=domain['rectangle'], fill_index=domain['fill_index'],
+                active_pixels=domain['active_pixels'], executable=True,
+                support='walk-exit',
+                command=('exit-select', edge.script_name, point[0], point[1]))
+            rows.append(row)
+        return rows
+
+    def print_exits(self, stream):
         # Prepare the complete body before the first write. A late entry or
         # mask read failure leaves no header or partial listing behind.
         walk = getattr(self, 'walk_mode', False)
         lines = ['Exits from %s (packaged WD_LoadArea; PORT_ONLY %s):'
                  % (self.level,
                     'walk point selection' if walk else 'diagnostic travel')]
-        if not exits:
+        rows = self.exit_rows()
+        if not rows:
             lines.append('  (no outgoing packaged LoadArea edge)')
         else:
-            for edge in exits:
-                entry = destination_entry_point(self.levels, edge)
-                if entry is None:
+            for row in rows:
+                if row['support'] == 'entry-unavailable':
                     lines.append(
                         '  (entry unavailable; no executable command) '
                         'target=%s script=%s entry=%s'
-                        % (edge.target_level, edge.script_name, edge.entry))
+                        % (row['target'], row['script'], row['entry_token']))
                     continue
+                entry = row['entry_name']
                 if not walk:
                     lines.append('  travel %s %s'
-                                 % (edge.target_level, edge.script_name))
+                                 % (row['target'], row['script']))
                     lines.append(
                         '    entry=%s x=%d y=%d direction=%d'
-                        % (entry.name, entry.x, entry.y, entry.direction))
+                        % (entry, row['entry_position'][0],
+                           row['entry_position'][1], row['direction']))
                     continue
-                if edge.target_level.casefold() not in WALK_DESTINATIONS:
+                if row['support'] == 'unsupported-target':
                     lines.append(
                         '  (walk travel unsupported target=%s; packaged '
                         'diagnostic only) script=%s entry=%s'
-                        % (edge.target_level, edge.script_name, edge.entry))
+                        % (row['target'], row['script'], row['entry_token']))
                     continue
-                try:
-                    domain = native_trigger_domain(
-                        self.levels, self.level, edge.script_name)
-                except OSError:
-                    raise
-                except (KeyError, ValueError) as exc:
+                if row['support'] == 'point-unavailable':
                     lines.append(
                         '  (walk point unavailable: %s; no executable '
                         'exit-select) target=%s script=%s entry=%s'
-                        % (exc, edge.target_level, edge.script_name, edge.entry))
+                        % (row['reason'], row['target'], row['script'],
+                           row['entry_token']))
                     continue
-                point = domain['representative_point']
+                point = row['point']
                 lines.append('  exit-select %s %d %d'
-                             % (edge.script_name, point[0], point[1]))
+                             % (row['script'], point[0], point[1]))
                 lines.append(
                     '    point=%s resource=%s rectangle=%s key=%d '
                     'active=%d entry=%s direction=%d target=%s; PORT_ONLY '
                     'strict-interior/fill-key policy, not native hover'
-                    % (point, domain['resource'], domain['rectangle'],
-                       domain['fill_index'], domain['active_pixels'],
-                       entry.name, entry.direction, edge.target_level))
+                    % (point, row['resource'], row['rectangle'],
+                       row['fill_index'], row['active_pixels'], entry,
+                       row['direction'], row['target']))
         stream.write('\n'.join(lines) + '\n')
 
     def _print_reply_result(self, result, stream):

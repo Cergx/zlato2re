@@ -80,11 +80,39 @@ _ACQ_DIR = None
 _KEYBOARD_BASELINE = [None]
 
 
+def _choose_exit(panel, needle):
+    def find(widget):
+        for child in widget.winfo_children():
+            if child.winfo_class() == 'TCombobox':
+                values = [str(value) for value in child['values']]
+                if any('exit' in value or 'tg_' in value for value in values):
+                    return child
+            found = find(child)
+            if found is not None:
+                return found
+        return None
+    combo = find(panel)
+    if combo is None:
+        raise AssertionError('journey exit selector is absent')
+    values = [str(value) for value in combo['values']]
+    index = next(i for i, value in enumerate(values) if needle in value)
+    combo.current(index)
+    combo.event_generate('<<ComboboxSelected>>')
+    panel.update()
+    panel.focus_force()
+    panel.tk.call('focus', '-force', panel._w)
+    panel.update()
+    return combo
+
+
 def _choose_actor(panel, needle):
     def find(widget):
         for child in widget.winfo_children():
             if child.winfo_class() == 'TCombobox':
-                return child
+                values = [str(value) for value in child['values']]
+                if not any('executable' in value or 'unavailable:' in value
+                           for value in values):
+                    return child
             found = find(child)
             if found is not None:
                 return found
@@ -858,6 +886,18 @@ class TestTkJourneyPanel(unittest.TestCase):
                           find_text(panel, 'Inventory is in the calculated '
                                            'journey panel.').cget('text'))
             act('Open / nearest speaker')
+            open_exit_combo = _choose_exit(panel, 'tg_exit_L1_2.scr')
+            self.assertIn('executable', open_exit_combo.get())
+            open_exit_state = snapshot()
+            open_exit_photo = panel.winfo_children()[0].image
+            open_exit_choices = [child.winfo_id() for child in choices()]
+            act('Take selected exit')
+            observed['exit_open_refused'] = status()
+            self.assertIn('Journey exit refused:', observed['exit_open_refused'])
+            self.assertEqual(snapshot(), open_exit_state)
+            self.assertIs(panel.winfo_children()[0].image, open_exit_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             open_exit_choices)
             save_dir = _acquisition()
             journey_path = os.path.join(save_dir, 'journey-save.json')
             self.assertFalse(os.path.exists(journey_path))
@@ -938,6 +978,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.update()
             observed['earned'] = snapshot()
             observed['pre_exit_state'] = snapshot()
+            act('List exits')
+            first_exit = _choose_exit(panel, 'tg_exit_L1_2.scr')
+            self.assertIn('executable', first_exit.get())
+            observed['first_exit_selected'] = first_exit.get()
+            shot('04a-first-exit-selected')
             real_compose = input_play.compose
             old_photo = panel.winfo_children()[0].image
             old_choices = [child.winfo_id() for child in choices()]
@@ -952,7 +997,7 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             with mock.patch.object(input_play, 'compose',
                                    side_effect=fail_compose):
-                act('Take first emitted exit')
+                act('Take selected exit')
                 panel.update()
             self.assertIs(input_play.compose, real_compose)
             self.assertIs(panel.winfo_children()[0].image, old_photo)
@@ -963,7 +1008,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('05-refused')
             self.assertIn('Journey exit refused: injected Tk presentation '
                           'failure', observed['refused'])
-            act('Take first emitted exit')
+            act('Take selected exit')
             panel.update()
             observed['arrival'] = status()
             observed['arrival_state'] = snapshot()
@@ -1324,24 +1369,45 @@ class TestTkJourneyPanel(unittest.TestCase):
             emitted = next(row for row in observed['exits'].splitlines()
                            if row.startswith('exit-select ')).split()
             current_script = emitted[1]
-            exit_entry = find_entries(panel)[1]
-            gate('before stale exit path')
-            exit_entry.delete(0, 'end')
-            exit_entry.insert(0, 'tg_exit_L1_3.scr')
+            exit_combo = _choose_exit(panel, current_script)
+            self.assertIn('executable', exit_combo.get())
+            observed['exit_selected'] = exit_combo.get()
+            shot('08a-exit-selected')
             stale_state = snapshot()
             stale_photo = panel.winfo_children()[0].image
             stale_choices = [child.winfo_id() for child in choices()]
-            act('Take selected exit')
+            real_exit_rows = created[0].exit_rows
+            with mock.patch.object(created[0], 'exit_rows',
+                                   side_effect=lambda: []):
+                act('Take selected exit')
             observed['stale_refused'] = status()
-            self.assertIn("exit 'tg_exit_L1_3.scr' is not in the emitted listing",
+            self.assertIn('selected exit is no longer in the current scene',
                           observed['stale_refused'])
             self.assertEqual(snapshot(), stale_state)
             self.assertIs(panel.winfo_children()[0].image, stale_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
                              stale_choices)
-            gate('before selected exit path')
-            exit_entry.delete(0, 'end')
-            exit_entry.insert(0, current_script)
+
+            exit_row_calls = {'count': 0}
+
+            def fail_exit_rows():
+                exit_row_calls['count'] += 1
+                if exit_row_calls['count'] == 2:
+                    created[0].exit_rows = real_exit_rows
+                    raise OSError('injected exit row source failure')
+                return real_exit_rows()
+
+            with mock.patch.object(created[0], 'exit_rows',
+                                   side_effect=fail_exit_rows):
+                act('Take selected exit')
+            self.assertEqual(created[0].exit_rows, real_exit_rows)
+            observed['exit_source_refused'] = status()
+            self.assertIn('injected exit row source failure',
+                          observed['exit_source_refused'])
+            self.assertEqual(snapshot(), stale_state)
+            self.assertIs(panel.winfo_children()[0].image, stale_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             stale_choices)
             pre_onward_state = snapshot()
             observed['pre_onward_state'] = pre_onward_state
             onward_photo = panel.winfo_children()[0].image
@@ -1526,7 +1592,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('amount=1', earned_row)
             item_kind = next(part for part in earned_row.split()
                              if part.startswith('kind=')).split('=', 1)[1]
-            item_entry = find_entries(panel)[2]
+            item_entry = find_entries(panel)[1]
             gate('before item selector')
             item_entry.delete(0, 'end')
             item_entry.insert(0, '%s:1019' % item_kind)
@@ -1607,7 +1673,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('Item unavailable: no earned or restored Hero owner',
                           observed['stale_item'])
             self.assertNotIn('reference=1019', observed['stale_item'])
-            edit_entry = find_entries(panel)[2]
+            edit_entry = find_entries(panel)[1]
             gate('before editable item focus')
             edit_entry.focus_force()
             panel.update()
