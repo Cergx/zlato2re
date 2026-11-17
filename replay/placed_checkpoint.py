@@ -2227,14 +2227,18 @@ JOURNEY_WALK_SCHEMA = 16
 JOURNEY_WALK_PROFILE = 'calculated-placed-journey-walk-closed-progress-v1'
 JOURNEY_WALK_DESTINATION = {'level': 'l1_2', 'target': [309, 51]}
 JOURNEY_WALK_CONTINUATION = {'level': 'l1_2', 'target': [289, 59]}
+RETURNED_COMMANDER_PROFILE = (
+    'calculated-placed-returned-commander-walk-closed-progress-v1')
+RETURNED_COMMANDER_POINT = {'level': 'l10_1', 'target': [210, 125],
+                            'area_key': 'RL_5', 'seed': 12345}
 
 
-def _journey_walker_block(walker):
+def _journey_walker_block(walker, destination=JOURNEY_WALK_DESTINATION):
     if not isinstance(walker, dict):
         raise PlacedCheckpointError('journey walker must be an object')
     _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
-    if (str(walker['level']).casefold() != JOURNEY_WALK_DESTINATION['level']
-            or list(walker['target']) != JOURNEY_WALK_DESTINATION['target']
+    if (str(walker['level']).casefold() != destination['level']
+            or list(walker['target']) != destination['target']
             or not isinstance(walker['start'], (list, tuple))
             or len(walker['start']) != 2
             or not all(isinstance(v, int) and not isinstance(v, bool)
@@ -2247,20 +2251,43 @@ def _journey_walker_block(walker):
     start = [int(walker['start'][0]), int(walker['start'][1])]
     if ((x - start[0]) % 12 or (y - start[1]) % 12):
         raise PlacedCheckpointError('journey walker is off the 12px lattice')
-    return {'level': JOURNEY_WALK_DESTINATION['level'],
-            'target': list(JOURNEY_WALK_DESTINATION['target']),
+    return {'level': destination['level'],
+            'target': list(destination['target']),
             'start': start, 'x': x, 'y': y, 'step': 12}
 
 
-def _journey_walk_origin_block(origin):
+def _returned_commander_walker_block(walker):
+    if not isinstance(walker, dict):
+        raise PlacedCheckpointError(
+            'returned commander walker must be an object')
+    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    if (str(walker['level']).casefold() != 'l10_1'
+            or list(walker['target']) != [210, 125]
+            or not isinstance(walker['start'], (list, tuple))
+            or len(walker['start']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool)
+                       and v >= 0 for v in walker['start'])):
+        raise PlacedCheckpointError(
+            'returned commander walker identity is unsupported')
+    x = _u32(walker['x'], 'returned commander walker x')
+    y = _u32(walker['y'], 'returned commander walker y')
+    if _u32(walker['step'], 'returned commander walker step') != 12:
+        raise PlacedCheckpointError(
+            'returned commander walker step must be 12')
+    return {'level': 'l10_1', 'target': [210, 125],
+            'start': [int(walker['start'][0]), int(walker['start'][1])],
+            'x': x, 'y': y, 'step': 12}
+
+
+def _journey_walk_origin_block(origin, point=FAREWELL_POINT):
     if not isinstance(origin, dict):
         raise PlacedCheckpointError('journey origin must be an object')
     _keys(origin, ('level', 'target', 'area_key', 'seed', 'start'), 'origin')
     block = _owner_identity_block({key: origin[key] for key in
                                    ('level', 'target', 'area_key', 'seed')})
-    if block != FAREWELL_POINT:
+    if block != point:
         raise PlacedCheckpointError(
-            'the journey restart origin is not the authored l1_3 farewell point')
+            'the journey restart origin is not the authored point')
     if (not isinstance(origin['start'], (list, tuple))
             or len(origin['start']) != 2
             or not all(isinstance(v, int) and not isinstance(v, bool)
@@ -2368,6 +2395,139 @@ def decode_journey_walk_checkpoint(payload, expected_identity,
     origin = _journey_walk_origin_block(document['origin'])
     return committed, owner, requests, diary, walker, origin
 
+
+
+def encode_returned_commander_checkpoint(identity, committed, owner, walker,
+                                         origin, resource_blobs,
+                                         session_values, evaluation_digest,
+                                         items_pak, sdb_pak,
+                                         script_owners=None):
+    document = {
+        'schema': JOURNEY_WALK_SCHEMA,
+        'profile': RETURNED_COMMANDER_PROFILE,
+        'boundary': 'closed',
+        'identity': _journey_identity_block(identity),
+        'origin': _journey_walk_origin_block(origin,
+                                             RETURNED_COMMANDER_POINT),
+        'committed': _owner_committed_block(committed),
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': _script_owners_block(script_owners or {}, sdb_pak),
+        'walker': _returned_commander_walker_block(walker),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_returned_commander_identity(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'walker'),
+          'checkpoint')
+    if (document['schema'] != JOURNEY_WALK_SCHEMA
+            or document['profile'] != RETURNED_COMMANDER_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a returned commander document')
+    return {'identity': _journey_identity_block(document['identity']),
+            'origin': _journey_walk_origin_block(
+                document['origin'], RETURNED_COMMANDER_POINT),
+            'walker': _returned_commander_walker_block(
+                document['walker'])}
+
+
+def decode_returned_commander_checkpoint(payload, expected_identity,
+                                         expected_origin, resource_blobs,
+                                         expected_session, evaluation_digest,
+                                         items_pak, sdb_pak):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'walker'),
+          'checkpoint')
+    if (document['schema'] != JOURNEY_WALK_SCHEMA
+            or document['profile'] != RETURNED_COMMANDER_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a returned commander document')
+    if document['identity'] != _journey_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'checkpoint returned-commander identity does not match the route')
+    if document['origin'] != _journey_walk_origin_block(
+            expected_origin, RETURNED_COMMANDER_POINT):
+        raise PlacedCheckpointError(
+            'checkpoint returned-commander origin does not match this invocation')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    committed = _owner_committed_block(document['committed'])
+    if committed not in ({'L12_Colonel_povtor': 1.0},
+                         {'L12_Colonel_povtor': 2.0}):
+        raise PlacedCheckpointError(
+            'returned-commander committed state is not scalar1 or scalar2')
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    items = tuple((item.kind, item.item_reference, item.amount,
+                   item.raw_flags, item.stack_limit)
+                  for item in owner.current_owner.items)
+    if {(item[1], item[2]) for item in items} != {(812, 1000), (532, 1)}:
+        raise PlacedCheckpointError(
+            'returned-commander Hero owner is not the earned owner pair')
+    script_owners = _decode_script_owners_block(
+        document['script_owners'], sdb_pak)
+    if script_owners:
+        raise PlacedCheckpointError(
+            'the returned commander checkpoint cannot carry script item moves')
+    walker = _returned_commander_walker_block(document['walker'])
+    origin = _journey_walk_origin_block(
+        document['origin'], RETURNED_COMMANDER_POINT)
+    return committed, owner, walker, origin
+
+
+def save_returned_commander_checkpoint(path, identity, committed, owner,
+                                       walker, origin, resource_blobs,
+                                       session_values, evaluation_digest,
+                                       items_pak, sdb_pak,
+                                       script_owners=None):
+    path = resolve_path(path)
+    payload = encode_returned_commander_checkpoint(
+        identity, committed, owner, walker, origin, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak,
+        script_owners=script_owners)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(
+        prefix='.placed-returned-commander-checkpoint-',
+        suffix='.tmp', dir=directory)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(payload)
 
 def save_journey_walk_checkpoint(path, identity, committed, owner, walker,
                                  origin, resource_blobs, session_values,

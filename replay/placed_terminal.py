@@ -1863,6 +1863,105 @@ class PlacedTerminalSession(PlacedSession):
             items_pak=items, sdb_pak=sdb,
             requests=self.quest_requests, diary=diary)
 
+    def walk_save_returned_commander_position(self, target):
+        """Save the earned returned commander scalar1/2 state (schema16 variant)."""
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('returned commander save requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot save while a page is open; dismiss it first')
+        if (self.level.casefold() != 'l10_1'
+                or tuple(self.target) != (210, 125)
+                or self.entry_point is None
+                or self.entry_point.get('name') != 'L10_1_e_L10_2'):
+            raise PlacedSessionRefused(
+                'the returned commander save requires L10_1_e_L10_2')
+        if self.committed not in ({'L12_Colonel_povtor': 1.0},
+                                  {'L12_Colonel_povtor': 2.0}):
+            raise PlacedSessionRefused(
+                'the returned commander save requires scalar 1 or 2')
+        if self.hero_owner is None:
+            raise PlacedSessionRefused(
+                'the returned commander save needs the earned Hero owner')
+        rows = {(item.item_reference, item.amount)
+                for item in self.hero_owner.current_owner.items}
+        if rows != {(812, 1000), (532, 1)}:
+            raise PlacedSessionRefused(
+                'the returned commander save requires owner 812/1000+532/1')
+        if self.script_owners:
+            raise PlacedSessionRefused(
+                'the returned commander checkpoint cannot carry script item moves')
+        x, y = self.walker.x, self.walker.y
+        if x < 0 or y < 0 or x >= self.walk_scene.width or y >= self.walk_scene.height:
+            raise PlacedSessionRefused(
+                'the live walker position is outside the frame')
+        if self.walker.blocked(x, y):
+            raise PlacedSessionRefused('the live walker position is blocked')
+        identity = dict(self.identity())
+        identity['entry_point'] = dict(self.entry_point)
+        walker = {'level': self.level, 'target': list(self.target),
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+        items, sdb = self._owner_paks()
+        return placed_checkpoint.save_returned_commander_checkpoint(
+            target, identity, self.committed, self.hero_owner, walker,
+            self.journey_walk_origin(), self.resource_blobs(),
+            self.session_values(), self.owner_evaluation_digest(),
+            items, sdb)
+
+    def walk_load_returned_commander_position(self, path, startup=False):
+        """Decode and install the earned returned commander state."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
+        payload = placed_checkpoint.read_payload(path)
+        if (placed_checkpoint.document_profile(payload)
+                != placed_checkpoint.RETURNED_COMMANDER_PROFILE):
+            raise PlacedSessionRefused(
+                'not a returned commander checkpoint')
+        stored = placed_checkpoint.read_returned_commander_identity(payload)
+        identity = dict(self.identity())
+        identity['entry_point'] = dict(stored['identity']['entry_point'])
+        origin = self.journey_walk_origin()
+        if (self.level.casefold() != 'l10_1'
+                or tuple(self.target) != (210, 125)):
+            raise PlacedSessionRefused(
+                'the returned commander load requires l10_1 commander')
+        if (self.entry_point is not None
+                and self.entry_point != identity['entry_point']):
+            raise PlacedSessionRefused(
+                'checkpoint return entry does not match the adopted entry')
+        items, sdb = self._owner_paks()
+        committed, owner, walker, stored_origin = (
+            placed_checkpoint.decode_returned_commander_checkpoint(
+                payload, identity, origin, self.resource_blobs(),
+                self.session_values(), self.owner_evaluation_digest(),
+                items, sdb))
+        if tuple(walker['start']) != tuple(origin['start']):
+            raise PlacedSessionRefused(
+                'checkpoint walker origin does not match this invocation')
+        x, y = walker['x'], walker['y']
+        from scene_render import Player as _Player
+        prepared = _Player(self.walk_scene, x, y)
+        if prepared.blocked(x, y):
+            raise PlacedSessionRefused(
+                'checkpoint walker position is blocked or outside the frame')
+        self.hero_owner = owner
+        self.committed = committed
+        self.entry_point = dict(identity['entry_point'])
+        self.walker = prepared
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        from interaction import DialoguePresentation
+        from placed_session import DialogueDelivery
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        return committed
+
     def walk_load_journey_position(self, path):
         """Decode schema16 and install exact destination only after preparation."""
         if self.view is not None:
