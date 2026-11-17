@@ -6840,6 +6840,73 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('Journey loaded', status())
             self.assertEqual(created[0].level, 'l1_2')
             set_journey_path(save_path)
+            # C287: redirect a moving exit approach to ground without Stop.
+            select_exit('tg_exit_L1_1.scr')
+            act('Approach selected exit')
+            wait_status('Journey exit moving')
+            wait_motion_index(1)
+            c287_old_exit = panel.journey_motion
+            c287_before_receiver = receiver()
+            c287_ground = ground_choice(distance=3)
+            real_c287_compose = input_play.compose
+            c287_calls = {'count': 0}
+
+            def fail_c287_publication(*args, **kwargs):
+                c287_calls['count'] += 1
+                if c287_calls['count'] == 1:
+                    input_play.compose = real_c287_compose
+                    raise OSError('injected moving-exit ground publication failure')
+                return real_c287_compose(*args, **kwargs)
+
+            input_play.compose = fail_c287_publication
+            try:
+                click_ground(c287_ground, label)
+            finally:
+                input_play.compose = real_c287_compose
+            self.assertIs(input_play.compose, real_c287_compose)
+            self.assertGreaterEqual(c287_calls['count'], 1)
+            self.assertIs(panel.journey_motion, c287_old_exit)
+            self.assertEqual(c287_old_exit['state'], 'MOVING')
+            self.assertIsNotNone(c287_old_exit['after_id'])
+            c287_fault_receiver = receiver()
+            for key in ('identity', 'checkpoint_identity', 'current_owner',
+                        'committed_overrides', 'calculated_diary',
+                        'calculated_diary_rows', 'quest_requests', 'party',
+                        'party_result', 'script_owners', 'scene_id',
+                        'player_id', 'view_id', 'actor_selector',
+                        'exit_selector'):
+                self.assertEqual(c287_fault_receiver.get(key),
+                                 c287_before_receiver.get(key), key)
+            stage('ground_retarget_fault')
+            click_ground(c287_ground, label)
+            wait_status('Journey ground moving')
+            c287_ground_token = panel.journey_motion
+            self.assertIsNot(c287_ground_token, c287_old_exit)
+            self.assertEqual(c287_ground_token['kind'], 'ground')
+            self.assertEqual(c287_old_exit['state'], 'STOPPED')
+            self.assertEqual(c287_old_exit['reason'], 'retargeted')
+            self.assertIsNone(c287_old_exit['after_id'])
+            c287_events_retired = len(c287_old_exit['events'])
+            stage('ground_retarget_moving')
+            wait_motion('REACHED', timeout=120.0)
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             c287_ground['endpoint'])
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual(len(c287_old_exit['events']), c287_events_retired)
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual(
+                len([event for event in c287_old_exit['events']
+                     if event['event'] == 'exit_handoff']), 0)
+            stage('ground_retarget_reached')
+            click_marker(priest)
+            wait_page(5224)
+            pick(created[0].view['selectable_keys'][0])
+            if created[0].view is not None:
+                act('Dismiss')
+            self.assertIsNone(created[0].view)
+            stage('ground_retarget_reply')
             # Start a fresh exit approach for the retained planning fault.
             select_exit('tg_exit_L1_1.scr')
             act('Approach selected exit')
