@@ -4285,6 +4285,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.update_idletasks()
                 panel.update()
                 rows = session._inventory_rows() if session.hero_owner else []
+                actor_combo = find_actor_combo(panel)
+                exit_combo = find_exit_combo(panel)
                 record = {
                     'stage': name,
                     'level': session.level,
@@ -4298,6 +4300,35 @@ class TestTkJourneyPanel(unittest.TestCase):
                                     for row in rows),
                     'scene_id': id(session.walk_scene),
                     'player_id': id(session.walker),
+                    'target': list(session.target),
+                    'actor_selector': {
+                        'values': list(actor_combo['values'])
+                                  if actor_combo else [],
+                        'index': actor_combo.current()
+                                 if actor_combo else -1,
+                    },
+                    'exit_selector': {
+                        'values': list(exit_combo['values'])
+                                  if exit_combo else [],
+                        'index': exit_combo.current() if exit_combo else -1,
+                        'value': exit_combo.get() if exit_combo else '',
+                    },
+                    'selected_actor': next(
+                        ({'person_id': row['person_id'],
+                          'position': list(row['position'])}
+                         for row in session.speaker_rows()
+                         if list(row['position']) == list(session.target)),
+                        None),
+                    'session_values': session.session_values(),
+                    'invocation': dict(session.invocation_identity),
+                    'resumed': session.resumed,
+                    'checkpoint_path': session.checkpoint_path,
+                    'presentation': {
+                        'cached_id': session.presentation.cached_id,
+                        'mirror_id': session.presentation.mirror_id,
+                    },
+                    'delivery': {'generation': session.delivery.generation,
+                                 'active': session.delivery.active},
                     'photo': str(panel.winfo_children()[0].image),
                     'choices': [child.winfo_id() for child in choices()],
                     'work_area': list(work),
@@ -4327,6 +4358,17 @@ class TestTkJourneyPanel(unittest.TestCase):
             pick(7632)
             self.assertEqual(created[0].committed,
                              {'L12_Colonel_povtor': 1.0})
+            def find_exit_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if any('tg_' in value for value in values):
+                            return child
+                    found = find_exit_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
             def choose_current_exit(needle):
                 combo = None
                 def scan(widget):
@@ -4420,13 +4462,23 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             act('Open / nearest speaker')
             self.assertIn('page=7649', status())
+            gate('before open-page B path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, b_path)
             open_before = stage('open_page_before')
+            open_b_load_bytes = read_bytes(b_path)
             act('Load journey')
             self.assertIn('cannot load while a page is open', status())
             after_open = stage('open_page_after')
             self.assertEqual(core(after_open), core(open_before))
+            self.assertEqual(read_bytes(b_path), open_b_load_bytes)
+            open_before_save = stage('open_page_save_before')
+            open_b_save_bytes = read_bytes(b_path)
             act('Save journey')
             self.assertIn('cannot save while a page is open', status())
+            after_open_save = stage('open_page_save_after')
+            self.assertEqual(core(after_open_save), core(open_before_save))
+            self.assertEqual(read_bytes(b_path), open_b_save_bytes)
             act('Dismiss')
 
             gate('before A load')
@@ -4470,6 +4522,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             gate('before A reader path')
             path_entry.delete(0, 'end')
             path_entry.insert(0, a_path)
+            gate('before live A load for B fault')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, a_path)
+            act('Load journey')
+            self.assertEqual(created[0].committed,
+                             {'L12_Colonel_povtor': 1.0})
+            gate('before B fault path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, b_path)
             before_reader = stage('before_reader')
             reader_scene = created[0].walk_scene
             reader_player = created[0].walker
@@ -4500,14 +4561,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Load journey')
             self.assertIn('Journey loaded from', status())
             self.assertEqual(created[0].committed,
-                             {'L12_Colonel_povtor': 1.0})
-            shot('02-loaded-A')
-            gate('before B reload for child')
-            path_entry.delete(0, 'end')
-            path_entry.insert(0, b_path)
-            act('Load journey')
-            self.assertEqual(created[0].committed,
                              {'L12_Colonel_povtor': 2.0})
+            self.assertEqual(read_bytes(b_path), b_before)
+            stage('loaded_B_after_fault')
+            act('Open / nearest speaker')
+            self.assertIn('page=7649', status())
+            self.assertEqual(list(created[0].view['selectable_keys']),
+                             [7650, 7651])
+            shot('02-loaded-B-repeat')
+            act('Dismiss')
 
             import subprocess
             from automation.input_gate import last_input_tick
