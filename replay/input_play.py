@@ -5340,6 +5340,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         session = journey_panel['session']
         if session is None:
             return
+        if (journey_panel.get('motion') or {}).get('state') == 'MOVING':
+            journey_panel['status'].configure(
+                text='Journey action refused: stop the active ground route first')
+            return
         try:
             if session.view is None:
                 row = session.walk_nearest()[1]
@@ -5433,6 +5437,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                  restore_previous=False):
         session = journey_panel['session']
         if session is None:
+            return
+        if (journey_panel.get('motion') or {}).get('state') == 'MOVING':
+            journey_panel['status'].configure(
+                text='Journey exit refused: stop the active ground route first')
             return
         if not isinstance(choice, dict):
             journey_panel['status'].configure(
@@ -5591,6 +5599,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         session = journey_panel['session']
         if session is None:
             return
+        if (journey_panel.get('motion') or {}).get('state') == 'MOVING':
+            journey_panel['status'].configure(
+                text='Journey step refused: stop the active ground route first')
+            return
         keys = ('level', 'target', 'area_key', 'seed', 'entry_point',
                 'walk_scene', 'walker', 'walk_start', 'walk_origin_scene',
                 'hero_owner', 'committed', 'quest_requests',
@@ -5742,6 +5754,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         session = journey_panel['session']
         if session is None:
             return
+        if (journey_panel.get('motion') or {}).get('state') == 'MOVING':
+            journey_panel['status'].configure(
+                text='Journey actor refused: stop the active ground route first')
+            return
         if not isinstance(choice, dict):
             journey_panel['status'].configure(
                 text='Journey actor refused: select a current-scene actor row')
@@ -5835,69 +5851,206 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return {'level': session.level, 'cell': list(cell),
                 'endpoint': [x, y]}
 
+    def journey_ground_plan(image_x, image_y):
+        from scene_render import Player
+        session = journey_panel['session']
+        if session is None:
+            return None
+        cell = (int(image_x) * 5 // 12, int(image_y) * 5 // 9)
+
+        def lattice(coord, cell_index, cell_size, clicked):
+            low = cell_index * cell_size
+            high = low + cell_size - 1
+            mod = session.walker.x % Player.STEP if cell_size == 12 else \
+                session.walker.y % Player.STEP
+            choices = [value for value in range(low, high + 1)
+                       if (value - mod) % Player.STEP == 0]
+            if not choices:
+                return None
+            return min(choices, key=lambda value: abs(value - clicked))
+
+        x = lattice(image_x, cell[0], 12, image_x * 5)
+        y = lattice(image_y, cell[1], 9, image_y * 5)
+        if x is None or y is None:
+            raise ValueError('no lattice endpoint in the clicked cell')
+        if session.walker.blocked(x, y):
+            raise ValueError('chosen cell endpoint is blocked')
+        plan = session._walk_plan_goal(
+            lambda px, py: (px, py) == (x, y),
+            'ground:%d,%d' % cell, tuple(cell))
+        if plan['level'] != session.level or list(plan['endpoint']) != [x, y]:
+            raise ValueError('ground plan endpoint does not match the goal')
+        steps = []
+        for dx, dy, count in plan['runs']:
+            steps.extend([(dx, dy)] * count)
+        return {'level': session.level, 'cell': list(cell),
+                'endpoint': [x, y], 'source': list(plan['source']),
+                'runs': [list(run) for run in plan['runs']],
+                'steps': steps, 'player': session.walker}
+
+    def journey_cancel_motion(reason=None):
+        motion = journey_panel.get('motion')
+        if motion is None:
+            return
+        after_id = motion.get('after_id')
+        if after_id is not None:
+            try:
+                journey_panel['window'].after_cancel(after_id)
+            except tkinter.TclError:
+                pass
+            motion['after_id'] = None
+        if motion.get('state') == 'MOVING':
+            motion['state'] = 'STOPPED'
+            if reason:
+                motion['reason'] = reason
+            motion.setdefault('events', []).append({
+                'event': 'stop', 'reason': reason,
+                'xy': [journey_panel['session'].walker.x,
+                       journey_panel['session'].walker.y]})
+
+    def journey_set_motion(motion):
+        journey_panel['motion'] = motion
+        window = journey_panel.get('window')
+        if window is not None:
+            window.journey_motion = motion
+
+    def journey_motion_status(prefix):
+        motion = journey_panel.get('motion')
+        session = journey_panel['session']
+        if motion is None or session is None:
+            return
+        journey_panel['status'].configure(
+            text='%s (PORT_ONLY) state=%s step=%d/%d xy=%d,%d goal=%d,%d'
+            % (prefix, motion['state'], motion.get('index', 0),
+               len(motion['steps']), session.walker.x, session.walker.y,
+               motion['endpoint'][0], motion['endpoint'][1]))
+
+    def journey_motion_tick():
+        motion = journey_panel.get('motion')
+        session = journey_panel['session']
+        window = journey_panel.get('window')
+        if motion is None or session is None or motion.get('state') != 'MOVING':
+            return
+        if window is None or not window.winfo_exists():
+            motion['state'] = 'STOPPED'
+            motion['after_id'] = None
+            return
+        if motion['level'] != session.level or motion['player'] is not session.walker:
+            motion['state'] = 'STOPPED'
+            motion['after_id'] = None
+            motion['reason'] = 'scene or player changed'
+            return
+        index = motion.get('index', 0)
+        if index >= len(motion['steps']):
+            motion['state'] = 'REACHED'
+            motion['after_id'] = None
+            prepare_journey_panel()
+            journey_motion_status('Journey ground reached')
+            return
+        dx, dy = motion['steps'][index]
+        try:
+            session.walk_run(dx, dy, 1)
+        except Exception as exc:
+            motion['state'] = 'STOPPED'
+            motion['after_id'] = None
+            motion['reason'] = str(exc)
+            motion.setdefault('events', []).append({
+                'event': 'failure', 'index': index,
+                'xy': [session.walker.x, session.walker.y],
+                'error': str(exc)})
+            journey_panel['status'].configure(
+                text='Journey ground (PORT_ONLY) failed after %d/%d steps at '
+                '%d,%d: %s' % (index, len(motion['steps']), session.walker.x,
+                               session.walker.y, exc))
+            return
+        motion['index'] = index + 1
+        motion.setdefault('events', []).append({
+            'event': 'step', 'index': motion['index'],
+            'xy': [session.walker.x, session.walker.y]})
+        try:
+            prepare_journey_panel()
+        except Exception as exc:
+            motion['state'] = 'STOPPED'
+            motion['after_id'] = None
+            motion['reason'] = str(exc)
+            journey_panel['status'].configure(
+                text='Journey ground (PORT_ONLY) presentation failed at %d,%d: %s'
+                % (session.walker.x, session.walker.y, exc))
+            return
+        if motion['index'] >= len(motion['steps']):
+            actual_cell = (session.walker.x // 12, session.walker.y // 9)
+            if (actual_cell == tuple(motion['cell'])
+                    and [session.walker.x, session.walker.y]
+                    == motion['endpoint']):
+                motion['state'] = 'REACHED'
+                motion.setdefault('events', []).append({
+                    'event': 'reached', 'index': motion['index'],
+                    'xy': [session.walker.x, session.walker.y]})
+            else:
+                motion['state'] = 'STOPPED'
+                motion['reason'] = 'actual endpoint/cell differs from the goal'
+                motion.setdefault('events', []).append({
+                    'event': 'stopped_mismatch', 'index': motion['index'],
+                    'xy': [session.walker.x, session.walker.y]})
+            motion['after_id'] = None
+            journey_motion_status(
+                'Journey ground reached' if motion['state'] == 'REACHED'
+                else 'Journey ground stopped')
+            return
+        journey_motion_status('Journey ground moving')
+        motion['after_id'] = window.after(350, journey_motion_tick)
+
     def journey_ground_move(image_x, image_y):
         session = journey_panel['session']
         if session is None:
             return
-        ground = journey_ground_endpoint(image_x, image_y)
-        if ground is None:
+        active = journey_panel.get('motion')
+        if active is not None and active.get('state') == 'MOVING':
+            try:
+                plan = journey_ground_plan(image_x, image_y)
+            except Exception as exc:
+                journey_panel['status'].configure(
+                    text='Journey ground (PORT_ONLY) retarget refused: %s' % exc)
+                return
+            journey_cancel_motion('retargeted')
+        else:
+            try:
+                plan = journey_ground_plan(image_x, image_y)
+            except Exception as exc:
+                journey_panel['status'].configure(
+                    text='Journey ground (PORT_ONLY) refused: %s' % exc)
+                return
+        motion = {'state': 'MOVING', 'level': plan['level'],
+                  'player': plan['player'], 'source': plan['source'],
+                  'cell': plan['cell'], 'endpoint': plan['endpoint'],
+                  'runs': plan['runs'], 'steps': plan['steps'],
+                  'index': 0, 'after_id': None, 'reason': None,
+                  'events': [{'event': 'plan', 'index': 0,
+                              'step_count': len(plan['steps']),
+                              'source': list(plan['source']),
+                              'endpoint': list(plan['endpoint'])}]}
+        journey_set_motion(motion)
+        journey_panel['ground_goal'] = {'level': plan['level'],
+                                        'cell': plan['cell'],
+                                        'endpoint': plan['endpoint']}
+        journey_panel['window'].ground_goal = journey_panel['ground_goal']
+        prepare_journey_panel()
+        journey_motion_status('Journey ground moving')
+        window = journey_panel['window']
+        if plan['steps']:
+            motion['after_id'] = window.after(350, journey_motion_tick)
+        else:
+            motion['state'] = 'REACHED'
+            journey_motion_status('Journey ground reached')
+
+    def journey_stop_motion():
+        motion = journey_panel.get('motion')
+        if motion is None or motion.get('state') != 'MOVING':
             journey_panel['status'].configure(
-                text='Journey ground (PORT_ONLY) refused: no lattice endpoint in that cell')
+                text='Journey stop refused: no active ground route')
             return
-        x, y = ground['endpoint']
-        if session.walker.blocked(x, y):
-            journey_panel['status'].configure(
-                text='Journey ground (PORT_ONLY) refused: chosen cell endpoint is blocked')
-            return
-        keys = ('level', 'target', 'area_key', 'seed', 'entry_point',
-                'walk_scene', 'walker', 'walk_start', 'walk_origin_scene',
-                'hero_owner', 'committed', 'quest_requests',
-                'calculated_quests', 'calculated_diary',
-                'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
-                'closed_view', 'presentation', 'delivery', 'last_reply',
-                'last_clear_header', 'published', 'trade_preview',
-                'invocation_identity', '_journey_origin_start')
-        missing = object()
-        before = {key: getattr(session, key, missing) for key in keys}
-        walker_x, walker_y = session.walker.x, session.walker.y
-        before_goal = journey_panel.get('ground_goal')
-        try:
-            plan = session._walk_plan_goal(
-                lambda px, py: (px, py) == (x, y),
-                'ground:%d,%d' % (ground['cell'][0], ground['cell'][1]),
-                tuple(ground['cell']))
-            if (plan['level'] != session.level
-                    or list(plan['endpoint']) != [x, y]):
-                raise ValueError('ground plan endpoint does not match the goal')
-            for dx, dy, count in plan['runs']:
-                session.walk_run(dx, dy, count)
-            actual_cell = (session.walker.x // 12, session.walker.y // 9)
-            if actual_cell != tuple(ground['cell']):
-                raise ValueError(
-                    'ground stopped at cell %s, not %s'
-                    % (actual_cell, tuple(ground['cell'])))
-            if (session.walker.x, session.walker.y) != (x, y):
-                raise ValueError('ground endpoint does not match the chosen lattice point')
-            journey_panel['ground_goal'] = ground
-            journey_panel['window'].ground_goal = ground
-            prepare_journey_panel()
-        except Exception as exc:
-            session.walker.x, session.walker.y = walker_x, walker_y
-            for key, value in before.items():
-                if value is missing:
-                    if hasattr(session, key):
-                        delattr(session, key)
-                else:
-                    setattr(session, key, value)
-            journey_panel['ground_goal'] = before_goal
-            journey_panel['window'].ground_goal = before_goal
-            journey_panel['status'].configure(
-                text='Journey ground (PORT_ONLY) refused: %s' % exc)
-            return
-        journey_panel['status'].configure(
-            text='Journey ground (PORT_ONLY) reached cell=%d,%d endpoint=%d,%d; %s'
-            % (ground['cell'][0], ground['cell'][1], x, y,
-               session.walk_status()))
+        journey_cancel_motion('stopped by user')
+        journey_motion_status('Journey ground stopped')
 
     def journey_marker_click(event):
         session = journey_panel['session']
@@ -5934,6 +6087,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey marker refused: ambiguous actor markers at %d,%d'
                 % (image_x, image_y))
+            return
+        if hits and (journey_panel.get('motion') or {}).get('state') == 'MOVING':
+            journey_panel['status'].configure(
+                text='Journey marker refused: stop the active ground route first')
             return
         if not hits:
             stale = [box for box in journey_panel.get('stale_marker_boxes') or ()
@@ -6006,6 +6163,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         session = journey_panel['session']
         if session is None:
             return
+        journey_cancel_motion('restart')
         try:
             session.walk_restart()
             journey_panel['ground_goal'] = None
@@ -6019,6 +6177,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def journey_save():
         session = journey_panel['session']
         if session is None:
+            return
+        if (journey_panel.get('motion') or {}).get('state') == 'MOVING':
+            journey_panel['status'].configure(
+                text='Journey save refused: stop the active ground route first')
             return
         path = journey_panel['path_var'].get().strip()
         if not path:
@@ -6053,6 +6215,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def journey_load():
         session = journey_panel['session']
         if session is None:
+            return
+        if (journey_panel.get('motion') or {}).get('state') == 'MOVING':
+            journey_panel['status'].configure(
+                text='Journey load refused: stop the active ground route first')
             return
         path = journey_panel['path_var'].get().strip()
         if not path:
@@ -6217,6 +6383,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_list_exits).pack(side='left')
         tkinter.Button(exit_controls, text='Take selected exit',
                        command=journey_take_exit).pack(side='left')
+        tkinter.Button(exit_controls, text='Stop',
+                       command=journey_stop_motion).pack(side='left')
         tkinter.Button(exit_controls, text='Step up',
                        command=lambda: journey_step(0, -1)).pack(side='left')
         tkinter.Button(exit_controls, text='Step left',
@@ -6267,6 +6435,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'actor_error': None,
                               'exit_selector': exit_selector,
                               'exit_rows': [], 'exit_choice': None})
+        window.bind('<Destroy>', lambda event: (journey_cancel_motion('panel closed') if event.widget is window else None))
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
             window.test_hooks = {
                 'state': state,

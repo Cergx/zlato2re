@@ -5254,7 +5254,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.update()
                 return list(getattr(panel, 'journey_markers', ()))
 
-            def ground_candidates():
+            def ground_candidates(distance=1):
                 session = created[0]
                 label = panel.winfo_children()[0]
                 image = label.image
@@ -5262,8 +5262,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 oy = max(0, (label.winfo_height() - image.height()) // 2)
                 found = []
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    tx = session.walker.x + dx * 12
-                    ty = session.walker.y + dy * 12
+                    tx = session.walker.x + dx * 12 * distance
+                    ty = session.walker.y + dy * 12 * distance
                     if session.walker.blocked(tx, ty):
                         continue
                     ix, iy = tx // 5, ty // 5
@@ -5305,13 +5305,48 @@ class TestTkJourneyPanel(unittest.TestCase):
                     'after': [created[0].walker.x, created[0].walker.y],
                 })
 
-            def ground_choice(used=()):
-                choices_made = ground_candidates()
+            def ground_choice(used=(), distance=1):
+                choices_made = ground_candidates(distance)
                 self.assertTrue(choices_made)
                 return next(choice for choice in choices_made
                             if tuple(choice['endpoint']) not in used)
 
             import copy
+            import time
+
+            def motion_state():
+                return (getattr(panel, 'journey_motion', None) or {}).get('state')
+
+            def wait_motion(expected, timeout=8.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if motion_state() == expected:
+                        return
+                    time.sleep(0.02)
+                self.fail('motion state %r not reached; actual %r; status %r'
+                          % (expected, motion_state(), status()))
+
+            def wait_status(text, timeout=8.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if text in status():
+                        return
+                    time.sleep(0.02)
+                self.fail('status %r not reached; %r' % (text, status()))
+
+            def wait_motion_index(minimum, timeout=8.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    motion = getattr(panel, 'journey_motion', None) or {}
+                    if (motion.get('state') == 'MOVING'
+                            and motion.get('index', 0) >= minimum):
+                        return
+                    time.sleep(0.02)
+                self.fail('motion index %d not reached; %r'
+                          % (minimum, getattr(panel, 'journey_motion', None)))
 
             def receiver():
                 session = created[0]
@@ -5461,6 +5496,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                     'photo_id': id(panel.winfo_children()[0].image),
                     'choice_ids': [child.winfo_id() for child in choices()],
                     'ground_goal': getattr(panel, 'ground_goal', None),
+                    'motion': (
+                        {**copy.deepcopy(getattr(panel, 'journey_motion', None)),
+                         'player': id(getattr(panel, 'journey_motion')['player'])}
+                        if getattr(panel, 'journey_motion', None) else None),
                     'receiver': receiver(),
                     'work_area': list(work),
                 }
@@ -5494,21 +5533,71 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('Journey ground (PORT_ONLY) refused: click is outside the image', status())
             self.assertEqual(receiver(), before_outside)
             label = panel.winfo_children()[0]
-            first_ground = ground_choice()
+            first_ground = ground_choice(distance=4)
             click_ground(first_ground, label)
-            self.assertIn('Journey ground (PORT_ONLY) reached', status())
-            moved = snapshot()
-            self.assertEqual([moved['walker']['x'], moved['walker']['y']],
-                             first_ground['endpoint'])
-            self.assertEqual(panel.ground_goal['endpoint'],
-                             first_ground['endpoint'])
-            second_ground = ground_choice((tuple(first_ground['endpoint']),))
-            click_ground(second_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            moving_one = snapshot()
+            self.assertNotEqual([moving_one['walker']['x'], moving_one['walker']['y']],
+                                [3354, 643])
+            self.assertEqual(panel.journey_motion['state'], 'MOVING')
+            stage('motion_moving_1')
+            shot('01a-motion-moving-1')
+            wait_motion_index(2)
+            moving_two = snapshot()
+            self.assertNotEqual([moving_two['walker']['x'], moving_two['walker']['y']],
+                                [moving_one['walker']['x'], moving_one['walker']['y']])
+            self.assertEqual(panel.journey_motion['state'], 'MOVING')
+            stage('motion_moving_2')
+            shot('01a2-motion-moving-2')
+            active_motion = panel.journey_motion
+            gate('before outside retarget')
+            label.event_generate('<Button-1>', x=1, y=1)
+            panel.update()
+            self.assertIn('click is outside the image', status())
+            self.assertIs(panel.journey_motion, active_motion)
+            self.assertEqual(panel.journey_motion['state'], 'MOVING')
+            before_action_gate = receiver()
+            click_marker(kotar)
+            self.assertIn('stop the active ground route first', status())
+            self.assertEqual(receiver(), before_action_gate)
+            click_marker(exit_marker)
+            self.assertIn('stop the active ground route first', status())
+            self.assertEqual(receiver(), before_action_gate)
+            act('Step up')
+            self.assertIn('stop the active ground route first', status())
+            self.assertEqual(receiver(), before_action_gate)
+            act('Save journey')
+            self.assertIn('stop the active ground route first', status())
+            self.assertEqual(receiver(), before_action_gate)
+            act('Load journey')
+            self.assertIn('stop the active ground route first', status())
+            self.assertEqual(receiver(), before_action_gate)
+            stage('motion_action_refused')
+            session = created[0]
+            retarget = ground_choice()
+            click_ground(retarget, label)
+            self.assertEqual(panel.journey_motion['state'], 'MOVING')
+            self.assertEqual(panel.journey_motion['source'],
+                             [session.walker.x, session.walker.y])
+            act('Stop')
+            self.assertEqual(panel.journey_motion['state'], 'STOPPED')
+            stopped_xy = [session.walker.x, session.walker.y]
+            stage('motion_stopped')
+            shot('01b-motion-stopped')
+            time.sleep(0.45)
+            panel.update()
+            self.assertEqual([session.walker.x, session.walker.y], stopped_xy)
+            self.assertEqual(panel.journey_motion['state'], 'STOPPED')
+            completion = ground_choice()
+            click_ground(completion, label)
+            wait_status('Journey ground moving')
+            wait_motion('REACHED')
+            self.assertIn('Journey ground reached (PORT_ONLY)', status())
             twice = snapshot()
             self.assertEqual([twice['walker']['x'], twice['walker']['y']],
-                             second_ground['endpoint'])
+                             completion['endpoint'])
             stage('ground_moved')
-            shot('01b-ground-moved')
             session = created[0]
             blocked_choice = None
             for radius in range(1, 40):
@@ -5571,26 +5660,57 @@ class TestTkJourneyPanel(unittest.TestCase):
                                       for row in created[0]._inventory_rows()])
             stage('earned')
             label = panel.winfo_children()[0]
-            fault_ground = ground_choice()
+            fault_ground = None
+            for distance in (2, 3, 4):
+                try:
+                    fault_ground = ground_choice(distance=distance)
+                    break
+                except StopIteration:
+                    continue
+            self.assertIsNotNone(fault_ground)
             before_ground_fault = receiver()
+            stage('before_ground_fault')
             real_walk_run = created[0].walk_run
+            calls = {'count': 0}
 
             def fail_ground_run(*args, **kwargs):
-                created[0].walk_run = real_walk_run
-                raise OSError('injected ground execution failure')
+                calls['count'] += 1
+                if calls['count'] >= 2:
+                    created[0].walk_run = real_walk_run
+                    raise OSError('injected ground execution failure')
+                return real_walk_run(*args, **kwargs)
 
             created[0].walk_run = fail_ground_run
             try:
                 click_ground(fault_ground, label)
+                wait_status('Journey ground moving')
+                wait_motion('STOPPED')
             finally:
                 created[0].walk_run = real_walk_run
             self.assertIs(created[0].walk_run, real_walk_run)
             self.assertIn('injected ground execution failure', status())
+            stage('earned_ground_failure')
             after_ground_fault = receiver()
-            self.assertEqual(after_ground_fault, before_ground_fault)
             self.assertTrue(after_ground_fault['current_owner'])
+            moved = [after_ground_fault['walker']['x'],
+                     after_ground_fault['walker']['y']]
+            self.assertNotEqual(moved, [before_ground_fault['walker']['x'],
+                                        before_ground_fault['walker']['y']])
+            for key in ('current_owner', 'committed_overrides',
+                        'calculated_diary', 'calculated_diary_rows',
+                        'quest_requests', 'party', 'party_result',
+                        'script_owners', 'identity', 'checkpoint_identity',
+                        'scene_id', 'player_id', 'view_id',
+                        'actor_choice', 'exit_choice',
+                        'actor_selector', 'exit_selector'):
+                self.assertEqual(after_ground_fault.get(key),
+                                 before_ground_fault.get(key), key)
+            self.assertEqual(
+                [m['contents'] for m in after_ground_fault['markers_detached']],
+                [m['contents'] for m in before_ground_fault['markers_detached']])
             click_ground(fault_ground, label)
-            self.assertIn('Journey ground (PORT_ONLY) reached', status())
+            wait_motion('REACHED')
+            self.assertIn('Journey ground reached (PORT_ONLY)', status())
             stage('earned_ground_retry')
             # A nonblank existing selector selection must survive the pointer refusal.
             exit_combo = find_exit_combo(panel)
@@ -5632,9 +5752,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             stage('arrived_l1_2')
             shot('02-arrived-l1_2')
             label = panel.winfo_children()[0]
-            handoff_ground = ground_choice()
+            handoff_ground = ground_choice(distance=2)
             click_ground(handoff_ground, label)
-            self.assertIn('Journey ground (PORT_ONLY) reached', status())
+            wait_status('Journey ground moving')
+            wait_motion('REACHED')
+            self.assertIn('Journey ground reached (PORT_ONLY)', status())
             handoff_state = snapshot()
             self.assertEqual([handoff_state['walker']['x'],
                               handoff_state['walker']['y']],
@@ -5709,13 +5831,24 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('reference=1019', status())
             act('Journal')
             self.assertIn('root key=482', status())
+            label = panel.winfo_children()[0]
+            restart_ground = ground_choice(distance=2)
+            click_ground(restart_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            self.assertEqual(panel.journey_motion['state'], 'MOVING')
+            stage('restart_motion')
             act('Restart')
+            self.assertEqual(panel.journey_motion['state'], 'STOPPED')
             self.assertIn('x=3354 y=643', status())
             self.assertEqual(created[0].committed, {})
+            stage('restart_cancelled')
             label = panel.winfo_children()[0]
             fresh_ground = ground_choice()
             click_ground(fresh_ground, label)
-            self.assertIn('Journey ground (PORT_ONLY) reached', status())
+            wait_status('Journey ground moving')
+            wait_motion('REACHED')
+            self.assertIn('Journey ground reached (PORT_ONLY)', status())
             fresh_state = snapshot()
             self.assertEqual([fresh_state['walker']['x'],
                               fresh_state['walker']['y']],
@@ -5729,7 +5862,19 @@ class TestTkJourneyPanel(unittest.TestCase):
             pick(fresh_offers[0])
             stage('fresh')
             shot('05-fresh')
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
+            label = panel.winfo_children()[0]
+            close_ground = ground_choice(distance=2)
+            click_ground(close_ground, label)
+            wait_status('Journey ground moving')
+            close_motion = panel.journey_motion
+            self.assertEqual(close_motion['state'], 'MOVING')
+            stage('close_motion')
             panel.destroy()
+            root.update()
+            self.assertEqual(close_motion['state'], 'STOPPED')
+            self.assertIsNone(close_motion['after_id'])
             root.destroy()
 
         original_mainloop = tkinter.Tk.mainloop
