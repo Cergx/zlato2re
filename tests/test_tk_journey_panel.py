@@ -1974,11 +1974,35 @@ class TestTkJourneyPanel(unittest.TestCase):
                         return found
                 return None
 
+            def assert_visible(button, label):
+                self.assertTrue(button.winfo_viewable(),
+                                '%s is not viewable' % label)
+                left = button.winfo_rootx()
+                top = button.winfo_rooty()
+                right = left + button.winfo_width()
+                bottom = top + button.winfo_height()
+                self.assertGreaterEqual(left, panel.winfo_rootx(),
+                                        '%s is clipped at left' % label)
+                self.assertGreaterEqual(top, panel.winfo_rooty(),
+                                        '%s is clipped at top' % label)
+                self.assertLessEqual(
+                    right, panel.winfo_rootx() + panel.winfo_width() + 1,
+                    '%s is clipped at right' % label)
+                self.assertLessEqual(
+                    bottom, panel.winfo_rooty() + panel.winfo_height() + 1,
+                    '%s is clipped at bottom' % label)
+
             def act(text):
                 gate('before %s' % text)
                 button = find_button(panel, text)
                 self.assertIsNotNone(button, 'no button %r' % text)
+                assert_visible(button, text)
                 button.invoke()
+                panel.update()
+
+            def select_actor(name):
+                gate('before actor selection %s' % name)
+                _choose_actor(panel, name)
                 panel.update()
 
             def status():
@@ -2354,11 +2378,35 @@ class TestTkJourneyPanel(unittest.TestCase):
                         return found
                 return None
 
+            def assert_visible(button, label):
+                self.assertTrue(button.winfo_viewable(),
+                                '%s is not viewable' % label)
+                left = button.winfo_rootx()
+                top = button.winfo_rooty()
+                right = left + button.winfo_width()
+                bottom = top + button.winfo_height()
+                self.assertGreaterEqual(left, panel.winfo_rootx(),
+                                        '%s is clipped at left' % label)
+                self.assertGreaterEqual(top, panel.winfo_rooty(),
+                                        '%s is clipped at top' % label)
+                self.assertLessEqual(
+                    right, panel.winfo_rootx() + panel.winfo_width() + 1,
+                    '%s is clipped at right' % label)
+                self.assertLessEqual(
+                    bottom, panel.winfo_rooty() + panel.winfo_height() + 1,
+                    '%s is clipped at bottom' % label)
+
             def act(text):
                 gate('before %s' % text)
                 button = find_button(panel, text)
                 self.assertIsNotNone(button, 'no button %r' % text)
+                assert_visible(button, text)
                 button.invoke()
+                panel.update()
+
+            def select_actor(name):
+                gate('before actor selection %s' % name)
+                _choose_actor(panel, name)
                 panel.update()
 
             def status():
@@ -2422,7 +2470,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Party')
             self.assertIn('1. L2_1.P143_Zemfira', status())
             self.assertIn('companions: 1', status())
-            _choose_actor(panel, 'L2_1.P143_Zemfira')
+            select_actor('L2_1.P143_Zemfira')
             act('Go to selected actor')
             self.assertIn('page=886', status())
             shot('02-zemfira-page886')
@@ -2540,7 +2588,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].committed, {})
             stage('restart_fresh')
             shot('08-restart-fresh')
-            _choose_actor(panel, 'L2_1.P143_Zemfira')
+            select_actor('L2_1.P143_Zemfira')
             act('Go to selected actor')
             self.assertIn('page=886', status())
             fresh_keys = list(created[0].view['selectable_keys'])

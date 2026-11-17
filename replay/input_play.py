@@ -5821,6 +5821,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         exit_controls.pack(fill='x')
         controls = tkinter.Frame(window)
         controls.pack(fill='x')
+        actions = tkinter.Frame(window)
+        actions.pack(fill='x')
         choices = tkinter.Frame(window)
         choices.pack(fill='x')
         tkinter.Entry(path_controls, textvariable=path_var, width=54).pack(side='left')
@@ -5863,17 +5865,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_go_selected_actor).pack(side='left')
         tkinter.Button(controls, text='List speakers',
                        command=journey_list_speakers).pack(side='left')
-        tkinter.Button(controls, text='Inventory',
-                       command=lambda: journey_text('inventory')).pack(side='left')
-        tkinter.Button(controls, text='Recipient owners',
-                       command=journey_owners).pack(side='left')
-        tkinter.Button(controls, text='Journal',
-                       command=lambda: journey_text('journal')).pack(side='left')
-        tkinter.Button(controls, text='Party',
+        tkinter.Button(actions, text='Party',
                        command=journey_party).pack(side='left')
-        tkinter.Button(controls, text='Dismiss',
+        tkinter.Button(actions, text='Inventory',
+                       command=lambda: journey_text('inventory')).pack(side='left')
+        tkinter.Button(actions, text='Recipient owners',
+                       command=journey_owners).pack(side='left')
+        tkinter.Button(actions, text='Journal',
+                       command=lambda: journey_text('journal')).pack(side='left')
+        tkinter.Button(actions, text='Dismiss',
                        command=journey_dismiss).pack(side='left')
-        tkinter.Button(controls, text='Restart',
+        tkinter.Button(actions, text='Restart',
                        command=journey_restart).pack(side='left')
         journey_panel.update({'window': window, 'session': session,
                               'label': label, 'status': status,
