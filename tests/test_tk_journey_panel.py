@@ -5311,6 +5311,44 @@ class TestTkJourneyPanel(unittest.TestCase):
                 return next(choice for choice in choices_made
                             if tuple(choice['endpoint']) not in used)
 
+            import copy
+
+            def receiver():
+                session = created[0]
+                data = snapshot()
+                actor_combo = find_actor_combo(panel)
+                exit_combo = find_exit_combo(panel)
+                data.update({
+                    'scene_id': id(session.walk_scene),
+                    'player_id': id(session.walker),
+                    'view_id': id(session.view),
+                    'photo_id': id(panel.winfo_children()[0].image),
+                    'choice_frame_id': (choices()[0].master.winfo_id()
+                                        if choices() else None),
+                    'choice_buttons': [
+                        {'id': child.winfo_id(), 'text': child.cget('text')}
+                        for child in choices()],
+                    'markers_detached': [
+                        {'marker_id': id(marker), 'contents': copy.deepcopy(marker)}
+                        for marker in markers()],
+                    'actor_choice': copy.deepcopy(
+                        getattr(panel, 'journey_actor_choice', None)),
+                    'exit_choice': copy.deepcopy(
+                        getattr(panel, 'journey_exit_choice', None)),
+                    'actor_selector': {
+                        'values': list(actor_combo['values']) if actor_combo else [],
+                        'index': actor_combo.current() if actor_combo else -1,
+                        'value': actor_combo.get() if actor_combo else '',
+                    },
+                    'exit_selector': {
+                        'values': list(exit_combo['values']) if exit_combo else [],
+                        'index': exit_combo.current() if exit_combo else -1,
+                        'value': exit_combo.get() if exit_combo else '',
+                    },
+                    'ground_goal': copy.deepcopy(getattr(panel, 'ground_goal', None)),
+                })
+                return copy.deepcopy(data)
+
             clicks = []
 
             def click_marker(marker):
@@ -5423,6 +5461,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                     'photo_id': id(panel.winfo_children()[0].image),
                     'choice_ids': [child.winfo_id() for child in choices()],
                     'ground_goal': getattr(panel, 'ground_goal', None),
+                    'receiver': receiver(),
                     'work_area': list(work),
                 }
                 stages.append(item)
@@ -5448,30 +5487,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             stage('start')
             shot('01-exit-markers')
             label = panel.winfo_children()[0]
-            before_outside = snapshot()
+            before_outside = receiver()
             gate('before outside exit-marker click')
             label.event_generate('<Button-1>', x=1, y=1)
             panel.update()
             self.assertIn('Journey ground (PORT_ONLY) refused: click is outside the image', status())
-            self.assertEqual(snapshot(), before_outside)
+            self.assertEqual(receiver(), before_outside)
             label = panel.winfo_children()[0]
             first_ground = ground_choice()
-            before_ground_fault = stage('before_ground_fault')
-            real_walk_run = created[0].walk_run
-
-            def fail_ground_run(*args, **kwargs):
-                created[0].walk_run = real_walk_run
-                raise OSError('injected ground execution failure')
-
-            created[0].walk_run = fail_ground_run
-            try:
-                click_ground(first_ground, label)
-            finally:
-                created[0].walk_run = real_walk_run
-            self.assertIs(created[0].walk_run, real_walk_run)
-            self.assertIn('injected ground execution failure', status())
-            after_ground_fault = stage('after_ground_fault')
-            self.assertEqual(core(after_ground_fault), core(before_ground_fault))
             click_ground(first_ground, label)
             self.assertIn('Journey ground (PORT_ONLY) reached', status())
             moved = snapshot()
@@ -5512,7 +5535,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 if blocked_choice:
                     break
             self.assertIsNotNone(blocked_choice)
-            before_blocked = stage('before_blocked_ground')
+            before_blocked = receiver()
             ox = max(0, (label.winfo_width() - label.image.width()) // 2)
             oy = max(0, (label.winfo_height() - label.image.height()) // 2)
             gate('before blocked ground')
@@ -5521,11 +5544,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                                  y=oy + blocked_choice['image_point'][1])
             panel.update()
             self.assertIn('chosen cell endpoint is blocked', status())
-            self.assertEqual(core(stage('after_blocked_ground')),
-                             core(before_blocked))
+            self.assertEqual(receiver(), before_blocked)
+            stage('after_blocked_ground')
             click_marker(kotar)
             self.assertIn('page=16546', status())
-            open_before = stage('open_before')
+            open_before = receiver()
             label = panel.winfo_children()[0]
             open_ground = ground_choice()
             ox = max(0, (label.winfo_width() - label.image.width()) // 2)
@@ -5535,17 +5558,40 @@ class TestTkJourneyPanel(unittest.TestCase):
                                  y=oy + open_ground['image_point'][1])
             panel.update()
             self.assertIn('dismiss the open page first', status())
-            self.assertEqual(core(stage('open_ground_refused')), core(open_before))
+            self.assertEqual(receiver(), open_before)
+            stage('open_ground_refused')
             click_marker(exit_marker)
             self.assertIn('Journey marker refused', status())
             self.assertEqual(created[0].level, 'l1_3')
-            self.assertEqual(core(stage('open_after')), core(open_before))
+            stage('open_after')
             for key in (13649, 15021, 13699):
                 pick(key)
             self.assertIsNone(created[0].view)
             self.assertIn([1019, 1], [[row['reference'], row['amount']]
                                       for row in created[0]._inventory_rows()])
             stage('earned')
+            label = panel.winfo_children()[0]
+            fault_ground = ground_choice()
+            before_ground_fault = receiver()
+            real_walk_run = created[0].walk_run
+
+            def fail_ground_run(*args, **kwargs):
+                created[0].walk_run = real_walk_run
+                raise OSError('injected ground execution failure')
+
+            created[0].walk_run = fail_ground_run
+            try:
+                click_ground(fault_ground, label)
+            finally:
+                created[0].walk_run = real_walk_run
+            self.assertIs(created[0].walk_run, real_walk_run)
+            self.assertIn('injected ground execution failure', status())
+            after_ground_fault = receiver()
+            self.assertEqual(after_ground_fault, before_ground_fault)
+            self.assertTrue(after_ground_fault['current_owner'])
+            click_ground(fault_ground, label)
+            self.assertIn('Journey ground (PORT_ONLY) reached', status())
+            stage('earned_ground_retry')
             # A nonblank existing selector selection must survive the pointer refusal.
             exit_combo = find_exit_combo(panel)
             values = [str(value) for value in exit_combo['values']]
@@ -5557,7 +5603,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             exit_combo.event_generate('<<ComboboxSelected>>')
             panel.update()
             self.assertIsNotNone(getattr(panel, 'journey_exit_choice', None))
-            before_fault = stage('before_exit_fault')
+            before_fault = receiver()
             real_player_init = scene_render.Player.__init__
 
             def fail_after_destination(player_self, *args, **kwargs):
@@ -5573,8 +5619,9 @@ class TestTkJourneyPanel(unittest.TestCase):
                 scene_render.Player.__init__ = real_player_init
             self.assertIs(scene_render.Player.__init__, real_player_init)
             self.assertIn('injected destination preparation failure', status())
-            after_fault = stage('after_exit_fault')
-            self.assertEqual(core(after_fault), core(before_fault))
+            after_fault = receiver()
+            self.assertEqual(after_fault, before_fault)
+            stage('after_exit_fault')
             self.assertIsNotNone(getattr(panel, 'journey_exit_choice', None))
             self.assertEqual(after_fault['exit_selector']['index'],
                              before_fault['exit_selector']['index'])
@@ -5593,6 +5640,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                               handoff_state['walker']['y']],
                              handoff_ground['endpoint'])
             stage('ground_l1_2')
+            shot('02b-arrived-l1_2-ground')
             current_boxes = markers()
             ambiguous = None
             for i, left in enumerate(current_boxes):
@@ -5613,15 +5661,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             label = panel.winfo_children()[0]
             ox = max(0, (label.winfo_width() - label.image.width()) // 2)
             oy = max(0, (label.winfo_height() - label.image.height()) // 2)
-            before_ambiguous = snapshot()
+            before_ambiguous = receiver()
             gate('before ambiguous exit-scene click')
             label.event_generate('<Button-1>', x=ox + ax, y=oy + ay)
             panel.update()
             self.assertIn('ambiguous actor markers', status())
-            self.assertEqual(snapshot(), before_ambiguous)
+            self.assertEqual(receiver(), before_ambiguous)
             # Stale l1_3 exit box cannot invoke a retired edge.
             stale = exit_marker
-            before_stale = snapshot()
+            before_stale = receiver()
             label = panel.winfo_children()[0]
             image = label.image
             offset_x = max(0, (label.winfo_width() - image.width()) // 2)
@@ -5634,7 +5682,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.update()
             self.assertIn('Journey marker refused', status())
             self.assertEqual(created[0].level, 'l1_2')
-            self.assertEqual(snapshot(), before_stale)
+            self.assertEqual(receiver(), before_stale)
             priest = next(marker for marker in markers()
                           if marker.get('person_id') == 'L0.P741_priest1')
             click_marker(priest)

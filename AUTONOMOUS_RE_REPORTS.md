@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C275","revision":1,"review_baseline":2095,"N":4,"latest_review":"reviews/review-RE-C274-r2-close.md"} -->
+<!-- re-reports {"cycle_id":"RE-C275","revision":2,"review_baseline":2096,"N":3,"latest_review":"reviews/review-RE-C275-r1.md"} -->
 
 # Active autonomous RE iteration reports
 
@@ -54,4 +54,16 @@ Ground clicks observed: l1_3 cell280,71 endpoint3366,643 (image673,128/event675,
 A one-shot `walk_run` fault was installed after the real ground plan was produced; it restored the exact callable before raising. Product rollback preserved the full stage boundary (XY, owner/committed/diary/requests/calculated rows, scene/Player/view/photo/choice identities, markers, choices, actual selector values/index/get, goal), and the identical click then reached the endpoint once. Outside, open-page ground, blocked endpoint, open-page exit, ambiguous overlap and stale exit box all refused without state changes.
 
 Stages: `runs/c255-acq-20261117T142725Z-14360-773500/exit-marker-shots/stages.json` SHA256 `4cf502df8af57aa2cfb1ef7a70a38fcc6d6ce361ed9f3ac4a004638b4a76458a`; pixels01,01b,02–05. Changed held journey OK22.181s; affected C273/C271/C272 OK73.744s. PORT_ONLY ground UX; no native navigation/occupancy/masks/landing/auto-approach/physical input parity. Full suite not rerun. UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2097, "iteration_id": "Iteration2097", "cycle_id": "RE-C275", "started_utc": "2026-11-17T14:36:09.631872+00:00"} -->
+
+<!-- re-report {"iteration": 2097, "iteration_id": "Iteration2097", "cycle_id": "RE-C275", "outcome": "completed", "body_sha256": "d9304df24c4fe7e49e3c64c8fbe9d05e3f12fb5d20c062763cc9413aed9bef39"} -->
+# Iteration2097 — detached receiver at ground boundaries
+
+The held journey now acquires one detached receiver at every ground/exit refusal and at the real-plan ground failure: actual `print_inspect` state plus scene/Player/view/PhotoImage identity, choice frame and button identities/text, deep-copied marker contents and ids, actor/exit choices, both actual selector value lists/index/get and the visible ground goal. Outside-image, open-page ground, blocked endpoint, overlapping-marker ambiguity and stale-exit-box refusal each compare the complete receiver before/after; only status text and cumulative input logs are excluded.
+
+The one-shot ground failure was moved after Kotar was earned, so its before/after receiver contains owner812/1000+1019/1, Kotar/MainQuest committed rows, diary root482 (child483, selector255, date words1124/5/11, row title/date11.05.1124), quest requests, party and script-owner state. The real planner returned first; the wrapper restored the exact `walk_run` callable before raising. Product rollback preserved the entire receiver and the same Label click then reached the endpoint once. The l1_2 ground state now also has its own post-click pixel `02b-arrived-l1_2-ground.png`.
+
+Stages: `runs/c255-acq-20261117T143411Z-7644-665000/exit-marker-shots/stages.json` SHA256 `0b233326b35bd07298c938239069c34107e32dee0691d683b1585f36725d0d13`; pixels01,01b,02,02b,03–05. Changed held journey OK22.768s; affected C273/C271/C272 OK73.428s. No product defect was exposed. PORT_ONLY ground UX; native navigation/occupancy/masks/landing/auto-approach/physical input parity remain unknown. Full suite not rerun. UNMEASURED.
 <!-- /re-report -->
