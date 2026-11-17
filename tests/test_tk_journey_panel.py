@@ -6368,6 +6368,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             post_save_xy = [created[0].walker.x, created[0].walker.y]
             post_committed = dict(created[0].committed)
             post_requests = list(created[0].quest_requests)
+            before_post_receiver = receiver()
             with open(post_save_path, 'rb') as stream:
                 before_post_doc = stream.read()
             real_post_replace = placed_checkpoint.os.replace
@@ -6389,6 +6390,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('injected post-dialogue save publish failure', status())
             with open(post_save_path, 'rb') as stream:
                 self.assertEqual(stream.read(), before_post_doc)
+            self.assertEqual(receiver(), before_post_receiver)
             stage('post_dialogue_save_fault')
             act('Save journey')
             wait_status('Journey saved')
@@ -6401,11 +6403,38 @@ class TestTkJourneyPanel(unittest.TestCase):
                               post_document['walker']['y']], post_save_xy)
             self.assertEqual(created[0].target, (289, 59))
             stage('post_dialogue_save')
+            # Unsupported profile and entry are refused without mutation.
+            bad_profile_path = os.path.join(out_dir, 'c284-bad-profile.json')
+            bad_profile = dict(post_document)
+            bad_profile['profile'] = 'calculated-unsupported-post-dialogue-v1'
+            with open(bad_profile_path, 'w', encoding='utf-8') as stream:
+                json.dump(bad_profile, stream, sort_keys=True, ensure_ascii=False)
+            before_bad_profile = receiver()
+            set_journey_path(bad_profile_path)
+            act('Load journey')
+            self.assertIn('Journey load refused', status())
+            self.assertEqual(receiver(), before_bad_profile)
+            bad_entry_path = os.path.join(out_dir, 'c284-bad-entry.json')
+            bad_entry = json.loads(json.dumps(post_document))
+            bad_entry['identity']['entry_point']['name'] = 'L1_2_e_UNSUPPORTED'
+            with open(bad_entry_path, 'w', encoding='utf-8') as stream:
+                json.dump(bad_entry, stream, sort_keys=True, ensure_ascii=False)
+            before_bad_entry = receiver()
+            set_journey_path(bad_entry_path)
+            act('Load journey')
+            self.assertIn('Journey load refused', status())
+            self.assertEqual(receiver(), before_bad_entry)
+            set_journey_path(post_save_path)
+            stage('post_dialogue_unsupported_refused')
             # Change position, then Load the exact closed post-dialogue document.
             depart_ground = ground_choice(distance=10)
             click_ground(depart_ground, label)
             wait_status('Journey ground moving')
             wait_motion('REACHED')
+            changed_xy = [created[0].walker.x, created[0].walker.y]
+            self.assertEqual(changed_xy, depart_ground['endpoint'])
+            self.assertNotEqual(changed_xy, post_save_xy)
+            stage('post_dialogue_changed_position')
             act('Load journey')
             self.assertIn('Journey loaded', status())
             self.assertEqual([created[0].walker.x, created[0].walker.y],
