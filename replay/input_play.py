@@ -5827,8 +5827,33 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         item_var = tkinter.StringVar(window)
         label = tkinter.Label(window)
         label.pack()
-        status = tkinter.Label(window, justify='left', wraplength=1000)
-        status.pack(fill='x')
+        status_frame = tkinter.Frame(window)
+        status_frame.pack(fill='x')
+        status_canvas = tkinter.Canvas(status_frame, height=104,
+                                       highlightthickness=0)
+        status_scroll = tkinter.Scrollbar(status_frame, orient='vertical',
+                                          command=status_canvas.yview)
+        status_canvas.configure(yscrollcommand=status_scroll.set)
+        status = tkinter.Label(status_canvas, justify='left', wraplength=960,
+                               anchor='nw')
+        status_window = status_canvas.create_window((0, 0), window=status,
+                                                    anchor='nw')
+
+        def _status_region(_event=None):
+            status_canvas.configure(scrollregion=status_canvas.bbox('all'))
+
+        def _status_width(event):
+            status_canvas.itemconfigure(status_window, width=event.width)
+            _status_region()
+
+        status.bind('<Configure>', _status_region)
+        status_canvas.bind('<Configure>', _status_width)
+        status.bind('<MouseWheel>', lambda event: status_canvas.yview_scroll(
+            int(-event.delta / 120), 'units'))
+        status_canvas.pack(side='left', fill='both', expand=True)
+        status_scroll.pack(side='right', fill='y')
+        window.journey_status = status
+        window.journey_status_canvas = status_canvas
         path_controls = tkinter.Frame(window)
         path_controls.pack(fill='x')
         exit_controls = tkinter.Frame(window)

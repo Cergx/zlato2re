@@ -105,6 +105,15 @@ def _choose_exit(panel, needle):
     return combo
 
 
+def _journey_status(panel):
+    label = getattr(panel, 'journey_status', None)
+    if label is not None:
+        return label.cget('text')
+    labels = [c for c in panel.winfo_children()
+              if c.winfo_class() == 'Label']
+    return _journey_status(panel)
+
+
 def _choose_actor(panel, needle):
     def find(widget):
         for child in widget.winfo_children():
@@ -331,7 +340,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             time.sleep(0.15)
             labels = [c for c in panel.winfo_children()
                       if c.winfo_class() == 'Label']
-            status = labels[1].cget('text')
+            status = _journey_status(panel)
             self.assertIn('x=3714 y=463 cell=309,51', status)
             self.assertNotIn('page=', status)
             start_walker = [created[0].walker.x, created[0].walker.y]
@@ -341,7 +350,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             gate('before explicit destination check')
             self.assertEqual(path_entry.get(), explicit_path)
             act('Save journey')
-            self.assertIn('Journey saved 2871 bytes', labels[1].cget('text'))
+            self.assertIn('Journey saved 2871 bytes', _journey_status(panel))
             self.assertTrue(os.path.isfile(explicit_path))
             passive = snapshot()
             for key in ('current_owner', 'committed_overrides', 'quest_requests',
@@ -356,13 +365,13 @@ class TestTkJourneyPanel(unittest.TestCase):
                 os.path.join(out_dir, '01-resume-destination.png'))
             act('List speakers')
             panel.update()
-            listing = labels[1].cget('text')
+            listing = _journey_status(panel)
             priest = next(token for token in listing.split()
                           if token.startswith('L0.') and 'P741_priest1' in token)
             _choose_actor(panel, 'P741_priest1')
             act('Go to selected actor')
             panel.update()
-            self.assertIn('page=5224', labels[1].cget('text'))
+            self.assertIn('page=5224', _journey_status(panel))
             choices = [c for c in panel.winfo_children()
                        if c.winfo_class() == 'Frame']
             choice_frame = choices[-1]
@@ -379,10 +388,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                                  saved_boundary['priest_state'][key])
             act('Inventory')
             panel.update()
-            self.assertIn('reference=1019', labels[1].cget('text'))
+            self.assertIn('reference=1019', _journey_status(panel))
             act('Journal')
             panel.update()
-            self.assertIn('root key=482', labels[1].cget('text'))
+            self.assertIn('root key=482', _journey_status(panel))
             session = created[0]
             with open(os.path.join(out_dir, 'boundary.json'), 'w',
                       encoding='utf-8') as stream:
@@ -400,10 +409,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                           stream, ensure_ascii=False, indent=2)
             act('Restart')
             panel.update()
-            self.assertIn('x=3354 y=643', labels[1].cget('text'))
+            self.assertIn('x=3354 y=643', _journey_status(panel))
             act('Open / nearest speaker')
             panel.update()
-            self.assertIn('page=16546', labels[1].cget('text'))
+            self.assertIn('page=16546', _journey_status(panel))
             panel.destroy()
             root.destroy()
 
@@ -501,7 +510,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.update()
             labels = [c for c in panel.winfo_children()
                       if c.winfo_class() == 'Label']
-            status = labels[1].cget('text')
+            status = _journey_status(panel)
             self.assertIn('x=438 y=520', status)
             self.assertNotIn('page=', status)
             passive = snapshot()
@@ -515,14 +524,14 @@ class TestTkJourneyPanel(unittest.TestCase):
                 os.path.join(out_dir, '01-guardian-resume.png'))
             find_text(panel, 'List speakers').invoke()
             panel.update()
-            listing = labels[1].cget('text')
+            listing = _journey_status(panel)
             guardian = next(token for token in listing.split()
                             if token.startswith('L1_1.')
                             and 'P389_Crying_Guardian' in token)
             _choose_actor(panel, 'P389_Crying_Guardian')
             find_text(panel, 'Go to selected actor').invoke()
             panel.update()
-            self.assertIn('page=2188', labels[1].cget('text'))
+            self.assertIn('page=2188', _journey_status(panel))
             pre_reply = snapshot()
             self.assertTrue(pre_reply['replies'])
             frames = [c for c in panel.winfo_children()
@@ -539,10 +548,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                           self._journey_text(panel, 'Journal'))
             find_text(panel, 'Restart').invoke()
             panel.update()
-            self.assertIn('x=3354 y=643', labels[1].cget('text'))
+            self.assertIn('x=3354 y=643', _journey_status(panel))
             find_text(panel, 'Open / nearest speaker').invoke()
             panel.update()
-            self.assertIn('page=16546', labels[1].cget('text'))
+            self.assertIn('page=16546', _journey_status(panel))
             session = created[0].print_inspect(io.StringIO())
             panel.destroy()
             root.destroy()
@@ -591,7 +600,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         panel.update()
         labels = [c for c in panel.winfo_children()
                   if c.winfo_class() == 'Label']
-        return labels[1].cget('text')
+        return _journey_status(panel)
 
     def test_visible_journey_panel_route(self):
         import ctypes
@@ -793,9 +802,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                        focus=focus)
 
             def status():
-                labels = [c for c in panel.winfo_children()
-                          if c.winfo_class() == 'Label']
-                return labels[1].cget('text')
+                return _journey_status(panel)
 
             def choices():
                 frames = [c for c in panel.winfo_children()
@@ -2006,9 +2013,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.update()
 
             def status():
-                labels = [c for c in panel.winfo_children()
-                          if c.winfo_class() == 'Label']
-                return labels[1].cget('text')
+                return _journey_status(panel)
 
             def choices():
                 frames = [c for c in panel.winfo_children()
@@ -2459,9 +2464,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.update()
 
             def status():
-                labels = [c for c in panel.winfo_children()
-                          if c.winfo_class() == 'Label']
-                return labels[1].cget('text')
+                return _journey_status(panel)
 
             def choices():
                 frames = [c for c in panel.winfo_children()
@@ -2879,9 +2882,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 return combo
 
             def status():
-                labels = [c for c in panel.winfo_children()
-                          if c.winfo_class() == 'Label']
-                return labels[1].cget('text')
+                return _journey_status(panel)
 
             def choices():
                 frames = [c for c in panel.winfo_children()
@@ -2901,6 +2902,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             def shot(name):
                 time.sleep(0.15)
                 gate('before capture %s' % name)
+                panel.update_idletasks()
+                panel.update()
                 x, y = panel.winfo_rootx(), panel.winfo_rooty()
                 w, h = panel.winfo_width(), panel.winfo_height()
                 ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
@@ -2911,6 +2914,11 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             def stage(name):
                 session = created[0]
+                panel.update_idletasks()
+                panel.update()
+                inspect = snapshot()
+                actor = find_actor_combo(panel)
+                exits = find_exit_combo(panel)
                 stages.append({
                     'stage': name,
                     'page': None if session.view is None else
@@ -2929,6 +2937,33 @@ class TestTkJourneyPanel(unittest.TestCase):
                                list(session.view['reply_keys']),
                     'photo': str(panel.winfo_children()[0].image),
                     'choices': [child.winfo_id() for child in choices()],
+                    'inspect': {
+                        'current_owner': inspect['current_owner'],
+                        'quest_requests': inspect['quest_requests'],
+                        'calculated_diary': inspect['calculated_diary'],
+                        'script_owners': inspect['script_owners'],
+                        'last_reply': inspect['last_reply'],
+                        'delivery': inspect['delivery'],
+                    },
+                    'scene': {
+                        'name': session.walk_scene.name,
+                        'id': id(session.walk_scene),
+                        'walker_scene_id': id(session.walker.scene),
+                        'same_scene': session.walker.scene is session.walk_scene,
+                    },
+                    'actor_selector': {
+                        'values': list(actor['values']) if actor else [],
+                        'index': actor.current() if actor else -1,
+                    },
+                    'exit_selector': {
+                        'values': list(exits['values']) if exits else [],
+                        'index': exits.current() if exits else -1,
+                    },
+                    'actor_rows': [[row['person_id'], list(row['position'])]
+                                   for row in session.speaker_rows()],
+                    'exit_rows': [[row['script'], row['target'],
+                                   row['entry_token'], row['entry_position']]
+                                  for row in session.exit_rows()],
                     'work_area': list(work),
                     'panel_bounds': [panel.winfo_rootx(),
                                      panel.winfo_rooty(),
@@ -3014,6 +3049,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('05-party-unavailable-retained')
             act('Inventory')
             self.assertIn('Journey inventory', status())
+            act('Journal')
+            self.assertIn('Journey journal', status())
             inventory_rows = created[0]._inventory_rows()
             owner_before = snapshot()['current_owner']
             select_actor('L2_1.P55_Korchma_Trader1')
@@ -3026,6 +3063,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].trade_preview['inventory_reference'],
                              'inv009_armor_trader')
             preview_text = json.dumps(created[0].trade_preview, sort_keys=True)
+            stage('p55_preview_before_read')
             act('Trade preview')
             self.assertIn('Trade request from', status())
             self.assertIn('inv009_armor_trader', status())
@@ -3034,6 +3072,16 @@ class TestTkJourneyPanel(unittest.TestCase):
                                         sort_keys=True), preview_text)
             self.assertEqual(snapshot()['current_owner'], owner_before)
             self.assertEqual(created[0]._inventory_rows(), inventory_rows)
+            canvas = panel.journey_status_canvas
+            label = panel.journey_status
+            self.assertIsNotNone(canvas)
+            self.assertGreater(label.winfo_height(), canvas.winfo_height())
+            scrollregion = [int(float(part)) for part in
+                            str(canvas.cget('scrollregion')).split()]
+            self.assertGreater(scrollregion[3], canvas.winfo_height())
+            assert_visible(find_exit_combo(panel), 'preview exit selector')
+            assert_visible(find_button(panel, 'Take selected exit'),
+                           'preview Take selected exit')
             stage('p55_preview_readonly')
             shot('07-p55-preview')
 

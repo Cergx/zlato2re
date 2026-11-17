@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C269","revision":1,"review_baseline":2083,"N":4,"latest_review":"reviews/review-RE-C268-r2-close.md"} -->
+<!-- re-reports {"cycle_id":"RE-C269","revision":2,"review_baseline":2084,"N":3,"latest_review":"reviews/review-RE-C269-r1.md"} -->
 
 # Active autonomous RE iteration reports
 
@@ -52,4 +52,18 @@ One held panel earned Zemfira code0/flag1, selected the current `tg_exit_L2_1.sc
 The current reverse `tg_exit_L2_2_1.scr` returned to `L2_2_1_e_L2_1`, walker390,850. The roster held exactly one Zemfira with retained code0; opening886 did not duplicate a member, and offered4391/4443/568 changed the stored order to code1/flag1. Restart returned to1200,567 with fresh admitted roster, empty policy/committed, and the fresh886 offer892 was consumed.
 
 Detached records: `runs/c255-acq-20261117T114448Z-5704-155600/excursion-shots/stages.json` (11 stages, SHA256 `f61f36b9998b5a632dc3a1505319cb5fcd1d136305031cdd285026f637bd85ab`); pixels01–11. Tests: gated8/8 in154.732s; narrow12 collected/7 UI skips/5 OK in29.195s. PORT_ONLY admitted roster/footprint/point exits; no native AI/follow/combat/admission/occupancy/save parity. Full suite unrun; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2085, "iteration_id": "Iteration2085", "cycle_id": "RE-C269", "started_utc": "2026-11-17T12:03:21.761986+00:00"} -->
+
+<!-- re-report {"iteration": 2085, "iteration_id": "Iteration2085", "cycle_id": "RE-C269", "outcome": "completed", "body_sha256": "920ac7f32ed37a322afc66b77d2a44ec8f642ac50713ebe6b802945339967a88"} -->
+# Iteration2085 — bounded preview and settled continuity
+
+Late begin2085 disclosed: the repair preceded the recorded start.
+
+The journey status is now a fixed-height (104 px) scrollable Canvas holding the same Label plus a vertical Scrollbar, so long P55 RESOURCE text remains fully reachable without displacing selectors/actions/replies. The exposed Label/canvas let tests read the status and verify that the label is taller than the viewport and the scrollregion extends beyond it. At the settled P55 preview, `Party`, `Trade preview`, `Journal`, `Dismiss` and `Restart` are at y829 inside panel [8,31,1000,990] and work area [0,0,1920,1032]; the exit selector and `Take selected exit` are visible before the reverse selection. Screenshot07 shows the preview rows and all controls.
+
+Detached stages now settle `update_idletasks/update` before recording rectangles. Each stage retains owner/quest/diary/script-owner inspect state, scene name/id and walker-scene identity, actor and exit row/value/index projections, offered keys/photo/choice ids and control bounds, at start, code0, fault, arrival, Party-retained, P55 pre/post preview, return, pre-open/post-open, changed order, restart and fresh offer. Inventory and Journal are invoked read-only on the excursion. The original fault/exact restore/immediate same-Take retry, no-duplicate return, changed code1 and Restart/fresh892 remain.
+
+Stages: `runs/c255-acq-20261117T120001Z-11060-40600/excursion-shots/stages.json` SHA256 `55a33c1eedb5ffc6941334d046803a3a488dd1a34968dd8e0b4bb1c3754c74e0`. Tests: gated8/8 in154.382s; narrow12 collected/7 UI skips/5 OK in29.164s. PORT_ONLY admitted roster/footprint/point exits; no native AI/follow/combat/admission/occupancy/save parity. Full suite unrun; UNMEASURED.
 <!-- /re-report -->

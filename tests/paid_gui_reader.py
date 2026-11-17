@@ -68,9 +68,7 @@ def main():
             return json.loads(buf.getvalue())
 
         def status():
-            labels = [c for c in panel.winfo_children()
-                      if c.winfo_class() == 'Label']
-            return labels[1].cget('text')
+            return panel.journey_status.cget('text')
 
         def choice_buttons():
             frames = [c for c in panel.winfo_children()
