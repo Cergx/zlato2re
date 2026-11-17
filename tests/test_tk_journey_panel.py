@@ -3828,6 +3828,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 buttons = choices()
                 self.assertEqual(len(buttons), len(keys))
                 gate('before reply %s' % key)
+                assert_visible(buttons[keys.index(key)], 'reply %s' % key)
                 buttons[keys.index(key)].invoke()
                 panel.update()
 
@@ -3843,10 +3844,17 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             stages = []
 
+            def core(record):
+                copied = dict(record)
+                copied.pop('stage', None)
+                return copied
+
             def stage(name):
                 session = created[0]
                 panel.update_idletasks()
                 panel.update()
+                actor_combo = find_actor_combo(panel)
+                exit_combo = find_exit_combo(panel)
                 rows = session._inventory_rows() if session.hero_owner else []
                 stages.append({
                     'stage': name,
@@ -3862,6 +3870,31 @@ class TestTkJourneyPanel(unittest.TestCase):
                                     for row in rows),
                     'scene_id': id(session.walk_scene),
                     'player_id': id(session.walker),
+                    'target': list(session.target),
+                    'actor_selector': {
+                        'values': list(actor_combo['values'])
+                                  if actor_combo else [],
+                        'index': actor_combo.current() if actor_combo else -1,
+                    },
+                    'exit_selector': {
+                        'values': list(exit_combo['values'])
+                                  if exit_combo else [],
+                        'index': exit_combo.current() if exit_combo else -1,
+                    },
+                    'actor_rows': [[row['person_id'], list(row['position'])]
+                                   for row in session.speaker_rows()],
+                    'selected_actor': next(
+                        ({'person_id': row['person_id'],
+                          'position': list(row['position']),
+                          'display_name': row['display_name']}
+                         for row in session.speaker_rows()
+                         if list(row['position']) == list(session.target)),
+                        None),
+                    'exit_selector_value': (exit_combo.get()
+                                            if exit_combo else ''),
+                    'exit_rows': [[row['script'], row['target'],
+                                   row['entry_token'], row['entry_position']]
+                                  for row in session.exit_rows()],
                     'photo': str(panel.winfo_children()[0].image),
                     'choices': [child.winfo_id() for child in choices()],
                     'work_area': list(work),
@@ -3874,6 +3907,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                           encoding='utf-8') as stream:
                     json.dump({'stages': stages}, stream, ensure_ascii=False,
                               indent=1, sort_keys=True)
+                return stages[-1]
 
             gate('before progression start')
             self.assertIn('x=2400 y=1125', status())
@@ -3927,6 +3961,16 @@ class TestTkJourneyPanel(unittest.TestCase):
             exit_values = tuple(combo['values'])
             exit_index = combo.current()
             before_fault = snapshot()
+            fault_actor = find_actor_combo(panel)
+            fault_actor_values = tuple(fault_actor['values'])
+            fault_actor_index = fault_actor.current()
+            fault_target = list(created[0].target)
+            fault_selected_actor = next(
+                ({'person_id': row['person_id'],
+                  'position': list(row['position'])}
+                 for row in created[0].speaker_rows()
+                 if list(row['position']) == fault_target), None)
+            fault_exit_value = combo.get()
             fault_photo = panel.winfo_children()[0].image
             fault_choices = [child.winfo_id() for child in choices()]
             real_player_init = scene_render.Player.__init__
@@ -3947,6 +3991,16 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(snapshot(), before_fault)
             self.assertEqual(tuple(combo['values']), exit_values)
             self.assertEqual(combo.current(), exit_index)
+            self.assertEqual(tuple(fault_actor['values']), fault_actor_values)
+            self.assertEqual(fault_actor.current(), fault_actor_index)
+            self.assertEqual(list(created[0].target), fault_target)
+            after_selected_actor = next(
+                ({'person_id': row['person_id'],
+                  'position': list(row['position'])}
+                 for row in created[0].speaker_rows()
+                 if list(row['position']) == list(created[0].target)), None)
+            self.assertEqual(after_selected_actor, fault_selected_actor)
+            self.assertEqual(combo.get(), fault_exit_value)
             self.assertIs(panel.winfo_children()[0].image, fault_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
                              fault_choices)
@@ -3958,10 +4012,22 @@ class TestTkJourneyPanel(unittest.TestCase):
                              'L10_1_e_L10_2')
             self.assertEqual((created[0].walker.x, created[0].walker.y),
                              (2682, 598))
+            stale_before = stage('stale_after_handoff_before')
+            act('Take selected exit')
+            self.assertIn('select a current-scene exit row', status())
+            stale_after = stage('stale_after_handoff_after')
+            self.assertEqual(core(stale_after), core(stale_before))
             select_actor('L10.P540_Turbernian_Commander')
             act('Go to selected actor')
             self.assertIn('page=7644', status())
             shot('05-returned-commander')
+            select_exit('tg_exit_L10_2.scr')
+            open_page_before = stage('open_page_take_before')
+            act('Take selected exit')
+            self.assertIn('cannot select an exit while a page is open', status())
+            open_page_after = stage('open_page_take_after')
+            self.assertEqual(core(open_page_after), core(open_page_before))
+            self.assertEqual(created[0].view['phrase_key'], 7644)
             pick(7645)
             self.assertIsNone(created[0].view)
             self.assertEqual(created[0].committed,
@@ -3977,12 +4043,16 @@ class TestTkJourneyPanel(unittest.TestCase):
             stage('scalar2_repeat')
             shot('06-scalar2-repeat')
             act('Dismiss')
+            readout_before = stage('readouts_before')
             act('Inventory')
             self.assertIn('reference=812 amount=1000', status())
             self.assertIn('reference=532 amount=1', status())
             act('Recipient owners')
+            self.assertIn('no authored non-Hero moves', status())
             act('Journal')
-            stage('readouts')
+            self.assertIn('state: empty', status())
+            readout_after = stage('readouts_after')
+            self.assertEqual(core(readout_after), core(readout_before))
             act('Restart')
             self.assertIn('x=2400 y=1125', status())
             self.assertIsNone(snapshot()['current_owner'])
