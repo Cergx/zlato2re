@@ -1934,6 +1934,14 @@ class TestTkJourneyPanel(unittest.TestCase):
                     return found
             return None
 
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
         def fake_mainloop(root, *args, **kwargs):
             root.update()
             _probe_gate(self, 'before l10_1 journey launch')
@@ -2049,8 +2057,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                          for row in created[0]._inventory_rows()}
             self.assertIn((812, 995), paid_rows)
             self.assertIn((532, 1), paid_rows)
-            recipient = created[0].script_owners.get(
-                'L10.P543_Anarchists_Agent') or {}
+            recipient = dict(created[0].script_owners.get(
+                'L10.P543_Anarchists_Agent') or {})
             self.assertEqual(recipient.get('MON_1_0_1'), 5)
             shot('07-payment')
             act('Inventory')
@@ -2066,7 +2074,25 @@ class TestTkJourneyPanel(unittest.TestCase):
                              paid_rows)
             self.assertEqual(created[0].script_owners.get(
                 'L10.P543_Anarchists_Agent'), recipient)
+            sword = next(row for row in created[0]._inventory_rows()
+                         if row['reference'] == 532)
+            item_entry = find_entries(panel)[1]
+            gate('before sword detail selector')
+            item_entry.delete(0, 'end')
+            item_entry.insert(0, '%d:532' % sword['kind'])
+            act('Item detail')
+            self.assertIn('reference=532 amount=1', status())
+            self.assertIn('packaged_weight:', status())
+            shot('08a-sword-detail')
             act('Dismiss')
+            post_dismiss = snapshot()
+            post_rows = {(row['reference'], row['amount'])
+                         for row in created[0]._inventory_rows()}
+            self.assertEqual(post_rows, paid_rows)
+            self.assertEqual(created[0].script_owners.get(
+                'L10.P543_Anarchists_Agent'), recipient)
+            self.assertEqual(post_dismiss['current_owner'],
+                             paid['current_owner'])
             act('Restart')
             restarted = snapshot()
             self.assertIsNone(restarted['current_owner'])

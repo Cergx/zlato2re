@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C266","revision":1,"review_baseline":2077,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C266","revision":2,"review_baseline":2078,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -48,4 +48,16 @@ The existing journey launcher now has an explicit PORT_ONLY l10_1 commander cont
 Observed in the fitted panel: l10_1 opens at walker2400,1125 with no owner; selecting `L10.P540_Turbernian_Commander` opens page7807; offered7629 reaches page8390 and earns Hero812/1000+532/1. After Dismiss, exact `tg_exit_L10_2.scr` moves to l10_2; selecting `L10.P543_Anarchists_Agent` opens page7741. The offered payment's real preparation produced Hero812/995+532/1 and recipient `MON_1_0_1=5`; the one-shot wrapper restored the exact callable before raising, leaving the prepayment owner/page/photo/choices untouched, and the identical button retry installed page7750. Inventory and Recipient owners display the live 995/532/recipient5 values; re-reading neither debits nor grants again. Dismiss + Restart returned l10_1 x2400 y1125 with ownerNone/ledger empty and fresh commander page7807.
 
 Pixels: `runs/c255-acq-20261117T094909Z-9664-36900/commander-payment-shots/01-l10_1-start.png` through `09-restart-fresh-commander.png`. Tests: gated6/6 in107.211s; narrow10 collected/5 UI skips/5 OK in29.536s. PORT_ONLY authored payment/ledger, not stock, purchase, commerce or native admission/AI/world parity. Full suite unrun; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2079, "iteration_id": "Iteration2079", "cycle_id": "RE-C266", "started_utc": "2026-11-17T10:01:50.091885+00:00"} -->
+
+<!-- re-report {"iteration": 2079, "iteration_id": "Iteration2079", "cycle_id": "RE-C266", "outcome": "completed", "body_sha256": "54afec8e2a86d1fab9f0a00a17b02f189ba2813d01c6d2a169f1367127152660"} -->
+# Iteration2079 — sword detail and post-render ownership
+
+Late begin2079 disclosed: the checks were added and run before the recorded start; accounting was revised afterward.
+
+The graphical payment consumer now opens the retained sword532 detail after payment (`reference=532 amount=1`, packaged weight) while Hero812 is995. After Dismiss page7750 triggers `prepare_journey_panel`, owner rows remain812/995+532/1 and a copied recipient-ledger snapshot remains `MON_1_0_1=5`; no second debit or grant occurs. The comparison no longer aliases the live `script_owners` dictionary. Restart remains l10_1 x2400 y1125, ownerNone/ledger empty and fresh commander page7807.
+
+Pixels: `runs/c255-acq-20261117T095915Z-16728-923500/commander-payment-shots`. Tests: gated6/6 in108.324s; narrow10 collected/5 UI skips/5 OK in29.314s. PORT_ONLY authored payment/ledger, not commerce/native parity. Full suite unrun; UNMEASURED.
 <!-- /re-report -->
