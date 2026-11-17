@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C290","revision":1,"review_baseline":2123,"N":3,"latest_review":"reviews/review-RE-C289-r1-close.md"} -->
+<!-- re-reports {"cycle_id":"RE-C290","revision":2,"review_baseline":2124,"N":3,"latest_review":"reviews/review-RE-C290-r1.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C290 r1/G2/N3 — fresh-opening dialogue admission;
-baseline2123; next2124; review by2126 before2127.
+RE-C290 r2/G2/N3 — fresh-opening dialogue admission;
+baseline2123; review baseline2124; next2125; review by2127 before2128.
 
 <!-- re-start {"iteration": 2124, "iteration_id": "Iteration2124", "cycle_id": "RE-C290", "started_utc": "2026-11-17T23:46:37.253419+00:00"} -->
 
@@ -15,4 +15,16 @@ The C289 native run shows Kotar's opening dialogue automatically displayed after
 The native opening trigger is not bound: the accept drag at847,724 and an authored intro script are indistinguishable in the retained screenshots, and no caller evidence was acquired. The calculated journey panel is an explicitly calculated/debug surface with explicit Open, while checkpoint/resumed sessions have distinct contracts, so auto-opening a page would invent an unproven trigger and change explicit/manual entry. No product change was made.
 
 Missing join: native fresh-opening dialogue trigger/caller and equivalence between native world UI and the calculated panel. Research-only; PORT_ONLY. Native movement/trigger parity remains unbound. UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2125, "iteration_id": "Iteration2125", "cycle_id": "RE-C290", "started_utc": "2026-11-17T23:51:18.584577+00:00"} -->
+
+<!-- re-report {"iteration": 2125, "iteration_id": "Iteration2125", "cycle_id": "RE-C290", "outcome": "partial", "body_sha256": "d7fdcb55a545e64c1daec7a6c55595575ddcb69f281e01d94d41a9e40589e73f"} -->
+# Iteration2125 — Accept-to-page state gate and caller search
+
+In two independent native runs the page detector returned False on the char-page frame and True on the immediately post-accept gameplay frame from the same run. Run230829 step1 SHA256 `a5f30c2c54d93a3c7d6d1f652ca29c91f03e4dff562e592e83da9d8ee017266a`, step2 `a404e8aea2dc6b84f7f6bd777178fa76378f8272b96653c04560c524d13f449d`; run231152 repeats step1 and step2 `87d04579ac022d007f06b6d5235c0daad9c204dec553a2d7560a2bd753a34236`. This binds the first page to the accept transition rather than to any page before accept, but it does not identify the caller.
+
+`scripts\persons\l1_3.p1_kotar.scr` is 2458 bytes SHA256 `0fbfcdacff0d1af9755ff1c94042d389f93d5481ffc20da637d854c5a807295a` and contains no dialogue/say/message/page directive, so the packaged person script does not expose the auto-opening caller. No level caller was bound. The fresh port session remains page-free after `walk_enable()` and explicit `open()` produces pages16546/12711/15151; fresh entry/reply1/farewell tests remain 3 OK14.065s.
+
+Because the native caller and the equivalence of native world UI to the calculated panel remain unbound, no automatic opening was implemented and explicit/manual/loaded entry stays unchanged. Missing join: native fresh-opening caller and surface equivalence. Research-only; PORT_ONLY; UNMEASURED.
 <!-- /re-report -->
