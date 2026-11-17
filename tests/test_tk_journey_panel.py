@@ -3454,8 +3454,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             after_open_load.pop('stage')
             self.maxDiff = None
             self.assertEqual(after_open_load, before_open_load)
+            before_open_save = stage('page_open_save_before')
+            open_save_bytes = read_bytes(fault_path)
             act('Save journey')
             self.assertIn('cannot save while a page is open', status())
+            after_open_save = stage('page_open_save_after')
+            before_open_save.pop('stage')
+            after_open_save.pop('stage')
+            self.assertEqual(after_open_save, before_open_save)
+            self.assertEqual(read_bytes(fault_path), open_save_bytes)
             act('Dismiss')
 
             gate('before A load path')
@@ -3500,6 +3507,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                              fault_choices)
             act('Load journey')
             self.assertIn('Journey loaded from', status())
+            self.assertEqual(read_bytes(a_path), a_bytes)
             loaded_a = stage('loaded_A')
             self.assertEqual(loaded_a['roster'],
                              ['L2_1.P143_Zemfira'])
@@ -3585,6 +3593,20 @@ class TestTkJourneyPanel(unittest.TestCase):
                              {'policies': {}, 'flags': {}})
             self.assertEqual(child_result['fresh_page']['page'], 886)
             self.assertTrue(os.path.isfile(child_shot))
+            self.assertTrue(os.path.isfile(
+                child_shot.replace('.png', '-retained.png')))
+            for capture_name in child_result['captures']:
+                self.assertTrue(os.path.isfile(
+                    os.path.join(out_dir, capture_name)))
+            self.assertIn('members: (none)',
+                          child_result['passive_party_status'])
+            for stage_name in ('passive_stage', 'reunion_page', 'restart'):
+                bounds = child_result[stage_name]['client_bounds']
+                work = child_result[stage_name]['work_area']
+                self.assertGreaterEqual(bounds[0], work[0])
+                self.assertGreaterEqual(bounds[1], work[1])
+                self.assertLessEqual(bounds[0] + bounds[2], work[2])
+                self.assertLessEqual(bounds[1] + bounds[3], work[3])
             record('loaded_B_child_complete')
             panel.destroy()
             root.destroy()
