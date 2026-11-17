@@ -5705,12 +5705,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if combo is None:
             return
         session = journey_panel['session']
-        set_actor_choice(None)
+        previous_choice = journey_panel.get('actor_choice')
         journey_panel['actor_rows'] = []
         try:
             rows = session.speaker_rows() if session is not None else []
         except Exception as exc:
             journey_panel['actor_error'] = str(exc)
+            set_actor_choice(None)
             combo.configure(values=())
             combo.set('')
             raise PlacedSessionRefused(
@@ -5730,7 +5731,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             labels.append(label)
         journey_panel['actor_rows'] = [dict(row) for row in rows]
         combo.configure(values=tuple(labels))
-        combo.set('')
+        match = None
+        if isinstance(previous_choice, dict):
+            for index, row in enumerate(rows):
+                if (row['person_id'] == previous_choice.get('person_id')
+                        and list(row['position'])
+                        == list(previous_choice.get('position') or [])):
+                    match = index
+                    break
+        if match is None:
+            set_actor_choice(None)
+            combo.set('')
+        else:
+            set_actor_choice({
+                'person_id': rows[match]['person_id'],
+                'position': list(rows[match]['position'])})
+            combo.current(match)
 
     def journey_select_actor(_event=None):
         combo = journey_panel.get('actor_selector')
@@ -5834,6 +5850,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if reason:
                 motion['reason'] = reason
             motion.setdefault('events', []).append({
+                'event': 'stop', 'reason': reason,
+                'xy': [journey_panel['session'].walker.x,
+                       journey_panel['session'].walker.y]})
+
+    def journey_retire_token(token, reason):
+        if token is None:
+            return
+        after_id = token.get('after_id')
+        if after_id is not None:
+            try:
+                journey_panel['window'].after_cancel(after_id)
+            except tkinter.TclError:
+                pass
+            token['after_id'] = None
+        if token.get('state') == 'MOVING':
+            token['state'] = 'STOPPED'
+            token['reason'] = reason
+            token.setdefault('events', []).append({
                 'event': 'stop', 'reason': reason,
                 'xy': [journey_panel['session'].walker.x,
                        journey_panel['session'].walker.y]})
@@ -6011,7 +6045,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                motion['person_id'], session.walker.x, session.walker.y))
         return True
 
-    def journey_publish_motion(plan, title):
+    def journey_publish_motion(plan, title, previous_motion=None):
         session = journey_panel['session']
         window = journey_panel['window']
         before_goal = journey_panel.get('ground_goal')
@@ -6055,6 +6089,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 % (title, exc))
             return False
         if motion['kind'] == 'actor' and not plan['steps']:
+            if previous_motion is not None and previous_motion is not motion:
+                journey_retire_token(previous_motion, 'retargeted')
             journey_finish_actor(motion)
             return True
         if not plan['steps']:
@@ -6066,10 +6102,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         except Exception as exc:
             motion['state'] = 'STOPPED'
             motion['reason'] = str(exc)
+            journey_set_motion(previous_motion)
             journey_panel['status'].configure(
                 text='Journey %s (PORT_ONLY) refused scheduling: %s'
                 % (title, exc))
             return False
+        if previous_motion is not None and previous_motion is not motion:
+            journey_retire_token(previous_motion, 'retargeted')
         motion['state'] = 'MOVING'
         journey_motion_status('Journey %s moving' % title)
         return True
@@ -6101,8 +6140,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Journey actor refused: %s' % exc)
             return False
         active = journey_panel.get('motion')
-        if active is not None and active.get('state') == 'MOVING':
-            journey_cancel_motion('retargeted')
+        previous_motion = (active if active is not None
+                           and active.get('state') == 'MOVING' else None)
         journey_panel['actor_choice'] = {
             'person_id': plan['person_id'],
             'position': list(plan['position'])}
@@ -6125,9 +6164,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Journey ground (PORT_ONLY) %srefused: %s'
                 % ('retarget ' if moving else '', exc))
             return
-        if moving:
-            journey_cancel_motion('retargeted')
-        journey_publish_motion(plan, 'ground')
+        previous_motion = (active if moving else None)
+        journey_publish_motion(plan, 'ground', previous_motion)
 
     def journey_stop_motion():
         motion = journey_panel.get('motion')

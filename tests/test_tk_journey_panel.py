@@ -5328,7 +5328,8 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             ground_clicks = []
 
-            def click_ground(choice, label):
+            def click_ground(choice, label=None):
+                label = panel.winfo_children()[0]
                 gate('before ground %s' % choice['endpoint'])
                 label.event_generate('<Button-1>', x=choice['event_point'][0],
                                      y=choice['event_point'][1])
@@ -5358,6 +5359,22 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertTrue(choices_made)
                 return next(choice for choice in choices_made
                             if tuple(choice['endpoint']) not in used)
+
+            def reachable_ground_choice(distance=1):
+                session = created[0]
+                for candidate in ground_candidates(distance):
+                    cell = (candidate['endpoint'][0] // 12,
+                            candidate['endpoint'][1] // 9)
+                    try:
+                        plan = session._walk_plan_goal(
+                            lambda x, y: (x // 12, y // 9) == cell,
+                            'probe:%d,%d' % cell, cell)
+                    except Exception:
+                        continue
+                    if plan['steps'] and list(plan['endpoint']) != [session.walker.x,
+                                                                   session.walker.y]:
+                        return candidate
+                return None
 
             def find_blocked_choice():
                 session = created[0]
@@ -5618,6 +5635,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(receiver(), before_outside)
             label = panel.winfo_children()[0]
             initial_candidate = ground_choice(distance=2)
+            before_initial = receiver()
             real_initial_compose = input_play.compose
             initial_calls = {'count': 0}
 
@@ -5635,6 +5653,20 @@ class TestTkJourneyPanel(unittest.TestCase):
                 input_play.compose = real_initial_compose
             self.assertIs(input_play.compose, real_initial_compose)
             self.assertIn('refused initial preparation', status())
+            self.assertIsNone(getattr(panel, 'journey_motion', None))
+            after_initial = receiver()
+            for key in ('identity', 'checkpoint_identity', 'walker',
+                        'current_owner', 'committed_overrides',
+                        'calculated_diary', 'calculated_diary_rows',
+                        'quest_requests', 'party', 'party_result',
+                        'script_owners', 'scene_id', 'player_id', 'view_id',
+                        'actor_choice', 'exit_choice',
+                        'actor_selector', 'exit_selector'):
+                self.assertEqual(after_initial.get(key),
+                                 before_initial.get(key), key)
+            self.assertEqual(
+                [m['contents'] for m in after_initial['markers_detached']],
+                [m['contents'] for m in before_initial['markers_detached']])
             self.assertNotEqual((panel.journey_motion or {}).get('state'),
                                 'MOVING')
             initial_xy = [created[0].walker.x, created[0].walker.y]
@@ -5645,6 +5677,33 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertNotEqual((panel.journey_motion or {}).get('state'),
                                 'MOVING')
             stage('initial_preparation_refused')
+            scheduling_candidate = ground_choice(distance=2)
+            real_after = panel.after
+            scheduling_calls = {'count': 0}
+
+            def fail_schedule(delay, *callback_args, **callback_kwargs):
+                scheduling_calls['count'] += 1
+                if delay == 1200 and scheduling_calls['count'] == 1:
+                    panel.after = real_after
+                    raise OSError('injected scheduling failure')
+                return real_after(delay, *callback_args, **callback_kwargs)
+
+            panel.after = fail_schedule
+            try:
+                click_ground(scheduling_candidate, label)
+            finally:
+                panel.after = real_after
+            self.assertIs(panel.after, real_after)
+            self.assertIn('refused scheduling', status())
+            failed_motion = getattr(panel, 'journey_motion', None)
+            self.assertTrue(failed_motion is None
+                            or failed_motion.get('after_id') is None)
+            self.assertNotEqual((failed_motion or {}).get('state'), 'MOVING')
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             initial_xy)
+            stage('scheduling_refused')
             first_ground = ground_choice(distance=4)
             click_ground(first_ground, label)
             wait_status('Journey ground moving')
@@ -6057,6 +6116,36 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_motion_index(8)
             stage('actor_approach_moving_2')
             shot('02d-actor-approach-2')
+            active_actor_token = panel.journey_motion
+            real_retarget_compose = input_play.compose
+            retarget_calls = {'count': 0}
+            retarget_grounds = []
+            for distance in (1, 2, 3, 4):
+                retarget_grounds.extend(ground_candidates(distance))
+            self.assertTrue(retarget_grounds)
+
+            def fail_actor_retarget_prepare(*args, **kwargs):
+                retarget_calls['count'] += 1
+                if retarget_calls['count'] == 1:
+                    input_play.compose = real_retarget_compose
+                    raise OSError('injected actor retarget preparation failure')
+                return real_retarget_compose(*args, **kwargs)
+
+            input_play.compose = fail_actor_retarget_prepare
+            try:
+                for retarget_ground in retarget_grounds:
+                    click_ground(retarget_ground, label)
+                    if retarget_calls['count']:
+                        break
+            finally:
+                input_play.compose = real_retarget_compose
+            self.assertIs(input_play.compose, real_retarget_compose)
+            self.assertGreaterEqual(retarget_calls['count'], 1)
+            self.assertIs(panel.journey_motion, active_actor_token)
+            self.assertEqual(active_actor_token['state'], 'MOVING')
+            self.assertIsNotNone(active_actor_token['after_id'])
+            self.assertIsNone(created[0].view)
+            stage('actor_retarget_preparation_refused')
             act('Stop')
             actor_stopped = panel.journey_motion
             self.assertEqual(actor_stopped['state'], 'STOPPED')
@@ -6082,27 +6171,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_motion('REACHED')
             self.assertIsNone(created[0].view)
             stage('actor_retarget_ground')
-            # An actor Go retargets an active ground route from its actual XY.
-            ground_start = ground_choice(distance=3)
-            click_ground(ground_start, label)
-            wait_status('Journey ground moving')
-            wait_motion_index(1)
-            old_ground = panel.journey_motion
-            actor_combo = find_actor_combo(panel)
-            actor_values = [str(value) for value in actor_combo['values']]
-            priest_index = next(i for i, value in enumerate(actor_values)
-                                if 'L0.P741_priest1' in value)
-            gate('before selected priest')
-            actor_combo.current(priest_index)
-            actor_combo.event_generate('<<ComboboxSelected>>')
-            panel.update()
-            act('Go to selected actor')
-            wait_status('Journey actor moving')
-            self.assertIsNot(panel.journey_motion, old_ground)
-            self.assertEqual(old_ground['state'], 'STOPPED')
-            self.assertEqual(panel.journey_motion['kind'], 'actor')
-            self.assertIsNone(created[0].view)
-            stage('ground_retarget_actor')
+            # Approach the selected actor again through its marker after the
+            # ground retarget; actor Go is exercised by C271/C272.
+            click_marker(priest)
             wait_page(5224)
             self.assertIn('page=5224', status())
             pick(created[0].view['selectable_keys'][0])
