@@ -5616,12 +5616,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Journey item (PORT_ONLY):\n%s' % out.getvalue())
 
 
+    def set_actor_choice(choice):
+        journey_panel['actor_choice'] = choice
+        window = journey_panel.get('window')
+        if window is not None:
+            window.journey_actor_choice = choice
+
     def refresh_actor_selector(error=None):
         combo = journey_panel.get('actor_selector')
         if combo is None:
             return
         session = journey_panel['session']
-        journey_panel['actor_choice'] = None
+        set_actor_choice(None)
         journey_panel['actor_rows'] = []
         try:
             rows = session.speaker_rows() if session is not None else []
@@ -5655,17 +5661,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         index = combo.current()
         rows = journey_panel.get('actor_rows') or []
         if not 0 <= index < len(rows):
-            journey_panel['actor_choice'] = None
+            set_actor_choice(None)
             return
         row = rows[index]
-        journey_panel['actor_choice'] = {
+        set_actor_choice({
             'person_id': row['person_id'],
-            'position': list(row['position'])}
+            'position': list(row['position'])})
         journey_panel['status'].configure(
             text='Journey actor selected: %s at %d,%d'
             % (row['display_name'], row['position'][0], row['position'][1]))
 
-    def journey_go_actor_choice(choice):
+    def journey_go_actor_choice(choice, previous_choice=None,
+                                restore_previous=False):
         session = journey_panel['session']
         if session is None:
             return
@@ -5689,6 +5696,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         missing = object()
         before = {key: getattr(session, key, missing) for key in keys}
         walker_x, walker_y = session.walker.x, session.walker.y
+        actor_combo = journey_panel.get('actor_selector')
+        before_actor_choice = (previous_choice if restore_previous
+                               else journey_panel.get('actor_choice'))
+        before_actor_values = tuple(actor_combo['values']) if actor_combo else ()
+        before_actor_index = actor_combo.current() if actor_combo else -1
+        before_actor_value = actor_combo.get() if actor_combo else ''
         try:
             rows = session.speaker_rows()
             matches = [row for row in rows
@@ -5717,6 +5730,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         delattr(session, key)
                 else:
                     setattr(session, key, value)
+            set_actor_choice(before_actor_choice)
+            if actor_combo is not None:
+                actor_combo.configure(values=before_actor_values)
+                if before_actor_index >= 0:
+                    actor_combo.current(before_actor_index)
+                else:
+                    actor_combo.set(before_actor_value)
             journey_panel['status'].configure(
                 text='Journey actor refused: %s' % exc)
             return
@@ -5767,10 +5787,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey marker refused: actor row is no longer current')
             return
-        journey_panel['actor_choice'] = {
+        previous_choice = getattr(journey_panel.get('window'),
+                                  'journey_actor_choice', None)
+        set_actor_choice({
             'person_id': matches[0]['person_id'],
-            'position': list(matches[0]['position'])}
-        journey_go_actor_choice(journey_panel['actor_choice'])
+            'position': list(matches[0]['position'])})
+        journey_go_actor_choice(journey_panel['actor_choice'],
+                                previous_choice=previous_choice,
+                                restore_previous=True)
 
     def journey_list_speakers():
         session = journey_panel['session']

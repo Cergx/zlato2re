@@ -4814,12 +4814,41 @@ class TestTkJourneyPanel(unittest.TestCase):
                 box = marker['box']
                 return ((box[0] + box[2]) // 2, (box[1] + box[3]) // 2)
 
+            clicks = []
+
+            def _find_combos(widget):
+                found = []
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        found.append(child)
+                    found.extend(_find_combos(child))
+                return found
+
             def click_marker(marker):
                 label = panel.winfo_children()[0]
                 image = label.image
                 offset_x = max(0, (label.winfo_width() - image.width()) // 2)
                 offset_y = max(0, (label.winfo_height() - image.height()) // 2)
                 x, y = marker_center(marker)
+                clicks.append({
+                    'person_id': marker['person_id'],
+                    'position': list(marker['position']),
+                    'marker_box': list(marker['box']),
+                    'label_box': list(marker['label_box']),
+                    'image_point': [x, y],
+                    'event_point': [offset_x + x, offset_y + y],
+                    'image_offset': [offset_x, offset_y],
+                    'image_size': [image.width(), image.height()],
+                    'label_bounds': [label.winfo_rootx(),
+                                     label.winfo_rooty(),
+                                     label.winfo_width(),
+                                     label.winfo_height()],
+                    'client_bounds': [panel.winfo_rootx(),
+                                      panel.winfo_rooty(),
+                                      panel.winfo_width(),
+                                      panel.winfo_height()],
+                    'work_area': list(work),
+                })
                 gate('before marker click %s' % marker['person_id'])
                 label.event_generate('<Button-1>', x=offset_x + x,
                                      y=offset_y + y)
@@ -4860,6 +4889,24 @@ class TestTkJourneyPanel(unittest.TestCase):
                                 for marker in current_markers],
                     'image_size': [label.image.width(), label.image.height()],
                     'label_size': [label.winfo_width(), label.winfo_height()],
+                    'label_bounds': [label.winfo_rootx(),
+                                     label.winfo_rooty(),
+                                     label.winfo_width(),
+                                     label.winfo_height()],
+                    'client_bounds': [panel.winfo_rootx(),
+                                      panel.winfo_rooty(),
+                                      panel.winfo_width(),
+                                      panel.winfo_height()],
+                    'actor_choice': getattr(panel, 'journey_actor_choice', None),
+                    'actor_selector': next(
+                        ({'value': combo.get(),
+                          'index': combo.current(),
+                          'values': list(combo['values'])}
+                         for combo in _find_combos(panel)
+                         if not any('tg_' in str(value)
+                                    for value in combo['values'])),
+                        {'value': '', 'index': -1, 'values': []}),
+                    'clicks': list(clicks),
                     'photo': str(label.image),
                     'choices': [child.winfo_id() for child in choices()],
                     'work_area': list(work),
@@ -4874,6 +4921,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             def core(record):
                 copied = dict(record)
                 copied.pop('stage', None)
+                copied.pop('clicks', None)
                 return copied
 
             gate('before marker start')
@@ -4903,6 +4951,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('Journey marker refused', status())
             self.assertEqual(snapshot(), before_outside)
             # A reached action fault restores the exact callable and live boundary.
+            self.assertIsNone(getattr(panel, 'journey_actor_choice', None))
             before_fault = stage('before_fault')
             real_go = created[0].walk_go
 
@@ -4918,7 +4967,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                 created[0].walk_go = real_go
             self.assertIs(created[0].walk_go, real_go)
             self.assertIn('injected marker action failure', status())
-            self.assertEqual(core(stage('after_fault')), core(before_fault))
+            after_fault = stage('after_fault')
+            self.assertEqual(core(after_fault), core(before_fault))
+            self.assertIsNone(getattr(panel, 'journey_actor_choice', None))
+            self.assertEqual(after_fault['actor_selector']['value'], '')
+            self.assertEqual(after_fault['actor_selector']['index'], -1)
             shot('02-marker-fault')
             click_marker(kotar)
             self.assertIn('page=16546', status())
@@ -4987,6 +5040,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].committed.get('Kotar_povtor'), 1.0)
             self.assertIn([1019, 1], [[row['reference'], row['amount']]
                                       for row in created[0]._inventory_rows()])
+            priest_replied = stage('priest_replied')
+            earned = next(item for item in stages
+                          if item['stage'] == 'kotar_earned')
+            for key in ('owner', 'committed', 'diary'):
+                self.assertEqual(priest_replied[key], earned[key])
             shot('06-priest-reply')
             act('Restart')
             self.assertIn('x=3354 y=643', status())
