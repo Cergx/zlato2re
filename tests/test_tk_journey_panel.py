@@ -3647,6 +3647,398 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original_mainloop
 
+    @unittest.skipUnless(GATE, 'real-Tk commander progression requires ZLATO2RE_TK_UI=1')
+    def test_zzzzzzzz_commander_progression(self):
+        from unittest import mock
+        from PIL import ImageGrab
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        import scene_render
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        out_dir = os.path.join(_acquisition(), 'commander-progression-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture_session(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def snapshot():
+            buf = io.StringIO()
+            created[0].print_inspect(buf)
+            return json.loads(buf.getvalue())
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in child.cget('text').lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def work_area():
+            class RECT(ctypes.Structure):
+                _fields_ = [('left', ctypes.c_long), ('top', ctypes.c_long),
+                            ('right', ctypes.c_long), ('bottom', ctypes.c_long)]
+            rect = RECT()
+            if not ctypes.windll.user32.SystemParametersInfoW(
+                    0x0030, 0, ctypes.byref(rect), 0):
+                raise AssertionError('SPI_GETWORKAREA failed')
+            return [rect.left, rect.top, rect.right, rect.bottom]
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before l10 progression launch')
+            find_text(root, 'Open l10_1 commander payment journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+
+            def gate(label):
+                _probe_gate(self, label + ': before lift')
+                panel.lift()
+                _probe_gate(self, label + ': before focus_force')
+                panel.focus_force()
+                _probe_gate(self, label + ': before Tcl focus')
+                panel.tk.call('focus', '-force', panel._w)
+                root.update()
+                panel.update()
+                _probe_gate(self, label + ': after focus before foreground')
+                hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                if ctypes.windll.user32.GetForegroundWindow() != hwnd:
+                    self.fail('%s: journey window is not foreground' % label)
+                _probe_gate(self, label + ': after foreground before effect')
+
+            work = work_area()
+            panel.update_idletasks()
+            width = min(1000, work[2] - work[0])
+            height = min(990, work[3] - work[1])
+            gate('before progression panel placement')
+            panel.geometry('%dx%d+%d+%d' % (width, height, work[0], work[1]))
+            panel.update()
+            work = work_area()
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def assert_visible(button, label):
+                self.assertTrue(button.winfo_viewable(),
+                                '%s is not viewable' % label)
+                left = button.winfo_rootx()
+                top = button.winfo_rooty()
+                right = left + button.winfo_width()
+                bottom = top + button.winfo_height()
+                self.assertGreaterEqual(left, work[0])
+                self.assertGreaterEqual(top, work[1])
+                self.assertLessEqual(right, work[2])
+                self.assertLessEqual(bottom, work[3])
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, 'no button %r' % text)
+                assert_visible(button, text)
+                button.invoke()
+                panel.update()
+
+            def find_actor_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if values and not any('executable' in value or
+                                              'unavailable:' in value
+                                              for value in values):
+                            return child
+                    found = find_actor_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
+            def select_actor(name):
+                combo = find_actor_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if name in value)
+                gate('before actor current %s' % name)
+                combo.current(index)
+                gate('before actor event %s' % name)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
+            def find_exit_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if any('tg_' in value for value in values):
+                            return child
+                    found = find_exit_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
+            def select_exit(needle):
+                combo = find_exit_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if needle in value)
+                gate('before exit current %s' % needle)
+                combo.current(index)
+                gate('before exit event %s' % needle)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+                return combo
+
+            def status():
+                return _journey_status(panel)
+
+            def choices():
+                frames = [c for c in panel.winfo_children()
+                          if c.winfo_class() == 'Frame']
+                return [c for c in frames[-1].winfo_children()
+                        if c.winfo_class() == 'Button']
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                buttons = choices()
+                self.assertEqual(len(buttons), len(keys))
+                gate('before reply %s' % key)
+                buttons[keys.index(key)].invoke()
+                panel.update()
+
+            def shot(name):
+                time.sleep(0.15)
+                gate('before capture %s' % name)
+                panel.update_idletasks()
+                panel.update()
+                x, y = panel.winfo_rootx(), panel.winfo_rooty()
+                w, h = panel.winfo_width(), panel.winfo_height()
+                ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
+                    os.path.join(out_dir, name + '.png'))
+
+            stages = []
+
+            def stage(name):
+                session = created[0]
+                panel.update_idletasks()
+                panel.update()
+                rows = session._inventory_rows() if session.hero_owner else []
+                stages.append({
+                    'stage': name,
+                    'level': session.level,
+                    'page': None if session.view is None else
+                            session.view['phrase_key'],
+                    'offers': [] if session.view is None else
+                              list(session.view['selectable_keys']),
+                    'walker': [session.walker.x, session.walker.y],
+                    'entry': session.entry_point,
+                    'committed': dict(session.committed),
+                    'owner': sorted([row['reference'], row['amount']]
+                                    for row in rows),
+                    'scene_id': id(session.walk_scene),
+                    'player_id': id(session.walker),
+                    'photo': str(panel.winfo_children()[0].image),
+                    'choices': [child.winfo_id() for child in choices()],
+                    'work_area': list(work),
+                    'panel_bounds': [panel.winfo_rootx(),
+                                     panel.winfo_rooty(),
+                                     panel.winfo_width(),
+                                     panel.winfo_height()],
+                })
+                with open(os.path.join(out_dir, 'stages.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump({'stages': stages}, stream, ensure_ascii=False,
+                              indent=1, sort_keys=True)
+
+            gate('before progression start')
+            self.assertIn('x=2400 y=1125', status())
+            self.assertIsNone(snapshot()['current_owner'])
+            stage('start')
+            shot('01-start')
+            select_actor('L10.P540_Turbernian_Commander')
+            act('Go to selected actor')
+            self.assertIn('page=7807', status())
+            pick(7629)
+            pick(7634)
+            pick(7637)
+            self.assertIn('page=7640', status())
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
+            self.assertEqual(
+                sorted([row['reference'], row['amount']]
+                       for row in created[0]._inventory_rows()),
+                [[532, 1], [812, 1000]])
+            act('Open / nearest speaker')
+            self.assertIn('page=7807', status())
+            pick(7628)
+            pick(7632)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed,
+                             {'L12_Colonel_povtor': 1.0})
+            stage('scalar1_owner')
+            shot('02-scalar1-owner')
+            select_exit('tg_exit_L10_2.scr')
+            act('Take selected exit')
+            self.assertEqual(created[0].level, 'l10_2')
+            self.assertEqual(created[0].entry_point['name'],
+                             'L10_2_e_L10_1')
+            self.assertEqual((created[0].walker.x, created[0].walker.y),
+                             (318, 2497))
+            select_actor('L10.P552_Debtor')
+            act('Go to selected actor')
+            self.assertIn('page=1620', status())
+            shot('03-p552')
+            p552_owner = sorted([row['reference'], row['amount']]
+                                for row in created[0]._inventory_rows())
+            pick(3285)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(sorted([row['reference'], row['amount']]
+                                    for row in created[0]._inventory_rows()),
+                             p552_owner)
+            self.assertEqual(created[0].committed,
+                             {'L12_Colonel_povtor': 1.0})
+            stage('p552_consumed')
+            combo = select_exit('tg_exit_L10_1.scr')
+            exit_values = tuple(combo['values'])
+            exit_index = combo.current()
+            before_fault = snapshot()
+            fault_photo = panel.winfo_children()[0].image
+            fault_choices = [child.winfo_id() for child in choices()]
+            real_player_init = scene_render.Player.__init__
+
+            def fail_after_player(player_self, *args, **kwargs):
+                real_player_init(player_self, *args, **kwargs)
+                if player_self.scene.name.casefold() == 'l10_1':
+                    scene_render.Player.__init__ = real_player_init
+                    raise OSError('injected return preparation failure')
+
+            scene_render.Player.__init__ = fail_after_player
+            try:
+                act('Take selected exit')
+            finally:
+                scene_render.Player.__init__ = real_player_init
+            self.assertIs(scene_render.Player.__init__, real_player_init)
+            self.assertIn('injected return preparation failure', status())
+            self.assertEqual(snapshot(), before_fault)
+            self.assertEqual(tuple(combo['values']), exit_values)
+            self.assertEqual(combo.current(), exit_index)
+            self.assertIs(panel.winfo_children()[0].image, fault_photo)
+            self.assertEqual([child.winfo_id() for child in choices()],
+                             fault_choices)
+            stage('return_fault')
+            shot('04-return-fault')
+            act('Take selected exit')
+            self.assertEqual(created[0].level, 'l10_1')
+            self.assertEqual(created[0].entry_point['name'],
+                             'L10_1_e_L10_2')
+            self.assertEqual((created[0].walker.x, created[0].walker.y),
+                             (2682, 598))
+            select_actor('L10.P540_Turbernian_Commander')
+            act('Go to selected actor')
+            self.assertIn('page=7644', status())
+            shot('05-returned-commander')
+            pick(7645)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed,
+                             {'L12_Colonel_povtor': 2.0})
+            record_owner = sorted([row['reference'], row['amount']]
+                                  for row in created[0]._inventory_rows())
+            self.assertEqual(record_owner, p552_owner)
+            act('Open / nearest speaker')
+            self.assertIn('page=7649', status())
+            repeat_keys = list(created[0].view['selectable_keys'])
+            self.assertIn(7649, [created[0].view['phrase_key']])
+            self.assertEqual(repeat_keys, [7650, 7651])
+            stage('scalar2_repeat')
+            shot('06-scalar2-repeat')
+            act('Dismiss')
+            act('Inventory')
+            self.assertIn('reference=812 amount=1000', status())
+            self.assertIn('reference=532 amount=1', status())
+            act('Recipient owners')
+            act('Journal')
+            stage('readouts')
+            act('Restart')
+            self.assertIn('x=2400 y=1125', status())
+            self.assertIsNone(snapshot()['current_owner'])
+            self.assertEqual(created[0].committed, {})
+            stage('restart')
+            shot('07-restart')
+            select_actor('L10.P540_Turbernian_Commander')
+            act('Go to selected actor')
+            self.assertIn('page=7807', status())
+            pick(7629)
+            self.assertIn('page=8390', status())
+            self.assertEqual(
+                sorted([row['reference'], row['amount']]
+                       for row in created[0]._inventory_rows()),
+                [[532, 1], [812, 1000]])
+            stage('fresh_owner_offer')
+            shot('08-fresh-offer')
+            panel.destroy()
+            root.destroy()
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before Toplevel creation')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before Toplevel focus_force')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop',
+                                   autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture_session):
+                            input_play.play(scene, scale=7, levels_pak=levels,
+                                            scripts_pak=scripts,
+                                            persons_pak=persons,
+                                            sdb_pak=sdb, dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess

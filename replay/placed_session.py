@@ -1003,8 +1003,7 @@ class PlacedSession:
                         and set(ledger) == {'MON_1_0_1'}
                         and int(ledger['MON_1_0_1']) == 5):
                     return 'paid_l10'
-                raise PlacedSessionRefused(
-                    'the l10_2 journey owner/ledger is not the earned paid pair')
+                return 'journey'
             return 'journey'
         if (self.level == self.COMPANION_PROFILE['level']
                 and tuple(self.target) == self.COMPANION_PROFILE['target']
