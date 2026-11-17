@@ -1701,6 +1701,29 @@ class PlacedTerminalSession(PlacedSession):
         self._journey_origin_start = tuple(stored_origin['start'])
         return committed
 
+    def paid_l10_resource_blobs(self, identity):
+        """Exact packaged scenes and both dialogue members for the paid route."""
+        from dialogue_entry import placed_person_entry
+        blobs = {}
+        for level in ('l10_1', 'l10_2'):
+            key = 'levels\\lvl\\%s.lvl' % level
+            if key not in self.levels.by_name:
+                raise PlacedSessionRefused(
+                    'the paid route scene %s is not packaged' % level)
+            blobs[key] = self.levels.read(key)
+            for prefix in ('levels\\single\\', 'levels\\multiplayer\\'):
+                member = prefix + level + '\\' + level + '.sef'
+                if member in self.levels.by_name:
+                    blobs[member] = self.levels.read(member)
+                    break
+        for level, position in (('l10_1', (210, 125)),
+                                ('l10_2', (158, 283))):
+            record = placed_person_entry(self.levels, self.scripts, level,
+                                         position=position)
+            blobs[record['dialogue_member']] = self.scripts.read(
+                record['dialogue_member'])
+        return blobs
+
     def walk_save_paid_l10_position(self, target):
         """Save the earned closed l10_2 paid pair with the l10_1 Restart origin."""
         if not getattr(self, 'walk_mode', False):
@@ -1727,7 +1750,9 @@ class PlacedTerminalSession(PlacedSession):
         return placed_checkpoint.save_paid_l10_checkpoint(
             target, identity, self.committed, self.hero_owner,
             self.script_owners, walker, self.journey_walk_origin(),
-            self.session_values(), items, sdb)
+            self.session_values(), items, sdb,
+            self.paid_l10_resource_blobs(identity),
+            self.owner_evaluation_digest())
 
     def walk_load_paid_l10_position(self, path):
         """Decode and install the paid l10_2 pair only after scene preparation."""
@@ -1744,7 +1769,9 @@ class PlacedTerminalSession(PlacedSession):
         items, sdb = self._owner_paks()
         try:
             decoded = placed_checkpoint.decode_paid_l10_checkpoint(
-                payload, identity, origin, self.session_values(), items, sdb)
+                payload, identity, origin, self.session_values(), items, sdb,
+                self.paid_l10_resource_blobs(identity),
+                self.owner_evaluation_digest())
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'paid l10 checkpoint refused: %s' % exc) from exc

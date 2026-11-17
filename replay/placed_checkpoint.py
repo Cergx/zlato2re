@@ -2615,7 +2615,8 @@ def _paid_l10_pair(owner, ledger):
 
 
 def encode_paid_l10_checkpoint(identity, committed, owner, script_owners,
-                               walker, origin, session_values, items_pak, sdb_pak):
+                               walker, origin, session_values, items_pak,
+                               sdb_pak, resource_blobs, evaluation_digest):
     _paid_l10_pair(owner, script_owners)
     document = {
         'schema': PAID_L10_SCHEMA,
@@ -2625,6 +2626,8 @@ def encode_paid_l10_checkpoint(identity, committed, owner, script_owners,
         'origin': _paid_l10_origin_block(origin),
         'committed': _owner_committed_block(committed),
         'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
         'owner': _owner_block(owner, items_pak, sdb_pak),
         'script_owners': _script_owners_block(script_owners, sdb_pak),
         'walker': _paid_l10_walker_block(walker),
@@ -2636,7 +2639,8 @@ def encode_paid_l10_checkpoint(identity, committed, owner, script_owners,
 def read_paid_l10_identity(payload):
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
-                     'committed', 'session', 'owner', 'script_owners',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners',
                      'walker'), 'checkpoint')
     if (document['schema'] != PAID_L10_SCHEMA
             or document['profile'] != PAID_L10_PROFILE
@@ -2648,10 +2652,12 @@ def read_paid_l10_identity(payload):
 
 
 def decode_paid_l10_checkpoint(payload, expected_identity, expected_origin,
-                               expected_session, items_pak, sdb_pak):
+                               expected_session, items_pak, sdb_pak,
+                               resource_blobs, evaluation_digest):
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
-                     'committed', 'session', 'owner', 'script_owners',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners',
                      'walker'), 'checkpoint')
     if (document['schema'] != PAID_L10_SCHEMA
             or document['profile'] != PAID_L10_PROFILE
@@ -2665,6 +2671,10 @@ def decode_paid_l10_checkpoint(payload, expected_identity, expected_origin,
             'paid restart origin does not match this invocation')
     if document['session'] != _session_block(expected_session):
         raise PlacedCheckpointError('paid session values do not match')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError('paid evaluation identity does not match')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError('paid resource identity does not match')
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
     ledger = _decode_script_owners_block(document['script_owners'], sdb_pak)
     _paid_l10_pair(owner, ledger)
@@ -2675,9 +2685,11 @@ def decode_paid_l10_checkpoint(payload, expected_identity, expected_origin,
 
 
 def save_paid_l10_checkpoint(path, identity, committed, owner, script_owners,
-                             walker, origin, session_values, items_pak, sdb_pak):
+                             walker, origin, session_values, items_pak, sdb_pak,
+                             resource_blobs, evaluation_digest):
     path = resolve_path(path)
     payload = encode_paid_l10_checkpoint(
         identity, committed, owner, script_owners, walker, origin,
-        session_values, items_pak, sdb_pak)
+        session_values, items_pak, sdb_pak, resource_blobs,
+        evaluation_digest)
     return _atomic_write(path, payload)

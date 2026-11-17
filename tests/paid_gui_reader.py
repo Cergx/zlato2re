@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import time
+import ctypes
 import tkinter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -12,6 +13,8 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
 from automation.control_state import require_control_ready, read_control_state
+from automation.input_gate import (last_input_tick, require_foreground,
+                                   require_no_new_input)
 from pak_reader import Pak
 from scene_render import load_scene
 from automation.host_paths import resolve_host_path
@@ -20,7 +23,9 @@ import input_play
 
 def main():
     paid_path, out_path, shot_path = sys.argv[1:4]
+    baseline = int(sys.argv[4])
     require_control_ready(read_control_state(ROOT), environment='OMP')
+    require_no_new_input(baseline, what='paid child start')
     base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
     levels = Pak(os.path.join(base, 'levels.pak'))
     scripts = Pak(os.path.join(base, 'scripts.pak'))
@@ -53,6 +58,8 @@ def main():
         panel.focus_force()
         root.update()
         panel.update()
+        hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+        require_foreground(hwnd, os.getpid(), what='paid child window')
         session = panel.test_hooks['session']
 
         def snap():
@@ -130,6 +137,7 @@ def main():
         result['restart_commander_status'] = status()
         result['final_owner'] = session.hero_owner.is_absent() if hasattr(
             session.hero_owner, 'is_absent') else session.hero_owner is None
+        require_no_new_input(baseline, what='paid child run')
         panel.destroy()
         root.destroy()
 

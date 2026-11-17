@@ -5716,7 +5716,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         keys = ('level', 'target', 'area_key', 'seed', 'entry_point',
                 'walk_scene', 'walker', 'walk_start', 'walk_origin_scene',
-                'hero_owner', 'committed', 'quest_requests',
+                'hero_owner', 'script_owners', 'committed', 'quest_requests',
                 'calculated_quests', 'calculated_diary',
                 'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
                 'closed_view', 'presentation', 'delivery', 'last_reply',

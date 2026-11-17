@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C267","revision":1,"review_baseline":2079,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C267","revision":2,"review_baseline":2080,"N":4,"latest_review":"reviews/review-RE-C267-r1.md"} -->
 
 # Active autonomous RE iteration reports
 
@@ -57,4 +57,18 @@ The actual paid document is 1281 bytes, SHA256 `5dfacec9db192fc474536c61ac47987a
 A DISTINCT graphical OS process (PID21244, parent PID different) consumed the same document hash through the normal l10_1 resume path. Its passive pre-open snapshot was pageNone at l10_2 1830,2497 with owner995/sword1/recipient5; P543 page7741/nonpayment retained the pair, and Restart cleared it and opened commander7807 fresh.
 
 Pixels: `runs/c255-acq-20261117T103001Z-16632-290400/commander-payment-shots/10-paid-loaded.png`, `11-loaded-nonpayment.png`, `12-final-fresh-commander.png`, `13-paid-child.png`. Tests: gated6/6 in121.471s; narrow10 collected/5 UI skips/5 OK in29.814s. PORT_ONLY paid persistence/ledger, not native/world-save, commerce or full-world parity. Full suite unrun; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2081, "iteration_id": "Iteration2081", "cycle_id": "RE-C267", "started_utc": "2026-11-17T10:49:04.959338+00:00"} -->
+
+<!-- re-report {"iteration": 2081, "iteration_id": "Iteration2081", "cycle_id": "RE-C267", "outcome": "completed", "body_sha256": "c73a505ea1a089bff68c065afc7b972b6dd2b484b4e6f04f59dbed3e193a42ba"} -->
+# Iteration2081 — paid persistence identity and gated child
+
+Late begin2081 disclosed: identity/rollback/test changes preceded the recorded start.
+
+Schema18 now includes `evaluation_sha256` over the configured owner grants and `resource_sha256` over l10_1/l10_2 scene+sef and the commander/P543 dialogue members; both are reconstructed and compared on read. Paid Load rollback now restores `script_owners` as well as session/photo/choices. The restored sword532 detail opens from live inventory, and after Restart the fresh commander offered reply is consumed (page7807→8390) earning a fresh 812/1000+532/1 with empty ledger.
+
+The document is 2059 bytes, SHA256 `feab17d24cca55de839fff75fe19198acdc54c2ec40fa107619b62b6a00f5279`. A distinct graphical child PID15196 used the parent-supplied no-new-input baseline plus control/foreground gates, consumed the same hash, observed passive pageNone owner995/sword1/recipient5 at l10_2, retained the pair through P543 page7741/nonpayment, and restarted into fresh commander7807. Writer `os.replace` and reader decode-before-install faults restored exact bytes/callable/state/photo/choices/ledger before identical retries.
+
+Artifacts: `runs/c255-acq-20261117T104611Z-20360-306300/commander-payment-shots`. Tests: gated6/6 in121.850s; narrow10 collected/5 UI skips/5 OK in29.521s. PORT_ONLY paid persistence, not native/world-save or commerce parity. Full suite unrun; UNMEASURED.
 <!-- /re-report -->

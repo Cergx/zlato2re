@@ -1943,6 +1943,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             return found
 
         def fake_mainloop(root, *args, **kwargs):
+            from automation.input_gate import last_input_tick
+            user32 = ctypes.windll.user32
             root.update()
             _probe_gate(self, 'before l10_1 journey launch')
             find_text(root, 'Open l10_1 commander payment journey').invoke()
@@ -2164,6 +2166,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('reference=812 amount=995', status())
             act('Recipient owners')
             self.assertIn('amount=5', status())
+            loaded_sword = next(row for row in created[0]._inventory_rows()
+                                if row['reference'] == 532)
+            item_entry = find_entries(panel)[1]
+            gate('before loaded sword detail')
+            item_entry.delete(0, 'end')
+            item_entry.insert(0, '%d:532' % loaded_sword['kind'])
+            act('Item detail')
+            self.assertIn('reference=532 amount=1', status())
             shot('10-paid-loaded')
             _choose_actor(panel, 'L10.P543_Anarchists_Agent')
             act('Go to selected actor')
@@ -2192,7 +2202,18 @@ class TestTkJourneyPanel(unittest.TestCase):
             _choose_actor(panel, 'L10.P540_Turbernian_Commander')
             act('Go to selected actor')
             self.assertIn('page=7807', status())
-            shot('12-final-fresh-commander')
+            fresh_buttons = choices()
+            self.assertGreaterEqual(len(fresh_buttons), 2)
+            gate('before fresh commander reward reply')
+            fresh_buttons[1].invoke()
+            panel.update()
+            self.assertIn('page=8390', status())
+            fresh_rows = {(row['reference'], row['amount'])
+                          for row in created[0]._inventory_rows()}
+            self.assertIn((812, 1000), fresh_rows)
+            self.assertIn((532, 1), fresh_rows)
+            self.assertEqual(created[0].script_owners, {})
+            shot('12a-fresh-commander-offer')
             import subprocess
             child_out = os.path.join(_acquisition(), 'paid-child.json')
             child_shot = os.path.join(out_dir, '13-paid-child.png')
@@ -2201,7 +2222,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             child = subprocess.run(
                 [sys.executable, os.path.join(ROOT, 'tests',
                                               'paid_gui_reader.py'),
-                 paid_path, child_out, child_shot],
+                 paid_path, child_out, child_shot,
+                 str(last_input_tick(user32=user32))],
                 cwd=ROOT, env=env, capture_output=True, text=True,
                 timeout=180)
             self.assertEqual(child.returncode, 0,
