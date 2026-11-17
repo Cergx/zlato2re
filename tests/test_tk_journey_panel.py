@@ -3772,6 +3772,18 @@ class TestTkJourneyPanel(unittest.TestCase):
                 button.invoke()
                 panel.update()
 
+
+            def wait_page(page, timeout=40.0):
+                import time
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if created[0].view is not None:
+                        self.assertEqual(created[0].view['phrase_key'], page)
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached; %r' % (page, status()))
+
             def find_actor_combo(widget):
                 for child in widget.winfo_children():
                     if child.winfo_class() == 'TCombobox':
@@ -3921,11 +3933,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('01-start')
             select_actor('L10.P540_Turbernian_Commander')
             act('Go to selected actor')
-            self.assertIn('page=7807', status())
+            wait_page(7807)
             pick(7629)
             pick(7634)
             pick(7637)
-            self.assertIn('page=7640', status())
+            wait_page(7640)
             act('Dismiss')
             self.assertIsNone(created[0].view)
             self.assertEqual(
@@ -3933,7 +3945,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                        for row in created[0]._inventory_rows()),
                 [[532, 1], [812, 1000]])
             act('Open / nearest speaker')
-            self.assertIn('page=7807', status())
+            wait_page(7807)
             pick(7628)
             pick(7632)
             self.assertIsNone(created[0].view)
@@ -3950,7 +3962,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                              (318, 2497))
             select_actor('L10.P552_Debtor')
             act('Go to selected actor')
-            self.assertIn('page=1620', status())
+            wait_page(1620)
             shot('03-p552')
             p552_owner = sorted([row['reference'], row['amount']]
                                 for row in created[0]._inventory_rows())
@@ -4024,7 +4036,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(core(stale_after), core(stale_before))
             select_actor('L10.P540_Turbernian_Commander')
             act('Go to selected actor')
-            self.assertIn('page=7644', status())
+            wait_page(7644)
             shot('05-returned-commander')
             select_exit('tg_exit_L10_2.scr')
             open_page_before = stage('open_page_take_before')
@@ -4041,7 +4053,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                                   for row in created[0]._inventory_rows())
             self.assertEqual(record_owner, p552_owner)
             act('Open / nearest speaker')
-            self.assertIn('page=7649', status())
+            wait_page(7649)
             repeat_keys = list(created[0].view['selectable_keys'])
             self.assertIn(7649, [created[0].view['phrase_key']])
             self.assertEqual(repeat_keys, [7650, 7651])
@@ -4066,9 +4078,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('07-restart')
             select_actor('L10.P540_Turbernian_Commander')
             act('Go to selected actor')
-            self.assertIn('page=7807', status())
+            wait_page(7807)
             pick(7629)
-            self.assertIn('page=8390', status())
+            wait_page(8390)
             self.assertEqual(
                 sorted([row['reference'], row['amount']]
                        for row in created[0]._inventory_rows()),
@@ -4225,6 +4237,18 @@ class TestTkJourneyPanel(unittest.TestCase):
                 button.invoke()
                 panel.update()
 
+
+            def wait_page(page, timeout=40.0):
+                import time
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if created[0].view is not None:
+                        self.assertEqual(created[0].view['phrase_key'], page)
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached; %r' % (page, status()))
+
             def find_actor_combo(widget):
                 for child in widget.winfo_children():
                     if child.winfo_class() == 'TCombobox':
@@ -4353,7 +4377,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             # Earn the returned scalar1 state through the actual route.
             select_actor('L10.P540_Turbernian_Commander')
             act('Go to selected actor')
-            self.assertIn('page=7807', status())
+            wait_page(7807)
             pick(7629)
             pick(7634)
             pick(7637)
@@ -4403,14 +4427,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].level, 'l10_2')
             select_actor('L10.P552_Debtor')
             act('Go to selected actor')
-            self.assertIn('page=1620', status())
+            wait_page(1620)
             pick(3285)
             choose_current_exit('tg_exit_L10_1.scr')
             act('Take selected exit')
             self.assertEqual(created[0].level, 'l10_1')
             select_actor('L10.P540_Turbernian_Commander')
             act('Go to selected actor')
-            self.assertIn('page=7644', status())
+            wait_page(7644)
             act('Dismiss')
             self.assertIsNone(created[0].view)
             a_path = os.path.join(_acquisition(), 'returned-a.json')
@@ -4431,7 +4455,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Save journey')
             self.assertEqual(read_bytes(fault_path), a_bytes)
             act('Open / nearest speaker')
-            self.assertIn('page=7644', status())
+            wait_page(7644)
             pick(7645)
             self.assertIsNone(created[0].view)
             self.assertEqual(created[0].committed,
@@ -4466,7 +4490,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(read_bytes(fault_path), b_bytes)
 
             act('Open / nearest speaker')
-            self.assertIn('page=7649', status())
+            wait_page(7649)
             gate('before open-page B path')
             path_entry.delete(0, 'end')
             path_entry.insert(0, b_path)
@@ -4497,12 +4521,12 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(loaded_a['entry']['name'], 'L10_1_e_L10_2')
             self.assertEqual(loaded_a['walker'], [2598, 1078])
             act('Open / nearest speaker')
-            self.assertIn('page=7644', status())
+            wait_page(7644)
             pick(7645)
             self.assertEqual(created[0].committed,
                              {'L12_Colonel_povtor': 2.0})
             act('Open / nearest speaker')
-            self.assertIn('page=7649', status())
+            wait_page(7649)
             act('Dismiss')
 
             act('Restart')
@@ -4520,7 +4544,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(loaded_b['entry']['name'], 'L10_1_e_L10_2')
             self.assertEqual(loaded_b['walker'], [2598, 1078])
             act('Open / nearest speaker')
-            self.assertIn('page=7649', status())
+            wait_page(7649)
             repeat_offers = list(created[0].view['selectable_keys'])
             self.assertEqual(repeat_offers, [7650, 7651])
             act('Dismiss')
@@ -4570,7 +4594,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(read_bytes(b_path), b_before)
             stage('loaded_B_after_fault')
             act('Open / nearest speaker')
-            self.assertIn('page=7649', status())
+            wait_page(7649)
             self.assertEqual(list(created[0].view['selectable_keys']),
                              [7650, 7651])
             shot('02-loaded-B-repeat')
@@ -4829,6 +4853,17 @@ class TestTkJourneyPanel(unittest.TestCase):
                     found.extend(_find_combos(child))
                 return found
 
+            def wait_page(page, timeout=90.0):
+                import time
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if created[0].view is not None:
+                        self.assertEqual(created[0].view['phrase_key'], page)
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached; %r' % (page, status()))
+
             def click_marker(marker):
                 label = panel.winfo_children()[0]
                 image = label.image
@@ -4963,19 +4998,18 @@ class TestTkJourneyPanel(unittest.TestCase):
             # A reached action fault restores the exact callable and live boundary.
             self.assertIsNone(getattr(panel, 'journey_actor_choice', None))
             before_fault = stage('before_fault')
-            real_go = created[0].walk_go
+            real_plan = created[0].walk_plan
 
-            def fail_after_go(*args, **kwargs):
-                real_go(*args, **kwargs)
-                created[0].walk_go = real_go
+            def fail_actor_plan(*args, **kwargs):
+                created[0].walk_plan = real_plan
                 raise OSError('injected marker action failure')
 
-            created[0].walk_go = fail_after_go
+            created[0].walk_plan = fail_actor_plan
             try:
                 click_marker(kotar)
             finally:
-                created[0].walk_go = real_go
-            self.assertIs(created[0].walk_go, real_go)
+                created[0].walk_plan = real_plan
+            self.assertIs(created[0].walk_plan, real_plan)
             self.assertIn('injected marker action failure', status())
             after_fault = stage('after_fault')
             self.assertEqual(core(after_fault), core(before_fault))
@@ -4984,6 +5018,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(after_fault['actor_selector']['index'], -1)
             shot('02-marker-fault')
             click_marker(kotar)
+            wait_page(16546)
             self.assertIn('page=16546', status())
             stage('kotar_page')
             shot('03-kotar-page')
@@ -5043,6 +5078,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             priest = next(marker for marker in markers()
                           if marker.get('person_id') == 'L0.P741_priest1')
             click_marker(priest)
+            wait_page(5224)
             self.assertIn('page=5224', status())
             stage('priest_page')
             shot('05-priest-page')
@@ -5063,6 +5099,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             fresh = next(marker for marker in markers()
                          if marker.get('person_id') == 'L1_3.P1_Kotar')
             click_marker(fresh)
+            wait_page(16546)
             self.assertIn('page=16546', status())
             fresh_offers = list(created[0].view['selectable_keys'])
             self.assertTrue(fresh_offers)
@@ -5276,7 +5313,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                     ty = session.walker.y + dy * 12 * distance
                     if session.walker.blocked(tx, ty):
                         continue
-                    ix, iy = tx // 5, ty // 5
+                    ix = ((tx // 12) * 12 + 6) // 5
+                    iy = ((ty // 9) * 9 + 4) // 5
                     if not (0 <= ix < image.width() and 0 <= iy < image.height()):
                         continue
                     if any(marker['box'][0] <= ix <= marker['box'][2]
@@ -5333,7 +5371,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                             ty = session.walker.y + dy * 12
                             if not session.walker.blocked(tx, ty):
                                 continue
-                            ix, iy = tx // 5, ty // 5
+                            ix = ((tx // 12) * 12 + 6) // 5
+                            iy = ((ty // 9) * 9 + 4) // 5
                             if not (0 <= ix < label.image.width()
                                     and 0 <= iy < label.image.height()):
                                 continue
@@ -5351,7 +5390,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             def motion_state():
                 return (getattr(panel, 'journey_motion', None) or {}).get('state')
 
-            def wait_motion(expected, timeout=8.0):
+            def wait_motion(expected, timeout=40.0):
                 deadline = time.monotonic() + timeout
                 while time.monotonic() < deadline:
                     panel.update()
@@ -5361,7 +5400,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.fail('motion state %r not reached; actual %r; status %r'
                           % (expected, motion_state(), status()))
 
-            def wait_status(text, timeout=8.0):
+            def wait_status(text, timeout=40.0):
                 deadline = time.monotonic() + timeout
                 while time.monotonic() < deadline:
                     panel.update()
@@ -5370,7 +5409,17 @@ class TestTkJourneyPanel(unittest.TestCase):
                     time.sleep(0.02)
                 self.fail('status %r not reached; %r' % (text, status()))
 
-            def wait_motion_index(minimum, timeout=8.0):
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if created[0].view is not None:
+                        self.assertEqual(created[0].view['phrase_key'], page)
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached; %r' % (page, status()))
+
+            def wait_motion_index(minimum, timeout=40.0):
                 deadline = time.monotonic() + timeout
                 while time.monotonic() < deadline:
                     panel.update()
@@ -5568,9 +5617,39 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('Journey ground (PORT_ONLY) refused: click is outside the image', status())
             self.assertEqual(receiver(), before_outside)
             label = panel.winfo_children()[0]
+            initial_candidate = ground_choice(distance=2)
+            real_initial_compose = input_play.compose
+            initial_calls = {'count': 0}
+
+            def fail_initial_prepare(*args, **kwargs):
+                initial_calls['count'] += 1
+                if initial_calls['count'] == 1:
+                    input_play.compose = real_initial_compose
+                    raise OSError('injected initial preparation failure')
+                return real_initial_compose(*args, **kwargs)
+
+            input_play.compose = fail_initial_prepare
+            try:
+                click_ground(initial_candidate, label)
+            finally:
+                input_play.compose = real_initial_compose
+            self.assertIs(input_play.compose, real_initial_compose)
+            self.assertIn('refused initial preparation', status())
+            self.assertNotEqual((panel.journey_motion or {}).get('state'),
+                                'MOVING')
+            initial_xy = [created[0].walker.x, created[0].walker.y]
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             initial_xy)
+            self.assertNotEqual((panel.journey_motion or {}).get('state'),
+                                'MOVING')
+            stage('initial_preparation_refused')
             first_ground = ground_choice(distance=4)
             click_ground(first_ground, label)
             wait_status('Journey ground moving')
+            self.assertEqual(panel.journey_motion['scene_id'],
+                             id(created[0].walk_scene))
             wait_motion_index(1)
             moving_one = snapshot()
             self.assertNotEqual([moving_one['walker']['x'], moving_one['walker']['y']],
@@ -5693,7 +5772,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                         tx, ty = session.walker.x + dx * 12, session.walker.y + dy * 12
                         if not session.walker.blocked(tx, ty):
                             continue
-                        ix, iy = tx // 5, ty // 5
+                        ix = ((tx // 12) * 12 + 6) // 5
+                        iy = ((ty // 9) * 9 + 4) // 5
                         if not (0 <= ix < label.image.width()
                                 and 0 <= iy < label.image.height()):
                             continue
@@ -5721,6 +5801,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(receiver(), before_blocked)
             stage('after_blocked_ground')
             click_marker(kotar)
+            wait_page(16546)
             self.assertIn('page=16546', status())
             open_before = receiver()
             label = panel.winfo_children()[0]
@@ -5969,6 +6050,60 @@ class TestTkJourneyPanel(unittest.TestCase):
             priest = next(marker for marker in markers()
                           if marker.get('person_id') == 'L0.P741_priest1')
             click_marker(priest)
+            wait_status('Journey actor moving')
+            wait_motion_index(1)
+            stage('actor_approach_moving_1')
+            shot('02c-actor-approach-1')
+            wait_motion_index(8)
+            stage('actor_approach_moving_2')
+            shot('02d-actor-approach-2')
+            act('Stop')
+            actor_stopped = panel.journey_motion
+            self.assertEqual(actor_stopped['state'], 'STOPPED')
+            self.assertIsNone(created[0].view)
+            actor_stop_xy = [created[0].walker.x, created[0].walker.y]
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             actor_stop_xy)
+            self.assertIsNone(created[0].view)
+            stage('actor_approach_stopped')
+            # Ground retarget cancels the actor token and cannot open it.
+            click_marker(priest)
+            wait_status('Journey actor moving')
+            wait_motion_index(1)
+            old_actor = panel.journey_motion
+            ground_retarget = ground_choice()
+            click_ground(ground_retarget, label)
+            wait_status('Journey ground moving')
+            self.assertIsNot(panel.journey_motion, old_actor)
+            self.assertEqual(old_actor['state'], 'STOPPED')
+            self.assertEqual(old_actor['reason'], 'retargeted')
+            wait_motion('REACHED')
+            self.assertIsNone(created[0].view)
+            stage('actor_retarget_ground')
+            # An actor Go retargets an active ground route from its actual XY.
+            ground_start = ground_choice(distance=3)
+            click_ground(ground_start, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            old_ground = panel.journey_motion
+            actor_combo = find_actor_combo(panel)
+            actor_values = [str(value) for value in actor_combo['values']]
+            priest_index = next(i for i, value in enumerate(actor_values)
+                                if 'L0.P741_priest1' in value)
+            gate('before selected priest')
+            actor_combo.current(priest_index)
+            actor_combo.event_generate('<<ComboboxSelected>>')
+            panel.update()
+            act('Go to selected actor')
+            wait_status('Journey actor moving')
+            self.assertIsNot(panel.journey_motion, old_ground)
+            self.assertEqual(old_ground['state'], 'STOPPED')
+            self.assertEqual(panel.journey_motion['kind'], 'actor')
+            self.assertIsNone(created[0].view)
+            stage('ground_retarget_actor')
+            wait_page(5224)
             self.assertIn('page=5224', status())
             pick(created[0].view['selectable_keys'][0])
             exit_l1_1 = next(marker for marker in markers()
@@ -5982,6 +6117,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                             if marker.get('person_id') ==
                             'L1_1.P389_Crying_Guardian')
             click_marker(guardian)
+            wait_page(2237)
             self.assertIn('page=2237', status())
             pick(2238)
             self.assertEqual(created[0].committed.get('CryindgGuard_povtor'),
@@ -6017,6 +6153,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             fresh = next(marker for marker in markers()
                          if marker.get('person_id') == 'L1_3.P1_Kotar')
             click_marker(fresh)
+            wait_page(16546)
             self.assertIn('page=16546', status())
             fresh_offers = list(created[0].view['selectable_keys'])
             self.assertTrue(fresh_offers)

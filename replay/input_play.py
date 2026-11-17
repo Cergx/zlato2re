@@ -5751,78 +5751,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def journey_go_actor_choice(choice, previous_choice=None,
                                 restore_previous=False):
-        session = journey_panel['session']
-        if session is None:
-            return
-        if (journey_panel.get('motion') or {}).get('state') == 'MOVING':
-            journey_panel['status'].configure(
-                text='Journey actor refused: stop the active ground route first')
-            return
-        if not isinstance(choice, dict):
-            journey_panel['status'].configure(
-                text='Journey actor refused: select a current-scene actor row')
-            return
-        if session.view is not None:
-            journey_panel['status'].configure(
-                text='Journey actor refused: dismiss the open page first')
-            return
-        out = io.StringIO()
-        keys = ('level', 'target', 'area_key', 'seed', 'entry_point',
-                'walk_scene', 'walker', 'walk_start', 'walk_origin_scene',
-                'hero_owner', 'committed', 'quest_requests',
-                'calculated_quests', 'calculated_diary',
-                'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
-                'closed_view', 'presentation', 'delivery', 'last_reply',
-                'last_clear_header', 'published', 'trade_preview',
-                'invocation_identity', '_journey_origin_start')
-        missing = object()
-        before = {key: getattr(session, key, missing) for key in keys}
-        walker_x, walker_y = session.walker.x, session.walker.y
-        actor_combo = journey_panel.get('actor_selector')
-        before_actor_choice = (previous_choice if restore_previous
-                               else journey_panel.get('actor_choice'))
-        before_actor_values = tuple(actor_combo['values']) if actor_combo else ()
-        before_actor_index = actor_combo.current() if actor_combo else -1
-        before_actor_value = actor_combo.get() if actor_combo else ''
-        try:
-            rows = session.speaker_rows()
-            matches = [row for row in rows
-                       if row['person_id'] == choice['person_id']
-                       and list(row['position']) == choice['position']]
-            if not matches:
-                raise ValueError(
-                    'selected actor is no longer in the current scene')
-            if any(row['person_id'] == choice['person_id']
-                   for row in rows if row is not matches[0]):
-                raise ValueError(
-                    'person id %s is ambiguous in the current scene'
-                    % choice['person_id'])
-            session.walk_go(choice['person_id'], out)
-            _cell, nearest = session.walk_nearest()
-            if nearest is None or list(nearest[1]) != choice['position']:
-                raise ValueError(
-                    'approach stopped before the selected actor; nearest is %s'
-                    % ('none' if nearest is None else nearest[0]))
-            session.walk_open()
-        except Exception as exc:
-            session.walker.x, session.walker.y = walker_x, walker_y
-            for key, value in before.items():
-                if value is missing:
-                    if hasattr(session, key):
-                        delattr(session, key)
-                else:
-                    setattr(session, key, value)
-            set_actor_choice(before_actor_choice)
-            if actor_combo is not None:
-                actor_combo.configure(values=before_actor_values)
-                if before_actor_index >= 0:
-                    actor_combo.current(before_actor_index)
-                else:
-                    actor_combo.set(before_actor_value)
-            journey_panel['status'].configure(
-                text='Journey actor refused: %s' % exc)
-            return
-        render_journey_panel()
+        journey_actor_approach(choice, previous_choice=previous_choice,
+                               restore_previous=restore_previous)
 
     def journey_go_selected_actor():
         journey_go_actor_choice(journey_panel.get('actor_choice'))
@@ -5935,7 +5865,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             motion['state'] = 'STOPPED'
             motion['after_id'] = None
             return
-        if motion['level'] != session.level or motion['player'] is not session.walker:
+        if (motion['level'] != session.level
+                or motion['player'] is not session.walker
+                or motion.get('scene_id') != id(session.walk_scene)):
             motion['state'] = 'STOPPED'
             motion['after_id'] = None
             motion['reason'] = 'scene or player changed'
@@ -5947,13 +5879,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             prepare_journey_panel()
             journey_motion_status('Journey ground reached')
             return
-        dx, dy = motion['steps'][index]
+        chunk = max(1, int(motion.get('chunk', 1)))
+        end_index = min(index + chunk, len(motion['steps']))
         before_x, before_y = session.walker.x, session.walker.y
         before_index = motion['index']
         error_stage = 'walk'
         try:
-            session.walk_run(dx, dy, 1)
-            motion['index'] = before_index + 1
+            for step_index in range(index, end_index):
+                dx, dy = motion['steps'][step_index]
+                session.walk_run(dx, dy, 1)
+                motion['index'] = step_index + 1
+                motion.setdefault('events', []).append({
+                    'event': 'step', 'index': motion['index'],
+                    'xy': [session.walker.x, session.walker.y]})
             error_stage = 'presentation'
             prepare_journey_panel()
         except Exception as exc:
@@ -5977,9 +5915,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 % (error_stage, before_index, len(motion['steps']),
                    before_x, before_y, exc))
             return
-        motion.setdefault('events', []).append({
-            'event': 'step', 'index': motion['index'],
-            'xy': [session.walker.x, session.walker.y]})
+        if motion['index'] >= len(motion['steps']) and motion['kind'] == 'actor':
+            journey_finish_actor(motion)
+            return
         if motion['index'] >= len(motion['steps']):
             actual_cell = (session.walker.x // 12, session.walker.y // 9)
             if (actual_cell == tuple(motion['cell'])
@@ -6003,48 +5941,193 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_motion_status('Journey ground moving')
         motion['after_id'] = window.after(1200, journey_motion_tick)
 
+    def journey_actor_plan(choice):
+        session = journey_panel['session']
+        if session is None:
+            return None
+        if not isinstance(choice, dict):
+            raise ValueError('select a current-scene actor row')
+        if session.view is not None:
+            raise ValueError('dismiss the open page first')
+        rows = session.speaker_rows()
+        matches = [row for row in rows
+                   if row['person_id'] == choice['person_id']
+                   and list(row['position']) == list(choice['position'])]
+        if not matches:
+            raise ValueError('selected actor is no longer in the current scene')
+        if any(row['person_id'] == choice['person_id']
+               for row in rows if row is not matches[0]):
+            raise ValueError('person id %s is ambiguous in the current scene'
+                             % choice['person_id'])
+        plan = session.walk_plan(choice['person_id'])
+        steps = []
+        for dx, dy, count in plan['runs']:
+            steps.extend([(dx, dy)] * count)
+        return {'kind': 'actor', 'level': plan['level'],
+                'player': session.walker, 'source': plan['source'],
+                'endpoint': plan['endpoint'],
+                'runs': [list(run) for run in plan['runs']],
+                'steps': steps, 'person_id': matches[0]['person_id'],
+                'position': list(matches[0]['position']),
+                'display_name': matches[0]['display_name']}
+
+    def journey_finish_actor(motion):
+        session = journey_panel['session']
+        if session is None:
+            return False
+        try:
+            _cell, nearest = session.walk_nearest()
+            if (nearest is None
+                    or nearest[0] != motion['person_id']
+                    or list(nearest[1]) != motion['position']):
+                motion['state'] = 'STOPPED'
+                motion['reason'] = 'selected actor is no longer nearest at arrival'
+                motion['after_id'] = None
+                journey_panel['status'].configure(
+                    text='Journey actor (PORT_ONLY) refused arrival: %s'
+                    % motion['reason'])
+                return False
+            session.walk_open()
+        except Exception as exc:
+            motion['state'] = 'STOPPED'
+            motion['reason'] = str(exc)
+            motion['after_id'] = None
+            try:
+                prepare_journey_panel()
+            except Exception:
+                pass
+            journey_panel['status'].configure(
+                text='Journey actor (PORT_ONLY) open refused: %s' % exc)
+            return False
+        motion['state'] = 'REACHED'
+        motion['after_id'] = None
+        motion.setdefault('events', []).append({
+            'event': 'actor_opened', 'person_id': motion['person_id'],
+            'xy': [session.walker.x, session.walker.y]})
+        prepare_journey_panel()
+        journey_panel['status'].configure(
+            text='Journey actor (PORT_ONLY) opened page=%s person=%s xy=%d,%d'
+            % (session.view['phrase_key'] if session.view else None,
+               motion['person_id'], session.walker.x, session.walker.y))
+        return True
+
+    def journey_publish_motion(plan, title):
+        session = journey_panel['session']
+        window = journey_panel['window']
+        before_goal = journey_panel.get('ground_goal')
+        before_motion = journey_panel.get('motion')
+        motion = {'state': 'STAGING', 'kind': plan.get('kind', 'ground'),
+                  'level': plan['level'], 'player': plan['player'],
+                  'scene_id': id(session.walk_scene),
+                  'source': list(plan['source']),
+                  'cell': list(plan.get('cell') or []),
+                  'endpoint': list(plan['endpoint']),
+                  'runs': plan['runs'], 'steps': plan['steps'],
+                  'chunk': (1 if plan.get('kind', 'ground') == 'ground'
+                            else max(1, (len(plan['steps']) + 5) // 6)),
+                  'index': 0, 'after_id': None, 'reason': None,
+                  'person_id': plan.get('person_id'),
+                  'position': list(plan.get('position') or []),
+                  'display_name': plan.get('display_name'),
+                  'events': [{'event': 'plan', 'index': 0,
+                              'kind': plan.get('kind', 'ground'),
+                              'step_count': len(plan['steps']),
+                              'source': list(plan['source']),
+                              'endpoint': list(plan['endpoint'])}]}
+        journey_set_motion(motion)
+        if motion['kind'] == 'ground':
+            journey_panel['ground_goal'] = {
+                'level': plan['level'], 'cell': plan['cell'],
+                'endpoint': plan['endpoint']}
+            journey_panel['window'].ground_goal = journey_panel['ground_goal']
+        try:
+            prepare_journey_panel()
+        except Exception as exc:
+            journey_panel['ground_goal'] = before_goal
+            journey_panel['window'].ground_goal = before_goal
+            journey_set_motion(before_motion)
+            try:
+                prepare_journey_panel()
+            except Exception:
+                pass
+            journey_panel['status'].configure(
+                text='Journey %s (PORT_ONLY) refused initial preparation: %s'
+                % (title, exc))
+            return False
+        if motion['kind'] == 'actor' and not plan['steps']:
+            journey_finish_actor(motion)
+            return True
+        if not plan['steps']:
+            motion['state'] = 'REACHED'
+            journey_motion_status('Journey ground reached')
+            return True
+        try:
+            motion['after_id'] = window.after(1200, journey_motion_tick)
+        except Exception as exc:
+            motion['state'] = 'STOPPED'
+            motion['reason'] = str(exc)
+            journey_panel['status'].configure(
+                text='Journey %s (PORT_ONLY) refused scheduling: %s'
+                % (title, exc))
+            return False
+        motion['state'] = 'MOVING'
+        journey_motion_status('Journey %s moving' % title)
+        return True
+
+    def journey_actor_approach(choice, previous_choice=None,
+                               restore_previous=False):
+        session = journey_panel['session']
+        if session is None:
+            return False
+        combo = journey_panel.get('actor_selector')
+        before_choice = (previous_choice if restore_previous
+                         else journey_panel.get('actor_choice'))
+        before_values = tuple(combo['values']) if combo else ()
+        before_index = combo.current() if combo else -1
+        before_value = combo.get() if combo else ''
+        try:
+            plan = journey_actor_plan(choice)
+        except Exception as exc:
+            journey_panel['actor_choice'] = before_choice
+            if journey_panel.get('window') is not None:
+                journey_panel['window'].journey_actor_choice = before_choice
+            if combo is not None:
+                combo.configure(values=before_values)
+                if before_index >= 0:
+                    combo.current(before_index)
+                else:
+                    combo.set(before_value)
+            journey_panel['status'].configure(
+                text='Journey actor refused: %s' % exc)
+            return False
+        active = journey_panel.get('motion')
+        if active is not None and active.get('state') == 'MOVING':
+            journey_cancel_motion('retargeted')
+        journey_panel['actor_choice'] = {
+            'person_id': plan['person_id'],
+            'position': list(plan['position'])}
+        if journey_panel.get('window') is not None:
+            journey_panel['window'].journey_actor_choice = {
+                'person_id': plan['person_id'],
+                'position': list(plan['position'])}
+        journey_publish_motion(plan, 'actor')
+
     def journey_ground_move(image_x, image_y):
         session = journey_panel['session']
         if session is None:
             return
         active = journey_panel.get('motion')
-        if active is not None and active.get('state') == 'MOVING':
-            try:
-                plan = journey_ground_plan(image_x, image_y)
-            except Exception as exc:
-                journey_panel['status'].configure(
-                    text='Journey ground (PORT_ONLY) retarget refused: %s' % exc)
-                return
+        moving = active is not None and active.get('state') == 'MOVING'
+        try:
+            plan = journey_ground_plan(image_x, image_y)
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey ground (PORT_ONLY) %srefused: %s'
+                % ('retarget ' if moving else '', exc))
+            return
+        if moving:
             journey_cancel_motion('retargeted')
-        else:
-            try:
-                plan = journey_ground_plan(image_x, image_y)
-            except Exception as exc:
-                journey_panel['status'].configure(
-                    text='Journey ground (PORT_ONLY) refused: %s' % exc)
-                return
-        motion = {'state': 'MOVING', 'level': plan['level'],
-                  'player': plan['player'], 'source': plan['source'],
-                  'cell': plan['cell'], 'endpoint': plan['endpoint'],
-                  'runs': plan['runs'], 'steps': plan['steps'],
-                  'index': 0, 'after_id': None, 'reason': None,
-                  'events': [{'event': 'plan', 'index': 0,
-                              'step_count': len(plan['steps']),
-                              'source': list(plan['source']),
-                              'endpoint': list(plan['endpoint'])}]}
-        journey_set_motion(motion)
-        journey_panel['ground_goal'] = {'level': plan['level'],
-                                        'cell': plan['cell'],
-                                        'endpoint': plan['endpoint']}
-        journey_panel['window'].ground_goal = journey_panel['ground_goal']
-        prepare_journey_panel()
-        journey_motion_status('Journey ground moving')
-        window = journey_panel['window']
-        if plan['steps']:
-            motion['after_id'] = window.after(1200, journey_motion_tick)
-        else:
-            motion['state'] = 'REACHED'
-            journey_motion_status('Journey ground reached')
+        journey_publish_motion(plan, 'ground')
 
     def journey_stop_motion():
         motion = journey_panel.get('motion')

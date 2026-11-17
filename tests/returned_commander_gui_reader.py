@@ -153,6 +153,16 @@ def main():
             return [c for c in frame.winfo_children()
                     if c.winfo_class() == 'Button']
 
+        def wait_page(timeout=60.0):
+            deadline = time.monotonic() + timeout
+            while time.monotonic() < deadline:
+                panel.update()
+                if session.view is not None:
+                    return
+                time.sleep(0.02)
+            raise RuntimeError('page not reached; %r'
+                               % (panel.journey_status.cget('text')))
+
         def pick(key):
             keys = list(session.view['selectable_keys'])
             index = keys.index(key)
@@ -195,6 +205,7 @@ def main():
         capture(shot_path)
         select_actor()
         act('Go to selected actor')
+        wait_page()
         result['repeat_page'] = stage()
         capture(shot_path.replace('.png', '-repeat.png'))
         pick(7650)
@@ -205,6 +216,7 @@ def main():
         capture(shot_path.replace('.png', '-restart.png'))
         select_actor()
         act('Go to selected actor')
+        wait_page()
         result['fresh_page'] = stage()
         pick(7629)
         result['fresh_owner'] = stage()
