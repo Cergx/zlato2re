@@ -5297,6 +5297,16 @@ class TestTkJourneyPanel(unittest.TestCase):
                         return found
                 return None
 
+            def select_exit(script):
+                combo = find_exit_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if script in value)
+                gate('before select exit %s' % script)
+                combo.current(index)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
             def markers():
                 panel.update_idletasks()
                 panel.update()
@@ -6278,11 +6288,60 @@ class TestTkJourneyPanel(unittest.TestCase):
             with open(save_path, 'rb') as stream:
                 self.assertEqual(stream.read(), open_save_bytes)
             pick(created[0].view['selectable_keys'][0])
-            exit_l1_1 = next(marker for marker in markers()
-                             if marker.get('kind') == 'exit'
-                             and marker.get('target') == 'L1_1')
-            click_marker(exit_l1_1)
+            select_exit('tg_exit_L1_2_10.scr')
+            act('Approach selected exit')
+            self.assertIn('unsupported', status())
+            self.assertNotEqual((panel.journey_motion or {}).get('state'),
+                                'MOVING')
+            stage('exit_approach_unsupported')
+            select_exit('tg_exit_L1_1.scr')
+            act('Approach selected exit')
+            wait_status('Journey exit moving')
+            wait_motion_index(1)
+            exit_token = panel.journey_motion
+            self.assertEqual(exit_token['kind'], 'exit')
+            stage('exit_approach_moving')
+            shot('02e-exit-approach')
+            act('Stop')
+            self.assertEqual(panel.journey_motion['state'], 'STOPPED')
+            self.assertEqual(created[0].level, 'l1_2')
+            stopped_exit_xy = [created[0].walker.x, created[0].walker.y]
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             stopped_exit_xy)
+            self.assertEqual(created[0].level, 'l1_2')
+            stage('exit_approach_stopped')
+            real_exit_select = created[0].walk_exit_select
+
+            def fail_exit_select(*args, **kwargs):
+                created[0].walk_exit_select = real_exit_select
+                raise OSError('injected exit approach handoff failure')
+
+            created[0].walk_exit_select = fail_exit_select
+            try:
+                act('Approach selected exit')
+                deadline = time.monotonic() + 60.0
+                while (time.monotonic() < deadline
+                       and 'handoff refused' not in status()):
+                    panel.update()
+                    time.sleep(0.02)
+            finally:
+                created[0].walk_exit_select = real_exit_select
+            self.assertIs(created[0].walk_exit_select, real_exit_select)
+            self.assertIn('injected exit approach handoff failure', status())
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual(panel.journey_motion['state'], 'STOPPED')
+            stage('exit_handoff_fault')
+            act('Approach selected exit')
+            deadline = time.monotonic() + 60.0
+            while time.monotonic() < deadline and created[0].level != 'l1_1':
+                panel.update()
+                time.sleep(0.02)
             self.assertEqual(created[0].level, 'l1_1')
+            self.assertEqual(
+                len([event for event in panel.journey_motion['events']
+                     if event['event'] == 'exit_handoff']), 1)
             stage('arrived_l1_1')
             shot('03-arrived-l1_1')
             guardian = next(marker for marker in markers()

@@ -5389,7 +5389,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if combo is None:
             return
         session = journey_panel['session']
-        set_exit_choice(None)
+        previous_choice = journey_panel.get('exit_choice')
         journey_panel['exit_rows'] = []
         if session is None:
             combo.configure(values=())
@@ -5411,7 +5411,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             labels.append(label)
         journey_panel['exit_rows'] = [dict(row) for row in rows]
         combo.configure(values=tuple(labels))
-        combo.set('')
+        match = None
+        if isinstance(previous_choice, dict):
+            for index, row in enumerate(rows):
+                if (row['script'] == previous_choice.get('script')
+                        and row['target'] == previous_choice.get('target')
+                        and row['entry_token'] == previous_choice.get('entry_token')
+                        and tuple(row['command'])
+                        == tuple(previous_choice.get('command') or ())):
+                    match = index
+                    break
+        if match is None:
+            set_exit_choice(None)
+            combo.set('')
+        else:
+            row = rows[match]
+            set_exit_choice({
+                'script': row['script'], 'target': row['target'],
+                'entry_token': row['entry_token'], 'command': row['command'],
+                'executable': row['executable'], 'support': row['support'],
+                'reason': row['reason']})
+            combo.current(match)
 
     def journey_select_exit(_event=None):
         combo = journey_panel.get('exit_selector')
@@ -5797,6 +5817,97 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return {'level': session.level, 'cell': list(cell),
                 'endpoint': [x, y]}
 
+    def journey_exit_plan(choice):
+        from scene_render import Player
+        session = journey_panel['session']
+        if session is None:
+            return None
+        if not isinstance(choice, dict):
+            raise ValueError('select a current-scene exit row first')
+        if session.view is not None:
+            raise ValueError('dismiss the open page first')
+        rows = session.exit_rows()
+        matches = [row for row in rows
+                   if row['script'] == choice['script']
+                   and row['target'] == choice['target']
+                   and row['entry_token'] == choice['entry_token']
+                   and row['command'] == choice['command']]
+        if not matches:
+            raise ValueError('selected exit is no longer in the current scene')
+        row = matches[0]
+        if not row['executable']:
+            raise ValueError('selected exit is unsupported: %s%s'
+                             % (row['support'],
+                                (': ' + row['reason']) if row['reason'] else ''))
+        if row['command'][0] != 'exit-select':
+            raise ValueError('selected exit has no walk point command')
+        point = list(row['point'])
+
+        def nearest_lattice(coord, mod):
+            lower = coord - ((coord - mod) % Player.STEP)
+            return min((lower, lower + Player.STEP),
+                       key=lambda value: abs(value - coord))
+
+        base_x = point[0] - ((point[0] - session.walker.x % Player.STEP)
+                             % Player.STEP)
+        base_y = point[1] - ((point[1] - session.walker.y % Player.STEP)
+                             % Player.STEP)
+        plan = None
+        x = y = None
+        cell = None
+        candidates = []
+        for dx in range(-40, 41):
+            for dy in range(-40, 41):
+                cx = base_x + dx * Player.STEP
+                cy = base_y + dy * Player.STEP
+                if cx < 0 or cy < 0 or cx >= session.walk_scene.width \
+                        or cy >= session.walk_scene.height:
+                    continue
+                candidates.append((abs(cx - point[0]) + abs(cy - point[1]),
+                                   cx, cy))
+        for _distance, candidate_x, candidate_y in sorted(candidates):
+                if session.walker.blocked(candidate_x, candidate_y):
+                    continue
+                candidate_cell = (candidate_x // 12, candidate_y // 9)
+                try:
+                    plan = session._walk_plan_goal(
+                        lambda px, py, cx=candidate_x, cy=candidate_y:
+                        (px, py) == (cx, cy),
+                        'exit:%s' % row['target'], candidate_cell)
+                except Exception:
+                    continue
+                x, y, cell = candidate_x, candidate_y, candidate_cell
+                break
+        if plan is None:
+            raise ValueError('no reachable supported exit approach endpoint')
+        steps = []
+        for dx, dy, count in plan['runs']:
+            steps.extend([(dx, dy)] * count)
+        return {'kind': 'exit', 'level': plan['level'],
+                'player': session.walker, 'source': plan['source'],
+                'endpoint': [x, y], 'runs': [list(run) for run in plan['runs']],
+                'steps': steps, 'cell': list(cell),
+                'exit': {'script': row['script'], 'target': row['target'],
+                         'entry_token': row['entry_token'],
+                         'point': point, 'command': row['command']}}
+
+    def journey_exit_approach():
+        session = journey_panel['session']
+        if session is None:
+            return
+        active = journey_panel.get('motion')
+        if active is not None and active.get('state') == 'MOVING':
+            journey_panel['status'].configure(
+                text='Journey exit approach refused: stop the active route first')
+            return
+        try:
+            plan = journey_exit_plan(journey_panel.get('exit_choice'))
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey exit approach refused: %s' % exc)
+            return
+        journey_publish_motion(plan, 'exit')
+
     def journey_ground_plan(image_x, image_y):
         from scene_render import Player
         session = journey_panel['session']
@@ -5889,6 +6000,52 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                len(motion['steps']), session.walker.x, session.walker.y,
                motion['endpoint'][0], motion['endpoint'][1]))
 
+    def journey_finish_exit(motion):
+        session = journey_panel['session']
+        exit_choice = motion.get('exit') or {}
+        rows = session.exit_rows()
+        matches = [row for row in rows
+                   if row['script'] == exit_choice.get('script')
+                   and row['target'] == exit_choice.get('target')
+                   and row['entry_token'] == exit_choice.get('entry_token')
+                   and row['command'] == exit_choice.get('command')
+                   and row['executable']]
+        if len(matches) != 1:
+            motion['state'] = 'STOPPED'
+            motion['after_id'] = None
+            motion['reason'] = 'exit is no longer current at arrival'
+            journey_panel['status'].configure(
+                text='Journey exit approach (PORT_ONLY) refused arrival: %s'
+                % motion['reason'])
+            return False
+        try:
+            session.walk_exit_select(exit_choice['script'],
+                                     int(exit_choice['point'][0]),
+                                     int(exit_choice['point'][1]),
+                                     io.StringIO())
+        except Exception as exc:
+            motion['state'] = 'STOPPED'
+            motion['after_id'] = None
+            motion['reason'] = str(exc)
+            journey_panel['status'].configure(
+                text='Journey exit approach (PORT_ONLY) handoff refused: %s'
+                % exc)
+            return False
+        motion['state'] = 'REACHED'
+        motion['after_id'] = None
+        motion.setdefault('events', []).append({
+            'event': 'exit_handoff', 'target': exit_choice.get('target'),
+            'level': session.level,
+            'xy': [session.walker.x, session.walker.y]})
+        journey_panel['ground_goal'] = None
+        journey_panel['window'].ground_goal = None
+        prepare_journey_panel()
+        journey_panel['status'].configure(
+            text='Journey exit approach (PORT_ONLY) handed off target=%s '
+            'script=%s' % (exit_choice.get('target'),
+                           exit_choice.get('script')))
+        return True
+
     def journey_motion_tick():
         motion = journey_panel.get('motion')
         session = journey_panel['session']
@@ -5948,6 +6105,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 '%d/%d steps at %d,%d: %s'
                 % (error_stage, before_index, len(motion['steps']),
                    before_x, before_y, exc))
+            return
+        if motion['index'] >= len(motion['steps']) and motion['kind'] == 'exit':
+            journey_finish_exit(motion)
             return
         if motion['index'] >= len(motion['steps']) and motion['kind'] == 'actor':
             journey_finish_actor(motion)
@@ -6063,6 +6223,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'person_id': plan.get('person_id'),
                   'position': list(plan.get('position') or []),
                   'display_name': plan.get('display_name'),
+                  'exit': plan.get('exit'),
                   'events': [{'event': 'plan', 'index': 0,
                               'kind': plan.get('kind', 'ground'),
                               'step_count': len(plan['steps']),
@@ -6092,6 +6253,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if previous_motion is not None and previous_motion is not motion:
                 journey_retire_token(previous_motion, 'retargeted')
             journey_finish_actor(motion)
+            return True
+        if motion['kind'] == 'exit' and not plan['steps']:
+            if previous_motion is not None and previous_motion is not motion:
+                journey_retire_token(previous_motion, 'retargeted')
+            journey_finish_exit(motion)
             return True
         if not plan['steps']:
             motion['state'] = 'REACHED'
@@ -6509,6 +6675,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_list_exits).pack(side='left')
         tkinter.Button(exit_controls, text='Take selected exit',
                        command=journey_take_exit).pack(side='left')
+        tkinter.Button(exit_controls, text='Approach selected exit',
+                       command=journey_exit_approach).pack(side='left')
         tkinter.Button(exit_controls, text='Stop',
                        command=journey_stop_motion).pack(side='left')
         tkinter.Button(exit_controls, text='Step up',
