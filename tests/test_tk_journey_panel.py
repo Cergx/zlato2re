@@ -6629,6 +6629,107 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(exit_token['kind'], 'exit')
             stage('exit_approach_moving')
             shot('02e-exit-approach')
+            # C285: Save during the moving exit approach, then let the same
+            # route continue through exactly one handoff.
+            exit_save_path = os.path.join(out_dir, 'c285-moving-exit.journey')
+            with open(exit_save_path, 'wb') as stream:
+                stream.write(b'C285-EXIT-SENTINEL')
+            set_journey_path(exit_save_path)
+            exit_save_token = panel.journey_motion
+            exit_save_after_id = exit_save_token['after_id']
+            exit_save_xy = [created[0].walker.x, created[0].walker.y]
+            before_exit_save = receiver()
+            with open(exit_save_path, 'rb') as stream:
+                before_exit_doc = stream.read()
+            real_exit_replace = placed_checkpoint.os.replace
+            exit_replace_calls = {'count': 0}
+
+            def fail_exit_save_replace(source, target):
+                exit_replace_calls['count'] += 1
+                if exit_replace_calls['count'] == 1:
+                    placed_checkpoint.os.replace = real_exit_replace
+                    raise OSError('injected exit save publish failure')
+                return real_exit_replace(source, target)
+
+            placed_checkpoint.os.replace = fail_exit_save_replace
+            try:
+                act('Save journey')
+            finally:
+                placed_checkpoint.os.replace = real_exit_replace
+            self.assertIs(placed_checkpoint.os.replace, real_exit_replace)
+            self.assertIn('injected exit save publish failure', status())
+            with open(exit_save_path, 'rb') as stream:
+                self.assertEqual(stream.read(), before_exit_doc)
+            self.assertIs(panel.journey_motion, exit_save_token)
+            self.assertEqual(exit_save_token['state'], 'MOVING')
+            self.assertEqual(exit_save_token['after_id'], exit_save_after_id)
+            after_exit_fault = receiver()
+            for key in ('identity', 'checkpoint_identity', 'current_owner',
+                        'committed_overrides', 'calculated_diary',
+                        'calculated_diary_rows', 'quest_requests', 'party',
+                        'party_result', 'script_owners', 'scene_id',
+                        'player_id', 'view_id', 'actor_selector',
+                        'exit_selector'):
+                self.assertEqual(after_exit_fault.get(key),
+                                 before_exit_save.get(key), key)
+            stage('exit_save_fault')
+            act('Save journey')
+            wait_status('Journey saved')
+            exit_document = json.loads(
+                placed_checkpoint.read_payload(exit_save_path).decode('utf-8'))
+            exit_saved_xy = [exit_document['walker']['x'],
+                             exit_document['walker']['y']]
+            presented_positions = [exit_save_xy]
+            presented_positions.extend(
+                event['xy'] for event in exit_save_token['events']
+                if event['event'] == 'step')
+            self.assertIn(exit_saved_xy, presented_positions)
+            self.assertEqual(panel.journey_motion, exit_save_token)
+            self.assertEqual(exit_save_token['state'], 'MOVING')
+            stage('exit_save_moving')
+            deadline = time.monotonic() + 90.0
+            while time.monotonic() < deadline and created[0].level != 'l1_1':
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(created[0].level, 'l1_1')
+            self.assertEqual(
+                len([event for event in exit_save_token['events']
+                     if event['event'] == 'exit_handoff']), 1)
+            stage('exit_save_handoff')
+            guardian_after_exit = next(
+                marker for marker in markers()
+                if marker.get('person_id') == 'L1_1.P389_Crying_Guardian')
+            click_marker(guardian_after_exit)
+            wait_page(2237)
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
+            stage('exit_save_destination_offered')
+            act('Restart')
+            self.assertIn('x=3354 y=643', status())
+            self.assertEqual(created[0].committed, {})
+            set_journey_path(exit_save_path)
+            act('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             exit_saved_xy)
+            self.assertIsNone(created[0].view)
+            self.assertNotEqual((panel.journey_motion or {}).get('state'),
+                                'MOVING')
+            stage('exit_save_load')
+            click_marker(priest)
+            wait_page(5224)
+            pick(created[0].view['selectable_keys'][0])
+            if created[0].view is not None:
+                act('Dismiss')
+            self.assertIsNone(created[0].view)
+            stage('exit_save_reply')
+            set_journey_path(save_path)
+            # Start a fresh exit approach for the retained planning fault.
+            select_exit('tg_exit_L1_1.scr')
+            act('Approach selected exit')
+            wait_status('Journey exit moving')
+            wait_motion_index(1)
             act('Stop')
             self.assertEqual(panel.journey_motion['state'], 'STOPPED')
             self.assertEqual(created[0].level, 'l1_2')

@@ -6481,7 +6481,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         active_motion = journey_panel.get('motion') or {}
         if (active_motion.get('state') == 'MOVING'
-                and active_motion.get('kind') not in ('ground', 'actor')):
+                and active_motion.get('kind') not in ('ground', 'actor', 'exit')):
             journey_panel['status'].configure(
                 text='Journey save refused: stop the active route first')
             return
