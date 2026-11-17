@@ -1,32 +1,18 @@
-<!-- re-reports {"cycle_id":"RE-C288","revision":2,"review_baseline":2121,"N":3,"latest_review":"reviews/review-RE-C288-r1.md"} -->
+<!-- re-reports {"cycle_id":"RE-C289","revision":1,"review_baseline":2122,"N":3,"latest_review":"reviews/review-RE-C288-r2-close.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C288 r2/G2/N3 — zero-distance ground interruption; baseline2120;
-one start2121 preserved; next2122; review by2124 before2125.
+RE-C289 r1/G2/N3 — fresh-start native movement and interaction;
+baseline2122; next2123; review by2125 before2126.
 
-<!-- re-start {"iteration": 2121, "iteration_id": "Iteration2121", "cycle_id": "RE-C288", "started_utc": "2026-11-17T22:50:02.298003+00:00"} -->
+<!-- re-start {"iteration": 2123, "iteration_id": "Iteration2123", "cycle_id": "RE-C289", "started_utc": "2026-11-17T23:41:16.030482+00:00"} -->
 
-<!-- re-report {"iteration": 2121, "iteration_id": "Iteration2121", "cycle_id": "RE-C288", "outcome": "completed", "body_sha256": "243deb6ff5323d484ec391b7dd0506fe5c79ab355246c6a8ccd6ebd2fcece6be"} -->
-# Iteration2121 — Current-cell interruption and stale timer retirement
+<!-- re-report {"iteration": 2123, "iteration_id": "Iteration2123", "cycle_id": "RE-C289", "outcome": "partial", "body_sha256": "07e876ab1a2fc382d098632d45f0f5fcd71e4393903a3457dde63f7b2c413342"} -->
+# Iteration2123 — Native fresh-start Kotar interaction without movement
 
-A real, unmarked current-cell ground click during active ground motion published a zero-step ground token in `REACHED`. The empty-step ground branch now retires the previous moving token, matching the actor/exit zero-step branches; previously that token kept its scheduled callback, which could read and step a later route. The old ground became `STOPPED`/`retargeted` with `after_id=None`; the live position and l1_2 level stayed unchanged and, after1.4s past the old due interval, the old token had no additional events.
+The retained C227 fresh-start entry was reproduced in bounded disposable runs. The fresh start auto-opened Kotar's dialogue; pointer answer clicks advanced through the opening pages and the farewell page closed it. The TALK step detected the initial page before any click. Native player entity id22 remained at pixel3354,643/grid279,71 across every valid sample (69 in the movement9 run); ground clicks at650,430 and550,250 changed the camera/content but not the player. TALK then could not relocate the NPC. An arrow-key attempt lost the GX-Class window (`run233759` FAILED), and a right-click experiment behaved likewise; the experimental tool addition was reverted. No native movement was observed, so a movement-to-Kotar-interaction join remains unbound.
 
-A subsequent ordinary ground route was still at index0 after0.3s, before its own 1200ms timer, then reached3594,583 with exactly three step events for three steps and one reached event. An actual priest page5224 reply was consumed afterward.
+Artifacts: `movement8.json` SHA256 `d744a947001473bc17caf0d9e95f411d11146f01d3c0df28907aafe4566ca3b2`, `movement9.json` SHA256 `7195333f74d8a75297477e82fd1f21aa91ee34660faf6ec21eeb6a8d4a79e9b3`, `movement10.json` SHA256 `125407adcf765506cda62989a6a2416f3d98683b29e8f1be6ae987df85bbc859`. Disposable reset was true and no owned process remains.
 
-The same scenario retained C287 moving-exit→ground, C286 ground→exit fault/one handoff, C285 moving-exit Save/Load, C279 planning fault, C283/C284/C278 snapshots, open-page/unsupported refusals, Stop, Restart and fresh play.
-
-Stages: `runs/c255-acq-20261117T224119Z-22072-639200/exit-marker-shots/stages.json` SHA256 `682b2be44d6b491e57fb417c4c0f6425ac0dad6490f4a4d0b526b6a6aaf89cdf`. One held journey OK501.891s. PORT_ONLY zero-distance interruption; no native movement/landing/timing parity. UNMEASURED.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 2122, "iteration_id": "Iteration2122", "cycle_id": "RE-C288", "started_utc": "2026-11-17T23:02:46.125226+00:00"} -->
-
-<!-- re-report {"iteration": 2122, "iteration_id": "Iteration2122", "cycle_id": "RE-C288", "outcome": "completed", "body_sha256": "e21cfc7e5e39a67fe241e4d2e15014cd2d88a6ceac1d0b258861e5f5ff30b4a2"} -->
-# Iteration2122 — New route observed across the retired timer deadline
-
-After the real current-cell click produced a zero-step `REACHED` token and retired the old ground token, the next ordinary ground route was started immediately rather than after a full due interval. The new route remained at index0 while time passed through the old timer's upper deadline plus0.1s, proving the retired schedule could not step it early.
-
-The new route then reached3594,583 with exactly five events (one plan, three steps, one reached) and no duplicate/early progress, while the old token gained no events and the level stayed l1_2. An actual priest page5224 reply was consumed. The retained C287/C286/C285/C279 and surrounding paths remained in the same scenario.
-
-Stages: `runs/c255-acq-20261117T225408Z-6700-460500/exit-marker-shots/stages.json` SHA256 `78a6e7620359aeb5bcdf1ffc7a5307255f154282d64c6f181ceafbb42f8df3c8`. One held journey OK502.115s. PORT_ONLY; the pre-fix double-progress defect remains source-inferred rather than observed. No native timing parity. UNMEASURED.
+The corresponding port consumer was exercised through its fresh packaged producer: entry/reply1/farewell tests 3 OK13.818s, opening Kotar pages16546/12711 and committing the authored bracelet/quest. Because the native movement contract was not established, no product correction was made; the missing join is native movement input, not a port mismatch. PORT_ONLY; no native input/timing/landing parity. The durable iteration begin was recorded after this substantive work and is disclosed. UNMEASURED.
 <!-- /re-report -->
