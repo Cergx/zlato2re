@@ -6570,6 +6570,31 @@ class TestTkJourneyPanel(unittest.TestCase):
             stage('actor_retarget_ground')
             # C291: a multi-step ground route is replaced by actor Go before
             # its pending callback is due; the old schedule must be retired.
+            c291_after_records = {}
+            c291_cancels = []
+            c291_real_after = panel.after
+            c291_real_after_cancel = panel.after_cancel
+
+            def c291_traced_after(ms, func=None, *args):
+                record = {'scheduled': time.monotonic(), 'ms': ms}
+                if func is not None:
+                    def wrapped(*callback_args):
+                        record['ran'] = time.monotonic()
+                        return func(*callback_args)
+                    ident = c291_real_after(ms, wrapped, *args)
+                else:
+                    ident = c291_real_after(ms, *args)
+                record['id'] = ident
+                record['due'] = record['scheduled'] + ms / 1000.0
+                c291_after_records[ident] = record
+                return ident
+
+            def c291_traced_cancel(ident):
+                c291_cancels.append({'id': ident, 'at': time.monotonic()})
+                return c291_real_after_cancel(ident)
+
+            panel.after = c291_traced_after
+            panel.after_cancel = c291_traced_cancel
             c291_ground = ground_choice(distance=3)
             click_ground(c291_ground, label)
             wait_status('Journey ground moving')
@@ -6577,25 +6602,33 @@ class TestTkJourneyPanel(unittest.TestCase):
             c291_old_ground = panel.journey_motion
             c291_old_after = c291_old_ground['after_id']
             c291_index1_at = time.monotonic()
-            c291_old_deadline = c291_index1_at + 1.2
+            c291_old_schedule = c291_after_records.get(c291_old_after)
+            c291_old_deadline = (c291_old_schedule['due']
+                                 if c291_old_schedule else None)
             c291_go_start = time.monotonic()
             choose_actor()
+            c291_go_act_start = time.monotonic()
             act('Go to selected actor')
             c291_go_done = time.monotonic()
             wait_status('Journey actor moving')
             c291_actor = panel.journey_motion
             c291_new_start = time.monotonic()
+            c291_new_schedule = c291_after_records.get(c291_actor['after_id'])
             self.assertIsNot(c291_actor, c291_old_ground)
             self.assertEqual(c291_old_ground['state'], 'STOPPED')
             self.assertEqual(c291_old_ground['reason'], 'retargeted')
             self.assertIsNone(c291_old_ground['after_id'])
             c291_retired_events = len(c291_old_ground['events'])
+            self.assertIsNotNone(c291_old_schedule)
+            self.assertIsNotNone(c291_new_schedule)
+            self.assertEqual(c291_old_schedule['ms'], 1200)
+            self.assertEqual(c291_new_schedule['ms'], 1200)
             c291_timeline = []
             c291_last_index = c291_actor['index']
             c291_old_index_at_deadline = None
             c291_first_step_at = None
             c291_sample_until = max(c291_old_deadline + 0.2,
-                                    c291_new_start + 1.5)
+                                    c291_new_schedule['due'] + 0.5)
             while time.monotonic() < c291_sample_until:
                 panel.update()
                 now = time.monotonic()
@@ -6616,8 +6649,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn(c291_actor['state'], ('MOVING', 'REACHED'))
             self.assertIsNotNone(c291_first_step_at)
             self.assertGreaterEqual(
-                round(c291_first_step_at - c291_new_start, 3), 1.0)
-            invoked_before_deadline = c291_go_start < c291_old_deadline
+                round(c291_first_step_at - c291_new_schedule['due'], 3), -0.05)
+            self.assertIn(c291_old_after,
+                          [entry['id'] for entry in c291_cancels])
+            self.assertNotIn('ran', c291_old_schedule)
+            invoked_before_deadline = c291_go_act_start < c291_old_deadline
             completed_before_deadline = c291_go_done < c291_old_deadline
             if invoked_before_deadline:
                 self.assertEqual(c291_old_index_at_deadline, 0)
@@ -6636,7 +6672,22 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'first_step_after_new_start_s': round(
                     c291_first_step_at - c291_new_start, 3),
                 'timeline': c291_timeline,
+                'old_schedule_ms': c291_old_schedule['ms'],
+                'old_schedule_due_offset_s': round(
+                    c291_old_schedule['due'] - c291_index1_at, 3),
+                'old_schedule_ran': c291_old_schedule.get('ran'),
+                'old_cancel_after_index1_s': round(
+                    next(entry['at'] for entry in c291_cancels
+                         if entry['id'] == c291_old_after) - c291_index1_at,
+                    3),
+                'new_schedule_ms': c291_new_schedule['ms'],
+                'new_schedule_due_after_new_start_s': round(
+                    c291_new_schedule['due'] - c291_new_start, 3),
+                'new_callback_ran_after_new_start_s': round(
+                    c291_new_schedule['ran'] - c291_new_start, 3),
                 'old_events_after_retirement': c291_retired_events}
+            panel.after = c291_real_after
+            panel.after_cancel = c291_real_after_cancel
             with open(os.path.join(out_dir, 'c291-timing.json'), 'w',
                       encoding='utf-8') as stream:
                 json.dump(c291_timing, stream, sort_keys=True, indent=1)
