@@ -8115,6 +8115,14 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual((session.walker.x, session.walker.y),
                                  (3750, 2722))
                 act('Restart')
+                startup_committed = session.walk_load_journey_position(
+                    c296_saved)
+                self.assertEqual(startup_committed, session.committed)
+                self.assertEqual(session.level, 'l1_2')
+                self.assertEqual(dict(session.entry_point or {}), c296_entry)
+                self.assertEqual((session.walker.x, session.walker.y),
+                                 (3750, 2722))
+                act('Restart')
                 path_entry.delete(0, 'end')
                 path_entry.insert(0, schema16)
                 panel.update()

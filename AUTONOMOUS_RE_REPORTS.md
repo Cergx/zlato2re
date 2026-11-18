@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C297","revision":7,"review_baseline":2154,"N":1,"latest_review":"reviews/review-RE-C297-r6.md"} -->
+<!-- re-reports {"cycle_id":"RE-C297","revision":8,"review_baseline":2155,"N":1,"latest_review":"reviews/review-RE-C297-r7.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C297 r7/G5/N1 — Load during an active selected exit approach;
-baseline2148, review baseline2154, first/review by2155 before2156.
+RE-C297 r8/G5/N1 — Load during an active selected exit approach;
+baseline2148, review baseline2155, first/review by2156 before2157.
 
 <!-- re-start {"iteration": 2149, "iteration_id": "Iteration2149", "cycle_id": "RE-C297", "started_utc": "2026-11-18T14:51:59.919348+00:00"} -->
 
@@ -75,4 +75,14 @@ Artifact `c297-exit-load.json` SHA `5689c6af…`; run OK120.459s. Test-only r6; 
 The fault callable captures the exact state inside compose after installation: Player3846,583, index31, `after#27`; after the exception the receiver is restored to MOVING3954,847 with the same token/index/after id, pixels and file bytes. On retry, live `after#28` is pending, then absent immediately after the actual Load button before any pump; no index change through the old due bound. Stopped/immediate/post-priest progress remain equal, and the restored C296 direct reader control counts exactly one payload read.
 
 Artifact `c297-exit-load.json` SHA `6f9d8670…`; run OK122.072s. Test-only r7; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2156, "iteration_id": "Iteration2156", "cycle_id": "RE-C297", "started_utc": "2026-11-18T16:35:46.536158+00:00"} -->
+
+<!-- re-report {"iteration": 2156, "iteration_id": "Iteration2156", "cycle_id": "RE-C297", "outcome": "completed", "body_sha256": "efccfc1cb8ac0c30c6b8b7bc5f43c2c9f34876b68a7f2b867c4d75f732308726"} -->
+# Iteration2156 — Restored C296 direct reader sequence
+
+After the C297 evidence, the original C296 direct-reader control runs again: Restart then `walk_load_journey_position(c296_saved)` restores guardian3/Kotar1 at `L1_2_e_L1_1`/3750,2722; after another Restart the direct schema16 loader reads once. The C297 exact inside-fault state (3846,583/index31/`after#27`), restored moving receiver3954,847, pre-pump retry timer absence, no further step through the bound, progress equality and priest reply remain as previously recorded.
+
+Run OK124.209s; artifact `c297-exit-load.json` SHA `6f9d8670…`. Test-only r8; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
 <!-- /re-report -->
