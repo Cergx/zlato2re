@@ -7444,6 +7444,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Go to selected actor')
             wait_page(16546)
             self.assertEqual(created[0].view['phrase_key'], 16546)
+            with self.assertRaises(placed_terminal.PlacedSessionRefused) as order:
+                created[0].walk_load_journey_position(
+                    os.path.join(out_dir, 'missing-c296.journey'))
+            self.assertIn('page is open', str(order.exception))
             pick(13649)
             self.assertEqual(created[0].view['phrase_key'], 12711)
             gate('before numeric advance')
@@ -7766,6 +7770,16 @@ class TestTkJourneyPanel(unittest.TestCase):
             path_entry.delete(0, 'end')
             path_entry.insert(0, c296_saved)
             panel.update()
+            real_ledger = session.script_owners
+            session.script_owners = {'L0.P741_priest1': {'QST_1_0_51': 1}}
+            try:
+                with self.assertRaises(
+                        (placed_terminal.PlacedSessionRefused,
+                         placed_terminal.placed_checkpoint.PlacedCheckpointError)):
+                    session.walk_save_journey_position(c296_saved)
+            finally:
+                session.script_owners = real_ledger
+            self.assertFalse(os.path.isfile(c296_saved))
             act('Save journey')
             c296_save_status = status()
             self.assertIn('Journey saved', c296_save_status)

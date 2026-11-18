@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C296","revision":4,"review_baseline":2142,"N":2,"latest_review":"reviews/review-RE-C296-r3.md"} -->
+<!-- re-reports {"cycle_id":"RE-C296","revision":5,"review_baseline":2143,"N":2,"latest_review":"reviews/review-RE-C296-r4.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C296 r4/G5/N2 — bounded returned-journey persistence;
-baseline2139, review baseline2142; first2143, review by2144 before2145.
+RE-C296 r5/G5/N2 — bounded returned-journey persistence;
+baseline2139, review baseline2143; first2144, review by2145 before2146.
 
 <!-- re-start {"iteration": 2140, "iteration_id": "Iteration2140", "cycle_id": "RE-C296", "started_utc": "2026-11-18T12:16:36.841560+00:00"} -->
 
@@ -51,4 +51,16 @@ PORT_ONLY; graphical startup uses an env-supplied retained document; no native o
 The focused lifecycle now captures the wrong-file preimage before Load and asserts it is unchanged after the named refusal; valid-file bytes are also unchanged at the reached prepare fault before retry. Post-priest owner/committed/ordered requests/diary are compared to the saved progress (OK90.455s, artifact `c296-returned.json` SHA `86b55529…`). The returned writer validates owner rows and rejects a nonempty script ledger, Save passes the live ledger, and returned Load installs the validated empty ledger; prior27 schema16/17 checkpoint regressions remain green.
 
 Late begin disclosed: r4 code/test work began under the pending r3 review before the durable 2143 begin. PORT_ONLY; no native or whole-G5 claim. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2144, "iteration_id": "Iteration2144", "cycle_id": "RE-C296", "started_utc": "2026-11-18T13:43:56.420851+00:00"} -->
+
+<!-- re-report {"iteration": 2144, "iteration_id": "Iteration2144", "cycle_id": "RE-C296", "outcome": "completed", "body_sha256": "440c12e621c2a419738658e627ae92df7bad043dedfd1564cf0009eb0ef3c428"} -->
+# Iteration2144 — Main routing and boundary controls
+
+`resume_journey` is now defined in `main()` after CLI validation; the accidental reference inside the Kotar candidate helper is gone. The main-routing assertion now lives in the graphical startup test: `main(['--play','l1_3','--resume-checkpoint',doc])` routes `play` with `port_only_seed=None`, the exact document path and nonempty dialogue pages, and the real Open calculated journey panel resumed at l1_2/entry L1_2_e_L1_1/3750,2722, page-free, resumed, guardian3 (OK8.172s).
+
+The focused route adds two controls: an open page refuses schema16 load before attempting a missing-file read, and the returned writer refuses a nonempty script ledger without creating a file. Wrong-file preimage bytes remain unchanged after refusal; valid bytes remain unchanged before retry; post-priest owner/committed/requests/diary equal the saved state. Focused run OK90.625s.
+
+Late begin disclosed: r5 work began under the pending r4 review before durable 2144 begin. PORT_ONLY; no native or whole-G5 claim. Optimization UNMEASURED.
 <!-- /re-report -->

@@ -7768,19 +7768,6 @@ def _kotar_checkpoint_candidate(path, now_tick):
     from pak_reader import Pak
 
     path = _project_output_dir(path)
-    resume_journey = False
-    if args.resume_checkpoint is not None:
-        try:
-            from placed_checkpoint import (JOURNEY_WALK_PROFILE,
-                                           GUARDIAN_WALK_PROFILE,
-                                           RETURNED_JOURNEY_PROFILE,
-                                           document_profile, read_payload)
-            resume_journey = document_profile(
-                read_payload(args.resume_checkpoint)) in (
-                    JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE,
-                    RETURNED_JOURNEY_PROFILE)
-        except Exception:
-            resume_journey = False
     data = pak_data_dir()
     levels = Pak(os.path.join(data, 'levels.pak'))
     scripts = Pak(os.path.join(data, 'scripts.pak'))
@@ -9475,6 +9462,19 @@ def main(argv=None):
         if not args.play or level.lower() != 'rl_5':
             parser.error('--native-snapshot requires --play rl_5')
 
+    resume_journey = False
+    if args.resume_checkpoint is not None:
+        try:
+            from placed_checkpoint import (JOURNEY_WALK_PROFILE,
+                                           GUARDIAN_WALK_PROFILE,
+                                           RETURNED_JOURNEY_PROFILE,
+                                           document_profile, read_payload)
+            resume_journey = document_profile(
+                read_payload(args.resume_checkpoint)) in (
+                    JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE,
+                    RETURNED_JOURNEY_PROFILE)
+        except Exception:
+            resume_journey = False
     data = pak_data_dir()
     levels = Pak(os.path.join(data, 'levels.pak'))
     scripts, persons = _appearance_paks()
