@@ -7489,6 +7489,36 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(session.level, 'l1_2')
             gate('before C294 priest selection')
             _choose_actor(panel, 'P741_priest1')
+            if os.environ.get('C294_NORMAL') == '1':
+                act('Go to selected actor')
+                wait_page(5224)
+                self.assertEqual(session.view['phrase_key'], 5224)
+                normal_motion = dict(panel.journey_motion)
+                normal_steps = [event for event in normal_motion['events']
+                                if event['event'] == 'step']
+                self.assertGreater(len(normal_steps), 0)
+                self.assertEqual(normal_motion['state'], 'REACHED')
+                normal_reply = session.view['selectable_keys'][0]
+                pick(normal_reply)
+                self.assertIsNone(session.view)
+                bracelets = [row for row in session._inventory_rows()
+                             if row['reference'] == 1019]
+                self.assertEqual([(row['reference'], row['amount'])
+                                  for row in bracelets], [(1019, 1)])
+                self.assertEqual(session.committed.get('Kotar_povtor'), 1.0)
+                self.assertEqual(session.calculated_diary.roots[0].key, 482)
+                with open(os.path.join(out_dir, 'c294-normal.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump({'page': 5224, 'reply': normal_reply,
+                               'step_count': len(normal_steps),
+                               'motion': {key: normal_motion.get(key)
+                                          for key in ('state', 'person_id',
+                                                      'endpoint', 'index')},
+                               'after_priest': snapshot()},
+                              stream, ensure_ascii=False, sort_keys=True)
+                panel.destroy()
+                root.destroy()
+                return
             c294_fault = {'count': 0, 'photo': None, 'view': None,
                           'motion': None}
             callback_errors = []
