@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C291",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2127,
+  "old_review_baseline": 2127,
+  "review_baseline": 2128,
+  "review_budget": 3,
+  "iteration_range": [2128, 2128],
+  "interval_iterations": [2128],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2128],
+  "outcomes": {"2128": "completed"},
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Retained scenario does not capture the old pending callback or due/invocation ordering, or assert replacement progression across the old due time; current source omission is refuted but original acceptance remains open.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C291/task-plan-r1.md", "sha256": "8d04fbca959be6909a7ebd2007e01fc146bf5edebc69fd86468bc45017b0679b"},
+    {"kind": "reports", "path": "reviews/archive/RE-C291/iteration-reports-r1.md", "sha256": "d8fbbcd494d7d512397bc92745b95e2a4490b5838cae281fc03b66b6344b00fa"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C291",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2127,
+  "old_review_baseline": 2128,
+  "review_baseline": 2129,
+  "review_budget": 3,
+  "iteration_range": [2128, 2129],
+  "interval_iterations": [2129],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2128, 2129],
+  "outcomes": {"2128": "completed", "2129": "completed"},
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The timing trace timestamps before choose_actor and event-pumping helpers rather than Go invocation; its due bound is synthetic and its sole sampled replacement index change is 53, not a callback-by-callback progression. Original acceptance remains open.",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C291/task-plan-r2.md", "sha256": "4729c81d516056b516e376efd3981c6a3feea4756e3040e6c1b69375b9724a57"},
+    {"kind": "reports", "path": "reviews/archive/RE-C291/iteration-reports-r2.md", "sha256": "1f6754ef5b5634ee749a2219eb4c3eb6100726b955fcbd9b29abdd0673bab6b9"}
+  ]
+}
