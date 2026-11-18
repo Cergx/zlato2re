@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2156
-- Current NEXT: **RE-C297 r8/G5/N1 — iteration2156 COMPLETED: original C296 direct reader restored (guardian3/entry/3750,2722; schema16 count1); C297 fault/timer/progress/priest retained; fixed124.209s. Review by2156. PORT_ONLY.**
+- Current NEXT: **RE-C298 r1/G2/N3 — first2157, review by2159. Test whether a reached Tk Restart frame failure loses earned state or stops the active route; repair only if reproduced; same-control retry reaches fresh Kotar play. C297 CLOSED PARTIAL (8 starts; missing exact callback-entry/due-bound and no-pump selector/pixel joins). PORT_ONLY.**
+- Iteration record: **RE-C297 CLOSED PARTIAL (PORT_ONLY; starts2149–2156; reporter acknowledged).** Moving-exit Load/refusal/retry/priest works; missing exact callback-entry/due-bound and no-pump selector/pixel joins. Successor C298 activated.
 - Iteration record: **Iteration2156 COMPLETED (RE-C297 r8/G5; cycle8/10).** C296 direct controls restored. PORT_ONLY.
 - Iteration record: **Iteration2155 COMPLETED (RE-C297 r7/G5; cycle7/10).** Exact inside-fault and C296 reader. PORT_ONLY.
 - Iteration record: **Iteration2154 COMPLETED (RE-C297 r6/G5; cycle6/10).** Timer bracket/prepump progress/branch restore. PORT_ONLY.
