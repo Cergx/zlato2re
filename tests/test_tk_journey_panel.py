@@ -6568,6 +6568,38 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_motion('REACHED')
             self.assertIsNone(created[0].view)
             stage('actor_retarget_ground')
+            # C291: a multi-step ground route is replaced by actor Go before
+            # its pending callback is due; the old schedule must be retired.
+            c291_ground = ground_choice(distance=3)
+            click_ground(c291_ground, label)
+            wait_status('Journey ground moving')
+            wait_motion_index(1)
+            c291_old_ground = panel.journey_motion
+            choose_actor()
+            act('Go to selected actor')
+            wait_status('Journey actor moving')
+            c291_actor = panel.journey_motion
+            self.assertIsNot(c291_actor, c291_old_ground)
+            self.assertEqual(c291_old_ground['state'], 'STOPPED')
+            self.assertEqual(c291_old_ground['reason'], 'retargeted')
+            self.assertIsNone(c291_old_ground['after_id'])
+            c291_old_events = len(c291_old_ground['events'])
+            c291_deadline = time.monotonic() + 1.4
+            while time.monotonic() < c291_deadline:
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(len(c291_old_ground['events']), c291_old_events)
+            self.assertIs(panel.journey_motion, c291_actor)
+            self.assertIn(c291_actor['state'], ('MOVING', 'REACHED'))
+            stage('ground_actor_replacement_due')
+            deadline = time.monotonic() + 90.0
+            while time.monotonic() < deadline and created[0].view is None:
+                panel.update()
+                time.sleep(0.02)
+            self.assertIsNotNone(created[0].view)
+            self.assertEqual(c291_old_ground['state'], 'STOPPED')
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
             # Actor A is moving; selected-actor Go replaces it with actor B.
             click_marker(priest)
             wait_status('Journey actor moving')
@@ -6609,6 +6641,21 @@ class TestTkJourneyPanel(unittest.TestCase):
                                  before_replacement.get(key), key)
             stage('actor_replacement_fault')
             act('Go to selected actor')
+            c282_new_actor = panel.journey_motion
+            self.assertIsNot(c282_new_actor, old_actor_replacement)
+            self.assertEqual(c282_new_actor['kind'], 'actor')
+            self.assertEqual(old_actor_replacement['state'], 'STOPPED')
+            self.assertIsNone(old_actor_replacement['after_id'])
+            c282_old_events = len(old_actor_replacement['events'])
+            old_deadline = time.monotonic() + 1.4
+            while time.monotonic() < old_deadline:
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(len(old_actor_replacement['events']),
+                             c282_old_events)
+            self.assertIs(panel.journey_motion, c282_new_actor)
+            self.assertIn(c282_new_actor['state'], ('MOVING', 'REACHED'))
+            stage('actor_replacement_due_interval')
             seen_pages = []
             deadline = time.monotonic() + 90.0
             while time.monotonic() < deadline and created[0].view is None:
