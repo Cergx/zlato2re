@@ -7773,12 +7773,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             real_ledger = session.script_owners
             session.script_owners = {'L0.P741_priest1': {'QST_1_0_51': 1}}
             try:
-                with self.assertRaises(
-                        (placed_terminal.PlacedSessionRefused,
-                         placed_terminal.placed_checkpoint.PlacedCheckpointError)):
-                    session.walk_save_journey_position(c296_saved)
+                act('Save journey')
             finally:
                 session.script_owners = real_ledger
+            self.assertIn('Journey save refused:', status())
             with open(c296_saved, 'rb') as stream:
                 self.assertEqual(stream.read(), b'C296-SENTINEL')
             os.unlink(c296_saved)
@@ -7999,14 +7997,6 @@ class TestTkJourneyPanel(unittest.TestCase):
         persons = Pak(os.path.join(base, 'persons.pak'))
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
-        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
-        with mock.patch.object(input_play, 'play') as routed:
-            input_play.main(['--play', 'l1_3',
-                             '--resume-checkpoint', path])
-        routed_kwargs = routed.call_args.kwargs
-        self.assertIsNone(routed_kwargs.get('port_only_seed'))
-        self.assertEqual(routed_kwargs.get('resume_checkpoint_path'), path)
-        self.assertTrue(routed_kwargs.get('dialogue_pages'))
         created = []
         real_session = placed_terminal.PlacedTerminalSession
 
@@ -8080,13 +8070,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                     with mock.patch.object(placed_terminal,
                                            'PlacedTerminalSession',
                                            side_effect=capture):
-                        input_play.play(
-                            scene, scale=7, levels_pak=levels,
-                            scripts_pak=scripts, persons_pak=persons,
-                            sdb_pak=sdb, dialogue_pages=pages,
-                            resume_checkpoint_path=path,
-                            checkpoint_path=os.path.join(
-                                _acquisition(), 'c296-graphical.json'))
+                        input_play.main([
+                            '--play', 'l1_3',
+                            '--resume-checkpoint', path,
+                            '--checkpoint-path', os.path.join(
+                                _acquisition(), 'c296-graphical.json')])
         finally:
             tkinter.Tk.mainloop = original
         self.assertEqual(len(created), 1)

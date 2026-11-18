@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C296","revision":6,"review_baseline":2144,"N":1,"latest_review":"reviews/review-RE-C296-r5.md"} -->
+<!-- re-reports {"cycle_id":"RE-C296","revision":7,"review_baseline":2145,"N":1,"latest_review":"reviews/review-RE-C296-r6.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C296 r6/G5/N1 — bounded returned-journey persistence;
-baseline2139, review baseline2144; first2145, review by2145 before2146.
+RE-C296 r7/G5/N1 — bounded returned-journey persistence;
+baseline2139, review baseline2145; first2146, review by2146 before2147.
 
 <!-- re-start {"iteration": 2140, "iteration_id": "Iteration2140", "cycle_id": "RE-C296", "started_utc": "2026-11-18T12:16:36.841560+00:00"} -->
 
@@ -75,4 +75,16 @@ The argv routing assertion now runs inside the graphical startup method after th
 The focused route adds the two remaining controls. With a page open, schema16 load refuses before reading the payload (`read_payload` call count0). A returned Save with a nonempty script ledger refuses while leaving pre-existing sentinel bytes exact. Wrong-file preimage bytes and valid bytes remain unchanged; post-priest owner/committed/requests/diary equal the saved state (OK90.415s). No product change in r6 beyond the r5 main routing.
 
 Late begin disclosed for r6 work under the pending r5 gate. PORT_ONLY; no native or whole-G5 claim. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2146, "iteration_id": "Iteration2146", "cycle_id": "RE-C296", "started_utc": "2026-11-18T14:07:28.750650+00:00"} -->
+
+<!-- re-report {"iteration": 2146, "iteration_id": "Iteration2146", "cycle_id": "RE-C296", "outcome": "completed", "body_sha256": "e12645cae502282496b0ef2b505cb1832ed34705c278cc80eb0c7a0fb82facb1"} -->
+# Iteration2146 — Real argv panel and UI Save refusal
+
+The graphical startup test now calls `input_play.main(['--play','l1_3','--resume-checkpoint',doc,'--checkpoint-path',...])` directly with the real `play` path; only Tk root/mainloop creation is gated. It passed in8.800s and observed the returned placement l1_2/entry L1_2_e_L1_1/3750,2722, page-free, resumed, guardian3, artifact SHA `327007d9…`. No `play` mock and no separate direct `play` call remain.
+
+The focused route now exercises the actual Save journey control with a nonempty script ledger: it refuses with `Journey save refused:` and leaves pre-existing sentinel bytes exact. Schema16 open-page loading still invokes `read_payload` zero times; wrong/valid boundary bytes and full post-priest progress remain checked (OK90.536s, artifact `c296-returned.json` SHA `922467a1…`). Closed schema16 positive single-read remains source- and regression-supported rather than a new live count.
+
+Late begin disclosed for r7 work under the pending r6 gate. PORT_ONLY; no native or whole-G5 claim. Optimization UNMEASURED.
 <!-- /re-report -->
