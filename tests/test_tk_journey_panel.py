@@ -6575,22 +6575,71 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_status('Journey ground moving')
             wait_motion_index(1)
             c291_old_ground = panel.journey_motion
+            c291_old_after = c291_old_ground['after_id']
+            c291_index1_at = time.monotonic()
+            c291_old_deadline = c291_index1_at + 1.2
+            c291_go_start = time.monotonic()
             choose_actor()
             act('Go to selected actor')
+            c291_go_done = time.monotonic()
             wait_status('Journey actor moving')
             c291_actor = panel.journey_motion
+            c291_new_start = time.monotonic()
             self.assertIsNot(c291_actor, c291_old_ground)
             self.assertEqual(c291_old_ground['state'], 'STOPPED')
             self.assertEqual(c291_old_ground['reason'], 'retargeted')
             self.assertIsNone(c291_old_ground['after_id'])
-            c291_old_events = len(c291_old_ground['events'])
-            c291_deadline = time.monotonic() + 1.4
-            while time.monotonic() < c291_deadline:
+            c291_retired_events = len(c291_old_ground['events'])
+            c291_timeline = []
+            c291_last_index = c291_actor['index']
+            c291_old_index_at_deadline = None
+            c291_first_step_at = None
+            c291_sample_until = max(c291_old_deadline + 0.2,
+                                    c291_new_start + 1.5)
+            while time.monotonic() < c291_sample_until:
                 panel.update()
+                now = time.monotonic()
+                if c291_actor['index'] != c291_last_index:
+                    c291_last_index = c291_actor['index']
+                    c291_timeline.append({
+                        't': round(now - c291_new_start, 3),
+                        'index': c291_last_index})
+                    if c291_first_step_at is None:
+                        c291_first_step_at = now
+                if (c291_old_index_at_deadline is None
+                        and now >= c291_old_deadline):
+                    c291_old_index_at_deadline = c291_actor['index']
                 time.sleep(0.02)
-            self.assertEqual(len(c291_old_ground['events']), c291_old_events)
+            self.assertEqual(len(c291_old_ground['events']),
+                             c291_retired_events)
             self.assertIs(panel.journey_motion, c291_actor)
             self.assertIn(c291_actor['state'], ('MOVING', 'REACHED'))
+            self.assertIsNotNone(c291_first_step_at)
+            self.assertGreaterEqual(
+                round(c291_first_step_at - c291_new_start, 3), 1.0)
+            invoked_before_deadline = c291_go_start < c291_old_deadline
+            completed_before_deadline = c291_go_done < c291_old_deadline
+            if invoked_before_deadline:
+                self.assertEqual(c291_old_index_at_deadline, 0)
+            c291_timing = {
+                'old_after_id': c291_old_after,
+                'go_invoked_before_deadline': invoked_before_deadline,
+                'go_completed_before_deadline': completed_before_deadline,
+                'go_start_after_index1_s': round(
+                    c291_go_start - c291_index1_at, 3),
+                'go_done_after_index1_s': round(
+                    c291_go_done - c291_index1_at, 3),
+                'deadline_after_index1_s': 1.2,
+                'new_start_after_index1_s': round(
+                    c291_new_start - c291_index1_at, 3),
+                'old_index_at_deadline': c291_old_index_at_deadline,
+                'first_step_after_new_start_s': round(
+                    c291_first_step_at - c291_new_start, 3),
+                'timeline': c291_timeline,
+                'old_events_after_retirement': c291_retired_events}
+            with open(os.path.join(out_dir, 'c291-timing.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(c291_timing, stream, sort_keys=True, indent=1)
             stage('ground_actor_replacement_due')
             deadline = time.monotonic() + 90.0
             while time.monotonic() < deadline and created[0].view is None:
