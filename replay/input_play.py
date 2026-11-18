@@ -7768,6 +7768,19 @@ def _kotar_checkpoint_candidate(path, now_tick):
     from pak_reader import Pak
 
     path = _project_output_dir(path)
+    resume_journey = False
+    if args.resume_checkpoint is not None:
+        try:
+            from placed_checkpoint import (JOURNEY_WALK_PROFILE,
+                                           GUARDIAN_WALK_PROFILE,
+                                           RETURNED_JOURNEY_PROFILE,
+                                           document_profile, read_payload)
+            resume_journey = document_profile(
+                read_payload(args.resume_checkpoint)) in (
+                    JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE,
+                    RETURNED_JOURNEY_PROFILE)
+        except Exception:
+            resume_journey = False
     data = pak_data_dir()
     levels = Pak(os.path.join(data, 'levels.pak'))
     scripts = Pak(os.path.join(data, 'scripts.pak'))
@@ -9476,8 +9489,9 @@ def main(argv=None):
         # placed dialogue gets the same placed-dialogue key. l93_4 was the first
         # such level; pinning it by name made every other anchor unreachable
         # from the viewer (found when l3_3/l14_1 refused to open a page).
-        seed = (_approachable(scene)
-                if _port_only_eligible(level, scripts) else None)
+        seed = None if resume_journey else (
+            _approachable(scene)
+            if _port_only_eligible(level, scripts) else None)
         if seed is not None and level.casefold() == 'l10_1':
             from dialogue_entry import placed_person_entry
             from scene_render import PERSON_UNIT

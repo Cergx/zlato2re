@@ -1917,6 +1917,13 @@ class TestTkJourneyPanel(unittest.TestCase):
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
         pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        with mock.patch.object(input_play, 'play') as routed:
+            input_play.main(['--play', 'l1_3',
+                             '--resume-checkpoint', path])
+        routed_kwargs = routed.call_args.kwargs
+        self.assertIsNone(routed_kwargs.get('port_only_seed'))
+        self.assertEqual(routed_kwargs.get('resume_checkpoint_path'), path)
+        self.assertTrue(routed_kwargs.get('dialogue_pages'))
         created = []
         real_session = placed_terminal.PlacedTerminalSession
 
@@ -7797,6 +7804,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             with open(wrong_path, 'wb') as stream:
                 stream.write(json.dumps(wrong, sort_keys=True,
                                         ensure_ascii=False).encode('utf-8'))
+            with open(wrong_path, 'rb') as stream:
+                wrong_preimage = stream.read()
             path_entry.delete(0, 'end')
             path_entry.insert(0, wrong_path)
             panel.update()
@@ -7809,10 +7818,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.winfo_children()[0].image).convert('RGBA').tobytes(),
                 restart_pixels)
             with open(wrong_path, 'rb') as stream:
-                wrong_before = stream.read()
-            with open(wrong_path, 'rb') as stream:
-                self.assertEqual(stream.read(), wrong_before)
-            self.assertEqual(len(wrong_before), len(json.dumps(
+                self.assertEqual(stream.read(), wrong_preimage)
+            self.assertEqual(len(wrong_preimage), len(json.dumps(
                 wrong, sort_keys=True, ensure_ascii=False).encode('utf-8')))
             # Valid document: fail the first post-install preparation, retain
             # the differing live Restart frame/progress, then retry it.

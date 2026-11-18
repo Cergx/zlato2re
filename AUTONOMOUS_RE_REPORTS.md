@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C296","revision":3,"review_baseline":2141,"N":2,"latest_review":"reviews/review-RE-C296-r2.md"} -->
+<!-- re-reports {"cycle_id":"RE-C296","revision":4,"review_baseline":2142,"N":2,"latest_review":"reviews/review-RE-C296-r3.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C296 r3/G5/N2 — bounded returned-journey persistence;
-baseline2139, review baseline2141; first2142, review by2143 before2144.
+RE-C296 r4/G5/N2 — bounded returned-journey persistence;
+baseline2139, review baseline2142; first2143, review by2144 before2145.
 
 <!-- re-start {"iteration": 2140, "iteration_id": "Iteration2140", "cycle_id": "RE-C296", "started_utc": "2026-11-18T12:16:36.841560+00:00"} -->
 
@@ -39,4 +39,16 @@ The graphical consumer now recognizes the schema19 returned-journey profile in t
 The returned writer now rejects owner rows other than the exact earned owner and rejects a nonempty script ledger; Save passes the live ledger and returned Load installs the validated empty ledger. The focused route passed in90.494s and now checks exact wrong-file bytes after refusal, exact valid-file bytes before retry, and full post-priest owner/committed/requests/diary equality with the saved progress. Artifact `c296-returned.json` SHA `a53e7c37…`. Prior schema16 open-page ordering and27 checkpoint regressions remain green on the old readers; returned-only changes do not alter schema16/17.
 
 PORT_ONLY; graphical startup uses an env-supplied retained document; no native or whole-G5 claim. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2143, "iteration_id": "Iteration2143", "cycle_id": "RE-C296", "started_utc": "2026-11-18T13:27:51.553710+00:00"} -->
+
+<!-- re-report {"iteration": 2143, "iteration_id": "Iteration2143", "cycle_id": "RE-C296", "outcome": "completed", "body_sha256": "3f537c0f368cdae1eb3cbeb8078596182dc2fdf3eb86d6711497f918f1d5c48e"} -->
+# Iteration2143 — CLI routing and boundary evidence
+
+`input_play.main(['--play','l1_3','--resume-checkpoint',doc])` now detects the journey-family profiles and forces the calculated journey branch rather than the port-only seed. A patched-capture test confirms `port_only_seed=None`, the exact resume path and nonempty dialogue pages; the resulting real Tk panel resumed at `l1_2` entry `L1_2_e_L1_1`, walker3750,2722, page-free, `resumed`, guardian3 (OK8.203s, artifact SHA `327007d9…`).
+
+The focused lifecycle now captures the wrong-file preimage before Load and asserts it is unchanged after the named refusal; valid-file bytes are also unchanged at the reached prepare fault before retry. Post-priest owner/committed/ordered requests/diary are compared to the saved progress (OK90.455s, artifact `c296-returned.json` SHA `86b55529…`). The returned writer validates owner rows and rejects a nonempty script ledger, Save passes the live ledger, and returned Load installs the validated empty ledger; prior27 schema16/17 checkpoint regressions remain green.
+
+Late begin disclosed: r4 code/test work began under the pending r3 review before the durable 2143 begin. PORT_ONLY; no native or whole-G5 claim. Optimization UNMEASURED.
 <!-- /re-report -->
