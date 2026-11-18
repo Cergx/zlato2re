@@ -1917,13 +1917,6 @@ class TestTkJourneyPanel(unittest.TestCase):
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
         pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
-        with mock.patch.object(input_play, 'play') as routed:
-            input_play.main(['--play', 'l1_3',
-                             '--resume-checkpoint', path])
-        routed_kwargs = routed.call_args.kwargs
-        self.assertIsNone(routed_kwargs.get('port_only_seed'))
-        self.assertEqual(routed_kwargs.get('resume_checkpoint_path'), path)
-        self.assertTrue(routed_kwargs.get('dialogue_pages'))
         created = []
         real_session = placed_terminal.PlacedTerminalSession
 
@@ -7444,10 +7437,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Go to selected actor')
             wait_page(16546)
             self.assertEqual(created[0].view['phrase_key'], 16546)
-            with self.assertRaises(placed_terminal.PlacedSessionRefused) as order:
-                created[0].walk_load_journey_position(
-                    os.path.join(out_dir, 'missing-c296.journey'))
+            real_read_payload = placed_terminal.placed_checkpoint.read_payload
+            with mock.patch.object(placed_terminal.placed_checkpoint,
+                                   'read_payload', wraps=real_read_payload) as reads:
+                with self.assertRaises(
+                        placed_terminal.PlacedSessionRefused) as order:
+                    created[0].walk_load_journey_position(
+                        os.path.join(out_dir, 'missing-c296.journey'))
             self.assertIn('page is open', str(order.exception))
+            self.assertEqual(reads.call_count, 0)
             pick(13649)
             self.assertEqual(created[0].view['phrase_key'], 12711)
             gate('before numeric advance')
@@ -7770,6 +7768,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             path_entry.delete(0, 'end')
             path_entry.insert(0, c296_saved)
             panel.update()
+            with open(c296_saved, 'wb') as stream:
+                stream.write(b'C296-SENTINEL')
             real_ledger = session.script_owners
             session.script_owners = {'L0.P741_priest1': {'QST_1_0_51': 1}}
             try:
@@ -7779,7 +7779,9 @@ class TestTkJourneyPanel(unittest.TestCase):
                     session.walk_save_journey_position(c296_saved)
             finally:
                 session.script_owners = real_ledger
-            self.assertFalse(os.path.isfile(c296_saved))
+            with open(c296_saved, 'rb') as stream:
+                self.assertEqual(stream.read(), b'C296-SENTINEL')
+            os.unlink(c296_saved)
             act('Save journey')
             c296_save_status = status()
             self.assertIn('Journey saved', c296_save_status)
@@ -7998,6 +8000,13 @@ class TestTkJourneyPanel(unittest.TestCase):
         sdb = Pak(os.path.join(base, 'sdb.pak'))
         scene = load_scene(levels, 'l1_3', levels, scripts, persons)
         pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        with mock.patch.object(input_play, 'play') as routed:
+            input_play.main(['--play', 'l1_3',
+                             '--resume-checkpoint', path])
+        routed_kwargs = routed.call_args.kwargs
+        self.assertIsNone(routed_kwargs.get('port_only_seed'))
+        self.assertEqual(routed_kwargs.get('resume_checkpoint_path'), path)
+        self.assertTrue(routed_kwargs.get('dialogue_pages'))
         created = []
         real_session = placed_terminal.PlacedTerminalSession
 

@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C296","revision":5,"review_baseline":2143,"N":2,"latest_review":"reviews/review-RE-C296-r4.md"} -->
+<!-- re-reports {"cycle_id":"RE-C296","revision":6,"review_baseline":2144,"N":1,"latest_review":"reviews/review-RE-C296-r5.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C296 r5/G5/N2 — bounded returned-journey persistence;
-baseline2139, review baseline2143; first2144, review by2145 before2146.
+RE-C296 r6/G5/N1 — bounded returned-journey persistence;
+baseline2139, review baseline2144; first2145, review by2145 before2146.
 
 <!-- re-start {"iteration": 2140, "iteration_id": "Iteration2140", "cycle_id": "RE-C296", "started_utc": "2026-11-18T12:16:36.841560+00:00"} -->
 
@@ -63,4 +63,16 @@ Late begin disclosed: r4 code/test work began under the pending r3 review before
 The focused route adds two controls: an open page refuses schema16 load before attempting a missing-file read, and the returned writer refuses a nonempty script ledger without creating a file. Wrong-file preimage bytes remain unchanged after refusal; valid bytes remain unchanged before retry; post-priest owner/committed/requests/diary equal the saved state. Focused run OK90.625s.
 
 Late begin disclosed: r5 work began under the pending r4 review before durable 2144 begin. PORT_ONLY; no native or whole-G5 claim. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2145, "iteration_id": "Iteration2145", "cycle_id": "RE-C296", "started_utc": "2026-11-18T13:53:44.452155+00:00"} -->
+
+<!-- re-report {"iteration": 2145, "iteration_id": "Iteration2145", "cycle_id": "RE-C296", "outcome": "completed", "body_sha256": "ab0d490ac186f0ef6f1d28232b4252daf02c09cd55bd99d86672c90f3bb9efa8"} -->
+# Iteration2145 — Graphical argv and scoped controls
+
+The argv routing assertion now runs inside the graphical startup method after the retained document is configured: `main(['--play','l1_3','--resume-checkpoint',doc])` calls `play` with no port-only seed, the exact resume path and nonempty dialogue pages; the same test then opens the real panel at l1_2/entry `L1_2_e_L1_1`/3750,2722, page-free, resumed, guardian3 (OK9.117s).
+
+The focused route adds the two remaining controls. With a page open, schema16 load refuses before reading the payload (`read_payload` call count0). A returned Save with a nonempty script ledger refuses while leaving pre-existing sentinel bytes exact. Wrong-file preimage bytes and valid bytes remain unchanged; post-priest owner/committed/requests/diary equal the saved state (OK90.415s). No product change in r6 beyond the r5 main routing.
+
+Late begin disclosed for r6 work under the pending r5 gate. PORT_ONLY; no native or whole-G5 claim. Optimization UNMEASURED.
 <!-- /re-report -->
