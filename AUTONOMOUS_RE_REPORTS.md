@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C290","revision":2,"review_baseline":2124,"N":3,"latest_review":"reviews/review-RE-C290-r1.md"} -->
+<!-- re-reports {"cycle_id":"RE-C290","revision":3,"review_baseline":2125,"N":2,"latest_review":"reviews/review-RE-C290-r2.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C290 r2/G2/N3 — fresh-opening dialogue admission;
-baseline2123; review baseline2124; next2125; review by2127 before2128.
+RE-C290 r3/G2/N2 — fresh-opening dialogue admission;
+baseline2123; review baseline2125; next2126; review by2127 before2128.
 
 <!-- re-start {"iteration": 2124, "iteration_id": "Iteration2124", "cycle_id": "RE-C290", "started_utc": "2026-11-17T23:46:37.253419+00:00"} -->
 
@@ -27,4 +27,16 @@ In two independent native runs the page detector returned False on the char-page
 `scripts\persons\l1_3.p1_kotar.scr` is 2458 bytes SHA256 `0fbfcdacff0d1af9755ff1c94042d389f93d5481ffc20da637d854c5a807295a` and contains no dialogue/say/message/page directive, so the packaged person script does not expose the auto-opening caller. No level caller was bound. The fresh port session remains page-free after `walk_enable()` and explicit `open()` produces pages16546/12711/15151; fresh entry/reply1/farewell tests remain 3 OK14.065s.
 
 Because the native caller and the equivalence of native world UI to the calculated panel remain unbound, no automatic opening was implemented and explicit/manual/loaded entry stays unchanged. Missing join: native fresh-opening caller and surface equivalence. Research-only; PORT_ONLY; UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2126, "iteration_id": "Iteration2126", "cycle_id": "RE-C290", "started_utc": "2026-11-18T00:05:02.085916+00:00"} -->
+
+<!-- re-report {"iteration": 2126, "iteration_id": "Iteration2126", "cycle_id": "RE-C290", "outcome": "partial", "body_sha256": "6f2b6dcc4f4ec05b4fdde9c00dc0edccac065796491999aba42bdeace81de5c9"} -->
+# Iteration2126 — Kotar caller census and execution limit
+
+An exhaustive package census found every `L1_3.P1_Kotar` reference in `levels.pak`/`scripts.pak`: the SEF `scr_dialog`, `core.scr`'s `RS_IsPersonExistsI` and `RS_StartDialog`, `init.scr`'s person-state/delete calls, and three dialogue-graph members. Only `core.scr` starts a Kotar dialogue, under `MainQuest==0`, `dialog1==0`, and Kotar/Hero existence, setting `dialog1=1` and calling `RS_StartDialog("L1_3.P1_Kotar","L1_1\L1_3.P1_Kotar.D1.age")`.
+
+`GoldenLand.exe` and `Client.dll` contain neither the Kotar actor string nor the dialogue key; `Server.dll` contains the `RS_StartDialog` symbol/string but no Kotar actor/key. The native fresh accept immediately yields the Kotar page, and with no other packaged or engine Kotar caller found this is consistent with the `core.scr` call executing. It remains an inference from caller census plus observed page; no native callstack or engine invocation was observed.
+
+Iteration966 already binds the same exact SEF/core call to the strict calculated consumer; its explicit **Start admitted Kotar** GUI smoke produced generation1 keys16546/13649 and remains PORT_ONLY. No product change was made: the intended admitted Kotar consumer is the explicit Start control, while the calculated journey panel is a distinct explicit surface. Remaining divergence is automatic native invocation versus explicit Start UI, not a page-identity mismatch. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->
