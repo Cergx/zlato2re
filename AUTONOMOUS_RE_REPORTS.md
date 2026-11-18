@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C296","revision":8,"review_baseline":2146,"N":1,"latest_review":"reviews/review-RE-C296-r7.md"} -->
+<!-- re-reports {"cycle_id":"RE-C296","revision":9,"review_baseline":2147,"N":1,"latest_review":"reviews/review-RE-C296-r8.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C296 r8/G5/N1 — bounded returned-journey persistence;
-baseline2139, review baseline2146; first2147, review by2147 before2148.
+RE-C296 r9/G5/N1 — bounded returned-journey persistence;
+baseline2139, review baseline2147; first2148, review by2148 before2149.
 
 <!-- re-start {"iteration": 2140, "iteration_id": "Iteration2140", "cycle_id": "RE-C296", "started_utc": "2026-11-18T12:16:36.841560+00:00"} -->
 
@@ -99,4 +99,16 @@ The real `input_play.main(['--play','l1_3','--resume-checkpoint',doc])` path now
 The focused route now performs the UI `Save journey` refusal only after a valid2912-byte returned file exists, with a nonempty ledger, and asserts those valid bytes are unchanged. It optionally loads a retained schema16 journey document after Restart and counts `read_payload` exactly once (level l1_2), complementing the open-page zero-read check. Run OK92.701s; artifact `c296-returned.json` SHA `da9b7eba…`.
 
 No product change in r8. PORT_ONLY; documents are env-supplied retained files; no native claim. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2148, "iteration_id": "Iteration2148", "cycle_id": "RE-C296", "started_utc": "2026-11-18T14:34:53.785107+00:00"} -->
+
+<!-- re-report {"iteration": 2148, "iteration_id": "Iteration2148", "cycle_id": "RE-C296", "outcome": "completed", "body_sha256": "aa35fda1b44782c946d092013dd65a7a0313f2ab74e78c05357a2a7ccba84a12"} -->
+# Iteration2148 — Product-read bytes and same-path retry
+
+The graphical argv test now wraps the product `read_payload`: during the real `main`→`play` launch it records four payload hashes, all `bd908ae2…`, exactly the retained document and the installed identity. Artifact `c296-graphical-startup.json` SHA `e1cdcb03…` carries the reader hashes, document and full installed inspect snapshot.
+
+The UI Save refusal now runs against the existing valid2912-byte file and preserves it; restoring the ledger and invoking Save immediately on the same path then succeeds with `Journey saved 2912 bytes…`. The schema16 success path records `read_payload` exactly once and persists `schema16_read_count=1` in `c296-returned.json` SHA `f9de327f…`. Graphical run OK8.848s; focused run OK92.481s.
+
+No product change in r9. PORT_ONLY; no native or whole-G5 claim. Optimization UNMEASURED.
 <!-- /re-report -->

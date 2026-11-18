@@ -7784,6 +7784,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('Journey save refused:', status())
             with open(c296_saved, 'rb') as stream:
                 self.assertEqual(stream.read(), c296_bytes)
+            act('Save journey')
+            immediate_save_status = status()
+            self.assertIn('Journey saved', immediate_save_status)
             c296_saved_payload = json.loads(c296_bytes)
             self.assertEqual(c296_saved_payload['schema'], 19)
             self.assertEqual(c296_saved_payload['profile'],
@@ -7916,12 +7919,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual((session.walker.x, session.walker.y),
                              (3354, 643))
             schema16 = os.environ.get('C296_SCHEMA16_DOC')
+            schema16_reads = 0
             if schema16:
                 real_read = placed_terminal.placed_checkpoint.read_payload
                 with mock.patch.object(placed_terminal.placed_checkpoint,
                                        'read_payload', wraps=real_read) as reads:
                     session.walk_load_journey_position(schema16)
-                self.assertEqual(reads.call_count, 1)
+                schema16_reads = reads.call_count
+                self.assertEqual(schema16_reads, 1)
                 self.assertEqual(session.level, 'l1_2')
                 act('Restart')
                 self.assertEqual(session.level, 'l1_3')
@@ -7943,6 +7948,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                            'load_status': c296_load_status,
                            'loaded_entry': c296_loaded_entry,
                            'loaded': c296_loaded,
+                           'immediate_save_status': immediate_save_status,
+                           'schema16_read_count': schema16_reads,
                            'startup_committed': startup_committed},
                           stream, ensure_ascii=False, sort_keys=True)
             panel.destroy()
@@ -7993,6 +8000,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         from automation.host_paths import resolve_host_path
         import input_play
         import placed_terminal
+        import placed_checkpoint
 
         path = os.environ.get('C296_RESUME_DOC')
         if not path:
@@ -8067,6 +8075,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                         'resumed': session.resumed,
                         'checkpoint_sha256': __import__('hashlib').sha256(
                             doc_bytes).hexdigest(),
+                        'reader_sha256': reader_hashes,
                         'document': doc,
                         'installed': installed,
                         'page': None if session.view is None
@@ -8090,11 +8099,21 @@ class TestTkJourneyPanel(unittest.TestCase):
                     with mock.patch.object(placed_terminal,
                                            'PlacedTerminalSession',
                                            side_effect=capture):
-                        input_play.main([
-                            '--play', 'l1_3',
-                            '--resume-checkpoint', path,
-                            '--checkpoint-path', os.path.join(
-                                _acquisition(), 'c296-graphical.json')])
+                        reader_hashes = []
+                        real_reader = placed_checkpoint.read_payload
+                        def record_read(read_path):
+                            payload = real_reader(read_path)
+                            reader_hashes.append(__import__('hashlib').sha256(
+                                payload).hexdigest())
+                            return payload
+                        with mock.patch.object(placed_checkpoint,
+                                               'read_payload',
+                                               side_effect=record_read):
+                            input_play.main([
+                                '--play', 'l1_3',
+                                '--resume-checkpoint', path,
+                                '--checkpoint-path', os.path.join(
+                                    _acquisition(), 'c296-graphical.json')])
         finally:
             tkinter.Tk.mainloop = original
         self.assertEqual(len(created), 1)
