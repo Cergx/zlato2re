@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C297","revision":4,"review_baseline":2151,"N":1,"latest_review":"reviews/review-RE-C297-r3.md"} -->
+<!-- re-reports {"cycle_id":"RE-C297","revision":5,"review_baseline":2152,"N":1,"latest_review":"reviews/review-RE-C297-r4.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C297 r4/G5/N1 — Load during an active selected exit approach;
-baseline2148, review baseline2151, first/review by2152 before2153.
+RE-C297 r5/G5/N1 — Load during an active selected exit approach;
+baseline2148, review baseline2152, first/review by2153 before2154.
 
 <!-- re-start {"iteration": 2149, "iteration_id": "Iteration2149", "cycle_id": "RE-C297", "started_utc": "2026-11-18T14:51:59.919348+00:00"} -->
 
@@ -45,4 +45,14 @@ Artifact `c297-exit-load.json` SHA `f84c5e80…`; run OK116.621s. Test-only r3; 
 The retry invokes the actual Load button and immediately queries Tk's `after info` for the retry-boundary id before any `panel.update()`. The query raises `TclError`, proving the route timer is gone rather than having fired on a stopped token. Artifact `c297-exit-load.json` SHA `ddcd0871…` records `timer_cancelled_before_pump=true`, one `stop`/`loaded`, index31→62 with no further step past the bound, immediate full diary/owner/committed/request progress and post-priest equality. Run OK116.584s.
 
 Test-only r4; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2153, "iteration_id": "Iteration2153", "cycle_id": "RE-C297", "started_utc": "2026-11-18T15:55:31.032930+00:00"} -->
+
+<!-- re-report {"iteration": 2153, "iteration_id": "Iteration2153", "cycle_id": "RE-C297", "outcome": "completed", "body_sha256": "edd57e481b085cd64e10e4fd929774f157fff12763f72344807ca2477a290bc6"} -->
+# Iteration2153 — Live timer sample and stopped baseline
+
+After gating/pumping, the live route `after_id` is sampled and confirmed pending via `after info`. The actual Load button is then invoked without a pump; the same id is immediately absent (`TclError`), with `timer_cancelled_before_pump=true`. One `stop`/`loaded` remains; index31→62 and no further step past the old bound. The stopped schema16 snapshot equals immediate and post-priest progress for owner/committed/requests/diary/rows. The displaced C296 returned-document control is restored after C297 evidence and reloads `L1_2_e_L1_1`/3750,2722.
+
+Artifact `c297-exit-load.json` SHA `5689c6af…`; run OK116.542s. Test-only r5; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
 <!-- /re-report -->

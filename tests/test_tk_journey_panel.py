@@ -7535,6 +7535,17 @@ class TestTkJourneyPanel(unittest.TestCase):
                                                       'endpoint', 'index')},
                                'after_priest': snapshot()},
                               stream, ensure_ascii=False, sort_keys=True)
+                # Restore the displaced C296 startup-document control.
+                act('Restart')
+                self.assertEqual(session.level, 'l1_3')
+                path_entry.delete(0, 'end')
+                path_entry.insert(0, c296_saved)
+                panel.update()
+                act('Load journey')
+                self.assertIn('Journey loaded from', status())
+                self.assertEqual(dict(session.entry_point or {}), c296_entry)
+                self.assertEqual((session.walker.x, session.walker.y),
+                                 (3750, 2722))
                 panel.destroy()
                 root.destroy()
                 return
@@ -7933,6 +7944,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(session.level, 'l1_2')
                 self.assertEqual(dict(session.entry_point or {})['name'],
                                  'L1_2_e_L1_3')
+                stopped_loaded = snapshot()
                 schema16_xy = (session.walker.x, session.walker.y)
                 gate('before C297 exit approach')
                 _choose_exit(panel, 'tg_exit_L1_1.scr')
@@ -8000,9 +8012,12 @@ class TestTkJourneyPanel(unittest.TestCase):
                 # Retry the identical file while still MOVING, invoking the
                 # actual control without pumping Tk before the timer check.
                 gate('before C297 exit-approach load retry')
+                live_after_id = token['after_id']
+                self.assertIsNotNone(live_after_id)
+                self.assertTrue(panel.tk.call('after', 'info', live_after_id))
                 find_button(panel, 'Load journey').invoke()
                 with self.assertRaises(tkinter.TclError):
-                    panel.tk.call('after', 'info', retry_after_id)
+                    panel.tk.call('after', 'info', live_after_id)
                 timer_cancelled_immediately = True
                 panel.update()
                 c297_load_status = status()
@@ -8014,6 +8029,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertIsNone(token['after_id'])
                 self.assertEqual(token.get('reason'), 'loaded')
                 loaded_immediate = snapshot()
+                for key in ('current_owner', 'committed_overrides',
+                            'quest_requests', 'calculated_diary',
+                            'calculated_diary_rows'):
+                    self.assertEqual(loaded_immediate.get(key),
+                                     stopped_loaded.get(key), key)
                 self.assertEqual(
                     [row['key'] for row in
                      loaded_immediate['calculated_diary_rows']], [482])
@@ -8053,6 +8073,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                                'retry_after_id': retry_after_id,
                                'timer_cancelled_before_pump':
                                    timer_cancelled_immediately,
+                               'live_after_id': live_after_id,
+                               'stopped_loaded': stopped_loaded,
                                'loaded_immediate': loaded_immediate,
                                'xy_before_fault': load_before['xy'],
                                'entry': dict(session.entry_point or {}),
