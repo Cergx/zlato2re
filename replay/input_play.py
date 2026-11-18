@@ -6599,7 +6599,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         session = journey_panel['session']
         if session is None:
             return
-        if (journey_panel.get('motion') or {}).get('state') == 'MOVING':
+        active_motion = journey_panel.get('motion') or {}
+        moving = active_motion.get('state') == 'MOVING'
+        if moving and active_motion.get('kind') != 'exit':
             journey_panel['status'].configure(
                 text='Journey load refused: stop the active ground route first')
             return
@@ -6658,6 +6660,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey load refused: %s' % exc)
             return
+        if moving and active_motion.get('kind') == 'exit':
+            journey_retire_token(active_motion, 'loaded')
         journey_panel['status'].configure(
             text='Journey loaded from %s' % path)
 

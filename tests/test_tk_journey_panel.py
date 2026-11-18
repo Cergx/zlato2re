@@ -7921,15 +7921,114 @@ class TestTkJourneyPanel(unittest.TestCase):
             schema16 = os.environ.get('C296_SCHEMA16_DOC')
             schema16_reads = 0
             if schema16:
+                path_entry.delete(0, 'end')
+                path_entry.insert(0, schema16)
+                panel.update()
                 real_read = placed_terminal.placed_checkpoint.read_payload
                 with mock.patch.object(placed_terminal.placed_checkpoint,
                                        'read_payload', wraps=real_read) as reads:
-                    session.walk_load_journey_position(schema16)
+                    act('Load journey')
                 schema16_reads = reads.call_count
-                self.assertEqual(schema16_reads, 1)
+                self.assertEqual(schema16_reads, 2)
                 self.assertEqual(session.level, 'l1_2')
-                act('Restart')
-                self.assertEqual(session.level, 'l1_3')
+                self.assertEqual(dict(session.entry_point or {})['name'],
+                                 'L1_2_e_L1_3')
+                schema16_xy = (session.walker.x, session.walker.y)
+                gate('before C297 exit approach')
+                _choose_exit(panel, 'tg_exit_L1_1.scr')
+                act('Approach selected exit')
+                deadline = time.monotonic() + 60.0
+                while (time.monotonic() < deadline
+                       and (panel.journey_motion or {}).get('index', 0) == 0):
+                    panel.update()
+                    time.sleep(0.02)
+                token = panel.journey_motion
+                self.assertEqual(token['state'], 'MOVING')
+                self.assertIsNotNone(token['after_id'])
+                self.assertGreater(token['index'], 0)
+                self.assertNotEqual((session.walker.x, session.walker.y),
+                                    schema16_xy)
+                load_before = {'index': token['index'],
+                               'xy': [session.walker.x, session.walker.y],
+                               'after_id': token['after_id']}
+                with open(schema16, 'rb') as stream:
+                    schema16_bytes = stream.read()
+                real_compose = input_play.compose
+                fault = {'count': 0}
+                def fail_load_once(*args, **kwargs):
+                    if fault['count'] == 0:
+                        fault['count'] += 1
+                        input_play.compose = real_compose
+                        raise OSError('injected C297 exit-approach load failure')
+                    return real_compose(*args, **kwargs)
+                with mock.patch.object(input_play, 'compose',
+                                       side_effect=fail_load_once):
+                    act('Load journey')
+                self.assertEqual(fault['count'], 1)
+                self.assertIs(input_play.compose, real_compose)
+                fault_status = status()
+                self.assertIn('injected C297 exit-approach load failure',
+                              fault_status)
+                self.assertIs(panel.journey_motion, token)
+                self.assertEqual(token['state'], 'MOVING')
+                self.assertEqual(token['index'], load_before['index'])
+                self.assertEqual(token['after_id'], load_before['after_id'])
+                self.assertEqual((session.walker.x, session.walker.y),
+                                 tuple(load_before['xy']))
+                with open(schema16, 'rb') as stream:
+                    self.assertEqual(stream.read(), schema16_bytes)
+                # The untouched token legitimately advances one callback.
+                deadline = time.monotonic() + 3.0
+                while (time.monotonic() < deadline
+                       and token['index'] == load_before['index']):
+                    panel.update()
+                    time.sleep(0.02)
+                self.assertGreater(token['index'], load_before['index'])
+                # Retry the identical file while still MOVING.
+                act('Load journey')
+                c297_load_status = status()
+                self.assertIn('Journey loaded from', c297_load_status)
+                self.assertEqual(session.level, 'l1_2')
+                self.assertEqual(dict(session.entry_point or {})['name'],
+                                 'L1_2_e_L1_3')
+                self.assertEqual(token['state'], 'STOPPED')
+                self.assertIsNone(token['after_id'])
+                self.assertEqual(token.get('reason'), 'loaded')
+                self.assertEqual([event['event'] for event in token['events']]
+                                 .count('stop'), 1)
+                stopped_index = token['index']
+                deadline = time.monotonic() + 1.5
+                while time.monotonic() < deadline:
+                    panel.update()
+                    time.sleep(0.02)
+                self.assertEqual(token['index'], stopped_index)
+                self.assertEqual(session.level, 'l1_2')
+                gate('before C297 priest selection')
+                _choose_actor(panel, 'P741_priest1')
+                act('Go to selected actor')
+                wait_page(5224)
+                self.assertEqual(session.view['phrase_key'], 5224)
+                pick(session.view['selectable_keys'][0])
+                self.assertIsNone(session.view)
+                with open(os.path.join(out_dir, 'c297-exit-load.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump({'fault_status': fault_status,
+                               'load_status': c297_load_status,
+                               'fault_index': load_before['index'],
+                               'retired_index': stopped_index,
+                               'xy_before_fault': load_before['xy'],
+                               'entry': dict(session.entry_point or {}),
+                               'stop_events': [event for event in token['events']
+                                               if event['event'] == 'stop'],
+                               'owner': snapshot()['current_owner'],
+                               'committed': session.committed,
+                               'requests': session.quest_requests,
+                               'diary': [root.key for root in
+                                         session.calculated_diary.roots]},
+                              stream, ensure_ascii=False, sort_keys=True)
+                panel.destroy()
+                root.destroy()
+                return
             # The startup resume entry point delegates the same document.
             startup_committed = session.walk_load_journey_position(c296_saved)
             self.assertEqual(startup_committed, session.committed)
