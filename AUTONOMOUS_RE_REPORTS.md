@@ -40,3 +40,15 @@ An exhaustive package census found every `L1_3.P1_Kotar` reference in `levels.pa
 
 Iteration966 already binds the same exact SEF/core call to the strict calculated consumer; its explicit **Start admitted Kotar** GUI smoke produced generation1 keys16546/13649 and remains PORT_ONLY. No product change was made: the intended admitted Kotar consumer is the explicit Start control, while the calculated journey panel is a distinct explicit surface. Remaining divergence is automatic native invocation versus explicit Start UI, not a page-identity mismatch. PORT_ONLY; UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2127, "iteration_id": "Iteration2127", "cycle_id": "RE-C290", "started_utc": "2026-11-18T00:06:10.954563+00:00"} -->
+
+<!-- re-report {"iteration": 2127, "iteration_id": "Iteration2127", "cycle_id": "RE-C290", "outcome": "partial", "body_sha256": "815d3a846123228127fbb24bddeb6f4a671df0dd6beba786aee76c09c5923a32"} -->
+# Iteration2127 — Current admitted-consumer exposure check
+
+An adapted real viewer smoke launched `--play l1_3` and attempted `Start admitted Kotar`; the button lookup found zero matches. `input_play.py` creates that button only when `movement is None and not calculated_journey_available`; for l1_3 with levels the calculated journey path is available, so the current viewer exposes the journey panel instead. The retained iteration966 explicit Start smoke is therefore historical and does not represent the current l1_3 entry surface.
+
+The fresh terminal session still opens pages16546/12711/15151 explicitly and passes the fresh entry/reply/farewell tests. `core.scr` remains the bound Kotar caller, with native page consistent with its execution but not callstack-proven. Auto-opening the calculated journey panel would invent a current UI admission, so no product change was made.
+
+Missing join: the current admitted/automatic fresh-start consumer surface under the calculated journey condition. Research-only; the viewer probe failed on the absent button, so no screenshot. PORT_ONLY; UNMEASURED.
+<!-- /re-report -->
