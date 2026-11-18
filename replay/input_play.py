@@ -6051,6 +6051,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Journey exit approach (PORT_ONLY) refused arrival: %s'
                 % motion['reason'])
             return False
+        source_state = session._snapshot_transition()
+        source_state.update({
+            'level': session.level,
+            'walk_scene': session.walk_scene,
+            'walker': session.walker,
+        })
         try:
             session.walk_exit_select(exit_choice['script'],
                                      int(exit_choice['point'][0]),
@@ -6066,13 +6072,31 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return False
         motion['state'] = 'REACHED'
         motion['after_id'] = None
+        try:
+            prepare_journey_panel()
+        except Exception as exc:
+            session._restore_transition(source_state)
+            motion['reason'] = str(exc)
+            motion.setdefault('events', []).append({
+                'event': 'exit_handoff_refused',
+                'stage': 'destination_preparation',
+                'target': exit_choice.get('target'),
+                'level': session.level,
+                'xy': [session.walker.x, session.walker.y],
+                'error': str(exc)})
+            journey_panel['status'].configure(
+                text='Journey exit approach (PORT_ONLY) destination '
+                'preparation refused at %s x=%d y=%d: %s; the source '
+                'endpoint is retained and the same exit can be approached '
+                'again' % (session.level, session.walker.x, session.walker.y,
+                           exc))
+            return False
         motion.setdefault('events', []).append({
             'event': 'exit_handoff', 'target': exit_choice.get('target'),
             'level': session.level,
             'xy': [session.walker.x, session.walker.y]})
         journey_panel['ground_goal'] = None
         journey_panel['window'].ground_goal = None
-        prepare_journey_panel()
         journey_panel['status'].configure(
             text='Journey exit approach (PORT_ONLY) handed off target=%s '
             'script=%s' % (exit_choice.get('target'),

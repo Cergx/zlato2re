@@ -7595,6 +7595,148 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([(row['reference'], row['amount'])
                               for row in bracelets], [(1019, 1)])
             self.assertEqual(session.calculated_diary.roots[0].key, 482)
+            # C295: fail the first destination compose on the l1_2->l1_1
+            # scheduled Approach, retain the source endpoint, then retry.
+            gate('before C295 exit selection')
+            _choose_exit(panel, 'tg_exit_L1_1.scr')
+            if os.environ.get('C295_NORMAL') == '1':
+                act('Approach selected exit')
+                deadline = time.monotonic() + 90.0
+                while time.monotonic() < deadline and session.level != 'l1_1':
+                    panel.update()
+                    time.sleep(0.02)
+                self.assertEqual(session.level, 'l1_1')
+                normal_events = [event['event']
+                                 for event in panel.journey_motion['events']]
+                self.assertEqual(normal_events.count('exit_handoff'), 1)
+                gate('before C295 normal guardian selection')
+                _choose_actor(panel, 'L1_1.P389_Crying_Guardian')
+                act('Go to selected actor')
+                wait_page(2237)
+                self.assertEqual(session.view['phrase_key'], 2237)
+                pick(2238)
+                self.assertEqual(
+                    session.committed.get('CryindgGuard_povtor'), 3.0)
+                bracelets = [row for row in session._inventory_rows()
+                             if row['reference'] == 1019]
+                self.assertEqual([(row['reference'], row['amount'])
+                                  for row in bracelets], [(1019, 1)])
+                with open(os.path.join(out_dir, 'c295-normal.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump({'events': normal_events,
+                               'guardian_page': 2237,
+                               'committed': session.committed,
+                               'after_guardian': snapshot()},
+                              stream, ensure_ascii=False, sort_keys=True)
+                panel.destroy()
+                root.destroy()
+                return
+            c295_fault = {'count': 0, 'photo': None, 'pixels': None,
+                          'motion': None, 'level': None}
+            real_c295_compose = input_play.compose
+
+            def fail_destination(*args, **kwargs):
+                if session.level == 'l1_1' and c295_fault['count'] == 0:
+                    c295_fault['count'] += 1
+                    c295_fault['photo'] = panel.winfo_children()[0].image
+                    c295_fault['pixels'] = ImageTk.getimage(
+                        c295_fault['photo']).convert('RGBA').tobytes()
+                    c295_fault['motion'] = dict(panel.journey_motion)
+                    c295_fault['level'] = session.level
+                    input_play.compose = real_c295_compose
+                    raise OSError('injected C295 destination preparation failure')
+                return real_c295_compose(*args, **kwargs)
+
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_destination):
+                act('Approach selected exit')
+                deadline = time.monotonic() + 90.0
+                while c295_fault['count'] == 0 and time.monotonic() < deadline:
+                    panel.update()
+                    time.sleep(0.02)
+            self.assertEqual(c295_fault['count'], 1)
+            if os.environ.get('C295_DEFECT') == '1':
+                self.assertEqual(session.level, 'l1_1')
+                self.assertIsNone(session.view)
+                self.assertIs(panel.winfo_children()[0].image,
+                              c295_fault['photo'])
+                self.assertTrue(callback_errors)
+                defect_events = [event['event']
+                                 for event in c295_fault['motion']['events']]
+                self.assertIn('exit_handoff', defect_events)
+                act('Approach selected exit')
+                defect_retry = status()
+                with open(os.path.join(out_dir, 'c295-defect.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump({'retry_status': defect_retry,
+                               'callback_errors': callback_errors,
+                               'events': defect_events,
+                               'level': session.level,
+                               'view': session.view},
+                              stream, ensure_ascii=False, sort_keys=True)
+                root.report_callback_exception = old_report
+                panel.destroy()
+                root.destroy()
+                return
+            self.assertIs(input_play.compose, real_c295_compose)
+            self.assertEqual(session.level, 'l1_2')
+            self.assertIs(panel.winfo_children()[0].image,
+                          c295_fault['photo'])
+            self.assertEqual(ImageTk.getimage(
+                panel.winfo_children()[0].image).convert('RGBA').tobytes(),
+                c295_fault['pixels'])
+            self.assertEqual(panel.journey_motion['state'], 'REACHED')
+            self.assertIsNone(panel.journey_motion['after_id'])
+            c295_events = [event['event']
+                           for event in panel.journey_motion['events']]
+            self.assertNotIn('exit_handoff', c295_events)
+            self.assertIn('exit_handoff_refused', c295_events)
+            self.assertEqual(callback_errors, [])
+            c295_status = status()
+            self.assertIn('destination preparation refused', c295_status)
+            self.assertIn('source endpoint is retained', c295_status)
+            self.assertEqual((session.walker.x, session.walker.y),
+                             tuple(c295_fault['motion']['endpoint']))
+            self.assertTrue(any(event['event'] == 'step'
+                                for event in c295_fault['motion']['events']))
+            before_retry = (session.level, session.walker.x, session.walker.y)
+            act('Approach selected exit')
+            deadline = time.monotonic() + 90.0
+            while time.monotonic() < deadline and session.level != 'l1_1':
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(session.level, 'l1_1')
+            self.assertEqual([event['event']
+                              for event in panel.journey_motion['events']]
+                             .count('exit_handoff'), 1)
+            self.assertNotEqual(before_retry, (session.level,
+                                              session.walker.x,
+                                              session.walker.y))
+            gate('before C295 guardian selection')
+            _choose_actor(panel, 'L1_1.P389_Crying_Guardian')
+            act('Go to selected actor')
+            wait_page(2237)
+            self.assertEqual(session.view['phrase_key'], 2237)
+            self.assertIn(2238, session.view['selectable_keys'])
+            pick(2238)
+            self.assertEqual(session.committed.get('CryindgGuard_povtor'), 3.0)
+            self.assertIsNone(session.view)
+            bracelets = [row for row in session._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+            self.assertEqual(session.committed.get('Kotar_povtor'), 1.0)
+            with open(os.path.join(out_dir, 'c295-repaired.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump({'fault_status': c295_status,
+                           'source_level': 'l1_2',
+                           'source_xy': list(before_retry[1:]),
+                           'events': c295_events,
+                           'callback_errors': callback_errors,
+                           'guardian_page': 2237,
+                           'committed': session.committed,
+                           'after_guardian': snapshot()},
+                          stream, ensure_ascii=False, sort_keys=True)
             root.report_callback_exception = old_report
             with open(os.path.join(out_dir, 'c294-repaired.json'), 'w',
                       encoding='utf-8') as stream:
