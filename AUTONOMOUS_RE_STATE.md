@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2139
-- Current NEXT: **RE-C295 r2/G4/N1 — iteration2139 COMPLETED: same-run refusal-vs-arrival receiver equality for owner/committed/requests/diary; refusal source3954,2647 no handoff; arrival one handoff before guardian. Repaired55.084s. Review by2139. PORT_ONLY.**
+- Current NEXT: **RE-C296 r1/G5/N3 — first iteration2140, review by2142. Save/resume the earned L1_2_e_L1_1 return at312,302/player3750,2722 with guardian3 and carried Kotar/diary, then continue with actual priest; existing forward/guardian profiles unchanged, wrong-entry refusal, Load-prep fault/retry, startup resume; PORT_ONLY.**
+- Iteration record: **RE-C295 CLOSED COMPLETED (PORT_ONLY; starts2138–2139; reporter acknowledged).** Destination-prep refusal retains source endpoint/receiver; same Approach one handoff/guardian; normal route verified. Successor C296 activated.
 - Iteration record: **Iteration2139 COMPLETED (RE-C295 r2/G4; cycle2/10).** Receiver join at refusal/arrival; test-only. PORT_ONLY.
 - Iteration record: **Iteration2138 COMPLETED (RE-C295 r1/G4; cycle1/10; late begin disclosed).** Scheduled exit destination boundary repaired; normal path verified. PORT_ONLY.
 - Iteration record: **Iteration2137 COMPLETED (RE-C294 r2/G2; cycle2/10).** Normal positive-step arrival verified; test-only. PORT_ONLY.
