@@ -7950,7 +7950,12 @@ class TestTkJourneyPanel(unittest.TestCase):
                                     schema16_xy)
                 load_before = {'index': token['index'],
                                'xy': [session.walker.x, session.walker.y],
-                               'after_id': token['after_id']}
+                               'after_id': token['after_id'],
+                               'snapshot': snapshot(),
+                               'pixels': ImageTk.getimage(
+                                   panel.winfo_children()[0].image
+                               ).convert('RGBA').tobytes(),
+                               'exit_choice': getattr(panel, 'journey_exit_choice', None)}
                 with open(schema16, 'rb') as stream:
                     schema16_bytes = stream.read()
                 real_compose = input_play.compose
@@ -7975,6 +7980,12 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(token['after_id'], load_before['after_id'])
                 self.assertEqual((session.walker.x, session.walker.y),
                                  tuple(load_before['xy']))
+                self.assertEqual(snapshot(), load_before['snapshot'])
+                self.assertEqual(ImageTk.getimage(
+                    panel.winfo_children()[0].image).convert('RGBA').tobytes(),
+                    load_before['pixels'])
+                self.assertEqual(getattr(panel, 'journey_exit_choice', None),
+                                 load_before['exit_choice'])
                 with open(schema16, 'rb') as stream:
                     self.assertEqual(stream.read(), schema16_bytes)
                 # The untouched token legitimately advances one callback.
@@ -7994,6 +8005,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(token['state'], 'STOPPED')
                 self.assertIsNone(token['after_id'])
                 self.assertEqual(token.get('reason'), 'loaded')
+                with self.assertRaises(tkinter.TclError):
+                    panel.tk.call('after', 'info', load_before['after_id'])
                 self.assertEqual([event['event'] for event in token['events']]
                                  .count('stop'), 1)
                 stopped_index = token['index']
@@ -8024,7 +8037,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                                'committed': session.committed,
                                'requests': session.quest_requests,
                                'diary': [root.key for root in
-                                         session.calculated_diary.roots]},
+                                         session.calculated_diary.roots],
+                               'diary_rows': snapshot()['calculated_diary_rows'],
+                               'diary_children': [
+                                   list(root.children) for root in
+                                   session.calculated_diary.roots]},
                               stream, ensure_ascii=False, sort_keys=True)
                 panel.destroy()
                 root.destroy()

@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C297","revision":1,"review_baseline":2148,"N":3,"latest_review":"reviews/review-RE-C296-r9-close.md"} -->
+<!-- re-reports {"cycle_id":"RE-C297","revision":2,"review_baseline":2149,"N":2,"latest_review":"reviews/review-RE-C297-r1.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C297 r1/G5/N3 — Load during an active selected exit approach;
-baseline/review baseline2148, first2149, review by2151 before2152.
+RE-C297 r2/G5/N2 — Load during an active selected exit approach;
+baseline2148, review baseline2149, next2150, review by2151 before2152.
 
 <!-- re-start {"iteration": 2149, "iteration_id": "Iteration2149", "cycle_id": "RE-C297", "started_utc": "2026-11-18T14:51:59.919348+00:00"} -->
 
@@ -15,4 +15,14 @@ A valid schema16 forward l1_2 file was loaded through the panel; `tg_exit_L1_1.s
 `journey_load` now allows MOVING only for an `exit` token; other kinds keep the refusal. A one-shot compose failure during Load while MOVING restored the real callable before raising, left the status refusal, same token/index31/`after_id`/XY3954,847 and identical file bytes. The untouched token advanced to index62 on its next callback. The identical retry, still MOVING, installed schema16 entry `L1_2_e_L1_3` at Player3846,583, retired that token once with reason `loaded`, and no further step or l1_1 handoff occurred past the old deadline. Actual priest page5224 reply was consumed; owner812/1000+1019/1, Kotar1/MainQuest1, two requests and diary482 remained. Artifact `c297-exit-load.json` SHA `d3b04b8d…`.
 
 Pre-change run OK96.032s; fixed run OK117.024s. PORT_ONLY; C285 fixture reused; no native or whole-G5 claim. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2150, "iteration_id": "Iteration2150", "cycle_id": "RE-C297", "started_utc": "2026-11-18T15:19:34.327928+00:00"} -->
+
+<!-- re-report {"iteration": 2150, "iteration_id": "Iteration2150", "cycle_id": "RE-C297", "outcome": "completed", "body_sha256": "ed69d64328ffbfbc37f6ef595a18e7f14b74f2d0e23851124090a244d3ca914f"} -->
+# Iteration2150 — Refusal frame and callback retirement joins
+
+The exit-approach Load fault now compares the complete inspect snapshot, the RGBA image bytes and the selected exit choice before/after the refusal, along with the same token, `after_id`, index31 and XY3954,847; all are unchanged and the valid file bytes match. After the token advances to index62, the retry loads `L1_2_e_L1_3` at3846,583 and Tk's `after info` for the old id raises `TclError`, proving the pending callback was removed. There is exactly one `stop` event with reason `loaded`, no further index change and no l1_1 handoff. Diary rows include key482, title `Дорога в Марвию`, and child483; owner/committed/requests and priest5224 reply remain.
+
+Artifact `c297-exit-load.json` SHA `a0440f28…`; fixed run OK116.955s. Test-only r2; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
 <!-- /re-report -->
