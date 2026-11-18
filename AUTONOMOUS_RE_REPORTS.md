@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C291","revision":3,"review_baseline":2129,"N":3,"latest_review":"reviews/review-RE-C291-r2.md"} -->
+<!-- re-reports {"cycle_id":"RE-C291","revision":4,"review_baseline":2130,"N":3,"latest_review":"reviews/review-RE-C291-r3.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C291 r3/G2/N3 — scheduled actor replacement safety;
-baseline2127; review baseline2129; next2130; review by2132 before2133.
+RE-C291 r4/G2/N3 — scheduled actor replacement safety;
+baseline2127; review baseline2130; next2131; review by2133 before2134.
 
 <!-- re-start {"iteration": 2128, "iteration_id": "Iteration2128", "cycle_id": "RE-C291", "started_utc": "2026-11-18T00:28:43.096465+00:00"} -->
 
@@ -39,4 +39,16 @@ The viewer test wrapped the actual `window.after`/`after_cancel` calls and recor
 The replacement route scheduled its own 1200ms callback, due1.196s after its start; that callback ran at1.199s and its first step appeared at2.52s, with index53 in the sampled timeline. This joins actual scheduling, Go invocation/publication, cancellation, and callback/step execution across the old due boundary. No stale callback advanced the replacement and no double progression was observed; the C277 risk is refuted at the exercised viewer scope. No product change was made, and actor arrival/offered page, Stop, failed replacement and fresh Restart remained intact.
 
 Timing: `c291-timing.json` SHA256 `4132873200a29463d66cdf000a5ff985d505ed9e7b01eb92a62380c608e380c0`; stages SHA256 `20d11b5d268d597f6a0b520f04f9cf1ad50fca0d373a8649910c00c7d793b6d6`. One held journey OK529.050s. PORT_ONLY viewer; the synchronous planning delay is recorded, and no native timing claim is made. UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2131, "iteration_id": "Iteration2131", "cycle_id": "RE-C291", "started_utc": "2026-11-18T07:45:32.234102+00:00"} -->
+
+<!-- re-report {"iteration": 2131, "iteration_id": "Iteration2131", "cycle_id": "RE-C291", "outcome": "completed", "body_sha256": "5b2a3ac63a3c5168323f5528bf4b33a38207eeff1de4365929fd1cfaa1fb568e"} -->
+# Iteration2131 — Exact Go/callback/step timing join
+
+The Tk `after`/`after_cancel` wrapper recorded the old ground callback `after#78`: 1200ms scheduled, due1.197s after the index1 sample. The Go button handler entry was recorded at0.005s after index1, before that due, and its synchronous publication returned at1.747s. Cancellation of `after#78` was recorded at1.747s; the old callback never ran, the old token was `STOPPED`/`retargeted` with `after_id=None`, and its three events remained unchanged. The old replacement index at the deadline was0.
+
+The replacement route scheduled its own 1200ms callback due1.196s after its start; the callback ran at1.211s and completed its first 53-step chunk at2.488s. The sampled timeline showed index53 at2.491s and106 at5.002s. This exactly joins Go handler entry, old due/cancellation, callback execution and replacement step completion. No stale callback advanced the replacement and no double progression was observed; the C277 risk is refuted at the exercised viewer scope. No product change was made.
+
+Timing: `c291-timing.json` SHA256 `003f60e093dd81970aa0d36d554169a89c041954612a60723c4aee67770ca238`; stages SHA256 `aa18ab92a2c2cf5494be50d9837cdf662106e7bc15203a2496e0a55463b928d3`. One held journey OK524.617s. PORT_ONLY viewer; handler return after the wall-clock due is recorded, not hidden; no native timing claim. UNMEASURED.
 <!-- /re-report -->

@@ -6580,7 +6580,13 @@ class TestTkJourneyPanel(unittest.TestCase):
                 if func is not None:
                     def wrapped(*callback_args):
                         record['ran'] = time.monotonic()
-                        return func(*callback_args)
+                        motion = panel.journey_motion
+                        record['index_before'] = motion.get('index') if motion else None
+                        result = func(*callback_args)
+                        record['done'] = time.monotonic()
+                        motion = panel.journey_motion
+                        record['index_after'] = motion.get('index') if motion else None
+                        return result
                     ident = c291_real_after(ms, wrapped, *args)
                 else:
                     ident = c291_real_after(ms, *args)
@@ -6607,8 +6613,13 @@ class TestTkJourneyPanel(unittest.TestCase):
                                  if c291_old_schedule else None)
             c291_go_start = time.monotonic()
             choose_actor()
+            gate('before C291 exact Go invocation')
+            c291_go_button = find_button(panel, 'Go to selected actor')
+            self.assertIsNotNone(c291_go_button)
             c291_go_act_start = time.monotonic()
-            act('Go to selected actor')
+            c291_go_button.invoke()
+            c291_go_invoked = time.monotonic()
+            panel.update()
             c291_go_done = time.monotonic()
             wait_status('Journey actor moving')
             c291_actor = panel.journey_motion
@@ -6628,7 +6639,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             c291_old_index_at_deadline = None
             c291_first_step_at = None
             c291_sample_until = max(c291_old_deadline + 0.2,
-                                    c291_new_schedule['due'] + 0.5)
+                                    c291_new_schedule['due'] + 0.5,
+                                    c291_new_start + 4.0)
             while time.monotonic() < c291_sample_until:
                 panel.update()
                 now = time.monotonic()
@@ -6647,22 +6659,35 @@ class TestTkJourneyPanel(unittest.TestCase):
                              c291_retired_events)
             self.assertIs(panel.journey_motion, c291_actor)
             self.assertIn(c291_actor['state'], ('MOVING', 'REACHED'))
-            self.assertIsNotNone(c291_first_step_at)
+            c291_step_record = next(
+                (record for record in c291_after_records.values()
+                 if record.get('due', 0) >= c291_new_start - 0.01
+                 and (record.get('index_after') or 0) > 0), None)
+            self.assertIsNotNone(c291_step_record)
+            c291_first_step_at = c291_step_record['done']
             self.assertGreaterEqual(
                 round(c291_first_step_at - c291_new_schedule['due'], 3), -0.05)
             self.assertIn(c291_old_after,
                           [entry['id'] for entry in c291_cancels])
             self.assertNotIn('ran', c291_old_schedule)
-            invoked_before_deadline = c291_go_act_start < c291_old_deadline
+            entered_before_deadline = (c291_go_act_start
+                                       < c291_old_deadline)
+            returned_before_deadline = (c291_go_invoked
+                                        < c291_old_deadline)
             completed_before_deadline = c291_go_done < c291_old_deadline
-            if invoked_before_deadline:
+            if entered_before_deadline:
                 self.assertEqual(c291_old_index_at_deadline, 0)
             c291_timing = {
                 'old_after_id': c291_old_after,
-                'go_invoked_before_deadline': invoked_before_deadline,
+                'go_entered_before_deadline': entered_before_deadline,
+                'go_returned_before_deadline': returned_before_deadline,
                 'go_completed_before_deadline': completed_before_deadline,
                 'go_start_after_index1_s': round(
                     c291_go_start - c291_index1_at, 3),
+                'go_act_start_after_index1_s': round(
+                    c291_go_act_start - c291_index1_at, 3),
+                'go_invoked_after_index1_s': round(
+                    c291_go_invoked - c291_index1_at, 3),
                 'go_done_after_index1_s': round(
                     c291_go_done - c291_index1_at, 3),
                 'deadline_after_index1_s': 1.2,
@@ -6671,6 +6696,9 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'old_index_at_deadline': c291_old_index_at_deadline,
                 'first_step_after_new_start_s': round(
                     c291_first_step_at - c291_new_start, 3),
+                'first_step_index_after': c291_step_record['index_after'],
+                'first_step_callback_ran_after_new_start_s': round(
+                    c291_step_record['ran'] - c291_new_start, 3),
                 'timeline': c291_timeline,
                 'old_schedule_ms': c291_old_schedule['ms'],
                 'old_schedule_due_offset_s': round(
