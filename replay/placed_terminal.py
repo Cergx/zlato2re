@@ -1504,10 +1504,13 @@ class PlacedTerminalSession(PlacedSession):
     def walk_adopt_journey_entry(self, path):
         """Adopt only the packaged destination entry before walk geometry."""
         payload = placed_checkpoint.read_payload(path)
-        if placed_checkpoint.document_profile(payload) == placed_checkpoint.GUARDIAN_WALK_PROFILE:
+        profile = placed_checkpoint.document_profile(payload)
+        if profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:
             stored = placed_checkpoint.read_guardian_walk_identity(payload)
-        elif placed_checkpoint.document_profile(payload) == placed_checkpoint.PAID_L10_PROFILE:
+        elif profile == placed_checkpoint.PAID_L10_PROFILE:
             stored = placed_checkpoint.read_paid_l10_identity(payload)
+        elif profile == placed_checkpoint.RETURNED_JOURNEY_PROFILE:
+            stored = placed_checkpoint.read_returned_journey_identity(payload)
         else:
             stored = placed_checkpoint.read_journey_walk_identity(payload)
         identity = stored['identity']
@@ -2095,14 +2098,13 @@ class PlacedTerminalSession(PlacedSession):
 
     def walk_load_journey_position(self, path):
         """Decode schema16 and install exact destination only after preparation."""
-        payload = placed_checkpoint.read_payload(path)
-        if (placed_checkpoint.document_profile(payload)
-                == placed_checkpoint.RETURNED_JOURNEY_PROFILE):
-            return self.walk_load_returned_journey_position(path)
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')
         payload = placed_checkpoint.read_payload(path)
+        if (placed_checkpoint.document_profile(payload)
+                == placed_checkpoint.RETURNED_JOURNEY_PROFILE):
+            return self.walk_load_returned_journey_position(path)
         stored = placed_checkpoint.read_journey_walk_identity(payload)
         stored_identity = stored['identity']
         expected = self._journey_walk_identity(stored_identity)
@@ -3273,6 +3275,8 @@ def main(argv=None):
                 stored = placed_checkpoint.read_journey_walk_identity(payload)['identity']
             elif profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:
                 stored = placed_checkpoint.read_guardian_walk_identity(payload)['identity']
+            elif profile == placed_checkpoint.RETURNED_JOURNEY_PROFILE:
+                stored = placed_checkpoint.read_returned_journey_identity(payload)['identity']
             else:
                 stored = None
             if stored is not None:
@@ -3315,14 +3319,16 @@ def main(argv=None):
                                   placed_checkpoint.WALKER_COMPANION_PROFILE,
                                   placed_checkpoint.FAREWELL_WALK_PROFILE,
                                   placed_checkpoint.JOURNEY_WALK_PROFILE,
-                                  placed_checkpoint.GUARDIAN_WALK_PROFILE))
+                                  placed_checkpoint.GUARDIAN_WALK_PROFILE,
+                                  placed_checkpoint.RETURNED_JOURNEY_PROFILE))
             if walker_profile:
                 if not args.walk:
                     raise PlacedSessionRefused(
                         'the walker-position profile requires --walk')
                 if placed_checkpoint.document_profile(payload) in (
                         placed_checkpoint.JOURNEY_WALK_PROFILE,
-                        placed_checkpoint.GUARDIAN_WALK_PROFILE):
+                        placed_checkpoint.GUARDIAN_WALK_PROFILE,
+                        placed_checkpoint.RETURNED_JOURNEY_PROFILE):
                     session.walk_adopt_journey_entry(args.resume_checkpoint)
                 session.walk_enable()
                 profile = placed_checkpoint.document_profile(payload)
@@ -3332,6 +3338,9 @@ def main(argv=None):
                     session.walk_load_journey_position(args.resume_checkpoint)
                 elif profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:
                     session.walk_load_guardian_position(args.resume_checkpoint)
+                elif profile == placed_checkpoint.RETURNED_JOURNEY_PROFILE:
+                    session.walk_load_returned_journey_position(
+                        args.resume_checkpoint)
                 else:
                     session.walk_load_position(args.resume_checkpoint)
                 resumed_walk = True

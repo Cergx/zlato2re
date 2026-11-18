@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C296","revision":1,"review_baseline":2139,"N":3,"latest_review":"reviews/review-RE-C295-r2-close.md"} -->
+<!-- re-reports {"cycle_id":"RE-C296","revision":2,"review_baseline":2140,"N":2,"latest_review":"reviews/review-RE-C296-r1.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C296 r1/G5/N3 — bounded returned-journey persistence;
-baseline/review baseline 2139; first 2140, review by 2142 before 2143.
+RE-C296 r2/G5/N2 — bounded returned-journey persistence;
+baseline2139, review baseline2140; first2141, review by2142 before2143.
 
 <!-- re-start {"iteration": 2140, "iteration_id": "Iteration2140", "cycle_id": "RE-C296", "started_utc": "2026-11-18T12:16:36.841560+00:00"} -->
 
@@ -15,4 +15,16 @@ The actual returned journey reached `L1_2_e_L1_1` (312,302; Player3750,2722) aft
 Save produced2912 bytes (SHA `bd908ae2…`). After Restart (fresh l1_3 at3354,643), a mutated wrong-entry document was refused without changing state, photo or bytes. A one-shot post-install `compose` failure restored the real callable before raising, retained the differing Restart frame/progress and status, and the identical document retried successfully. Load installed the exact entry and Player3750,2722, guardian3/Kotar1/MainQuest1, owner812/1000+1019/1, diary482 and two requests, page-free/stopped; offered priest page5224 reply was consumed with no duplicate effect. Restart again returned fresh l1_3, and the startup `walk_load_journey_position` method read the same document to the same entry/coordinates/committed state.
 
 Focused real-Tk run OK90.439s; `test_placed_checkpoint` plus `test_farewell_walk_checkpoint` 27 tests OK87.275s. Artifact `c296-returned.json` SHA `6fbe88f7…`. PORT_ONLY; startup resume was method-level, not a new-process CLI run, and no native claim is made. UNMEASURED broadly.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2141, "iteration_id": "Iteration2141", "cycle_id": "RE-C296", "started_utc": "2026-11-18T12:48:26.524913+00:00"} -->
+
+<!-- re-report {"iteration": 2141, "iteration_id": "Iteration2141", "cycle_id": "RE-C296", "outcome": "completed", "body_sha256": "c768d26ca22d9ec9b6c21c3a1909464c14a2fcd254ca6e0eb7799c89b71875a2"} -->
+# Iteration2141 — Schema19 startup dispatch and old-reader order
+
+Graphical startup previously sent the schema19 returned-journey document to the schema16 Kotar reader. Startup now recognizes `RETURNED_JOURNEY_PROFILE` in the initial identity prepass, the walker-profile gate, `walk_adopt_journey_entry` and the load dispatch. An actual terminal launch, `python replay/placed_terminal.py --walk --resume-checkpoint <schema19 doc>`, returned0 with `level=l1_2 target=[312,302]`, Walker3750,2722, `page null`, `resumed true` and entry `L1_2_e_L1_1`.
+
+The schema16 `walk_load_journey_position` now checks for an open page before reading the payload again, restoring its old refusal ordering. `test_placed_checkpoint` plus `test_farewell_walk_checkpoint` passed27 tests in103.289s. The focused interactive run passed in92.089s and now compares the full saved owner/committed/requests/diary snapshots with the loaded state; artifact `c296-returned.json` SHA `a301eb13…`.
+
+PORT_ONLY; the CLI startup check is terminal rather than a graphical window, and no native claim is made. UNMEASURED broadly.
 <!-- /re-report -->

@@ -7776,6 +7776,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                              {'CryindgGuard_povtor': 3.0,
                               'Kotar_povtor': 1.0,
                               'L1_Svetlograd_s1_MainQuest': 1.0})
+            saved_progress = snapshot()
             act('Restart')
             c296_restart = status()
             self.assertEqual(session.level, 'l1_3')
@@ -7858,6 +7859,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([root.key for root in
                               session.calculated_diary.roots], [482])
             self.assertEqual(len(session.quest_requests), 2)
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(c296_loaded.get(key),
+                                 saved_progress.get(key), key)
             self.assertIsNone(session.view)
             self.assertNotEqual((panel.journey_motion or {}).get('state'),
                                 'MOVING')
