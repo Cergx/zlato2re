@@ -7405,6 +7405,16 @@ class TestTkJourneyPanel(unittest.TestCase):
                 return [child for child in frames[-1].winfo_children()
                         if child.winfo_class() == 'Button']
 
+            def entries():
+                found = []
+                def walk(widget):
+                    for child in widget.winfo_children():
+                        if child.winfo_class() == 'Entry':
+                            found.append(child)
+                        walk(child)
+                walk(panel)
+                return found
+
             def pick(key):
                 keys = list(created[0].view['selectable_keys'])
                 self.assertIn(key, keys)
@@ -7733,32 +7743,161 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([(row['reference'], row['amount'])
                               for row in bracelets], [(1019, 1)])
             self.assertEqual(session.committed.get('Kotar_povtor'), 1.0)
-            with open(os.path.join(out_dir, 'c295-repaired.json'), 'w',
+            # C296 diagnostic: authored reverse Take, actual Save, Restart, Load.
+            gate('before C296 reverse exit')
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            act('Approach selected exit')
+            deadline = time.monotonic() + 90.0
+            while time.monotonic() < deadline and session.level != 'l1_2':
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(session.level, 'l1_2')
+            c296_entry = dict(session.entry_point or {})
+            c296_xy = [session.walker.x, session.walker.y]
+            c296_saved = os.path.join(out_dir, 'c296-returned.journey')
+            path_entry = entries()[0]
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, c296_saved)
+            panel.update()
+            act('Save journey')
+            c296_save_status = status()
+            self.assertIn('Journey saved', c296_save_status)
+            with open(c296_saved, 'rb') as stream:
+                c296_bytes = stream.read()
+            self.assertGreater(len(c296_bytes), 0)
+            saved_sha = __import__('hashlib').sha256(c296_bytes).hexdigest()
+            c296_saved_payload = json.loads(c296_bytes)
+            self.assertEqual(c296_saved_payload['schema'], 19)
+            self.assertEqual(c296_saved_payload['profile'],
+                             'calculated-placed-returned-journey-walk-closed-progress-v1')
+            self.assertEqual(c296_saved_payload['identity']['entry_point'],
+                             c296_entry)
+            self.assertEqual(c296_saved_payload['committed'],
+                             {'CryindgGuard_povtor': 3.0,
+                              'Kotar_povtor': 1.0,
+                              'L1_Svetlograd_s1_MainQuest': 1.0})
+            act('Restart')
+            c296_restart = status()
+            self.assertEqual(session.level, 'l1_3')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             (3354, 643))
+            self.assertIsNone(session.view)
+            restart_state = snapshot()
+            restart_photo = panel.winfo_children()[0].image
+            restart_pixels = ImageTk.getimage(
+                restart_photo).convert('RGBA').tobytes()
+            # Wrong packaged entry is refused without changing installed state.
+            wrong = dict(c296_saved_payload)
+            wrong['identity'] = dict(wrong['identity'])
+            wrong['identity']['entry_point'] = dict(
+                wrong['identity']['entry_point'])
+            wrong['identity']['entry_point']['name'] = 'L1_2_e_L1_3'
+            wrong_path = os.path.join(out_dir, 'c296-wrong.journey')
+            with open(wrong_path, 'wb') as stream:
+                stream.write(json.dumps(wrong, sort_keys=True,
+                                        ensure_ascii=False).encode('utf-8'))
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, wrong_path)
+            panel.update()
+            act('Load journey')
+            wrong_status = status()
+            self.assertIn('Journey load refused:', wrong_status)
+            self.assertEqual(session.level, 'l1_3')
+            self.assertEqual(snapshot(), restart_state)
+            self.assertEqual(ImageTk.getimage(
+                panel.winfo_children()[0].image).convert('RGBA').tobytes(),
+                restart_pixels)
+            with open(wrong_path, 'rb') as stream:
+                wrong_before = stream.read()
+            self.assertEqual(len(wrong_before), len(json.dumps(
+                wrong, sort_keys=True, ensure_ascii=False).encode('utf-8')))
+            # Valid document: fail the first post-install preparation, retain
+            # the differing live Restart frame/progress, then retry it.
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, c296_saved)
+            panel.update()
+            load_fault = {'count': 0}
+            real_load_compose = input_play.compose
+
+            def fail_load_prepare(*args, **kwargs):
+                if load_fault['count'] == 0:
+                    load_fault['count'] += 1
+                    input_play.compose = real_load_compose
+                    raise OSError('injected C296 load preparation failure')
+                return real_load_compose(*args, **kwargs)
+
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_load_prepare):
+                act('Load journey')
+            self.assertEqual(load_fault['count'], 1)
+            self.assertIs(input_play.compose, real_load_compose)
+            load_fault_status = status()
+            self.assertIn('injected C296 load preparation failure',
+                          load_fault_status)
+            self.assertEqual(session.level, 'l1_3')
+            self.assertEqual(snapshot(), restart_state)
+            self.assertEqual(ImageTk.getimage(
+                panel.winfo_children()[0].image).convert('RGBA').tobytes(),
+                restart_pixels)
+            act('Load journey')
+            c296_load_status = status()
+            self.assertIn('Journey loaded from', c296_load_status)
+            c296_loaded = snapshot()
+            c296_loaded_entry = dict(session.entry_point or {})
+            self.assertEqual(session.level, 'l1_2')
+            self.assertEqual(c296_loaded_entry, c296_entry)
+            self.assertEqual((session.walker.x, session.walker.y),
+                             (3750, 2722))
+            self.assertEqual(session.committed,
+                             {'CryindgGuard_povtor': 3.0,
+                              'Kotar_povtor': 1.0,
+                              'L1_Svetlograd_s1_MainQuest': 1.0})
+            self.assertEqual([(row.kind, row.item_reference, row.amount)
+                              for row in session.hero_owner.current_owner.items],
+                             [(18, 812, 1000), (25, 1019, 1)])
+            self.assertEqual([root.key for root in
+                              session.calculated_diary.roots], [482])
+            self.assertEqual(len(session.quest_requests), 2)
+            self.assertIsNone(session.view)
+            self.assertNotEqual((panel.journey_motion or {}).get('state'),
+                                'MOVING')
+            gate('before C296 loaded priest')
+            _choose_actor(panel, 'L0.P741_priest1')
+            act('Go to selected actor')
+            wait_page(5224)
+            self.assertEqual(session.view['phrase_key'], 5224)
+            pick(session.view['selectable_keys'][0])
+            self.assertIsNone(session.view)
+            self.assertEqual([(row.kind, row.item_reference, row.amount)
+                              for row in session.hero_owner.current_owner.items],
+                             [(18, 812, 1000), (25, 1019, 1)])
+            self.assertEqual(session.committed.get('CryindgGuard_povtor'), 3.0)
+            self.assertEqual(session.committed.get('Kotar_povtor'), 1.0)
+            self.assertEqual([root.key for root in
+                              session.calculated_diary.roots], [482])
+            act('Restart')
+            self.assertEqual(session.level, 'l1_3')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             (3354, 643))
+            # The startup resume entry point delegates the same document.
+            startup_committed = session.walk_load_journey_position(c296_saved)
+            self.assertEqual(startup_committed, session.committed)
+            self.assertEqual(session.level, 'l1_2')
+            self.assertEqual(dict(session.entry_point or {}), c296_entry)
+            self.assertEqual((session.walker.x, session.walker.y),
+                             (3750, 2722))
+            with open(os.path.join(out_dir, 'c296-returned.json'), 'w',
                       encoding='utf-8') as stream:
-                json.dump({'fault_status': c295_status,
-                           'source_level': 'l1_2',
-                           'source_xy': list(before_retry[1:]),
-                           'events': c295_events,
-                           'callback_errors': callback_errors,
-                           'guardian_page': 2237,
-                           'committed': session.committed,
-                           'fault_snapshot': fault_snapshot,
-                           'arrival_snapshot': arrival_snapshot,
-                           'after_guardian': snapshot()},
-                          stream, ensure_ascii=False, sort_keys=True)
-            root.report_callback_exception = old_report
-            with open(os.path.join(out_dir, 'c294-repaired.json'), 'w',
-                      encoding='utf-8') as stream:
-                json.dump({'fault_status': fault_status,
-                           'page': 5224,
-                           'motion': {
-                               key: c294_fault['motion'].get(key)
-                               for key in ('state', 'person_id', 'endpoint',
-                                           'index', 'reason')},
-                           'events': events,
-                           'callback_errors': callback_errors,
-                           'after_priest': after_priest,
-                           'xy': before_retry_xy},
+                json.dump({'save_status': c296_save_status,
+                           'save_bytes': len(c296_bytes),
+                           'save_sha256': saved_sha,
+                           'restart_status': c296_restart,
+                           'wrong_status': wrong_status,
+                           'load_fault_status': load_fault_status,
+                           'load_status': c296_load_status,
+                           'loaded_entry': c296_loaded_entry,
+                           'loaded': c296_loaded,
+                           'startup_committed': startup_committed},
                           stream, ensure_ascii=False, sort_keys=True)
             panel.destroy()
             root.destroy()

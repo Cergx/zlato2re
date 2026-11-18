@@ -1860,7 +1860,11 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused('the live walker position is outside the frame')
         if self.walker.blocked(x, y):
             raise PlacedSessionRefused('the live walker position is blocked')
-        if x % 12 != self.walk_start[0] % 12 or y % 12 != self.walk_start[1] % 12:
+        returned_entry = (identity['entry_point'].get('name')
+                          == 'L1_2_e_L1_1')
+        if (not returned_entry
+                and (x % 12 != self.walk_start[0] % 12
+                     or y % 12 != self.walk_start[1] % 12)):
             raise PlacedSessionRefused('the live walker position is off the 12px lattice')
         diary = getattr(self, 'calculated_diary', None)
         if diary is None:
@@ -1871,7 +1875,10 @@ class PlacedTerminalSession(PlacedSession):
         walker = {'level': self.level, 'target': list(identity['target']),
                   'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
         items, sdb = self._owner_paks()
-        return placed_checkpoint.save_journey_walk_checkpoint(
+        save = (placed_checkpoint.save_returned_journey_walk_checkpoint
+                if returned_entry
+                else placed_checkpoint.save_journey_walk_checkpoint)
+        return save(
             target, identity, self.committed, self.hero_owner, walker,
             self.journey_walk_origin(),
             self.journey_walk_resource_blobs(identity), self.session_values(),
@@ -1978,8 +1985,120 @@ class PlacedTerminalSession(PlacedSession):
         self.delivery = DialogueDelivery(self.delivery.generation, False)
         return committed
 
+    def walk_load_returned_journey_position(self, path):
+        """Decode the earned L1_2_e_L1_1 return and install it."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
+        payload = placed_checkpoint.read_payload(path)
+        stored = placed_checkpoint.read_returned_journey_identity(payload)
+        stored_identity = stored['identity']
+        expected = self._journey_walk_identity(stored_identity)
+        if expected['entry_point'] != placed_checkpoint.RETURNED_JOURNEY_ENTRY:
+            raise PlacedSessionRefused(
+                'checkpoint is not the returned L1_2_e_L1_1 entry')
+        identity = dict(expected)
+        identity['entry_point'] = dict(expected['entry_point'])
+        origin = self.journey_walk_origin()
+        same_entry = (self.entry_point is not None
+                      and self.entry_point == identity['entry_point'])
+        speaker_target = (same_entry
+                          and any(tuple(row['position']) == tuple(self.target)
+                                  for row in self.speaker_rows()))
+        at_destination = (self.level.casefold() == 'l1_2'
+                          and (tuple(identity['target']) == tuple(self.target)
+                               or speaker_target))
+        at_origin = (origin['level'].casefold() == self.level.casefold()
+                     and tuple(origin['target']) == tuple(self.target))
+        if not (at_destination or at_origin):
+            raise PlacedSessionRefused(
+                'checkpoint returned journey destination matches neither this '
+                'session nor its restart origin')
+        if (self.entry_point is not None
+                and self.entry_point != identity['entry_point']):
+            raise PlacedSessionRefused(
+                'checkpoint returned journey entry does not match the adopted entry')
+        items, sdb = self._owner_paks()
+        try:
+            blobs = self.journey_walk_resource_blobs(identity)
+        except PlacedSessionRefused:
+            raise
+        except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+            raise PlacedSessionRefused(
+                'returned journey sources refused: %s' % exc) from exc
+        try:
+            committed, owner, requests, diary, walker, stored_origin = (
+                placed_checkpoint.decode_returned_journey_checkpoint(
+                    payload, identity, origin, blobs, self.session_values(),
+                    self.owner_evaluation_digest(), items, sdb))
+            from quest_registration import QuestCatalog, QuestRegistrations
+            rows = diary.storyline_rows(QuestCatalog.from_pak(sdb))
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(
+                'returned journey checkpoint refused: %s' % exc) from exc
+        except (OSError, KeyError, ValueError, TypeError) as exc:
+            raise PlacedSessionRefused(
+                'returned journey diary source refused: %s' % exc) from exc
+        if tuple(walker['start']) != tuple(origin['start']):
+            raise PlacedSessionRefused(
+                'checkpoint returned journey walker origin does not match this invocation')
+        x, y = walker['x'], walker['y']
+        from scene_render import Player as _Player, load_scene
+        if at_destination:
+            scene = self.walk_scene
+        else:
+            scene = load_scene(self.levels, identity['level'].casefold(),
+                               self.levels, self.scripts, None)
+        prepared = _Player(scene, x, y)
+        if prepared.blocked(x, y):
+            raise PlacedSessionRefused(
+                'checkpoint returned journey walker position is blocked or outside the frame')
+        if at_origin:
+            origin_scene = self.walk_scene
+        else:
+            origin_scene = self.walk_origin_scene
+            if origin_scene is None:
+                origin_scene = load_scene(self.levels, origin['level'].casefold(),
+                                          self.levels, self.scripts, None)
+        self.level = identity['level'].casefold()
+        self.target = tuple(identity['target'])
+        self.area_key = identity['area_key']
+        self.entry_point = dict(identity['entry_point'])
+        self.walk_scene = scene
+        self.walker = prepared
+        self.walk_origin_scene = origin_scene
+        self.walk_start = tuple(origin['start'])
+        self.hero_owner = owner
+        self.committed = committed
+        self.quest_requests = list(requests)
+        self.calculated_quests = QuestRegistrations(tuple(diary.roots), ())
+        self.calculated_diary = diary
+        self.calculated_diary_rows = rows
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        from interaction import DialoguePresentation
+        from placed_session import DialogueDelivery
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        self.invocation_identity = {
+            'level': stored_origin['level'],
+            'target': tuple(stored_origin['target']),
+            'area_key': stored_origin['area_key'],
+            'seed': stored_origin['seed']}
+        self._journey_origin_start = tuple(stored_origin['start'])
+        return committed
+
     def walk_load_journey_position(self, path):
         """Decode schema16 and install exact destination only after preparation."""
+        payload = placed_checkpoint.read_payload(path)
+        if (placed_checkpoint.document_profile(payload)
+                == placed_checkpoint.RETURNED_JOURNEY_PROFILE):
+            return self.walk_load_returned_journey_position(path)
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')

@@ -6627,6 +6627,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             from placed_checkpoint import (GUARDIAN_WALK_PROFILE,
                                            PAID_L10_PROFILE,
                                            RETURNED_COMMANDER_PROFILE,
+                                           RETURNED_JOURNEY_PROFILE,
                                            WALKER_COMPANION_PROFILE,
                                            document_profile, read_payload)
             try:
@@ -6641,6 +6642,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 session.walk_load_companion_position(path)
             elif profile == RETURNED_COMMANDER_PROFILE:
                 session.walk_load_returned_commander_position(path)
+            elif profile == RETURNED_JOURNEY_PROFILE:
+                session.walk_load_returned_journey_position(path)
             else:
                 session.walk_load_journey_position(path)
             prepare_journey_panel()
