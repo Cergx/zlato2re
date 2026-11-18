@@ -7810,6 +7810,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 restart_pixels)
             with open(wrong_path, 'rb') as stream:
                 wrong_before = stream.read()
+            with open(wrong_path, 'rb') as stream:
+                self.assertEqual(stream.read(), wrong_before)
             self.assertEqual(len(wrong_before), len(json.dumps(
                 wrong, sort_keys=True, ensure_ascii=False).encode('utf-8')))
             # Valid document: fail the first post-install preparation, retain
@@ -7831,6 +7833,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                                    side_effect=fail_load_prepare):
                 act('Load journey')
             self.assertEqual(load_fault['count'], 1)
+            with open(c296_saved, 'rb') as stream:
+                self.assertEqual(stream.read(), c296_bytes)
             self.assertIs(input_play.compose, real_load_compose)
             load_fault_status = status()
             self.assertIn('injected C296 load preparation failure',
@@ -7865,6 +7869,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(c296_loaded.get(key),
                                  saved_progress.get(key), key)
             self.assertIsNone(session.view)
+            self.assertEqual(session.script_owners, {})
+            self.assertEqual(c296_saved_payload['script_owners'], {})
             self.assertNotEqual((panel.journey_motion or {}).get('state'),
                                 'MOVING')
             gate('before C296 loaded priest')
@@ -7881,6 +7887,12 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(session.committed.get('Kotar_povtor'), 1.0)
             self.assertEqual([root.key for root in
                               session.calculated_diary.roots], [482])
+            after_priest_progress = snapshot()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(after_priest_progress.get(key),
+                                 saved_progress.get(key), key)
             act('Restart')
             self.assertEqual(session.level, 'l1_3')
             self.assertEqual((session.walker.x, session.walker.y),
@@ -7941,6 +7953,112 @@ class TestTkJourneyPanel(unittest.TestCase):
                                             sdb_pak=sdb, dialogue_pages=pages)
         finally:
             tkinter.Tk.mainloop = original_mainloop
+        self.assertEqual(len(created), 1)
+
+
+
+    def test_zzzzzzzzzzzzz_returned_journey_graphical_startup(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C296_RESUME_DOC')
+        if not path:
+            self.skipTest('C296_RESUME_DOC is not set')
+        _probe_gate(self, 'before C296 graphical startup')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening resumed journey')
+            button = find_button(root, 'Open calculated journey')
+            self.assertIsNotNone(button)
+            button.invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            panel.focus_force()
+            panel.update()
+            self.assertEqual(len(created), 1)
+            session = created[0]
+            self.assertEqual(session.level, 'l1_2')
+            self.assertEqual(dict(session.entry_point or {})['name'],
+                             'L1_2_e_L1_1')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             (3750, 2722))
+            self.assertIsNone(session.view)
+            self.assertTrue(session.resumed)
+            self.assertEqual(session.committed.get('CryindgGuard_povtor'), 3.0)
+            observed = {'status': _journey_status(panel),
+                        'level': session.level,
+                        'entry': dict(session.entry_point or {}),
+                        'walker': [session.walker.x, session.walker.y],
+                        'committed': dict(session.committed),
+                        'resumed': session.resumed,
+                        'page': None if session.view is None
+                        else session.view['phrase_key']}
+            os.makedirs(os.path.join(_acquisition(), 'save-shots'),
+                        exist_ok=True)
+            with open(os.path.join(_acquisition(), 'save-shots',
+                                   'c296-graphical-startup.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(observed, stream, ensure_ascii=False, sort_keys=True)
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(
+                            scene, scale=7, levels_pak=levels,
+                            scripts_pak=scripts, persons_pak=persons,
+                            sdb_pak=sdb, dialogue_pages=pages,
+                            resume_checkpoint_path=path,
+                            checkpoint_path=os.path.join(
+                                _acquisition(), 'c296-graphical.json'))
+        finally:
+            tkinter.Tk.mainloop = original
         self.assertEqual(len(created), 1)
 
 

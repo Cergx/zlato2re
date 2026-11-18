@@ -1878,10 +1878,17 @@ class PlacedTerminalSession(PlacedSession):
         walker = {'level': self.level, 'target': list(identity['target']),
                   'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
         items, sdb = self._owner_paks()
-        save = (placed_checkpoint.save_returned_journey_walk_checkpoint
-                if returned_entry
-                else placed_checkpoint.save_journey_walk_checkpoint)
-        return save(
+        if returned_entry:
+            return placed_checkpoint.save_returned_journey_walk_checkpoint(
+                target, identity, self.committed, self.hero_owner, walker,
+                self.journey_walk_origin(),
+                self.journey_walk_resource_blobs(identity),
+                self.session_values(),
+                evaluation_digest=self.owner_evaluation_digest(),
+                items_pak=items, sdb_pak=sdb,
+                requests=self.quest_requests, diary=diary,
+                script_owners=self.script_owners)
+        return placed_checkpoint.save_journey_walk_checkpoint(
             target, identity, self.committed, self.hero_owner, walker,
             self.journey_walk_origin(),
             self.journey_walk_resource_blobs(identity), self.session_values(),
@@ -2073,6 +2080,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_start = tuple(origin['start'])
         self.hero_owner = owner
         self.committed = committed
+        self.script_owners = {}
         self.quest_requests = list(requests)
         self.calculated_quests = QuestRegistrations(tuple(diary.roots), ())
         self.calculated_diary = diary

@@ -2349,6 +2349,15 @@ def encode_returned_journey_walk_checkpoint(
     if _owner_committed_block(committed) != RETURNED_JOURNEY_COMMITTED:
         raise PlacedCheckpointError(
             'returned journey committed overrides are not the earned guardian state')
+    items = tuple((item.kind, item.item_reference, item.amount,
+                   item.raw_flags, item.stack_limit)
+                  for item in owner.current_owner.items)
+    if items != FAREWELL_ITEMS:
+        raise PlacedCheckpointError(
+            'returned journey owner rows are not the exact earned bracelet state')
+    if _script_owners_block(script_owners or {}, sdb_pak):
+        raise PlacedCheckpointError(
+            'the returned journey checkpoint cannot carry script-person item moves')
     document = {
         'schema': RETURNED_JOURNEY_SCHEMA,
         'profile': RETURNED_JOURNEY_PROFILE,

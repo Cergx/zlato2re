@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C296","revision":2,"review_baseline":2140,"N":2,"latest_review":"reviews/review-RE-C296-r1.md"} -->
+<!-- re-reports {"cycle_id":"RE-C296","revision":3,"review_baseline":2141,"N":2,"latest_review":"reviews/review-RE-C296-r2.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C296 r2/G5/N2 — bounded returned-journey persistence;
-baseline2139, review baseline2140; first2141, review by2142 before2143.
+RE-C296 r3/G5/N2 — bounded returned-journey persistence;
+baseline2139, review baseline2141; first2142, review by2143 before2144.
 
 <!-- re-start {"iteration": 2140, "iteration_id": "Iteration2140", "cycle_id": "RE-C296", "started_utc": "2026-11-18T12:16:36.841560+00:00"} -->
 
@@ -27,4 +27,16 @@ Graphical startup previously sent the schema19 returned-journey document to the 
 The schema16 `walk_load_journey_position` now checks for an open page before reading the payload again, restoring its old refusal ordering. `test_placed_checkpoint` plus `test_farewell_walk_checkpoint` passed27 tests in103.289s. The focused interactive run passed in92.089s and now compares the full saved owner/committed/requests/diary snapshots with the loaded state; artifact `c296-returned.json` SHA `a301eb13…`.
 
 PORT_ONLY; the CLI startup check is terminal rather than a graphical window, and no native claim is made. UNMEASURED broadly.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2142, "iteration_id": "Iteration2142", "cycle_id": "RE-C296", "started_utc": "2026-11-18T13:02:07.561244+00:00"} -->
+
+<!-- re-report {"iteration": 2142, "iteration_id": "Iteration2142", "cycle_id": "RE-C296", "outcome": "completed", "body_sha256": "58eb0af65e50726fc6662593efdd47732ecbc74fa5640daeff0a22566222cb0e"} -->
+# Iteration2142 — Graphical schema19 startup and finite writer parity
+
+The graphical consumer now recognizes the schema19 returned-journey profile in the `--play l1_3 --resume-checkpoint` detection and in `open_journey_panel`. An actual `input_play.play` run through the Open calculated journey button started at `l1_2`, entry `L1_2_e_L1_1`, Player3750,2722, page-free, `resumed`, with guardian3. The test passed in8.894s and recorded `c296-graphical-startup.json` SHA `327007d9…`.
+
+The returned writer now rejects owner rows other than the exact earned owner and rejects a nonempty script ledger; Save passes the live ledger and returned Load installs the validated empty ledger. The focused route passed in90.494s and now checks exact wrong-file bytes after refusal, exact valid-file bytes before retry, and full post-priest owner/committed/requests/diary equality with the saved progress. Artifact `c296-returned.json` SHA `a53e7c37…`. Prior schema16 open-page ordering and27 checkpoint regressions remain green on the old readers; returned-only changes do not alter schema16/17.
+
+PORT_ONLY; graphical startup uses an env-supplied retained document; no native or whole-G5 claim. Optimization UNMEASURED.
 <!-- /re-report -->

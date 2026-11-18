@@ -779,12 +779,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                        JOURNEY_WALK_PROFILE,
                                        PAID_L10_PROFILE,
                                        RETURNED_COMMANDER_PROFILE,
+                                       RETURNED_JOURNEY_PROFILE,
                                        WALKER_COMPANION_PROFILE,
                                        document_profile, read_payload)
         if document_profile(read_payload(resume_checkpoint_path)) in (
                 JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE,
                 PAID_L10_PROFILE, RETURNED_COMMANDER_PROFILE,
-                WALKER_COMPANION_PROFILE):
+                RETURNED_JOURNEY_PROFILE, WALKER_COMPANION_PROFILE):
             journey_resume_path = resume_checkpoint_path
 
 
@@ -6682,6 +6683,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                document_profile, read_payload)
                 from placed_checkpoint import (PAID_L10_PROFILE,
                                                RETURNED_COMMANDER_PROFILE,
+                                               RETURNED_JOURNEY_PROFILE,
                                                WALKER_COMPANION_PROFILE)
                 profile = document_profile(read_payload(journey_resume_path))
                 if profile == GUARDIAN_WALK_PROFILE:
@@ -6694,6 +6696,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 elif profile == RETURNED_COMMANDER_PROFILE:
                     session.walk_load_returned_commander_position(
                         journey_resume_path, startup=True)
+                elif profile == RETURNED_JOURNEY_PROFILE:
+                    session.walk_load_returned_journey_position(
+                        journey_resume_path)
                 else:
                     session.walk_load_journey_position(journey_resume_path)
         except Exception as exc:
