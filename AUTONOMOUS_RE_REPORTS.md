@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C297","revision":2,"review_baseline":2149,"N":2,"latest_review":"reviews/review-RE-C297-r1.md"} -->
+<!-- re-reports {"cycle_id":"RE-C297","revision":3,"review_baseline":2150,"N":1,"latest_review":"reviews/review-RE-C297-r2.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C297 r2/G5/N2 — Load during an active selected exit approach;
-baseline2148, review baseline2149, next2150, review by2151 before2152.
+RE-C297 r3/G5/N1 — Load during an active selected exit approach;
+baseline2148, review baseline2150, next/review by2151 before2152.
 
 <!-- re-start {"iteration": 2149, "iteration_id": "Iteration2149", "cycle_id": "RE-C297", "started_utc": "2026-11-18T14:51:59.919348+00:00"} -->
 
@@ -25,4 +25,14 @@ Pre-change run OK96.032s; fixed run OK117.024s. PORT_ONLY; C285 fixture reused; 
 The exit-approach Load fault now compares the complete inspect snapshot, the RGBA image bytes and the selected exit choice before/after the refusal, along with the same token, `after_id`, index31 and XY3954,847; all are unchanged and the valid file bytes match. After the token advances to index62, the retry loads `L1_2_e_L1_3` at3846,583 and Tk's `after info` for the old id raises `TclError`, proving the pending callback was removed. There is exactly one `stop` event with reason `loaded`, no further index change and no l1_1 handoff. Diary rows include key482, title `Дорога в Марвию`, and child483; owner/committed/requests and priest5224 reply remain.
 
 Artifact `c297-exit-load.json` SHA `a0440f28…`; fixed run OK116.955s. Test-only r2; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2151, "iteration_id": "Iteration2151", "cycle_id": "RE-C297", "started_utc": "2026-11-18T15:30:17.347685+00:00"} -->
+
+<!-- re-report {"iteration": 2151, "iteration_id": "Iteration2151", "cycle_id": "RE-C297", "outcome": "completed", "body_sha256": "5bbd9206fda3b91d04a51f6bd9b1a316185f4998cef61ae106641fd75ca73eda"} -->
+# Iteration2151 — Retry-boundary timer and immediate progress
+
+The pending `after_id` is now captured at the actual retry while the exit route is still MOVING (after its legitimate callback advance), not the already-fired fault timer. After the successful Load, Tk's `after info` for that exact id raises `TclError`; the token has one `stop` event with reason `loaded`. Immediate loaded progress records diary row482/title, child483, two requests, owner/committed; post-priest progress equals that immediate snapshot. The token index advances31→62 then stops with no further step or l1_1 handoff.
+
+Artifact `c297-exit-load.json` SHA `f84c5e80…`; run OK116.621s. Test-only r3; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
 <!-- /re-report -->

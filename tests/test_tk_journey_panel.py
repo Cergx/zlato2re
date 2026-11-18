@@ -7995,6 +7995,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                     panel.update()
                     time.sleep(0.02)
                 self.assertGreater(token['index'], load_before['index'])
+                retry_after_id = token['after_id']
+                self.assertIsNotNone(retry_after_id)
                 # Retry the identical file while still MOVING.
                 act('Load journey')
                 c297_load_status = status()
@@ -8005,8 +8007,15 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(token['state'], 'STOPPED')
                 self.assertIsNone(token['after_id'])
                 self.assertEqual(token.get('reason'), 'loaded')
+                loaded_immediate = snapshot()
+                self.assertEqual(
+                    [row['key'] for row in
+                     loaded_immediate['calculated_diary_rows']], [482])
+                self.assertEqual(
+                    list(loaded_immediate['calculated_diary']['roots'][0]
+                         ['children']), [483])
                 with self.assertRaises(tkinter.TclError):
-                    panel.tk.call('after', 'info', load_before['after_id'])
+                    panel.tk.call('after', 'info', retry_after_id)
                 self.assertEqual([event['event'] for event in token['events']]
                                  .count('stop'), 1)
                 stopped_index = token['index']
@@ -8023,12 +8032,20 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(session.view['phrase_key'], 5224)
                 pick(session.view['selectable_keys'][0])
                 self.assertIsNone(session.view)
+                after_reply = snapshot()
+                for key in ('current_owner', 'committed_overrides',
+                            'quest_requests', 'calculated_diary',
+                            'calculated_diary_rows'):
+                    self.assertEqual(after_reply.get(key),
+                                     loaded_immediate.get(key), key)
                 with open(os.path.join(out_dir, 'c297-exit-load.json'), 'w',
                           encoding='utf-8') as stream:
                     json.dump({'fault_status': fault_status,
                                'load_status': c297_load_status,
                                'fault_index': load_before['index'],
                                'retired_index': stopped_index,
+                               'retry_after_id': retry_after_id,
+                               'loaded_immediate': loaded_immediate,
                                'xy_before_fault': load_before['xy'],
                                'entry': dict(session.entry_point or {}),
                                'stop_events': [event for event in token['events']
