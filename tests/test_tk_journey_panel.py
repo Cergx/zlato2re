@@ -7997,8 +7997,14 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertGreater(token['index'], load_before['index'])
                 retry_after_id = token['after_id']
                 self.assertIsNotNone(retry_after_id)
-                # Retry the identical file while still MOVING.
-                act('Load journey')
+                # Retry the identical file while still MOVING, invoking the
+                # actual control without pumping Tk before the timer check.
+                gate('before C297 exit-approach load retry')
+                find_button(panel, 'Load journey').invoke()
+                with self.assertRaises(tkinter.TclError):
+                    panel.tk.call('after', 'info', retry_after_id)
+                timer_cancelled_immediately = True
+                panel.update()
                 c297_load_status = status()
                 self.assertIn('Journey loaded from', c297_load_status)
                 self.assertEqual(session.level, 'l1_2')
@@ -8045,6 +8051,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                                'fault_index': load_before['index'],
                                'retired_index': stopped_index,
                                'retry_after_id': retry_after_id,
+                               'timer_cancelled_before_pump':
+                                   timer_cancelled_immediately,
                                'loaded_immediate': loaded_immediate,
                                'xy_before_fault': load_before['xy'],
                                'entry': dict(session.entry_point or {}),

@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C297","revision":3,"review_baseline":2150,"N":1,"latest_review":"reviews/review-RE-C297-r2.md"} -->
+<!-- re-reports {"cycle_id":"RE-C297","revision":4,"review_baseline":2151,"N":1,"latest_review":"reviews/review-RE-C297-r3.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C297 r3/G5/N1 — Load during an active selected exit approach;
-baseline2148, review baseline2150, next/review by2151 before2152.
+RE-C297 r4/G5/N1 — Load during an active selected exit approach;
+baseline2148, review baseline2151, first/review by2152 before2153.
 
 <!-- re-start {"iteration": 2149, "iteration_id": "Iteration2149", "cycle_id": "RE-C297", "started_utc": "2026-11-18T14:51:59.919348+00:00"} -->
 
@@ -35,4 +35,14 @@ Artifact `c297-exit-load.json` SHA `a0440f28…`; fixed run OK116.955s. Test-onl
 The pending `after_id` is now captured at the actual retry while the exit route is still MOVING (after its legitimate callback advance), not the already-fired fault timer. After the successful Load, Tk's `after info` for that exact id raises `TclError`; the token has one `stop` event with reason `loaded`. Immediate loaded progress records diary row482/title, child483, two requests, owner/committed; post-priest progress equals that immediate snapshot. The token index advances31→62 then stops with no further step or l1_1 handoff.
 
 Artifact `c297-exit-load.json` SHA `f84c5e80…`; run OK116.621s. Test-only r3; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2152, "iteration_id": "Iteration2152", "cycle_id": "RE-C297", "started_utc": "2026-11-18T15:40:45.482424+00:00"} -->
+
+<!-- re-report {"iteration": 2152, "iteration_id": "Iteration2152", "cycle_id": "RE-C297", "outcome": "completed", "body_sha256": "a348e879d0c521beb3629b8da4a332b30236b3a2ad3e41a0002460f6acce1542"} -->
+# Iteration2152 — Pre-pump timer cancellation
+
+The retry invokes the actual Load button and immediately queries Tk's `after info` for the retry-boundary id before any `panel.update()`. The query raises `TclError`, proving the route timer is gone rather than having fired on a stopped token. Artifact `c297-exit-load.json` SHA `ddcd0871…` records `timer_cancelled_before_pump=true`, one `stop`/`loaded`, index31→62 with no further step past the bound, immediate full diary/owner/committed/request progress and post-priest equality. Run OK116.584s.
+
+Test-only r4; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
 <!-- /re-report -->
