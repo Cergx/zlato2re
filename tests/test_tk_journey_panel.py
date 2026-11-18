@@ -170,6 +170,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         from unittest import mock
         import tkinter
         from pak_reader import Pak
+        from PIL import ImageTk
         from scene_render import load_scene
         from automation.host_paths import resolve_host_path
         import input_play
@@ -7323,6 +7324,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         from unittest import mock
         import tkinter
         from pak_reader import Pak
+        from PIL import ImageTk
         from scene_render import load_scene
         from automation.host_paths import resolve_host_path
         import input_play
@@ -7369,7 +7371,10 @@ class TestTkJourneyPanel(unittest.TestCase):
         def fake_mainloop(root, *args, **kwargs):
             root.update()
             _probe_gate(self, 'before opening calculated journey')
-            find_button(root, 'Open calculated journey').invoke()
+            open_button = find_button(root, 'Open calculated journey')
+            self.assertIsNotNone(open_button, 'no calculated journey button')
+            open_button.invoke()
+            root.update_idletasks()
             root.update()
             tops = [widget for widget in root.winfo_children()
                     if widget.winfo_class() == 'Toplevel']
@@ -7430,6 +7435,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].view['phrase_key'], 15151)
             farewell_view = created[0].view
             farewell_photo = panel.winfo_children()[0].image
+            farewell_pixels = ImageTk.getimage(
+                farewell_photo).convert('RGBA').tobytes()
             farewell_choice_texts = [child.cget('text')
                                      for child in choices()]
             farewell_state = snapshot()
@@ -7439,6 +7446,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             def fail_once(*args, **kwargs):
                 if fault['count'] == 0:
                     fault['count'] += 1
+                    input_play.compose = real_compose
                     raise OSError('injected C293 reply frame preparation failure')
                 return real_compose(*args, **kwargs)
 
@@ -7448,20 +7456,21 @@ class TestTkJourneyPanel(unittest.TestCase):
                 choices()[0].invoke()
                 panel.update()
             self.assertEqual(fault['count'], 1)
+            self.assertIs(input_play.compose, real_compose)
             self.assertIs(created[0].view, farewell_view)
             self.assertEqual(snapshot(), farewell_state)
             restored_photo = panel.winfo_children()[0].image
-            self.assertEqual((restored_photo.width(), restored_photo.height()),
-                             (farewell_photo.width(), farewell_photo.height()))
+            self.assertEqual(ImageTk.getimage(
+                restored_photo).convert('RGBA').tobytes(), farewell_pixels)
             self.assertEqual([child.cget('text') for child in choices()],
                              farewell_choice_texts)
             after_fault = status()
             self.assertIn('injected C293 reply frame preparation failure',
                           after_fault)
             self.assertIn('the same offer is retained', after_fault)
+            offered_reply = farewell_view['selectable_keys'][0]
             gate('before C293 farewell retry')
-            choices()[0].invoke()
-            panel.update()
+            pick(offered_reply)
             self.assertIsNone(created[0].view)
             retry_status = status()
             self.assertNotIn('same offer is retained', retry_status)
@@ -7499,6 +7508,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                            'closed': closed_state,
                            'after_priest': after_priest,
                            'page': farewell_view['phrase_key'],
+                           'offered_reply': offered_reply,
+                           'photo_bytes_equal': True,
                            'destination': session.level},
                           stream, ensure_ascii=False, sort_keys=True)
             panel.destroy()
