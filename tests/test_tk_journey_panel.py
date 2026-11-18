@@ -7266,6 +7266,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('05-fresh')
             act('Dismiss')
             self.assertIsNone(created[0].view)
+
             label = panel.winfo_children()[0]
             close_ground = ground_choice(distance=2)
             click_ground(close_ground, label)
@@ -7316,6 +7317,228 @@ class TestTkJourneyPanel(unittest.TestCase):
                                             sdb_pak=sdb, dialogue_pages=pages)
         finally:
             tkinter.Tk.mainloop = original_mainloop
+
+
+    def test_zzzzzzzzzzzz_c293_reply_preparation(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        _probe_gate(self, 'before C293 setup')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture_session(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def snapshot():
+            stream = io.StringIO()
+            created[0].print_inspect(stream)
+            return json.loads(stream.getvalue())
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        original_mainloop = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening calculated journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            tops = [widget for widget in root.winfo_children()
+                    if widget.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.lift()
+                panel.focus_force()
+                panel.tk.call('focus', '-force', panel._w)
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, 'no journey button %r' % text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def choices():
+                frames = [child for child in panel.winfo_children()
+                          if child.winfo_class() == 'Frame']
+                return [child for child in frames[-1].winfo_children()
+                        if child.winfo_class() == 'Button']
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before reply %s' % key)
+                choices()[keys.index(key)].invoke()
+                panel.update()
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    view = created[0].view
+                    if view is not None and view['phrase_key'] == page:
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached; %r' % (page, status()))
+
+            gate('before Kotar selection')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            wait_page(16546)
+            self.assertEqual(created[0].view['phrase_key'], 16546)
+            pick(13649)
+            self.assertEqual(created[0].view['phrase_key'], 12711)
+            gate('before numeric advance')
+            panel.event_generate('<KeyPress-1>')
+            panel.update()
+            self.assertEqual(created[0].view['phrase_key'], 15151)
+            farewell_view = created[0].view
+            farewell_photo = panel.winfo_children()[0].image
+            farewell_choice_texts = [child.cget('text')
+                                     for child in choices()]
+            farewell_state = snapshot()
+            real_compose = input_play.compose
+            fault = {'count': 0}
+
+            def fail_once(*args, **kwargs):
+                if fault['count'] == 0:
+                    fault['count'] += 1
+                    raise OSError('injected C293 reply frame preparation failure')
+                return real_compose(*args, **kwargs)
+
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_once):
+                gate('before C293 farewell reply')
+                choices()[0].invoke()
+                panel.update()
+            self.assertEqual(fault['count'], 1)
+            self.assertIs(created[0].view, farewell_view)
+            self.assertEqual(snapshot(), farewell_state)
+            restored_photo = panel.winfo_children()[0].image
+            self.assertEqual((restored_photo.width(), restored_photo.height()),
+                             (farewell_photo.width(), farewell_photo.height()))
+            self.assertEqual([child.cget('text') for child in choices()],
+                             farewell_choice_texts)
+            after_fault = status()
+            self.assertIn('injected C293 reply frame preparation failure',
+                          after_fault)
+            self.assertIn('the same offer is retained', after_fault)
+            gate('before C293 farewell retry')
+            choices()[0].invoke()
+            panel.update()
+            self.assertIsNone(created[0].view)
+            retry_status = status()
+            self.assertNotIn('same offer is retained', retry_status)
+            self.assertEqual(choices(), [])
+            session = created[0]
+            bracelets = [row for row in session._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+            self.assertEqual(session.committed.get('Kotar_povtor'), 1.0)
+            self.assertEqual(session.calculated_diary.roots[0].key, 482)
+            closed_state = snapshot()
+            gate('before C293 destination exit')
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            act('Take selected exit')
+            self.assertEqual(session.level, 'l1_2')
+            gate('before C293 priest selection')
+            _choose_actor(panel, 'P741_priest1')
+            act('Go to selected actor')
+            wait_page(5224)
+            self.assertEqual(session.view['phrase_key'], 5224)
+            pick(session.view['selectable_keys'][0])
+            self.assertIsNone(session.view)
+            after_priest = snapshot()
+            bracelets = [row for row in session._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+            self.assertEqual(session.calculated_diary.roots[0].key, 482)
+            with open(os.path.join(out_dir, 'c293-repaired.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump({'before': farewell_state,
+                           'after_fault': after_fault,
+                           'after_retry': retry_status,
+                           'closed': closed_state,
+                           'after_priest': after_priest,
+                           'page': farewell_view['phrase_key'],
+                           'destination': session.level},
+                          stream, ensure_ascii=False, sort_keys=True)
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before Toplevel creation')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before Toplevel focus_force')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture_session):
+                            input_play.play(scene, scale=7, levels_pak=levels,
+                                            scripts_pak=scripts,
+                                            persons_pak=persons,
+                                            sdb_pak=sdb, dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+        self.assertEqual(len(created), 1)
+
 
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):

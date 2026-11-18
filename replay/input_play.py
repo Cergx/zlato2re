@@ -5307,13 +5307,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                 'reply %d' % (ordinal + 1))
 
                     def choose(key=key):
-                        try:
-                            session.choose(key)
-                        except Exception as exc:
-                            panel['status'].configure(
-                                text='Journey refused: %s' % exc)
-                            return
-                        render_journey_panel()
+                        choose_journey_reply(key)
                     tkinter.Button(new_choices, text=text, command=choose,
                                    wraplength=760).pack(anchor='w')
         except Exception:
@@ -5333,6 +5327,44 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         except Exception as exc:
             journey_panel['status'].configure(
                 text='Journey refused: %s' % exc)
+            return False
+        return True
+
+    journey_reply_fields = (
+        'view', 'closed_view', 'trade_preview', 'last_reply', 'committed',
+        'quest_requests', 'hero_owner', 'script_owners', 'party',
+        'party_result', 'policy_state', 'policy_result', 'delivery',
+        'presentation', 'published', 'last_clear_header',
+        'calculated_quests', 'calculated_diary', 'calculated_diary_rows')
+
+    def choose_journey_reply(key, prefix='Journey refused'):
+        """Commit a reply only when its new visible frame can be prepared.
+
+        The panel prepares the next frame after `choose`. If that preparation
+        fails, restoring the publication fields keeps the authored offer live
+        instead of exposing a closed model behind the old photo and buttons.
+        """
+        session = journey_panel['session']
+        if session is None:
+            return False
+        saved = {name: getattr(session, name)
+                 for name in journey_reply_fields}
+        try:
+            session.choose(key)
+        except Exception as exc:
+            journey_panel['status'].configure(text='%s: %s' % (prefix, exc))
+            return False
+        try:
+            prepare_journey_panel()
+        except Exception as exc:
+            for name, value in saved.items():
+                setattr(session, name, value)
+            try:
+                prepare_journey_panel()
+            except Exception:
+                pass
+            journey_panel['status'].configure(
+                text='%s: %s; the same offer is retained' % (prefix, exc))
             return False
         return True
 
@@ -6796,12 +6828,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     text='Journey key refused: no current offered reply %d'
                     % ordinal)
                 return
-            try:
-                current.choose(selectable[ordinal - 1])
-            except Exception as exc:
-                status.configure(text='Journey key refused: %s' % exc)
-                return
-            prepare_journey_panel()
+            choose_journey_reply(selectable[ordinal - 1],
+                                 prefix='Journey key refused')
 
         def journey_key_press(event):
             key = (getattr(event, 'keysym', '') or '').casefold()
