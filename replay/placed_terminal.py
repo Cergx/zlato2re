@@ -2196,14 +2196,21 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'speaker %r is ambiguous in the current level' % speaker_id)
         target_row = matches[0]
+        target_cell = (target_row[1][0], target_row[1][1])
+        goal_cells = set()
+        for grid_x in range(target_cell[0] - 6, target_cell[0] + 7):
+            for grid_y in range(target_cell[1] - 6, target_cell[1] + 7):
+                try:
+                    row = nearest_placed_person(rows, (grid_x, grid_y), 6)
+                except DialogueEntryError:
+                    continue
+                if row is not None and row[0] == speaker_id:
+                    goal_cells.add((grid_x, grid_y))
+
         def goal(x, y):
-            try:
-                row = nearest_placed_person(rows, (x // 12, y // 9), 6)
-            except DialogueEntryError:
-                return False
-            return row is not None and row[0] == speaker_id
-        return self._walk_plan_goal(
-            goal, speaker_id, (target_row[1][0], target_row[1][1]))
+            return (x // 12, y // 9) in goal_cells
+
+        return self._walk_plan_goal(goal, speaker_id, target_cell)
 
     def _walk_exit_edge(self, script_name):
         """One exact packaged outgoing edge from the current walk level."""
