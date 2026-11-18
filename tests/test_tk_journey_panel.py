@@ -7964,6 +7964,12 @@ class TestTkJourneyPanel(unittest.TestCase):
                 def fail_load_once(*args, **kwargs):
                     if fault['count'] == 0:
                         fault['count'] += 1
+                        fault['inside_snapshot'] = snapshot()
+                        fault['inside_pixels'] = ImageTk.getimage(
+                            panel.winfo_children()[0].image
+                        ).convert('RGBA').tobytes()
+                        fault['inside_index'] = token['index']
+                        fault['inside_after_id'] = token['after_id']
                         input_play.compose = real_compose
                         raise OSError('injected C297 exit-approach load failure')
                     return real_compose(*args, **kwargs)
@@ -7984,9 +7990,19 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual((session.walker.x, session.walker.y),
                                  tuple(load_before['xy']))
                 self.assertEqual(snapshot(), load_before['snapshot'])
+                self.assertEqual(
+                    [fault['inside_snapshot']['walker']['x'],
+                     fault['inside_snapshot']['walker']['y']],
+                    [3846, 583])
+                self.assertNotEqual(fault['inside_snapshot'],
+                                    load_before['snapshot'])
+                self.assertEqual(fault['inside_index'], load_before['index'])
+                self.assertEqual(fault['inside_after_id'],
+                                 load_before['after_id'])
                 self.assertEqual(ImageTk.getimage(
                     panel.winfo_children()[0].image).convert('RGBA').tobytes(),
                     load_before['pixels'])
+                self.assertEqual(fault['inside_pixels'], load_before['pixels'])
                 self.assertEqual(getattr(panel, 'journey_exit_choice', None),
                                  load_before['exit_choice'])
                 with open(schema16, 'rb') as stream:
@@ -8042,6 +8058,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                     panel.update()
                     time.sleep(0.02)
                 self.assertEqual(token['index'], stopped_index)
+                with self.assertRaises(tkinter.TclError):
+                    panel.tk.call('after', 'info', retry_after_id)
                 self.assertEqual(session.level, 'l1_2')
                 gate('before C297 priest selection')
                 _choose_actor(panel, 'P741_priest1')
@@ -8066,6 +8084,9 @@ class TestTkJourneyPanel(unittest.TestCase):
                                'timer_cancelled_before_pump':
                                    timer_cancelled_immediately,
                                'live_after_id': live_after_id,
+                               'inside_snapshot': fault['inside_snapshot'],
+                               'inside_index': fault['inside_index'],
+                               'inside_after_id': fault['inside_after_id'],
                                'stopped_loaded': stopped_loaded,
                                'loaded_immediate': loaded_immediate,
                                'xy_before_fault': load_before['xy'],
@@ -8093,6 +8114,16 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(dict(session.entry_point or {}), c296_entry)
                 self.assertEqual((session.walker.x, session.walker.y),
                                  (3750, 2722))
+                act('Restart')
+                path_entry.delete(0, 'end')
+                path_entry.insert(0, schema16)
+                panel.update()
+                real_read = placed_terminal.placed_checkpoint.read_payload
+                with mock.patch.object(placed_terminal.placed_checkpoint,
+                                       'read_payload', wraps=real_read) as reads:
+                    session.walk_load_journey_position(schema16)
+                self.assertEqual(reads.call_count, 1)
+                self.assertEqual(session.level, 'l1_2')
                 panel.destroy()
                 root.destroy()
                 return

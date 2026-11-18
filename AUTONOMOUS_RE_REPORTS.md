@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C297","revision":6,"review_baseline":2153,"N":1,"latest_review":"reviews/review-RE-C297-r5.md"} -->
+<!-- re-reports {"cycle_id":"RE-C297","revision":7,"review_baseline":2154,"N":1,"latest_review":"reviews/review-RE-C297-r6.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C297 r6/G5/N1 — Load during an active selected exit approach;
-baseline2148, review baseline2153, first/review by2154 before2155.
+RE-C297 r7/G5/N1 — Load during an active selected exit approach;
+baseline2148, review baseline2154, first/review by2155 before2156.
 
 <!-- re-start {"iteration": 2149, "iteration_id": "Iteration2149", "cycle_id": "RE-C297", "started_utc": "2026-11-18T14:51:59.919348+00:00"} -->
 
@@ -65,4 +65,14 @@ Artifact `c297-exit-load.json` SHA `5689c6af…`; run OK116.542s. Test-only r5; 
 The route timer is sampled as pending `after#28` after gating, still pending after the injected Load fault, and absent immediately after the actual retry Load button before any pump (`timer_cancelled_before_pump=true`). The installed snapshot is captured immediately after Load before the pump and equals the stopped and post-priest progress; after the pump the same snapshot persists. The misplaced C296 restore in `C294_NORMAL` was removed, and the C296 returned-document control now runs after the C297 artifact, reloading `L1_2_e_L1_1`/3750,2722.
 
 Artifact `c297-exit-load.json` SHA `5689c6af…`; run OK120.459s. Test-only r6; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2155, "iteration_id": "Iteration2155", "cycle_id": "RE-C297", "started_utc": "2026-11-18T16:16:56.035721+00:00"} -->
+
+<!-- re-report {"iteration": 2155, "iteration_id": "Iteration2155", "cycle_id": "RE-C297", "outcome": "completed", "body_sha256": "959b1efcea31942a03374d95cb2f59b62f4c6aad25d2370ead0fe20817917bd5"} -->
+# Iteration2155 — Exact inside-fault state and timer non-entry
+
+The fault callable captures the exact state inside compose after installation: Player3846,583, index31, `after#27`; after the exception the receiver is restored to MOVING3954,847 with the same token/index/after id, pixels and file bytes. On retry, live `after#28` is pending, then absent immediately after the actual Load button before any pump; no index change through the old due bound. Stopped/immediate/post-priest progress remain equal, and the restored C296 direct reader control counts exactly one payload read.
+
+Artifact `c297-exit-load.json` SHA `6f9d8670…`; run OK122.072s. Test-only r7; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
 <!-- /re-report -->
