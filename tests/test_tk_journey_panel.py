@@ -7535,17 +7535,6 @@ class TestTkJourneyPanel(unittest.TestCase):
                                                       'endpoint', 'index')},
                                'after_priest': snapshot()},
                               stream, ensure_ascii=False, sort_keys=True)
-                # Restore the displaced C296 startup-document control.
-                act('Restart')
-                self.assertEqual(session.level, 'l1_3')
-                path_entry.delete(0, 'end')
-                path_entry.insert(0, c296_saved)
-                panel.update()
-                act('Load journey')
-                self.assertIn('Journey loaded from', status())
-                self.assertEqual(dict(session.entry_point or {}), c296_entry)
-                self.assertEqual((session.walker.x, session.walker.y),
-                                 (3750, 2722))
                 panel.destroy()
                 root.destroy()
                 return
@@ -7986,6 +7975,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 fault_status = status()
                 self.assertIn('injected C297 exit-approach load failure',
                               fault_status)
+                self.assertTrue(panel.tk.call(
+                    'after', 'info', load_before['after_id']))
                 self.assertIs(panel.journey_motion, token)
                 self.assertEqual(token['state'], 'MOVING')
                 self.assertEqual(token['index'], load_before['index'])
@@ -8019,6 +8010,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 with self.assertRaises(tkinter.TclError):
                     panel.tk.call('after', 'info', live_after_id)
                 timer_cancelled_immediately = True
+                loaded_immediate = snapshot()
                 panel.update()
                 c297_load_status = status()
                 self.assertIn('Journey loaded from', c297_load_status)
@@ -8028,7 +8020,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(token['state'], 'STOPPED')
                 self.assertIsNone(token['after_id'])
                 self.assertEqual(token.get('reason'), 'loaded')
-                loaded_immediate = snapshot()
+                self.assertEqual(snapshot(), loaded_immediate)
                 for key in ('current_owner', 'committed_overrides',
                             'quest_requests', 'calculated_diary',
                             'calculated_diary_rows'):
@@ -8090,6 +8082,17 @@ class TestTkJourneyPanel(unittest.TestCase):
                                    list(root.children) for root in
                                    session.calculated_diary.roots]},
                               stream, ensure_ascii=False, sort_keys=True)
+                # Restore the displaced C296 startup-document control.
+                act('Restart')
+                self.assertEqual(session.level, 'l1_3')
+                path_entry.delete(0, 'end')
+                path_entry.insert(0, c296_saved)
+                panel.update()
+                act('Load journey')
+                self.assertIn('Journey loaded from', status())
+                self.assertEqual(dict(session.entry_point or {}), c296_entry)
+                self.assertEqual((session.walker.x, session.walker.y),
+                                 (3750, 2722))
                 panel.destroy()
                 root.destroy()
                 return

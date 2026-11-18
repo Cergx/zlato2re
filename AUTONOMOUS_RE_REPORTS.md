@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C297","revision":5,"review_baseline":2152,"N":1,"latest_review":"reviews/review-RE-C297-r4.md"} -->
+<!-- re-reports {"cycle_id":"RE-C297","revision":6,"review_baseline":2153,"N":1,"latest_review":"reviews/review-RE-C297-r5.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C297 r5/G5/N1 — Load during an active selected exit approach;
-baseline2148, review baseline2152, first/review by2153 before2154.
+RE-C297 r6/G5/N1 — Load during an active selected exit approach;
+baseline2148, review baseline2153, first/review by2154 before2155.
 
 <!-- re-start {"iteration": 2149, "iteration_id": "Iteration2149", "cycle_id": "RE-C297", "started_utc": "2026-11-18T14:51:59.919348+00:00"} -->
 
@@ -55,4 +55,14 @@ Test-only r4; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
 After gating/pumping, the live route `after_id` is sampled and confirmed pending via `after info`. The actual Load button is then invoked without a pump; the same id is immediately absent (`TclError`), with `timer_cancelled_before_pump=true`. One `stop`/`loaded` remains; index31→62 and no further step past the old bound. The stopped schema16 snapshot equals immediate and post-priest progress for owner/committed/requests/diary/rows. The displaced C296 returned-document control is restored after C297 evidence and reloads `L1_2_e_L1_1`/3750,2722.
 
 Artifact `c297-exit-load.json` SHA `5689c6af…`; run OK116.542s. Test-only r5; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2154, "iteration_id": "Iteration2154", "cycle_id": "RE-C297", "started_utc": "2026-11-18T16:06:23.682962+00:00"} -->
+
+<!-- re-report {"iteration": 2154, "iteration_id": "Iteration2154", "cycle_id": "RE-C297", "outcome": "completed", "body_sha256": "ce1008ac3195b3c05395c118fc8e231d6b66bff1b4ecaf05cf38e3f98e0ad9bb"} -->
+# Iteration2154 — Timer bracket and branch restoration
+
+The route timer is sampled as pending `after#28` after gating, still pending after the injected Load fault, and absent immediately after the actual retry Load button before any pump (`timer_cancelled_before_pump=true`). The installed snapshot is captured immediately after Load before the pump and equals the stopped and post-priest progress; after the pump the same snapshot persists. The misplaced C296 restore in `C294_NORMAL` was removed, and the C296 returned-document control now runs after the C297 artifact, reloading `L1_2_e_L1_1`/3750,2722.
+
+Artifact `c297-exit-load.json` SHA `5689c6af…`; run OK120.459s. Test-only r6; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
 <!-- /re-report -->
