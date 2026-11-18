@@ -7699,6 +7699,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                              tuple(c295_fault['motion']['endpoint']))
             self.assertTrue(any(event['event'] == 'step'
                                 for event in c295_fault['motion']['events']))
+            fault_snapshot = snapshot()
             before_retry = (session.level, session.walker.x, session.walker.y)
             act('Approach selected exit')
             deadline = time.monotonic() + 90.0
@@ -7712,6 +7713,12 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertNotEqual(before_retry, (session.level,
                                               session.walker.x,
                                               session.walker.y))
+            arrival_snapshot = snapshot()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(arrival_snapshot.get(key),
+                                 fault_snapshot.get(key), key)
             gate('before C295 guardian selection')
             _choose_actor(panel, 'L1_1.P389_Crying_Guardian')
             act('Go to selected actor')
@@ -7735,6 +7742,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                            'callback_errors': callback_errors,
                            'guardian_page': 2237,
                            'committed': session.committed,
+                           'fault_snapshot': fault_snapshot,
+                           'arrival_snapshot': arrival_snapshot,
                            'after_guardian': snapshot()},
                           stream, ensure_ascii=False, sort_keys=True)
             root.report_callback_exception = old_report
