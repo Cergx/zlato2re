@@ -7768,8 +7768,13 @@ class TestTkJourneyPanel(unittest.TestCase):
             path_entry.delete(0, 'end')
             path_entry.insert(0, c296_saved)
             panel.update()
-            with open(c296_saved, 'wb') as stream:
-                stream.write(b'C296-SENTINEL')
+            act('Save journey')
+            c296_save_status = status()
+            self.assertIn('Journey saved', c296_save_status)
+            with open(c296_saved, 'rb') as stream:
+                c296_bytes = stream.read()
+            self.assertGreater(len(c296_bytes), 0)
+            saved_sha = __import__('hashlib').sha256(c296_bytes).hexdigest()
             real_ledger = session.script_owners
             session.script_owners = {'L0.P741_priest1': {'QST_1_0_51': 1}}
             try:
@@ -7778,15 +7783,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 session.script_owners = real_ledger
             self.assertIn('Journey save refused:', status())
             with open(c296_saved, 'rb') as stream:
-                self.assertEqual(stream.read(), b'C296-SENTINEL')
-            os.unlink(c296_saved)
-            act('Save journey')
-            c296_save_status = status()
-            self.assertIn('Journey saved', c296_save_status)
-            with open(c296_saved, 'rb') as stream:
-                c296_bytes = stream.read()
-            self.assertGreater(len(c296_bytes), 0)
-            saved_sha = __import__('hashlib').sha256(c296_bytes).hexdigest()
+                self.assertEqual(stream.read(), c296_bytes)
             c296_saved_payload = json.loads(c296_bytes)
             self.assertEqual(c296_saved_payload['schema'], 19)
             self.assertEqual(c296_saved_payload['profile'],
@@ -7918,6 +7915,16 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(session.level, 'l1_3')
             self.assertEqual((session.walker.x, session.walker.y),
                              (3354, 643))
+            schema16 = os.environ.get('C296_SCHEMA16_DOC')
+            if schema16:
+                real_read = placed_terminal.placed_checkpoint.read_payload
+                with mock.patch.object(placed_terminal.placed_checkpoint,
+                                       'read_payload', wraps=real_read) as reads:
+                    session.walk_load_journey_position(schema16)
+                self.assertEqual(reads.call_count, 1)
+                self.assertEqual(session.level, 'l1_2')
+                act('Restart')
+                self.assertEqual(session.level, 'l1_3')
             # The startup resume entry point delegates the same document.
             startup_committed = session.walk_load_journey_position(c296_saved)
             self.assertEqual(startup_committed, session.committed)
@@ -7990,6 +7997,9 @@ class TestTkJourneyPanel(unittest.TestCase):
         path = os.environ.get('C296_RESUME_DOC')
         if not path:
             self.skipTest('C296_RESUME_DOC is not set')
+        with open(path, 'rb') as stream:
+            doc_bytes = stream.read()
+        doc = json.loads(doc_bytes)
         _probe_gate(self, 'before C296 graphical startup')
         base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
         levels = Pak(os.path.join(base, 'levels.pak'))
@@ -8043,12 +8053,22 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIsNone(session.view)
             self.assertTrue(session.resumed)
             self.assertEqual(session.committed.get('CryindgGuard_povtor'), 3.0)
+            self.assertEqual(dict(session.entry_point or {}),
+                             doc['identity']['entry_point'])
+            self.assertEqual(dict(session.committed), doc['committed'])
+            inspect = io.StringIO()
+            session.print_inspect(inspect)
+            installed = json.loads(inspect.getvalue())
             observed = {'status': _journey_status(panel),
                         'level': session.level,
                         'entry': dict(session.entry_point or {}),
                         'walker': [session.walker.x, session.walker.y],
                         'committed': dict(session.committed),
                         'resumed': session.resumed,
+                        'checkpoint_sha256': __import__('hashlib').sha256(
+                            doc_bytes).hexdigest(),
+                        'document': doc,
+                        'installed': installed,
                         'page': None if session.view is None
                         else session.view['phrase_key']}
             os.makedirs(os.path.join(_acquisition(), 'save-shots'),

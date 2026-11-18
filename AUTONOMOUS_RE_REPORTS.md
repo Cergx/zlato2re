@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C296","revision":7,"review_baseline":2145,"N":1,"latest_review":"reviews/review-RE-C296-r6.md"} -->
+<!-- re-reports {"cycle_id":"RE-C296","revision":8,"review_baseline":2146,"N":1,"latest_review":"reviews/review-RE-C296-r7.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C296 r7/G5/N1 — bounded returned-journey persistence;
-baseline2139, review baseline2145; first2146, review by2146 before2147.
+RE-C296 r8/G5/N1 — bounded returned-journey persistence;
+baseline2139, review baseline2146; first2147, review by2147 before2148.
 
 <!-- re-start {"iteration": 2140, "iteration_id": "Iteration2140", "cycle_id": "RE-C296", "started_utc": "2026-11-18T12:16:36.841560+00:00"} -->
 
@@ -87,4 +87,16 @@ The graphical startup test now calls `input_play.main(['--play','l1_3','--resume
 The focused route now exercises the actual Save journey control with a nonempty script ledger: it refuses with `Journey save refused:` and leaves pre-existing sentinel bytes exact. Schema16 open-page loading still invokes `read_payload` zero times; wrong/valid boundary bytes and full post-priest progress remain checked (OK90.536s, artifact `c296-returned.json` SHA `922467a1…`). Closed schema16 positive single-read remains source- and regression-supported rather than a new live count.
 
 Late begin disclosed for r7 work under the pending r6 gate. PORT_ONLY; no native or whole-G5 claim. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2147, "iteration_id": "Iteration2147", "cycle_id": "RE-C296", "started_utc": "2026-11-18T14:20:44.073230+00:00"} -->
+
+<!-- re-report {"iteration": 2147, "iteration_id": "Iteration2147", "cycle_id": "RE-C296", "outcome": "completed", "body_sha256": "0db25411182a2ddfb2a13ec80a199fe1b3a6eefe46d692f778836456983c439f"} -->
+# Iteration2147 — Graphical byte binding and final controls
+
+The real `input_play.main(['--play','l1_3','--resume-checkpoint',doc])` path now records the retained document SHA and decoded identity/committed, and the first installed panel must match the document entry/committed; the artifact also carries the full `print_inspect` installed snapshot. Run OK8.889s; artifact SHA `b10c66c4…`.
+
+The focused route now performs the UI `Save journey` refusal only after a valid2912-byte returned file exists, with a nonempty ledger, and asserts those valid bytes are unchanged. It optionally loads a retained schema16 journey document after Restart and counts `read_payload` exactly once (level l1_2), complementing the open-page zero-read check. Run OK92.701s; artifact `c296-returned.json` SHA `da9b7eba…`.
+
+No product change in r8. PORT_ONLY; documents are env-supplied retained files; no native claim. Optimization UNMEASURED.
 <!-- /re-report -->
