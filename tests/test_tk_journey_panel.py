@@ -7487,11 +7487,76 @@ class TestTkJourneyPanel(unittest.TestCase):
             _choose_exit(panel, 'tg_exit_L1_2.scr')
             act('Take selected exit')
             self.assertEqual(session.level, 'l1_2')
-            gate('before C293 priest selection')
+            gate('before C294 priest selection')
             _choose_actor(panel, 'P741_priest1')
+            c294_fault = {'count': 0, 'photo': None, 'view': None,
+                          'motion': None}
+            callback_errors = []
+            old_report = root.report_callback_exception
+            def report_callback(exc, value, traceback):
+                callback_errors.append(str(value))
+            root.report_callback_exception = report_callback
+            real_c294_compose = input_play.compose
+
+            def fail_first_page(*args, **kwargs):
+                if session.view is not None and c294_fault['count'] == 0:
+                    c294_fault['count'] += 1
+                    c294_fault['photo'] = panel.winfo_children()[0].image
+                    c294_fault['pixels'] = ImageTk.getimage(
+                        c294_fault['photo']).convert('RGBA').tobytes()
+                    c294_fault['view'] = session.view
+                    c294_fault['motion'] = dict(panel.journey_motion)
+                    input_play.compose = real_c294_compose
+                    raise OSError('injected C294 first-page preparation failure')
+                return real_c294_compose(*args, **kwargs)
+
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_first_page):
+                act('Go to selected actor')
+                deadline = time.monotonic() + 90.0
+                while c294_fault['count'] == 0 and time.monotonic() < deadline:
+                    panel.update()
+                    time.sleep(0.02)
+            self.assertEqual(c294_fault['count'], 1)
+            self.assertIs(input_play.compose, real_c294_compose)
+            self.assertIsNone(session.view)
+            self.assertIs(panel.winfo_children()[0].image,
+                          c294_fault['photo'])
+            self.assertEqual(ImageTk.getimage(
+                panel.winfo_children()[0].image).convert('RGBA').tobytes(),
+                c294_fault['pixels'])
+            self.assertEqual(panel.journey_motion['state'], 'REACHED')
+            self.assertIsNone(panel.journey_motion['after_id'])
+            events = [event['event']
+                      for event in panel.journey_motion['events']]
+            self.assertNotIn('actor_opened', events)
+            self.assertIn('arrival_refused', events)
+            self.assertEqual(choices(), [])
+            self.assertEqual(callback_errors, [])
+            fault_status = status()
+            self.assertIn('page preparation refused', fault_status)
+            self.assertIn('same actor can be selected again', fault_status)
+            self.assertFalse(session.delivery.active)
+            self.assertEqual((session.walker.x, session.walker.y),
+                             (3546, 487))
+            self.assertEqual(session.level, 'l1_2')
+            self.assertEqual(panel.journey_actor_choice['person_id'],
+                             'L0.P741_priest1')
+            bracelets = [row for row in session._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+            self.assertEqual(session.committed.get('Kotar_povtor'), 1.0)
+            self.assertEqual(session.calculated_diary.roots[0].key, 482)
+            before_retry_xy = [session.walker.x, session.walker.y]
             act('Go to selected actor')
             wait_page(5224)
+            self.assertEqual([session.walker.x, session.walker.y],
+                             before_retry_xy)
             self.assertEqual(session.view['phrase_key'], 5224)
+            self.assertEqual([event['event']
+                              for event in panel.journey_motion['events']]
+                             .count('actor_opened'), 1)
             pick(session.view['selectable_keys'][0])
             self.assertIsNone(session.view)
             after_priest = snapshot()
@@ -7500,17 +7565,19 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([(row['reference'], row['amount'])
                               for row in bracelets], [(1019, 1)])
             self.assertEqual(session.calculated_diary.roots[0].key, 482)
-            with open(os.path.join(out_dir, 'c293-repaired.json'), 'w',
+            root.report_callback_exception = old_report
+            with open(os.path.join(out_dir, 'c294-repaired.json'), 'w',
                       encoding='utf-8') as stream:
-                json.dump({'before': farewell_state,
-                           'after_fault': after_fault,
-                           'after_retry': retry_status,
-                           'closed': closed_state,
+                json.dump({'fault_status': fault_status,
+                           'page': 5224,
+                           'motion': {
+                               key: c294_fault['motion'].get(key)
+                               for key in ('state', 'person_id', 'endpoint',
+                                           'index', 'reason')},
+                           'events': events,
+                           'callback_errors': callback_errors,
                            'after_priest': after_priest,
-                           'page': farewell_view['phrase_key'],
-                           'offered_reply': offered_reply,
-                           'photo_bytes_equal': True,
-                           'destination': session.level},
+                           'xy': before_retry_xy},
                           stream, ensure_ascii=False, sort_keys=True)
             panel.destroy()
             root.destroy()

@@ -6228,10 +6228,30 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return False
         motion['state'] = 'REACHED'
         motion['after_id'] = None
+        try:
+            prepare_journey_panel()
+        except Exception as exc:
+            try:
+                session.dismiss()
+            except Exception as dismiss_exc:
+                motion['reason'] = ('%s; dismissing the unprepared page failed: %s'
+                                    % (exc, dismiss_exc))
+            else:
+                motion['reason'] = str(exc)
+            motion.setdefault('events', []).append({
+                'event': 'arrival_refused', 'stage': 'page_preparation',
+                'person_id': motion['person_id'],
+                'xy': [session.walker.x, session.walker.y],
+                'error': str(exc)})
+            journey_panel['status'].configure(
+                text='Journey actor (PORT_ONLY) page preparation refused at '
+                '%d,%d: %s; the page is closed and the same actor can be '
+                'selected again'
+                % (session.walker.x, session.walker.y, exc))
+            return False
         motion.setdefault('events', []).append({
             'event': 'actor_opened', 'person_id': motion['person_id'],
             'xy': [session.walker.x, session.walker.y]})
-        prepare_journey_panel()
         journey_panel['status'].configure(
             text='Journey actor (PORT_ONLY) opened page=%s person=%s xy=%d,%d'
             % (session.view['phrase_key'] if session.view else None,
