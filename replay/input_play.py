@@ -6683,7 +6683,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 else 'Journey ground stopped')
             return
         journey_motion_status('Journey ground moving')
-        motion['after_id'] = window.after(1200, journey_motion_tick)
+        try:
+            motion['after_id'] = window.after(1200, journey_motion_tick)
+        except Exception as exc:
+            # The presented chunk stays at its position; a missing next
+            # callback must never leave a MOVING token behind.
+            motion['state'] = 'STOPPED'
+            motion['after_id'] = None
+            motion['reason'] = 'next timer registration refused: %s' % exc
+            motion.setdefault('events', []).append({
+                'event': 'scheduling_refused',
+                'index': motion['index'],
+                'xy': [session.walker.x, session.walker.y],
+                'error': str(exc)})
+            journey_panel['status'].configure(
+                text='Journey ground (PORT_ONLY) stopped after %d/%d steps '
+                'at %d,%d: refused scheduling: %s'
+                % (motion['index'], len(motion['steps']),
+                   session.walker.x, session.walker.y, exc))
+            return
 
     def journey_actor_plan(choice):
         session = journey_panel['session']

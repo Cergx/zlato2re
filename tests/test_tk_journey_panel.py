@@ -11372,6 +11372,243 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c309_midroute_timer(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C309_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C309_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C309 mid-route timer')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C309 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def wait_page(page, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C309 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            before_progress = progress()
+            gate('before C309 priest selection')
+            _choose_actor(panel, 'P741_priest1')
+
+            real_after = panel.after
+            after_ids = []
+
+            def after_with_fault(delay, callback, *args):
+                if delay == 1200:
+                    if after_ids:
+                        panel.after = real_after
+                        raise RuntimeError(
+                            'injected C309 next timer registration failure')
+                    after_id = real_after(delay, callback, *args)
+                    after_ids.append(after_id)
+                    return after_id
+                return real_after(delay, callback, *args)
+
+            panel.after = after_with_fault
+            try:
+                gate('before C309 priest Go')
+                find_button(panel, 'Go to selected actor').invoke()
+                deadline = time.monotonic() + 15.0
+                while (time.monotonic() < deadline
+                       and (panel.journey_motion or {}).get('state') != 'STOPPED'):
+                    panel.update()
+                    time.sleep(0.02)
+            finally:
+                panel.after = real_after
+            motion = panel.journey_motion
+            if motion['state'] != 'STOPPED':
+                with open(os.path.join(out_dir, 'c309-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump({'state': motion['state'],
+                               'index': motion['index'],
+                               'after_id': motion.get('after_id'),
+                               'fault_status': fault_status,
+                               'view': (None if created[0].view is None else
+                                        created[0].view['phrase_key']),
+                               'events': motion.get('events')}, stream,
+                              ensure_ascii=False, sort_keys=True, indent=2)
+                    stream.write('\n')
+            self.assertEqual(motion['state'], 'STOPPED')
+            self.assertGreater(motion['index'], 0)
+            self.assertLess(motion['index'], len(motion['steps']))
+            self.assertIsNone(motion['after_id'])
+            fault_status = status()
+            self.assertIn('refused scheduling', fault_status)
+            self.assertIn('injected C309 next timer registration failure',
+                          fault_status)
+            self.assertIsNone(created[0].view)
+            self.assertEqual([event['event']
+                              for event in motion.get('events', [])]
+                             .count('actor_opened'), 0)
+            fault_progress = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(fault_progress.get(key),
+                                 before_progress.get(key), key)
+            presented_xy = [created[0].walker.x, created[0].walker.y]
+            presented_index = motion['index']
+            self.assertEqual([event['xy'] for event in motion.get('events', [])
+                              if event.get('event') == 'step'][-1],
+                             presented_xy)
+            self.assertTrue(after_ids)
+            with self.assertRaises(tkinter.TclError):
+                root.tk.call('after', 'info', after_ids[0])
+            time.sleep(1.6)
+            panel.update()
+            self.assertEqual(motion['index'], presented_index)
+            self.assertEqual(motion['state'], 'STOPPED')
+
+            # Same Go on the held panel replans from the presented position.
+            gate('before C309 priest retry')
+            find_button(panel, 'Go to selected actor').invoke()
+            panel.update()
+            wait_page(5224)
+            self.assertEqual(created[0].view['phrase_key'], 5224)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            after_progress = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(after_progress.get(key),
+                                 before_progress.get(key), key)
+            self.assertGreaterEqual(motion['index'], presented_index)
+            artifact = {
+                'presented_index': presented_index,
+                'presented_xy': presented_xy,
+                'stopped_after_id': None,
+                'expired_timer_id': after_ids[0],
+                'fault_status': fault_status,
+                'retry_page': 5224,
+                'retry_reply': 568,
+                'retry_no_stale_advance': motion['index'] == presented_index,
+                'owner_unchanged': True,
+                'earned_progress_unchanged': True,
+            }
+            with open(os.path.join(out_dir, 'c309-midroute.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.update()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess
