@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C298","revision":2,"review_baseline":2157,"N":1,"latest_review":"reviews/review-RE-C298-r1.md"} -->
+<!-- re-reports {"cycle_id":"RE-C298","revision":3,"review_baseline":2158,"N":1,"latest_review":"reviews/review-RE-C298-r2.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C298 r2/G2/N1 — Restart publication and route retention on refusal;
-baseline2156, review baseline2157, preserved2157, first/review by2158 before2159.
+RE-C298 r3/G2/N1 — Restart publication and route retention on refusal;
+baseline2156, review baseline2158, preserved2157–2158, first/review by2159 before2160.
 
 <!-- re-start {"iteration": 2157, "iteration_id": "Iteration2157", "cycle_id": "RE-C298", "started_utc": "2026-11-19T08:41:57.843364+00:00"} -->
 
@@ -25,4 +25,14 @@ Pre-change OK13.529s; fixed OK20.413s. PORT_ONLY; ordinary stopped Restart is ex
 The retry samples the live route `after_id` after gating, confirms it pending, invokes the actual Restart control, and checks that exact id absent before pumping; the token stops once with reason `restart`. The refusal also compares the visible exit choice, and the success run verifies the held checkpoint bytes are unchanged. A fresh Kotar page16546 open then Restart is refused without changing the page, after which the offered reply is consumed.
 
 Artifact `c298-restart.json` SHA `7320ff16…`; run OK20.458s. Test-only r2; PORT_ONLY; C285 fixture reused. Ordinary stopped Restart was not separately re-run. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2159, "iteration_id": "Iteration2159", "cycle_id": "RE-C298", "started_utc": "2026-11-19T09:16:50.245715+00:00"} -->
+
+<!-- re-report {"iteration": 2159, "iteration_id": "Iteration2159", "cycle_id": "RE-C298", "outcome": "completed", "body_sha256": "6945dcf83dc2566472114d053edbb8af006c7098486ee55fb8d12c17e64cb56b"} -->
+# Iteration2159 — Stopped Restart, route advance and fresh equality
+
+A distinct stopped Restart on the fresh panel succeeds. After the injected Restart refusal, the untouched route advances one callback while the level remains l1_2; the retry then publishes fresh l1_3, whose owner/committed/requests/diary/rows equal the stopped fresh baseline. The fresh Kotar page16546 reply is consumed and the held checkpoint bytes are still unchanged at test end; open-page Restart remains refused.
+
+Artifact `c298-restart.json` SHA `7320ff16…`; run OK22.066s. Test-only r3; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
 <!-- /re-report -->

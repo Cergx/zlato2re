@@ -8426,6 +8426,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                     panel.update()
                     time.sleep(0.02)
 
+            act('Restart')
+            self.assertIn('Journey restarted', status())
             fresh_baseline = snap()
             fresh_pixels = __import__('hashlib').sha256(
                 __import__('PIL.ImageTk', fromlist=['getimage'])
@@ -8495,6 +8497,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertTrue(panel.tk.call('after', 'info', live_after_id))
             with open(path, 'rb') as stream:
                 self.assertEqual(stream.read(), checkpoint_bytes)
+            # The preserved route advances on its own callback.
+            advance_index = token['index']
+            deadline = time.monotonic() + 2.0
+            while (time.monotonic() < deadline
+                   and token['index'] == advance_index):
+                panel.update()
+                time.sleep(0.02)
+            self.assertGreater(token['index'], advance_index)
+            self.assertEqual(created[0].level, 'l1_2')
             # Retry the same control without pumping between invocation and
             # the timer-removal check.
             gate('before C298 restart retry')
@@ -8537,6 +8548,12 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIsNotNone(created[0].view)
             self.assertEqual(created[0].view['phrase_key'], 16546)
             fresh_view = created[0].view
+            fresh_now = snap()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(fresh_now.get(key),
+                                 fresh_baseline.get(key), key)
             gate('before C298 open-page restart')
             find_button(panel, 'Restart').invoke()
             panel.update()
@@ -8546,6 +8563,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIsNotNone(created[0].view)
             self.assertNotEqual(created[0].view['phrase_key'],
                                 fresh_view['phrase_key'])
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
             with open(os.path.join(out_dir, 'c298-restart.json'), 'w',
                       encoding='utf-8') as stream:
                 json.dump({'fault_status': fault_status,
