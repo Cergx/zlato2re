@@ -1,18 +1,18 @@
-<!-- re-reports {"cycle_id":"RE-C306","revision":1,"review_baseline":2173,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C307","revision":1,"review_baseline":2174,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C306 r1/G1/N3 — Calculated journey Dismiss recovery;
-cycle and review baseline 2173, first 2174, review by 2176 before 2177.
+RE-C307 r1/G1/N3 — Calculated journey nearby dialogue admission;
+cycle and review baseline 2174, first 2175, review by 2177 before 2178.
 
-<!-- re-start {"iteration": 2174, "iteration_id": "Iteration2174", "cycle_id": "RE-C306", "started_utc": "2026-11-19T17:28:28.724233+00:00"} -->
+<!-- re-start {"iteration": 2175, "iteration_id": "Iteration2175", "cycle_id": "RE-C307", "started_utc": "2026-11-19T19:45:48.890099+00:00"} -->
 
-<!-- re-report {"iteration": 2174, "iteration_id": "Iteration2174", "cycle_id": "RE-C306", "outcome": "completed", "body_sha256": "83f57259406845dea1cf692b62bffacea22e0a29616bd197f1e14a2c6e4087d6"} -->
-# Iteration2174 — Dismiss retains the live offer on compose refusal
+<!-- re-report {"iteration": 2175, "iteration_id": "Iteration2175", "cycle_id": "RE-C307", "outcome": "completed", "body_sha256": "c23c1b62fe505d1cd38b6a200c8868ed804e600ee0e892f1350335ec280b636b"} -->
+# Iteration2175 — Nearby page admission rolls back a refused first frame
 
-`journey_dismiss` now snapshots the publication fields, calls `session.dismiss`, clears the stale `last_reply` reentry value, and prepares the cleared frame inside the guarded block. If preparation refuses, it restores the offer fields, redraws the same page and reports `Journey dismiss refused: …; the same offer is retained`; a successful dismissal reports completion.
+`journey_open_or_choose` now snapshots the transition, level/target/scene/walk origin and walker, performs `walk_go`/`walk_open` and the first `prepare_journey_panel` inside the guarded block, and on failure restores all of it, redraws the closed frame and reports that the nearby page was not opened. The Return binding uses the same callback.
 
-Pre-fix, a one-shot compose refusal during Dismiss on farewell page15151 left `session.view=None` while the old page, buttons and pixels remained and the status still claimed page15151; progress changed. The prefix artifact (SHA `9b13d888…`) records that unusable retained offer. Post-fix, the same fault kept page15151, the same button labels and pixels with progress unchanged and the visible retention diagnostic. Retrying Dismiss cleared once, left committed values unchanged, and a second Dismiss refused with no page without changing the frame. Fresh Kotar play page16546→reply12711 was then reached after Restart: direct post-Dismiss Kotar reopening returns the authored `path produced neither D_Say nor close request` because the dismissed terminal Kotar state has no page.
+Pre-fix, a one-shot compose refusal at the real Open / nearest speaker left hidden live view16546 with no reply controls and no page frame; status omitted the not-opened consequence and progress changed (`c307-prefix.json` SHA `59555eb3…`). Post-fix, the same fault left `view=None`, no controls and unchanged frame, progress and walker; the visible status named the refusal and the nearby page not opened. The same button without Restart then performed a new open, published Kotar16546 and offered13649→12711. A gated generated Return event on a fresh route also opened16546; this is not physical-input proof.
 
-Artifact `c306-dismiss.json` SHA `867bcad0…`; run OK11.835s. PORT_ONLY; no authored farewell or effects on Dismiss. Optimization UNMEASURED.
+Artifact `c307-nearby.json` SHA `b254a96c…`; run OK10.248s. PORT_ONLY; rollback inspected for this route only. Optimization UNMEASURED.
 <!-- /re-report -->

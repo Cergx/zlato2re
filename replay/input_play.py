@@ -5392,6 +5392,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey action refused: stop the active ground route first')
             return
+        before = session._snapshot_transition()
+        before.update({
+            'level': session.level,
+            'target': session.target,
+            'walk_scene': session.walk_scene,
+            'walk_start': session.walk_start,
+            'walk_origin_scene': session.walk_origin_scene,
+            'walker_x': session.walker.x,
+            'walker_y': session.walker.y,
+        })
         try:
             if session.view is None:
                 row = session.walk_nearest()[1]
@@ -5399,11 +5409,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     raise ValueError('no packaged speaker is within reach')
                 session.walk_go(row[0], io.StringIO())
                 session.walk_open()
+            prepare_journey_panel()
         except Exception as exc:
-            render_journey_panel()
-            journey_panel['status'].configure(text='Journey refused: %s' % exc)
+            # The first actual frame is part of nearby admission: restore the
+            # transition and walker so a refused compose cannot leave a hidden
+            # live page or entry effects behind.
+            session._restore_transition(before)
+            session.level = before['level']
+            session.target = before['target']
+            session.walk_scene = before['walk_scene']
+            session.walk_start = before['walk_start']
+            session.walk_origin_scene = before['walk_origin_scene']
+            session.walker.x = before['walker_x']
+            session.walker.y = before['walker_y']
+            try:
+                prepare_journey_panel()
+            except Exception:
+                pass
+            journey_panel['status'].configure(
+                text='Journey refused: %s; the nearby page was not opened'
+                % exc)
             return
-        render_journey_panel()
 
     def journey_exit_lines():
         session = journey_panel['session']
