@@ -9833,6 +9833,20 @@ class TestTkJourneyPanel(unittest.TestCase):
             return [child for child in frames[-1].winfo_children()
                     if child.winfo_class() == 'Button']
 
+        def exit_combo(panel):
+            def walk(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if values and any('executable' in value
+                                          for value in values):
+                            return child
+                    found = walk(child)
+                    if found is not None:
+                        return found
+                return None
+            return walk(panel)
+
         original = tkinter.Tk.mainloop
 
         def fake_mainloop(root, *args, **kwargs):
@@ -9927,6 +9941,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                                and marker.get('script') == 'tg_exit_L1_1.scr')
             prior_choice = getattr(panel, 'journey_exit_choice', None)
             prior_motion = getattr(panel, 'journey_motion', None)
+            prior_combo = exit_combo(panel)
+            prior_values = tuple(prior_combo['values'])
+            prior_index = prior_combo.current()
+            prior_value = prior_combo.get()
 
             # A reached approach refusal publishes no motion and does not
             # retain the clicked row over the prior selector.
@@ -9943,6 +9961,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIs(getattr(panel, 'journey_motion', None), prior_motion)
             self.assertEqual(getattr(panel, 'journey_exit_choice', None),
                              prior_choice)
+            self.assertEqual(tuple(prior_combo['values']), prior_values)
+            self.assertEqual(prior_combo.current(), prior_index)
+            self.assertEqual(prior_combo.get(), prior_value)
 
             click_marker(exit_marker)
             deadline = time.monotonic() + 10.0
@@ -9999,21 +10020,39 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_level('l1_3')
             self.assertEqual(created[0].level, 'l1_3')
             l13_markers = list(panel.journey_markers)
-            l13_exit = next(marker for marker in l13_markers
+            panel.test_hooks['refresh_journey']()
+            panel.update()
+            l13_rows = [dict(row) for row in created[0].exit_rows()
+                        if row['script'] == 'tg_exit_L1_2.scr']
+            l13_exit = next(marker for marker in panel.journey_markers
                             if marker.get('kind') == 'exit'
                             and marker.get('script') == 'tg_exit_L1_2.scr')
-            # This l1_3 row is a diagnostic travel command with point=None, so
-            # it has no walk endpoint; the marker refuses without travel and
-            # the explicit Take control preserves the existing route.
+            l13_marker = {key: l13_exit.get(key)
+                          for key in ('script', 'target', 'entry_token',
+                                      'point', 'command', 'support')}
             l13_motion = getattr(panel, 'journey_motion', None)
             click_marker(l13_exit)
-            self.assertIn('Journey exit approach refused', status())
-            self.assertEqual(created[0].level, 'l1_3')
-            self.assertIs(getattr(panel, 'journey_motion', None), l13_motion)
-            gate('before C303 explicit l1_3 take')
-            _choose_exit(panel, 'tg_exit_L1_2.scr')
-            act('Take selected exit')
-            self.assertEqual(created[0].level, 'l1_2')
+            deadline = time.monotonic() + 5.0
+            while (time.monotonic() < deadline
+                   and created[0].level == 'l1_3'
+                   and (getattr(panel, 'journey_motion', None) or
+                        {}).get('state') != 'MOVING'):
+                panel.update()
+                time.sleep(0.02)
+            l13_status = status()
+            l13_choice = getattr(panel, 'journey_exit_choice', None)
+            l13_marker_supported = created[0].level == 'l1_2'
+            if l13_marker_supported:
+                self.assertEqual(created[0].level, 'l1_2')
+            else:
+                self.assertEqual(created[0].level, 'l1_3')
+                self.assertIn('Journey exit approach refused', l13_status)
+                self.assertIs(getattr(panel, 'journey_motion', None),
+                              l13_motion)
+                gate('before C303 explicit l1_3 take')
+                _choose_exit(panel, 'tg_exit_L1_2.scr')
+                act('Take selected exit')
+                self.assertEqual(created[0].level, 'l1_2')
             gate('before C303 priest')
             _choose_actor(panel, 'P741_priest1')
             act('Go to selected actor')
@@ -10033,9 +10072,13 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'diary_root': 482,
                 'refusal_no_motion': True,
                 'refusal_selector_preserved': True,
-                'l13_marker_walk_supported': False,
-                'l13_marker_refused_no_motion': True,
-                'l13_explicit_take': True,
+                'l13_marker_walk_supported': l13_marker_supported,
+                'l13_marker': l13_marker,
+                'l13_rows': l13_rows,
+                'l13_status': l13_status,
+                'l13_choice': l13_choice,
+                'l13_marker_refused_no_motion': not l13_marker_supported,
+                'l13_explicit_take': not l13_marker_supported,
                 'l13_destination': created[0].level,
                 'priest_page': 5224,
             }

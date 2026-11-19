@@ -6935,6 +6935,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 return
             previous_choice = getattr(journey_panel.get('window'),
                                       'journey_exit_choice', None)
+            exit_combo = journey_panel.get('exit_selector')
+            before_values = tuple(exit_combo['values']) if exit_combo else ()
+            before_index = exit_combo.current() if exit_combo else -1
+            before_value = exit_combo.get() if exit_combo else ''
             set_exit_choice({
                 'script': matches[0]['script'],
                 'target': matches[0]['target'],
@@ -6944,9 +6948,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'reason': matches[0]['reason']})
             if journey_exit_approach():
                 return
-            # A refused marker approach publishes no motion and must not leave
-            # the clicked row selected in place of the prior selector state.
+            # A refused marker approach publishes no motion and must restore
+            # both the backing choice AND the visible selector to its pre-click
+            # state, including a late scheduling refusal after the plan built.
             set_exit_choice(previous_choice)
+            if exit_combo is not None:
+                exit_combo.configure(values=before_values)
+                if before_index >= 0:
+                    exit_combo.current(before_index)
+                else:
+                    exit_combo.set(before_value)
             return
         rows = session.speaker_rows()
         matches = [row for row in rows
