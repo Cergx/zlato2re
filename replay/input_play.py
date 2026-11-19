@@ -5332,6 +5332,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if note:
                 panel['status'].configure(text=status + note)
         panel['audio_note'] = note
+        update_journey_inventory()
 
     def render_journey_panel():
         try:
@@ -5726,6 +5727,159 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.protocol('WM_DELETE_WINDOW', close_journey_journal)
         update_journey_journal(force=True)
 
+    def journey_inventory_signature():
+        session = journey_panel['session']
+        if session is None:
+            return None
+        owner = getattr(session, 'hero_owner', None)
+        if owner is None:
+            return ('unavailable', None, ())
+        current = getattr(owner, 'current_owner', None)
+        items = tuple((item.kind, item.item_reference, item.amount)
+                      for item in (getattr(current, 'items', ()) or ()))
+        return (id(owner), id(current), items)
+
+    def close_journey_inventory():
+        window = journey_panel.get('inventory_window')
+        journey_panel['inventory_window'] = None
+        journey_panel['inventory_list'] = None
+        journey_panel['inventory_detail'] = None
+        journey_panel['inventory_signature'] = None
+        journey_panel['inventory_rows'] = ()
+        journey_panel['inventory_selection'] = None
+        if window is not None:
+            try:
+                window.destroy()
+            except tkinter.TclError:
+                pass
+
+    def inventory_select(_event=None):
+        listing = journey_panel.get('inventory_list')
+        detail = journey_panel.get('inventory_detail')
+        rows = tuple(journey_panel.get('inventory_rows') or ())
+        if listing is None or detail is None:
+            return
+        selected = listing.curselection()
+        if len(selected) != 1 or not 0 <= selected[0] < len(rows):
+            journey_panel['inventory_selection'] = None
+            detail.configure(state='normal')
+            detail.delete('1.0', 'end')
+            detail.insert('1.0', 'Select one exact carried row to inspect it.')
+            detail.configure(state='disabled')
+            return
+        row = rows[selected[0]]
+        journey_panel['inventory_selection'] = (row['kind'], row['reference'])
+        session = journey_panel['session']
+        out = io.StringIO()
+        try:
+            session.print_item_detail(row['kind'], row['reference'], out)
+        except Exception as exc:
+            text = 'Item detail refused: %s' % exc
+        else:
+            text = out.getvalue()
+        detail.configure(state='normal')
+        detail.delete('1.0', 'end')
+        detail.insert('1.0', text)
+        detail.configure(state='disabled')
+
+    def update_journey_inventory(force=False):
+        window = journey_panel.get('inventory_window')
+        listing = journey_panel.get('inventory_list')
+        detail = journey_panel.get('inventory_detail')
+        total_label = journey_panel.get('inventory_total')
+        if window is None or listing is None or detail is None:
+            return
+        signature = journey_inventory_signature()
+        if not force and signature == journey_panel.get('inventory_signature'):
+            return
+        journey_panel['inventory_signature'] = signature
+        journey_panel['inventory_selection'] = None
+        listing.delete(0, 'end')
+        detail.configure(state='normal')
+        detail.delete('1.0', 'end')
+        detail.configure(state='disabled')
+        session = journey_panel['session']
+        rows = None
+        total = None
+        error = None
+        if session is not None and session.hero_owner is not None:
+            try:
+                rows = session._inventory_rows()
+                total, _contributions = session._carried_total_with_contributions()
+            except Exception as exc:                  # noqa: BLE001
+                error = str(exc)
+        if error is not None:
+            listing.insert('end', 'Inventory refused: %s' % error)
+            journey_panel['inventory_rows'] = ()
+            total_label.configure(text='Carried total unavailable')
+            return
+        if session is None or session.hero_owner is None:
+            listing.insert('end', 'Inventory unavailable: no earned or restored '
+                                  'Hero owner exists.')
+            journey_panel['inventory_rows'] = ()
+            total_label.configure(text='Carried total unavailable')
+            return
+        rows = tuple(rows or ())
+        journey_panel['inventory_rows'] = rows
+        for ordinal, row in enumerate(rows, 1):
+            name = row.get('packaged_name') or 'packaged name unavailable'
+            listing.insert('end', '%d. %s  x%d' % (ordinal, name, row['amount']))
+        if not rows:
+            listing.insert('end', '(no owned records)')
+        total_label.configure(
+            text='Carried total: %d native units (%g kg) from %d owned row(s)'
+            % (total, total / 10.0, len(rows)))
+
+    def open_journey_inventory():
+        if journey_panel['session'] is None:
+            return
+        window = journey_panel.get('inventory_window')
+        if window is not None and window.winfo_exists():
+            window.deiconify()
+            window.lift()
+            update_journey_inventory(force=True)
+            return
+        window = tkinter.Toplevel(journey_panel['window'])
+        window.title('Journey inventory — carried items (PORT_ONLY)')
+        tkinter.Label(
+            window,
+            text=('Read-only carried items of this journey\'s installed Hero '
+                  'owner. Select one exact row to inspect its packaged detail. '
+                  'No equipment, transfer or file write.'),
+            justify='left', wraplength=620).pack(padx=10, pady=8)
+        top = tkinter.Frame(window)
+        top.pack(fill='both', expand=True, padx=10, pady=(0, 8))
+        listing = tkinter.Listbox(top, width=52, height=12, exportselection=False)
+        scroll = tkinter.Scrollbar(top, orient='vertical', command=listing.yview)
+        listing.configure(yscrollcommand=scroll.set)
+        listing.pack(side='left', fill='both', expand=True)
+        scroll.pack(side='right', fill='y')
+        total_label = tkinter.Label(window, anchor='w', justify='left')
+        total_label.pack(fill='x', padx=10)
+        detail_frame = tkinter.Frame(window)
+        detail_frame.pack(fill='both', expand=True, padx=10, pady=(0, 8))
+        detail = tkinter.Text(detail_frame, width=76, height=12, wrap='word',
+                              state='disabled')
+        detail_scroll = tkinter.Scrollbar(detail_frame, orient='vertical',
+                                          command=detail.yview)
+        detail.configure(yscrollcommand=detail_scroll.set)
+        detail.pack(side='left', fill='both', expand=True)
+        detail_scroll.pack(side='right', fill='y')
+        journey_panel['inventory_window'] = window
+        journey_panel['inventory_list'] = listing
+        journey_panel['inventory_detail'] = detail
+        journey_panel['inventory_total'] = total_label
+        journey_panel['inventory_signature'] = None
+        journey_panel['inventory_rows'] = ()
+        journey_panel['inventory_selection'] = None
+        listing.bind('<<ListboxSelect>>', inventory_select)
+        tkinter.Button(window, text='Inspect selected row',
+                       command=inventory_select).pack(pady=(0, 8))
+        tkinter.Button(window, text='Close inventory',
+                       command=close_journey_inventory).pack(pady=(0, 8))
+        window.protocol('WM_DELETE_WINDOW', close_journey_inventory)
+        update_journey_inventory(force=True)
+
     def journey_text(action):
         session = journey_panel['session']
         if session is None:
@@ -5733,14 +5887,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if action == 'journal':
             open_journey_journal()
             return
-        out = io.StringIO()
-        try:
-            session.print_inventory(out)
-            journey_panel['status'].configure(
-                text='Journey inventory (PORT_ONLY):\n%s' % out.getvalue())
-        except Exception as exc:
-            journey_panel['status'].configure(
-                text='Journey inventory refused: %s' % exc)
+        if action == 'inventory':
+            open_journey_inventory()
+            return
 
 
     def journey_step(dx, dy):
@@ -6973,11 +7122,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'exit_selector': exit_selector,
                               'exit_rows': [], 'exit_choice': None,
                               'journal_window': None, 'journal_body': None,
-                              'journal_signature': None})
+                              'journal_signature': None,
+                              'inventory_window': None, 'inventory_list': None,
+                              'inventory_detail': None, 'inventory_total': None,
+                              'inventory_signature': None, 'inventory_rows': (),
+                              'inventory_selection': None})
         def _journey_closed(event):
             if event.widget is not window:
                 return
             close_journey_journal()
+            close_journey_inventory()
             journey_cancel_motion('panel closed')
         window.bind('<Destroy>', _journey_closed)
         if os.environ.get('ZLATO2RE_TK_UI') == '1':

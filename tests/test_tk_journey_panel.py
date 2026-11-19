@@ -143,6 +143,45 @@ def _choose_actor(panel, needle):
     return combo
 
 
+def _inventory_window(panel):
+    import tkinter
+    for child in panel.winfo_children():
+        if child.winfo_class() != 'Toplevel':
+            continue
+        try:
+            if 'inventory' in child.title().lower():
+                return child
+        except tkinter.TclError:
+            pass
+    return None
+
+
+def _inventory_parts(panel):
+    window = _inventory_window(panel)
+    if window is None:
+        raise AssertionError('no journey inventory window')
+
+    def walk(widget):
+        for child in widget.winfo_children():
+            yield child
+            yield from walk(child)
+    listing = next((child for child in walk(window)
+                    if child.winfo_class() == 'Listbox'), None)
+    detail = next((child for child in walk(window)
+                   if child.winfo_class() == 'Text'), None)
+    total = next((child for child in walk(window)
+                  if child.winfo_class() == 'Label'
+                  and 'Carried total' in str(child.cget('text'))), None)
+    if listing is None or detail is None or total is None:
+        raise AssertionError('inventory widgets missing')
+    return listing, detail, total
+
+
+def _inventory_listing(panel):
+    listing, _detail, total = _inventory_parts(panel)
+    return '\n'.join(listing.get(0, 'end')), total.cget('text')
+
+
 def _journal_window(panel):
     import tkinter
     for child in panel.winfo_children():
@@ -421,7 +460,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                                  saved_boundary['priest_state'][key])
             act('Inventory')
             panel.update()
-            self.assertIn('reference=1019', _journey_status(panel))
+            inventory_text, _inventory_total = _inventory_listing(panel)
+            self.assertIn('Браслет Алдана', inventory_text)
             act('Journal')
             panel.update()
             journal = _journal_view_text(panel)
@@ -1402,7 +1442,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('07d-step-blocked')
             act('Inventory')
             panel.update()
-            observed['inventory'] = status()
+            observed['inventory'], _inventory_total = _inventory_listing(panel)
             shot('07-inventory')
             act('Journal')
             panel.update()
@@ -1662,7 +1702,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(snapshot(), item_model)
             shot('09c-item-detail')
             act('Inventory')
-            self.assertIn('reference=1019', status())
+            self.assertIn('Браслет Алдана', _inventory_listing(panel)[0])
             act('Journal')
             self.assertIn('Дорога в Марвию', _journal_view_text(panel))
             reverse_before = snapshot()
@@ -1861,9 +1901,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         self.assertIn('page=15151', observed['farewell-2'])
         self.assertIn('x=3714 y=463 cell=309,51', observed['arrival'])
         self.assertIn('page=5224', observed['priest'])
-        self.assertIn('Inventory: Hero (calculated owner; PORT_ONLY)',
-                      observed['inventory'])
-        self.assertIn('reference=1019', observed['inventory'])
+        self.assertIn('Браслет Алдана', observed['inventory'])
         self.assertIn('Дорога в Марвию', observed['journal'])
         self.assertIn('11.05.1124', observed['journal'])
         self.assertIn('x=3354 y=643 cell=279,71', observed['restart'])
@@ -2152,13 +2190,19 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(recipient.get('MON_1_0_1'), 5)
             shot('07-payment')
             act('Inventory')
-            self.assertIn('reference=812 amount=995', status())
+            paid_text = _inventory_listing(panel)[0]
+            self.assertNotIn('unavailable', paid_text)
+            for row in created[0]._inventory_rows():
+                self.assertIn(row['packaged_name'], paid_text)
             act('Recipient owners')
             self.assertIn('L10.P543_Anarchists_Agent', status())
             self.assertIn('amount=5', status())
             shot('08-owners')
             act('Inventory')
-            self.assertIn('reference=812 amount=995', status())
+            paid_text = _inventory_listing(panel)[0]
+            self.assertNotIn('unavailable', paid_text)
+            for row in created[0]._inventory_rows():
+                self.assertIn(row['packaged_name'], paid_text)
             self.assertEqual({(row['reference'], row['amount'])
                               for row in created[0]._inventory_rows()},
                              paid_rows)
@@ -2251,7 +2295,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].script_owners.get(
                 'L10.P543_Anarchists_Agent'), recipient)
             act('Inventory')
-            self.assertIn('reference=812 amount=995', status())
+            paid_text = _inventory_listing(panel)[0]
+            self.assertNotIn('unavailable', paid_text)
+            for row in created[0]._inventory_rows():
+                self.assertIn(row['packaged_name'], paid_text)
             act('Recipient owners')
             self.assertIn('amount=5', status())
             loaded_sword = next(row for row in created[0]._inventory_rows()
@@ -3151,7 +3198,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             stage('l2_1_party_retained')
             shot('05-party-unavailable-retained')
             act('Inventory')
-            self.assertIn('Journey inventory', status())
+            self.assertIsNotNone(_inventory_window(panel))
             act('Journal')
             self.assertIsNotNone(_journal_window(panel))
             inventory_rows = created[0]._inventory_rows()
@@ -4160,8 +4207,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Dismiss')
             readout_before = stage('readouts_before')
             act('Inventory')
-            self.assertIn('reference=812 amount=1000', status())
-            self.assertIn('reference=532 amount=1', status())
+            paid_text = _inventory_listing(panel)[0]
+            self.assertNotIn('unavailable', paid_text)
+            for row in created[0]._inventory_rows():
+                self.assertIn(row['packaged_name'], paid_text)
             act('Recipient owners')
             self.assertIn('no authored non-Hero moves', status())
             act('Journal')
@@ -9115,6 +9164,257 @@ class TestTkJourneyPanel(unittest.TestCase):
             while time.monotonic() < deadline and backend._processes:
                 time.sleep(0.05)
             self.assertFalse(backend._processes)
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
+    def test_zzzzzzzzzzzzzz_c301_carried_inventory(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        _probe_gate(self, 'before C301 inventory')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def select_row(panel, index):
+            listing, _detail, _total = _inventory_parts(panel)
+            listing.selection_clear(0, 'end')
+            listing.selection_set(index)
+            listing.event_generate('<<ListboxSelect>>')
+            panel.update()
+            _listing, detail, _total = _inventory_parts(panel)
+            return detail.get('1.0', 'end-1c')
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C301 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def wait_page(page, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            act('Inventory')
+            fresh_listing, fresh_total = _inventory_listing(panel)
+            self.assertIn('Inventory unavailable', fresh_listing)
+            self.assertIn('unavailable', fresh_total)
+            self.assertEqual(created[0]._inventory_rows(), None)
+
+            path = os.environ.get('C301_SCHEMA16_DOC')
+            self.assertTrue(path)
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            with open(path, 'rb') as stream:
+                checkpoint_bytes = stream.read()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            rows = tuple(created[0]._inventory_rows())
+            self.assertTrue(rows)
+            act('Inventory')
+            listing_text, total_text = _inventory_listing(panel)
+            self.assertNotIn('Inventory unavailable', listing_text)
+            for row in rows:
+                self.assertIn(row['packaged_name'], listing_text)
+                self.assertIn('x%d' % row['amount'], listing_text)
+            self.assertIn('Carried total:', total_text)
+            self.assertIn(str(len(rows)) + ' owned row', total_text)
+            detail = select_row(panel, 0)
+            self.assertIn(rows[0]['packaged_name'], detail)
+            selected_detail = detail
+
+            gate('before C301 exit')
+            _choose_exit(panel, 'tg_exit_L1_1.scr')
+            act('Approach selected exit')
+            deadline = time.monotonic() + 30.0
+            while (time.monotonic() < deadline
+                   and (panel.journey_motion or {}).get('index', 0) < 4):
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(panel.journey_motion['state'], 'MOVING')
+            for _ in range(20):
+                panel.update()
+                time.sleep(0.01)
+            motion_status = status()
+            self.assertIn('Journey ground moving', motion_status)
+            self.assertEqual(_inventory_listing(panel)[0], listing_text)
+            self.assertEqual(_inventory_parts(panel)[1].get('1.0', 'end-1c'),
+                             selected_detail)
+            act('Stop')
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
+
+            # A reached detail-source refusal publishes no partial detail and
+            # leaves the owner and playable journey unchanged.
+            owner_before = repr(created[0].hero_owner)
+            real_detail = created[0].print_item_detail
+
+            def fail_detail(*args, **kwargs):
+                raise OSError('injected C301 detail refusal')
+
+            created[0].print_item_detail = fail_detail
+            try:
+                refusal = select_row(panel, 0)
+            finally:
+                created[0].print_item_detail = real_detail
+            self.assertIn('Item detail refused', refusal)
+            self.assertIn('injected C301 detail refusal', refusal)
+            self.assertEqual(repr(created[0].hero_owner), owner_before)
+            retry_detail = select_row(panel, 0)
+            self.assertIn(rows[0]['packaged_name'], retry_detail)
+
+            act('Restart')
+            self.assertEqual(created[0].level, 'l1_3')
+            restart_listing, restart_total = _inventory_listing(panel)
+            self.assertIn('Inventory unavailable', restart_listing)
+            self.assertIn('unavailable', restart_total)
+            self.assertEqual(_inventory_parts(panel)[1].get('1.0', 'end-1c'), '')
+            self.assertEqual(created[0]._inventory_rows(), None)
+
+            gate('before C301 fresh Kotar')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            wait_page(16546)
+            for _key in (13649, 15021, 13699):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(_key, keys)
+                gate('before C301 reply %d' % _key)
+                reply_buttons(panel)[keys.index(_key)].invoke()
+                panel.update()
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed.get('Kotar_povtor'), 1.0)
+            earned_rows = tuple(created[0]._inventory_rows())
+            bracelet = [row for row in earned_rows
+                        if row['kind'] == 25 and row['reference'] == 1019]
+            self.assertEqual(len(bracelet), 1)
+            self.assertEqual(bracelet[0]['amount'], 1)
+            earned_listing, earned_total = _inventory_listing(panel)
+            self.assertIn(bracelet[0]['packaged_name'], earned_listing)
+            self.assertIn('x1', earned_listing)
+            self.assertIn('Carried total:', earned_total)
+            bracelet_index = earned_rows.index(bracelet[0])
+            earned_detail = select_row(panel, bracelet_index)
+            self.assertIn(bracelet[0]['packaged_name'], earned_detail)
+            act('Journal')
+            journal = _journal_view_text(panel)
+            self.assertIn('Дорога в Марвию', journal)
+            self.assertIn('11.05.1124', journal)
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
+            artifact = {
+                'fresh_unavailable': True,
+                'loaded_row_count': len(rows),
+                'loaded_total': total_text,
+                'moving_listing_unchanged': True,
+                'moving_detail_unchanged': True,
+                'detail_refusal': refusal,
+                'detail_retry_succeeded': True,
+                'restart_unavailable': True,
+                'earned_row_count': len(earned_rows),
+                'earned_bracelet': [bracelet[0]['kind'],
+                                    bracelet[0]['reference'],
+                                    bracelet[0]['amount']],
+                'earned_listing_row': bracelet[0]['packaged_name'],
+                'journal_root': created[0].calculated_diary.roots[0].key,
+                'journal_child': 483,
+                'checkpoint_unchanged': True,
+            }
+            with open(os.path.join(out_dir, 'c301-inventory.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.update()
 
         record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
         gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
