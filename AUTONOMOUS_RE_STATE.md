@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2179
-- Current NEXT: **RE-C310 r2/G4/N2 — iteration2179 COMPLETED: right-click selection handles exit_rows refusal without choice change and uses one validated row set for selector (reads1); exact l1_3 [28,2935]; Take l1_2/priest5224/568 progress preserved; left-click positive step before Stop. OK34.188s. Review by2180. PORT_ONLY.**
+- Current NEXT: **RE-C311 r1/G4/N3 — first2180, review by2182. Reproduce the distinct scheduled-arrival row refusal, then make the same Approach retry from the retained l1_2 endpoint through guardian play. C310 CLOSED PARTIAL (2 starts; refusal-time selector/cache, exact arrival entry/handoff count, independent XY change missing). PORT_ONLY.**
+- Iteration record: **RE-C310 CLOSED PARTIAL (PORT_ONLY; iterations2178–2179; reporter acknowledged).** Map exit selection works; detail joins partial. Successor C311 activated.
 - Iteration record: **Iteration2179 COMPLETED (RE-C310 r2/G4; cycle2/10).** Staged exit selection. PORT_ONLY.
 - Iteration record: **Iteration2178 COMPLETED (RE-C310 r1/G4; cycle1/10).** Map exit selection. PORT_ONLY.
 - Iteration record: **RE-C309 CLOSED PARTIAL (PORT_ONLY; iteration2177; reporter acknowledged).** Mid-route timer recovery works; detail guards partial. Successor C310 activated.
