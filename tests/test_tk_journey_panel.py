@@ -8426,6 +8426,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                     panel.update()
                     time.sleep(0.02)
 
+            fresh_baseline = snap()
+            fresh_pixels = __import__('hashlib').sha256(
+                __import__('PIL.ImageTk', fromlist=['getimage'])
+                .getimage(panel.winfo_children()[0].image)
+                .convert('RGBA').tobytes()).hexdigest()
             entry = find_entries(panel)[0]
             entry.delete(0, 'end')
             entry.insert(0, path)
@@ -8482,6 +8487,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 .getimage(panel.winfo_children()[0].image)
                 .convert('RGBA').tobytes()).hexdigest(),
                 before['pixels_sha256'])
+            self.assertEqual(getattr(panel, 'journey_exit_choice', None),
+                             before['exit_choice'])
             self.assertIs(panel.journey_motion, token)
             self.assertEqual(token['state'], 'MOVING')
             self.assertEqual(token['after_id'], live_after_id)
@@ -8491,15 +8498,23 @@ class TestTkJourneyPanel(unittest.TestCase):
             # Retry the same control without pumping between invocation and
             # the timer-removal check.
             gate('before C298 restart retry')
+            retry_after_id = token['after_id']
+            self.assertIsNotNone(retry_after_id)
+            self.assertTrue(panel.tk.call('after', 'info', retry_after_id))
             find_button(panel, 'Restart').invoke()
             with self.assertRaises(tkinter.TclError):
-                panel.tk.call('after', 'info', live_after_id)
+                panel.tk.call('after', 'info', retry_after_id)
             panel.update()
             self.assertEqual(created[0].level, 'l1_3')
             self.assertEqual([created[0].walker.x, created[0].walker.y],
                              [3354, 643])
             self.assertEqual(token['state'], 'STOPPED')
             self.assertIsNone(token['after_id'])
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
+            self.assertEqual(created[0].level, 'l1_3')
+            self.assertEqual((created[0].walker.x, created[0].walker.y),
+                             (3354, 643))
             self.assertEqual(token.get('reason'), 'restart')
             self.assertEqual([event['event'] for event in token['events']]
                              .count('stop'), 1)
@@ -8522,6 +8537,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIsNotNone(created[0].view)
             self.assertEqual(created[0].view['phrase_key'], 16546)
             fresh_view = created[0].view
+            gate('before C298 open-page restart')
+            find_button(panel, 'Restart').invoke()
+            panel.update()
+            self.assertIn('Journey restart refused', status())
+            self.assertIs(created[0].view, fresh_view)
             pick(fresh_view['selectable_keys'][0])
             self.assertIsNotNone(created[0].view)
             self.assertNotEqual(created[0].view['phrase_key'],

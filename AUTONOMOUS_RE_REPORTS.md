@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C298","revision":1,"review_baseline":2156,"N":3,"latest_review":"reviews/review-RE-C297-r8-close.md"} -->
+<!-- re-reports {"cycle_id":"RE-C298","revision":2,"review_baseline":2157,"N":1,"latest_review":"reviews/review-RE-C298-r1.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C298 r1/G2/N3 — Restart publication and route retention on refusal;
-baseline/review baseline2156, first2157, review by2159 before2160.
+RE-C298 r2/G2/N1 — Restart publication and route retention on refusal;
+baseline2156, review baseline2157, preserved2157, first/review by2158 before2159.
 
 <!-- re-start {"iteration": 2157, "iteration_id": "Iteration2157", "cycle_id": "RE-C298", "started_utc": "2026-11-19T08:41:57.843364+00:00"} -->
 
@@ -15,4 +15,14 @@ The independent schema16 case loaded the C285 earned file through stopped Load, 
 `journey_restart` now snapshots the transition plus level/target/entry/scene/walker/origin, performs `walk_restart` and frame preparation **before** retiring the route, and on failure restores the complete old receiver, redraws, and reports `...; the current journey is unchanged`. The pre-pump sample retains l1_2 entry, XY, inspect snapshot, RGBA, exit choice, token and live Tcl id, and checkpoint bytes. Retry via the actual Restart button removes that live id before pumping, publishes fresh l1_3 at3354,643, stops the token once with reason `restart`, produces no further old step, and the fresh Kotar offer page16546/offered reply is consumed. Artifact `c298-restart.json` SHA `7320ff16…`.
 
 Pre-change OK13.529s; fixed OK20.413s. PORT_ONLY; ordinary stopped Restart is exercised by the retry; open-page Restart was not independently re-run. No native claim. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2158, "iteration_id": "Iteration2158", "cycle_id": "RE-C298", "started_utc": "2026-11-19T09:05:36.076104+00:00"} -->
+
+<!-- re-report {"iteration": 2158, "iteration_id": "Iteration2158", "cycle_id": "RE-C298", "outcome": "completed", "body_sha256": "0c57e23d2d107eccbd0914dedfabf6cebac2d617c3fd0f0ae5dfcdee0685ab71"} -->
+# Iteration2158 — Retry-boundary timer, selection and open-page controls
+
+The retry samples the live route `after_id` after gating, confirms it pending, invokes the actual Restart control, and checks that exact id absent before pumping; the token stops once with reason `restart`. The refusal also compares the visible exit choice, and the success run verifies the held checkpoint bytes are unchanged. A fresh Kotar page16546 open then Restart is refused without changing the page, after which the offered reply is consumed.
+
+Artifact `c298-restart.json` SHA `7320ff16…`; run OK20.458s. Test-only r2; PORT_ONLY; C285 fixture reused. Ordinary stopped Restart was not separately re-run. Optimization UNMEASURED.
 <!-- /re-report -->
