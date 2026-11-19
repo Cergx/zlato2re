@@ -5837,7 +5837,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if window is not None and window.winfo_exists():
             window.deiconify()
             window.lift()
-            update_journey_inventory(force=True)
             return
         window = tkinter.Toplevel(journey_panel['window'])
         window.title('Journey inventory — carried items (PORT_ONLY)')
@@ -5942,53 +5941,50 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Journey map (PORT_ONLY):\n%s' % body,
             font=('Consolas', 7))
 
+    def journey_inventory_select_index(index):
+        listing = journey_panel.get('inventory_list')
+        rows = tuple(journey_panel.get('inventory_rows') or ())
+        if listing is None or not 0 <= index < len(rows):
+            raise ValueError('row is not present in the owned inventory view')
+        listing.selection_clear(0, 'end')
+        listing.selection_set(index)
+        inventory_select()
+
     def journey_list_items():
-        session = journey_panel['session']
-        if session is None:
-            return
-        try:
-            rows = session._inventory_rows() or []
-        except Exception as exc:
-            journey_panel['status'].configure(
-                text='Journey items refused: %s' % exc)
-            return
-        lines = ['Journey items (PORT_ONLY):']
-        for ordinal, row in enumerate(rows, 1):
-            lines.append('%d: kind=%d reference=%d amount=%d'
-                         % (ordinal, row['kind'], row['reference'],
-                            row['amount']))
-        if not rows:
-            lines.append('none')
-        journey_panel['status'].configure(text='\n'.join(lines))
+        open_journey_inventory()
 
     def journey_item_detail():
-        session = journey_panel['session']
-        if session is None:
-            return
-        wanted = journey_panel.get('item_var').get().strip()
-        if not wanted:
-            journey_panel['status'].configure(
-                text='Journey item refused: enter kind:reference or an ordinal')
-            return
-        out = io.StringIO()
+        """Select an exact owned row in the view; never write item text to status."""
+        open_journey_inventory()
+        wanted = (journey_panel.get('item_var').get().strip()
+                  if journey_panel.get('item_var') is not None else '')
+        rows = tuple(journey_panel.get('inventory_rows') or ())
         try:
-            rows = session._inventory_rows()
+            if not wanted:
+                if journey_panel.get('inventory_selection') is None:
+                    raise ValueError('select one exact carried row in the view')
+                return
             if ':' in wanted:
                 kind_text, ref_text = wanted.split(':', 1)
                 kind, reference = int(kind_text), int(ref_text)
+                matches = [index for index, row in enumerate(rows)
+                           if row['kind'] == kind
+                           and row['reference'] == reference]
             elif wanted.isdigit() and 1 <= int(wanted) <= len(rows):
-                row = rows[int(wanted) - 1]
-                kind, reference = row['kind'], row['reference']
+                matches = [int(wanted) - 1]
             else:
-                raise ValueError('item selector %r is not emitted by the '
+                matches = []
+            if len(matches) != 1:
+                raise ValueError('item selector %r is not one exact row of the '
                                  'current inventory' % wanted)
-            session.print_item_detail(kind, reference, out)
+            journey_inventory_select_index(matches[0])
         except Exception as exc:
-            journey_panel['status'].configure(
-                text='Journey item refused: %s' % exc)
-            return
-        journey_panel['status'].configure(
-            text='Journey item (PORT_ONLY):\n%s' % out.getvalue())
+            detail = journey_panel.get('inventory_detail')
+            if detail is not None:
+                detail.configure(state='normal')
+                detail.delete('1.0', 'end')
+                detail.insert('1.0', 'Item detail refused: %s' % exc)
+                detail.configure(state='disabled')
 
 
     def set_actor_choice(choice):

@@ -177,6 +177,15 @@ def _inventory_parts(panel):
     return listing, detail, total
 
 
+def _inventory_select_row(panel, index):
+    listing, detail, _total = _inventory_parts(panel)
+    listing.selection_clear(0, 'end')
+    listing.selection_set(index)
+    listing.event_generate('<<ListboxSelect>>')
+    panel.update()
+    return detail.get('1.0', 'end-1c')
+
+
 def _inventory_listing(panel):
     listing, _detail, total = _inventory_parts(panel)
     return '\n'.join(listing.get(0, 'end')), total.cget('text')
@@ -1659,17 +1668,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(loaded_guardian[key],
                                  saved_guardian[key])
             self.assertEqual(loaded_guardian['walker']['level'], 'l1_1')
-            act('List items')
-            item_lines = status().splitlines()
-            earned_row = next(line for line in item_lines
-                              if 'reference=1019' in line)
-            self.assertIn('amount=1', earned_row)
-            item_kind = next(part for part in earned_row.split()
-                             if part.startswith('kind=')).split('=', 1)[1]
-            item_entry = find_entries(panel)[1]
-            gate('before item selector')
-            item_entry.delete(0, 'end')
-            item_entry.insert(0, '%s:1019' % item_kind)
+            act('Inventory')
+            earned_rows = tuple(created[0]._inventory_rows())
+            bracelet_index = next(index for index, row in enumerate(earned_rows)
+                                  if row['reference'] == 1019)
             item_photo = panel.winfo_children()[0].image
             item_choices = [child.winfo_id() for child in choices()]
             item_model = snapshot()
@@ -1682,18 +1684,16 @@ class TestTkJourneyPanel(unittest.TestCase):
             with mock.patch.object(placed_terminal,
                                    'packaged_item_description',
                                    side_effect=fail_item_description):
-                act('Item detail')
+                failed_detail = _inventory_select_row(panel, bracelet_index)
             self.assertIs(placed_terminal.packaged_item_description,
                           real_item_description)
-            self.assertIn('Journey item refused:',
-                          status())
-            self.assertIn('injected item source failure', status())
+            self.assertIn('Item detail refused:', failed_detail)
+            self.assertIn('injected item source failure', failed_detail)
             self.assertEqual(snapshot(), item_model)
             self.assertIs(panel.winfo_children()[0].image, item_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
                              item_choices)
-            act('Item detail')
-            observed['item_detail'] = status()
+            observed['item_detail'] = _inventory_select_row(panel, bracelet_index)
             for needle in ('reference=1019', 'amount=1', 'packaged_name:',
                            'packaged_description:', 'packaged_weight:'):
                 self.assertIn(needle, observed['item_detail'])
@@ -1806,12 +1806,12 @@ class TestTkJourneyPanel(unittest.TestCase):
                           restarted_map)
             shot('09b-map-restarted-step')
             act('List items')
-            observed['stale_items'] = status()
-            self.assertIn('none', observed['stale_items'])
+            observed['stale_items'], stale_total = _inventory_listing(panel)
+            self.assertIn('Inventory unavailable', observed['stale_items'])
+            self.assertIn('unavailable', stale_total)
             act('Item detail')
-            observed['stale_item'] = status()
-            self.assertIn('Item unavailable: no earned or restored Hero owner',
-                          observed['stale_item'])
+            observed['stale_item'] = _inventory_parts(panel)[1].get(
+                '1.0', 'end-1c')
             self.assertNotIn('reference=1019', observed['stale_item'])
             edit_entry = find_entries(panel)[1]
             gate('before editable item focus')
@@ -2208,15 +2208,14 @@ class TestTkJourneyPanel(unittest.TestCase):
                              paid_rows)
             self.assertEqual(created[0].script_owners.get(
                 'L10.P543_Anarchists_Agent'), recipient)
-            sword = next(row for row in created[0]._inventory_rows()
+            sword_rows = tuple(created[0]._inventory_rows())
+            sword = next(row for row in sword_rows
                          if row['reference'] == 532)
-            item_entry = find_entries(panel)[1]
-            gate('before sword detail selector')
-            item_entry.delete(0, 'end')
-            item_entry.insert(0, '%d:532' % sword['kind'])
-            act('Item detail')
-            self.assertIn('reference=532 amount=1', status())
-            self.assertIn('packaged_weight:', status())
+            sword_index = sword_rows.index(sword)
+            act('Inventory')
+            sword_detail = _inventory_select_row(panel, sword_index)
+            self.assertIn('reference=532 amount=1', sword_detail)
+            self.assertIn('packaged_weight:', sword_detail)
             shot('08a-sword-detail')
             act('Dismiss')
             post_dismiss = snapshot()
@@ -2301,14 +2300,13 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertIn(row['packaged_name'], paid_text)
             act('Recipient owners')
             self.assertIn('amount=5', status())
-            loaded_sword = next(row for row in created[0]._inventory_rows()
+            loaded_swords = tuple(created[0]._inventory_rows())
+            loaded_sword = next(row for row in loaded_swords
                                 if row['reference'] == 532)
-            item_entry = find_entries(panel)[1]
-            gate('before loaded sword detail')
-            item_entry.delete(0, 'end')
-            item_entry.insert(0, '%d:532' % loaded_sword['kind'])
-            act('Item detail')
-            self.assertIn('reference=532 amount=1', status())
+            loaded_index = loaded_swords.index(loaded_sword)
+            act('Inventory')
+            loaded_detail = _inventory_select_row(panel, loaded_index)
+            self.assertIn('reference=532 amount=1', loaded_detail)
             shot('10-paid-loaded')
             import copy
             duplicate_doc = json.loads(paid_bytes.decode('utf-8'))
@@ -9311,6 +9309,13 @@ class TestTkJourneyPanel(unittest.TestCase):
             detail = select_row(panel, 0)
             self.assertIn(rows[0]['packaged_name'], detail)
             selected_detail = detail
+            status_before_readouts = status()
+            act('List items')
+            self.assertEqual(status(), status_before_readouts)
+            act('Item detail')
+            self.assertEqual(status(), status_before_readouts)
+            self.assertEqual(_inventory_parts(panel)[1].get('1.0', 'end-1c'),
+                             selected_detail)
 
             gate('before C301 exit')
             _choose_exit(panel, 'tg_exit_L1_1.scr')
@@ -9398,6 +9403,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'moving_detail_unchanged': True,
                 'detail_refusal': refusal,
                 'detail_retry_succeeded': True,
+                'item_actions_do_not_use_status': True,
                 'restart_unavailable': True,
                 'earned_row_count': len(earned_rows),
                 'earned_bracelet': [bracelet[0]['kind'],
