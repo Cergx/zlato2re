@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2175
-- Current NEXT: **RE-C307 r1/G1/N3 — iteration2175 COMPLETED: nearby first-frame compose refusal rolls back hidden page/effects/walker; same Open retry publishes Kotar16546/12711; generated Return opens16546. Old prefix hidden view16546 SHA59555eb3; final SHAb254a96c; OK10.248s. Review by2177. PORT_ONLY.**
+- Current NEXT: **RE-C308 r1/G1/N3 — first2176, review by2178. Preserve Zemfira’s earned removal if the scheduled reunion frame refuses; retry same Go and play offered reunion. C307 CLOSED PARTIAL (1 start; generated Return only reached model page). PORT_ONLY.**
+- Iteration record: **RE-C307 CLOSED PARTIAL (PORT_ONLY; iteration2175; reporter acknowledged).** Nearby first-frame rollback; Return painted controls unverified. Successor C308 activated.
 - Iteration record: **Iteration2175 COMPLETED (RE-C307 r1/G1; cycle1/10).** Nearby first-frame rollback. PORT_ONLY.
 - Iteration record: **RE-C306 CLOSED PARTIAL (PORT_ONLY; iteration2174; reporter acknowledged).** Dismiss refusal retains live offer; direct post-Dismiss Kotar requires Restart. Successor C307 activated.
 - Iteration record: **Iteration2174 COMPLETED (RE-C306 r1/G1; cycle1/10).** Dismiss offer retention. PORT_ONLY.
