@@ -6230,7 +6230,7 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             scene_render.Player.__init__ = fail_after_destination
             try:
-                click_marker(exit_marker)
+                act('Take selected exit')
             finally:
                 scene_render.Player.__init__ = real_player_init
             self.assertIs(scene_render.Player.__init__, real_player_init)
@@ -6243,7 +6243,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                              before_fault['exit_selector']['index'])
             self.assertEqual(after_fault['exit_selector']['value'],
                              before_fault['exit_selector']['value'])
-            click_marker(exit_marker)
+            act('Take selected exit')
             self.assertEqual(created[0].level, 'l1_2')
             stage('arrived_l1_2')
             shot('02-arrived-l1_2')
@@ -7350,8 +7350,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             wait_page(2237)
             self.assertIn('page=2237', status())
             pick(2238)
-            self.assertEqual(created[0].committed.get('CryindgGuard_povtor'),
-                             3.0)
+            guardian_result = created[0].committed.get(
+                'CryindgGuard_povtor')
+            self.assertEqual(guardian_result, 3.0)
             stage('guardian')
             shot('04-guardian')
             act('Inventory')
@@ -9751,6 +9752,294 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'restart_no_preview': True,
             }
             with open(os.path.join(out_dir, 'c302-trade-preview.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.update()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
+    def test_zzzzzzzzzzzzzz_c303_exit_marker_approach(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C303_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C303_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C303 marker approach')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C303 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def click_marker(marker):
+                label = panel.winfo_children()[0]
+                ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+                oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+                box = marker['box']
+                others = [other['box'] for other in panel.journey_markers
+                          if other is not marker]
+                point = None
+                for px in range(box[0], box[2] + 1):
+                    for py in range(box[1], box[3] + 1):
+                        if not any(other[0] <= px <= other[2]
+                                   and other[1] <= py <= other[3]
+                                   for other in others):
+                            point = (px, py)
+                            break
+                    if point is not None:
+                        break
+                if point is None:
+                    point = ((box[0] + box[2]) // 2, (box[1] + box[3]) // 2)
+                gate('before C303 marker click')
+                label.event_generate('<Button-1>',
+                                     x=ox + point[0], y=oy + point[1])
+                panel.update()
+
+            def wait_level(level, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while (time.monotonic() < deadline
+                       and created[0].level != level):
+                    panel.update()
+                    time.sleep(0.02)
+                if created[0].level != level:
+                    self.fail('level %r not reached: %r motion=%r'
+                              % (level, status(),
+                                 (panel.journey_motion or {}).get('events')))
+
+            def wait_page(page, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C303 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            source_xy = [created[0].walker.x, created[0].walker.y]
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertGreater(abs(source_xy[1] - 2645), 0)
+            markers = list(panel.journey_markers)
+            exit_marker = next(marker for marker in markers
+                               if marker.get('kind') == 'exit'
+                               and marker.get('script') == 'tg_exit_L1_1.scr')
+            prior_choice = getattr(panel, 'journey_exit_choice', None)
+            prior_motion = getattr(panel, 'journey_motion', None)
+
+            # A reached approach refusal publishes no motion and does not
+            # retain the clicked row over the prior selector.
+            real_blocked = created[0].walker.blocked
+            created[0].walker.blocked = lambda *args: True
+            try:
+                click_marker(exit_marker)
+            finally:
+                created[0].walker.blocked = real_blocked
+            self.assertIn('Journey exit approach refused', status())
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             source_xy)
+            self.assertIs(getattr(panel, 'journey_motion', None), prior_motion)
+            self.assertEqual(getattr(panel, 'journey_exit_choice', None),
+                             prior_choice)
+
+            click_marker(exit_marker)
+            deadline = time.monotonic() + 10.0
+            while (time.monotonic() < deadline
+                   and (panel.journey_motion or {}).get('state') != 'MOVING'):
+                panel.update()
+                time.sleep(0.02)
+            token = panel.journey_motion
+            self.assertIsNotNone(token)
+            self.assertEqual(token['kind'], 'exit')
+            self.assertEqual(token['state'], 'MOVING')
+            self.assertEqual(created[0].level, 'l1_2')
+            deadline = time.monotonic() + 20.0
+            while (time.monotonic() < deadline and token['index'] < 1):
+                panel.update()
+                time.sleep(0.02)
+            self.assertGreater(token['index'], 0)
+            moved_xy = [created[0].walker.x, created[0].walker.y]
+            self.assertNotEqual(moved_xy, source_xy)
+            self.assertEqual(created[0].level, 'l1_2')
+            act('Stop')
+            self.assertEqual(token['state'], 'STOPPED')
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertIsNone(created[0].view)
+
+            # The same current marker completes exactly one handoff.
+            active_markers = list(panel.journey_markers)
+            retry_marker = next(marker for marker in active_markers
+                                if marker.get('kind') == 'exit'
+                                and marker.get('script') == 'tg_exit_L1_1.scr')
+            click_marker(retry_marker)
+            wait_level('l1_1')
+            self.assertEqual(created[0].level, 'l1_1')
+            handoffs = [event for event in panel.journey_motion['events']
+                        if event['event'] == 'exit_handoff']
+            self.assertEqual(len(handoffs), 1)
+            gate('before C303 guardian')
+            _choose_actor(panel, 'L1_1.P389_Crying_Guardian')
+            act('Go to selected actor')
+            wait_page(2237)
+            self.assertEqual(created[0].view['phrase_key'], 2237)
+            pick(2238)
+            guardian_result = created[0].committed.get(
+                'CryindgGuard_povtor')
+            self.assertEqual(guardian_result, 3.0)
+            bracelets = [row for row in created[0]._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+            self.assertEqual(created[0].calculated_diary.roots[0].key, 482)
+            # The existing l1_3 -> l1_2 marker route uses the same scheduled
+            # approach and still reaches the named priest handoff.
+            act('Restart')
+            wait_level('l1_3')
+            self.assertEqual(created[0].level, 'l1_3')
+            l13_markers = list(panel.journey_markers)
+            l13_exit = next(marker for marker in l13_markers
+                            if marker.get('kind') == 'exit'
+                            and marker.get('script') == 'tg_exit_L1_2.scr')
+            # This l1_3 row is a diagnostic travel command with point=None, so
+            # it has no walk endpoint; the marker refuses without travel and
+            # the explicit Take control preserves the existing route.
+            l13_motion = getattr(panel, 'journey_motion', None)
+            click_marker(l13_exit)
+            self.assertIn('Journey exit approach refused', status())
+            self.assertEqual(created[0].level, 'l1_3')
+            self.assertIs(getattr(panel, 'journey_motion', None), l13_motion)
+            gate('before C303 explicit l1_3 take')
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            act('Take selected exit')
+            self.assertEqual(created[0].level, 'l1_2')
+            gate('before C303 priest')
+            _choose_actor(panel, 'P741_priest1')
+            act('Go to selected actor')
+            wait_page(5224)
+            self.assertEqual(created[0].view['phrase_key'], 5224)
+            artifact = {
+                'source_xy': source_xy,
+                'approach_started_level': 'l1_2',
+                'stopped_level': 'l1_2',
+                'stopped_index_positive': token['index'],
+                'handoffs': len(handoffs),
+                'destination_level': created[0].level,
+                'guardian_page': 2237,
+                'guardian_reply': 2238,
+                'guardian_result': guardian_result,
+                'bracelet': [1019, 1],
+                'diary_root': 482,
+                'refusal_no_motion': True,
+                'refusal_selector_preserved': True,
+                'l13_marker_walk_supported': False,
+                'l13_marker_refused_no_motion': True,
+                'l13_explicit_take': True,
+                'l13_destination': created[0].level,
+                'priest_page': 5224,
+            }
+            with open(os.path.join(out_dir, 'c303-exit-marker.json'), 'w',
                       encoding='utf-8') as stream:
                 json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
                           indent=2)

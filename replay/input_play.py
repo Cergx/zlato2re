@@ -6362,20 +6362,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def journey_exit_approach():
         session = journey_panel['session']
         if session is None:
-            return
+            return False
         active = journey_panel.get('motion')
         moving = active is not None and active.get('state') == 'MOVING'
         if moving and active.get('kind') != 'ground':
             journey_panel['status'].configure(
                 text='Journey exit approach refused: stop the active route first')
-            return
+            return False
         try:
             plan = journey_exit_plan(journey_panel.get('exit_choice'))
         except Exception as exc:
             journey_panel['status'].configure(
                 text='Journey exit approach refused: %s' % exc)
-            return
-        journey_publish_motion(plan, 'exit', active if moving else None)
+            return False
+        return journey_publish_motion(plan, 'exit', active if moving else None)
 
     def journey_ground_plan(image_x, image_y):
         from scene_render import Player
@@ -6942,9 +6942,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'command': matches[0]['command'],
                 'executable': True, 'support': matches[0]['support'],
                 'reason': matches[0]['reason']})
-            journey_take_exit_choice(journey_panel['exit_choice'],
-                                     previous_choice=previous_choice,
-                                     restore_previous=True)
+            if journey_exit_approach():
+                return
+            # A refused marker approach publishes no motion and must not leave
+            # the clicked row selected in place of the prior selector state.
+            set_exit_choice(previous_choice)
             return
         rows = session.speaker_rows()
         matches = [row for row in rows
