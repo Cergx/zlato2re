@@ -8896,6 +8896,219 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c300_journey_voice(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        _probe_gate(self, 'before C300 journey voice')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C300 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def wait_page(page, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r'
+                          % (page, _journey_status(panel)))
+
+            def wait_results(count, timeout=20.0):
+                backend = panel.test_hooks['audio_backend']
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    results = backend.results
+                    if len(results) >= count:
+                        return results
+                    time.sleep(0.05)
+                return backend.results
+
+            gate('before C300 Kotar actor')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            wait_page(16546)
+            opening_refs = tuple(created[0].view.get('audio_commands') or ())
+            self.assertTrue(opening_refs, 'opening page has no authored voice')
+            backend = panel.test_hooks['audio_backend']
+            self.assertIsNotNone(backend)
+            results = wait_results(1)
+            self.assertTrue(results)
+            first = results[0]
+            count_after_opening = len(results)
+            for _ in range(8):
+                panel.update()
+                time.sleep(0.02)
+            act('Journal')
+            panel.update()
+            self.assertEqual(len(backend.results), count_after_opening)
+            # A real repaint through the panel publication path must not
+            # dispatch the same published view again.
+            panel.test_hooks['refresh_journey']()
+            panel.update()
+            self.assertEqual(len(backend.results), count_after_opening)
+            keys = list(created[0].view['selectable_keys'])
+            self.assertIn(13649, keys)
+            gate('before C300 opening reply')
+            reply_buttons(panel)[keys.index(13649)].invoke()
+            panel.update()
+            wait_page(12711)
+            successor_refs = tuple(created[0].view.get('audio_commands') or ())
+            successor_result = None
+            if successor_refs:
+                results = wait_results(count_after_opening + 1)
+                self.assertGreaterEqual(len(results), count_after_opening + 1)
+                successor_result = results[count_after_opening]
+            else:
+                results = backend.results
+                self.assertEqual(len(results), count_after_opening)
+            # An accepted next page whose audio cannot start must stay visible
+            # with a truthful diagnostic while the reply route continues.
+            failure_text = None
+            real_play = backend.play_dialogue_ref
+            if successor_refs:
+                keys = list(created[0].view['selectable_keys'])
+                following = 15021 if 15021 in keys else keys[0]
+                backend.play_dialogue_ref = lambda reference: (_ for _ in ()).throw(
+                    RuntimeError('injected C300 voice start failure'))
+                gate('before C300 failed-voice reply')
+                reply_buttons(panel)[keys.index(following)].invoke()
+                panel.update()
+                failure_text = _journey_status(panel)
+                backend.play_dialogue_ref = real_play
+                self.assertIn('voice line(s) failed', failure_text)
+                self.assertIn('injected C300 voice start failure', failure_text)
+                self.assertIsNotNone(created[0].view)
+                close_keys = list(created[0].view['selectable_keys'])
+                self.assertIn(13699, close_keys)
+                gate('before C300 farewell close')
+                reply_buttons(panel)[close_keys.index(13699)].invoke()
+                panel.update()
+                self.assertIsNone(created[0].view)
+                self.assertEqual(created[0].committed.get('Kotar_povtor'), 1.0)
+                self.assertEqual(created[0].calculated_diary.roots[0].key, 482)
+                self.assertIn(483,
+                              created[0].calculated_diary.roots[0].children)
+                farewell_journal = _journal_view_text(panel)
+                self.assertIn('11.05.1124', farewell_journal)
+                self.assertIn('Дорога в Марвию', farewell_journal)
+                self.assertEqual(len(backend.results), count_after_opening + 1)
+            cleanup_workers_empty = not backend._processes
+            artifact = {
+                'opening_page': 16546,
+                'opening_refs': list(opening_refs),
+                'opening_worker_returncode': first.get('returncode'),
+                'opening_worker_stdout': first.get('stdout'),
+                'opening_worker_stderr': first.get('stderr'),
+                'successor_page': 12711,
+                'successor_refs': list(successor_refs),
+                'successor_worker_returncode': (None if successor_result is None
+                                                else successor_result.get('returncode')),
+                'successor_worker_stdout': (None if successor_result is None
+                                            else successor_result.get('stdout')),
+                'result_count_after_repaint': count_after_opening,
+                'result_count_end': len(backend.results),
+                'same_page_no_replay': True,
+                'failure_diagnostic': failure_text,
+                'farewell_root': 482,
+                'farewell_child': 483,
+                'farewell_kotar_povtor': 1.0,
+                'farewell_journal_updated': True,
+                'close_no_new_dispatch': True,
+                'cleanup_workers_empty': cleanup_workers_empty,
+            }
+            with open(os.path.join(out_dir, 'c300-voice.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.update()
+            deadline = time.monotonic() + 5.0
+            while time.monotonic() < deadline and backend._processes:
+                time.sleep(0.05)
+            self.assertFalse(backend._processes)
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess

@@ -5317,6 +5317,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         panel['label'].configure(image=photo)
         panel['label'].image = photo
         panel['status'].configure(text=status)
+        if view is None:
+            panel['audio_view'] = None
+        elif panel.get('audio_view') is not view:
+            panel['audio_view'] = view
+            note = play_view_audio(view, audio_backend)
+            if note:
+                panel['status'].configure(text=status + note)
         update_journey_journal()
         old_choices = panel['choices']
         new_choices.pack(fill='x')
@@ -6956,6 +6963,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'path_var': path_var, 'exit_var': exit_var,
                               'item_var': item_var, 'last_exit': None,
                               'actor_selector': actor_selector,
+                              'audio_view': None,
                               'actor_rows': [], 'actor_choice': None,
                               'actor_error': None,
                               'exit_selector': exit_selector,
@@ -6980,6 +6988,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'inventory_hud_rect': inventory_hud_rect,
                 'frame_size': lambda: holder.get('display_size'),
                 'base_size': static_hud_layer.size,
+                'refresh_journey': prepare_journey_panel,
+                'audio_backend': audio_backend,
             }
         def journey_authority_key(event):
             key = (getattr(event, 'keysym', '') or '').casefold()
@@ -8302,7 +8312,7 @@ def apply_deferred_requests(state, commands):
     return ' (%d deferred quest request(s) queued)' % len(commands)
 
 
-def play_view_audio(view):
+def play_view_audio(view, backend=None):
     """Play a placed view's recorded voice lines through the viewer's backend.
 
     Returns the status suffix, so a missing backend or an unresolvable reference
@@ -8312,7 +8322,8 @@ def play_view_audio(view):
     references = tuple((view or {}).get('audio_commands') or ())
     if not references:
         return ''
-    backend = state.get('audio_backend')
+    if backend is None:
+        backend = state.get('audio_backend')
     if backend is None:
         return ' (%d voice line(s) not played: no audio backend)' % len(references)
     try:
