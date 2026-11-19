@@ -8439,6 +8439,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.update()
             act('Load journey')
             self.assertEqual(created[0].level, 'l1_2')
+            act('Restart')
+            self.assertIn('Journey restarted', status())
+            self.assertEqual(created[0].level, 'l1_3')
+            path_entry = find_entries(panel)[0]
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, path)
+            panel.update()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
             gate('before C298 exit')
             _choose_exit(panel, 'tg_exit_L1_1.scr')
             act('Approach selected exit')
@@ -8470,7 +8479,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             live_after_id = token['after_id']
             with open(path, 'rb') as stream:
                 checkpoint_bytes = stream.read()
-            gate('before C298 restart fault')
+            _probe_gate(self, 'before C298 restart fault')
             with mock.patch.object(input_play, 'compose', side_effect=fail_once):
                 find_button(panel, 'Restart').invoke()
             self.assertEqual(fault['count'], 1)
@@ -8526,6 +8535,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].level, 'l1_3')
             self.assertEqual((created[0].walker.x, created[0].walker.y),
                              (3354, 643))
+            self.assertEqual(__import__('hashlib').sha256(
+                __import__('PIL.ImageTk', fromlist=['getimage'])
+                .getimage(panel.winfo_children()[0].image)
+                .convert('RGBA').tobytes()).hexdigest(),
+                fresh_pixels)
             self.assertEqual(token.get('reason'), 'restart')
             self.assertEqual([event['event'] for event in token['events']]
                              .count('stop'), 1)
@@ -8574,7 +8588,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                            'token_reason': token.get('reason'),
                            'old_index': stopped_index,
                            'fresh_page': fresh_view['phrase_key'],
-                           'checkpoint_unchanged': True},
+                           'checkpoint_unchanged': True,
+                           'earned_stopped_restart': True,
+                           'fresh_image_equal': True,
+                           'exit_selection_equal': True},
                           stream, ensure_ascii=False, sort_keys=True)
             self.assertEqual(len(created), 1)
             panel.destroy()

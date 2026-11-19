@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C298","revision":3,"review_baseline":2158,"N":1,"latest_review":"reviews/review-RE-C298-r2.md"} -->
+<!-- re-reports {"cycle_id":"RE-C298","revision":4,"review_baseline":2159,"N":1,"latest_review":"reviews/review-RE-C298-r3.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C298 r3/G2/N1 — Restart publication and route retention on refusal;
-baseline2156, review baseline2158, preserved2157–2158, first/review by2159 before2160.
+RE-C298 r4/G2/N1 — Restart publication and route retention on refusal;
+baseline2156, review baseline2159, preserved2157–2159, first/review by2160 before2161.
 
 <!-- re-start {"iteration": 2157, "iteration_id": "Iteration2157", "cycle_id": "RE-C298", "started_utc": "2026-11-19T08:41:57.843364+00:00"} -->
 
@@ -35,4 +35,14 @@ Artifact `c298-restart.json` SHA `7320ff16…`; run OK20.458s. Test-only r2; POR
 A distinct stopped Restart on the fresh panel succeeds. After the injected Restart refusal, the untouched route advances one callback while the level remains l1_2; the retry then publishes fresh l1_3, whose owner/committed/requests/diary/rows equal the stopped fresh baseline. The fresh Kotar page16546 reply is consumed and the held checkpoint bytes are still unchanged at test end; open-page Restart remains refused.
 
 Artifact `c298-restart.json` SHA `7320ff16…`; run OK22.066s. Test-only r3; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2160, "iteration_id": "Iteration2160", "cycle_id": "RE-C298", "started_utc": "2026-11-19T09:25:23.036719+00:00"} -->
+
+<!-- re-report {"iteration": 2160, "iteration_id": "Iteration2160", "cycle_id": "RE-C298", "outcome": "completed", "body_sha256": "5e853c9c65ce645fdcdad41da01f6cb5b61d752fbd1da360f8209bc2aae4eb06"} -->
+# Iteration2160 — Earned stopped Restart and no-pump refusal
+
+The earned schema16 journey now exercises a distinct stopped Restart successfully, then reloads before the exit approach. The moving Restart fault invokes the control with no intervening pumping gate; the refusal preserves the receiver and exit selection, and the retry's fresh l1_3 image exactly equals the stopped fresh baseline. Checkpoint bytes remain unchanged and the fresh Kotar reply is consumed. Artifact `c298-restart.json` SHA `9d8bb81d…` carries `earned_stopped_restart`, `fresh_image_equal`, `exit_selection_equal`; run OK25.349s.
+
+Test-only r4; PORT_ONLY; C285 fixture reused. Optimization UNMEASURED.
 <!-- /re-report -->
