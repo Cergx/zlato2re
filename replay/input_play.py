@@ -5738,6 +5738,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['inventory_signature'] = None
         journey_panel['inventory_rows'] = ()
         journey_panel['inventory_selection'] = None
+        journey_panel['inventory_error'] = False
         if window is not None:
             try:
                 window.destroy()
@@ -5783,7 +5784,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         signature = journey_inventory_signature()
         if not force and signature == journey_panel.get('inventory_signature'):
             return
-        journey_panel['inventory_signature'] = signature
         journey_panel['inventory_selection'] = None
         listing.delete(0, 'end')
         detail.configure(state='normal')
@@ -5802,16 +5802,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if error is not None:
             listing.insert('end', 'Inventory refused: %s' % error)
             journey_panel['inventory_rows'] = ()
+            journey_panel['inventory_signature'] = signature
+            journey_panel['inventory_error'] = True
             total_label.configure(text='Carried total unavailable')
             return
         if session is None or session.hero_owner is None:
             listing.insert('end', 'Inventory unavailable: no earned or restored '
                                   'Hero owner exists.')
             journey_panel['inventory_rows'] = ()
+            journey_panel['inventory_signature'] = signature
+            journey_panel['inventory_error'] = False
             total_label.configure(text='Carried total unavailable')
             return
         rows = tuple(rows or ())
         journey_panel['inventory_rows'] = rows
+        journey_panel['inventory_signature'] = signature
+        journey_panel['inventory_error'] = False
         for ordinal, row in enumerate(rows, 1):
             name = row.get('packaged_name') or 'packaged name unavailable'
             listing.insert('end', '%d. %s  x%d' % (ordinal, name, row['amount']))
@@ -5826,6 +5832,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         window = journey_panel.get('inventory_window')
         if window is not None and window.winfo_exists():
+            if (journey_panel.get('inventory_error')
+                    or journey_panel.get('inventory_signature')
+                    != journey_inventory_signature()):
+                update_journey_inventory(force=True)
             window.deiconify()
             window.lift()
             return
@@ -7334,6 +7344,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'inventory_detail': None, 'inventory_total': None,
                               'inventory_signature': None, 'inventory_rows': (),
                               'inventory_selection': None,
+                              'inventory_error': False,
                               'trade_window': None, 'trade_list': None,
                               'trade_detail': None, 'trade_page_var': None,
                               'trade_page_text': None, 'trade_binding_text': None,

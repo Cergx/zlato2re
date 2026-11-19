@@ -10142,6 +10142,232 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c304_inventory_source_recovery(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C304_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C304_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C304 inventory recovery')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C304 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            path_entry = find_entries(panel)[0]
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, path)
+            panel.update()
+            with open(path, 'rb') as stream:
+                checkpoint_bytes = stream.read()
+
+            # Unfaulted owner control.
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            owner_control = repr(created[0].hero_owner)
+            act('Inventory')
+            control_listing, control_total = _inventory_listing(panel)
+            self.assertNotIn('Inventory unavailable', control_listing)
+            self.assertIn('Carried total:', control_total)
+            control_rows = tuple(created[0]._inventory_rows())
+            self.assertTrue(control_rows)
+            self.assertEqual(repr(created[0].hero_owner), owner_control)
+
+            # Real owner change to unavailable, then a faulted refresh on the
+            # next owner.
+            act('Restart')
+            restart_listing, restart_total = _inventory_listing(panel)
+            self.assertIn('Inventory unavailable', restart_listing)
+            self.assertIn('unavailable', restart_total)
+            path_entry = find_entries(panel)[0]
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, path)
+            panel.update()
+
+            real_name = placed_terminal.packaged_item_name
+            calls = {'count': 0, 'reference': None}
+
+            def fail_name(sdb_pak, reference):
+                calls['count'] += 1
+                calls['reference'] = reference
+                if calls['count'] == 1:
+                    raise OSError('injected C304 packaged name refusal')
+                return real_name(sdb_pak, reference)
+
+            placed_terminal.packaged_item_name = fail_name
+            try:
+                act('Load journey')
+            finally:
+                placed_terminal.packaged_item_name = real_name
+            self.assertIs(placed_terminal.packaged_item_name, real_name)
+            self.assertIn('Journey loaded from', status())
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual(repr(created[0].hero_owner), owner_control)
+            failed_listing, failed_total = _inventory_listing(panel)
+            self.assertIn('Inventory refused:', failed_listing)
+            self.assertIn('injected C304 packaged name refusal',
+                          failed_listing)
+            self.assertIn('unavailable', failed_total)
+            failed_detail = _inventory_parts(panel)[1].get('1.0', 'end-1c')
+            self.assertEqual(failed_detail, '')
+            self.assertEqual(_inventory_parts(panel)[0].curselection(), ())
+            self.assertGreaterEqual(calls['count'], 1)
+            self.assertIsNotNone(calls['reference'])
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
+
+            with open(os.path.join(out_dir, 'c304-prefix.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump({'fault_listing': failed_listing,
+                           'fault_total': failed_total,
+                           'fault_detail': failed_detail,
+                           'fault_member_reference': calls['reference'],
+                           'load_status': status(),
+                           'owner': repr(created[0].hero_owner),
+                           'checkpoint_unchanged': True}, stream,
+                          ensure_ascii=False, sort_keys=True, indent=2)
+                stream.write('\n')
+            # Ordinary Inventory activation with the same open window and
+            # restored reader must recover, not merely raise the refusal.
+            act('Inventory')
+            recovered_listing, recovered_total = _inventory_listing(panel)
+            self.assertEqual(recovered_listing, control_listing)
+            self.assertEqual(recovered_total, control_total)
+            self.assertEqual(tuple(created[0]._inventory_rows()), control_rows)
+            self.assertEqual(repr(created[0].hero_owner), owner_control)
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
+
+            # A successful unchanged-owner refresh does no redundant source
+            # work; selecting the recovered exact row shows its detail.
+            counts = {'calls': 0}
+
+            def count_name(sdb_pak, reference):
+                counts['calls'] += 1
+                return real_name(sdb_pak, reference)
+
+            placed_terminal.packaged_item_name = count_name
+            try:
+                act('Inventory')
+            finally:
+                placed_terminal.packaged_item_name = real_name
+            self.assertEqual(counts['calls'], 0)
+            detail = _inventory_select_row(panel, 0)
+            self.assertIn(control_rows[0]['packaged_name'], detail)
+
+            # The next owner change still clears to unavailable, never stale.
+            act('Restart')
+            after_listing, after_total = _inventory_listing(panel)
+            self.assertIn('Inventory unavailable', after_listing)
+            self.assertIn('unavailable', after_total)
+            self.assertEqual(_inventory_parts(panel)[1].get('1.0', 'end-1c'), '')
+            self.assertEqual(_inventory_parts(panel)[0].curselection(), ())
+
+            artifact = {
+                'control_rows': len(control_rows),
+                'control_total': control_total,
+                'fault_member_reference': calls['reference'],
+                'fault_status': failed_listing,
+                'fault_total': failed_total,
+                'fault_detail_empty': True,
+                'recovery_listing_equal': recovered_listing == control_listing,
+                'recovery_total_equal': recovered_total == control_total,
+                'unchanged_owner_source_calls': counts['calls'],
+                'owner_unchanged': True,
+                'checkpoint_unchanged': True,
+                'next_owner_unavailable': True,
+            }
+            with open(os.path.join(out_dir, 'c304-inventory-recovery.json'),
+                      'w', encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.update()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess
