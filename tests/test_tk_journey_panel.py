@@ -11767,7 +11767,37 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             exit_marker = marker('tg_exit_L1_2.scr')
             motion_before = getattr(panel, 'journey_motion', None)
-            click(exit_marker, button=3)
+            prior_choice = getattr(panel, 'journey_exit_choice', None)
+            real_rows = created[0].exit_rows
+
+            # A refused row read selects nothing and retains the prior choice.
+            def fail_rows():
+                created[0].exit_rows = real_rows
+                raise OSError('injected C310 exit row refusal')
+            created[0].exit_rows = fail_rows
+            try:
+                click(exit_marker, button=3)
+            finally:
+                created[0].exit_rows = real_rows
+            self.assertIn('Journey marker select refused', status())
+            self.assertEqual(getattr(panel, 'journey_exit_choice'),
+                             prior_choice)
+            self.assertEqual(created[0].level, 'l1_3')
+
+            # The selector is built from the same validated row set; a second
+            # fallible read would make this call count 2 and fail.
+            reads = {'count': 0}
+            def rows_once_then_refuse():
+                reads['count'] += 1
+                if reads['count'] > 1:
+                    raise OSError('injected C310 second row refusal')
+                return real_rows()
+            created[0].exit_rows = rows_once_then_refuse
+            try:
+                click(exit_marker, button=3)
+            finally:
+                created[0].exit_rows = real_rows
+            self.assertEqual(reads['count'], 1)
             selected = getattr(panel, 'journey_exit_choice', None)
             self.assertIsNotNone(selected)
             self.assertEqual(selected['script'], 'tg_exit_L1_2.scr')
@@ -11835,6 +11865,13 @@ class TestTkJourneyPanel(unittest.TestCase):
             moving = getattr(panel, 'journey_motion', None)
             self.assertIsNotNone(moving)
             self.assertEqual(moving['state'], 'MOVING')
+            before_index = moving['index']
+            deadline = time.monotonic() + 10.0
+            while (time.monotonic() < deadline
+                   and moving['index'] <= before_index):
+                panel.update()
+                time.sleep(0.02)
+            self.assertGreater(moving['index'], before_index)
             self.assertEqual(created[0].level, 'l1_2')
             act('Stop')
             self.assertEqual(moving['state'], 'STOPPED')
@@ -11848,11 +11885,14 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'selector_value': selected_selector_value,
                 'selection_no_motion': True,
                 'invalid_hit_retained_choice': True,
+                'row_refusal_retained_choice': True,
+                'selector_single_row_read': reads['count'],
                 'take_destination': 'l1_2',
                 'priest_page': 5224,
                 'priest_reply': 568,
                 'earned_progress_preserved': True,
                 'left_click_scheduled_approach': True,
+                'left_click_positive_step': True,
             }
             with open(os.path.join(out_dir, 'c310-exit-select.json'), 'w',
                       encoding='utf-8') as stream:

@@ -5458,7 +5458,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if window is not None:
             window.journey_exit_choice = choice
 
-    def refresh_exit_selector():
+    def refresh_exit_selector(rows=None):
         combo = journey_panel.get('exit_selector')
         if combo is None:
             return
@@ -5469,7 +5469,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             combo.configure(values=())
             combo.set('')
             return
-        rows = session.exit_rows()
+        rows = list(session.exit_rows() if rows is None else rows)
         labels = []
         for row in rows:
             label = '%s %s | entry=%s @%s' % (
@@ -6996,7 +6996,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey marker select refused: marker is not an exit')
             return
-        rows = session.exit_rows()
+        try:
+            rows = session.exit_rows()
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey marker select refused: current exits unavailable: '
+                     '%s' % exc)
+            return
         matches = [row for row in rows
                    if row['script'] == marker['script']
                    and row['target'] == marker['target']
@@ -7014,7 +7020,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'entry_token': row['entry_token'], 'command': row['command'],
             'executable': True, 'support': row['support'],
             'reason': row['reason']})
-        refresh_exit_selector()
+        refresh_exit_selector(rows)
         journey_panel['status'].configure(
             text='Journey exit selected: %s %s entry=%s point=%s; '
                  'Take selected exit remains separate'
