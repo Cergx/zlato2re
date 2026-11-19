@@ -10519,6 +10519,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             after_id = token['after_id']
             self.assertIsNotNone(after_id)
             session = created[0]
+            old_exit_box = next(
+                marker['box'] for marker in panel.journey_markers
+                if marker.get('kind') == 'exit'
+                and marker.get('script') == 'tg_exit_L1_1.scr')
             gate('before C305 close window')
             panel.destroy()
             root.update()
@@ -10556,6 +10560,35 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIsNone(created[-1].view)
             self.assertIsNone(_inventory_window(second))
             self.assertIsNone(_journal_window(second))
+            # A panel-owned marker history from l1_2 must not refuse fresh l1_3
+            # ground input. Click a point inside an old marker box that is not
+            # covered by any current marker.
+            current_boxes = [marker['box'] for marker in second.journey_markers]
+            stale_point = None
+            for px in range(old_exit_box[0], old_exit_box[2] + 1):
+                for py in range(old_exit_box[1], old_exit_box[3] + 1):
+                    if not any(box[0] <= px <= box[2]
+                               and box[1] <= py <= box[3]
+                               for box in current_boxes):
+                        stale_point = (px, py)
+                        break
+                if stale_point is not None:
+                    break
+            self.assertIsNotNone(stale_point)
+            label = second.winfo_children()[0]
+            ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+            oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+            gate('before C305 stale marker ground click')
+            label.event_generate('<Button-1>', x=ox + stale_point[0],
+                                 y=oy + stale_point[1])
+            second.update()
+            stale_status = status(second)
+            self.assertNotIn('selected exit is no longer in the current scene',
+                             stale_status)
+            self.assertIn('Journey ground', stale_status)
+            if (getattr(second, 'journey_motion', None) or
+                    {}).get('state') == 'MOVING':
+                act(second, 'Stop')
             gate('before C305 second fresh Kotar')
             _choose_actor(second, 'P1_Kotar')
             act(second, 'Go to selected actor')
@@ -10622,6 +10655,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'fresh_level': created[1].level,
                 'fresh_xy': [created[1].walker.x, created[1].walker.y],
                 'old_child_views_gone': True,
+                'stale_marker_history_scoped': True,
                 'live_second_attempt_blocked': True,
                 'first_frame_refused': True,
                 'retry_fresh_level': created[2].level,

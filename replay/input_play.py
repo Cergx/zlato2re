@@ -7364,7 +7364,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 journey_panel.update({
                     'window': None, 'session': None, 'label': None,
                     'image_label': None, 'status': None, 'choices': None,
-                    'motion': None, 'ground_goal': None, 'audio_view': None})
+                    'motion': None, 'ground_goal': None, 'audio_view': None,
+                    'markers': (), 'marker_level': None,
+                    'stale_marker_boxes': (), 'last_exit': None,
+                    'actor_rows': (), 'actor_choice': None,
+                    'actor_error': None, 'exit_rows': (), 'exit_choice': None})
         window.bind('<Destroy>', _journey_closed)
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
             window.test_hooks = {
