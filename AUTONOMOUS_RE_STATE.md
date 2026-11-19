@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2171
-- Current NEXT: **RE-C304 r1/G3/N3 — iteration2171 COMPLETED: open Inventory recovers after packaged name refusal via ordinary Inventory retry, same owner/window/bytes; only complete success publishes; no redundant unchanged-owner read; next owner unavailable. Prefix persistent refusal reproduced. OK13.787s. Review by2173. PORT_ONLY.**
+- Current NEXT: **RE-C305 r1/G2/N3 — first2172, review by2174. Fix calculated journey re-entry from the same launcher after ordinary close or first-frame refusal; retire old motion/child views; verify fresh Kotar play. C304 CLOSED COMPLETED. PORT_ONLY.**
+- Iteration record: **RE-C304 CLOSED COMPLETED (PORT_ONLY; iteration2171; reporter acknowledged).** Open Inventory recovers after packaged name refusal; owner/bytes unchanged. Successor C305 activated.
 - Iteration record: **Iteration2171 COMPLETED (RE-C304 r1/G3; cycle1/10).** Inventory source recovery. PORT_ONLY.
 - Iteration record: **RE-C303 CLOSED PARTIAL (PORT_ONLY; starts2168–2170; reporter acknowledged).** Marker approach late rollback works; l1_3 walk-exit unreachable by planner, explicit Take; no-pump selector pair missing. Successor C304 activated.
 - Iteration record: **Iteration2170 COMPLETED (RE-C303 r3/G4; cycle3/10).** Late scheduling rollback/progress. PORT_ONLY.
