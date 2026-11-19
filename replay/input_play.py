@@ -6952,6 +6952,75 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_cancel_motion('stopped by user')
         journey_motion_status('Journey ground stopped')
 
+    def journey_marker_select(event):
+        """Select a rendered current exit without walking or taking it."""
+        session = journey_panel['session']
+        if session is None:
+            return
+        if session.view is not None:
+            journey_panel['status'].configure(
+                text='Journey marker select refused: dismiss the open page first')
+            return
+        label = journey_panel.get('image_label')
+        markers = journey_panel.get('markers') or ()
+        image = getattr(label, 'image', None) if label is not None else None
+        if label is None or image is None:
+            journey_panel['status'].configure(
+                text='Journey marker select refused: no current marker image')
+            return
+        image_width = image.width() if callable(image.width) else image.width
+        image_height = image.height() if callable(image.height) else image.height
+        offset_x = max(0, (label.winfo_width() - image_width) // 2)
+        offset_y = max(0, (label.winfo_height() - image_height) // 2)
+        image_x = int(event.x) - offset_x
+        image_y = int(event.y) - offset_y
+        if (image_x < 0 or image_y < 0
+                or image_x >= image_width or image_y >= image_height):
+            journey_panel['status'].configure(
+                text='Journey marker select refused: click is outside the image')
+            return
+        hits = [marker for marker in markers
+                if (marker['box'][0] <= image_x <= marker['box'][2]
+                    and marker['box'][1] <= image_y <= marker['box'][3])]
+        if len(hits) > 1:
+            journey_panel['status'].configure(
+                text='Journey marker select refused: ambiguous markers at %d,%d'
+                % (image_x, image_y))
+            return
+        if not hits:
+            journey_panel['status'].configure(
+                text='Journey marker select refused: no current exit marker')
+            return
+        marker = hits[0]
+        if marker.get('kind') != 'exit':
+            journey_panel['status'].configure(
+                text='Journey marker select refused: marker is not an exit')
+            return
+        rows = session.exit_rows()
+        matches = [row for row in rows
+                   if row['script'] == marker['script']
+                   and row['target'] == marker['target']
+                   and row['entry_token'] == marker['entry_token']
+                   and row['point'] == marker['point']
+                   and row['executable']
+                   and row['command'][0] == 'exit-select']
+        if len(matches) != 1:
+            journey_panel['status'].configure(
+                text='Journey marker select refused: exit is no longer current')
+            return
+        row = matches[0]
+        set_exit_choice({
+            'script': row['script'], 'target': row['target'],
+            'entry_token': row['entry_token'], 'command': row['command'],
+            'executable': True, 'support': row['support'],
+            'reason': row['reason']})
+        refresh_exit_selector()
+        journey_panel['status'].configure(
+            text='Journey exit selected: %s %s entry=%s point=%s; '
+                 'Take selected exit remains separate'
+            % (row['target'], row['script'], row['entry_token'],
+               tuple(row['point'])))
+
     def journey_marker_click(event):
         session = journey_panel['session']
         if session is None:
@@ -7357,6 +7426,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_stop_motion).pack(side='left')
         tkinter.Button(motion_controls, text='Approach selected exit',
                        command=journey_exit_approach).pack(side='left')
+        tkinter.Label(motion_controls,
+                      text='Map: left-click walks; right-click selects exit '
+                           '(no travel)').pack(side='left')
         tkinter.Button(exit_controls, text='Step up',
                        command=lambda: journey_step(0, -1)).pack(side='left')
         tkinter.Button(exit_controls, text='Step left',
@@ -7396,6 +7468,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Button(actions, text='Restart',
                        command=journey_restart).pack(side='left')
         label.bind('<Button-1>', journey_marker_click)
+        label.bind('<Button-3>', journey_marker_select)
         journey_panel.update({'window': window, 'session': session,
                               'label': label, 'image_label': label,
                               'status': status,
