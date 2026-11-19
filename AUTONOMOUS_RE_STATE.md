@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2170
-- Current NEXT: **RE-C303 r3/G4/N2 — iteration2170 COMPLETED: late timer registration failure preserves installed STOPPED route; retry same marker one handoff; full carried progress equals source; guardian2238/bracelet/Journal; actual l1_3 point28,2935 refusal + explicit Take/priest; OK79.487s. Review by2171. PORT_ONLY.**
+- Current NEXT: **RE-C304 r1/G3/N3 — first2171, review by2173. Recover the open Inventory after a packaged row or weight read fails, without changing owner or exposing stale rows. C303 CLOSED PARTIAL (3 starts; full no-pump late selector comparison missing; l1_3 point28,2935 planner-unreachable). PORT_ONLY.**
+- Iteration record: **RE-C303 CLOSED PARTIAL (PORT_ONLY; starts2168–2170; reporter acknowledged).** Marker approach late rollback works; l1_3 walk-exit unreachable by planner, explicit Take; no-pump selector pair missing. Successor C304 activated.
 - Iteration record: **Iteration2170 COMPLETED (RE-C303 r3/G4; cycle3/10).** Late scheduling rollback/progress. PORT_ONLY.
 - Iteration record: **Iteration2169 COMPLETED (RE-C303 r2/G4; cycle2/10).** Selector rollback and actual l1_3 refusal. PORT_ONLY.
 - Iteration record: **Iteration2168 COMPLETED (RE-C303 r1/G4; cycle1/10).** Marker approach; l1_3 diagnostic no walk point. PORT_ONLY.
