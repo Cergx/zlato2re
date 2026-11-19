@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2161
-- Current NEXT: **RE-C299 r1/G6/N3 — iteration2161 COMPLETED: journey-owned scrollable read-only Journal, empty/loaded/moving/restart/fresh-Kotar-earned live updates, checkpoint unchanged; fixed16.142s. Review by2163. PORT_ONLY.**
+- Current NEXT: **RE-C300 r1/G6/N3 — first2162, review by2164. Connect authored Kotar voice to accepted journey pages through a source-matched worker result from the approved disposable runtime; process launch alone is not playback. PORT_ONLY.**
+- Iteration record: **RE-C299 CLOSED COMPLETED (PORT_ONLY; iteration2161; reporter acknowledged).** Journey-owned Journal persists through movement, clears on Restart, updates after Kotar farewell; checkpoint unchanged. Successor C300 activated.
 - Iteration record: **Iteration2161 COMPLETED (RE-C299 r1/G6; cycle1/10).** Persistent Journal. PORT_ONLY.
 - Iteration record: **RE-C298 CLOSED PARTIAL (PORT_ONLY; starts2157–2160; reporter acknowledged).** Restart refusal preserves route/frame; retry fresh l1_3/Kotar. Missing full visible-selector/choice and pre-pump fresh-image boundary. Successor C299 activated.
 - Iteration record: **Iteration2160 COMPLETED (RE-C298 r4/G2; cycle4/10).** Earned stopped/no-pump/image equality. PORT_ONLY.
