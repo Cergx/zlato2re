@@ -5326,7 +5326,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         note = ''
         if view is None:
             panel['audio_view'] = None
-        elif panel.get('audio_view') is not view:
+        elif (panel.get('audio_view') is not view
+              and os.environ.get('ZLATO2RE_JOURNEY_AUDIO', '1') == '1'):
             panel['audio_view'] = view
             note = play_view_audio(view, audio_backend)
             if note:

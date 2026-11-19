@@ -245,6 +245,15 @@ def _probe_cleanup(root):
 
 @unittest.skipUnless(GATE, 'real-Tk journey smoke requires ZLATO2RE_TK_UI=1')
 class TestTkJourneyPanel(unittest.TestCase):
+    def setUp(self):
+        self._journey_audio_env = os.environ.get('ZLATO2RE_JOURNEY_AUDIO')
+        os.environ.setdefault('ZLATO2RE_JOURNEY_AUDIO', '0')
+
+    def tearDown(self):
+        if self._journey_audio_env is None:
+            os.environ.pop('ZLATO2RE_JOURNEY_AUDIO', None)
+        else:
+            os.environ['ZLATO2RE_JOURNEY_AUDIO'] = self._journey_audio_env
 
     def test_setup_failure_registered_cleanup(self):
         from unittest import mock
@@ -8886,6 +8895,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                 reply_buttons(panel)[keys.index(_key)].invoke()
                 panel.update()
             self.assertIsNone(created[0].view)
+            self.assertEqual(panel.test_hooks['audio_backend'].results, ())
             self.assertEqual(created[0].committed.get('Kotar_povtor'), 1.0)
             earned_rows = tuple(created[0].calculated_diary_rows)
             self.assertTrue(earned_rows)
@@ -8944,6 +8954,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             tkinter.Tk.mainloop = original
 
     def test_zzzzzzzzzzzzzz_c300_journey_voice(self):
+        os.environ['ZLATO2RE_JOURNEY_AUDIO'] = '1'
         from unittest import mock
         import tkinter
         from pak_reader import Pak
