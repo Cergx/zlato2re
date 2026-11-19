@@ -1,19 +1,18 @@
-<!-- re-reports {"cycle_id":"RE-C304","revision":1,"review_baseline":2170,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C305","revision":1,"review_baseline":2171,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C304 r1/G3/N3 — Live carried inventory row/weight recovery;
-cycle and review baseline 2170, first 2171, review by 2173 before 2174.
+RE-C305 r1/G2/N3 — Calculated journey launcher re-entry;
+cycle and review baseline 2171, first 2172, review by 2174 before 2175.
 
+<!-- re-start {"iteration": 2172, "iteration_id": "Iteration2172", "cycle_id": "RE-C305", "started_utc": "2026-11-19T16:33:04.235929+00:00"} -->
 
-<!-- re-start {"iteration": 2171, "iteration_id": "Iteration2171", "cycle_id": "RE-C304", "started_utc": "2026-11-19T15:44:39.668893+00:00"} -->
+<!-- re-report {"iteration": 2172, "iteration_id": "Iteration2172", "cycle_id": "RE-C305", "outcome": "completed", "body_sha256": "88ba000377691ef8940ae89f0129452fb5b05c053335da4185d7ac25356111ad"} -->
+# Iteration2172 — Launcher re-entry and first-frame recovery
 
-<!-- re-report {"iteration": 2171, "iteration_id": "Iteration2171", "cycle_id": "RE-C304", "outcome": "completed", "body_sha256": "a44382882c0fbd3844afa6ff290f86f24c7af479ba4c796baa8672d1c58602d2"} -->
-# Iteration2171 — Inventory recovery after a packaged source refusal
+The journey window's own Destroy now cancels its pending motion, closes its owned views and releases only that window's launcher slot; the launcher can create a new receiver after an ordinary close. Opening the journey now runs the first actual `prepare_journey_panel`; a compose refusal destroys the half-open window, shows `Calculated journey refused: …` at the launcher and leaves the slot free for immediate retry.
 
-The open journey Inventory now caches the attempted owner signature but marks a failed read; a publication refresh of that same failed signature does no background retry, while ordinary Inventory activation on the same window forces one retry. Only a complete rows-plus-carried-total success clears the error and publishes content; a failure keeps the diagnostic, empty list/detail and unavailable total, so no old-owner or partial readout is shown.
+Pre-fix, closing a live `l1_2` exit Approach correctly removed the timer and window but the same launcher button reopened zero panels (`c305-prefix.json` SHA `0e8def50…`). Post-fix, the old panel/children were gone and the pending timer did not advance after1.5s; the held bytes were unchanged. The same launcher produced one fresh `l1_3` panel at3354,643 with no loaded view, Inventory or Journal; Kotar page16546 and its offered reply worked, and opening again while live created no second Toplevel. A one-shot first compose refusal showed the launcher diagnostic with no Toplevel; retry produced a fresh playable `l1_3`/3354,643 and Kotar16546.
 
-Pre-fix, faulting the actual `packaged_item_name` read for owner812 during a C285 Load left `Inventory refused: injected C304 packaged name refusal`; after restoring the reader, ordinary Inventory merely raised the same refusal (`c304-prefix.json` SHA `8b1ec12c…`). Post-fix, the same Load succeeded, the view showed the diagnostic with no selectable/partial content, and ordinary Inventory on the same open window recovered exactly the unfaulted control listing, total and rows; selecting a recovered row showed its detail. Owner and checkpoint bytes were unchanged. A further Inventory activation with the successful unchanged owner made zero packaged-name calls, and the next Restart switched the same view to the unavailable state.
-
-Artifact `c304-inventory-recovery.json` SHA `be8c5747…`; run OK13.787s. PORT_ONLY; one name-read fault at reference812, no separate weight-read fault. Optimization UNMEASURED.
+Artifact `c305-reentry.json` SHA `1d0d868c…`; run OK30.619s. PORT_ONLY; close exercised through the actual Toplevel destroy action. Optimization UNMEASURED.
 <!-- /re-report -->

@@ -10368,6 +10368,292 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c305_launcher_reentry(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C305_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C305_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C305 launcher re-entry')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def journey_windows(root):
+            return [child for child in root.winfo_children()
+                    if child.winfo_class() == 'Toplevel']
+
+        def widget_texts(widget):
+            values = []
+            for child in widget.winfo_children():
+                try:
+                    values.append(str(child.cget('text')))
+                except Exception:
+                    pass
+                values.extend(widget_texts(child))
+            return values
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C305 first launch')
+            launcher = find_button(root, 'Open calculated journey')
+            self.assertIsNotNone(launcher)
+            launcher.invoke()
+            root.update()
+            first = journey_windows(root)[0]
+            first.test_hooks['audio_backend'] = None
+
+            def gate(label, target=None):
+                _probe_gate(self, label)
+                target = target or panel
+                try:
+                    exists = target.winfo_exists()
+                except tkinter.TclError:
+                    exists = False
+                if not exists:
+                    target = root
+                target.focus_force()
+                root.update()
+                target.update()
+
+            def act(panel, text):
+                gate('before %s' % text, panel)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status(panel):
+                return _journey_status(panel)
+
+            def wait_page(panel, page, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[-1].view is not None
+                            and created[-1].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r'
+                          % (page, status(panel)))
+
+            def pick(panel, key):
+                keys = list(created[-1].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C305 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            panel = first
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            with open(path, 'rb') as stream:
+                checkpoint_bytes = stream.read()
+            act(panel, 'Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            act(panel, 'Inventory')
+            self.assertIsNotNone(_inventory_window(panel))
+            act(panel, 'Journal')
+            self.assertIsNotNone(_journal_window(panel))
+            gate('before C305 exit')
+            _choose_exit(panel, 'tg_exit_L1_1.scr')
+            act(panel, 'Approach selected exit')
+            deadline = time.monotonic() + 20.0
+            while (time.monotonic() < deadline
+                   and (panel.journey_motion or {}).get('index', 0) < 1):
+                panel.update()
+                time.sleep(0.02)
+            token = panel.journey_motion
+            self.assertEqual(token['state'], 'MOVING')
+            index_before = token['index']
+            after_id = token['after_id']
+            self.assertIsNotNone(after_id)
+            session = created[0]
+            gate('before C305 close window')
+            panel.destroy()
+            root.update()
+            self.assertFalse(first.winfo_exists())
+            self.assertEqual(journey_windows(root), [])
+            with self.assertRaises(tkinter.TclError):
+                root.tk.call('after', 'info', after_id)
+            time.sleep(1.5)
+            root.update()
+            self.assertEqual(token['index'], index_before)
+            self.assertEqual(token['state'], 'STOPPED')
+            self.assertIn('panel closed', token.get('reason') or '')
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
+
+            # Pre-fix this launcher action silently does nothing.
+            gate('before C305 reopen attempt')
+            launcher.invoke()
+            root.update()
+            reopened = journey_windows(root)
+            with open(os.path.join(out_dir, 'c305-prefix.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump({'old_window_exists': False,
+                           'timer_cancelled': True,
+                           'reopen_count': len(reopened),
+                           'held_bytes_unchanged': True}, stream,
+                          ensure_ascii=False, sort_keys=True, indent=2)
+                stream.write('\n')
+            self.assertEqual(len(reopened), 1)
+            second = reopened[0]
+            second.test_hooks['audio_backend'] = None
+            self.assertEqual(created[-1].level, 'l1_3')
+            self.assertEqual((created[-1].walker.x, created[-1].walker.y),
+                             (3354, 643))
+            self.assertIsNone(created[-1].view)
+            self.assertIsNone(_inventory_window(second))
+            self.assertIsNone(_journal_window(second))
+            gate('before C305 second fresh Kotar')
+            _choose_actor(second, 'P1_Kotar')
+            act(second, 'Go to selected actor')
+            wait_page(second, 16546)
+            self.assertEqual(created[-1].view['phrase_key'], 16546)
+            fresh_view = created[-1].view
+            pick(second, fresh_view['selectable_keys'][0])
+
+            # A live panel cannot create a second receiver.
+            gate('before C305 live second attempt')
+            launcher.invoke()
+            root.update()
+            self.assertEqual(len(journey_windows(root)), 1)
+            self.assertIs(journey_windows(root)[0], second)
+
+            # First-frame refusal releases the slot for an immediate retry.
+            second.destroy()
+            root.update()
+            self.assertEqual(journey_windows(root), [])
+            real_compose = input_play.compose
+            fault = {'count': 0}
+
+            def fail_first(*args, **kwargs):
+                if fault['count'] == 0:
+                    fault['count'] += 1
+                    input_play.compose = real_compose
+                    raise OSError('injected C305 first-frame refusal')
+                return real_compose(*args, **kwargs)
+
+            with mock.patch.object(input_play, 'compose', side_effect=fail_first):
+                gate('before C305 refused first frame')
+                launcher.invoke()
+                root.update()
+            self.assertIs(input_play.compose, real_compose)
+            self.assertEqual(fault['count'], 1)
+            self.assertEqual(journey_windows(root), [])
+            launcher_status = find_button(root, 'Open calculated journey')
+            self.assertIsNotNone(launcher_status)
+            texts = widget_texts(root)
+            self.assertTrue(any('Calculated journey refused: injected C305 '
+                                'first-frame refusal' in text
+                                for text in texts),
+                            [text for text in texts if text.strip()][:40])
+            gate('before C305 retry after first-frame refusal')
+            launcher.invoke()
+            root.update()
+            third_windows = journey_windows(root)
+            self.assertEqual(len(third_windows), 1)
+            third = third_windows[0]
+            third.test_hooks['audio_backend'] = None
+            self.assertEqual(created[-1].level, 'l1_3')
+            self.assertEqual((created[-1].walker.x, created[-1].walker.y),
+                             (3354, 643))
+            self.assertIsNone(created[-1].view)
+            gate('before C305 third Kotar')
+            _choose_actor(third, 'P1_Kotar')
+            act(third, 'Go to selected actor')
+            wait_page(third, 16546)
+            self.assertEqual(created[-1].view['phrase_key'], 16546)
+            artifact = {
+                'old_timer_cancelled': True,
+                'closed_no_advance': True,
+                'reopen_count': 1,
+                'fresh_level': created[1].level,
+                'fresh_xy': [created[1].walker.x, created[1].walker.y],
+                'old_child_views_gone': True,
+                'live_second_attempt_blocked': True,
+                'first_frame_refused': True,
+                'retry_fresh_level': created[2].level,
+                'retry_fresh_xy': [created[2].walker.x, created[2].walker.y],
+                'retry_kotar_page': 16546,
+                'held_bytes_unchanged': True,
+            }
+            with open(os.path.join(out_dir, 'c305-reentry.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            third.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess

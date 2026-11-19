@@ -5190,6 +5190,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     travel_notice_label = None
     journey_panel = {'window': None, 'session': None, 'label': None,
                      'status': None, 'choices': None}
+    journey_launcher = {'status': None}
 
     def prepare_journey_panel():
         panel = journey_panel
@@ -7357,6 +7358,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             close_journey_inventory()
             close_journey_trade_preview()
             journey_cancel_motion('panel closed')
+            # Release only this panel's launcher slot. The receiver and child
+            # views above have already been retired through their owners.
+            if journey_panel.get('window') is window:
+                journey_panel.update({
+                    'window': None, 'session': None, 'label': None,
+                    'image_label': None, 'status': None, 'choices': None,
+                    'motion': None, 'ground_goal': None, 'audio_view': None})
         window.bind('<Destroy>', _journey_closed)
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
             window.test_hooks = {
@@ -7456,7 +7464,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.bind('<KeyRelease>', journey_key_release, add='+')
         window.bind('<FocusOut>', journey_focus_out, add='+')
         window.on_key = on_key
-        render_journey_panel()
+        try:
+            prepare_journey_panel()
+        except Exception as exc:
+            # A refused first frame must not leave a half-open journey owning
+            # the launcher slot. Destroy runs the same panel lifecycle.
+            window.destroy()
+            text = 'Calculated journey refused: %s' % exc
+            if journey_launcher['status'] is not None:
+                journey_launcher['status'].configure(text=text)
+            set_port_status(text)
+            return
+        if journey_launcher['status'] is not None:
+            journey_launcher['status'].configure(text='')
 
     if scene.name.casefold() == 'l1_3' and levels_pak is not None:
         tkinter.Button(details_parent if display_fit_mode else root,
@@ -7468,6 +7488,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Button(details_parent if display_fit_mode else root,
                        text='Open l2_2_1 Zemfira companion journey (PORT_ONLY)',
                        command=lambda: open_journey_panel('l2_2_1')).pack()
+        journey_launcher['status'] = tkinter.Label(
+            details_parent if display_fit_mode else root, text='',
+            wraplength=max(260, frame_width), justify='left', anchor='w')
+        journey_launcher['status'].pack(fill='x')
 
     if travel_edge is not None and scene.name.casefold() != 'l1_3':
         travel_notice_label = tkinter.Label(
