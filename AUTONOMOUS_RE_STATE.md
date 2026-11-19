@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2173
-- Current NEXT: **RE-C305 r2/G2/N2 — iteration2173 COMPLETED: panel Destroy resets marker history; old l1_2 marker-box click on fresh l1_3 produces ground input not stale refusal; reopen/Kotar/duplicate/first-frame/bytes retained; OK30.111s. Review by2174. PORT_ONLY.**
+- Current NEXT: **RE-C306 r1/G1/N3 — first2174, review by2176. Reproduce and repair Dismiss losing the live offer on compose refusal. C305 CLOSED COMPLETED. PORT_ONLY.**
+- Iteration record: **RE-C305 CLOSED COMPLETED (PORT_ONLY; starts2172–2173; reporter acknowledged).** Launcher re-entry, panel-scoped markers, first-frame recovery. Successor C306 activated.
 - Iteration record: **Iteration2173 COMPLETED (RE-C305 r2/G2; cycle2/10).** Marker history scoped per panel. PORT_ONLY.
 - Iteration record: **Iteration2172 COMPLETED (RE-C305 r1/G2; cycle1/10).** Launcher re-entry lifecycle. PORT_ONLY.
 - Iteration record: **RE-C304 CLOSED COMPLETED (PORT_ONLY; iteration2171; reporter acknowledged).** Open Inventory recovers after packaged name refusal; owner/bytes unchanged. Successor C305 activated.
