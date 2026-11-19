@@ -8324,6 +8324,241 @@ class TestTkJourneyPanel(unittest.TestCase):
         self.assertEqual(len(created), 1)
 
 
+
+    def test_zzzzzzzzzzzzzz_c298_restart_publication(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C298_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C298_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C298 restart')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def snap():
+            stream = io.StringIO()
+            created[0].print_inspect(stream)
+            return json.loads(stream.getvalue())
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C298 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def choices():
+                frames = [child for child in panel.winfo_children()
+                          if child.winfo_class() == 'Frame']
+                return [child for child in frames[-1].winfo_children()
+                        if child.winfo_class() == 'Button']
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C298 reply %s' % key)
+                choices()[keys.index(key)].invoke()
+                panel.update()
+
+            def wait_level(level, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline and created[0].level != level:
+                    panel.update()
+                    time.sleep(0.02)
+
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            gate('before C298 exit')
+            _choose_exit(panel, 'tg_exit_L1_1.scr')
+            act('Approach selected exit')
+            deadline = time.monotonic() + 60.0
+            while (time.monotonic() < deadline
+                   and (panel.journey_motion or {}).get('index', 0) == 0):
+                panel.update()
+                time.sleep(0.02)
+            token = panel.journey_motion
+            self.assertEqual(token['state'], 'MOVING')
+            self.assertIsNotNone(token['after_id'])
+            before = {'snapshot': snap(),
+                      'pixels_sha256': __import__('hashlib').sha256(
+                          __import__('PIL.ImageTk', fromlist=['getimage'])
+                          .getimage(panel.winfo_children()[0].image)
+                          .convert('RGBA').tobytes()).hexdigest(),
+                      'exit_choice': getattr(panel, 'journey_exit_choice', None),
+                      'level': created[0].level,
+                      'entry': dict(created[0].entry_point or {}),
+                      'xy': [created[0].walker.x, created[0].walker.y]}
+            real_compose = input_play.compose
+            fault = {'count': 0}
+            def fail_once(*args, **kwargs):
+                if fault['count'] == 0:
+                    fault['count'] += 1
+                    input_play.compose = real_compose
+                    raise OSError('injected C298 restart frame failure')
+                return real_compose(*args, **kwargs)
+            live_after_id = token['after_id']
+            with open(path, 'rb') as stream:
+                checkpoint_bytes = stream.read()
+            gate('before C298 restart fault')
+            with mock.patch.object(input_play, 'compose', side_effect=fail_once):
+                find_button(panel, 'Restart').invoke()
+            self.assertEqual(fault['count'], 1)
+            self.assertIs(input_play.compose, real_compose)
+            fault_status = status()
+            self.assertIn('injected C298 restart frame failure', fault_status)
+            self.assertIn('current journey is unchanged', fault_status)
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual(dict(created[0].entry_point or {}),
+                             before['entry'])
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             before['xy'])
+            self.assertEqual(snap(), before['snapshot'])
+            self.assertEqual(__import__('hashlib').sha256(
+                __import__('PIL.ImageTk', fromlist=['getimage'])
+                .getimage(panel.winfo_children()[0].image)
+                .convert('RGBA').tobytes()).hexdigest(),
+                before['pixels_sha256'])
+            self.assertIs(panel.journey_motion, token)
+            self.assertEqual(token['state'], 'MOVING')
+            self.assertEqual(token['after_id'], live_after_id)
+            self.assertTrue(panel.tk.call('after', 'info', live_after_id))
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
+            # Retry the same control without pumping between invocation and
+            # the timer-removal check.
+            gate('before C298 restart retry')
+            find_button(panel, 'Restart').invoke()
+            with self.assertRaises(tkinter.TclError):
+                panel.tk.call('after', 'info', live_after_id)
+            panel.update()
+            self.assertEqual(created[0].level, 'l1_3')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             [3354, 643])
+            self.assertEqual(token['state'], 'STOPPED')
+            self.assertIsNone(token['after_id'])
+            self.assertEqual(token.get('reason'), 'restart')
+            self.assertEqual([event['event'] for event in token['events']]
+                             .count('stop'), 1)
+            stopped_index = token['index']
+            deadline = time.monotonic() + 1.5
+            while time.monotonic() < deadline:
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(token['index'], stopped_index)
+            self.assertIsNone(created[0].view)
+            gate('before C298 fresh Kotar')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            deadline = time.monotonic() + 60.0
+            while (time.monotonic() < deadline
+                   and (created[0].view is None
+                        or created[0].view['phrase_key'] != 16546)):
+                panel.update()
+                time.sleep(0.02)
+            self.assertIsNotNone(created[0].view)
+            self.assertEqual(created[0].view['phrase_key'], 16546)
+            fresh_view = created[0].view
+            pick(fresh_view['selectable_keys'][0])
+            self.assertIsNotNone(created[0].view)
+            self.assertNotEqual(created[0].view['phrase_key'],
+                                fresh_view['phrase_key'])
+            with open(os.path.join(out_dir, 'c298-restart.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump({'fault_status': fault_status,
+                           'level': 'l1_3',
+                           'xy': [3354, 643],
+                           'token_state': token['state'],
+                           'token_reason': token.get('reason'),
+                           'old_index': stopped_index,
+                           'fresh_page': fresh_view['phrase_key'],
+                           'checkpoint_unchanged': True},
+                          stream, ensure_ascii=False, sort_keys=True)
+            self.assertEqual(len(created), 1)
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess

@@ -6544,16 +6544,58 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         session = journey_panel['session']
         if session is None:
             return
-        journey_cancel_motion('restart')
+        active_motion = journey_panel.get('motion')
+        before_goal = journey_panel.get('ground_goal')
+        before = session._snapshot_transition()
+        before.update({
+            'level': session.level, 'target': session.target,
+            'area_key': session.area_key, 'entry_point': session.entry_point,
+            'walk_scene': session.walk_scene, 'walker': session.walker,
+            'walker_xy': (session.walker.x, session.walker.y),
+            'walker_scene': session.walker.scene,
+            'walk_start': session.walk_start,
+            'walk_origin_scene': session.walk_origin_scene,
+            'resumed': session.resumed,
+            'checkpoint_path': getattr(session, 'checkpoint_path', None),
+            'invocation_identity': getattr(session, 'invocation_identity', None),
+            '_journey_origin_start': getattr(session, '_journey_origin_start', None),
+        })
         try:
             session.walk_restart()
             journey_panel['ground_goal'] = None
             journey_panel['window'].ground_goal = None
+            prepare_journey_panel()
         except Exception as exc:
-            render_journey_panel()
-            journey_panel['status'].configure(text='Journey restart refused: %s' % exc)
+            session._restore_transition(before)
+            session.level = before['level']
+            session.target = before['target']
+            session.area_key = before['area_key']
+            session.entry_point = before['entry_point']
+            session.walk_scene = before['walk_scene']
+            session.walker = before['walker']
+            session.walker.x, session.walker.y = before['walker_xy']
+            session.walker.scene = before['walker_scene']
+            session.walk_start = before['walk_start']
+            session.walk_origin_scene = before['walk_origin_scene']
+            session.resumed = before['resumed']
+            session.checkpoint_path = before['checkpoint_path']
+            session.invocation_identity = before['invocation_identity']
+            session._journey_origin_start = before['_journey_origin_start']
+            journey_panel['ground_goal'] = before_goal
+            journey_panel['window'].ground_goal = before_goal
+            try:
+                prepare_journey_panel()
+            except Exception:
+                pass
+            journey_panel['status'].configure(
+                text='Journey restart refused: %s; the current journey is '
+                'unchanged' % exc)
             return
-        render_journey_panel()
+        if active_motion is not None:
+            journey_retire_token(active_motion, 'restart')
+        journey_panel['status'].configure(
+            text='Journey restarted at %d,%d' % (session.walker.x,
+                                                 session.walker.y))
 
     def journey_save():
         session = journey_panel['session']
