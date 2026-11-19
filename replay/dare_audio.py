@@ -7,6 +7,7 @@ are explicitly PORT_ONLY until the native Server-to-Client mapping is proven.
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import shutil
@@ -73,20 +74,27 @@ class DareAudioBackend:
         host_is_64_bit = sys.maxsize > 2**32
         powershell_root = 'SysWOW64' if host_is_64_bit else 'System32'
         self._powershell = windows / powershell_root / 'WindowsPowerShell' / 'v1.0' / 'powershell.exe'
-        self._game_dir = resolve_host_path('runtime_base', must_exist=True) / 'game'
+        baseline_game = resolve_host_path('runtime_base', must_exist=True) / 'game'
         # Measured (iterations 1609/1615): DARE only streams a file that lives
         # inside the game directory. A copy anywhere else gets a valid token,
         # `StreamPlay` returns 1, and the stream slot is already empty at the
-        # first position read (-1, error 5). The writable game tree is `work`,
-        # never `base`, so the resource copy goes there and is removed with the
-        # worker's run directory.
+        # first position read (-1, error 5). Execution and the resource copy
+        # therefore use the writable `work` tree, never `base`. The worker only
+        # runs after the work dare.dll is byte-identical to the protected
+        # baseline input.
         work_game = resolve_host_path('runtime_work', must_exist=True) / 'game'
+        self._game_dir = work_game
         self._play_dir = work_game
-        self._dare = self._game_dir / 'dare.dll'
+        self._dare = work_game / 'dare.dll'
+        baseline_dare = baseline_game / 'dare.dll'
         if not self._powershell.is_file():
             raise AudioPlaybackError('Windows x86 PowerShell host is unavailable')
-        if not self._dare.is_file():
-            raise AudioPlaybackError('configured baseline dare.dll is unavailable')
+        if not self._dare.is_file() or not baseline_dare.is_file():
+            raise AudioPlaybackError('configured work/baseline dare.dll is unavailable')
+        if (hashlib.sha256(self._dare.read_bytes()).digest() !=
+                hashlib.sha256(baseline_dare.read_bytes()).digest()):
+            raise AudioPlaybackError(
+                'work dare.dll does not match the protected baseline identity')
         self._sounds_pak = sounds_pak
         self._processes = set()
         self._lock = threading.Lock()

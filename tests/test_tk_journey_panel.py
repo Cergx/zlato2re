@@ -9010,6 +9010,28 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.test_hooks['refresh_journey']()
             panel.update()
             self.assertEqual(len(backend.results), count_after_opening)
+            self.assertIn('work', os.fspath(backend._game_dir))
+            # The ordinary Go action publishes the page before audio; a start
+            # failure must remain visible after its own opened-page status.
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
+            gate('before C300 failed opening')
+            _choose_actor(panel, 'P1_Kotar')
+            real_opening_play = backend.play_dialogue_ref
+            backend.play_dialogue_ref = lambda reference: (_ for _ in ()).throw(
+                RuntimeError('injected C300 opening voice failure'))
+            find_button(panel, 'Go to selected actor').invoke()
+            panel.update()
+            deadline = time.monotonic() + 20.0
+            while created[0].view is None and time.monotonic() < deadline:
+                panel.update()
+                time.sleep(0.02)
+            opened_failure = _journey_status(panel)
+            backend.play_dialogue_ref = real_opening_play
+            self.assertEqual(created[0].view['phrase_key'], 16546)
+            self.assertIn('voice line(s) failed', opened_failure)
+            self.assertIn('injected C300 opening voice failure', opened_failure)
+            self.assertTrue(reply_buttons(panel))
             keys = list(created[0].view['selectable_keys'])
             self.assertIn(13649, keys)
             gate('before C300 opening reply')
@@ -9063,6 +9085,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'opening_worker_returncode': first.get('returncode'),
                 'opening_worker_stdout': first.get('stdout'),
                 'opening_worker_stderr': first.get('stderr'),
+                'backend_game_dir': os.fspath(backend._game_dir),
+                'opening_failure_diagnostic': opened_failure,
                 'successor_page': 12711,
                 'successor_refs': list(successor_refs),
                 'successor_worker_returncode': (None if successor_result is None

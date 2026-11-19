@@ -5317,6 +5317,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         panel['label'].configure(image=photo)
         panel['label'].image = photo
         panel['status'].configure(text=status)
+        update_journey_journal()
+        old_choices = panel['choices']
+        new_choices.pack(fill='x')
+        old_choices.destroy()
+        panel['choices'] = new_choices
+        # Dispatch only after the page and its reply controls are published.
+        note = ''
         if view is None:
             panel['audio_view'] = None
         elif panel.get('audio_view') is not view:
@@ -5324,11 +5331,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             note = play_view_audio(view, audio_backend)
             if note:
                 panel['status'].configure(text=status + note)
-        update_journey_journal()
-        old_choices = panel['choices']
-        new_choices.pack(fill='x')
-        old_choices.destroy()
-        panel['choices'] = new_choices
+        panel['audio_note'] = note
 
     def render_journey_panel():
         try:
@@ -6370,9 +6373,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'event': 'actor_opened', 'person_id': motion['person_id'],
             'xy': [session.walker.x, session.walker.y]})
         journey_panel['status'].configure(
-            text='Journey actor (PORT_ONLY) opened page=%s person=%s xy=%d,%d'
+            text='Journey actor (PORT_ONLY) opened page=%s person=%s xy=%d,%d%s'
             % (session.view['phrase_key'] if session.view else None,
-               motion['person_id'], session.walker.x, session.walker.y))
+               motion['person_id'], session.walker.x, session.walker.y,
+               journey_panel.get('audio_note') or ''))
         return True
 
     def journey_publish_motion(plan, title, previous_motion=None):
@@ -6963,7 +6967,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'path_var': path_var, 'exit_var': exit_var,
                               'item_var': item_var, 'last_exit': None,
                               'actor_selector': actor_selector,
-                              'audio_view': None,
+                              'audio_view': None, 'audio_note': '',
                               'actor_rows': [], 'actor_choice': None,
                               'actor_error': None,
                               'exit_selector': exit_selector,
