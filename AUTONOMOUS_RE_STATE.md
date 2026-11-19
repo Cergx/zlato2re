@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2160
-- Current NEXT: **RE-C298 r4/G2/N1 — iteration2160 COMPLETED: earned stopped Restart; no-pump fault sample; fresh image equals baseline; exit selection equal; checkpoint bytes; Kotar reply; fixed25.349s. Review by2160. PORT_ONLY.**
+- Current NEXT: **RE-C299 r1/G6/N3 — first2161, review by2163. Persistent read-only journey Journal that remains readable while movement updates the status. C298 CLOSED PARTIAL (4 starts; missing full visible-selector/choice comparison and pre-pump fresh-image boundary). PORT_ONLY.**
+- Iteration record: **RE-C298 CLOSED PARTIAL (PORT_ONLY; starts2157–2160; reporter acknowledged).** Restart refusal preserves route/frame; retry fresh l1_3/Kotar. Missing full visible-selector/choice and pre-pump fresh-image boundary. Successor C299 activated.
 - Iteration record: **Iteration2160 COMPLETED (RE-C298 r4/G2; cycle4/10).** Earned stopped/no-pump/image equality. PORT_ONLY.
 - Iteration record: **Iteration2159 COMPLETED (RE-C298 r3/G2; cycle3/10).** Stopped/advance/fresh/bytes controls. PORT_ONLY.
 - Iteration record: **Iteration2158 COMPLETED (RE-C298 r2/G2; cycle2/10).** Retry timer/selection/open-page/bytes. PORT_ONLY.
