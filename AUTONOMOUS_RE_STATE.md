@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2165
-- Current NEXT: **RE-C301 r2/G3/N1 — iteration2165 COMPLETED: List items/Item detail route exclusively to owned inventory view and leave journey status unchanged; selection preserved on re-raise; refusal only in view; bracelet25/1019/1; Journal; bytes unchanged; fixed17.135s. Review by2165. PORT_ONLY.**
+- Current NEXT: **RE-C302 r1/G3/N3 — first2166, review by2168. Turn P55 authored trade reply into a graphical read-only preview with paging and exact-row inspection. C301 CLOSED PARTIAL (2 starts; old selector/buttons visible and refusal at session reader not packaged-description source). PORT_ONLY.**
+- Iteration record: **RE-C301 CLOSED PARTIAL (PORT_ONLY; starts2164–2165; reporter acknowledged).** Owned inventory view works through movement/Restart/bracelet; selector widgets and source-level refusal limit criteria1/3. Successor C302 activated.
 - Iteration record: **Iteration2165 COMPLETED (RE-C301 r2/G3; cycle2/10).** Inventory cutover. PORT_ONLY.
 - Iteration record: **Iteration2164 COMPLETED (RE-C301 r1/G3; cycle1/10).** Carried inventory view. PORT_ONLY.
 - Iteration record: **RE-C300 CLOSED PARTIAL (PORT_ONLY; starts2162–2163; reporter acknowledged).** Work-runtime voice dispatch; missing request-boundary/silent/pre-publication/per-worker controls. Successor C301 activated.
