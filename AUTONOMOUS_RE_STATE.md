@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2176
-- Current NEXT: **RE-C308 r1/G1/N3 — iteration2176 COMPLETED: post-open reunion compose refusal restores party/result/committed/policy, retains arrival frame/XY, no view/timer/actor_opened; same Go retry15090, reply15088 povtor10 roster1. Old leaked effect SHAca7187e5; final SHA2f5c7e7f; OK17.969s. Review by2178. PORT_ONLY.**
+- Current NEXT: **RE-C309 r1/G2/N3 — first2177, review by2179. Recover from a mid-route timer registration failure at the last presented position, then use the same Go to reach and play the priest offer. C308 CLOSED PARTIAL (1 start; fault-hook candidate effects/controls and desktop guards incomplete). PORT_ONLY.**
+- Iteration record: **RE-C308 CLOSED PARTIAL (PORT_ONLY; iteration2176; reporter acknowledged).** Reunion first-frame rollback works; fault-hook detail/guards partial. Successor C309 activated.
 - Iteration record: **Iteration2176 COMPLETED (RE-C308 r1/G1; cycle1/10).** Effectful reunion first-frame rollback. PORT_ONLY.
 - Iteration record: **RE-C307 CLOSED PARTIAL (PORT_ONLY; iteration2175; reporter acknowledged).** Nearby first-frame rollback; Return painted controls unverified. Successor C308 activated.
 - Iteration record: **Iteration2175 COMPLETED (RE-C307 r1/G1; cycle1/10).** Nearby first-frame rollback. PORT_ONLY.
