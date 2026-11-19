@@ -191,6 +191,32 @@ def _inventory_listing(panel):
     return '\n'.join(listing.get(0, 'end')), total.cget('text')
 
 
+def _trade_window(panel):
+    import tkinter
+    for child in panel.winfo_children():
+        if child.winfo_class() != 'Toplevel':
+            continue
+        try:
+            if 'trade request' in child.title().lower():
+                return child
+        except tkinter.TclError:
+            pass
+    return None
+
+
+def _trade_labels(panel):
+    window = _trade_window(panel)
+    if window is None:
+        return []
+
+    def walk(widget):
+        for child in widget.winfo_children():
+            yield child
+            yield from walk(child)
+    return [str(child.cget('text')) for child in walk(window)
+            if child.winfo_class() == 'Label']
+
+
 def _journal_window(panel):
     import tkinter
     for child in panel.winfo_children():
@@ -3222,9 +3248,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             preview_text = json.dumps(created[0].trade_preview, sort_keys=True)
             stage('p55_preview_before_read')
             act('Trade preview')
-            self.assertIn('Trade request from', status())
-            self.assertIn('inv009_armor_trader', status())
-            self.assertIn('rows:', status())
+            trade_window = _trade_window(panel)
+            self.assertIsNotNone(trade_window)
+            trade_labels = _trade_labels(panel)
+            self.assertTrue(any('Trade request from' in label
+                                for label in trade_labels))
+            self.assertTrue(any('inv009_armor_trader' in label
+                                for label in trade_labels))
+            self.assertTrue(any('rows 1..20 of 417' in label
+                                for label in trade_labels))
             self.assertEqual(json.dumps(created[0].trade_preview,
                                         sort_keys=True), preview_text)
             self.assertEqual(snapshot()['current_owner'], owner_before)
@@ -9426,6 +9458,275 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'checkpoint_unchanged': True,
             }
             with open(os.path.join(out_dir, 'c301-inventory.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.update()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
+    def test_zzzzzzzzzzzzzz_c302_p55_trade_preview(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+        import ui_panel
+
+        _probe_gate(self, 'before C302 trade preview')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def trade_window(panel):
+            for child in panel.winfo_children():
+                if child.winfo_class() != 'Toplevel':
+                    continue
+                try:
+                    if 'trade request' in child.title().lower():
+                        return child
+                except tkinter.TclError:
+                    pass
+            return None
+
+        def trade_parts(panel):
+            window = trade_window(panel)
+            if window is None:
+                return None
+
+            def walk(widget):
+                for child in widget.winfo_children():
+                    yield child
+                    yield from walk(child)
+            listing = next((child for child in walk(window)
+                            if child.winfo_class() == 'Listbox'), None)
+            detail = next((child for child in walk(window)
+                           if child.winfo_class() == 'Text'), None)
+            page_entry = next((child for child in walk(window)
+                               if child.winfo_class() == 'Entry'), None)
+            labels = [str(child.cget('text')) for child in walk(window)
+                      if child.winfo_class() == 'Label']
+            return listing, detail, page_entry, labels
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C302 l2_2_1 journey')
+            button = find_button(root, 'Open l2_2_1')
+            self.assertIsNotNone(button)
+            button.invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def wait_page(page, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def wait_trade(timeout=10.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if trade_window(panel) is not None:
+                        return trade_window(panel)
+                    time.sleep(0.02)
+                self.fail('trade preview did not open: %r' % status())
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C302 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            gate('before C302 outward exit')
+            _choose_exit(panel, 'tg_exit_L2_1.scr')
+            act('Take selected exit')
+            self.assertEqual(created[0].level, 'l2_1')
+            gate('before C302 P55 actor')
+            _choose_actor(panel, 'L2_1.P55_Korchma_Trader1')
+            act('Go to selected actor')
+            wait_page(11654)
+            offer = list(created[0].view['selectable_keys'])
+            self.assertIn(4293, offer)
+            owner_before = repr(created[0].hero_owner)
+            policy_before = created[0].policy_state.stored()
+
+            # A reached person-bound resource load refusal keeps the offer live.
+            real_load = ui_panel.load_sef_inventory_rows
+
+            def fail_load(*args, **kwargs):
+                raise OSError('injected C302 resource refusal')
+
+            ui_panel.load_sef_inventory_rows = fail_load
+            try:
+                pick(4293)
+            finally:
+                ui_panel.load_sef_inventory_rows = real_load
+            refusal_status = status()
+            self.assertIn('injected C302 resource refusal', refusal_status)
+            self.assertEqual(created[0].view['phrase_key'], 11654)
+            self.assertIsNone(trade_window(panel))
+            self.assertEqual(repr(created[0].hero_owner), owner_before)
+            self.assertEqual(created[0].policy_state.stored(), policy_before)
+
+            # Retrying the same visible offer publishes the bound preview.
+            pick(4293)
+            window = wait_trade()
+            self.assertIsNone(created[0].view)
+            preview = created[0].trade_preview
+            self.assertEqual(preview['inventory_reference'],
+                             'inv009_armor_trader')
+            self.assertEqual(preview['person_id'],
+                             'L2_1.P55_Korchma_Trader1')
+            rows_before = json.dumps(preview, sort_keys=True)
+            listing, detail, page_entry, labels = trade_parts(panel)
+            self.assertEqual(listing.size(), 20)
+            self.assertTrue(any('rows 1..20 of 417' in label for label in labels))
+            self.assertIn('[1]', listing.get(0))
+            page_entry.delete(0, 'end')
+            page_entry.insert(0, '21')
+            gate('before C302 page 21')
+            find_button(window, 'Go to page').invoke()
+            panel.update()
+            listing, detail, page_entry, labels = trade_parts(panel)
+            self.assertEqual(listing.size(), 17)
+            self.assertTrue(any('rows 401..417 of 417' in label for label in labels))
+            self.assertIn('[401]', listing.get(0))
+            listing.selection_clear(0, 'end')
+            listing.selection_set(16)
+            listing.event_generate('<<ListboxSelect>>')
+            panel.update()
+            text = detail.get('1.0', 'end-1c')
+            last = preview['rows'][416]
+            self.assertIn('Trade row 417 of 417', text)
+            self.assertIn('MAT_1_15_1', text)
+            self.assertIn('reference: 436', text)
+            self.assertIn(last['packaged_name'], text)
+            if last['packaged_description']:
+                self.assertIn(last['packaged_description'], text)
+            self.assertIn(','.join(str(value) for value in last['raw_numbers']),
+                          text)
+            self.assertEqual(repr(created[0].hero_owner), owner_before)
+            self.assertEqual(created[0].policy_state.stored(), policy_before)
+            self.assertEqual(json.dumps(created[0].trade_preview, sort_keys=True),
+                             rows_before)
+            find_button(window, 'Close trade preview').invoke()
+            panel.update()
+            self.assertIsNone(trade_window(panel))
+            act('Trade preview')
+            window = wait_trade()
+            listing, detail, page_entry, labels = trade_parts(panel)
+            self.assertEqual(listing.size(), 20)
+
+            gate('before C302 return exit')
+            _choose_exit(panel, 'tg_exit_L2_2_1.scr')
+            act('Take selected exit')
+            self.assertEqual(created[0].level, 'l2_2_1')
+            self.assertIsNone(trade_window(panel))
+            gate('before C302 Zemfira return')
+            _choose_actor(panel, 'L2_1.P143_Zemfira')
+            act('Go to selected actor')
+            wait_page(886)
+            for _key in (4391, 4443, 568):
+                pick(_key)
+            self.assertIsNone(created[0].view)
+            self.assertIsNone(trade_window(panel))
+            act('Restart')
+            self.assertIsNone(trade_window(panel))
+            artifact = {
+                'refusal_status': refusal_status,
+                'refusal_offer_kept': 11654,
+                'preview_person': preview['person_id'],
+                'preview_resource': preview['inventory_reference'],
+                'page1_rows': 20,
+                'page21_rows': 17,
+                'row417_id': last['id'],
+                'row417_reference': last['item_reference'],
+                'row417_name': last['packaged_name'],
+                'row417_raw': list(last['raw_numbers']),
+                'owner_unchanged': True,
+                'policy_unchanged': True,
+                'preview_unchanged_on_browse': True,
+                'reopen_same_preview': True,
+                'return_no_stale_preview': True,
+                'restart_no_preview': True,
+            }
+            with open(os.path.join(out_dir, 'c302-trade-preview.json'), 'w',
                       encoding='utf-8') as stream:
                 json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
                           indent=2)

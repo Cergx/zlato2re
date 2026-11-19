@@ -1,30 +1,21 @@
-<!-- re-reports {"cycle_id":"RE-C301","revision":2,"review_baseline":2164,"N":1,"latest_review":"reviews/review-RE-C301-r1.md"} -->
+<!-- re-reports {"cycle_id":"RE-C302","revision":1,"review_baseline":2165,"N":3,"latest_review":"reviews/review-RE-C301-r2-close.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C301 r2/G3/N1 — Live carried-item browsing in the calculated journey;
-baseline 2163, review baseline 2164, first and review by 2165 before 2166.
+RE-C302 r1/G3/N3 — Person-bound graphical trade-request handoff and resource browsing;
+baseline and review baseline 2165, first 2166, review by 2168 before 2169.
 
-<!-- re-start {"iteration": 2164, "iteration_id": "Iteration2164", "cycle_id": "RE-C301", "started_utc": "2026-11-19T10:51:51.934759+00:00"} -->
+<!-- re-start {"iteration": 2166, "iteration_id": "Iteration2166", "cycle_id": "RE-C302", "started_utc": "2026-11-19T13:07:36.278212+00:00"} -->
+<!-- late-begin: substantive iteration work preceded this durable start marker -->
 
-<!-- re-report {"iteration": 2164, "iteration_id": "Iteration2164", "cycle_id": "RE-C301", "outcome": "completed", "body_sha256": "e9aa3c2171e2257bc503d38ef4d86120e032ab99fca0e76f50ac23b24ba60905"} -->
-# Iteration2164 — Live carried-item browsing in the journey
+<!-- re-report {"iteration": 2166, "iteration_id": "Iteration2166", "cycle_id": "RE-C302", "outcome": "completed", "body_sha256": "ce926a281c43256ccd280fed64eabae9eac6ca75ae8d5cd7f3f915558e928b30"} -->
+# Iteration2166 — Person-bound trade resource preview
 
-The journey's Inventory action now opens one owned non-modal read-only view: a list of the installed Hero owner's exact `_inventory_rows` with packaged names and amounts, the shared carried total, and exact-row packaged detail prepared through `print_item_detail`. The view refreshes only when the owner/items signature changes at a publication boundary, clears stale selection/detail on owner change, and closes with the journey. Terminal list/detail readers are unchanged; the graphical action no longer writes inventory into the shared status.
+Accepting P55's authored reply4293 now auto-opens one journey-owned, non-modal, read-only preview bound to `L2_1.P55_Korchma_Trader1` and `inv009_armor_trader`. Its header identifies the person/resource separately from journey status and Hero inventory; its page controls use `trade_page_bounds`, its visible rows are the exact preview rows, and selecting a global ordinal calls `print_trade_row` for that exact row. `Trade preview` now raises/reuses this view rather than writing content to the status label.
 
-The C285 case showed unavailable fresh ownership without zero-filled rows, then two loaded rows and `1 native units (0.1 kg)`; the selected first row showed its packaged detail. With the view open, the actual exit Approach advanced the status to MOVING while listing and detail stayed identical; Stop left checkpoint bytes unchanged. An injected detail-source refusal displayed only `Item detail refused: injected C301 detail refusal`, left the owner unchanged, and the same row retried successfully. Restart showed unavailable ownership with empty detail and no stale selection. The fresh Kotar farewell earned exactly `kind25/ref1019/amount1` (`Браслет Алдана`); the already-open view updated and allowed inspection, while Journal remained root482/child483/11.05.1124. Checkpoint bytes stayed identical; no real audio backend was attached.
+A first injected `load_sef_inventory_rows` failure during the same visible4293 offer left page11654 and the offer live with no preview, owner or policy change; the immediate retry opened the preview. Page1 showed20 rows (`1..20 of417`), page21 showed17 (`401..417`), and global row417 showed `MAT_1_15_1`, reference436, `Куски таулина`, raw tuple `[1,100,10,1,6]`. Browsing/closing left owner, policy and preview rows unchanged; reopening raised the same preview at page1. Return to `l2_2_1` removed the preview, Zemfira's offered reply played, and Restart left no preview. No real audio backend was used.
 
-Artifact `c301-inventory.json` SHA `87956398…`; run OK17.397s. PORT_ONLY; no equipment, transfer or native layout. Optimization UNMEASURED.
-<!-- /re-report -->
+Artifact `c302-trade-preview.json` SHA `8e8b9cca…`; run OK36.282s. PORT_ONLY; no Buy/Sell, stock, price or quantity claim; terminal preview behavior unchanged. Optimization UNMEASURED.
 
-<!-- re-start {"iteration": 2165, "iteration_id": "Iteration2165", "cycle_id": "RE-C301", "started_utc": "2026-11-19T10:59:58.594947+00:00"} -->
-
-<!-- re-report {"iteration": 2165, "iteration_id": "Iteration2165", "cycle_id": "RE-C301", "outcome": "completed", "body_sha256": "e3059de5a94da1bd7996c674e6039668f7fbfbc02498a123c5422aa848c8060a"} -->
-# Iteration2165 — Inventory readout cutover
-
-`List items` and `Item detail` now reuse/raise the owned carried-inventory view. A typed or ordinal selector resolves exactly one current owned row and selects it; the detail is rendered in the view, never in the journey status. Re-raising an existing view preserves its selection/detail, and publication-boundary refresh keeps rows/total in sync with owner changes.
-
-The C285 route verified that `List items` and `Item detail` with an existing selection left the journey status byte-identical and the detail unchanged. The view stayed readable through actual exit movement; the injected detail-source refusal appeared only in the view, left the owner unchanged, and the same row retried. Restart showed unavailable ownership/empty detail. The Kotar farewell listed and inspected bracelet kind25/ref1019/amount1, while Journal remained root482/child483 and checkpoint bytes unchanged. No real audio backend was attached.
-
-Artifact `c301-inventory.json` SHA `c07b1655…`; run OK17.135s. PORT_ONLY; selector widgets remain but route exclusively to the view; no equipment or transfer. Optimization UNMEASURED.
+Late accounting disclosure: substantive C302 work began before the durable `re-start` marker for2166; the start was recorded late after the successful run, and the work is counted normally.
 <!-- /re-report -->

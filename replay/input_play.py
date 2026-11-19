@@ -5334,6 +5334,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 panel['status'].configure(text=status + note)
         panel['audio_note'] = note
         update_journey_inventory()
+        sync_journey_trade_preview()
 
     def render_journey_panel():
         try:
@@ -5631,18 +5632,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Journey party (PORT_ONLY):\n%s' % out.getvalue())
 
     def journey_trade_preview():
-        session = journey_panel['session']
-        if session is None:
-            return
-        out = io.StringIO()
-        try:
-            session.print_trade_page(1, out)
-        except Exception as exc:
-            journey_panel['status'].configure(
-                text='Journey trade preview refused: %s' % exc)
-            return
-        journey_panel['status'].configure(
-            text='Journey trade preview (PORT_ONLY):\n%s' % out.getvalue())
+        open_journey_trade_preview()
 
     def journey_journal_signature():
         session = journey_panel['session']
@@ -5879,6 +5869,197 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=close_journey_inventory).pack(pady=(0, 8))
         window.protocol('WM_DELETE_WINDOW', close_journey_inventory)
         update_journey_inventory(force=True)
+
+    def close_journey_trade_preview():
+        window = journey_panel.get('trade_window')
+        journey_panel['trade_window'] = None
+        journey_panel['trade_list'] = None
+        journey_panel['trade_detail'] = None
+        journey_panel['trade_preview_ref'] = None
+        journey_panel['trade_bounds'] = None
+        if window is not None:
+            try:
+                window.destroy()
+            except tkinter.TclError:
+                pass
+
+    def journey_trade_rows(page):
+        session = journey_panel['session']
+        preview = (session.trade_preview if session is not None else None)
+        if preview is None:
+            raise ValueError('there is no current trade request preview')
+        bounds = session.trade_page_bounds(preview, page)
+        rows = tuple(preview['rows'][bounds['first'] - 1:bounds['last']])
+        return preview, bounds, rows
+
+    def render_journey_trade_page(page):
+        session = journey_panel['session']
+        listing = journey_panel.get('trade_list')
+        detail = journey_panel.get('trade_detail')
+        page_var = journey_panel.get('trade_page_var')
+        total_var = journey_panel.get('trade_page_text')
+        if listing is None or detail is None:
+            return False
+        try:
+            preview, bounds, rows = journey_trade_rows(page)
+        except Exception as exc:
+            listing.delete(0, 'end')
+            listing.insert('end', 'Trade preview refused: %s' % exc)
+            journey_panel['trade_bounds'] = None
+            if total_var is not None:
+                total_var.set('Preview unavailable')
+            return False
+        journey_panel['trade_bounds'] = bounds
+        listing.delete(0, 'end')
+        for ordinal, row in enumerate(rows, start=bounds['first']):
+            label = row['packaged_name'] or '(no packaged item name)'
+            reference = ('ref %s' % row['item_reference']
+                         if row['item_reference'] is not None else 'ref unknown')
+            listing.insert('end', '[%d] %s  %s  %s'
+                           % (ordinal, row['id'], reference, label))
+        detail.configure(state='normal')
+        detail.delete('1.0', 'end')
+        detail.insert('1.0', 'Select one visible global row to inspect it.')
+        detail.configure(state='disabled')
+        if page_var is not None:
+            page_var.set(str(bounds['page']))
+        if total_var is not None:
+            total_var.set('rows %d..%d of %d (page %d/%d)'
+                          % (bounds['first'], bounds['last'], bounds['total'],
+                             bounds['page'], bounds['pages']))
+        return True
+
+    def journey_trade_select(_event=None):
+        session = journey_panel['session']
+        listing = journey_panel.get('trade_list')
+        detail = journey_panel.get('trade_detail')
+        bounds = journey_panel.get('trade_bounds')
+        if session is None or listing is None or detail is None or bounds is None:
+            return
+        selected = listing.curselection()
+        if len(selected) != 1:
+            detail.configure(state='normal')
+            detail.delete('1.0', 'end')
+            detail.insert('1.0', 'Select one visible global row to inspect it.')
+            detail.configure(state='disabled')
+            return
+        ordinal = bounds['first'] + selected[0]
+        out = io.StringIO()
+        try:
+            session.print_trade_row(ordinal, out)
+        except Exception as exc:
+            text = 'Trade row refused: %s' % exc
+        else:
+            text = out.getvalue()
+        detail.configure(state='normal')
+        detail.delete('1.0', 'end')
+        detail.insert('1.0', text)
+        detail.configure(state='disabled')
+
+    def journey_trade_page_step(delta):
+        bounds = journey_panel.get('trade_bounds')
+        if bounds is None:
+            return
+        page = max(1, min(bounds['pages'], bounds['page'] + delta))
+        render_journey_trade_page(page)
+
+    def journey_trade_page_go():
+        page_var = journey_panel.get('trade_page_var')
+        if page_var is None:
+            return
+        try:
+            page = int(page_var.get())
+        except (TypeError, ValueError):
+            bounds = journey_panel.get('trade_bounds')
+            if bounds is not None:
+                page_var.set(str(bounds['page']))
+            return
+        render_journey_trade_page(page)
+
+    def open_journey_trade_preview():
+        session = journey_panel['session']
+        if session is None:
+            return
+        preview = session.trade_preview
+        if preview is None:
+            journey_panel['status'].configure(
+                text='Journey trade preview refused: there is no current '
+                     'trade request preview')
+            return
+        window = journey_panel.get('trade_window')
+        if window is not None and window.winfo_exists():
+            if journey_panel.get('trade_preview_ref') is not preview:
+                journey_panel['trade_preview_ref'] = preview
+                render_journey_trade_page(1)
+            window.deiconify()
+            window.lift()
+            return
+        window = tkinter.Toplevel(journey_panel['window'])
+        window.title('Journey trade request — read-only resource (PORT_ONLY)')
+        binding_var = tkinter.StringVar(
+            window,
+            value='Trade request from %s (%s) -> %s'
+            % (preview['display_name'] or preview['person_id'],
+               preview['person_id'], preview['resource_member']))
+        tkinter.Label(window, textvariable=binding_var,
+                      justify='left', wraplength=640).pack(padx=10, pady=(8, 2))
+        tkinter.Label(
+            window,
+            text=('Read-only inventory RESOURCE bound to the placed person '
+                  'and accepted trade reply. No current stock, price, quantity, '
+                  'buying or selling is implied.'),
+            justify='left', wraplength=640).pack(padx=10, pady=8)
+        controls = tkinter.Frame(window)
+        controls.pack(fill='x', padx=10)
+        page_var = tkinter.StringVar(window, value='1')
+        total_var = tkinter.StringVar(window)
+        tkinter.Button(controls, text='Previous page',
+                       command=lambda: journey_trade_page_step(-1)).pack(side='left')
+        tkinter.Button(controls, text='Next page',
+                       command=lambda: journey_trade_page_step(1)).pack(side='left')
+        tkinter.Entry(controls, textvariable=page_var, width=6).pack(side='left')
+        tkinter.Button(controls, text='Go to page',
+                       command=journey_trade_page_go).pack(side='left')
+        tkinter.Label(controls, textvariable=total_var).pack(side='left', padx=8)
+        body = tkinter.Frame(window)
+        body.pack(fill='both', expand=True, padx=10, pady=(0, 8))
+        listing = tkinter.Listbox(body, width=72, height=14,
+                                  exportselection=False)
+        scroll = tkinter.Scrollbar(body, orient='vertical',
+                                   command=listing.yview)
+        listing.configure(yscrollcommand=scroll.set)
+        listing.pack(side='left', fill='both', expand=True)
+        scroll.pack(side='right', fill='y')
+        detail = tkinter.Text(window, width=88, height=10, wrap='word',
+                              state='disabled')
+        detail.pack(fill='both', expand=True, padx=10, pady=(0, 8))
+        journey_panel['trade_window'] = window
+        journey_panel['trade_list'] = listing
+        journey_panel['trade_detail'] = detail
+        journey_panel['trade_page_var'] = page_var
+        journey_panel['trade_page_text'] = total_var
+        journey_panel['trade_binding_text'] = binding_var
+        journey_panel['trade_preview_ref'] = preview
+        journey_panel['trade_bounds'] = None
+        listing.bind('<<ListboxSelect>>', journey_trade_select)
+        tkinter.Button(window, text='Inspect selected row',
+                       command=journey_trade_select).pack(pady=(0, 6))
+        tkinter.Button(window, text='Close trade preview',
+                       command=close_journey_trade_preview).pack(pady=(0, 8))
+        window.protocol('WM_DELETE_WINDOW', close_journey_trade_preview)
+        render_journey_trade_page(1)
+
+    def sync_journey_trade_preview():
+        session = journey_panel['session']
+        preview = (session.trade_preview if session is not None else None)
+        if preview is None:
+            if journey_panel.get('trade_window') is not None:
+                close_journey_trade_preview()
+            return
+        if preview is not journey_panel.get('trade_preview_ref'):
+            if journey_panel.get('trade_window') is not None:
+                close_journey_trade_preview()
+            open_journey_trade_preview()
 
     def journey_text(action):
         session = journey_panel['session']
@@ -7123,12 +7304,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'inventory_window': None, 'inventory_list': None,
                               'inventory_detail': None, 'inventory_total': None,
                               'inventory_signature': None, 'inventory_rows': (),
-                              'inventory_selection': None})
+                              'inventory_selection': None,
+                              'trade_window': None, 'trade_list': None,
+                              'trade_detail': None, 'trade_page_var': None,
+                              'trade_page_text': None, 'trade_binding_text': None,
+                              'trade_preview_ref': None, 'trade_bounds': None})
         def _journey_closed(event):
             if event.widget is not window:
                 return
             close_journey_journal()
             close_journey_inventory()
+            close_journey_trade_preview()
             journey_cancel_motion('panel closed')
         window.bind('<Destroy>', _journey_closed)
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
