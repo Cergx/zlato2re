@@ -6731,12 +6731,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     text='Journey actor (PORT_ONLY) refused arrival: %s'
                     % motion['reason'])
                 return False
+            before_open = session._snapshot_transition()
             session.walk_open()
         except Exception as exc:
             motion['state'] = 'STOPPED'
             motion['reason'] = str(exc)
             motion['after_id'] = None
             try:
+                if 'before_open' in locals():
+                    session._restore_transition(before_open)
                 prepare_journey_panel()
             except Exception:
                 pass
@@ -6748,21 +6751,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         try:
             prepare_journey_panel()
         except Exception as exc:
-            try:
-                session.dismiss()
-            except Exception as dismiss_exc:
-                motion['reason'] = ('%s; dismissing the unprepared page failed: %s'
-                                    % (exc, dismiss_exc))
-            else:
-                motion['reason'] = str(exc)
+            # The page opened before its first frame. Restore the transition
+            # (view/delivery and any authored party/item effects) while keeping
+            # the reached walker and last presented arrival image.
+            session._restore_transition(before_open)
+            motion['reason'] = str(exc)
             motion.setdefault('events', []).append({
                 'event': 'arrival_refused', 'stage': 'page_preparation',
                 'person_id': motion['person_id'],
                 'xy': [session.walker.x, session.walker.y],
                 'error': str(exc)})
+            try:
+                prepare_journey_panel()
+            except Exception:
+                pass
             journey_panel['status'].configure(
                 text='Journey actor (PORT_ONLY) page preparation refused at '
-                '%d,%d: %s; the page is closed and the same actor can be '
+                '%d,%d: %s; the page was not opened and the same actor can be '
                 'selected again'
                 % (session.walker.x, session.walker.y, exc))
             return False

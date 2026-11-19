@@ -11124,6 +11124,254 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c308_reunion_first_frame(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        _probe_gate(self, 'before C308 reunion first frame')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C308 companion journey')
+            find_button(root, 'Open l2_2_1').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def wait_page(page, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C308 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def frame_hash():
+                import hashlib
+                from PIL import ImageTk
+                return hashlib.sha256(
+                    ImageTk.getimage(panel.winfo_children()[0].image)
+                    .convert('RGBA').tobytes()).hexdigest()
+
+            # Earn the removal through the exercised C268 route.
+            gate('before C308 Zemfira')
+            _choose_actor(panel, 'L2_1.P143_Zemfira')
+            act('Go to selected actor')
+            wait_page(886)
+            pick(4391)
+            wait_page(4394)
+            pick(4462)
+            wait_page(4512)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            gate('before C308 removal branch')
+            act('Open / nearest speaker')
+            wait_page(886)
+            pick(6645)
+            wait_page(899)
+            pick(900)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].party.members, ())
+            self.assertEqual(created[0].party_result, 3.0)
+            self.assertEqual(created[0].policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            removed = progress()
+            removed_xy = [created[0].walker.x, created[0].walker.y]
+            arrival_frame = frame_hash()
+            self.assertIsNone(created[0].view)
+
+            # Select the actual current actor and use Go, not nearby Open.
+            gate('before C308 reunion actor selection')
+            _choose_actor(panel, 'L2_1.P143_Zemfira')
+            self.assertIsNotNone(getattr(panel, 'journey_actor_choice', None))
+            real_compose = input_play.compose
+            fault = {'count': 0}
+
+            def fail_reunion_compose(*args, **kwargs):
+                if (fault['count'] == 0
+                        and created[0].view is not None):
+                    fault['count'] += 1
+                    input_play.compose = real_compose
+                    raise OSError('injected C308 reunion first-frame refusal')
+                return real_compose(*args, **kwargs)
+
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_reunion_compose):
+                try:
+                    find_button(panel, 'Go to selected actor').invoke()
+                except Exception:
+                    pass
+            self.assertIs(input_play.compose, real_compose)
+            self.assertEqual(fault['count'], 1)
+            prefix_status = status()
+            prefix_view = created[0].view
+            prefix_motion = getattr(panel, 'journey_motion', None)
+            with open(os.path.join(out_dir, 'c308-prefix.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump({'view_after_fault': (None if prefix_view is None
+                                                else prefix_view['phrase_key']),
+                           'status': prefix_status,
+                           'roster': list(created[0].party.members),
+                           'result': created[0].party_result,
+                           'committed': created[0].committed,
+                           'policy': created[0].policy_state.stored(),
+                           'xy': [created[0].walker.x, created[0].walker.y],
+                           'events': (prefix_motion or {}).get('events'),
+                           'progress_changed': progress() != removed},
+                          stream, ensure_ascii=False, sort_keys=True, indent=2)
+                stream.write('\n')
+            self.assertEqual(created[0].party.members, ())
+            self.assertEqual(created[0].party_result, 3.0)
+            self.assertEqual(created[0].committed.get('HeroHasParty'), None)
+            self.assertEqual(progress(), removed)
+            self.assertIsNone(created[0].view)
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             removed_xy)
+            self.assertEqual(frame_hash(), arrival_frame)
+            self.assertIs(prefix_motion, getattr(panel, 'journey_motion', None))
+            self.assertIsNone(prefix_motion.get('after_id'))
+            events = [event['event'] for event in prefix_motion.get('events', [])]
+            self.assertNotIn('actor_opened', events)
+            self.assertIn('arrival_refused', events)
+            self.assertIn('Journey actor (PORT_ONLY) page preparation refused',
+                          prefix_status)
+
+            # Same Go, same panel, no Restart/Load/reselection.
+            gate('before C308 reunion retry')
+            find_button(panel, 'Go to selected actor').invoke()
+            panel.update()
+            wait_page(15090)
+            self.assertEqual(created[0].view['phrase_key'], 15090)
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            self.assertEqual(created[0].party_result, 2.0)
+            self.assertEqual(created[0].committed.get('HeroHasParty'), 2.0)
+            opened_events = [event['event']
+                             for event in panel.journey_motion.get('events', [])]
+            self.assertEqual(opened_events.count('actor_opened'), 1)
+            pick(15088)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed.get('L23_zevfira_povtor'),
+                             10.0)
+            self.assertEqual(created[0].party.members,
+                             ('L2_1.P143_Zemfira',))
+            self.assertEqual(created[0].party_result, 2.0)
+            artifact = {
+                'prefix_view': (None if prefix_view is None
+                                else prefix_view['phrase_key']),
+                'prefix_status': prefix_status,
+                'removed_roster': [],
+                'removed_result': 3.0,
+                'prefix_xy_unchanged': True,
+                'prefix_frame_unchanged': True,
+                'prefix_no_actor_opened': True,
+                'retry_page': 15090,
+                'retry_roster': list(created[0].party.members),
+                'retry_result': created[0].party_result,
+                'retry_heroparty': created[0].committed.get('HeroHasParty'),
+                'close_reply': 15088,
+                'close_povtor': created[0].committed.get(
+                    'L23_zevfira_povtor'),
+            }
+            with open(os.path.join(out_dir, 'c308-reunion.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.update()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess
