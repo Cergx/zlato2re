@@ -6784,7 +6784,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         except Exception as exc:
             motion['state'] = 'STOPPED'
             motion['reason'] = str(exc)
-            journey_set_motion(previous_motion)
+            # A late timer-registration refusal must restore the receiver that
+            # existed before this publication, including an installed stopped
+            # route; previous_motion is None for a stopped retarget.
+            journey_set_motion(before_motion)
             journey_panel['status'].configure(
                 text='Journey %s (PORT_ONLY) refused scheduling: %s'
                 % (title, exc))

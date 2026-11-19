@@ -9874,6 +9874,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             def status():
                 return _journey_status(panel)
 
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
             def click_marker(marker):
                 label = panel.winfo_children()[0]
                 ox = max(0, (label.winfo_width() - label.image.width()) // 2)
@@ -9935,6 +9940,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             source_xy = [created[0].walker.x, created[0].walker.y]
             self.assertEqual(created[0].level, 'l1_2')
             self.assertGreater(abs(source_xy[1] - 2645), 0)
+            source_progress = progress()
             markers = list(panel.journey_markers)
             exit_marker = next(marker for marker in markers
                                if marker.get('kind') == 'exit'
@@ -9989,17 +9995,44 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].level, 'l1_2')
             self.assertIsNone(created[0].view)
 
-            # The same current marker completes exactly one handoff.
+            # The same current marker completes exactly one handoff, but a
+            # late first-timer refusal must preserve the installed stopped
+            # route rather than discarding it.
             active_markers = list(panel.journey_markers)
             retry_marker = next(marker for marker in active_markers
                                 if marker.get('kind') == 'exit'
                                 and marker.get('script') == 'tg_exit_L1_1.scr')
+            stopped_token = token
+            real_after = panel.after
+
+            def fail_schedule(delay, callback, *args):
+                if delay == 1200:
+                    panel.after = real_after
+                    raise RuntimeError('injected C303 late scheduling failure')
+                return real_after(delay, callback, *args)
+
+            panel.after = fail_schedule
+            try:
+                click_marker(retry_marker)
+            finally:
+                panel.after = real_after
+            self.assertIn('refused scheduling', status())
+            self.assertIn('injected C303 late scheduling failure', status())
+            self.assertIs(panel.journey_motion, stopped_token)
+            self.assertEqual(stopped_token['state'], 'STOPPED')
+            self.assertEqual(created[0].level, 'l1_2')
             click_marker(retry_marker)
             wait_level('l1_1')
             self.assertEqual(created[0].level, 'l1_1')
             handoffs = [event for event in panel.journey_motion['events']
                         if event['event'] == 'exit_handoff']
             self.assertEqual(len(handoffs), 1)
+            after_handoff = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(after_handoff.get(key),
+                                 source_progress.get(key), key)
             gate('before C303 guardian')
             _choose_actor(panel, 'L1_1.P389_Crying_Guardian')
             act('Go to selected actor')
@@ -10072,6 +10105,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'diary_root': 482,
                 'refusal_no_motion': True,
                 'refusal_selector_preserved': True,
+                'late_scheduling_preserved_stopped_route': True,
+                'source_progress_equal_after_handoff': True,
                 'l13_marker_walk_supported': l13_marker_supported,
                 'l13_marker': l13_marker,
                 'l13_rows': l13_rows,
