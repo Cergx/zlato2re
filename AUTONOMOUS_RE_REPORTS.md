@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C302","revision":1,"review_baseline":2165,"N":3,"latest_review":"reviews/review-RE-C301-r2-close.md"} -->
+<!-- re-reports {"cycle_id":"RE-C302","revision":2,"review_baseline":2166,"N":1,"latest_review":"reviews/review-RE-C302-r1.md"} -->
 
 # Active autonomous RE iteration reports
 
-RE-C302 r1/G3/N3 — Person-bound graphical trade-request handoff and resource browsing;
-baseline and review baseline 2165, first 2166, review by 2168 before 2169.
+RE-C302 r2/G3/N1 — Person-bound graphical trade-request handoff and resource browsing;
+cycle baseline 2165, review baseline 2166, first and review by 2167 before 2168.
 
 <!-- re-start {"iteration": 2166, "iteration_id": "Iteration2166", "cycle_id": "RE-C302", "started_utc": "2026-11-19T13:07:36.278212+00:00"} -->
 <!-- late-begin: substantive iteration work preceded this durable start marker -->
@@ -18,4 +18,16 @@ A first injected `load_sef_inventory_rows` failure during the same visible4293 o
 Artifact `c302-trade-preview.json` SHA `8e8b9cca…`; run OK36.282s. PORT_ONLY; no Buy/Sell, stock, price or quantity claim; terminal preview behavior unchanged. Optimization UNMEASURED.
 
 Late accounting disclosure: substantive C302 work began before the durable `re-start` marker for2166; the start was recorded late after the successful run, and the work is counted normally.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2167, "iteration_id": "Iteration2167", "cycle_id": "RE-C302", "started_utc": "2026-11-19T13:12:13.846269+00:00"} -->
+
+<!-- re-report {"iteration": 2167, "iteration_id": "Iteration2167", "cycle_id": "RE-C302", "outcome": "completed", "body_sha256": "6e79c7a432552d99c9234cf1fb4314e2ec649aa94965c666c215b6dc626a7ea3"} -->
+# Iteration2167 — Trade preview paging refusal and dismissal
+
+An out-of-range page is now a refusal, not an empty replacement page: asking for page22 while on page21 kept the 17 page21 rows, row417 detail, current page number and bounds, and showed the refusal in the page label; `Previous page` then returned to page20 with20 rows. An explicit preview close records the current preview identity, so a real subsequent journey-publication refresh does not reopen the dismissed preview; the `Trade preview` action still raises the same current preview at page1.
+
+The focused P55 route retained page1 rows1–20/417, page21 rows401–417, exact row417 `MAT_1_15_1`/reference436/raw `[1,100,10,1,6]`, the resource-refusal retry, owner/policy immutability, return/Restart clearing and no real audio. Two narrow terminal trade tests passed unchanged: exact-ordinal row selection and preview migration/dismissal (OK4.170s).
+
+Artifact `c302-trade-preview.json` SHA `7d8844c6…`; graphical run OK36.869s. PORT_ONLY; no Buy/Sell, stock or price. Optimization UNMEASURED.
 <!-- /re-report -->

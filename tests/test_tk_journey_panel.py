@@ -9685,9 +9685,31 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].policy_state.stored(), policy_before)
             self.assertEqual(json.dumps(created[0].trade_preview, sort_keys=True),
                              rows_before)
+            page_entry = trade_parts(panel)[2]
+            page_entry.delete(0, 'end')
+            page_entry.insert(0, '22')
+            gate('before C302 page 22 refusal')
+            find_button(window, 'Go to page').invoke()
+            panel.update()
+            listing, detail, page_entry, labels = trade_parts(panel)
+            self.assertEqual(listing.size(), 17)
+            self.assertEqual(page_entry.get(), '21')
+            self.assertTrue(any('Trade preview refused' in label
+                                for label in labels))
+            self.assertEqual(detail.get('1.0', 'end-1c'), text)
+            gate('before C302 page 21 back')
+            find_button(window, 'Previous page').invoke()
+            panel.update()
+            listing, detail, page_entry, labels = trade_parts(panel)
+            self.assertEqual(listing.size(), 20)
+            self.assertEqual(page_entry.get(), '20')
             find_button(window, 'Close trade preview').invoke()
             panel.update()
             self.assertIsNone(trade_window(panel))
+            panel.test_hooks['refresh_journey']()
+            panel.update()
+            self.assertIsNone(trade_window(panel))
+            self.assertIsNone(created[0].view)
             act('Trade preview')
             window = wait_trade()
             listing, detail, page_entry, labels = trade_parts(panel)
@@ -9723,6 +9745,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 'policy_unchanged': True,
                 'preview_unchanged_on_browse': True,
                 'reopen_same_preview': True,
+                'invalid_page_keeps_rows': True,
+                'dismissal_stays_closed_on_refresh': True,
                 'return_no_stale_preview': True,
                 'restart_no_preview': True,
             }

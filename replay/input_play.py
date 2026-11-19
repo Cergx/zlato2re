@@ -5870,8 +5870,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.protocol('WM_DELETE_WINDOW', close_journey_inventory)
         update_journey_inventory(force=True)
 
-    def close_journey_trade_preview():
+    def close_journey_trade_preview(dismissed=False):
         window = journey_panel.get('trade_window')
+        preview = journey_panel.get('trade_preview_ref')
+        if dismissed and preview is not None:
+            journey_panel['trade_dismissed_ref'] = preview
         journey_panel['trade_window'] = None
         journey_panel['trade_list'] = None
         journey_panel['trade_detail'] = None
@@ -5903,11 +5906,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         try:
             preview, bounds, rows = journey_trade_rows(page)
         except Exception as exc:
-            listing.delete(0, 'end')
-            listing.insert('end', 'Trade preview refused: %s' % exc)
-            journey_panel['trade_bounds'] = None
+            # An out-of-range page is a refusal, not a new empty page: keep the
+            # current rows, selection, detail and page controls usable.
             if total_var is not None:
-                total_var.set('Preview unavailable')
+                total_var.set('Trade preview refused: %s' % exc)
+            current = journey_panel.get('trade_bounds')
+            if page_var is not None and current is not None:
+                page_var.set(str(current['page']))
             return False
         journey_panel['trade_bounds'] = bounds
         listing.delete(0, 'end')
@@ -6040,19 +6045,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['trade_page_text'] = total_var
         journey_panel['trade_binding_text'] = binding_var
         journey_panel['trade_preview_ref'] = preview
+        journey_panel['trade_dismissed_ref'] = None
         journey_panel['trade_bounds'] = None
         listing.bind('<<ListboxSelect>>', journey_trade_select)
         tkinter.Button(window, text='Inspect selected row',
                        command=journey_trade_select).pack(pady=(0, 6))
         tkinter.Button(window, text='Close trade preview',
-                       command=close_journey_trade_preview).pack(pady=(0, 8))
-        window.protocol('WM_DELETE_WINDOW', close_journey_trade_preview)
+                       command=lambda: close_journey_trade_preview(True)).pack(
+                           pady=(0, 8))
+        window.protocol('WM_DELETE_WINDOW',
+                        lambda: close_journey_trade_preview(True))
         render_journey_trade_page(1)
 
     def sync_journey_trade_preview():
         session = journey_panel['session']
         preview = (session.trade_preview if session is not None else None)
         if preview is None:
+            if journey_panel.get('trade_window') is not None:
+                close_journey_trade_preview()
+            journey_panel['trade_dismissed_ref'] = None
+            return
+        if preview is journey_panel.get('trade_dismissed_ref'):
             if journey_panel.get('trade_window') is not None:
                 close_journey_trade_preview()
             return
@@ -7308,7 +7321,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'trade_window': None, 'trade_list': None,
                               'trade_detail': None, 'trade_page_var': None,
                               'trade_page_text': None, 'trade_binding_text': None,
-                              'trade_preview_ref': None, 'trade_bounds': None})
+                              'trade_preview_ref': None, 'trade_bounds': None,
+                              'trade_dismissed_ref': None})
         def _journey_closed(event):
             if event.widget is not window:
                 return
