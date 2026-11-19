@@ -5317,6 +5317,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         panel['label'].configure(image=photo)
         panel['label'].image = photo
         panel['status'].configure(text=status)
+        update_journey_journal()
         old_choices = panel['choices']
         new_choices.pack(fill='x')
         old_choices.destroy()
@@ -5631,21 +5632,105 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['status'].configure(
             text='Journey trade preview (PORT_ONLY):\n%s' % out.getvalue())
 
+    def journey_journal_signature():
+        session = journey_panel['session']
+        if session is None:
+            return None
+        rows = tuple(getattr(session, 'calculated_diary_rows', ()) or ())
+        return (getattr(session, 'calculated_diary', None) is not None,
+                tuple((row.key, row.title, tuple(row.descriptions),
+                       row.partition_word, row.date_text) for row in rows))
+
+    def update_journey_journal(force=False):
+        window = journey_panel.get('journal_window')
+        body = journey_panel.get('journal_body')
+        if window is None or body is None:
+            return
+        signature = journey_journal_signature()
+        if not force and signature == journey_panel.get('journal_signature'):
+            return
+        rows = tuple(getattr(journey_panel['session'],
+                             'calculated_diary_rows', ()) or ())
+        installed = (journey_panel['session'].calculated_diary is not None
+                     if journey_panel['session'] is not None else False)
+        lines = []
+        if not rows:
+            lines.append('No installed journey diary in this session.'
+                         if not installed else
+                         'The installed journey diary has no localizable rows.')
+        for row in rows:
+            date = row.date_text or ''
+            lines.append('%s%s' % ((date + ' ') if date else '', row.title))
+            lines.extend('    ' + text for text in row.descriptions)
+            if not row.descriptions:
+                lines.append('    (no description)')
+        body.configure(state='normal')
+        body.delete('1.0', 'end')
+        body.insert('1.0', '\n'.join(lines))
+        body.configure(state='disabled')
+        journey_panel['journal_signature'] = signature
+
+    def close_journey_journal():
+        window = journey_panel.get('journal_window')
+        journey_panel['journal_window'] = None
+        journey_panel['journal_body'] = None
+        journey_panel['journal_signature'] = None
+        if window is not None:
+            try:
+                window.destroy()
+            except tkinter.TclError:
+                pass
+
+    def open_journey_journal():
+        if journey_panel['session'] is None:
+            return
+        window = journey_panel.get('journal_window')
+        if window is not None and window.winfo_exists():
+            window.deiconify()
+            window.lift()
+            update_journey_journal(force=True)
+            return
+        window = tkinter.Toplevel(journey_panel['window'])
+        window.title('Journey journal — installed diary (PORT_ONLY)')
+        tkinter.Label(
+            window,
+            text=('Read-only installed calculated diary from this same '
+                  'journey session. It remains available while movement '
+                  'updates the journey status; viewing does not execute '
+                  'quests or write files.'),
+            justify='left', wraplength=620).pack(padx=10, pady=8)
+        text_frame = tkinter.Frame(window)
+        text_frame.pack(fill='both', expand=True, padx=10, pady=(0, 8))
+        body = tkinter.Text(text_frame, width=80, height=14, wrap='word',
+                            state='disabled')
+        scroll = tkinter.Scrollbar(text_frame, orient='vertical',
+                                   command=body.yview)
+        body.configure(yscrollcommand=scroll.set)
+        body.pack(side='left', fill='both', expand=True)
+        scroll.pack(side='right', fill='y')
+        journey_panel['journal_window'] = window
+        journey_panel['journal_body'] = body
+        journey_panel['journal_signature'] = None
+        tkinter.Button(window, text='Close journal',
+                       command=close_journey_journal).pack(pady=(0, 8))
+        window.protocol('WM_DELETE_WINDOW', close_journey_journal)
+        update_journey_journal(force=True)
+
     def journey_text(action):
         session = journey_panel['session']
         if session is None:
             return
+        if action == 'journal':
+            open_journey_journal()
+            return
         out = io.StringIO()
         try:
-            if action == 'inventory':
-                session.print_inventory(out)
-            else:
-                session.print_calculated_diary(out)
+            session.print_inventory(out)
             journey_panel['status'].configure(
-                text='Journey %s (PORT_ONLY):\n%s' % (action, out.getvalue()))
+                text='Journey inventory (PORT_ONLY):\n%s' % out.getvalue())
         except Exception as exc:
-            journey_panel['status'].configure(text='Journey %s refused: %s'
-                                              % (action, exc))
+            journey_panel['status'].configure(
+                text='Journey inventory refused: %s' % exc)
 
 
     def journey_step(dx, dy):
@@ -6874,8 +6959,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'actor_rows': [], 'actor_choice': None,
                               'actor_error': None,
                               'exit_selector': exit_selector,
-                              'exit_rows': [], 'exit_choice': None})
-        window.bind('<Destroy>', lambda event: (journey_cancel_motion('panel closed') if event.widget is window else None))
+                              'exit_rows': [], 'exit_choice': None,
+                              'journal_window': None, 'journal_body': None,
+                              'journal_signature': None})
+        def _journey_closed(event):
+            if event.widget is not window:
+                return
+            close_journey_journal()
+            journey_cancel_motion('panel closed')
+        window.bind('<Destroy>', _journey_closed)
         if os.environ.get('ZLATO2RE_TK_UI') == '1':
             window.test_hooks = {
                 'state': state,

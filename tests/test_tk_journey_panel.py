@@ -143,6 +143,38 @@ def _choose_actor(panel, needle):
     return combo
 
 
+def _journal_window(panel):
+    import tkinter
+    for child in panel.winfo_children():
+        if child.winfo_class() != 'Toplevel':
+            continue
+        try:
+            if 'journal' in child.title().lower():
+                return child
+        except tkinter.TclError:
+            pass
+    return None
+
+
+def _journal_view_text(panel):
+    window = _journal_window(panel)
+    if window is None:
+        raise AssertionError('no journey journal window')
+
+    def find_text(widget):
+        for child in widget.winfo_children():
+            if child.winfo_class() == 'Text':
+                return child.get('1.0', 'end-1c')
+            found = find_text(child)
+            if found is not None:
+                return found
+        return None
+    text = find_text(window)
+    if text is None:
+        raise AssertionError('journal text widget missing')
+    return text
+
+
 def _acquisition():
     global _ACQ_DIR
     if _ACQ_DIR is None:
@@ -392,7 +424,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('reference=1019', _journey_status(panel))
             act('Journal')
             panel.update()
-            self.assertIn('root key=482', _journey_status(panel))
+            journal = _journal_view_text(panel)
+            self.assertIn('Дорога в Марвию', journal)
+            self.assertIn('11.05.1124', journal)
             session = created[0]
             with open(os.path.join(out_dir, 'boundary.json'), 'w',
                       encoding='utf-8') as stream:
@@ -545,8 +579,9 @@ class TestTkJourneyPanel(unittest.TestCase):
                              saved_boundary['committed_overrides'])
             self.assertIn('reference=1019',
                           self._journey_text(panel, 'Inventory'))
-            self.assertIn('root key=482',
-                          self._journey_text(panel, 'Journal'))
+            journal = self._journey_text(panel, 'Journal')
+            self.assertIn('Дорога в Марвию', journal)
+            self.assertIn('11.05.1124', journal)
             find_text(panel, 'Restart').invoke()
             panel.update()
             self.assertIn('x=3354 y=643', _journey_status(panel))
@@ -599,6 +634,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             return None
         find_text(panel, button).invoke()
         panel.update()
+        if button.lower() == 'journal':
+            return _journal_view_text(panel)
         labels = [c for c in panel.winfo_children()
                   if c.winfo_class() == 'Label']
         return _journey_status(panel)
@@ -1369,7 +1406,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('07-inventory')
             act('Journal')
             panel.update()
-            observed['journal'] = status()
+            observed['journal'] = _journal_view_text(panel)
             shot('08-journal')
             act('List exits')
             observed['exits'] = status()
@@ -1627,7 +1664,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Inventory')
             self.assertIn('reference=1019', status())
             act('Journal')
-            self.assertIn('root key=482', status())
+            self.assertIn('Дорога в Марвию', _journal_view_text(panel))
             reverse_before = snapshot()
             observed['reverse_before'] = reverse_before
             _choose_exit(panel, 'tg_exit_L1_2.scr')
@@ -1827,9 +1864,8 @@ class TestTkJourneyPanel(unittest.TestCase):
         self.assertIn('Inventory: Hero (calculated owner; PORT_ONLY)',
                       observed['inventory'])
         self.assertIn('reference=1019', observed['inventory'])
-        self.assertIn('root key=482 title=Дорога в Марвию',
-                      observed['journal'])
-        self.assertIn('child key=483', observed['journal'])
+        self.assertIn('Дорога в Марвию', observed['journal'])
+        self.assertIn('11.05.1124', observed['journal'])
         self.assertIn('x=3354 y=643 cell=279,71', observed['restart'])
         self.assertIn('page=16546', observed['fresh_play'])
         earned = observed['earned']
@@ -3117,7 +3153,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Inventory')
             self.assertIn('Journey inventory', status())
             act('Journal')
-            self.assertIn('Journey journal', status())
+            self.assertIsNotNone(_journal_window(panel))
             inventory_rows = created[0]._inventory_rows()
             owner_before = snapshot()['current_owner']
             select_actor('L2_1.P55_Korchma_Trader1')
@@ -4129,7 +4165,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Recipient owners')
             self.assertIn('no authored non-Hero moves', status())
             act('Journal')
-            self.assertIn('state: empty', status())
+            self.assertIn('No installed journey diary',
+                          _journal_view_text(panel))
             readout_after = stage('readouts_after')
             self.assertEqual(core(readout_after), core(readout_before))
             act('Restart')
@@ -5102,7 +5139,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Inventory')
             self.assertIn('reference=1019', status())
             act('Journal')
-            self.assertIn('root key=482', status())
+            self.assertIn('Дорога в Марвию', _journal_view_text(panel))
             shot('04-kotar-earned')
             choose_exit('tg_exit_L1_2.scr')
             act('Take selected exit')
@@ -7232,7 +7269,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Inventory')
             self.assertIn('reference=1019', status())
             act('Journal')
-            self.assertIn('root key=482', status())
+            self.assertIn('Дорога в Марвию', _journal_view_text(panel))
             label = panel.winfo_children()[0]
             restart_ground = ground_choice(distance=2)
             click_ground(restart_ground, label)
@@ -8614,6 +8651,250 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+
+    def test_zzzzzzzzzzzzzz_c299_persistent_journal(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C299_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C299_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C299 journal')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def journal_window(panel):
+            for child in panel.winfo_children():
+                if child.winfo_class() != 'Toplevel':
+                    continue
+                try:
+                    if 'journal' in child.title().lower():
+                        return child
+                except tkinter.TclError:
+                    pass
+            return None
+
+        def journal_text(window):
+            for child in window.winfo_children():
+                if child.winfo_class() == 'Frame':
+                    for text in child.winfo_children():
+                        if text.winfo_class() == 'Text':
+                            return text.get('1.0', 'end-1c')
+            raise AssertionError('journal text missing')
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C299 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            act('Journal')
+            fresh_window = journal_window(panel)
+            self.assertIsNotNone(fresh_window)
+            fresh_text = journal_text(fresh_window)
+            self.assertIn('No installed journey diary', fresh_text)
+            self.assertEqual(created[0].calculated_diary, None)
+            gate('before C299 close journal')
+            find_button(fresh_window, 'Close journal').invoke()
+            root.update()
+            self.assertIsNone(journal_window(panel))
+
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            with open(path, 'rb') as stream:
+                checkpoint_bytes = stream.read()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            rows = tuple(created[0].calculated_diary_rows)
+            self.assertTrue(rows)
+            self.assertIn(482, [root_row.key for root_row in
+                               created[0].calculated_diary.roots])
+
+            act('Journal')
+            window = journal_window(panel)
+            self.assertIsNotNone(window)
+            loaded_text = journal_text(window)
+            for row in rows:
+                self.assertIn(row.title, loaded_text)
+                for description in row.descriptions:
+                    self.assertIn(description, loaded_text)
+                if row.date_text:
+                    self.assertIn(row.date_text, loaded_text)
+            self.assertIn('11.05.1124', loaded_text, loaded_text)
+            self.assertNotIn('Journey journal (PORT_ONLY)', status())
+
+            gate('before C299 exit')
+            _choose_exit(panel, 'tg_exit_L1_1.scr')
+            act('Approach selected exit')
+            deadline = time.monotonic() + 30.0
+            while (time.monotonic() < deadline
+                   and (panel.journey_motion or {}).get('index', 0) < 4):
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(panel.journey_motion['state'], 'MOVING')
+            for _ in range(20):
+                panel.update()
+                time.sleep(0.01)
+            motion_status = status()
+            self.assertIn('Journey ground moving', motion_status)
+            self.assertTrue(window.winfo_exists())
+            self.assertEqual(journal_text(window), loaded_text)
+            act('Stop')
+            self.assertIn('Journey ground stopped', status())
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
+            act('Restart')
+            self.assertIn('Journey restarted', status())
+            self.assertEqual(created[0].level, 'l1_3')
+            act('Journal')
+            self.assertTrue(window.winfo_exists())
+            fresh_again = journal_text(window)
+            self.assertIn('No installed journey diary', fresh_again)
+            for row in rows:
+                self.assertNotIn(row.title, fresh_again)
+            self.assertNotIn('11.05.1124', fresh_again)
+            self.assertEqual(created[0].calculated_diary_rows, ())
+            gate('before C299 fresh Kotar')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            deadline = time.monotonic() + 60.0
+            while (time.monotonic() < deadline
+                   and (created[0].view is None
+                        or created[0].view['phrase_key'] != 16546)):
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(created[0].view['phrase_key'], 16546)
+            for _key in (13649, 15021, 13699):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(_key, keys)
+                gate('before C299 reply %d' % _key)
+                reply_buttons(panel)[keys.index(_key)].invoke()
+                panel.update()
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed.get('Kotar_povtor'), 1.0)
+            earned_rows = tuple(created[0].calculated_diary_rows)
+            self.assertTrue(earned_rows)
+            self.assertEqual(created[0].calculated_diary.roots[0].key, 482)
+            self.assertIn(483, created[0].calculated_diary.roots[0].children)
+            earned_text = journal_text(window)
+            for row in earned_rows:
+                self.assertIn(row.title, earned_text)
+                for description in row.descriptions:
+                    self.assertIn(description, earned_text)
+                if row.date_text:
+                    self.assertIn(row.date_text, earned_text)
+            self.assertNotEqual(earned_text, fresh_again)
+            for stale in rows:
+                if stale.title not in [row.title for row in earned_rows]:
+                    self.assertNotIn(stale.title, earned_text)
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), checkpoint_bytes)
+            artifact = {
+                'fresh_empty': 'No installed journey diary' in fresh_text,
+                'loaded_title_count': len(rows),
+                'loaded_has_date': '11.05.1124' in loaded_text,
+                'motion_status': motion_status,
+                'moving_text_unchanged': True,
+                'restart_empty': 'No installed journey diary' in fresh_again,
+                'earned_row_count': len(earned_rows),
+                'earned_root': 482,
+                'earned_kotar_povtor': created[0].committed.get('Kotar_povtor'),
+                'earned_text_changed': earned_text != fresh_again,
+                'checkpoint_unchanged': True,
+            }
+            journal_path = os.path.join(out_dir, 'c299-journal.json')
+            with open(journal_path, 'w', encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.update()
+            self.assertFalse(window.winfo_exists())
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
 
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
