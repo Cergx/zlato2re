@@ -10688,6 +10688,232 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c306_dismiss_offer_retention(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        _probe_gate(self, 'before C306 dismiss recovery')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C306 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def wait_page(page, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C306 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def image_hash():
+                import hashlib
+                from PIL import ImageTk
+                return hashlib.sha256(
+                    ImageTk.getimage(panel.winfo_children()[0].image)
+                    .convert('RGBA').tobytes()).hexdigest()
+
+            gate('before C306 Kotar actor')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            wait_page(16546)
+            pick(13649)
+            wait_page(12711)
+            pick(15021)
+            wait_page(15151)
+            page_before = created[0].view['phrase_key']
+            controls_before = [str(child.cget('text'))
+                               for child in reply_buttons(panel)]
+            photo_before = image_hash()
+            progress_before = progress()
+            text_before = status()
+
+            real_compose = input_play.compose
+            fault = {'count': 0}
+
+            def fail_dismiss_compose(*args, **kwargs):
+                if fault['count'] == 0:
+                    fault['count'] += 1
+                    input_play.compose = real_compose
+                    raise OSError('injected C306 dismiss compose refusal')
+                return real_compose(*args, **kwargs)
+
+            with mock.patch.object(input_play, 'compose',
+                                   side_effect=fail_dismiss_compose):
+                try:
+                    find_button(panel, 'Dismiss').invoke()
+                except Exception:
+                    pass
+            self.assertIs(input_play.compose, real_compose)
+            self.assertEqual(fault['count'], 1)
+            prefix_status = status()
+            prefix_view = created[0].view
+            with open(os.path.join(out_dir, 'c306-prefix.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump({'page': page_before,
+                           'status': prefix_status,
+                           'view_after_fault': (None if prefix_view is None
+                                                else prefix_view['phrase_key']),
+                           'buttons_retained': [child.winfo_id()
+                                                for child in reply_buttons(panel)],
+                           'photo_unchanged': image_hash() == photo_before,
+                           'progress_unchanged': progress() == progress_before},
+                          stream, ensure_ascii=False, sort_keys=True, indent=2)
+                stream.write('\n')
+            self.assertIsNotNone(prefix_view)
+            self.assertEqual(prefix_view['phrase_key'], 15151)
+            self.assertEqual(image_hash(), photo_before)
+            self.assertEqual([str(child.cget('text'))
+                              for child in reply_buttons(panel)],
+                             controls_before)
+            self.assertIn('Journey dismiss refused', prefix_status)
+            self.assertIn('injected C306 dismiss compose refusal',
+                          prefix_status)
+            self.assertEqual(progress(), progress_before)
+
+            # Same Dismiss retries on the retained offer and clears once.
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
+            self.assertIn('Journey dismissed', status())
+            self.assertEqual(created[0].committed,
+                             progress_before['committed_overrides'])
+            self.assertEqual(progress()['current_owner'],
+                             progress_before['current_owner'])
+            retained_frame = image_hash()
+            act('Dismiss')
+            self.assertIn('Journey dismiss refused: no page is open', status())
+            self.assertEqual(image_hash(), retained_frame)
+
+            # A fresh session on the same panel still offers usable Kotar
+            # play; the dismissed terminal Kotar_povtor state has no page.
+            act('Restart')
+            self.assertEqual(created[0].level, 'l1_3')
+            self.assertIsNone(created[0].view)
+            gate('before C306 fresh Kotar')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            wait_page(16546)
+            self.assertEqual(created[0].view['phrase_key'], 16546)
+            fresh_page = created[0].view['phrase_key']
+            pick(13649)
+            self.assertIsNotNone(created[0].view)
+            artifact = {
+                'fault_page': page_before,
+                'prefix_view_retained': 15151,
+                'prefix_status': prefix_status,
+                'prefix_photo_unchanged': True,
+                'prefix_progress_unchanged': True,
+                'retry_dismissed': True,
+                'retry_no_authored_effects':
+                    created[0].committed ==
+                    progress_before['committed_overrides'],
+                'second_dismiss_refused': True,
+                'discarded_terminal_state_requires_restart': True,
+                'fresh_page': fresh_page,
+                'fresh_reply_page': created[0].view['phrase_key'],
+            }
+            with open(os.path.join(out_dir, 'c306-dismiss.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.update()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess
