@@ -1,5 +1,6 @@
 """RE-C254 gated real-Tk shared-session journey smoke."""
 import ctypes
+import hashlib
 import io
 import json
 import os
@@ -11901,6 +11902,332 @@ class TestTkJourneyPanel(unittest.TestCase):
                 stream.write('\n')
             panel.destroy()
             root.update()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
+    def test_zzzzzzzzzzzzzz_c311_arrival_row_refusal(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageTk
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C311_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C311_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C311 arrival recovery')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C311 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def wait_level(level, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while (time.monotonic() < deadline
+                       and created[0].level != level):
+                    panel.update()
+                    time.sleep(0.02)
+                if created[0].level != level:
+                    self.fail('level %r not reached: %r motion=%r'
+                              % (level, status(),
+                                 (panel.journey_motion or {}).get('events')))
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C311 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def frame_digest():
+                photo = panel.winfo_children()[0].image
+                data = ImageTk.getimage(photo).convert('RGBA').tobytes()
+                return hashlib.sha256(data).hexdigest()
+
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            _choose_exit(panel, 'tg_exit_L1_1.scr')
+            if os.environ.get('C311_NORMAL') == '1':
+                act('Approach selected exit')
+                deadline = time.monotonic() + 90.0
+                while (time.monotonic() < deadline
+                       and created[0].level != 'l1_1'):
+                    panel.update()
+                    time.sleep(0.02)
+                self.assertEqual(created[0].level, 'l1_1')
+                motion = panel.journey_motion
+                self.assertEqual(motion['kind'], 'exit')
+                self.assertGreater(motion['index'], 0)
+                handoffs = [event for event in motion['events']
+                            if event['event'] == 'exit_handoff']
+                self.assertEqual(len(handoffs), 1)
+                artifact = {'mode': 'normal', 'handoffs': len(handoffs),
+                            'index': motion['index'],
+                            'level': created[0].level,
+                            'events': [event['event']
+                                       for event in motion['events']]}
+                with open(os.path.join(out_dir, 'c311-normal.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(artifact, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+
+            # Run the actual Approach to its final presented source frame,
+            # then fail only the arrival revalidation read in
+            # journey_finish_exit.
+            gate('before C311 approach')
+            act('Approach selected exit')
+            token = panel.journey_motion
+            self.assertIsNotNone(token)
+            self.assertEqual(token['kind'], 'exit')
+            fault = {'count': 0}
+            real_exit_rows = created[0].exit_rows
+
+            def refusing_rows():
+                caller = sys._getframe(1).f_code.co_name
+                if caller == 'journey_finish_exit' and fault['count'] == 0:
+                    fault['count'] += 1
+                    created[0].exit_rows = real_exit_rows
+                    fault['state'] = token['state']
+                    fault['index'] = token['index']
+                    fault['after'] = token['after_id']
+                    fault['xy'] = [created[0].walker.x, created[0].walker.y]
+                    fault['level'] = created[0].level
+                    fault['view'] = created[0].view
+                    fault['selection'] = getattr(panel,
+                                                  'journey_exit_choice', None)
+                    fault['progress'] = progress()
+                    try:
+                        fault['frame'] = frame_digest()
+                    except Exception as exc:
+                        fault['frame'] = None
+                        fault['frame_error'] = str(exc)
+                    raise OSError('injected C311 arrival exit-row refusal')
+                return real_exit_rows()
+
+            callback_errors = []
+            old_report = root.report_callback_exception
+            root.report_callback_exception = (
+                lambda exc, value, traceback: callback_errors.append(str(value)))
+            created[0].exit_rows = refusing_rows
+            try:
+                deadline = time.monotonic() + 90.0
+                while fault['count'] == 0 and time.monotonic() < deadline:
+                    panel.update()
+                    time.sleep(0.02)
+            finally:
+                created[0].exit_rows = real_exit_rows
+            self.assertEqual(fault['count'], 1)
+            self.assertGreater(fault['index'], 0)
+            self.assertEqual(fault['index'], len(token['steps']))
+            self.assertEqual(fault['level'], 'l1_2')
+            self.assertIsNone(fault['view'])
+            expired = fault['after']
+            if os.environ.get('C311_PREFIX') == '1':
+                prefix = {
+                    'state': fault['state'], 'index': fault['index'],
+                    'after_id': fault['after'],
+                    'level': fault['level'], 'xy': fault['xy'],
+                    'status': status(),
+                    'callback_errors': callback_errors,
+                    'selection': fault['selection'],
+                }
+                with open(os.path.join(out_dir, 'c311-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(prefix, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+
+            self.assertLess(fault['index'], len(token['steps']) + 1)
+            self.assertEqual(token['state'], 'STOPPED')
+            self.assertIsNone(token['after_id'])
+            self.assertEqual(callback_errors, [])
+            fault_status = status()
+            self.assertIn('arrival exit read refused', fault_status)
+            self.assertIn('injected C311 arrival exit-row refusal',
+                          fault_status)
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             fault['xy'])
+            self.assertEqual(getattr(panel, 'journey_exit_choice'),
+                             fault['selection'])
+            self.assertEqual(frame_digest(), fault['frame'])
+            refusal_progress = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(refusal_progress.get(key),
+                                 fault['progress'].get(key), key)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].level, 'l1_2')
+            if expired is not None:
+                with self.assertRaises(tkinter.TclError):
+                    root.tk.call('after', 'info', expired)
+
+            # The same Approach in the held panel consumes the same choice;
+            # no Stop, reselection, Take, movement, Load or Restart.
+            gate('before C311 retry approach')
+            act('Approach selected exit')
+            wait_level('l1_1')
+            self.assertEqual(created[0].level, 'l1_1')
+            motion = panel.journey_motion
+            handoffs = [event for event in motion['events']
+                        if event['event'] == 'exit_handoff']
+            self.assertEqual(len(handoffs), 1)
+            arrival = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(arrival.get(key), refusal_progress.get(key), key)
+
+            gate('before C311 guardian')
+            _choose_actor(panel, 'L1_1.P389_Crying_Guardian')
+            act('Go to selected actor')
+            wait_page(2237)
+            self.assertEqual(created[0].view['phrase_key'], 2237)
+            pick(2238)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed.get('CryindgGuard_povtor'),
+                             3.0)
+            bracelets = [row for row in created[0]._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+            self.assertEqual(created[0].calculated_diary.roots[0].key, 482)
+
+            artifact = {
+                'mode': 'refused-retry',
+                'presented_index': fault['index'],
+                'presented_xy': fault['xy'],
+                'expired_after_id': expired,
+                'stopped_after_id': token['after_id'],
+                'fault_status': fault_status,
+                'frame_retained': True,
+                'handoffs': len(handoffs),
+                'destination_level': created[0].level,
+                'guardian_page': 2237,
+                'guardian_reply': 2238,
+                'guardian_povtor': created[0].committed.get(
+                    'CryindgGuard_povtor'),
+                'earned_progress_preserved': True,
+                'callback_errors': callback_errors,
+            }
+            with open(os.path.join(out_dir, 'c311-arrival.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
 
         record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
         gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),

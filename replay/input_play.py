@@ -6529,7 +6529,26 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def journey_finish_exit(motion):
         session = journey_panel['session']
         exit_choice = motion.get('exit') or {}
-        rows = session.exit_rows()
+        try:
+            rows = session.exit_rows()
+        except Exception as exc:
+            motion['state'] = 'STOPPED'
+            motion['after_id'] = None
+            motion['reason'] = 'arrival exit read refused: %s' % exc
+            motion.setdefault('events', []).append({
+                'event': 'arrival_read_refused',
+                'stage': 'arrival_revalidation',
+                'index': motion.get('index', 0),
+                'level': session.level,
+                'xy': [session.walker.x, session.walker.y],
+                'error': str(exc)})
+            journey_panel['status'].configure(
+                text='Journey exit approach (PORT_ONLY) stopped at %s '
+                'x=%d y=%d: arrival exit read refused: %s; the source '
+                'endpoint is retained and the same exit can be approached '
+                'again' % (session.level, session.walker.x, session.walker.y,
+                           exc))
+            return False
         matches = [row for row in rows
                    if row['script'] == exit_choice.get('script')
                    and row['target'] == exit_choice.get('target')
