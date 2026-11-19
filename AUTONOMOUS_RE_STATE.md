@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2177
-- Current NEXT: **RE-C309 r1/G2/N3 — iteration2177 COMPLETED: mid-route next timer refusal leaves presented chunk at STOPPED index5 xy3786,583 after_idNone; no advance/actor_opened; same Go retry page5224 reply568, earned progress unchanged. Old prefix SHA7d905a41 final SHA27b612d2; OK29.610s. Review by2179. PORT_ONLY.**
+- Current NEXT: **RE-C310 r1/G4/N3 — first2178, review by2180. Select the l1_3 exit from the map without walking; explicit Take reaches l1_2 and priest play. C309 CLOSED PARTIAL (1 start; image/identity/refused-controls/single-arrival detail missing). Replace coarse desktop guards before live verification. PORT_ONLY.**
+- Iteration record: **RE-C309 CLOSED PARTIAL (PORT_ONLY; iteration2177; reporter acknowledged).** Mid-route timer recovery works; detail guards partial. Successor C310 activated.
 - Iteration record: **Iteration2177 COMPLETED (RE-C309 r1/G2; cycle1/10).** Mid-route timer recovery. PORT_ONLY.
 - Iteration record: **RE-C308 CLOSED PARTIAL (PORT_ONLY; iteration2176; reporter acknowledged).** Reunion first-frame rollback works; fault-hook detail/guards partial. Successor C309 activated.
 - Iteration record: **Iteration2176 COMPLETED (RE-C308 r1/G1; cycle1/10).** Effectful reunion first-frame rollback. PORT_ONLY.
