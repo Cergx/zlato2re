@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2163
-- Current NEXT: **RE-C300 r2/G6/N1 — iteration2163 COMPLETED: audio worker executes only work/game after work/baseline dare.dll SHA equality; dispatch after reply controls publish; Go failure diagnostic retained; opening/successor workers rc0 position176400; farewell/Journal; fixed14.802s. Review by2163. PORT_ONLY.**
+- Current NEXT: **RE-C301 r1/G3/N3 — first2164, review by2166. Live carried-item browsing. C300 CLOSED PARTIAL (2 starts; unproven request-boundary counts, silent-page/pre-publication refusal controls, per-worker cleanup). PORT_ONLY.**
+- Iteration record: **RE-C300 CLOSED PARTIAL (PORT_ONLY; starts2162–2163; reporter acknowledged).** Work-runtime voice dispatch; missing request-boundary/silent/pre-publication/per-worker controls. Successor C301 activated.
 - Iteration record: **Iteration2163 COMPLETED (RE-C300 r2/G6; cycle2/10).** Work-runtime audio/publication order. PORT_ONLY.
 - Iteration record: **Iteration2162 COMPLETED (RE-C300 r1/G6; cycle1/10).** Journey voice dispatch. PORT_ONLY.
 - Iteration record: **RE-C299 CLOSED COMPLETED (PORT_ONLY; iteration2161; reporter acknowledged).** Journey-owned Journal persists through movement, clears on Restart, updates after Kotar farewell; checkpoint unchanged. Successor C300 activated.
