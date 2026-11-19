@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2174
-- Current NEXT: **RE-C306 r1/G1/N3 — iteration2174 COMPLETED: Dismiss compose refusal restores live offer/frame/buttons, retry clears once with committed unchanged; second Dismiss refuses; direct post-Dismiss Kotar reopen is authored no-page, fresh Kotar required Restart. Prefix unusable offer + prefix SHA9b13d888; final SHA867bcad0; OK11.835s. Review by2176. PORT_ONLY.**
+- Current NEXT: **RE-C307 r1/G1/N3 — first2175, review by2177. Recover from first-frame refusal on Open / nearest speaker and verify same-button retry through an offered reply. C306 CLOSED PARTIAL (1 start; fresh Kotar only after Restart). PORT_ONLY.**
+- Iteration record: **RE-C306 CLOSED PARTIAL (PORT_ONLY; iteration2174; reporter acknowledged).** Dismiss refusal retains live offer; direct post-Dismiss Kotar requires Restart. Successor C307 activated.
 - Iteration record: **Iteration2174 COMPLETED (RE-C306 r1/G1; cycle1/10).** Dismiss offer retention. PORT_ONLY.
 - Iteration record: **RE-C305 CLOSED COMPLETED (PORT_ONLY; starts2172–2173; reporter acknowledged).** Launcher re-entry, panel-scoped markers, first-frame recovery. Successor C306 activated.
 - Iteration record: **Iteration2173 COMPLETED (RE-C305 r2/G2; cycle2/10).** Marker history scoped per panel. PORT_ONLY.
