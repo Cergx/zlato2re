@@ -821,7 +821,6 @@ def main():
 
         for index, (name, count, target) in enumerate(steps, start=1):
             if name in ("HOVER", "DOUBLE") and target is None:
-            if name in ("HOVER", "DOUBLE", "BURST") and target is None:
                 raise ValueError(f"{name} requires an explicit client point: {name}@x:y")
             before = _grab(hwnd)
             before_path = None
