@@ -7388,9 +7388,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         active_motion = journey_panel.get('motion') or {}
         moving = active_motion.get('state') == 'MOVING'
-        if moving and active_motion.get('kind') != 'exit':
+        if moving and active_motion.get('kind') not in (
+                'ground', 'actor', 'exit'):
             journey_panel['status'].configure(
-                text='Journey load refused: stop the active ground route first')
+                text='Journey load refused: stop the active route first')
             return
         path = journey_panel['path_var'].get().strip()
         if not path:
@@ -7413,6 +7414,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'invocation_identity', '_journey_origin_start')
         missing = object()
         before = {key: getattr(session, key, missing) for key in keys}
+        before_goal = journey_panel.get('ground_goal')
+        before_window_goal = getattr(journey_panel.get('window'),
+                                     'ground_goal', None)
         try:
             from placed_checkpoint import (GUARDIAN_WALK_PROFILE,
                                            PAID_L10_PROFILE,
@@ -7436,8 +7440,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 session.walk_load_returned_journey_position(path)
             else:
                 session.walk_load_journey_position(path)
+            journey_panel['ground_goal'] = None
+            journey_panel['window'].ground_goal = None
             prepare_journey_panel()
         except Exception as exc:
+            journey_panel['ground_goal'] = before_goal
+            journey_panel['window'].ground_goal = before_window_goal
             for key, value in before.items():
                 if value is missing:
                     if hasattr(session, key):
@@ -7447,7 +7455,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey load refused: %s' % exc)
             return
-        if moving and active_motion.get('kind') == 'exit':
+        if moving:
             journey_retire_token(active_motion, 'loaded')
         journey_panel['status'].configure(
             text='Journey loaded from %s' % path)

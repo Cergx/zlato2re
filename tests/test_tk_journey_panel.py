@@ -6023,8 +6023,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('stop the active ground route first', status())
             act('Open / nearest speaker')
             self.assertIn('stop the active ground route first', status())
-            act('Load journey')
-            self.assertIn('stop the active ground route first', status())
+            # Moving ground Load is covered by the C318 focused contract.
             self.assertIs(panel.journey_motion, active_token)
             self.assertEqual(receiver()['current_owner'],
                              outside_before['current_owner'])
@@ -13569,7 +13568,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 label = panel.winfo_children()[0]
                 session = created[0]
                 cell = (session.walker.x // 12, session.walker.y // 9)
-                for radius in range(2, 9):
+                for radius in range(6, 13):
                     for dx, dy in ((radius, 0), (0, radius),
                                    (-radius, 0), (0, -radius),
                                    (radius, radius), (-radius, radius),
@@ -14696,6 +14695,409 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 'callback_errors': callback_errors,
             }
             with open(os.path.join(out_dir, 'c317-chunk.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
+    def test_zzzzzzzzzzzzzz_c318_moving_load(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageTk
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C318_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C318_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C318 moving Load')
+        saved_bytes = open(path, 'rb').read()
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C318 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def photo_snapshot():
+                photo = panel.winfo_children()[0].image
+                data = ImageTk.getimage(photo).convert('RGBA').tobytes()
+                return photo, hashlib.sha256(data).hexdigest()
+
+            def wait_moving(timeout=30.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    motion = getattr(panel, 'journey_motion', None) or {}
+                    if (motion.get('state') == 'MOVING'
+                            and motion.get('index', 0) > 0):
+                        return motion
+                    time.sleep(0.02)
+                self.fail('moving index not reached: %s' % status())
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C318 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def ground_target(ix, iy):
+                from scene_render import Player
+                session = created[0]
+                cell = (ix * 5 // 12, iy * 5 // 9)
+                mod_x = session.walker.x % Player.STEP
+                mod_y = session.walker.y % Player.STEP
+                xs = [value for value in range(cell[0] * 12,
+                                               cell[0] * 12 + 12)
+                      if (value - mod_x) % Player.STEP == 0]
+                ys = [value for value in range(cell[1] * 9,
+                                               cell[1] * 9 + 9)
+                      if (value - mod_y) % Player.STEP == 0]
+                if not xs or not ys:
+                    return None
+                ex = min(xs, key=lambda value: abs(value - ix * 5))
+                ey = min(ys, key=lambda value: abs(value - iy * 5))
+                if session.walker.blocked(ex, ey):
+                    return None
+                try:
+                    plan = session._walk_plan_goal(
+                        lambda px, py: (px, py) == (ex, ey),
+                        'c318:ground', cell)
+                except Exception:
+                    return None
+                if list(plan['endpoint']) != [ex, ey]:
+                    return None
+                if plan['steps'] < 20:
+                    return None
+                return [ix, iy]
+
+            def click_ground_target():
+                label = panel.winfo_children()[0]
+                session = created[0]
+                cell = (session.walker.x // 12, session.walker.y // 9)
+                for radius in range(2, 13):
+                    for dx, dy in ((radius, 0), (0, radius),
+                                   (-radius, 0), (0, -radius),
+                                   (radius, radius), (-radius, radius),
+                                   (radius, -radius), (-radius, -radius)):
+                        cx, cy = cell[0] + dx, cell[1] + dy
+                        wx, wy = cx * 12 + 6, cy * 9 + 4
+                        ix, iy = wx // 5, wy // 5
+                        if (ix < 12 or iy < 12
+                                or ix >= label.image.width() - 12
+                                or iy >= label.image.height() - 12):
+                            continue
+                        if any(item['box'][0] <= ix <= item['box'][2]
+                               and item['box'][1] <= iy <= item['box'][3]
+                               for item in panel.journey_markers):
+                            continue
+                        target = ground_target(ix, iy)
+                        if target is None:
+                            continue
+                        ox = max(0, (label.winfo_width()
+                                     - label.image.width()) // 2)
+                        oy = max(0, (label.winfo_height()
+                                     - label.image.height()) // 2)
+                        gate('before C318 ground click')
+                        label.event_generate(
+                            '<Button-1>', x=ox + target[0], y=oy + target[1])
+                        panel.update()
+                        motion = getattr(panel, 'journey_motion', None) or {}
+                        if (motion.get('state') == 'MOVING'
+                                and motion.get('kind') == 'ground'
+                                and len(motion.get('steps') or ()) >= 20):
+                            return
+                self.fail('no long ground route: %s' % status())
+
+            def invoke_load():
+                button = find_button(panel, 'Load journey')
+                self.assertIsNotNone(button)
+                button.invoke()
+
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             [3846, 583])
+            earned = progress()
+
+            # Ground route: pre-fix guard refusal prefix.
+            click_ground_target()
+            token = wait_moving()
+            if os.environ.get('C318_PREFIX') == '1':
+                gate('before C318 ground Load')
+                pre = {
+                    'xy': [created[0].walker.x, created[0].walker.y],
+                    'index': token['index'],
+                    'after_id': token['after_id'],
+                    'photo': panel.winfo_children()[0].image,
+                    'digest': photo_snapshot()[1],
+                    'goal': dict(panel.ground_goal),
+                    'progress': progress(),
+                }
+                invoke_load()
+                prefix = {
+                    'status': status(),
+                    'motion_state': token['state'],
+                    'motion_index': token['index'],
+                    'xy': [created[0].walker.x, created[0].walker.y],
+                    'after_id': token['after_id'],
+                    'photo_same': panel.winfo_children()[0].image is pre['photo'],
+                    'goal_same': panel.ground_goal == pre['goal'],
+                }
+                with open(os.path.join(out_dir, 'c318-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(prefix, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+            # Reached Load photo refusal (from here on fixed product).
+            fault = {'count': 0}
+            real_photo = ImageTk.PhotoImage
+
+            def fail_load_photo(*args, **kwargs):
+                if fault['count'] == 0:
+                    fault['count'] += 1
+                    fault['photo'] = panel.winfo_children()[0].image
+                    fault['digest'] = photo_snapshot()[1]
+                    fault['xy'] = [created[0].walker.x, created[0].walker.y]
+                    ImageTk.PhotoImage = real_photo
+                    raise RuntimeError('injected C318 Load photo refusal')
+                return real_photo(*args, **kwargs)
+
+            gate('before C318 ground Load fault')
+            pre = {
+                'xy': [created[0].walker.x, created[0].walker.y],
+                'index': token['index'],
+                'after_id': token['after_id'],
+                'photo': panel.winfo_children()[0].image,
+                'digest': photo_snapshot()[1],
+                'goal': dict(panel.ground_goal),
+                'progress': progress(),
+            }
+            ImageTk.PhotoImage = fail_load_photo
+            try:
+                invoke_load()
+            finally:
+                ImageTk.PhotoImage = real_photo
+            self.assertEqual(fault['count'], 1)
+            fault_status = status()
+            self.assertIn('Journey load refused', fault_status)
+            self.assertIn('injected C318 Load photo refusal', fault_status)
+            self.assertIs(getattr(panel, 'journey_motion'), token)
+            self.assertEqual(token['state'], 'MOVING')
+            self.assertEqual(token['index'], pre['index'])
+            self.assertEqual(token['after_id'], pre['after_id'])
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             pre['xy'])
+            self.assertIs(panel.winfo_children()[0].image, pre['photo'])
+            self.assertEqual(photo_snapshot()[1], pre['digest'])
+            self.assertEqual(panel.ground_goal, pre['goal'])
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(progress().get(key),
+                                 pre['progress'].get(key), key)
+            self.assertEqual(open(path, 'rb').read(), saved_bytes)
+            # The same token keeps advancing after the refused Load.
+            deadline = time.monotonic() + 5.0
+            while (time.monotonic() < deadline
+                   and token['index'] <= pre['index']):
+                panel.update()
+                time.sleep(0.02)
+            self.assertGreater(token['index'], pre['index'])
+            self.assertEqual(token['state'], 'MOVING',
+                             {'pre_index': pre['index'],
+                              'post_index': token['index'],
+                              'steps': len(token['steps']),
+                              'events': token['events'][-3:]})
+            old_after = token['after_id']
+            with self.assertRaises(tkinter.TclError):
+                root.tk.call('after', 'info', pre['after_id'])
+
+            # Successful moving ground Load retires the route and goal.
+            gate('before C318 ground Load retry')
+            pre_success = {
+                'after': token['after_id'],
+                'photo': panel.winfo_children()[0].image,
+            }
+            invoke_load()
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             [3846, 583])
+            self.assertEqual(token['state'], 'STOPPED')
+            self.assertEqual(token['reason'], 'loaded')
+            self.assertIsNone(token['after_id'])
+            with self.assertRaises(tkinter.TclError):
+                root.tk.call('after', 'info', pre_success['after'])
+            self.assertIsNone(getattr(panel, 'ground_goal', None))
+            self.assertIsNone(panel.ground_goal)
+            self.assertEqual(getattr(panel, 'journey_marker_level'), 'l1_2')
+            self.assertIsNone(created[0].view)
+            loaded = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(loaded.get(key), earned.get(key), key)
+            self.assertEqual(open(path, 'rb').read(), saved_bytes)
+
+            # Actor route: moving Load succeeds and is retired.
+            gate('before C318 actor selection')
+            _choose_actor(panel, 'P741_priest1')
+            act('Go to selected actor')
+            actor_token = wait_moving()
+            old_actor_after = actor_token['after_id']
+            gate('before C318 actor Load')
+            invoke_load()
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             [3846, 583])
+            self.assertEqual(actor_token['state'], 'STOPPED')
+            self.assertEqual(actor_token['reason'], 'loaded')
+            self.assertIsNone(actor_token['after_id'])
+            with self.assertRaises(tkinter.TclError):
+                root.tk.call('after', 'info', old_actor_after)
+            self.assertIsNone(created[0].view)
+            self.assertIsNone(panel.ground_goal)
+
+            # Loaded state still plays the ordinary Priest offer.
+            gate('before C318 priest')
+            _choose_actor(panel, 'P741_priest1')
+            act('Go to selected actor')
+            wait_page(5224)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            after = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(after.get(key), earned.get(key), key)
+            bracelets = [row for row in created[0]._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+
+            artifact = {
+                'ground_refusal_status': fault_status,
+                'ground_refusal_token_after': pre['after_id'],
+                'ground_refusal_photo_identity': True,
+                'ground_refusal_progress': True,
+                'ground_old_after_removed': True,
+                'ground_success_xy': [3846, 583],
+                'ground_success_goal_cleared': True,
+                'actor_loaded': True,
+                'actor_old_after_removed': True,
+                'priest_page': 5224,
+                'priest_reply': 568,
+                'earned_progress_preserved': True,
+                'checkpoint_bytes_preserved': True,
+            }
+            with open(os.path.join(out_dir, 'c318-moving-load.json'), 'w',
                       encoding='utf-8') as stream:
                 json.dump(artifact, stream, ensure_ascii=False,
                           sort_keys=True, indent=2)
