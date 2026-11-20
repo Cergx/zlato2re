@@ -1,0 +1,38 @@
+{
+ "iteration": 2222,
+ "cycle_id": "RE-C341",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T23:59:00Z",
+ "state_integrity": {"recorded_at_iteration": 2222},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/placed_checkpoint.py", "replay/placed_terminal.py", "replay/placed_session.py", "tests/test_tk_journey_panel.py"],
+ "implementation": "Added one schema21 state predicate shared by encoder, decoder, live writer and both installers. It preserves unpaid Colonel1+P5511 with 812x1000+532x1 and empty ledger, and admits only the observed paid cave state: Colonel2+P5511, exactly one 532x1 and one 812x995, sole L10.P543_Anarchists_Agent/MON_1_0_1=5, reusing _paid_l10_pair. Decoded ledger, including empty, is threaded through placed_terminal and placed_session. Existing payload/footprint/session/evaluation/request/diary/resource checks are unchanged; schemas16/18/20/22 and travel edges are untouched.",
+ "observed": {
+  "prechange": "Background worktree at pre-C341 HEAD b39f15f57 reached the paid cave L21_2_e_L10_5 at1194,3046 and actual walk_save_l21_2_position refused 'the l21_2 save requires both earned scalars' without creating a file.",
+  "cave": "C340 paid schema16 opened actual page7644/7645, retained812x995+532x1 and sole ledger, then live tg_exit_L10_5 and tg_exit_L21_2 reached L21_2_e_L10_5; four right steps reached1194,3046 without another payment.",
+  "save": "Ordinary Save wrote 2728B schema21 SHA5e085646 with paid owner/ledger, L12=2/L13=1, entry L21_2_e_L10_5, origin start2400,1125 and XY1194,3046.",
+  "unpaid_load": "From L10_5_e_L21_2 one-read Load of pinned C335 (2684B 99b4282b) installed unpaid XY1182,3046, 812x1000+532x1, empty ledger and L12=1/L13=1.",
+  "bad_payment": "Valid paid cave copy changing only MON amount to4 reached 'paid recipient is not MON_1_0_1=5' with unpaid live state/XY, live exit selector, installed photo, markers, marker level and file bytes unchanged.",
+  "paid_load": "One-read Load of the new paid cave restored XY1194,3046, 812x995+532x1, sole ledger and L12=2/L13=1; consumed payloads were one read each and matched the pinned files.",
+  "return": "Actual rows tg_exit_L10_5 -> L10_5_e_L21_2 then tg_exit_L10_1 -> L10_1_e_L10_5; Commander Go produced page7649 offers7650/7651; 7651 closed with paid pair retained, L12=1/L13=1, no item commands and no quest requests."
+ },
+ "artifact": {
+  "path": "runs/c255-acq-20261120T235510Z-16856-830100/c341-shots/c341-paid-cave.json",
+  "sha256": "222f121de4ca6df1c85fa71814bedf5c1d2c2bc96a7b740e46d73c30bf3f3c49",
+  "save_path": "runs/c255-acq-20261120T235510Z-16856-830100/c341-shots/c341-paid-cave.journey",
+  "save_sha256": "5e085646b4c7f6aeaaadab20baab212d70dfde89a24bfe9f9639aa25c34dfb97",
+  "prechange_refusal": "runs/iteration2222-c341/prechange-refusal.log",
+  "prechange_refusal_sha256": "168e44243a2f6a0ff6b554f4917f4553fcef55783ddb07f470c161674a17164c"
+ },
+ "tests": {
+  "c341": "OK 25.405s",
+  "c335_c340_regression": "OK 50.214s"
+ },
+ "acceptance": {
+  "1": "Pre-change writer refused the paid cave boundary; earned C340 route with actual7645 and no repeat payment reached a distinct stopped paid XY1194,3046; Save wrote exact paid owner/ledger/scalars/entry/origin/XY.",
+  "2": "Same panel one-read unpaid then paid cave Loads restored unpaid1182,3046/812x1000/empty/L12=1 and paid1194,3046/812x995/sole5/L12=2 with visible cave controls; consumed bytes matched pinned files.",
+  "3": "Amount4 paid cave copy refused at payment guard preserving source, live selector, photo/markers/level and bytes; original paid Load succeeded; actual l10_5/l10_1 return and page7649/7651 retained the paid pair with no extra item/request."
+ },
+ "limits": ["PORT_ONLY generated/invoked Tk; same-process GUI only; full desktop foreground/pump envelope partial; no native payment/world-save/generic debt claim; paid cave admission binds the single observed map/ledger; pre-change refusal is a background worktree prefix control, not a GUI screenshot; optimization UNMEASURED."]
+}

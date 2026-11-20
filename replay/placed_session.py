@@ -2010,7 +2010,7 @@ class PlacedSession:
             items, sdb = self._owner_paks()
             blobs = self.journey_walk_resource_blobs(identity)
             try:
-                committed, owner, walker, origin = (
+                committed, owner, script_owners, walker, origin = (
                     placed_checkpoint.decode_l21_2_walk_checkpoint(
                         payload, identity, blobs, self.session_values(),
                         self.owner_evaluation_digest(), items, sdb))
@@ -2022,7 +2022,7 @@ class PlacedSession:
             self.entry_point = dict(identity['entry_point'])
             self.committed = committed
             self.hero_owner = owner
-            self.script_owners = {}
+            self.script_owners = dict(script_owners)
             self.checkpoint_path = path
             self.resumed = True
             self.quest_requests = []

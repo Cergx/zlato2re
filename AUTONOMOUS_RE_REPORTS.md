@@ -1,27 +1,27 @@
-<!-- re-reports {"cycle_id":"RE-C340","revision":1,"review_baseline":2220,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C341","revision":1,"review_baseline":2221,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C340 r1/G5/N4 — Keep the P543 payment after returning to the Commander.
-Cycle and review baseline 2220; first 2221; review by 2224.
-The closed C339 reports are archived verbatim in `reviews/archive/RE-C339/iteration-reports.md`.
+RE-C341 r1/G5/N4 — Resume the cave after the paid Commander continuation.
+Cycle and review baseline 2221; first 2222; review by 2225.
+The closed C340 reports are archived verbatim in `reviews/archive/RE-C340/iteration-reports.md`.
 
-<!-- re-start {"iteration": 2221, "iteration_id": "Iteration2221", "cycle_id": "RE-C340", "started_utc": "2026-11-20T23:34:27.980007+00:00"} -->
+<!-- re-start {"iteration": 2222, "iteration_id": "Iteration2222", "cycle_id": "RE-C341", "started_utc": "2026-11-20T23:50:50.884007+00:00"} -->
 
-<!-- re-report {"iteration": 2221, "iteration_id": "Iteration2221", "cycle_id": "RE-C340", "outcome": "completed", "body_sha256": "763a3c7668c8d27da60aa6252c38ff3402d8753b2e55f81b62c3cb81878977c8"} -->
-## RE-C340 r1 / iteration 2221 — paid P543 return and Load
+<!-- re-report {"iteration": 2222, "iteration_id": "Iteration2222", "cycle_id": "RE-C341", "outcome": "completed", "body_sha256": "6cdc260deadf98b1a19e4bf314a9340dded9eb44040a13aa8af25a2ead33cd79"} -->
+## RE-C341 r1 / iteration 2222 — paid cave continuation and persistence
 
-Goal: carry a real P543 payment back to the Commander, persist both owner and recipient ledger, and restore or clear them from held Loads without replaying the debit.
+Goal: carry the paid post-7645 state through `l10_5` into `l21_2`, save the stopped cave position, Load paid/unpaid contrast and play the authored return without replaying payment.
 
-Implementation: one returned-Commander state predicate now drives encode, decode and the live writer. The old unpaid domain remains (812×1000 + 532×1, isolated Colonel1/2, empty ledger). The added paid domain is exact: 812×995 + 532×1, Colonel1+P551 committed map, sole `L10.P543_Anarchists_Agent / MON_1_0_1=5`, reusing `_paid_l10_pair`. The reader assigns the decoded ledger, including empty, before publication; held and startup dispatch pass the selected payload so decode does not reread.
+Implementation: one schema21 state predicate now drives encode, decode, the live writer and both installers. The unpaid domain remains Colonel1+P5511 with 812×1000+532×1 and empty ledger. The observed paid domain is Colonel2+P5511, exactly 812×995+532×1 and sole `L10.P543_Anarchists_Agent/MON_1_0_1=5`, reusing `_paid_l10_pair`. The decoded ledger, including empty, is threaded through `placed_terminal` and `placed_session`; schemas16/18/20/22 and travel edges are untouched.
 
-Observed: C339 schema22 took `tg_exit_L10_2.scr` to `L10_2_e_L10_1`; Go P543 opened page7741 with 7742/7289, 7742 opened receipt7750, Dismiss left 812×995+532×1 and the sole ledger. Exact return gave `L10_1_e_L10_2` at2598,1078; Commander page7644 offered7645/7646; Dismiss preserved the paid pair. Ordinary Save wrote 1892B schema16 SHA `5da0cc61…` with entry, origin start2400,1125, XY2598,1078, paid owner/ledger and L12=1/L13=1.
+Pre-change control: a detached worktree at pre-C341 HEAD `b39f15f57` (with the current uncommitted `cs_dialogue.py` needed to import) reached the paid cave `L21_2_e_L10_5` at1194,3046 and actual `walk_save_l21_2_position` refused `the l21_2 save requires both earned scalars` without creating a file. Log SHA `168e4424…`; worktree removed after the probe.
 
-Same panel one-read Load of pinned C272 `returned-a.json` installed 812×1000+532×1, empty ledger, committed L12=1 only and XY2598,1078. A valid paid copy changing only MON amount to4 refused at the named payment guard with unpaid display/XY/progress/no page, installed photo/markers and bytes unchanged. One-read Load of the new paid document restored 812×995+532×1, the ledger, both committed values, entry and XY. Open page7644 offered7645/7646; 7645 closed nonreward, retained the pair and wrote L12=2 with no item/request change.
+Observed: C340 paid schema16 opened actual page7644/7645, retained 812×995+532×1 and the sole ledger, then live `tg_exit_L10_5.scr` and `tg_exit_L21_2.scr` reached the cave entry. Four right steps reached1194,3046 with no repeat payment. Ordinary Save wrote 2728B schema21 SHA `5e085646…` with paid owner/ledger, L12=2/L13=1, entry, origin start2400,1125 and XY1194,3046.
 
-Artifact: `runs/c255-acq-20261120T234052Z-18952-483200/c340-shots/c340-paid.json` SHA `8635503f…`; document SHA `5da0cc61…`. Tests: C340 OK32.923s; C339+C338 OK14.977s.
+From `L10_5_e_L21_2`, one-read Load of pinned C335 installed unpaid XY1182,3046, 812×1000+532×1, empty ledger and L12=1/L13=1. A valid paid cave copy changing only MON amount to4 refused at `paid recipient is not MON_1_0_1=5` with live state/XY, exit selector, photo, markers/marker level and bytes unchanged. One-read Load of the paid cave restored 812×995+532×1, sole ledger and L12=2/L13=1 at1194,3046. Actual rows returned through `L10_5_e_L21_2` and `L10_1_e_L10_5`; Commander Go produced page7649 with 7650/7651, and 7651 closed with the paid pair intact, L12=1/L13=1, no item commands and no quest requests.
 
-Verification note: the older `test_zzzzzzzz_commander_progression` failed after 46.9s at a stale status wording assertion (`x=2400 y=1125` vs current `Journey restarted at 2400,1125`); no returned-state assertion failed, and C340 directly exercised the unchanged unpaid document.
+Artifact: `runs/c255-acq-20261120T235510Z-16856-830100/c341-shots/c341-paid-cave.json` SHA `222f121d…`; document SHA `5e085646…`. Tests: C341 OK25.405s; C335+C340 regression OK50.214s.
 
-Limits: PORT_ONLY generated/invoked Tk, same-process GUI only, full desktop foreground/pump envelope partial, no native commerce/world-save claim, paid admission binds the single observed map/ledger; optimization UNMEASURED.
+Limits: PORT_ONLY generated/invoked Tk, same-process GUI only, full desktop foreground/pump envelope partial, no native payment/world-save/generic debt claim, paid cave admission binds the single observed map/ledger; pre-change refusal is a background worktree prefix control, not a GUI screenshot; optimization UNMEASURED.
 <!-- /re-report -->

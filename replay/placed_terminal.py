@@ -2126,22 +2126,14 @@ class PlacedTerminalSession(PlacedSession):
                 or self.entry_point.get('direction') != 0):
             raise PlacedSessionRefused(
                 'the l21_2 save requires the exact L21_2_e_L10_5 entry')
-        committed = dict(self.committed or {})
-        if committed != {'L12_Colonel_povtor': 1.0,
-                         'L13_female1_povtor': 1.0}:
-            raise PlacedSessionRefused(
-                'the l21_2 save requires both earned scalars')
         if self.hero_owner is None:
             raise PlacedSessionRefused(
                 'the l21_2 save needs the earned Hero owner')
-        rows = sorted((item.item_reference, item.amount)
-                      for item in self.hero_owner.current_owner.items)
-        if rows != [(532, 1), (812, 1000)]:
-            raise PlacedSessionRefused(
-                'the l21_2 save requires exactly one 532x1 and one 812x1000 row')
-        if self.script_owners:
-            raise PlacedSessionRefused(
-                'the l21_2 checkpoint cannot carry script item moves')
+        try:
+            committed, script_owners = placed_checkpoint.l21_2_walk_state(
+                self.committed, self.hero_owner, self.script_owners)
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(str(exc)) from exc
         if getattr(self, 'quest_requests', None):
             raise PlacedSessionRefused(
                 'the l21_2 checkpoint cannot carry quest requests')
@@ -2167,7 +2159,7 @@ class PlacedTerminalSession(PlacedSession):
             target, identity, committed, self.hero_owner, walker, origin,
             self.journey_walk_resource_blobs(identity), self.session_values(),
             self.owner_evaluation_digest(), items, sdb,
-            script_owners=self.script_owners)
+            script_owners=script_owners)
 
     def walk_load_l21_2_position(self, path, payload=None, startup=False):
         """Install the closed cave visit after preparing l21_2 and its origin."""
@@ -2204,7 +2196,7 @@ class PlacedTerminalSession(PlacedSession):
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
         try:
-            committed, owner, walker, stored_origin = (
+            committed, owner, script_owners, walker, stored_origin = (
                 placed_checkpoint.decode_l21_2_walk_checkpoint(
                     payload, identity, blobs, self.session_values(),
                     self.owner_evaluation_digest(), items, sdb))
@@ -2237,7 +2229,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_start = [int(value) for value in stored_origin['start']]
         self.hero_owner = owner
         self.committed = committed
-        self.script_owners = {}
+        self.script_owners = dict(script_owners)
         self.quest_requests = []
         self.calculated_quests = None
         self.calculated_diary = None

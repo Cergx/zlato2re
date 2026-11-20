@@ -3256,6 +3256,36 @@ L21_2_ENTRY = {
 L21_2_DESTINATION = {'level': 'l21_2', 'target': [95, 338]}
 L21_2_COMMITTED = {'L12_Colonel_povtor': 1.0,
                    'L13_female1_povtor': 1.0}
+L21_2_PAID_COMMITTED = {'L12_Colonel_povtor': 2.0,
+                        'L13_female1_povtor': 1.0}
+L21_2_UNPAID_ROWS = [(532, 1), (812, 1000)]
+L21_2_PAID_ROWS = [(532, 1), (812, 995)]
+
+
+def l21_2_walk_state(committed, owner, ledger):
+    """Validate the earned unpaid cave or its observed paid continuation."""
+    block = _owner_committed_block(committed)
+    rows = sorted((item.item_reference, item.amount)
+                  for item in owner.current_owner.items)
+    ledger = dict(ledger or {})
+    if rows == L21_2_UNPAID_ROWS:
+        if ledger:
+            raise PlacedCheckpointError(
+                'unpaid l21_2 cave carries a recipient ledger')
+        if block != L21_2_COMMITTED:
+            raise PlacedCheckpointError(
+                'l21_2 committed state is not the earned scalar pair')
+        return block, {}
+    if rows == L21_2_PAID_ROWS:
+        _paid_l10_pair(owner, ledger)
+        if block != L21_2_PAID_COMMITTED:
+            raise PlacedCheckpointError(
+                'paid l21_2 committed state is not Colonel2 plus the P551 '
+                'scalar')
+        return block, ledger
+    raise PlacedCheckpointError(
+        'l21_2 checkpoint owner is neither 812x1000+532x1 unpaid nor '
+        '812x995+532x1 paid')
 
 
 def _l21_2_identity_block(identity):
@@ -3321,13 +3351,9 @@ def encode_l21_2_walk_checkpoint(identity, committed, owner, walker, origin,
                                  resource_blobs, session_values,
                                  evaluation_digest, items_pak, sdb_pak,
                                  script_owners=None):
-    if _owner_committed_block(committed) != L21_2_COMMITTED:
-        raise PlacedCheckpointError(
-            'l21_2 committed state is not the earned scalar pair')
-    _l21_2_owner(owner)
-    if _script_owners_block(script_owners or {}, sdb_pak):
-        raise PlacedCheckpointError(
-            'the l21_2 checkpoint cannot carry script-person item moves')
+    script_owners = _script_owners_block(script_owners or {}, sdb_pak)
+    committed, script_owners = l21_2_walk_state(
+        committed, owner, script_owners)
     document = {
         'schema': L21_2_WALK_SCHEMA,
         'profile': L21_2_WALK_PROFILE,
@@ -3339,7 +3365,7 @@ def encode_l21_2_walk_checkpoint(identity, committed, owner, walker, origin,
         'evaluation_sha256': _digest(evaluation_digest),
         'resource_sha256': resource_fingerprints(resource_blobs),
         'owner': _owner_block(owner, items_pak, sdb_pak),
-        'script_owners': _script_owners_block(script_owners or {}, sdb_pak),
+        'script_owners': script_owners,
         'walker': _l21_2_walker_block(walker),
     }
     return json.dumps(document, sort_keys=True,
@@ -3397,19 +3423,14 @@ def decode_l21_2_walk_checkpoint(payload, expected_identity, resource_blobs,
             raise PlacedCheckpointError(
                 'l21_2 session %r does not match this session' % key)
     committed = _owner_committed_block(document['committed'])
-    if committed != L21_2_COMMITTED:
-        raise PlacedCheckpointError(
-            'l21_2 committed state is not the earned scalar pair')
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
-    _l21_2_owner(owner)
     script_owners = _decode_script_owners_block(
         document['script_owners'], sdb_pak)
-    if script_owners:
-        raise PlacedCheckpointError(
-            'the l21_2 checkpoint cannot carry script-person item moves')
+    committed, script_owners = l21_2_walk_state(
+        committed, owner, script_owners)
     walker = _l21_2_walker_block(document['walker'])
     origin = _l21_2_origin_block(document['origin'])
-    return committed, owner, walker, origin
+    return committed, owner, script_owners, walker, origin
 
 
 def save_l21_2_walk_checkpoint(path, identity, committed, owner, walker,
