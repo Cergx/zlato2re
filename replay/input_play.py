@@ -5563,6 +5563,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'actor_rows': journey_panel.get('actor_rows'),
             'actor_error': journey_panel.get('actor_error'),
         }
+        before_goal = journey_panel.get('ground_goal')
+        window = journey_panel.get('window')
+        before_window_goal = getattr(window, 'ground_goal', None)
         exit_combo = journey_panel.get('exit_selector')
         actor_combo = journey_panel.get('actor_selector')
         before_exit_values = tuple(exit_combo['values']) if exit_combo else ()
@@ -5606,6 +5609,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 else:
                     setattr(session, key, value)
             journey_panel.update(before_selector_state)
+            journey_panel['ground_goal'] = before_goal
+            if window is not None:
+                window.ground_goal = before_window_goal
             set_exit_choice(before_choice)
             if exit_combo is not None:
                 exit_combo.configure(values=before_exit_values)
