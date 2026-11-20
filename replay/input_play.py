@@ -775,7 +775,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if (resume_checkpoint_path is not None
             and scene.name.casefold() == 'l1_3' and dialogue_pages
             and not port_only_mode):
-        from placed_checkpoint import (GUARDIAN_WALK_PROFILE,
+        from placed_checkpoint import (FAREWELL_WALK_PROFILE,
+                                       GUARDIAN_WALK_PROFILE,
                                        JOURNEY_WALK_PROFILE,
                                        PAID_L10_PROFILE,
                                        RETURNED_COMMANDER_PROFILE,
@@ -783,6 +784,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                        WALKER_COMPANION_PROFILE,
                                        document_profile, read_payload)
         if document_profile(read_payload(resume_checkpoint_path)) in (
+                FAREWELL_WALK_PROFILE,
                 JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE,
                 PAID_L10_PROFILE, RETURNED_COMMANDER_PROFILE,
                 RETURNED_JOURNEY_PROFILE, WALKER_COMPANION_PROFILE):
@@ -7366,6 +7368,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   and session._checkpoint_profile(require_owner=True)
                   == 'companion'):
                 size = session.walk_save_companion_position(path)
+            elif (session.level.casefold() == 'l1_3'
+                  and tuple(session.target) == (284, 68)
+                  and session._checkpoint_profile(require_owner=True)
+                  == 'farewell'):
+                size = session.walk_save_position(path)
             elif (session.level.casefold() == 'l10_1'
                   and tuple(session.target) == (210, 125)
                   and session.entry_point is not None
@@ -7418,7 +7425,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         before_window_goal = getattr(journey_panel.get('window'),
                                      'ground_goal', None)
         try:
-            from placed_checkpoint import (GUARDIAN_WALK_PROFILE,
+            from placed_checkpoint import (FAREWELL_WALK_PROFILE,
+                                           GUARDIAN_WALK_PROFILE,
                                            PAID_L10_PROFILE,
                                            RETURNED_COMMANDER_PROFILE,
                                            RETURNED_JOURNEY_PROFILE,
@@ -7428,7 +7436,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 profile = document_profile(read_payload(path))
             except Exception:
                 profile = None
-            if profile == GUARDIAN_WALK_PROFILE:
+            if profile == FAREWELL_WALK_PROFILE:
+                session.walk_load_position(path)
+            elif profile == GUARDIAN_WALK_PROFILE:
                 session.walk_load_guardian_position(path)
             elif profile == PAID_L10_PROFILE:
                 session.walk_load_paid_l10_position(path)
@@ -7478,14 +7488,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                 allow_tk=True)
             session.walk_enable()
             if journey_resume_path is not None:
-                from placed_checkpoint import (GUARDIAN_WALK_PROFILE,
+                from placed_checkpoint import (FAREWELL_WALK_PROFILE,
+                                               GUARDIAN_WALK_PROFILE,
                                                document_profile, read_payload)
                 from placed_checkpoint import (PAID_L10_PROFILE,
                                                RETURNED_COMMANDER_PROFILE,
                                                RETURNED_JOURNEY_PROFILE,
                                                WALKER_COMPANION_PROFILE)
                 profile = document_profile(read_payload(journey_resume_path))
-                if profile == GUARDIAN_WALK_PROFILE:
+                if profile == FAREWELL_WALK_PROFILE:
+                    session.walk_load_position(journey_resume_path)
+                elif profile == GUARDIAN_WALK_PROFILE:
                     session.walk_load_guardian_position(journey_resume_path)
                 elif profile == PAID_L10_PROFILE:
                     session.walk_load_paid_l10_position(journey_resume_path)
@@ -10318,14 +10331,15 @@ def main(argv=None):
     resume_journey = False
     if args.resume_checkpoint is not None:
         try:
-            from placed_checkpoint import (JOURNEY_WALK_PROFILE,
+            from placed_checkpoint import (FAREWELL_WALK_PROFILE,
+                                           JOURNEY_WALK_PROFILE,
                                            GUARDIAN_WALK_PROFILE,
                                            RETURNED_JOURNEY_PROFILE,
                                            document_profile, read_payload)
             resume_journey = document_profile(
                 read_payload(args.resume_checkpoint)) in (
-                    JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE,
-                    RETURNED_JOURNEY_PROFILE)
+                    FAREWELL_WALK_PROFILE, JOURNEY_WALK_PROFILE,
+                    GUARDIAN_WALK_PROFILE, RETURNED_JOURNEY_PROFILE)
         except Exception:
             resume_journey = False
     data = pak_data_dir()

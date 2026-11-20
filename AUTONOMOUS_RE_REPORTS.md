@@ -1,19 +1,19 @@
-<!-- re-reports {"cycle_id":"RE-C318","revision":1,"review_baseline":2191,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C319","revision":1,"review_baseline":2192,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C318 r1/G5/N3 — Calculated Journey Load during scheduled ground or actor motion.
-Baseline and review baseline 2191; first start 2192, review by 2194 before 2195.
-C317 r1 and its completed start/report are preserved verbatim in `reviews/archive/RE-C317/`.
+RE-C319 r1/G5/N3 — Calculated Journey save/resume after Kotar before first exit.
+Baseline and review baseline 2192; first start 2193, review by 2195 before 2196.
+C318 r1 and its completed start/report (late begin disclosed) are preserved verbatim in `reviews/archive/RE-C318/`.
 
-<!-- re-start {"iteration": 2192, "iteration_id": "Iteration2192", "cycle_id": "RE-C318", "started_utc": "2026-11-20T11:16:54.720972+00:00", "late_start": true} -->
+<!-- re-start {"iteration": 2193, "iteration_id": "Iteration2193", "cycle_id": "RE-C319", "started_utc": "2026-11-20T11:27:39.820673+00:00"} -->
 
-<!-- re-report {"iteration": 2192, "iteration_id": "Iteration2192", "cycle_id": "RE-C318", "outcome": "completed", "body_sha256": "701ccd244c26353ce824fc9707d323431d21f8537bb1ebb96a93caab4274b9f7"} -->
-# Iteration2192 — Moving ground and actor routes can Load
+<!-- re-report {"iteration": 2193, "iteration_id": "Iteration2193", "cycle_id": "RE-C319", "outcome": "completed", "body_sha256": "ac3bf8905cef3fa2a4c288738d32d863ac7f0bb2b89e69832c542d0408fbe583"} -->
+# Iteration2193 — Save after Kotar, resume, and take the first exit
 
-`journey_load` now permits an in-flight ground, actor or exit route. It stages the selected profile, clears both ground-goal slots before destination preparation, restores the session and goal on any refusal without a redraw, and retires the active token once only after successful preparation. Other motion kinds, stopped Load, open-page refusal and profile dispatch are unchanged.
+The shared calculated panel now dispatches the schema15 farewell walk profile: **Save journey** uses `walk_save_position` for earned `l1_3` target284,68; **Load journey** and panel startup use `walk_load_position`; and the graphical `--resume-checkpoint` gate plus resume-detection include `FAREWELL_WALK_PROFILE`. Existing profiles, open-page refusal and C318 moving-load behavior are unchanged.
 
-The old product refused a moving ground Load with the stop-route guard while the token remained MOVING (`c318-prefix.json` SHA `be67f1…`). With the repair, a long positive ground route was Loaded while MOVING: the injected real photo-constructor refusal restored the source Player/scene/XY, token/index/`after#2`, exact photo identity/RGBA, goal, five progress fields and checkpoint bytes; the same token then advanced on its own. Retrying while still moving loaded the file's `[3846,583]`, stopped the old token with reason `loaded` and cleared its pending ID and both goals. A moving actor Go Load likewise loaded `[3846,583]` page-free with the old ID removed. From that loaded state the ordinary Priest marker/Go opened5224 and offered568 closed with earned owner/overrides/requests/diary/rows and bracelet1019/1 preserved.
+Before the repair, saving the earned moved `l1_3` position3342,643 fell through to the `l1_2` writer and refused without a file (`c319-prefix.json` SHA `9a6515f3…`). After the repair it wrote a 2183-byte schema15 farewell document at3342,643 (SHA `77c0223a…`). After Restart to3354,643/unearned, a real photo-constructor refusal during Load left the receiver, frame and file unchanged; the same-path retry restored the saved XY and earned owner/diary/bracelet. A fresh `input_play.main --play l1_3 --resume-checkpoint <same file>` flow opened the normal panel at saved3342,643 with owner, diary root482 and bracelet1019×1; the actual packaged Take reached `L1_2_e_L1_3`, and the real Priest marker played5224→568 with progress and a single bracelet before and after.
 
-Late begin disclosed: implementation/test preceded `begin --iteration 2192`, recorded before finish. Artifact `c318-moving-load.json` SHA `6d9db3e7…`; run OK attempt1 wall33.6 s. The prior moving-ground conflict test was migrated to the focused C318 contract. PORT_ONLY; generated gated Tk events. Optimization UNMEASURED.
+Artifacts `c319-save-load.json` SHA `e4b49b5c…` and `c319-graphical-resume.json` SHA `e82d29d5…`; runs13.3 s/25.6 s. PORT_ONLY; generated gated Tk events. Optimization UNMEASURED.
 <!-- /re-report -->

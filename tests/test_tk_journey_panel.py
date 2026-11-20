@@ -15122,6 +15122,487 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c319_farewell_save_load(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageTk
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+
+        _probe_gate(self, 'before C319 farewell save/load')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        save_path = os.path.join(out_dir, 'c319-farewell.journey')
+        if os.path.exists(save_path):
+            os.remove(save_path)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C319 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C319 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def set_path():
+                entry = find_entries(panel)[0]
+                entry.delete(0, 'end')
+                entry.insert(0, save_path)
+                panel.update()
+
+            def move_ground():
+                label = panel.winfo_children()[0]
+                session = created[0]
+                cell = (session.walker.x // 12, session.walker.y // 9)
+                for radius in range(2, 9):
+                    for dx, dy in ((radius, 0), (0, radius),
+                                   (-radius, 0), (0, -radius),
+                                   (radius, radius), (-radius, radius),
+                                   (radius, -radius), (-radius, -radius)):
+                        cx, cy = cell[0] + dx, cell[1] + dy
+                        wx, wy = cx * 12 + 6, cy * 9 + 4
+                        ix, iy = wx // 5, wy // 5
+                        if (ix < 12 or iy < 12
+                                or ix >= label.image.width() - 12
+                                or iy >= label.image.height() - 12):
+                            continue
+                        if any(item['box'][0] <= ix <= item['box'][2]
+                               and item['box'][1] <= iy <= item['box'][3]
+                               for item in panel.journey_markers):
+                            continue
+                        if session.walker.blocked(wx, wy):
+                            continue
+                        ox = max(0, (label.winfo_width()
+                                     - label.image.width()) // 2)
+                        oy = max(0, (label.winfo_height()
+                                     - label.image.height()) // 2)
+                        gate('before C319 ground move')
+                        label.event_generate('<Button-1>',
+                                             x=ox + ix, y=oy + iy)
+                        panel.update()
+                        motion = getattr(panel, 'journey_motion', None) or {}
+                        if (motion.get('state') == 'MOVING'
+                                and motion.get('kind') == 'ground'):
+                            deadline = time.monotonic() + 30.0
+                            while (time.monotonic() < deadline
+                                   and motion.get('index', 0) < 1):
+                                panel.update()
+                                time.sleep(0.02)
+                            if motion.get('index', 0) > 0:
+                                return
+                self.fail('no ground route: %s' % status())
+
+            # Earn Kotar, move, and save the schema15 farewell profile.
+            gate('before C319 Kotar')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            wait_page(16546)
+            for key in (13649, 15021, 13699):
+                pick(key)
+            self.assertIsNone(created[0].view)
+            move_ground()
+            act('Stop')
+            saved_xy = [created[0].walker.x, created[0].walker.y]
+            earned = progress()
+            set_path()
+            act('Save journey')
+            save_status = status()
+            if os.environ.get('C319_PREFIX') == '1':
+                prefix = {'status': save_status,
+                          'file_exists': os.path.exists(save_path),
+                          'level': created[0].level,
+                          'xy': saved_xy,
+                          'progress': earned}
+                with open(os.path.join(out_dir, 'c319-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(prefix, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+            self.assertIn('Journey saved', save_status)
+            self.assertTrue(os.path.exists(save_path))
+            saved_bytes = open(save_path, 'rb').read()
+            doc = placed_checkpoint.read_payload(save_path)
+            self.assertEqual(placed_checkpoint.document_profile(doc),
+                             placed_checkpoint.FAREWELL_WALK_PROFILE)
+            self.assertEqual(json.loads(doc)['walker']['x'], saved_xy[0])
+            self.assertEqual(json.loads(doc)['walker']['y'], saved_xy[1])
+
+            # Restart to unearned state, then refuse Load frame preparation.
+            act('Restart')
+            self.assertEqual(created[0].level, 'l1_3')
+            reset = progress()
+            self.assertNotEqual(reset.get('current_owner'),
+                                earned.get('current_owner'))
+            set_path()
+            frame_before = panel.winfo_children()[0].image
+            fault = {'count': 0}
+            real_photo = ImageTk.PhotoImage
+
+            def fail_load_photo(*args, **kwargs):
+                if fault['count'] == 0:
+                    fault['count'] += 1
+                    ImageTk.PhotoImage = real_photo
+                    raise RuntimeError('injected C319 Load photo refusal')
+                return real_photo(*args, **kwargs)
+
+            gate('before C319 Load fault')
+            before = {'xy': [created[0].walker.x, created[0].walker.y],
+                      'progress': progress(),
+                      'level': created[0].level}
+            ImageTk.PhotoImage = fail_load_photo
+            try:
+                act('Load journey')
+            finally:
+                ImageTk.PhotoImage = real_photo
+            self.assertEqual(fault['count'], 1)
+            fault_status = status()
+            self.assertIn('Journey load refused', fault_status)
+            self.assertIn('injected C319 Load photo refusal', fault_status)
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             before['xy'])
+            self.assertEqual(created[0].level, before['level'])
+            self.assertIs(panel.winfo_children()[0].image, frame_before)
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(progress().get(key),
+                                 before['progress'].get(key), key)
+            self.assertEqual(open(save_path, 'rb').read(), saved_bytes)
+
+            # Same-path retry restores the saved earned position.
+            gate('before C319 Load retry')
+            act('Load journey')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             saved_xy)
+            self.assertEqual(created[0].level, 'l1_3')
+            self.assertIsNone(created[0].view)
+            loaded = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(loaded.get(key), earned.get(key), key)
+            bracelets = [row for row in created[0]._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+
+            artifact = {
+                'save_status': save_status,
+                'save_xy': saved_xy,
+                'save_profile': placed_checkpoint.FAREWELL_WALK_PROFILE,
+                'save_sha256': __import__('hashlib').sha256(
+                    saved_bytes).hexdigest(),
+                'save_path': save_path,
+                'restart_xy': before['xy'],
+                'refusal_status': fault_status,
+                'refusal_receiver_unchanged': True,
+                'load_xy': saved_xy,
+                'load_progress_preserved': True,
+                'bracelet': [1019, 1],
+            }
+            with open(os.path.join(out_dir, 'c319-save-load.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
+    def test_zzzzzzzzzzzzzz_c319_graphical_resume(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+
+        path = os.environ.get('C319_SAVE_PATH')
+        if not path or not os.path.exists(path):
+            self.skipTest('C319_SAVE_PATH is not set')
+        _probe_gate(self, 'before C319 graphical resume')
+        saved_bytes = open(path, 'rb').read()
+        profile = placed_checkpoint.document_profile(saved_bytes)
+        self.assertEqual(profile, placed_checkpoint.FAREWELL_WALK_PROFILE)
+        saved_walker = json.loads(saved_bytes)['walker']
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C319 resumed journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+            session = created[0]
+            self.assertEqual(session.level, 'l1_3')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [saved_walker['x'], saved_walker['y']])
+            self.assertIsNone(session.view)
+
+            def progress():
+                stream = io.StringIO()
+                session.print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def wait_level(level, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while (time.monotonic() < deadline
+                       and session.level != level):
+                    panel.update()
+                    time.sleep(0.02)
+                if session.level != level:
+                    self.fail('level %r not reached: %r'
+                              % (level, _journey_status(panel)))
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (session.view is not None
+                            and session.view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r'
+                          % (page, _journey_status(panel)))
+
+            def pick(key):
+                keys = list(session.view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C319 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            resumed = progress()
+            bracelets = [row for row in session._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+            self.assertEqual(session.calculated_diary.roots[0].key, 482)
+
+            gate('before C319 resumed exit')
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            act('Take selected exit')
+            wait_level('l1_2')
+            self.assertIsNone(session.view)
+            arrival = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(arrival.get(key), resumed.get(key), key)
+            self.assertEqual(session.calculated_diary.roots[0].key, 482)
+            bracelets = [row for row in session._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+
+            gate('before C319 resumed priest')
+            _choose_actor(panel, 'P741_priest1')
+            act('Go to selected actor')
+            wait_page(5224)
+            pick(568)
+            self.assertIsNone(session.view)
+            after = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(after.get(key), resumed.get(key), key)
+            bracelets = [row for row in session._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+
+            artifact = {
+                'save_path': path,
+                'save_sha256': __import__('hashlib').sha256(
+                    saved_bytes).hexdigest(),
+                'profile': profile,
+                'resumed_xy': [saved_walker['x'], saved_walker['y']],
+                'resumed_owner': resumed.get('current_owner'),
+                'resumed_diary': 482,
+                'bracelet_before': [1019, 1],
+                'destination_level': session.level,
+                'entry_token': 'L1_2_e_L1_3',
+                'priest_page': 5224,
+                'priest_reply': 568,
+                'progress_preserved': True,
+                'bracelet_after': [1019, 1],
+            }
+            out_dir = os.path.join(_acquisition(), 'save-shots')
+            os.makedirs(out_dir, exist_ok=True)
+            with open(os.path.join(out_dir, 'c319-graphical-resume.json'),
+                      'w', encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.main([
+                            '--play', 'l1_3',
+                            '--resume-checkpoint', path])
+        finally:
+            tkinter.Tk.mainloop = original
+        self.assertEqual(len(created), 1)
+
 class TestJourneyExitPlanner(unittest.TestCase):
     def _session(self, blocked, x=0, y=0):
         from placed_session import PlacedSession
