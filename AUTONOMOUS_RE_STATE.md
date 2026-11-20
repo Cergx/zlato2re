@@ -9,10 +9,11 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2196
-- Current NEXT: **RE-C321 r1/G5/N3 — first2196 achieved, review by2198: one bounded checkpoint snapshot now feeds held Load and graphical resume dispatch/install (PORT_ONLY).**
+- Current NEXT: **RE-C322 r1/G5/N3 — next2197, review by2199: scope schema15 startup restore and its default checkpoint path to the matching Journey launcher so commander and Zemfira routes remain playable (PORT_ONLY).**
 - Iteration record: **Iteration2194 COMPLETED (RE-C320 r1/G5; cycle1/10; late begin disclosed).** Forward l1_2 Load of pre-exit l1_3 save; photo refusal retained receiver, retry origin, packaged exit/Priest replay. PORT_ONLY.
 - Iteration record: **Iteration2195 COMPLETED (RE-C320 r2/G5; cycle2/10; late begin disclosed).** Refused Restart preserves absent forward origin; subsequent Load/retry and exit/Priest replay work. PORT_ONLY.
-- Iteration record: **RE-C321 r1 started (iteration2196).** One-read payload through Load/graphical dispatch; prefix/held/graphical evidence recorded. Review pending.
+- Iteration record: **RE-C321 CLOSED PARTIAL (PORT_ONLY; iteration2196; reporter acknowledged).** One-read Load/graphical snapshot works; raw-byte/guard detail partial. Successor C322 activated.
+- Iteration record: **Iteration2196 COMPLETED (RE-C321 r1/G5; cycle1/10).** One-read checkpoint payload. PORT_ONLY.
 - Iteration record: **RE-C320 CLOSED PARTIAL (PORT_ONLY; iterations2194–2195, late both; reporter acknowledged).** Forward/rejected-Restart Load works; partial observation gaps. Successor C321 activated.
 - Iteration record: **RE-C319 CLOSED PARTIAL (PORT_ONLY; iteration2193; reporter acknowledged).** Schema15 journey Save/Load/resume works; detail partial. Successor C320 activated.
 - Iteration record: **Iteration2193 COMPLETED (RE-C319 r1/G5; cycle1/10).** Schema15 journey Save/Load/resume. PORT_ONLY.

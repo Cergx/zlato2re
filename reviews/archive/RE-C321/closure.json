@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C321",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2195,
+  "review_baseline": 2195,
+  "review_budget": 3,
+  "iteration_range": [2196, 2196],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2196],
+  "final_interval_iteration_ids": [2196],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2196": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: calculated schema15 Load and first graphical resume install the snapshot they read, not the replacement left on disk. Old Load read twice and silently installed B; fixed held and graphical each observe one read and install A. Separate held/fresh graphical invocations install B; packaged Take and Priest 5224/568 retain bracelet 1019x1. Original byte-echo and named guard observations remain incomplete.",
+  "criteria": {
+    "1": "Supported: real schema15 Save twice, two distinct stopped positions, real old Load after a one-shot path replacement installs B from the second read.",
+    "2": "Partial: one read to A and separate Load to B; earned owner/scalars/requests/diary joined at A; actual Take/Priest retains one bracelet. Open-page zero-read and bad-input panel retention not separately exercised in C321.",
+    "3": "Partial: real graphical argv through gated Tk to A, fresh in-process invocation to B. No raw product byte echo or mismatched valid-origin control; strict gates/direct-path default source-inspected. Other profiles still use path-based installers."
+  },
+  "limits": "Controlled file replacement, generated/invoked Tk, no physical input or native/captured/world-save parity. No new schema/progression. Wall-clock optimization UNMEASURED. No proof-only extension.",
+  "review_path": "reviews/review-RE-C321.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C321/task-plan-r1.md", "sha256": "d5f44226e5c8af7a32b97680b26ccb61c99a903b0317e95cf69813d81bf156b6"},
+    {"kind": "reports", "path": "reviews/archive/RE-C321/iteration-reports.md", "sha256": "1ecc93f9865c66b2fd2ad0a3e1c1f0135930112965fc06a2407a44fe979fa4e8"}
+  ],
+  "successor": {"cycle_id": "RE-C322", "revision": 1, "baseline_iteration": 2196, "N": 3, "type": "Context-bound calculated Journey resume"}
+}
