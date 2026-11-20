@@ -1,13 +1,13 @@
-<!-- re-reports {"cycle_id":"RE-C335","revision":1,"review_baseline":2214,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C336","revision":1,"review_baseline":2215,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C335 r1/G5/N4 — Save and resume exploration inside l21_2.
-Cycle and review baseline 2214; next 2215, review by 2218 before 2219.
-The closed C334 reports are archived verbatim in `reviews/archive/RE-C334/iteration-reports.md`.
+RE-C336 r1/G4/N4 — Walk from the restored cave to its authored exit.
+Cycle and review baseline 2215; next 2216, review by 2219 before 2220.
+The closed C335 reports are archived verbatim in `reviews/archive/RE-C335/iteration-reports.md`.
 
-<!-- re-start {"iteration": 2215, "iteration_id": "Iteration2215", "cycle_id": "RE-C335", "started_utc": "2026-11-20T22:17:22.924588+00:00"} -->
+<!-- re-start {"iteration": 2216, "iteration_id": "Iteration2216", "cycle_id": "RE-C336", "started_utc": "2026-11-20T22:30:07.089181+00:00"} -->
 
-<!-- re-report {"iteration": 2215, "iteration_id": "Iteration2215", "cycle_id": "RE-C335", "outcome": "completed", "body_sha256": "17090e7e32fb68715ee742fcf525b0cb8f0f9059521042e8a84d6dbb4901413d"} -->
-C335 bounded l21_2 cave checkpoint. Pre-change fallback refused l1_2 requirement. Added schema21 save after real walk to1182,3046; 2684B SHA99b4282b entry L21_2_e_L10_5, origin l10_1@210,125, owner532/812, both scalars. Held load and same-process graphical resume installed cave@1182,3046 and returned L10_5_e_L21_2@510,436; wrong-entry copy refused unchanged. Fresh PID loader consumed same bytes and returned. Test18.7s; C334+C335 32.9s; artifact ee7a22de.
+<!-- re-report {"iteration": 2216, "iteration_id": "Iteration2216", "cycle_id": "RE-C336", "outcome": "completed", "body_sha256": "f137139187ac985b65d7ae264a2b0fb9cf3e03f4df73e981b273a78173237bad"} -->
+C336 cave exit approach. Finish now validates arrived Player point and uses it for handoff, not representative. Start cave1182,3046; first Approach walked12 to active1122,3130; injected mask read failure retained endpoint/selection/progress no handoff; same Approach retried and handed off once with player_point hit. Offmask0,0 outside; representative1125,3128 differed. Arrived L10_5_e_L21_2@510,436 then onward L10_1_e_L10_5@174,1282; owner532/812 and scalars intact. Test21.5s; artifact c3405089.
 <!-- /re-report -->

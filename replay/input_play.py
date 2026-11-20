@@ -6675,11 +6675,41 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'walk_scene': session.walk_scene,
             'walker': session.walker,
         })
+        arrived = [session.walker.x, session.walker.y]
+        try:
+            arrived_point = session.exit_point(
+                exit_choice['script'], arrived[0], arrived[1])
+        except Exception as exc:
+            motion['state'] = 'STOPPED'
+            motion['after_id'] = None
+            motion['reason'] = 'arrival mask read refused: %s' % exc
+            motion.setdefault('events', []).append({
+                'event': 'arrival_mask_refused', 'stage': 'arrival_point',
+                'index': motion.get('index', 0), 'level': session.level,
+                'xy': arrived, 'error': str(exc)})
+            journey_panel['status'].configure(
+                text='Journey exit approach (PORT_ONLY) stopped at %s '
+                'x=%d y=%d: arrival mask read refused: %s; the source '
+                'endpoint is retained and the same exit can be approached '
+                'again' % (session.level, arrived[0], arrived[1], exc))
+            return False
+        if arrived_point.get('status') != 'hit':
+            motion['state'] = 'STOPPED'
+            motion['after_id'] = None
+            motion['reason'] = ('arrived player point %s is %s, not an active '
+                                'mask pixel' % (arrived,
+                                                arrived_point.get('status')))
+            motion.setdefault('events', []).append({
+                'event': 'arrival_point_refused', 'stage': 'arrival_point',
+                'index': motion.get('index', 0), 'level': session.level,
+                'xy': arrived, 'status': arrived_point.get('status')})
+            journey_panel['status'].configure(
+                text='Journey exit approach (PORT_ONLY) refused arrival: %s'
+                % motion['reason'])
+            return False
         try:
             session.walk_exit_select(exit_choice['script'],
-                                     int(exit_choice['point'][0]),
-                                     int(exit_choice['point'][1]),
-                                     io.StringIO())
+                                     arrived[0], arrived[1], io.StringIO())
         except Exception as exc:
             motion['state'] = 'STOPPED'
             motion['after_id'] = None
@@ -6712,7 +6742,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         motion.setdefault('events', []).append({
             'event': 'exit_handoff', 'target': exit_choice.get('target'),
             'level': session.level,
-            'xy': [session.walker.x, session.walker.y]})
+            'xy': [session.walker.x, session.walker.y],
+            'player_point': arrived,
+            'player_point_status': arrived_point.get('status')})
         journey_panel['ground_goal'] = None
         journey_panel['window'].ground_goal = None
         journey_panel['status'].configure(

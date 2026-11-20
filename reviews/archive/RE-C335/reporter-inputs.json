@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C335",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and the transition, align STATE and activate C336. Supply fresh parent-clock recorded_utc; acknowledge the verified C335 result before begin 2216.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C335.md",
+      "sha256": "59858c43ba4c085c56df527e96e3bf531dca59bebc09f722aaf840f47ac055b2"
+    },
+    {
+      "path": "reviews/archive/RE-C335/task-plan-r1.md",
+      "sha256": "ac2be11f395108db88ec9698f4ff7f5492cf4a5943d105ca58cccb81bc66668b"
+    },
+    {
+      "path": "reviews/archive/RE-C335/iteration-reports.md",
+      "sha256": "9f8f2a0970032d7096f1c4b815bd5e12a6648c0e9b650e6c581590aa2d9891d6"
+    },
+    {
+      "path": "reviews/archive/RE-C335/closure.json",
+      "sha256": "2dd529782e78deab7161b7846566965a63ba3b5400831263a15bfa9697667728"
+    },
+    {
+      "path": "evidence/product-iteration-2215.json",
+      "sha256": "0b817ac43128cba14d47b7f528515392f437a17c6e3740d3bf76fe4cad70f9cc"
+    },
+    {
+      "path": "runs/iteration2215-c335/prechange-save.json",
+      "sha256": "cba463cc94ba85349c12f8a6c0f48d091192ea22a61c927c20fbfe3081ca7bcd"
+    },
+    {
+      "path": "runs/c255-acq-20261120T221954Z-22096-782300/c335-shots/c335-route.json",
+      "sha256": "ee7a22defe17501e946a4d2fef7976c3bedecaa2cf6851df0b94e263c14f5174"
+    },
+    {
+      "path": "runs/c255-acq-20261120T221954Z-22096-782300/c335-shots/c335-cave.journey",
+      "sha256": "99b4282bf22de690aad73ea2a39ab75c76d7b4c4616ad3076a75dbe906e60a84"
+    },
+    {
+      "path": "runs/iteration2215-c335/separate-process.json",
+      "sha256": "d4b7a3f8be6a8a1713e01d388051a8b0e39759f677bc0909fbd21877c52360e2"
+    }
+  ],
+  "required_report_content": [
+    "RE-C335 r1 closed PARTIAL (PORT_ONLY); iteration 2215, one completed start/report (interval 1/4, cycle 1/10); G5 and the project remain incomplete. Link the final review.",
+    "Previous cave Save refused and wrote nothing. Walking, then Save now makes the exact reached l21_2 position (1182,3046) durable as schema21, with exact cave entry, Commander origin, sword 532×1, 812×1000 and both scalars; no schema20 migration.",
+    "Held Load and a separate in-process graphical Commander invocation restore the cave and take the live return to l10_5 (510,436) with carried progress. Separate process verified the session loader and same bytes, not a separate GUI.",
+    "A wrong-entry copy reaches the identity refusal, keeps inspected source and wrong-copy bytes, then valid Load works in the same panel. Full desktop safety, refusal frame/selector and valid-file-byte joins unverified. Generated/invoked Tk, not physical/native/captured or general world save; no speedup measured, no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C335-to-RE-C336.json"
+}

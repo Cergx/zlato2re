@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C335",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2214,
+  "review_baseline": 2214,
+  "review_budget": 4,
+  "iteration_range": [2215, 2215],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2215],
+  "final_interval_iteration_ids": [2215],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2215": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: schema21 saves the actual walked cave position; held Load, in-process graphical startup and a separate process session loader restore and return with earned progress. Wrong-entry refusal is bounded; original full desktop and presentation/file requirements are incomplete.",
+  "criteria": {
+    "1": "Supported in generated/invoked Tk: schema21 saves at (1182,3046) after walking from L21_2_e_L10_5, with the exact Commander origin, owner rows and two scalars.",
+    "2": "Supported at exercised scope: held Load and distinct same-process graphical invocation from the earned document restore the cave and return to L10_5_e_L21_2 at (510,436). Separate PID proves the session loader, not GUI; per-reader product hashes are not observed by the Tk test.",
+    "3": "Partial: reached wrong-entry identity refusal retains the inspected source and wrong-copy bytes; same panel loads the valid path. Pre/post frame and selector equality, valid-file bytes across refusal and full desktop gates are not established."
+  },
+  "limits": "No fresh-process GUI, physical/native/captured parity, arbitrary cave admission, new edge, return-side profile, world save, D551, quest progression or measured optimization. G5 remains partial.",
+  "review_path": "reviews/review-RE-C335.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C335/task-plan-r1.md", "sha256": "ac2be11f395108db88ec9698f4ff7f5492cf4a5943d105ca58cccb81bc66668b"},
+    {"kind": "reports", "path": "reviews/archive/RE-C335/iteration-reports.md", "sha256": "9f8f2a0970032d7096f1c4b815bd5e12a6648c0e9b650e6c581590aa2d9891d6"}
+  ],
+  "successor": {"cycle_id": "RE-C336", "revision": 1, "baseline_iteration": 2215, "N": 4, "type": "Connected Journey travel integration", "global_milestone": "G4"}
+}

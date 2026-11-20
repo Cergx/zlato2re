@@ -1,0 +1,32 @@
+{
+ "iteration": 2216,
+ "cycle_id": "RE-C336",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T22:36:20Z",
+ "state_integrity": {"recorded_at_iteration": 2216},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/input_play.py", "tests/test_tk_journey_panel.py"],
+ "implementation": "journey_finish_exit now reads the arrived Player point, refuses a non-hit/read failure before handoff, and passes that arrived XY (not the representative mask point) into walk_exit_select. Off-mask status is checked in the consumer. No admission/schema change.",
+ "observed": {
+  "start": "Cave checkpoint 99b4282b installed l21_2 at1182,3046, entry L21_2_e_L10_5, owner532x1+812x1000, both scalars.",
+  "approach": "Selected live tg_exit_L10_5.scr row target L10_5 entry L10_5_e_L21_2@42,48. First Approach walked 12 cardinal steps to active Player point1122,3130 (representative1125,3128). Injected arrival mask read failure stopped with source endpoint1122,3130, same selection/identity/owner/scalars and no exit_handoff. Retry same Approach from the retained endpoint handed off once with player_point1122,3130 status hit.",
+  "control": "Off-mask point0,0 on the same script was outside; handoff used Player XY1122,3130, not representative1125,3128.",
+  "continuation": "Arrived L10_5_e_L21_2 at510,436 marker l10_5 no page; live tg_exit_L10_1.scr then reached L10_1_e_L10_5 at174,1282. Owner532x1+812x1000 and both scalars intact across approach/handoff/onward."
+ },
+ "artifact": {
+  "path": "runs/c255-acq-20261120T223344Z-12988-221600/c336-shots/c336-exit.json",
+  "sha256": "c3405089745d1f3155c9df4f6cd898315c4337484494c0548fa2e8498bee4499",
+  "frames": {"refused": "fbf24d38db761c3310c039bb54fa37c168cad8a36e772fe14feb489bd7774ee0",
+             "handoff": "f416f87c1ab211a14c006611bc8e26ddac1caadc08d0e03ac9ef3a44a0936e41"},
+  "preflight_path": "runs/iteration2214-c334/preflight.json",
+  "preflight_sha256": "0dd79e5acbe75e438f833f4d0b94dbf5a3a62bfcd7feaae262c9a0d520568c15"
+ },
+ "tests": {"c336": "OK 21.486s wall22.1s; positive 12-step Player walk, mask-read refusal/retry, player-point handoff, onward l10_1"},
+ "acceptance": {
+  "1": "Approach presented a positive source walk and handed off exactly once only after arrived Player XY1122,3130 passed active mask/footprint checks; installed L10_5_e_L21_2@510,436",
+  "2": "Reached mask-read refusal retained source endpoint/selection/progress with no handoff; same Approach retried; off-mask0,0 outside distinguishes arrived point from representative",
+  "3": "Onward live tg_exit_L10_1.scr reached L10_1_e_L10_5@174,1282 with exact owner rows and both scalars"
+ },
+ "limits": ["PORT_ONLY movement-to-exit integration; no native trigger timing/collision parity; full desktop foreground/pump envelope partial; no arbitrary travel, new edge, checkpoint change, actor/quest behavior or measured optimization."]
+}

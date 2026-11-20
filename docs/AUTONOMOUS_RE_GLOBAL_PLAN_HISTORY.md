@@ -1,3 +1,33 @@
+# 2026-11-21 — RE-C335 r1 closed PARTIAL; RE-C336 selected
+
+One canonical completed start/report at 2215, cycle and review baseline
+2214, interval 1/4, cycle 1/10, no failed/interrupted start. The previous
+cave Save fallback refused the l1_2 requirement and wrote nothing.
+The ordinary generated cave walk reaches `(1182,3046)` and Save writes
+2684 bytes of schema21 (`99b4282b…`) with the exact cave entry, Commander
+origin, `532×1`, `812×1000` and both earned scalars. Held Load from
+l10_5 and separate same-process graphical resume install the cave
+and return via the live row to `L10_5_e_L21_2` at `(510,436)`.
+PID15664 matched the writer digest and route via the session loader,
+not a separate-process GUI. No schema20 migration.
+
+Wrong-entry Load reaches the identity diagnostic, retains inspected
+source and wrong file bytes, then valid Load works in the same panel.
+Before/after frame/selector and valid-file byte comparisons are
+missing. C334's desktop limitations recur: generated/invoked Tk,
+precheck focus/pump and desktop rectangle capture. No physical,
+native/captured or generic save parity, new travel or measured
+optimization. G5 and the project remain incomplete.
+
+C336 r1/G4/N4 (baseline/review baseline 2215, next 2216, review by 2219)
+binds a distinct scheduled departure: walk from resumed l21_2 to a
+clear active point of the real return mask, revalidate actual arrived
+XY, and continue via the existing l10_5→l10_1 exit. If the bounded
+geometry fails, retain the blocker; no Take substitution, new schema
+or replay of C335 proof. Review `reviews/review-RE-C335.md`; final plan,
+reports, closure and reporter inputs under `reviews/archive/RE-C335/`;
+transition `reviews/transitions/RE-C335-to-RE-C336.json`.
+
 # 2026-11-21 — RE-C334 r1 closed PARTIAL; RE-C335 selected
 
 One canonical completed start/report at 2214, cycle and review baseline
