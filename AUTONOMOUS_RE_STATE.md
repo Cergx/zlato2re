@@ -9,7 +9,7 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2186
-- Current NEXT: **RE-C316 r1/G2/N3 — iteration2186 COMPLETED: B initial timer refusal retains A token/after#2/goal/frame (A patch13 B0), no callback; A advances; same B retry from A replaces route to3834,583 one advance, Priest5224/568 progress. Fixed39.8s; prefix9daf?acba1139. Review by2188. PORT_ONLY.**
+- Current NEXT: **RE-C316 r1/G2/N3 — iteration2186 COMPLETED: B initial timer refusal retains A token/after#2/goal/frame (A patch13 B0), no callback; A advances; same B retry from A replaces route to3834,583 one advance, Priest5224/568 progress. Fixed39.8s; prefixacba1139. Review by2188. PORT_ONLY.**
 - Iteration record: **Iteration2186 COMPLETED (RE-C316 r1/G2; cycle1/10).** Ground retarget refusal. PORT_ONLY.
 - Iteration record: **RE-C315 CLOSED PARTIAL (PORT_ONLY; iteration2185; reporter acknowledged).** Stopped goal recovery works; detail partial. Successor C316 activated.
 - Iteration record: **Iteration2185 COMPLETED (RE-C315 r1/G4; cycle1/10).** Stopped ground goal lifetime. PORT_ONLY.
