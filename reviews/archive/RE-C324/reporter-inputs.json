@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C324",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C325. Dispatch one C324 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2203.",
+  "inputs": [
+    {"path": "reviews/review-RE-C324.md", "sha256": "2c1ec08e2dda5bbb29514df9f5c286e5e552b7fc2b8441b3c804a797896d9a6a"},
+    {"path": "reviews/archive/RE-C324/task-plan-r4.md", "sha256": "182500fc7937001e889dd1070cf67824dc9bef3e706c32cd451459beabbb070e"},
+    {"path": "reviews/archive/RE-C324/iteration-reports.md", "sha256": "4156fbe8fdf31affbd2a039af82c3d3b85ea0fd8ec971884a8953920f7f9f7ca"},
+    {"path": "reviews/archive/RE-C324/closure.json", "sha256": "889ee73c3d839a9853ffdf78ea89ed5331efa22cf39c2e90ee24229abbbb11f2"},
+    {"path": "evidence/product-iteration-2201.json", "sha256": "52269f6267a24c89a63f0d0bb5114ec868d51ea1ecf21f7cc92ed36dea265e0b"},
+    {"path": "evidence/product-iteration-2202.json", "sha256": "1fd8e6235dd8a519a903018877cc544833803ccc6fb7b91e52f5f61bb12fc506"},
+    {"path": "runs/c255-acq-20261120T174217Z-11424-424400/save-shots/c324-forward-prefix.json", "sha256": "27bb7d1889810e18a1e18900cea289b37f6283f3778538918834390764752d40"},
+    {"path": "runs/c255-acq-20261120T175235Z-20192-223400/save-shots/c324-route.json", "sha256": "910187e9d6751bd7b08abe395aea327c4484369671d5a7b4f286dd9fb07b4065"},
+    {"path": "runs/c255-acq-20261120T180135Z-17432-805400/save-shots/c324-startup-chapters.json", "sha256": "42f506cecd411c4d83d21ebe8e7da27b2a88ddf17c6496dc7b45665c0253e812"}
+  ],
+  "required_report_content": [
+    "RE-C324 r4 CLOSED PARTIAL PORT_ONLY at 2199–2202: three partial iterations and one completed, not full cycle acceptance. Old held forward Load read twice and reported success at B where the walker already stood; fixed held forward restores A and separately B. Held returned A/B restores distinct positions; held guardian invocation at unchanged XY does not distinguish an install. Do not claim one product read for held guardian or held returned.",
+    "All three graphical chapter entries publish with one observed read each. Returned startup selects A with same-entry B on disk; no separate B startup. Forward and guardian startup use intact saves. Forward offers Priest 5224/568 then reaches l1_1; guardian returns to L1_2_e_L1_1; the held returned Priest reply closes.",
+    "Exact returned bytes and full progress joins absent. PORT_ONLY, no native/captured or world-save claim. Payload repair landed in 2199, 2202 verification only, no new story progression. Optimization unmeasured. Cite final review."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C324-to-RE-C325.json"
+}

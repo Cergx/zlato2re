@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C324",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2198,
+  "old_review_baseline": 2200,
+  "old_review_budget": 1,
+  "review_baseline": 2201,
+  "review_budget": 1,
+  "iteration_range": [2199, 2201],
+  "interval_iterations": [2201],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2199, 2200, 2201],
+  "outcomes": {"2199": "partial", "2200": "partial", "2201": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Forward and guardian graphical startup remain unexercised; retained earned files permit a single focused launch-and-play step without repeating route acquisition or intact controls.",
+  "review_path": "reviews/review-RE-C324-r3.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C324/task-plan-r3.md", "sha256": "35beb5400b9f99372975fcd974a808b7bbf168e929253112eab232a7fae1e7fb"},
+    {"kind": "reports", "path": "reviews/archive/RE-C324/iteration-reports-r3.md", "sha256": "629461f25c54fd4d1b01c3d70eeb62301372ab07ad0b741292adc4218cbe8b28"}
+  ]
+}

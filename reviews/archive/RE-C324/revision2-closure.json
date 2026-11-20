@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C324",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2198,
+  "old_review_baseline": 2199,
+  "old_review_budget": 2,
+  "review_baseline": 2200,
+  "review_budget": 1,
+  "iteration_range": [2199, 2200],
+  "interval_iterations": [2200],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2199, 2200],
+  "outcomes": {"2199": "partial", "2200": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Iteration2200 left three executable resume continuations unjoined to the actual restored receivers. Reuse the retained earned saves and spend the last previously scheduled start on the missing ordinary Load/launch consumers and onward play, not on a new per-profile cycle.",
+  "review_path": "reviews/review-RE-C324-r2.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C324/task-plan-r2.md", "sha256": "3ed40e6a471939c80f86b1eff94b57ae7d025feb6e366aabc94317a3ccca4e30"},
+    {"kind": "reports", "path": "reviews/archive/RE-C324/iteration-reports-r2.md", "sha256": "4b5e6891cc8630d71942774d85dd72ab45e8f66bdc69f110745e424820710923"}
+  ]
+}

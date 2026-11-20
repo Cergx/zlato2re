@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C324",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2198,
+  "review_baseline": 2201,
+  "review_budget": 1,
+  "iteration_range": [2199, 2202],
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [2199, 2200, 2201, 2202],
+  "final_interval_iteration_ids": [2202],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begins": [],
+  "outcomes": {"2199": "partial", "2200": "partial", "2201": "partial", "2202": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: the selected payload reaches all three chapter installers; all graphical startups publish their saved chapters and the resumed route supports forward Priest/exit, guardian return and held returned Priest. Original replacement, read and full progress criteria remain incomplete.",
+  "criteria": {
+    "1": "Partial: ordinary earned saves and old double read/status at B, with the walker already at B. Old returned wrong-entry swap is not a valid same-entry B control; ordered returned-byte hashes not recorded.",
+    "2": "Partial: held forward A one read then separate B; held returned distinct A/B, held guardian same-position invocation. Held guardian and returned product reads untraced. Three graphical one-read startups, only returned with a same-entry B replacement; no separate returned graphical B install or per-action returned digests.",
+    "3": "Partial: forward startup reaches Priest 5224/offered 568 and guardian level; guardian startup takes packaged return at the exact returned entry; held returned reply closes. Exact full per-action progress/writer/Journal and post-handoff joins are absent. Forward and guardian startup snapshots retain Hero rows and selected commits."
+  },
+  "limits": "Generated/invoked Tk; PORT_ONLY. No physical input, native/captured admission, OS race, world-save or speed claim. Payload repair in 2199; verification only in 2202. No proof-only extension.",
+  "review_path": "reviews/review-RE-C324.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C324/task-plan-r4.md", "sha256": "182500fc7937001e889dd1070cf67824dc9bef3e706c32cd451459beabbb070e"},
+    {"kind": "reports", "path": "reviews/archive/RE-C324/iteration-reports.md", "sha256": "4156fbe8fdf31affbd2a039af82c3d3b85ea0fd8ec971884a8953920f7f9f7ca"}
+  ],
+  "successor": {"cycle_id": "RE-C325", "revision": 1, "baseline_iteration": 2202, "N": 3, "type": "Live graphical party continuity"}
+}

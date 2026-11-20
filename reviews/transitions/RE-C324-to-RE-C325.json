@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C324-to-RE-C325",
+  "closed_cycle": "RE-C324",
+  "next_cycle": "RE-C325",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C324.md",
+  "review_sha256": "2c1ec08e2dda5bbb29514df9f5c286e5e552b7fc2b8441b3c804a797896d9a6a",
+  "next_plan_sha256": "ac6ed61453f212f36577b088871b38957291df80a48c799b51189e070c3dcbb4",
+  "global_plan_sha256": "d4d2a5a7eef563b594ee419fe7a70b22caecf96642e682edd0f8684951b56aac",
+  "user_actions_sha256": "e18bee4613d1b6562925a83f2365c473b43e8ee8e520d0e6d4a322cdd5bcb73f",
+  "reports_sha256": "a9f726426170eb197bfd899be061094b7c833ef7c1f6558156a49735764dfb90",
+  "closure_path": "reviews/archive/RE-C324/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C324/task-plan-r4.md",
+      "sha256": "182500fc7937001e889dd1070cf67824dc9bef3e706c32cd451459beabbb070e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C324/iteration-reports.md",
+      "sha256": "4156fbe8fdf31affbd2a039af82c3d3b85ea0fd8ec971884a8953920f7f9f7ca"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C324/closure.json",
+      "sha256": "889ee73c3d839a9853ffdf78ea89ed5331efa22cf39c2e90ee24229abbbb11f2"
+    }
+  ],
+  "iteration_range": [
+    2199,
+    2202
+  ],
+  "preserved_iterations": [
+    2199,
+    2200,
+    2201,
+    2202
+  ],
+  "next_iteration": 2203,
+  "next_review_by": 2205,
+  "successor_N": 3,
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "816708c6aeb92b4c9020c69db69a40c2cae06bdf50c87b37fccba52e523e44d1",
+  "reporter_inputs_path": "reviews/archive/RE-C324/reporter-inputs.json",
+  "reporter_inputs_sha256": "aeae47aa32872d46e76a18250fba30734a85b31051824e4cac172cde1c0bd0bb",
+  "application": "Default verifies specialist execution and verify-transition, aligns factual STATE and activates C325, then dispatches one verified C324 reporter with fresh recorded_utc and acknowledges before Iteration2203."
+}

@@ -1,86 +1,73 @@
-<!-- re-plan {"cycle_id":"RE-C324","revision":2,"status":"active","type":"Graphical l1 Journey snapshot continuity","global_milestone":"G5","baseline_iteration":2198,"review_baseline":2199,"N":2,"latest_review":"reviews/review-RE-C324-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C325","revision":1,"status":"active","type":"Live graphical party continuity","global_milestone":"G1","baseline_iteration":2202,"review_baseline":2202,"N":3,"latest_review":"reviews/review-RE-C324.md"} -->
 
-# RE-C324 r2 — Play onward from the selected l1 chapter snapshot
+# RE-C325 r1 — Keep Party visible while the journey continues
 
 ## Outcome and accounting
 
-Held Journey Load and `--play l1_3 --resume-checkpoint` → Open calculated
-journey resume the selected closed schema16 forward l1_2, schema17 guardian
-l1_1 or schema19 returned l1_2 snapshot, even if the path changes after
-selection. A new action can select different bytes. Exact chapter entry
-and earned progress survive and the authored route remains playable.
+On the existing calculated companion Journey, the Party control opens one
+nonmodal, read-only view of the **installed** session. The player can see
+who is present, which order is in effect and which order is only retained,
+without replacing movement, dialogue or travel status. The view stays
+open and updates through actual authored changes and packaged travel.
 
-The binding landed at 2199. Returned startup changed from no panel on a
-wrong-entry replacement to installing A with one observed read; a separate
-B-only startup still had no panel. This does not cover an earned same-entry
-replacement, held returned Load, either consumer for forward or guardian,
-or onward play. See the review for precise artifact coverage.
+`replay/input_play.py:5690–5702` currently prints one snapshot into the
+shared status. `PlacedSession.party_readout` and `PlacedTerminalSession.print_party`
+already distinguish current, empty and unavailable rosters, retain inactive
+orders and expose the last authored result. The gap is graphical lifetime
+and synchronization, not new party rules.
 
-Cycle baseline 2198; review baseline 2199; one PARTIAL start/report 2199
-retained. N2, next 2200, review by 2201 before 2202; unchanged deadline,
-hard ceiling of ten unique starts. Record a durable begin before substantive
-work. This revision does not close the cycle or require a reporter.
+Baseline/review baseline 2202; N3, next 2203, review by 2205 before 2206.
+Durably begin before substantive work. Hard cycle ceiling ten unique starts.
 
 ## Intended consumer acceptance
 
-1. **Earn discriminating documents on the connected route.** Reuse the C255
-   forward/guardian controls and C296 packaged return. Use the ordinary
-   closed Save control before and after a real admissible move to make
-   same-entry A/B at forward and returned l1_2, and one earned l1_1 save
-   after Guardian 2237 / offered 2238. Decode and hash the actual writer
-   outputs; retain earned progress samples. No edits to save fields or
-   injected player/quest/owner state. Do not repeat the old wrong-entry
-   returned control: it remains a separate r1 witness.
-2. **Test selection against the installed state.** For the old held forward
-   Load and old returned startup, replace A with the applicable earned B
-   after the first real targeted read and observe the actual installed B
-   or refusal. Put the held receiver at an XY different from B before Load.
-   In the matching fixed actions, observe exactly one read returning A,
-   installation of A, and B still on disk; a separate held Load or fresh
-   invocation reads/selects B and installs it. Filter on the exact path
-   and retain ordered hashes of the bytes returned by the real product
-   reader from action entry (`main` for startup) through the matching
-   button. Assert that each declared action was reached. Use intact writer
-   documents and one actual read for the four other chapter/consumer pairs
-   (forward startup, guardian held and startup, returned held). No extra
-   guardian replacement matrix. No helper-only read counts or OS-race claim.
-3. **Play from the installed state.** Before moving, compare the visible
-   page-free chapter, exact entry, XY, marker level and checkpoint field;
-   join exact Hero rows, committed scalars, ordered requests and installed
-   diary/root/derived rows against earned writer state. From restored
-   forward, consume offered Priest 568 from 5224 and take the packaged
-   guardian exit; from restored guardian, take `tg_exit_L1_2.scr` back to
-   `L1_2_e_L1_1`; from restored returned, consume the offered Priest reply.
-   Observe actual downstream pages/closure and retained progress, not just
-   button invocation. Preserve pre-read page-open refusal, path-only
-   callers, held publication recovery and pre-exit/paid handoffs; do not
-   rerun their older proof suites.
+1. Start the ordinary explicit `l2_2_1` companion Journey. Use the real
+   Party button and observe one readable window owned by that panel. Select
+   Zemfira and use offered `4391 → 4462 → 568` to earn code0/flag1.
+   A movement or dialogue status update must leave the same Party window and
+   the correct current order readable while the main status progresses.
+2. Exercise actual offered removal `6645 → 900` and reunion through Go
+   opening `15090`, then offered `15088`. Observe the same view without
+   reopening: empty available roster and inactive retained code0/flag1
+   after removal (result3); one current Zemfira and result2 after the
+   authored add-back, before selecting 15088. Continue through offered
+   `4391 → 4443 → 568` and see code1/flag1 on the same live roster.
+   Read visible contents; no model-only proxy or direct state injection.
+3. Take the current packaged `l2_2_1 → l2_1` exit: the same view reports
+   unavailable roster, not zero companions or an active Zemfira, and shows
+   the retained order as inactive. Take the packaged reverse exit; observe
+   the restored current roster and retained order after re-admission.
+   Restart uses the existing admitted origin and clears the earned order
+   and stale result in the still-open view. Verify explicit dismissal does
+   not reopen it on the next ordinary publication, reactivation uses one
+   current view, and parent close disposes it.
 
-## Dependent checkpoints and boundaries
+## Dependent work and boundaries
 
-- First, adapt the existing real Save/play sequence rather than its unrelated
-  fault and screenshot work. Verify the held forward old/fixed/separate
-  discriminator as soon as A/B exist; continue from restored forward into
-  the guardian and return producer instead of starting another progression
-  run per schema. No fixture-only milestone if the consumer is reachable.
-- Then use those documents for the remaining held/launch joins, the
-  same-entry returned comparison and onward play. Pass artifacts explicitly
-  with producer IDs and hashes if a second start is used; no implicit ignored
-  run path or test-order dependency. Fix only reached chapter continuity
-  defects at their owner; no new format, cache, retry or router. Combine
-  checkpoints if already joined, not to fill N.
-- PORT_ONLY, project-local controlled replacement; protected inputs stay
-  read-only. Check STOP/ownership/mode and gate away/foreground/idle before
-  Tk creation; recheck HWND/PID and last input after pumps before desktop
-  effects/capture. If attended, skip before root creation and use
-  background-safe producer/dispatch work; a skip is not acceptance. No
-  native/captured admission, general world-save or performance claim.
-- Review early only on achieved outcome, materially invalidated route,
-  necessary protected-file change or repeated equivalent failures without
-  useful in-plan alternatives. No partial-proof review per local obstacle,
-  no C321–C323 replay, no new user prerequisite. UA-C023-ATTACH remains
-  optional/deferred, UA-OMO-VERSION fulfilled; STOP/mode/owner/roles unchanged.
+- Bind one current offered route using C268/C308 and the packaged C269
+  excursion. Reuse the existing `party_readout`/`print_party` consumer and
+  Journey-owned Journal/Inventory lifetime pattern. Do not reconstruct the
+  roster, add a second policy store, or change terminal/save contracts.
+- Cut the existing Party button over; no legacy status-dump twin. Update
+  from committed publications and when explicitly opened, not prepared
+  candidates. Do not add polling, resource reads on movement ticks, a generic
+  view framework, or a new error/fault matrix. Migrate affected focused
+  assertions from status to the actual window.
+- Verify one held route with direct widget content/identity and one readable
+  frame of the changed surface; no reruns of C268/C269/C308 proofs or C321–C324
+  snapshot tests. Combine producer binding and implementation when useful.
+- PORT_ONLY admitted companion context; no natural recruitment, physical
+  input, native/captured parity, AI/combat, commerce, or new progression rules.
+  Protected inputs read-only. Check STOP/ownership/mode before work; gate
+  operator-away/foreground/idle before root and each applicable child,
+  focus, selection, action or capture effect; recheck HWND/PID and activity
+  after pumps and abort on user activity. An attended skip is not acceptance;
+  continue background-safe source/product work where useful.
+- Early review only for achieved outcome, materially invalidated route,
+  necessary protected-file change, or repeated equivalent failures without
+  useful in-plan alternative. No new user prerequisite. UA-C023-ATTACH
+  optional/deferred; UA-OMO-VERSION fulfilled. STOP/mode/owner/roles unchanged.
 
-Latest review: `reviews/review-RE-C324-r1.md`. Default verifies the specialist,
-uses `verify-revision` then `revise` on `reviews/transitions/RE-C324-r1-to-r2.json`,
-aligns factual STATE/NEXT and passes live gates before the next durable begin.
+Latest review: `reviews/review-RE-C324.md`. Default verifies bridge and
+transition, aligns STATE, activates and acknowledges one verified C324
+reporter before the durable begin of 2203.
