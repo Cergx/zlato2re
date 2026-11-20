@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C316","revision":2,"review_baseline":2186,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C316","revision":3,"review_baseline":2187,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -28,4 +28,16 @@ The scheduling-refusal branch for a ground retarget now restores the pre-publica
 The matched old-build split remained as pinned: A MOVING with live `after#2`, while the rejected B goal cell319,64 and its marker were painted over A (`c316-prefix.json` SHA `acba1139…`). In the repaired run the same synchronous B click was executed with a recovery `compose` guard that would raise if invoked: it was never called (`redraw_calls=0`), the panel kept the exact A PhotoImage object, A's patch stayed yellow13 at x778,y123, B's stayed0, and A retained its token/`after#2` with no callback escape. A then advanced to index2, making `after#2` unpending. The same B retry started from A's presented `3870,583`, retired A (then-live `after#3` unpending), advanced B once to `3834,583` cell319,64, and the ordinary Priest marker played5224→568 with earned owner/overrides/requests/diary/rows and bracelet1019/1 preserved.
 
 Artifact `c316-retarget.json` SHA `b40f88de…`; fixed run OK attempt1 wall38.6 s. PORT_ONLY; generated gated Tk events. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2188, "iteration_id": "Iteration2188", "cycle_id": "RE-C316", "started_utc": "2026-11-20T09:17:14.614819+00:00"} -->
+
+<!-- re-report {"iteration": 2188, "iteration_id": "Iteration2188", "cycle_id": "RE-C316", "outcome": "completed", "body_sha256": "a3b5a5ad8fd8ca59986634b50555ec6ceb81b5c7552d9dce94b64177286bce1a"} -->
+# Iteration2188 — Ground retarget registers its timer before publishing B
+
+A ground motion with steps now registers the 1200 ms timer before any candidate frame preparation. A registration refusal therefore restores the A goal/motion token without ever composing or installing B. If preparation refuses after registration, the candidate timer is cancelled and the saved A PhotoImage/goal/token are restored directly. Actor/exit publication and the C309 re-arm path remain unchanged.
+
+The matched old-build split remains pinned (`acba1139…`): A live `after#2` while B's goal/patch were painted over it. In the repaired run the B registration refusal produced zero B prepares and zero recovery redraws, retained A's exact photo, `after#2`, goal, patch (yellow13 x778,y123) and left B's patch0; A advanced on its own schedule. A second B attempt then refused in photo preparation *after* its timer registered: the pending `after info` set was unchanged (candidate cancelled), A's token/photo/goal/patch stayed live, and the status named the preparation refusal. The same B click finally retried from A's presented `3870,583`, retired A (`after#3` unpending), advanced B once to `3834,583` cell319,64, and Priest5224→568 closed with earned progress and bracelet1019/1 preserved.
+
+Artifact `c316-retarget.json` SHA `f2b11432…`; run OK attempt1 wall37.6 s. PORT_ONLY; generated gated Tk events (`when=now` for synchronous fault delivery). Optimization UNMEASURED.
 <!-- /re-report -->

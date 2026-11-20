@@ -6851,16 +6851,44 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'level': plan['level'], 'cell': plan['cell'],
                 'endpoint': plan['endpoint']}
             journey_panel['window'].ground_goal = journey_panel['ground_goal']
+        early_timer = None
+        if motion['kind'] == 'ground' and plan['steps']:
+            try:
+                early_timer = window.after(1200, journey_motion_tick)
+            except Exception as exc:
+                motion['state'] = 'STOPPED'
+                motion['reason'] = str(exc)
+                journey_panel['ground_goal'] = before_goal
+                journey_panel['window'].ground_goal = before_goal
+                journey_set_motion(before_motion)
+                journey_panel['status'].configure(
+                    text='Journey %s (PORT_ONLY) refused scheduling: %s'
+                    % (title, exc))
+                return False
         try:
             prepare_journey_panel()
         except Exception as exc:
+            if early_timer is not None:
+                try:
+                    window.after_cancel(early_timer)
+                except tkinter.TclError:
+                    pass
+                early_timer = None
             journey_panel['ground_goal'] = before_goal
             journey_panel['window'].ground_goal = before_goal
             journey_set_motion(before_motion)
-            try:
-                prepare_journey_panel()
-            except Exception:
-                pass
+            if motion['kind'] == 'ground':
+                label = journey_panel.get('label')
+                if label is not None and before_photo is not None:
+                    label.configure(image=before_photo)
+                    label.image = before_photo
+                if before_size is not None:
+                    journey_panel['window'].journey_image_size = before_size
+            else:
+                try:
+                    prepare_journey_panel()
+                except Exception:
+                    pass
             journey_panel['status'].configure(
                 text='Journey %s (PORT_ONLY) refused initial preparation: %s'
                 % (title, exc))
@@ -6881,31 +6909,30 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             motion['state'] = 'REACHED'
             journey_motion_status('Journey ground reached')
             return True
-        try:
-            motion['after_id'] = window.after(1200, journey_motion_tick)
-        except Exception as exc:
-            motion['state'] = 'STOPPED'
-            motion['reason'] = str(exc)
-            # A late timer-registration refusal must restore the receiver that
-            # existed before this publication, including an installed stopped
-            # route; previous_motion is None for a stopped retarget. A refused
-            # ground retarget also repaints the retained goal rather than
-            # leaving the rejected candidate's marker in the source frame.
-            if motion['kind'] == 'ground':
-                journey_panel['ground_goal'] = before_goal
-                journey_panel['window'].ground_goal = before_goal
-            journey_set_motion(before_motion)
-            if motion['kind'] == 'ground':
-                label = journey_panel.get('label')
-                if label is not None and before_photo is not None:
-                    label.configure(image=before_photo)
-                    label.image = before_photo
-                if before_size is not None:
-                    journey_panel['window'].journey_image_size = before_size
-            journey_panel['status'].configure(
-                text='Journey %s (PORT_ONLY) refused scheduling: %s'
-                % (title, exc))
-            return False
+        if early_timer is not None:
+            motion['after_id'] = early_timer
+            early_timer = None
+        else:
+            try:
+                motion['after_id'] = window.after(1200, journey_motion_tick)
+            except Exception as exc:
+                motion['state'] = 'STOPPED'
+                motion['reason'] = str(exc)
+                if motion['kind'] == 'ground':
+                    journey_panel['ground_goal'] = before_goal
+                    journey_panel['window'].ground_goal = before_goal
+                journey_set_motion(before_motion)
+                if motion['kind'] == 'ground':
+                    label = journey_panel.get('label')
+                    if label is not None and before_photo is not None:
+                        label.configure(image=before_photo)
+                        label.image = before_photo
+                    if before_size is not None:
+                        journey_panel['window'].journey_image_size = before_size
+                journey_panel['status'].configure(
+                    text='Journey %s (PORT_ONLY) refused scheduling: %s'
+                    % (title, exc))
+                return False
         if previous_motion is not None and previous_motion is not motion:
             journey_retire_token(previous_motion, 'retargeted')
         motion['state'] = 'MOVING'

@@ -14055,10 +14055,15 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
 
             fault = {'count': 0, 'arm': True}
             recovery = {'refused': False, 'redraw_calls': 0}
+            publication = {'b_prepare': 0}
             real_after = panel.after
             real_compose = input_play.compose
 
             def guarded_compose(*args, **kwargs):
+                goal = getattr(panel, 'ground_goal', None)
+                if (isinstance(goal, dict)
+                        and goal.get('cell') == target_b['cell']):
+                    publication['b_prepare'] += 1
                 if recovery['refused']:
                     recovery['redraw_calls'] += 1
                     raise RuntimeError(
@@ -14117,6 +14122,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 return
             self.assertEqual(callback_errors, [])
             self.assertEqual(recovery['redraw_calls'], 0)
+            self.assertEqual(publication['b_prepare'], 0)
             self.assertIs(panel.winfo_children()[0].image, a_photo)
             self.assertIn('refused scheduling', status_after)
             self.assertIn('injected C316 B initial registration failure',
@@ -14143,6 +14149,43 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 root.tk.call('after', 'info', a_after)
             a_live_after = motion_a['after_id']
             a_advanced_xy = [created[0].walker.x, created[0].walker.y]
+
+            # A candidate registered before photo preparation must be
+            # cancelled if that preparation refuses; A stays usable.
+            pending_before = set(root.tk.call('after', 'info'))
+            prep_fault = {'count': 0}
+            real_photo = ImageTk.PhotoImage
+
+            def fail_prep_photo(*args, **kwargs):
+                goal_now = getattr(panel, 'ground_goal', None)
+                if (isinstance(goal_now, dict)
+                        and goal_now.get('cell') == target_b['cell']
+                        and prep_fault['count'] == 0):
+                    prep_fault['count'] += 1
+                    ImageTk.PhotoImage = real_photo
+                    raise RuntimeError(
+                        'injected C316 B preparation photo failure')
+                return real_photo(*args, **kwargs)
+
+            a_photo_live = panel.winfo_children()[0].image
+            ImageTk.PhotoImage = fail_prep_photo
+            try:
+                click_ground(target_b, now=True)
+            finally:
+                ImageTk.PhotoImage = real_photo
+            self.assertEqual(prep_fault['count'], 1)
+            pending_after = set(root.tk.call('after', 'info'))
+            self.assertEqual(pending_after, pending_before)
+            self.assertIn('refused initial preparation', status())
+            self.assertIn('injected C316 B preparation photo failure',
+                          status())
+            self.assertIs(getattr(panel, 'journey_motion'), motion_a)
+            self.assertEqual(motion_a['state'], 'MOVING')
+            self.assertIs(panel.winfo_children()[0].image, a_photo_live)
+            self.assertEqual(panel.ground_goal['cell'], target_a['cell'])
+            self.assertEqual(patch(target_a['cell'])['yellow'], 13)
+            self.assertEqual(patch(target_b['cell'])['yellow'], 0)
+            self.assertEqual(callback_errors, [])
 
             # Retry the same B click; it starts from A's presented position.
             click_ground(target_b)
@@ -14194,7 +14237,10 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 'a_live_after_retarget': a_live_after,
                 'refusal_status': status_after,
                 'recovery_redraw_calls': recovery['redraw_calls'],
+                'b_prepare_before_refusal': publication['b_prepare'],
                 'a_photo_identity_retained': True,
+                'prep_fault_no_candidate_timer': True,
+                'prep_fault_a_photo_retained': True,
                 'goal_after_fault': 'A retained',
                 'patch_a_after': patch_a_after,
                 'patch_b_after_fault': patch_b_after,
