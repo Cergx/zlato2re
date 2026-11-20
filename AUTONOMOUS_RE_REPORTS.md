@@ -1,19 +1,19 @@
-<!-- re-reports {"cycle_id":"RE-C312","revision":1,"review_baseline":2180,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C313","revision":1,"review_baseline":2181,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C312 r1/G4/N3 — Calculated Journey coherent destination map publication;
-cycle/review baseline 2180, first start 2181, review by 2183 before 2184.
-C311 start/report preserved under `reviews/archive/RE-C311/`.
+RE-C313 r1/G2/N3 — Calculated Journey left-click live-row refusal recovery;
+cycle/review baseline 2181, first start 2182, review by 2184 before 2185.
+C312 start/report preserved under `reviews/archive/RE-C312/`.
 
-<!-- re-start {"iteration": 2181, "iteration_id": "Iteration2181", "cycle_id": "RE-C312", "started_utc": "2026-11-20T06:20:17.700112+00:00", "late_start": true} -->
+<!-- re-start {"iteration": 2182, "iteration_id": "Iteration2182", "cycle_id": "RE-C313", "started_utc": "2026-11-20T06:36:42.537269+00:00"} -->
 
-<!-- re-report {"iteration": 2181, "iteration_id": "Iteration2181", "cycle_id": "RE-C312", "outcome": "completed", "body_sha256": "af16019ee67285dc72801a23bcb175782b466a957e0b270cde6515952246aff3"} -->
-# Iteration2181 — Destination frame, hits and selectors publish together
+<!-- re-report {"iteration": 2182, "iteration_id": "Iteration2182", "cycle_id": "RE-C313", "outcome": "completed", "body_sha256": "43e5b99a0a69542cad376499c216cda98453f266ab171364c1002e2e32c58782"} -->
+# Iteration2182 — Left-click marker survives an initial live-row refusal
 
-`prepare_journey_panel` now reads one speaker-row set and one exit-row set, draws the candidate markers from those rows, and prepares the photo and reply widgets before publishing marker hit targets, marker level, selectors and image together. `refresh_actor_selector` accepts the preset rows, so labels, backing choices and hit data come from the same read.
+`journey_marker_click` now catches the first `speaker_rows()`/`exit_rows()` read reached directly from its image-hit branch. It reports a named refusal stating that the current map and selection are unchanged, before publishing any choice, approach, motion or redraw. Planner/arrival reads, stale/ambiguous marker checks and right-click select-only behavior are untouched.
 
-Before the repair, a refusal in destination `PhotoImage` construction left the session restored to `l1_3` and the source image visible while the panel hit rows were already destination `l1_2` (28 markers, exits `tg_exit_L1_3`/`L1_1`) — `c312-prefix.json` SHA `e10f6b56…`. After the repair, the same reached fault (candidate `l1_2` rows including `tg_exit_L1_1` and priest `[289,59]`) retained the source frame, marker rows, both selector contents/selections and backing choices, level/XY and checked progress, with a visible refusal and no callback error. The same Take then published the changed destination frame, `marker_level=l1_2`, current exit/actor rows and selector values. Clicking the actual published priest marker opened page5224; offered568 closed with earned owner/overrides/requests/diary/rows and bracelet1019/1 preserved. An unfaulted scheduled `l1_2→l1_1` Approach advanced positively, made one handoff, and published `marker_level=l1_1` with current selector rows.
+The old actor path let the injected speaker-row `OSError` escape as a Tk callback error while leaving the prior status (`c313-prefix.json` SHA `1da8657f…`). After the repair the same priest hit refused visibly with no callback error and retained the frame, 28 hit rows, actor selection/backing choice, level `l1_2`, XY, view/motion and checked progress; the same click then reached page5224 and offered568 closed with progress preserved. On the same held panel an initial exit-row refusal on the rendered `tg_exit_L1_1.scr` marker likewise retained frame/hits/exit selection/backing choice and progress; the identical click advanced positively and made exactly one handoff to `l1_1`, where guardian2237/2238 closed with `CryindgGuard_povtor=3.0`, bracelet1019/1 and diary482.
 
-Artifact `c312-destination.json` SHA `7d703f5a…`; run OK44.308s. PORT_ONLY; generated gated Tk events, one route/fixture. Optimization UNMEASURED.
+Artifact `c313-marker-recovery.json` SHA `749e3cd5…`; run OK47.499s. PORT_ONLY; generated gated Tk events, one route/fixture. Optimization UNMEASURED.
 <!-- /re-report -->

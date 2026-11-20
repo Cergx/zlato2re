@@ -7106,7 +7106,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         marker = hits[0]
         if marker.get('kind') == 'exit':
-            rows = session.exit_rows()
+            try:
+                rows = session.exit_rows()
+            except Exception as exc:
+                journey_panel['status'].configure(
+                    text='Journey marker refused: exit rows unavailable: %s; '
+                         'the current map and selection are unchanged' % exc)
+                return
             matches = [row for row in rows
                        if row['script'] == marker['script']
                        and row['target'] == marker['target']
@@ -7143,7 +7149,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 else:
                     exit_combo.set(before_value)
             return
-        rows = session.speaker_rows()
+        try:
+            rows = session.speaker_rows()
+        except Exception as exc:
+            journey_panel['status'].configure(
+                text='Journey marker refused: speaker rows unavailable: %s; '
+                     'the current map and selection are unchanged' % exc)
+            return
         matches = [row for row in rows
                    if row['person_id'] == marker['person_id']
                    and list(row['position']) == list(marker['position'])]
