@@ -1,73 +1,84 @@
-<!-- re-plan {"cycle_id":"RE-C327","revision":1,"status":"active","type":"Clickable Journey map labels","global_milestone":"G2","baseline_iteration":2205,"review_baseline":2205,"N":3,"latest_review":"reviews/review-RE-C326.md"} -->
+<!-- re-plan {"cycle_id":"RE-C328","revision":1,"status":"active","type":"Destination ground after travel","global_milestone":"G4","baseline_iteration":2206,"review_baseline":2206,"N":3,"latest_review":"reviews/review-RE-C327.md"} -->
 
-# RE-C327 r1 — Click the name shown on the calculated Journey map
+# RE-C328 r1 — Walk on the current Journey map after a handoff
 
 ## Outcome and accounting
 
-Enable the same ordinary action from a visible actor or exit label as
-from its icon, without turning caption clicks into ground walks or
-bypassing route and ambiguity guards. The live renderer publishes
-`box` and `label_box`; both event handlers currently use `box` only.
-The retained C326 map shows usable caption pixels outside their icons,
-including the Priest and the edge-clipped `l1_1` exit.
+Clear, reachable, unmarked terrain on the installed destination map must
+accept a new ground click even if a marker occupied its image coordinate
+in the previous scene. The old map must never dispatch an actor or exit.
+Reuse the existing earned landings, ground planner and actor consumers.
+Retain exact rejection of stale logical actor/exit rows and unsupported
+positions. This is a same-panel movement outcome, not a new pathfinder.
 
-Baseline and review baseline 2205. N3; next 2206, review by 2208
-before 2209. Durably begin before any acquisition or product work.
-Hard cycle ceiling ten starts, including failed and interrupted work.
+Baseline and review baseline 2206. N3; next 2207, review by 2209
+before 2210. Durably begin before acquisition or product work.
+Ten unique starts maximum, including failed and interrupted work.
 
 ## Intended consumer acceptance
 
-1. In the earned calculated `l1_2` Journey with no page or movement,
-   click a visible Priest caption pixel outside **every icon box** and
-   in exactly one current caption. Use actual widget/image geometry.
-   The ordinary actor approach starts (use a start with positive steps),
-   publishes Priest 5224, and offered 568 closes. It must not enter
-   ground motion or need a selector/Go click. Keep the carried bracelet
-   and diary through the exercised scene and conversation.
-2. On the same held Journey, right-click a unique visible `l1_1` exit
-   caption pixel outside every icon: the actual exit selector updates
-   without walking or travel. Left-click that caption from a stationary
-   state: the existing packaged approach/arrival takes the selected
-   edge once, and the same Journey can open the guardian offer and
-   consume offered 2238. Check the selected edge and destination, not
-   just status text. Do not add a proximity or landing exception.
-3. Preserve original icon priority and guards. Existing icon hit or
-   icon ambiguity wins over any caption under the pointer; if there
-   is no icon and two current captions cover the point, visibly refuse
-   rather than choose or fall through to ground. Single-caption hits
-   obey the same current-row checks, page/motion gates and right-click
-   select-only rules as icons. Use one grounded ambiguous/refusal
-   observation plus an ordinary blank-ground control; use actual current
-   layout for overlap when available, otherwise keep a deterministic
-   geometry control separate from live route evidence. Do not retest
-   the C326 fault/retry or redesign movement policy.
+1. From the earned l1_3 Journey, use the existing packaged Take to l1_2
+   in the same panel. Reuse the retained earned navigation path; if its
+   old boxes have no qualifying point, use the existing l1_2 → l1_1
+   edge as the one alternate. Compare published old and current map
+   geometry in image pixels, and map the chosen current pixel to its
+   actual widget offset. Find one point in an old icon box that is in
+   bounds, outside every current icon **and caption**, and has a
+   reachable ground endpoint distinct from arrival. On the old build
+   use the actual widget event to distinguish prior-scene hit refusal
+   from a blocked cell, overlap or off-image input. If neither named
+   edge supplies a reachable discriminator, record that bounded result,
+   not a speculative patch or synthetic scene.
+2. At the same destination and qualifying point on the changed build,
+   the real left-button event starts and completes a positive-step
+   ground route at its existing planned destination endpoint. Record
+   starting XY, final XY and one reached event; no stale actor/exit
+   dispatch, second handoff, page, or change in carried bracelet/diary.
+   Keep the same panel and level. Then use a current actor marker to
+   reach the destination offer and consume the offered reply: Priest
+   5224/568 in l1_2 or guardian 2237/2238 in l1_1. Check the earned
+   progress and distinguish the expected guardian scalar if used.
+3. Current icon/caption priority and ambiguity, right-click select-only,
+   page/motion gates and existing current-row/proximity checks keep
+   their meaning. Use one ordinary unsupported/stale selection or
+   blank right-click control showing no travel or ground dispatch;
+   retain existing logical-row refusal coverage. The old coordinate
+   alone is not a stale row. Update the old post-handoff ground-click
+   contract if it expects refusal only because the pixel was an icon
+   on the departed map. No new broad guard/fault sweep.
 
 ## Dependent work and boundaries
 
-- Reuse the held `l1_2` save first; bind actionable caption coordinates
-  to the real published frame and label/widget offset. Show the
-  icon-only baseline dispatch for the selected caption point; do not
-  write a second geometry producer or a marker cache.
-- Keep a single hit policy shared by left and right actions within
-  the current Journey, using only rendered, current, in-image geometry.
-  Do not let captions shadow usable icon hits or loosen stale/unsupported
-  row checks. Keep read-only right-click behaviour separate from route
-  publication, and leave level/map/viewport sizing and collision alone.
-- Exercise the actual Tk action path, not direct planner calls. Use
-  C326 Priest and C279/C311 packaged `l1_2` → `l1_1` guardian sources;
-  reuse one focused gated run where possible. No broad suite, fixture-only
-  closure or synthetic native world state. Optimization not a target.
-- PORT_ONLY, not physical input, native/captured parity, occupancy, AI
-  or new authored progression. Check STOP, owner and mode; for live Tk,
-  require operator-away/idle and live target HWND/PID/foreground checks
-  at root/child/focus/action/pump/capture boundaries as applicable.
-  Abort on new operator activity; a skipped acquisition is not acceptance.
-  Protected/legacy roots stay read-only.
-- Early review only on achievement, material route/scope invalidation,
-  necessary protected-file change or repeated equivalent failures with
-  no useful in-plan alternative. No user prerequisite. UA-C023-ATTACH
-  optional/deferred; UA-OMO-VERSION fulfilled. STOP/mode/owner/roles unchanged.
+- Inspect `prepare_journey_panel` and `journey_marker_click` together.
+  The previous-level box list persists across same-level redraws. C305
+  freed it at closure; C312 installed staged destination metadata; the
+  current blank-click fallback still consults history. Start with the
+  existing C283-path stale-coordinate exercise and actual authored
+  producers; do not count the old test's refusal text as reachability.
+- Remove obsolete coordinate-only rejection/state once the real
+  discriminator is bound. Do not replace it with a timeout, another
+  map registry, invisible rectangles, geometry cache, or level-specific
+  exception. Retain frame publication, row identity checks, ordinary
+  planner, travel and progress producers.
+- Use one focused gated consumer scenario and only directly affected
+  regressions; background preflight may evaluate geometry but does not
+  replace the actual Tk route. For live desktop work require STOP,
+  verified ownership, operator-away/idle and live target HWND/PID/
+  foreground checks before actions, pumping and capture; guard
+  root/Toplevel creation and both sides of any focus transition using
+  the authorized window only. Abort on operator activity or foreground
+  loss. Keep test results and post-write image hashes for intended
+  frames if captured; skipped acceptance is not a pass.
+- PORT_ONLY, not native/captured parity, physical input, occupancy,
+  pathing/landing recovery, quest advancement or speedup. Preserve
+  C327's supported caption actions, not its unacquired evidence.
+  No launcher/Load/Restart or test-infrastructure project.
+- No user prerequisite. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION
+  fulfilled. Protected/legacy roots read-only; STOP/mode/owner/roles
+  unchanged. Early review only on achieved outcome, material
+  invalidation, necessary protected-file change or repeated equivalent
+  failures with no useful in-plan alternative.
 
-Latest review: `reviews/review-RE-C326.md`. Verify the specialist, align
-STATE and activate `reviews/transitions/RE-C326-to-RE-C327.json`. One
-verified C326 reporter must be acknowledged before beginning 2206.
+Latest review: `reviews/review-RE-C327.md`. Verify specialist execution,
+align STATE and activate `reviews/transitions/RE-C327-to-RE-C328.json`.
+The one verified C327 reporter must be acknowledged before begin 2207.

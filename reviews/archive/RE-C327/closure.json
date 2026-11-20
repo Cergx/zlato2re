@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C327",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2205,
+  "review_baseline": 2205,
+  "review_budget": 3,
+  "iteration_range": [2206, 2206],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2206],
+  "final_interval_iteration_ids": [2206],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2206": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: current unique caption clicks reach Priest play or exit selection/approach and guardian play; blank ground, live caption ambiguity and deterministic icon precedence are supported. Priest positive steps, full desktop gates and declared frame digest provenance are not established.",
+  "criteria": {
+    "1": "Priest caption-only event yields actor token and offered 5224/568 with bracelet and diary preserved; nonzero route steps/displacement not pinned.",
+    "2": "Right click updates actual L1_1 selector without travel/motion; left click produces one packaged handoff to L1_1_e_L1_2. Guardian Go and offered 2238 produce the scalar3 result.",
+    "3": "Live ambiguous caption refusal, blank-ground route and actor right-click refusal; deterministic icon precedence and ambiguity. Other unchanged page/motion/current-row gates source-inspected."
+  },
+  "limits": "Generated/invoked Tk; no full foreground/pump boundary validation. Route JSON hash matches; both retained frame hashes differ from declared pins. No physical/native/captured parity, occupancy, AI, new progression or measured optimization.",
+  "review_path": "reviews/review-RE-C327.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C327/task-plan-r1.md", "sha256": "99c61badc0588b6f601bf1dad79a53143f29aab2d114ed0f49d910dc18786b0e"},
+    {"kind": "reports", "path": "reviews/archive/RE-C327/iteration-reports.md", "sha256": "e7497347c0acc6e9a20f9eb764cdebc142f45effdf81c1a1ef43a1969047c7d3"}
+  ],
+  "successor": {"cycle_id": "RE-C328", "revision": 1, "baseline_iteration": 2206, "N": 3, "type": "Destination ground after travel", "global_milestone": "G4"}
+}

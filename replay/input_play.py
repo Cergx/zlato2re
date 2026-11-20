@@ -5346,10 +5346,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             raise
         # Publish the navigation metadata and selectors only after the frame
         # photo and reply widgets were prepared from the same row sets.
-        previous_level = panel.get('marker_level')
-        if previous_level is not None and previous_level != session.level:
-            panel['stale_marker_boxes'] = [
-                list(marker['box']) for marker in panel.get('markers') or ()]
         panel['marker_level'] = session.level
         panel['markers'] = markers
         panel['window'].journey_markers = markers
@@ -7320,14 +7316,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     text='Journey marker refused: stop the active route first')
                 return
         if marker is None:
-            stale = [box for box in journey_panel.get('stale_marker_boxes') or ()
-                     if (box[0] <= image_x <= box[2]
-                         and box[1] <= image_y <= box[3])]
-            if stale:
-                journey_panel['status'].configure(
-                    text='Journey marker refused: selected exit is no longer '
-                    'in the current scene')
-                return
             journey_ground_move(image_x, image_y)
             return
         if marker.get('kind') == 'exit':
@@ -7817,8 +7805,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     'window': None, 'session': None, 'label': None,
                     'image_label': None, 'status': None, 'choices': None,
                     'motion': None, 'ground_goal': None, 'audio_view': None,
-                    'markers': (), 'marker_level': None,
-                    'stale_marker_boxes': (), 'last_exit': None,
+                    'markers': (), 'marker_level': None, 'last_exit': None,
                     'actor_rows': (), 'actor_choice': None,
                     'actor_error': None, 'exit_rows': (), 'exit_choice': None})
         window.bind('<Destroy>', _journey_closed)

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C327",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C328. Use a fresh parent-clock recorded_utc for the single C327 reporter; acknowledge before begin 2207.",
+  "inputs": [
+    {"path": "reviews/review-RE-C327.md", "sha256": "a357c7a61c5c8608ab011f9b213403d79f21f2e9a60dc0145e3192f5cb97bdba"},
+    {"path": "reviews/archive/RE-C327/task-plan-r1.md", "sha256": "99c61badc0588b6f601bf1dad79a53143f29aab2d114ed0f49d910dc18786b0e"},
+    {"path": "reviews/archive/RE-C327/iteration-reports.md", "sha256": "e7497347c0acc6e9a20f9eb764cdebc142f45effdf81c1a1ef43a1969047c7d3"},
+    {"path": "reviews/archive/RE-C327/closure.json", "sha256": "fbcda38b0dd2f3b8d8ed72bc7690ba5c8e0da483c813a8c6bf300ca76e17b86b"},
+    {"path": "evidence/product-iteration-2206.json", "sha256": "c82bc35f8a034f8f3ebb34c8b13e1814fe2f9877fe467df25f414727ec897d90"},
+    {"path": "runs/c255-acq-20261120T190925Z-11560-41000/c327/c327-labels.json", "sha256": "d51799807de05ec03a2beb4c825975039efaafd26a0b504c88d0cee58899d897"}
+  ],
+  "required_report_content": [
+    "RE-C327 r1 CLOSED PARTIAL PORT_ONLY; sole completed start/report 2206 preserved. Cite the final review; no new authored progression.",
+    "Unique caption clicks: Priest 5224/568 and carried bracelet/diary retained; exit right-click selects without walking/travel; left-click reaches l1_1 once, then guardian Go/2237/2238 works. Current overlapping captions refuse; blank-ground control and deterministic icon priority.",
+    "Priest positive steps and full foreground/pump boundaries unproved. JSON hash matches; both PNGs disagree with their declared pins and are illustrative only. Generated/invoked Tk, no physical/native parity or measured speedup."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C327-to-RE-C328.json"
+}

@@ -6526,7 +6526,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             label.event_generate('<Button-1>', x=offset_x + sx,
                                  y=offset_y + sy)
             panel.update()
-            self.assertIn('Journey marker refused', status())
+            # The departed scene's icon box is not a current marker and no
+            # longer vetoes a reachable destination pixel; the ordinary ground
+            # action starts and is stopped before it advances.
+            self.assertIn('Journey ground moving', status())
+            stale_motion = panel.journey_motion
+            self.assertEqual(stale_motion['kind'], 'ground')
+            self.assertIsNone(created[0].view)
+            act('Stop')
             self.assertEqual(created[0].level, 'l1_2')
             self.assertEqual(receiver(), before_stale)
             priest = next(marker for marker in markers()
@@ -18817,6 +18824,340 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
 
         def gated_toplevel(*args, **kwargs):
             _probe_gate(self, 'before C327 Toplevel creation')
+            return real_toplevel(*args, **kwargs)
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture):
+                            input_play.main([
+                                '--play', 'l1_3',
+                                '--resume-checkpoint', path])
+        finally:
+            tkinter.Tk.mainloop = original
+    def test_zzzzzzzzzzzzzzzzz_c328_destination_ground(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C328_SAVE')
+        if not path or not os.path.exists(path):
+            self.skipTest('C328_SAVE is not set')
+        mode = os.environ.get('C328_MODE', 'fixed')
+        with open(path, 'rb') as stream:
+            saved = stream.read()
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if child.winfo_class() == 'Button' and (
+                            child.cget('text') == text):
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C328 journey open')
+            find_text(root, 'Open calculated journey (PORT_ONLY shared session)').invoke()
+            root.update()
+            panel = [child for child in root.winfo_children()
+                     if child.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+            label = panel.winfo_children()[0]
+            out_dir = os.path.join(_acquisition(), 'c328')
+            os.makedirs(out_dir, exist_ok=True)
+
+            def gate(text):
+                _probe_gate(self, text)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before C328 %s' % text)
+                button = find_text(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                import io as _io
+                out = _io.StringIO()
+                created[0].print_inspect(out)
+                return json.loads(out.getvalue())
+
+            def markers():
+                panel.update_idletasks()
+                panel.update()
+                return list(getattr(panel, 'journey_markers', ()))
+
+            def offsets():
+                return (max(0, (label.winfo_width() - label.image.width()) // 2),
+                        max(0, (label.winfo_height() - label.image.height()) // 2))
+
+            def click_image(point, button=1):
+                ox, oy = offsets()
+                gate('before C328 map button%d click %r' % (button, point))
+                label.event_generate('<Button-%d>' % button,
+                                     x=ox + point[0], y=oy + point[1])
+                panel.update()
+
+            def wait_level(level, timeout=120.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if created[0].level == level:
+                        return
+                    time.sleep(0.02)
+                self.fail('level %r not reached: %r' % (level, status()))
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def wait_reached(token, timeout=420.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if token.get('state') == 'REACHED':
+                        return
+                    time.sleep(0.02)
+                self.fail('ground not reached: %r' % (token.get('state'),))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C328 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def endpoint_for(image_x, image_y):
+                from scene_render import Player
+                session = created[0]
+                cell = (int(image_x) * 5 // 12, int(image_y) * 5 // 9)
+
+                def lattice(index, size, clicked, current):
+                    low = index * size
+                    high = low + size - 1
+                    mod = current % Player.STEP
+                    choices = [value for value in range(low, high + 1)
+                               if (value - mod) % Player.STEP == 0]
+                    if not choices:
+                        return None
+                    return min(choices, key=lambda value: abs(value - clicked))
+                x = lattice(cell[0], 12, image_x * 5, session.walker.x)
+                y = lattice(cell[1], 9, image_y * 5, session.walker.y)
+                if x is None or y is None:
+                    return None
+                if session.walker.blocked(x, y):
+                    return None
+                if [x, y] == [session.walker.x, session.walker.y]:
+                    return None
+                try:
+                    plan = session._walk_plan_goal(
+                        lambda px, py: (px, py) == (x, y),
+                        'c328:%d,%d' % cell, tuple(cell))
+                except Exception:
+                    return None
+                if (plan['level'] != session.level
+                        or list(plan['endpoint']) != [x, y]
+                        or not plan['steps']):
+                    return None
+                return [x, y]
+
+            # Take the authored l1_3 -> l1_2 handoff in the same panel.
+            self.assertEqual(created[0].level, 'l1_3')
+            old_markers = markers()
+            old_boxes = [dict(marker) for marker in old_markers]
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            act('Take selected exit')
+            wait_level('l1_2')
+            self.assertEqual(created[0].entry_point['name'],
+                             'L1_2_e_L1_3')
+            arrival_xy = [created[0].walker.x, created[0].walker.y]
+            self.assertIsNone(created[0].view)
+            current = markers()
+            current_boxes = [item['box'] for item in current]
+            current_labels = [item['label_box'] for item in current]
+            artifact = {
+                'save_sha256': __import__('hashlib').sha256(saved).hexdigest(),
+                'old_markers': [[item.get('kind'), item.get('script'),
+                                 item.get('person_id'), list(item['box'])]
+                                for item in old_boxes],
+                'arrival_xy': list(arrival_xy),
+                'arrival_entry': created[0].entry_point['name'],
+            }
+
+            # Find a current blank point inside an old icon box.
+            candidates = []
+            for old in old_boxes:
+                box = old['box']
+                for x in range(box[0], box[2] + 1):
+                    for y in range(box[1], box[3] + 1):
+                        if not (0 <= x < label.image.width()
+                                and 0 <= y < label.image.height()):
+                            continue
+                        if any(b[0] <= x <= b[2] and b[1] <= y <= b[3]
+                               for b in current_boxes):
+                            continue
+                        if any(b[0] <= x <= b[2] and b[1] <= y <= b[3]
+                               for b in current_labels):
+                            continue
+                        endpoint = endpoint_for(x, y)
+                        if endpoint is None:
+                            continue
+                        candidates.append({'point': [x, y],
+                                           'old_kind': old.get('kind'),
+                                           'old_script': old.get('script'),
+                                           'old_person': old.get('person_id'),
+                                           'endpoint': endpoint})
+                if candidates:
+                    break
+            self.assertTrue(candidates,
+                            'no old-icon/current-blank reachable point')
+            chosen = candidates[0]
+            point = chosen['point']
+            self.assertEqual(input_play.journey_map_marker_hit(
+                current, point[0], point[1]), (None, None))
+            artifact['chosen'] = chosen
+
+            # Right-click the stale/blank coordinate: select-only refusal.
+            click_image(point, button=3)
+            self.assertIn('no current exit marker', status())
+            self.assertIsNone(created[0].view)
+            motion_after_select = getattr(panel, 'journey_motion', None)
+            self.assertTrue(motion_after_select is None
+                            or motion_after_select.get('state') != 'MOVING')
+            self.assertEqual(created[0].level, 'l1_2')
+            artifact['blank_right_click_refused'] = True
+
+            before_ground = progress()
+            click_image(point)
+            if mode == 'prefix':
+                self.assertIn('selected exit is no longer in the current scene',
+                              status())
+                self.assertIsNone(getattr(panel, 'journey_motion', None))
+                self.assertEqual([created[0].walker.x, created[0].walker.y],
+                                 arrival_xy)
+                artifact['prefix_status'] = status()
+                with open(os.path.join(out_dir, 'c328-destination.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(artifact, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+            token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(token)
+            self.assertEqual(token['kind'], 'ground')
+            self.assertEqual(token['endpoint'], chosen['endpoint'])
+            self.assertEqual(token['source'], arrival_xy)
+            self.assertNotEqual(token['endpoint'], arrival_xy)
+            wait_reached(token)
+            final_xy = [created[0].walker.x, created[0].walker.y]
+            self.assertEqual(final_xy, chosen['endpoint'])
+            self.assertNotEqual(final_xy, arrival_xy)
+            self.assertEqual(created[0].level, 'l1_2')
+            self.assertIsNone(created[0].view)
+            reached = [event for event in token['events']
+                       if event.get('event') == 'reached']
+            handoffs = [event for event in token['events']
+                        if event.get('event') == 'exit_handoff']
+            self.assertEqual(len(reached), 1)
+            self.assertEqual(handoffs, [])
+            after_ground = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(after_ground.get(key),
+                                 before_ground.get(key), key)
+            rows = [(row['reference'], row['amount'])
+                    for row in created[0]._inventory_rows()]
+            self.assertIn((1019, 1), rows)
+            self.assertEqual(created[0].calculated_diary.roots[0].key, 482)
+
+            # A current actor marker still reaches the destination offer.
+            priest = next(marker for marker in markers()
+                          if marker.get('person_id') == 'L0.P741_priest1')
+            box = priest['box']
+            click_image([(box[0] + box[2]) // 2,
+                         (box[1] + box[3]) // 2])
+            wait_page(5224)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed.get('Kotar_povtor'), 1.0)
+            artifact.update({
+                'mode': 'fixed',
+                'ground_start': arrival_xy,
+                'ground_final': final_xy,
+                'ground_endpoint': chosen['endpoint'],
+                'reached_events': 1,
+                'level_after_ground': 'l1_2',
+                'priest_page': 5224,
+                'priest_reply': 568,
+                'bracelet': [1019, 1],
+                'diary_root': 482,
+                'progress_keys_unchanged': True})
+            with open(os.path.join(out_dir, 'c328-destination.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        original = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before C328 Toplevel creation')
             return real_toplevel(*args, **kwargs)
 
         try:

@@ -1,0 +1,35 @@
+{
+ "iteration": 2207,
+ "cycle_id": "RE-C328",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T19:34:10Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2207
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "Removed the obsolete stale_marker_boxes cache, its level-change publication and the coordinate-only 'selected exit is no longer in the current scene' blank-click veto. No-current-marker points now go directly to the existing ground planner; current icon/caption, logical-row, page and motion checks are unchanged.",
+ "observed": {
+  "prefix": "Old build, earned l1_3 save77c0223a; packaged Take reached l1_2 entry L1_2_e_L1_3 at3714,463. Old l1_3 actor icon L1_2.P382_Weaponary_Leader point490,72 was current-blank, in image bounds and mapped to reachable distinct endpoint2454,367. Real left event produced exact old veto 'Journey marker refused: selected exit is no longer in the current scene', no motion or position change. Prefix SHA bf8e0163003c905edcab7737bbe16796819decc151bf675934c7d57e56b28765.",
+  "fixed": "Same document/point after removal: ordinary ground token kind ground source3714,463 endpoint2454,367; exactly one reached event at2454,367; level stayed l1_2, no exit_handoff/page, progress keys unchanged, bracelet1019x1 and diary482 retained. Same panel then Priest marker opened5224 and reply568 closed.",
+  "controls": "Right-click at the old coordinate before ground returned 'no current exit marker' without travel/motion. Current C327 icon/caption hit policy untouched. Existing logical stale-row refusal coverage retained.",
+  "artifact": "runs/c255-acq-20261120T192641Z-14812-304200/c328/c328-destination.json SHA 0a2a67c7118b79c8536520ca36a0ec8151617fe88074c43a6d85db74cf3abd66."
+ },
+ "tests": {
+  "c328_prefix": "OK wall80.6s (80.1s)",
+  "c328_fixed": "OK wall354.8s (354.2s; long 105-step route, reach timeout raised to420s)",
+  "contract_update": "Old exit_markers stale-box click expectation changed to ground-moving then Stop; that suite still stops earlier at its unrelated save-no-Hero-owner check."
+ },
+ "acceptance": {
+  "1": "same-panel l1_3→l1_2; old icon/current-blank reachable point324; old exact veto distinguished from blocked/overlap/off-image",
+  "2": "fixed real left event completed positive-step ground to distinct endpoint with one reached event, no stale dispatch/second handoff/page and unchanged progress; Priest5224/568 after",
+  "3": "blank right-click no travel/ground; current icon/caption priority and logical row/proximity checks retained; no new exception/cache"
+ },
+ "limits": [
+  "PORT_ONLY; generated/invoked Tk; no physical/native parity, occupancy, landing recovery, quest progression or speedup; fixed route is long and intentionally unoptimized."
+ ]
+}
