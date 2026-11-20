@@ -15,3 +15,13 @@ Returned chapter: old product selected A L1_2_e_L1_1, reread replacement valid B
 
 Forward/guardian old/fixed replacements and onward Priest/guardian-return/returned-Priest play were not exercised, so this iteration is partial. Prefix `1c653aca…`; returned `5875a216…`; test14.7s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2200, "iteration_id": "Iteration2200", "cycle_id": "RE-C324", "started_utc": "2026-11-20T17:41:02.990852+00:00"} -->
+
+<!-- re-report {"iteration": 2200, "iteration_id": "Iteration2200", "cycle_id": "RE-C324", "outcome": "partial", "body_sha256": "876e695db0694000a9d15abe7f3ba3b5097625d01a9d771d38e69e878ea25148"} -->
+C324 r2 earned chapter route. Old pre-C324 product selected forward A [3558,487], reread B [3570,487] and installed B. Fixed held forward Load read once/install A, separate B; route consumed Priest5224/568, guardian2237/2238, packaged return and saved forward/guardian/returned A/B.
+
+Returned graphical startup selected A with B on disk: one read, l1_2 entry L1_2_e_L1_1 XY3750,2722 pageNone marker l1_2. Held guardian/returned and forward/guardian startup remain unexercised; partial.
+
+Prefix `27bb7d18…`; route `3141521a…`; forward/guardian/returned saves `cd486c3b…`/`49b9d5d3…`/`ed34eae0…`; test52.4s. PORT_ONLY.
+<!-- /re-report -->

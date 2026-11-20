@@ -1,0 +1,31 @@
+{
+ "iteration": 2200,
+ "cycle_id": "RE-C324",
+ "revision": 2,
+ "recorded_utc": "2026-11-20T17:44:40Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2200
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "files": [
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "Existing chapter payload handoff retained from iteration2199; this iteration adds the connected earned route and consumer checks. No new product behavior beyond that binding.",
+ "observed": {
+  "forward_prefix": "Old pre-C324 product with earned forward A [3558,487] and replacement B [3570,487]: held Load read twice and installed B. c324-forward-prefix.json SHA27bb7d1889810e18a1e18900cea289b37f6283f3778538918834390764752d40.",
+  "route": "One earned route: Kotar13649/15021/13699, packaged exit, Priest5224/568, forward Save A/B; fixed held Load read once/install A then separate Load B. Guardian edge, Guardian2237/offered2238 saved; packaged return to L1_2_e_L1_1; returned Save A [3750,2722] and B [3762,2722]. c324-route.json SHA3141521a7c6d87a5e32d7afc6ec51f26390639d689904e86e351f9e484f5cf0d.",
+  "graphical": "Returned startup selected A and replacement B: one read, panel l1_2 entry L1_2_e_L1_1 XY3750,2722 pageNone marker l1_2. Guardian page2237/2238 and return were consumed in the earned route."
+ },
+ "tests": {
+  "chapter_route": "OK wall52.4s"
+ },
+ "acceptance": {
+  "1": "forward old double-read/install B and earned same-entry A/B produced; returned old wrong-entry witness from r1; guardian one earned writer",
+  "2": "fixed forward held one-read A/separate B; returned graphical one-read A; held guardian/returned and forward/guardian startup not exercised",
+  "3": "forward Priest5224/568, guardian2237/2238, packaged return and returned graphical page-free/marker checked; exact progress joins on every chapter not complete"
+ },
+ "limits": [
+  "PORT_ONLY; generated gated Tk; controlled replacement; only returned graphical startup and forward held Load fully discriminator-tested; held guardian/returned and forward/guardian startup remain; native/world-save not claimed; optimization UNMEASURED."
+ ]
+}
