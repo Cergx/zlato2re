@@ -1,0 +1,32 @@
+{
+ "iteration": 2197,
+ "cycle_id": "RE-C322",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T17:06:30Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2197
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "open_journey_panel computes the resume profile once and, for schema15 FAREWELL_WALK_PROFILE, applies the resume only when context is l1_3. Alternate commander/Zemfira panels skip the schema15 load and do not inherit its path as the checkpoint default; explicit --checkpoint-path precedence and other profile startup policy are unchanged.",
+ "observed": {
+  "prefix": "Old product on a real l1_3 schema15 resume, clicking the commander launcher: one session was constructed but no panel appeared (panel_count0, sessions_created1, tops_before0); this harness did not capture the internal loader call/error. c322-prefix.json SHA8adf8d294d6a2100f9e6bbbdab5cdf0c35e0d0a12b176450939b103b04e629bd.",
+  "fixed": "Same launcher: commander panel level/marker l10_1, checkpoint field not resume, Commander Go page7807 and offered reply ->8390; Zemfira panel l2_2_1 marker l2_2_1, field not resume, Zemfira Go page886 then offered4391->4394; each closed normally. Matching l1_3 button restored resume B [3354,643] page-free marker l1_3 field resume, then Take L1_2_e_L1_3 and Priest5224->568. c322-context.json SHA3212ae592a0e82786ef26beb7eba0adc444c1cfaf5960f5271933cdc95e14955.",
+  "explicit": "Same graphical launcher with --checkpoint-path explicit: matching panel field equalled the explicit path while the resumed session still loaded B [3354,643] marker l1_3; explicit path did not change the restored document."
+ },
+ "tests": {
+  "context_bound_resume": "OK wall52.4s; commander+Zemfira+matching+explicit"
+ },
+ "acceptance": {
+  "1": "old alternate click produced no panel; exact internal loader call/error not captured",
+  "2": "fixed commander and Zemfira opened fresh own-context panels with own markers/fields and consumed offered replies",
+  "3": "matching resume restored B and played Take/Priest; explicit checkpoint path won without changing restored document"
+ },
+ "limits": [
+  "PORT_ONLY; generated gated Tk; old-prefix loader call/error not captured though no panel was observed; one earned schema15 fixture; no native/captured admission, general resume rewrite or world-save claim; optimization UNMEASURED."
+ ]
+}

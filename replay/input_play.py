@@ -7497,6 +7497,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 session = PlacedTerminalSession(level='l1_3', target=(284, 68),
                                                 allow_tk=True)
             session.walk_enable()
+            resume_profile = None
+            resume_applies = journey_resume_path is not None
             if journey_resume_path is not None:
                 from placed_checkpoint import (FAREWELL_WALK_PROFILE,
                                                GUARDIAN_WALK_PROFILE,
@@ -7509,6 +7511,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 if payload is None:
                     payload = read_payload(journey_resume_path)
                 profile = document_profile(payload)
+                resume_profile = profile
+                if profile == FAREWELL_WALK_PROFILE:
+                    resume_applies = context == 'l1_3'
+            if resume_applies:
                 if profile == FAREWELL_WALK_PROFILE:
                     session.walk_load_position(journey_resume_path,
                                                payload=payload)
@@ -7536,7 +7542,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         speaker_var = tkinter.StringVar(window)
         if checkpoint_path_explicit:
             journey_default_path = checkpoint_path
-        elif journey_resume_path is not None:
+        elif (journey_resume_path is not None
+              and (resume_profile != FAREWELL_WALK_PROFILE
+                   or context == 'l1_3')):
             journey_default_path = journey_resume_path
         else:
             journey_default_path = os.path.join(

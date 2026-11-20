@@ -16462,6 +16462,315 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                        'fresh_xy': b_xy}, stream,
                       ensure_ascii=False, sort_keys=True, indent=2)
             stream.write('\n')
+    def test_zzzzzzzzzzzzzz_c322_context_bound_resume(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+
+        _probe_gate(self, 'before C322 context-bound resume')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        source = os.path.join(
+            'runs', 'c255-acq-20261120T164647Z-14508-127300', 'save-shots',
+            'c321-snapshot.journey')
+        self.assertTrue(os.path.exists(source), source)
+        save_path = os.path.join(out_dir, 'c322-resume.journey')
+        with open(source, 'rb') as stream:
+            saved = stream.read()
+        with open(save_path, 'wb') as stream:
+            stream.write(saved)
+        self.assertEqual(placed_checkpoint.document_profile(saved),
+                         placed_checkpoint.FAREWELL_WALK_PROFILE)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def buttons_in(widget):
+            return [child for child in widget.winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                if (child.winfo_class() == 'Button'
+                        and child.cget('text') == text):
+                    return child
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def label_texts(widget):
+            values = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Label':
+                    values.append(child.cget('text'))
+                values.extend(label_texts(child))
+            return values
+
+        def wait_page(panel, page, timeout=90.0):
+            deadline = time.monotonic() + timeout
+            while time.monotonic() < deadline:
+                panel.update()
+                if (created[-1].view is not None
+                        and created[-1].view['phrase_key'] == page):
+                    return
+                time.sleep(0.02)
+            self.fail('page %r not reached: %r'
+                      % (page, _journey_status(panel)))
+
+        def pick(panel, key):
+            keys = list(created[-1].view['selectable_keys'])
+            self.assertIn(key, keys)
+            reply_buttons(panel)[keys.index(key)].invoke()
+            panel.update()
+
+        def open_panel(root, label):
+            _probe_gate(self, label)
+            find_text(root, label).invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            return tops
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C322 alternate commander')
+            observed_error = {}
+            tops_before = [w for w in root.winfo_children()
+                           if w.winfo_class() == 'Toplevel']
+            sessions_before = len(created)
+            real_walk_load = placed_terminal.PlacedTerminalSession.walk_load_position
+            real_walk_enable = placed_terminal.PlacedTerminalSession.walk_enable
+
+            def spy_walk_load(session, path, *args, **kwargs):
+                observed_error['loader_called'] = True
+                try:
+                    return real_walk_load(session, path, *args, **kwargs)
+                except Exception as exc:
+                    observed_error['error'] = str(exc)
+                    raise
+
+            def spy_walk_enable(session, *args, **kwargs):
+                try:
+                    return real_walk_enable(session, *args, **kwargs)
+                except Exception as exc:
+                    observed_error.setdefault('enable_error', str(exc))
+                    raise
+            if os.environ.get('C322_PREFIX') == '1':
+                placed_terminal.PlacedTerminalSession.walk_load_position = (
+                    spy_walk_load)
+                placed_terminal.PlacedTerminalSession.walk_enable = (
+                    spy_walk_enable)
+            try:
+                commander_tops = open_panel(
+                    root, 'Open l10_1 commander payment journey (PORT_ONLY)')
+            finally:
+                if os.environ.get('C322_PREFIX') == '1':
+                    placed_terminal.PlacedTerminalSession.walk_load_position = (
+                        real_walk_load)
+                    placed_terminal.PlacedTerminalSession.walk_enable = (
+                        real_walk_enable)
+            if os.environ.get('C322_PREFIX') == '1':
+                status_text = '\n'.join(label_texts(root))
+                result = {
+                    'panel_count': len(commander_tops),
+                    'tops_before': len(tops_before),
+                    'sessions_created': len(created) - sessions_before,
+                    'status': status_text,
+                    'level': None, 'entry': {}, 'checkpoint_path': None,
+                    'loader_called': bool(observed_error.get('loader_called')),
+                    'loader_error': observed_error.get('error'),
+                    'enable_error': observed_error.get('enable_error'),
+                }
+                with open(os.path.join(out_dir, 'c322-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(result, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                root.destroy()
+                return
+            self.assertEqual(len(commander_tops), 1)
+            commander = commander_tops[0]
+            commander.test_hooks['audio_backend'] = None
+            self.assertEqual(created[-1].level, 'l10_1')
+            self.assertEqual(commander.journey_marker_level, 'l10_1')
+            commander_path = find_entries(commander)[0].get()
+            self.assertNotEqual(commander_path, save_path)
+            _choose_actor(commander, 'L10.P540_Turbernian_Commander')
+            find_text(commander, 'Go to selected actor').invoke()
+            wait_page(commander, 7807)
+            reply_buttons(commander)[1].invoke()
+            wait_page(commander, 8390)
+            commander.destroy()
+            root.update()
+
+            _probe_gate(self, 'before C322 alternate Zemfira')
+            zemfira_tops = open_panel(
+                root, 'Open l2_2_1 Zemfira companion journey (PORT_ONLY)')
+            self.assertEqual(len(zemfira_tops), 1)
+            zemfira = zemfira_tops[0]
+            zemfira.test_hooks['audio_backend'] = None
+            self.assertEqual(created[-1].level, 'l2_2_1')
+            self.assertEqual(zemfira.journey_marker_level, 'l2_2_1')
+            self.assertNotEqual(find_entries(zemfira)[0].get(), save_path)
+            _choose_actor(zemfira, 'L2_1.P143_Zemfira')
+            find_text(zemfira, 'Go to selected actor').invoke()
+            wait_page(zemfira, 886)
+            pick(zemfira, 4391)
+            wait_page(zemfira, 4394)
+            zemfira.destroy()
+            root.update()
+
+            _probe_gate(self, 'before C322 matching l1_3 resume')
+            matching_tops = open_panel(
+                root, 'Open calculated journey (PORT_ONLY shared session)')
+            self.assertEqual(len(matching_tops), 1)
+            panel = matching_tops[0]
+            panel.test_hooks['audio_backend'] = None
+            self.assertEqual(created[-1].level, 'l1_3')
+            self.assertEqual(panel.journey_marker_level, 'l1_3')
+            self.assertEqual(find_entries(panel)[0].get(), save_path)
+            self.assertEqual([created[-1].walker.x, created[-1].walker.y],
+                             [3354, 643])
+            self.assertIsNone(created[-1].view)
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            find_text(panel, 'Take selected exit').invoke()
+            deadline = time.monotonic() + 90.0
+            while (time.monotonic() < deadline
+                   and created[-1].level != 'l1_2'):
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(created[-1].level, 'l1_2')
+            self.assertEqual(created[-1].entry_point['name'],
+                             'L1_2_e_L1_3')
+            _choose_actor(panel, 'P741_priest1')
+            find_text(panel, 'Go to selected actor').invoke()
+            wait_page(panel, 5224)
+            pick(panel, 568)
+            artifact = {
+                'commander_level': 'l10_1',
+                'commander_page': 7807,
+                'commander_reply_page': 8390,
+                'commander_marker': 'l10_1',
+                'commander_path_not_resume': commander_path != save_path,
+                'zemfira_level': 'l2_2_1',
+                'zemfira_page': 886,
+                'zemfira_reply_page': 4394,
+                'zemfira_marker': 'l2_2_1',
+                'matching_xy': [3354, 643],
+                'matching_marker': 'l1_3',
+                'matching_path': save_path,
+                'priest_page': 5224,
+                'priest_reply': 568,
+                'source_sha256': hashlib.sha256(saved).hexdigest(),
+            }
+            with open(os.path.join(out_dir, 'c322-context.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.main([
+                            '--play', 'l1_3',
+                            '--resume-checkpoint', save_path])
+        finally:
+            tkinter.Tk.mainloop = original
+
+        explicit_path = os.path.join(out_dir, 'c322-explicit-target.json')
+        with open(explicit_path, 'w', encoding='utf-8') as stream:
+            stream.write('{}\n')
+        explicit_seen = {}
+
+        def fake_explicit_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C322 explicit-path panel')
+            find_text(root, 'Open calculated journey (PORT_ONLY shared session)').invoke()
+            root.update()
+            panels = [w for w in root.winfo_children()
+                      if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(panels), 1)
+            panel = panels[0]
+            panel.test_hooks['audio_backend'] = None
+            explicit_seen['path'] = find_entries(panel)[0].get()
+            explicit_seen['xy'] = [created[-1].walker.x,
+                                   created[-1].walker.y]
+            explicit_seen['marker'] = panel.journey_marker_level
+            panel.destroy()
+            root.destroy()
+
+        record2 = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated2 = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                                record2, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_explicit_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated2):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.main([
+                            '--play', 'l1_3',
+                            '--resume-checkpoint', save_path,
+                            '--checkpoint-path', explicit_path])
+        finally:
+            tkinter.Tk.mainloop = original
+        self.assertEqual(explicit_seen['path'], explicit_path)
+        self.assertEqual(explicit_seen['xy'], [3354, 643])
+        self.assertEqual(explicit_seen['marker'], 'l1_3')
+        with open(os.path.join(out_dir, 'c322-context.json'), 'r',
+                  encoding='utf-8') as stream:
+            artifact = json.load(stream)
+        artifact['explicit_path'] = explicit_seen['path']
+        artifact['explicit_xy'] = explicit_seen['xy']
+        with open(os.path.join(out_dir, 'c322-context.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(artifact, stream, ensure_ascii=False,
+                      sort_keys=True, indent=2)
+            stream.write('\n')
 class TestJourneyExitPlanner(unittest.TestCase):
     def _session(self, blocked, x=0, y=0):
         from placed_session import PlacedSession
