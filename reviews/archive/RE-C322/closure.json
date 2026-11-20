@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C322",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2196,
+  "review_baseline": 2196,
+  "review_budget": 3,
+  "iteration_range": [2197, 2197],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2197],
+  "final_interval_iteration_ids": [2197],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2197": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: earned schema15 resume applies only to the l1_3 launcher context and no longer prevents playable fresh commander/Zemfira panels or supplies their default save path. Matching B resume, packaged Take and an offered Priest reply still work; explicit checkpoint path wins independently of restore. Old refusal mechanism and some original consumer joins are unobserved.",
+  "criteria": {
+    "1": "Partial: old commander button produced one session and no panel; no traced loader/enable refusal, old Zemfira result or old matching control.",
+    "2": "Core supported: both alternate contexts/markers, non-resume fields and offered replies on one launcher. No fixed installer count, independent fresh progress/default comparison or window-manager close callback.",
+    "3": "Core supported: matching B [3354,643], no page, marker/path, real Take L1_2_e_L1_3 and offered Priest 568 invocation; explicit field leaves B installed. Full progress comparison and post-Priest output were not asserted. Retained source and copy hashes agree."
+  },
+  "limits": "One earned schema15 fixture, generated/invoked gated Tk, no physical input, native/captured admission, general profile or world-save parity. Optimization UNMEASURED. No proof-only replay.",
+  "review_path": "reviews/review-RE-C322.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C322/task-plan-r1.md", "sha256": "048d1a7834ad683fc3f80156bafd41aba936b80ed94aef873323d299c5169112"},
+    {"kind": "reports", "path": "reviews/archive/RE-C322/iteration-reports.md", "sha256": "6e3dce966fb0f4fa846c68aead1f998d1966db1e07156c0571dcc7e1f401b115"}
+  ],
+  "successor": {"cycle_id": "RE-C323", "revision": 1, "baseline_iteration": 2197, "N": 3, "type": "Paid l10 checkpoint snapshot continuity"}
+}

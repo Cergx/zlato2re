@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C322",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C323. Dispatch one C322 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2198.",
+  "inputs": [
+    {"path": "reviews/review-RE-C322.md", "sha256": "e60acfe26371e116dbeaa0878bc39474fc341be94f9c646083332def38927fd5"},
+    {"path": "reviews/archive/RE-C322/task-plan-r1.md", "sha256": "048d1a7834ad683fc3f80156bafd41aba936b80ed94aef873323d299c5169112"},
+    {"path": "reviews/archive/RE-C322/iteration-reports.md", "sha256": "6e3dce966fb0f4fa846c68aead1f998d1966db1e07156c0571dcc7e1f401b115"},
+    {"path": "reviews/archive/RE-C322/closure.json", "sha256": "a73e5c4462de54d73b19eb2d285b848028365fee0b14478a5a95c1c3e459e860"},
+    {"path": "evidence/product-iteration-2197.json", "sha256": "bc2007691f530ab89f4e431b77ede390fdc3b2f9b4b99206bc99fc9edecf28a1"},
+    {"path": "runs/c255-acq-20261120T170447Z-12084-49200/save-shots/c322-prefix.json", "sha256": "8adf8d294d6a2100f9e6bbbdab5cdf0c35e0d0a12b176450939b103b04e629bd"},
+    {"path": "runs/c255-acq-20261120T170526Z-8052-636700/save-shots/c322-context.json", "sha256": "3212ae592a0e82786ef26beb7eba0adc444c1cfaf5960f5271933cdc95e14955"}
+  ],
+  "required_report_content": [
+    "RE-C322 r1 CLOSED PARTIAL PORT_ONLY; one completed iteration 2197. Old commander click constructed one session but no panel; exact loader/refusal and old Zemfira/matching controls not recorded.",
+    "Fixed same resumed launcher: commander l10_1 and Zemfira l2_2_1 have their own contexts/markers, fields not inherited from resume and offered continuations 7807→8390, 886→4394. The fallback is not proved unique by context.",
+    "Matching l1_3 restores B [3354,643], packaged Take L1_2_e_L1_3 and selectable Priest 568 invoked from 5224; explicit checkpoint field wins without changing the restored document. Full progress, fixed loader counts and post-Priest output not asserted.",
+    "Generated/invoked Tk, one earned schema15 fixture; no native/captured, general resume/world-save, new progression or measured speedup. Cite final review."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C322-to-RE-C323.json"
+}
