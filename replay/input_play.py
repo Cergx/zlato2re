@@ -807,6 +807,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         from placed_checkpoint import (FAREWELL_WALK_PROFILE,
                                        GUARDIAN_WALK_PROFILE,
                                        JOURNEY_WALK_PROFILE,
+                                       L10_5_WALK_PROFILE,
                                        PAID_L10_PROFILE,
                                        RETURNED_COMMANDER_PROFILE,
                                        RETURNED_JOURNEY_PROFILE,
@@ -819,6 +820,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if document_profile(payload) in (
                 FAREWELL_WALK_PROFILE,
                 JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE,
+                L10_5_WALK_PROFILE,
                 PAID_L10_PROFILE, RETURNED_COMMANDER_PROFILE,
                 RETURNED_JOURNEY_PROFILE, WALKER_COMPANION_PROFILE):
             journey_resume_path = resume_checkpoint_path
@@ -7491,6 +7493,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 size = session.walk_save_returned_commander_position(path)
             elif session.level.casefold() == 'l10_2':
                 size = session.walk_save_paid_l10_position(path)
+            elif (session.level.casefold() == 'l10_5'
+                  and session.entry_point is not None
+                  and session.entry_point.get('name') == 'L10_5_e_L10_1'):
+                size = session.walk_save_l10_5_position(path)
             else:
                 size = session.walk_save_journey_position(path)
         except Exception as exc:
@@ -7538,6 +7544,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         try:
             from placed_checkpoint import (FAREWELL_WALK_PROFILE,
                                            GUARDIAN_WALK_PROFILE,
+                                           L10_5_WALK_PROFILE,
                                            PAID_L10_PROFILE,
                                            RETURNED_COMMANDER_PROFILE,
                                            RETURNED_JOURNEY_PROFILE,
@@ -7555,6 +7562,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 session.walk_load_companion_position(path)
             elif profile == RETURNED_COMMANDER_PROFILE:
                 session.walk_load_returned_commander_position(path)
+            elif profile == L10_5_WALK_PROFILE:
+                session.walk_load_l10_5_position(path, payload=payload)
             elif profile == RETURNED_JOURNEY_PROFILE:
                 session.walk_load_returned_journey_position(
                     path, payload=payload)
@@ -7603,7 +7612,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 from placed_checkpoint import (FAREWELL_WALK_PROFILE,
                                                GUARDIAN_WALK_PROFILE,
                                                document_profile, read_payload)
-                from placed_checkpoint import (PAID_L10_PROFILE,
+                from placed_checkpoint import (L10_5_WALK_PROFILE,
+                                               PAID_L10_PROFILE,
                                                RETURNED_COMMANDER_PROFILE,
                                                RETURNED_JOURNEY_PROFILE,
                                                WALKER_COMPANION_PROFILE)
@@ -7614,6 +7624,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 resume_profile = profile
                 if profile == FAREWELL_WALK_PROFILE:
                     resume_applies = context == 'l1_3'
+                elif profile == L10_5_WALK_PROFILE:
+                    resume_applies = context == 'l10_1'
             if resume_applies:
                 if profile == FAREWELL_WALK_PROFILE:
                     session.walk_load_position(journey_resume_path,
@@ -7624,6 +7636,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 elif profile == PAID_L10_PROFILE:
                     session.walk_load_paid_l10_position(
                         journey_resume_path, payload=payload)
+                elif profile == L10_5_WALK_PROFILE:
+                    session.walk_load_l10_5_position(
+                        journey_resume_path, payload=payload, startup=True)
                 elif profile == WALKER_COMPANION_PROFILE:
                     session.walk_load_companion_position(
                         journey_resume_path, startup=True)

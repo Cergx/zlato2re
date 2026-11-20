@@ -3962,6 +3962,7 @@ class TestTkJourneyPanel(unittest.TestCase):
         from automation.host_paths import resolve_host_path
         import input_play
         import placed_terminal
+        import placed_checkpoint
 
         out_dir = os.path.join(_acquisition(), 'commander-progression-shots')
         os.makedirs(out_dir, exist_ok=True)
@@ -3996,6 +3997,18 @@ class TestTkJourneyPanel(unittest.TestCase):
                 if found is not None:
                     return found
             return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def read_bytes(path):
+            with open(path, 'rb') as stream:
+                return stream.read()
 
         def work_area():
             class RECT(ctypes.Structure):
@@ -4253,7 +4266,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             stage('scalar1_owner')
             shot('02-scalar1-owner')
             mode = (os.environ.get('C331_MODE')
-                    or ('fixed' if os.environ.get('C332_MODE') else None))
+                    or ('fixed' if (os.environ.get('C332_MODE')
+                                   or os.environ.get('C333_MODE')) else None))
             if mode:
                 l102_row = next(row for row in created[0].exit_rows()
                                 if row['target'] == 'L10_2')
@@ -4437,7 +4451,7 @@ class TestTkJourneyPanel(unittest.TestCase):
                         json.dump(artifact, stream, ensure_ascii=False,
                                   sort_keys=True, indent=2)
                         stream.write('\n')
-                    if os.environ.get('C332_MODE'):
+                    if os.environ.get('C332_MODE') or os.environ.get('C333_MODE'):
                         c332 = {'outward_owner': after_walk_owner,
                                 'outward_committed':
                                     dict(created[0].committed)}
@@ -4461,6 +4475,345 @@ class TestTkJourneyPanel(unittest.TestCase):
                         self.assertEqual(contact_owner, after_walk_owner)
                         c332['contact_committed'] = dict(created[0].committed)
                         c332['contact_owner'] = contact_owner
+                        if os.environ.get('C333_MODE'):
+                            import hashlib
+                            c333 = {}
+                            save_path = os.path.join(
+                                out_dir, 'c333-l10_5.journey')
+                            path_entry = find_entries(panel)[0]
+                            gate('before C333 save path')
+                            path_entry.delete(0, 'end')
+                            path_entry.insert(0, save_path)
+                            act('Save journey')
+                            self.assertIn('Journey saved', status())
+                            saved_bytes = read_bytes(save_path)
+                            saved_doc = json.loads(
+                                saved_bytes.decode('utf-8'))
+                            self.assertEqual(
+                                placed_checkpoint.document_profile(
+                                    saved_bytes),
+                                placed_checkpoint.L10_5_WALK_PROFILE)
+                            saved_xy = [created[0].walker.x,
+                                        created[0].walker.y]
+                            saved_owner = sorted(
+                                [entry['reference'], entry['amount']]
+                                for entry in created[0]._inventory_rows())
+                            saved_committed = dict(created[0].committed)
+                            self.assertEqual(saved_owner, contact_owner)
+                            self.assertEqual(saved_committed,
+                                             c332['contact_committed'])
+                            self.assertEqual(saved_xy,
+                                             [created[0].walker.x,
+                                              created[0].walker.y])
+                            self.assertEqual(
+                                saved_doc['identity']['target'], [90, 126])
+                            self.assertEqual(
+                                saved_doc['walker']['x'], saved_xy[0])
+                            c333.update({
+                                'save_path': save_path,
+                                'save_bytes': len(saved_bytes),
+                                'save_sha256': hashlib.sha256(
+                                    saved_bytes).hexdigest(),
+                                'saved_xy': saved_xy,
+                                'saved_owner': saved_owner,
+                                'saved_committed': saved_committed,
+                            })
+
+                            # A wrong exact entry under this profile refuses
+                            # without changing the live visit or its file.
+                            wrong_path = os.path.join(
+                                out_dir, 'c333-wrong-entry.journey')
+                            wrong = json.loads(saved_bytes.decode('utf-8'))
+                            wrong['identity']['entry_point']['name'] = (
+                                'L10_5_e_L10_0')
+                            wrong_bytes = (json.dumps(
+                                wrong, sort_keys=True,
+                                ensure_ascii=False) + '\n').encode('utf-8')
+                            with open(wrong_path, 'wb') as stream:
+                                stream.write(wrong_bytes)
+                            before_wrong = snapshot()
+                            gate('before C333 wrong entry path')
+                            path_entry.delete(0, 'end')
+                            path_entry.insert(0, wrong_path)
+                            gate('before C333 wrong entry load')
+                            act('Load journey')
+                            self.assertIn('Journey load refused', status())
+                            self.assertIn('P551 visit', status())
+                            self.assertEqual(created[0].level, 'l10_5')
+                            self.assertEqual(snapshot(), before_wrong)
+                            self.assertEqual(read_bytes(wrong_path),
+                                             wrong_bytes)
+                            c333['wrong_entry'] = {
+                                'status': status(),
+                                'source_unchanged': True,
+                                'file_unchanged': True}
+                            gate('before C333 restore save path')
+                            path_entry.delete(0, 'end')
+                            path_entry.insert(0, save_path)
+
+                            # Leave the saved visit by ordinary play before Load.
+                            select_exit('tg_exit_L10_1.scr')
+                            act('Take selected exit')
+                            deadline = time.monotonic() + 120.0
+                            while (time.monotonic() < deadline
+                                   and created[0].level != 'l10_1'):
+                                panel.update()
+                                time.sleep(0.02)
+                            self.assertEqual(created[0].level, 'l10_1')
+                            self.assertEqual(
+                                created[0].entry_point['name'],
+                                'L10_1_e_L10_5')
+                            c333['left_state'] = {
+                                'level': created[0].level,
+                                'entry': created[0].entry_point['name'],
+                                'xy': [created[0].walker.x,
+                                       created[0].walker.y]}
+
+                            # Held Load installs the bounded visit again.
+                            gate('before C333 held load')
+                            act('Load journey')
+                            self.assertIn('Journey loaded', status())
+                            self.assertEqual(created[0].level, 'l10_5')
+                            self.assertEqual(
+                                created[0].entry_point['name'],
+                                'L10_5_e_L10_1')
+                            self.assertEqual(
+                                [created[0].walker.x, created[0].walker.y],
+                                saved_xy)
+                            self.assertEqual(
+                                getattr(panel, 'journey_marker_level',
+                                        None), 'l10_5')
+                            self.assertIsNone(created[0].view)
+                            self.assertEqual(sorted(
+                                [entry['reference'], entry['amount']]
+                                for entry in created[0]._inventory_rows()),
+                                saved_owner)
+                            self.assertEqual(dict(created[0].committed),
+                                             saved_committed)
+                            c333['held_loaded'] = {
+                                'level': created[0].level,
+                                'entry': created[0].entry_point['name'],
+                                'xy': [created[0].walker.x,
+                                       created[0].walker.y],
+                                'marker': getattr(
+                                    panel, 'journey_marker_level', None),
+                                'page': None,
+                                'owner': sorted(
+                                    [entry['reference'], entry['amount']]
+                                    for entry in created[0]._inventory_rows()),
+                                'committed': dict(created[0].committed)}
+                            shot('09-c333-held-loaded')
+
+                            # The restored visit can take the authored return.
+                            select_exit('tg_exit_L10_1.scr')
+                            act('Take selected exit')
+                            deadline = time.monotonic() + 120.0
+                            while (time.monotonic() < deadline
+                                   and created[0].level != 'l10_1'):
+                                panel.update()
+                                time.sleep(0.02)
+                            self.assertEqual(created[0].level, 'l10_1')
+                            self.assertEqual(
+                                created[0].entry_point['name'],
+                                'L10_1_e_L10_5')
+                            self.assertEqual(
+                                [created[0].walker.x, created[0].walker.y],
+                                [174, 1282])
+                            self.assertEqual(sorted(
+                                [entry['reference'], entry['amount']]
+                                for entry in created[0]._inventory_rows()),
+                                saved_owner)
+                            self.assertEqual(dict(created[0].committed),
+                                             saved_committed)
+                            c333['held_return_after_load'] = {
+                                'entry': created[0].entry_point['name'],
+                                'xy': [174, 1282],
+                                'owner': saved_owner,
+                                'committed': dict(created[0].committed)}
+
+                            # A reached preparation failure preserves the real
+                            # file and the visibly different l10_1 state.
+                            before_fault = snapshot()
+                            fault_photo = panel.winfo_children()[0].image
+                            fault_choices = [child.winfo_id()
+                                             for child in choices()]
+                            file_before = read_bytes(save_path)
+                            real_load_player = scene_render.Player.__init__
+
+                            def fail_load(player_self, *args, **kwargs):
+                                real_load_player(player_self, *args, **kwargs)
+                                if player_self.scene.name.casefold() == 'l10_5':
+                                    scene_render.Player.__init__ = real_load_player
+                                    raise OSError('injected C333 load failure')
+
+                            scene_render.Player.__init__ = fail_load
+                            try:
+                                act('Load journey')
+                            finally:
+                                scene_render.Player.__init__ = real_load_player
+                            self.assertIn('injected C333 load failure', status())
+                            self.assertEqual(created[0].level, 'l10_1')
+                            self.assertEqual(snapshot(), before_fault)
+                            self.assertIs(panel.winfo_children()[0].image,
+                                          fault_photo)
+                            self.assertEqual([child.winfo_id()
+                                              for child in choices()],
+                                             fault_choices)
+                            self.assertEqual(read_bytes(save_path), file_before)
+                            c333['load_refusal'] = {
+                                'status': status(),
+                                'source_unchanged': True,
+                                'file_unchanged': True}
+                            shot('10-c333-load-refused')
+
+                            # Same-file retry, then the authored return.
+                            act('Load journey')
+                            self.assertEqual(created[0].level, 'l10_5')
+                            self.assertEqual(
+                                created[0].entry_point['name'],
+                                'L10_5_e_L10_1')
+                            select_exit('tg_exit_L10_1.scr')
+                            act('Take selected exit')
+                            deadline = time.monotonic() + 120.0
+                            while (time.monotonic() < deadline
+                                   and created[0].level != 'l10_1'):
+                                panel.update()
+                                time.sleep(0.02)
+                            self.assertEqual(created[0].level, 'l10_1')
+                            self.assertEqual(
+                                [created[0].walker.x, created[0].walker.y],
+                                [174, 1282])
+                            self.assertEqual(sorted(
+                                [entry['reference'], entry['amount']]
+                                for entry in created[0]._inventory_rows()),
+                                saved_owner)
+                            self.assertEqual(dict(created[0].committed),
+                                             saved_committed)
+                            c333['retry_return'] = {
+                                'entry': created[0].entry_point['name'],
+                                'xy': [174, 1282],
+                                'owner': saved_owner,
+                                'committed': dict(created[0].committed)}
+                            panel.destroy()
+                            root.destroy()
+
+                            # Separate ordinary graphical startup.
+                            graph = {}
+
+                            def fake_graph(graph_root, *args, **kwargs):
+                                graph_root.update()
+                                _probe_gate(self,
+                                            'before C333 graphical startup')
+                                button = find_text(
+                                    graph_root,
+                                    'Open l10_1 commander payment journey')
+                                self.assertIsNotNone(button)
+                                button.invoke()
+                                graph_root.update()
+                                tops = [w for w in
+                                        graph_root.winfo_children()
+                                        if w.winfo_class() == 'Toplevel']
+                                self.assertEqual(len(tops), 1)
+                                gpanel = tops[0]
+                                gpanel.test_hooks['audio_backend'] = None
+                                gsession = created[-1]
+                                graph.update({
+                                    'level': gsession.level,
+                                    'entry': gsession.entry_point['name'],
+                                    'xy': [gsession.walker.x,
+                                           gsession.walker.y],
+                                    'marker': gpanel.journey_marker_level,
+                                    'page': (None if gsession.view is None
+                                             else gsession.view['phrase_key']),
+                                    'owner': sorted(
+                                        [entry['reference'], entry['amount']]
+                                        for entry in
+                                        gsession._inventory_rows()),
+                                    'committed': dict(gsession.committed)})
+                                self.assertEqual(gsession.level, 'l10_5')
+                                self.assertEqual(
+                                    gsession.entry_point['name'],
+                                    'L10_5_e_L10_1')
+                                self.assertEqual(
+                                    [gsession.walker.x, gsession.walker.y],
+                                    saved_xy)
+                                self.assertIsNone(gsession.view)
+                                self.assertEqual(graph['owner'], saved_owner)
+                                self.assertEqual(graph['committed'],
+                                                 saved_committed)
+                                gcombo = find_exit_combo(gpanel)
+                                gvalues = [str(value)
+                                           for value in gcombo['values']]
+                                gindex = next(
+                                    i for i, value in enumerate(gvalues)
+                                    if 'tg_exit_L10_1.scr' in value)
+                                _probe_gate(self,
+                                            'before C333 graphical exit select')
+                                gcombo.current(gindex)
+                                gcombo.event_generate('<<ComboboxSelected>>')
+                                gpanel.update()
+                                gtake = find_button(gpanel,
+                                                    'Take selected exit')
+                                self.assertIsNotNone(gtake)
+                                _probe_gate(self,
+                                            'before C333 graphical take')
+                                gtake.invoke()
+                                deadline = time.monotonic() + 120.0
+                                while (time.monotonic() < deadline
+                                       and gsession.level != 'l10_1'):
+                                    gpanel.update()
+                                    time.sleep(0.02)
+                                self.assertEqual(gsession.level, 'l10_1')
+                                self.assertEqual(
+                                    gsession.entry_point['name'],
+                                    'L10_1_e_L10_5')
+                                self.assertEqual(
+                                    [gsession.walker.x, gsession.walker.y],
+                                    [174, 1282])
+                                graph['return_entry'] = (
+                                    gsession.entry_point['name'])
+                                graph['return_xy'] = [gsession.walker.x,
+                                                      gsession.walker.y]
+                                graph['return_owner'] = sorted(
+                                    [entry['reference'], entry['amount']]
+                                    for entry in gsession._inventory_rows())
+                                graph['return_committed'] = dict(
+                                    gsession.committed)
+                                self.assertEqual(graph['return_owner'],
+                                                 saved_owner)
+                                self.assertEqual(graph['return_committed'],
+                                                 saved_committed)
+                                gpanel.destroy()
+                                graph_root.destroy()
+
+                            record3 = {'root_requests': 0, 'roots': [],
+                                       'focus': 0, 'state': 0}
+                            real_tk_class = type(root)
+                            real_inner_mainloop = real_tk_class.mainloop
+                            gated3 = _make_gated_tk(
+                                self, lambda label: _probe_gate(self, label),
+                                record3, real_tk_class)
+                            real_tk_class.mainloop = fake_graph
+                            try:
+                                with mock.patch.object(
+                                        tkinter, 'Tk', side_effect=gated3):
+                                    with mock.patch.object(
+                                            placed_terminal,
+                                            'PlacedTerminalSession',
+                                            side_effect=capture_session):
+                                        input_play.main([
+                                            '--play', 'l1_3',
+                                            '--resume-checkpoint', save_path])
+                            finally:
+                                real_tk_class.mainloop = real_inner_mainloop
+                            c333['graphical'] = graph
+                            with open(os.path.join(
+                                    out_dir, 'c333-l10_5-resume.json'), 'w',
+                                    encoding='utf-8') as stream:
+                                json.dump(c333, stream, ensure_ascii=False,
+                                          sort_keys=True, indent=2)
+                                stream.write('\n')
+                            return
                         # Ordinal return row and one destination refusal/retry.
                         combo = select_exit('tg_exit_L10_1.scr')
                         row = next(row for row in created[0].exit_rows()

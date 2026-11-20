@@ -1,0 +1,43 @@
+{
+ "iteration": 2212,
+ "cycle_id": "RE-C333",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T21:45:42Z",
+ "state_integrity": {"recorded_at_iteration": 2212},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/placed_checkpoint.py",
+  "replay/placed_terminal.py",
+  "replay/placed_session.py",
+  "replay/input_play.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "Added schema20 profile calculated-placed-l10_5-commander-walk-closed-progress-v1 bounded to the exact l10_1/tg_exit_L10_5.scr/l10_5 edge, origin l10_1@210,125, owner532x1+812x1000 and scalars L12_Colonel_povtor=1.0/L13_female1_povtor=1.0 with no requests/diary/script moves. Held Save reuses journey-walk resources, atomic writer and session replay; held Load and graphical startup prepare the l10_5 scene/Player before mutation. Wrong entry refuses. l10_2 and returned profiles untouched.",
+ "observed": {
+  "save": "Closed P551 visit at walker594,1042 saved 2683 bytes SHA 6d5445e7e1f262427574d98c4366289a9edef2fc0b8f0c9bb728eab41d9046a2; identity L10_5_e_L10_1@90,126, origin l10_1@210,125 start2400,1125, owner532x1+812x1000, both scalars.",
+  "left_and_held_load": "Ordinary return reached L10_1_e_L10_5 at174,1282. Held Load restored l10_5 entry L10_5_e_L10_1 at594,1042 marker l10_5 no page with owner/scalars; its live return reached174,1282.",
+  "graphical": "Separate --play l1_3 --resume-checkpoint invocation through the l10_1 launcher restored l10_5 entry/594,1042/marker/no page/owner/scalars; live return reached L10_1_e_L10_5 at174,1282 with progress intact.",
+  "fault": "Injected Player failure on held Load showed 'Journey load refused: injected C333 load failure', unchanged source snapshot/frame/choices and unchanged file bytes; same-file retry restored the visit and returned. Mutated wrong-entry file refused with 'l10_5 checkpoint identity is not the reached P551 visit' keeping source/file unchanged."
+ },
+ "artifact": {
+  "path": "runs/c255-acq-20261120T214327Z-17200-275200/commander-progression-shots/c333-l10_5-resume.json",
+  "sha256": "e6e16021020a0c053c8767356af12fa27587f7e7ca2aea36f166e912368067d7",
+  "frames": {
+   "held_loaded": "8563a63c9ce7a9fb8e0c875c0d40932372ced8e45dbd2dd17270192499455bc6",
+   "load_refused": "a14df93629f75d1faa9eb4075726de967bbd235c11b387d19902c5028fbc7bec"
+  }
+ },
+ "tests": {
+  "c333_consumer": "OK wall42.8s (42.3s), C333_MODE branch; held save/load/return, graphical startup/return, load fault/retry and wrong entry",
+  "c332_regression": "OK wall33.0s (32.6s), C332_MODE unchanged"
+ },
+ "acceptance": {
+  "1": "Saved exact closed l10_5 visit with entry/XY/origin/owner/scalars and no open page; visibly different l10_1 return state loaded it back with installed map/controls/progress before action",
+  "2": "Separate graphical startup restored the equivalent first state; both restored routes took live tg_exit_L10_1.scr to L10_1_e_L10_5 at174,1282 without regrant or loss",
+  "3": "Reached Load preparation refusal kept live state/frame/choices and file bytes; same-file retry and wrong-entry refusal behaved as required"
+ },
+ "limits": [
+  "PORT_ONLY generated/invoked Tk; no arbitrary l10_5 saves, open dialogue save, second return profile, D551, lost entrance, native world/save parity or captured/admitted promotion; full desktop foreground/pump gating partial; optimization UNMEASURED."
+ ]
+}

@@ -1964,6 +1964,149 @@ class PlacedTerminalSession(PlacedSession):
             items_pak=items, sdb_pak=sdb,
             requests=self.quest_requests, diary=diary)
 
+    def walk_save_l10_5_position(self, target):
+        """Save the closed P551 visit only on the exact authored l10_5 edge."""
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('l10_5 save requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot save while a page is open; dismiss it first')
+        if (self.level.casefold() != 'l10_5'
+                or self.entry_point is None
+                or self.entry_point.get('name') != 'L10_5_e_L10_1'
+                or self.entry_point.get('x') != 90
+                or self.entry_point.get('y') != 126
+                or self.entry_point.get('direction') != 0):
+            raise PlacedSessionRefused(
+                'the l10_5 save requires the exact L10_5_e_L10_1 entry')
+        committed = dict(self.committed or {})
+        if (committed.get('L12_Colonel_povtor') != 1.0
+                or committed.get('L13_female1_povtor') != 1.0
+                or set(committed) != {'L12_Colonel_povtor',
+                                      'L13_female1_povtor'}):
+            raise PlacedSessionRefused(
+                'the l10_5 save requires Commander scalar1 and the closed '
+                'P551 scalar')
+        if self.hero_owner is None:
+            raise PlacedSessionRefused(
+                'the l10_5 save needs the earned Hero owner')
+        rows = {(item.item_reference, item.amount)
+                for item in self.hero_owner.current_owner.items}
+        if rows != {(532, 1), (812, 1000)}:
+            raise PlacedSessionRefused(
+                'the l10_5 save requires owner 532/1+812/1000')
+        if self.script_owners:
+            raise PlacedSessionRefused(
+                'the l10_5 checkpoint cannot carry script item moves')
+        if getattr(self, 'quest_requests', None):
+            raise PlacedSessionRefused(
+                'the l10_5 checkpoint cannot carry quest requests')
+        if getattr(self, 'calculated_diary', None) is not None:
+            raise PlacedSessionRefused(
+                'the l10_5 checkpoint cannot carry a calculated diary')
+        x, y = self.walker.x, self.walker.y
+        if (x < 0 or y < 0 or x >= self.walk_scene.width
+                or y >= self.walk_scene.height):
+            raise PlacedSessionRefused(
+                'the live walker position is outside the frame')
+        if self.walker.blocked(x, y):
+            raise PlacedSessionRefused(
+                'the live walker position is blocked')
+        identity = dict(self.identity())
+        identity['target'] = [90, 126]
+        identity['entry_point'] = dict(self.entry_point)
+        origin = self.journey_walk_origin()
+        walker = {'level': 'l10_5', 'target': [90, 126],
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12}
+        items, sdb = self._owner_paks()
+        return placed_checkpoint.save_l10_5_walk_checkpoint(
+            target, identity, committed, self.hero_owner, walker, origin,
+            self.journey_walk_resource_blobs(identity), self.session_values(),
+            self.owner_evaluation_digest(), items, sdb,
+            script_owners=self.script_owners)
+
+    def walk_load_l10_5_position(self, path, payload=None, startup=False):
+        """Install the bounded l10_5 closed visit after preparing its scene."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
+        if placed_checkpoint.document_profile(payload) != (
+                placed_checkpoint.L10_5_WALK_PROFILE):
+            raise PlacedSessionRefused(
+                'checkpoint is not the l10_5 P551 visit profile')
+        stored = placed_checkpoint.read_l10_5_walk_identity(payload)
+        expected = self._journey_walk_identity(stored['identity'])
+        identity = dict(expected)
+        identity['entry_point'] = dict(expected['entry_point'])
+        at_visit = self.level.casefold() == 'l10_5'
+        returned = (self.level.casefold() == 'l10_1'
+                    and (self.entry_point is None
+                         or (self.entry_point.get('name')
+                             == 'L10_1_e_L10_5')))
+        if not (at_visit or returned):
+            raise PlacedSessionRefused(
+                'the l10_5 checkpoint matches neither the destination nor '
+                'its authored l10_1 return')
+        items, sdb = self._owner_paks()
+        blobs = self.journey_walk_resource_blobs(identity)
+        try:
+            committed, owner, walker, stored_origin = (
+                placed_checkpoint.decode_l10_5_walk_checkpoint(
+                    payload, identity, blobs, self.session_values(),
+                    self.owner_evaluation_digest(), items, sdb))
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(
+                'l10_5 checkpoint refused: %s' % exc) from exc
+        x, y = walker['x'], walker['y']
+        from scene_render import Player as _Player, load_scene
+        if at_visit:
+            scene = self.walk_scene
+            origin_scene = self.walk_origin_scene
+        else:
+            scene = load_scene(self.levels, 'l10_5', self.levels,
+                               self.scripts, None)
+            origin_scene = self.walk_scene
+        prepared = _Player(scene, x, y)
+        if prepared.blocked(x, y):
+            raise PlacedSessionRefused(
+                'checkpoint l10_5 walker position is blocked or outside the '
+                'frame')
+        self.level = 'l10_5'
+        self.target = [90, 126]
+        self.area_key = identity['area_key']
+        self.entry_point = dict(identity['entry_point'])
+        self.walk_scene = scene
+        self.walker = prepared
+        self.walk_origin_scene = origin_scene
+        self.walk_start = [int(value) for value in stored_origin['start']]
+        self.hero_owner = owner
+        self.committed = committed
+        self.script_owners = {}
+        self.quest_requests = []
+        self.calculated_quests = None
+        self.calculated_diary = None
+        self.calculated_diary_rows = ()
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        from interaction import DialoguePresentation
+        from placed_session import DialogueDelivery
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        self.invocation_identity = {
+            'level': stored_origin['level'],
+            'target': tuple(stored_origin['target']),
+            'area_key': stored_origin['area_key'],
+            'seed': stored_origin['seed']}
+        self._journey_origin_start = tuple(stored_origin['start'])
+        return committed
+
     def walk_save_returned_commander_position(self, target):
         """Save the earned returned commander scalar1/2 state (schema16 variant)."""
         if not getattr(self, 'walk_mode', False):

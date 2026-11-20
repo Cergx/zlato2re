@@ -3038,3 +3038,180 @@ def save_paid_l10_checkpoint(path, identity, committed, owner, script_owners,
         session_values, items_pak, sdb_pak, resource_blobs,
         evaluation_digest)
     return _atomic_write(path, payload)
+
+
+L10_5_WALK_SCHEMA = 20
+L10_5_WALK_PROFILE = 'calculated-placed-l10_5-commander-walk-closed-progress-v1'
+L10_5_ENTRY = {
+    'name': 'L10_5_e_L10_1', 'x': 90, 'y': 126, 'direction': 0,
+    'source_level': 'l10_1', 'script_name': 'tg_exit_L10_5.scr',
+    'target_level': 'L10_5'}
+L10_5_DESTINATION = {'level': 'l10_5', 'target': [90, 126]}
+L10_5_ORIGIN = {'level': 'l10_1', 'target': [210, 125],
+                'area_key': 'RL_5', 'seed': 12345}
+L10_5_COMMITTED = {'L12_Colonel_povtor': 1.0,
+                   'L13_female1_povtor': 1.0}
+
+
+def _l10_5_identity_block(identity):
+    block = _journey_identity_block(identity)
+    entry = dict(block['entry_point'])
+    if (entry.get('target_level', '').casefold() != 'l10_5'
+            or entry.get('source_level', '').casefold() != 'l10_1'
+            or entry.get('script_name') != 'tg_exit_L10_5.scr'
+            or entry.get('name') != 'L10_5_e_L10_1'
+            or entry.get('x') != 90 or entry.get('y') != 126
+            or entry.get('direction') != 0
+            or block.get('level', '').casefold() != 'l10_5'
+            or block.get('target') != [90, 126]):
+        raise PlacedCheckpointError(
+            'l10_5 checkpoint identity is not the reached P551 visit')
+    entry['target_level'] = 'L10_5'
+    block['entry_point'] = entry
+    return block
+
+
+def _l10_5_origin_block(origin):
+    block = _journey_walk_origin_block(origin, L10_5_ORIGIN)
+    if block['level'].casefold() != 'l10_1' or block['target'] != [210, 125]:
+        raise PlacedCheckpointError(
+            'l10_5 checkpoint origin is not the Commander l10_1 start')
+    return block
+
+
+def _l10_5_walker_block(walker):
+    """The reached P551 visit may stop off the l10_1-origin 12px lattice."""
+    if not isinstance(walker, dict):
+        raise PlacedCheckpointError('l10_5 walker must be an object')
+    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    if (str(walker['level']).casefold() != 'l10_5'
+            or list(walker['target']) != [90, 126]
+            or not isinstance(walker['start'], (list, tuple))
+            or len(walker['start']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool)
+                       and v >= 0 for v in walker['start'])):
+        raise PlacedCheckpointError(
+            'l10_5 walker identity is not the reached P551 destination')
+    x = _u32(walker['x'], 'l10_5 walker x')
+    y = _u32(walker['y'], 'l10_5 walker y')
+    if _u32(walker['step'], 'l10_5 walker step') != 12:
+        raise PlacedCheckpointError('l10_5 walker step must be 12')
+    return {'level': 'l10_5', 'target': [90, 126],
+            'start': [int(walker['start'][0]), int(walker['start'][1])],
+            'x': x, 'y': y, 'step': 12}
+
+
+def _l10_5_owner(owner, items_pak, sdb_pak):
+    items = tuple((item.kind, item.item_reference, item.amount,
+                   item.raw_flags, item.stack_limit)
+                  for item in owner.current_owner.items)
+    if {(item[1], item[2]) for item in items} != {(532, 1), (812, 1000)}:
+        raise PlacedCheckpointError(
+            'l10_5 checkpoint owner is not the earned 532x1+812x1000 pair')
+    return items
+
+
+def encode_l10_5_walk_checkpoint(identity, committed, owner, walker, origin,
+                                 resource_blobs, session_values,
+                                 evaluation_digest, items_pak, sdb_pak,
+                                 script_owners=None):
+    if _owner_committed_block(committed) != L10_5_COMMITTED:
+        raise PlacedCheckpointError(
+            'l10_5 committed state is not the closed P551 scalar pair')
+    items = _l10_5_owner(owner, items_pak, sdb_pak)
+    if _script_owners_block(script_owners or {}, sdb_pak):
+        raise PlacedCheckpointError(
+            'the l10_5 checkpoint cannot carry script-person item moves')
+    document = {
+        'schema': L10_5_WALK_SCHEMA,
+        'profile': L10_5_WALK_PROFILE,
+        'boundary': 'closed',
+        'identity': _l10_5_identity_block(identity),
+        'origin': _l10_5_origin_block(origin),
+        'committed': _owner_committed_block(committed),
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': _script_owners_block(script_owners or {}, sdb_pak),
+        'walker': _l10_5_walker_block(walker),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_l10_5_walk_identity(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'walker'),
+          'checkpoint')
+    if (document['schema'] != L10_5_WALK_SCHEMA
+            or document['profile'] != L10_5_WALK_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not an l10_5 P551 visit document')
+    return {'identity': _l10_5_identity_block(document['identity']),
+            'origin': _l10_5_origin_block(document['origin']),
+            'walker': _l10_5_walker_block(document['walker'])}
+
+
+def decode_l10_5_walk_checkpoint(payload, expected_identity, resource_blobs,
+                                 expected_session, evaluation_digest,
+                                 items_pak, sdb_pak):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'walker'),
+          'checkpoint')
+    if (document['schema'] != L10_5_WALK_SCHEMA
+            or document['profile'] != L10_5_WALK_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not an l10_5 P551 visit document')
+    if document['identity'] != _l10_5_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'l10_5 checkpoint identity does not match the authored edge')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'l10_5 evaluation snapshot does not match the packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'l10_5 resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'l10_5 session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'l10_5 session %r does not match this session' % key)
+    committed = _owner_committed_block(document['committed'])
+    if committed != L10_5_COMMITTED:
+        raise PlacedCheckpointError(
+            'l10_5 committed state is not the closed P551 scalar pair')
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    _l10_5_owner(owner, items_pak, sdb_pak)
+    script_owners = _decode_script_owners_block(
+        document['script_owners'], sdb_pak)
+    if script_owners:
+        raise PlacedCheckpointError(
+            'the l10_5 checkpoint cannot carry script-person item moves')
+    walker = _l10_5_walker_block(document['walker'])
+    origin = _l10_5_origin_block(document['origin'])
+    return committed, owner, walker, origin
+
+
+def save_l10_5_walk_checkpoint(path, identity, committed, owner, walker,
+                               origin, resource_blobs, session_values,
+                               evaluation_digest, items_pak, sdb_pak,
+                               script_owners=None):
+    path = resolve_path(path)
+    payload = encode_l10_5_walk_checkpoint(
+        identity, committed, owner, walker, origin, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak,
+        script_owners=script_owners)
+    return _atomic_write(path, payload)

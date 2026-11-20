@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C332",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify the strategist bridge and transition, align STATE and activate C333. Use fresh parent-clock recorded_utc; acknowledge the verified C332 result before begin 2212.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C332.md",
+      "sha256": "0f0fafa54bdf3707860600bcc3e91a72ca9836899a8deb3d73c9f0bbd39ba76c"
+    },
+    {
+      "path": "reviews/archive/RE-C332/task-plan-r1.md",
+      "sha256": "98d251d30140e6a6f107e01affba769fdbcd8dbe760a2575cc0a013eb4aa22ab"
+    },
+    {
+      "path": "reviews/archive/RE-C332/iteration-reports.md",
+      "sha256": "101767f81b89e625fa8181b424d361ed01f3082bfd02d168175cd8edb70363fc"
+    },
+    {
+      "path": "reviews/archive/RE-C332/closure.json",
+      "sha256": "313f5af5212dc086839985423b0e91a3c1801e6e3e9c5462af47e08e3f9eec78"
+    },
+    {
+      "path": "evidence/product-iteration-2211.json",
+      "sha256": "d5549f2f2817b5f022de824dcb87a4834721eb0ec35134d29c6b0db76e89f59f"
+    },
+    {
+      "path": "runs/c255-acq-20261120T202630Z-10460-524400/commander-progression-shots/c332-l10_5-return.json",
+      "sha256": "e60b8f51396ad73bce04ddf52ff3fa189aeb5baa5ab6bc9cbbfff67166d112c7"
+    },
+    {
+      "path": "runs/c255-acq-20261120T202630Z-10460-524400/commander-progression-shots/stages.json",
+      "sha256": "86f7a078fcf382eba61c34a975e95bdade474a4fff57647972d8f26342f26d2e"
+    },
+    {
+      "path": "runs/c255-acq-20261120T202630Z-10460-524400/commander-progression-shots/06-l10_5-contact.png",
+      "sha256": "8a6b79f738f6a02d95f2b09dd1d2bd944c41fb3a0536993e1ae48ea4b1f62b7b"
+    },
+    {
+      "path": "runs/c255-acq-20261120T202630Z-10460-524400/commander-progression-shots/07-l10_5-return-refused.png",
+      "sha256": "f225976c8f0295a8e4b42cff2db3da8d67acb5f74169ad4df983be16f8a2f772"
+    },
+    {
+      "path": "runs/c255-acq-20261120T202630Z-10460-524400/commander-progression-shots/08-l10_1-returned.png",
+      "sha256": "107cf6e5373222c42fd4b3530de03bec8ddce4eefb7728e08b559be22cdfb384"
+    }
+  ],
+  "required_report_content": [
+    "RE-C332 final r1 CLOSED PARTIAL PORT_ONLY, iteration 2211, one unique start/completed report (interval 1/4, cycle 1/10), no failed/interrupted start. The held route works; required desktop coverage was not complete. Regression only, no product change; G4/project not complete.",
+    "Exact outward l10_1→l10_5 with earned owner 532×1 and 812×1000 and Commander scalar 1. Go to live P551 at (43,109) opened page5077; offered 568 closed and added L13_female1_povtor=1.0 without changing owner. This is not D551 money/quest progression.",
+    "Live tg_exit_L10_1.scr reached a candidate Player refusal with inspected source/selection/frame retained. Same Take returned to L10_1_e_L10_5 at (174,1282) with owner and both scalars retained; no independent handoff event count.",
+    "Generated/invoked Tk, not physical/native/captured parity. No new save or measured optimization (one reported focused pass, 33.3 s wall, not a benchmark). Cite final review; C333 excursion persistence is next direction only, no user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C332-to-RE-C333.json"
+}

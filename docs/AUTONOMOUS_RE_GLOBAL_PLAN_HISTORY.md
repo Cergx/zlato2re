@@ -1,3 +1,4863 @@
+# 2026-11-21 — RE-C332 r1 closed PARTIAL; RE-C333 selected
+
+One durable start and completed report at 2211; baseline/review baseline
+2210, interval 1/4, cycle 1/10. No failed or interrupted starts. The earned
+Commander Journey uses the exact C331 outward edge and walks in l10_5.
+Normal Go to the placed P551 `(43,109)` bound to `l13_female1.age.cs` opens
+page5077. Offered 568 closes it and adds `L13_female1_povtor=1.0`
+without altering `532×1`, `812×1000` or `L12_Colonel_povtor=1.0`.
+On the live `tg_exit_L10_1.scr` return, a reached candidate Player refusal
+preserves the inspected source, selection, photo and choices; same Take
+lands at `L10_1_e_L10_5` `(174,1282)` with owner and both scalars intact.
+One observed success, no independent event count. The run redundantly
+replayed the C331 outward fault; it does not add coverage to this return.
+
+Regression only, no product code changed. Generated/invoked Tk PORT_ONLY;
+full desktop target/focus/pump/capture gates incomplete. No physical/native/
+captured parity, D551 money or quest branch, lost entrance or new save.
+Reported 33.3 s wall is not a benchmark. G4 remains PARTIAL; earlier cycle
+verdicts are unchanged.
+
+Successor RE-C333 r1/G5/N4, baseline/review baseline 2211, next 2212,
+review by 2215: replace the exact closed l10_5 visit's fallthrough to the
+l1_2-only Save guard with bounded persistence. Restore the earned scene, XY,
+owner and both scalars by held Load and separate ordinary graphical startup,
+then take the same authored return. No user prerequisite. Review
+`reviews/review-RE-C332.md`; receipt
+`reviews/transitions/RE-C332-to-RE-C333.json`.
+
+# 2026-11-20 — RE-C331 r1 closed PARTIAL; RE-C332 selected
+
+One completed start/report 2210, baseline/review baseline 2209,
+interval 1/4, cycle 1/10. Substantive work and the prefix run preceded
+the durable 20:16:21Z start. C330 reporting was also still pending; do
+not infer acknowledgement from STATE or backdate either gate.
+
+The shared exact-edge policy enables the l10_1→l10_5 Take without
+admitting l21_2→l10_5 or a wrong script. Old Take was unsupported;
+the fixed row uses `tg_exit_L10_5.scr`, point `(0,1079)` and
+`L10_5_e_L10_1` at `(90,126)`, direction 0. Candidate Player fault
+preserves inspected source/selector/photo/choices; same Take lands at
+`(1086,1138)`, then a normal map action walks three steps to
+`(1050,1138)`. Owner `532×1`, `812×1000` and Commander scalar `1.0`
+join before/arrival/after. New traversable scene in generated/invoked
+Tk, PORT_ONLY; full desktop gates incomplete. No played destination
+reply, return, save/quest/native/captured parity or measured speedup.
+
+Successor RE-C332 r1/G4/N4, baseline/review baseline 2210, next 2211,
+review by 2214: use the destination's actual placed actor rows to play a
+supported reply and take the published authored return `L10_1_e_L10_5`
+with earned Commander progress. Bind the actor's exact dialogue and the
+return footprint before integration; no user prerequisite. Review
+`reviews/review-RE-C331.md`; receipt
+`reviews/transitions/RE-C331-to-RE-C332.json`.
+
+# 2026-11-20 — RE-C330 r1 closed BLOCKED; RE-C331 selected
+
+One durable start and final report 2209 (`partial` is the CLI outcome),
+baseline/review baseline 2208, interval 1/4, cycle 1/10. Live walk listing
+marks l1_1_3 unsupported. Diagnostic allowlist only: authored
+`tg_exit_L1_1_3.scr` yields active point `(2626,406)` and named entry
+`L1_1_3_e_L1_1` at `(50,58)`, but the configured base `levels.pak`
+loader raises `KeyError` for `levels\lvl\l1_1_3.lvl` before player
+construction or scene install. The retained base index list is not an
+all-PAK census. P385 at `(37,46)` offers 2125/2126 in a separate
+evaluator session, not in earned post-Guardian play. No Tk handoff,
+reply, return, same-Take retry, new product behavior or native result.
+Do not substitute a parent map. C045 and C253 remain unchanged.
+
+Successor RE-C331 r1/G4/N4, baseline/review baseline 2209, next 2210,
+review by 2213: the retained C161 edge and corpus-backed l10_5 scene
+are positive leads. Bind the exact mask, assets and clear landing;
+admit only the authored l10_1→l10_5 edge through ordinary Take, then
+walk the destination with earned Commander progress on the same panel.
+PORT_ONLY. No reverse/NPC claim and no user prerequisite. Review
+`reviews/review-RE-C330.md`; receipt
+`reviews/transitions/RE-C330-to-RE-C331.json`.
+
+# 2026-11-20 — RE-C329 r1 closed PARTIAL; RE-C330 selected
+
+One completed start/report 2208, baseline/review baseline 2207,
+interval 1/3, cycle 1/10. The old bound exit click during ground
+motion refused without travel. On the fixed build an injected exit
+timer refusal retains the different L1_3 selector, goal and ground
+token/after#5; the route takes another step. The same click from
+`(3750,463)` starts a 199-step exit, retires ground once and clears
+its goal. One handoff to `L1_1_e_L1_2` keeps inspected owner/requests/
+diary and overrides; Guardian 2237/2238 closes with scalar 3,
+bracelet 1019×1 and diary 482. Both route JSON pins match. Tk
+generated/invoked, PORT_ONLY; live foreground/focus/pump gates and
+named negative marker cases incomplete. Not native parity, quest
+advancement or measured optimization.
+
+Successor RE-C330 r1/G4/N4, baseline/review baseline 2208, next 2209,
+review by 2212: bind the authored l1_1↔l1_1_3 edges, exact assets and
+entries and an actual P385 offer, then integrate and verify one
+same-panel visit, dialogue and return with earned progress. Not a
+C045/C253 promotion. No user prerequisite. Review
+`reviews/review-RE-C329.md`; receipt
+`reviews/transitions/RE-C329-to-RE-C330.json`.
+
+# 2026-11-20 — RE-C328 r1 closed PARTIAL; RE-C329 selected
+
+One completed start and report, 2207, baseline/review baseline 2206,
+interval 1/3, cycle 1/10. Packaged Take leads to `L1_2_e_L1_3`
+at `(3714,463)`. On the old build a left event at old-icon/current-blank
+pixel `(490,72)` refuses without motion. The fixed event walks to
+`(2454,367)` with one reached event, no handoff or page and inspected
+earned owner, requests and diary retained. Current Priest 5224/568
+continues on the same panel. Blank right-click refuses without travel
+or movement. Both route JSON digests match. Full desktop target/focus/
+pump gates were not established; the separate broader test stopped
+before the updated assertion. Generated/invoked Tk PORT_ONLY; no native
+parity, new progression or measured speedup.
+
+Successor RE-C329 r1/G4/N3, baseline/review baseline 2207, next 2208,
+review by 2210: let the current exit left-click redirect moving ground
+without Stop through the ordinary exit consumer, then play the guardian
+offer after one packaged handoff. Keep right-click select-only; no
+native exit or proof-only follow-up. No user prerequisite. Review
+`reviews/review-RE-C328.md`; receipt
+`reviews/transitions/RE-C328-to-RE-C329.json`.
+
+# 2026-11-20 — RE-C327 r1 closed PARTIAL; RE-C328 selected
+
+One completed start and report, 2206, baseline/review baseline 2205,
+interval 1/3, cycle 1/10. Both current map handlers use one hit policy:
+icons win, multiple icons/captions refuse, a unique caption acts as its
+marker. Priest caption `(730,106)` opens 5224 and offered 568 closes with
+owner, overrides, requests, bracelet and diary retained. Exit caption
+`(735,528)` right-selects `L1_1` without walking/travel; left click takes
+one handoff to `L1_1_e_L1_2`, then guardian Go/2237/2238 yields scalar 3.
+Live `(426,242)` overlap refuses; blank ground still walks. Positive
+Priest steps and full foreground/pump gates unproved; route JSON pin
+matches, the retained frames visibly show offers but both PNG hashes
+differ from declared values. Generated/invoked Tk PORT_ONLY; old dispatch
+is source/geometry-derived, no native/captured/physical parity or measured
+optimization. No earlier-cycle promotion.
+
+Successor RE-C328 r1/G4/N3, baseline/review baseline 2206, next 2207,
+review by 2209: establish and remove previous-scene coordinate-only
+refusal of a real, reachable unmarked destination point; keep current-row
+refusals and continue to the destination's offered dialogue on the same
+panel. No new route/landing rules, proof replay or user prerequisite.
+Review `reviews/review-RE-C327.md`; receipt
+`reviews/transitions/RE-C327-to-RE-C328.json`.
+
+# 2026-11-20 — RE-C326 final r2 closed PARTIAL; RE-C327 selected
+
+Two completed starts/reports, 2204–2205, cycle baseline 2203, final
+review baseline 2204, interval 1/1, cycle 2/10. The durable 2205 begin
+followed acquisition; both markers/reports and both plan revisions are
+preserved. A current Priest icon redirects moving ground from the last
+presented position, retires ground once, clears the old goal and opens
+5224 with offered 568. The reached timer refusal leaves the old token
+moving and its goal visible immediately (95 exact pixels in the
+installed image); the same marker retries into offered play after a
+ground step. Actor and exit approaches cannot be replaced by an actor
+marker, and moving ground still refuses exit hits. Post-reply progress,
+visibly distinct selector rollback and full per-effect desktop gates
+are not established. Generated/invoked Tk, PORT_ONLY; no native/physical
+parity or measured optimization.
+
+Successor RE-C327 r1/G2/N3, baseline/review baseline 2205, first 2206,
+review by 2208: the visible Priest name and exit caption become usable
+hit targets for existing map actions, without changing icon priority,
+ambiguity, current-row or motion policies. Not another C326 evidence
+run. Review `reviews/review-RE-C326.md`; receipt
+`reviews/transitions/RE-C326-to-RE-C327.json`. No user prerequisite.
+
+# 2026-11-20 — RE-C326 r1 → r2, same cycle
+
+One completed start/report at 2204, baseline and old review baseline
+2203, interval 1/3, cycle 1/10. The moving-ground Priest marker starts
+positive actor motion from the presented position, retires ground once,
+and opens 5224 with offered 568. Exit click still refuses during ground
+motion. Reached actor timer refusal keeps the old ground token and
+restores its model goal; the refusal crop was taken after a ground tick.
+Source shows the old goal disappears from the installed photo before
+timer registration and the catch does not restore that frame. The new
+marker guard also permits actor hits during actor/exit approaches.
+No physical input or native/captured parity; full per-effect desktop
+gating unproved. Optimization UNMEASURED.
+
+Keep RE-C326 open, r2/G2/N1, baseline 2203, review baseline 2204, next
+and review by 2205. Fix the timer publication and scope of the same
+map action, with immediate visible refusal and same-marker Priest
+continuation. Preserve the start/report and r1 archive; no reset,
+reporter or user prerequisite. Review `reviews/review-RE-C326-r1.md`;
+revision receipt `reviews/transitions/RE-C326-r1-to-r2.json`.
+
+# 2026-11-20 — RE-C325 r1 closed PARTIAL; RE-C326 selected
+
+One completed iteration/start at 2203, baseline/review baseline 2202,
+interval 1/3 and cycle 1/10. Verbatim plan and reports preserved. One
+Journey-owned read-only Party window now follows installed companion
+orders without replacing status. Authored code0/code1, empty known
+roster with retained inactive code0 after removal, and same-window
+reunion with result2 are visible. The removed state was read after
+Party activation, which can refresh; same-widget reunion used Open,
+not Go. The separate restored child reaches 15090 via Go with no
+after-Go widget observation. The packaged round trip changes the same
+view from current to unavailable with inactive code0 and back to
+current. Restart clears order/result; dismissal, reactivation and
+parent disposal are observed. Per-effect desktop joins incomplete;
+window crops are not complete desktop proof. PORT_ONLY, no physical
+input, native/captured parity, new progression, or measured speedup.
+
+Successor RE-C326 r1/G2/N3, baseline/review baseline 2203, first 2204,
+review by 2206: a current actor marker redirects a moving ground route
+to offered Priest play through the existing actor planner and timer.
+No C325 proof replay or user prerequisite. Review `reviews/review-RE-C325.md`;
+receipt `reviews/transitions/RE-C325-to-RE-C326.json`.
+
+# 2026-11-20 — RE-C324 final r4 closed PARTIAL; RE-C325 selected
+
+Four starts/reports 2199–2202 (three PARTIAL, one COMPLETED), baseline
+2198, final interval 1/1, cycle 4/10. Prior revision archives and final
+plan/reports preserved. The shared selected payload reaches all three
+chapter installers. The old held forward path reads twice and reports at
+B where the walker already stood; fixed A restores its distinct position
+and separate B works. Held returned A/B are distinct and Priest 5224/568
+closes. Held guardian Load at unchanged position precedes the return but
+does not distinguish install from a no-op; those held guardian/returned
+reads were not traced. Returned startup installs A with same-entry B
+on disk. Forward and guardian startup each read once with intact files,
+publish their page-free chapters, and support forward Priest/guardian
+travel and guardian return, respectively. Exact per-action returned bytes,
+the separate returned graphical B action and full per-action progress
+joins remain incomplete. PORT_ONLY, no native/captured or world-save parity.
+Product payload change in 2199; verification only in 2202. Optimization
+UNMEASURED; no proof-only replay.
+
+Successor RE-C325 r1/G1/N3, baseline/review baseline 2202, first 2203,
+review by 2205: replace the shared-status Party snapshot with one live
+Journey-owned view through authored roster changes, packaged travel and
+Restart. Reuse C268/C269/C308 producers. No user prerequisite. Review
+`reviews/review-RE-C324.md`; receipt `reviews/transitions/RE-C324-to-RE-C325.json`.
+
+# 2026-11-20 — RE-C324 r3 → r4, same cycle
+
+Three PARTIAL starts/reports 2199–2201 retained, cycle 3/10; interval
+1/1 at this review. Held forward restores A then B. Held guardian Load
+is invoked at unchanged position before the packaged return; held
+returned A/B restore distinct positions, then Priest 5224/568 closes.
+Returned graphical startup installs A with valid same-entry B on disk.
+Held guardian/returned reader calls were not traced. Exact returned
+bytes and per-action progress joins are incomplete. The 2199 payload
+handoff remains; no product change in 2201 or native/captured parity.
+
+`revise_approach`: a single focused check of actual forward and guardian
+graphical resume and onward play using the two retained writer inputs.
+Review baseline 2201, r4/G5/N1, next and review by 2202. No re-acquisition,
+proof-only extension, report reset, cycle close or reporter. PORT_ONLY,
+optimization UNMEASURED. Review `reviews/review-RE-C324-r3.md`; receipt
+`reviews/transitions/RE-C324-r3-to-r4.json`.
+
+# 2026-11-20 — RE-C324 r2 → r3, same cycle
+
+Two PARTIAL starts/reports 2199–2200 retained, cycle 2/10; interval
+1/2 at this review. The fixed held forward Load restores A once then
+separately B. The old prefix reports two reads at B, the original
+receiver position. Calculated Journey earns forward/guardian/returned
+saves and plays Priest, Guardian and return; those are not all
+post-restore actions. Graphical returned startup installs A once with
+valid same-entry B on disk; no separate B launch or returned Priest play.
+Counts/lengths do not establish exact returned-byte traces. PORT_ONLY;
+no native/captured or world-save claim. Optimization UNMEASURED.
+
+`revise_approach`: reuse pinned earned saves for missing held and graphical
+installs, and perform the onward play on the actual restored receivers.
+Baseline 2198, review baseline 2200, r3/N1, next and review by 2201; no
+deadline extension. Review `reviews/review-RE-C324-r2.md`; receipt
+`reviews/transitions/RE-C324-r2-to-r3.json`. No reset, closure or reporter.
+
+# 2026-11-20 — RE-C324 r1 → r2, same cycle
+
+One PARTIAL start/report 2199 (interval 1/3, cycle 1/10). Selected payload
+handoff landed in three chapter loaders from both graphical dispatches.
+Returned startup with a wrong-entry replacement opens the original A
+panel once on the fixed port; old and separate B-only launches open no
+panel. No product-returned digest, valid earned B, held returned,
+forward/guardian consumer join or onward play yet. PORT_ONLY, gated
+generated Tk; no native/captured parity or measured optimization.
+
+`revise_approach`: retain 2199 and spend the two already remaining starts on
+one earned route and its actual held/launch consumers. Baseline 2198,
+review baseline 2199, r2/N2, next 2200, review by 2201. Review:
+`reviews/review-RE-C324-r1.md`; receipt:
+`reviews/transitions/RE-C324-r1-to-r2.json`. No loss of accounting,
+cycle closure, reporter or new user prerequisite.
+
+# 2026-11-20 — RE-C323 closed PARTIAL; RE-C324 prepared
+
+C323 r1/G5: one completed start/report 2198, interval 1/3, cycle 1/10.
+Two paid schema18 positions distinguish A [1830,2497] from B [1842,2497].
+Old held Load read twice and reported success at B, where the walker
+already stood. Fixed held and matching commander startup read once and
+restore A with B on disk; separate held/fresh in-process graphical actions
+see B. Exact Hero rows 812×995 and 532×1 and recipient5 retained; P543 Go
+opens page7741 and invokes an offered nonpayment button. No independent
+reply output, per-read digest or complete entry join. Generated/invoked
+Tk, controlled replacement not an OS race; PORT_ONLY, no new progression,
+native commerce, captured admission or world-save claim. Optimization
+UNMEASURED; no proof-only replay or earlier promotion.
+
+C324 r1/G5/N3 binds one chosen graphical snapshot for the connected l1
+Journey: schema16 forward l1_2, schema17 guardian l1_1 and schema19 returned
+l1_2. All still have the same split dispatch/loader read. Reuse C255/C296's
+earned writer routes and verify the actual held/launch consumers and onward
+authored play. Baseline/review baseline 2198, first 2199, review by 2201.
+Review `reviews/review-RE-C323.md`, reporter inputs
+`reviews/archive/RE-C323/reporter-inputs.json`, transition
+`reviews/transitions/RE-C323-to-RE-C324.json`. Activate and acknowledge the
+C323 report before successor RE. No user prerequisite; STOP/mode/owner/roles/
+LOOP unchanged.
+
+# 2026-11-20 — RE-C322 closed PARTIAL; RE-C323 prepared
+
+C322 r1/G5: one completed start/report 2197, interval 1/3, cycle 1/10.
+Old commander click constructed a session but left no panel; exact loader
+call/refusal, old Zemfira and old matching control unobserved. Fixed held
+resumed launcher opens l10_1 and l2_2_1 panels with their own markers,
+non-resume path fields and authored replies 7807→8390 and 886→4394.
+Matching l1_3 restores B [3354,643], takes L1_2_e_L1_3 and invokes the
+offered Priest 568 from 5224. An explicit checkpoint path wins in the field
+without replacing the restored document. Full progress, post-reply output
+and fixed installer-count joins incomplete. PORT_ONLY gated generated Tk;
+no new progression, native/captured or world-save claim. Optimization
+UNMEASURED; no proof-only replay or earlier promotion.
+
+C323 r1/G5/N3 binds the selected paid schema18 bytes to actual held Load
+and matching commander startup, with exact paid ownership through
+authored P543 nonpayment. The split reread is inspected in source; old
+incorrect install must be observed. C281 provides the producer/consumer
+route. Baseline/review baseline 2197, first 2198, review by 2200.
+Review `reviews/review-RE-C322.md`, reporter inputs
+`reviews/archive/RE-C322/reporter-inputs.json`, transition
+`reviews/transitions/RE-C322-to-RE-C323.json`. Activate first, verify and
+acknowledge the C322 result before successor RE. No user prerequisite;
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C321 closed PARTIAL; RE-C322 prepared
+
+C321 r1/G5: one completed start/report 2196, interval 1/3, cycle 1/10.
+Two actual schema15 saves distinguish A `[3342,643]` from B `[3354,643]`.
+After the first product read, the controlled path replacement leaves
+B on disk; the old held action read twice and installed B. Fixed held
+Load and first graphical invocation each read once and restore A;
+separate held/fresh in-process graphical actions display B. Packaged
+Take and Priest 5224/568 retain a single bracelet 1019×1. Exact raw
+product bytes and named guard observations incomplete. PORT_ONLY;
+no physical/native/captured or world-save claim, not an OS race,
+optimization UNMEASURED. No proof-only continuation or prior promotion.
+
+C322 r1/G5/N3 is a distinct launcher admission issue: automatic schema15
+restore and inherited path must only bind the matching context, so the
+commander and Zemfira buttons open their own playable panels on the
+resumed launcher. Source predicts the refusal; ordinary repro required.
+Baseline/review baseline 2196, first 2197, review by 2199. Review:
+`reviews/review-RE-C321.md`; reporter inputs:
+`reviews/archive/RE-C321/reporter-inputs.json`; transition:
+`reviews/transitions/RE-C321-to-RE-C322.json`. Activate first, verify and
+acknowledge the one C321 result before successor RE. No user prerequisite;
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C320 closed PARTIAL; RE-C321 prepared
+
+C320 final r2/G5: two completed starts/reports 2194–2195, both late begins
+disclosed, cycle 2/10, final interval 1/2. Old held forward Load refused
+identity; after the r1 repair a real refused Restart could still materialize
+a null origin and poison the next valid Load. Fixed rollback keeps the origin
+absent. The following Load reaches its photo boundary; refusal preserves the
+checked forward receiver/frame/file, and same-button retry restores page-free
+`l1_3` `[3342,643]`. Actual `tg_exit_L1_2.scr` Take installs `L1_2_e_L1_3`;
+Priest 5224/568 and one bracelet 1019×1 are retained. Candidate/actually
+returned bytes, exact control/no-pump and independent arrival progress joins
+are incomplete. No proof-only replay or earlier verdict promotion. PORT_ONLY;
+native/captured/world-save parity unobserved; optimization UNMEASURED.
+
+C321 r1/G5/N3 targets a distinct split-read product risk: a held Load or
+graphical resume must classify and install the same bounded snapshot even
+if the path is replaced. Baseline/review baseline 2195; first 2196, review
+by 2198. Review: `reviews/review-RE-C320-r2-close.md`; reporter input:
+`reviews/archive/RE-C320/reporter-inputs.json`; transition:
+`reviews/transitions/RE-C320-to-RE-C321.json`. Activate before the one C320
+reporter; acknowledge before successor RE. No user prerequisite;
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C320 r1 superseded in-cycle; r2 prepared
+
+One completed start/report 2194, late begin disclosed, interval 1/3,
+cycle 1/10. Held forward `l1_2` Load of the earlier earned schema15
+returns to `[3342,643]` and the actual packaged exit/Priest replay
+preserves the checked progress and bracelet 1019×1. Old identity
+refusal and reached map-photo refusal with checked model/frame/file
+retention are supported. Exact control and candidate/reader/arrival
+joins are incomplete. Source review finds that refused Restart can
+materialize a null optional origin start; C320's cross branch then
+refuses the unchanged valid file. This is not a runtime observation.
+PORT_ONLY; optimization UNMEASURED. No earlier closure promoted.
+
+Same outcome, r2/G5/N2, original baseline 2193, review baseline 2194.
+Next 2195; review by 2196. Repair the refused-Restart → held Load
+consumer path, not a proof-only rerun or a new cycle. Review:
+`reviews/review-RE-C320-r1.md`; immutable r1 archive:
+`reviews/archive/RE-C320/`; apply `verify-revision` then `revise` with
+`reviews/transitions/RE-C320-r1-to-r2.json`. No report reset/reporting
+or new user prerequisite; STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C319 closed PARTIAL; RE-C320 prepared
+
+C319 r1/G5, one completed start/report 2193, baseline and review baseline
+2192, interval 1/3, cycle 1/10. `dc19906dc` wires direct schema15 farewell
+Save, Load and graphical resume. Old earned moved Save refused with no
+file. Actual Save writes 2183 bytes at `[3342,643]`; after Restart a
+reached `PhotoImage` refusal retains checked XY/level/progress/photo and
+file; same-path retry restores earned progress. A fresh main/viewer
+lifecycle resumes the same path and XY, uses actual Take to forward
+`l1_2` and plays Priest 5224/568, retaining bracelet 1019×1. Original
+full writer/live join, no-pump refusal/controls, product-returned startup
+bytes, full first-panel join and sampled exact entry are incomplete.
+Generated/invoked Tk, PORT_ONLY; no native/captured or world-save parity.
+Reported 13.3/25.6 s are durations only; optimization UNMEASURED.
+
+C320 r1/G5/N3 enables ordinary held Load from the forward Priest context
+back to that earned pre-exit save, then proves actual Take/Priest again.
+Baseline/review baseline 2193; first 2194, review by 2196. Review:
+`reviews/review-RE-C319-r1-close.md`; archives/reporter inputs:
+`reviews/archive/RE-C319/`; transition:
+`reviews/transitions/RE-C319-to-RE-C320.json`. Activate before the one
+C319 reporter; acknowledge before successor RE. No user prerequisite;
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C318 closed PARTIAL; RE-C319 prepared
+
+C318 r1, one completed start/report 2192 with late begin disclosed;
+baseline and review baseline 2191, interval 1/3, cycle 1/10.
+`72577b6af` makes ordinary Load work during ground or actor movement.
+Old guard reproduced. On a reached `PhotoImage` refusal the checked
+source position, token/index, image/goal and progress survive; the
+same token advances. Same-path retry and actor Load install
+`[3846,583]` page-free and retire the old routes. An actual selected
+Priest Go plays 5224/568 with checked progress and bracelet 1019×1.
+Original pre-action, refusal and per-success joins are incomplete:
+source identity/choices, candidate observation, actor ID before a
+pump rather than at entry, no former-due trace, and desktop gates.
+One finite schema16 file and generated/invoked Tk, PORT_ONLY. No
+native/captured or world-save parity; optimization UNMEASURED.
+
+C319 r1/G5/N3 adds ordinary pre-exit `l1_3` Journey Save/Load/resume of
+earned Kotar progress using C246's schema15, consumed through Take and
+Priest. Baseline and review baseline 2192; first 2193, review by 2195.
+Review: `reviews/review-RE-C318-r1-close.md`; archives/reporter inputs:
+`reviews/archive/RE-C318/`; transition:
+`reviews/transitions/RE-C318-to-RE-C319.json`. Activate before the one
+C318 reporter; acknowledge before successor RE. No user prerequisite;
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C317 closed PARTIAL; RE-C318 prepared
+
+C317 r1, one completed start/report 2191; baseline and review baseline
+2190, interval 1/3, cycle 1/10. `0765630cc` removes tentative steps 6–10
+after reached nonfinal actor-chunk compose refusal; prior build restored
+index5/`[3786,583]` but kept those events and changed photo identity.
+Fixed run retains the original photo object/RGBA, stops the same token,
+and permits 20 steps on the same Go to one Priest 5224 and offered 568
+with checked progress and bracelet 1019×1. Normal25 and C309 timer
+refusal control supported. A compose hook is not the named PhotoImage
+constructor; exact Player/scene, visible controls, Tcl execution/pending
+set, file bytes, foreground/last-input and ordered retry presentation
+are incompletely joined. Generated/invoked Tk PORT_ONLY; no native,
+captured, new authored content or measured optimization. No review rerun.
+
+C318 r1/G5/N3 adds ordinary Load during scheduled ground or actor
+movement with same-path recovery and authored continuation. Baseline and
+review baseline 2191; first 2192, review by 2194. Review:
+`reviews/review-RE-C317-r1-close.md`; archives/reporter inputs:
+`reviews/archive/RE-C317/`; transition:
+`reviews/transitions/RE-C317-to-RE-C318.json`. Activate before the one
+C317 reporter; acknowledge before successor RE. No user prerequisite;
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C316 closed PARTIAL; RE-C317 prepared
+
+C316 final r5, five completed starts 2186–2190, late begins 2189/2190
+retained; baseline 2185, final review baseline 2189, interval 1/2,
+cycle 5/10. R4 deliberate stale A dispatch advanced MOVING B 0→1;
+fixed B stayed at index 0 with unchanged XY, event count and Tcl ID.
+Current A handler positive advanced 1→2. Reached B registration and
+photo refusals retain A's observed token/goal/photo; A advances, and
+synchronous same-click B from `[3894,607]` reaches `[3834,583]` / cell
+`[319,64]` in seven steps, then actual Priest5224/568 preserves checked
+owner, overrides, ordered requests, diary/rows and bracelet 1019×1.
+Historical `acba1139…` / `fb7a7804…` / `cd42deab…` and r5
+`dc3466c5…` / `844c7176…` matched. Full refusal projections, named
+candidate Tcl ID, then-live A ID and old due-bound trace, and exact
+desktop gates missing; criteria 2–3 PARTIAL. Generated Tk PORT_ONLY,
+no natural race/native or captured claim; 49.7 s scenario is not a
+benchmark. No rerun and no further proof-only revision.
+
+C317 r1/G2/N3: a distinct post-install rollback on a nonfinal scheduled
+actor movement chunk, then same Go and offered Priest play. Baseline and
+review baseline 2190, first 2191, review by 2193. Review:
+`reviews/review-RE-C316-r5-close.md`; archives/reporter inputs:
+`reviews/archive/RE-C316/`; transition:
+`reviews/transitions/RE-C316-to-RE-C317.json`. Activate before the one
+C316 reporter; acknowledge before successor RE. No user prerequisite;
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C316 stays open; r5 prepared
+
+C316 r4: four completed starts 2186–2189, cycle 4/10, final r4 interval
+1/2; late begin 2189 disclosed. At the reached registration refusal,
+A's token/window goal/photo remain installed, unlike the mixed r3
+prefix. The reached photo refusal retains A and restores the pending
+Tcl ID set; same-click B reaches `[3834,583]` and offered Priest5224/568
+with checked progress. The initial callback and re-arm still select the
+current token at dispatch, not the scheduling token. No stale/early
+delivery observed. Exact refusal and retry timer joins and required
+desktop gates remain incomplete; generated Tk PORT_ONLY, optimization
+unmeasured. No game or test rerun.
+
+`revise_approach`, C316 r5/G2/N2: keep r4 ordering, bind the tick to
+its scheduling token, remove obsolete ground scheduling and verify
+same-click refusal/recovery and ordinary play. Baseline 2185, review
+baseline 2189, first 2190, review by 2191 before 2192. Review
+`reviews/review-RE-C316-r4.md`; verbatim r4 archives and disposition
+in `reviews/archive/RE-C316/`; ready receipt
+`reviews/transitions/RE-C316-r4-to-r5.json`. No cycle close, REPORTS reset,
+activation, reporter or user prerequisite. STOP/mode/owner/roles unchanged.
+
+# 2026-11-20 — RE-C316 stays open; r4 prepared
+
+C316 r3: three completed starts 2186–2188, cycle 3/10, r3 interval 1/2.
+The initial B timer now registers before frame preparation. On refusal
+A's photo is retained with no recovery compose and A advances. The
+reached preparation refusal leaves the pending-ID set unchanged. Same B
+retry from `[3870,583]` reaches `[3834,583]` (final index 3) and plays
+offered Priest5224/568 with checked earned progress. At registration the
+product still installs B's STAGING receiver and both B goals, a concrete
+order defect despite A's retained photo. Retry-boundary timer/expiry and
+desktop gate proof are incomplete. Generated Tk, PORT_ONLY; optimization
+unmeasured; no native claim or rerun.
+
+`revise_approach`, C316 r4/G2/N2: hold A installed until B's registration
+and frame preparation succeed; observe the mixed r3 boundary vs fixed
+nonpublication and verify same-click retirement/arrival/offer once.
+Baseline 2185, review baseline 2188, first 2189, review by 2190 before
+2191. Review `reviews/review-RE-C316-r3.md`; verbatim r3 archives and
+revision disposition in `reviews/archive/RE-C316/`; ready receipt
+`reviews/transitions/RE-C316-r3-to-r4.json`. No close, reset, activation
+or reporter; no change to user prerequisites or STOP/mode/owner/roles/LOOP.
+
+# 2026-11-20 — RE-C316 stays open; r3 prepared
+
+C316 r2: two completed starts 2186–2187, cycle 2/10, r2 interval 1/2.
+With the same initial timer refusal, r2 restores the cached A PhotoImage
+without recovery compose, A advances, and the same B click reaches
+`[3834,583]` (final index 3) and plays offered Priest5224/568 with checked
+progress. B still publishes its image, goal and panel controls before
+timer registration. The tested return boundary is not a no-publication
+result; the r1 two-fault control, full frame/receiver/Tcl pairs, retry
+pre-pump cancellation/due trace and required desktop gates are incomplete.
+Generated Tk, PORT_ONLY; optimization unmeasured. No rerun or native claim.
+
+`revise_approach`, C316 r3/G2/N2: stage only positive-step ground
+replacement so refused B registration never replaces A on the live
+receiver. Verify the reached boundary, same B retry and offered play.
+Baseline 2185, review baseline 2187, next 2188, review by 2189 before
+2190. Review `reviews/review-RE-C316-r2.md`; r2 archives
+`reviews/archive/RE-C316/`; ready revision
+`reviews/transitions/RE-C316-r2-to-r3.json`. No close, reset, activation or
+reporter; no user prerequisite or change to STOP/mode/owner/roles/LOOP.
+
+# 2026-11-20 — RE-C316 stays open; r2 prepared
+
+C316 r1 preserves one completed start 2186 at cycle 1/10, interval 1/3.
+On the matched calculated l1_2 panel, the old timer refusal leaves A
+MOVING/after#2 but paints the rejected B marker (A0/B13 yellow pixels).
+R1 repaints A (A13/B0), A advances to index 2, and same B retry starts
+from `[3870,583]`, reaches `[3834,583]` and plays offered Priest5224/568
+with checked earned progress. B finished at index 3, not one step.
+Immediate receiver/Tcl fields, former-due callback trace and desktop
+checks are incomplete. R1 still installs B before arming and silently
+falls back to the installed B image if recovery photo preparation fails;
+that defect is source-inspected. PORT_ONLY; optimization unmeasured.
+
+`revise_approach`, C316 r2/G2/N2: leave A's frame untouched on initial
+timer refusal; if the candidate is armed before preparation, cancel it
+on reached preparation failure. Verify the same B click and playable
+continuation. Baseline 2185, review baseline 2186, next 2187, review by
+2188 before 2189. Review `reviews/review-RE-C316-r1.md`; r1 archives
+`reviews/archive/RE-C316/`; ready revision
+`reviews/transitions/RE-C316-r1-to-r2.json`. No reset or reporter;
+no user prerequisite or change to STOP/mode/owner/roles/LOOP.
+
+# 2026-11-20 — RE-C315 closed PARTIAL; RE-C316 prepared
+
+C315 final r1; one completed start 2185, baseline/review baseline 2184,
+interval 1/3, cycle 1/10. Old Take's destination-photo refusal retained
+the source frame but lost its stopped backing goal. The fix restores
+both goal references. After direct Player movement `[3342,643]` →
+`[3354,643]` and real redraw, the fixed marker for cell `[277,71]`
+still shows at `[666,128]` with 13 yellow pixels. Same Take reaches
+l1_2 and offered Priest5224/568 with checked owner, overrides, ordered
+requests, diary/rows and bracelet1019×1. Ordinary Step was bypassed;
+old redraw pixels, raw immediate refusal fields, handoff count and
+required desktop gates were incomplete. PORT_ONLY; scenario durations
+15.5/31.6 s are not a benchmark, no native/captured or speed claim.
+Review based on retained artifacts and diff; no rerun.
+
+C316 r1/G2/N3: preserve ground A's running route and matching marker
+if replacement click B cannot register its first callback, then use
+the same B click to reach its real endpoint and play an offered actor
+reply. Distinct source-inspected split, not a C315 proof pass or C309
+re-arm. Baseline/review baseline 2185, first 2186, review by 2188.
+Review: `reviews/review-RE-C315-r1-close.md`; archives/reporter inputs:
+`reviews/archive/RE-C315/`; transition: `reviews/transitions/RE-C315-to-RE-C316.json`.
+Activate before the one C315 reporter; acknowledge before successor RE.
+No user prerequisite; STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C314 closed PARTIAL; RE-C315 prepared
+
+C314 final r2; two completed starts 2183–2184, baseline 2182, review
+baseline 2183, interval 1/2, cycle 2/10. One bounded ranked traversal
+stops at the best footprint-eligible anchor. The real l1_2 route stays
+identical without hitting the cap (23,321 discoveries); one handoff to
+l1_1, offered guardian2237/2238, carried bracelet1019×1 and diary root482.
+R2 planner 0.1147/0.1125 s vs legacy 0.1017 s once. The l1_3 Approach
+keeps choice/XY/motion on checked no-route; 1,534 searches at 19.35–19.92 s
+become one at ~0.0136 s. Missing raw matched rows/lattice/routes, l1_2
+legacy warm sample and required desktop checks prevent full acceptance.
+Generated Tk, PORT_ONLY; no native/captured/physical or general speedup
+claim. No tests rerun by reviewer.
+
+C315 r1/G4/N3: after ordinary ground motion and Stop, keep the source
+goal rendered through a reached explicit Take refusal and subsequent
+normal redraw; clear it only on committed handoff and consume the offered
+priest continuation. Source-inspected defect, distinct from C312 staged
+map hits. Baseline/review baseline 2184, first 2185, review by 2187.
+Review: `reviews/review-RE-C314-r2-close.md`; archives/reporter inputs:
+`reviews/archive/RE-C314/`; transition: `reviews/transitions/RE-C314-to-RE-C315.json`.
+Activate before the one C314 reporter; acknowledge before successor RE.
+No user prerequisite; STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C314 stays open; r2 prepared
+
+C314 r1 consumed one completed start 2183 (1/3, cycle 1/10, baseline
+2182). Single bounded ranked search; the real `l1_3` Approach retains
+the selection on checked no-route. Measured legacy 1,534 calls and
+17.396/17.562 s cold/warm vs one call and 0.01198/0.01198 s. Real
+`l1_2` marker still walks the exact matched route to one `l1_1` handoff
+and guardian2237/2238 with checked carried progress. But the first
+footprint-eligible winner does not end search when better raw ranks are
+blocked; the new search consumes 65,536 discoveries and takes 0.274 s
+vs 0.095 s legacy. This is the same bounded-planning outcome, not a new
+cycle. PORT_ONLY, no native or general optimization claim.
+
+`revise_approach`, C314 r2/G4/N2; review baseline 2183, first 2184,
+review by 2185 before 2186. Preserve ranked choice, cap/read/no-route
+distinctions and actual handoff; stop when no better eligible anchor can
+win. Review: `reviews/review-RE-C314-r1.md`; verbatim r1 archives:
+`reviews/archive/RE-C314/`; ready revision:
+`reviews/transitions/RE-C314-r1-to-r2.json`. No reset or reporter.
+
+# 2026-11-20 — RE-C313 closed PARTIAL; RE-C314 prepared
+
+C313 final r1, one completed start 2182, baseline/review baseline 2181,
+interval 1/3, cycle 1/10. The old actor lookup exception escaped the Tk
+callback. The two left-click paths now show named refusals before
+publishing a choice or approach; same priest click plays 5224/568 and
+same exit click walks to one l1_1 handoff and offered guardian2237/2238.
+Checked owner/override/request/diary/row progress preserved before
+guardian play; afterward bracelet1019×1, diary root482 and guardian
+povtor3.0 observed. Right-click and live revalidation unchanged.
+Full hits/Player/photo identity, independently consumed entry and
+post-guardian diary body not observed. Generated Tk; per-effect gate
+checks incomplete. Reported OK47.499s, not rerun. PORT_ONLY;
+optimization UNMEASURED. No native or earlier-cycle promotion.
+
+C314 r1/G4/N3 addresses new repeated planning work: bound the scheduled
+exit decision to one traversal without changing footprint, endpoint
+ranking or authored handoff. Measure matched real workload and consume
+the known l1_2 guardian route; the l1_3 refusal remains honest if the
+current search contract cannot serve it. Baseline/review baseline 2182;
+first 2183, review by 2185 before 2186.
+Review: `reviews/review-RE-C313-r1-close.md`; archive/reporter inputs:
+`reviews/archive/RE-C313/`; transition: `reviews/transitions/RE-C313-to-RE-C314.json`.
+Activate before the one C313 reporter; acknowledge before successor RE.
+No user prerequisite; STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C312 closed PARTIAL; RE-C313 prepared
+
+C312 final r1, one completed start 2181, baseline/review baseline 2180,
+interval 1/3, cycle 1/10; late begin disclosed. Old `ImageTk.PhotoImage`
+refusal left `l1_3` and its picture with `l1_2` hit rows; the exit selector
+had already been restored to the source. The repair stages the photo and
+reply controls before publishing the scene's hits/selectors/image. The
+same Take exposes the `l1_2` priest hit, consumes offered 5224/568 and
+retains checked progress. A normal scheduled Approach advances and hands
+off once to `l1_1`. Full source actor selector/hit geometry/cache pairs,
+immediate Take progress and scheduled photo/selector joins incomplete.
+Reported OK44.308s, not rerun; optimization UNMEASURED. Generated Tk,
+incomplete per-effect desktop gates. No native or earlier-cycle promotion.
+
+C313 r1/G2/N3 targets a distinct left-click consumer failure: initial
+live marker row reads can escape before the approach planners. Contain
+the refusal without new motion or selector changes; repeat the same
+authored priest/exit clicks through ordinary offered play. Baseline and
+review baseline 2181; first 2182, review by 2184 before 2185.
+Review: `reviews/review-RE-C312-r1-close.md`; archive and reporter inputs:
+`reviews/archive/RE-C312/`; transition: `reviews/transitions/RE-C312-to-RE-C313.json`.
+Activate before the one C312 reporter; acknowledge before successor RE.
+No user prerequisite; STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C311 closed COMPLETED; RE-C312 prepared
+
+C311 final r1, one completed start 2180, baseline/review baseline 2179,
+interval 1/3, cycle 1/10. In the ordinary calculated panel, the real
+scheduled `l1_2 → l1_1` Approach hit a one-shot `exit_rows()` refusal
+at final source index 181, `[3954,2647]`. The old path escaped the Tk
+callback and left a MOVING token with `after#6`. The repaired path
+shows refusal, retains source RGBA, choice and progress, and stops the
+token with the fired ID no longer pending. Same Approach in place
+publishes one handoff via the uniquely bound `L1_1_e_L1_2` entry, then
+guardian2237/offered2238 closes with `CryindgGuard_povtor=3.0`,
+bracelet1019/1 and diary482 retained. Entry/landing XY not independently
+sampled at retry. Normal control recorded 181 steps and one handoff.
+Reported OK32.233s/25.786s, not rerun; optimization UNMEASURED.
+Generated/programmatic Tk, incomplete per-effect desktop checks; no
+native, physical or captured admission, or prior acceptance promotion.
+
+C312 r1/G4/N3 targets coherent destination map publication. Current source
+updates destination hit data and selectors before photo preparation can
+fail. Bind markers and selectors to the same prepared frame; prove the
+late refusal and held Take retry to `l1_2`, then consume the rendered
+priest marker and offered reply. Keep one normal scheduled control.
+Baseline/review baseline 2180; first 2181, review by 2183 before 2184.
+Review: `reviews/review-RE-C311-r1-close.md`; archive and reporter inputs:
+`reviews/archive/RE-C311/`; transition: `reviews/transitions/RE-C311-to-RE-C312.json`.
+Verify and activate before the one C311 reporter; acknowledge before
+successor RE. No user prerequisite; STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-20 — RE-C310 closed PARTIAL; RE-C311 prepared
+
+C310 final r2, two completed starts 2178–2179, baseline 2177,
+review baseline 2178, interval 1/2, cycle 2/10. R1 is preserved
+as an in-cycle revision. On the earned calculated Kotar route, right-click
+selects the exact `tg_exit_L1_2.scr` `[28,2935]` / `L1_2_e_L1_3` row
+and selector index 0 without changing source XY, motion or inspected
+progress. Reached first-read refusal retains the backing choice; the
+same right-click succeeds from one read. Separate Take reaches `l1_2`
+and actual priest5224/568 with the compared earned progress intact.
+Invalid hit retains choice; `l1_2` left-click advances the motion
+index before Stop. No separate left-click XY sample, exact installed
+entry/handoff count, mapped hint, complete refused widget/cache pair,
+pre-fix second-reader reproduction or full per-effect desktop guards.
+Reported OK30.492s/34.188s, not rerun. PORT_ONLY; optimization UNMEASURED.
+
+C311 r1/G4/N3 addresses the scheduled final `exit_rows()` refusal on
+`l1_2 → l1_1`. It is a distinct source-inspected failure after the
+last source frame, before the handoff, not another select-only,
+registration or destination-compose check. Preserve the reached
+endpoint and make the same Approach lead to the guardian, with no
+Stop or reselection. Baseline/review baseline 2179, first 2180,
+review by 2182 before 2183. Review:
+`reviews/review-RE-C310-r2-close.md`; archive and reporter inputs:
+`reviews/archive/RE-C310/`; transition:
+`reviews/transitions/RE-C310-to-RE-C311.json`. Verify and activate
+before the one C310 reporter; acknowledge before successor RE.
+No user prerequisite; STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C310 r1 reviewed; r2 prepared in cycle
+
+C310 remains open. One COMPLETED start2178, original interval1/3, cycle1/10.
+The earned Kotar route now uses right-click on `tg_exit_L1_2.scr`
+`[28,2935]` to choose `L1_2_e_L1_3` without travel. Separate Take reaches
+`l1_2` and the offered priest5224/568 with checked earned progress intact.
+Invalid hit retains backing selection; left-click reaches MOVING then Stop,
+but positive movement is not verified. Reported OK30.492s, not rerun.
+No native/captured claim; optimization UNMEASURED.
+
+`revise_approach`: a second fallible `exit_rows()` read follows backing
+choice publication and clearing the selector's cached rows. Its refusal
+can leave the backing/cache out of sync with the unchanged dropdown.
+Source-inspected, not an observed 2178 failure. R2 prepares one row set
+before publication, verifies same-gesture refusal/retry and completes the
+original bounded consumer route with positive left-click movement.
+Baseline2177, review baseline2178, N2, next2179, review by2180.
+Review: `reviews/review-RE-C310-r1.md`; r1 plan/reports and disposition:
+`reviews/archive/RE-C310/`. Apply `reviews/transitions/RE-C310-r1-to-r2.json`
+via `verify-revision`/`revise`, preserving the one start/report; no reporter.
+No user prerequisite; STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C309 closed PARTIAL; RE-C310 prepared
+
+C309 final r1, one completed start2177, baseline2176, interval1/3,
+cycle1/10. Actual held `l1_2` Go for the priest reached the second 1200 ms
+registration after the first five steps. Pre-fix MOVING retained `after#1`
+with a stale moving status. The repair retains `[3786,583]`, sets STOPPED,
+clears the ID and shows a refusal status. The old Tcl ID is gone; index
+held for 1.6 s. Same Go opens5224 and actual offered568 closes; tested
+earned progress retained. Criterion1 supported; 2–3 partial: image, direct
+scene/Player and refused controls plus direct retry source/single arrival
+not joined. Per-effect desktop gates incomplete. PORT_ONLY, no native or
+captured claim. Reported OK29.610s, not rerun; optimization UNMEASURED.
+
+C310 r1/G4/N3: a separate visible select-only map action binds the exact
+current `l1_3` marker to the existing exit selector. Only explicit Take
+hands off to `l1_2`, where the supported priest continuation is playable.
+Preserve left-click approach and refusal semantics; no automatic fallback
+or planner change. Baseline2177, first2178, review by2180 before2181. Review:
+`reviews/review-RE-C309-r1-close.md`; plan/reports/closure/reporter inputs
+under `reviews/archive/RE-C309/`. Transition:
+`reviews/transitions/RE-C309-to-RE-C310.json`; activate before the one C309
+reporter, acknowledge before successor RE. No user prerequisite;
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C308 closed PARTIAL; RE-C309 prepared
+
+C308 final r1, one completed start2176, baseline2175, interval1/3,
+cycle1/10; late begin disclosed. Actual Go for the current Zemfira row
+reached first-compose refusal from the earned removal state at `[1248,567]`
+with zero planned steps. Old code leaked one Zemfira/result2/HeroHasParty2
+behind a closed model. Fixed refusal preserves closed model, checked arrival
+pixels/XY and progress; same Go opens15090 once, and offered15088 closes
+with povtor10 and one Zemfira. Criteria1–2 PARTIAL: no direct sample of
+candidate/effects before refusal or installed reply-widget observation at
+refusal; per-effect acquisition guards also incomplete. Criterion3 supported
+at the observed scope. PORT_ONLY, no natural/native/captured parity.
+Reported OK17.969s, not rerun; optimization UNMEASURED.
+
+C309 r1/G2/N3 targets a distinct nonfinal movement callback registration:
+source inspection identifies a live-looking MOVING token without a successor
+if re-arm refuses. Keep the last presented chunk and stop clearly; same Go
+replans to the actual priest offer and plays it. Reuse the existing positive-step
+route, not C308's driver. Baseline2176, first2177, review by2179 before2180.
+Review: `reviews/review-RE-C308-r1-close.md`; final plan, reports, closure
+and reporter inputs under `reviews/archive/RE-C308/`. Transition:
+`reviews/transitions/RE-C308-to-RE-C309.json`; activate before the one
+C308 reporter; acknowledge before successor RE. No user prerequisite;
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C307 closed PARTIAL; RE-C308 prepared
+
+C307 final r1, one completed start2175, baseline2174, interval1/3,
+cycle1/10. Actual nearby Open first-compose refusal previously left live
+Kotar16546 behind unchanged closed pixels and zero reply widgets. The
+repair retains the closed panel and checked inspect/walker projection
+with visible refusal; same-button retry opens16546 and invokes offered
+13649 to12711 without Restart. Criteria1–2 supported at the reached
+boundary. Criterion3 partial: gated generated Return after Restart
+reaches model view16546; frame, reply controls and offered continuation
+not observed on that leg. PORT_ONLY, no physical/native/captured parity
+or general atomicity. Reported OK10.248s, not rerun; optimization UNMEASURED.
+
+C308 r1/G1/N3 binds the actual scheduled Go arrival to C268's authored
+effectful Zemfira reunion. A refused first frame must preserve presented
+arrival and earned removal; the same Go can then publish15090 with
+add-back and consume offered15088. Baseline2175, first2176, review by2178
+before2179. Distinct from C294 priest and C307 nearby admission, no
+proof-only replay. Review: `reviews/review-RE-C307-r1-close.md`; final plan,
+reports, closure and reporter inputs under `reviews/archive/RE-C307/`.
+Transition: `reviews/transitions/RE-C307-to-RE-C308.json`; activate before
+the one C307 reporter; acknowledge before successor RE.
+No user prerequisite; STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C306 closed PARTIAL; RE-C307 prepared
+
+C306 final r1, one completed start2174, baseline2173, interval1/3 and
+cycle1/10. Actual Dismiss one-shot compose failure on Kotar15151 left a
+painted reply over no live page before the fix. Repaired path retains live
+page, controls, pixels and inspected state with visible refusal. Same-button
+retry clears without farewell; checked owner/overrides unchanged. Second
+Dismiss refuses with the same frame. Fresh Kotar16546 and offered reply to
+12711 required Restart in the retained run. Parent reports direct same-state
+Kotar no-page at that authored endpoint; criterion3 only partial. Supported
+PORT_ONLY, no native/captured/admitted cancellation or general atomicity.
+Reported OK11.835s; not rerun; optimization UNMEASURED.
+
+C307 r1/G1/N3 targets the distinct nearby opening path. The existing
+Open / nearest speaker button and Return share a callback that may leave
+a hidden page after first compose refuses. Bind the real packaged opening,
+keep the closed panel usable on refusal, retry the same action and play
+an offered reply. Baseline2174, first2175, review by2177 before2178.
+Review: `reviews/review-RE-C306-r1-close.md`; final r1 plan, reports,
+closure and reporter inputs under `reviews/archive/RE-C306/`.
+Transition: `reviews/transitions/RE-C306-to-RE-C307.json`. Activate before
+the one C306 reporter; acknowledge before successor RE. No user prerequisite;
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C305 closed COMPLETED; RE-C306 prepared
+
+C305 final r2, two completed starts2172–2173, cycle baseline2171,
+final review baseline2172, interval1/2, cycle2/10. Actual same-launcher Tk
+reopen after ordinary Toplevel Destroy and reached first-compose refusal.
+Live pending exit timer and owned children retire; no later advance and
+held bytes unchanged. Old build reopened zero panels. Fixed code opens
+one fresh `l1_3`/3354,643, usable Kotar16546 and offered reply; duplicate
+open keeps the same Toplevel. The formerly occupied `l1_2` marker-box point
+on the new image reaches the `Journey ground` diagnostic family, not the
+inherited stale-exit diagnostic. No independently matched clean click,
+positive ground arrival or directly repeated same-panel stale-box proof.
+PORT_ONLY; no native/captured/admitted parity or automatic opening.
+Reported OK30.619s and OK30.111s; optimization UNMEASURED.
+
+C306 r1/G1/N3 targets a distinct live-page Dismiss gap: domain retirement
+precedes compose, and the renderer exception escapes the callback. Bind the
+actual Kotar offer, retain it at a reached refused compose, and retry
+ordinary Dismiss without executing the authored farewell; then reopen and
+play an offered reply. Baseline2173, first2174, review by2176 before2177.
+Review: `reviews/review-RE-C305-r2-close.md`; final r2 plan, full reports,
+closure and reporter inputs under `reviews/archive/RE-C305/`; r1 revision
+artifacts retained. Transition: `reviews/transitions/RE-C305-to-RE-C306.json`.
+Activation precedes the one C305 reporter; no successor start until its
+acknowledgement. STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C305 r1 → r2; cycle remains open
+
+One COMPLETED start2172 preserved, interval1/3 and cycle1/10. The ordinary
+launcher recovers after journey Toplevel Destroy and reached first-compose
+refusal. Old children and timer are retired, held bytes unchanged, fresh
+`l1_3`/Kotar play works, and the live panel rejects duplicate opens.
+Criteria 1 and 3 supported PORT_ONLY; 2 partial. Previous `l1_2` marker
+boxes are carried into the fresh panel's stale hit test; the offered-reply
+route did not exercise ground click at those coordinates. Source-bound
+defect, not a new recorded-run result. Reported OK30.619s; optimization
+UNMEASURED. No native/captured/admitted parity or earlier promotion.
+
+Same cycle and baseline2171, review baseline2172, r2/G2/N2, next2173,
+review by2174. Fix the panel ownership of marker history and observe an
+actual fresh map click without weakening existing same-window stale
+protection. Review: `reviews/review-RE-C305-r1.md`; verbatim r1 archives
+and revision disposition: `reviews/archive/RE-C305/`; ready revision:
+`reviews/transitions/RE-C305-r1-to-r2.json`. No report reset or reporter.
+STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C304 closed COMPLETED; RE-C305 prepared
+
+C304 final r1: one completed start2171, cycle/review baseline2170,
+interval1/3, cycle1/10. Real C285 Load restores the Hero with money812/1000
+and bracelet1019/1. The reached name-reader refusal prevents publication of
+any inspectable row or total, without undoing Load. Pre-fix normal Inventory
+retry reportedly remains refused; the pre-fix artifact is before the retry,
+and the old callback only raises the existing window. Fixed ordinary
+Inventory on the same window/owner recovers exact control list and total
+(1 native unit), shows live row detail and preserves checkpoint bytes.
+Subsequent unchanged-owner activation makes zero packaged-name calls;
+Restart displays unavailable with no old detail. PORT_ONLY, one reader
+call fault rather than underlying PAK I/O/independent weight fault.
+Reported focused scenario OK13.787s; optimization UNMEASURED.
+
+C305 r1/G2/N3 is a distinct playable entry-lifetime repair. The existing
+launcher keeps a non-null window/session after own-window Destroy and
+ignores the first-frame publication result. Repair re-entry on ordinary
+close and reached initial-frame refusal, retire old owned motion and
+child views, and play a fresh Kotar offer from the same launcher. No new
+native or automatic admission. Baseline2171; first2172; review by2174
+before2175.
+
+Review: `reviews/review-RE-C304-r1-close.md`; archives, closure and
+reporter inputs: `reviews/archive/RE-C304/`; receipt:
+`reviews/transitions/RE-C304-to-RE-C305.json`. Default verifies execution
+and transition, aligns STATE, activates and obtains one verified C304
+result before successor work. STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C303 closed PARTIAL; RE-C304 prepared
+
+C303 final r3: three completed starts 2168–2170, baseline 2167, final
+review baseline 2169, interval 1/2, cycle 3/10. From the held `l1_2`
+source, the rendered exit marker schedules positive movement; Stop
+remains in source, and an actual first-timer registration refusal retains
+the STOPPED token. Same-marker retry produces one `l1_1` guardian handoff.
+The five `print_inspect` progress fields agree at arrival before offered
+reply2238; result3.0, bracelet1019/1 and root482 are retained. No complete
+no-pump late selector projection or scalar-only post-reply comparison.
+
+Fresh/Restart `l1_3` actually presents `tg_exit_L1_2.scr` / `exit-select`
+[28,2935] / `L1_2_e_L1_3` with an executable `walk-exit` row. The existing
+planner refuses the exercised approach and no motion starts; explicit
+Take separately reaches `l1_2` and priest5224. No missing-point claim,
+Take fallback, all-route reachability conclusion, or native trigger/
+landing/occupancy parity. Reported case OK79.487s; optimization UNMEASURED.
+PORT_ONLY. Preserve canonical starts, reports, artifacts and r1/r2 archives;
+no further C303 proof-only start.
+
+C304 r1/G3/N3 is a distinct product recovery: the carried Inventory caches
+the current owner signature on a failed packaged row/weight read; raising
+that window does not recover it. Bind the existing C301 consumer to the live
+owner producer and exact source refusal, repair same-owner view recovery,
+then inspect an actual carried item after retry. Baseline 2170; first 2171;
+review by 2173 before 2174. No new ownership, equipment or commerce semantics.
+
+Review: `reviews/review-RE-C303-r3-close.md`; archives/closure/reporter inputs:
+`reviews/archive/RE-C303/`; receipt: `reviews/transitions/RE-C303-to-RE-C304.json`.
+Default verifies execution and transition, aligns STATE, activates, and obtains
+one verified C303 report before successor work. STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C303 r2 reviewed; r3 prepared (same open cycle)
+
+Completed2168–2169 preserved, final r2 interval1/2, cycle2/10. The rendered
+l1_2 marker schedules movement, supports Stop/retry and hands off once to
+l1_1; guardian2237/2238 yields result3.0, bracelet1019/1 and diary root482.
+Those witnesses do not establish full carried-progress equality. R2 checks
+visible/backing selector preservation on blocked endpoints, not on a reached
+timer failure. Source inspection finds that the late scheduling catch
+restores the optional retarget token (`None` after Stop), not the installed
+pre-call token, which it discards. Repair this concrete defect in C303.
+
+The actual l1_3 marker is `exit-select` [28,2935], `L1_2_e_L1_3`, backed by a
+`walk-exit` row. The existing planner refuses; explicit Take reaches priest5224.
+This is a bounded planner result, not a missing walk point or native/all-route
+impossibility. PORT_ONLY; optimization UNMEASURED.
+
+C303 r3/G4/N2 keeps baseline2167/all starts, review baseline2169,
+first2170/review by2171. Fix and observe late rollback at the real marker,
+then retry through one guardian handoff; retain the exact l1_3 limit.
+Review `reviews/review-RE-C303-r2.md`; revision archives
+`reviews/archive/RE-C303/`; ready receipt `reviews/transitions/RE-C303-r2-to-r3.json`.
+Default verifies the specialist and revision, then applies `revise`. No cycle
+close, REPORTS reset, activation or reporter.
+
+# 2026-11-19 — RE-C303 r1 reviewed; r2 prepared (same open cycle)
+
+Completed2168 preserved, interval1/3, cycle1/10. The rendered `l1_2`
+exit click now schedules movement, remains stoppable and retries to one
+`l1_1` handoff and guardian2237/2238 result3.0, with bracelet1019/1 and
+diary root482. Blocked-endpoint refusal keeps the backing selection. A
+late scheduling refusal can keep the refused row in the visible Combobox
+even after backing choice rollback (source-inspected). The `l1_3` marker
+refuses; explicit Take still reaches the priest. A point-less diagnostic
+row cannot be the rendered hit or pass explicit Take. Exact approach
+failure unobserved; neither a missing source point nor native parity is
+established. PORT_ONLY; optimization UNMEASURED.
+
+C303 r2/G4/N2 keeps baseline2167 and all accounting, takes review
+baseline2168, first2169/review by2170. Repair visible/backing rollback and
+bind/restore the exact `l1_3` scheduled route where supported. No direct
+fallback or new navigation rules. Review `reviews/review-RE-C303-r1.md`;
+revision archives `reviews/archive/RE-C303/`; ready receipt
+`reviews/transitions/RE-C303-r1-to-r2.json`. Default verifies the specialist
+then verifies/applies the revision; no close, reset, or reporter.
+
+# 2026-11-19 — RE-C302 closed PARTIAL; RE-C303 prepared
+
+C302 final r2: two completed starts 2166–2167, late2166 disclosed.
+Cycle baseline2165, final interval 1/1, cycle 2/10. Actual P55 reply4293
+opens the separate bound read-only resource preview. Retained page1/page21,
+exact row417 detail, reached resource refusal and same-offer retry, Hero/
+policy preservation at that edge, Zemfira return and Restart work PORT_ONLY.
+Page22 keeps page21 and detail; Previous goes to page20. Close stays closed
+through the shared refresh and explicit reopen works; the required actual
+same-level Step was not exercised, and the exact header and some detailed
+preservation checks are source-supported only. Two narrow terminal checks
+passed. No remaining product defect demonstrated on this route; do not
+spend another start on proof alone. No stock, price, transaction or
+native/captured parity. 36.869 s graphical and 4.170 s terminal are scoped
+verification durations; optimization unmeasured.
+
+C303 r1/G4/N3 is new player-facing travel: a rendered exit click currently
+jumps immediately even at a distance; route it through the existing
+scheduled approach, with Stop/retry, exact handoff and offered guardian
+play. Reuse current C274/C279/C295 inputs, preserve explicit direct Take
+and l1_3 marker play, and do not claim native trigger/landing authority.
+Baseline2167; first2168; review by2170 before2171. No user-only prerequisite.
+
+Review: `reviews/review-RE-C302-r2-close.md`. Archives/closure/reporter
+inputs: `reviews/archive/RE-C302/`. Ready transition:
+`reviews/transitions/RE-C302-to-RE-C303.json`. Default verifies execution
+and transition, aligns STATE, activates, and dispatches one verified C302
+reporter before successor work. STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-19 — RE-C302 r1 reviewed; r2 prepared, cycle still open
+
+One completed start 2166 (late begin disclosed), baseline 2165, interval
+1/3 and cycle 1/10. Accepted P55 reply4293 opens the bound read-only
+`inv009_armor_trader` preview in the actual `l2_2_1 → l2_1` panel.
+Pages1/21, exact global417 detail `MAT_1_15_1`/ref436/raw `[1,100,10,1,6]`,
+same-offer resource refusal/retry, normal close/reopen and return/Zemfira
+play are useful PORT_ONLY. No stale window observed on return/Restart.
+36.282 s is a scenario duration; no real audio or measured optimization.
+
+Source inspection identifies two live control defects: invalid page
+navigation clears the list and bounds but leaves old detail, and successful
+ordinary panel refresh can reopen an explicitly dismissed current preview.
+These were not tested in 2166. Keep the same outcome and ID; repair both
+and verify on the existing P55 route. R2 review baseline 2166, N1, first
+and review by 2167; archive r1 verbatim and preserve active accounting.
+No reset, reporter, commerce/native claim or C269/C301 promotion.
+Review: `reviews/review-RE-C302-r1.md`.
+
+# 2026-11-19 — RE-C301 closed PARTIAL; RE-C302 prepared
+
+C301 final r2: two completed starts 2164–2165, baseline 2163, final
+interval 1/1, cycle 2/10. The owned inventory shows the two restored C285
+rows/carry/detail, stays readable at a positive step during the selected
+exit approach, clears stale detail on Restart, and displays the earned
+Kotar kind25/ref1019/amount1 bracelet in the same open view. Journal
+title/date and root482 are supported; child483 is literal in the retained
+JSON. The held checkpoint stayed byte-identical.
+
+R2 routes `List items` and `Item detail` into the owned view without
+overwriting journey status, but still offers both buttons and the typed
+selector. The focused run reached a session detail-method fault and
+same-row retry, not the packaged description edge. The migrated guardian
+and paid sword checks were not reported run in 2165. Criteria 1 and 3
+PARTIAL, 2 supported on the exercised route; retain both reports and the
+r1 revision. PORT_ONLY, no equipment/commerce/native parity or measured
+optimization. Review: `reviews/review-RE-C301-r2-close.md`.
+
+C302 r1/G3/N3: use the actual C269 offered P55 reply4293 to open and
+browse the bound graphical inventory RESOURCE through page 21 and one
+exact row, then continue ordinary return play. This is a new authored
+handoff/consumer, not C301 cleanup, C269 proof finalization or commerce.
+Baseline 2165, first 2166, review by 2168; activate and acknowledge C301
+reporting first.
+
+# 2026-11-19 — RE-C301 r1 reviewed; r2 prepared, cycle still open
+
+One completed start, 2164, baseline 2163, interval 1/3 and cycle 1/10.
+The calculated journey's Inventory button opened an independent live view:
+two restored C285 rows and carried total 1 native unit/0.1 kg, selected
+detail retained during selected-exit movement, unavailable ownership after
+Restart, and the earned Kotar bracelet 25/1019/1 visible and inspectable.
+Journal remained usable; held bytes were unchanged. A session detail-call
+refusal and retry worked; the new case did not reach packaged source.
+PORT_ONLY. 17.397 s is a run duration, not a benchmark.
+
+The previous `List items`, `Item detail` and technical entry were left
+visible, still replacing shared status. This concrete product gap, not
+exhaustion or missing evidence alone, keeps the original outcome open.
+R2 removes those competing controls, migrates all graphical consumers,
+and checks exact selection and reached source refusal/retry in the owned
+window. N1, review baseline 2164, first and review by 2165 before 2166;
+all starts and REPORTS bodies preserved. No reporter or user prerequisite.
+Review: `reviews/review-RE-C301-r1.md`.
+
+# 2026-11-19 — RE-C300 closed PARTIAL; RE-C301 prepared
+
+C300 final r2: two completed starts 2162–2163 (2162 late begin disclosed),
+baseline 2161, final interval 1/1, cycle 2/10. R1 dispatched authored Kotar
+voice but executed from baseline, before choices finished publishing, and
+Go erased the opening failure. R2 binds cwd and absolute DARE imports to
+work/game with baseline DLL identity checked, dispatches after reply
+publication and keeps the opening start-failure diagnostic. The actual
+16546 and offered 13649→12711 yielded two authored `sounds.pak` streams,
+each rc0, play1, cursor 0→176400 at 900 ms, `ended=false`. Go and reply
+start-failure controls left the route usable; offered farewell13699 set
+`Kotar_povtor=1`, installed root482/child483 and updated the open Journal.
+
+Complete acceptance was not shown: same-view/redraw/close observations
+count finished workers rather than requests, no distinct accepted silent
+view or reached pre-publication refusal was retained, and the empty worker
+set does not prove immediate removal of the copied assets. No evidence-only
+extension; PORT_ONLY; no audibility, full playback, native/captured parity or
+speed claim. 14.802 s is the reported focused acquisition duration; no
+reviewer rerun. Review: `reviews/review-RE-C300-r2-close.md`.
+
+Successor C301 r1/G3/N3 is distinct live carried-item browsing: installed
+Hero rows, carry and exact selectable detail stay readable while ordinary
+motion and dialogue run; owner refresh through Restart and the Kotar
+reward, with existing checkpoint/terminal behavior unchanged. Baseline
+2163, first 2164, review by 2166 before 2167. Activate and acknowledge C300
+reporting before new substantive work.
+
+# 2026-11-19 — RE-C300 r1 reviewed; r2 prepared, cycle still open
+
+One completed start 2162 (late begin disclosed), baseline2161, interval1/3
+and cycle1/10. In the ordinary calculated panel, authored voice for Kotar16546
+and reply13649→12711 gave two DARE cursors 0→176400. No extra result was
+seen on repaint/close; the injected accepted reply failure remained visible
+and farewell13699 updated root482/child483 in the open Journal. PORT_ONLY;
+audibility, native transport and captured parity unproved, optimization
+unmeasured. The committed worker uses baseline cwd and DLL, not approved
+work execution; scheduled Go overwrites opening failures and the audio hook
+precedes completion of choice publication.
+
+Decision `revise_approach`: RE-C300 r2/G6/N1, baseline2161, review
+baseline2162, first/review by2163. Repair the work-only backend binding and
+post-publication diagnostics in the actual consumer before playing again.
+Preserve r1 start and report verbatim; no cycle close, reset or reporter.
+Review: `reviews/review-RE-C300-r1.md`.
+
+# 2026-11-19 — RE-C299 closed COMPLETED; RE-C300 prepared
+
+C299 final r1, one completed start 2161; baseline/review baseline 2160,
+interval 1/3, cycle 1/10. Criteria 1–3 supported in the finite PORT_ONLY
+scope. `330e756bf` makes the real Tk journey Journal an owned non-modal
+scrollable read-only view of the installed diary. The held C285 Load
+displayed localized root482 content and date 11.05.1124; the open Journal
+retained its text during selected Approach at step31. Stop left the
+checkpoint bytes intact, Restart showed an empty Journal, and fresh Kotar
+replies13649/15021/13699 installed root482/child483 and updated the
+already-open widget without touching the checkpoint. The Restart sample
+followed a Journal raise; Load/Restart/travel publication is bound in
+source but no travel handoff was exercised. Real widget reads, summary
+artifact, no retained screenshot. Focused OK16.142s reported, not rerun or
+measured optimization. No native, captured, whole-G6 or earlier promotion.
+Review: `reviews/review-RE-C299-r1-close.md`.
+
+C300 r1/G6/N3 is distinct: connect authored Kotar voice to accepted
+calculated journey dialogue transitions, not panel paint. Reuse the
+existing packaged resolver and playback consumer with a real, joined
+worker-progress result from the approved work runtime; no native audio
+transport claim. Baseline 2161, first 2162, review by 2164. Activation and
+acknowledged C299 reporting precede substantive work.
+
+# 2026-11-19 — RE-C298 closed PARTIAL; RE-C299 prepared
+
+C298 final r4, four completed starts 2157–2160; baseline 2156, final
+interval 1/1, cycle 4/10. The reached old-build Restart compose fault
+reset the earned l1_2 receiver and stopped its active selected exit route
+(original criterion 1 supported). The product change in `87f24d459`
+prepares the frame before retiring motion and restores the old receiver on
+this failure. The r4 no-pump comparison supports inspected state, installed
+RGBA, internal exit choice and same pending Tcl token; the same token
+advances in l1_2 without another player action. Actual retry removes the
+live Tcl ID before pumping, stops once, reaches [3354,643] with matching
+post-pump fresh image and admits an offered Kotar reply. Stopped Restart
+after earned Load and open-page refusal are supported.
+
+Original 2/3 remain partial: no direct visible selector/choice comparison,
+post-step Player/selection/page join, full immediate fresh/earned-stopped
+baseline pair, detached event-list comparison, or held-byte preimage before
+the earned-stopped action. R4 artifact has summary flags, not boundary
+pairs. Focused OK25.349s as reported, not a benchmark; no reviewer rerun.
+PORT_ONLY; no native/captured, whole-milestone or earlier-cycle promotion.
+Review: `reviews/review-RE-C298-r4-close.md`. Archived final r4 plan and all
+four reports verbatim. No further evidence-only Restart start.
+
+RE-C299 r1/G6/N3 selects a distinct player-facing Journal. Installed diary
+content currently shares the status label overwritten by ordinary actions.
+Reuse the journey session's localized rows, held C285 Load and authored
+Kotar close; make that Journal readable during play and current across
+Restart and earning progress. Baseline 2160, first 2161, review by 2163.
+Activation and acknowledged C298 reporting precede any C299 start.
+
+# 2026-11-19 — RE-C298 r3 review; same outcome continues in r4
+
+Three completed starts 2157–2159, baseline 2156, r3 interval 1/1, cycle 3/10.
+Criterion 1 is supported; 2/3 remain partial. R3 is test-only: the untouched
+old token advances in l1_2, five progress fields match after fresh Kotar opens,
+and held bytes match at test end. Actual retry still retires the pending Tcl
+ID before pumping, and offered play survives the open-page refusal.
+The pumping gate still follows the fault preimage; there is no immediate
+selector/choice or fresh-presentation join. The distinct stopped action
+starts from already-fresh state rather than a loaded earned journey. The r3
+summary JSON is byte-identical to r1/r2. PORT_ONLY; optimization UNMEASURED.
+
+`revise_approach`, not a cycle close. C298 r4/G2/N1 preserves all three
+starts/reports. Review baseline 2159; first/review by 2160. Replace scattered
+checks with measured earned-stopped, fault and retry boundary pairs in one
+preflighted run. No REPORTS reset, reporter, C297 promotion or unchanged
+rerun. Review: `reviews/review-RE-C298-r3.md`.
+
+# 2026-11-19 — RE-C298 r2 review; same outcome continues in r3
+
+Two completed starts 2157–2158, baseline 2156, r2 interval 1/1, cycle 2/10.
+Original criterion 1 is supported. R2 test-only demonstrates live retry Tcl
+ID removal before pumping, one retirement, preserved held bytes through moving
+retry and fresh Kotar16546 offer/Restart refusal/reply. Criteria 2/3 are partial:
+fault preimage precedes the pumping gate; internal choice is compared, not the
+visible Combobox/choices; no asserted same-route step from refusal; the
+fresh baseline is unused and stopped Restart/end-of-case file comparison
+are absent. The r2 summary JSON is byte-identical to r1. No native or captured
+promotion; optimization UNMEASURED.
+
+`revise_approach`, not a cycle close. C298 r3/G2/N1 keeps both starts and
+reports. Review baseline 2158, first/review by 2159. Preflight and run one
+changed focused case that asserts the missing Restart boundary observations;
+no reporter, REPORTS reset or C297 acceptance promotion.
+Review: `reviews/review-RE-C298-r2.md`.
+
+# 2026-11-19 — RE-C298 r1 review; same outcome continues in r2
+
+One completed start 2157, baseline 2156, r1 interval 1/3, cycle 1/10.
+Actual Restart on a moving selected exit initially reset the model to
+`l1_3` / [3354,643] and stopped the route at a reached first compose fault.
+The fixed refusal retains the inspected earned moving state, RGBA and
+refusal-time Tcl ID before pumping; retry stops once and supports fresh
+Kotar16546 play. Criterion 1 supported; 2/3 partial: the retry gate can
+dispatch the ID later checked for absence, and complete selection, fresh
+panel, stopped/open-page controls and final held-file equality were not
+tested. Optimization UNMEASURED; durations 13.529/20.413 s cover different
+work. Calculated Tk PORT_ONLY, not native/captured parity.
+
+`revise_approach`, not a cycle close. C298 r2/G2/N1 retains 2157 and
+corrects the independent case once, without changing the outcome.
+Review baseline 2157; first and review by 2158. No reporter, REPORTS reset
+or C297 acceptance promotion. Review: `reviews/review-RE-C298-r1.md`.
+
+# 2026-11-18 — RE-C297 CLOSED PARTIAL; RE-C298 selected
+
+Final r8, eight COMPLETED starts2149–2156, baseline2148, final interval1/1,
+cycle8/10. Criterion1 supported, 2/3 partial. The selected exit Approach
+accepts ordinary Load without Stop. Reached compose failure sees the
+installed [3846,583] and restores the inspected moving receiver
+[3954,847]/index31/`after#27`; token advances to62. Retry removes live
+`after#28` before a Tk pump; one `loaded` stop, saved entry/player and
+equal earned progress through actual priest5224 play. Refusal pumps around
+invoke and does not compare visible selector state; exact callback entry,
+registered due bound and old event stream through that bound are unproved.
+
+R8 is test-only: shared scenario restores the C296 Restart/direct returned
+reader and schema16 one-read, not the bypassed `c296-returned.json` writer.
+The isolated case was not exercised. Close without another proof iteration;
+no new C297 product defect observed. PORT_ONLY; no native/captured or
+world-save acceptance. Shared scenario124.209s; optimization UNMEASURED.
+
+Successor RE-C298 r1/G2/N3: prove/refute reached Tk Restart frame-failure
+state/route loss; if reproduced, scoped repair and actual fresh play after
+same-control retry. Baseline2156, first2157, review by2159. C297 report after
+verified successor activation. Review: `reviews/review-RE-C297-r8-close.md`.
+
+# 2026-11-18 — C297 r7 review; same outcome continues in r8
+
+Seven COMPLETED starts2149–2155, baseline2148, r7 interval1/1,
+cycle7/10. R7 adds inside-compose Player3846,583/index31/`after#27`
+and verifies restoration of the moving receiver. Retry `after#28` was
+pending and removed before a Tk pump; page-free install and offered
+priest play retain progress PORT_ONLY. Acceptance 1 supported; 2 and 3
+partial: the fault still pumps, the exact callback entry/due bound is
+not recorded, and a direct schema16 one-read after the C297 route does
+not restore C296's Restart/direct returned-reader sequence.
+
+The isolated held-file method has not been run. C297 r8/G5/N1, review
+baseline2155, first/review by2156: require source and exact single-test
+argv preflight before one gated acquisition, with no shared fallback.
+Close at the next review against original acceptance. No cycle close,
+REPORTS reset or reporter now; no native promotion. The 122.072 s
+duration includes the shared itinerary; optimization UNMEASURED.
+Review: `reviews/review-RE-C297-r7.md`.
+
+# 2026-11-18 — C297 r6 review; same outcome continues in r7
+
+Six COMPLETED starts2149–2154, baseline2148, r6 interval1/1, cycle6/10.
+R6 observes live retry `after#28` disappear before a Tk pump and now
+samples page-free `L1_2_e_L1_3`/3846,583 and all five progress fields
+before that pump. Stopped and installed progress agree; the offered
+priest5224 reply retains it. The retained r6 JSON matches r5 byte for
+byte. The synchronous fault-ID bracket, exact callback-entry record and
+actual retry due-bound sample remain incomplete.
+
+R6 removes the misplaced C294 block; its newly added C296 UI
+Restart/Load does not restore the bypassed direct one-read/Restart/direct
+returned-reader controls. The separately gated held-file case was not
+attempted. Do not repeat the shared itinerary (120.459 s is not a benchmark).
+
+C297 r7/G5/N1, review baseline2154, first/review by2155: require the
+isolated held-file case, restore C296 controls in their own branch and do
+one gated focused acquisition of the original acceptance. PORT_ONLY;
+no close, REPORTS reset, reporter, native promotion or measured
+optimization. Review: `reviews/review-RE-C297-r6.md`.
+
+# 2026-11-18 — C297 r5 review; same outcome continues in r6
+
+Five COMPLETED starts2149–2153, baseline2148, r5 interval1/1,
+cycle5/10. Actual selected-exit Load, reached compose refusal and
+same-token advance31→62, one `loaded` stop at `L1_2_e_L1_3`/3846,583
+and offered priest5224 reply are supported PORT_ONLY. R5 binds live
+`after#28` after the gate to Tcl disappearance before the next pump.
+All five stopped/installed/played progress fields agree, but the installed
+snapshot is post-pump. The synchronous refusal bracket and the retry
+registration/entry/deadline record are absent.
+
+The alleged C296 restoration was inserted into `C294_NORMAL` before
+its referenced locals are assigned; the C297 arm still bypasses C296's
+direct one-read/Restart/direct startup controls. This is a test regression
+identified by source, not an observed product failure. The 116.542 s run
+still includes the C296 itinerary and is not a benchmark.
+
+C297 r6/G5/N1, review baseline2153, first/review by2154: repair the
+control branches and use one separately gated held-file case with
+no-pump refusal/install brackets and the real timer's due bound.
+No close, REPORTS reset, reporter, native promotion or measured
+optimization. Review: `reviews/review-RE-C297-r5.md`.
+
+# 2026-11-18 — C297 r4 review; same outcome continues in r5
+
+Four COMPLETED starts2149–2152, baseline2148, r4 interval1/1,
+cycle4/10. Actual selected-exit Load with reached compose refusal,
+same-token advance31→62, Load at `L1_2_e_L1_3`/3846,583, one `loaded`
+stop and offered priest5224 play are supported PORT_ONLY. R4 queries
+`after#28` after Load but before a post-invoke pump. The ID was sampled
+before `gate()` pumps Tk, so it could already have run and been replaced.
+The installed projection is post-pump and has no detached stopped-load
+baseline. No product defect demonstrated. The 116.584 s run still includes
+the unrelated C296 itinerary and displaces its direct one-read/Restart
+controls; this duration is not a benchmark.
+
+C297 r5/G5/N1, review baseline2152, first/review by2153: isolate the
+held schema16 route, perform the gate before bracketing live Tcl IDs,
+trace the real cancel/entry and due bound and compare stopped-load,
+pre-pump install and played progress. Restore C296 controls in their
+original scope. No close, REPORTS reset, reporter, native promotion
+or measured optimization. Review: `reviews/review-RE-C297-r4.md`.
+
+# 2026-11-18 — C297 r3 review; same outcome continues in r4
+
+Three COMPLETED starts2149–2151, baseline2148, r3 interval1/1,
+cycle3/10. Old moving refusal, reached compose refusal with preserved
+receiver projection and bytes, same-token advance31→62, stopped/page-free
+Load at `L1_2_e_L1_3`/3846,583, one `loaded` stop and offered priest5224
+play supported PORT_ONLY. Immediate owner, overrides, ordered requests
+and diary join to the held document; post-reply progress agrees.
+R3 queries the actual retry ID only after pumping Tk, so its absence
+does not rule out a callback that returned on STOPPED. No stopped-load
+row baseline or pre-pump install observation. No product failure shown.
+
+C297 r4/G5/N1, review baseline2151, first/review by2152: isolate the
+held schema16 panel route, prove cancellation and non-entry through
+the actual due bound, and join stopped-load, immediate and after-play
+progress. Restore displaced C296 controls without replaying its
+itinerary for C297. No close, REPORTS reset, reporter, native promotion
+or measured optimization. Review: `reviews/review-RE-C297-r3.md`.
+
+# 2026-11-18 — C297 r2 review; same outcome continues in r3
+
+Two COMPLETED starts2149–2150, baseline2148, final r2 interval1/2,
+cycle2/10. Ordinary selected-exit Load and priest5224 continuation work
+PORT_ONLY. Reached compose refusal retains inspect/RGBA/model exit choice,
+bytes and the same moving token; callback advances31→62 before same-path
+Load, one `loaded` stop and no further step/handoff. R2 checks the ID
+that already fired at31→62, not the pending ID at retry. Full diary rows
+and child483 are retained only after priest play, not compared across
+install/continuation. No product failure shown by those proof gaps.
+
+C297 r3/G5/N1, review baseline2150, first/review by2151: one isolated
+earned schema16 panel acquisition with the actual retry timer registered,
+cancelled and observed through its due bound; full fixture→immediate
+install→played progress join. No guardian/return replay, close, REPORTS
+reset, reporter, native promotion or measured optimization. Review:
+`reviews/review-RE-C297-r2.md`.
+
+# 2026-11-18 — C297 r1 review; same outcome continues in r2
+
+One COMPLETED start2149, baseline2148, interval1/3, cycle1/10. Finite
+PORT_ONLY gameplay observed: valid schema16 forward l1_2 UI Load, old
+MOVING refusal at step31, reached compose refusal on the changed build,
+same token advances to62, same-path Load retires it at 3846,583, then
+actual priest5224 reply. Old pending Tk timer removal and due join,
+installed refusal image/progress/selection and full install/diary progress
+are not established by the retained record. No native parity or
+performance conclusion from the unmatched 96.032 s / 117.024 s runs.
+
+C297 r2/G5/N2 keeps original acceptance and the completed start; review
+baseline2149, next2150/review by2151. Join the missing boundaries in the
+same forward route without replaying the guardian/return itinerary.
+No close, REPORTS reset or reporter. `reviews/review-RE-C297-r1.md`.
+
+# 2026-11-18 — C296 r9 closed COMPLETED; C297 selected
+
+Nine COMPLETED starts2140–2148, final interval1/1, cycle9/10. Late begins
+2143–2146 disclosed and counted. Finite PORT_ONLY criteria1–3 met: earned
+Kotar/guardian and packaged reverse handoff to `L1_2_e_L1_1` 312,302/dir1,
+Player3750,2722; schema19 closed Save2912B; differing-state Load, reached
+compose refusal/same-file retry, actual offered priest reply and fresh
+Restart. Real graphical argv has four matching product-read hashes and
+19 first-panel fields equal to held Load. Generic Save refusal preserves
+valid bytes before successful same-path Save. Exact named refusal,
+individually tagged reader and forward runtime path/XY not retained.
+Schema16 closed reader count1 and open-page count0; prior schema17 coverage
+retained. R9 test-only; graphical8.848s and held92.481s are not benchmarks.
+No native/captured admission, world-save parity or whole G5 completion.
+
+C297 r1/G5/N3, baseline2148, first2149/review by2151: allow ordinary Load
+during selected l1_2 exit approach. On refusal preserve live motion;
+on success retire the old timer and install playable stopped progress.
+Reuse earned forward schema16 and existing panel/scheduler; not C296
+supplemental proof work. No operator prerequisite. Details:
+`reviews/review-RE-C296-r9-close.md`.
+
+# 2026-11-18 — C296 r8 review; same outcome continues in r9
+
+Eight COMPLETED starts 2140–2147, baseline2139, r8 interval1/1, cycle8/10.
+Late begins 2143–2146 remain disclosed and counted. Held earned schema19
+Save, Load from distinct Restart, wrong-entry preimage and reached compose
+refusal/same-file retry, offered P741 reply and fresh Restart work PORT_ONLY.
+The 8.889 s real graphical argv panel matches all 19 held inspection
+fields; test pre-read SHA and decoded document match the earned file,
+but bytes at the actual returned reader and panel motion are not observed.
+UI Save refusal preserves valid bytes but checks only the generic prefix
+and never retries on the same valid path. Closed schema16 one read/install
+is reported, conditional in source and absent from the artifact.
+
+C296 r9/G5/N1: review baseline2147, first/review by2148. Finish the
+reader/first-panel join, named Save refusal/retry and retained forward
+method control in one gated startup acquisition. R8 test-only; no replay
+of earned play, REPORTS reset, reporter or native/captured promotion.
+Optimization UNMEASURED. `reviews/review-RE-C296-r8.md`.
+
+# 2026-11-18 — C296 r7 review; same outcome continues in r8
+
+Seven COMPLETED starts 2140–2146, baseline2139, r7 interval1/1, cycle7/10.
+Late begins 2143–2146 under pending review remain disclosed and counted.
+Earned schema19 Save, differing-state Load, wrong-entry preimage,
+reached compose refusal/same-file retry, offered P741 reply and fresh
+Restart work PORT_ONLY. The 8.800 s real graphical argv runs through
+real `main` and `play` to Open calculated journey. The panel artifact
+shows the returned entry/3750,2722/null page/resumed/overrides, not the
+consumed file bytes, owner, ordered requests or diary/rows. The 90.536 s
+UI Save test observes a generic refusal with sentinel bytes, not the
+named valid-file refusal; schema16 open-page zero reads is observed,
+closed single-read/install lacks a counted run. R7 test-only;
+optimization UNMEASURED.
+
+C296 r8/G5/N1: baseline2139, review baseline2146, first/review by2147.
+Complete the earned document/first-panel join and the two specific
+controls; reuse settled held play. Preserve all starts/reports/revisions;
+no reset, closure, reporter or native/captured promotion.
+`reviews/review-RE-C296-r7.md`.
+
+# 2026-11-18 — C296 r6 review; same outcome continues in r7
+
+Six COMPLETED starts 2140–2145, baseline2139, r6 interval1/1, cycle6/10.
+Late begins 2143–2145 under pending review remain disclosed and counted.
+Earned returned Save, differing-state Load, wrong-file preimage and
+reached compose refusal with identical valid retry, offered P741 reply
+and fresh Restart work PORT_ONLY. The 9.117 s test captures `main` with
+`play` mocked, then installs the panel by separate direct `play`; no
+observed argv-to-first-panel join. The 90.415 s run proves schema16 open
+page zero reads and a method-level sentinel preimage, not a valid
+closed single read or named UI Save refusal on valid bytes. No product
+defect newly established; optimization UNMEASURED.
+
+C296 r7/G5/N1: baseline2139, review baseline2145, first/review by2146.
+Run one real gated graphical argv route and the scoped writer/reader
+controls; reuse settled held evidence. Keep all starts, reports and
+revisions; no reset, closure, reporter or native/captured promotion.
+`reviews/review-RE-C296-r6.md`.
+
+# 2026-11-18 — C296 r5 review; same outcome continues in r6
+
+Five COMPLETED starts 2140–2144, baseline2139, r5 interval1/2, cycle5/10.
+Late begins 2143 and 2144 under pending review remain disclosed and counted.
+Held returned Save/Load, wrong-entry preimage and reached compose refusal,
+same-document retry, offered P741 reply and Restart work PORT_ONLY.
+`989ddf620` repairs the misplaced predicate in `main`; the 8.172 s
+graphical test still calls preassembled `play()`, while the mocked argv
+check remains in commander payment with unbound `path`. No joined CLI
+startup result. R5's open-page-before-read witness is supported; the
+direct ledger exception and absent output do not establish named UI
+refusal with prior valid bytes. Optimization UNMEASURED.
+
+C296 r6/G5/N1: baseline2139, review baseline2144, first/review by2145.
+Exercise one real argv-to-panel route and finish the named writer and
+closed schema16 method controls. Preserve all starts, reports and
+revisions; no reset, closure, reporter or native/captured promotion.
+`reviews/review-RE-C296-r5.md`.
+
+# 2026-11-18 — C296 r4 review; same outcome continues in r5
+
+Four COMPLETED starts 2140–2143, baseline2139, r4 interval1/2, cycle4/10.
+The late2143 begin under pending review remains disclosed and counted.
+The 2143 held Tk route compares wrong-file bytes across refusal and the
+valid file at the reached compose fault; same-file retry, offered priest
+and full carried progress remain supported PORT_ONLY. The 8.203 s direct
+`play()` output is a real resumed panel, not graphical argv. In `39f7ac371`
+the resume decision was placed in the Kotar checkpoint reader, leaving
+`main` with an unbound name, and the claimed routing check was inserted in
+the commander test. These are source-proven defects, not rerun results.
+
+C296 r5/G5/N2: review baseline2143, first2144, review by2145 before2146.
+Repair the misplaced edits and join ordinary graphical argv through first
+panel install, then finish the finite writer and schema16 controls without
+replaying settled routes. Preserve all starts, reports and verdicts; no
+reset, cycle close, reporter, native/captured promotion or performance
+claim. `reviews/review-RE-C296-r4.md`.
+
+# 2026-11-18 — C296 r3 review; same outcome continues in r4
+
+Three COMPLETED starts 2140–2142, baseline2139, r3 interval1/2, cycle3/10.
+Earned returned Save, differing-state Load with reached compose refusal and
+same-file retry, returned priest5224 and full carried progress through the
+reply work PORT_ONLY. The 2142 real Tk panel admits and renders the return
+through direct `play()` (walker3750,2722; resumed with guardian3), not the
+required graphical argv route. Writer/reader ledger parity changed, but its
+distinguishing challenge and the schema16 unreadable-path/read-count control
+remain unobserved. The retained wrong file matches its constructed preimage;
+the source assertion compares two post-action reads, not a boundary pair.
+8.894 s and 90.494 s are check durations, not a benchmark.
+
+C296 r4/G5/N2: review baseline2142, first2143, review by2144 before2145.
+Exercise real graphical argv with the earned file and fix the named
+assertions. Preserve all starts, reports, revisions and previous verdicts;
+no reset, cycle close or reporter. `reviews/review-RE-C296-r3.md`.
+
+# 2026-11-18 — C296 r2 review; same outcome continues in r3
+
+Two COMPLETED starts 2140–2141, baseline2139, r2 interval1/2, cycle2/10.
+The held Tk route saves the earned returned entry and loads it after fresh
+l1_3 Restart; the reached compose refusal retains the live frame/progress
+and immediate retry leads to actual priest5224 and an offered reply.
+The retained schema19 file joins loaded entry/Player/owner/overrides/ordered
+requests/diary, and the focused check now joins live Save to Load progress.
+2141 adds terminal startup at returned Player3750,2722 and restores the
+schema16 method's pre-read open-page guard. It does not change the outer
+graphical resume allowlist, which still sends schema19 to the Kotar reader.
+Exact refusal-boundary bytes, full post-priest joins, explicit legacy
+guard verification and the finite schema19 writer/reader symmetry remain.
+PORT_ONLY; durations are not a benchmark.
+
+C296 r3/G5/N2: baseline2139, review baseline2141, first2142, review by2143.
+Repair and observe the actual graphical startup first, then finish finite
+representability and recovery joins. Both starts and archival revisions
+preserved; no cycle close, reset or reporter. `reviews/review-RE-C296-r2.md`.
+
+# 2026-11-18 — C296 r1 review; same outcome continues in r2
+
+One COMPLETED start2140, baseline2139, r1 interval1/3, cycle1/10. The earned
+reverse handoff Save initially refused the forward lattice and walker codec.
+Schema19 interactive Save2912B and Load after Restart restore exact
+`L1_2_e_L1_1`/3750,2722, earned guardian3/Kotar1/MainQuest1, Hero and road diary.
+Wrong-entry refusal, reached compose refusal with identical Load retry, offered
+priest5224 reply and fresh l1_3 Restart work at the exercised PORT_ONLY scope.
+The outer graphical startup does not admit schema19; the method-level test
+bypassed it. The schema16 method's page guard now follows a read, and the full
+earned-to-loaded/continued join and bounded writer/reader parity need work.
+
+C296 r2/G5/N2: baseline2139, review baseline2140, first2141, review by2142.
+Fix and prove the existing graphical startup consumer and preserve old Load
+contracts, then close the earned-state and refusal joins in the same outcome.
+No report reset, cycle close or reporter. `reviews/review-RE-C296-r1.md`.
+
+# 2026-11-18 — C295 final r2 closed COMPLETED; successor C296
+
+Two completed starts 2138–2139; 2138 late begin disclosed; final interval
+1/1, cycle2/10. The reverted 214-step scheduled exit left l1_1 installed
+behind the source frame, published a premature handoff and leaked the
+compose exception. The repair retains l1_2 `[3954,2647]` and the installed
+photo, shows refusal, and permits the same Approach and guardian 2237/2238.
+The normal 214-step path succeeds. R2 is test-only: earned, refusal and
+pre-guardian arrival owner, committed values, ordered requests, diary and
+rows agree; guardian reply adds only its expected scalar. No native,
+captured, general publication or measured speedup claim. PORT_ONLY.
+
+C296 r1/G5/N3 (baseline/review baseline2139; first2140, review by2142) adds
+a bounded Save/Load for the earned `L1_2_e_L1_1` return and offered priest
+continuation. The forward Save contract does not admit the returned entry.
+Keep C258/C265 partial and the whole project incomplete. Review:
+`reviews/review-RE-C295-r2-close.md`; C295 reporting follows activation.
+
+# 2026-11-18 — C295 r1 review; same outcome continues in r2
+
+One COMPLETED start 2138, late begin disclosed; final r1 interval 1/3 and
+cycle 1/10. The 214-step l1_2→l1_1 Approach reproduced a hidden destination,
+premature `exit_handoff` and escaped callback in the reverted build. The
+repair retains the presented source `[3954,2647]` and same photo, shows a
+refusal and permits the same selected Approach and guardian offer 2237/2238.
+The unfaulted control also walks 214 steps and publishes one handoff; both
+runs' post-guardian progress agrees with the earned state plus guardian3.
+Missing same-run refusal and pre-guardian arrival progress and receiver
+observations remain explicit. PORT_ONLY; no generic publication or native
+parity. Scenario durations are not a benchmark.
+
+C295 r2/G4/N1: baseline2137, review baseline2138, next/review2139. One
+targeted same-outcome fault/retry joins the presented source, refusal and
+destination before guardian selection and then consumes the actual reply.
+Keep both r1 controls and all accounting. Review: `reviews/review-RE-C295-r1.md`.
+No cycle close, report reset or reporter for this revision.
+
+# 2026-11-18 — C294 final r2 closed COMPLETED; successor C295
+
+Two completed starts 2136–2137; final interval 1/1, cycle 2/10. The
+selected priest's reached first-page compose fault originally left a
+hidden page, false `actor_opened` and escaped callback. The repair retains
+the installed arrival frame and endpoint `[3546,487]`, dismisses the
+hidden page and allows one zero-step retry and offered reply. R2 is
+test-only: the repaired path also opens page 5224 and consumes 568 after
+16 unfaulted scheduled steps. Retained owner, committed overrides, ordered
+road requests, diary and rows agree with the earned Kotar close. PORT_ONLY;
+no native/captured admission, timing or general render recovery. The
+29.364 s normal scenario duration is not a speedup measurement.
+
+C295 r1/G4/N3 (baseline/review baseline 2137, first 2138, review by 2140)
+targets the distinct first destination frame of the scheduled l1_2→l1_1
+handoff. Reuse C279's authored exit/guardian consumer; do not re-prove its
+planning fault or C294's actor-page fault.
+Review: `reviews/review-RE-C294-r2-close.md`. C294 reporting only after
+successor activation; no C295 substantive start until acknowledged.
+
+# 2026-11-18 — C294 r1 review; same outcome continues in r2
+
+One completed start/report 2136; interval1/3, cycle1/10. The authored
+priest Go reaches `3546,487` in 16 steps. Pre-fix first-page compose
+failure left hidden page5224, false `actor_opened`, callback exception and
+same-Go refusal. The repair retires the hidden page, retains the endpoint
+and the same installed arrival photo, and the immediate zero-step Go
+publishes page5224 once and consumes actual offered reply568. Owner,
+committed overrides, ordered requests and diary/rows match the 2135
+Kotar and priest close snapshots. Criteria1/2 supported;3 partial.
+
+The 2135 unfaulted scheduled arrival predates the repair; the 2136
+scheduled tick refused and its successful retry was synchronous. C294
+r2/G2/N1 (baseline2135; review baseline2136; next/review2137) verifies one
+normal positive-step scheduled arrival through offered reply on the
+repaired build, not another fault diagnostic. PORT_ONLY; no native/captured
+parity; optimization UNMEASURED. No cycle closure, report reset or reporter.
+Review: `reviews/review-RE-C294-r1.md`.
+
+# 2026-11-18 — C293 final r2 closed COMPLETED; successor C294
+
+Two completed starts 2134–2135, final interval 1/1, cycle 2/10; late begin
+2134 retained. The actual farewell call originally closed the model while
+the old controls survived a reached frame-preparation failure. The bounded
+reply repair retains the same live offer and byte-equal installed RGBA
+photo after restore-before-raise. Identical 13699 retry retires the offer
+and commits one Hero bracelet1019, MainQuest, two road requests, and
+diary482/483. Held l1_2 priest5224/568 retains those effects. R2 was test-only;
+generated numeric advance is not physical input. PORT_ONLY; no
+general publication, captured/native admission, or speedup claim.
+
+C294 r1/G2/N3 (baseline2135; first2136; review by2138) targets the distinct
+scheduled actor arrival to first visible page on the held priest route.
+Review: `reviews/review-RE-C293-r2-close.md`. C293 reporting only after
+successor activation; no C294 substantive start until acknowledged.
+
+# 2026-11-18 — C293 r1 review; same outcome continues in r2
+
+One COMPLETED start/report at2134, interval1/3, cycle1/10; late begin
+disclosed. A reached farewell compose fault left the old control pointing
+at a closed model; the ordinary retry said no page was open. Scoped
+19-field restoration/redraw supports same-view retry/retirement and
+single bracelet1019 plus MainQuest, road requests and diary root482/child483.
+The same held l1_2 handoff retains those effects through offered priest
+5224/568. Generated numeric advance is Tk-event evidence, not physical
+input. PORT_ONLY; no native/captured admission or generic render claim.
+
+Original1/3 supported,2 partial: the r1 mock remains installed when it raises
+and during recovery; installed photo dimensions do not establish content.
+C293 r2/G1/N1 (baseline2133, review baseline2134, next/review2135) observes
+only those missing witnesses and identical retry. No closure, reset or
+reporter. Review: `reviews/review-RE-C293-r1.md`.
+
+# 2026-11-18 — C292 final r2 closed COMPLETED; successor C293
+
+Two completed starts 2132–2133, final interval1/1, cycle2/10. The l1_2
+P386 Go goal-cell precompute preserves source `[3630,487]`, endpoint
+`[558,1195]` and all 315 ordered steps. Correcting `084442Z` to
+`1.741 − 0.005 = 1.736 s`, unprofiled medians are 1.7390→1.5195 s;
+the 0.2195 s saving exceeds both observed spreads (0.006/0.023 s).
+The separate profile shows `walk_plan` 1.786→0.425 s. First presented
+chunk does not regress; old-token retirement, offered page2159,
+preparation refusal/retry, Stop and Restart/fresh are retained. The
+matched baseline patch was restored as recorded. PORT_ONLY one held
+workload, no new gameplay or native/captured parity; broader performance
+UNMEASURED. The correction leaves original reports/evidence unchanged.
+
+C293 r1/G1/N3 targets the distinct reply-commit versus Tk preparation
+boundary on the authored Kotar farewell and continued l1_2 offered play.
+Review: `reviews/review-RE-C292-r2-close.md`. C292 reporting only after
+successor activation; no C293 substantive start until acknowledged.
+
+# 2026-11-18 — C292 r1 review; same outcome continues in r2
+
+One COMPLETED 2132 start/report preserved; interval 1/2, cycle 1/10.
+Actor goal tests use a 169-cell precompute instead of nearest-actor scans
+at 56,297 BFS goal calls in the baseline. Profiled `walk_plan` 1.786→0.425 s,
+Go 3.734→2.396 s. The calculated held l1_2 route preserves P386, endpoint,
+315 ordered steps, scheduled progress, preparation retry and offered page.
+No native or admission claim.
+
+One exact unprofiled before sample (1.742 s), two after (1.531/1.508 s);
+two older baseline spans and first-progress polls are not exact matched
+replicates. Retain the original thresholds and product change. C292
+r2/G2/N1, review baseline 2132, next/review 2133, targets just the missing
+comparison. No report reset, cycle close or reporter.
+Review: `reviews/review-RE-C292-r1.md`.
+
+# 2026-11-18 — C291 final r4 closed COMPLETED; successor C292
+
+Four COMPLETED starts 2128–2131, final interval1/3, cycle4/10. The actual
+held l1_2 viewer invoked Go at +0.005 s (old due +1.197 s); cancel and
+return at +1.747 s, no old callback entry. The new callback entered at
++1.211 s on its own clock and returned from its first 53-step chunk at
++2.488 s; the stage retains contiguous steps through 106. The index-zero
+poll was after Go return, not at the old deadline. Offered play, Stop,
+reached prepare fault/retry and Restart worked PORT_ONLY; no product change
+or C277/C288/C290 promotion. One 524.617 s scenario, optimization UNMEASURED.
+
+C292 r1/G2/N2 targets the observed 1.742 s Go response, with matched
+measurements and unchanged ordered steps, offered play and refusal behavior.
+Review: `reviews/review-RE-C291-r4-close.md`. Archive all C291 starts/reports
+and revisions; require closed-cycle reporting after successor activation.
+
+# 2026-11-18 — C291 r3 review; same outcome continues in r4
+
+Three COMPLETED starts 2128–2130 preserved, cycle3/10; no close or reporter.
+2130 joins the real old `after#78` 1200 ms registration to a cancel call after
+its due bound; the old callback did not enter. The first replacement callback
+enters near its own due bound, and the retained stage shows one contiguous
+53-step chunk. The Go timestamp precedes an event-pumping gate inside `act()`,
+and the alleged deadline and first-step values are later polls. Original
+criterion 1 is partial. No stale/double advance observed; no product change,
+C277 promotion or native claim. Offered play and recovery remain supported
+PORT_ONLY. One 529.050 s run is not a benchmark; optimization UNMEASURED.
+R4 retains original acceptance and isolates the actual invocation,
+publication/cancel and callback/step boundaries. Review: `reviews/review-RE-C291-r3.md`.
+
+# 2026-11-18 — C291 r2 review; same outcome continues in r3
+
+Two COMPLETED starts 2128–2129 preserved, cycle2/10; no close or reporter.
+The held viewer recorded `after#78` retired to `None` with unchanged old-token
+events, plus actor arrival, offered play and recovery. The 2129 trace used a
+synthetic deadline, marked Go before event-pumping helpers, and sampled
+replacement index53 rather than the first step or exact progression. No
+timing-joined refutation; no product change. R3 retains original acceptance:
+join actual schedule/due and exact Go/publication with callback and step
+ordering. PORT_ONLY; 522.801s is a scenario duration, optimization UNMEASURED.
+Review: `reviews/review-RE-C291-r2.md`.
+
+# 2026-11-18 — C291 r1 review; same outcome continues in r2
+
+One COMPLETED start 2128 preserved, cycle1/10; no close or reporter.
+Current source passes the prior token, and retired old-token events remain
+unchanged in the exercised viewer. The test did not capture the old pending
+callback/due and Go invocation ordering or assert new-token progression across
+that due time; the report's before-due conclusion is not established. R2
+retains original acceptance and seeks that consumer timing join. PORT_ONLY;
+optimization UNMEASURED. Review: `reviews/review-RE-C291-r1.md`.
+
+# 2026-11-18 — C290 CLOSED PARTIAL at2127; C291 actor replacement safety
+
+Four PARTIAL starts 2124–2127, final r3 interval2/2; r1/r2 and their
+pre-revision reports preserved. Native accept-to-page timing and guarded
+core source association do not prove selected core, gates or invocation.
+Iteration2127 found no historical Start button on the current calculated
+l1_3 viewer. Explicit fresh terminal pages/reply/farewell reported 3 OK in
+14.065s; no automatic comparable consumer or product change. PORT_ONLY;
+optimization UNMEASURED. Review: `reviews/review-RE-C290-r3-close.md`.
+C291 tests a distinct source-inspected stale-callback product risk on actual
+actor replacement; double progression is unobserved, not a C277 promotion.
+
+# 2026-11-18 — C290 r2 review; same outcome continues in r3
+
+Two PARTIAL starts 2124–2125 preserved, cycle2/10; no close or reporter.
+Iteration966 already binds the guarded L1_3 core call, placed Kotar key and
+explicit viewer statically; that viewer does not execute the source gates.
+Native selection/execution and comparable startup lifecycle remain unproved;
+the 2125 page detector brackets accept but does not identify the caller.
+R3 reuses 967–969 to pursue the exact execution/consumer join, not another
+broad caller search. PORT_ONLY; optimization UNMEASURED.
+Review: `reviews/review-RE-C290-r2.md`.
+
+# 2026-11-18 — C290 r1 review; same outcome continues in r2
+
+One PARTIAL start 2124 preserved, cycle1/10; no cycle close or reporter.
+Native fresh Kotar page narratives match port16546/12711/15151; fresh
+calculated entry remains page-free until explicit Open. The trigger/caller
+and native-world versus calculated-panel equivalence remain unbound, so no
+auto-open correction or parity claim. The 2123 manifest records a move and
+held click for its DRAG-labelled accept. R2 retains the original acceptance,
+brackets input and page with a controlled valid-accept comparison if feasible,
+and follows targeted producer-to-caller evidence to the actual consumer.
+3 OK13.818s is a test duration, not a benchmark; optimization UNMEASURED.
+Review: `reviews/review-RE-C290-r1.md`.
+
+# 2026-11-18 — C289 CLOSED PARTIAL at2123; C290 fresh-opening admission
+
+One PARTIAL start2123, interval1/3; late begin disclosed. Native fresh start
+automatically showed Kotar dialogue/pages/farewell; player id22 remained
+3354,643 across69 valid samples, and attempted movement did not yield native
+displacement or a subsequent interaction. Arrow/right attempts lost the owned
+window; no all-route impossibility. Port fresh entry/reply/farewell 3 OK13.818s;
+no product change, no native movement-to-interaction join or parity. All three
+original criteria partial; optimization UNMEASURED. Review:
+`reviews/review-RE-C289-r1-close.md`. C290 examines fresh-opening admission at
+the appropriate actual consumer, not the unresolved movement edge.
+
+# 2026-11-18 — C288 CLOSED PARTIAL at2122; C289 fresh-start movement and interaction
+
+Two completed starts 2121–2122, final interval1/3, cycle2/10. The real Tk
+current-cell event reaches zero-step REACHED and the fixed branch retires the
+old token; later three-step arrival and priest reply are PORT_ONLY. The old
+callback identity/due time was not captured: the post-click upper bound does
+not prove the new route started before its actual deadline. Five retained
+events are not directly asserted as an exact sequence. Criterion1/2 partial,
+3 supported at exercised scopes. Pre-fix double progress source-inferred, not
+observed; no mutation control. No native timing/landing or general atomicity
+claim. Scenario502.115s is not a benchmark; optimization UNMEASURED.
+Review: `reviews/review-RE-C288-r2-close.md`. C289 is a distinct fresh-start
+native movement/interaction and port-consumer task, not an overlap finalizer.
+
+# 2026-11-18 — C288 r1 review; same outcome continues in r2
+
+One COMPLETED start 2121 preserved, cycle1/10; no cycle close or reporter.
+The fixed empty-step branch retires the old ground token after an actual Tk
+current-cell click; unchanged position after 1.4s, later three-step route and
+priest reply are PORT_ONLY. The test processes the old due interval before
+starting the new route, so original criterion2's overlap remains unobserved.
+Source inspection indicates a pre-fix stale-callback risk; no pre-fix double
+step or red/green run is recorded. R2 preserves all criteria and targets the
+overlap with measured old/new scheduling and actual offered play. Single
+501.891s is a test duration, not a benchmark; optimization UNMEASURED. No
+native route/trigger/landing/timing parity. Review `reviews/review-RE-C288-r1.md`.
+
+# 2026-11-18 — C287 CLOSED COMPLETED at2120; C288 zero-distance interruption
+
+Two COMPLETED starts 2119–2120, final interval1/2, cycle2/10. Moving
+exit-to-different-ground redirect, retirement and no observed handoff through
+the post-arrival wait, priest page5224/reply, reached compose-fault callback
+comparison/retry and a same-Approach refusal while MOVING are supported at
+finite PORT_ONLY scope. Earlier 2119 did not compare callback across the
+fault, as the r1 review corrected. In 2120 the refusal stage records
+after#118 at [3954,1207], while the later fault stage records after#119 at
+[3954,1495]; the test compares the callback before capturing that later stage.
+The 474.680s scenario is not a benchmark; optimization UNMEASURED. No native
+route/trigger/landing/timing parity, general atomicity or earlier-cycle
+promotion. Review: `reviews/review-RE-C287-r2-close.md`.
+
+C288 r1/G2/N3 baseline2120 targets a distinct real current-cell click during
+motion and subsequent ordinary route. The empty-step branch's omitted old
+token retirement is source-inspected; click reachability and any stale-timer
+consumer defect remain unobserved. No user prerequisite.
+
+# 2026-11-17 — C287 r1 review; same outcome continues in r2
+
+One COMPLETED start 2119, cycle1/10; no cycle close or reporter. The held
+PORT_ONLY route redirected a moving exit to ground from [3954,1219] to
+[3918,847], kept l1_2, checked the retired token through a 1.4 s wait and
+consumed an offered priest reply. The reached compose fault restores its
+callable, retains the same moving token and selected receiver fields, and
+immediately retries. It does not sample or compare the pre-fault callback:
+the after-only stage cannot establish callback identity despite broader
+evidence/report wording. Open-page and unsupported Approach refusals were
+stopped; an independent ordinary refusal during the moving exit remains.
+Review `reviews/review-RE-C287-r1.md` narrows these claims without changing
+canonical evidence or reports. One 487.629s scenario is not a benchmark;
+optimization UNMEASURED. No native route/trigger/landing/timing parity.
+
+C287 r2/G4/N2 preserves baseline2118 and start2119, review baseline2119,
+next2120/review by2121. Complete original fault callback comparison and
+applicable active-motion refusal while retaining the redirect, offered reply,
+Stop, direct handoff, Restart/fresh and C285 exercised Save/Load.
+
+# 2026-11-17 — C286 CLOSED PARTIAL at2118; C287 exit-to-ground redirect
+
+Two COMPLETED starts 2117–2118, final interval1/2, cycle2/10. Held
+ground-to-selected-exit retarget, one handoff and guardian offer supported
+PORT_ONLY. Old-event count is checked from retirement through post-handoff;
+no timed check is explicitly made while the replacement remains active.
+The reached compose fault preserves the same moving token and selected
+receiver fields with immediate retry, but pre/post callback samples are
+neither compared nor retained, contrary to broader evidence2118/report
+wording. Unsupported Approach while moving ground is unexercised; open-page
+and unsupported refusals were both exercised stopped. Review
+`reviews/review-RE-C286-r2-close.md` narrows claims without modifying reports.
+One 377.199s scenario is not a benchmark; optimization UNMEASURED.
+No native route/trigger/landing/timing parity; no earlier cycle promoted.
+
+C287 r1/G4/N3, baseline2118, targets distinct moving-exit to ground redirect
+without Stop, preventing old handoff and continuing actual source-level play;
+inspect/reuse existing ground publication, fix demonstrated gaps only.
+
+# 2026-11-17 — C286 r1 review; same outcome continues in r2
+
+One COMPLETED start 2117, cycle1/10; no cycle close or reporter. The held
+PORT_ONLY route retargeted moving ground to selected exit and reached one
+handoff/guardian offer. The compose-fault test checks the same moving token
+and a non-null callback after fault, but has no pre-fault callback or receiver
+comparison. Its old-token event count is captured after arrival, not at
+retirement, so it cannot exclude earlier stale events. Open-page ground/marker
+refusal is not an open-page Approach test. Correct the broader report/evidence
+interpretation without rewriting canonical bytes. One 379.345s scenario is a
+duration, not a benchmark; optimization UNMEASURED. No native parity.
+
+C286 r2/G4/N2 keeps baseline2116 and start2117; review baseline2117, next2118,
+review by2119. Complete original fault/receiver, old-callback temporal and
+named refusal checks in the actual held consumer, with legitimate scheduled
+progress distinguished; retain handoff, destination play and prior scope.
+Review `reviews/review-RE-C286-r1.md`.
+
+# 2026-11-17 — C285 CLOSED COMPLETED at2116; C286 exit retarget
+
+One COMPLETED start 2116, interval1/3, cycle1/10. The selected moving-exit
+snapshot records the live presented position and carried progress, continues
+the same token through one actual handoff and guardian page, and after Restart
+loads that document and consumes offered priest play PORT_ONLY. At the real
+os.replace fault the sentinel, same token/after and selected receiver fields
+are preserved; the exact callable is restored before raising and the identical
+Save retries. The saved position is later than the pre-call sample. No separate
+timed no-travel observation after Load, changed-progress challenge, complete
+receiver atomicity or native save/world/motion parity is established. The
+345.981s held scenario is a duration, not a benchmark; optimization UNMEASURED.
+
+C286 r1/G4/N3, baseline2116, adds actual moving-ground to selected-exit
+retarget without manual Stop, preserving old callback retirement and offering
+destination play and bounded real failure/retry. This is distinct usability,
+not a C277/C282 proof finalizer. Review `reviews/review-RE-C285-r1-close.md`.
+
+# 2026-11-17 — C284 CLOSED PARTIAL at2115; C285 moving-exit snapshot
+
+Two COMPLETED starts 2114–2115, final r2 interval1/2, cycle2/10.
+Closed-speaker Save and changed-position stopped Load with offered continuation
+work PORT_ONLY; reached writer fault preserves sentinel and recorded receiver
+projection with callable restored and immediate retry. Invalid-profile and
+modified-entry documents receive generic consumer Load refusals with unchanged
+receiver, but neither exercises the unsupported live Save contexts; no named
+guard assertion or same-entry non-speaker Load refusal was recorded. Original
+criterion1 PARTIAL, criteria2/3 supported only at observed scope; no differing
+progress challenge or general atomicity/native save parity. Preserve r1 and
+both reports, no earlier promotion. 301.490s and 71.688s are durations, not
+benchmarks; optimization UNMEASURED.
+
+C285 r1/G5/N3, baseline2115, is a distinct user-visible moving-exit position
+snapshot with same-route actual handoff and stopped Load/offered play, not a
+C284 refusal finalizer. Review `reviews/review-RE-C284-r2-close.md`.
+
+# 2026-11-17 — C284 r1 review at2114; same outcome extended r2
+
+One COMPLETED start 2114 preserved, cycle1/10. The held panel saves after a
+priest reply closes at target289,59; the retained document has validated
+packaged entry/target309,51 and walker3546,487. Load and offered reply work
+PORT_ONLY; committed/requests and no page/MOVING are directly checked.
+The post-dialogue os.replace fault preserves sentinel bytes and retries, but
+the test has no pre/post live receiver comparison. Unsupported entry/profile
+are not independently exercised; changed position immediately before Load is
+not explicitly asserted or staged. Original acceptance incomplete. Source
+Load has a separate origin branch and destination branch without a non-null
+entry requirement; the same-entry speaker alternative is narrower.
+
+Extend same C284 outcome N2, baseline2113/review baseline2114, next2115,
+review by2116. No report reset, cycle close or reporter. Preserve actual r1
+archive and 2114 report; no C283/native/world parity promotion. Scenario
+299.917s and returned-commander71.688s are durations, not benchmarks;
+optimization UNMEASURED. Review `reviews/review-RE-C284-r1.md`.
+
+# 2026-11-17 — C283 CLOSED COMPLETED at2113; C284 post-dialogue snapshot
+
+One completed start 2113, interval1/3, cycle1/10. In a held journey the
+actor-moving snapshot joins position (3690,487), earned variables, owner rows,
+requests and diary to the saved document and stages. One-shot os.replace fault
+preserves the sentinel, token/after_id, position and detached receiver; immediate
+retry saves and the same token reaches page5224. A separate Stop then Load
+restores the position and recorded progress without page/MOVING token; actual
+approach and offered reply, ground Save and Restart/fresh retained PORT_ONLY.
+Progress joins use retained document/stages, not direct test comparisons or
+a changed-progress challenge. Same-entry Load permits any same-level target,
+not only a speaker; reconstructed packaged edge/geometry still checked.
+No native movement/world-save parity, no earlier-cycle promotion; optimization
+UNMEASURED. Held scenario 267.696s is not a benchmark.
+
+C284 is new closed post-dialogue Save: source writer currently requires the
+entry target despite the observed actor target after dialogue. Validate and
+serialize the adopted entry with earned progress; Load and offered continuation
+through the real consumer. Baseline2113, N3, next2114, review by2116. Review
+`reviews/review-RE-C283-r1-close.md`; reporter after successor activation only.
+
+# 2026-11-17 — C282 CLOSED PARTIAL at2112; C283 moving-actor snapshot
+
+Two COMPLETED starts 2111–2112, final r2 interval1/2, cycle2/10; r1 and
+both reports preserved. Selected-actor A→B replacement reaches B page2159
+with one recorded B-token open, A STOPPED, and initial-compose fault followed
+by identical retry; held Stop/progress/Restart retained PORT_ONLY. Original
+criterion1 remains partial: no explicit post-deadline A event/index check or
+complete page-open count. Criterion2 remains partial: pre/post callback
+identity and complete presentation comparison are not asserted. Criterion3
+supported at exercised scope. Original report/evidence wording overstates
+callback preservation and complete old-page/exactly-once proof; final review
+corrects it without overwriting those records. No C277 promotion or native
+timing/occupancy/admission/world parity. Optimization UNMEASURED.
+
+C283 is distinct user-facing moving-actor position Save, currently refused by
+`journey_save`: use an existing supported earned profile, no route serialization,
+stopped Load and actual offered continuation. Baseline2112, N3, next2113;
+review by2115. Review `reviews/review-RE-C282-r2-close.md`; reporter only
+after successor activation.
+
+# 2026-11-17 — C282 remains OPEN r1→r2 at2111
+
+One COMPLETED start 2111 and original report remain preserved. Actual actor Go
+replaced a MOVING ground token, with initial-compose fault and immediate retry
+reaching P386 page2159; Stop/held/Restart retained PORT_ONLY. The predecessor
+was not an actor; distinct-actor old-page suppression and fault presentation
+before/after joins remain. Same outcome, baseline2110, review baseline2111,
+N2, next2112, review by2113. No C277 promotion or native parity; optimization
+UNMEASURED. Review `reviews/review-RE-C282-r1.md`; no reporter for revision.
+
+# 2026-11-17 — C281 CLOSED COMPLETED at2110; C282 actor replacement
+
+Two completed starts 2109–2110, final r2 interval1/2, cycle2/10. Paid
+checkpoint sorted-list guard refuses a controlled duplicate at actual Load;
+duplicate target bytes and inspected session/photo/choices survive. Valid
+document identity/walker join, exact owner rows and recipient through offered
+nonpayment, separate same-valid-file decode-fault retry and Restart/fresh are
+supported PORT_ONLY. The paid document's (1830,2497) differs from Restart's
+(2400,1125), although the test does not assert inequality directly. Set-only
+distinction follows source and guard-specific assertion; no mutation run.
+Evidence2109's byte claim was unproven then; 2110 adds the comparison. No native
+save/commerce/world parity, observed ordinary-user duplicate or C267 promotion;
+optimization UNMEASURED.
+
+C282 is a distinct selected-actor motion replacement target: the actor Go caller
+omits the prior moving token that the publisher needs to retire the old callback.
+Source-inspected risk is not an observed double step. Baseline2110, N3, next2111;
+review by2113. C277 remains PARTIAL. Review
+`reviews/review-RE-C281-r2-close.md`; reporter after activation only.
+
+# 2026-11-17 — C281 remains OPEN r1→r2 at2109
+
+One COMPLETED start 2109 and its original report remain preserved. Actual paid
+Load refuses a controlled duplicate using the list guard and retains inspected
+session/photo/choices. Immediate target-byte preservation was not asserted;
+saved/loaded position and identity joins and post-continuation exact row
+multiplicity are also incomplete. Evidence2109's bytes-unchanged claim requires
+default factual correction. Same outcome, baseline2108, review baseline2109,
+N2, next2110, review by2111. PORT_ONLY, optimization UNMEASURED; no reporter
+for this revision. Review `reviews/review-RE-C281-r1.md`.
+
+# 2026-11-17 — C280 CLOSED PARTIAL at2108; C281 paid-state integrity
+
+Three PARTIAL starts 2106–2108, final interval1/1, cycle3/10; both
+same-cycle revisions and all original reports preserved. Native source points
+and hover do not establish a trigger. Slot8 inventory has no player XY; the
+gated four-input load attempt remained on the load screen, with 41 post-input
+samples lacking entities. C227 fresh-start fallback was not attempted.
+No native position, exit transition or landing; no production change.
+Criteria1–2 unmet, 3 unexercised; C279 remains PORT_ONLY, and all-route
+impossibility is not claimed. Optimization UNMEASURED.
+
+C281 is distinct: trace and guard exact paid l10 Hero owner multiplicity at
+the real Save/Load consumer. `_paid_l10_pair` uses a set that collapses
+identical rows, but caller reachability and other guards remain unverified.
+Baseline2108, N3, next2109, review by2111. No retrospective C267 promotion.
+Review `reviews/review-RE-C280-r3-close.md`; archives
+`reviews/archive/RE-C280/`; reporter only after activation.
+
+# 2026-11-17 — C280 remains OPEN r2→r3 at2107
+
+Two PARTIAL research-only starts 2106–2107 preserved, cycle2/10. The
+late uncommitted read-only save inventory names L1_2 slot8 and L1_3
+slots0/7/9 without player XY; no save load, route, native transition or
+landing has been observed. The inventory is not an iteration start. R3
+keeps the native transition/consumer outcome and budgets one gated slot8
+load and bounded acquisition with C227 fresh start fallback where safe.
+Baseline2105, review baseline2107, N1, next2108, review by2108.
+C279 remains PORT_ONLY; optimization UNMEASURED. Review
+`reviews/review-RE-C280-r2.md`; archives `reviews/archive/RE-C280/`.
+
+# 2026-11-17 — C280 remains OPEN r1→r2 at2106
+
+One PARTIAL research-only start/report preserved, cycle1/10. The available
+source coordinates and PORT_ONLY mask do not establish native activation or
+arrival; no runtime drive or product change occurred. C227's gated fresh
+start and player samples give a concrete acquisition lead, not a proven route
+to an exit. R2 keeps the same native transition/consumer outcome and first
+seeks a provenance-bound save or bounded fresh-start drive; otherwise it
+traces cursor dispatch and arrival inputs in background. Baseline2105,
+review baseline2106, N3, next2107, review by2109. No native parity claimed.
+Review `reviews/review-RE-C280-r1.md`; archives `reviews/archive/RE-C280/`.
+
+# 2026-11-17 — C279 CLOSED COMPLETED at2105; C280 native exit contract
+
+Two COMPLETED starts/reports 2104–2105, final interval1/3, cycle2/10;
+r1 was a same-cycle revision. The explicit selected exit approach presents
+3954,511/index36, Stop prevents handoff, and real exit_rows planning-query
+failure restores the callable and preserves the detached receiver. The same
+action retries to endpoint3954,2647 and one l1_1 handoff; guardian page2237
+and reply2238 execute. Direct exit, held Kotar/Inventory/Journal and
+Restart/fresh offered play retained. Criteria1–3 supported PORT_ONLY.
+The endpoint is a bounded footprint/lattice result, not a native or
+mask-valid trigger; handoff uses authored4028,2645. No native landing,
+occupancy or world parity. Scenario147.870s and affected three163.436s are
+durations, not benchmarks; optimization UNMEASURED. Full suite not rerun.
+
+C280 r1/G4/N4 baseline2105 targets a distinct native exit-trigger and
+arrival contract with supported ordinary journey-consumer integration.
+No invented radius/landing or retroactive C279 native claim. No user
+prerequisite; STOP/mode/owner/roles unchanged; project incomplete.
+Review reviews/review-RE-C279-r2-close.md; archives reviews/archive/RE-C279/.
+
+# 2026-11-17 — C279 remains OPEN r1→r2 at2104
+
+One COMPLETED2104 start/report preserved, cycle1/10. R2 review baseline2104,
+N3, next2105, review by2107 before2108. A distinct held-panel exit approach
+presents an intermediate, Stop leaves l1_2, and later a zero-step retry
+hands off once to l1_1 and consumes guardian page2237/reply2238. The initial
+route was 214 steps; the post-Stop route to the endpoint was 178. The
+footprint-derived endpoint is not established as a native or mask-valid trigger;
+the authored point drives the handoff. PORT_ONLY.
+
+Criterion2 remains partial: the injected `walk_exit_select` wrapper raises
+before the original body and is not reached destination preparation; immediate
+scene/player/progress/callback comparisons are missing. No corruption alleged.
+All original criteria remain; same cycle, no report reset or reporter.
+Scenario149.480s and affected three164.502s are durations, not optimization
+benchmarks; UNMEASURED. No native travel parity; project incomplete.
+Review `reviews/review-RE-C279-r1.md`; archives `reviews/archive/RE-C279/`.
+
+# 2026-11-17 — C278 CLOSED COMPLETED at2103; C279 exit approach
+
+Two COMPLETED starts/reports 2102–2103, final interval1/3, cycle2/10;
+r1 was a same-cycle revision. Moving-ground snapshot saves the earned l1_2
+journey at3762,463. Real publication failure preserves sentinel, recorded
+receiver, token and callback; identical retry completes the same route at
+3786 with three step events and one reached event. A separate Stop/Load
+restores the snapshot and priest5224 offered play; held journey/readouts and
+Restart/fresh play retained. Unsupported l1_3 and open-page Save refuse.
+All three finite criteria supported PORT_ONLY; no callback persistence,
+native/world-save parity or promotion of C277. Scenario125.593s and affected
+three163.729s are durations, not optimization benchmarks; UNMEASURED.
+
+C279 r1/G4/N4 baseline2103 targets a distinct explicit source-supported exit
+approach then existing travel handoff and actual destination play; preserve
+direct exit and reject invented landing/trigger coordinates. No user
+prerequisite; STOP/mode/owner/roles unchanged; project incomplete.
+Review `reviews/review-RE-C278-r2-close.md`; archives `reviews/archive/RE-C278/`.
+
+# 2026-11-17 — C278 remains OPEN r1→r2 at2102
+
+One COMPLETED2102 start/report preserved, cycle1/10. R2 review baseline2102,
+N3, next2103, review by2105 before2106. Moving-ground Save at3762,463,
+writer fault/sentinel and retry, one subsequent step, Stop/Load and priest
+offered play work PORT_ONLY. Original criterion2 remains partial: the retained
+route stopped at index2 of3, so no completion was observed; pre-fault callback
+identity and immediate scene/earned-state preservation were not compared.
+Same outcome, no reset, no cycle close or reporter; do not promote C277.
+Scenario119.003s and affected three163.729s are not benchmarks; optimization
+UNMEASURED. Native parity unknown; project incomplete; no user prerequisite.
+Review `reviews/review-RE-C278-r1.md`; archives `reviews/archive/RE-C278/`.
+
+# 2026-11-17 — C277 CLOSED PARTIAL at2101; C278 moving snapshot
+
+Two COMPLETED starts/reports 2100–2101, final interval1/3, cycle2/10;
+r1 was a same-cycle revision. Actor approach, held play, Stop and
+actor-to-ground retarget, ground preparation/scheduling refusal and actual
+Restart scene change work at exercised PORT_ONLY scope. Original r2 actor
+replacement/failure and same-action retry remain incomplete: the purported
+actor-retarget fault clicks ground, then Stop. Actor Go computes but does not
+pass its previous motion; outstanding callback risk is source-inspected, not
+observed double motion. Marker contents were compared, not full presentation
+identities; partial compose and recovery failure are unisolated. Preserve both
+reports, final plan and r1 revision; no C275/C276 promotion.
+
+C278 r1/G5/N4 baseline2101 targets the distinct user-visible Save snapshot
+during ground movement followed by stopped Load and actual offered play. It
+does not relabel selected-actor retarget as a new cycle. Parent-reported
+scenario115.049s, affected three163.709s; optimization UNMEASURED. Native
+parity unknown; no user prerequisite; STOP/mode/owner/roles unchanged.
+Review `reviews/review-RE-C277-r2-close.md`; archive `reviews/archive/RE-C277/`.
+
+# 2026-11-17 — C277 remains OPEN r1→r2 at2100
+
+One COMPLETED2100 start/report preserved, cycle1/10; r2 review baseline2100,
+N3, next2101, review by2103 before2104. Actor marker/Go staged approach,
+two intermediate frames, Stop/retarget, nearest check then offered priest
+page and held progression work PORT_ONLY. Original criterion4 incomplete:
+ground initial compose fault precedes publication; actor-retarget failure,
+scheduling failure and actual scene change unobserved. Source retires the
+old motion and changes choice before fallible preparation; best-effort
+reprepare can suppress recovery failure. Source risks are not observed
+corruption. R2 retains the same outcome/acceptance and repairs or honestly
+refuses unsafe publication before consumer verification. No report reset,
+cycle closure or reporter; review `reviews/review-RE-C277-r1.md`.
+Parent changed113.773s/affected three163.455s; optimization UNMEASURED.
+Native parity and project completion not claimed; no user prerequisite.
+
+# 2026-11-17 — C276 CLOSED PARTIAL at2099; C277 actor approach
+
+Two COMPLETED2098–2099 starts/reports, cycle2/10, final interval1/3; r1 was
+an in-cycle revision. Ground motion, intermediate Stop3330, active retarget
+from3318, held progression and later walk/one-shot compose fault recovery
+work PORT_ONLY. Original1–3 bounded observations supported; original4/r2
+coherent initial publication and actual scene binding remain incomplete.
+Source sets MOVING/goal before fallible preparation/callback scheduling;
+token checks level/Player, not scene. Compose fault precedes marker/selector
+publication, and best-effort recovery can itself fail. Source risks are not
+observed corruption. Preserve both reports and r1 revision, no promotion of C275.
+
+C277 r1/G2/N4 baseline2099 adds incremental selected-actor approach and actual
+offered dialogue, not a proof-only closure; repair shared scheduler prerequisites
+if reused. Native navigation/occupancy/landing/timing/animation/physical input
+unknown. Parent changed71.353s/affected three74.048s; optimization UNMEASURED.
+Review reviews/review-RE-C276-r2-close.md; archive reviews/archive/RE-C276/.
+After bridge/transition verification and STATE alignment, activate and obtain
+one verified C276 reporter before successor work. No user prerequisite;
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled; project_complete:false.
+STOP/mode/owner/roles unchanged; only operator clears STOP.
+
+# 2026-11-17 — C276 remains OPEN r1→r2 at2098; live motion lifecycle correction
+
+revise_approach, same outcome/G2/N3; baseline2097 retained, review_baseline2098,
+next2099/review by2101 before2102. One COMPLETED2098 start/report preserved
+verbatim, cycle1/10/nine ceiling starts remain. No cycle close/reset/reporter.
+
+Substantive PORT_ONLY scheduled motion supported: four left steps3354→3306,
+not reported goal3318. Stages index1/3342 and index2/3330 precede screenshots
+index2/3330 and index3/3318. Old route reached3306 before replacement; Stop
+record is new source3306→3318 index0/STOPPED3306. Hence active partly-traversed
+Stop/retarget unproved. Exact-restored later walk_run failure after3342→3354,
+STOPPED3354, identical click retry3366 and detached earned progress supported.
+Held two exits/l1_2 multi-step/priest/guardian3/readouts/Restart/fresh retained.
+Close after_id cleared but no beyond-due wait; empty Frame/marker-collection
+identity absent. Source shows Player/index advance before preparation and
+unguarded initial publication: possible presentation desynchronization, not
+observed runtime fault. R2 repairs original coherent publication/step boundary
+and binds actual scene, then verifies genuinely active Stop/retarget and finite
+recovery/close while retaining joined play. No new authority/framework/schema,
+old partial promotion, broad proof matrix or full suite.
+
+Reviewer source/accounting/22 stages/finite receiver comparison/three PNGs only.
+Parent changed40.355s/affected73.716s; optimization UNMEASURED.
+Review reviews/review-RE-C276-r1.md; verbatim r1 plan/reports/global, verification
+and revision disposition reviews/archive/RE-C276/. Ready revision receipt
+reviews/transitions/RE-C276-r1-to-r2.json written LAST after verification.
+Parent verifies bridge/verify-revision, aligns factual STATE and revise NOT
+activate; no reporter. No user prerequisite; project_complete:false.
+LOOP/STOP/mode/owner/roles unchanged. Existing history follows byte-preserved.
+
+# 2026-11-17 — C275 CLOSED PARTIAL finalr2; C276 incremental cancellable journey movement
+
+Two COMPLETED2096–2097 starts/reports archived verbatim; final interval1/3,
+cycle2/10/eight unused ceiling starts; r1 remains an in-cycle revision.
+Original1–2 held ground UX/composition supported PORT_ONLY, including after-
+handoff l1_2 ground3726,463/post-click02b, current actor/offered/two exits/
+Kotar progress/priest/guardian3/readouts/Restart/fresh play.
+R2 deep-copies actual receiver, includes full diary dates/rows and earned owner;
+live equality covers existing refusals and post-earned real-plan walk_run fault,
+exact callable restoration before raise/product rollback/immediate identical retry.
+Original3–4 remain PARTIAL: actual marker collection identity absent, empty choice
+frame becomes None, before/after fault/refusal pairs and actual plan/runs not
+serialized. No observed corruption or rewriting of canonical stronger claims.
+13 stages/SHA0b233326..., two available equal receiver comparisons and01b/02b PNGs
+reviewed. Parent22.768s/affected73.428s; full not rerun, optimization UNMEASURED.
+
+Close now, no extension or renamed proof finalizer. NEW C276 r1/G2/N4 baseline/
+review_baseline2097, next2098/review by2101 before2102: product incremental visible
+ground movement/Stop/retarget, owned Tk callback retirement and held actor/
+offered/exit/readout play. Reuse shared planner/Player and existing Tk after/cancel
+pattern; no new navigation authority/driver/framework/checkpoint/native timing.
+Review reviews/review-RE-C275-r2-close.md; final plan/reports/closure/reporter
+inputs reviews/archive/RE-C275/. Ready transition
+reviews/transitions/RE-C275-r2-to-RE-C276.receipt.json written LAST.
+Parent verifies bridge/transition, aligns STATE, activate NOT revise; ONE verified
+C275 reporter AFTER activation BEFORE C276 substantive work. No user prerequisite,
+project_complete:false. Earlier verdicts/canonical bytes and LOOP/STOP/mode/owner/
+roles frozen. Existing history follows byte-preserved.
+
+# 2026-11-17 — C275 OPEN r1→r2 at2096; detached ground-action receiver acquisition
+
+revise_approach, same outcome/cycle/G2, N3, baseline2095/review_baseline2096;
+next2097/review by2099 before2100. One COMPLETED2096 start/report preserved,
+cycle1/10/nine remaining ceiling starts. Archive r1 plan/reports/global verbatim;
+REPORTS metadata only, no reset/closed-cycle reporter/activation.
+
+Original1/held2 supported PORT_ONLY: two distinct l1_3 ground clicks plus l1_2
+after handoff/fresh restart, exact current-lattice cell endpoint via shared
+planner/walk_run, yellow goal/status, current actor/offered/exits/readouts.
+Original3–4 PARTIAL: outside/ambiguous/stale compare only print_inspect; requests
+aliases live list; diary rows/dates, choice frame and marker identities absent.
+Real-plan pre-execution fault exact restore/finite projection equality/immediate
+retry supported, not full detached preservation. No corruption alleged.
+
+R2 acquires the existing finite actual receiver pairs, nonempty progress/full
+diary dates/rows, actual identities/selectors and after-handoff ground pixels.
+No new framework/full suite/native authority/old-cycle promotion. Five recorded
+expanded pairs equal,17 retained stages SHA4cf502df..., two PNGs inspected;
+parent ground22.181s/affected73.744s, optimization UNMEASURED.
+Review reviews/review-RE-C275-r1.md; revision receipt
+reviews/transitions/RE-C275-r1-to-r2.json. Parent verifies bridge/revision, aligns
+STATE then revise NOT activate; no reporter. No user prerequisite; project_complete:false.
+LOOP/STOP/mode/owner/roles unchanged. Existing history follows byte-preserved.
+
+# 2026-11-17 — C274 CLOSED PARTIAL finalr2; C275 ground-click journey movement
+
+Two COMPLETED2094–2095 starts/reports archived verbatim; late2095 begin retained.
+Final interval1/3, cycle2/10/eight unused ceiling starts. R1 remains an in-cycle
+revision, not separate closure. Original1–3 finite PORT_ONLY supported:
+source-bound exit markers, two actual Label clicks l1_3→l1_2→l1_1, Kotar earned
+effects/priest/guardian scalar3, Inventory/Journal, Restart/fresh12711.
+R2 real l1_2 Player construction fault restores exact callable before raise,
+product rollback preserves genuine nonblank exit index0/value and retained
+identities/progress; immediate identical pointer retry succeeds.
+
+Original4 PARTIAL: outside/ambiguous/stale refuse via print_inspect comparisons
+only, not selector/presentation stage pairs. Root summaries omit full diary rows/
+date; choice widgets omit frame; marker geometry omits identity; requests aliases
+live list. No corruption alleged; qualify2095 stronger claims without rewriting
+canonical bytes. C273/all older verdicts frozen. No extend/renamed proof finalizer.
+Reviewer parsed10 stages SHA30beab9f..., two equal expanded pairs and source/
+accounting; actual01/04 PNGs inspected. Parent exit19.396s/affected three73.525s;
+full not rerun. No reviewer runtime/tests/builds/agents/git mutation. UNMEASURED.
+
+NEW C275 r1/G2/N4 baseline/review_baseline2095, next2096/review by2099:
+ground clicks select explicit current-scene cell goals through existing bounded
+cardinal planner/Player/walk_run. Single render/hit authority and marker precedence;
+no clamp/snap/fallback/teleport/native navigation/exit auto-approach. Actual held
+same-Player movement before/after handoff feeds current actor/offered dialogue/
+readouts/Restart/fresh play, finite detached refusals and preparation recovery.
+No earlier-proof promotion, new subsystem framework or whole-project completion.
+
+Review reviews/review-RE-C274-r2-close.md; archives/closure/reporter inputs in
+reviews/archive/RE-C274/. Parent verifies bridge + transition, aligns STATE and
+activate NOT revise, then ONE verified C274 @task reporter before C275 RE.
+Receipt LAST reviews/transitions/RE-C274-r2-to-RE-C275.receipt.json.
+No user prerequisite. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+LOOP/STOP/mode/owner/roles unchanged; only operator clears STOP.
+
+# 2026-11-17 — C274 r1 review; same-cycle r2/G4/N3, NOT CLOSED
+
+One COMPLETED2094 start/report preserved verbatim; baseline2093, cycle1/10,
+nine remaining ceiling starts. R2 review_baseline2094, next2095/review by2097.
+No reset/closure/reporter or outcome rename; r1 preimages archived and verified.
+
+Original1–3 finite PORT_ONLY outcome supported: labelled actor+exit markers,
+actual two Label clicks l1_3→l1_2→l1_1, Kotar effects/priest/guardian scalar3,
+Inventory/Journal AFTER guardian, Restart/fresh12711. No C273/older promotion.
+Original4 PARTIAL: r1 fault calls read-only exit_point BEFORE destination travel
+preparation. Equal stage pairs omit scene/Player/view/photo/choice identities,
+request/calculated progress and actual Combobox values/current/get. exit_values
+is command tokens. No corruption alleged; qualify stronger canonical claim.
+
+R2 keeps this coherent outcome: actual finite receiver observations, one reached
+AFTER-real-destination-preparation BEFORE-install fault, exact callable restored
+before raise, product rollback only, immediate identical pointer retry. Include
+legitimate nonblank pre-click selector and refusal observations; preserve consumer
+route/geometry/pixels. No new framework/world proof/full suite or older finalizer.
+
+Reviewer parsed10 stages/SHA bdca53c1..., two finite equal pairs, inspected01/02/04
+actual PNGs and source/accounting. Parent exit18.948s/affected three73.214s; full
+not rerun. Reviewer no game/tests/builds/research/agents/git mutation. UNMEASURED.
+No native mask/hover/navigation/landing or project completion/user prerequisite.
+
+Review reviews/review-RE-C274-r1.md; archives reviews/archive/RE-C274/.
+Revision receipt LAST reviews/transitions/RE-C274-r1-to-r2.json.
+Parent verifies bridge, verify-revision, aligns factual STATE/NEXT and revise
+NOT activate. No reporter. STOP/mode/owner/roles/LOOP unchanged.
+
+# 2026-11-17 — C273 CLOSED PARTIAL finalr2; C274 scene-visible exit interaction
+
+Two COMPLETED2092–2093 starts/reports archived verbatim; late begin2093
+disclosed. Final interval1/3, cycle2/10/eight unused ceiling starts. R1 remains
+an in-cycle revision, not another closed result. No extension/proof finalizer.
+
+Labelled source-bound actor markers and actual generated Label Button-1 events
+feed existing actor approach/open authority; Kotar effects→exit→priest reply
+and Restart/fresh12711 supported PORT_ONLY. Hidden pre-click actor_choice/
+Combobox refusal mutation fixed. Two-target event/image/widget/client/work
+geometry and post-priest owner/committed/diary-root-key equality retained.
+Original1/exercised3 supported; original2 PARTIAL: required complete request/
+calculated-quest/full diary-row/child/date comparison and post-priest actual
+readout agreement absent. No loss/corruption alleged; canonical2093's stronger
+wording is qualified, not rewritten. Native sprite/navigation/admission unknown.
+
+Independently parsed11 stages SHA4d57f4f0..., two equal finite pairs/three earned
+field comparisons/two mappings; inspected01/06/07 PNGs and source/accounting.
+Parent marker16.396s/C271+C27251.582s/full not rerun; reviewer no tests/runtime/
+builds/agents/git mutation. UNMEASURED; project_complete:false.
+
+NEW C274 r1/G4/N4, baseline/review_baseline2093, first2094/review by2097:
+scene-visible exit markers through current exit_rows exact trigger point/
+script/target/entry and existing exact-point staged handoff. Bind coordinate
+producer to shared render transform, one render/hit record; actual held GUI
+Kotar→image exit→priest→image exit→guardian/readouts→Restart/current fresh play.
+Actual generated pointer events/geometry/pixels, reached real preparation fault/
+pre-click selection preservation/identical retry and refusal target retirement.
+No fabricated landing/auto-approach/new registry/serializer/native masks or old
+proof finalizer; C273/older limits remain frozen. N maximum, not quota.
+
+Review reviews/review-RE-C273-r2-close.md; archives/closure/reporter inputs
+reviews/archive/RE-C273/. Ready receipt LAST
+reviews/transitions/RE-C273-r2-to-RE-C274.receipt.json. Parent verifies actual
+bridge and transition, aligns STATE, activate NOT revise; ONE verified C273
+reporter AFTER activation BEFORE C274 RE. No user prerequisite; optional
+UA-C023-ATTACH deferred, UA-OMO-VERSION fulfilled; LOOP/STOP/mode/owner/roles
+unchanged. Reviewer never edits STATE/status/RESULTS_RU/implementation/evidence.
+
+# 2026-11-17 — C273 r1→r2, same outcome remains OPEN at2092
+
+One COMPLETED2092 start/report preserved verbatim; baseline2091,
+review_baseline2092, r2/G2/N3, next2093/review by2095 before2096.
+Cycle1/10/nine ceiling starts remain; no failed/interrupted starts.
+No cycle closure, REPORTS reset, activation or reporter.
+
+Labelled markers/current Label Button-1 events, Kotar effects, exit/priest and
+Restart/fresh play supported PORT_ONLY. Source reveals a concrete new caller
+gap: marker stores hidden actor_choice before action, outside session rollback.
+Initial render clears it; fault projection omits it. Actual widget/client/event
+geometry and complete post-priest earned comparison are unretained. R2 repairs
+this original finite outcome, not a generic proof/persistence finalizer.
+Ten stages/SHA2ed67a49..., two equal recorded pairs and three actual PNGs
+independently inspected. Parent marker16.566s/C271+C27251.343s; reviewer no
+tests/runtime/builds/agents/git mutation. Optimization UNMEASURED.
+Native sprite masks/admission/navigation and whole project remain unaccepted.
+C272/older partial verdicts frozen; no user prerequisite or policy change.
+
+Review reviews/review-RE-C273-r1.md; archives/revision disposition
+reviews/archive/RE-C273/; receipt reviews/transitions/RE-C273-r1-to-r2.json.
+Parent verifies actual bridge, verify-revision, STATE alignment, revise NOT
+activate/verify-transition. LOOP/STOP/mode/owner/roles unchanged.
+
+# 2026-11-17 — C272 CLOSED PARTIAL finalr2; C273 scene-visible actor interaction
+
+Two COMPLETED2090–2091 starts/reports archived verbatim; late begin2091
+disclosed. Final interval1/3, cycle2/10/eight unused ceiling starts. Close now,
+no further revise/extend/renamed persistence finalizer. R1 revision remains
+superseded in-cycle; original canonical evidence/report/raw/PID correction intact.
+
+Earned schema16 returned A/B scalar1/2, owner812/1000+532/1, return entry223,66,
+current2598,1078/original2400,1125 and actual loaded7645/repeat7649 supported
+PORT_ONLY. SAME-B child PID1124, passive state/Inventory, repeat7650→8390
+authored sword2 AFTER reply, Restart/fresh consumed7629 and readable pixels.
+Stages SHAe92740d9..., child f355e2e6..., four equal finite parent pairs and
+exact child projection independently joined; two actual reader PNGs inspected.
+
+R2 repairs A/B fault-path mismatch and source checks same B bytes AT refusal,
+immediate identical Load retry; writer and open-page Save/Load pairs useful.
+Original3 remains PARTIAL: decoded result discarded, no recorded decoder input
+bytes/digest/scalar2; actor get()/actual actor_choice and receipt/session/owner/
+presentation/delivery identities unrecorded. Presentation/delivery VALUES are
+not object identities. Child has no actual Inventory after7650, only helper
+owner arrays; substantive2 supported, not full r2 readout agreement. No product
+corruption/activity incident alleged. Parent appends qualifications to STATE
+without changing canonical report/evidence/raw; no earlier verdict promotion.
+
+NEW C273 r1/G2/N4, baseline/review_baseline2091, first2092/review by2095:
+current shared journey visible labelled PORT_ONLY actor markers and actual image
+pointer approach/open through existing exact row/walk_go/nearest/walk_open.
+Render/hit geometry one authority; no native sprite hit/navigation or arbitrary
+ground-click movement. Kotar farewell effects→Inventory/Journal→existing exit→
+priest marker/current reply preserves progress; Restart/fresh marker play.
+Actual pointer delivery/pixels/geometry and finite fault/immediate identical click
+retry/non-action boundaries, not a fixture/helper/selector-only demonstration.
+
+No old proof finalizer/serializer variant/native debugger/new quest/reward/full
+suite/new driver. Parent changed30.716s/C27119.395s/narrow2 OK7.086s; reviewer
+source/artifacts/hashes/accounting/pair joins/two PNGs only. UNMEASURED;
+project_complete:false; no user prerequisite. UA-C023-ATTACH optional/deferred;
+UA-OMO-VERSION fulfilled; LOOP/STOP/mode/owner/roles unchanged.
+
+Review reviews/review-RE-C272-r2-close.md; closure/reporter inputs/archives
+reviews/archive/RE-C272/. Ready receipt LAST:
+reviews/transitions/RE-C272-r2-to-RE-C273.receipt.json. Parent verifies actual
+bridge/transition, aligns STATE, activate NOT revise, ONE verified C272 reporter
+AFTER activation BEFORE C273 substantive work. No reviewer state/status edits.
+
+# 2026-11-17 — C272 r1→r2, same returned-commander persistence outcome
+
+One COMPLETED2090 start/report archived verbatim before owner edits; same cycle
+OPEN, original baseline2089, review_baseline2090/N3, next2091/review by2093,
+cycle1/10/nine remaining. No reset, cycle close, activation or reporter.
+
+Original1 supported PORT_ONLY: finite returned schema16 A/B scalar1/2 restores
+owner pair, packaged return entry/current XY/original Restart; Load/play real.
+Substantive2 supported by distinct same-B GUI/passive identity/Inventory/repeat/
+Restart/fresh play and readable actual target pixels. Retained child SHAa9f26b7e
+says PID13404, not canonical report20324; projection joins stages SHAb3d7b13e.
+Authored7650 produces8390 and sword amount2 AFTER choice, not a Load duplicate.
+
+Original3 partial: actual decoder consumes A while preservation watches B;
+selector and receipt/presentation boundaries omitted; open-page Save has no
+after-pair and each refusal lacks immediate target bytes. Same-action retries
+and observed scene/Player/photo/choices equality remain useful bounded results.
+Parent appends STATE qualification; canonical evidence/report/raw untouched.
+
+R2 keeps original acceptance: real consumed-B preinstall fault from differing
+live state, exact callback restore-before-raise, same consumed-path bytes and
+finite detached session/selector boundary at refusal/immediate identical retry;
+writer and each open-page Save/Load pair, preserved GUI continuation/readouts.
+No new subsystem/proof-only successor, broad fault matrix/full suite/native claim.
+Parent tests29.484s/C27119.491s/narrow2 7.142s; reviewer read/hash/status/two PNGs
+only. UNMEASURED; project_complete:false; no user prerequisite.
+
+Review reviews/review-RE-C272-r1.md; immutable preimages/disposition/verification
+reviews/archive/RE-C272/; ready receipt reviews/transitions/RE-C272-r1-to-r2.json.
+Verify actual bridge + verify-revision, align STATE, revise NOT activate.
+No reporter. LOOP/STOP/mode/owner/roles and earlier verdicts unchanged.
+
+# 2026-11-17 — C271 CLOSED PARTIAL finalr2; C272 returned-commander persistence
+
+Two COMPLETED2088–2089 starts/reports archived verbatim before reset; late
+begin2089 disclosed. Final interval1/3, cycle2/10/eight unused ceiling starts.
+Close now, not extend/revise/rename. Original1 supported PORT_ONLY, substantive2
+supported, original3 PARTIAL: cleared no-selection Take after handoff does not
+submit a genuine old row. Source refresh clears exit_choice; no-current-row
+guard returns before route authority. Parent qualifies broad2089 stale acceptance
+without canonical evidence/report/raw rewrite; no defect/activity incident alleged.
+
+Held commander owner812/1000+532/1/scalar1→outward entry26,277→P5521620/3285
+unchanged owner/scalar→return entry223,66→commander7645 scalar2/repeat7649,
+Restart2400,1125/empty and fresh7629→8390 consumed. Real Player-prepared return
+fault/exact restoration before raise/immediate same Take retry supported.
+R2 adds actor selector values/index(-1), retained target P552, exit label/index,
+actual Inventory/recipient owners/Journal agreement, grouped readout preservation,
+open-page Take refusal and local reply bounds. Not nonempty selector/all internal
+row-object identity certification.13 stages SHA7d47c409...; four actual target PNGs
+inspected and readable; panel[8,31,1000,990] inside work[0,0,1920,1032].
+P552 slava47 uncommitted; no native debt/quest/reward/navigation/world claim.
+
+C272 NEW graphical returned-commander persistence r1/G5/N4, baseline/review_
+baseline2089, first2090/review by2093 before2094. Earn closed returned A scalar1,
+B scalar2; Save/Load exact owner pair/return entry/current XY/Restart origin,
+loaded A actual7644/7645 continuation, loaded B repeat7649. Distinct ordinary GUI
+reader consumes exact B/passive state before first open, then offered repeat/
+Restart/fresh reply. GUI currently routes returned l10_1 to l1_2-only spatial
+journey writer; source-bound bottleneck, no runtime repro claimed. Reuse existing
+serializer/entry/owner/source/staging authorities, minimal finite representation
+and all required GUI/startup callers. One writer/consumed-reader preinstall
+failure/immediate retry + open-page Save/Load refusal; bytes observed AT refusal.
+
+No C271 stale-row or older proof finalizer, persistence-by-reward-replay, paid
+coercion, native investigation, arbitrary-context widening, broad matrix/full
+suite or new driver. Earlier PARTIAL verdicts and r1 revision remain frozen.
+Parent changed scenario19.433s/narrow2 checks7.186s; reviewer read-only source/
+artifacts/four PNGs/accounting/hash/status, no tests/runtime/builds/agents/git
+mutation. Optimization UNMEASURED; project_complete:false; no user prerequisite.
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled; LOOP/STOP/mode/
+owner/roles unchanged.
+
+Review reviews/review-RE-C271-r2-close.md; final archives/closure/verification/
+reporter inputs reviews/archive/RE-C271/; ready receipt LAST
+reviews/transitions/RE-C271-r2-to-RE-C272.receipt.json. Parent verifies actual
+bridge + verify-transition, aligns STATE/NEXT, activates NOT revises, then ONE
+verified C271 reporter AFTER activation BEFORE C272 RE with fresh recorded_utc.
+
+# 2026-11-17 — C271 remains OPEN r1→r2; same held graphical progression
+
+ONE COMPLETED2088 start/report preserved verbatim. Original baseline2087,
+review_baseline2088/r2/G4/N3, next2089/review by2091 before2092; cycle1/10,
+nine ceiling starts remain. First productive start/first review: same-outcome
+revise_approach, no cycle close/report reset/activation/reporter.
+
+Held commander owner812/1000+532/1/scalar1→current outward entry26,277→P552
+1620/3285 unchanged owner/scalar→return entry223,66→7645 scalar2/repeat7649,
+Restart2400,1125/empty state and fresh7629→8390 supported PORT_ONLY.
+Real destination Player construction precedes restored-before-raise refusal,
+identical Take retry; inspect/exit selector/photo/choices preserved. Eight
+stages preserve Player/scene IDs across fault and panel inside usable work
+area; five inspected actual target PNGs show readable debtor/return/repeat/
+fresh branches. Non-paid l10_2 journey fallback restored; exact paid pair/
+ledger still selects schema18. Existing set-based multiplicity limit unchanged.
+
+Original acceptance incomplete: actor selector and selected row boundary
+not retained; no open-page/stale-row refusal in this earned route; Inventory
+pair asserted but Recipient owners/Journal invoked without output agreement/
+read-only joins. Reply pick omits existing action bounds assertion. No failure/
+activity incident alleged. Qualify2088 broad claims by appended review, freeze
+canonical evidence/report/raw. Same cycle completes these finite original
+requirements through existing authorities/widgets/local gates, no fake rows/
+gameplay/proximity exceptions, persistence expansion/native investigation/
+generic matrix/full suite. Earlier PARTIAL verdicts remain unchanged.
+
+Parent reported changed17.736s/narrow2 checks7.214s/paid single26.061s; full
+unrun. Reviewer read source/artifacts/five target PNGs/accounting/hashes only.
+UNMEASURED; project_complete:false; no user prerequisite. Optional UA-C023-
+ATTACH deferred, UA-OMO-VERSION fulfilled. LOOP/STOP/mode/owner/roles unchanged.
+
+Review reviews/review-RE-C271-r1.md; preimages/disposition/verification under
+reviews/archive/RE-C271/; ready revision receipt LAST
+reviews/transitions/RE-C271-r1-to-r2.json. Parent verifies actual bridge and
+verify-revision, aligns factual STATE/NEXT, then revise NOT activate/
+verify-transition. No closed-cycle reporter inputs.
+
+# 2026-11-17 — C270 CLOSED PARTIAL finalr2; C271 graphical l10 progression
+
+Two COMPLETED2086–2087 starts/reports archived verbatim; late2087 disclosed.
+Original baseline2085, final review_baseline2086/N3, final interval1/3,
+cycle2/10/eight unused ceiling starts. Close now; no revise/extend/proof rename.
+
+Existing graphical schema13 earns A1189B/9f3deccc... code0flag1 and removed
+B1194B/f24b6211... empty/result3/retained order, same XY1248,567/origin1200,567.
+Differing Loads and reached writer/real preinstall-reader immediate retries
+supported. R2 child9412 consumes exact B/passive empty3/code0 then reunion/
+code1/Restart/fresh892. All six inspected new PNGs show actual companion panel,
+not parent/taskbar; passive Party/results, client/work/control/reply boxes fixed.
+Changed/fresh post-close pixels identical; continued state from JSON/callbacks.
+
+Original finite3 remains partial: consumed-A equality asserted after successful
+retry only, not at refusal. Child launch invoke/geometry/status scroll lack
+immediate edge gates; later action/reply/capture checks are not all-edge proof.
+No mutation/activity incident alleged. Default qualifies2087 full-acceptance/
+across-fault/per-effect language without rewriting canonical evidence/reports/
+raw; 2086 wrong-surface history and earlier verdicts frozen. No native AI/world.
+
+C271 NEW graphical commander–P552–return progression, r1/G4/N4; baseline/
+review_baseline2087, next2088/review by2091 before2092. One held panel earns
+owner+scalar1, exact current exit into l10_2, current P552 row/offered1620/3285,
+reverse/current commander7644/7645→scalar2/repeat7649, Restart/fresh play.
+Reuse C213/C214 finite source/entry/actor route and GUI Go/Take authorities.
+Preserve owners/progress/readable controls; reached preparation retry and
+finite route refusals. No slava reward invention, new save profile/native
+quest/ending, C270/C213/C214 proof finalizer, generic matrix/full suite/driver.
+
+Parent changed scenario OK23.180s; affected five OK31.125s; full unrun.
+Reviewer source/artifacts/six PNGs/accounting/hashes only; no runtime/tests/
+builds/agents/git mutation. UNMEASURED; project_complete:false; no user gate.
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. LOOP/STOP/mode/
+owner/roles unchanged; only operator clears STOP.
+
+Review reviews/review-RE-C270-r2-close.md; final verbatim archives, closure,
+verification and reporter inputs reviews/archive/RE-C270/. Ready receipt LAST:
+reviews/transitions/RE-C270-r2-to-RE-C271.receipt.json. Parent verifies actual
+bridge/verify-transition, aligns factual STATE/NEXT, activate NOT revise,
+then ONE verified C270 reporter before C271 substantive RE.
+
+# 2026-11-17 — C270 remains OPEN r1→r2; actual resumed companion surface required
+
+ONE COMPLETED2086 start/report retained verbatim. Original baseline2085,
+review_baseline2086, r2/G5/N3; next2087/review by2089 before2090. Cycle1/10,
+nine ceiling starts remain. Same original outcome; no cycle close/report reset/
+activation/reporter, no renamed proof-only successor.
+
+GUI Save/Load/startup now dispatches existing companion schema13; A1189B/
+9f3deccc... active code0flag1 and B1194B/f24b6211... removed/result3/retained
+code0flag1 share XY1248,567/origin1200,567. Held differing Loads, real writer
+publication/reader decode restoration/immediate same action retry supported.
+Distinct child11884 exact B/passive null page/empty3/code0/scalar4, reunion/
+code1flag1/Restart/fresh892 consumed supported PORT_ONLY, not native AI/world.
+
+Inspected05-companion-child.png shows parent camera/audio/HUD/launch controls
+and taskbar, not resumed panel; file existence and foreground probe did not
+prove pixels. Child no settled panel/control/work-area boxes, local per-effect
+focus/event sequence incomplete. 03-loaded-B-party.png shows Journal, not Party.
+Open-page Save only refusal text; reader consumed-A bytes not compared around
+fault/retry. Original acceptance2/finite3 incomplete; default qualifies2086
+without rewriting canonical report/evidence/raw. Earlier verdicts frozen.
+
+R2 keeps original A/B/actual startup/reunion/change/Restart and recovery: settle/
+map/identify/contain actual child panel; recheck idle+foreground before effects
+and capture; inspect clean panel pixels and retain settled bounds/applicable
+controls/replies. Actual loaded Party plus Inventory/Journal/full bounded status;
+finish finite Save state/target and reader document preservation pairs. Only
+changed companion scenario/affected narrow checks, no older GUI/full suite,
+matrix/framework/late rollback campaign/new schema/driver/native parity claim.
+
+Parent gated9/9 176.288s; narrow13/8 UI skips/5 executed29.263s; full unrun.
+Reviewer source/documents/stages/child JSON/three PNGs/accounting/hashes only;
+no runtime/tests/builds/agents/git mutation. Optimization UNMEASURED.
+G5/project PARTIAL/project_complete:false; no user prerequisite.
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled; LOOP/STOP/mode/
+owner/roles unchanged, only operator clears STOP.
+
+Review reviews/review-RE-C270-r1.md; immutable preimages/revision disposition/
+verification reviews/archive/RE-C270/; receipt LAST:
+reviews/transitions/RE-C270-r1-to-r2.json. Parent verifies bridge and
+verify-revision, aligns factual STATE/NEXT, then revise NOT activate.
+
+# 2026-11-17 — C269 CLOSED PARTIAL finalr2; C270 graphical companion persistence
+
+Two COMPLETED2084–2085 starts/reports archived verbatim, late2085 disclosed.
+Original baseline2083, final review_baseline2084/N3, final interval1/3,
+cycle2/10/eight unused ceiling starts. Close now, no revise/extend/proof rename.
+
+One held companion GUI earns code0flag1, current widget exit l2_1 at594,751,
+retained inactive policy/noncurrent roster, P55 page11654/reply4293 RESOURCE
+preview, reverse center390,850/one Zemfira, open886/no duplicate, changed
+code1flag1, real destination Player preparation fault/exact pre-raise restore/
+immediate same Take retry, Restart1200,567/fresh892. PORT_ONLY only.
+
+R2 repairs the actual unbounded-preview defect: Canvas104/Label/Scrollbar,
+full text retained, controls visible BEFORE reverse selection, settled boxes/
+pixels within panel/work. Inventory/Journal now invoked;12 stages retain
+owner/quest/diary/script-owner and scene/walker.scene/selector value projections.
+Original1 finite supported;2 values/route supported;3 recovery/Restart/layout
+supported but named identity proof incomplete. No Player id/is check or panel
+internal row/selected-choice identities; no exact selected-exit pre-fault
+detached pair. Code0 index=-1/fault2. Scene association is not Player identity.
+Parent qualifies evidence2085 full-acceptance language without canonical rewrite.
+C269/C268/C210/C211/C223/C267 gaps/old verdicts frozen, no proof finalizer.
+
+C270 NEW graphical persistence outcome, r1/G5/N4: route existing schema13
+companion writer/reader through Save journey/Load journey and actual startup,
+earn active code0flag1 A/removed result3 retained-order B; differing Load;
+distinct normal graphical reader passively restores EXACT B before open,
+then reunion/change/Restart/fresh play. Current GUI only dispatches journey/
+guardian/paid; companion routing is new user-visible behavior. Reuse existing
+strict decoder/evaluation/resource identity, finite boundary and coherent
+rollback; no new schema, noncurrent/excursion save, whole world, generic
+framework, full suite/matrix/debugger/admission exception or new driver.
+Baseline/review_baseline2085, first2086/review by2089 before2090, hard max10.
+
+Parent gated8/8 154.382s, narrow12/7 UI skips/5 executed29.164s, full unrun.
+Reviewer read-only source/evidence/12 stages/3 PNGs/accounting/hashes; no
+runtime/tests/builds/agents/git mutation. Optimization UNMEASURED.
+G1/G4/G5/project PARTIAL, project_complete:false; no user prerequisite.
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. LOOP/STOP/mode/
+owner/roles unchanged; only operator clears STOP.
+
+Review reviews/review-RE-C269-r2-close.md; verbatim final plan/reports plus
+closure/verification/reporter inputs reviews/archive/RE-C269/. Ready receipt
+LAST reviews/transitions/RE-C269-r2-to-RE-C270.receipt.json. Parent verifies
+bridge/verify-transition, aligns factual STATE/NEXT, activate NOT revise,
+then ONE verified C269 @task reporter before C270 substantive work.
+
+# 2026-11-17 — C269 remains OPEN r1→r2; usable preview continuation required
+
+ONE COMPLETED2084 start/report preserved verbatim; cycle1/10/nine ceiling
+starts remain. revise_approach, same outcome/G4; original baseline2083,
+review_baseline2084, r2/N3, next2085/review by2087 before2088. No cycle closure,
+REPORTS reset, activation or reporter. Full original acceptance incomplete.
+
+One held graphical panel earns code0flag1, current widget exit to l2_1 exact
+entry49,83/walker594,751, unavailable roster/retained inactive policy, P55
+page11654/reply4293 RESOURCE preview, reverse center390,850, one Zemfira/no
+duplicate, changed code1flag1, reached real Player-constructor preparation
+fault/exact pre-raise restore/immediate same Take retry, Restart/fresh892.
+PORT_ONLY admission/footprint/point exits; not native AI/commerce/save parity.
+
+Inspected preview07 visibly fills client with long unbounded status text and
+hides exit/action controls. stage() precedes shot gate/update, so retained
+child rectangles are stale. Hidden combo current/event then shrinks the label
+before Take visibility check; not an accessible user continuation. Original
+owner/quest/diary/scene/Player/selector detached observations incomplete.
+Local C269 per-effect guards/post-focus activity+foreground checks/Toplevel
+wrapping repaired for this exercised path, not all old helpers or refusal proof.
+Parent qualifies evidence2084 without rewriting canonical evidence/report/raw.
+
+R2 keeps SAME original consumer/acceptance: bounded full reachable preview text,
+visible current selectors/actions/replies, settled numeric geometry+pixels,
+original named detached continuity/identity projection, Inventory/Journal and
+original fault/retry/Restart/fresh play. No whole subsystem, proof matrix,
+generic gate/transaction framework, broad suite, native debugger or new driver.
+C268/C210/C211/C223/C267 and older verdicts frozen; G1/G4/project PARTIAL.
+
+Parent gated8/8 154.732s; narrow12/7 UI skips/5 executed29.195s; full unrun.
+Reviewer source/stages/four PNGs/accounting/owner hashes only; no runtime/tests/
+builds/agents/git mutation. Optimization UNMEASURED. No user prerequisite.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled; LOOP/STOP/mode/
+owner/roles unchanged. Review reviews/review-RE-C269-r1.md; preimages and
+revision disposition reviews/archive/RE-C269/; ready receipt LAST:
+reviews/transitions/RE-C269-r1-to-r2.json. Parent verifies actual bridge,
+verify-revision, factual STATE/NEXT alignment, revise NOT activate; no reporter.
+
+# 2026-11-17 — C268 CLOSED PARTIAL finalr2; C269 companion excursion prepared
+
+Two COMPLETED starts2082–2083 archived verbatim; late2083 disclosed. Final
+interval1/3, cycle2/10/eight unused ceiling starts. Close now, no extension or
+renamed proof successor. Original1–2 finite PORT_ONLY supported;3 delivery
+partial. One panel executes code0/removal/open-driven reunion/changed code1,
+live Party, reached real preparation fault/exact restore/identical900 retry,
+Restart/fresh892. Nine detached stages SHA6bf73f1a30e3e94d2e7a83afee31770209964479ca1ae96190e15e9b086914ad.
+
+Split action row fixes visible Party/Dismiss/Restart; invoked static actions
+assert viewability/panel containment. Safety claim remains overstated: gate
+checks activity before lift/focus/update, not again before action/reply/capture;
+actor wrapper calls same gate, unchanged helper performs selection/event/focus/
+Tcl focus; Tk root wrappers do not cover Toplevel creation. Numeric widget/
+client/work-area rectangles unretained; bottom captures include taskbar while
+changed actions/replies are above it. No operator interruption asserted.
+Repair local reachable guards BEFORE another desktop run; append canonical2083
+qualification plus2082 code0/stray857 corrections, preserve evidence/raw/reports.
+
+C269 r1/G4/N4 NEW cross-area graphical companion continuity: one held panel
+code0 → current exit to l2_1 → P55 offered RESOURCE preview with retained
+noncurrent policy → reverse exit → returned Zemfira/code1 → Restart/fresh offer.
+Reuse exact packaged rows/entry, centered Player and existing session/Party/
+actor/exit dispatch. Local safety repair precedes new acquisition, not a
+standalone safety/rectangle finalizer. Actual route plus one reached real
+destination-preparation fault/exact restore/immediate same Take retry required.
+No native recruitment/AI/commerce/new save, geometry fallback, generic gate/
+transaction/verifier framework, proof matrix, broad suite, debugger or driver.
+Baseline/review_baseline2083; first2084/review by2087 before2088; hard max10.
+
+Parent gated7/7 137.631s; narrow11/6 UI skips/5 executed29.373s; full unrun.
+Reviewer source/artifacts/nine stages/three PNGs/workflow/owner hash checks
+only, no game/tests/builds/agents/git mutation. Optimization UNMEASURED.
+G1/G4/project incomplete; all earlier verdicts frozen. No user prerequisite;
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. LOOP/STOP/mode/
+owner/roles unchanged; only operator clears STOP.
+
+Review reviews/review-RE-C268-r2-close.md; archives/closure/verification/
+reporter inputs reviews/archive/RE-C268/. Ready receipt LAST:
+reviews/transitions/RE-C268-r2-to-RE-C269.receipt.json. Parent verifies actual
+bridge, verify-transition, aligns factual STATE/NEXT, activates NOT revises,
+then ONE verified C268 reporter BEFORE C269 substantive continuation.
+
+# 2026-11-17 — C268 remains OPEN r1→r2; visible companion consumer retained
+
+ONE COMPLETED2082 start/report preserved verbatim; original baseline2081,
+review_baseline2082, r2/G1/N3, next2083/review by2085 before2086. Cycle1/10,
+nine ceiling starts remain. Decision revise_approach; no closure/reset/reporter.
+
+Explicit admitted l2_2_1 graphical origin1200,567, actor Go/Page886, code0/
+flag1, removal/result3/empty+inactive readout, open15090 add-back BEFORE15088,
+reunion close/povtor10, changed code1/flag1 and repeated Party preservation
+supported PORT_ONLY. Reached real _apply_party empty/3 preparation fault,
+exact callable restored before raise, unchanged state/presentation and immediate
+identical900 retry work. Restart and actual fresh892 consumed. Nine detached
+stages SHAaa669a6fa01965a0c0f8b81325280ab7c2923c86e67ae2f7b533458494d3dfbb.
+
+Concrete revision: new Party crowds the single1000px control row and clips
+Restart in retained pixels; direct test.invoke is not full user access. Existing
+_choose_actor selection/event/focus/Tcl focus lacks fresh gates; companion gate
+checks activity before lift/focus/update but not again before action/capture.
+Repair local existing guard call sites BEFORE desktop rerun, reflow controls,
+then one safely acquired same lifecycle with widget/client/work-area rectangles,
+unobscured target pixels, reached retry and Restart/fresh play. No generic
+gate/layout/verifier framework or native AI/recruitment/save/travel expansion.
+
+Canonical2082 code0 label and stray857 need parent factual qualification:
+code0 DO_NOT_FIGHT/FLEE; code1 ALL_TARGET/unsupported. Do not rewrite evidence/
+report/raw bytes or promote C210/C223/C267/earlier verdicts. No observed operator
+interruption is claimed. No whole milestone/project completion; UNMEASURED.
+Parent gated7/7 136.643s; narrow11/6 UI skips/5 executed29.431s; full unrun.
+Reviewer source/artifacts/five PNGs and review-owned structural/hash checks only,
+no runtime/tests/build/agents/git mutation. No user prerequisite; useful IDs kept.
+LOOP/STOP/mode/owner/roles unchanged; only operator clears STOP.
+
+Review reviews/review-RE-C268-r1.md; archive/revision disposition
+reviews/archive/RE-C268/; ready revision receipt LAST
+reviews/transitions/RE-C268-r1-to-r2.json. Parent verifies actual bridge,
+verify-revision, aligns STATE/NEXT, revise NOT activate. No closed-cycle reporter.
+
+# 2026-11-17 — C267 CLOSED PARTIAL finalr2; C268 graphical companion lifecycle prepared
+
+Two COMPLETED starts/reports2080–2081, BOTH late begins disclosed, archived
+verbatim. Final interval1/4, cycle2/10/eight unused ceiling starts. Close now,
+no revision/extension/renamed paid-proof successor. All prior verdicts frozen.
+
+Schema18 earned paid document2059B/feab17d24cca55de839fff75fe19198acdc54c2ec40fa107619b62b6a00f5279
+now binds evaluation+six resource hashes. Same-window restored sword detail,
+P543 nonpayment and fresh7807→8390 reward are supported PORT_ONLY. Distinct
+PID15196 restores same bytes/passive995/sword1/recipient5/entry/XY/origin,
+retains paid pair through nonpayment and resets at origin.
+
+Original acceptance PARTIAL: child only displays7807, consumes no fresh reply;
+finite unsupported population/multiplicity/target/lattice guards incomplete.
+script_owners added to local rollback, but only preinstall decode fault reached;
+late presentation-failure exercise and compact writer boundary JSON absent.
+Child per-effect safety gates remain incomplete; image13 visibly overlaid.
+Do not rerun that child desktop path before existing guards cover each effect.
+Append factual qualifications to STATE, never rewrite canonical evidence/raw.
+
+C268 r1/G1/N4 is NEW visible gameplay integration: same journey panel, explicit
+PORT_ONLY l2_2_1 anchor, Zemfira offered order/removal/open-driven reunion/changed
+order, live Party readout, one real-preparation refusal/immediate same-action
+retry and Restart/fresh offer. Reuse existing session/Player/party authority.
+Open15090, not reply15088, adds back. No native AI/follow/recruitment, new save,
+parallel roster, paid-proof finalizer or retrospective C210/C223 acceptance.
+Baseline/review_baseline2081, first2082/review by2085 before2086; hard max10.
+
+Parent gated6/6 in121.850s, narrow10/5 UI skips/5 executed29.521s reported;
+full unrun. Reviewer source/artifacts/three PNGs/workflow+owner hash checks only,
+no runtime/tests/builds/agents/git mutation. Optimization UNMEASURED; no whole
+milestone/project completion. No user prerequisite; useful unresolved IDs kept.
+LOOP/mode/STOP/owner/roles unchanged. Review: reviews/review-RE-C267-r2-close.md.
+Archives/closure/reporter inputs: reviews/archive/RE-C267/. Ready receipt LAST:
+reviews/transitions/RE-C267-r2-to-RE-C268.receipt.json. Parent verifies bridge,
+verify-transition, aligns STATE/NEXT, activate NOT revise, then ONE verified C267
+reporter BEFORE C268 substantive work. No unsafe child rerun required by C268.
+
+# 2026-11-17 — C267 remains OPEN r1→r2; paid persistence useful, acceptance incomplete
+
+ONE COMPLETED2080 start/report and late begin preserved verbatim; original
+baseline2079, cycle1/10, nine ceiling starts remain. revise_approach, not close.
+r2/G5/N4 review_baseline2080, next2081/review by2084 before2085. No report reset,
+new cycle, reporter, old-verdict promotion, LOOP/mode/STOP/owner/role change.
+
+Earned schema18 document1281B/5dfacec9db192fc474536c61ac47987ae058ac0ae08517227a277add8d27f8e4
+restores Hero995/sword1/recipient5, l10_2 entry26,277/XY1830,2497 and explicit
+l10_1 origin2400,1125 in same-window Load and DISTINCT graphical PID21244.
+Passive pageNone recorded before play; P543 nonpayment retains pair, Restart
+empties. Exact pre-raise writer/decode restoration/immediate same-action retries
+supported PORT_ONLY. Not native admission/world-save/commerce or whole G5.
+
+Original1/2 remain partial: saved resource/evaluation identity absent; unsupported
+finite populations/duplicate-row/target/lattice guards incomplete; loaded detail
+uninvoked; writer and child both display7807 but consume no fresh commander offer.
+Existing decoder fault is before geometry/install. GUI rollback omits
+script_owners after paid reader installs it; [INFERENCE] later render failure can
+split Hero/recipient state, not an acquired runtime failure. Child launch-only
+gate does not protect focus/action/capture effects; image13 visibly overlaid.
+
+Same outcome revision: existing per-effect gates BEFORE child rerun; finite
+paired source/evaluation/absence contract and clean18 caller cutover; local paid
+rollback+one reached presentation fault/immediate identical Load; restored sword
+detail/nonpayment/Restart-empty/fresh offered consumption in writer+distinct GUI,
+compact detached boundaries/same-document PID join and clean target pixels.
+No generic save/transaction/gate framework or full pin/refusal/ablation matrix.
+Parent appends qualifications; canonical2080 evidence/report/raw stay immutable.
+
+Parent gated6/6 reported121.471s; retained full-paid2.log121.458s; narrow10/5 UI
+skips/5 executed29.814s parent-reported; full unrun. Reviewer read source, document,
+child JSON, four PNGs; workflow/owner structural/hash checks only. No runtime,
+tests/builds/agents/implementation/evidence/STATE/status edit or git mutation.
+UNMEASURED; project_complete:false; no user prerequisite. UA-C023-ATTACH optional/
+deferred; UA-OMO-VERSION fulfilled. C266/C258 and all prior verdicts unchanged.
+
+Review: reviews/review-RE-C267-r1.md. Verbatim preimages/revision disposition:
+reviews/archive/RE-C267/. Recovery: reviews/transitions/RE-C267-r1-to-r2.pre-revision.json.
+Ready revision receipt LAST: reviews/transitions/RE-C267-r1-to-r2.json.
+Parent bridge verification, verify-revision, STATE alignment, revise NOT activate;
+no closed-cycle reporter. Full searchable STATE/lesson high-water retained.
+
+# 2026-11-17 — C266 CLOSED PARTIAL finalr2; C267 paid-journey persistence prepared
+
+Two COMPLETED2078–2079 starts/reports archived verbatim, including late2079.
+Final interval1/3, cycle2/10/eight unused ceiling starts; no revise/extend/rename.
+Original1/3 and most2 supported PORT_ONLY. C266 paired payment→sword detail→
+actual Dismiss render now retains detached Hero995/sword1/recipient5; exact
+real-preparation failure/restoration/immediate same-button retry retained.
+Retained08/08a show actual recipient and packaged sword metadata. Restart
+empties owner/ledger at2400,1125 and opens fresh7807; shot09 is after Go2448,1125.
+
+Full coherent/checkpoint outcome remains PARTIAL: fresh commander reply is only
+displayed, not consumed (test2101–2106 stops after screenshot). Direct empty
+committed-map assertion and separate post-Dismiss PNG/boundary JSON absent.
+No product failure/double debit observed. Preserve canonical bytes and old
+verdicts; no fresh-reply/proof finalizer under a new cycle.
+
+New C267 r1/G5/N4: persist actually earned paid l10 pair and spatial journey in
+the existing GUI, Load after differing Restart, then same writer document in a
+DISTINCT graphical OS reader with passive restored pair/progress/entry/XY/origin
+before interaction, current nonpayment continuation and fresh Restart/play.
+Current schema16 is l1_2/farewell bracelet/empty recipient ledger, not the paid
+state. Bind actual writer/reader/startup inputs; reuse strict owner/ledger codecs,
+resource/evaluation identity, staged geometry and atomic path boundary. Finite
+paid profile only as needed; preserve16/17; no parallel wallet, generic framework,
+native/world-save or commerce claim. One reached publication and one preinstall
+failure with exact pre-raise restoration/immediate same-action retry; no broad
+matrix. Baseline/review_baseline2079, first2080/review by2083 before2084, hard10.
+This is NEW persistence, not C258 or C266 retrospective acceptance.
+
+Parent gated6/6 108.324s; narrow10/5 UI skips/5 executed OK29.314s; full unrun.
+Reviewer source/canonical reports/evidence/five retained PNGs, structural owner
+artifact/hash checks only; no runtime/research/tests/build/agents/git mutation.
+Optimization UNMEASURED; useful integration exists, whole G3/G5/project incomplete.
+No user prerequisite; UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+STOP/mode/owner/roles/LOOP unchanged; only operator clears STOP.
+
+Review: reviews/review-RE-C266-r2-close.md. Verbatim finalr2 plan/both reports,
+closure/verification/reporter inputs: reviews/archive/RE-C266/.
+Ready receipt LAST: reviews/transitions/RE-C266-r2-to-RE-C267.receipt.json.
+Parent verifies bridge and transition, aligns factual STATE/NEXT, activates NOT
+revises, then waits for ONE verified C266 reporter before successor RE.
+
+# 2026-11-17 — C266 remains OPEN r1→r2; post-payment item consumer incomplete
+
+ONE COMPLETED2078 start/report preserved verbatim; baseline2077, cycle1/10,
+nine ceiling starts unused; no failed/interrupted/late begin recorded.
+Original1/3 supported PORT_ONLY;2 incomplete. No cycle close/reporter/reset.
+
+Same graphical journey now admits explicit l10_1 at2400,1125 (default l1_3
+retained), earns commander8121000+5321, exact tg_exit_L10_2.scr→P5437741,
+offered7742→7750 installs995/sword1 and recipientMON_1_0_1=5. Real private
+pair preparation is reached before injected refusal; exact callable restored
+before raise, detached inspect owner/ledger/page/replies plus photo/choice IDs
+preserved; immediate same-button success. Recipient owner PNG08 independently
+shows actual live technical/reference/name/amount. Restart empties owner/ledger
+at2400,1125 and presents fresh commander7807/offers. Not physical/native parity,
+stock, purchase, commerce or world/AI; all prior verdicts frozen.
+
+Concrete gap: original checkpoint3 sword detail never invoked. Inventory/
+owners only update status, not frame; Dismiss render has no pair comparison
+before Restart. Recipient dictionary2052 is a live alias; equality2067–2068
+can pass after in-place mutation. Detached paid2047 unused. No product double
+debit observed. Complete same original post-payment consumer, not a new task.
+
+r2/G3/N3 review_baseline2078, next2079/review by2081 before2082; hard10.
+Current emitted inventory row→actual sword532 Item detail→both owner readouts
+→existing Dismiss re-render, detached995/1/5 preservation and retained unique
+pixels/values before Restart/fresh offer consumption. Keep the real pair fault/
+immediate retry; repair reached local defects only. No generic verifier/matrix,
+new persistence/owner model or old-cycle promotion. Parent appends factual2078
+qualification without rewriting canonical evidence/report/raw.
+
+Parent gated6/6 107.211s; narrow10/5 UI skips/5 executed OK29.536s; full unrun.
+Reviewer source/canonical evidence/five retained PNGs/hash/preimages only;
+no runtime/research/tests/build/agents/git mutation. UNMEASURED/no speedup.
+Bottleneck: missing actual post-payment inspection/re-render consumer and
+aliased read comparison; no engine-wide framework prerequisite.
+No user prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+project_complete:false; STOP/mode/owner/roles/LOOP unchanged.
+
+Archives/preimages/disposition: reviews/archive/RE-C266/ (cycle_closed:false).
+Review: reviews/review-RE-C266-r1.md. Ready revision receipt LAST:
+reviews/transitions/RE-C266-r1-to-r2.json. Parent verifies bridge and
+verify-revision, aligns STATE/NEXT, revise NOT activate; no reporter.
+
+# 2026-11-17 — C265 CLOSED PARTIAL finalr1; C266 graphical paired payment prepared
+
+ONE COMPLETED2077 start/report preserved verbatim; interval1/3, cycle1/10,
+nine unused ceiling starts; no failed/interrupted/late start recorded. Early
+close on invalidated returned-Kotar route, not full achieved acceptance.
+Original1 finite PORT_ONLY supported;2/3 PARTIAL.
+
+Exact widget return L1_1→L1_2 tg_exit_L1_2.scr/entry312,302/dir1/3750,2722
+and L1_2→L1_3 tg_exit_L1_3.scr/entry8,324/dir7/102,2920 work. Current priest
+page5224/reply invoked. Independent retained JSON joins all five progress
+fields reverse_before→both arrivals→reverse_after; bracelet amount1 and
+guardian3 retained. Restart3354,643 empties progress and fresh16546 offered.
+Two returned-arrival/Kotar-refusal PNGs inspected. No native parity claim.
+
+Kotar selection attempted, but exhausted cardinal footprint/start-lattice
+route refuses BEFORE authored post-close result. Not the65536 search limit,
+not native/all-game impossibility. No supported packaged alternative shown
+by retained inputs; no fresh dialogue or fake trade substituted. Returned
+Kotar result UNMET; post-return Inventory/Journal use not retained. Priest
+test1661 can silently skip on another run; raw current status proves this run.
+
+Correction2077: injected walk_travel1633–1639 never calls real method;
+scene/Player preparation2226–2234 is not reached. Pre-raise exact callable
+restoration and immediate identical Take success useful;19-key inspect/
+photo/reply-ID checks are not full selector/session/Player/scene identity.
+Default appends factual correction; canonical evidence/report/raw unchanged.
+Freeze all original gaps and earlier verdicts; no return/selector proof finalizer.
+
+C266 r1/G3/N4 NEW graphical earned paired payment and recipient-owner readout:
+existing explicit admitted l10_1 commander origin → offered wallet/sword
+→ supported packaged l10_2 handoff/current P543 →7742/7750 paired debit/
+credit → actual Hero Inventory and recipient executed-ledger readout →
+read/inspect/re-render without replay → Restart/empty/new commander play.
+Hero8121000→995, sword5321, recipient MON_1_0_1=5. Scripted payment, not
+purchase/stock/commerce/native AI. Reuse measured1928/current terminal
+authority, current shared panel and actor/exit/Player producers. Launcher
+currently hardcodes l1_3; bounded context admission is necessary, no second
+wallet/session/UI framework or invented native l10_1 fresh placement.
+One reached AFTER-real paired preparation fault/preinstall refusal/exact
+pre-raise restoration/immediate same-offer success; no old proof promotion.
+N4 baseline/review_baseline2077, first2078/review by2081 before2082; max10.
+
+Parent gated5/5 94.817s; narrow9/4 UI skips/5 executed OK29.175s; full unrun.
+Reviewer read-only source/retained JSON/hash/two PNGs, no game/debugger/
+research/tests/build/agents/git mutation. Optimization UNMEASURED/no speedup.
+Operational bottleneck: overclaimed entry-point faults/inspect snapshots
+and l1 UI fragmentation; move supported paired-owner effect into actual GUI,
+not another generic verifier/counter campaign. No user prerequisite;
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled; project_complete:false.
+STOP/mode/owner/roles/LOOP/sole OMP driver unchanged; only operator clears STOP.
+
+Archives/closure/verification/reporter inputs: reviews/archive/RE-C265/.
+Review: reviews/review-RE-C265-r1-close.md. Ready receipt LAST:
+reviews/transitions/RE-C265-r1-to-RE-C266.receipt.json. Parent verifies bridge
++ transition, aligns STATE/NEXT, activates NOT revises, then ONE verified
+C265 reporter before C266 substantive work.
+
+# 2026-11-17 — C264 CLOSED PARTIAL finalr2; C265 earned return journey prepared
+
+TWO COMPLETED2075–2076 starts/report bodies preserved verbatim; final interval
+2076=1/3, cycle2/10/eight unused ceiling starts; no failed/interrupted/late start
+recorded. R1 supersession remains cycle_closed:false. Close now as assigned;
+no revise/extend/rename or selector-proof finalizer.
+
+C264 original1 supported PORT_ONLY;2/3 PARTIAL. Actual Take rollback now
+restores actor/exit rows/error/choices/widget values/indexes; source failure
+followed by immediate identical successful Take, no second injected fault.
+Arrival no-selection refusal, two exact handoffs, guardian2238/scalar3,
+Restart3354,643/fresh play and keys/map/Inventory/Journal useful. Independent
+retained JSON verifies five-field equality earned→arrival→priest→pre-onward
+→onward, then exactly guardian scalar addition. Two selected/arrival PNGs
+inspected. Widget selection is not physical/native pointer/landing parity.
+
+Required proof still missing: snapshot653–656 serializes19-key print_inspect,
+not actor/exit rows/choice/error/widget values/index/text or Player/session
+identity. AST references only exit_rows mock patches1380/1400. No nonempty
+actor choice at source fault; selected-exit PNG shows blank actor selector.
+No explicit current selector populations/retirement after Load/Restart.
+Code repair is not full retained acceptance. Default appends factual2076
+correction; canonical2075/2076 evidence/reports/raw intact; old verdicts frozen.
+
+C265 NEW earned same-session graphical return journey L1_1→L1_2→L1_3,
+current priest/Kotar authored result, no farewell reward/quest/diary duplication,
+Inventory/Journal retained and distinct fresh Restart. Exact reverse-edge/
+entry/active-point/scene/footprint producer required; l1_3 currently excluded
+from WALK_DESTINATIONS. No whitelist-only support, fresh-start substitution,
+clamp/snap/fallback or invented return placement. No forced Kotar opening or
+fake trade UI; existing NoDialoguePage/trade diagnostic stays labelled.
+Three dependent checkpoints: exact feasibility → supported staged return
+→ actual widget round trip and one new return-preparation fault/immediate
+retry. Route refutation triggers scope review, not silent one-edge acceptance.
+N3 baseline/review_baseline2076, first2077/review by2079 before2080; hard max10.
+No old selector/identity/checkpoint proof finalizer or acceptance promotion.
+
+Parent gated5/5 86.931s; narrow9/4 UI skips/5 executed OK28.367s. Reviewer
+source/AST/retained JSON/progress/hash/PNG/archive inspection only, no game/
+debugger/research/tests/build/agents/git mutation. Full suite unrun;
+UNMEASURED/no speedup claim. Missing observation is bottleneck, not need for a
+general transaction/verifier framework. No user prerequisite; UA-C023-ATTACH
+optional/deferred; UA-OMO-VERSION fulfilled. project_complete:false.
+STOP/mode/owner/roles/LOOP/sole OMP driver unchanged; only operator clears STOP.
+
+Final plan/reports/preimages/closure/verification/reporter inputs:
+reviews/archive/RE-C264/. Review: reviews/review-RE-C264-r2-close.md.
+Ready receipt LAST: reviews/transitions/RE-C264-r2-to-RE-C265.receipt.json.
+Parent verifies bridge + transition, aligns STATE/NEXT, activates NOT revises,
+then ONE verified C264 reporter before C265 substantive work.
+
+# 2026-11-17 — C264 r1→r2; same selected-exit handoff outcome OPEN
+
+REVISE_APPROACH, not close/new task/reset/reporter. ONE COMPLETED2075 start/report
+preserved verbatim, baseline2074, cycle1/10/nine ceiling starts. r2 review_baseline
+2075/N3, next2076/review by2078 before2079; no new approval gate.
+
+Shared exit_rows serves CLI/readonly GUI; explicit selected l1_3→L1_2→L1_1,
+entry36,60/438,544, priest/guardian2238/scalar3.0 and retained progress useful
+PORT_ONLY. Independent boundary comparison supports owner/scalars/ordered requests/
+full diary/rows across both handoffs except declared guardian effect. Selected
+onward label and arrival pixels inspected. Widget event is not OS pointer/native
+hit-test, walk-to-exit or landing parity.
+
+Original1 exercised supported;2/3 incomplete. Actor then exit refresh occurs before
+photo publication; destination actor rows/values install before second exit_rows
+fault clears exit_rows. Take restores only choice dictionaries and exit values/
+index, not actor rows/error/widget or exit_rows. print_inspect snapshots omit
+selector/Player identity. No selector-boundary comparisons in tests1386–1410.
+Next Take1425–1427 injects compose fault before success1435: eventual recovery,
+not immediate successful retry of source fault. Current rows/choice retirement
+after Load/Restart and no-selection Take unobserved. Static review findings,
+not new runtime reproduction. Default appends correction; canonical2075/raw intact.
+Single evidence tb_exit typo corrected factually to retained tg_exit_L1_2.scr.
+
+Same coherent r2: locally stage/fully restore touched actor+exit selector state,
+one nonempty-selected destination-prepared row fault with pre-raise exact callable
+restoration and next-action identical successful Take, explicit selector/Player/
+photo/progress boundaries, actual Load/Restart retirement and no-selection Take.
+Keep compose-fault/retry separate. Reuse two-handoff/priest/guardian/fresh-Kotar
+route; no broad matrix/framework/native instrumentation/counter campaign.
+Actor staging is required C264 dependency, not retrospective C263 promotion.
+
+Parent reports gated5/5 88.006s, narrow9 collected/4 skips/5 executed OK28.382s.
+Reviewer source/retained JSON/two PNG/archive inspection only, no runtime/tests/
+build/research/agents/git mutation. Full suite unrun; UNMEASURED/no speedup claim.
+No user prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+Earlier partial verdicts frozen; project_complete:false; LOOP/STOP/mode/owner/
+roles unchanged. Bottleneck is incomplete local publication and interleaved faults.
+
+Verbatim r1 plan/pre-revision reports/global/actions, verification and
+cycle_closed:false disposition: reviews/archive/RE-C264/. Review:
+reviews/review-RE-C264-r1.md. Ready revision:
+reviews/transitions/RE-C264-r1-to-r2.json. Parent verifies bridge/verify-revision,
+aligns STATE/NEXT, then revise NOT activate; no closed-cycle reporter inputs.
+
+# 2026-11-16 — C263 CLOSED PARTIAL finalr2; C264 current-exit widget handoff prepared
+
+TWO COMPLETED2073–2074 starts/reports preserved verbatim, late2073 retained.
+Baseline2072; final review_baseline2073/N3, interval2074=1/3; cycle2/10/eight
+unused ceiling starts. Close now as assigned, no revise/extend/actor finalizer.
+
+Readonly selected priest289,59/page5224/current digit and guardian38,51/
+page2237/reply2238/scalar3.0, stale no-selection/open-page refusals,
+Restart/current Kotar/fresh16546, map/keys/Inventory/Journal supported PORT_ONLY.
+Independent retained owner/scalars/ordered requests/full diary/rows equality
+through handoffs except declared guardian scalar. Selected/opened guardian PNGs
+inspected; widget event is not OS-pointer/native hit-test evidence.
+
+Original1 identity observation incomplete,2/3 PARTIAL. Refresh now names source
+failure before image publication but still clears actor rows/choice/values
+BEFORE source success; session rollback omits selector. Go walk_open5535 is in
+try while rendering5547 is outside. Acquired row fault is Step, not destination
+Travel/Load; acquired late walk_open fault raises BEFORE real open, not after
+successful open/presentation. Inspect omits selector/walker identity; parent
+camera1150/dialogue1152 remain Store-only AST names. Duplicate/vanished identity
+unexercised. Default appends correction, canonical evidence/reports/raw untouched.
+
+Parent reports gated5/5 83.525s; narrow9/4 UI skips/5 executed OK29.189s.
+Reviewer read-only source/AST/JSON/PNG/archive inspection, no tests/game/build/
+research/agents/git mutation. Full suite unrun; optimization UNMEASURED.
+Operational lesson: earlier mutating refresh is not staging; pre-call fault is
+not post-call failure coverage. No new verifier/counter campaign.
+
+C264 r1/G4/N3 is new visible current-exit choice → existing packaged handoff →
+destination offered play, replacing technical Entry/implicit-first action.
+Shared print_exits producer/support distinctions, exact internal script/point/
+target/entry, coherent publication and selected-handoff refusal/immediate retry.
+Shared staging repair only as required dependency, no C263 proof promotion.
+Baseline/review_baseline2074; first2075, review by2077 before2078.
+
+Review: reviews/review-RE-C263-r2-close.md. Verbatim final plan/reports and
+closure/reporter inputs: reviews/archive/RE-C263/. Ready transition:
+reviews/transitions/RE-C263-r2-to-RE-C264.receipt.json. Parent verifies bridge
+and transition, aligns STATE/NEXT, activates, obtains ONE verified C263 reporter
+before successor RE. No user prerequisite; UA-C023-ATTACH optional/deferred;
+UA-OMO-VERSION fulfilled. Earlier partial verdicts unchanged, project_complete:false.
+LOOP/STOP/mode/owner/roles unchanged; only operator clears STOP.
+
+# 2026-11-16 — C263 r1 -> r2; same actor-interaction outcome remains OPEN
+
+REVISE_APPROACH, not cycle close/new task/report reset/reporter. ONE COMPLETED2073
+start/report and late begin retained; baseline2072, cycle1/10/nine ceiling starts
+remain. New review_baseline2073/N3, next2074/review by2076 before2077.
+
+Readonly structured current actor selection -> priest289,59/page5224/current
+digit, selected onward guardian38,51/page2237/reply2238/scalar3.0, carried fields,
+no-selection stale/open-page refusals, captured walk_plan restore/immediate same-Go
+retry and Restart/current Kotar/fresh16546 supported PORT_ONLY. Actual selected
+priest and guardian-page PNGs inspected. Combobox.current()+virtual selection event
+is widget evidence, not OS pointer/native hit-test.
+
+Acceptance incomplete: image/photo/status publishes5223–5227 before actor refresh;
+refresh5451–5458 clears choice/rows and catches source failure as empty combo,
+so Travel/Load can falsely finish successfully. Selected Go5517–5528 moves/opens
+before rendering, catch only sets status, no late rollback. Static findings, not
+reviewer-injected runtime failures. print_inspect omits selector values/current
+choice/walker identity. Parent camera/dialogue Store-only; no current selector
+boundary comparisons. Default appends factual correction without rewriting
+canonical2073 report/evidence/raw bytes; C262 isolation remains frozen.
+
+r2 stages rows/labels with presentation before publication, propagates producer
+failure to owning action and preserves selector/model/walker/XY/photo/choices
+through failed refresh and late Go. One fitted priest→guardian→fresh-Kotar route,
+one destination-row fault/pre-raise exact callable restoration/immediate identical
+retry, one late Go presentation failure, explicit current selector/Player/parent
+boundary joins and Load/Restart rebase finish the same original outcome. No general
+verifier/matrix/planner/framework/content or old-cycle proof finalizer.
+
+Parent reports gated5/5 82.715s; narrow9 collected/4 UI skips/5 executed OK29.112s.
+Reviewer read-only source/AST/artifact/archive inspection; no tests/game/build/
+research/agents/git mutation. Full suite unrun; optimization UNMEASURED.
+No user prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+C217/C254/C258/C259/C261/C262 and earlier partial verdicts unchanged. No whole
+milestone/project completion or native AI/occupancy/navigation/world parity.
+LOOP/STOP/mode/owner/roles unchanged; only operator clears STOP.
+
+Verbatim r1 plan/pre-revision REPORTS/global/actions:
+reviews/archive/RE-C263/. Revision disposition cycle_closed:false; review:
+reviews/review-RE-C263-r1.md. Ready receipt:
+reviews/transitions/RE-C263-r1-to-r2.json. Parent verifies bridge and
+verify-revision, aligns factual STATE/NEXT, then revise NOT activate.
+No closed-cycle reporter inputs. All2073 accounting retained.
+
+# 2026-11-16 — C262 CLOSED PARTIAL finalr2; C263 current actor interaction prepared
+
+TWO COMPLETED2071–2072 starts/reports preserved, late2071 disclosed; cycle2/10,
+eight unused ceiling starts. Baseline2070; final review_baseline2071/N3,
+interval2072=1/3. r1 superseded only, its disposition remains cycle_closed:false.
+
+Real clear arrow3546,487->3546,475/render change, M, held/release/opposite/
+Control distinction, open-page/blocked arrow refusals, exact compose restoration/
+immediate same-key retry, Restart real M3354,643/Up3354,631/map refresh and
+fresh Return/current held digit supported PORT_ONLY. Carried owner/scalars/
+requests/installed diary/rows and Inventory/Journal retained; two actual PNGs
+inspected. Parent gated5/5 79.764s, narrow9/4 UI skips/5 executed OK29.254s;
+reviewer read-only source/AST/artifact/archive inspection, no game/tests/build/
+research/agents/git mutation. Full suite unrun; optimization UNMEASURED.
+
+Original criterion1 PARTIAL: parent_camera1119 and parent_dialogue1121 assigned
+but NEVER read/asserted; read-only AST confirms Store-only. Parent XY1153 starts
+after first arrow/M and only checked1170–1171; open-page arrow1048 also outside
+captures. Direct parent-W804–808 is not OS-key isolation. Canonical2072 claim
+of joined camera/dialogue is unsupported; default appends STATE correction,
+keeps canonical report/evidence/raw bytes. Criteria2/3 supported at exercised
+scope; FocusOut clearing source-only, no acquired held focus-loss/re-entry.
+Close now as assigned, freeze gap, no keyboard-proof finalizer or promotion.
+
+NEW C263 r1/G2/N4: visible current-scene structured actor selector ->
+same-session existing walk_go -> exact selected walk_nearest/walk_open ->
+actual offered reply. Current typed technical speaker Entry/implicit first-row
+fallback is the distinct ordinary-play gap. Reuse speaker_rows labels/identity/
+position/member and current route/presentation; retire stale selection on
+travel/Load/Restart. Priest -> onward guardian with carried progress, stale/
+open-page refusal, reached preparation retry and Restart/fresh selected Kotar
+is the finite consumer. No new pathfinder/native hit-test/actor simulation,
+quest/schema/renderer or old proof finalizer. Baseline/review_baseline2072,
+first2073, review by2076 before2077; N is maximum, not quota.
+
+Finalr2 plan/REPORTS/global/actions archived verbatim before reset. Closure,
+reviewer-verification and reporter inputs under reviews/archive/RE-C262.
+Parent verifies bridge + verify-transition, aligns STATE factual correction/
+sole NEXT, activates, then ONE verified C262 reporter before C263 RE. Receipt
+LAST: reviews/transitions/RE-C262-r2-to-RE-C263.receipt.json. C217/C254/C258/
+C259/C261 prior gaps frozen; no whole milestone/project/native parity claim.
+No user prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+LOOP/STOP/mode/owner/roles unchanged; only operator clears STOP.
+Existing historical bytes follow unchanged.
+
+# 2026-11-16 — C262 OPEN, r1 superseded by r2; original real-key consumer incomplete
+
+ONE COMPLETED2071 start/report and late-begin disclosure preserved; cycle1/10,
+nine ceiling starts remain. Baseline2070 unchanged; review_baseline2071/N3,
+next2072/review by2074 before2075. SAME outcome, no closure/reset/reporter.
+
+Journey-local arrows/M/Return/current digits implemented. Real clear Up
+3546,487->3546,475/render change, M center refresh, held repeat/release/opposite,
+Control refusal, Entry digit, Return/current held1 and compose-fault exact
+restoration/immediate same-key retry supported PORT_ONLY. Earned owner/scalars/
+requests/installed diary/rows and Inventory/Journal retained; moved/fresh PNGs
+show usable map/choices. Parent reports gated5/5 79.648s, narrow9/4 UI skips/
+5 executed OK29.594s; reviewer inspected source/test/evidence/boundary/two PNGs,
+no tests/game/build/research/agents/git mutation. UNMEASURED; full suite unrun.
+
+Original1/3 incomplete: test1041 open-page refusal,1236 map-shown blocked
+refusal and1466 Restart step are act/Button.invoke; post-Restart map calls
+1458/1475 also buttons. Later Return/digit are real but do not acquire
+new-walker arrow/M. Parent XY baseline1135 is after first real arrow/M and
+does not cover camera/dialogue. Canonical2071 overstates those key-path edges;
+default appends factual correction, never rewrites raw/report/evidence.
+
+r2 finishes SAME keyboard journey with gated actual arrows in those states,
+real M on new walker, before/after identity/XY/photo/choices/status and pre-key
+parent Player/camera/dialogue preservation. Retain already reached fault retry,
+carried/offered play and editable/modified/held distinctions; safe focus-loss/
+re-entry as needed for original held-state contract. No generic verifier,
+full-suite/proof campaign, old-cycle finalizer, new subsystem/native experiment.
+Button-versus-key substitution is the bottleneck, not missing infrastructure.
+
+Read-only archive hashes verified before owner edits; r1 plan/REPORTS/global/
+actions and revision recovery record preserved. Revision1 disposition explicitly
+cycle_closed:false. Parent verifies bridge + verify-revision, aligns factual
+STATE/NEXT and revise NOT activate; no reporter. Receipt:
+reviews/transitions/RE-C262-r1-to-r2.json. Review:
+reviews/review-RE-C262-r1.md. C217/C254/C258/C259/C261 gaps remain frozen;
+no whole milestone/project/native/physical parity claim or user prerequisite.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled; STOP/mode/owner/
+roles/LOOP unchanged. Existing historical bytes follow unchanged.
+
+# 2026-11-16 — C261 CLOSED PARTIAL finalr2; C262 keyboard-playable journey prepared
+
+TWO COMPLETED2069–2070 starts/reports preserved; cycle2/10/eight unused ceiling
+starts; final interval2070=1/3 after review_baseline2069/N3. Baseline2068 unchanged.
+r1 superseded plan only, not another cycle closure. No accounting erased.
+
+Original1/2 supported PORT_ONLY: live complete13x13 current-footprint map,
+output-derived clear/blocked cardinal steps, rendered XY refresh, open-page
+photo/choice/model preservation, actual priest reply continuation and carried
+owner/scalars/requests/installed diary/rows/Inventory/Journal. Consolidated rows/
+Consolas7 show map/control/reply above taskbar at exercised L1_2 and taller L1_3.
+Original3 PARTIAL: reached exact pre-raise walk_map callable restoration/
+immediate identical retry and Restart3354,643/new-walker map/Step/fresh16546
+supported, but settled numeric widget/client/work-area rectangles not retained.
+SPI_GETWORKAREA vertical assertions and pixels prove finite fit, not the missing
+record or general resize/DPI adaptation from fixed1000x990. Fresh map reply
+displayed, priest reply supplies executed post-map continuation.
+Canonical2069 preserved; STATE first-step487->475 correction already appended;
+475->463 is later retry leg. Freeze missing retention clause, no proof finalizer.
+
+Parent gated5/5 77.839s; narrow9/4 UI skips/5 executed OK29.708s. Reviewer
+source/test/commit83d440922/accounting/retained boundary and three actual PNGs
+only; no runtime/tests/builds/research/agents/git mutation. Full suite unrun;
+optimization UNMEASURED. Fixed stacking/callback-as-visibility assumptions were
+operational bottlenecks, not grounds for another framework/controller.
+
+NEW C262 r1/G2/N4: keyboard-playable same fitted journey/session/Player, using
+existing arrows, focus/modifier guards and journey step/map/open/current reply
+callbacks. Current journey only intercepts d/v; root bind_all isolation is the
+real input integration gap. Real gated OS keys must exercise map-derived clear/
+blocked steps, editable focus/parent isolation, offered reply/carried progress,
+reached recovery and Restart/new-walker play. No copied geometry, second mover,
+continuous input loop, native key-map claim or old evidence finalizer.
+Baseline/review_baseline2070; next2071/review by2074 before2075.
+
+Verbatim final plan/REPORTS/global/actions archived under reviews/archive/RE-C261;
+closure.json PARTIAL/two starts, r1 revision disposition preserved. Validate
+archives/hashes before empty C262 REPORTS; ready transition receipt LAST:
+reviews/transitions/RE-C261-r2-to-RE-C262.receipt.json. Parent verifies bridge,
+verify-transition, aligns factual STATE, activates; ONE verified C261 reporter
+only after activation and before C262 RE. C217/C254/C258/C259 prior gaps frozen;
+no milestone/project complete, native/physical parity or user prerequisite.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. LOOP/STOP/mode/owner/
+roles unchanged; only operator clears STOP. Existing historical bytes below
+preserved verbatim.
+
+# 2026-11-16 — C261 OPEN r1 -> r2 after2069; SAME fitted local-map guidance
+
+Decision revise_approach, not closure. ONE COMPLETED2069 start/report retained,
+cycle1/10/nine ceiling starts remain; baseline2068 unchanged, review_baseline2069/
+N3; next2070/review by2072 before2073. No cycle rename/reset/reporter.
+
+New Local map/read-only model behavior supported PORT_ONLY: current13x13 @/#/.
+rows/header/legend/status, visible-output clear/blocked cardinal directions,
+scene crop change, open-page inspect/photo/choice preservation, reached source
+failure/exact pre-raise restoration/immediate retry, Restart/new-walker/fresh16546.
+Retained map_start3546,487 -> step_one/map_moved3546,475; canonical475->463 is
+later retry, not the first map-selected render-changing step. Parent factual
+STATE append corrects this without rewriting canonical evidence/report bytes.
+
+Actual fitted-layout gap:06b-map-open-page reply row below taskbar;09a-map-restart
+and10b-fresh-map bottom Open/Go/List speakers/Inventory/Journal/Restart row and
+fresh reply obscured. Whole map fits, whole intended consumer does not.
+Fixed1000x1000 + stacked taller L1_3 scene/map/controls ignores available work
+area. Correct same layout locally; full readable map and actually visible usable
+controls/reply at L1_2 priest and L1_3 Restart/fresh. Retain unobscured settled
+bounds/pixels and consume visible reply, not hidden `.invoke()` only.
+
+Parent gated5/5 77.581s; narrow9 collected/4 UI skips/5 executed30.034s.
+Reviewer source/test/commit5b8c3b04f/canonical accounting/retained JSON and five
+actual PNG inspection only; no game/tests/builds/agents/git mutation. Full suite
+unrun; optimization UNMEASURED; no native/physical parity or whole milestone/
+project completion. Fixed-height layout/callback-only visibility assumptions
+are operational bottlenecks, not a reason for a new controller or proof campaign.
+
+Verbatim r1 plan/REPORTS/global/actions archived under reviews/archive/RE-C261
+before replacement; original REPORTS CRLF preserved. Revision disposition
+cycle_closed:false. Ready revision receipt LAST:
+reviews/transitions/RE-C261-r1-to-r2.json. Parent verifies bridge, verify-revision,
+aligns factual STATE and applies revise NOT activate. No reporter input.
+C260/C255/C256/C257 COMPLETED and C217/C254/C258/C259 prior limits unchanged.
+No user help needed; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+LOOP/STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
+Existing history below preserved verbatim.
+
+# 2026-11-16 — C260 CLOSED COMPLETED finalr2; C261 fitted local guidance prepared
+
+TWO COMPLETED2067–2068 starts/reports preserved, cycle2/10/eight unused ceiling
+starts; final interval1/3 after review_baseline2067/N3. Late2067 retained; r1
+was superseded plan only, not another cycle closure.
+
+Original finite1–3 supported PORT_ONLY: same live session/Player cardinal steps,
+clear3546,487->3546,475/render-label crop change and exercised opposite;
+open-priest-page and real footprint/void blocked refusals preserve model/photo/
+choices; reached compose failure restores callable BEFORE raise and immediate
+identical retry now asserts BOTH XY including vertical before optional opposite;
+carried owner/scalars/requests/installed diary/rows, guardian/Inventory/Journal,
+Restart empty3354,643/new-walker step/fresh16546 remain supported.
+Both crop grabs now have immediate existing STOP/owner/idle/foreground gate.
+Fixed-label baseline bounds reused; not general resize or independent sprite
+coordinate proof. Retry success full-XY assertion, not retained named status.
+
+Parent gated5/5 75.415s; narrow9 collected/4 UI skips/5 executed OK29.116s.
+Reviewer source/test/commit2e04c1a41/accounting/retained boundary and actual
+moved-blocked PNG inspection only; no game/tests/builds/agents/git mutation.
+Evidence2068 future recorded_utc2026-11-17T03:20Z conflicts with acquisition
+2026-11-16T15:12:22Z/start15:11:29Z/commit15:13:38Z;2067 analogous. Parent
+appends factual STATE correction, preserves evidence/report bytes; sample clock.
+Full suite unrun; optimization UNMEASURED; no native/physical parity or whole
+milestone/project completion. Timestamp literals/local assertion/capture slips
+are operational bottlenecks, not grounds for another controller.
+
+C261 r1/G2/N3 NEW visible current-footprint map in SAME fitted journey panel:
+reuse walk_map current13x13 @/#/. rows/header/orientation/status, consume visible
+adjacent glyph for real Step/blocked refusal, refresh at moved center, preserve
+read-only open-page photo/choices and earned interaction/Inventory/Journal,
+reached source fault/pre-raise restore/immediate map retry, Restart/new walker.
+No second geometry/Player/pathfinder or old C217 proof repair. Baseline/review_
+baseline2068; next2069/review by2071 before2072; N maximum, not quota.
+
+C259/C258/C254 PARTIAL and C255/C256/C257 COMPLETED unchanged, old gaps frozen.
+No user help needed; optional UA-C023-ATTACH/deferred, UA-OMO-VERSION fulfilled.
+Finalr2 plan/REPORTS/global/actions archived verbatim before replacement under
+reviews/archive/RE-C260; closure preserves both starts/reports. Ready receipt
+LAST reviews/transitions/RE-C260-r2-to-RE-C261.receipt.json. Parent verifies bridge,
+verify-transition, factual STATE alignment, activate NOT revise and ONE verified
+C260 reporter before C261 work. STOP/mode/owner/roles/LOOP/sole OMP driver unchanged.
+Existing history below preserved verbatim.
+
+# 2026-11-16 — C260 OPEN r1 -> r2 after2067; SAME local movement
+
+Decision revise_approach, not closure. ONE COMPLETED2067 start/report retained,
+late begin disclosed, cycle1/10/nine ceiling starts remain. Baseline2066 unchanged;
+review_baseline2067/N3; next2068/review by2070 before2071. r1 superseded PLAN only;
+no new cycle/REPORTS reset/reporter. Review reviews/review-RE-C260-r1.md.
+
+Original1/2 bounded supported PORT_ONLY: current session.walk_step/Player.step/
+walk_scene/walker compose, clear3546,487->3546,475/render-label crop change,
+opposite, real footprint/void and open-priest-page refusals with snapshot/photo/
+choices unchanged, offered dialogue, guardian/Inventory/Journal and preserved
+carried progress. Reviewer independently compared all five retained carried
+fields step_start->pre_onward_state equal; actual moved/blocked PNGs inspected.
+Substantive3 reached compose fault/pre-raise exact callable restore/model-photo-
+choice equality and Restart/new-walker/fresh16546 supported.
+
+Remaining local correction: new _StepGrab.grab calls at test976/989 omit immediate
+existing capture gate; prior shot/act gates do not authorize later desktop effects.
+Gate each and recheck settled bounds. Direct immediate retry assertion1019–1020
+checks X only for vertical(0,-1); conditional opposite supports this acquisition
+but can skip, so record/assert both XY and success BEFORE optional opposite.
+Finish SAME movement consumer with fresh unique acquisition/current gates, not
+new framework/controller, broad proof matrix/full suite or C254 finalizer.
+
+Parent gated5/5 75.454s; combined15 collected/4 UI skips/11 executed OK70.724s.
+Reviewer source/test/current commit95ef0f438/boundary/accounting/PNG inspection
+only; no game/tests/builds/agents/git mutation. Canonical2067 body SHA matches.
+Evidence2067 future recorded_utc2026-11-17T03:10Z conflicts with acquisition
+2026-11-16T15:04:06Z/late begin15:05:05Z/commit15:05:05Z/review clock. Parent
+appends factual correction, preserves canonical evidence/report. Full suite
+unrun; optimization UNMEASURED; no milestone/project completion/native parity.
+
+C259/C258/C254 PARTIAL and C255/C256/C257 COMPLETED unchanged, old gaps frozen.
+Optional user IDs retained; no help needed. r1/pre-r2 REPORTS/global/actions
+archived verbatim before replacement under reviews/archive/RE-C260; revision
+disposition cycle_closed:false. Ready revision receipt LAST:
+reviews/transitions/RE-C260-r1-to-r2.json. Parent verifies bridge/verify-revision,
+aligns STATE, revise NOT activate; no reporter. STOP/mode/owner/roles/LOOP/sole
+OMP driver unchanged. Existing history below preserved verbatim.
+
+# 2026-11-16 — C259 CLOSED PARTIAL finalr2; C260 shared local movement prepared
+
+TWO COMPLETED2065–2066 starts/reports retained, cycle2/10/eight unused ceiling
+starts; final interval1/3 after review_baseline2065/N3. Late2065 begin remains.
+Original acceptance1/2 PARTIAL, bounded3 supported; assignment requires final
+close now, no revise/extend. r1 was superseded plan only, no duplicate closure.
+
+Useful PORT_ONLY: current earned25:1019 resolves Браслет Алдана/full packaged
+description/0.1kg/provenance in readable actual fitted PNG. Successful detail now
+asserts existing inspect snapshot unchanged. Restart List items normalizes None
+to []/none; retained key refuses no owner; empty3354,643/fresh16546 playable.
+Description source pre-call fault/exact pre-raise restoration/state-photo-choice
+equality/immediate identical retry retained. No second owner/resolver.
+
+Gaps remain frozen: all carried dialogue/travel/guardian play precedes detail;
+afterwards only Inventory/Journal then Restart. Successful photo/choice identity
+and active-dialogue preservation unasserted; exact expectations prefix-only;
+ordinal no-owner still caught len(None). No product mutation or broken dialogue
+inferred. Evidence2066 acceptance wording is not full original acceptance.
+
+Reviewer inspected commitf1094ffcb/current caller/test, evidence2066, actual
+boundary/body/09c PNG; canonical body hashes and two start/report IDs checked.
+No game/tests/builds/agents/git mutation. Parent gated5/5 56.265s; combined15
+collected/4 UI skips/11 executed OK72.271s; full suite unrun; UNMEASURED.
+Future evidence2066 recorded_utc2026-11-17T02:00Z conflicts with acquisition
+2026-11-16T14:23:33Z/start14:22:52Z/commit14:25:30Z; parent appends correction,
+not canonical rewrite. Prior2065 correction/late begin retained. PORT_ONLY
+calculated owner/text detail/widgets/callbacks, not physical/native/equipment/
+world-save parity. No milestone/project completion.
+
+NEW C260 r1/G2/N4 exposes four explicit cardinal one-step controls in SAME
+live journey. Reuse current session.walk_step/Player.step/STEP/blocked and
+walk_scene/walk_status/fitted rendering, not parent-viewer competing authority.
+Current journey only offers auto-go/open/exits. Derive clear/blocked input from
+live packaged geometry, coherent move/render and reached compose refusal/retry,
+open-dialogue guard, current interaction/earned Inventory/Journal, Restart/new
+live walker. Bounded PORT_ONLY movement, not native collision/navigation or
+another C259 caller/continuation/detail proof finalizer. C258 gaps frozen too.
+No new pathfinder/repeat driver/save profile/quest/edge/equipment/commerce hunt.
+
+Baseline/review_baseline2066; next2067/review by2070 before2071; no start yet.
+Review reviews/review-RE-C259-r2-close.md; verbatim finalr2 archives/closure/
+reporter-inputs under reviews/archive/RE-C259; prior r1 disposition untouched.
+Receipt LAST reviews/transitions/RE-C259-r2-to-RE-C260.receipt.json. Parent
+verifies bridge + verify-transition, aligns STATE, activate NOT revise, then ONE
+verified C259 reporter before C260 substantive work. C255/C256/C257 COMPLETED,
+C254/C258 PARTIAL unchanged. Optional IDs retained/no user prerequisite.
+LOOP/STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
+Existing history below preserved verbatim.
+
+# 2026-11-16 — C259 OPEN r1 -> r2 after2065; SAME owned-item journey
+
+Decision revise_approach, not closure. ONE COMPLETED2065 start/report retained
+at1/10; late begin disclosed; nine ceiling starts remain. Baseline2064 unchanged,
+review_baseline2065/N3, next2066/review by2068 before2069. Original criteria1/2
+PARTIAL; bounded source refusal/exact pre-raise restore/immediate retry supported.
+No REPORTS reset, new cycle or reporter. r1 superseded plan only.
+
+Shared-session emitted key25:1019 publishes earned bracelet/full description/
+weight1 native unit=0.1kg/provenance. Actual item PNG readable; no duplicate
+resolver/owner or native inventory/equipment claim. Retained stale key after
+Restart unavailable; empty3354,643/fresh16546 supported. Field not physically
+cleared. Concrete source defect: _inventory_rows None when no hero_owner,
+journey_list_items enumerate outside try; fresh/Restart List items unhandled.
+Ordinal detail len(None) caught but misleading. Current route never tests empty
+listing. Successful detail no after-state/photo/choice equality; carried dialogue/
+travel all before inspection, afterwards only Inventory/Journal then Restart.
+
+Complete SAME original outcome: coherent no-owner caller and observing empty/
+stale checks; exact supported detail body/state/presentation preservation in actual
+panel, reached no-partial fault/retry, then supported carried-state interaction/
+travel/Journal and Restart/fresh. Existing route/producers/fixtures/gates only.
+No broad declaration/pin/fault/checkpoint finalizer, new quest/equipment/commerce.
+C258 CLOSED PARTIAL/frozen; C255/C256/C257 COMPLETED, C254 PARTIAL unchanged.
+
+Reviewer inspected commit7bcb168b7/source/caller/evidence/retained body and PNG;
+no runtime/tests/builds/agents/git mutation. Parent gated5/5 54.523s; combined15
+collected/4 UI skips/11 executed OK73.448s; full suite unrun, UNMEASURED.
+Evidence2065 future recorded_utc2026-11-17T01:20Z conflicts with acquisition
+2026-11-16T14:12:10Z and late begin/commit14:15:48Z; parent appends correction,
+not canonical rewrite. PORT_ONLY widgets/callbacks/text detail, native/physical/
+equipment/world-save parity unknown; no project/milestone completion.
+
+Verbatim preimages/disposition reviews/archive/RE-C259/; review-RE-C259-r1.md;
+receipt LAST reviews/transitions/RE-C259-r1-to-r2.json. Parent verifies bridge +
+verify-revision, aligns sole NEXT, revise NOT activate. No reporter input paths.
+LOOP/STOP/mode/owner/roles unchanged; only operator clears STOP; optional IDs
+retained, no user prerequisite. Existing history below remains verbatim.
+
+# 2026-11-16 — C258 CLOSED PARTIAL finalr3; C259 owned-item detail prepared
+
+THREE COMPLETED2062–2064 starts/reports retained, cycle3/10, final interval1/3
+at review_baseline2063/N3, seven unused ceiling starts; no failed/interrupted/
+late begin disclosed. Assignment requires final closure. Original acceptance
+1/2/3 PARTIAL at unchanged PORT_ONLY scope; r1/r2 superseded, not cycle closes.
+
+Schema17 earned guardian2896B/local same-window five-field+walker restore,
+actual retained journey-panel pixels, Load pre-raise callable restoration/
+snapshot/photo/choices/immediate retry supported.2064 four-line change finally
+adds immediate identical Save retry before Restart; successful bytes equal.
+Still SAME-process graphical reader with writer fallback, no distinct graphical
+PID/path/hash handoff, no retained full loaded/passive identity/entry/origin
+joins. Same-window restored interaction absent; reader2188 lacks explicit
+close/full-effect assertions. Save preimage same document, photo/choices
+unasserted; guardian-only refusals unexecuted; reader per-effect gates incomplete.
+No product persistence defect inferred. Evidence2064 next-day00:30Z conflicts
+with11:25Z start/11:28Z commit/dispatch, not observed runtime chronology.
+
+Reviewer read original/final acceptance, source/commitd2a4a829e, inherited2063
+document/boundary/actual PNG; supplied2064 run contains report.md only.
+Canonical body hashes and byte-identical final plan/reports/global/actions
+archives checked before replacement/reset. Parent gated5/5 53.758s;
+combined15 collected/4 UI skips/11 executed OK72.561s. Reviewer no runtime/
+tests/builds/agents/git mutation. PORT_ONLY calculated checkpoints/widgets/
+callbacks and Inventory/Journal text; native/physical-input/world-save parity
+UNKNOWN, full suite unrun, optimization UNMEASURED. No whole milestone/project
+completion. C255/C256/C257 COMPLETED, C254 PARTIAL/frozen unchanged.
+
+C258 proof gaps frozen, no renamed finalizer. C259 r1/G3/N4 is NEW actual
+earned-bracelet selection and readable packaged detail in the shared journey.
+Reuse current-owner _inventory_rows/print_inventory/print_item_detail and SAME
+session, not older parent-viewer binding; actual farewell earns1019. Prepare
+complete readable supported detail, retain current interaction/travel/Journal,
+Restart invalidates stale selection and fresh16546 plays. One reached detail
+source refusal/exact restoration/immediate retry; stale callback cannot inspect
+removed/foreign owner. No new equipment/use/trade, resolver, positive fixture,
+quest/edge/world schema or native inventory selection claim. Read-only legacy
+leads remain nonauthoritative.
+
+C259 baseline/review_baseline2064; next2065, review by2068 before2069, N maximum
+not quota, hard max10. Final review reviews/review-RE-C258-r3-close.md;
+verbatim archives/closure/reporter-inputs under reviews/archive/RE-C258.
+Receipt LAST: reviews/transitions/RE-C258-r3-to-RE-C259.receipt.json.
+Parent verifies bridge + verify-transition, aligns STATE, activate NOT revise,
+then ONE verified C258 reporter before C259 substantive start. No user-only
+prerequisite; optional IDs retained. LOOP/STOP/mode/owner/roles/sole OMP driver
+unchanged; only operator clears STOP. Prior history below remains verbatim.
+
+# 2026-11-16 — C258 OPEN r2 -> r3 after2063; SAME guardian persistence
+
+Decision revise_approach, not closure. BOTH COMPLETED2062/2063 starts/reports
+preserved at2/10/eight remaining ceiling starts; no failed/interrupted/late
+begin disclosed. Baseline2061, review_baseline2063/N3, next2064/review by2066
+before2067. Original1/2/3 PARTIAL; acceptance unchanged; no reporter/reset.
+
+Useful gains: local passive five-field+walker assertions, actual journey-panel
+resume pixels438,520, guardian Load pre-raise callable restoration/old snapshot/
+photo/choices and immediate Load retry. Reader2188/offered control checks
+unchanged committed; Inventory/Journal/original Restart/fresh retained.
+Source/commit9a62f8709/document/boundary/actual PNG independently inspected.
+
+Remaining concrete gaps: reader367–379/499–509 still SAME-process second play()
+with process-local writer fallback, no distinct graphical PID/path/hash handoff.
+Passive/loaded states local only, full identity/entry/origin joins missing.
+Writer1049–1070 succeeds Save, faults over same bytes, then Restart; NO Save
+retry despite report/evidence2063 claim. Same-window restored interaction absent;
+reader explicit closed/full-effect assertion missing. New guardian predicates
+unexecuted; schema16 guards not guardian coverage. Reader actions/Entry/capture
+need existing fresh gates. No product defect presumed; preserve canonical
+claims and append corrections, never rewrite historical bodies/evidence.
+
+Finish SAME outcome with actual immutable writer/distinct graphical process,
+retained full installed states, both supported continuations/full effect,
+distinguishing old-target immediate Save retry/photo/choices, narrow guardian
+refusals, existing reader gates and retained CLI output. No proof framework,
+full suite/new world/quest/edge/occupancy hunt or one assertion per acquisition.
+Repeated bottleneck is failure to compare completion claim with actual call order.
+
+Canonical body hashes and byte-identical pre-revision archives checked. Parent
+gated5/5 53.627s; combined15 collected/4 UI skips/11 executed OK71.570s. Reviewer
+ran no runtime/tests/builds/agents/git mutation. Acquisition11:15Z; evidence23:55Z
+inconsistent recording metadata only. PORT_ONLY calculated widgets/callbacks,
+Inventory/Journal text; native/world-save UNKNOWN; full suite unrun; UNMEASURED.
+C255/C256/C257 COMPLETED, C254 PARTIAL/frozen; project_complete:false.
+
+Verbatim r2 preimages/disposition/completion under reviews/archive/RE-C258;
+review reviews/review-RE-C258-r2.md; ready revision receipt LAST:
+reviews/transitions/RE-C258-r2-to-r3.json. Parent verifies bridge and
+verify-revision, aligns STATE and revise NOT activate. No closed-cycle reporter.
+No user prerequisite; optional IDs retained. LOOP/STOP/mode/owner/roles/sole
+OMP driver unchanged; only operator clears STOP.
+
+# 2026-11-16 — C258 OPEN r1 -> r2 after2062; SAME guardian persistence
+
+Decision revise_approach, not closure. ONE COMPLETED2062 durable start/report
+preserved at cycle1/10; no failed/interrupted/late begin disclosed; nine ceiling
+starts remain. Baseline2061, new review_baseline2062/N3, next2063/review by2065
+before2066. Original1/2 PARTIAL and3 INCOMPLETE, no acceptance weakening.
+
+Schema17 earned guardian Save2896B/shared callers/same-window five-field+walker
+Load supported PORT_ONLY. Graphical reader calls a second play() in the SAME
+unittest process; lacks detached passive full progress join and restored
+interaction. Retained guardian-resume PNG shows parent rather than journey
+scene/status. Existing schema16 faults do not exercise new guardian edges.
+Reported CLI fresh-process smoke is not a graphical substitute; raw output
+not retained in supplied iteration run. Evidence23:20Z is inconsistent
+recording metadata, not11:03Z runtime chronology. Source/JSON/document/PNG read;
+canonical body hash and immutable archive identity verified. Parent reports
+gated5/5 52.945s, combined15/4 UI skips/11 executed OK71.005s; no reviewer rerun.
+
+Finish SAME outcome with earned same-document true graphical OS reader,
+PID/path/bytes/hash, passive detached five-field/identity/entry/XY/origin,
+actual target pixels, supported emitted continuation/no duplicate replay,
+Inventory/Journal/original empty Restart/fresh, reached guardian writer/load
+faults and immediate identical same-window retry plus changed narrow refusals.
+No synthetic positive checkpoint, framework, full-suite gate, new world schema,
+quest/edge/occupancy or previous-verdict promotion.
+
+Verbatim r1 plan/reports/global/actions and revision disposition under
+reviews/archive/RE-C258; review reviews/review-RE-C258-r1.md.
+Ready revision receipt LAST: reviews/transitions/RE-C258-r1-to-r2.json.
+Parent verifies bridge + verify-revision, aligns STATE then revise, NOT activate.
+NO cycle close, REPORTS reset or reporter; workflow status owned by default.
+C255/C256/C257 COMPLETED, C254 PARTIAL/frozen unchanged; PORT_ONLY calculated
+checkpoint/widgets/callbacks, native/world-save UNKNOWN, full suite unrun,
+UNMEASURED, project_complete:false. No user prerequisite; optional IDs retained.
+LOOP/STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
+
+# 2026-11-16 — C257 CLOSED COMPLETED finalr1; C258 durability prepared
+
+One COMPLETED2061 start/report, interval1/3, cycle1/10/nine unused ceiling
+starts; no failed/interrupted/late begin disclosed. Original finite acceptance
+1–3 supported PORT_ONLY: existing measured layout fixes supported Kotar/priest/
+guardian clipping, full visible body/speaker/replies, same route/progress/
+guardian3.0/Restart/fresh and existing staged refusal/retry. Actual source/
+commit4580f130b, focused layout test, route test, retained JSON and PNGs read.
+Five progress fields independently equal across earned/arrival/loaded/priest/
+pre-onward/onward; guardian adds only3.0; Restart all five empty. Focused test
+checks guardian source words/box, not arbitrary-token/native typography.
+
+Canonical body hash verified with CRLF/LF normalization; final plan/reports and
+global/actions byte-identical preimages archived before reset. Parent gated4/4
+40.990s; combined14 collected/3 UI skips/11 executed OK71.165s; layout1/1
+0.011s. Reviewer ran no runtime/tests/builds/agents/git mutation. Acquisition
+10:45:35.041385Z, idle1829.078–1854.640s; evidence22:10Z metadata only.
+Callbacks/widgets not physical input; Inventory/Journal text. Native/world-save
+UNKNOWN, full suite unrun, optimization UNMEASURED. C255/C256 COMPLETED and
+C254 PARTIAL/frozen unchanged; no whole milestone/project completion.
+
+NEW C258 r1/G5/N4 baseline/review_baseline2061, next2062/review by2065 before2066:
+durable earned closed post-guardian L1_1 checkpoint through shared ordinary CLI/
+graphical Save/Load/startup. Current Save rejects L1_1 and schema16 rejects
+guardian scalar3.0; exact progress/entry/XY/origin and strict source producers
+exist. Narrow versioned profile, retain schema16 compatibility/staged atomic
+publication. Actual graphical earned writer, same-document in-window Load and
+fresh-process graphical passive resume/continuation/Inventory/Journal/original
+Restart/fresh; shared CLI smoke. Finite changed-boundary faults/refusals only,
+no full suite/world-save/quest/edge/occupancy/proof-finalizer expansion.
+
+Review reviews/review-RE-C257-r1-close.md; closure/completion/reporter inputs
+under reviews/archive/RE-C257; ready receipt LAST:
+reviews/transitions/RE-C257-r1-to-RE-C258.receipt.json. Parent verifies bridge/
+transition, aligns STATE, activates, then ONE verified C257 reporter before
+next RE. NOT revise. No user-only prerequisite. LOOP/STOP/mode/owner/roles/
+sole OMP driver unchanged; only operator clears STOP. UA-C023-ATTACH optional/
+deferred; UA-OMO-VERSION fulfilled.
+
+# 2026-11-16 — C256 CLOSED COMPLETED finalr2; C257 readability prepared
+
+Two COMPLETED2059–2060 starts/reports, final interval1/3, cycle2/10/eight ceiling
+starts unused; no failed/interrupted/late begin disclosed. Original acceptance1–3
+supported at finite PORT_ONLY graphical explicit onward/guardian scope. R1
+revision is preserved; finalr2 plan/reports/global/actions archived byte-identically.
+Both canonical body hashes verified. Independent retained boundary joins ALL FIVE
+progress fields across earned/arrival/priest/pre-onward/onward; guardian offered2238
+adds exactly CryindgGuard_povtor3.0 and closes; other four fields equal. Destination
+entry36,60/dir5/438,544/origin3354,643, original empty Restart/fresh16546 retained.
+Actual stale-selection refusal and reached compose exact restoration/unchanged
+inspect-photo-choices/identical retry supported. Qualification: test loop asserts
+four carried fields, reviewer independently compared retained scalar as fifth;
+no stale-refusal PNG claimed,08b is compose refusal.
+
+Reviewer read actual source/commit329d0549f, JSON and three PNGs; no runtime/tests/
+builds/agents/git mutation. Acquisition10:31:36.840682Z, idle990.937–1016.437s;
+evidence21:30Z recording metadata only. Parent gated4/4 40.829s; combined13
+collected/3 UI skips/10 executed OK73.477s. PORT_ONLY widgets/callbacks, Inventory/
+Journal text; full suite unrun, optimization UNMEASURED, native/world-save UNKNOWN.
+C254 PARTIAL/frozen, C255 COMPLETED and all prior verdicts unchanged.
+
+NEW C257 r1/G6/N3 baseline/review_baseline2060, next2061/review by2063 before2064:
+fix visible guardian text clipping in the same shared graphical journey. Actual
+552px L1_1 frame receives fixed1010px overlay box. Reuse existing frame-measured
+overlay_dialogue/fit_to_content, _wrap_dialogue/ui_font and staged publication,
+actual view lines/speaker/current keys and frame dimensions. Complete supported
+Kotar/farewell/priest/guardian text and offered controls must be readable; same
+route/earned progress/guardian delta/Restart playable. No text truncation/new
+layout stack, quest/edge/schema hunt, native research or proof-only finalization.
+
+Review reviews/review-RE-C256-r2-close.md; archives/closure/verification and
+reporter-inputs.json under reviews/archive/RE-C256. Ready receipt LAST:
+reviews/transitions/RE-C256-r2-to-RE-C257.receipt.json. Parent bridge + transition
+verification, STATE alignment, activate then ONE verified C256 reporter before
+next substantive RE. No revise; no user prerequisite. LOOP/STOP/mode/owner/roles/
+sole OMP driver unchanged; only operator clears STOP. UA-C023-ATTACH optional/
+deferred, UA-OMO-VERSION fulfilled. No whole milestone/project completion.
+
+# 2026-11-16 — RE-C256 r1 review -> r2; SAME cycle OPEN at2059
+
+One COMPLETED2059 start/report preserved, cycle1/10, r1 interval1/4. Current
+selected-exit graphical route reaches L1_1 at438,544 and guardian Page2237,
+with exact endpoint owner/requests/diary/rows and scalar3.0. First handoff,
+Inventory/Journal and original empty Restart/fresh16546 remain supported.
+Reached compose refusal restores callable before raise, inspect/photo/choice
+identities unchanged, identical same-window selection retry plays.
+
+Original acceptance2's immediate-onward detached progress/entry identity is not
+retained: local onward_state overwritten at test789/816, boundary has status
+only. Original3 stale-selection refusal unexercised. Bind actual current command
+and offered guardian2238, retain immediate scene/Player/entry36,60/dir5/438,544
+and five-field equality; execute ONE stale prior-level script refusal without
+partial state/photo/choice change. Same outcome, not C254/C255 proof cleanup or
+a new quest/edge/schema cycle. No broad matrix or full-suite gate.
+
+R2/G4/N3 baseline2058/review_baseline2059, next2060/review by2062 before2063,
+hard max10. Verbatim preimages/revision disposition/verification under
+reviews/archive/RE-C256; canonical starts/reports unchanged, no REPORTS reset.
+Review reviews/review-RE-C256-r1.md; ready revision receipt LAST:
+reviews/transitions/RE-C256-r1-to-r2.json. Parent verifies bridge/revision,
+aligns STATE and revise, NOT activate. No closed-cycle reporter.
+
+Reviewer read source/retained JSON and three PNGs, no execution. Acquisition
+10:21:05.917144Z/idle360.109–385.5s; evidence20:45Z recording metadata only.
+Parent gated4/4 40.723s; combined13/3skip/10 executed OK71.522s. PORT_ONLY;
+callbacks/text, guardian text clips right; native/world-save UNKNOWN, full suite
+unrun, optimization UNMEASURED; project_complete:false. C255 COMPLETED/C254
+PARTIAL/frozen and all prior verdicts unchanged. No user-only blocker.
+LOOP/STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
+# Autonomous RE global plan (2026-11-16 — C255 CLOSED COMPLETED; C256 prepared)
+
+Finalr6, six COMPLETED2053–2058 starts preserved; interval1/3, cycle6/10, four
+unused ceiling starts. No failed/interrupted/late start disclosed. Original
+THREE acceptance groups supported PORT_ONLY: earned schema16 Save2871B, exact
+entry/XY/origin/full progress, empty original Restart; same-document same-window
+Load and distinct fitted same-process graphical resume with full joins/current
+priest/Inventory/Journal/fresh play; reached restored-callable writer/post-install
+reader faults and identical retries, immediate narrow refusals, unique explicit
+writer/reader orchestration and pre-root collision checks. Actual dead unlink
+removed at2058; correction2057 retained, canonical bodies unchanged.
+
+Final plan/reports and pre-close global/actions archived byte-identically; all
+six canonical body hashes verified using workflow strip normalization. Existing
+prepared verification independently rechecked, no previous empty completion
+accepted as role proof. Actual source and two retained PNGs inspected; no
+game/debugger/research/tests/build/agents/staging/commit. Acquisition
+runs/c255-acq-20261116T072110Z-18428-38600 at07:21:31.837440Z,
+idle12285.5–12307.453s; evidence20:15Z recording metadata only.
+Parent gated4/4 37.026s; combined13/3skip/10 executed OK70.583s; prior reader-alone
+1/1 33.940s. Full suite unrun; optimization UNMEASURED; no speedup claimed.
+
+NEW C256 r1/G4/N4 baseline/review_baseline2058, next2059/review by2062 before2063:
+explicit graphical selection of already supported L1_2->L1_1 edge and current
+guardian2238 close, carried progress plus CryindgGuard_povtor3.0, Inventory/
+Journal and original Restart/fresh Kotar. Reuse C252 mask/entry/scene/speaker/
+terminal contracts; current UI first-exit-only is the product gap. No new
+quest/edge research, landing workaround, schema/world-save expansion or proof
+finalizer. No optional user-action blocker.
+
+Review reviews/review-RE-C255-r6-close.md; immutable archives/closure and
+reviewer-completion-r6.json under reviews/archive/RE-C255; ready receipt LAST:
+reviews/transitions/RE-C255-r6-to-RE-C256.receipt.json. Parent verifies bridge and
+transition, aligns factual STATE, activates then waits for ONE C255 reporter
+before new RE. Reporter inputs reviews/archive/RE-C255/reporter-inputs.json.
+LOOP/STOP/mode/owner/roles/sole OMP driver unchanged; operator alone clears STOP.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
+
+PORT_ONLY widgets/callbacks/text/same-process second invocation. Fresh overlay
+right-side text clipping visible, not layout parity. Native landing/collision/
+timing/audio/world-save UNKNOWN. C248 PARTIAL1/3,UNMET2; C252 PORT_ONLY; C253
+BLOCKED; C254 PARTIAL/frozen (detached sink liveness/counter reset) unchanged.
+G5/whole milestones remain PARTIAL; project_complete:false.
+
+# Autonomous RE global plan (2026-11-16 — C255 OPEN, r5 -> r6)
+
+REVISE_APPROACH; SAME earned graphical persistence outcome. FIVE COMPLETED
+2053–2057 starts/reports preserved verbatim; no failed/interrupted/late start
+disclosed. Baseline2052; r5 interval1/3; r6/G5/N3 review_baseline2057,
+next2058/review by2060 before2061, cycle5/10/five ceiling starts remain.
+No close/reset/reporter; C254 PARTIAL/frozen, earlier verdicts unchanged.
+
+R5 explicit reader->writer orchestration fixes alphabetical dependency; reader
+alone reported1/1 33.940s. Pre-root writer collision checks405–411 fixed; fresh
+unique acquisition accepted. Full Save2871B/explicit output byte-identical
+SHA0401d1cc...b56c, five-field/walker joins, empty Restarts, fitted pixels,
+writer/post-install retry and immediate each-action refusals retained.
+
+Correction2057: claimed dead unlink removal FALSE; actual565–566 retains
+unreachable if-exists/os.unlink after assertFalse563 on the unique acquisition
+path, not observed canonical deletion. Finish that explicit cleanup and reconcile
+claim; no new desktop drive/broad suite for source-only dead-code removal.
+No new framework/proof matrix/native parity/C254 finalizer.
+
+Read explicit AGENTS/workflow/live state/plan/reports/status/evidence/source;
+artifact joins and two retained PNGs inspected. No tests/game/research/build/
+agents/staging/commit. Parent gated4/4 37.143s, combined13/3skip/10 OK70.380s.
+Acquisition07:12:17.661116Z, idle11731.328–11753.266s; evidence19:45Z recording
+metadata only. PORT_ONLY callbacks/text/same-process second play(), native/world
+parity UNKNOWN, full suite unrun, UNMEASURED, project_complete:false.
+
+Review reviews/review-RE-C255-r5.md; verbatim r5 archives/preimages/disposition/
+reviewer-verification-r5.json; ready receipt reviews/transitions/RE-C255-r5-to-r6.json
+LAST. Parent verifies bridge+revision, appends factual correction2057/aligns
+STATE full history/lessons/sole NEXT, revise NOT activate. No reporter/user-only
+prerequisite; UA-C023-ATTACH optional, UA-OMO-VERSION fulfilled. LOOP/STOP/mode/
+owner/roles/sole OMP driver unchanged; operator alone clears STOP.
+
+# Autonomous RE global plan (2026-11-16 — C255 OPEN, r4 -> r5)
+
+REVISE_APPROACH; SAME earned graphical persistence outcome. FOUR COMPLETED
+2053–2056 starts/reports retained verbatim; no failed/interrupted/late start
+disclosed. Baseline2052; r4 interval1/3. R5/G5/N3 review_baseline2056,
+next2057/review by2059 before2060, cycle4/10/six ceiling starts remain.
+No close/reset/reporter. C254 PARTIAL/frozen; all earlier verdicts unchanged.
+
+Unique r4 acquisition runs/c255-acq-20261116T070213Z-20156-371700 accepted.
+Both schema16 documents2871B SHA0401d1cc...b56c byte-identical; independent
+earned/arrival/loaded/priest/passive five-field joins, walker, empty Restarts,
+destination/fresh pixels and explicit Save supported. Immediate EACH open-page
+refusal/session/photo/choices/no-file, invalid-profile identities/{} bytes/exact
+reason, writer path gates and exact writer/post-install retry retained.
+
+Correction2056: test_zz reader still depends on alphabetical writer execution
+and allocates a missing implicit pair alone. Writer collision assert555–556 is
+AFTER desktop effects; unreachable unlink558–559 remains, not observed canonical
+overwrite. Finish ONE explicit paired lifecycle and pre-effect collision refusal
+using existing unittest structure; no generic framework/new schema/C254 finalizer.
+
+Parent gated4/4 37.235s; combined13 collected/3 UI skips/10 executed OK70.544s.
+Reviewer reran none; read-only artifact/source/hash joins and two PNGs inspected.
+Acquisition07:02:34.809591Z, idle11148.437–11170.406s; evidence19:00Z recording
+metadata, not acquisition. PORT_ONLY callbacks/widgets/text, second play() same
+process, native/world-save UNKNOWN, full suite unrun, UNMEASURED, project_complete:false.
+
+Review reviews/review-RE-C255-r4.md; verbatim r4 archives/preimages/disposition and
+reviewer-verification-r4.json under reviews/archive/RE-C255/. Ready revision LAST:
+reviews/transitions/RE-C255-r4-to-r5.json. Parent verifies bridge+revision, appends
+factual correction2056/aligns sole STATE/NEXT/full lessons, revise NOT activate.
+No reporter. No user-only prerequisite; UA-C023-ATTACH optional, UA-OMO-VERSION
+fulfilled. LOOP/STOP/mode/owner/roles/sole OMP driver unchanged; operator clears STOP.
+
+# Autonomous RE global plan (2026-11-16 — C255 OPEN, r3 -> r4)
+
+REVISE_APPROACH; SAME earned graphical persistence outcome. THREE COMPLETED
+2053–2055 starts/reports retained verbatim; no failed/interrupted/late start
+disclosed. Baseline2052; r3 interval1/3. R4/G5/N3 review_baseline2055,
+next2056/review by2058 before2059, cycle3/10/seven ceiling starts remain.
+No cycle close/reset/reporter; C254 PARTIAL/frozen and earlier verdicts unchanged.
+
+Schema16 UI Save2871B and explicit resume output byte-identical SHA0401d1cc...b56c.
+Exact entry309,51/dir3/XY3714,463/origin3354,643; full earned/arrival/loaded/priest
+five-field and reader passive/post-priest five-field/walker joins independently
+match; both Restarts empty. Actual destination PNG shows explicit path/Save and
+fitted controls. Priest568/Inventory1019/Journal482-child483/date/fresh16546 work.
+Resume focus/entry/reply/capture gates repaired. Writer/post-install Load callable
+restore BEFORE raise and identical retry retained. Narrow open-page Save/Load
+and invalid-profile Load actually invoked at consumer scope.
+
+Correction2055: fixed r3 paths/test-order reader and canonical unlink546/664
+are NOT unique acquisition; another run overwrites documents/boundaries/PNGs.
+Writer path edits662–663 precede next gate666. Invalid-profile asserts state/
+{} bytes, not old photo/choice identity or exact profile reason; open-page
+preservation measured jointly after both actions. 05-refused PNG is exit fault,
+not invalid-profile evidence. Finish these existing boundaries together BEFORE
+drive using one fresh explicit pair/existing lifecycle, gate before effects,
+immediate finite refusal assertions. No new framework/subsystem/C254 finalizer.
+
+Reviewer read explicit AGENTS/workflow/live headers/plans/status/evidence2055/
+actual callers/consumer routes/artifacts; viewed three PNGs; workflow status and
+read-only joins only. No game/tests/build/research/agents/staging/commit. Parent
+reports4/4 36.863s; combined13/3skip/10 OK71.199s. Acquisition06:49:56.409572Z,
+idle10390.219–10412.0s; evidence18:00Z recording metadata. PORT_ONLY/callbacks/
+text panels/same-process second invocation; native/world-save UNKNOWN; full
+suite unrun; UNMEASURED; project_complete:false.
+
+Review reviews/review-RE-C255-r3.md; verbatim preimages/recovery/disposition/
+reviewer-verification-r3.json under reviews/archive/RE-C255 and transitions.
+Ready revision LAST reviews/transitions/RE-C255-r3-to-r4.json. Parent verifies
+bridge+verify-revision, appends correction2055/aligns STATE all history/lessons/
+sole NEXT, revise NOT activate. No reporter. LOOP unchanged; no STATE/status/
+RESULTS/code/evidence edits. No user-only prerequisite; UA-C023-ATTACH optional,
+UA-OMO-VERSION fulfilled; STOP/mode/owner/roles/sole OMP driver unchanged.
+
+# Autonomous RE global plan (2026-11-16 — C255 OPEN, r2 -> r3)
+
+REVISE_APPROACH; SAME earned graphical persistence outcome. TWO COMPLETED2053–2054
+starts/reports preserved verbatim; no failed/interrupted/late start disclosed.
+Baseline2052; r2 review_baseline2053/N3 interval1/3; r3 review_baseline2054/N3,
+next2055/review by2057 before2058. Cycle2/10/eight ceiling starts remain.
+No close/reset/new cycle/reporter; C254 PARTIAL/frozen and prior verdicts unchanged.
+
+Full same-window earned/arrival/loaded/priest and distinct same-process play()
+passive/post-priest five-field/walker joins independently match. Save2871B
+SHA0401d1cc...b56c has entry309,51/dir3/3714,463/origin3354,643. Empty Restarts,
+reachable fitted path/action rows and actual destination-panel PNG repaired.
+Journal shows482/483/date11.05.1124; widgets/text not physical/native panels.
+Reached writer os.replace and post-install compose restore exact callable
+BEFORE raise; finite authority/document and load photo/choices preserved,
+identical retry plays. Finite Load rollback now includes identity/absent origin.
+
+Correction2054: EVERY-action safety claim unsupported. Resume243–244 Toplevel
+lift/focus,271–272 entry mutations and282 offered priest reply lack fresh gates;
+named buttons/capture are gated. Panel5417 ignores explicit checkpoint_path
+despite main forwarding it. Narrow open-page Save/Load and invalid-profile UI
+refusals still absent. Fixed per-revision paths/unlink619 risk retained reruns.
+These are SAME remaining caller/safety/refusal contract, not new subsystem
+prerequisites. Gate BEFORE drive; honor explicit destination and actual Save;
+narrow UI refusal/preservation/onward play; unique explicitly paired acquisition
+with current full progress/pixels preserved. No generic proof/C254 finalizer,
+schema/evaluator/frontend/quest/native-world hunt or acceptance weakening.
+
+Reviewer read AGENTS/workflow/state/LOOP/plans/status/evidence2054/commit63f785d/
+actual code/tests/artifacts and viewed three PNGs; no game/tests/build/research/
+agents/staging/commit. Parent reports4/4 36.567s, combined13/3skip/10 OK69.763s.
+Acquisition06:36:22.440077Z, idle9576.469–9598.016s; evidence17:10Z recording only.
+PORT_ONLY; same-process distinct invocation not main argv/separate OS reader;
+native/world-save parity UNKNOWN; full suite unrun, UNMEASURED, project_complete:false.
+
+Review reviews/review-RE-C255-r2.md; verbatim preimages/disposition/mechanical
+joins under reviews/archive/RE-C255/. Ready revision LAST
+reviews/transitions/RE-C255-r2-to-r3.json. Parent verifies bridge+verify-revision,
+appends correction2054/aligns STATE full history/lessons/sole NEXT, revise NOT
+activate; no reporter. LOOP unchanged; no reviewer STATE/status/RESULTS/code/
+evidence edits. No user-only prerequisite; UA-C023-ATTACH optional/deferred,
+UA-OMO-VERSION fulfilled; STOP/mode/owner/roles/sole OMP driver unchanged.
+
+# Autonomous RE global plan (2026-11-16 — C255 OPEN, r1 -> r2)
+
+REVISE_APPROACH; SAME earned graphical persistence outcome. ONE COMPLETED2053
+start/report preserved verbatim; no failed/interrupted/late start disclosed.
+Baseline2052; old review_baseline2052/N4 interval1/4; r2 review_baseline2053/N3,
+next2054/review by2056 before2057. Cycle1/10/nine ceiling starts remain.
+No close/reset/new cycle/reporter; C254 partial/frozen and prior verdicts unchanged.
+
+Reviewer read actual callers/committed patch/tests/schema16/boundaries and viewed
+five PNGs; no game/research/tests/builds/agents/commit. UI Save2871B SHA0401d1cc
+...b56c matches exact entry309,51/dir3/3714,463/origin3354,643. All five complete
+earned/arrival/loaded/priest fields independently joined; Restart-after-save empty.
+Distinct play() shares Python process and starts saved XY/plays onward, but full
+passive reader progress absent; later owner repr/root key/count not full join.
+Actual resume PNG is obscuring PARENT viewer, not destination. Save/priest/
+Inventory PNGs show new controls overflow fixed900x780; callbacks reach clipped
+speaker/Inventory/Journal/Restart widgets. Existing new mocks restore AFTER
+raise; before-raise exact restoration/load-presentation envelope incomplete.
+Resume lacks subsequent per-action focus/capture/control gates. Narrow admitted
+open-page/profile refusals unproved. Source-only finite rollback risks:
+area_key omitted, absent _journey_origin_start restored as None.
+
+R2 keeps SAME consumer: fit reachable controls, safe finite Load preparation,
+current writer -> empty Restart/Load -> SAME-document visible distinct graphical
+resume/full passive and priest-close progress/Inventory/Journal/Restart/fresh16546.
+Exact before-raise writer/read wrappers/immediate identical UI retry, narrow
+refusals and existing per-action safety gates; no generic proof matrix/C254
+finalizer/new schema/evaluator/quest/frontend. Unique acquisition paths, no
+canonical unlink/overwrite or missing-document skip/stale paired reader.
+
+Parent reports gated4/4 36.040s; combined13 collected/3 skips/10 executed70.568s;
+reviewer reran none. Save acquired06:22:09.761347Z; evidence16:15Z recording only.
+PORT_ONLY/callbacks not physical input/text panels, UNMEASURED/full suite unrun,
+native/world-save parity UNKNOWN, project_complete:false.
+
+Review reviews/review-RE-C255-r1.md; verified verbatim preimages/disposition/
+reviewer-verification-r1.json under reviews/archive/RE-C255/. Revision receipt
+LAST RE-C255-r1-to-r2.json. Parent verifies bridge + verify-revision, aligns
+STATE2053/history/lessons/sole NEXT, revise NOT activate; no reporter. LOOP
+unchanged, no reviewer STATE/status/RESULTS/implementation/evidence edits.
+No user-only prerequisite; UA-C023-ATTACH optional, UA-OMO-VERSION fulfilled.
+STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
+
+# Autonomous RE global plan (2026-11-16 — C254 CLOSED PARTIAL -> C255)
+
+C254 finalr10 closed PARTIAL at2052/hard ceiling10. All ten COMPLETED2043–2052
+starts/canonical reports retained verbatim; late2043/2051 disclosed; no failed/
+interrupted IDs. Baseline2042; final review_baseline2051/N1, interval1/1, zero
+unused ceiling starts. Original1/2 and substantive3 supported PORT_ONLY;4 partial.
+No extension, rename/reset or old-proof successor.
+
+R14 pixels/control refusal/priest/Journal independently viewed. All five full
+earned/arrival/priest-close fields, exit-refusal state equality and original
+empty Restart mechanically joined. Acquired05:58:26.735038Z, idle7304.672–7322.281s;
+evidence15:00Z recording only, expected source literals not consumed bytes.
+Parent reports3/3 20.832s and12 collected/2 skipped/10 executed70.994s; no reviewer
+game/research/tests/build/agents/staging/commit or retained raw lifecycle argv.
+
+Dead cleanup/direct collection repaired; counting action/capture patches added.
+Setup asserts zero before manual calls and registered cleanup destroys exact root.
+Child73–78 constructs new detached sinks after patch exit, resets action/capture
+BEFORE final print/any/parent check. Setup139–144 invokes detached local functions
+after patch exit. INSTALLED-sink liveness unproved;2052 broader claim unsupported.
+Append correction, never rewrite canonical reports/evidence or promote criterion4.
+Harness cleanup not product try/finally; mocked STOP not real operator activity;
+finite callback/model scope, text panels, native parity UNKNOWN, UNMEASURED.
+
+Repeated proof overclaims consumed ten starts; freeze C254 verdict/artifacts.
+NEW C255 r1/G5/N4 at baseline/review_baseline2052, next2053/review by2056 before2057:
+graphical journey Save/Load + distinct Tk --resume-checkpoint consume SAME
+UI-earned schema16 arrival, restore scene/Player/all progress, play priest and
+original Restart/fresh Kotar. C251 codec/producers and C254 shared authority exist;
+panel lacks controls/always creates fresh; l1_3 resume still uses old Kotar path.
+Clean actual caller cutover, no new schema/evaluator/seed or proof-only finalizer.
+New reached writer/read refusals and immediate identical UI retry, focused checks/
+actual pixels only; no broad suite or native world-save claim.
+
+Review reviews/review-RE-C254-r10-close.md; final verbatim archives/closure and
+reviewer-verification-r10.json under reviews/archive/RE-C254/. Ready receipt LAST
+RE-C254-r10-to-RE-C255.receipt.json; parent verifies bridge/transition, retains
+STATE2052/history/lessons, aligns sole NEXT, activates, waits for ONE verified C254
+closed-cycle reporter BEFORE successor RE. LOOP unchanged; STATE/status/RESULTS/
+implementation/evidence untouched by reviewer. No user prerequisite, UA-C023-ATTACH
+optional, UA-OMO-VERSION fulfilled. STOP/mode/owner/roles/sole driver unchanged.
+C248/C252/C253/earlier verdicts unchanged; project_complete:false.
+
+# Autonomous RE global plan (2026-11-16 — C254 OPEN, r9 -> r10)
+
+REVISE_APPROACH; SAME graphical earned-journey outcome; no close/reporter/reset.
+Nine COMPLETED2043–2051 retained; late2043/2051 disclosed; no failed/interrupted
+IDs. Final r9 interval1/2; cycle9/10, ONE ceiling start remains. Baseline2042;
+r10 review_baseline2051/N1; next2052, mandatory final review before2053.
+At10 starts close honestly; no extension/reset/rename/proof-only successor.
+
+R13 route/callers/control refusal/retained callback/exit recovery/Restart remain
+PORT_ONLY supported. Reviewer viewed refusal/priest/Journal, joined all five
+earned/arrival/priest-close fields, exit-refusal equality and original empty
+Restart. Acquired05:48:11.516627Z, idle6689.312–6707.047s; evidence14:25Z is
+recording time, literals not consumed-byte identities. Parent reports3/3 20.952s
+and12 collected/2 skipped 70.647s; no retained argv/raw lifecycle output.
+No reviewer game/tests/build/research/agents/commit.
+
+Accept child-isolated actual-play mocked-STOP refusal via shared gated factory,
+six zero root_requests/roots/focus/state/mainloop/Toplevel counters, real-root
+setup OSError/registered exact-root destruction and obsolete in-process test
+removal. Original1/2 and substantive3 supported; criterion4 incomplete:
+no actual action/capture sinks, product start-frame output precedes mainloop;
+dead cleanup_root206–211 remains; direct unittest.main precedes refusal class.
+Broader no-effects claim is source inference. Finish these specific repairs
+together in2052, actual finite sinks/safe liveness/direct entry last/compact
+record, narrow checks once. Reuse r13 gameplay unless affected; new directory
+if needed. No real STOP/activity mutation, live-refusal retry, matrix, broad
+suite, product lifecycle rewrite or new gameplay/source hunt.
+
+Append2051 correction; preserve canonical reports/evidence/reviewed runs and
+prior corrections/late-start/overwrite disclosures. Harness cleanup only,
+finite model/callback scope, text panels/physical-input/native parity unclaimed;
+full suite unrun; UNMEASURED; project_complete:false. Nine starts/repeated proof
+overclaims are the bottleneck, not gameplay inputs. C248/C252/C253 unchanged.
+Review reviews/review-RE-C254-r9.md; r9 verbatim preimages/revision9-closure.json
+under reviews/archive/RE-C254/. Receipt LAST RE-C254-r9-to-r10.json; parent bridge/
+verify-revision, STATE2051/history/lessons/sole NEXT alignment, revise NOT activate.
+LOOP/status/other owners unchanged. No user prerequisite; UA-C023-ATTACH optional,
+UA-OMO-VERSION fulfilled. STOP/mode/owner/roles/sole driver unchanged.
+
+# Autonomous RE global plan (2026-11-16 — C254 OPEN, r8 -> r9)
+
+REVISE_APPROACH; SAME graphical earned-journey outcome, no close/reporter/reset.
+Eight COMPLETED2043–2050 retained; late2043 disclosed, no failed/interrupted IDs;
+final r8 interval1/3, cycle8/10, two ceiling starts remain.
+Baseline2042; r9 review_baseline2050/N2, next2051/review by2052 before2053.
+
+R11 route/callers/control refusal/retained callback/exit recovery/Restart remain
+supported PORT_ONLY. Reviewer viewed refusal/priest/Journal; exact five-field
+earned/arrival/priest joins, exit-refusal equality, original empty Restart checked.
+Parent gated4/4 20.722s +13/13 69.111s includes FOUR default skips. No reviewer
+tests/game/build/research. Full suite unrun; native parity UNKNOWN; UNMEASURED.
+Shared constructor, root/focus/state gates/immediate registration, actual named
+mocked-STOP launch refusal with zero root/focus/state, registered unittest cleanup
+destroying exact real root after setup OSError accepted. No need to repeat.
+
+Criterion4 still incomplete: no downstream mainloop/action/capture observers;
+zero-root counts/destruction do not prove downstream absence. Deterministic
+refusal live-class-skipped. Old helper probe STILL collected and creates root/
+withdraw without registration, contrary to2050 removal claim; dead local helper
+remains. Retire old/dead code; ONE envelope. Move actual-play mocked refusal
+outside live gate, observe finite downstream effects in both existing lifecycle
+cases; retain compact result/narrow checks. No matrix/new gameplay/STOP/activity
+mutation/live-refusal retry. Preserve real-root gates. Reuse r11 unless affected;
+new directory if rerun. Harness cleanup not product try/finally.
+
+R11 acquired05:37:27Z vs evidence13:45Z; source literals not consumed bytes.
+Finite model/callback scope; prior corrections/late/overwrite disclosures retained.
+Repeated proof overclaims/reviews are bottleneck, not gameplay input producers.
+At ten starts close honestly, no rename/reset/proof successor. Review
+reviews/review-RE-C254-r8.md; verbatim r8 preimages/revision8-closure.json under
+reviews/archive/RE-C254/. Ready receipt LAST RE-C254-r8-to-r9.json. Parent bridge/
+verify-revision, STATE2050/history/lessons/sole NEXT alignment, revise NOT activate.
+No reporter. LOOP/status/other owners unchanged. C248/C252/C253 unchanged;
+project/milestones incomplete; no user prerequisite. UA-C023-ATTACH optional,
+UA-OMO-VERSION fulfilled; STOP/mode/owner/roles/sole driver unchanged.
+
+# Autonomous RE global plan (2026-11-16 — C254 OPEN, r7 -> r8)
+
+REVISE_APPROACH; SAME graphical earned-journey outcome, no close/reporter/reset.
+Seven COMPLETED2043–2049 retained; late2043 disclosed, no failed/interrupted IDs;
+final r7 interval1/3, cycle7/10, three ceiling starts remain.
+Baseline2042; r8 review_baseline2049/N3, next2050/review by2052 before2053.
+
+Actual fitted zoom/state and focus are freshly gated; cleanup registration is
+immediate. R10 gameplay/callers/control refusal/retained offered play/recovery
+supported PORT_ONLY. Reviewer viewed refusal/priest/Journal and joined five-field
+earned/arrival/priest states, exit-refusal equality and original empty Restart.
+Parent gated2/2 17.841s +11/11 69.659s/two default UI skips. No reviewer tests/
+game/build/research. Acceptance1/2 and substantive3 supported;4 still PARTIAL.
+
+New probe exercises separate gate and cleanup helpers, not actual fitted launch
+refusal/registered cleanup after setup exception. Tk import PRECEDES mocked
+refusal, then caught helper rejection is followed by a separate real root; no
+observing sinks. Direct helper destroy after withdraw has no setup exception/
+registered cleanup dispatch. Append2049 correction; preserve canonical bodies.
+Finish those SAME two lifecycle observations together using actual envelope,
+zero effects/no continuation in isolated refused invocation and registered cleanup
+after bounded post-root exception. No live STOP/activity mutation/retry, matrix,
+new gameplay or proof-only cycle. Register any new root cleanup before withdraw.
+Reuse r10 gameplay, narrow checks, new directory only if affected.
+
+Seven starts and optimistic closure requests are operational bottleneck; ceiling10
+remains. R10 acquired05:27:59Z vs evidence13:05Z; source expectations not consumed
+bytes. Preserve r10/r9/r7/current r3, earlier corrections/late/overwrite disclosures.
+Review reviews/review-RE-C254-r7.md; verbatim r7 preimages and revision7-closure
+cycle_closed:false under reviews/archive/RE-C254/. Ready receipt LAST
+reviews/transitions/RE-C254-r7-to-r8.json. Parent verifies bridge/verify-revision,
+aligns STATE2049/history/lessons/sole NEXT, then revise NOT activate. No reporter.
+LOOP/status/other owners untouched. C248/C252/C253/prior verdicts unchanged;
+no milestone/project complete, no user prerequisite. UA-C023-ATTACH optional,
+UA-OMO-VERSION fulfilled. STOP/mode/owner/roles/sole driver unchanged; only
+operator clears STOP. Native parity UNKNOWN; PORT_ONLY; UNMEASURED.
+
+# Autonomous RE global plan (2026-11-16 — C254 OPEN, r6 -> r7)
+
+REVISE_APPROACH; SAME graphical earned-journey outcome, no close/reporter/reset.
+Six COMPLETED2043–2048 retained; late2043 disclosed, no failed/interrupted IDs;
+final r6 interval1/3, cycle6/10, four ceiling starts remain.
+Baseline2042; r7 review_baseline2048/N3, next2049/review by2051 before2052.
+
+R6 restores actual Button before raise, brackets affected projection/Player and
+plays retained offered callback16546->12711. Immediate cleanup registration and
+fresh final-focus gate structurally repaired. Reviewer viewed r9 refusal/priest/
+Journal pixels; five-field earned/arrival/priest joins, exit refusal equality
+and Restart empty/original/fresh16546 mechanically checked. Parent Tk1/1
+17.943s +10/10 69.610s/default UI skip; no reviewer game/tests/build/research.
+Acceptance1/2 and substantive3 supported PORT_ONLY;4 still PARTIAL.
+
+Finish SAME original envelope: actual zoom remains ungated; deterministic
+pre-effect refusal and separate setup-failure root cleanup explicitly unexecuted.
+Gate zoom; observe ONE terminal refusal with no side effects/continued action,
+ONE post-root/pre-mainloop failure with actual root destruction. No operator
+STOP/owner/activity mutation, no live-refusal retry or general matrix/framework.
+Reuse r9 gameplay acceptance; narrow checks, new directory only if route affected.
+Repeated premature closure requests, not missing gameplay inputs, are the
+operational bottleneck. Source restore is not independent at-catch assertion;
+model bracket is finite projection; old same-page redraw replaced by old-callback
+play. R9 acquisition05:20:28Z vs evidence12:30Z recording; expected source literals
+not consumed-byte proof. Preserve canonical bodies/r9/r7/r3/prior corrections.
+
+Review reviews/review-RE-C254-r6.md; verbatim r6 preimages and revision6-closure
+cycle_closed:false under reviews/archive/RE-C254/. Ready receipt LAST
+reviews/transitions/RE-C254-r6-to-r7.json. Parent verifies bridge/verify-revision,
+aligns STATE2048/full history/lessons/sole NEXT, then revise NOT activate.
+No reporter. LOOP/status/other owners untouched. C248/C252/C253/prior verdicts
+unchanged; no milestone/project complete, no user-only prerequisite.
+UA-C023-ATTACH optional; UA-OMO-VERSION fulfilled. STOP/mode/owner/roles/
+sole driver unchanged; operator clears STOP. Native parity UNKNOWN; PORT_ONLY;
+optimization UNMEASURED.
+
+# Autonomous RE global plan (2026-11-16 — C254 OPEN, r5 -> r6)
+
+REVISE_APPROACH; SAME graphical earned-journey outcome, no close/reporter/reset.
+Five COMPLETED2043–2047 preserved; late2043 disclosed, no failed/interrupted
+IDs; final r5 interval1/3, cycle5/10, five ceiling starts remain.
+Baseline2042; r6 review_baseline2047/N3, next2048/review by2050 before2051.
+
+Actual HUD/sink/W/clock observations, reached nonempty Button-preparation
+refusal, pre-root gate and new r7 trial acquired. Reviewer viewed r7 refusal/
+priest/Journal pixels and checked five-field earned/arrival/priest joins,
+exit-refusal state equality and Restart null diary/empty rows. Parent Tk1/1
+21.143s +10/10 73.883s/default UI skip. No reviewer game/tests/build/research.
+
+Original acceptance1/2 supported PORT_ONLY;3/4 partial. ONE remaining ordinary
+acceptance boundary: cleanup still starts in fake_mainloop after fallible play
+setup, not at root creation; focus after setup lacks fresh gate. Deterministic
+pre-effect refusal/terminal cleanup unobserved. Button fault merely disarms,
+context restores constructor AFTER caught refusal; no model bracket or old
+offered callback play before redraw. Finish those existing requirements, not
+new source hunts, fault matrices or proof-only successors. Narrow consumer
+check/held fitted route in a new directory after repairs. Preserve r7/current
+r3, canonical reports/evidence and all previous overwrite/late disclosures.
+Append2047 corrections; expected literals/11:55Z recording time are not
+consumed-byte/acquisition evidence (r7 boundary05:11:56Z). UNMEASURED.
+
+Review reviews/review-RE-C254-r5.md; verbatim r5 plan/reports/global/actions
+archived before edits; revision5-closure.json cycle_closed:false. Ready receipt
+LAST reviews/transitions/RE-C254-r5-to-r6.json. Parent verifies bridge and
+verify-revision, aligns STATE2047/full history/lesson high-water/sole NEXT,
+then revise NOT activate. No reporter. LOOP unchanged. C248/C252/C253/prior
+verdicts unchanged; no milestone/project completion or user-only prerequisite.
+UA-C023-ATTACH optional, UA-OMO-VERSION fulfilled. STOP/mode/owner/roles/sole
+driver unchanged; operator clears STOP. Native parity UNKNOWN; PORT_ONLY.
+
+# Autonomous RE global plan (2026-11-16 — C254 OPEN, r4 -> r5)
+
+REVISE_APPROACH; SAME graphical earned-journey outcome, no close/reporter/reset.
+Four COMPLETED2043–2046 preserved; late2043 disclosed, no failed/interrupted
+IDs; final r4 interval1/3, cycle4/10, six ceiling starts remain.
+Baseline2042; r5 review_baseline2046/N3, next2047/review by2049 before2050.
+
+R4 actual HUD admission/old sink/clock scheduling guards and detached reply
+construction supported by source. Retained pixels and five-field joins show
+farewell/L1_2/priest/Inventory/Journal/Restart, early-compose recovery PORT_ONLY.
+Parent Tk1/1 17.169s +10/10 68.930s/default UI skip; reviewer no reruns.
+
+One remaining original acceptance-harness boundary: actual HUD/Player/tick
+callers and reached preparation failure with NONEMPTY offered controls absent.
+Fresh control gate still follows root creation/focus, cleanup registered after
+fallible operations; entry writes ungated. Repair existing root-to-cleanup
+envelope BEFORE another trial, then one held fitted route/new directory and
+narrow consumer checks. No new product subsystem/framework/full-world census.
+
+Current r3 boundary05:01:23Z/idle3882.359–3899.484 replaced reviewed04:51:43Z
+bytes; preserve current artifacts, never fabricate restoration. Expected source
+literals/recording timestamps are not consumed-byte/acquisition proof.
+Append canonical2046 corrections; preserve all start/report/evidence bodies.
+Native parity UNKNOWN; PORT_ONLY; UNMEASURED; project_complete:false.
+C248/C252/C253/earlier verdicts unchanged; no milestone complete.
+
+Review reviews/review-RE-C254-r4.md; r4 plan/REPORTS/global/actions archived
+verbatim before replacements under reviews/archive/RE-C254/; disposition
+revision4-closure.json cycle_closed:false. Recovery precedes edits; ready
+receipt LAST reviews/transitions/RE-C254-r4-to-r5.json. Parent verifies bridge
+and verify-revision, aligns factual STATE2046/sole NEXT/history/lesson high-water,
+then revise NOT activate. No reporter. LOOP unchanged. No user-only prerequisite;
+UA-C023-ATTACH optional, UA-OMO-VERSION fulfilled. STOP/mode/owner/roles/driver
+unchanged; only operator clears STOP.
+
+# Autonomous RE global plan (2026-11-16 — C254 OPEN, r3 -> r4)
+
+REVISE_APPROACH, SAME graphical earned-journey outcome; no close/reporter/reset.
+Three COMPLETED starts2043–2045 preserved, late2043 begin disclosed, no failed/
+interrupted IDs; r3 interval1/3, cycle3/10, seven ceiling starts remain.
+Baseline2042; r4 review_baseline2045/N3, next2046/review by2048 before2049.
+
+Visible farewell/L1_2/priest/Inventory/Journal/Restart and five-field joins remain
+supported PORT_ONLY. D/V direct key consumer now refuses, Player key excludes
+journey mode, reply refusal persists. Exact real compose restored before raise;
+early compose failure preserves model/photo. New r3 artifacts retained.
+Parent Tk1/1 17.247s +10/10 68.889s/default UI skip; reviewer no game/tests/build.
+
+Concrete integration gap: parent HUD inventory still calls toggle_inventory
+through permissive HUD predicate with independently seeded owner. Old handler
+sinks lack claimed journey guards; clock_tick still updates/reschedules.
+Retired buttons/keys do not close all parent-effect callers. Finish SAME cutover
+with actual HUD/key/tick regression, preserving unrelated modes/checkpoints.
+
+Original UI/safety requirements remain: early compose is before image/status/
+choice publication; old exit choices empty, so IDs prove no offered callbacks.
+Stage failure-bearing presentation before install; finite reached refusal/retry,
+not arbitrary Tk fault matrix. Gate raises/focuses before STOP/idle checks,
+some reply invokes bypass it, no guaranteed failure cleanup. Fix pre-effect
+ordering/each invoke/wait/capture/finally BEFORE next desktop trial. New directory,
+one held ordinary fitted route and narrow checks, no full suite/framework.
+
+Append corrections to canonical2045 without rewriting it. boundary.source is
+literal expectations, not acquired consumed-byte identity; evidence10:20Z is
+not runtime timestamp (boundary04:51:43Z/idle3301.797–3319.016).
+Direct on_key event objects are not physical/native input. Native parity UNKNOWN,
+optimization UNMEASURED; project_complete:false; no milestone complete.
+C248/C252/C253 and earlier verdicts unchanged. No new content/schema/frontend.
+
+Review reviews/review-RE-C254-r3.md; r3 plan/pre-edit REPORTS/global/actions
+archived verbatim before replacement under reviews/archive/RE-C254/;
+revision3-closure.json declares cycle_closed:false. Recovery retained before
+replacement; ready receipt LAST reviews/transitions/RE-C254-r3-to-r4.json.
+Parent verifies bridge + verify-revision, aligns STATE2045/sole NEXT/full history/
+lessons and appends corrections, then revise NOT activate. No reporter.
+LOOP unchanged. No user-only prerequisite; UA-C023-ATTACH optional, UA-OMO-VERSION
+fulfilled. STOP/mode/owner/roles/sole OMP driver unchanged; operator alone clears STOP.
+
+# Autonomous RE global plan (2026-11-16 — C254 OPEN, r2 -> r3)
+
+REVISE_APPROACH, SAME graphical journey outcome; no cycle close/reporter/reset.
+Two COMPLETED starts2043–2044 preserved verbatim, late2043 begin disclosed;
+r2 interval1/3, cycle2/10, no failed/interrupted IDs, eight ceiling starts remain.
+Baseline2042; r3 review_baseline2044/N3; next2045/review by2047 before2048.
+
+Ordinary observed pages, source buttons/L13Movement retired, visible farewell/
+L1_2 Player3714,463/priest5224/568/inventory/Journal/Restart/fresh16546 and
+detached progress snapshots supported PORT_ONLY. Post-model-commit compose
+refusal/retry useful. Parent Tk1/1 15.577s +10/10 69.698s/default UI skip;
+reviewer ran no game/research/tests/build and made no git mutation.
+
+Concrete blocking gap: bind_all D/V still reach old Kotar/inventory; parent
+Player/clock paths survive. Old Kotar uses separate owner/evaluator/delivery,
+without journey exclusion. Missing buttons cannot prove one authority.
+Original frame/control staging/preservation and visible reply refusal incomplete;
+exact compose callable remains patched at raise/catch. Initial control/idle gate
+exists, but activity checked only after teardown, not immediate refusal or
+foreground gating. r2 reused/overwrote tk-journey-r1; literal source names are
+expected strings and evidence time/idle differs from current boundary.
+
+Finish existing caller/lifecycle cutover, preserve unrelated modes/checkpoints;
+actual old-key consumer regression plus one gated ordinary fitted held UI route.
+Use existing control/input helpers, latch activity/STOP immediately before further
+desktop effects. New artifact directory, detached observations/acquired identities,
+identical same-window preparation-fault retry; no full suite/all-pairs framework.
+No new quest/edge/schema/frontend or renamed cycle. Earlier verdicts unchanged;
+native parity UNKNOWN, optimization UNMEASURED, project_complete:false.
+
+Review reviews/review-RE-C254-r2.md; r2 plan/reports/global/actions archived
+verbatim under reviews/archive/RE-C254/ before replacement; revision2-closure.json
+declares cycle_closed:false. Ready receipt LAST:
+reviews/transitions/RE-C254-r2-to-r3.json. Parent verifies bridge + verify-revision,
+aligns factual STATE2044/sole NEXT and appends corrections, then revise NOT activate.
+No user-only prerequisite; UA-C023-ATTACH optional, UA-OMO-VERSION fulfilled.
+STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
+
+# Autonomous RE global plan (2026-11-16 — C254 OPEN, r1 -> r2)
+
+Same graphical earned-journey outcome; REVISE_APPROACH, NOT cycle close.
+One COMPLETED2043 start/report retained verbatim, late begin disclosed,
+r1 interval1/5, cycle1/10; no failed/interrupted IDs, nine ceiling starts remain.
+Baseline2042 retained; r2 review_baseline2043/N3, next2044/review by2046/before2047.
+No REPORTS reset, closed-cycle reporter or successor cycle.
+
+New Tk Toplevel visibly runs farewell -> L1_2 Player3714,463 -> priest5224/568,
+earned inventory/Journal, Restart3354,643/fresh16546 PORT_ONLY. Parent reports
+gated1/1 14.658s + background4/4 28.418s with UI skipped; reviewer read source/
+test/accounting/screenshots only. No game/research/tests/build/git. Optimization
+UNMEASURED; native event/landing/timing/audio/world-save unknown.
+
+Original acceptance1–4 PARTIAL: ordinary main still creates independent owner/
+Kotar/quests/clock and callbacks; Toplevel creates another fresh progression.
+Smoke dialogue_pages=() omits ordinary setup. Session commits before frame/
+PhotoImage/control preparation; fault precedes real scene call and install,
+not UI publication. Choice refusal overwritten by render. Env opt-in lacks
+STOP/operator-away/foreground/idle enforcement before UI/capture. Five-field
+joins asserted in memory, not retained raw with source identity/screenshots.
+
+R2 completes the existing-route single-authority cutover and coherent UI
+publication, then ONE ordinary fitted launch with current output-derived
+actions, new reached presentation fault/same-window identical retry, priest,
+inventory/Journal and fresh Restart. Use existing desktop gates; no whole
+suite/all-pairs framework, quest/edge/schema/frontend/evaluator or renamed cycle.
+Preserve unrelated modes/checkpoint contracts and all earlier verdicts.
+
+Review reviews/review-RE-C254-r1.md; preimages/disposition in
+reviews/archive/RE-C254/; ready revision receipt LAST
+reviews/transitions/RE-C254-r1-to-r2.json. Parent verifies exact bridge and
+verify-revision, aligns STATE2043/sole NEXT/history/lessons, then revise NOT
+activate. No reporter. No user-only prerequisite; optional IDs carried forward.
+STOP/mode/owner/roles/sole OMP driver unchanged; LOOP unchanged.
+
+# Autonomous RE global plan (2026-11-16 — C253 CLOSED BLOCKED; C254 prepared)
+
+C253 finalr1 closes BLOCKED at2042, ONE RESEARCH-ONLY start preserved, late
+begin disclosed; baseline/review_baseline2041, interval1/4, cycle1/10, nine
+ceiling starts unused. No failed/interrupted IDs. Original criterion1 UNMET,
+2/3 NOT ATTEMPTED. Final plan/all REPORTS/global/actions archived verbatim
+before replacement; canonical start/report unchanged.
+
+No product change or demonstrated quest advancement. Required L1_1 chain tied
+to road/MainQuest is unbound. Parent reports no local carried-symbol reader/
+writer, independent guard/mission roots gated by unearned HelpGuard/Helper,
+guardian greeting/scalar3 only, P402 NoDialoguePage, P390/P392 in scene-less
+L1_2_10. No missing-state injection or unrelated quest substitution accepted.
+Bounded strategic blocker, not universal no-route proof; indirect item/command/
+caller dependencies are not excluded by symbol scanning alone.
+
+Retained2042 run contains report.md only, evidence files=[]; no raw population,
+control counts or candidate-path transcript independently auditable. Timestamp
+is not acquisition-time proof. Reviewer read evidence/source/accounting, ran
+no game/debugger/RE/tests/build. Optimization UNMEASURED; native parity UNKNOWN.
+C252 finite ordinary handoff/guardian stays COMPLETED PORT_ONLY; C248 source
+walking PARTIAL1/3,UNMET2; prior verdicts and whole-project gaps unchanged.
+
+C254 r1/G6/N5 replaces the outcome with actual graphical integration using
+already available producers: supported earned farewell -> first L1_2/priest
+route in existing Tk viewer with ONE shared live session, retained progress,
+destination Player, current priest568, inventory/Journal and fresh Restart.
+Concrete gap: input_play.run_port_only_scene_switch intentionally discards
+player/owner and disables quests. This was a resource preview, not a regression.
+No new quest/area/schema/frontend, duplicated evaluator or source-walking claim.
+Migrate bounded live mutators; prepare session/scene/frame/controls coherently;
+one reached UI fault and immediately identical same-window retry then play.
+ONE fitted real-Tk held route/pixels/passive state plus narrow checks; no full
+suite or new proof framework prerequisite. Actual UI cannot be replaced by
+hidden mutations/model calls; desktop gates/refusals remain authoritative.
+
+Baseline/review_baseline2042; next2043/review by2047 before2048; hard max10.
+Review reviews/review-RE-C253-r1-close.md; closure/archive reviews/archive/RE-C253/;
+ready receipt LAST reviews/transitions/RE-C253-r1-to-RE-C254.receipt.json.
+Parent verifies bridge/transition, aligns factual STATE/NEXT, activates, then
+awaits ONE verified C253 closed-cycle reporter before successor substantive RE.
+No user-only prerequisite; UA-C023-ATTACH optional/deferred; UA-OMO-VERSION
+fulfilled. LOOP unchanged. STOP/mode/owner/roles/sole OMP driver unchanged;
+only operator clears STOP; authority/legacy inputs immutable.
+
+# Autonomous RE global plan (2026-11-16 — C252 CLOSED COMPLETED; C253 prepared)
+
+C252 finalr1 closes COMPLETED at2041, ONE COMPLETED start retained, late begin
+disclosed; baseline/review_baseline2040, interval1/4, cycle1/10, nine ceiling
+starts unused. No failed/interrupted starts. Final plan/all REPORTS/global/actions
+archived byte-identically BEFORE replacement; canonical start/report preserved.
+
+Original finite criteria1–3 supported PORT_ONLY. Authored L1_2 tg_exit_L1_1.scr
+uses TDSC asset51/trigger_51.csx rectangle3613,2636,420,309, active point4028,2645
+and78285 active pixels; exact entry L1_1_e_L1_2(36,60), dir5, center438,544.
+ONE held ordinary session.run earns fresh farewell13649/15021/13699 -> emitted
+first handoff/priest5224/568 -> emitted onward handoff -> output-derived guardian
+go/open2237/2238. Owner/ordered requests/diary root/child/date/rows unchanged;
+scalars gain only CryindgGuard_povtor3. Not established MainQuest advancement.
+Restart page-free original l1_3/3354,643 empty, then fresh Kotar16546/13649.
+Reached scene-preparation fault restores exact callable BEFORE raise,31 frozen
+fields equal at next prompt; immediate IDENTICAL exit-select retry -> guardian.
+Fault PRE real scene call, not consumed-source/file-byte/native recovery proof.
+
+Parent1/1 7.751s and16/16 98.889s; reviewer source/archives/accounting only,
+no game/tests/build/research. Retained run contains report.md only, not raw
+child/test transcript or decoded source fixture. Finite31-field scope, not
+complete world/cache/RNG; route in-process ordinary loop, not distinct CLI/main.
+Other candidates' missing scenes parent-reported, not universal absence.
+Evidence timestamp not independent event-time proof. Full suite unrun;
+optimization UNMEASURED; native c2/hover/event/landing/timing/world-save UNKNOWN.
+C248 remains PARTIAL1/3,UNMET2; no earlier verdict or whole milestone promoted.
+
+C253 r1/G4/N4 selects NEW local road/MainQuest progression in earned L1_1:
+bind actual authored writer/reader/offered path and required-input producers,
+then execute ONE quest step and changed journal or downstream quest consumer.
+Existence/local reachability UNKNOWN; guardian is only a lead. No arbitrary
+scalar/greeting, diary reprint, new edge/checkpoint, seeded input, manual spawn
+or fixture substitute. Bounded dependency blocker -> honest review if needed.
+Baseline/review_baseline2041; next2042/review by2045 before2046; hard max10.
+
+Review reviews/review-RE-C252-r1-close.md; closure/archive reviews/archive/RE-C252/;
+ready receipt LAST reviews/transitions/RE-C252-r1-to-RE-C253.receipt.json.
+Parent verifies bridge exact role/identity/success/actual usage/nonempty result,
+verify-transition, aligns factual STATE/NEXT, activates, then waits for ONE
+verified C252 closed-cycle reporter before C253 RE. No user-only prerequisite.
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled; LOOP unchanged.
+STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
+
+# Autonomous RE global plan (2026-11-16 — C251 CLOSED COMPLETED; C252 prepared)
+
+C251 finalr2 closes COMPLETED at2039–2040, two COMPLETED starts preserved,
+late2039 begin disclosed, baseline2038/review_baseline2039, final interval1/3,
+cycle2/10, eight ceiling starts unused. No failed/interrupted starts. Finalr2
+plan/all REPORTS/global/actions archived verbatim before replacement; existing
+r1/revision1 archives and canonical start/report bodies remain unchanged.
+
+Original finite criteria1–3 supported PORT_ONLY: truthful schema16 earned
+l1_2 entry309,51/dir3/walker3714,463/original l1_3 origin3354,643 and full progress;
+ordinary differing-state Restart/fresh-Kotar/Load; SAME-document distinct actual
+CLI page-free passive/full final progress and emitted priest568 continuation.
+All five fields equal earned writer values before interaction and after close;
+ordinary child diary contains loaded-writer rendering, structural rows/root/date
+also joined. Restart clears committed/owner/requests/diary/rows and fresh13649.
+
+2040 explicitly repairs2039 proof/admission defects: view-first schema16 guard
+protects fresh Kotar; journey projection extends31 to33 affected fields; terminal
+catch freezes valid document bytes; immediate identical Load retry is followed
+by actual priest play. Separate malformed/wrong-entry/resource/open-page direct
+calls reach named predicates from legal contexts. Fault after decode/resource/
+progress validation but PRE real Player construction, not consumed-source proof.
+Canonical2039 overclaims retained and corrected, not rewritten.
+
+Parent reports2/2 20.072s and36/36 143.094s; reviewer reran no game/tests/build/RE.
+Both retained runs contain report.md only, not raw child/test transcript or
+temporary journey document. Evidence timestamps not independent event-time proof.
+Finite33-field state/valid-document proof is not complete world/cache/RNG or
+exhaustive ordinary-dispatch/file-map coverage. Native c2/hover/event/landing/
+timing/world-save UNKNOWN; full suite unrun; UNMEASURED. C248 movement remains
+PARTIAL1/3,UNMET2; no whole milestone/project completion or old partial promotion.
+
+C252 r1/G4/N4 selects NEW earned L1_2 onward progression handoff. Resolve ONE
+forward outgoing edge/entry/mask/scene/accepted landing/speaker chain FIRST,
+then actual held ordinary earned route and destination authored interaction with
+exact effects and preinstall refusal/immediate identical recovery. Route exists/
+admissible UNKNOWN. No inbound-return/another priest568/diagnostic/manual-spawn
+substitution, persistence schema, footprint rescue or all-world census. Controlled
+exact blocker plus review if bounded source chain invalidates the route.
+Baseline/review_baseline2040; next2041/review by2044 before2045, hard max10.
+
+Review reviews/review-RE-C251-r2-close.md; closure/archive reviews/archive/RE-C251/;
+ready receipt LAST reviews/transitions/RE-C251-r2-to-RE-C252.receipt.json.
+Parent verifies exact bridge role/definition/success/actual usage/nonempty result,
+verify-transition, factual STATE/NEXT alignment, activation, then ONE verified
+C251 closed-cycle reporter before successor RE. No user-only prerequisite;
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. LOOP current/unchanged.
+STOP/mode/owner/roles/sole OMP driver unchanged; only operator clears STOP.
+
+# Autonomous RE global plan (2026-11-16 — C251 r1 revised; same-cycle r2 prepared)
+
+C251 remains OPEN at one COMPLETED2039 start (late begin disclosed), baseline2038,
+old interval1/4, cycle1/10; no failed/interrupted starts, nine ceiling starts
+unused. R1 plan/pre-revision REPORTS/global/actions archived verbatim with hashes
+before replacement; canonical2039 start/report preserved. Revision disposition
+declares cycle_closed:false. No cycle closure, REPORTS reset or reporter.
+
+Schema16 finite earned L1_2 identity/entry/XY/original Restart origin/resources/
+progress is useful: ordinary Save/Restart/fresh Kotar/Load and distinct actual
+CLI page-free walker/speaker-derived priest5224/emitted568 execute PORT_ONLY.
+Original criterion1 bounded supported; criteria2/3 remain PARTIAL. Retained child
+has no full passive startup inspection and only post-close scalars/request count/
+XY, not owner/ordered payloads/diary/rows/body joins. Held post-decode fault
+restores Player before raise and immediately retries identical Load, then quits;
+bytes checked after loop, affected projection omits new Restart-origin fields.
+Open-page witness follows priest target selection and reaches wrong-context
+guard; source loader/ordinary schema16 dispatch lacks view admission check.
+Named malformed/wrong-entry/resource witnesses from legal closed states remain
+needed. Wrong-entry reported but absent from retained test; retained run contains
+report only, not independent raw test transcript. Parent2/2 18.478s (+8.032s
+recheck), combined46/46 162.914s reported; reviewer ran no game/tests/build/RE.
+
+R2 same outcome/type/G5, review_baseline2039/N3, next2040/review by2042 before2043:
+complete the SAME saved-destination continuation including legal closed boundary,
+full writer/passive-child/close progress and diary, recovered offered play,
+own-predicate finite refusals and exact affected state/bytes at catch. Repair
+source guard where required; no new native/world/area/framework/finalizer scope.
+C248 movement stays PARTIAL1/3,UNMET2; native c2/hover/event/landing/timing/world-save
+parity UNKNOWN, optimization UNMEASURED, project_complete:false.
+
+Review reviews/review-RE-C251-r1.md; revision disposition and preimages under
+reviews/archive/RE-C251/; recovery and ready revision receipt LAST under
+reviews/transitions/RE-C251-r1-to-r2*. Parent verifies bridge and verify-revision,
+aligns STATE2039/full history/lessons/sole NEXT, then revise NOT activate.
+No closed-cycle reporter inputs. LOOP unchanged/current; no user-only prerequisite.
+UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. STOP/mode/owner/roles/
+sole OMP driver unchanged; only operator clears STOP.
+
+# Autonomous RE global plan (2026-11-16 — C250 r1 CLOSED COMPLETED; C251 prepared)
+
+C250 closes COMPLETED at one COMPLETED2038 start, baseline/review_baseline2037,
+N3 interval1/3, cycle1/10, nine ceiling starts unused. Late durable begin is
+disclosed/preserved; no failed/interrupted starts. Original finite PORT_ONLY
+criteria1–3 supported: ordinary exits emits first actual strict-interior active
+mask point/source command/provenance/support distinctions; parsed farewell/
+exit/point/speaker/priest568 route retains exact earned/arrival/close progress.
+First native_trigger_domain call faults after entry resolution but before domain
+read; exact restoration, refusal-only/no header or offer, frozen31-key equality,
+immediate identical exits retry produces the consumed offer. Not consumed-byte
+or later-edge partial-publication proof. Action revalidates source membership/
+point; stale-level case inspected, not separately exercised.
+
+Parent discovery3/3 12.137s and retained44/44 148.472s reported; reviewer inspected
+source/tests/report/evidence/accounting, no game/tests/build/RE rerun. Retained
+report only, not independent raw stdout transcript. No subprocess/main-launch
+or native parity claim. Full suite unrun; optimization UNMEASURED.
+C248 movement stays PARTIAL1/3,UNMET2; c2/native hover/event/landing/world parity
+UNKNOWN, skipped-pixel/encoded-key and imprecise last-coordinate comment limits
+remain. No old partial verdict promoted; project_complete:false.
+
+C251 r1/G5/N4 prepares NEW durable earned L1_2 arrival and same-document distinct
+ordinary CLI continuation. Concrete missing integration: direct farewell save/
+profile/schema15 all restrict l1_3 and do not represent entered destination/
+origin/entry resources. Bind one finite truthful journey envelope, ordinary
+Save/differing-state Load/page-free distinct startup, emitted priest play with
+exact full progress, deliberate original fresh Restart, reached post-decode
+preinstall fault/identical Load retry and finite refusals. Reuse existing atomic
+checkpoint/source/staging machinery; preserve direct profiles, no world-save/
+return/native/debugger infrastructure or proof-only finalizer.
+Baseline/review_baseline2038, next2039/review by2042 before2043, hard max10.
+Review reviews/review-RE-C250-r1-close.md; closure/archive reviews/archive/RE-C250/;
+ready receipt LAST reviews/transitions/RE-C250-r1-to-RE-C251.receipt.json.
+Parent verifies bridge and transition, aligns STATE2038/full history/lessons,
+activates and waits for ONE verified C250 reporter before successor RE.
+LOOP unchanged/current; no user-only prerequisite. UA-C023-ATTACH optional/deferred,
+UA-OMO-VERSION fulfilled. STOP/mode/owner/roles/sole OMP driver unchanged.
+
+# Autonomous RE global plan (2026-11-16 — C249 r1 CLOSED COMPLETED; C250 prepared)
+
+C249 closes COMPLETED at one COMPLETED2037 start, baseline/review_baseline2036,
+N3 interval1/3, cycle1/10, nine ceiling starts unused. Late durable begin and its
+reason preserved verbatim; no failed/interrupted starts. Original finite
+PORT_ONLY criteria1–3 supported, not native slice or whole-game completion.
+Shared per-point predicate samples exact decoded mask: strict both-axis
+interior, index61 hit28,2935, index-1 transparent0,2935, four edges and outside.
+Runtime c2/inferred fill-key0/native hover/event/landing/world parity UNKNOWN;
+no encoded-key strict-interior witness. Last-coordinate comment imprecise;
+actual inequality is explicit. C248 movement stays PARTIAL1/3, UNMET2.
+
+One ordinary fresh farewell -> readout-derived explicit selection -> staged
+L1_2_e_L1_3/309,51/dir3/center3714,463/new scene -> priest5224/emitted568 close.
+Complete owner/scalars/ordered requests/root/children/full localized rows equal
+at earned/immediate install/close with independent exact expected values.
+PRE real destination scene-call fault restores exact callable before raise,
+frozen31-key catch state equal; immediate identical action retry succeeds.
+Named open-page/wrong-script/outside/transparent/boundary refusals preserve.
+No consumed-source/file-byte proof, return route or exhaustive fault matrix.
+Parent3/3 15.922s +34/34 126.329s; reviewer did not rerun tests/game/build/RE.
+Full suite unrun; optimization UNMEASURED; project_complete:false.
+
+Review reviews/review-RE-C249-r1-close.md; final plan/full REPORTS/global/actions
+archived verbatim before replacement, closure range[2037,2037].
+Ready receipt LAST reviews/transitions/RE-C249-r1-to-RE-C250.receipt.json.
+Parent verifies bridge/transition, aligns STATE2037/history/lessons/sole NEXT,
+activates and waits for ONE verified C249 reporter before successor RE.
+Reporter inputs: review, closure, archived task-plan-r1 and iteration-reports.
+
+C250 r1/G4/N3 baseline/review_baseline2037; next2038/review by2040 before2041.
+NEW outcome: ordinary mask-derived actionable exits -> explicit point action ->
+existing corridor -> speakers-derived priest identity/fresh emitted reply,
+without hidden initial point or destination-person command in the driver.
+Actual gap: print_exits publishes only diagnostic travel; C249 supplied28,2935
+before reading it back. Reuse existing readers/shared membership/staged travel
+and ordinary surfaces. Deterministic real active pixel, no bbox guess or second
+parser/cursor/offer framework. Do not advertise all LoadArea edges as supported.
+Prepare complete listing before output; one late source failure must yield only
+refusal/state equality/exact restoration/immediate identical listing retry,
+then real offered-action consumption. Fixtures alone are intermediate.
+No new area/return/save profile, walking/occupancy rescue, all-exit census,
+native-hover/debugger/panel/F5 infrastructure, graphical frontend or broad suite.
+
+No user-only prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION
+fulfilled. LOOP current/unchanged. STOP/mode/owner/roles/sole OMP driver unchanged;
+only operator clears STOP. Reviewer leaves STATE/status/RESULTS_RU/product/
+tests/evidence unchanged. No whole milestone complete.
+
+# Autonomous RE global plan (2026-11-16 — C248 r2 CLOSED PARTIAL; C249 prepared)
+
+C248 closes PARTIAL at2035–2036/two PARTIAL starts, baseline2034, final
+review_baseline2035/N3 used1/3, cycle2/10, no failed/interrupted starts, eight
+unused ceiling starts. Original movement criteria1/3 PARTIAL,2 UNMET remain.
+Stored source(-1,2933) and trigger_11.csx72x97 are recovered; summary4565 active
+pixels/bbox[0,2935,69,3027] under inferred fill-index0 policy is not a movement
+goal. Observing test checks every bbox pixel as Player-blocked. Ordinary exit-go
+refuses with frozen31-key state equal; diagnostic travel succeeds independently.
+Evidence2036 reports cursor-map-pixel input via the Client chain, not Player
+anchor/footprint. Reviewer inspected assigned code/tests/evidence, not fresh
+native decode. Runtime c2/hover/click-to-script dispatch remain UNKNOWN.
+The summary enumeration filters dx but no explicit dy interior, and width-1
+comment contradicts its inequality; fixture counts are not a general pointwise
+oracle. Native inaccessibility/trigger/landing/world parity unproven.
+Parent3/3 15.445s +31/31 117.996s; no reviewer rerun; full suite unrun.
+PORT_ONLY; optimization UNMEASURED; project_complete:false.
+
+Review reviews/review-RE-C248-r2-close.md; final r2/full REPORTS/global/actions
+archived verbatim before replacement. Closure range[2035,2036]. Ready receipt
+LAST reviews/transitions/RE-C248-r2-to-RE-C249.receipt.json. Parent verifies
+bridge/verify-transition, aligns STATE2036/history/lessons/sole NEXT, activates,
+waits for ONE verified C248 reporter before successor RE. Reporter inputs:
+review, closure, archived task-plan-r2.md and iteration-reports.md. No review
+or reporter dispatch by this specialist; no STATE/status/evidence/code edits.
+
+C249 r1/G4/N3 baseline/review_baseline2036, next2037/review by2039 before2040.
+NEW outcome replaces movement: read-only ordinary map-point hit/miss and separate
+explicit source-point action use one real mask predicate, then staged L1_2
+handoff/fresh emitted priest action with full earned/arrival/close progress.
+No travel on hover, source-Player movement/proximity requirement or native input/
+event parity claim. Pointwise boundary/key policy stays explicit PORT_ONLY;
+bbox membership cannot authorize travel. Named wrong-source/outside/transparent/
+open-page refusals and one reached preparation fault need catch equality,
+exact callable restoration and immediate identical action retry to consumption.
+Fixtures/readouts alone are intermediate. Reuse existing readers/ordinary
+consumer/staged travel, no new parser/planner/cursor framework or broad suite.
+No C248 walking rescue, all-exit/C222 chase, new area/profile or native-hover
+infrastructure. C248 remains unaccepted, not renamed to gain a movement budget.
+
+No user-only prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION
+fulfilled. LOOP current/unchanged. STOP/mode/owner/roles/sole OMP driver unchanged;
+only operator clears STOP. Native work only under existing live operator-away/
+foreground/idle/runtime gates. No whole milestone complete.
+
+# Autonomous RE global plan (2026-11-16 — C248 r1 superseded; same-cycle r2)
+
+C248 remains OPEN PARTIAL at ONE PARTIAL2035 start, cycle1/10, baseline2034.
+r1 consumed1/4; no failed/interrupted starts; nine ceiling starts remain.
+Original acceptance1/3 PARTIAL,2 UNMET: exact stored(-1,2933)+MPSZ4176x3132
+produces product cell(0,326), center(6,2938) blocked under port footprint.
+Ordinary exit-go named refusal preserves frozen31-key state; diagnostic
+L1_2_e_L1_3 handoff succeeds, not a source approach. Parent reports reachable2652,
+closest(222,132)/distance416; reviewer did not independently acquire the census.
+Native inaccessibility/activation extent/radius UNKNOWN; no successful gated
+exit. Product rounding/clamp does not establish native activation semantics.
+Parent tests2/2 10.108s +30/30 105.575s; reviewer read/status/hash only.
+Full suite unrun; PORT_ONLY; optimization UNMEASURED; project_complete:false.
+
+Revise approach, not cycle close: C248 r2/G4/N3, review_baseline2035,
+next2036/review by2038 before2039; original criteria1–3 retained. ONE required
+input: exact script-bound activation domain for l1_3/tg_exit_L1_2.scr, from
+descriptor/associated geometry through native consuming predicate, including
+coordinate frame and actor-point/footprint convention. Reuse SEF->TDSC,
+tdsc_reader and existing planner/Player/staged handoff. No semantics presumed
+for discarded _p1/_p2/_num. Acquire input before changing source-goal policy.
+If supported, ordinary joined farewell/approach/handoff/fresh priest action
+must retain full C247 progress and reached refusal/immediate identical retry.
+If unbound within N3 or unreachable under supported Player, close honestly
+PARTIAL/BLOCKED; no extra coordinate-guessing revision or occupancy-engine
+rescue. No radius/snap/clamp/nearest-passable exception, all-exit/C222 chase,
+new area/profile, generic proof framework or debugger/panel/F5 infrastructure.
+
+Review reviews/review-RE-C248-r1.md. r1 plan/full reports/global/actions archived
+verbatim; revision1-closure range[2035,2035], cycle_closed:false. REPORTS only
+metadata/header changes, canonical2035 tail retained. Recovery record precedes
+replacement; ready revision receipt LAST reviews/transitions/RE-C248-r1-to-r2.json.
+Parent verifies bridge/verify-revision, aligns STATE2035/history/lessons/sole NEXT,
+applies revise NOT activate. No reporter. Static/source recovery first; native
+only if necessary within existing operator-away/runtime/STOP gates.
+No user-only prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION
+fulfilled. LOOP and STOP/mode/owner/roles/sole OMP driver unchanged.
+
 # Autonomous RE global plan (2026-11-15 — RE-C247 r2 CLOSED COMPLETED; C248 prepared)
 
 C247 closes COMPLETED at original finite PORT_ONLY criteria1–3. Both COMPLETED

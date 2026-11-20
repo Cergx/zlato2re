@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C332",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2210,
+  "review_baseline": 2210,
+  "review_budget": 4,
+  "iteration_range": [2211, 2211],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2211],
+  "final_interval_iteration_ids": [2211],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2211": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: existing Journey plays the l10_5 P551 contact and returns via the exact authored l10_1 edge with retained Commander owner/scalar and the new contact scalar. Reached return preparation refusal and same-Take retry supported; required desktop coverage incomplete. Regression only, no product change.",
+  "criteria": {
+    "1": "Supported in generated/invoked Tk: earned Commander progress, exact outward edge, live P551 row at (43,109), standard Go and visible page5077/offer568; the offered reply closed and added only L13_female1_povtor=1.0 to the inspected committed map, with owner unchanged.",
+    "2": "Supported on the held panel: live tg_exit_L10_1.scr row took L10_1_e_L10_5 at (174,1282), with destination map/markers, no page and retained owner/both scalars. No independent handoff count; same_session artifact field is a literal.",
+    "3": "Supported at the reached candidate Player preparation fault: compared source snapshot, selector, photo object and choices retained; same Take retried without reselection. No active page at refusal. Old C331 outward fault was redundantly replayed in the prefix."
+  },
+  "limits": "Full target/foreground/focus/pump/capture envelope unproved. No physical input, native trigger/landing, captured/admitted parity, D551 money branch, lost entrance, new save profile, quest progression or measured optimization. G4 remains partial; C331 verdict unchanged.",
+  "review_path": "reviews/review-RE-C332.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C332/task-plan-r1.md", "sha256": "98d251d30140e6a6f107e01affba769fdbcd8dbe760a2575cc0a013eb4aa22ab"},
+    {"kind": "reports", "path": "reviews/archive/RE-C332/iteration-reports.md", "sha256": "101767f81b89e625fa8181b424d361ed01f3082bfd02d168175cd8edb70363fc"}
+  ],
+  "successor": {"cycle_id": "RE-C333", "revision": 1, "baseline_iteration": 2211, "N": 4, "type": "Placed excursion persistence", "global_milestone": "G5"}
+}
