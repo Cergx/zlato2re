@@ -14383,6 +14383,340 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c317_actor_chunk_presentation(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageTk
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C317_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C317_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C317 actor chunk presentation')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C317 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def image_digest():
+                photo = panel.winfo_children()[0].image
+                data = ImageTk.getimage(photo).convert('RGBA').tobytes()
+                return photo, hashlib.sha256(data).hexdigest()
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C317 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            earned = progress()
+            gate('before C317 actor selection')
+            _choose_actor(panel, 'P741_priest1')
+            actor_choice = dict(panel.journey_actor_choice)
+            act('Go to selected actor')
+            motion = panel.journey_motion
+            self.assertIsNotNone(motion)
+            self.assertEqual(motion['kind'], 'actor')
+            deadline = time.monotonic() + 30.0
+            while (time.monotonic() < deadline
+                   and motion.get('index', 0) < 1):
+                panel.update()
+                time.sleep(0.02)
+            self.assertGreater(motion['index'], 0)
+            self.assertEqual(motion['state'], 'MOVING')
+            presented = {
+                'index': motion['index'],
+                'xy': [created[0].walker.x, created[0].walker.y],
+                'photo': panel.winfo_children()[0].image,
+                'digest': image_digest()[1],
+                'events': [dict(event) for event in motion['events']],
+                'after_id': motion['after_id'],
+            }
+            fault = {'count': 0, 'compose_calls': 0, 'attempt_index': None,
+                     'attempt_xy': None}
+            real_compose = input_play.compose
+
+            def refuse_chunk(*args, **kwargs):
+                current = getattr(panel, 'journey_motion', None) or {}
+                if (current is motion and current.get('state') == 'MOVING'
+                        and current.get('index', 0) > presented['index']
+                        and fault['count'] == 0):
+                    fault['count'] += 1
+                    fault['compose_calls'] += 1
+                    fault['attempt_index'] = current['index']
+                    fault['attempt_xy'] = [created[0].walker.x,
+                                           created[0].walker.y]
+                    fault['events_at_fault'] = [
+                        dict(event) for event in current['events']]
+                    fault['photo_at_fault'] = panel.winfo_children()[0].image
+                    fault['digest_at_fault'] = image_digest()[1]
+                    fault['after_at_fault'] = current['after_id']
+                    fault['status_at_fault'] = status()
+                    input_play.compose = real_compose
+                    raise OSError(
+                        'injected C317 chunk presentation refusal')
+                if current is motion:
+                    fault['compose_calls'] += 1
+                return real_compose(*args, **kwargs)
+
+            if os.environ.get('C317_NORMAL') == '1':
+                wait_page(5224)
+                normal = {
+                    'mode': 'normal',
+                    'steps': motion['index'],
+                    'events': [event['event'] for event in motion['events']],
+                    'source': motion['source'],
+                    'endpoint': motion['endpoint'],
+                }
+                with open(os.path.join(out_dir, 'c317-normal.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(normal, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                pick(568)
+                panel.destroy()
+                root.destroy()
+                return
+
+            callback_errors = []
+            root.report_callback_exception = (
+                lambda exc, value, traceback: callback_errors.append(str(value)))
+            input_play.compose = refuse_chunk
+            try:
+                deadline = time.monotonic() + 30.0
+                while fault['count'] == 0 and time.monotonic() < deadline:
+                    panel.update()
+                    time.sleep(0.02)
+            finally:
+                input_play.compose = real_compose
+            self.assertEqual(fault['count'], 1)
+            fault_status = status()
+            current_photo, current_digest = image_digest()
+            post_events = [dict(event) for event in motion['events']]
+            if os.environ.get('C317_PREFIX') == '1':
+                prefix = {
+                    'presented': {key: value for key, value in presented.items()
+                                  if key != 'photo'},
+                    'attempt_index': fault['attempt_index'],
+                    'attempt_xy': fault['attempt_xy'],
+                    'events_at_fault': fault['events_at_fault'],
+                    'after_at_fault': fault['after_at_fault'],
+                    'status_at_fault': fault['status_at_fault'],
+                    'post_index': motion['index'],
+                    'post_xy': [created[0].walker.x, created[0].walker.y],
+                    'post_state': motion['state'],
+                    'post_after': motion['after_id'],
+                    'post_events': post_events,
+                    'compose_calls': fault['compose_calls'],
+                    'photo_identity_same': current_photo is presented['photo'],
+                    'digest_same': current_digest == presented['digest'],
+                    'status': fault_status,
+                    'callback_errors': callback_errors,
+                }
+                with open(os.path.join(out_dir, 'c317-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(prefix, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+            self.assertEqual(callback_errors, [])
+            self.assertIs(getattr(panel, 'journey_motion'), motion)
+            self.assertEqual(motion['state'], 'STOPPED')
+            self.assertIsNone(motion['after_id'])
+            self.assertEqual(motion['index'], presented['index'])
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             presented['xy'])
+            self.assertIs(current_photo, presented['photo'])
+            self.assertEqual(current_digest, presented['digest'])
+            self.assertEqual(fault['compose_calls'], 1)
+            self.assertEqual(
+                [event for event in post_events
+                 if event.get('event') == 'step'],
+                [event for event in presented['events']
+                 if event.get('event') == 'step'])
+            refused = [event for event in post_events
+                       if event.get('event') == 'presentation_refused']
+            self.assertEqual(len(refused), 1)
+            self.assertEqual(refused[0]['attempted'],
+                             [presented['index'] + 1,
+                              fault['attempt_index']])
+            self.assertIn('presentation', fault_status)
+            self.assertIn('injected C317 chunk presentation refusal',
+                          fault_status)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(getattr(panel, 'journey_actor_choice'),
+                             actor_choice)
+            self.assertNotIn('actor_opened',
+                             [event.get('event') for event in post_events])
+            refusal_progress = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(refusal_progress.get(key),
+                                 earned.get(key), key)
+
+            # Same Go and selection resumes from the retained position.
+            act('Go to selected actor')
+            retry = panel.journey_motion
+            self.assertIsNot(retry, motion)
+            self.assertEqual(retry['source'], presented['xy'])
+            wait_page(5224)
+            self.assertEqual(created[0].view['phrase_key'], 5224)
+            opened = [event for event in retry['events']
+                      if event.get('event') == 'actor_opened']
+            self.assertEqual(len(opened), 1)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            after = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(after.get(key), earned.get(key), key)
+            bracelets = [row for row in created[0]._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+
+            artifact = {
+                'presented_index': presented['index'],
+                'presented_xy': presented['xy'],
+                'attempted_index': fault['attempt_index'],
+                'attempted_xy': fault['attempt_xy'],
+                'post_index': motion['index'],
+                'post_state': motion['state'],
+                'post_after': motion['after_id'],
+                'photo_identity_retained': True,
+                'photo_digest_retained': True,
+                'committed_steps_unchanged': True,
+                'refusal_events': 1,
+                'compose_calls': fault['compose_calls'],
+                'retry_source': retry['source'],
+                'retry_steps': retry['index'],
+                'retry_actor_opened': len(opened),
+                'priest_page': 5224,
+                'priest_reply': 568,
+                'earned_progress_preserved': True,
+                'callback_errors': callback_errors,
+            }
+            with open(os.path.join(out_dir, 'c317-chunk.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
 class TestJourneyExitPlanner(unittest.TestCase):
     def _session(self, blocked, x=0, y=0):
         from placed_session import PlacedSession

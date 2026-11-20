@@ -6651,25 +6651,44 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         end_index = min(index + chunk, len(motion['steps']))
         before_x, before_y = session.walker.x, session.walker.y
         before_index = motion['index']
+        event_count = len(motion.setdefault('events', []))
         error_stage = 'walk'
         try:
             for step_index in range(index, end_index):
                 dx, dy = motion['steps'][step_index]
                 session.walk_run(dx, dy, 1)
                 motion['index'] = step_index + 1
-                motion.setdefault('events', []).append({
+                motion['events'].append({
                     'event': 'step', 'index': motion['index'],
                     'xy': [session.walker.x, session.walker.y]})
             error_stage = 'presentation'
             prepare_journey_panel()
         except Exception as exc:
+            attempted_index = motion['index']
+            attempted_x, attempted_y = session.walker.x, session.walker.y
             session.walker.x, session.walker.y = before_x, before_y
             motion['index'] = before_index
             motion['state'] = 'STOPPED'
             motion['after_id'] = None
             motion['reason'] = str(exc)
             motion['error_stage'] = error_stage
-            motion.setdefault('events', []).append({
+            del motion['events'][event_count:]
+            if error_stage == 'presentation':
+                motion['events'].append({
+                    'event': 'presentation_refused', 'stage': error_stage,
+                    'index': before_index,
+                    'attempted': [before_index + 1, attempted_index],
+                    'attempted_xy': [attempted_x, attempted_y],
+                    'xy': [before_x, before_y], 'error': str(exc)})
+                journey_panel['status'].configure(
+                    text='Journey %s (PORT_ONLY) refused presentation '
+                    'after %d/%d steps at %d,%d: %s; the last presented '
+                    'frame is retained and the same route can be selected '
+                    'again' % (motion['kind'], before_index,
+                               len(motion['steps']), before_x, before_y,
+                               exc))
+                return
+            motion['events'].append({
                 'event': 'failure', 'stage': error_stage,
                 'index': before_index,
                 'xy': [before_x, before_y], 'error': str(exc)})
