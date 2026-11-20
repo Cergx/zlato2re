@@ -1,15 +1,15 @@
-<!-- re-reports {"cycle_id":"RE-C328","revision":1,"review_baseline":2206,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C329","revision":1,"review_baseline":2207,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C328 r1/G4/N3 — Destination ground after travel.
-Cycle baseline and review baseline 2206; next 2207, review by 2209 before 2210.
-The closed C327 reports are archived verbatim in `reviews/archive/RE-C327/iteration-reports.md`.
+RE-C329 r1/G4/N3 — Map exit redirect from ground motion.
+Cycle baseline and review baseline 2207; next 2208, review by 2210 before 2211.
+The closed C328 reports are archived verbatim in `reviews/archive/RE-C328/iteration-reports.md`.
 
-<!-- re-start {"iteration": 2207, "iteration_id": "Iteration2207", "cycle_id": "RE-C328", "started_utc": "2026-11-20T19:20:22.054741+00:00"} -->
+<!-- re-start {"iteration": 2208, "iteration_id": "Iteration2208", "cycle_id": "RE-C329", "started_utc": "2026-11-20T19:42:55.885069+00:00"} -->
 
-<!-- re-report {"iteration": 2207, "iteration_id": "Iteration2207", "cycle_id": "RE-C328", "outcome": "completed", "body_sha256": "995693cc532c3b2e5c457c4f1ffafc3c83e7c19b57c4931f17f2becd0633a8b2"} -->
-C328 destination ground after handoff. Removed stale_marker_boxes publication/state and the coordinate-only old-scene veto; no-marker points now use the ordinary ground planner. Prefix at old actor icon490,72 after l1_3→l1_2 showed exact old refusal with no move; same point fixed started ground3714,463→2454,367, one reached event, no handoff/page, progress unchanged, then Priest5224/568. Blank right-click at old coordinate refused select-only.
+<!-- re-report {"iteration": 2208, "iteration_id": "Iteration2208", "cycle_id": "RE-C329", "outcome": "completed", "body_sha256": "970236a475d22af7fb2e7abfdeb4a015e5ce8d254318b05116858f26598fc7fb"} -->
+C329 exit redirect from ground motion. Current exit marker may replace only a MOVING ground route; actor/exit approaches stay refused. Prefix kept old token at exact moving-ground refusal. Fixed: from L1_3 selector, injected exit timer refusal preserved same ground token/after#5, goal and selector before/after; ground advanced; same L1_1 click then created 199-step exit from3750,463, retired ground once, cleared goal, one handoff to L1_1_e_L1_2, Guardian2237/2238 and unchanged progress.
 
-Prefix80.6s; fixed354.8s (long route); artifacts bf8e0163/0a2a67c7. PORT_ONLY.
+Prefix12.4s; fixed41.5s; artifact 4a649727. PORT_ONLY.
 <!-- /re-report -->

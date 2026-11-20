@@ -1,0 +1,35 @@
+{
+ "iteration": 2208,
+ "cycle_id": "RE-C329",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T19:50:20Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2208
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "A current exit marker may now replace only a MOVING ground route; actor/exit approaches still refuse any marker replacement. The existing marker exit branch selects the authored row and calls journey_exit_approach, which already accepts moving ground and passes the old token into journey_publish_motion; refusal restores choice and selector.",
+ "observed": {
+  "prefix": "Old build after earned l1_3→l1_2 Take: right-click on current L1_1 exit kept the MOVING ground token/level; left click produced exact 'stop the active ground route first', same token still MOVING, level l1_2. Prefix SHA 3d35717ac175efea8b80e39422a028fca14c82f7ed329a6aa3af504b6a2941a6.",
+  "refusal": "Fixed with selector visibly at L1_3: ground presented3738,463 goal3774,463. Injected exit timer registration refusal without pump: status refused scheduling, same ground token MOVING with after#5, selector/backing choice before and after identical L1_3, goal restored, no page. Ground then advanced to3750,463.",
+  "retry": "Same L1_1 map click without Stop or selector change created exit token source3750,463 positive steps; old ground STOPPED/retargeted once, ground goal cleared. One exit_handoff to l1_1 entry L1_1_e_L1_2; old ground index stayed3750 position; Guardian Go page2237, reply2238, CryindgGuard_povtor3.0; owner/committed/quest/diary unchanged across handoff, bracelet1019x1 and diary482 retained.",
+  "artifact": "runs/c255-acq-20261120T194915Z-22780-45700/c329/c329-redirect.json SHA 4a64972701ee55586e227cbe32d7606af26d0c98d68a62ce261faa671782422a.",
+  "right_click": "During fixed moving ground, right-click on the current exit changed the selector but kept the same ground token MOVING and level l1_2 without travel."
+ },
+ "tests": {
+  "c329_prefix": "OK wall12.4s (11.9s)",
+  "c329_fixed": "OK wall41.5s (41.1s)"
+ },
+ "acceptance": {
+  "1": "real bound exit icon clicked after ground step1; prefix exact moving-ground refusal with route/level intact; fixed right-click select-only keeps motion",
+  "2": "retry from presented XY no pump: new exit token positive steps, old retired once, goal cleared, one handoff L1_1_e_L1_2, Guardian2237/2238 and progress unchanged",
+  "3": "injected candidate exit timer refusal restores L1_3 selector/backing choice/goal and keeps same live ground callback; ground advances; same click retry succeeds; actor/exit-motion refusals retained"
+ },
+ "limits": [
+  "PORT_ONLY; generated/invoked Tk; injected timer fault; no physical/native parity, occupancy/landing recovery, quest progression or speedup; full desktop focus/pump gate remains partial."
+ ]
+}

@@ -7305,16 +7305,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 % (image_x, image_y))
             return
         active_motion = journey_panel.get('motion') or {}
-        if (marker is not None and active_motion.get('state') == 'MOVING'):
-            if marker.get('kind') == 'exit':
-                journey_panel['status'].configure(
-                    text='Journey marker refused: stop the active ground '
-                         'route first')
-                return
-            if active_motion.get('kind') != 'ground':
-                journey_panel['status'].configure(
-                    text='Journey marker refused: stop the active route first')
-                return
+        if (marker is not None and active_motion.get('state') == 'MOVING'
+                and active_motion.get('kind') != 'ground'):
+            journey_panel['status'].configure(
+                text='Journey marker refused: stop the active route first')
+            return
         if marker is None:
             journey_ground_move(image_x, image_y)
             return

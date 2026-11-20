@@ -19174,6 +19174,380 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                                 '--resume-checkpoint', path])
         finally:
             tkinter.Tk.mainloop = original
+    def test_zzzzzzzzzzzzzzzzzz_c329_exit_redirect(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C329_SAVE')
+        if not path or not os.path.exists(path):
+            self.skipTest('C329_SAVE is not set')
+        mode = os.environ.get('C329_MODE', 'fixed')
+        with open(path, 'rb') as stream:
+            saved = stream.read()
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if child.winfo_class() == 'Button' and (
+                            child.cget('text') == text):
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C329 journey open')
+            find_text(root, 'Open calculated journey (PORT_ONLY shared session)').invoke()
+            root.update()
+            panel = [child for child in root.winfo_children()
+                     if child.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+            label = panel.winfo_children()[0]
+            out_dir = os.path.join(_acquisition(), 'c329')
+            os.makedirs(out_dir, exist_ok=True)
+
+            def gate(text):
+                _probe_gate(self, text)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before C329 %s' % text)
+                button = find_text(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                import io as _io
+                out = _io.StringIO()
+                created[0].print_inspect(out)
+                return json.loads(out.getvalue())
+
+            def markers():
+                panel.update_idletasks()
+                panel.update()
+                return list(getattr(panel, 'journey_markers', ()))
+
+            def offsets():
+                return (max(0, (label.winfo_width() - label.image.width()) // 2),
+                        max(0, (label.winfo_height() - label.image.height()) // 2))
+
+            def click_image(point, button=1, pump=True):
+                ox, oy = offsets()
+                gate('before C329 map button%d click %r' % (button, point))
+                label.event_generate('<Button-%d>' % button,
+                                     x=ox + point[0], y=oy + point[1])
+                if pump:
+                    panel.update()
+
+            def exit_combo():
+                def walk(widget):
+                    for child in widget.winfo_children():
+                        yield child
+                        yield from walk(child)
+                return next((child for child in walk(panel)
+                             if child.winfo_class() == 'TCombobox'
+                             and any('executable exit-select' in str(value)
+                                     for value in child['values'])), None)
+
+            def selector_state():
+                combo = exit_combo()
+                return {
+                    'values': tuple(str(value) for value in combo['values']),
+                    'index': combo.current(),
+                    'value': combo.get(),
+                    'choice': getattr(panel, 'journey_exit_choice', None),
+                }
+
+            def wait_level(level, timeout=150.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if created[0].level == level:
+                        return
+                    time.sleep(0.02)
+                self.fail('level %r not reached: %r' % (level, status()))
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def wait_step(token, minimum=1, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (token.get('state') == 'MOVING'
+                            and token.get('index', 0) >= minimum):
+                        return
+                    if token.get('state') == 'REACHED':
+                        return
+                    time.sleep(0.02)
+                self.fail('ground did not advance: %r' % (token.get('state'),))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C329 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def exit_marker():
+                current = markers()
+                item = next(marker for marker in current
+                            if marker.get('kind') == 'exit'
+                            and marker.get('target') == 'L1_1')
+                box = item['box']
+                return item, [(box[0] + box[2]) // 2,
+                              (box[1] + box[3]) // 2]
+
+            def ground_start(distance=4):
+                session = created[0]
+                image = label.image
+                ox, oy = offsets()
+                boxes = [item['box'] for item in markers()]
+                labels = [item['label_box'] for item in markers()]
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    tx = session.walker.x + dx * 12 * distance
+                    ty = session.walker.y + dy * 12 * distance
+                    if session.walker.blocked(tx, ty):
+                        continue
+                    ix = ((tx // 12) * 12 + 6) // 5
+                    iy = ((ty // 9) * 9 + 4) // 5
+                    if not (0 <= ix < image.width() and 0 <= iy < image.height()):
+                        continue
+                    if any(b[0] <= ix <= b[2] and b[1] <= iy <= b[3]
+                           for b in boxes + labels):
+                        continue
+                    click_image([ix, iy])
+                    token = getattr(panel, 'journey_motion', None)
+                    if token is not None and token.get('kind') == 'ground':
+                        wait_step(token)
+                        return token
+                self.fail('no ground route started: %r' % (status(),))
+
+            # Same-panel packaged l1_3 -> l1_2.
+            self.assertEqual(created[0].level, 'l1_3')
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            act('Take selected exit')
+            wait_level('l1_2')
+            self.assertEqual(created[0].entry_point['name'], 'L1_2_e_L1_3')
+            before_progress = progress()
+            artifact = {'save_sha256':
+                        __import__('hashlib').sha256(saved).hexdigest(),
+                        'arrival_xy': [created[0].walker.x, created[0].walker.y],
+                        'mode': mode}
+
+            # Old build: right-click selects, left-click remains refused.
+            ground = ground_start()
+            _, point = exit_marker()
+            click_image(point, button=3)
+            self.assertIs(panel.journey_motion, ground)
+            self.assertEqual(ground['state'], 'MOVING')
+            self.assertEqual(created[0].level, 'l1_2')
+            artifact['right_click_ground_kept'] = True
+            click_image(point, pump=False)
+            if mode == 'prefix':
+                self.assertIn('stop the active ground route first', status())
+                self.assertIs(panel.journey_motion, ground)
+                self.assertEqual(ground['state'], 'MOVING')
+                self.assertEqual(created[0].level, 'l1_2')
+                artifact['prefix_status'] = status()
+                with open(os.path.join(out_dir, 'c329-redirect.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(artifact, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+            # Fixed right-click kept the route; stop this preparatory walk.
+            act('Stop')
+
+            # Timer-registration refusal from a visibly different exit.
+            _choose_exit(panel, 'tg_exit_L1_3.scr')
+            self.assertEqual(panel.journey_exit_choice['target'], 'L1_3')
+            ground = ground_start()
+            point_marker, point = exit_marker()
+            before_selector = selector_state()
+            self.assertEqual(before_selector['choice']['target'], 'L1_3')
+            before_ground = ground
+            presented = ground['index']
+            presented_xy = [created[0].walker.x, created[0].walker.y]
+            before_goal = panel.ground_goal
+            old_after = ground.get('after_id')
+            self.assertIsNotNone(old_after)
+            real_after = panel.after
+
+            def fail_after(delay, callback, *args):
+                if delay == 1200:
+                    panel.after = real_after
+                    raise RuntimeError('injected C329 exit timer refusal')
+                return real_after(delay, callback, *args)
+
+            panel.after = fail_after
+            try:
+                click_image(point, pump=False)
+            finally:
+                panel.after = real_after
+            self.assertIn('refused scheduling', status())
+            self.assertIn('injected C329 exit timer refusal', status())
+            self.assertIs(panel.journey_motion, before_ground)
+            self.assertEqual(before_ground['state'], 'MOVING')
+            self.assertEqual(before_ground.get('after_id'), old_after)
+            after_selector = selector_state()
+            self.assertEqual(after_selector, before_selector)
+            self.assertEqual(after_selector['choice']['target'], 'L1_3')
+            self.assertEqual(panel.ground_goal, before_goal)
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             presented_xy)
+            self.assertIsNone(created[0].view)
+            artifact['refusal'] = {
+                'status': status(),
+                'token_same': True,
+                'after_same': True,
+                'selector_before': before_selector,
+                'selector_after': after_selector,
+                'goal': before_goal,
+                'presented_xy': presented_xy,
+                'after_id': old_after,
+                'pumped_before_assert': False}
+            # The old callback is live and ground takes another step.
+            panel.update()
+            wait_step(before_ground, minimum=presented + 1)
+            self.assertEqual(before_ground['state'], 'MOVING')
+
+            # Retry the same map click without Stop or selector change.
+            retry_xy = [created[0].walker.x, created[0].walker.y]
+            retry_goal = panel.ground_goal
+            click_image(point, pump=False)
+            exit_token = panel.journey_motion
+            self.assertIsNot(exit_token, before_ground)
+            self.assertEqual(exit_token['kind'], 'exit')
+            self.assertEqual(before_ground['state'], 'STOPPED')
+            self.assertEqual(before_ground['reason'], 'retargeted')
+            self.assertIsNone(panel.ground_goal)
+            self.assertEqual(exit_token['source'], retry_xy)
+            self.assertGreater(len(exit_token['steps']), 0)
+            self.assertEqual(
+                len([event for event in before_ground['events']
+                     if event.get('event') == 'stop'
+                     and event.get('reason') == 'retargeted']), 1)
+            artifact.update({'retry_xy': retry_xy,
+                             'exit_source': exit_token['source'],
+                             'ground_goal_cleared': True,
+                             'exit_steps': len(exit_token['steps'])})
+
+            wait_level('l1_1')
+            self.assertEqual(created[0].entry_point['name'], 'L1_1_e_L1_2')
+            handoffs = [event for event in exit_token['events']
+                        if event.get('event') == 'exit_handoff']
+            self.assertEqual(len(handoffs), 1)
+            self.assertEqual(handoffs[0]['target'], 'L1_1')
+            self.assertEqual(handoffs[0]['level'], 'l1_1')
+            self.assertEqual(before_ground['index'], presented + 1)
+            arrival_progress = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(arrival_progress.get(key),
+                                 before_progress.get(key), key)
+
+            gate('before C329 guardian')
+            _choose_actor(panel, 'L1_1.P389_Crying_Guardian')
+            act('Go to selected actor')
+            wait_page(2237)
+            pick(2238)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed.get('CryindgGuard_povtor'),
+                             3.0)
+            rows = [(row['reference'], row['amount'])
+                    for row in created[0]._inventory_rows()]
+            self.assertIn((1019, 1), rows)
+            self.assertEqual(created[0].calculated_diary.roots[0].key, 482)
+            artifact.update({
+                'mode': 'fixed',
+                'refusal_ground_advanced': True,
+                'handoffs': 1,
+                'destination_level': 'l1_1',
+                'destination_entry': 'L1_1_e_L1_2',
+                'guardian_page': 2237,
+                'guardian_reply': 2238,
+                'guardian_povtor': 3.0,
+                'bracelet': [1019, 1],
+                'diary_root': 482,
+                'progress_keys_unchanged': True})
+            with open(os.path.join(out_dir, 'c329-redirect.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        original = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before C329 Toplevel creation')
+            return real_toplevel(*args, **kwargs)
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture):
+                            input_play.main([
+                                '--play', 'l1_3',
+                                '--resume-checkpoint', path])
+        finally:
+            tkinter.Tk.mainloop = original
 class TestJourneyExitPlanner(unittest.TestCase):
     def _session(self, blocked, x=0, y=0):
         from placed_session import PlacedSession

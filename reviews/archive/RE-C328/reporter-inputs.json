@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C328",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C329. Use a fresh parent-clock recorded_utc for the single C328 reporter; acknowledge before begin 2208.",
+  "inputs": [
+    {"path": "reviews/review-RE-C328.md", "sha256": "28a904f3c9f5964dbfc81787e25cb32efc6ff4a37c4a5a5e8e86bf515cfaf495"},
+    {"path": "reviews/archive/RE-C328/task-plan-r1.md", "sha256": "e11abe485428401ffc6b343f6c5f5b8ff6700c5b039acd6eb0b8423fac8627b2"},
+    {"path": "reviews/archive/RE-C328/iteration-reports.md", "sha256": "172451c91a8d4675bef176f17d832bfca118b1e446951a6319f29a4d595d0936"},
+    {"path": "reviews/archive/RE-C328/closure.json", "sha256": "f39a970436749a0c92e33cb0d13afd2a0eda425184ecbcd9f56e8d8318cad6e9"},
+    {"path": "evidence/product-iteration-2207.json", "sha256": "8151e69536b054e7af387b9914f0f63ac7eb3a2f8bfad1b3c079a3b04ab75a7e"},
+    {"path": "runs/c255-acq-20261120T192118Z-6172-55100/c328/c328-destination.json", "sha256": "bf8e0163003c905edcab7737bbe16796819decc151bf675934c7d57e56b28765"},
+    {"path": "runs/c255-acq-20261120T192641Z-14812-304200/c328/c328-destination.json", "sha256": "0a2a67c7118b79c8536520ca36a0ec8151617fe88074c43a6d85db74cf3abd66"}
+  ],
+  "required_report_content": [
+    "RE-C328 r1 CLOSED PARTIAL PORT_ONLY, sole completed start/report 2207. Cite final review. Required live desktop gate coverage (target/foreground, focus and pumping) incomplete; no native/physical parity, new authored progression or measured speedup.",
+    "After earned packaged l1_3→l1_2 Take the old left-click on clear (490,72), formerly under a source icon, refused without motion. The same point on the fix walks (3714,463)→(2454,367) once, no handoff/page, with bracelet/diary retained. Then current Priest 5224/568 plays on that panel.",
+    "Blank right-click does not travel or move; current marker and logical-row policy retained. Both route JSON digests match. The broader exit_markers case stops before its updated check."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C328-to-RE-C329.json"
+}

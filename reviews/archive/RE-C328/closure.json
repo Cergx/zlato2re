@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C328",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2206,
+  "review_baseline": 2206,
+  "review_budget": 3,
+  "iteration_range": [2207, 2207],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2207],
+  "final_interval_iteration_ids": [2207],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2207": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: the old coordinate-only veto is reproduced and removed; the same clear destination pixel now walks to a distinct endpoint and the held panel continues to Priest play. Required live desktop gate coverage was not established.",
+  "criteria": {
+    "1": "Earned packaged Take to l1_2/L1_2_e_L1_3; in-image old icon/current-blank (490,72) with a reachable distinct endpoint. Old bound Tk event refuses with the old veto and no movement.",
+    "2": "Fixed ground from (3714,463) to (2454,367), one reached event, no second handoff or page, relevant progress retained across the walk. Current Priest icon opens 5224, offered 568 closes; Kotar_povtor remains 1.0.",
+    "3": "Blank right-click refuses without travel or new motion. Source retains current hit/row gates. Broader exit_markers case stops at earlier no-Hero-owner Save check, not the changed assertion."
+  },
+  "limits": "Generated/invoked Tk only. Not all required live target HWND/PID/foreground, focus and pump boundaries covered. No physical/native/captured parity, occupancy, landing or new progression; unmatched run durations are not a performance comparison.",
+  "review_path": "reviews/review-RE-C328.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C328/task-plan-r1.md", "sha256": "e11abe485428401ffc6b343f6c5f5b8ff6700c5b039acd6eb0b8423fac8627b2"},
+    {"kind": "reports", "path": "reviews/archive/RE-C328/iteration-reports.md", "sha256": "172451c91a8d4675bef176f17d832bfca118b1e446951a6319f29a4d595d0936"}
+  ],
+  "successor": {"cycle_id": "RE-C329", "revision": 1, "baseline_iteration": 2207, "N": 3, "type": "Map exit redirect from ground motion", "global_milestone": "G4"}
+}
