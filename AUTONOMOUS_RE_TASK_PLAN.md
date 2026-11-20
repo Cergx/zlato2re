@@ -1,80 +1,86 @@
-<!-- re-plan {"cycle_id":"RE-C329","revision":1,"status":"active","type":"Map exit redirect from ground motion","global_milestone":"G4","baseline_iteration":2207,"review_baseline":2207,"N":3,"latest_review":"reviews/review-RE-C328.md"} -->
+<!-- re-plan {"cycle_id":"RE-C330","revision":1,"status":"active","type":"Packaged l1_1 to l1_1_3 playable outing","global_milestone":"G4","baseline_iteration":2208,"review_baseline":2208,"N":4,"latest_review":"reviews/review-RE-C329.md"} -->
 
-# RE-C329 r1 — Click a current exit while walking
+# RE-C330 r1 — Visit l1_1_3 from the earned Guardian route
 
 ## Outcome and accounting
 
-While walking toward a ground point in the calculated Journey, left-click
-a current exit marker to replace that ground destination with the ordinary
-scheduled exit approach, without Stop or the separate Approach button.
-Complete one packaged l1_2→l1_1 handoff and play the guardian offer with
-earned progress. Right-click is still select-only; a map exit must not
-replace an active actor or exit approach.
+After the earned l1_2→l1_1 handoff and Guardian reply, use the ordinary
+calculated Journey to visit `l1_1_3` via its authored `L1_1_3_e_L1_1`
+entry, play an offered reply with the placed P385, and return via the
+authored `L1_1_e_L1_1_3` entry. Keep the same playable session and earned
+progress. This opens a new area; it is not another marker retargeting test.
 
-Baseline and review baseline 2207. N3; next 2208, review by 2210
-before 2211. Durably begin before acquisition or product work.
-Ten unique starts maximum, including failed and interrupted work.
+Baseline/review baseline 2208. N4; next 2209, review by 2212 before 2213.
+Durably begin before substantive work. Hard maximum ten unique starts,
+including failed and interrupted work.
+
+## Dependent work
+
+1. Reuse `evidence/product-iteration-1139.json` as the LoadArea and placed
+   `L1_1.P385_Snake_Summoner` lead, not admission proof. Bind both exact
+   outgoing rows to their live script, trigger domain and named `points_entrance`
+   records. Check real `.lvl`/lightmap/SEF and clear entry centers with the
+   existing resolver, scene loader and port footprint; identify the exact
+   P385 placement/member and reachable offered branch in the actual
+   carried post-Guardian state. Use the shared session/evaluator for the
+   preflight, never a manually promoted scene or seeded variables/items.
+   Use known supported l1_1 entry/offer as the positive control for missing
+   asset or blocked-admission conclusions.
+2. The current `PlacedTerminalSession.exit_rows` and `walk_travel` exclude
+   `l1_1_3` via `WALK_DESTINATIONS`. Once the prerequisites bind, admit the
+   supported outward edge through the existing row and travel checks without
+   promoting any unrelated edge. Reuse `walk_exit_select`, staged scene/player
+   installation and Journey's existing Take publication and speaker consumer.
+   Keep reverse entry validation, usual blocked/missing-resource refusals,
+   and the same owner/session on both sides. No new planner, portal, checkpoint
+   schema, native landing rule or general allowlist expansion.
+3. Verify the following route through the actual intended Tk consumer. Combine
+   adjacent work when appropriate rather than manufacturing one start per
+   bullet. Capture the named blocker if the required inputs cannot be acquired;
+   a source-only join or a fixture alone is not consumer acceptance.
 
 ## Intended consumer acceptance
 
-1. In the same earned l1_2 panel (reuse the l1_3→l1_2 packaged
-   Take), deliver an ordinary ground click, observe at least one
-   presented step with more ground work pending, then send the bound
-   left event on a uniquely hit current l1_1 exit icon or caption.
-   Join the current hit to the authored row and installed image/widget
-   offsets. On the old build the same event must show the moving-ground
-   refusal with the old route and level intact, not a blocked or stale
-   row. Keep a bounded right-click control on the current exit while
-   walking: it selects without replacing motion or travelling.
-2. On the changed build, start from the last presented position. With no
-   intervening pump after event delivery, observe the new exit token
-   (positive steps), the old token retired once and the old ground goal
-   cleared. Let the scheduled route produce one handoff to
-   `l1_1`/`L1_1_e_L1_2`, without another old-token advance or stale
-   handoff. Use the same panel's current guardian and offered 2238 on
-   page 2237; join owner/bracelet, requests, diary and overrides across
-   the handoff, and distinguish the expected `CryindgGuard_povtor=3.0`
-   after the reply.
-3. Exercise one reached refusal at candidate exit timer registration on
-   the changed map path. Start with an unselected or visibly different
-   exit; capture the backing choice and actual Combobox alongside the
-   active ground token, pending callback, presented position and goal
-   immediately before and after the same event without an intervening
-   pump. The refusal leaves the old destination visible, the old
-   callback live and the selector unchanged; ground can take another
-   step. Retry the same map click without Stop or changing the selector,
-   then use that run for criterion 2. Preserve page/ambiguity/logical
-   row and actor/exit-motion refusals; no general fault or guard sweep.
+- Reuse an earned Kotar start and the supported path to Guardian 2237/2238;
+  close the actual offer. On the old build identify the authored l1_1→l1_1_3
+  row and its actual refusal/unavailability without a transition. On the
+  supported build select the live row and invoke ordinary Take. Observe
+  exactly one handoff to `L1_1_3_e_L1_1` with the matching map and player
+  at the decoded entry, no simultaneous source/destination controls, and a
+  current P385 actor reachable using existing movement/interaction.
+- On the installed destination, play an actual emitted P385 offer and one
+  of its visible authored replies, using only carried or ordinarily earned
+  inputs. Observe the reply's supported result. Then Take the live reverse
+  row on the same panel; verify one return to `L1_1_e_L1_1_3`, a usable
+  returned map and ordinary movement or interaction there. Join Hero owner,
+  bracelet 1019×1, Guardian scalar and quest requests/diary across both
+  handoffs, separating any exact authored reply change from a travel effect.
+- At one reached outward destination-prepare boundary, show that a refusal
+  leaves the source scene, player, current rows/choice, photo and carried
+  state installed. Remove the fault and retry the same Take without
+  reopening, then use that same visit for the dialogue/return. Retain only
+  the changed action, one refusal/retry and the intended consumer path.
 
-## Dependent work and boundaries
+## Limits and review
 
-- Start with `journey_marker_click` and `journey_exit_approach`. The map
-  denies exits on any MOVING token; the button-side consumer accepts
-  MOVING ground and already passes the old token to
-  `journey_publish_motion`. Reuse that path, title/route status and
-  choice rollback. Repair only an observed gap on this new map path.
-  Do not create a planner, fall back to Take, enlarge the landing/exit
-  region or remove the current-row checks.
-- Reuse C327's authored l1_2 exit and guardian route and C286's
-  prior Approach baseline. This is a new map action, not a C286/C326
-  proof finalizer or replay of the C328 destination walk. Reuse the
-  existing short walking setup; do not repeat C328's 105-step case.
-- Before live Tk work, verify STOP, authorized ownership and operator
-  away/idle. Guard root/Toplevel creation, both sides of any focus
-  transition, every action/Tk pump and any capture using live authorized
-  HWND/PID/foreground checks where a target exists. Abort on activity or
-  foreground loss; a skipped acquisition is not a pass. Keep the bounded
-  old/fixed results and post-write digests for any retained frames. Only
-  focused changed-surface and intended-consumer verification.
-- PORT_ONLY; no physical/native/captured parity, occupancy/landing
-  recovery, quest progression or speedup. Protected/legacy inputs
-  read-only; no changes to scope of actor actions, Take, Load, Restart,
-  input policy or workflow. UA-C023-ATTACH optional/deferred;
-  UA-OMO-VERSION fulfilled. No user prerequisite.
-- Early review only on achieved outcome, material invalidation, a
-  necessary protected-file change or repeated equivalent failures
-  without useful in-plan alternatives. Preserve STOP/mode/owner/roles.
+- Follow current STOP/mode/ownership gates. Before live desktop Tk, confirm
+  operator away/idle and a valid authorized target. Gate root/Toplevel
+  creation, before/after focus transitions, every action/pump and any
+  capture with live HWND/PID/foreground checks when a target exists;
+  abort on activity or foreground loss. Do not reuse C329's ungated pump
+  helpers. Background preflight is not a substitute for skipped UI proof.
+- PORT_ONLY. No physical-input, captured/admitted or native parity, no
+  recovery of native occupancy/landing, no newly claimed authored elixir
+  chain, removal-only causality, chapter checkpoint or ending. C045 and
+  C253 verdicts stay unchanged. Protected/legacy inputs read-only; any
+  runtime effects limited to disposable/work under the existing envelope.
+- On a local query failure, repair or pivot within the same target. Early
+  review only on achieved outcome, material invalidation, necessary
+  protected-file change or repeated equivalent failures with no useful
+  in-plan alternative. No fallback warp, data substitution or invented
+  branch. No user prerequisite; UA-C023-ATTACH optional/deferred and
+  UA-OMO-VERSION fulfilled.
 
-Latest review: `reviews/review-RE-C328.md`. Default verifies specialist
-execution and `reviews/transitions/RE-C328-to-RE-C329.json`, aligns
-STATE and activates. Acknowledge one verified C328 reporter before 2208.
+Latest review: `reviews/review-RE-C329.md`. Default verifies specialist
+execution and `reviews/transitions/RE-C329-to-RE-C330.json`, aligns STATE
+and activates, then acknowledges the verified C329 reporter before 2209.

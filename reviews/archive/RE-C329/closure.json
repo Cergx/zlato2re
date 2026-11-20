@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C329",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2207,
+  "review_baseline": 2207,
+  "review_budget": 3,
+  "iteration_range": [2208, 2208],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2208],
+  "final_interval_iteration_ids": [2208],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2208": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: a current exit icon replaces a moving ground route without Stop, recovers from a reached timer-registration refusal, completes one packaged handoff and plays the Guardian offer. Full r1 live acquisition gates and the named negative marker coverage were not established.",
+  "criteria": {
+    "1": "Old bound left event refuses with the exact moving-ground diagnostic; the old token and l1_2 remain. Right-click retained token and level on both builds; new selector value not independently asserted.",
+    "2": "Same click retries from (3750,463), with 199 exit steps, one ground retirement, goal cleared, and one handoff to L1_1_e_L1_2. Guardian 2237/2238, scalar 3.0, bracelet 1019×1 and diary 482; inspected progress joined across handoff.",
+    "3": "Reached injection at timer registration, preserved L1_3 selector/backing choice, old ground goal and MOVING token/after#5, then ground advanced before identical-click retry. No pump after delivery before assertions; pre-event focus helper does pump. Other marker refusals source-inspected, not run here."
+  },
+  "limits": "Generated/invoked Tk only; target HWND/PID/foreground, post-focus and every-pump coverage incomplete. No physical/native/captured parity, occupancy, landing, quest progression or measured speedup.",
+  "review_path": "reviews/review-RE-C329.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C329/task-plan-r1.md", "sha256": "24d023ce15c103b8acc911be98c514a7cc9a7dac6f80eccc0bb46d53ed708701"},
+    {"kind": "reports", "path": "reviews/archive/RE-C329/iteration-reports.md", "sha256": "5ef16264b72731f30784b7f13ad63fb0c5639b83db751fb37ed363c0b1705ead"}
+  ],
+  "successor": {"cycle_id": "RE-C330", "revision": 1, "baseline_iteration": 2208, "N": 4, "type": "Packaged l1_1 to l1_1_3 playable outing", "global_milestone": "G4"}
+}

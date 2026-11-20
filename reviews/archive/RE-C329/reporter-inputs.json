@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C329",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C330. Use fresh parent-clock recorded_utc for the single C329 reporter; acknowledge before begin 2209.",
+  "inputs": [
+    {"path": "reviews/review-RE-C329.md", "sha256": "f9b3b2a807baad4ca9ed75d590981bcff2f3165541d988219ac5a71d58b1b6b3"},
+    {"path": "reviews/archive/RE-C329/task-plan-r1.md", "sha256": "24d023ce15c103b8acc911be98c514a7cc9a7dac6f80eccc0bb46d53ed708701"},
+    {"path": "reviews/archive/RE-C329/iteration-reports.md", "sha256": "5ef16264b72731f30784b7f13ad63fb0c5639b83db751fb37ed363c0b1705ead"},
+    {"path": "reviews/archive/RE-C329/closure.json", "sha256": "84745da1b5f7d167167c573b632bbaa0f8c132d61b8447fdca6aa471bd487fb2"},
+    {"path": "evidence/product-iteration-2208.json", "sha256": "3aed8cc96aab6275de6dd0f6d0a872bf3ebdd2ac63d22b06e197be0b641b423c"},
+    {"path": "runs/c255-acq-20261120T194542Z-15508-332700/c329/c329-redirect.json", "sha256": "3d35717ac175efea8b80e39422a028fca14c82f7ed329a6aa3af504b6a2941a6"},
+    {"path": "runs/c255-acq-20261120T194915Z-22780-45700/c329/c329-redirect.json", "sha256": "4a64972701ee55586e227cbe32d7606af26d0c98d68a62ce261faa671782422a"}
+  ],
+  "required_report_content": [
+    "RE-C329 r1 CLOSED PARTIAL PORT_ONLY, one completed iteration 2208. Refer to final review; generated/invoked Tk only, incomplete foreground/focus/pump and named negative coverage; no native parity or new quest progression.",
+    "Old left click refused while ground moved. Current exit left-click now redirects without Stop; injected timer refusal retains the old route, goal and different visible L1_3 choice. After one more ground step same click succeeds. Right-click does not replace the moving route or travel.",
+    "One packaged l1_2→l1_1 handoff with inspected earned progress retained; same-panel Guardian 2237/2238 closes with scalar 3.0, bracelet 1019×1 and diary root 482. No measured speedup."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C329-to-RE-C330.json"
+}

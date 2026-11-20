@@ -1,0 +1,25 @@
+{
+ "iteration": 2209,
+ "cycle_id": "RE-C330",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T20:02:30Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2209
+ },
+ "status": "REPORTED",
+ "outcome": "blocked",
+ "files": [],
+ "implementation": "No product change retained. The would-be l1_1_3 allowlist addition was tried diagnostically and reverted because the destination scene resource does not exist; adding the row would expose an executable travel that cannot load.",
+ "observed": {
+  "outward": "Authored l1_1 row target L1_1_3 script tg_exit_L1_1_3.scr entry L1_1_3_e_L1_1 direction1; current walk row is unsupported-target with no point. Diagnostic allowlist patch exposed walk-exit trigger levels\\pack\\l1_1\\bitmaps\\triggers\\trigger_17.csx point2626,406 entry50,58, but destination_entry_point resolves and load_destination_scene then raises KeyError levels\\lvl\\l1_1_3.lvl before source mutation (level/entry/target unchanged).",
+  "resources": "levels.pak has only l1_1_3.sef, l1_1_3.sdb and both exit scripts for l1_1_3; no l1_1_3.lvl and no layer/lightmap in any pak. Levels SHA cda3a13d….",
+  "p385": "Packaged SEF placement L1_1.P385_Snake_Summoner at37,46 display Хотен member scripts\\dialogs\\l1_1\\l1_1.p385_snake_summoner.d385.age.cs. Preflight evaluator offer phrase2125 reply2126; this is source/evaluator preflight, not Tk consumer acceptance.",
+  "reverse": "The reverse authored entry L1_1_e_L1_1_3 and script are present, but cannot be reached without a destination scene; no consumer transition attempted.",
+  "artifact": "runs/iteration2209-c330-preflight/preflight.json SHA 5a9336d51e931da0fdb9610583d9a2aa95f64994f60a3763da9ae287434418f7; script SHA 0f13b536a7254ba1f0ba7d48019d655e74f77ee9e4168907b5acf64cdd846d1f."
+ },
+ "tests": {},
+ "blocker": "REQUIRED_INPUT_MISSING: l1_1_3 has authored transitions, SEF/SDB and P385 offer data but lacks levels\\lvl\\l1_1_3.lvl and its layer lightmap, so the existing destination scene loader cannot install it. A fixture/warp or parent-map substitution would invent the destination and violate the cycle boundaries.",
+ "limits": [
+  "PORT_ONLY preflight only; no Tk consumer route, P385 reply, return, or progress join was claimed. No product/test change retained."
+ ]
+}

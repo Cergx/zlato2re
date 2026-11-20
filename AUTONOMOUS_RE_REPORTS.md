@@ -1,15 +1,15 @@
-<!-- re-reports {"cycle_id":"RE-C329","revision":1,"review_baseline":2207,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C330","revision":1,"review_baseline":2208,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C329 r1/G4/N3 — Map exit redirect from ground motion.
-Cycle baseline and review baseline 2207; next 2208, review by 2210 before 2211.
-The closed C328 reports are archived verbatim in `reviews/archive/RE-C328/iteration-reports.md`.
+RE-C330 r1/G4/N4 — Packaged l1_1 to l1_1_3 playable outing.
+Cycle baseline and review baseline 2208; next 2209, review by 2212 before 2213.
+The closed C329 reports are archived verbatim in `reviews/archive/RE-C329/iteration-reports.md`.
 
-<!-- re-start {"iteration": 2208, "iteration_id": "Iteration2208", "cycle_id": "RE-C329", "started_utc": "2026-11-20T19:42:55.885069+00:00"} -->
+<!-- re-start {"iteration": 2209, "iteration_id": "Iteration2209", "cycle_id": "RE-C330", "started_utc": "2026-11-20T19:59:00.436417+00:00"} -->
 
-<!-- re-report {"iteration": 2208, "iteration_id": "Iteration2208", "cycle_id": "RE-C329", "outcome": "completed", "body_sha256": "970236a475d22af7fb2e7abfdeb4a015e5ce8d254318b05116858f26598fc7fb"} -->
-C329 exit redirect from ground motion. Current exit marker may replace only a MOVING ground route; actor/exit approaches stay refused. Prefix kept old token at exact moving-ground refusal. Fixed: from L1_3 selector, injected exit timer refusal preserved same ground token/after#5, goal and selector before/after; ground advanced; same L1_1 click then created 199-step exit from3750,463, retired ground once, cleared goal, one handoff to L1_1_e_L1_2, Guardian2237/2238 and unchanged progress.
+<!-- re-report {"iteration": 2209, "iteration_id": "Iteration2209", "cycle_id": "RE-C330", "outcome": "partial", "body_sha256": "ad641a9d0d102628e70bc3e5083c5f645c561a136263b672ab26a2e5c3bb6f25"} -->
+C330 BLOCKED: l1_1_3 destination cannot be installed. The authored l1_1 row (tg_exit_L1_1_3.scr/L1_1_3_e_L1_1/50,58) is unsupported in walk mode; diagnostic allowlist exposed its trigger point2626,406 but walk_travel raised KeyError levels\lvl\l1_1_3.lvl with source unchanged. levels.pak contains only l1_1_3.sef/sdb and exit scripts, no .lvl/lightmap in any pak. P385 placement37,46/member and evaluator page2125/2126 preflighted, but no Tk consumer route/reply/return is claimed.
 
-Prefix12.4s; fixed41.5s; artifact 4a649727. PORT_ONLY.
+Preflight artifact 5a9336d5; no product/test change retained. PORT_ONLY.
 <!-- /re-report -->
