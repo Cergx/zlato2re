@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C326",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and the transition, align STATE and activate C327. Dispatch one C326 reporter with fresh parent-clock recorded_utc, then acknowledge before beginning 2206.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C326.md",
+      "sha256": "8c9d4047c24274b9e4a21a307254d2c115c3e8d00236f56f3d88622c5403d98a"
+    },
+    {
+      "path": "reviews/archive/RE-C326/task-plan-r2.md",
+      "sha256": "a99862fc4a774f75b320080019c23f0521eba6a9ffd5b5407c5c90a9c99d7b0d"
+    },
+    {
+      "path": "reviews/archive/RE-C326/iteration-reports.md",
+      "sha256": "f359d9c4cac4ee0783f16efd70e7736eb193da7c1f7f1af56166d830c34d8a08"
+    },
+    {
+      "path": "reviews/archive/RE-C326/closure.json",
+      "sha256": "5cdadeb7e9a702b251c38017db6369f53cd65ccf571a688c1636bbbc0963f1e2"
+    },
+    {
+      "path": "evidence/product-iteration-2204.json",
+      "sha256": "102e81dd9b09ab39eb49f84ab216a23c26bfe4f2ce7e169bf92a7adb2481afed"
+    },
+    {
+      "path": "evidence/product-iteration-2205.json",
+      "sha256": "4888fc35603c2f314b77183854a23b7b2a1ded024ef1f66605c62a6b778cfe32"
+    },
+    {
+      "path": "runs/c255-acq-20261120T185322Z-15300-116200/c326/c326-redirect.json",
+      "sha256": "8eafff0e3bed6c1588fe24a5f0ef0f8d7154f71cf980563273e57af8073b2a71"
+    },
+    {
+      "path": "runs/c255-acq-20261120T185322Z-15300-116200/c326/03b-refusal-frame.png",
+      "sha256": "c25615e7bfad186f07d3a476b86be0c09896077aa3a44203e2eecddf6ce14918"
+    },
+    {
+      "path": "runs/c255-acq-20261120T185322Z-15300-116200/c326/02-actor-page.png",
+      "sha256": "65fbd6749ec0c40dfe4bcb83c0836d66c31e9ec7b4d0bb20a5693fb9322e4842"
+    }
+  ],
+  "required_report_content": [
+    "RE-C326 final r2 CLOSED PARTIAL PORT_ONLY, 2204–2205: two completed iterations preserved; the durable 2205 start followed acquisition and counts normally.",
+    "Current Priest icon during ground movement retires the old route, starts from the presented position and opens 5224/568 without Stop or Go. Initial actor timer refusal leaves the ground route moving with its goal immediately visible; same-marker retry succeeds. Actor clicks cannot replace moving actor or exit routes, and an exit click still refuses during ground movement.",
+    "Post-reply progress, visible rollback from a distinctly different selector state, and full foreground/pump gating are unproved. Generated/invoked Tk only, no physical/native/captured parity, AI or new progression; optimization unmeasured. Cite the final review."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C326-to-RE-C327.json"
+}

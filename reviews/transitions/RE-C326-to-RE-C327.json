@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C326-to-RE-C327",
+  "closed_cycle": "RE-C326",
+  "next_cycle": "RE-C327",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C326.md",
+  "review_sha256": "8c9d4047c24274b9e4a21a307254d2c115c3e8d00236f56f3d88622c5403d98a",
+  "next_plan_sha256": "99c61badc0588b6f601bf1dad79a53143f29aab2d114ed0f49d910dc18786b0e",
+  "global_plan_sha256": "863a930e61f49135a5b26512752ecc5759bdbd38e9891063bb33f64462475f54",
+  "user_actions_sha256": "66fe3b2386ab76bbfda34cc2675f3f0339a9e1318669c931a4323a69046aeed6",
+  "reports_sha256": "c63393209c6fc683c387c6e84300218609fb26906dea8e7dd60c5c5fa6d65bb6",
+  "closure_path": "reviews/archive/RE-C326/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C326/task-plan-r2.md",
+      "sha256": "a99862fc4a774f75b320080019c23f0521eba6a9ffd5b5407c5c90a9c99d7b0d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C326/iteration-reports.md",
+      "sha256": "f359d9c4cac4ee0783f16efd70e7736eb193da7c1f7f1af56166d830c34d8a08"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C326/closure.json",
+      "sha256": "5cdadeb7e9a702b251c38017db6369f53cd65ccf571a688c1636bbbc0963f1e2"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "19545f88a647df502e16d74bdb719c0cfb52ff363604500ae5b8bb6aa49e4f49",
+  "reporter_inputs_path": "reviews/archive/RE-C326/reporter-inputs.json",
+  "reporter_inputs_sha256": "410a96460e5cc4dcbb7d01125fdcb447de4cec07d8de6d1be976bae3250fcdb7",
+  "iteration_range": [
+    2204,
+    2205
+  ],
+  "preserved_iterations": [
+    2204,
+    2205
+  ],
+  "next_iteration": 2206,
+  "next_review_by": 2208,
+  "successor_N": 3,
+  "application": "Default verifies specialist execution and verify-transition, aligns factual STATE, activates C327, then dispatches one verified C326 reporter with fresh recorded_utc and acknowledges before Iteration2206."
+}

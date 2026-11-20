@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C326",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2203,
+  "review_baseline": 2204,
+  "review_budget": 1,
+  "iteration_range": [2204, 2205],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2204, 2205],
+  "final_interval_iteration_ids": [2205],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begins": [2205],
+  "outcomes": {"2204": "completed", "2205": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: one map icon redirects moving ground into timed Priest approach and offered 5224/568. Reached actor timer refusal retains ground, immediately recomposes its visible goal and allows same-marker retry; actor/exit motion conflicts refuse. Post-reply progress, visibly distinct selector rollback and full per-effect desktop gates are not established.",
+  "criteria": {
+    "1": "Actor starts at the presented Player position, clears goal and retires old ground once, takes steps and opens 5224; offered 568 closes. Carried progress is compared through opening, not through reply.",
+    "2": "Immediate rendered goal (95 goal-colour pixels), live ground token, continuation and same-marker retry into 5224/568 observed. No distinguishable before/after visible selector sample or exact retry retirement count.",
+    "3": "Ground/actor/exit moving restrictions observed at bounded generated-event scope; exit-to-actor immediate selector comparison and prescribed Go/Approach setup missing, other policies remain source-inspected."
+  },
+  "limits": "Generated/invoked Tk, target-window crops and direct PhotoImage; no full foreground/pump gate, physical input, native/captured parity, occupancy, AI, new progression or measured speedup. 2205 durable start followed acquisition; original markers and both completed reports remain verbatim.",
+  "review_path": "reviews/review-RE-C326.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C326/task-plan-r2.md", "sha256": "a99862fc4a774f75b320080019c23f0521eba6a9ffd5b5407c5c90a9c99d7b0d"},
+    {"kind": "reports", "path": "reviews/archive/RE-C326/iteration-reports.md", "sha256": "f359d9c4cac4ee0783f16efd70e7736eb193da7c1f7f1af56166d830c34d8a08"}
+  ],
+  "successor": {"cycle_id": "RE-C327", "revision": 1, "baseline_iteration": 2205, "N": 3, "type": "Clickable Journey map labels"}
+}

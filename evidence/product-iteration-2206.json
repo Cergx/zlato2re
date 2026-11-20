@@ -1,0 +1,35 @@
+{
+ "iteration": 2206,
+ "cycle_id": "RE-C327",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T19:10:20Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2206
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "Added one pure journey_map_marker_hit policy shared by left and right map events: icon hits have priority, >1 icon is icon ambiguity, otherwise >1 caption is label ambiguity, otherwise one caption is actionable. Left and right handlers resolve through it; existing actor/exit current-row, page, motion and select-only branches are unchanged.",
+ "observed": {
+  "blank_control": "A point outside all current icon and caption boxes started ordinary ground motion and no page; then stopped.",
+  "priest_caption": "Live l1_2 Priest caption pixel 730,106 outside every icon and in exactly one caption. Left click started actor token person L0.P741_priest1 (not ground), page5224 and reply568; bracelet1019x1 and diary root482 retained; committed/owner/quest/diary keys unchanged.",
+  "exit_caption": "Live l1_1 exit caption pixel735,528 outside icons. Right click selected target L1_1 script tg_exit_L1_1.scr without movement/travel; left click took the same edge with exactly one exit_handoff, destination l1_1 entry L1_1_e_L1_2, then Guardian Go page2237 reply2238 and CryindgGuard_povtor3.0.",
+  "guards": "Current layout had a real two-caption overlap at426,242 with no icon; left click refused 'ambiguous marker labels', kept token and no page. Right click on the Priest caption refused 'marker is not an exit'. Synthetic controls verified one icon beats a caption, two icons are icon ambiguity under a caption, two captions are label ambiguity, and blank is no marker.",
+  "artifact": "runs/c255-acq-20261120T190925Z-11560-41000/c327/c327-labels.json SHA d51799807de05ec03a2beb4c825975039efaafd26a0b504c88d0cee58899d897; frames 01-priest-caption-page.png SHA 4a20c31adba9b1dd7b1d494711def1ca27fb608b98c5e1b90c2844c0bfdbd974 and 02-guardian-page.png SHA 541502b32ee83bf584902e0fdadc31197ec28cfb68b718fbf1e96f1f7e887e98."
+ },
+ "tests": {
+  "c327_label_hits": "OK wall39.5s (39.1s)",
+  "c326_regression": "OK wall45.1s (44.8s)"
+ },
+ "acceptance": {
+  "1": "Priest caption click starts ordinary actor approach from real geometry, no icon hit/ground walk/selector, page5224/reply568, carried reward/diary retained",
+  "2": "Right-click exit caption select-only with target L1_1; left-click caption one packaged handoff to L1_1_e_L1_2 and guardian2237/2238",
+  "3": "Real layout two-caption ambiguity refused; icon priority and icon ambiguity synthetic controls; blank ground ordinary control; right-click actor caption refusal"
+ },
+ "limits": [
+  "PORT_ONLY; generated/invoked Tk; target-window frames; no physical/native parity, occupancy, AI/progression or measured speedup; icon-only baseline is geometry-derived, not an old-build run."
+ ]
+}

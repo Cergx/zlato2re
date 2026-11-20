@@ -1,79 +1,73 @@
-<!-- re-plan {"cycle_id":"RE-C326","revision":2,"status":"active","type":"Map actor click redirects a ground route","global_milestone":"G2","baseline_iteration":2203,"review_baseline":2204,"N":1,"latest_review":"reviews/review-RE-C326-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C327","revision":1,"status":"active","type":"Clickable Journey map labels","global_milestone":"G2","baseline_iteration":2205,"review_baseline":2205,"N":3,"latest_review":"reviews/review-RE-C326.md"} -->
 
-# RE-C326 r2 — Keep the active walk when a Priest redirect refuses
+# RE-C327 r1 — Click the name shown on the calculated Journey map
 
 ## Outcome and accounting
 
-On the calculated Journey map, one left-click on a current, unambiguous
-actor marker redirects an active ground walk into the existing actor
-approach and opens that actor's dialogue. No intermediate Stop or Go
-button. Keep the bounded PORT_ONLY admission and existing route policy.
+Enable the same ordinary action from a visible actor or exit label as
+from its icon, without turning caption clicks into ground walks or
+bypassing route and ambiguity guards. The live renderer publishes
+`box` and `label_box`; both event handlers currently use `box` only.
+The retained C326 map shows usable caption pixels outside their icons,
+including the Priest and the edge-clipped `l1_1` exit.
 
-Iteration 2204 exercised this redirect and offered Priest play. The r1
-review found two remaining product faults: the left-click exception
-applies to MOVING actor/exit tokens too, and a refused actor timer can
-leave a frame without the old ground goal while that walk is still active.
-Fix both in the same cycle; preserve the prior start and completed report.
-
-Cycle baseline 2203; review baseline 2204; N1, next and review by 2205
-before 2206. Cycle 1/10, nine hard-ceiling starts left, one currently
-authorized. Durably begin 2205 before substantive work.
+Baseline and review baseline 2205. N3; next 2206, review by 2208
+before 2209. Durably begin before any acquisition or product work.
+Hard cycle ceiling ten starts, including failed and interrupted work.
 
 ## Intended consumer acceptance
 
-1. Keep the finite held earned `l1_2` Priest route. While ground MOVING
-   after a visibly rendered step, left-click the unambiguous current
-   Priest marker from live image geometry. Preserve r1 positive behavior:
-   one actor route starts at the last presented Player position, removes
-   the abandoned ground goal, opens 5224 on its own timer, and allows the
-   offered 568 to close with carried owner/committed/request/diary
-   projection unchanged. Old ground retires once without advancing after
-   replacement; no intermediate Stop or Go.
-2. Reach a one-shot initial actor timer refusal from that same left-click
-   with a blank or different actor selection. Capture the old frame with
-   its visible goal, MOVING token/goal and visible selector after the
-   final gating pump. Assert the same values immediately after synchronous
-   delivery, before another pump, with the refusal visible and no page.
-   Then prove the ground advances and retry the same Priest marker while
-   still MOVING, without Stop/reselection. The same 5224/568 sequence may
-   supply criterion 1 on retry; keep assertions for positive actor movement
-   and one retirement. The prior step-2 crop is not an immediate-fault
-   witness. Do not rebuild a stale-callback or multiple-fault matrix.
-3. Left-click on an exit marker still refuses during ground motion.
-   Click a current actor marker during each of a live actor and exit
-   approach: keep old route and selection, no replacement or early page.
-   Use the real marker event and ordinary Go / Approach as setup. Preserve
-   right-click select-only, ordinary Go, stale/ambiguous-row checks and
-   non-moving behavior. The only new moving marker combination is
-   ground→actor.
+1. In the earned calculated `l1_2` Journey with no page or movement,
+   click a visible Priest caption pixel outside **every icon box** and
+   in exactly one current caption. Use actual widget/image geometry.
+   The ordinary actor approach starts (use a start with positive steps),
+   publishes Priest 5224, and offered 568 closes. It must not enter
+   ground motion or need a selector/Go click. Keep the carried bracelet
+   and diary through the exercised scene and conversation.
+2. On the same held Journey, right-click a unique visible `l1_1` exit
+   caption pixel outside every icon: the actual exit selector updates
+   without walking or travel. Left-click that caption from a stationary
+   state: the existing packaged approach/arrival takes the selected
+   edge once, and the same Journey can open the guardian offer and
+   consume offered 2238. Check the selected edge and destination, not
+   just status text. Do not add a proximity or landing exception.
+3. Preserve original icon priority and guards. Existing icon hit or
+   icon ambiguity wins over any caption under the pointer; if there
+   is no icon and two current captions cover the point, visibly refuse
+   rather than choose or fall through to ground. Single-caption hits
+   obey the same current-row checks, page/motion gates and right-click
+   select-only rules as icons. Use one grounded ambiguous/refusal
+   observation plus an ordinary blank-ground control; use actual current
+   layout for overlap when available, otherwise keep a deterministic
+   geometry control separate from live route evidence. Do not retest
+   the C326 fault/retry or redesign movement policy.
 
-## Dependencies and boundaries
+## Dependent work and boundaries
 
-- Use the retained C326 save and focused Tk route rather than C325 or the
-  older exit-marker suite. Bind the actor timer fault to the candidate
-  registration, not the next tick of the old token. Prefer the existing
-  stage-before-publish pattern: register the actor timer while old state
-  and frame are installed, prepare a candidate with no ground goal, then
-  install and retire once. If candidate preparation refuses, cancel its
-  timer and retain the old presentation. Restore the pre-r1 zero-step
-  ground goal rollback rather than widening the repair. Reuse the same
-  planner, timer, row checks and arrival consumer.
-- One focused live Tk check must exercise the changed behavior with
-  visible route/selector/dialogue evidence. Direct planner calls do not
-  establish acceptance. No new motion policy, unrelated suite fixes or
-  proof-only replay.
-- PORT_ONLY generated/invoked Tk, no physical input evidence, native
-  occupancy, actor AI or new progression. Protected roots read-only.
-  Check STOP/owner/mode; gate current operator-away/foreground/idle for
-  root, child, focus, action, pumps and capture effects, including live
-  target HWND/PID, abort on operator activity. An attended skip is not a
-  pass; continue useful background-safe work where possible.
-- Early review only on achieved outcome, materially invalidated route,
-  necessary protected-file change, or repeated equivalent failures with
+- Reuse the held `l1_2` save first; bind actionable caption coordinates
+  to the real published frame and label/widget offset. Show the
+  icon-only baseline dispatch for the selected caption point; do not
+  write a second geometry producer or a marker cache.
+- Keep a single hit policy shared by left and right actions within
+  the current Journey, using only rendered, current, in-image geometry.
+  Do not let captions shadow usable icon hits or loosen stale/unsupported
+  row checks. Keep read-only right-click behaviour separate from route
+  publication, and leave level/map/viewport sizing and collision alone.
+- Exercise the actual Tk action path, not direct planner calls. Use
+  C326 Priest and C279/C311 packaged `l1_2` → `l1_1` guardian sources;
+  reuse one focused gated run where possible. No broad suite, fixture-only
+  closure or synthetic native world state. Optimization not a target.
+- PORT_ONLY, not physical input, native/captured parity, occupancy, AI
+  or new authored progression. Check STOP, owner and mode; for live Tk,
+  require operator-away/idle and live target HWND/PID/foreground checks
+  at root/child/focus/action/pump/capture boundaries as applicable.
+  Abort on new operator activity; a skipped acquisition is not acceptance.
+  Protected/legacy roots stay read-only.
+- Early review only on achievement, material route/scope invalidation,
+  necessary protected-file change or repeated equivalent failures with
   no useful in-plan alternative. No user prerequisite. UA-C023-ATTACH
   optional/deferred; UA-OMO-VERSION fulfilled. STOP/mode/owner/roles unchanged.
 
-Latest review: `reviews/review-RE-C326-r1.md`. Default verifies the bridge,
-uses `verify-revision` then `revise` with
-`reviews/transitions/RE-C326-r1-to-r2.json` and aligns sole STATE/NEXT.
-Same cycle; no activation, report reset or reporter.
+Latest review: `reviews/review-RE-C326.md`. Verify the specialist, align
+STATE and activate `reviews/transitions/RE-C326-to-RE-C327.json`. One
+verified C326 reporter must be acknowledged before beginning 2206.

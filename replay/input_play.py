@@ -180,6 +180,33 @@ def apply_keys(player, keys):
     return path
 
 
+def journey_map_marker_hit(markers, image_x, image_y):
+    """Return the one current marker under a point and any ambiguity class.
+
+    Icon boxes take priority over captions. More than one icon under the point
+    is 'icon' ambiguity even if a caption is present; otherwise captions are
+    considered and more than one caption is 'label' ambiguity.
+    """
+    icon_hits = [marker for marker in markers
+                 if (marker['box'][0] <= image_x <= marker['box'][2]
+                     and marker['box'][1] <= image_y <= marker['box'][3])]
+    if len(icon_hits) > 1:
+        return None, 'icon'
+    if icon_hits:
+        return icon_hits[0], None
+    label_hits = [marker for marker in markers
+                  if marker.get('label_box')
+                  and marker['label_box'][0] <= image_x
+                  <= marker['label_box'][2]
+                  and marker['label_box'][1] <= image_y
+                  <= marker['label_box'][3]]
+    if len(label_hits) > 1:
+        return None, 'label'
+    if label_hits:
+        return label_hits[0], None
+    return None, None
+
+
 def _player_sprite(engine_resources=None):
     """The port's player cutout from the configured engine-resource archive."""
     from pak_reader import Pak
@@ -7161,6 +7188,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_cancel_motion('stopped by user')
         journey_motion_status('Journey ground stopped')
 
+    def journey_marker_at(image_x, image_y):
+        return journey_map_marker_hit(journey_panel.get('markers') or (),
+                                      image_x, image_y)
+
     def journey_marker_select(event):
         """Select a rendered current exit without walking or taking it."""
         session = journey_panel['session']
@@ -7188,19 +7219,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey marker select refused: click is outside the image')
             return
-        hits = [marker for marker in markers
-                if (marker['box'][0] <= image_x <= marker['box'][2]
-                    and marker['box'][1] <= image_y <= marker['box'][3])]
-        if len(hits) > 1:
+        marker, ambiguity = journey_marker_at(image_x, image_y)
+        if ambiguity == 'icon':
             journey_panel['status'].configure(
                 text='Journey marker select refused: ambiguous markers at %d,%d'
                 % (image_x, image_y))
             return
-        if not hits:
+        if ambiguity == 'label':
+            journey_panel['status'].configure(
+                text='Journey marker select refused: ambiguous marker labels '
+                     'at %d,%d' % (image_x, image_y))
+            return
+        if marker is None:
             journey_panel['status'].configure(
                 text='Journey marker select refused: no current exit marker')
             return
-        marker = hits[0]
         if marker.get('kind') != 'exit':
             journey_panel['status'].configure(
                 text='Journey marker select refused: marker is not an exit')
@@ -7264,17 +7297,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey ground (PORT_ONLY) refused: click is outside the image')
             return
-        hits = [marker for marker in markers
-                if (marker['box'][0] <= image_x <= marker['box'][2]
-                    and marker['box'][1] <= image_y <= marker['box'][3])]
-        if len(hits) > 1:
+        marker, ambiguity = journey_marker_at(image_x, image_y)
+        if ambiguity == 'icon':
             journey_panel['status'].configure(
                 text='Journey marker refused: ambiguous actor markers at %d,%d'
                 % (image_x, image_y))
             return
+        if ambiguity == 'label':
+            journey_panel['status'].configure(
+                text='Journey marker refused: ambiguous marker labels at %d,%d'
+                % (image_x, image_y))
+            return
         active_motion = journey_panel.get('motion') or {}
-        if (hits and active_motion.get('state') == 'MOVING'):
-            if hits[0].get('kind') == 'exit':
+        if (marker is not None and active_motion.get('state') == 'MOVING'):
+            if marker.get('kind') == 'exit':
                 journey_panel['status'].configure(
                     text='Journey marker refused: stop the active ground '
                          'route first')
@@ -7283,7 +7319,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 journey_panel['status'].configure(
                     text='Journey marker refused: stop the active route first')
                 return
-        if not hits:
+        if marker is None:
             stale = [box for box in journey_panel.get('stale_marker_boxes') or ()
                      if (box[0] <= image_x <= box[2]
                          and box[1] <= image_y <= box[3])]
@@ -7294,7 +7330,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 return
             journey_ground_move(image_x, image_y)
             return
-        marker = hits[0]
         if marker.get('kind') == 'exit':
             try:
                 rows = session.exit_rows()
