@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2181
-- Current NEXT: **RE-C312 r1/G4/N3 — iteration2181 COMPLETED: staged destination publication; old photo refusal left source image+destination markers; fixed retains frame/markers/selectors/choices/progress, retry publishes l1_2 frame/hits/selectors, priest marker5224/568; unfaulted one handoff. OK44.308s. Review by2183. PORT_ONLY.**
+- Current NEXT: **RE-C313 r1/G2/N3 — first2182, review by2184. Recover left-click actor and exit approaches when the initial live row read fails. C312 CLOSED PARTIAL (full selector/immediate-arrival progress/scheduled destination image checks incomplete). PORT_ONLY.**
+- Iteration record: **RE-C312 CLOSED PARTIAL (PORT_ONLY; iteration2181; reporter acknowledged).** Staged destination publication works; detail joins partial. Successor C313 activated.
 - Iteration record: **Iteration2181 COMPLETED (RE-C312 r1/G4; cycle1/10).** Staged destination publication. PORT_ONLY.
 - Iteration record: **RE-C311 CLOSED COMPLETED (PORT_ONLY; iteration2180; reporter acknowledged).** Arrival read recovery verified. Successor C312 activated.
 - Iteration record: **Iteration2180 COMPLETED (RE-C311 r1/G4; cycle1/10).** Arrival read recovery. PORT_ONLY.
