@@ -9,7 +9,9 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2193
+Iteration: 2194
 - Current NEXT: **RE-C320 r1/G5/N3 — first2194, review by2196. Load the pre-exit l1_3 save directly from the held forward l1_2 panel, without Restart, then Take and play Priest again. C319 CLOSED PARTIAL (full live-to-save comparison/no-pump refusal-control/startup bytes-entry). PORT_ONLY.**
+- Iteration record: **Iteration2194 COMPLETED (RE-C320 r1/G5; cycle1/10; late begin disclosed).** Forward l1_2 Load of pre-exit l1_3 save; photo refusal retained receiver, retry origin, packaged exit/Priest replay. PORT_ONLY.
 - Iteration record: **RE-C319 CLOSED PARTIAL (PORT_ONLY; iteration2193; reporter acknowledged).** Schema15 journey Save/Load/resume works; detail partial. Successor C320 activated.
 - Iteration record: **Iteration2193 COMPLETED (RE-C319 r1/G5; cycle1/10).** Schema15 journey Save/Load/resume. PORT_ONLY.
 - Iteration record: **RE-C318 CLOSED PARTIAL (PORT_ONLY; iteration2192, late begin; reporter acknowledged).** Moving Load works; boundary detail partial. Successor C319 activated.

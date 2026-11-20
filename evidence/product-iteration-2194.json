@@ -1,0 +1,33 @@
+{
+ "iteration": 2194,
+ "cycle_id": "RE-C320",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T16:16:30Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2194
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/placed_terminal.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "walk_load_position classifies schema15 as direct origin only when saved level/target and walker start equal the live session. Otherwise it permits exactly the forward receiver: saved level/target equal invocation_identity, live entry is L1_2_e_L1_3, and saved area/seed equal the live session. It decodes against the saved origin identity, validates walker start against _journey_origin_start or walk_start, prepares the l1_3 scene/Player, and installs level/target/walk_scene/walk_origin_scene/walk_start with entry_point cleared. Direct-origin behavior and its area/seed guard are preserved.",
+ "observed": {
+  "prefix": "Old product in forward l1_2 at3546,487 entryL1_2_e_L1_3 refused Load 'checkpoint farewell identity does not match the requested target'; photo unchanged; file present. c320-prefix.json SHAba35a7051cb84106fc07c2bf9d2e761faa9c5d71574836b660038d1791cc1ac2.",
+  "forward_load": "Fixed same-panel Load from forward l1_2: injected first ImageTk.PhotoImage refusal after decode/prepare was caught before pump; level/XY/scene/Player/entry/photo/frame/owner/diary/requests/file bytes unchanged. Same-button retry installed l1_3 3342,643, entry cleared, page-free, marker l1_3, exit selector cleared, no MOVING token; earned owner/diary/bracelet1019x1 equal saved. c320-forward-load.json SHAea0c522fd4d4f6f01fd27acfaf906e877e839ce5e95a482b0950cfb5dc5aa841.",
+  "replay": "From restored l1_3 Take packaged tg_exit_L1_2.scr -> entry L1_2_e_L1_3 l1_2; Priest page5224/reply568; earned progress and bracelet1019x1 unchanged. Save2183B schema15 SHA77c0223aa62dda0da04ba847903ff4b09b1acff5d9c63555a84c05a83a7f7dcd."
+ },
+ "tests": {
+  "forward_farewell_load": "OK wall48.6s",
+  "c319_direct_regression": "OK wall13.0s"
+ },
+ "acceptance": {
+  "1": "pre-exit l1_3 save loaded from held forward l1_2 panel without Restart",
+  "2": "reached decoded prepared origin candidate; photo refusal retained forward receiver/frame/bytes; retry saved XY/owner/diary/pagefree",
+  "3": "original l1_3 marker/entry cleared, no forward selector/motion; packaged exit and Priest replay preserved earned progress"
+ },
+ "limits": [
+  "PORT_ONLY; generated gated Tk; one route/save; injected first-photo fault is test-side, not native; no graphical/restart cross-origin path; optimization UNMEASURED."
+ ]
+}

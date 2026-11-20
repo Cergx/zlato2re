@@ -1415,6 +1415,40 @@ class PlacedTerminalSession(PlacedSession):
         payload = placed_checkpoint.read_payload(path)
         profile = placed_checkpoint.document_profile(payload)
         if profile == placed_checkpoint.FAREWELL_WALK_PROFILE:
+            stored_identity = placed_checkpoint.read_farewell_walk_identity(
+                payload)
+            stored_level = stored_identity['level'].casefold()
+            stored_target = list(stored_identity['target'])
+            direct = (stored_level == self.level.casefold()
+                      and stored_target == list(self.target)
+                      and tuple(json.loads(payload)['walker']['start'])
+                      == tuple(self.walk_start))
+            cross = False
+            expected_start = list(self.walk_start)
+            if not direct:
+                invocation = getattr(self, 'invocation_identity', None) or {}
+                entry = getattr(self, 'entry_point', None) or {}
+                cross = (
+                    stored_level != self.level.casefold()
+                    and invocation.get('level', '').casefold() == stored_level
+                    and list(invocation.get('target') or []) == stored_target
+                    and entry.get('name') == 'L1_2_e_L1_3')
+                if not cross:
+                    raise PlacedSessionRefused(
+                        'farewell checkpoint matches neither this origin nor '
+                        'the supported forward entry: saved %s %s, live %s %s, '
+                        'entry %s'
+                        % (stored_level, stored_target, self.level,
+                           list(self.target), entry.get('name')))
+                expected_start = list(getattr(
+                    self, '_journey_origin_start', self.walk_start))
+            if (stored_identity.get('area_key') != self.area_key
+                    or stored_identity.get('seed') != self.seed):
+                raise PlacedSessionRefused(
+                    'farewell checkpoint area/seed does not match this session')
+            identity = {
+                'level': stored_level, 'target': stored_target,
+                'area_key': self.area_key, 'seed': self.seed}
             items, sdb = self._owner_paks()
             try:
                 blobs = self.farewell_walk_resource_blobs()
@@ -1426,7 +1460,7 @@ class PlacedTerminalSession(PlacedSession):
             try:
                 committed, owner, requests, diary, walker = (
                     placed_checkpoint.decode_farewell_walk_checkpoint(
-                        payload, self.identity(), blobs, self.session_values(),
+                        payload, identity, blobs, self.session_values(),
                         self.owner_evaluation_digest(), items, sdb))
                 from quest_registration import QuestCatalog
                 rows = diary.storyline_rows(QuestCatalog.from_pak(sdb))
@@ -1436,18 +1470,32 @@ class PlacedTerminalSession(PlacedSession):
             except (OSError, KeyError, ValueError, TypeError) as exc:
                 raise PlacedSessionRefused(
                     'farewell walker diary source refused: %s' % exc) from exc
-            if walker['level'] != self.level or tuple(walker['target']) != tuple(self.target):
+            if (walker['level'].casefold() != stored_level
+                    or tuple(walker['target']) != tuple(stored_target)):
                 raise PlacedSessionRefused(
-                    'checkpoint walker target does not match this session')
-            if tuple(walker['start']) != tuple(self.walk_start):
+                    'checkpoint walker target does not match this invocation')
+            if tuple(walker['start']) != tuple(expected_start):
                 raise PlacedSessionRefused(
-                    'checkpoint walker origin does not match this session')
+                    'checkpoint walker origin does not match this invocation')
             x, y = walker['x'], walker['y']
-            from scene_render import Player as _Player
-            prepared = _Player(self.walk_scene, x, y)
+            from scene_render import Player as _Player, load_scene
+            scene = self.walk_scene
+            if cross:
+                scene = load_scene(self.levels, stored_level, self.levels,
+                                   self.scripts, None)
+            prepared = _Player(scene, x, y)
             if prepared.blocked(x, y):
                 raise PlacedSessionRefused(
                     'checkpoint walker position is blocked or outside the frame')
+            if cross:
+                self.level = stored_level
+                self.target = tuple(stored_target)
+                self.entry_point = None
+                self.walk_scene = scene
+                self.walk_origin_scene = scene
+                self.walk_start = tuple(expected_start)
+                self._journey_origin_start = tuple(expected_start)
+                self._prepared_walk_geometry = None
             self.hero_owner = owner
             self.committed = committed
             self.quest_requests = list(requests)
