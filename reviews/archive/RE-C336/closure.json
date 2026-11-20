@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C336",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2215,
+  "review_baseline": 2216,
+  "review_budget": 1,
+  "iteration_range": [2216, 2217],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2216, 2217],
+  "final_interval_iteration_ids": [2217],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2216": "completed", "2217": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: the exact cave planner filters to active mask anchors, then ordinary Approach walks to a live hit and recovers from one arrival read refusal before handing off once. Earned progress reaches l10_1. The declared distinguishing controls, unrelated scheduled play and full desktop gate are incomplete.",
+  "criteria": {
+    "1": "Partial: packaged candidate filter observed (197 offered anchors, all active); no demonstrated clear reachable miss that outranks a reachable hit.",
+    "2": "Partial: actual-position mask read, 12-step travel and same-Approach recovery observed; direct (0,0) mask miss is not a scheduled arrived non-hit control.",
+    "3": "Partial: source confines the new guard to the cave edge; no new l1_2 scheduled compatibility observation. Onward Take and exact owner/scalars supported."
+  },
+  "limits": "Generated/invoked Tk. Full target/foreground/idle/pump/capture gates not established. No native/captured parity, schema or admission change, quest progression or measured optimization. G4 remains partial.",
+  "review_path": "reviews/review-RE-C336.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C336/task-plan-r2.md", "sha256": "3a2b7dc1e0ee6681ac33ddd8539080d4f0ad9c79d4d84533f59cea2fa4329e14"},
+    {"kind": "reports", "path": "reviews/archive/RE-C336/iteration-reports.md", "sha256": "b60879417ebad2405b581f04249344a65fa6c2529cd363089c08583395823e37"}
+  ],
+  "successor": {"cycle_id": "RE-C337", "revision": 1, "baseline_iteration": 2217, "N": 4, "type": "Connected Journey progression and persistence", "global_milestone": "G5"}
+}

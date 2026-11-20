@@ -1,86 +1,88 @@
-<!-- re-plan {"cycle_id":"RE-C336","revision":2,"status":"active","type":"Connected Journey travel integration","global_milestone":"G4","baseline_iteration":2215,"review_baseline":2216,"N":1,"latest_review":"reviews/review-RE-C336-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C337","revision":1,"status":"active","type":"Connected Journey progression and persistence","global_milestone":"G5","baseline_iteration":2217,"review_baseline":2217,"N":4,"latest_review":"reviews/review-RE-C336.md"} -->
 
-# RE-C336 r2 — Choose an active cave-exit endpoint before walking
+# RE-C337 r1 — Continue and save the post-cave Commander return
 
 ## Outcome and accounting
 
-Leave the resumed l21_2 cave by moving the Player into the active
-authored exit mask, then carry the Journey through l10_5 to l10_1.
-Iteration2216 demonstrated that exact path, but only validates the
-mask after walking and applies that rule to unrelated scheduled exits.
-Complete the same outcome by making mask membership a planning input
-for this edge and preserving other exits' behavior. Cycle baseline
-2215, review baseline 2216; N1, next and review by 2217. One completed
-start is already counted; hard maximum ten unique starts. Begin durably.
+Continue the earned C336 Journey through the placed Commander's authored
+repeat decision after returning via `L10_1_e_L10_5`, then save the newly
+progressed closed state and resume it into the next offered Commander page.
+Preserve the earned P551 scalar and owner, actual reached position and
+original Commander Restart origin. Baseline and review baseline 2217;
+N4, first 2218, review by 2221 before any 2222 start; hard maximum 10
+unique starts. Begin durably and count failures/interruption.
 
 ## Dependent work
 
-1. Bind just `l21_2/tg_exit_L10_5.scr/L10_5/L10_5_e_L21_2`.
-   Reuse C334's `runs/iteration2214-c334/preflight.json`: `trigger_4.csx`,
-   client-map rectangle `[1030,3126,339,116]`, representative `(1125,3128)`,
-   landing cell `(42,48)`, direction 4. Use the earned schema21 document
+1. Reuse the earned C335 schema21 document
    `runs/c255-acq-20261120T221954Z-22096-782300/c335-shots/c335-cave.journey`
-   (SHA-256 `99b4282bf22de690aad73ea2a39ab75c76d7b4c4616ad3076a75dbe906e60a84`)
-   from `(1182,3046)`. Reuse the ordinary exit resolver and resolve the
-   exact packaged mask once for candidate generation. Use existing
-   point-policy semantics and ordered bounded cardinal search; an
-   endpoint must be both an active mask pixel and Player-footprint clear.
-   Keep no-route, bounded search limit and source read failure distinct.
-2. Bind the chosen endpoint to the actual arrived XY. For this exact
-   scheduled edge, retain live row and mask revalidation, refusal before
-   travel, and use the actual Player XY for handoff. Preserve pre-C336
-   scheduled handoff behavior for all other exits and leave **Take** and
-   point-selected map actions unchanged. No per-anchor mask decode, wider
-   mask, snap, new admission, schema change or instant Take fallback.
-3. Establish a fail-closed acquisition method **before** any new
-   desktop run. Gate each root/Toplevel, focus, input, pump and
-   capture; verify owned HWND/PID before focus/effect, foreground
-   where relevant and idle/user-activity at the required boundaries.
-   Use target-window capture if capturing pixels. Do not reuse the
-   C334/C335 lift/focus/pump-before-check helper or rectangle capture
-   as target isolation. If the gate denies, continue background-safe
-   source/consumer work without desktop effects; no skip or loader
-   substitute counts as graphical acceptance.
+   (`99b4282bf22de690aad73ea2a39ab75c76d7b4c4616ad3076a75dbe906e60a84`).
+   Use C336's two live exit rows to reach `L10_1_e_L10_5` at `(174,1282)`.
+   Bind the actual placed `L10.P540_Turbernian_Commander` at `(210,125)`
+   and use ordinary Go/Open and the offered reply. Existing Commander
+   coverage after the different `L10_1_e_L10_2` return establishes
+   7644 → 7645 → scalar2 → 7649 as the positive control, not as evidence
+   for the new approach. Establish whether the ordinary bounded
+   actor route and authored decision work with the cave-entry origin
+   and both carried scalars; no seeded page/scalar, fake arrival,
+   increased proximity radius, widened admission or collision bypass.
+2. Bind the current blocker through `journey_save` and
+   `walk_save_returned_commander_position`: both select the l10_2-side
+   return, and the existing returned Commander reader accepts only
+   the single scalar. Reuse the returned Commander codecs, packaged
+   edge/placement, origin and resource/evaluation checks and staged
+   graphical Load/startup publication. Add only the representable
+   exact closed post-decision state for the cave-side return. Keep
+   writer/reader parity for exact authored entry, closed context,
+   traversable XY, row multiplicity, supported scalars and origin;
+   refuse unrepresentable live progress, not silently omit it.
+   No reinterpretation of an old document/profile or broad persistence
+   framework. Route one selected payload into the reader.
+3. Exercise the ordinary intended consumer. Start with background-safe
+   source and consumer work; before any desktop effects establish a
+   fail-closed method with current operator-away/idle controls and the
+   owned HWND/PID, foreground, focus, input, pump and target capture
+   checks appropriate to each boundary. Do not reuse C334–C336's
+   lift/focus/pump-then-check or desktop-rectangle helper. A denied
+   graphical run is an explicit non-pass, not a loader substitute.
 
 ## Intended consumer acceptance
 
-- A distinguishing planner control must present a clear, reachable
-  off-mask anchor that outranks a clear, reachable hit by footprint-only
-  ranking. The cave planner must exclude the miss before search/handoff,
-  not walk to it and refuse late. Exercise the exact packaged mask on
-  the earned route; a small deterministic fixture may isolate the
-  ranking distinction, but does not substitute for the packaged consumer.
-- From the pinned resume, use **Approach selected exit** on the live
-  cave row. Join positive movement, the chosen active/clear endpoint,
-  the actual arrived Player point read at the handoff boundary and the
-  one `L10_5_e_L21_2` install at `(510,436)`. Retain the same-row reached
-  arrival refusal, source endpoint/selection/progress and same-Approach
-  retry without Take substitution. Distinguish an arrived non-hit from
-  a representative hit at the consumer boundary; `(0,0)` queried
-  separately is not that control.
-- Preserve ordinary scheduled l1_2→l1_1 with its existing representative
-  handoff semantics (prior arrived XY differs). Check that this policy
-  is not changed by the cave selector/guard; no replay of the full
-  Guardian route. Keep the live l10_5→l10_1 onward Take to
-  `L10_1_e_L10_5` `(174,1282)` with exact `532×1`, `812×1000` and both
-  earned scalars. Reuse r1's retained positive onward record where its
-  contract is untouched; no repeat of C332 play or C335 persistence.
-  Exercise the changed behavior and its intended consumer, not a suite.
+- Earn the change on the actual Commander return. From the pinned cave
+  resume and live travel, approach and open the current Commander
+  offer and consume authored `7645` from page `7644`; observe the
+  resulting close and `L12_Colonel_povtor: 1.0 → 2.0`. Keep
+  `L13_female1_povtor=1.0`, exactly `532×1` plus `812×1000` and no
+  new reward/recipient transfer. If the live route differs, bind the
+  source-supported actual offer or record the exact blocking input;
+  do not script a bypass.
+- Save that reached closed boundary through the normal control.
+  From a meaningfully different receiver, held Load restores exact
+  XY, `L10_1_e_L10_5`, both scalars and exact owner rows. Ordinary
+  fresh graphical startup consumes the same written document and
+  restores it before Open. Use the real offered reopened page `7649`
+  with its current selectors (known positive `7650/7651`); no
+  replacement reward, no replay of initial Commander/P551 responses.
+  Retain and distinguish Restart origin from the adopted entry/XY.
+- One reached late preparation refusal retains the live receiver
+  and installed presentation; the immediate same Load succeeds.
+  Wrong return entry is a distinguishing negative, not normalization
+  to the l10_2-side entry. Preserve that existing return/profile
+  with a focused consumer check. No full suite, all-pairs proof
+  campaign or C336 proof-only replay.
 
 ## Limits and review
 
-- PORT_ONLY movement-to-exit integration, not native trigger timing
-  or collision parity, arbitrary travel, a generic footprint/trigger
-  policy, new actor/quest behavior or checkpoint coverage. If the
-  source-supported route cannot reach a clear hit, preserve the
-  decisive bounded blocker; do not promote explicit Take instead.
-- Review at N or early on achieved outcome, material invalidation,
-  necessary protected-file change, or repeated equivalent failures
-  with no useful in-plan alternative. Repair local methods in-cycle.
+- PORT_ONLY explicit calculated progression and persistence for one
+  route. No native/captured admission, timing/collision, general
+  world save, equipment, D551 debt quest or story-ending claim.
+- Review at N or early only for achieved outcome, material
+  invalidation, necessary protected-file change or repeated
+  equivalent failure without useful in-plan alternative.
+  Repair local methods inside the cycle.
 - No user prerequisite; `UA-C023-ATTACH` optional/deferred,
-  `UA-OMO-VERSION` fulfilled. Honor STOP, mode, owner and protected inputs.
+  `UA-OMO-VERSION` fulfilled. STOP, mode, owner and routing unchanged.
 
-Latest review: `reviews/review-RE-C336-r1.md`. Verify specialist
-execution and `reviews/transitions/RE-C336-r1-to-r2.json`, then use
-`verify-revision` and `revise`. Preserve all reports; no closed-cycle
-activation or reporter. Align STATE/NEXT before beginning 2217.
+Latest review: `reviews/review-RE-C336.md`. Verify specialist execution
+and `reviews/transitions/RE-C336-to-RE-C337.json`, align factual STATE
+and activate; await one verified C336 closed-cycle reporter before 2218.

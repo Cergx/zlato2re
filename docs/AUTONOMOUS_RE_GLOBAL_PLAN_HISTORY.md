@@ -1,3 +1,30 @@
+# 2026-11-21 — RE-C336 r2 closed PARTIAL; RE-C337 selected
+
+Two canonical completed starts/reports, 2216–2217; cycle baseline 2215,
+final review baseline 2216, interval 1/1, cycle 2/10. R1 superseded
+in-cycle and its pre-revision records are preserved. No failed or
+interrupted starts. The exact cave planner supplies only active lattice
+candidates (197 in the retained run). Approach walks 12 steps from
+`(1182,3046)` to `(1122,3130)`; the reached arrival mask-read refusal
+retains the endpoint, selector and progress, and same Approach hands
+off once from the actual hit to `L10_5_e_L21_2` `(510,436)`. Onward
+Take arrives at `L10_1_e_L10_5` `(174,1282)` with `532×1`, `812×1000`
+and both earned scalars.
+
+The observed candidate population is not the competing reachable miss
+control; the direct `(0,0)` miss is not an arrival-control outcome.
+The non-cave representative path is source-preserved, not independently
+exercised in l1_2. Full desktop boundaries incomplete. Generated/invoked
+Tk PORT_ONLY; no native/captured parity, general travel, quest progression,
+schema/admission change or measured optimization. G4 remains PARTIAL.
+
+C337 r1/G5/N4: after this exact return, play the next authored Commander
+decision and make that progressed state durable using the ordinary Journey.
+Baseline and review baseline 2217, first 2218, review by 2221. Final review
+`reviews/review-RE-C336.md`; cycle archive and reporter inputs in
+`reviews/archive/RE-C336/`; successor receipt
+`reviews/transitions/RE-C336-to-RE-C337.json`.
+
 # 2026-11-21 — RE-C336 r1 → r2, cycle remains open
 
 One canonical completed start/report at 2216; cycle and r1 review

@@ -1,19 +1,13 @@
-<!-- re-reports {"cycle_id":"RE-C336","revision":2,"review_baseline":2216,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C337","revision":1,"review_baseline":2217,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C336 r2/G4/N1 — Choose an active cave-exit endpoint before walking.
-Cycle baseline 2215; review baseline 2216; next and review by 2217. Start 2216 remains counted.
-The closed C335 reports are archived verbatim in `reviews/archive/RE-C335/iteration-reports.md`.
+RE-C337 r1/G5/N4 — Continue and save the post-cave Commander return.
+Cycle and review baseline 2217; first 2218; review by 2221.
+The closed C336 reports are archived verbatim in `reviews/archive/RE-C336/iteration-reports.md`.
 
-<!-- re-start {"iteration": 2216, "iteration_id": "Iteration2216", "cycle_id": "RE-C336", "started_utc": "2026-11-20T22:30:07.089181+00:00"} -->
+<!-- re-start {"iteration": 2218, "iteration_id": "Iteration2218", "cycle_id": "RE-C337", "started_utc": "2026-11-20T22:51:55.319392+00:00"} -->
 
-<!-- re-report {"iteration": 2216, "iteration_id": "Iteration2216", "cycle_id": "RE-C336", "outcome": "completed", "body_sha256": "f137139187ac985b65d7ae264a2b0fb9cf3e03f4df73e981b273a78173237bad"} -->
-C336 cave exit approach. Finish now validates arrived Player point and uses it for handoff, not representative. Start cave1182,3046; first Approach walked12 to active1122,3130; injected mask read failure retained endpoint/selection/progress no handoff; same Approach retried and handed off once with player_point hit. Offmask0,0 outside; representative1125,3128 differed. Arrived L10_5_e_L21_2@510,436 then onward L10_1_e_L10_5@174,1282; owner532/812 and scalars intact. Test21.5s; artifact c3405089.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 2217, "iteration_id": "Iteration2217", "cycle_id": "RE-C336", "started_utc": "2026-11-20T22:41:07.835050+00:00"} -->
-
-<!-- re-report {"iteration": 2217, "iteration_id": "Iteration2217", "cycle_id": "RE-C336", "outcome": "completed", "body_sha256": "ecb1e00f0e3a3b17368bc3975a965fc657d7526f10d91e54a52eaed97ac7764a"} -->
-C336 r2 cave-only planning/guard. Exposed active_points once; filtered exact l21_2 cave anchors before ranking: 197 all active. Arrived-point validation/handoff restricted to exact cave edge; other exits keep representative path. Walk12 to1122,3130; mask refusal retained endpoint/selection/progress no handoff; retry handed off once, then onward L10_1_e_L10_5@174,1282. Owner/scalars intact. Test18.4s; artifact2269d9a7.
+<!-- re-report {"iteration": 2218, "iteration_id": "Iteration2218", "cycle_id": "RE-C337", "outcome": "completed", "body_sha256": "662059f92e81ddc4fa3a34d6a51e5dabd713fb1686d024942b644e72872df0b0"} -->
+C337 post-cave Commander. Actual page7644/offered7645 set scalar2 while preserving P551 scalar and owner. Schema22 save2694B SHA54fb63f8 at2454,1186 exact cave entry/origin/scalars. Step receiver; wrong entry and injected Load refused unchanged; same Load restored, Open page7649 offers7650/7651. Same-process graphical startup restored before Open. Test27.5s; artifactbad00385.
 <!-- /re-report -->

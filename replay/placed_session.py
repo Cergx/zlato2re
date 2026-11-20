@@ -794,6 +794,35 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'checkpoint journey context refused: %s' % exc) from exc
 
+    def reconstructed_cave_return_identity(self, stored):
+        """Rebuild the exact l10_5->l10_1 Commander return."""
+        entry = stored['entry_point']
+        if (stored['level'].casefold() != 'l10_1'
+                or list(stored['target']) != [210, 125]
+                or entry.get('name') != 'L10_1_e_L10_5'
+                or entry.get('x') != 14 or entry.get('y') != 142
+                or entry.get('direction') != 6
+                or entry.get('source_level', '').casefold() != 'l10_5'
+                or entry.get('script_name') != 'tg_exit_L10_1.scr'
+                or entry.get('target_level', '').casefold() != 'l10_1'):
+            raise PlacedSessionRefused(
+                'checkpoint is not the cave-side returned Commander state')
+        edges = [edge for edge in exits_from('l10_5', load_exits(self.levels)[0])
+                 if edge.target_level.casefold() == 'l10_1'
+                 and edge.script_name == 'tg_exit_L10_1.scr']
+        if len(edges) != 1:
+            raise PlacedSessionRefused(
+                'the packaged l10_5 -> l10_1 return is not a single edge')
+        resolved = destination_entry_point(self.levels, edges[0])
+        if (resolved is None or resolved.name != 'L10_1_e_L10_5'
+                or resolved.x != 14 or resolved.y != 142
+                or resolved.direction != 6):
+            raise PlacedSessionRefused(
+                'the packaged cave-side return entry does not match')
+        return {'level': 'l10_1', 'target': [210, 125],
+                'area_key': self.area_key, 'seed': self.seed,
+                'entry_point': entry}
+
     def reconstructed_l21_2_identity(self, stored):
         """Rebuild the exact l10_5->l21_2 cave edge."""
         entry = stored['entry_point']
@@ -1938,6 +1967,42 @@ class PlacedSession:
             self.trade_preview = None
             self.presentation = DialoguePresentation(None)
             self.delivery = DialogueDelivery(self.delivery.generation, False)
+            return committed
+        if profile == placed_checkpoint.CAVE_RETURN_WALK_PROFILE:
+            stored = placed_checkpoint.read_cave_return_walk_identity(payload)
+            identity = self.reconstructed_cave_return_identity(
+                stored['identity'])
+            items, sdb = self._owner_paks()
+            blobs = self.journey_walk_resource_blobs(identity)
+            try:
+                committed, owner, walker, origin = (
+                    placed_checkpoint.decode_cave_return_walk_checkpoint(
+                        payload, identity, blobs, self.session_values(),
+                        self.owner_evaluation_digest(), items, sdb))
+            except placed_checkpoint.PlacedCheckpointError as exc:
+                raise PlacedSessionRefused(
+                    'cave-return checkpoint refused: %s' % exc) from exc
+            self.level = 'l10_1'
+            self.target = (210, 125)
+            self.entry_point = dict(identity['entry_point'])
+            self.committed = committed
+            self.hero_owner = owner
+            self.script_owners = {}
+            self.checkpoint_path = path
+            self.resumed = True
+            self.quest_requests = []
+            self.calculated_quests = None
+            self.calculated_diary = None
+            self.calculated_diary_rows = ()
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
+            self.party_result = None
+            self.policy_result = None
             return committed
         if profile == placed_checkpoint.L21_2_WALK_PROFILE:
             stored = placed_checkpoint.read_l21_2_walk_identity(payload)

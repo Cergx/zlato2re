@@ -1,0 +1,31 @@
+{
+ "iteration": 2218,
+ "cycle_id": "RE-C337",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T22:58:30Z",
+ "state_integrity": {"recorded_at_iteration": 2218},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/placed_checkpoint.py", "replay/placed_terminal.py", "replay/placed_session.py", "replay/input_play.py", "tests/test_tk_journey_panel.py"],
+ "implementation": "Added schema22 calculated-placed-cave-returned-commander-walk-closed-progress-v1 bounded to entry L10_1_e_L10_5 direction6, Commander destination210,125, origin l10_1@210,125, exact owner rows and scalar2+P551 scalar. Writer/reader parity uses the atomic writer, journey resources, staged l10_1 scene/Player preparation, held Load, graphical l10_1 launcher and placed-session resume. Old returned-commander branch remains for L10_1_e_L10_2.",
+ "observed": {
+  "decision": "From cave checkpoint: cave->l10_5, l10_5->l10_1 L10_1_e_L10_5@174,1282, Go to Commander, page7644 offers7645/7646, consuming7645 closed and set L12_Colonel_povtor2.0 plus L13_female1_povtor1.0; owner532x1+812x1000 unchanged.",
+  "save": "Closed Commander state saved 2694B SHA54fb63f8ff7415904f27e02e74df52808a64c4d912bd83b8ebba382d206577d9 at2454,1186 with exact cave entry, target210,125, origin l10_1@210,125, both scalars and owner.",
+  "held": "One Step moved receiver to2454,1174. Wrong-entry copy L10_1_e_L10_2 refused identity unchanged source/file. Injected Load Player failure refused unchanged source/frame/file; same-file retry restored2454,1186 entry L10_1_e_L10_5 both scalars/owner and Open/nearest produced page7649 offers7650/7651.",
+  "graphical": "Same-process graphical --resume-checkpoint through l10_1 launcher restored the closed state at2454,1186 and Open produced page7649 offers7650/7651 with progress intact."
+ },
+ "artifact": {
+  "path": "runs/c255-acq-20261120T225607Z-11136-324700/c337-shots/c337-route.json",
+  "sha256": "bad0038556a1d70fb77482c7171c56743e373654dbd576e2ed66f041bd674b68",
+  "save_path": "runs/c255-acq-20261120T225607Z-11136-324700/c337-shots/c337-commander.journey",
+  "save_sha256": "54fb63f8ff7415904f27e02e74df52808a64c4d912bd83b8ebba382d206577d9",
+  "frames": {"saved": "08d9f281fafad2e7080e7129b0e3756592cf0ca5efc02f257160c2d9500bebfd"}
+ },
+ "tests": {"c337": "OK 27.510s wall28.2s; decision, save, receiver move, wrong entry, Load refusal/retry, reopened and graphical page7649"},
+ "acceptance": {
+  "1": "Actual Commander page7644/offered7645 consumed from the cave-side return, scalar1->2 and P551 scalar retained with exact owner rows",
+  "2": "Save exact reached closed boundary; moved receiver held Load restored XY/entry/both scalars/owner; same-process graphical startup restored before Open; page7649 offered7650/7651",
+  "3": "Late Load failure retained receiver/frame/file; same Load succeeded; wrong L10_1_e_L10_2 entry refused instead of normalizing"
+ },
+ "limits": ["PORT_ONLY generated/invoked Tk; graphical is same-process, separate-process GUI not verified; full desktop foreground/pump envelope partial; existing L10_1_e_L10_2 returned profile preserved by branch but no new focused consumer run; no native parity or measured optimization."]
+}

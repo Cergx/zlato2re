@@ -5089,6 +5089,470 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original_mainloop
 
+    def test_zzzzzzzz_c337_post_cave_commander(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageGrab
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+        import scene_render
+
+        out_dir = os.path.join(_acquisition(), 'c337-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        cave_path = ('runs/c255-acq-20261120T221954Z-22096-782300/'
+                     'c335-shots/c335-cave.journey')
+        with open(cave_path, 'rb') as stream:
+            self.assertEqual(
+                hashlib.sha256(stream.read()).hexdigest(),
+                '99b4282bf22de690aad73ea2a39ab75c76d7b4c4616ad3076a75dbe906e60a84')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        artifact = {}
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C337 launcher')
+
+            def find_text(widget, text):
+                for child in widget.winfo_children():
+                    try:
+                        if text in child.cget('text'):
+                            return child
+                    except Exception:
+                        pass
+                    found = find_text(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            find_text(root, 'l10_1 commander payment journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            panel.test_hooks['audio_backend'] = None
+            session = created[0]
+
+            def gate(label):
+                panel.lift()
+                panel.focus_force()
+                panel.update()
+                hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                pid = ctypes.c_ulong()
+                ctypes.windll.user32.GetWindowThreadProcessId(
+                    hwnd, ctypes.byref(pid))
+                self.assertEqual(pid.value, os.getpid())
+                self.assertEqual(
+                    ctypes.windll.user32.GetForegroundWindow(), hwnd,
+                    '%s: journey foreground lost' % label)
+                _probe_gate(self, label)
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def press(text):
+                gate('before C337 %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def find_entries(widget):
+                found = []
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'Entry':
+                        found.append(child)
+                    found.extend(find_entries(child))
+                return found
+
+            def find_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if any('tg_' in value for value in values):
+                            return child
+                    found = find_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
+            def select_exit(needle):
+                combo = find_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if needle in value)
+                gate('before C337 exit current %s' % needle)
+                combo.current(index)
+                gate('before C337 exit event %s' % needle)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+                return combo
+
+            def select_actor(name):
+                combo = None
+                for child in panel.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if values and not any('tg_' in value for value in values):
+                            combo = child
+                            break
+                if combo is None:
+                    def scan(widget):
+                        for child in widget.winfo_children():
+                            if child.winfo_class() == 'TCombobox':
+                                values = [str(value) for value in child['values']]
+                                if values and not any('tg_' in value for value in values):
+                                    return child
+                            found = scan(child)
+                            if found is not None:
+                                return found
+                        return None
+                    combo = scan(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if name in value)
+                gate('before C337 actor current %s' % name)
+                combo.current(index)
+                gate('before C337 actor event %s' % name)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def snapshot():
+                buf = io.StringIO()
+                session.print_inspect(buf)
+                return json.loads(buf.getvalue())
+
+            def owner():
+                return sorted([entry['reference'], entry['amount']]
+                              for entry in session._inventory_rows())
+
+            def wait_page(page, label):
+                gate('before C337 %s wait' % label)
+                deadline = time.monotonic() + 120.0
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if session.view is not None:
+                        self.assertEqual(session.view['phrase_key'], page)
+                        return
+                    time.sleep(0.02)
+                self.fail('%s: page %s not reached; %r' % (label, page, status()))
+
+            def wait_level(level, label):
+                gate('before C337 %s wait' % label)
+                deadline = time.monotonic() + 120.0
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if session.level == level:
+                        return
+                    time.sleep(0.02)
+                self.fail('%s: level %s not reached; %r' % (label, level, status()))
+
+            gate('before C337 route')
+            self.assertEqual(session.level, 'l21_2')
+            self.assertEqual(session.entry_point['name'], 'L21_2_e_L10_5')
+            owner_before = owner()
+            self.assertEqual(owner_before, [[532, 1], [812, 1000]])
+            select_exit('tg_exit_L10_5.scr')
+            press('Take selected exit')
+            wait_level('l10_5', 'cave departure')
+            self.assertEqual(session.entry_point['name'],
+                             'L10_5_e_L21_2')
+            select_exit('tg_exit_L10_1.scr')
+            press('Take selected exit')
+            wait_level('l10_1', 'l10_5 return')
+            self.assertEqual(session.entry_point['name'],
+                             'L10_1_e_L10_5')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [174, 1282])
+            select_actor('L10.P540_Turbernian_Commander')
+            press('Go to selected actor')
+            wait_page(7644, 'Commander decision')
+            self.assertEqual(session.view['selectable_keys'], [7645, 7646])
+            press_target = find_button(panel, 'Take selected exit')
+            del press_target
+            # Consume the authored decision through the offered button.
+            choices = [c for c in panel.winfo_children()
+                       if c.winfo_class() == 'Frame']
+            buttons = [c for c in choices[-1].winfo_children()
+                       if c.winfo_class() == 'Button']
+            keys = list(session.view['selectable_keys'])
+            index = keys.index(7645)
+            gate('before C337 decision 7645')
+            buttons[index].invoke()
+            panel.update()
+            self.assertIsNone(session.view)
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 2.0,
+                              'L13_female1_povtor': 1.0})
+            self.assertEqual(owner(), owner_before)
+            self.assertEqual(session.entry_point['name'],
+                             'L10_1_e_L10_5')
+            self.assertEqual(tuple(session.target), (210, 125))
+            saved_xy = [session.walker.x, session.walker.y]
+            artifact['decision'] = {'page': 7644, 'reply': 7645,
+                                    'committed': dict(session.committed),
+                                    'owner': owner(),
+                                    'xy': saved_xy,
+                                    'entry': 'L10_1_e_L10_5'}
+            save_path = os.path.join(out_dir, 'c337-commander.journey')
+            path_entry = find_entries(panel)[0]
+            gate('before C337 save path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, save_path)
+            press('Save journey')
+            self.assertIn('Journey saved', status())
+            with open(save_path, 'rb') as stream:
+                save_bytes = stream.read()
+            self.assertEqual(placed_checkpoint.document_profile(save_bytes),
+                             placed_checkpoint.CAVE_RETURN_WALK_PROFILE)
+            save_doc = json.loads(save_bytes.decode('utf-8'))
+            self.assertEqual(save_doc['identity']['entry_point']['name'],
+                             'L10_1_e_L10_5')
+            self.assertEqual(save_doc['identity']['target'], [210, 125])
+            self.assertEqual(save_doc['origin']['target'], [210, 125])
+            self.assertEqual(save_doc['committed'],
+                             {'L12_Colonel_povtor': 2.0,
+                              'L13_female1_povtor': 1.0})
+            self.assertEqual(save_doc['walker']['x'], saved_xy[0])
+            self.assertEqual(save_doc['walker']['y'], saved_xy[1])
+            artifact['save'] = {'bytes': len(save_bytes),
+                                'sha256': hashlib.sha256(save_bytes).hexdigest(),
+                                'xy': saved_xy,
+                                'owner': owner(),
+                                'committed': dict(session.committed)}
+            shot = ImageGrab.grab(bbox=(
+                panel.winfo_rootx(), panel.winfo_rooty(),
+                panel.winfo_rootx() + panel.winfo_width(),
+                panel.winfo_rooty() + panel.winfo_height()))
+            shot.save(os.path.join(out_dir, '01-c337-saved.png'))
+            # Establish a different receiver by one ordinary step.
+            before_move = [session.walker.x, session.walker.y]
+            for label in ('Step up', 'Step left', 'Step right', 'Step down'):
+                press(label)
+                if [session.walker.x, session.walker.y] != before_move:
+                    break
+            moved_xy = [session.walker.x, session.walker.y]
+            self.assertNotEqual(moved_xy, before_move)
+            artifact['receiver'] = {'moved_from': saved_xy,
+                                    'moved_to': moved_xy}
+            wrong_path = os.path.join(out_dir, 'c337-wrong-entry.journey')
+            wrong = json.loads(save_bytes.decode('utf-8'))
+            wrong['identity']['entry_point']['name'] = 'L10_1_e_L10_2'
+            wrong_bytes = (json.dumps(
+                wrong, sort_keys=True, ensure_ascii=False) + '\n').encode()
+            with open(wrong_path, 'wb') as stream:
+                stream.write(wrong_bytes)
+            before_wrong = snapshot()
+            gate('before C337 wrong path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, wrong_path)
+            press('Load journey')
+            self.assertIn('Journey load refused', status())
+            self.assertIn('Commander state', status())
+            self.assertEqual(session.level, 'l10_1')
+            after_wrong = snapshot()
+            for key in ('identity', 'checkpoint_identity',
+                        'committed_overrides', 'current_owner',
+                        'quest_requests', 'script_owners'):
+                self.assertEqual(after_wrong[key], before_wrong[key], key)
+            with open(wrong_path, 'rb') as stream:
+                self.assertEqual(stream.read(), wrong_bytes)
+            artifact['wrong_entry'] = {'status': status(),
+                                       'source_unchanged': True,
+                                       'file_unchanged': True}
+            # A reached preparation refusal, then same-file retry.
+            gate('before C337 valid path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, save_path)
+            file_before = save_bytes
+            before_fault = snapshot()
+            photo = panel.winfo_children()[0].image
+            real_player = scene_render.Player.__init__
+
+            def fail_load(player_self, *args, **kwargs):
+                real_player(player_self, *args, **kwargs)
+                if player_self.scene.name.casefold() == 'l10_1':
+                    scene_render.Player.__init__ = real_player
+                    raise OSError('injected C337 load failure')
+
+            gate('before C337 load refusal')
+            scene_render.Player.__init__ = fail_load
+            try:
+                press('Load journey')
+            finally:
+                scene_render.Player.__init__ = real_player
+            self.assertIn('injected C337 load failure', status())
+            self.assertEqual(session.level, 'l10_1')
+            after_fault = snapshot()
+            for key in ('identity', 'checkpoint_identity',
+                        'committed_overrides', 'current_owner',
+                        'quest_requests', 'script_owners'):
+                self.assertEqual(after_fault[key], before_fault[key], key)
+            self.assertIs(panel.winfo_children()[0].image, photo)
+            with open(save_path, 'rb') as stream:
+                self.assertEqual(stream.read(), file_before)
+            artifact['load_refusal'] = {'status': status(),
+                                        'source_unchanged': True,
+                                        'file_unchanged': True}
+            gate('before C337 load retry')
+            press('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual(session.level, 'l10_1')
+            self.assertEqual(session.entry_point['name'], 'L10_1_e_L10_5')
+            self.assertEqual(tuple(session.target), (210, 125))
+            self.assertEqual([session.walker.x, session.walker.y], saved_xy)
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 2.0,
+                              'L13_female1_povtor': 1.0})
+            self.assertEqual(owner(), owner_before)
+            self.assertIsNone(session.view)
+            artifact['held_load'] = {'entry': 'L10_1_e_L10_5',
+                                     'xy': saved_xy,
+                                     'owner': owner(),
+                                     'committed': dict(session.committed)}
+            press('Open / nearest speaker')
+            wait_page(7649, 'reopened Commander page')
+            self.assertEqual(list(session.view['selectable_keys']),
+                             [7650, 7651])
+            artifact['reopened'] = {'page': 7649,
+                                    'selectable': [7650, 7651]}
+            panel.destroy()
+            root.destroy()
+
+            def fake_graph(graph_root, *args, **kwargs):
+                graph_root.update()
+                _probe_gate(self, 'before C337 graphical launcher')
+
+                def gfind(widget, text):
+                    for child in widget.winfo_children():
+                        try:
+                            if text in child.cget('text'):
+                                return child
+                        except Exception:
+                            pass
+                        found = gfind(child, text)
+                        if found is not None:
+                            return found
+                    return None
+
+                gfind(graph_root,
+                      'l10_1 commander payment journey').invoke()
+                graph_root.update()
+                gtops = [w for w in graph_root.winfo_children()
+                         if w.winfo_class() == 'Toplevel']
+                self.assertEqual(len(gtops), 1)
+                gpanel = gtops[0]
+                gsession = created[-1]
+                gpanel.test_hooks['audio_backend'] = None
+                self.assertEqual(gsession.level, 'l10_1')
+                self.assertEqual(gsession.entry_point['name'],
+                                 'L10_1_e_L10_5')
+                self.assertEqual([gsession.walker.x, gsession.walker.y],
+                                 saved_xy)
+                self.assertIsNone(gsession.view)
+                self.assertEqual(gsession.committed,
+                                 {'L12_Colonel_povtor': 2.0,
+                                  'L13_female1_povtor': 1.0})
+                self.assertEqual(sorted(
+                    [e['reference'], e['amount']]
+                    for e in gsession._inventory_rows()), owner_before)
+                _probe_gate(self, 'before C337 graphical open')
+                gopen = find_button(gpanel, 'Open / nearest speaker')
+                self.assertIsNotNone(gopen)
+                gopen.invoke()
+                deadline = time.monotonic() + 120.0
+                while time.monotonic() < deadline:
+                    gpanel.update()
+                    if gsession.view is not None:
+                        break
+                    time.sleep(0.02)
+                self.assertEqual(gsession.view['phrase_key'], 7649)
+                self.assertEqual(list(gsession.view['selectable_keys']),
+                                 [7650, 7651])
+                artifact['graphical'] = {'entry': 'L10_1_e_L10_5',
+                                         'xy': saved_xy,
+                                         'page': 7649,
+                                         'selectable': [7650, 7651],
+                                         'owner': owner_before,
+                                         'committed': dict(gsession.committed)}
+                gpanel.destroy()
+                graph_root.destroy()
+
+            real_tk_class = type(root)
+            real_inner_mainloop = real_tk_class.mainloop
+            record3 = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+            gated3 = _make_gated_tk(
+                self, lambda label: _probe_gate(self, label), record3,
+                real_tk_class)
+            real_tk_class.mainloop = fake_graph
+            try:
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated3):
+                    with mock.patch.object(
+                            placed_terminal, 'PlacedTerminalSession',
+                            side_effect=capture):
+                        input_play.main([
+                            '--play', 'l1_3',
+                            '--resume-checkpoint', save_path])
+            finally:
+                real_tk_class.mainloop = real_inner_mainloop
+            with open(os.path.join(out_dir, 'c337-route.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before C337 Toplevel')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before C337 Toplevel focus')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(
+                                placed_terminal, 'PlacedTerminalSession',
+                                side_effect=capture):
+                            input_play.main([
+                                '--play', 'l1_3',
+                                '--resume-checkpoint', cave_path])
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
     def test_zzzzzzzz_commander_progression(self):
         from unittest import mock
         from PIL import ImageGrab

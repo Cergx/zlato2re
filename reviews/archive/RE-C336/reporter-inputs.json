@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C336",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C337. Supply fresh parent-clock recorded_utc; acknowledge the verified C336 result before begin 2218.",
+  "inputs": [
+    {"path": "reviews/review-RE-C336.md", "sha256": "cb1d34343115826a14c198a9c7084b5ae694f188a42d50e2a5addb0f71df5487"},
+    {"path": "reviews/archive/RE-C336/task-plan-r2.md", "sha256": "3a2b7dc1e0ee6681ac33ddd8539080d4f0ad9c79d4d84533f59cea2fa4329e14"},
+    {"path": "reviews/archive/RE-C336/iteration-reports.md", "sha256": "b60879417ebad2405b581f04249344a65fa6c2529cd363089c08583395823e37"},
+    {"path": "reviews/archive/RE-C336/closure.json", "sha256": "cbb2bdcaccedeb33cb9b8f970848f1168d6a41bed3202488cd817cd15243e6c7"},
+    {"path": "evidence/product-iteration-2216.json", "sha256": "8ce90eda9798f18ea10977deb0c36a6ace61391d840c4c1c99f04a6f924579a0"},
+    {"path": "evidence/product-iteration-2217.json", "sha256": "3ec861b9d943891dfd1ecc1e54b354b40014b5a43373c913334148c911b02f2a"},
+    {"path": "runs/c255-acq-20261120T224157Z-7188-38300/c336-shots/c336-exit.json", "sha256": "2269d9a791bbf9151393907d7175a8ad395c23baad37e67bbcf83ed4d4fe7f44"}
+  ],
+  "required_report_content": [
+    "RE-C336 final r2 CLOSED PARTIAL (PORT_ONLY), two completed starts 2216–2217. R1 was an in-cycle revision, not a separate close. Link the final review.",
+    "Exact cave-exit planner filters to the active mask before ranking (197 offered lattice anchors, all active). Actual Approach walks 12 steps to (1122,3130); reached mask-read refusal keeps the source endpoint, selection and progress without handoff. Same Approach retries from the endpoint and hands off once from the actual Player hit, not the representative, to L10_5_e_L21_2 (510,436).",
+    "Live onward Take reaches L10_1_e_L10_5 (174,1282); owner 532×1 and 812×1000 and both earned scalars retained. Other scheduled exits keep the representative path by source; no new l1_2 scheduled compatibility run. The direct outside query does not prove the arrived non-hit, and the all-active population does not prove the competing reachable-miss control.",
+    "Generated/invoked Tk with incomplete desktop gates. No native/captured parity, new save/admission or quest progression, or measured speedup. No user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C336-to-RE-C337.json"
+}
