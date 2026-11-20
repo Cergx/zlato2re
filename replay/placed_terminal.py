@@ -2320,9 +2320,17 @@ class PlacedTerminalSession(PlacedSession):
         anchors = {}
         for rank, (cx, cy) in enumerate(candidates):
             anchors.setdefault((int(cx), int(cy)), rank)
+        eligible_rank = None
+        for (cx, cy), rank in anchors.items():
+            if not self.walker.blocked(cx, cy):
+                eligible_rank = rank
+                break
         sx, sy = self.walker.x, self.walker.y
         if self.walker.blocked(sx, sy):
             raise PlacedSessionRefused('the current player anchor is blocked')
+        if eligible_rank is None:
+            raise PlacedSessionRefused(
+                'no cardinal route to %s under the current footprint' % label)
         start = (sx, sy)
         parent = {start: None}
         reached = []
@@ -2338,7 +2346,7 @@ class PlacedTerminalSession(PlacedSession):
         queue = deque([start])
         limit = False
         best_rank = reached[0][0] if reached else None
-        while queue and best_rank != 0:
+        while queue and best_rank != eligible_rank:
             x, y = queue.popleft()
             stop = False
             for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
@@ -2355,7 +2363,7 @@ class PlacedTerminalSession(PlacedSession):
                 rank = note(nxt)
                 if rank is not None and (best_rank is None or rank < best_rank):
                     best_rank = rank
-                    if rank == 0:
+                    if best_rank == eligible_rank:
                         stop = True
                         break
                 queue.append(nxt)
@@ -2390,6 +2398,7 @@ class PlacedTerminalSession(PlacedSession):
                 'search_limit_reached': limit,
                 'search_candidates': len(anchors),
                 'search_best_rank': best_rank,
+                'search_eligible_rank': eligible_rank,
                 'search_reached': [list(item) for item in reached]}
 
     def walk_plan(self, speaker_id):

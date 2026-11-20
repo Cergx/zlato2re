@@ -13257,6 +13257,8 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                              list(legacy['plan']['endpoint']))
             self.assertEqual(direct['plan']['runs'],
                              [list(run) for run in legacy['plan']['runs']])
+            self.assertLess(direct['plan']['search_expansions'], 65536)
+            self.assertFalse(direct['plan']['search_limit_reached'])
             direct_warm = new_plan(created[0], row)
             self.assertEqual(direct_warm['plan']['endpoint'],
                              list(legacy['plan']['endpoint']))
@@ -13442,6 +13444,15 @@ class TestJourneyExitPlanner(unittest.TestCase):
         self.assertEqual([item[0] for item in plan['search_reached']], [1, 0])
         self.assertEqual(plan['runs'], [[0, 1, 4]])
         self.assertFalse(plan['search_limit_reached'])
+
+        wall_session = self._session(
+            lambda x, y: (x, y) == (0, 48))
+        walled = PlacedTerminalSession._walk_plan_candidates(
+            wall_session, [(0, 48), (0, 12), (0, 24)], 'exit:test')
+        self.assertEqual(walled['search_eligible_rank'], 1)
+        self.assertEqual(walled['search_best_rank'], 1)
+        self.assertEqual(walled['endpoint'], [0, 12])
+        self.assertEqual([item[0] for item in walled['search_reached']], [1])
 
         bounded = self._session(
             lambda x, y: not (0 <= x <= 24 and 0 <= y <= 24))
