@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2184
-- Current NEXT: **RE-C314 r2/G4/N2 — iteration2184 COMPLETED: early-stop at best eligible rank removes 65536 cap (l1_2 23321 expansions/0.1147s vs0.1017, parity; l1_3 1534calls19.35s→1call0.0136s); ranking/endpoint/runs preserved; actual exit handoff guardian; Approach no-route choice retained. Review by2185. PORT_ONLY.**
+- Current NEXT: **RE-C315 r1/G4/N3 — first2185, review by2187. Retain a stopped ground goal across a refused Take and ordinary redraw, then retry into priest play. C314 CLOSED PARTIAL (raw matched measurements/desktop gate checks incomplete). PORT_ONLY.**
+- Iteration record: **RE-C314 CLOSED PARTIAL (PORT_ONLY; iterations2183–2184; reporter acknowledged).** Bounded planning works; measurement detail partial. Successor C315 activated.
 - Iteration record: **Iteration2184 COMPLETED (RE-C314 r2/G4; cycle2/10).** Early eligible termination. PORT_ONLY.
 - Iteration record: **Iteration2183 COMPLETED (RE-C314 r1/G4; cycle1/10).** Bounded exit planning. PORT_ONLY.
 - Iteration record: **RE-C313 CLOSED PARTIAL (PORT_ONLY; iteration2182; reporter acknowledged).** Marker live-row recovery works; boundary detail partial. Successor C314 activated.
