@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C331",
+  "active_cycle": "RE-C332",
   "last_transition": {
-    "id": "RE-C330-to-RE-C331",
-    "receipt": "reviews/transitions/RE-C330-to-RE-C331.json"
+    "id": "RE-C331-to-RE-C332",
+    "receipt": "reviews/transitions/RE-C331-to-RE-C332.json"
   },
   "review": null,
   "unconfirmed_review_dispatches": [
@@ -36,14 +36,7 @@
       ]
     }
   },
-  "reporting": {
-    "status": "pending",
-    "cycle_id": "RE-C330",
-    "kind": "cycle_result",
-    "agent_id": null,
-    "input_receipt": "reviews/transitions/RE-C330-to-RE-C331.json",
-    "recorded_utc_required": true
-  },
+  "reporting": null,
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C180",

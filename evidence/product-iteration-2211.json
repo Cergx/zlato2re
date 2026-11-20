@@ -1,0 +1,31 @@
+{
+ "iteration": 2211,
+ "cycle_id": "RE-C332",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T20:27:40Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2211
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "No product change required. After the exact l10_5 edge was admitted by C331, existing speaker Go/open/evaluator and the authored tg_exit_L10_1.scr return already bind through the ordinary Journey. Added a C332 consumer branch in the Commander progression test.",
+ "observed": {
+  "contact": "Earned owner532x1+812x1000 scalar1; exact outward Take reached l10_5, walked3 steps. Selected L10.P551_Debted_Woman at43,109 (member l13_female1.age.cs), Go opened page5077 with offered568. Reply568 closed; committed L13_female1_povtor1.0; owner rows unchanged.",
+  "return": "Selected live tg_exit_L10_1.scr row entry L10_1_e_L10_5. Injected destination Player failure left source snapshot/selection/photo/choices unchanged; same Take retry returned once to l10_1 entry L10_1_e_L10_5 at174,1282 with marker level l10_1, no page. Owner532x1+812x1000 and both scalar1 values unchanged.",
+  "artifact": "runs/c255-acq-20261120T202630Z-10460-524400/commander-progression-shots/c332-l10_5-return.json SHA e60b8f51396ad73bce04ddf52ff3fa189aeb5baa5ab6bc9cbbfff67166d112c7; frames 06 8a6b79f7…, 07 f225976c…, 08 107cf6e5…."
+ },
+ "tests": {
+  "c332_consumer": "OK wall33.3s (32.7s), C332_MODE branch; C331 unchanged when env unset"
+ },
+ "acceptance": {
+  "1": "normal Commander earn and exact outward edge; P551 Go/page5077/offer568 consumed with authored close and L13_female1_povtor1.0; owner unchanged",
+  "2": "live return row Take returned once to L10_1_e_L10_5 at174,1282; same session/owner/scalars across outward/contact/return",
+  "3": "return destination-preparation refusal retained source state/frame/selection; same Take retry succeeded without reselection/reopen"
+ },
+ "limits": [
+  "PORT_ONLY generated/invoked Tk; no D551 money branch, lost-entrance, save profile, native trigger/landing or captured parity; full desktop foreground/pump gating partial; optimization UNMEASURED."
+ ]
+}

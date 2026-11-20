@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C331",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2209,
+  "review_baseline": 2209,
+  "review_budget": 4,
+  "iteration_range": [2210, 2210],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2210],
+  "final_interval_iteration_ids": [2210],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2210": "completed"},
+  "late_begin": {"iteration": 2210, "started_utc": "2026-11-20T20:16:21.951880+00:00", "note": "Substantive work and the prefix test preceded the marker; the start counts normally."},
+  "outcome": "PARTIAL PORT_ONLY: the exact authored l10_1 to l10_5 Take installs a new playable destination and the same panel walks three steps with the earned Commander state. Destination preparation refusal and same-Take retry are supported. Required desktop gates are incomplete.",
+  "criteria": {
+    "1": "Supported in generated/invoked Tk: earned item 532 and money 1000, Commander scalar 1. Old Take refused unsupported; repaired masked row leads to L10_5_e_L10_1 at (1086,1138) and current destination controls. No independent Take event count.",
+    "2": "Supported in generated Tk: ground click reaches (1050,1138) in three steps, no ground-token handoff, owner rows and committed scalar retained before Take, at arrival and after walking.",
+    "3": "Supported for reached candidate Player fault: inspected source snapshot, choices, photo and selector retained; same Take succeeds without reselection. No open-page rollback tested."
+  },
+  "limits": "Full target/foreground/focus/pump/capture envelope unproved. No physical/native/captured parity, reverse handoff, l10_5 dialogue, save profile, quest progression or measured optimization. G4 remains partial.",
+  "prior_reporting_pending_at_review": "RE-C330",
+  "review_path": "reviews/review-RE-C331.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C331/task-plan-r1.md", "sha256": "024cbb662606dc080b8becd767768c1eb9c742ef7d4b4e6063c499be36c6c8c8"},
+    {"kind": "reports", "path": "reviews/archive/RE-C331/iteration-reports.md", "sha256": "d47ff4dcdd1b7e641078ecf71aa39b98107d3376fc830bd0dfaa4f2a13ee6b3d"}
+  ],
+  "successor": {"cycle_id": "RE-C332", "revision": 1, "baseline_iteration": 2210, "N": 4, "type": "Placed destination dialogue and return", "global_milestone": "G4"}
+}

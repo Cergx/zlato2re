@@ -1,14 +1,15 @@
-<!-- re-reports {"cycle_id":"RE-C331","revision":1,"review_baseline":2209,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C332","revision":1,"review_baseline":2210,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C331 r1/G4/N4 — Packaged l10_5 playable arrival.
-Cycle baseline and review baseline 2209; next 2210, review by 2213 before 2214.
-The closed C330 reports are archived verbatim in `reviews/archive/RE-C330/iteration-reports.md`.
-<!-- re-start {"iteration": 2210, "iteration_id": "Iteration2210", "cycle_id": "RE-C331", "started_utc": "2026-11-20T20:16:21.951880+00:00"} -->
+RE-C332 r1/G4/N4 — Placed destination dialogue and return.
+Cycle baseline and review baseline 2210; next 2211, review by 2214 before 2215.
+The closed C331 reports are archived verbatim in `reviews/archive/RE-C331/iteration-reports.md`.
 
-<!-- re-report {"iteration": 2210, "iteration_id": "Iteration2210", "cycle_id": "RE-C331", "outcome": "completed", "body_sha256": "451b536e106c325fa16f2a82d3908c7123d217b8fd26090769deae9d30ed1d06"} -->
-C331 l10_5 admission. Added exact edge admission ('l10_1','tg_exit_L10_5.scr','l10_5') shared by listing and travel; l10_5 remains outside global destinations. Commander route owner532/812 and scalar1 preserved. Prefix unsupported Take refused unchanged. Fixed: injected destination failure kept source/selection/frame; retry reached L10_5_e_L10_1 at1086,1138 marker l10_5; map click walked 3 steps to1050,1138 with owner/committed same. l21_2→l10_5 remains refused.
+<!-- re-start {"iteration": 2211, "iteration_id": "Iteration2211", "cycle_id": "RE-C332", "started_utc": "2026-11-20T20:25:44.048114+00:00"} -->
 
-Prefix20.7s/fixed23.4s; artifact4eba408c; edge control75640013. PORT_ONLY.
+<!-- re-report {"iteration": 2211, "iteration_id": "Iteration2211", "cycle_id": "RE-C332", "outcome": "completed", "body_sha256": "5989ddc37fe176f6757ee565fe19aaaa2f493f9a80f0dfb232c24d8bc51bf077"} -->
+C332 placed l10_5 contact and return. No product change was needed after C331 admission. C332 branch earned Commander, took exact l10_5, selected P551 at43,109, Go page5077 offered568, consumed reply568 and committed L13_female1_povtor1.0 with owner532/812 unchanged. Live return tg_exit_L10_1.scr model refused on injected destination failure retaining source/frame; same Take returned once to L10_1_e_L10_5 at174,1282 with owner and both scalars intact.
+
+Test33.3s; artifact e60b8f51; frames8a6b79f7/f225976c/107cf6e5. PORT_ONLY.
 <!-- /re-report -->

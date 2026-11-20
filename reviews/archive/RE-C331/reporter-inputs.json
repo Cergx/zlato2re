@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C331",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify the strategist bridge and transition, resolve pending C330 reporting, align STATE and activate C332. Use fresh parent-clock recorded_utc; acknowledge the verified C331 result before begin 2211.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C331.md",
+      "sha256": "da26ee4a0cd513a83387ecd9dc92665048a73bce9d3ca6243cd1d93d5f16fe07"
+    },
+    {
+      "path": "reviews/archive/RE-C331/task-plan-r1.md",
+      "sha256": "024cbb662606dc080b8becd767768c1eb9c742ef7d4b4e6063c499be36c6c8c8"
+    },
+    {
+      "path": "reviews/archive/RE-C331/iteration-reports.md",
+      "sha256": "d47ff4dcdd1b7e641078ecf71aa39b98107d3376fc830bd0dfaa4f2a13ee6b3d"
+    },
+    {
+      "path": "reviews/archive/RE-C331/closure.json",
+      "sha256": "e32177800136c1c6ac83e01c70526597ec6337f6cc596c8bd31dc1dc6d86f529"
+    },
+    {
+      "path": "evidence/product-iteration-2210.json",
+      "sha256": "cca0742af33c4b94b9a242d6160c2573d1843e3481b5b2a4b2a332504dab148a"
+    },
+    {
+      "path": "runs/c255-acq-20261120T201132Z-8712-998900/commander-progression-shots/c331-l10_5.json",
+      "sha256": "20ceb22e3d8e004cb430776a728769939de04cc8e8cb94a51049876f8de9156d"
+    },
+    {
+      "path": "runs/c255-acq-20261120T201402Z-18332-725800/commander-progression-shots/c331-l10_5.json",
+      "sha256": "4eba408c9967f1270739aef61d173afbab2a826e75ad2f949a12b88821142603"
+    },
+    {
+      "path": "runs/c255-acq-20261120T201402Z-18332-725800/commander-progression-shots/stages.json",
+      "sha256": "fa66a6165fee29de5f4cc55b85d83d88f81dd2624e02c2f2a20e015eab1b266f"
+    },
+    {
+      "path": "runs/iteration2210-c331-l10_5/edge-negative.json",
+      "sha256": "756400130b0a36139de628d04875ccd558a4643d1340b58ce5a13fcc2a598605"
+    }
+  ],
+  "required_report_content": [
+    "RE-C331 r1 CLOSED PARTIAL PORT_ONLY, one start/report 2210 (canonical outcome completed); durable start late after substantive work/prefix. The exercised route works, but required desktop coverage was incomplete.",
+    "Earned Commander l10_1 exact tg_exit_L10_5.scr now takes L10_5_e_L10_1 at (1086,1138); pre-fix unsupported refusal and fixed reached candidate Player refusal/same-Take recovery. Ordinary destination map click walks three steps to (1050,1138). Owner 532×1 and 812×1000 and L12_Colonel_povtor=1.0 retained; l21_2 remains unsupported.",
+    "Generated/invoked Tk, not physical/native/captured parity; no destination reply, reverse handoff, new save or quest progression. No measured optimization. C332 contact and return are only next direction. Cite the final review."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C331-to-RE-C332.json"
+}

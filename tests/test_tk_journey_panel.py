@@ -4252,7 +4252,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                              {'L12_Colonel_povtor': 1.0})
             stage('scalar1_owner')
             shot('02-scalar1-owner')
-            mode = os.environ.get('C331_MODE')
+            mode = (os.environ.get('C331_MODE')
+                    or ('fixed' if os.environ.get('C332_MODE') else None))
             if mode:
                 l102_row = next(row for row in created[0].exit_rows()
                                 if row['target'] == 'L10_2')
@@ -4436,6 +4437,115 @@ class TestTkJourneyPanel(unittest.TestCase):
                         json.dump(artifact, stream, ensure_ascii=False,
                                   sort_keys=True, indent=2)
                         stream.write('\n')
+                    if os.environ.get('C332_MODE'):
+                        c332 = {'outward_owner': after_walk_owner,
+                                'outward_committed':
+                                    dict(created[0].committed)}
+                        select_actor('L10.P551_Debted_Woman')
+                        act('Go to selected actor')
+                        wait_page(5077)
+                        self.assertEqual(created[0].view['phrase_key'], 5077)
+                        self.assertEqual(
+                            created[0].view['selectable_keys'], [568])
+                        c332['contact_page'] = 5077
+                        c332['contact_offers'] = [568]
+                        shot('06-l10_5-contact')
+                        pick(568)
+                        self.assertIsNone(created[0].view)
+                        self.assertEqual(
+                            created[0].committed.get('L13_female1_povtor'),
+                            1.0)
+                        contact_owner = sorted(
+                            [entry['reference'], entry['amount']]
+                            for entry in created[0]._inventory_rows())
+                        self.assertEqual(contact_owner, after_walk_owner)
+                        c332['contact_committed'] = dict(created[0].committed)
+                        c332['contact_owner'] = contact_owner
+                        # Ordinal return row and one destination refusal/retry.
+                        combo = select_exit('tg_exit_L10_1.scr')
+                        row = next(row for row in created[0].exit_rows()
+                                   if row['target'] == 'L10_1')
+                        self.assertTrue(row['executable'])
+                        self.assertEqual(row['entry_token'], 'L10_1_e_L10_5')
+                        before_return = snapshot()
+                        return_photo = panel.winfo_children()[0].image
+                        return_choices = [child.winfo_id()
+                                          for child in choices()]
+                        return_selection = {
+                            'values': tuple(str(value)
+                                            for value in combo['values']),
+                            'index': combo.current(), 'value': combo.get(),
+                            'choice': getattr(panel, 'journey_exit_choice', None)}
+                        real_return_player = scene_render.Player.__init__
+
+                        def fail_return(player_self, *args, **kwargs):
+                            real_return_player(player_self, *args, **kwargs)
+                            if player_self.scene.name.casefold() == 'l10_1':
+                                scene_render.Player.__init__ = real_return_player
+                                raise OSError('injected C332 return failure')
+
+                        scene_render.Player.__init__ = fail_return
+                        try:
+                            act('Take selected exit')
+                        finally:
+                            scene_render.Player.__init__ = real_return_player
+                        self.assertIn('injected C332 return failure', status())
+                        self.assertEqual(created[0].level, 'l10_5')
+                        self.assertEqual(snapshot(), before_return)
+                        self.assertEqual(tuple(combo['values']),
+                                         return_selection['values'])
+                        self.assertEqual(combo.current(),
+                                         return_selection['index'])
+                        self.assertEqual(combo.get(),
+                                         return_selection['value'])
+                        self.assertEqual(
+                            getattr(panel, 'journey_exit_choice', None),
+                            return_selection['choice'])
+                        self.assertIs(panel.winfo_children()[0].image,
+                                      return_photo)
+                        self.assertEqual([child.winfo_id()
+                                          for child in choices()],
+                                         return_choices)
+                        shot('07-l10_5-return-refused')
+                        act('Take selected exit')
+                        deadline = time.monotonic() + 120.0
+                        while (time.monotonic() < deadline
+                               and created[0].level != 'l10_1'):
+                            panel.update()
+                            time.sleep(0.02)
+                        self.assertEqual(created[0].level, 'l10_1')
+                        self.assertEqual(created[0].entry_point['name'],
+                                         'L10_1_e_L10_5')
+                        self.assertEqual(
+                            [created[0].walker.x, created[0].walker.y],
+                            [174, 1282])
+                        self.assertEqual(getattr(panel,
+                                                 'journey_marker_level',
+                                                 None), 'l10_1')
+                        returned_owner = sorted(
+                            [entry['reference'], entry['amount']]
+                            for entry in created[0]._inventory_rows())
+                        self.assertEqual(returned_owner, contact_owner)
+                        self.assertEqual(created[0].committed,
+                                         c332['contact_committed'])
+                        self.assertIsNone(created[0].view)
+                        shot('08-l10_1-returned')
+                        c332.update({
+                            'return_refusal_status': 'injected C332 return failure',
+                            'return_refusal_source_unchanged': True,
+                            'return_entry': 'L10_1_e_L10_5',
+                            'return_xy': [174, 1282],
+                            'return_owner': returned_owner,
+                            'return_committed':
+                                dict(created[0].committed),
+                            'same_session': True,
+                        })
+                        with open(os.path.join(out_dir,
+                                               'c332-l10_5-return.json'),
+                                  'w', encoding='utf-8') as stream:
+                            json.dump(c332, stream, ensure_ascii=False,
+                                      sort_keys=True, indent=2)
+                            stream.write('\n')
                 finally:
                     pass
                 panel.destroy()
