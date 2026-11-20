@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C336",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2215,
+  "old_review_baseline": 2215,
+  "old_review_budget": 4,
+  "review_baseline": 2216,
+  "review_budget": 1,
+  "iteration_range": [2216, 2216],
+  "interval_iterations": [2216],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2216],
+  "outcomes": {"2216": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The exercised cave Approach and onward Take work PORT_ONLY. The required planner still admits off-mask endpoints and shared arrival code changes unrelated scheduled departures. Remedy those defects in the same cycle; full desktop gates remain unmet.",
+  "review_path": "reviews/review-RE-C336-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C336/task-plan-r1.md", "sha256": "fb5382a34640c95b37d8e46fe8673d2626ceec08c394be46369f229d850d798c"},
+    {"kind": "reports", "path": "reviews/archive/RE-C336/iteration-reports-r1.md", "sha256": "4b6d631e74bbfc398b3f3bced3d877ef44fa5e3bb405f4318dce5c3c373f1318"}
+  ]
+}

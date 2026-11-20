@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C336-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C336",
+  "next_cycle": "RE-C336",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2216,
+  "review_by_iteration": 2217,
+  "next_iteration": 2217,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2215,
+  "iteration_range": [2216, 2216],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [2216],
+  "review_path": "reviews/review-RE-C336-r1.md",
+  "review_sha256": "8105e3986a80583032f05d87e44cfb51f121ab3a1ff5271534dd7b69f0d15e28",
+  "disposition_path": "reviews/archive/RE-C336/revision1-closure.json",
+  "disposition_sha256": "ed0377e601ab62f6fc12947dce2d8a1f7594d548ca9a0f9cc9ee5260c2cae7dc",
+  "next_plan_sha256": "3a2b7dc1e0ee6681ac33ddd8539080d4f0ad9c79d4d84533f59cea2fa4329e14",
+  "global_plan_sha256": "7777123302e9163d0db4ab20b967546c15123f0a7ae8988049f028aa3a930d20",
+  "user_actions_sha256": "5030c9b376b21f3f68d53e3b2b844ea6055a6dbf1a8a80820a72675240476cc8",
+  "reports_sha256": "0fcac734bcd5e353ecb00b936ccbbc187a9252f42d90aecb7dff679d74d97d75",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "2ca5b1ef3eeaa0b5aec0bf1a9e35b42212b1fb4ccb6c984f9b1a5dd9e90b0ef2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C336/task-plan-r1.md",
+      "sha256": "fb5382a34640c95b37d8e46fe8673d2626ceec08c394be46369f229d850d798c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C336/iteration-reports-r1.md",
+      "sha256": "4b6d631e74bbfc398b3f3bced3d877ef44fa5e3bb405f4318dce5c3c373f1318"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C336/revision1-closure.json",
+      "sha256": "ed0377e601ab62f6fc12947dce2d8a1f7594d548ca9a0f9cc9ee5260c2cae7dc"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C336-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "20dc11756f6d5d5abc5672351475b4b83ca3b858ebe8d8bc4a822c2eba6e321f",
+  "parent_required": "Verify the specialist bridge result, then run verify-revision and revise. Align STATE/NEXT before a new begin. No report reset, activation or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2216 and its completed record. Sole Current NEXT: RE-C336 r2/G4/N1 — next and review by 2217: rank only clear active cave-mask endpoints, keep actual-position handoff on this edge, and preserve existing scheduled exits (PORT_ONLY)."
+}

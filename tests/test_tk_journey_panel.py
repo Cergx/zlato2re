@@ -4899,6 +4899,19 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertNotEqual(offmask['status'], 'hit')
             artifact['offmask_control'] = {'point': [0, 0],
                                            'status': offmask['status']}
+            from travel import native_trigger_domain
+            domain = native_trigger_domain(
+                session.levels, session.level, 'tg_exit_L10_5.scr')
+            active = {tuple(item) for item in domain['active_points']}
+            anchors_seen = []
+            real_candidates = session._walk_plan_candidates
+
+            def record_candidates(candidates, label, packaged=None):
+                if label == 'exit:L10_5':
+                    anchors_seen.append(list(candidates))
+                return real_candidates(candidates, label, packaged)
+
+            session._walk_plan_candidates = record_candidates
             combo = select_exit('tg_exit_L10_5.scr')
             selected = (tuple(str(v) for v in combo['values']),
                         combo.current(), combo.get(),
@@ -4935,6 +4948,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             source_xy = [session.walker.x, session.walker.y]
             self.assertEqual(token['endpoint'], source_xy)
             self.assertGreater(len(token['steps']), 0)
+            self.assertTrue(anchors_seen)
+            self.assertTrue(all(tuple(anchor) in active
+                                for anchor in anchors_seen[0]))
+            artifact['planner'] = {
+                'anchors': len(anchors_seen[0]),
+                'all_active': True,
+                'active_points': len(active),
+                'representative': row['point']}
             after_refusal = snapshot()
             for key in ('identity', 'checkpoint_identity',
                         'committed_overrides', 'current_owner',

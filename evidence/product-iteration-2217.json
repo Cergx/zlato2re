@@ -1,0 +1,29 @@
+{
+ "iteration": 2217,
+ "cycle_id": "RE-C336",
+ "revision": 2,
+ "recorded_utc": "2026-11-20T22:44:20Z",
+ "state_integrity": {"recorded_at_iteration": 2217},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/travel.py", "replay/input_play.py", "tests/test_tk_journey_panel.py"],
+ "implementation": "native_trigger_domain now exposes its active point list. For the exact l21_2/tg_exit_L10_5.scr/L10_5 edge, journey_exit_plan filters lattice anchors to that active set before ranking, using one mask decode. The arrived-Player-point validation and arrived-XY handoff apply only to that exact cave edge; other scheduled exits retain the prior representative-point behavior.",
+ "observed": {
+  "planner": "Cave domain active_points26833; 197 lattice anchors offered to the ranked search, all active; representative1125,3128.",
+  "route": "Cave start1182,3046. First Approach walked12 steps to active point1122,3130; injected mask-read failure retained endpoint/selection/progress and no handoff. Same Approach retried from endpoint, handed off once with player_point1122,3130 status hit, installed L10_5_e_L21_2@510,436. Off-mask0,0 outside; representative differed.",
+  "continuation": "Onward live tg_exit_L10_1.scr reached L10_1_e_L10_5@174,1282; owner532x1+812x1000 and both scalars intact."
+ },
+ "artifact": {
+  "path": "runs/c255-acq-20261120T224157Z-7188-38300/c336-shots/c336-exit.json",
+  "sha256": "2269d9a791bbf9151393907d7175a8ad395c23baad37e67bbcf83ed4d4fe7f44",
+  "frames": {"refused": "bfa7c4446d59f3a6e338a1e7e91f8ebba502766dec17a8d2912e1d74e0f3a613",
+             "handoff": "c0222c6d9bc75f0a206b92d9e2cccc6a91cc0cbaa9adf676dfcafd54838bbc8b"}
+ },
+ "tests": {"c336_r2": "OK 18.416s wall19.0s; active-only planner anchors, positive 12-step walk, refusal/retry, cave-only handoff, onward l10_1"},
+ "acceptance": {
+  "1": "Planner filtered the cave candidates before ranking: all 197 anchors active; Approach walked to active1122,3130 and handed off once after the reached point passed the mask",
+  "2": "Mask-read refusal retained endpoint/selection/progress with no handoff; same Approach retried; off-mask control outside",
+  "3": "Onward l10_1 reached exact entry with owner rows and both scalars; guard is restricted to the exact cave edge"
+ },
+ "limits": ["PORT_ONLY movement-to-exit integration; no native trigger timing/collision parity; full desktop envelope partial; other scheduled exits use their previous representative-point path without a new regression run; no schema/admission change or measured optimization."]
+}

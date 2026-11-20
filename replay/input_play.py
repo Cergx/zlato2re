@@ -6505,6 +6505,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     continue
                 candidates.append((abs(cx - point[0]) + abs(cy - point[1]),
                                    cx, cy))
+        cave_edge = (
+            session.level.casefold() == 'l21_2'
+            and row['script'] == 'tg_exit_L10_5.scr'
+            and row['target'] == 'L10_5')
+        if cave_edge:
+            from travel import native_trigger_domain
+            domain = native_trigger_domain(
+                session.levels, session.level, row['script'])
+            active = {tuple(item) for item in domain['active_points']}
+            candidates = [item for item in candidates
+                          if (item[1], item[2]) in active]
+            if not candidates:
+                raise ValueError(
+                    'no active lattice candidate for the cave exit mask')
         anchors = [(cx, cy) for _distance, cx, cy in sorted(candidates)]
         plan = session._walk_plan_candidates(
             anchors, 'exit:%s' % row['target'],
@@ -6675,41 +6689,52 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'walk_scene': session.walk_scene,
             'walker': session.walker,
         })
+        cave_edge = (
+            session.level.casefold() == 'l21_2'
+            and exit_choice.get('script') == 'tg_exit_L10_5.scr'
+            and exit_choice.get('target') == 'L10_5')
         arrived = [session.walker.x, session.walker.y]
-        try:
-            arrived_point = session.exit_point(
-                exit_choice['script'], arrived[0], arrived[1])
-        except Exception as exc:
-            motion['state'] = 'STOPPED'
-            motion['after_id'] = None
-            motion['reason'] = 'arrival mask read refused: %s' % exc
-            motion.setdefault('events', []).append({
-                'event': 'arrival_mask_refused', 'stage': 'arrival_point',
-                'index': motion.get('index', 0), 'level': session.level,
-                'xy': arrived, 'error': str(exc)})
-            journey_panel['status'].configure(
-                text='Journey exit approach (PORT_ONLY) stopped at %s '
-                'x=%d y=%d: arrival mask read refused: %s; the source '
-                'endpoint is retained and the same exit can be approached '
-                'again' % (session.level, arrived[0], arrived[1], exc))
-            return False
-        if arrived_point.get('status') != 'hit':
-            motion['state'] = 'STOPPED'
-            motion['after_id'] = None
-            motion['reason'] = ('arrived player point %s is %s, not an active '
-                                'mask pixel' % (arrived,
-                                                arrived_point.get('status')))
-            motion.setdefault('events', []).append({
-                'event': 'arrival_point_refused', 'stage': 'arrival_point',
-                'index': motion.get('index', 0), 'level': session.level,
-                'xy': arrived, 'status': arrived_point.get('status')})
-            journey_panel['status'].configure(
-                text='Journey exit approach (PORT_ONLY) refused arrival: %s'
-                % motion['reason'])
-            return False
+        arrived_point = None
+        if cave_edge:
+            try:
+                arrived_point = session.exit_point(
+                    exit_choice['script'], arrived[0], arrived[1])
+            except Exception as exc:
+                motion['state'] = 'STOPPED'
+                motion['after_id'] = None
+                motion['reason'] = 'arrival mask read refused: %s' % exc
+                motion.setdefault('events', []).append({
+                    'event': 'arrival_mask_refused', 'stage': 'arrival_point',
+                    'index': motion.get('index', 0), 'level': session.level,
+                    'xy': arrived, 'error': str(exc)})
+                journey_panel['status'].configure(
+                    text='Journey exit approach (PORT_ONLY) stopped at %s '
+                    'x=%d y=%d: arrival mask read refused: %s; the source '
+                    'endpoint is retained and the same exit can be approached '
+                    'again' % (session.level, arrived[0], arrived[1], exc))
+                return False
+            if arrived_point.get('status') != 'hit':
+                motion['state'] = 'STOPPED'
+                motion['after_id'] = None
+                motion['reason'] = (
+                    'arrived player point %s is %s, not an active mask pixel'
+                    % (arrived, arrived_point.get('status')))
+                motion.setdefault('events', []).append({
+                    'event': 'arrival_point_refused', 'stage': 'arrival_point',
+                    'index': motion.get('index', 0), 'level': session.level,
+                    'xy': arrived, 'status': arrived_point.get('status')})
+                journey_panel['status'].configure(
+                    text='Journey exit approach (PORT_ONLY) refused arrival: %s'
+                    % motion['reason'])
+                return False
+            handoff_xy = arrived
+        else:
+            handoff_xy = [int(exit_choice['point'][0]),
+                          int(exit_choice['point'][1])]
         try:
             session.walk_exit_select(exit_choice['script'],
-                                     arrived[0], arrived[1], io.StringIO())
+                                     handoff_xy[0], handoff_xy[1],
+                                     io.StringIO())
         except Exception as exc:
             motion['state'] = 'STOPPED'
             motion['after_id'] = None
@@ -6739,12 +6764,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'again' % (session.level, session.walker.x, session.walker.y,
                            exc))
             return False
-        motion.setdefault('events', []).append({
+        handoff_event = {
             'event': 'exit_handoff', 'target': exit_choice.get('target'),
             'level': session.level,
-            'xy': [session.walker.x, session.walker.y],
-            'player_point': arrived,
-            'player_point_status': arrived_point.get('status')})
+            'xy': [session.walker.x, session.walker.y]}
+        if cave_edge:
+            handoff_event.update({
+                'player_point': arrived,
+                'player_point_status': arrived_point.get('status')})
+        motion.setdefault('events', []).append(handoff_event)
         journey_panel['ground_goal'] = None
         journey_panel['window'].ground_goal = None
         journey_panel['status'].configure(

@@ -299,6 +299,7 @@ def native_trigger_domain(levels_pak, source_level, script_name):
             'rectangle': [left, top, mask.width, mask.height],
             'resource': resource, 'mask_size': [mask.width, mask.height],
             'fill_index': fill_index, 'active_pixels': len(active),
+            'active_points': active,
             'active_bbox': [min(p[0] for p in active), min(p[1] for p in active),
                             max(p[0] for p in active), max(p[1] for p in active)],
             'representative_point': list(active[0]),

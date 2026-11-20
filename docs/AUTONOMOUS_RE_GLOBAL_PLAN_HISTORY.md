@@ -1,3 +1,24 @@
+# 2026-11-21 — RE-C336 r1 → r2, cycle remains open
+
+One canonical completed start/report at 2216; cycle and r1 review
+baseline 2215, interval 1/4, cycle 1/10. No failed/interrupted starts.
+The resumed cave approach walks 12 steps to `(1122,3130)`. A reached
+mask-reader fault retains that endpoint, selection and progress; same
+Approach checks the actual Player point and installs `L10_5_e_L21_2`
+at `(510,436)` once. Onward Take reaches `L10_1_e_L10_5` `(174,1282)`,
+with exact owner rows and both scalars. Evidence and artifacts retained
+PORT_ONLY; fail-closed desktop envelope unproved, no native/captured
+parity or measured optimization.
+
+`journey_exit_plan` still admits off-mask anchors; the new common
+arrival guard also changes unrelated scheduled behavior. C336 r2/G4/N1
+repairs those two product gaps for the same exact cave route. Cycle
+baseline 2215; review baseline 2216; next and review by 2217.
+Do not reset accounting or report the still-open cycle. Review
+`reviews/review-RE-C336-r1.md`; recovery and revision receipt under
+`reviews/transitions/RE-C336-r1-to-r2*`; r1 archives in
+`reviews/archive/RE-C336/`.
+
 # 2026-11-21 — RE-C335 r1 closed PARTIAL; RE-C336 selected
 
 One canonical completed start/report at 2215, cycle and review baseline
