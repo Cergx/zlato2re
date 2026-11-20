@@ -1,0 +1,35 @@
+{
+ "iteration": 2204,
+ "cycle_id": "RE-C326",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T18:45:10Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2204
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "An exit marker still refuses during MOVING ground, but a current actor marker now enters the existing journey_actor_approach from the presented Player position. Non-ground publication clears the stale ground goal before preparation and restores it on scheduling or preparation refusal. The old C316 actor-marker refusal control was removed; the focused C326 test is the migrated consumer check.",
+ "observed": {
+  "redirect": "From saved l1_2 (SHA cd486c3b…), ground moved to step1/4 at goal3618,487; left-click inside the current Priest marker retired that ground token once (STOPPED/retargeted), cleared ground_goal, and started actor token source3582,487 person L0.P741_priest1. Actor timer advanced on its own to page5224; offered 568 closed it; owner/committed/quest/diary keys unchanged.",
+  "refusal": "Injected initial actor timer registration failure during a later moving ground route: status recorded 'Journey actor (PORT_ONLY) refused scheduling: injected C326 actor timer refusal'; no page; same ground token remained MOVING; visible goal and actor selection restored; next ground timer step advanced. Retry of the same Priest marker without Stop reached page5224 and retired that ground token.",
+  "exit": "Left-click on a current exit marker while ground MOVING still returned 'stop the active ground route first', kept the same MOVING token, level and exit choice; Stop then ended the route.",
+  "artifact": "runs/c255-acq-20261120T184403Z-3752-563200/c326/c326-redirect.json SHA 990fec4a8f17ecdac2f0397dd8cd19b33e7832a4319ca167df890b32af1fb935.",
+  "frames": "01-ground-moving d4ff3a89…, 02-actor-page 65fbd674…, 03-refused-ground-moves a4ec8985…, 04-exit-refused a261e97d…."
+ },
+ "tests": {
+  "c326_marker_redirect": "OK wall36.8s (test36.4s)",
+  "migrated": "Removed only the old actor-marker MOVING refusal pair from the exit-marker test; exit refusal remains. The older exit-marker suite currently stops earlier at an unrelated save 'no earned calculated Hero owner' check."
+ },
+ "acceptance": {
+  "1": "real Tk left-click on rendered Priest marker while ground MOVING/N index1, no page; old Stop-first control removed; actor source is presented XY, Priest selected, old goal cleared; page5224 and reply568",
+  "2": "one injected actor timer refusal preserved goal/selection and MOVING ground, which advanced; same marker retry succeeded without Stop or reselection; old token retired once",
+  "3": "exit marker during MOVING still refused with token/level/choice unchanged; no actor→actor, right-click, ordinary Go or exit policy expansion"
+ },
+ "limits": [
+  "PORT_ONLY; generated/invoked Tk and injected timer fault; no physical input, native occupancy, actor AI or progression; target-window crops only; optimization UNMEASURED."
+ ]
+}

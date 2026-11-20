@@ -6005,15 +6005,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(
                 [m['contents'] for m in after_initial['markers_detached']],
                 [m['contents'] for m in before_initial['markers_detached']])
-            self.assertNotEqual((panel.journey_motion or {}).get('state'),
-                                'MOVING')
+            self.assertNotEqual((getattr(panel, 'journey_motion', None)
+                                 or {}).get('state'), 'MOVING')
             initial_xy = [created[0].walker.x, created[0].walker.y]
             time.sleep(1.4)
             panel.update()
             self.assertEqual([created[0].walker.x, created[0].walker.y],
                              initial_xy)
-            self.assertNotEqual((panel.journey_motion or {}).get('state'),
-                                'MOVING')
+            self.assertNotEqual((getattr(panel, 'journey_motion', None)
+                                 or {}).get('state'), 'MOVING')
             stage('initial_preparation_refused')
             scheduling_candidate = ground_choice(distance=2)
             real_after = panel.after
@@ -6126,9 +6126,6 @@ class TestTkJourneyPanel(unittest.TestCase):
             label.event_generate('<Button-1>', x=1, y=1)
             panel.update()
             self.assertIn('click is outside the image', status())
-            self.assertIs(panel.journey_motion, active_token)
-            click_marker(kotar)
-            self.assertIn('stop the active ground route first', status())
             self.assertIs(panel.journey_motion, active_token)
             click_marker(exit_marker)
             self.assertIn('stop the active ground route first', status())
@@ -6706,8 +6703,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(dict(created[0].committed), post_committed)
             self.assertEqual(list(created[0].quest_requests), post_requests)
             self.assertIsNone(created[0].view)
-            self.assertNotEqual((panel.journey_motion or {}).get('state'),
-                                'MOVING')
+            self.assertNotEqual((getattr(panel, 'journey_motion', None)
+                                 or {}).get('state'), 'MOVING')
             stage('post_dialogue_load')
             click_marker(priest)
             wait_page(5224)
@@ -6736,8 +6733,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([created[0].walker.x, created[0].walker.y],
                              actor_saved_xy)
             self.assertIsNone(created[0].view)
-            self.assertNotEqual((panel.journey_motion or {}).get('state'),
-                                'MOVING')
+            self.assertNotEqual((getattr(panel, 'journey_motion', None)
+                                 or {}).get('state'), 'MOVING')
             stage('actor_save_load')
             click_marker(priest)
             wait_page(5224)
@@ -7050,8 +7047,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             select_exit('tg_exit_L1_1.scr')
             act('Approach selected exit')
             self.assertIn('dismiss the open page first', status())
-            self.assertNotEqual((panel.journey_motion or {}).get('state'),
-                                'MOVING')
+            self.assertNotEqual((getattr(panel, 'journey_motion', None)
+                                 or {}).get('state'), 'MOVING')
             self.assertEqual(created[0].level, 'l1_2')
             stage('exit_approach_open_page_refused')
             with open(save_path, 'rb') as stream:
@@ -7064,8 +7061,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             select_exit('tg_exit_L1_2_10.scr')
             act('Approach selected exit')
             self.assertIn('unsupported', status())
-            self.assertNotEqual((panel.journey_motion or {}).get('state'),
-                                'MOVING')
+            self.assertNotEqual((getattr(panel, 'journey_motion', None)
+                                 or {}).get('state'), 'MOVING')
             stage('exit_approach_unsupported')
             select_exit('tg_exit_L1_1.scr')
             act('Approach selected exit')
@@ -7166,8 +7163,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual([created[0].walker.x, created[0].walker.y],
                              exit_saved_xy)
             self.assertIsNone(created[0].view)
-            self.assertNotEqual((panel.journey_motion or {}).get('state'),
-                                'MOVING')
+            self.assertNotEqual((getattr(panel, 'journey_motion', None)
+                                 or {}).get('state'), 'MOVING')
             stage('exit_save_load')
             click_marker(priest)
             wait_page(5224)
@@ -8135,8 +8132,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIsNone(session.view)
             self.assertEqual(session.script_owners, {})
             self.assertEqual(c296_saved_payload['script_owners'], {})
-            self.assertNotEqual((panel.journey_motion or {}).get('state'),
-                                'MOVING')
+            self.assertNotEqual((getattr(panel, 'journey_motion', None)
+                                 or {}).get('state'), 'MOVING')
             gate('before C296 loaded priest')
             _choose_actor(panel, 'L0.P741_priest1')
             act('Go to selected actor')
@@ -18029,6 +18026,352 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                        'read_count_each': 1}, stream,
                       ensure_ascii=False, sort_keys=True, indent=2)
             stream.write('\n')
+    def test_zzzzzzzzzzzzzzz_c326_marker_redirect(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C326_SAVE')
+        if not path or not os.path.exists(path):
+            self.skipTest('C326_SAVE is not set')
+        with open(path, 'rb') as stream:
+            saved = stream.read()
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if child.winfo_class() == 'Button' and (
+                            child.cget('text') == text):
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C326 journey open')
+            find_text(root, 'Open calculated journey (PORT_ONLY shared session)').invoke()
+            root.update()
+            panel = [child for child in root.winfo_children()
+                     if child.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+            label = panel.winfo_children()[0]
+            out_dir = os.path.join(_acquisition(), 'c326')
+            os.makedirs(out_dir, exist_ok=True)
+            artifact = {'save_sha256':
+                        __import__('hashlib').sha256(saved).hexdigest()}
+
+            def shot(name):
+                from PIL import ImageGrab
+                time.sleep(0.15)
+                gate('before C326 capture %s' % name)
+                x, y = panel.winfo_rootx(), panel.winfo_rooty()
+                w, h = panel.winfo_width(), panel.winfo_height()
+                ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
+                    os.path.join(out_dir, name + '.png'))
+
+            def gate(text):
+                _probe_gate(self, text)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before C326 %s' % text)
+                button = find_text(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                import io as _io
+                out = _io.StringIO()
+                created[0].print_inspect(out)
+                return json.loads(out.getvalue())
+
+            def wait_status(needle, timeout=60.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if needle in status():
+                        return
+                    time.sleep(0.02)
+                self.fail('%r not reached: %r' % (needle, status()))
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C326 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def markers():
+                panel.update_idletasks()
+                panel.update()
+                return list(getattr(panel, 'journey_markers', ()))
+
+            def marker_click(item, what):
+                image = label.image
+                ox = max(0, (label.winfo_width() - image.width()) // 2)
+                oy = max(0, (label.winfo_height() - image.height()) // 2)
+                px = (item['box'][0] + item['box'][2]) // 2
+                py = (item['box'][1] + item['box'][3]) // 2
+                gate('before C326 %s marker click' % what)
+                label.event_generate('<Button-1>', x=ox + px, y=oy + py)
+                panel.update()
+
+            def wait_step(token, minimum=1, timeout=45.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (token.get('state') == 'MOVING'
+                            and token.get('index', 0) >= minimum):
+                        return
+                    if token.get('state') == 'REACHED':
+                        return
+                    time.sleep(0.02)
+                self.fail('motion did not advance: %r' % (token,))
+
+            def ground_start(distance=4):
+                session = created[0]
+                image = label.image
+                ox = max(0, (label.winfo_width() - image.width()) // 2)
+                oy = max(0, (label.winfo_height() - image.height()) // 2)
+                boxes = [item['box'] for item in markers()]
+                candidates = []
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    tx = session.walker.x + dx * 12 * distance
+                    ty = session.walker.y + dy * 12 * distance
+                    if session.walker.blocked(tx, ty):
+                        continue
+                    ix = ((tx // 12) * 12 + 6) // 5
+                    iy = ((ty // 9) * 9 + 4) // 5
+                    if not (0 <= ix < image.width() and 0 <= iy < image.height()):
+                        continue
+                    if any(box[0] <= ix <= box[2] and box[1] <= iy <= box[3]
+                           for box in boxes):
+                        continue
+                    candidates.append((ox + ix, oy + iy, [tx, ty]))
+                for x, y, endpoint in candidates:
+                    before = getattr(panel, 'journey_motion', None)
+                    gate('before C326 ground click %r' % (endpoint,))
+                    label.event_generate('<Button-1>', x=x, y=y)
+                    panel.update()
+                    token = getattr(panel, 'journey_motion', None)
+                    if token is not None and token is not before:
+                        wait_step(token)
+                        return token, endpoint
+                self.fail('no ground route started: %r' % (status(),))
+
+            def priest_marker():
+                item = next((marker for marker in markers()
+                             if marker.get('person_id') == 'L0.P741_priest1'),
+                            None)
+                self.assertIsNotNone(item, 'Priest marker absent')
+                return item
+
+            self.assertEqual(created[0].level, 'l1_2')
+            before = progress()
+            priest = priest_marker()
+            ground_token, ground_endpoint = ground_start()
+            self.assertEqual(ground_token['kind'], 'ground')
+            artifact['ground_endpoint'] = ground_endpoint
+            shot('01-ground-moving')
+            ground_goal = panel.ground_goal
+            self.assertIsNotNone(ground_goal)
+            ground_index = ground_token['index']
+            ground_xy = [created[0].walker.x, created[0].walker.y]
+
+            marker_click(priest, 'Priest redirect')
+            actor_token = panel.journey_motion
+            self.assertIsNot(actor_token, ground_token)
+            self.assertEqual(ground_token['state'], 'STOPPED')
+            self.assertEqual(ground_token['reason'], 'retargeted')
+            self.assertEqual(
+                len([event for event in ground_token['events']
+                     if event.get('event') == 'stop'
+                     and event.get('reason') == 'retargeted']), 1)
+            self.assertEqual(actor_token['kind'], 'actor')
+            self.assertEqual(actor_token['person_id'], 'L0.P741_priest1')
+            self.assertEqual(actor_token['source'], ground_xy)
+            self.assertEqual(panel.journey_actor_choice.get('person_id'),
+                             'L0.P741_priest1')
+            self.assertIsNone(panel.ground_goal)
+            artifact.update({
+                'ground_token_before': 'MOVING',
+                'old_token_state': ground_token['state'],
+                'old_token_reason': ground_token['reason'],
+                'actor_token_kind': actor_token['kind'],
+                'actor_token_person': actor_token['person_id'],
+                'actor_source': list(actor_token['source']),
+                'ground_goal_cleared': True})
+            wait_page(5224)
+            shot('02-actor-page')
+            self.assertIsNone(panel.ground_goal)
+            self.assertEqual(ground_token['index'], ground_index)
+            self.assertTrue([event for event in actor_token['events']
+                             if event.get('event') == 'step'])
+            after_redirect = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(after_redirect.get(key), before.get(key), key)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            artifact.update({'actor_page': 5224, 'actor_reply': 568})
+            after_reply = progress()
+
+            # A real initial actor-timer refusal leaves the moving ground route
+            # and its visible goal intact; the same marker retry succeeds.
+            ground_token, _ = ground_start()
+            self.assertEqual(ground_token['kind'], 'ground')
+            ground_goal = panel.ground_goal
+            ground_index = ground_token['index']
+            selected_before = panel.journey_actor_choice
+            real_after = panel.after
+
+            def fail_after(delay, callback, *args):
+                if delay == 1200:
+                    panel.after = real_after
+                    raise RuntimeError('injected C326 actor timer refusal')
+                return real_after(delay, callback, *args)
+
+            panel.after = fail_after
+            try:
+                marker_click(priest, 'Priest refused redirect')
+            finally:
+                panel.after = real_after
+            self.assertIs(panel.after, real_after)
+            self.assertIn('refused scheduling', status())
+            self.assertIn('injected C326 actor timer refusal', status())
+            self.assertIs(panel.journey_motion, ground_token)
+            self.assertEqual(ground_token['state'], 'MOVING')
+            self.assertEqual(panel.ground_goal, ground_goal)
+            self.assertEqual(panel.ground_goal, ground_goal)
+            self.assertEqual(panel.journey_actor_choice, selected_before)
+            self.assertIsNone(created[0].view)
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(progress().get(key), after_reply.get(key), key)
+            artifact.update({
+                'refusal_status': status(),
+                'ground_still_moving': ground_token['state'] == 'MOVING',
+                'ground_goal_restored': panel.ground_goal == ground_goal,
+                'actor_selection_restored':
+                    panel.journey_actor_choice == selected_before,
+                'refusal_view': None})
+            shot('03-refused-ground-moves')
+            wait_step(ground_token, minimum=ground_index + 1)
+
+            marker_click(priest, 'Priest retry')
+            retry_token = panel.journey_motion
+            self.assertIsNot(retry_token, ground_token)
+            self.assertEqual(retry_token['kind'], 'actor')
+            self.assertEqual(ground_token['state'], 'STOPPED')
+            self.assertEqual(ground_token['reason'], 'retargeted')
+            wait_page(5224)
+            self.assertIsNone(panel.ground_goal)
+            artifact.update({'retry_actor_page': 5224,
+                             'retry_ground_retired':
+                                 ground_token['state'] == 'STOPPED'})
+            pick(568)
+            self.assertIsNone(created[0].view)
+
+            # An exit marker click while ground is moving is still refused
+            # without replacing or taking the active route.
+            ground_token, _ = ground_start()
+            exit_marker = next(marker for marker in markers()
+                               if marker.get('kind') == 'exit')
+            selected_exit = panel.journey_exit_choice
+            level = created[0].level
+            marker_click(exit_marker, 'exit')
+            self.assertIn('stop the active ground route first', status())
+            self.assertIs(panel.journey_motion, ground_token)
+            self.assertEqual(ground_token['state'], 'MOVING')
+            self.assertEqual(created[0].level, level)
+            self.assertEqual(panel.journey_exit_choice, selected_exit)
+            artifact.update({
+                'exit_refusal': 'stop the active ground route first',
+                'exit_token_same': panel.journey_motion is ground_token,
+                'exit_level_unchanged': created[0].level == level,
+                'exit_choice_unchanged':
+                    panel.journey_exit_choice == selected_exit})
+            shot('04-exit-refused')
+            act('Stop')
+
+            with open(os.path.join(out_dir, 'c326-redirect.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                          indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        original = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before C326 Toplevel creation')
+            return real_toplevel(*args, **kwargs)
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture):
+                            input_play.main([
+                                '--play', 'l1_3',
+                                '--resume-checkpoint', path])
+        finally:
+            tkinter.Tk.mainloop = original
 class TestJourneyExitPlanner(unittest.TestCase):
     def _session(self, blocked, x=0, y=0):
         from placed_session import PlacedSession

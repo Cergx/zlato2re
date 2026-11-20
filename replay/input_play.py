@@ -6991,6 +6991,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'level': plan['level'], 'cell': plan['cell'],
                 'endpoint': plan['endpoint']}
             journey_panel['window'].ground_goal = journey_panel['ground_goal']
+        else:
+            journey_panel['ground_goal'] = None
+            journey_panel['window'].ground_goal = None
         early_timer = None
         if motion['kind'] == 'ground' and plan['steps']:
             try:
@@ -7014,8 +7017,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 except tkinter.TclError:
                     pass
                 early_timer = None
-            journey_panel['ground_goal'] = before_goal
-            journey_panel['window'].ground_goal = before_goal
+            if motion['kind'] != 'ground':
+                journey_panel['ground_goal'] = before_goal
+                journey_panel['window'].ground_goal = before_goal
             journey_set_motion(before_motion)
             if motion['kind'] == 'ground':
                 label = journey_panel.get('label')
@@ -7058,9 +7062,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             except Exception as exc:
                 motion['state'] = 'STOPPED'
                 motion['reason'] = str(exc)
-                if motion['kind'] == 'ground':
-                    journey_panel['ground_goal'] = before_goal
-                    journey_panel['window'].ground_goal = before_goal
+                journey_panel['ground_goal'] = before_goal
+                journey_panel['window'].ground_goal = before_goal
                 journey_set_motion(before_motion)
                 if motion['kind'] == 'ground':
                     label = journey_panel.get('label')
@@ -7264,7 +7267,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Journey marker refused: ambiguous actor markers at %d,%d'
                 % (image_x, image_y))
             return
-        if hits and (journey_panel.get('motion') or {}).get('state') == 'MOVING':
+        if (hits and hits[0].get('kind') == 'exit'
+                and (journey_panel.get('motion') or {}).get('state') == 'MOVING'):
             journey_panel['status'].configure(
                 text='Journey marker refused: stop the active ground route first')
             return
