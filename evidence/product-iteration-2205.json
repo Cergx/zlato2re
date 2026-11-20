@@ -1,0 +1,35 @@
+{
+ "iteration": 2205,
+ "cycle_id": "RE-C326",
+ "revision": 2,
+ "recorded_utc": "2026-11-20T18:54:05Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2205
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "Actor-marker redirect now applies only while the active motion kind is ground; actor and exit routes refuse actor markers with 'stop the active route first', and exit markers during ground keep the ground-specific refusal. On non-ground scheduling refusal the restored ground goal is recomposed into the displayed frame before the refusal status is set.",
+ "observed": {
+  "redirect": "Ground step1/4 goal3618,487; Priest marker click retired ground once, cleared goal, actor source3582,487 person L0.P741_priest1, page5224 and reply568 with progress unchanged.",
+  "refusal": "Injected actor timer registration refusal: status recorded refusal; same ground token MOVING; visible goal was immediately present in the rendered PhotoImage (95 exact goal-colour pixels) before any tick; 03b-refusal-frame.png captures that frame; actor selection restored; ground advanced and same-marker retry reached5224 retirng ground once.",
+  "non_ground": "Actor route MOVING: a second actor marker returned 'stop the active route first', same token and selection, no page. Exit approach MOVING: Priest marker likewise refused, same token, level l1_2.",
+  "exit": "Ground MOVING: exit marker still returned ground-specific stop refusal; same token, level and exit choice.",
+  "artifact": "runs/c255-acq-20261120T185322Z-15300-116200/c326/c326-redirect.json SHA 8eafff0e3bed6c1588fe24a5f0ef0f8d7154f71cf980563273e57af8073b2a71; refusal frame 03b c25615e7bfad186f07d3a476b86be0c09896077aa3a44203e2eecddf6ce14918; page frame 02 65fbd674…."
+ },
+ "tests": {
+  "c326_marker_redirect": "OK wall45.2s (44.8s)",
+  "migrated": "Old C316 actor-marker MOVING refusal pair remains removed; focused C326 test covers ground-only redirect plus actor/exit moving refusal."
+ },
+ "acceptance": {
+  "1": "ground-only marker redirect to page5224/568 from presented XY with stale goal cleared",
+  "2": "one timer refusal preserves moving ground, restores immediate visible goal and selection; ground advances; same marker retry succeeds without Stop",
+  "3": "exit marker during ground still refused; actor marker does not replace moving actor or exit routes; level/selection/tokens unchanged"
+ },
+ "limits": [
+  "PORT_ONLY; generated/invoked Tk; injected timer fault; direct rendered frame and target-window crops; no native/physical parity, AI/progression or measured speedup."
+ ]
+}

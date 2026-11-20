@@ -18150,7 +18150,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 panel.update()
                 return list(getattr(panel, 'journey_markers', ()))
 
-            def marker_click(item, what):
+            def marker_click(item, what, update=True):
                 image = label.image
                 ox = max(0, (label.winfo_width() - image.width()) // 2)
                 oy = max(0, (label.winfo_height() - image.height()) // 2)
@@ -18158,7 +18158,8 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 py = (item['box'][1] + item['box'][3]) // 2
                 gate('before C326 %s marker click' % what)
                 label.event_generate('<Button-1>', x=ox + px, y=oy + py)
-                panel.update()
+                if update:
+                    panel.update()
 
             def wait_step(token, minimum=1, timeout=45.0):
                 deadline = time.monotonic() + timeout
@@ -18171,6 +18172,18 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                         return
                     time.sleep(0.02)
                 self.fail('motion did not advance: %r' % (token,))
+
+            def goal_visible(goal):
+                from PIL import ImageTk
+                image = ImageTk.getimage(label.image).convert('RGB')
+                gx = (goal['cell'][0] * 12 + 6) // 5
+                gy = (goal['cell'][1] * 9 + 4) // 5
+                found = 0
+                for x in range(max(0, gx - 6), min(image.width, gx + 7)):
+                    for y in range(max(0, gy - 5), min(image.height, gy + 6)):
+                        if image.getpixel((x, y)) == (255, 235, 70):
+                            found += 1
+                return found
 
             def ground_start(distance=4):
                 session = created[0]
@@ -18278,7 +18291,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
 
             panel.after = fail_after
             try:
-                marker_click(priest, 'Priest refused redirect')
+                marker_click(priest, 'Priest refused redirect', update=False)
             finally:
                 panel.after = real_after
             self.assertIs(panel.after, real_after)
@@ -18300,8 +18313,15 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 'ground_goal_restored': panel.ground_goal == ground_goal,
                 'actor_selection_restored':
                     panel.journey_actor_choice == selected_before,
-                'refusal_view': None})
+                'refusal_view': None,
+                'goal_visible_immediately': goal_visible(ground_goal)})
+            self.assertGreater(artifact['goal_visible_immediately'], 0)
+            from PIL import ImageTk
+            refusal_frame = os.path.join(out_dir, '03b-refusal-frame.png')
+            ImageTk.getimage(label.image).convert('RGB').save(refusal_frame)
+            artifact['refusal_frame'] = os.path.basename(refusal_frame)
             shot('03-refused-ground-moves')
+            panel.update()
             wait_step(ground_token, minimum=ground_index + 1)
 
             marker_click(priest, 'Priest retry')
@@ -18317,6 +18337,44 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                                  ground_token['state'] == 'STOPPED'})
             pick(568)
             self.assertIsNone(created[0].view)
+
+            # A moving actor route is not replaced by another actor marker.
+            others = [marker for marker in markers()
+                      if marker.get('kind') == 'actor'
+                      and marker.get('person_id') != 'L0.P741_priest1']
+            self.assertTrue(others)
+            far = max(others,
+                      key=lambda marker: abs(marker['position'][0] * 12
+                                             - created[0].walker.x)
+                      + abs(marker['position'][1] * 9
+                            - created[0].walker.y))
+            marker_click(far, 'actor route')
+            actor_moving = panel.journey_motion
+            self.assertEqual(actor_moving['kind'], 'actor')
+            wait_step(actor_moving)
+            actor_selected = panel.journey_actor_choice
+            marker_click(priest, 'actor while actor moving')
+            self.assertIn('stop the active route first', status())
+            self.assertIs(panel.journey_motion, actor_moving)
+            self.assertEqual(panel.journey_actor_choice, actor_selected)
+            self.assertIsNone(created[0].view)
+            artifact.update({'actor_while_actor_moving_refused': True})
+            act('Stop')
+
+            # A moving exit approach is likewise not replaced by an actor.
+            exit_marker = next(marker for marker in markers()
+                               if marker.get('kind') == 'exit')
+            marker_click(exit_marker, 'exit route')
+            exit_token = panel.journey_motion
+            self.assertEqual(exit_token['kind'], 'exit')
+            wait_step(exit_token)
+            marker_click(priest, 'actor while exit moving')
+            self.assertIn('stop the active route first', status())
+            self.assertIs(panel.journey_motion, exit_token)
+            self.assertIsNone(created[0].view)
+            artifact.update({'actor_while_exit_moving_refused': True})
+            act('Stop')
+            self.assertEqual(created[0].level, 'l1_2')
 
             # An exit marker click while ground is moving is still refused
             # without replacing or taking the active route.

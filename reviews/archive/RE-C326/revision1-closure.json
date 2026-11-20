@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C326",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2203,
+  "old_review_baseline": 2203,
+  "old_review_budget": 3,
+  "review_baseline": 2204,
+  "review_budget": 1,
+  "iteration_range": [2204, 2204],
+  "interval_iterations": [2204],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2204],
+  "outcomes": {"2204": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The held ground-to-Priest redirect works, but the marker guard expands actor and exit motion policy, and actor timer refusal restores the old model without the old goal photo. One bounded product repair in the same cycle.",
+  "review_path": "reviews/review-RE-C326-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C326/task-plan-r1.md", "sha256": "7228e6d86753cba1a2dde33b9ec7230ac112ec19074f337e60aa7d5fe202824a"},
+    {"kind": "reports", "path": "reviews/archive/RE-C326/iteration-reports-r1.md", "sha256": "370e51718705f6cf633fe539a3c0c2a2f2bdc9bde870a7facde1b70d71628287"}
+  ]
+}
