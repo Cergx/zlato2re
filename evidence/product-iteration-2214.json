@@ -1,0 +1,33 @@
+{
+ "iteration": 2214,
+ "cycle_id": "RE-C334",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T22:08:20Z",
+ "state_integrity": {"recorded_at_iteration": 2214},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/placed_terminal.py", "tests/test_tk_journey_panel.py"],
+ "implementation": "Preflight closed both exact l10_5/tg_exit_L21_2.scr/l21_2 and l21_2/tg_exit_L10_5.scr/l10_5 inputs. Added only those two pairs to WALK_EDGE_DESTINATIONS; WALK_DESTINATIONS is unchanged and unrelated l10_2_1 remains unsupported. Existing scene/Player preparation, trigger-domain and footprint guards are reused.",
+ "observed": {
+  "preflight": "l10_5->l21_2 entry L21_2_e_L10_5@95,338 dir0 trigger trigger_1.csx rect[435,185,158,232] representative[464,191]; l21_2->l10_5 entry L10_5_e_L21_2@42,48 dir4 trigger trigger_4.csx rect[1030,3126,339,116] representative[1125,3128]. Both destination .lvl/layer present; l21_2 scene4320x3240 entry1146,3046 clear; l10_5 scene1680x1260 entry510,436 clear.",
+  "route": "From retained schema20 checkpoint 6d5445e7: graphical resume showed l10_5 entry L10_5_e_L10_1 at594,1042, owner532x1+812x1000 and both scalars. Injected l21_2 Player failure refused with source selection/frame/owner unchanged; same Take arrived l21_2 entry L21_2_e_L10_5 at1146,3046 marker l21_2 no page. Ordinary ground click walked3 steps to1182,3046. Live reciprocal row returned l10_5 entry L10_5_e_L21_2 at510,436 marker l10_5 with owner and both scalars intact.",
+  "negative_scope": "walk_target_supported false for l10_5/tg_exit_L10_2_1.scr/l10_2_1; l21_2 not in WALK_DESTINATIONS."
+ },
+ "artifact": {
+  "preflight_path": "runs/iteration2214-c334/preflight.json",
+  "preflight_sha256": "0dd79e5acbe75e438f833f4d0b94dbf5a3a62bfcd7feaae262c9a0d520568c15",
+  "route_path": "runs/c255-acq-20261120T220645Z-14980-242300/c334-shots/c334-route.json",
+  "route_sha256": "63d82e704339c29959cff21be20db4ca54b4242506701e0a69b907ac61a76a4b",
+  "frames": {"refused": "252234ee19def6d85d22f49935025c5d1f3bca1edffd39a104433b3ce748c2e7",
+             "arrival": "51e3ccfd7aff373a2740b4150a53783d04ab923aedef7e8244c098c28e97ed80",
+             "walked": "6e0294ec388afcc70e0a787db4c2a7b1a922a6ea83d6b1f0f36cfa3915594c78",
+             "returned": "936056e64742a843111dbcbe9bdb709d6b7733e29b0612ec2a518b2bcbcf19e4"}
+ },
+ "tests": {"c334_round_trip": "OK 11.753s wall12.2s; one reached l21_2 preparation refusal/retry, 3-step ground walk, reciprocal return"},
+ "acceptance": {
+  "1": "Graphical resume selected current tg_exit_L21_2.scr; Take installed l21_2 at bound entry with map/marker/no page and a nonzero 3-step ground walk",
+  "2": "Live reciprocal row returned to exact L10_5_e_L21_2 at510,436; owner532x1+812x1000 and both scalars intact across resume/arrival/walk/return",
+  "3": "One reached l21_2 destination-preparation refusal retained source/selector/frame/owner; same Take without reselection completed"
+ },
+ "limits": ["PORT_ONLY generated/invoked Tk; desktop foreground/pump gating partial; no new checkpoint profile, arbitrary l10_5 admission, D551/lost entrance, native/captured parity or measured optimization."]
+}

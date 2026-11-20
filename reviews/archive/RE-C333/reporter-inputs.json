@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C333",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and the transition, align STATE and activate C334. Supply fresh parent-clock recorded_utc; acknowledge the verified C333 result before begin 2214.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C333.md",
+      "sha256": "7bbf15de609afb9e969127cbc80a2a5b3b77911c0198816ef1eb9f20e3e51ffb"
+    },
+    {
+      "path": "reviews/archive/RE-C333/task-plan-r2.md",
+      "sha256": "440541ff53cd3e4707787ced1d9fca2f99b5b66cec8df84d057074249495756b"
+    },
+    {
+      "path": "reviews/archive/RE-C333/iteration-reports.md",
+      "sha256": "ab84d7494eb975717c5be6e37eaace0f874906145bf8c68657c0057d3402fd27"
+    },
+    {
+      "path": "reviews/archive/RE-C333/closure.json",
+      "sha256": "86442e1b9662d442b5e913e4fb69fd402655bdfdc17db2093a3b34d4f5936d8f"
+    },
+    {
+      "path": "evidence/product-iteration-2212.json",
+      "sha256": "6970eb067aa4dd471aabbc9f9d983652974931c685d69ebb64c15d81a144129e"
+    },
+    {
+      "path": "evidence/product-iteration-2213.json",
+      "sha256": "6d0b6a4686d9d138de9f765781a970a566c6befeaa5d0b9b8e87a0a6014e6c20"
+    },
+    {
+      "path": "runs/c255-acq-20261120T215302Z-19904-723200/commander-progression-shots/c333-l10_5-resume.json",
+      "sha256": "72b32607edfc5a0adbfba88fe017e725b2778fb121d2dab745a1d36c3a7de7ef"
+    },
+    {
+      "path": "runs/iteration2213-c333-r2/owner-guard.json",
+      "sha256": "7ff3527ac4005c948d1d0f7dc43938fbdfee1452f29f6023fc311ce9c75573c9"
+    }
+  ],
+  "required_report_content": [
+    "RE-C333 final r2 CLOSED PARTIAL, PORT_ONLY, 2212–2213, two unique starts/completed reports, final interval 1/1 and cycle 2/10. No failed/interrupted starts. G5 and the project remain incomplete.",
+    "The earned closed P551 visit saves as schema20 and resumes via held Load from l10_1 or a distinct graphical invocation in the same process. Both return via authored tg_exit_L10_1.scr to L10_1_e_L10_5 at (174,1282) with exact Hero rows (532×1, 812×1000) and both Commander/P551 scalars intact.",
+    "A duplicate valid wallet row is rejected by the shared encode/decode invariant and by held Load with the multiplicity diagnostic and unchanged inspected receiver/file. Wrong entry and reached candidate Player failure refuse; same-file retry works. Independent refusal-time selector and full desktop gate proof incomplete.",
+    "Generated/invoked Tk, not physical input, native/captured parity or general world-save support. Optimization UNMEASURED; cite the final review. C334 travel is a new direction, not part of C333 acceptance. No user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C333-to-RE-C334.json"
+}

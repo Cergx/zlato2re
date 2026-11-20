@@ -84,7 +84,11 @@ class _ReloadingPak:
 
 
 WALK_DESTINATIONS = ('l10_1', 'l10_2', 'l2_1', 'l2_2_1', 'l1_2', 'l1_1', 'l1_3')
-WALK_EDGE_DESTINATIONS = {('l10_1', 'tg_exit_L10_5.scr', 'l10_5')}
+WALK_EDGE_DESTINATIONS = {
+    ('l10_1', 'tg_exit_L10_5.scr', 'l10_5'),
+    ('l10_5', 'tg_exit_L21_2.scr', 'l21_2'),
+    ('l21_2', 'tg_exit_L10_5.scr', 'l10_5'),
+}
 
 
 def walk_target_supported(source_level, script_name, target_level):

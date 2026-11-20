@@ -3981,6 +3981,342 @@ class TestTkJourneyPanel(unittest.TestCase):
             tkinter.Tk.mainloop = original_mainloop
 
     @unittest.skipUnless(GATE, 'real-Tk commander progression requires ZLATO2RE_TK_UI=1')
+    def test_zzzzzzzz_c334_l21_2_round_trip(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageGrab
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+        import scene_render
+
+        out_dir = os.path.join(_acquisition(), 'c334-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        save_path = ('runs/c255-acq-20261120T215302Z-19904-723200/'
+                     'commander-progression-shots/c333-l10_5.journey')
+        self.assertTrue(os.path.exists(save_path), save_path)
+        with open(save_path, 'rb') as stream:
+            save_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(save_bytes).hexdigest(),
+            '6d5445e7e1f262427574d98c4366289a9edef2fc0b8f0c9bb728eab41d9046a2')
+        self.assertEqual(placed_checkpoint.document_profile(save_bytes),
+                         placed_checkpoint.L10_5_WALK_PROFILE)
+        self.assertTrue(placed_terminal.walk_target_supported(
+            'l10_5', 'tg_exit_L21_2.scr', 'l21_2'))
+        self.assertTrue(placed_terminal.walk_target_supported(
+            'l21_2', 'tg_exit_L10_5.scr', 'l10_5'))
+        self.assertFalse(placed_terminal.walk_target_supported(
+            'l10_5', 'tg_exit_L10_2_1.scr', 'l10_2_1'))
+        self.assertNotIn('l21_2', placed_terminal.WALK_DESTINATIONS)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        artifact = {}
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C334 launcher')
+            def find_text(widget, text):
+                for child in widget.winfo_children():
+                    try:
+                        if text in child.cget('text'):
+                            return child
+                    except Exception:
+                        pass
+                    found = find_text(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            launcher = find_text(
+                root, 'l10_1 commander payment journey')
+            self.assertIsNotNone(launcher)
+            launcher.invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            panel.test_hooks['audio_backend'] = None
+            session = created[0]
+
+            def gate(label):
+                panel.lift()
+                panel.focus_force()
+                panel.update()
+                hwnd = ctypes.windll.user32.GetAncestor(
+                    panel.winfo_id(), 2)
+                pid = ctypes.c_ulong()
+                ctypes.windll.user32.GetWindowThreadProcessId(
+                    hwnd, ctypes.byref(pid))
+                self.assertEqual(pid.value, os.getpid())
+                self.assertEqual(
+                    ctypes.windll.user32.GetForegroundWindow(), hwnd,
+                    '%s: journey foreground lost' % label)
+                _probe_gate(self, label)
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def press(text):
+                gate('before C334 %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def find_exit_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if any('tg_' in value for value in values):
+                            return child
+                    found = find_exit_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
+            def select_exit(needle):
+                combo = find_exit_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if needle in value)
+                gate('before C334 exit current %s' % needle)
+                combo.current(index)
+                gate('before C334 exit event %s' % needle)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+                return combo
+
+            def status():
+                return _journey_status(panel)
+
+            def snapshot():
+                buf = io.StringIO()
+                session.print_inspect(buf)
+                return json.loads(buf.getvalue())
+
+            def owner():
+                return sorted([entry['reference'], entry['amount']]
+                              for entry in session._inventory_rows())
+
+            def wait_level(level, label):
+                gate('before C334 %s wait' % label)
+                deadline = time.monotonic() + 120.0
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if session.level == level:
+                        return
+                    time.sleep(0.02)
+                self.fail('%s: level %s not reached; %r'
+                          % (label, level, status()))
+
+            def shot(name):
+                gate('before C334 shot %s' % name)
+                x = panel.winfo_rootx()
+                y = panel.winfo_rooty()
+                ImageGrab.grab(
+                    bbox=(x, y, x + panel.winfo_width(),
+                          y + panel.winfo_height())).save(
+                              os.path.join(out_dir, name + '.png'))
+
+            gate('before C334 checkpoint state')
+            self.assertEqual(session.level, 'l10_5')
+            self.assertEqual(session.entry_point['name'],
+                             'L10_5_e_L10_1')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [594, 1042])
+            self.assertIsNone(session.view)
+            owner_before = owner()
+            committed_before = dict(session.committed)
+            self.assertEqual(owner_before, [[532, 1], [812, 1000]])
+            artifact.update({'start': {'level': 'l10_5',
+                                       'entry': 'L10_5_e_L10_1',
+                                       'xy': [594, 1042],
+                                       'owner': owner_before,
+                                       'committed': committed_before}})
+            row = next(row for row in session.exit_rows()
+                       if row['target'] == 'L21_2')
+            self.assertTrue(row['executable'])
+            self.assertEqual(row['entry_token'], 'L21_2_e_L10_5')
+            self.assertEqual(row['entry_position'], [95, 338])
+            self.assertEqual(row['direction'], 0)
+            self.assertIsNotNone(row['point'])
+            self.assertIsNotNone(row['rectangle'])
+            combo = select_exit('tg_exit_L21_2.scr')
+            photo = panel.winfo_children()[0].image
+            choice = getattr(panel, 'journey_exit_choice', None)
+            selected = (tuple(str(v) for v in combo['values']),
+                        combo.current(), combo.get(), choice)
+            real_player = scene_render.Player.__init__
+
+            def fail_l21(player_self, *args, **kwargs):
+                real_player(player_self, *args, **kwargs)
+                if player_self.scene.name.casefold() == 'l21_2':
+                    scene_render.Player.__init__ = real_player
+                    raise OSError('injected C334 l21_2 failure')
+
+            gate('before C334 l21_2 refusal')
+            scene_render.Player.__init__ = fail_l21
+            try:
+                press('Take selected exit')
+            finally:
+                scene_render.Player.__init__ = real_player
+            self.assertIn('injected C334 l21_2 failure', status())
+            self.assertEqual(session.level, 'l10_5')
+            self.assertEqual(tuple(str(v) for v in combo['values']),
+                             selected[0])
+            self.assertEqual(combo.current(), selected[1])
+            self.assertEqual(combo.get(), selected[2])
+            self.assertEqual(getattr(panel, 'journey_exit_choice', None),
+                             selected[3])
+            self.assertIs(panel.winfo_children()[0].image, photo)
+            self.assertEqual(owner(), owner_before)
+            self.assertEqual(dict(session.committed), committed_before)
+            shot('01-l21_2-refused')
+            gate('before C334 l21_2 retry')
+            press('Take selected exit')
+            wait_level('l21_2', 'l21_2 arrival')
+            self.assertEqual(session.entry_point['name'],
+                             'L21_2_e_L10_5')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [1146, 3046])
+            self.assertEqual(panel.journey_marker_level, 'l21_2')
+            self.assertIsNone(session.view)
+            self.assertEqual(owner(), owner_before)
+            self.assertEqual(dict(session.committed), committed_before)
+            artifact['arrival'] = {'entry': 'L21_2_e_L10_5',
+                                   'xy': [1146, 3046],
+                                   'owner': owner(),
+                                   'committed': dict(session.committed)}
+            shot('02-l21_2-arrival')
+            label = panel.winfo_children()[0]
+            image = label.image
+            ox = max(0, (label.winfo_width() - image.width()) // 2)
+            oy = max(0, (label.winfo_height() - image.height()) // 2)
+            boxes = [item['box'] for item in panel.journey_markers]
+            labels = [item['label_box'] for item in panel.journey_markers]
+            chosen = None
+            for distance in (3, 4, 5, 2, 6, 8):
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    tx = session.walker.x + dx * 12 * distance
+                    ty = session.walker.y + dy * 9 * distance
+                    if session.walker.blocked(tx, ty):
+                        continue
+                    ix = ((tx // 12) * 12 + 6) // 5
+                    iy = ((ty // 9) * 9 + 4) // 5
+                    if not (0 <= ix < image.width()
+                            and 0 <= iy < image.height()):
+                        continue
+                    if any(b[0] <= ix <= b[2] and b[1] <= iy <= b[3]
+                           for b in boxes + labels):
+                        continue
+                    chosen = (ix, iy, tx, ty)
+                    break
+                if chosen:
+                    break
+            self.assertIsNotNone(chosen)
+            ix, iy, tx, ty = chosen
+            gate('before C334 l21_2 ground click')
+            label.event_generate('<Button-1>', x=ox + ix, y=oy + iy)
+            panel.update()
+            token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(token)
+            self.assertEqual(token['kind'], 'ground')
+            gate('before C334 ground wait')
+            deadline = time.monotonic() + 120.0
+            while time.monotonic() < deadline:
+                panel.update()
+                if token.get('state') == 'REACHED':
+                    break
+                time.sleep(0.02)
+            self.assertEqual(token['state'], 'REACHED')
+            walked_xy = [session.walker.x, session.walker.y]
+            self.assertEqual(walked_xy, token['endpoint'])
+            self.assertNotEqual(walked_xy, [1146, 3046])
+            self.assertEqual(session.level, 'l21_2')
+            self.assertEqual(owner(), owner_before)
+            self.assertEqual(dict(session.committed), committed_before)
+            artifact['walk'] = {'steps': len(token['steps']),
+                                'endpoint': walked_xy}
+            shot('03-l21_2-walked')
+            row = next(row for row in session.exit_rows()
+                       if row['target'] == 'L10_5')
+            self.assertTrue(row['executable'])
+            self.assertEqual(row['entry_token'], 'L10_5_e_L21_2')
+            self.assertIsNotNone(row['point'])
+            select_exit('tg_exit_L10_5.scr')
+            gate('before C334 return take')
+            press('Take selected exit')
+            wait_level('l10_5', 'l10_5 return')
+            self.assertEqual(session.entry_point['name'],
+                             'L10_5_e_L21_2')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [510, 436])
+            self.assertEqual(panel.journey_marker_level, 'l10_5')
+            self.assertIsNone(session.view)
+            self.assertEqual(owner(), owner_before)
+            self.assertEqual(dict(session.committed), committed_before)
+            artifact['return'] = {'entry': 'L10_5_e_L21_2',
+                                  'xy': [510, 436],
+                                  'owner': owner(),
+                                  'committed': dict(session.committed)}
+            shot('04-l10_5-returned')
+            with open(os.path.join(out_dir, 'c334-route.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before C334 Toplevel')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before C334 Toplevel focus')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(
+                                placed_terminal, 'PlacedTerminalSession',
+                                side_effect=capture):
+                            input_play.main([
+                                '--play', 'l1_3',
+                                '--resume-checkpoint', save_path])
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
     def test_zzzzzzzz_commander_progression(self):
         from unittest import mock
         from PIL import ImageGrab

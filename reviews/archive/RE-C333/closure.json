@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C333",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2211,
+  "review_baseline": 2212,
+  "review_budget": 1,
+  "iteration_range": [2212, 2213],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2212, 2213],
+  "final_interval_iteration_ids": [2213],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2212": "completed", "2213": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: schema20 saves the exact earned closed l10_5 P551 visit, restores it on held Load and a separate in-process graphical invocation, and allows the authored return with owner and both scalars. Shared exact-row guard and held duplicate-file rejection work; full desktop and refusal-presentation requirements are incomplete.",
+  "criteria": {
+    "1": "Supported in generated/invoked Tk: earned 2683-byte schema20 at L10_5_e_L10_1, walker 594,1042, Commander origin, exact Hero rows and both scalars; held Load from l10_1 installs the closed l10_5 visit.",
+    "2": "Supported at finite scope: separate graphical argv invocation uses the same document in-process. Both readers use live tg_exit_L10_1.scr to L10_1_e_L10_5 at 174,1282 with the same owner and scalar pair.",
+    "3": "Reached candidate Player failure keeps inspected receiver, installed photo object, choice-widget IDs and file bytes; immediate same-file retry and return work. Wrong entry refuses without inspected receiver/file change. No explicit refusal-time visible selector comparison.",
+    "4": "Shared schema20 encoder/decoder occurrence guard rejects a third row. Held duplicate-file refusal names multiplicity and preserves inspected receiver/file; independent photo/choice/selector checks at that refusal and malformed live writer UI test were not exercised. Full desktop gate envelope not established."
+  },
+  "limits": "No native or captured/admitted parity, physical input, separate process startup proof, arbitrary/open-dialogue l10_5 save, second return profile, D551 money/quest behavior, lost entrance or measured optimization. G5 remains partial.",
+  "review_path": "reviews/review-RE-C333.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C333/task-plan-r2.md", "sha256": "440541ff53cd3e4707787ced1d9fca2f99b5b66cec8df84d057074249495756b"},
+    {"kind": "reports", "path": "reviews/archive/RE-C333/iteration-reports.md", "sha256": "ab84d7494eb975717c5be6e37eaace0f874906145bf8c68657c0057d3402fd27"}
+  ],
+  "successor": {"cycle_id": "RE-C334", "revision": 1, "baseline_iteration": 2213, "N": 4, "type": "Connected Journey travel", "global_milestone": "G4"}
+}

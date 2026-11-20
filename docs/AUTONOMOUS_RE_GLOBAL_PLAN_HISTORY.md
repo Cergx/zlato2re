@@ -1,3 +1,31 @@
+# 2026-11-21 — RE-C333 final r2 closed PARTIAL; RE-C334 selected
+
+Two canonical completed starts/reports, 2212–2213; cycle baseline 2211,
+final review baseline 2212, interval 1/1, cycle 2/10. No failed/interrupted
+starts. The 2683-byte earned schema20 saves the closed P551 visit with
+exact entry, XY, Commander origin, Hero rows and both scalars. Held
+Load from l10_1 and a separate in-process graphical invocation restore
+it; both use the live authored return to `L10_1_e_L10_5` at `(174,1282)`.
+
+The shared codec now requires exactly one `532×1` and one `812×1000`;
+a held Load of the duplicate-wallet file refuses with the multiplicity
+diagnostic and equal inspected state/file bytes. Wrong entry and a
+reached candidate Player preparation refusal were retained; same-file
+retry and return work. No direct malformed-live-owner UI Save attempt,
+independent refusal-time selector comparison, or full desktop gate
+coverage. Generated/invoked Tk PORT_ONLY, not physical input, native
+or captured/admitted parity. No new general save policy. Optimization
+UNMEASURED; G5 and the project remain incomplete.
+
+C334 r1/G4/N4 (baseline/review baseline 2213, next 2214, review by 2217)
+targets a distinct travel feature: exact l10_5↔l21_2 from the restored
+visit, conditional on proving both required packaged scenes/entries,
+mask points and safe landings. No global admission, guessed landing
+or proof-only C333 repeat. No user prerequisite. Review
+`reviews/review-RE-C333.md`; final plan, reports, closure and reporter
+inputs under `reviews/archive/RE-C333/`; transition
+`reviews/transitions/RE-C333-to-RE-C334.json`.
+
 # 2026-11-21 — RE-C333 r1 review; same-cycle r2 selected
 
 One completed start/report at 2212; cycle/review baseline 2211, interval

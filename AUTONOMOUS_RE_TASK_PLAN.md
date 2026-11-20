@@ -1,90 +1,81 @@
-<!-- re-plan {"cycle_id":"RE-C333","revision":2,"status":"active","type":"Placed excursion persistence","global_milestone":"G5","baseline_iteration":2211,"review_baseline":2212,"N":1,"latest_review":"reviews/review-RE-C333-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C334","revision":1,"status":"active","type":"Connected Journey travel","global_milestone":"G4","baseline_iteration":2213,"review_baseline":2213,"N":4,"latest_review":"reviews/review-RE-C333.md"} -->
 
-# RE-C333 r2 — Enforce exact Hero rows on the closed l10_5 visit
+# RE-C334 r1 — Continue the restored l10_5 journey into l21_2 and back
 
 ## Outcome and accounting
 
-Let a player pause after the placed P551 reply and resume the same closed l10_5
-visit, with earned Commander progress intact and the authored return usable.
-The end state is ordinary playable persistence, not an exported fixture or a
-new proof run of C332. The r1 earned route works in generated/invoked Tk.
-This revision fixes a profile-scope defect, not a new feature: a duplicate
-valid owner row passes the current set comparison. Cycle baseline 2211;
-review baseline 2212, N1. Next and review by 2213 before 2214. Preserve the
-completed 2212 start/report; hard max ten unique starts including failures.
-Durably begin before substantive work.
+Give the player a new walkable destination beyond the closed P551 visit.
+From the earned C333 checkpoint, take the authored l10_5 → l21_2 edge,
+walk on the installed destination map, and take the authored return to
+l10_5 with the Commander and P551 progress intact. The deliverable is
+ordinary Journey play, not a diagnostic scene load. Baseline and review
+baseline 2213; N4, next 2214, review by 2217 before 2218. Durably begin
+before substantive work; hard maximum ten unique starts including failures.
 
 ## Dependent work
 
-1. Start from the retained 2212 earned schema20 document. Check both the Save
-   path and exact profile encoder/decoder in `replay/placed_checkpoint.py`.
-   `_l10_5_owner` discards multiplicity via a set, while `_decode_owner_block`
-   preserves every decoded row. A duplicate valid `812×1000` row therefore
-   need not fail the current guard. Require exactly one `532×1` and one
-   `812×1000` row in either order on encode/decode. Keep item-template checks,
-   atomic writer, selected-payload handoff and authored entry/clear-XY checks.
-   Use one profile invariant rather than another drifting precheck. Do not
-   change other owner schemas or silently coalesce rows.
-2. Fit one ordinary Journey run to verify this correction and the existing
-   playable scope. Use a project-local copy of the real document with only a
-   valid owner row duplicated. Exercise the writer guard with a focused
-   non-desktop boundary check; the mutated file must fail for owner
-   multiplicity, not entry, parsing, resource identity or a harness skip.
-   Reuse the demonstrated earned route and omit the old C331/C332 Take faults.
-3. Before launching, gate root/Toplevel creation, focus, widget actions,
-   waiting/pumping and target-window capture. Bind target HWND/PID and
-   foreground where each effect requires it; stop at first input/foreground
-   loss. Use one fitted current-consumer check, not a full suite or broader
-   proof/harness rewrite. Background codec checks may proceed if desktop is
-   unavailable, but do not count a skip as UI acceptance.
+1. Bind required inputs before modifying eligibility. The C331 `stages.json`
+   under `runs/c255-acq-20261120T201402Z-18332-725800/commander-progression-shots/`
+   (`fa66a616…`) at `l10_5_arrival` records the real row
+   `tg_exit_L21_2.scr` → `L21_2_e_L10_5` cell `(95,338)`, refused as
+   `unsupported-target`. `runs/iteration2210-c331-l10_5/edge-negative.json`
+   retains the reciprocal `l21_2/tg_exit_L10_5.scr` row as unsupported.
+   These are route leads, not scene/landing proof. Use the existing
+   packaged resolver and configured inputs to bind both exact scripts,
+   live source action points/masks, named entry coordinates/directions,
+   exact `.lvl`/lightmap reads through the standard loader, clear
+   footprint landings and a demonstrably reachable destination walk.
+   Use the admitted `l10_5→l10_1` edge as a positive resolver control.
+   A `.sef` or `.sdb` alone is not a scene. Missing exact input or no
+   supported landing gets a bounded blocker with the failing boundary;
+   no nearest-entry rescue, fabricated asset or switch to l10_5_1.
+2. If the inputs close, extend the existing `walk_target_supported`
+   exact-edge policy only for `l10_5/tg_exit_L21_2.scr/l21_2` and
+   `l21_2/tg_exit_L10_5.scr/l10_5`. Listing and actual travel must
+   agree; keep `WALK_DESTINATIONS`, entry/mask/footprint guards and
+   destination preparation/publication contracts. Leave unrelated
+   sources/scripts unsupported. Reuse the earned, pinned C333 schema20
+   (`6d5445e7…`, `save_path` in the retained consumer JSON listed in
+   `reviews/archive/RE-C333/reporter-inputs.json`) via ordinary Commander
+   graphical resume; do not replay Commander/P551,
+   previous Take faults or Save/Load proof.
+3. Verify one fitted Journey route and one reached new-edge preparation
+   refusal. Gate before root/Toplevel, focus, actions, each wait/pump
+   and target capture; bind HWND/PID and foreground at applicable
+   boundaries, abort on user input or target loss, and clean only
+   owned runtime. Do not reuse ungated pumps from the C333 harness.
 
 ## Intended consumer acceptance
 
-- Earn Commander, take the exact outward edge and close P551's offered 568 in
-  l10_5. Use `Save journey` there. Observe the new file at the selected path
-  with exact entry/XY, origin, owner and both scalars; no open page. Establish
-  a visibly different live state by ordinary play (e.g. take the authored
-  return before Load). Load the saved file on the held panel and observe the
-  restored l10_5 map, actor/exit controls and exact progress before any action.
-- Start a separate actual graphical `--resume-checkpoint` invocation from the
-  same earned file and observe the equivalent first Commander Journey state.
-  On both restored routes use the live `tg_exit_L10_1.scr` row and ordinary
-  Take to `L10_1_e_L10_5` at `(174,1282)`; verify the owner and both scalars
-  carry through without regrant or loss. A hand-created document, a direct
-  deserialize alone or a UI label with no installed scene is not acceptance.
-- Exercise one reached preparation failure on held Load of the real file.
-  Require a visible refusal, unchanged inspected live state/selection/frame
-  and file bytes, then immediate same-file Load retry. Reject a wrong exact
-  entry under this profile; keep existing l10_2/returned profile semantics.
-- New distinguishing case: a schema20 copy with two individually valid
-  `812×1000` rows must refuse held Load with no live inventory or view
-  change. Compare owner/scalars, level/entry/XY, visible exit selection
-  and installed frame, and valid/invalid file bytes before/after. Then
-  Load the unmodified earned file on that same panel and take the live
-  return. Keep the existing valid separate graphical-reader/return case
-  in the fitted run and label in-process argv invocation as such. For the
-  preparation fault above, compare the visible selection before any pump
-  can hide a publication change. Prove no duplicate row is serialized by
-  the schema20 writer path; do not add a second profile or a general checker.
-  No broad fault matrix and no replay of the C331/C332 Take faults.
+- Ordinary graphical resume observes the closed l10_5 visit and selects
+  the current `tg_exit_L21_2.scr` row. Take installs l21_2 at the bound
+  entry with its own walkable map, current markers/rows and no stale
+  page. A normal map action makes a nonzero visible ground walk there.
+- On the same Journey choose the live reciprocal row and Take to
+  the exact l10_5 return entry. Check published scene and current
+  controls, exact Hero rows `532×1`, `812×1000`, and both earned scalar
+  values across resume, arrival, walk and return, without scripted
+  grant or seeded state. The admitted l10_1 edge and an unrelated
+  unsupported source/script scope must still distinguish correctly.
+- One reached fault at actual new-edge destination preparation:
+  refusal retains inspected source, visible selector, installed frame
+  and checkpoint bytes, then the same Take without reselection
+  completes. Fit it into the one route; no broad regression suite
+  without an observed contract break.
 
 ## Limits and review
 
-- PORT_ONLY; no arbitrary l10_5 saves, open dialogue save, second return save
-  profile, new quest/equipment effects, D551, lost entrance, native world/save
-  parity or captured/admitted promotion. Do not reopen C323/C324 proof gaps.
-- Follow STOP/mode/ownership and immutable input boundaries. Gate live
-  desktop work before root/Toplevel creation, focus transfer, actions,
-  waits/pumps and capture; verify target HWND/PID and foreground at applicable
-  effect boundaries, and abort on user activity or loss of the verified
-  target. A skip is not UI acceptance. Keep generated Tk, physical input and
-  native evidence separate.
-- Repair local methods in-cycle. Review at N or earlier only on achieved
-  outcome, material invalidation, necessary protected-file change or repeated
-  equivalent failure with no useful alternative. No user prerequisite;
-  UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+- PORT_ONLY; no new checkpoint profile, arbitrary l10_5 admission,
+  D551/lost entrance, native/captured parity or claimed native trigger
+  radius. Fixture/preflight or desktop skip cannot pass gameplay
+  acceptance. Background packaged work is allowed when desktop gates fail.
+- Review at N or early only on achieved outcome, material invalidation,
+  necessary protected-file change, or repeated equivalent failure with
+  no useful in-plan alternative. Repair local methods in-cycle.
+- No user-only prerequisite; UA-C023-ATTACH remains optional/deferred,
+  UA-OMO-VERSION fulfilled. Honor live STOP, mode, ownership and
+  immutable input boundaries.
 
-Latest review: `reviews/review-RE-C333-r1.md`. Verify specialist execution,
-then `verify-revision` and `revise` using
-`reviews/transitions/RE-C333-r1-to-r2.json`. No cycle activation, report
-reset or reporter. Recheck the live gates before beginning 2213.
+Latest review: `reviews/review-RE-C333.md`. Verify specialist execution
+and `reviews/transitions/RE-C333-to-RE-C334.json`, align STATE, activate
+and acknowledge one verified C333 reporter before beginning 2214.
