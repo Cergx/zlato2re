@@ -794,6 +794,42 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'checkpoint journey context refused: %s' % exc) from exc
 
+    def reconstructed_l21_2_identity(self, stored):
+        """Rebuild the exact l10_5->l21_2 cave edge."""
+        entry = stored['entry_point']
+        if (stored['level'].casefold() != 'l21_2'
+                or list(stored['target']) != [95, 338]
+                or entry.get('name') != 'L21_2_e_L10_5'
+                or entry.get('x') != 95 or entry.get('y') != 338
+                or entry.get('direction') != 0
+                or entry.get('source_level', '').casefold() != 'l10_5'
+                or entry.get('script_name') != 'tg_exit_L21_2.scr'
+                or entry.get('target_level', '').casefold() != 'l21_2'):
+            raise PlacedSessionRefused(
+                'checkpoint is not the authored L21_2_e_L10_5 visit')
+        edges = [edge for edge in exits_from('l10_5', load_exits(self.levels)[0])
+                 if edge.target_level.casefold() == 'l21_2']
+        if len(edges) != 1:
+            raise PlacedSessionRefused(
+                'the packaged l10_5 -> l21_2 route is not a single edge')
+        edge = edges[0]
+        resolved = destination_entry_point(self.levels, edge)
+        if (edge.script_name != 'tg_exit_L21_2.scr'
+                or edge.entry != 'L21_2_e_L10_5'
+                or resolved is None or resolved.name != 'L21_2_e_L10_5'
+                or resolved.x != 95 or resolved.y != 338
+                or resolved.direction != 0):
+            raise PlacedSessionRefused(
+                'the packaged l21_2 entry does not match the checkpoint')
+        return {'level': 'l21_2', 'target': [95, 338],
+                'area_key': self.area_key, 'seed': self.seed,
+                'entry_point': {
+                    'name': resolved.name, 'x': resolved.x, 'y': resolved.y,
+                    'direction': resolved.direction,
+                    'source_level': edge.source_level,
+                    'script_name': edge.script_name,
+                    'target_level': edge.target_level}}
+
     def reconstructed_l10_5_identity(self, stored):
         """Rebuild the exact l10_1->l10_5 edge without a person at the entry."""
         entry = stored['entry_point']
@@ -1902,6 +1938,41 @@ class PlacedSession:
             self.trade_preview = None
             self.presentation = DialoguePresentation(None)
             self.delivery = DialogueDelivery(self.delivery.generation, False)
+            return committed
+        if profile == placed_checkpoint.L21_2_WALK_PROFILE:
+            stored = placed_checkpoint.read_l21_2_walk_identity(payload)
+            identity = self.reconstructed_l21_2_identity(stored['identity'])
+            items, sdb = self._owner_paks()
+            blobs = self.journey_walk_resource_blobs(identity)
+            try:
+                committed, owner, walker, origin = (
+                    placed_checkpoint.decode_l21_2_walk_checkpoint(
+                        payload, identity, blobs, self.session_values(),
+                        self.owner_evaluation_digest(), items, sdb))
+            except placed_checkpoint.PlacedCheckpointError as exc:
+                raise PlacedSessionRefused(
+                    'l21_2 checkpoint refused: %s' % exc) from exc
+            self.level = 'l21_2'
+            self.target = (95, 338)
+            self.entry_point = dict(identity['entry_point'])
+            self.committed = committed
+            self.hero_owner = owner
+            self.script_owners = {}
+            self.checkpoint_path = path
+            self.resumed = True
+            self.quest_requests = []
+            self.calculated_quests = None
+            self.calculated_diary = None
+            self.calculated_diary_rows = ()
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
+            self.party_result = None
+            self.policy_result = None
             return committed
         if profile == placed_checkpoint.L10_5_WALK_PROFILE:
             stored = placed_checkpoint.read_l10_5_walk_identity(payload)

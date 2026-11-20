@@ -4317,6 +4317,432 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original_mainloop
 
+    def test_zzzzzzzz_c335_l21_2_checkpoint(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageGrab
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+        import scene_render
+
+        out_dir = os.path.join(_acquisition(), 'c335-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        source_path = ('runs/c255-acq-20261120T215302Z-19904-723200/'
+                       'commander-progression-shots/c333-l10_5.journey')
+        self.assertTrue(os.path.exists(source_path), source_path)
+        with open(source_path, 'rb') as stream:
+            self.assertEqual(
+                hashlib.sha256(stream.read()).hexdigest(),
+                '6d5445e7e1f262427574d98c4366289a9edef2fc0b8f0c9bb728eab41d9046a2')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        artifact = {}
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C335 launcher')
+
+            def find_text(widget, text):
+                for child in widget.winfo_children():
+                    try:
+                        if text in child.cget('text'):
+                            return child
+                    except Exception:
+                        pass
+                    found = find_text(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            launcher = find_text(root, 'l10_1 commander payment journey')
+            self.assertIsNotNone(launcher)
+            launcher.invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            panel.test_hooks['audio_backend'] = None
+            session = created[0]
+
+            def gate(label):
+                panel.lift()
+                panel.focus_force()
+                panel.update()
+                hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                pid = ctypes.c_ulong()
+                ctypes.windll.user32.GetWindowThreadProcessId(
+                    hwnd, ctypes.byref(pid))
+                self.assertEqual(pid.value, os.getpid())
+                self.assertEqual(
+                    ctypes.windll.user32.GetForegroundWindow(), hwnd,
+                    '%s: journey foreground lost' % label)
+                _probe_gate(self, label)
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def press(text):
+                gate('before C335 %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def find_entries(widget):
+                found = []
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'Entry':
+                        found.append(child)
+                    found.extend(find_entries(child))
+                return found
+
+            def find_exit_combo(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if any('tg_' in value for value in values):
+                            return child
+                    found = find_exit_combo(child)
+                    if found is not None:
+                        return found
+                return None
+
+            def select_exit(needle):
+                combo = find_exit_combo(panel)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if needle in value)
+                gate('before C335 exit current %s' % needle)
+                combo.current(index)
+                gate('before C335 exit event %s' % needle)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+                return combo
+
+            def status():
+                return _journey_status(panel)
+
+            def snapshot():
+                buf = io.StringIO()
+                session.print_inspect(buf)
+                return json.loads(buf.getvalue())
+
+            def owner():
+                return sorted([entry['reference'], entry['amount']]
+                              for entry in session._inventory_rows())
+
+            def wait_level(level, label):
+                gate('before C335 %s wait' % label)
+                deadline = time.monotonic() + 120.0
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if session.level == level:
+                        return
+                    time.sleep(0.02)
+                self.fail('%s: level %s not reached; %r'
+                          % (label, level, status()))
+
+            def shot(name):
+                gate('before C335 shot %s' % name)
+                x = panel.winfo_rootx()
+                y = panel.winfo_rooty()
+                ImageGrab.grab(
+                    bbox=(x, y, x + panel.winfo_width(),
+                          y + panel.winfo_height())).save(
+                              os.path.join(out_dir, name + '.png'))
+
+            gate('before C335 resume')
+            self.assertEqual(session.level, 'l10_5')
+            self.assertEqual(session.entry_point['name'],
+                             'L10_5_e_L10_1')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [594, 1042])
+            owner_initial = owner()
+            committed = dict(session.committed)
+            select_exit('tg_exit_L21_2.scr')
+            press('Take selected exit')
+            wait_level('l21_2', 'cave arrival')
+            self.assertEqual(session.entry_point['name'],
+                             'L21_2_e_L10_5')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [1146, 3046])
+            label = panel.winfo_children()[0]
+            image = label.image
+            ox = max(0, (label.winfo_width() - image.width()) // 2)
+            oy = max(0, (label.winfo_height() - image.height()) // 2)
+            boxes = [item['box'] for item in panel.journey_markers]
+            labels = [item['label_box'] for item in panel.journey_markers]
+            chosen = None
+            for distance in (3, 4, 5, 2, 6, 8):
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    tx = session.walker.x + dx * 12 * distance
+                    ty = session.walker.y + dy * 9 * distance
+                    if session.walker.blocked(tx, ty):
+                        continue
+                    ix = ((tx // 12) * 12 + 6) // 5
+                    iy = ((ty // 9) * 9 + 4) // 5
+                    if not (0 <= ix < image.width()
+                            and 0 <= iy < image.height()):
+                        continue
+                    if any(b[0] <= ix <= b[2] and b[1] <= iy <= b[3]
+                           for b in boxes + labels):
+                        continue
+                    chosen = (ix, iy)
+                    break
+                if chosen:
+                    break
+            self.assertIsNotNone(chosen)
+            ix, iy = chosen
+            gate('before C335 cave ground click')
+            label.event_generate('<Button-1>', x=ox + ix, y=oy + iy)
+            panel.update()
+            token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(token)
+            self.assertEqual(token['kind'], 'ground')
+            gate('before C335 cave walk wait')
+            deadline = time.monotonic() + 120.0
+            while time.monotonic() < deadline:
+                panel.update()
+                if token.get('state') == 'REACHED':
+                    break
+                time.sleep(0.02)
+            self.assertEqual(token['state'], 'REACHED')
+            saved_xy = [session.walker.x, session.walker.y]
+            self.assertNotEqual(saved_xy, [1146, 3046])
+            self.assertEqual(token['endpoint'], saved_xy)
+            self.assertEqual(owner(), owner_initial)
+            self.assertEqual(dict(session.committed), committed)
+            cave_path = os.path.join(out_dir, 'c335-cave.journey')
+            path_entry = find_entries(panel)[0]
+            gate('before C335 save path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, cave_path)
+            press('Save journey')
+            self.assertIn('Journey saved', status())
+            with open(cave_path, 'rb') as stream:
+                cave_bytes = stream.read()
+            cave_doc = json.loads(cave_bytes.decode('utf-8'))
+            self.assertEqual(cave_doc['schema'], 21)
+            self.assertEqual(cave_doc['profile'],
+                             placed_checkpoint.L21_2_WALK_PROFILE)
+            self.assertEqual(cave_doc['identity']['entry_point']['name'],
+                             'L21_2_e_L10_5')
+            self.assertEqual(cave_doc['origin']['target'], [210, 125])
+            self.assertEqual(cave_doc['walker']['x'], saved_xy[0])
+            self.assertEqual(cave_doc['walker']['y'], saved_xy[1])
+            artifact['save'] = {'bytes': len(cave_bytes),
+                                'sha256': hashlib.sha256(cave_bytes).hexdigest(),
+                                'xy': saved_xy,
+                                'owner': owner(),
+                                'committed': dict(session.committed)}
+            shot('01-c335-saved')
+            select_exit('tg_exit_L10_5.scr')
+            press('Take selected exit')
+            wait_level('l10_5', 'leave cave')
+            self.assertEqual(session.entry_point['name'],
+                             'L10_5_e_L21_2')
+            wrong_path = os.path.join(out_dir, 'c335-wrong-entry.journey')
+            wrong = json.loads(cave_bytes.decode('utf-8'))
+            wrong['identity']['entry_point']['name'] = 'L21_2_e_L10_4'
+            wrong_bytes = (json.dumps(
+                wrong, sort_keys=True, ensure_ascii=False) + '\n').encode()
+            with open(wrong_path, 'wb') as stream:
+                stream.write(wrong_bytes)
+            before_wrong = snapshot()
+            gate('before C335 wrong path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, wrong_path)
+            press('Load journey')
+            self.assertIn('Journey load refused', status())
+            self.assertIn('l21_2 checkpoint identity', status())
+            self.assertEqual(session.level, 'l10_5')
+            self.assertEqual(snapshot(), before_wrong)
+            with open(wrong_path, 'rb') as stream:
+                self.assertEqual(stream.read(), wrong_bytes)
+            artifact['wrong_entry'] = {'status': status(),
+                                       'source_unchanged': True,
+                                       'file_unchanged': True}
+            shot('02-c335-wrong-refused')
+            gate('before C335 valid path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, cave_path)
+            press('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual(session.level, 'l21_2')
+            self.assertEqual(session.entry_point['name'],
+                             'L21_2_e_L10_5')
+            self.assertEqual([session.walker.x, session.walker.y], saved_xy)
+            self.assertEqual(panel.journey_marker_level, 'l21_2')
+            self.assertIsNone(session.view)
+            self.assertEqual(owner(), owner_initial)
+            self.assertEqual(dict(session.committed), committed)
+            artifact['held_load'] = {'entry': 'L21_2_e_L10_5',
+                                     'xy': saved_xy,
+                                     'owner': owner(),
+                                     'committed': dict(session.committed)}
+            shot('03-c335-held-loaded')
+            select_exit('tg_exit_L10_5.scr')
+            press('Take selected exit')
+            wait_level('l10_5', 'held return')
+            self.assertEqual(session.entry_point['name'],
+                             'L10_5_e_L21_2')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [510, 436])
+            self.assertEqual(owner(), owner_initial)
+            self.assertEqual(dict(session.committed), committed)
+            artifact['held_return'] = {'entry': 'L10_5_e_L21_2',
+                                       'xy': [510, 436],
+                                       'owner': owner(),
+                                       'committed': dict(session.committed)}
+            panel.destroy()
+            root.destroy()
+
+            def fake_graph(graph_root, *args, **kwargs):
+                graph_root.update()
+                _probe_gate(self, 'before C335 graphical launcher')
+
+                def gfind(widget, text):
+                    for child in widget.winfo_children():
+                        try:
+                            if text in child.cget('text'):
+                                return child
+                        except Exception:
+                            pass
+                        found = gfind(child, text)
+                        if found is not None:
+                            return found
+                    return None
+
+                gfind(graph_root,
+                      'l10_1 commander payment journey').invoke()
+                graph_root.update()
+                gtops = [w for w in graph_root.winfo_children()
+                         if w.winfo_class() == 'Toplevel']
+                self.assertEqual(len(gtops), 1)
+                gpanel = gtops[0]
+                gsession = created[-1]
+                gpanel.test_hooks['audio_backend'] = None
+                self.assertEqual(gsession.level, 'l21_2')
+                self.assertEqual(gsession.entry_point['name'],
+                                 'L21_2_e_L10_5')
+                self.assertEqual([gsession.walker.x, gsession.walker.y],
+                                 saved_xy)
+                self.assertEqual(gpanel.journey_marker_level, 'l21_2')
+                self.assertIsNone(gsession.view)
+                self.assertEqual(sorted(
+                    [e['reference'], e['amount']]
+                    for e in gsession._inventory_rows()),
+                    owner_initial)
+                self.assertEqual(dict(gsession.committed), committed)
+                gcombo = find_exit_combo(gpanel)
+                gvalues = [str(v) for v in gcombo['values']]
+                gindex = next(i for i, v in enumerate(gvalues)
+                              if 'tg_exit_L10_5.scr' in v)
+                _probe_gate(self, 'before C335 graphical exit')
+                gcombo.current(gindex)
+                gcombo.event_generate('<<ComboboxSelected>>')
+                gpanel.update()
+                gtake = find_button(gpanel, 'Take selected exit')
+                self.assertIsNotNone(gtake)
+                _probe_gate(self, 'before C335 graphical take')
+                gtake.invoke()
+                deadline = time.monotonic() + 120.0
+                while time.monotonic() < deadline:
+                    gpanel.update()
+                    if gsession.level == 'l10_5':
+                        break
+                    time.sleep(0.02)
+                self.assertEqual(gsession.level, 'l10_5')
+                self.assertEqual(gsession.entry_point['name'],
+                                 'L10_5_e_L21_2')
+                self.assertEqual([gsession.walker.x, gsession.walker.y],
+                                 [510, 436])
+                self.assertEqual(sorted(
+                    [e['reference'], e['amount']]
+                    for e in gsession._inventory_rows()),
+                    owner_initial)
+                self.assertEqual(dict(gsession.committed), committed)
+                artifact['graphical'] = {
+                    'xy_before_return': saved_xy,
+                    'return_entry': 'L10_5_e_L21_2',
+                    'return_xy': [510, 436],
+                    'owner': owner_initial,
+                    'committed': committed}
+                gpanel.destroy()
+                graph_root.destroy()
+
+            real_tk_class = type(root)
+            real_inner_mainloop = real_tk_class.mainloop
+            record3 = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+            gated3 = _make_gated_tk(
+                self, lambda label: _probe_gate(self, label), record3,
+                real_tk_class)
+            real_tk_class.mainloop = fake_graph
+            try:
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated3):
+                    with mock.patch.object(
+                            placed_terminal, 'PlacedTerminalSession',
+                            side_effect=capture):
+                        input_play.main([
+                            '--play', 'l1_3',
+                            '--resume-checkpoint', cave_path])
+            finally:
+                real_tk_class.mainloop = real_inner_mainloop
+            with open(os.path.join(out_dir, 'c335-route.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before C335 Toplevel')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before C335 Toplevel focus')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(
+                                placed_terminal, 'PlacedTerminalSession',
+                                side_effect=capture):
+                            input_play.main([
+                                '--play', 'l1_3',
+                                '--resume-checkpoint', source_path])
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
     def test_zzzzzzzz_commander_progression(self):
         from unittest import mock
         from PIL import ImageGrab

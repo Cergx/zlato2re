@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C334",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and the transition, align STATE and activate C335. Supply fresh parent-clock recorded_utc; acknowledge the verified C334 result before begin 2215.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C334.md",
+      "sha256": "a70ace1a8248dcf3185212c6e572ca85681a6de19199d974bac622917c40fe4c"
+    },
+    {
+      "path": "reviews/archive/RE-C334/task-plan-r1.md",
+      "sha256": "f3250665d8a9ecb9787a6d75b18e3fc30e6fc6ada51da9e0663294914e951bfc"
+    },
+    {
+      "path": "reviews/archive/RE-C334/iteration-reports.md",
+      "sha256": "5de4e0f140063f22a91f50c9f75fa877a470fd8e6a4419045ff47da199694fa9"
+    },
+    {
+      "path": "reviews/archive/RE-C334/closure.json",
+      "sha256": "28292e18df8c4b48cf045ba314da3d06d32f1d110aef2a148c5b50e181880789"
+    },
+    {
+      "path": "evidence/product-iteration-2214.json",
+      "sha256": "41f5281ee50af8c78e9253352a713c048f230a8f20c097f812ce431721f6d2fd"
+    },
+    {
+      "path": "runs/iteration2214-c334/preflight.json",
+      "sha256": "0dd79e5acbe75e438f833f4d0b94dbf5a3a62bfcd7feaae262c9a0d520568c15"
+    },
+    {
+      "path": "runs/c255-acq-20261120T220645Z-14980-242300/c334-shots/c334-route.json",
+      "sha256": "63d82e704339c29959cff21be20db4ca54b4242506701e0a69b907ac61a76a4b"
+    }
+  ],
+  "required_report_content": [
+    "RE-C334 r1 closed PARTIAL (PORT_ONLY); iteration 2214, one completed start/report (interval 1/4, cycle 1/10). G4 and the project remain incomplete.",
+    "Only the exact l10_5↔l21_2 Take pair was added. From the earned C333 checkpoint the route enters l21_2 at L21_2_e_L10_5 (1146,3046), takes three ground steps to (1182,3046), and returns via the live reciprocal to L10_5_e_L21_2 (510,436). Exact Hero rows 532×1 and 812×1000 and both Commander/P551 scalars are retained.",
+    "The reached preparation refusal retains the source level/selector/frame and carried progress; the same Take succeeds. Full desktop safety and refusal-state/byte verification remain incomplete. Generated/invoked Tk, no physical/native/captured parity or new save behavior. Optimization UNMEASURED; link the final review. No user prerequisite."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C334-to-RE-C335.json"
+}

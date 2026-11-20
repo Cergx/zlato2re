@@ -1,81 +1,88 @@
-<!-- re-plan {"cycle_id":"RE-C334","revision":1,"status":"active","type":"Connected Journey travel","global_milestone":"G4","baseline_iteration":2213,"review_baseline":2213,"N":4,"latest_review":"reviews/review-RE-C333.md"} -->
+<!-- re-plan {"cycle_id":"RE-C335","revision":1,"status":"active","type":"Connected Journey checkpoint","global_milestone":"G5","baseline_iteration":2214,"review_baseline":2214,"N":4,"latest_review":"reviews/review-RE-C334.md"} -->
 
-# RE-C334 r1 — Continue the restored l10_5 journey into l21_2 and back
+# RE-C335 r1 — Save and resume exploration inside l21_2
 
 ## Outcome and accounting
 
-Give the player a new walkable destination beyond the closed P551 visit.
-From the earned C333 checkpoint, take the authored l10_5 → l21_2 edge,
-walk on the installed destination map, and take the authored return to
-l10_5 with the Commander and P551 progress intact. The deliverable is
-ordinary Journey play, not a diagnostic scene load. Baseline and review
-baseline 2213; N4, next 2214, review by 2217 before 2218. Durably begin
-before substantive work; hard maximum ten unique starts including failures.
+Save an actual reached cave position after walking from `L21_2_e_L10_5`.
+Restore it from a different live state and from the ordinary Commander
+graphical launcher, then continue via the live return to l10_5. Preserve
+the earned Commander reward, wallet and P551 contact. The new outcome is
+continuing a cave visit after leaving it or closing the launcher, not
+repeating the C334 travel-only proof. Cycle and review baseline 2214;
+N4, next 2215, review by 2218 before 2219. Begin durably before substantive
+work; ten unique starts is the hard ceiling, including failed starts.
 
 ## Dependent work
 
-1. Bind required inputs before modifying eligibility. The C331 `stages.json`
-   under `runs/c255-acq-20261120T201402Z-18332-725800/commander-progression-shots/`
-   (`fa66a616…`) at `l10_5_arrival` records the real row
-   `tg_exit_L21_2.scr` → `L21_2_e_L10_5` cell `(95,338)`, refused as
-   `unsupported-target`. `runs/iteration2210-c331-l10_5/edge-negative.json`
-   retains the reciprocal `l21_2/tg_exit_L10_5.scr` row as unsupported.
-   These are route leads, not scene/landing proof. Use the existing
-   packaged resolver and configured inputs to bind both exact scripts,
-   live source action points/masks, named entry coordinates/directions,
-   exact `.lvl`/lightmap reads through the standard loader, clear
-   footprint landings and a demonstrably reachable destination walk.
-   Use the admitted `l10_5→l10_1` edge as a positive resolver control.
-   A `.sef` or `.sdb` alone is not a scene. Missing exact input or no
-   supported landing gets a bounded blocker with the failing boundary;
-   no nearest-entry rescue, fabricated asset or switch to l10_5_1.
-2. If the inputs close, extend the existing `walk_target_supported`
-   exact-edge policy only for `l10_5/tg_exit_L21_2.scr/l21_2` and
-   `l21_2/tg_exit_L10_5.scr/l10_5`. Listing and actual travel must
-   agree; keep `WALK_DESTINATIONS`, entry/mask/footprint guards and
-   destination preparation/publication contracts. Leave unrelated
-   sources/scripts unsupported. Reuse the earned, pinned C333 schema20
-   (`6d5445e7…`, `save_path` in the retained consumer JSON listed in
-   `reviews/archive/RE-C333/reporter-inputs.json`) via ordinary Commander
-   graphical resume; do not replay Commander/P551,
-   previous Take faults or Save/Load proof.
-3. Verify one fitted Journey route and one reached new-edge preparation
-   refusal. Gate before root/Toplevel, focus, actions, each wait/pump
-   and target capture; bind HWND/PID and foreground at applicable
-   boundaries, abort on user input or target loss, and clean only
-   owned runtime. Do not reuse ungated pumps from the C333 harness.
+1. Bind the new writer/reader contract to the closed earned C334 arrival:
+   `l10_5/tg_exit_L21_2.scr/l21_2`, `L21_2_e_L10_5` cell `(95,338)`,
+   direction 0, origin Commander `l10_1@(210,125)`. Reuse the C333
+   schema20 input `6d5445e7e1f262427574d98c4366289a9edef2fc0b8f0c9bb728eab41d9046a2`
+   at `runs/c255-acq-20261120T215302Z-19904-723200/commander-progression-shots/c333-l10_5.journey`
+   and `runs/iteration2214-c334/preflight.json`. Use ordinary resume/Take
+   to reach the cave, then a real map action to a safe non-entry
+   position; the retained three-step endpoint is a lead, not a fixed
+   saved XY. Trace the source-inspected Save fallback to its actual
+   refusal once; do not replay earlier Commander/P551, injected Take
+   faults or C333 Save/Load acceptance.
+2. Add the single bounded closed cave checkpoint contract through the
+   existing atomic writer, validated payload readers, resource identity
+   and staged scene/frame publication. Reuse the exact owner-occurrence
+   and scalar validation where their semantics match. Bind the exact
+   installed entry and footprint-clear position, Commander origin,
+   live scene resources and the carried state; refuse wrong geometry,
+   foreign origin and unsupported state instead of substituting an
+   entry. Keep schema20 bytes and semantics compatible. Use the same
+   validated payload through profile dispatch, held install and
+   Commander graphical startup; hook up profile routing wherever it
+   advertises support, without admitting unrelated launchers. No
+   generic schema engine or per-edge save matrix.
+3. Verify the fitted Journey controls only after using a fail-closed
+   acquisition route. Gate before each root/Toplevel, focus, action,
+   wait/pump and capture; identify owned HWND/PID before focus or
+   effect, verify foreground at relevant boundaries and stop on input
+   or target loss. Do not carry over C334's force-focus/pump before
+   validation or desktop-rectangle capture as a target-window guarantee.
+   Background packaged work can proceed if desktop gates deny; a skip
+   is not consumer acceptance.
 
 ## Intended consumer acceptance
 
-- Ordinary graphical resume observes the closed l10_5 visit and selects
-  the current `tg_exit_L21_2.scr` row. Take installs l21_2 at the bound
-  entry with its own walkable map, current markers/rows and no stale
-  page. A normal map action makes a nonzero visible ground walk there.
-- On the same Journey choose the live reciprocal row and Take to
-  the exact l10_5 return entry. Check published scene and current
-  controls, exact Hero rows `532×1`, `812×1000`, and both earned scalar
-  values across resume, arrival, walk and return, without scripted
-  grant or seeded state. The admitted l10_1 edge and an unrelated
-  unsupported source/script scope must still distinguish correctly.
-- One reached fault at actual new-edge destination preparation:
-  refusal retains inspected source, visible selector, installed frame
-  and checkpoint bytes, then the same Take without reselection
-  completes. Fit it into the one route; no broad regression suite
-  without an observed contract break.
+- From the earned arrival, finish a nonzero cave walk and use **Save
+  journey** to a new project-local path. The file records the actual
+  stopped XY, exact authored cave entry and Commander origin, exactly
+  `532×1` and `812×1000`, `L12_Colonel_povtor=1.0` and
+  `L13_female1_povtor=1.0`. No seeded state or direct encoder fixture
+  for the positive path.
+- Leave the cave through `tg_exit_L10_5.scr` to the already supported
+  `L10_5_e_L21_2`; held **Load journey** of the earned cave file installs
+  the saved non-entry XY, cave map, current controls, closed state and
+  progress. A separate graphical Commander invocation with ordinary
+  `--resume-checkpoint` consumes the same document and publishes the
+  same cave state, then takes the live reciprocal row with progress
+  intact. Bind consumed bytes to the writer and distinguish same-process
+  GUI invocation from separate-process verification.
+- In the held consumer, decline one modified copy whose cave entry does
+  not match the packaged edge; establish that the identity check, not a
+  missing file or parser failure, is reached. Join live frame, selection,
+  inspected state and both files before/after refusal; load the untouched
+  earned file from the same panel. Exercise only changed contracts; do
+  not run a broad suite without an observed regression that warrants it.
 
 ## Limits and review
 
-- PORT_ONLY; no new checkpoint profile, arbitrary l10_5 admission,
-  D551/lost entrance, native/captured parity or claimed native trigger
-  radius. Fixture/preflight or desktop skip cannot pass gameplay
-  acceptance. Background packaged work is allowed when desktop gates fail.
-- Review at N or early only on achieved outcome, material invalidation,
+- PORT_ONLY; no arbitrary cave admission, new level edge, l10_5
+  return-side save profile, general world save, native/captured parity,
+  D551 or quest/AI claim. If the exact source or footprint fails, keep
+  the concrete refusal; no substitute geometry or proof-only finalizer.
+- Review at N or early on achieved outcome, material invalidation,
   necessary protected-file change, or repeated equivalent failure with
   no useful in-plan alternative. Repair local methods in-cycle.
-- No user-only prerequisite; UA-C023-ATTACH remains optional/deferred,
-  UA-OMO-VERSION fulfilled. Honor live STOP, mode, ownership and
-  immutable input boundaries.
+- No user prerequisite; `UA-C023-ATTACH` remains optional/deferred and
+  `UA-OMO-VERSION` fulfilled. Honor STOP, mode, ownership and immutable
+  inputs.
 
-Latest review: `reviews/review-RE-C333.md`. Verify specialist execution
-and `reviews/transitions/RE-C333-to-RE-C334.json`, align STATE, activate
-and acknowledge one verified C333 reporter before beginning 2214.
+Latest review: `reviews/review-RE-C334.md`. Verify specialist execution
+and `reviews/transitions/RE-C334-to-RE-C335.json`, align STATE, activate
+and acknowledge one verified C334 reporter before beginning 2215.

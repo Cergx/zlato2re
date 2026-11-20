@@ -1,0 +1,38 @@
+{
+ "iteration": 2215,
+ "cycle_id": "RE-C335",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T22:22:30Z",
+ "state_integrity": {"recorded_at_iteration": 2215},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/placed_checkpoint.py", "replay/placed_terminal.py", "replay/placed_session.py", "replay/input_play.py", "tests/test_tk_journey_panel.py"],
+ "implementation": "Added schema21 calculated-placed-l21_2-commander-walk-closed-progress-v1 bounded to entry L21_2_e_L10_5, origin l10_1@210,125, exact owner rows and both scalars with no requests/diary/script moves. Save/Load use the atomic writer, walk resource identity, staged l21_2 scene/Player preparation, held routing, graphical l10_1 launcher routing and placed-session resume. schema20 unchanged.",
+ "observed": {
+  "prechange": "On l21_2 entry, previous fallback walk_save_journey_position refused 'the walk journey save requires the earned l1_2 entry state'; no file written.",
+  "save": "After ordinary cave walk to1182,3046, Save wrote 2684B SHA99b4282bf22de690aad73ea2a39ab75c76d7b4c4616ad3076a75dbe906e60a84 with identity L21_2_e_L10_5@95,338, origin l10_1@210,125 start2400,1125, owner532x1+812x1000 and both scalars.",
+  "held": "Left via live tg_exit_L10_5.scr to L10_5_e_L21_2. Modified entry L21_2_e_L10_4 refused 'l21_2 checkpoint identity is not the reached cave entry' keeping source and file; untouched file Load installed l21_2 at1182,3046 marker l21_2 no page, then live return reached L10_5_e_L21_2@510,436 with progress intact.",
+  "graphical": "Separate same-process graphical --resume-checkpoint invocation through the l10_1 launcher installed l21_2 at1182,3046 and returned to L10_5_e_L21_2@510,436 with owner/scalars.",
+  "separate_process": "Fresh PID15664 loaded the same SHA99b4282b document through walk_load_l21_2_position and the live reciprocal edge, installing l21_2@1182,3046 then L10_5_e_L21_2@510,436 with progress intact. This is session-loader verification, not a separate-process GUI."
+ },
+ "artifact": {
+  "route_path": "runs/c255-acq-20261120T221954Z-22096-782300/c335-shots/c335-route.json",
+  "route_sha256": "ee7a22defe17501e946a4d2fef7976c3bedecaa2cf6851df0b94e263c14f5174",
+  "cave_path": "runs/c255-acq-20261120T221954Z-22096-782300/c335-shots/c335-cave.journey",
+  "cave_sha256": "99b4282bf22de690aad73ea2a39ab75c76d7b4c4616ad3076a75dbe906e60a84",
+  "frames": {"saved": "f4d4cb5d959eb786e80373ec8269091e7f9b532aa0b772c59163d8be7a6d8565",
+             "wrong_refused": "74e3a94a755d4ec8ff98d1fea4870fc0798e5d512397d07725a2ae34eb725096",
+             "held_loaded": "4273196a0b3c1c8c0ce36aaeef5200c1d6c551e901991545574b195a399cbcdd"},
+  "prechange_path": "runs/iteration2215-c335/prechange-save.json",
+  "prechange_sha256": "cba463cc94ba85349c12f8a6c0f48d091192ea22a61c927c20fbfe3081ca7bcd",
+  "separate_process_path": "runs/iteration2215-c335/separate-process.json",
+  "separate_process_sha256": "d4b7a3f8be6a8a1713e01d388051a8b0e39759f677bc0909fbd21877c52360e2"
+ },
+ "tests": {"c335": "OK 18.655s; save/leave/wrong-entry/valid held load/return and same-process graphical", "c334_regression": "OK; combined C334+C335 32.923s"},
+ "acceptance": {
+  "1": "Actual cave walk then Save recorded stopped XY1182,3046, exact cave entry, Commander origin, exact owner rows and both scalars; no fixture/encoder positive path",
+  "2": "Held Load and same-process graphical launcher consumed the same SHA99b4282b bytes; fresh-process session loader also consumed them and live return preserved progress",
+  "3": "Modified wrong cave entry refused at identity with live frame/state and both files unchanged; untouched file loaded from the same panel"
+ },
+ "limits": ["PORT_ONLY generated/invoked Tk; separate-process verification is session-loader, not GUI; full desktop foreground/pump envelope partial; no arbitrary cave admission, new level edge, l10_5 return-side save profile, general world save, native parity or measured optimization."]
+}

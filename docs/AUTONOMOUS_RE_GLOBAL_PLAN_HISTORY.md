@@ -1,3 +1,33 @@
+# 2026-11-21 — RE-C334 r1 closed PARTIAL; RE-C335 selected
+
+One canonical completed start/report at 2214, cycle and review baseline
+2213, interval 1/4, cycle 1/10, no failed/interrupted start. Preflight
+bound both exact trigger masks, scene/layer inputs and clear landings.
+Only the l10_5↔l21_2 pair was added; global destinations are unchanged.
+From the earned C333 document, the real in-process Commander launcher
+takes `tg_exit_L21_2.scr` to `L21_2_e_L10_5` `(1146,3046)`, walks three
+steps to `(1182,3046)` and takes the live reciprocal to
+`L10_5_e_L21_2` `(510,436)`. Exact Hero rows `532×1` and `812×1000`
+and Commander/P551 scalars are retained in the exercised test.
+
+A reached real Player preparation fault leaves the source level,
+selector/photo and carried progress intact; retrying the same Take
+works. Full inspected-state/XY and refusal-time checkpoint bytes were
+not joined; the l10_1 positive resolver control was not separately
+recorded. Full desktop gates are incomplete. Generated/invoked Tk
+PORT_ONLY, no physical/native/captured parity or general admission;
+11.753 s test is not a benchmark. Optimization UNMEASURED; G4 and the
+project remain incomplete.
+
+C335 r1/G5/N4 (baseline/review baseline 2214, next 2215, review by 2218)
+adds a distinct persistence feature: Save an actually walked cave
+position, held Load from l10_5, and resume the same file via the
+Commander launcher, then take the live return. Existing schema20 is
+not reinterpreted. No proof-only C334 repeat or user prerequisite.
+Review `reviews/review-RE-C334.md`; final plan, reports, closure and
+reporter inputs under `reviews/archive/RE-C334/`; transition
+`reviews/transitions/RE-C334-to-RE-C335.json`.
+
 # 2026-11-21 — RE-C333 final r2 closed PARTIAL; RE-C334 selected
 
 Two canonical completed starts/reports, 2212–2213; cycle baseline 2211,

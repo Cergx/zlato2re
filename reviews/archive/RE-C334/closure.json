@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C334",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2213,
+  "review_baseline": 2213,
+  "review_budget": 4,
+  "iteration_range": [2214, 2214],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2214],
+  "final_interval_iteration_ids": [2214],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2214": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: the exact l10_5↔l21_2 round trip works from the earned C333 checkpoint. Three visible ground steps and exact return with carried progress work; same Take recovers a reached destination Player refusal. The full desktop and refusal-preservation envelope is incomplete.",
+  "criteria": {
+    "1": "Supported in generated/invoked Tk: the exact outward Take publishes l21_2 at L21_2_e_L10_5 (1146,3046), current marker and no page; ordinary map event walks three steps to (1182,3046).",
+    "2": "Supported at exercised scope: live reciprocal Take returns to L10_5_e_L21_2 (510,436); test compares exact Hero rows 532×1, 812×1000 and both earned scalars across resume/arrival/walk/return. Unrelated scope refused at predicate; admitted l10_1 control visible as a marker but not exercised as an independent preflight resolver or travel control in C334.",
+    "3": "Partial: reached Player refusal preserves level, selector/backing choice, photo, owner and scalars; immediate same Take works. Full inspected projection/XY, refusal-time checkpoint byte comparison and full desktop fail-closed gate not established."
+  },
+  "limits": "No physical input, native/captured parity, native trigger radius, arbitrary admission, new checkpoint, D551/lost entrance or measured optimization. G4 remains partial.",
+  "review_path": "reviews/review-RE-C334.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C334/task-plan-r1.md", "sha256": "f3250665d8a9ecb9787a6d75b18e3fc30e6fc6ada51da9e0663294914e951bfc"},
+    {"kind": "reports", "path": "reviews/archive/RE-C334/iteration-reports.md", "sha256": "5de4e0f140063f22a91f50c9f75fa877a470fd8e6a4419045ff47da199694fa9"}
+  ],
+  "successor": {"cycle_id": "RE-C335", "revision": 1, "baseline_iteration": 2214, "N": 4, "type": "Connected Journey checkpoint", "global_milestone": "G5"}
+}
