@@ -14051,9 +14051,19 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             self.assertIsNotNone(target_b)
             patch_b = patch(target_b['cell'])
             self.assertEqual(patch_b['yellow'], 0)
+            a_photo = panel.winfo_children()[0].image
 
             fault = {'count': 0, 'arm': True}
+            recovery = {'refused': False, 'redraw_calls': 0}
             real_after = panel.after
+            real_compose = input_play.compose
+
+            def guarded_compose(*args, **kwargs):
+                if recovery['refused']:
+                    recovery['redraw_calls'] += 1
+                    raise RuntimeError(
+                        'injected C316 recovery redraw failure')
+                return real_compose(*args, **kwargs)
 
             def refuse_b(delay, callback, *args):
                 if (delay == 1200 and fault['arm']
@@ -14061,6 +14071,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                         == 'journey_publish_motion'):
                     fault['arm'] = False
                     fault['count'] += 1
+                    recovery['refused'] = True
                     panel.after = real_after
                     raise RuntimeError(
                         'injected C316 B initial registration failure')
@@ -14070,10 +14081,12 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             root.report_callback_exception = (
                 lambda exc, value, traceback: callback_errors.append(str(value)))
             panel.after = refuse_b
+            input_play.compose = guarded_compose
             try:
                 click_ground(target_b, now=True)
             finally:
                 panel.after = real_after
+                input_play.compose = real_compose
             self.assertEqual(fault['count'], 1)
             a_after_fault = motion_a['after_id']
             goal_after = getattr(panel, 'ground_goal', 'missing')
@@ -14103,6 +14116,8 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 root.destroy()
                 return
             self.assertEqual(callback_errors, [])
+            self.assertEqual(recovery['redraw_calls'], 0)
+            self.assertIs(panel.winfo_children()[0].image, a_photo)
             self.assertIn('refused scheduling', status_after)
             self.assertIn('injected C316 B initial registration failure',
                           status_after)
@@ -14178,6 +14193,8 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 'a_advanced_index': motion_a['index'],
                 'a_live_after_retarget': a_live_after,
                 'refusal_status': status_after,
+                'recovery_redraw_calls': recovery['redraw_calls'],
+                'a_photo_identity_retained': True,
                 'goal_after_fault': 'A retained',
                 'patch_a_after': patch_a_after,
                 'patch_b_after_fault': patch_b_after,

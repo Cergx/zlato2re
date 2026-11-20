@@ -6824,6 +6824,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window = journey_panel['window']
         before_goal = journey_panel.get('ground_goal')
         before_motion = journey_panel.get('motion')
+        before_photo = getattr(journey_panel.get('label'), 'image', None)
+        before_size = getattr(window, 'journey_image_size', None)
         motion = {'state': 'STAGING', 'kind': plan.get('kind', 'ground'),
                   'level': plan['level'], 'player': plan['player'],
                   'scene_id': id(session.walk_scene),
@@ -6894,10 +6896,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 journey_panel['window'].ground_goal = before_goal
             journey_set_motion(before_motion)
             if motion['kind'] == 'ground':
-                try:
-                    prepare_journey_panel()
-                except Exception:
-                    pass
+                label = journey_panel.get('label')
+                if label is not None and before_photo is not None:
+                    label.configure(image=before_photo)
+                    label.image = before_photo
+                if before_size is not None:
+                    journey_panel['window'].journey_image_size = before_size
             journey_panel['status'].configure(
                 text='Journey %s (PORT_ONLY) refused scheduling: %s'
                 % (title, exc))
