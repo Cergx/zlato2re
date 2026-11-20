@@ -1,0 +1,31 @@
+{
+ "iteration": 2195,
+ "cycle_id": "RE-C320",
+ "revision": 2,
+ "recorded_utc": "2026-11-20T16:28:10Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2195
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "journey_restart now snapshots whether _journey_origin_start exists. On a preparation refusal it restores the old value only when it existed and deletes the attribute when it did not, preserving the forward receiver's optional-origin state. No identity relaxation; walk_load_position continues to validate saved origin, exact L1_2_e_L1_3 entry, area/seed and saved walker start.",
+ "observed": {
+  "prefix": "Old product after real refused Restart on fresh forward l1_2 at3546,487 entryL1_2_e_L1_3 materialized _journey_origin_start=None; the next Load refused \"'NoneType' object is not iterable\" with level/entry/file unchanged. c320-restart-prefix.json SHA3d6917745c0d9503bd08ebd4e11d4a3ccab31b9b30bec5df9aa3c39866cac875.",
+  "fixed": "Real Restart preparation photo refusal restored callable and reported Journey restart refused; forward level/XY/entry/frame/progress retained; _journey_origin_start absent. The next Load reached the prepared-origin photo edge, injected first-photo refusal preserved forward receiver/frame/bytes, and same-button retry installed l1_3 3342,643 entry cleared marker l1_3 no exit selector/MOVING; packaged Take L1_2_e_L1_3 and Priest5224/568 preserved bracelet1019x1. Save SHA77c0223aa62dda0da04ba847903ff4b09b1acff5d9c63555a84c05a83a7f7dcd; c320-restart-forward-load.json SHA66694d53f3b57d4e708a795c7786d2e021baa415568d08462284535353ca5d40."
+ },
+ "tests": {
+  "refused_restart_then_load": "OK wall51.6s; fixed C320_RESTART=1"
+ },
+ "acceptance": {
+  "1": "fresh held forward receiver earned saved schema15, old product failed Load after refused Restart",
+  "2": "fixed preserved absent origin, Load photo refusal rollback and retry installed saved origin",
+  "3": "packaged exit and Priest replay preserved earned progress/bracelet exactly once"
+ },
+ "limits": [
+  "PORT_ONLY; generated gated Tk; late begin disclosed; Restart and Load photo faults are test-side; one route; no native/occupancy/world-save claims; optimization UNMEASURED."
+ ]
+}

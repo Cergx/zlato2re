@@ -7293,6 +7293,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         active_motion = journey_panel.get('motion')
         before_goal = journey_panel.get('ground_goal')
+        origin_present = hasattr(session, '_journey_origin_start')
         before = session._snapshot_transition()
         before.update({
             'level': session.level, 'target': session.target,
@@ -7306,6 +7307,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'checkpoint_path': getattr(session, 'checkpoint_path', None),
             'invocation_identity': getattr(session, 'invocation_identity', None),
             '_journey_origin_start': getattr(session, '_journey_origin_start', None),
+            '_journey_origin_present': origin_present,
         })
         try:
             session.walk_restart()
@@ -7327,7 +7329,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             session.resumed = before['resumed']
             session.checkpoint_path = before['checkpoint_path']
             session.invocation_identity = before['invocation_identity']
-            session._journey_origin_start = before['_journey_origin_start']
+            if before['_journey_origin_present']:
+                session._journey_origin_start = before['_journey_origin_start']
+            elif hasattr(session, '_journey_origin_start'):
+                del session._journey_origin_start
             journey_panel['ground_goal'] = before_goal
             journey_panel['window'].ground_goal = before_goal
             try:

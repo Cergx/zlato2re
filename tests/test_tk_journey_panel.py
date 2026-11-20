@@ -15809,6 +15809,85 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             ).hexdigest()
             set_path()
 
+            restart_state = None
+            if (os.environ.get('C320_RESTART') == '1'
+                    or os.environ.get('C320_RESTART_PREFIX') == '1'):
+                restart_fault = {'count': 0}
+                real_restart_photo = ImageTk.PhotoImage
+
+                def fail_restart_photo(*args, **kwargs):
+                    if restart_fault['count'] == 0:
+                        restart_fault['count'] += 1
+                        ImageTk.PhotoImage = real_restart_photo
+                        raise RuntimeError(
+                            'injected C320 Restart preparation refusal')
+                    return real_restart_photo(*args, **kwargs)
+
+                gate('before C320 Restart fault')
+                ImageTk.PhotoImage = fail_restart_photo
+                try:
+                    act('Restart', pump=False)
+                finally:
+                    ImageTk.PhotoImage = real_restart_photo
+                self.assertEqual(restart_fault['count'], 1, status())
+                restart_status = status()
+                self.assertIn('Journey restart refused', restart_status)
+                self.assertIn('injected C320 Restart preparation refusal',
+                              restart_status)
+                restart_photo = panel.winfo_children()[0].image
+                restart_frame = hashlib.sha256(
+                    ImageTk.getimage(restart_photo).convert('RGBA').tobytes()
+                ).hexdigest()
+                self.assertEqual(restart_frame, forward_frame)
+                self.assertEqual(created[0].level, 'l1_2')
+                self.assertEqual([created[0].walker.x, created[0].walker.y],
+                                 forward_xy)
+                self.assertEqual(created[0].entry_point['name'],
+                                 'L1_2_e_L1_3')
+                restart_progress = progress()
+                for key in ('current_owner', 'committed_overrides',
+                            'quest_requests', 'calculated_diary',
+                            'calculated_diary_rows'):
+                    self.assertEqual(restart_progress.get(key),
+                                     forward.get(key), key)
+                origin_present = hasattr(created[0],
+                                         '_journey_origin_start')
+
+                if os.environ.get('C320_RESTART_PREFIX') == '1':
+                    gate('before C320 Load after refused Restart')
+                    act('Load journey')
+                    prefix2 = {
+                        'restart_status': restart_status,
+                        'origin_present_after_restart': origin_present,
+                        'origin_after_restart': getattr(
+                            created[0], '_journey_origin_start', '<absent>'),
+                        'load_status': status(),
+                        'level': created[0].level,
+                        'xy': [created[0].walker.x, created[0].walker.y],
+                        'entry': dict(created[0].entry_point or {}),
+                        'file_exists': os.path.exists(save_path),
+                    }
+                    with open(os.path.join(
+                            out_dir, 'c320-restart-prefix.json'), 'w',
+                            encoding='utf-8') as stream:
+                        json.dump(prefix2, stream, ensure_ascii=False,
+                                  sort_keys=True, indent=2)
+                        stream.write('\n')
+                    panel.destroy()
+                    root.destroy()
+                    return
+
+                self.assertFalse(origin_present)
+                restart_state = {
+                    'status': restart_status,
+                    'photo': restart_photo,
+                    'frame': restart_frame,
+                    'xy': list(forward_xy),
+                    'entry': dict(created[0].entry_point or {}),
+                    'progress': restart_progress,
+                    'origin_absent': True,
+                }
+
             if os.environ.get('C320_PREFIX') == '1':
                 gate('before C320 old Load')
                 act('Load journey')
@@ -15929,6 +16008,9 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                               for row in bracelets], [(1019, 1)])
 
             artifact = {
+                'restart_refused': restart_state is not None,
+                'restart_status': (restart_state or {}).get('status'),
+                'origin_absent_after_refused_restart': bool(restart_state),
                 'saved_xy': saved_xy,
                 'save_sha256': hashlib.sha256(saved_bytes).hexdigest(),
                 'forward_xy': forward_xy,
@@ -15944,7 +16026,10 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 'priest_reply': 568,
                 'bracelet': [1019, 1],
             }
-            with open(os.path.join(out_dir, 'c320-forward-load.json'), 'w',
+            artifact_name = ('c320-restart-forward-load.json'
+                             if restart_state is not None
+                             else 'c320-forward-load.json')
+            with open(os.path.join(out_dir, artifact_name), 'w',
                       encoding='utf-8') as stream:
                 json.dump(artifact, stream, ensure_ascii=False,
                           sort_keys=True, indent=2)

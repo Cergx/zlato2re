@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C320",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2193,
+  "old_review_baseline": 2193,
+  "old_review_budget": 3,
+  "review_baseline": 2194,
+  "review_budget": 2,
+  "iteration_range": [2194, 2194],
+  "interval_iterations": [2194],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2194],
+  "outcomes": {"2194": "completed"},
+  "late_begins": [2194],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The bounded held Load and Take/Priest replay work. Source shows a refused Restart creates a null optional origin start on the otherwise restored forward panel, causing cross Load of the valid file to fail. Keep the same outcome; repair that consumer defect, not proof-only gaps.",
+  "review_path": "reviews/review-RE-C320-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C320/task-plan-r1.md", "sha256": "30ed40fa04fb63a8a4786f04314d56d6ff6bfd216e06991a30295f8ceb16b890"},
+    {"kind": "reports", "path": "reviews/archive/RE-C320/iteration-reports-r1.md", "sha256": "a372f4850e5a92e64c71de9909b13f6db06bb6e49da95428d21254dff449db45"}
+  ]
+}
