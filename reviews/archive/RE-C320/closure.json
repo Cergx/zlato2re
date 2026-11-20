@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C320",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2193,
+  "review_baseline": 2194,
+  "review_budget": 2,
+  "iteration_range": [2194, 2195],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2194, 2195],
+  "final_interval_iteration_ids": [2195],
+  "cycle_hard_max": 10,
+  "late_begins": [2194, 2195],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2194": "completed", "2195": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: held l1_2 Load of the earned pre-exit schema15 and real packaged Take/Priest work, including after a reached refused Restart. Refused Restart no longer materializes a null origin field. Reached Load photo refusal preserves checked forward state and bytes; same-button retry installs l1_3 [3342,643], then real Priest replay preserves one bracelet 1019x1. The original exact candidate, action-boundary, control and arrival joins are incomplete.",
+  "criteria": {
+    "1": "Supported: actual earned schema15 and initial Take/Priest; old plain cross Load identity refusal recorded in r1.",
+    "2": "Partial: photo refusal and retention of checked receiver/frame/file, same-button saved-origin install; no direct candidate or product-returned payload join, pre-invoke pump, incomplete visible selector and frame-boundary comparison.",
+    "3": "Partial: actual second entry/offer/reply and checked progress at restored origin and post-reply; independent pre-Go arrival progress and named guard controls not acquired in the joined run.",
+    "r2_discriminating_case": "Supported: real refused Restart produced present-null origin and following valid Load TypeError on the old product, without synthetic field assignment. Fixed rollback preserves absence; same held Load reaches its prepared photo edge, refuses, retries and returns to playable origin. No successful Restart or Restart retry claimed."
+  },
+  "limits": "Generated/invoked Tk, test-side faults, one finite PORT_ONLY route. No physical input, native/captured admission, reverse travel, generalization, world-save parity or measured optimization. No proof-only extension.",
+  "review_path": "reviews/review-RE-C320-r2-close.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C320/task-plan-r2.md", "sha256": "160affeb51246a2e7f1cff5a8a54470105a58fd5d3c9281dd26bb6078c6ddd96"},
+    {"kind": "reports", "path": "reviews/archive/RE-C320/iteration-reports.md", "sha256": "dd744800f77ad4e873044bd1f7fab800a589312a8cfd137d0b3567846536e3ff"}
+  ],
+  "successor": {"cycle_id": "RE-C321", "revision": 1, "baseline_iteration": 2195, "N": 3, "type": "Consistent calculated Journey checkpoint restore"}
+}

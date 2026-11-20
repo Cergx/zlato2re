@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C320",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C321. Dispatch one C320 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2196.",
+  "inputs": [
+    {"path": "reviews/review-RE-C320-r2-close.md", "sha256": "babcafb27a8ec4d116ca9ae0048af4e4b390d8473e428f22dbaca89ec0e95601"},
+    {"path": "reviews/review-RE-C320-r1.md", "sha256": "1d55d514be8ecbc99f3259e0fbef977c5caf2bb1c2108bd252e60857b6241873"},
+    {"path": "reviews/archive/RE-C320/task-plan-r2.md", "sha256": "160affeb51246a2e7f1cff5a8a54470105a58fd5d3c9281dd26bb6078c6ddd96"},
+    {"path": "reviews/archive/RE-C320/iteration-reports.md", "sha256": "dd744800f77ad4e873044bd1f7fab800a589312a8cfd137d0b3567846536e3ff"},
+    {"path": "reviews/archive/RE-C320/closure.json", "sha256": "9a9fc9714c60c607407ddadbbbcd9be53832795373240da7a4fb7c3785d58b32"},
+    {"path": "evidence/product-iteration-2194.json", "sha256": "3c9f25861492bd044c6b8c04a4660f80e7d636186f754f4341d6cf2f1f38cb54"},
+    {"path": "evidence/product-iteration-2195.json", "sha256": "49d8da3bf9191321ebb54a126b6633885c8b88a942e22a5301b105198c03055d"},
+    {"path": "runs/c255-acq-20261120T162542Z-13172-253300/save-shots/c320-restart-prefix.json", "sha256": "3d6917745c0d9503bd08ebd4e11d4a3ccab31b9b30bec5df9aa3c39866cac875"},
+    {"path": "runs/c255-acq-20261120T162627Z-20956-586900/save-shots/c320-restart-forward-load.json", "sha256": "66694d53f3b57d4e708a795c7786d2e021baa415568d08462284535353ca5d40"}
+  ],
+  "required_report_content": [
+    "C320 final r2 CLOSED PARTIAL PORT_ONLY, completed starts 2194–2195 (late begins disclosed), cite final review. No physical input, native/captured admission, world-save parity or speedup claim.",
+    "Held forward l1_2 Load now restores earned schema15 l1_3 [3342,643] without Restart or a reverse travel edge. On old product a reached refused Restart produced a null origin; the next valid Load refused. The fix preserves absence; reached Load photo refusal retains checked state/frame/file, then the same button loads successfully and actual packaged Take plus Priest 5224/568 retain bracelet 1019×1.",
+    "Direct candidate and product-returned bytes, exact refusal controls/no-pump and independent arrival progress checks remain incomplete; no Restart retry or broader profile claim."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C320-to-RE-C321.json"
+}

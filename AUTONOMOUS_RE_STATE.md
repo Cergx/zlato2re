@@ -9,9 +9,10 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2195
-- Current NEXT: **RE-C320 r2/G5/N2 — next2195, review by2196: retain the forward origin after refused Restart, then held schema15 Load and packaged Take/Priest (PORT_ONLY).**
+- Current NEXT: **RE-C321 r1/G5/N3 — next2196, review by2198: use one bounded checkpoint snapshot from routing through install in held Load and graphical resume (PORT_ONLY).**
 - Iteration record: **Iteration2194 COMPLETED (RE-C320 r1/G5; cycle1/10; late begin disclosed).** Forward l1_2 Load of pre-exit l1_3 save; photo refusal retained receiver, retry origin, packaged exit/Priest replay. PORT_ONLY.
 - Iteration record: **Iteration2195 COMPLETED (RE-C320 r2/G5; cycle2/10; late begin disclosed).** Refused Restart preserves absent forward origin; subsequent Load/retry and exit/Priest replay work. PORT_ONLY.
+- Iteration record: **RE-C320 CLOSED PARTIAL (PORT_ONLY; iterations2194–2195, late both; reporter acknowledged).** Forward/rejected-Restart Load works; partial observation gaps. Successor C321 activated.
 - Iteration record: **RE-C319 CLOSED PARTIAL (PORT_ONLY; iteration2193; reporter acknowledged).** Schema15 journey Save/Load/resume works; detail partial. Successor C320 activated.
 - Iteration record: **Iteration2193 COMPLETED (RE-C319 r1/G5; cycle1/10).** Schema15 journey Save/Load/resume. PORT_ONLY.
 - Iteration record: **RE-C318 CLOSED PARTIAL (PORT_ONLY; iteration2192, late begin; reporter acknowledged).** Moving Load works; boundary detail partial. Successor C319 activated.

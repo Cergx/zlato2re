@@ -1,101 +1,76 @@
-<!-- re-plan {"cycle_id":"RE-C320","revision":2,"status":"active","type":"Calculated Journey Load across the first exit","global_milestone":"G5","baseline_iteration":2193,"review_baseline":2194,"N":2,"latest_review":"reviews/review-RE-C320-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C321","revision":1,"status":"active","type":"Consistent calculated Journey checkpoint restore","global_milestone":"G5","baseline_iteration":2195,"review_baseline":2195,"N":3,"latest_review":"reviews/review-RE-C320-r2-close.md"} -->
 
-# RE-C320 r2 — Load the pre-exit save from the forward Priest area
+# RE-C321 r1 — Load and resume one exact Journey checkpoint
 
 ## Outcome and accounting
 
-The same ordinary calculated Journey panel can load its earlier earned
-`l1_3` farewell save after taking the first exit to the Priest in `l1_2`.
-It returns to the saved position/owner/diary with the original map and
-controls, without Restart or relaunch, then takes the same packaged exit
-and plays Priest again. This loads a checkpoint; it does not add a
-reverse travel edge or general cross-area save support.
+One calculated Journey Load or graphical resume dispatches and installs
+the same bounded checkpoint snapshot. If the path is replaced after that
+read, the action restores the document it read, not a later document; a
+separate action may read the replacement. No new checkpoint profile,
+normalization, migration, travel edge or native/world-save claim.
 
-R1 added the finite schema15 forward receiver branch. On the fresh route,
-it loads the earlier save and plays Priest again. A refused Restart
-restores the forward receiver but materializes `_journey_origin_start`
-as `None` where it was absent. R1's cross branch defaults only when the
-field is absent, so a subsequent valid Load hits `list(None)` before
-decode. This is a source-derived consumer defect; reproduce it from the
-ordinary held panel. Reuse the current Load and rollback; no new codec,
-save migration, fallback file or state owner.
+Held `journey_load` reads the path for profile selection, then the selected
+`walk_load_*` method reads the path again. Graphical resume also reads it in
+`main`, `play` and `open_journey_panel` before installation. This is a
+source-proven split read, not yet an observed failure. Same-profile saves
+with different earned stopped positions can reveal silent wrong-position
+restore without relying on corrupt bytes or an unsupported identity.
 
-Baseline 2193; review baseline 2194; N2, next 2195, review by 2196 before
-2197. Iteration2194 remains completed, late begin disclosed, cycle 1/10.
-Ten unique starts maximum including failed, research-only and interrupted
-work. Verify and apply the revision before the next durable begin; no
-closed-cycle activation or reporter.
+Baseline/review baseline 2195; N3, first 2196, review by 2198 before 2199.
+Ten unique starts maximum, including failed/research-only/interrupted work.
+Record a durable begin before substantive work, not after acquisition.
 
 ## Intended consumer acceptance
 
-1. In a fresh ordinary panel, earn the actual Kotar farewell and use
-   Save journey to write the existing schema15 at a moved position.
-   Select and Take the actual `tg_exit_L1_2.scr` exit, sample the installed
-   `L1_2_e_L1_3` entry/scene, and play the offered Priest 5224→568. Show
-   the old shared Load refusal from that page-free forward receiver on that
-   exact save. No Restart, direct receive-state setup or hand-seeded effects.
-2. On the fixed path, make the real map photo construction refuse once
-   after reaching the decoded and prepared origin candidate; restore the
-   callable before raising. Bind the candidate identity/XY to the file.
-   Immediately around the actual Load, with no Tk pump between samples,
-   compare the still-installed forward session/scene/Player/photo, frame
-   pixels, actor/exit controls, carried progress and unchanged file. The
-   same Load path and button retry without repair in the harness, installing
-   page-free `l1_3`/RL_5/Kotar `[284,68]` at saved XY with cleared entry and
-   the original map/controls. Compare the actual reader bytes, owner,
-   scalars, ordered requests and root/rows against the earned save/readouts.
-3. From that restored panel, select and Take the actual packaged exit again.
-   Observe the installed entry and visible Priest offer, consume the actual
-   568 from 5224, and compare carried progress at the resumed origin,
-   arrival and close, including exactly one bracelet 1019×1. Open-page Load
-   still refuses before reading; mismatched valid origin/identity does not
-   replace the panel. Preserve the already-supported direct reader and
-   moving Load paths; no profile matrix.
-
-### R2 discriminating consumer case
-
-On the never-loaded forward panel of criterion 1, inject a reached
-one-shot Restart frame-preparation refusal, restoring the exact binding
-before raising. Use the real Restart button; verify the refusal message
-and retained forward entry/XY/progress. Then invoke Load on the same
-button/path without repairing or replacing the panel, using the saved
-former origin. On r1 record the real Load diagnostic and untouched save;
-on the fix the guarded Load reaches its real prepared-origin photo edge.
-Exercise the existing one-shot Load refusal and immediate same-button
-retry using criteria 2–3. This is Load following a refused Restart,
-not verification of Restart retry or a successful Restart workaround.
+1. Earn and write valid, distinguishable schema15 A and B through real
+   Journey Save after Kotar’s farewell, at two different reachable stopped
+   positions. Retain file/identity/earned progress and pin both positions.
+   On old product after the real first bounded read returns A, replace the
+   project-local test path with the exact B bytes before the next product
+   read. Record the actual read order and wrong-position install or actual
+   refusal from ordinary `Load journey`; do not synthesize a loader result.
+2. Fixed held Load uses the bytes returned by its only product checkpoint
+   read from profile selection through strict decode and install. With the
+   same replacement, it presents A, not B, page-free and stopped; the same
+   button/path on a separate invocation reads and installs B. Observe
+   saved identity/XY, retained earned owner/requests/diary and one bracelet;
+   consume actual packaged Take and offered Priest 5224→568. Keep open-page
+   refusal before the first read and ensure bad input does not replace the
+   installed panel. No waiting/retry or read-on-error fallback.
+3. The real `--play l1_3 --resume-checkpoint` path binds classification,
+   appropriate mode selection, first Journey panel and its loader to one
+   bounded snapshot. The replacement leaves the first panel on A and a
+   later fresh invocation reads B. Compare product-returned bytes/position,
+   not a harness-only pre-read. Preserve existing direct path readers and
+   profile/identity/entry/source/footprint guards. Check the finite schema15
+   route and affected dispatch/direct branches narrowly, not a profile matrix.
 
 ## Dependent work and boundaries
 
-- Bind the live origin, exact forward entry and schema15 source, then
-  observe the named subsequent Load refusal after actual refused Restart.
-  Reuse r1's old identity refusal artifact; no old-run replay for proof alone.
-- Preserve the optional origin state across rollback, or fix the same
-  invariant at its owner, while maintaining exact walker-start validation.
-  No unrelated Restart redesign, new accepted cross-area profile or
-  change to the moving-Load policy. Retain direct level/target/start/area/seed
-  and packaged forward-entry and resource/footprint checks.
-- For the fixed joined route gate and pump before the pre-sample; invoke
-  without another pump until after the refusal comparison. Sample actual
-  product-returned bytes, candidate identity/XY, installed frame and
-  visible actor/exit controls; compare independent origin/arrival/close
-  progress before any next action. Do not create separate runs just for
-  still-missing proof joins; if incomplete, retain an honest partial.
-- Use one focused joined Tk scenario and only changed-surface checks. Reuse
-  the existing panel harness and a compact action-boundary observer; no
-  C319 proof-only replay or full suite. Keep project-local save/artifacts.
-- PORT_ONLY; no native, captured/admitted or world-save claims. Check live
-  STOP, owner, mode and idle before window creation/focus; after any pump,
-  verify foreground HWND/PID and unchanged last-input tick before delivery
-  or capture. If attended, skip before creating windows; no pass on a skip.
-  Background-safe prerequisite work may proceed within the same outcome.
-- Early review only on achieved outcome, material route invalidation,
+- Trace both actual entrypoints to each selected installer and the separate
+  non-Journey readers. Produce A/B and observe the pre-fix consequence in
+  the held path. Use one-shot replacement of a disposable test path after
+  a real product read, never a packaged or authoritative file.
+- Reuse the existing bounded reader and strict decoders: carry the
+  already-read bytes with their original path through each existing
+  calculated Journey dispatch to its installer; keep terminal path-based
+  behavior, startup-specific admission and non-Journey resume policy.
+  No new save abstraction or global cache; no reuse between actions.
+- Verify both intended consumers, immediate refusal/retry where required
+  for a changed boundary, and offered continuation. Reuse the existing
+  scenario/harness and retained C320 work, not separate C320 proof runs.
+  Record reads per action; no speedup claim without comparable measurements.
+- PORT_ONLY. Use project-local outputs, protected inputs read-only, live
+  STOP/owner/mode checks, and pre-root away/foreground/idle gates for Tk.
+  Verify foreground HWND/PID and unchanged input tick after each pump before
+  delivery or capture. If attended, skip before opening a window; work on
+  background-safe prerequisites without treating the skip as acceptance.
+- Early review only on achieved outcome, materially invalidated route,
   necessary protected-file change or repeated equivalent failures without
-  useful in-plan alternatives. Local method pivots do not need review.
-  No user prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION
-  fulfilled. STOP/mode/owner/roles/LOOP unchanged.
+  useful in-plan alternatives. No user prerequisite; UA-C023-ATTACH
+  optional/deferred, UA-OMO-VERSION fulfilled. STOP/mode/owner/roles unchanged.
 
-Latest review: `reviews/review-RE-C320-r1.md`. Default verifies the
-specialist and `verify-revision`, aligns factual STATE and applies
-`revise --receipt reviews/transitions/RE-C320-r1-to-r2.json`. Preserve
-both 2194 markers and the report body. No reset, close or reporter.
+Latest review: `reviews/review-RE-C320-r2-close.md`. Default verifies the
+specialist/transition, aligns factual STATE, activates and awaits one C320
+reporter acknowledgement before the durable begin of 2196.
