@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2185
-- Current NEXT: **RE-C315 r1/G4/N3 — iteration2185 COMPLETED: refused Take restores source ground_goal/window; stopped token/frame/selection retained, Step redraw same cell277,71 marker; retry one handoff clears goal Priest5224/568 progress. OK31.6s prefix9daf0a final7f27ae. Review by2187. PORT_ONLY.**
+- Current NEXT: **RE-C316 r1/G2/N3 — first2186, review by2188. Fix refused initial timer registration restoring the old route while leaving the rejected replacement marker visible. C315 CLOSED PARTIAL (ordinary Step/old redraw pixels/immediate refusal state/exact handoff count/desktop gates). PORT_ONLY.**
+- Iteration record: **RE-C315 CLOSED PARTIAL (PORT_ONLY; iteration2185; reporter acknowledged).** Stopped goal recovery works; detail partial. Successor C316 activated.
 - Iteration record: **Iteration2185 COMPLETED (RE-C315 r1/G4; cycle1/10).** Stopped ground goal lifetime. PORT_ONLY.
 - Iteration record: **RE-C314 CLOSED PARTIAL (PORT_ONLY; iterations2183–2184; reporter acknowledged).** Bounded planning works; measurement detail partial. Successor C315 activated.
 - Iteration record: **Iteration2184 COMPLETED (RE-C314 r2/G4; cycle2/10).** Early eligible termination. PORT_ONLY.
