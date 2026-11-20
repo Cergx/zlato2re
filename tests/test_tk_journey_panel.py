@@ -5553,6 +5553,354 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original_mainloop
 
+    def test_zzzzzzzz_c338_checkpoint_switch(self):
+        from unittest import mock
+        import tkinter
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+
+        out_dir = os.path.join(_acquisition(), 'c338-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        cave_path = ('runs/c255-acq-20261120T221954Z-22096-782300/'
+                     'c335-shots/c335-cave.journey')
+        commander_path = ('runs/c255-acq-20261120T225607Z-11136-324700/'
+                          'c337-shots/c337-commander.journey')
+        documents = {}
+        for path, digest in (
+                (cave_path,
+                 '99b4282bf22de690aad73ea2a39ab75c76d7b4c4616ad3076a75dbe906e60a84'),
+                (commander_path,
+                 '54fb63f8ff7415904f27e02e74df52808a64c4d912bd83b8ebba382d206577d9')):
+            with open(path, 'rb') as stream:
+                documents[path] = stream.read()
+            self.assertEqual(hashlib.sha256(documents[path]).hexdigest(),
+                             digest)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        artifact = {}
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C338 launcher')
+
+            def find_text(widget, text):
+                for child in widget.winfo_children():
+                    try:
+                        if text in child.cget('text'):
+                            return child
+                    except Exception:
+                        pass
+                    found = find_text(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            find_text(root, 'l10_1 commander payment journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            panel.test_hooks['audio_backend'] = None
+            session = created[0]
+
+            def gate(label):
+                panel.lift()
+                panel.focus_force()
+                panel.update()
+                hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                pid = ctypes.c_ulong()
+                ctypes.windll.user32.GetWindowThreadProcessId(
+                    hwnd, ctypes.byref(pid))
+                self.assertEqual(pid.value, os.getpid())
+                self.assertEqual(
+                    ctypes.windll.user32.GetForegroundWindow(), hwnd,
+                    '%s: journey foreground lost' % label)
+                _probe_gate(self, label)
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def press(text):
+                gate('before C338 %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def find_entries(widget):
+                found = []
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'Entry':
+                        found.append(child)
+                    found.extend(find_entries(child))
+                return found
+
+            def status():
+                return _journey_status(panel)
+
+            def snapshot():
+                buf = io.StringIO()
+                session.print_inspect(buf)
+                return json.loads(buf.getvalue())
+
+            def owner():
+                return sorted([entry['reference'], entry['amount']]
+                              for entry in session._inventory_rows())
+
+            def exit_values():
+                def find(widget):
+                    for child in widget.winfo_children():
+                        if (child.winfo_class() == 'TCombobox'
+                                and any('tg_' in str(value)
+                                        for value in child['values'])):
+                            return child
+                        found = find(child)
+                        if found is not None:
+                            return found
+                    return None
+                combo = find(panel)
+                return [str(value) for value in combo['values']]
+
+            def choose(key):
+                frames = [child for child in panel.winfo_children()
+                          if child.winfo_class() == 'Frame']
+                buttons = [child for child in frames[-1].winfo_children()
+                           if child.winfo_class() == 'Button']
+                keys = list(session.view['selectable_keys'])
+                index = keys.index(key)
+                gate('before C338 reply %s' % key)
+                buttons[index].invoke()
+                panel.update()
+
+            path_entry = find_entries(panel)[0]
+            gate('before C338 start')
+            self.assertEqual(session.level, 'l10_1')
+            self.assertEqual(session.entry_point['name'],
+                             'L10_1_e_L10_5')
+            self.assertEqual(tuple(session.target), (210, 125))
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [2454, 1186])
+            owner_before = owner()
+            self.assertEqual(owner_before, [[532, 1], [812, 1000]])
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 2.0,
+                              'L13_female1_povtor': 1.0})
+            artifact['start'] = {'level': 'l10_1',
+                                 'entry': 'L10_1_e_L10_5',
+                                 'xy': [2454, 1186],
+                                 'owner': owner_before,
+                                 'committed': dict(session.committed)}
+
+            gate('before C338 cave path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, cave_path)
+            press('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual(session.level, 'l21_2')
+            self.assertEqual(session.entry_point['name'],
+                             'L21_2_e_L10_5')
+            self.assertEqual(tuple(session.target), (95, 338))
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [1182, 3046])
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 1.0,
+                              'L13_female1_povtor': 1.0})
+            self.assertEqual(owner(), owner_before)
+            self.assertIn('tg_exit_L10_5.scr', ' '.join(exit_values()))
+            cave_scene = session.walk_scene
+            cave_walker = session.walker
+            cave_photo = panel.winfo_children()[0].image
+            cave_markers = list(panel.journey_markers)
+            cave_size = tuple(panel.journey_image_size)
+            artifact['cave_load'] = {
+                'level': 'l21_2', 'entry': 'L21_2_e_L10_5',
+                'xy': [1182, 3046],
+                'committed': dict(session.committed),
+                'owner': owner(),
+                'exit': 'tg_exit_L10_5.scr'}
+
+            wrong_path = os.path.join(out_dir, 'c338-wrong-entry.journey')
+            wrong = json.loads(documents[commander_path].decode('utf-8'))
+            wrong['identity']['entry_point']['name'] = 'L10_1_e_L10_2'
+            wrong_bytes = (json.dumps(
+                wrong, sort_keys=True, ensure_ascii=False) + '\n').encode()
+            with open(wrong_path, 'wb') as stream:
+                stream.write(wrong_bytes)
+            cave_snapshot = snapshot()
+            gate('before C338 wrong path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, wrong_path)
+            press('Load journey')
+            self.assertIn('Journey load refused', status())
+            self.assertIn('Commander state', status())
+            for key in ('identity', 'checkpoint_identity',
+                        'committed_overrides', 'current_owner',
+                        'quest_requests', 'script_owners'):
+                self.assertEqual(snapshot()[key], cave_snapshot[key], key)
+            self.assertEqual(session.level, 'l21_2')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [1182, 3046])
+            with open(wrong_path, 'rb') as stream:
+                self.assertEqual(stream.read(), wrong_bytes)
+            artifact['wrong_entry'] = {'status': status(),
+                                       'source_unchanged': True,
+                                       'file_unchanged': True}
+
+            gate('before C338 commander path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, commander_path)
+            before_fault = snapshot()
+            real_rows = session.speaker_rows
+
+            def fail_rows():
+                session.speaker_rows = real_rows
+                raise OSError('injected C338 marker preparation failure')
+
+            gate('before C338 marker refusal')
+            session.speaker_rows = fail_rows
+            try:
+                press('Load journey')
+            finally:
+                session.speaker_rows = real_rows
+            self.assertIn('injected C338 marker preparation failure',
+                          status())
+            self.assertEqual(session.level, 'l21_2')
+            self.assertEqual(session.entry_point['name'],
+                             'L21_2_e_L10_5')
+            self.assertIs(session.walk_scene, cave_scene)
+            self.assertIs(session.walker, cave_walker)
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [1182, 3046])
+            after_fault = snapshot()
+            for key in ('identity', 'checkpoint_identity',
+                        'committed_overrides', 'current_owner',
+                        'quest_requests', 'script_owners'):
+                self.assertEqual(after_fault[key], before_fault[key], key)
+            self.assertIs(panel.winfo_children()[0].image, cave_photo)
+            self.assertEqual(list(panel.journey_markers), cave_markers)
+            self.assertEqual(tuple(panel.journey_image_size), cave_size)
+            with open(commander_path, 'rb') as stream:
+                self.assertEqual(stream.read(), documents[commander_path])
+            artifact['marker_refusal'] = {
+                'status': status(), 'source_unchanged': True,
+                'photo_unchanged': True, 'markers_unchanged': True,
+                'file_unchanged': True}
+
+            gate('before C338 commander retry')
+            press('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual(session.level, 'l10_1')
+            self.assertEqual(session.entry_point['name'],
+                             'L10_1_e_L10_5')
+            self.assertEqual(tuple(session.target), (210, 125))
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [2454, 1186])
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 2.0,
+                              'L13_female1_povtor': 1.0})
+            self.assertEqual(owner(), owner_before)
+            self.assertIsNone(session.view)
+            self.assertIn('tg_exit_L10_5.scr', ' '.join(exit_values()))
+            artifact['commander_reload'] = {
+                'level': 'l10_1', 'entry': 'L10_1_e_L10_5',
+                'xy': [2454, 1186],
+                'committed': dict(session.committed),
+                'owner': owner(),
+                'exit': 'tg_exit_L10_5.scr'}
+
+            gate('before C338 open')
+            press('Open / nearest speaker')
+            deadline = time.monotonic() + 120.0
+            while time.monotonic() < deadline:
+                panel.update()
+                if session.view is not None:
+                    break
+                time.sleep(0.02)
+            self.assertIsNotNone(session.view)
+            self.assertEqual(session.view['phrase_key'], 7649)
+            self.assertEqual(list(session.view['selectable_keys']),
+                             [7650, 7651])
+            committed_before = dict(session.committed)
+            choose(7651)
+            self.assertIsNone(session.view)
+            self.assertEqual(session.last_reply, 7651)
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 1.0,
+                              'L13_female1_povtor': 1.0})
+            self.assertEqual(owner(), owner_before)
+            self.assertEqual(session.quest_requests, [])
+            self.assertEqual(session.script_owners, {})
+            closed = dict(session.closed_view or {})
+            self.assertEqual(closed.get('kind'), 'placed_close')
+            self.assertEqual(closed.get('item_commands'), ())
+            artifact['repeat_reply'] = {
+                'page': 7649, 'reply': 7651,
+                'before': committed_before,
+                'after': dict(session.committed),
+                'closed': closed.get('kind'),
+                'item_commands': list(closed.get('item_commands') or ()),
+                'owner': owner()}
+            panel.destroy()
+            root.destroy()
+
+            for path in (cave_path, commander_path):
+                with open(path, 'rb') as stream:
+                    self.assertEqual(stream.read(), documents[path], path)
+            with open(os.path.join(out_dir, 'c338-switch.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before C338 Toplevel')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before C338 Toplevel focus')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(
+                                placed_terminal, 'PlacedTerminalSession',
+                                side_effect=capture):
+                            input_play.main([
+                                '--play', 'l1_3',
+                                '--resume-checkpoint', commander_path])
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
     def test_zzzzzzzz_commander_progression(self):
         from unittest import mock
         from PIL import ImageGrab

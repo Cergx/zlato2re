@@ -1,0 +1,39 @@
+{
+ "iteration": 2219,
+ "cycle_id": "RE-C338",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T23:13:00Z",
+ "state_integrity": {"recorded_at_iteration": 2219},
+ "late_begin_disclosed": true,
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/placed_terminal.py", "tests/test_tk_journey_panel.py"],
+ "implementation": "Extended only the two earned held-reader contexts: walk_load_l21_2_position accepts a closed cave-returned Commander origin (l10_1 target210,125 entry L10_1_e_L10_5) and reuses that l10_1 scene as the stored origin; walk_load_cave_returned_commander_position accepts the closed cave origin (l21_2 entry L21_2_e_L10_5). Existing document decoders, resource/origin checks, staged scene/Player, journey_load rollback and prepare_journey_panel publication remain the only path. Schemas, admission, l10_2 guard and loaders are unchanged.",
+ "observed": {
+  "start": "Pinned C337 schema22 starts closed Commander at l10_1 L10_1_e_L10_5 (2454,1186), committed L12=2/L13=1 and owner532x1+812x1000.",
+  "cave_load": "Ordinary Load in the same panel installed schema21 cave at l21_2 L21_2_e_L10_5 (1182,3046), committed L12=1/L13=1, same owner, packaged tg_exit_L10_5.scr control.",
+  "wrong_entry": "Valid schema22 copy mutated only to L10_1_e_L10_2 refused at the cave-return identity guard; source cave scene/XY/progress and mutated bytes unchanged.",
+  "marker_refusal": "Real late destination marker preparation failure (speaker_rows after destination install) refused before publication: source cave scene/walker identity, XY, progress, installed photo, markers and image size unchanged, both documents byte-identical.",
+  "retry": "Same-file Load immediately published the closed Commander state at l10_1 L10_1_e_L10_5 (2454,1186), committed L12=2/L13=1, owner532x1+812x1000 and live tg_exit_L10_5.scr control; source markers then reflected l10_1.",
+  "repeat_reply": "Open/nearest produced actual page7649 with selectable7650/7651. Offered nonreward reply7651 closed with no item commands and no owner/request/script-move change, writing L12_Colonel_povtor1.0; P551 scalar1.0 retained. 7650 was not used as cave-side proof."
+ },
+ "artifact": {
+  "path": "runs/c255-acq-20261120T230716Z-7200-116300/c338-shots/c338-switch.json",
+  "sha256": "5226ae90c19c91b4d35380cab03d353c6a99886925c3d30641a7a0ea2a11eb92",
+  "cave_path": "runs/c255-acq-20261120T221954Z-22096-782300/c335-shots/c335-cave.journey",
+  "cave_sha256": "99b4282bf22de690aad73ea2a39ab75c76d7b4c4616ad3076a75dbe906e60a84",
+  "commander_path": "runs/c255-acq-20261120T225607Z-11136-324700/c337-shots/c337-commander.journey",
+  "commander_sha256": "54fb63f8ff7415904f27e02e74df52808a64c4d912bd83b8ebba382d206577d9"
+ },
+ "tests": {
+  "c338": "OK 7.640s; start schema22, cave Load, valid wrong-entry refusal, late marker-preparation refusal/retry, Commander Load, page7649 reply7651",
+  "c337_regression": "OK 23.405s",
+  "c335_regression": "OK 17.439s"
+ },
+ "acceptance": {
+  "1": "One held Journey switched schema22 -> schema21 -> schema22 with ordinary Load only; cave XY/entry/Colonel1/exit controls and Commander XY/return entry/Colonel2/live controls each installed; owner and closed boundary preserved; no Restart/travel/seeding.",
+  "2": "Late marker preparation fault retained source scene/XY/progress, installed photo/markers/size and both documents; same-file retry published destination. Wrong L10_1_e_L10_2 document reached the identity guard and refused.",
+  "3": "Actual page7649 offered7650/7651; reply7651 closed nonreward with no item command, owner/request change, and wrote its authored L12=1.0."
+ },
+ "limits": ["PORT_ONLY generated/invoked Tk; same-process GUI only; desktop foreground/pump envelope partial; late fault is marker preparation, not every possible publication primitive; 7650 remains a l10_2-side control and was not consumed; old L10_1_e_L10_2 branch preserved without a fresh focused run; no native parity or measured optimization."]
+}

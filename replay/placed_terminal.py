@@ -2191,10 +2191,16 @@ class PlacedTerminalSession(PlacedSession):
         fresh_commander = (self.level.casefold() == 'l10_1'
                            and tuple(self.target) == (210, 125)
                            and self.entry_point is None)
-        if not (at_cave or returned or fresh_commander):
+        cave_returned_commander = (
+            self.level.casefold() == 'l10_1'
+            and tuple(self.target) == (210, 125)
+            and self.entry_point is not None
+            and self.entry_point.get('name') == 'L10_1_e_L10_5')
+        if not (at_cave or returned or fresh_commander
+                or cave_returned_commander):
             raise PlacedSessionRefused(
                 'the l21_2 checkpoint matches neither the cave, its l10_5 '
-                'return nor the Commander launcher')
+                'return nor a Commander launcher/closed state')
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
         try:
@@ -2216,7 +2222,7 @@ class PlacedTerminalSession(PlacedSession):
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint l21_2 walker position is blocked or outside the frame')
-        if fresh_commander:
+        if fresh_commander or cave_returned_commander:
             origin_scene = self.walk_scene
         else:
             origin_scene = load_scene(self.levels, 'l10_1', self.levels,
@@ -2361,13 +2367,16 @@ class PlacedTerminalSession(PlacedSession):
         returned = (self.level.casefold() == 'l10_1'
                     and self.entry_point is not None
                     and self.entry_point.get('name') == 'L10_1_e_L10_5')
+        from_cave = (self.level.casefold() == 'l21_2'
+                     and self.entry_point is not None
+                     and self.entry_point.get('name') == 'L21_2_e_L10_5')
         fresh = (self.level.casefold() == 'l10_1'
                  and self.entry_point is None
                  and tuple(self.target) == (210, 125))
-        if not (returned or fresh):
+        if not (returned or from_cave or fresh):
             raise PlacedSessionRefused(
                 'the cave-return checkpoint matches neither the cave-side '
-                'return nor the Commander launcher')
+                'return, the closed cave state nor the Commander launcher')
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
         try:
