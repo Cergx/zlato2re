@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C316","revision":3,"review_baseline":2187,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C316","revision":4,"review_baseline":2188,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -40,4 +40,16 @@ A ground motion with steps now registers the 1200 ms timer before any candidate 
 The matched old-build split remains pinned (`acba1139…`): A live `after#2` while B's goal/patch were painted over it. In the repaired run the B registration refusal produced zero B prepares and zero recovery redraws, retained A's exact photo, `after#2`, goal, patch (yellow13 x778,y123) and left B's patch0; A advanced on its own schedule. A second B attempt then refused in photo preparation *after* its timer registered: the pending `after info` set was unchanged (candidate cancelled), A's token/photo/goal/patch stayed live, and the status named the preparation refusal. The same B click finally retried from A's presented `3870,583`, retired A (`after#3` unpending), advanced B once to `3834,583` cell319,64, and Priest5224→568 closed with earned progress and bracelet1019/1 preserved.
 
 Artifact `c316-retarget.json` SHA `f2b11432…`; run OK attempt1 wall37.6 s. PORT_ONLY; generated gated Tk events (`when=now` for synchronous fault delivery). Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2189, "iteration_id": "Iteration2189", "cycle_id": "RE-C316", "started_utc": "2026-11-20T09:27:02.765147+00:00"} -->
+
+<!-- re-report {"iteration": 2189, "iteration_id": "Iteration2189", "cycle_id": "RE-C316", "outcome": "completed", "body_sha256": "bdb4d4b8e5bd5ff29460d2fc1adc5a2436e9bb60db8d209760b327605e4fea80"} -->
+# Iteration2189 — B is installed only after its timer and frame are ready
+
+For a ground route with steps, publication now registers the 1200 ms timer first, prepares the candidate frame through a goal override while A's token/goal remain installed, and only then installs B's goal and motion token. A registration refusal never composes or installs B; a preparation refusal cancels the timer and restores A's photo. Late begin for r4 is disclosed.
+
+The r3 build showed the defect at registration: `token_is_a=false`, goal cell B319,64, while A was still shown (`c316-prefix.json` SHA `fb7a7804…`). In the repaired r4 run the same B registration refusal reported A's token, A's goal cell324,68 and A's photo all still installed at the registration call, with zero B preparations and zero recovery redraws; A retained `after#2` and its yellow patch, B stayed unpainted, and A advanced on schedule. A preparation-photo refusal after registration left the pending `after info` set unchanged (candidate cancelled) with A's photo/goal/token usable. The same B click then retried from A's `3870,583`, retired A (`after#3` unpending), advanced B once to `3834,583` cell319,64, and Priest5224→568 closed with earned progress and bracelet1019/1 preserved.
+
+Artifact `c316-retarget.json` SHA `cd42deab…`; run OK attempt1 wall37.8 s. PORT_ONLY; generated gated Tk events. Optimization UNMEASURED.
 <!-- /re-report -->

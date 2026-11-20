@@ -14076,6 +14076,12 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                         == 'journey_publish_motion'):
                     fault['arm'] = False
                     fault['count'] += 1
+                    fault['token_is_a'] = (
+                        getattr(panel, 'journey_motion', None) is motion_a)
+                    fault['goal_cell_at_registration'] = (
+                        (panel.ground_goal or {}).get('cell'))
+                    fault['photo_is_a'] = (
+                        panel.winfo_children()[0].image is a_photo)
                     recovery['refused'] = True
                     panel.after = real_after
                     raise RuntimeError(
@@ -14105,6 +14111,10 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                     'a_index_before': a_index, 'a_after_before': a_after,
                     'a_after_after_fault': a_after_fault,
                     'goal_after_fault': goal_after,
+                    'token_is_a_at_registration': fault['token_is_a'],
+                    'goal_cell_at_registration':
+                        fault['goal_cell_at_registration'],
+                    'photo_is_a_at_registration': fault['photo_is_a'],
                     'patch_a_before': patch_a,
                     'patch_b_before': patch_b,
                     'patch_a_after': patch_a_after,
@@ -14121,6 +14131,10 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 root.destroy()
                 return
             self.assertEqual(callback_errors, [])
+            self.assertTrue(fault['token_is_a'])
+            self.assertEqual(fault['goal_cell_at_registration'],
+                             target_a['cell'])
+            self.assertTrue(fault['photo_is_a'])
             self.assertEqual(recovery['redraw_calls'], 0)
             self.assertEqual(publication['b_prepare'], 0)
             self.assertIs(panel.winfo_children()[0].image, a_photo)
@@ -14157,10 +14171,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             real_photo = ImageTk.PhotoImage
 
             def fail_prep_photo(*args, **kwargs):
-                goal_now = getattr(panel, 'ground_goal', None)
-                if (isinstance(goal_now, dict)
-                        and goal_now.get('cell') == target_b['cell']
-                        and prep_fault['count'] == 0):
+                if prep_fault['count'] == 0:
                     prep_fault['count'] += 1
                     ImageTk.PhotoImage = real_photo
                     raise RuntimeError(
@@ -14238,6 +14249,9 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 'refusal_status': status_after,
                 'recovery_redraw_calls': recovery['redraw_calls'],
                 'b_prepare_before_refusal': publication['b_prepare'],
+                'token_a_at_registration': fault['token_is_a'],
+                'goal_a_at_registration': True,
+                'photo_a_at_registration': fault['photo_is_a'],
                 'a_photo_identity_retained': True,
                 'prep_fault_no_candidate_timer': True,
                 'prep_fault_a_photo_retained': True,

@@ -5192,7 +5192,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                      'status': None, 'choices': None}
     journey_launcher = {'status': None}
 
-    def prepare_journey_panel():
+    _GROUND_GOAL_UNSET = object()
+
+    def prepare_journey_panel(ground_goal_override=_GROUND_GOAL_UNSET):
         panel = journey_panel
         if panel['window'] is None or panel['session'] is None:
             return
@@ -5272,7 +5274,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                             'box': box, 'label': label_text,
                             'label_box': [int(text_box[0]), int(text_box[1]),
                                           int(text_box[2]), int(text_box[3])]})
-        goal = panel.get('ground_goal')
+        goal = (panel.get('ground_goal')
+                if ground_goal_override is _GROUND_GOAL_UNSET
+                else ground_goal_override)
         if goal is not None and goal.get('level') == session.level:
             goal_x = goal['cell'][0] * 12 + 6
             goal_y = goal['cell'][1] * 9 + 4
@@ -6845,6 +6849,45 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'step_count': len(plan['steps']),
                               'source': list(plan['source']),
                               'endpoint': list(plan['endpoint'])}]}
+        if motion['kind'] == 'ground' and plan['steps']:
+            candidate_goal = {
+                'level': plan['level'], 'cell': list(plan['cell']),
+                'endpoint': list(plan['endpoint'])}
+            try:
+                ground_timer = window.after(1200, journey_motion_tick)
+            except Exception as exc:
+                motion['state'] = 'STOPPED'
+                motion['reason'] = str(exc)
+                journey_panel['status'].configure(
+                    text='Journey %s (PORT_ONLY) refused scheduling: %s'
+                    % (title, exc))
+                return False
+            try:
+                prepare_journey_panel(ground_goal_override=candidate_goal)
+            except Exception as exc:
+                try:
+                    window.after_cancel(ground_timer)
+                except tkinter.TclError:
+                    pass
+                label = journey_panel.get('label')
+                if label is not None and before_photo is not None:
+                    label.configure(image=before_photo)
+                    label.image = before_photo
+                if before_size is not None:
+                    journey_panel['window'].journey_image_size = before_size
+                journey_panel['status'].configure(
+                    text='Journey %s (PORT_ONLY) refused initial preparation: %s'
+                    % (title, exc))
+                return False
+            journey_panel['ground_goal'] = candidate_goal
+            journey_panel['window'].ground_goal = candidate_goal
+            journey_set_motion(motion)
+            motion['after_id'] = ground_timer
+            if previous_motion is not None and previous_motion is not motion:
+                journey_retire_token(previous_motion, 'retargeted')
+            motion['state'] = 'MOVING'
+            journey_motion_status('Journey %s moving' % title)
+            return True
         journey_set_motion(motion)
         if motion['kind'] == 'ground':
             journey_panel['ground_goal'] = {
