@@ -2435,7 +2435,7 @@ class PlacedTerminalSession(PlacedSession):
         return committed
 
     def walk_save_returned_commander_position(self, target):
-        """Save the earned returned commander scalar1/2 state (schema16 variant)."""
+        """Save the earned unpaid or observed paid returned Commander state."""
         if not getattr(self, 'walk_mode', False):
             raise PlacedSessionRefused('returned commander save requires --walk')
         if self.view is not None:
@@ -2447,21 +2447,14 @@ class PlacedTerminalSession(PlacedSession):
                 or self.entry_point.get('name') != 'L10_1_e_L10_2'):
             raise PlacedSessionRefused(
                 'the returned commander save requires L10_1_e_L10_2')
-        if self.committed not in ({'L12_Colonel_povtor': 1.0},
-                                  {'L12_Colonel_povtor': 2.0}):
-            raise PlacedSessionRefused(
-                'the returned commander save requires scalar 1 or 2')
         if self.hero_owner is None:
             raise PlacedSessionRefused(
                 'the returned commander save needs the earned Hero owner')
-        rows = {(item.item_reference, item.amount)
-                for item in self.hero_owner.current_owner.items}
-        if rows != {(812, 1000), (532, 1)}:
-            raise PlacedSessionRefused(
-                'the returned commander save requires owner 812/1000+532/1')
-        if self.script_owners:
-            raise PlacedSessionRefused(
-                'the returned commander checkpoint cannot carry script item moves')
+        try:
+            committed, script_owners = placed_checkpoint.returned_commander_state(
+                self.committed, self.hero_owner, self.script_owners)
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(str(exc)) from exc
         x, y = self.walker.x, self.walker.y
         if x < 0 or y < 0 or x >= self.walk_scene.width or y >= self.walk_scene.height:
             raise PlacedSessionRefused(
@@ -2474,17 +2467,19 @@ class PlacedTerminalSession(PlacedSession):
                   'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
         items, sdb = self._owner_paks()
         return placed_checkpoint.save_returned_commander_checkpoint(
-            target, identity, self.committed, self.hero_owner, walker,
+            target, identity, committed, self.hero_owner, walker,
             self.journey_walk_origin(), self.resource_blobs(),
             self.session_values(), self.owner_evaluation_digest(),
-            items, sdb)
+            items, sdb, script_owners=script_owners)
 
-    def walk_load_returned_commander_position(self, path, startup=False):
+    def walk_load_returned_commander_position(self, path, payload=None,
+                                              startup=False):
         """Decode and install the earned returned commander state."""
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')
-        payload = placed_checkpoint.read_payload(path)
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
         if (placed_checkpoint.document_profile(payload)
                 != placed_checkpoint.RETURNED_COMMANDER_PROFILE):
             raise PlacedSessionRefused(
@@ -2502,7 +2497,7 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'checkpoint return entry does not match the adopted entry')
         items, sdb = self._owner_paks()
-        committed, owner, walker, stored_origin = (
+        committed, owner, script_owners, walker, stored_origin = (
             placed_checkpoint.decode_returned_commander_checkpoint(
                 payload, identity, origin, self.resource_blobs(),
                 self.session_values(), self.owner_evaluation_digest(),
@@ -2517,6 +2512,7 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'checkpoint walker position is blocked or outside the frame')
         self.hero_owner = owner
+        self.script_owners = dict(script_owners)
         self.committed = committed
         self.entry_point = dict(identity['entry_point'])
         self.walker = prepared

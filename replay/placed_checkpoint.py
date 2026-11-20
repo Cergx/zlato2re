@@ -2231,6 +2231,41 @@ RETURNED_COMMANDER_PROFILE = (
     'calculated-placed-returned-commander-walk-closed-progress-v1')
 RETURNED_COMMANDER_POINT = {'level': 'l10_1', 'target': [210, 125],
                             'area_key': 'RL_5', 'seed': 12345}
+RETURNED_COMMANDER_UNPAID_COMMITTED = (
+    {'L12_Colonel_povtor': 1.0},
+    {'L12_Colonel_povtor': 2.0},
+)
+RETURNED_COMMANDER_PAID_COMMITTED = {
+    'L12_Colonel_povtor': 1.0, 'L13_female1_povtor': 1.0}
+RETURNED_COMMANDER_UNPAID_ROWS = [(532, 1), (812, 1000)]
+RETURNED_COMMANDER_PAID_ROWS = [(532, 1), (812, 995)]
+
+
+def returned_commander_state(committed, owner, ledger):
+    """Validate the one unpaid or the one observed paid returned state."""
+    block = _owner_committed_block(committed)
+    rows = sorted((item.item_reference, item.amount)
+                  for item in owner.current_owner.items)
+    ledger = dict(ledger or {})
+    if rows == RETURNED_COMMANDER_UNPAID_ROWS:
+        if ledger:
+            raise PlacedCheckpointError(
+                'unpaid returned commander carries a recipient ledger')
+        if block not in RETURNED_COMMANDER_UNPAID_COMMITTED:
+            raise PlacedCheckpointError(
+                'unpaid returned-commander committed state is not scalar1 '
+                'or scalar2')
+        return block, {}
+    if rows == RETURNED_COMMANDER_PAID_ROWS:
+        _paid_l10_pair(owner, ledger)
+        if block != RETURNED_COMMANDER_PAID_COMMITTED:
+            raise PlacedCheckpointError(
+                'paid returned-commander committed state is not the exact '
+                'Colonel1 plus P551 map')
+        return block, ledger
+    raise PlacedCheckpointError(
+        'returned-commander Hero owner is neither 812x1000+532x1 unpaid '
+        'nor 812x995+532x1 paid')
 
 
 def _journey_walker_block(walker, destination=JOURNEY_WALK_DESTINATION):
@@ -2587,6 +2622,9 @@ def encode_returned_commander_checkpoint(identity, committed, owner, walker,
                                          session_values, evaluation_digest,
                                          items_pak, sdb_pak,
                                          script_owners=None):
+    script_owners = _script_owners_block(script_owners or {}, sdb_pak)
+    committed, script_owners = returned_commander_state(
+        committed, owner, script_owners)
     document = {
         'schema': JOURNEY_WALK_SCHEMA,
         'profile': RETURNED_COMMANDER_PROFILE,
@@ -2599,7 +2637,7 @@ def encode_returned_commander_checkpoint(identity, committed, owner, walker,
         'evaluation_sha256': _digest(evaluation_digest),
         'resource_sha256': resource_fingerprints(resource_blobs),
         'owner': _owner_block(owner, items_pak, sdb_pak),
-        'script_owners': _script_owners_block(script_owners or {}, sdb_pak),
+        'script_owners': script_owners,
         'walker': _returned_commander_walker_block(walker),
     }
     return json.dumps(document, sort_keys=True,
@@ -2663,26 +2701,15 @@ def decode_returned_commander_checkpoint(payload, expected_identity,
             raise PlacedCheckpointError(
                 'checkpoint session %r does not match this session' % key)
     committed = _owner_committed_block(document['committed'])
-    if committed not in ({'L12_Colonel_povtor': 1.0},
-                         {'L12_Colonel_povtor': 2.0}):
-        raise PlacedCheckpointError(
-            'returned-commander committed state is not scalar1 or scalar2')
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
-    items = tuple((item.kind, item.item_reference, item.amount,
-                   item.raw_flags, item.stack_limit)
-                  for item in owner.current_owner.items)
-    if {(item[1], item[2]) for item in items} != {(812, 1000), (532, 1)}:
-        raise PlacedCheckpointError(
-            'returned-commander Hero owner is not the earned owner pair')
     script_owners = _decode_script_owners_block(
         document['script_owners'], sdb_pak)
-    if script_owners:
-        raise PlacedCheckpointError(
-            'the returned commander checkpoint cannot carry script item moves')
+    committed, script_owners = returned_commander_state(
+        committed, owner, script_owners)
     walker = _returned_commander_walker_block(document['walker'])
     origin = _journey_walk_origin_block(
         document['origin'], RETURNED_COMMANDER_POINT)
-    return committed, owner, walker, origin
+    return committed, owner, script_owners, walker, origin
 
 
 def save_returned_commander_checkpoint(path, identity, committed, owner,

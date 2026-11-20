@@ -1,0 +1,39 @@
+{
+ "iteration": 2221,
+ "cycle_id": "RE-C340",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T23:43:00Z",
+ "state_integrity": {"recorded_at_iteration": 2221},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/placed_checkpoint.py", "replay/placed_terminal.py", "replay/input_play.py", "tests/test_tk_journey_panel.py"],
+ "implementation": "Added one returned-Commander state predicate shared by encode/decode and the live writer. It preserves the old unpaid owner 812x1000+532x1 with isolated Colonel1/2 and empty ledger, and admits only the observed paid owner 812x995+532x1 with exact Colonel1+P551 map and sole L10.P543_Anarchists_Agent/MON_1_0_1=5 ledger, reusing _paid_l10_pair. The returned reader now assigns the decoded ledger (including empty) before publishing; held and startup dispatch pass the selected payload so decode does not reread. Schema, route, identity, origin, resources and other profiles unchanged.",
+ "observed": {
+  "payment": "C339 schema22 -> tg_exit_L10_2 -> l10_2 L10_2_e_L10_1; Go P543 page7741 offered7742/7289; 7742 opened receipt7750; Dismiss left owner532x1+812x995 and sole ledger MON_1_0_1=5 with both committed values.",
+  "returned": "tg_exit_L10_1 returned L10_1_e_L10_2 at2598,1078; Go Commander actual page7644 offers7645/7646, Dismiss preserved the paid pair/ledger and both committed values.",
+  "save": "Ordinary Save wrote 1892B schema16 returned-Commander SHA5da0cc61 with entry L10_1_e_L10_2, origin start2400,1125, XY2598,1078, paid owner, sole ledger and committed L12=1/L13=1.",
+  "unpaid_load": "Same panel one-read Load of pinned C272 returned-a.json (1821B a1d7ba4b) installed owner812x1000+532x1, empty ledger, committed L12=1 only and XY2598,1078; paid recipient/P551 did not survive.",
+  "bad_payment": "Valid paid copy changing only MON amount to4 reached the named payment guard (paid recipient is not MON_1_0_1=5) with unpaid display/XY/progress/no page, installed photo/markers and file bytes unchanged.",
+  "paid_load": "Same panel one-read Load of the new paid document restored owner812x995+532x1, sole ledger, both committed values, entry and XY2598,1078; consumed payloads were one read each and matched the pinned documents.",
+  "continuation": "Open actual page7644 offers7645/7646; offered7645 closed with no item commands, no quest request, paid pair/ledger retained and authored L12=2."
+ },
+ "artifact": {
+  "path": "runs/c255-acq-20261120T234052Z-18952-483200/c340-shots/c340-paid.json",
+  "sha256": "8635503ff3c9f81316c2af468340bed01c31bec4110b7daf3d5e06db7b02d550",
+  "save_path": "runs/c255-acq-20261120T234052Z-18952-483200/c340-shots/c340-paid.journey",
+  "save_sha256": "5da0cc61152257fca38b68b5ddd257ef096b65eedff1a4b711b6ab2a5e3d4e73",
+  "unpaid_path": "runs/c255-acq-20261117T131052Z-9044-764200/returned-a.json",
+  "unpaid_sha256": "a1d7ba4b01e48911807cdf3996955a9f35822d46c5a71feb23ea49fa478c7963"
+ },
+ "tests": {
+  "c340": "OK 32.923s",
+  "c339_c338_regression": "OK 14.977s",
+  "old_returned_consumer": "FAIL after 46.9s at a stale status wording assertion ('x=2400 y=1125' vs current 'Journey restarted at 2400,1125'); no returned-state assertion failed, and the unchanged unpaid/paid documents were directly exercised by C340"
+ },
+ "acceptance": {
+  "1": "Actual P543 page7741/7742 payment produced 812x995+532x1 with sole recipient5 and no duplicate; exact return and Commander page were observed; ordinary Save wrote exact entry/origin/XY/content.",
+  "2": "Same panel one-read Loads of unpaid then paid restored 812x1000/empty ledger/no P551 then 812x995/recipient5/both committed values at their pinned entries/XY; page7644/7645 retained the pair with no item/request change.",
+  "3": "Valid paid copy with only MON amount4 refused at the named payment guard, preserving unpaid display/XY/progress/photo/markers/files; original paid Load succeeded afterward in the same launcher."
+ },
+ "limits": ["PORT_ONLY generated/invoked Tk; same-process GUI only; full desktop foreground/pump envelope partial; no native commerce/world-save or generic debt-quest claim; paid admission binds the single observed map/ledger; legacy returned consumer has a stale status-string assertion; optimization UNMEASURED."]
+}
