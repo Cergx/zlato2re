@@ -1,19 +1,19 @@
-<!-- re-reports {"cycle_id":"RE-C311","revision":1,"review_baseline":2179,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C312","revision":1,"review_baseline":2180,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C311 r1/G4/N3 — Calculated Journey scheduled-exit arrival recovery;
-cycle/review baseline 2179, first start 2180, review by 2182 before 2183.
-C310 starts/reports preserved under `reviews/archive/RE-C310/`.
+RE-C312 r1/G4/N3 — Calculated Journey coherent destination map publication;
+cycle/review baseline 2180, first start 2181, review by 2183 before 2184.
+C311 start/report preserved under `reviews/archive/RE-C311/`.
 
-<!-- re-start {"iteration": 2180, "iteration_id": "Iteration2180", "cycle_id": "RE-C311", "started_utc": "2026-11-19T21:31:57.955845+00:00"} -->
+<!-- re-start {"iteration": 2181, "iteration_id": "Iteration2181", "cycle_id": "RE-C312", "started_utc": "2026-11-20T06:20:17.700112+00:00", "late_start": true} -->
 
-<!-- re-report {"iteration": 2180, "iteration_id": "Iteration2180", "cycle_id": "RE-C311", "outcome": "completed", "body_sha256": "a7a406f34ded3d50c50c2935d8f2fb83eff357bedcf85d1377afe2caf006260c"} -->
-# Iteration2180 — Arrival exit read refusal retains the source endpoint
+<!-- re-report {"iteration": 2181, "iteration_id": "Iteration2181", "cycle_id": "RE-C312", "outcome": "completed", "body_sha256": "af16019ee67285dc72801a23bcb175782b466a957e0b270cde6515952246aff3"} -->
+# Iteration2181 — Destination frame, hits and selectors publish together
 
-`journey_finish_exit` now catches a refusing arrival-time `exit_rows()` read after the final presented source frame. It retires the finished timer, sets the token STOPPED with `after_id=None`, records `arrival_read_refused` with the presented index/level/XY, and shows a visible source-endpoint refusal. It does not retry the reader inside the callback, change geometry, fall back to Take, or alter stale-row/destination-preparation behavior.
+`prepare_journey_panel` now reads one speaker-row set and one exit-row set, draws the candidate markers from those rows, and prepares the photo and reply widgets before publishing marker hit targets, marker level, selectors and image together. `refresh_actor_selector` accepts the preset rows, so labels, backing choices and hit data come from the same read.
 
-Unmodified code, faulted only in the `journey_finish_exit` caller, left the token MOVING at index181 `[3954,2647]` with expired `after#6` and a Tk callback error (`c311-prefix.json` SHA `f6c6910d…`). Repaired, the same fault left STOPPED at that presented position, `after_id=None`, the exact frame digest retained, visible `arrival exit read refused`, selected exit and checked progress unchanged, no view/error, and the expired ID unpending. The same Approach in the held panel then published exactly one handoff to `l1_1`; guardian page2237/offered2238 closed with `CryindgGuard_povtor=3.0`, bracelet1019/1 and diary482, preserving progress from refusal to arrival. An unfaulted run advanced positively (181 steps) to one handoff. Artifacts `c311-arrival.json` SHA `532bf204…` and `c311-normal.json` SHA `e969e515…`; runs OK32.233s and25.786s.
+Before the repair, a refusal in destination `PhotoImage` construction left the session restored to `l1_3` and the source image visible while the panel hit rows were already destination `l1_2` (28 markers, exits `tg_exit_L1_3`/`L1_1`) — `c312-prefix.json` SHA `e10f6b56…`. After the repair, the same reached fault (candidate `l1_2` rows including `tg_exit_L1_1` and priest `[289,59]`) retained the source frame, marker rows, both selector contents/selections and backing choices, level/XY and checked progress, with a visible refusal and no callback error. The same Take then published the changed destination frame, `marker_level=l1_2`, current exit/actor rows and selector values. Clicking the actual published priest marker opened page5224; offered568 closed with earned owner/overrides/requests/diary/rows and bracelet1019/1 preserved. An unfaulted scheduled `l1_2→l1_1` Approach advanced positively, made one handoff, and published `marker_level=l1_1` with current selector rows.
 
-PORT_ONLY; generated gated Tk events, one fixture/route. Optimization UNMEASURED.
+Artifact `c312-destination.json` SHA `7d703f5a…`; run OK44.308s. PORT_ONLY; generated gated Tk events, one route/fixture. Optimization UNMEASURED.
 <!-- /re-report -->

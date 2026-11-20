@@ -5204,6 +5204,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         marker_font = ui_font(10)
         markers = []
         rows = session.speaker_rows()
+        exit_rows = list(session.exit_rows())
         for row in rows:
             world_x = row['position'][0] * 12 + 6
             world_y = row['position'][1] * 9 + 4
@@ -5234,7 +5235,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                             'box': box, 'label': label_text,
                             'label_box': [int(text_box[0]), int(text_box[1]),
                                           int(text_box[2]), int(text_box[3])]})
-        for exit_row in session.exit_rows():
+        for exit_row in exit_rows:
             if not exit_row.get('executable') or not exit_row.get('point'):
                 continue
             world_x, world_y = exit_row['point']
@@ -5280,20 +5281,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                            outline=(255, 235, 70), width=2)
             draw.line((gx - 6, gy, gx + 6, gy), fill=(255, 235, 70))
             draw.line((gx, gy - 5, gx, gy + 5), fill=(255, 235, 70))
-        previous_level = panel.get('marker_level')
-        if previous_level is not None and previous_level != session.level:
-            panel['stale_marker_boxes'] = [
-                list(marker['box']) for marker in panel.get('markers') or ()]
-        panel['marker_level'] = session.level
-        panel['markers'] = markers
-        panel['window'].journey_markers = markers
-        panel['window'].journey_image_size = (frame.width, frame.height)
         view = session.view
         status = session.walk_status()
-        if panel.get('actor_selector') is not None:
-            refresh_actor_selector()
-        if panel.get('exit_selector') is not None:
-            refresh_exit_selector()
         if view is not None:
             frame = overlay_dialogue(frame, tuple(view.get('lines') or ()),
                                      speaker=view.get('speaker'),
@@ -5315,6 +5304,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         except Exception:
             new_choices.destroy()
             raise
+        # Publish the navigation metadata and selectors only after the frame
+        # photo and reply widgets were prepared from the same row sets.
+        previous_level = panel.get('marker_level')
+        if previous_level is not None and previous_level != session.level:
+            panel['stale_marker_boxes'] = [
+                list(marker['box']) for marker in panel.get('markers') or ()]
+        panel['marker_level'] = session.level
+        panel['markers'] = markers
+        panel['window'].journey_markers = markers
+        panel['window'].journey_marker_level = session.level
+        panel['window'].journey_image_size = (frame.width, frame.height)
+        if panel.get('actor_selector') is not None:
+            refresh_actor_selector(rows=rows)
+        if panel.get('exit_selector') is not None:
+            refresh_exit_selector(rows=exit_rows)
         panel['label'].configure(image=photo)
         panel['label'].image = photo
         panel['status'].configure(text=status)
@@ -6245,7 +6249,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if window is not None:
             window.journey_actor_choice = choice
 
-    def refresh_actor_selector(error=None):
+    def refresh_actor_selector(error=None, rows=None):
         combo = journey_panel.get('actor_selector')
         if combo is None:
             return
@@ -6253,7 +6257,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         previous_choice = journey_panel.get('actor_choice')
         journey_panel['actor_rows'] = []
         try:
-            rows = session.speaker_rows() if session is not None else []
+            if rows is None:
+                rows = session.speaker_rows() if session is not None else []
+            else:
+                rows = list(rows)
         except Exception as exc:
             journey_panel['actor_error'] = str(exc)
             set_actor_choice(None)

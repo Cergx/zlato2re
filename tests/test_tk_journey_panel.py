@@ -12246,6 +12246,409 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c312_destination_frame_publication(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageTk
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        _probe_gate(self, 'before C312 destination publication')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def combo(panel, marker):
+            def walk(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        if any(marker in value for value in values):
+                            return child
+                    found = walk(child)
+                    if found is not None:
+                        return found
+                return None
+            return walk(panel)
+
+        def marker_point(panel, item):
+            box = item['box']
+            others = [other['box'] for other in panel.journey_markers
+                      if other is not item]
+            for px in range(box[0], box[2] + 1):
+                for py in range(box[1], box[3] + 1):
+                    if not any(other[0] <= px <= other[2]
+                               and other[1] <= py <= other[3]
+                               for other in others):
+                        return px, py
+            return (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C312 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def frame_digest():
+                photo = panel.winfo_children()[0].image
+                data = ImageTk.getimage(photo).convert('RGBA').tobytes()
+                return hashlib.sha256(data).hexdigest()
+
+            def marker_rows():
+                return [(item.get('kind'), item.get('script'),
+                         item.get('person_id'), item.get('position'))
+                        for item in panel.journey_markers]
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def wait_level(level, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while (time.monotonic() < deadline
+                       and created[0].level != level):
+                    panel.update()
+                    time.sleep(0.02)
+                if created[0].level != level:
+                    self.fail('level %r not reached: %r' % (level, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C312 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def click_marker(item):
+                label = panel.winfo_children()[0]
+                ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+                oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+                px, py = marker_point(panel, item)
+                gate('before C312 marker click')
+                label.event_generate('<Button-1>', x=ox + px, y=oy + py)
+                panel.update()
+
+            # Earn Kotar farewell through offered replies.
+            gate('before C312 Kotar')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            wait_page(16546)
+            for key in (13649, 15021, 13699):
+                pick(key)
+            self.assertIsNone(created[0].view)
+
+            # Select the current authored exit; no travel yet.
+            gate('before C312 exit selection')
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            self.assertEqual(created[0].level, 'l1_3')
+            source = {
+                'frame': frame_digest(),
+                'markers': marker_rows(),
+                'marker_level': getattr(panel, 'journey_marker_level',
+                                        'l1_3'),
+                'exit_values': tuple(combo(panel, 'executable')['values']),
+                'exit_index': combo(panel, 'executable').current(),
+                'exit_value': combo(panel, 'executable').get(),
+                'actor_values': tuple(combo(panel, 'P1_Kotar')['values'])
+                if combo(panel, 'P1_Kotar') else (),
+                'exit_choice': getattr(panel, 'journey_exit_choice', None),
+                'actor_choice': getattr(panel, 'journey_actor_choice', None),
+                'progress': progress(),
+                'xy': [created[0].walker.x, created[0].walker.y],
+            }
+            source['markers'] = list(source['markers'])
+            fault = {'count': 0}
+            real_photo = ImageTk.PhotoImage
+
+            def refusing_photo(*args, **kwargs):
+                if created[0].level == 'l1_2' and fault['count'] == 0:
+                    fault['count'] += 1
+                    fault['candidate_exits'] = [
+                        (row['script'], row['target'], row['entry_token'])
+                        for row in created[0].exit_rows()]
+                    fault['candidate_speakers'] = [
+                        (row['person_id'], list(row['position']))
+                        for row in created[0].speaker_rows()]
+                    fault['during'] = {
+                        'frame': frame_digest(),
+                        'markers': marker_rows(),
+                        'marker_level': getattr(
+                            panel, 'journey_marker_level', None),
+                        'level': created[0].level,
+                        'xy': [created[0].walker.x, created[0].walker.y],
+                    }
+                    ImageTk.PhotoImage = real_photo
+                    raise OSError('injected C312 destination photo refusal')
+                return real_photo(*args, **kwargs)
+
+            callback_errors = []
+            old_report = root.report_callback_exception
+            root.report_callback_exception = (
+                lambda exc, value, traceback: callback_errors.append(str(value)))
+            ImageTk.PhotoImage = refusing_photo
+            try:
+                act('Take selected exit')
+            finally:
+                ImageTk.PhotoImage = real_photo
+            self.assertEqual(fault['count'], 1)
+            if os.environ.get('C312_PREFIX') == '1':
+                prefix = {
+                    'session_level': created[0].level,
+                    'marker_level_attr': getattr(
+                        panel, 'journey_marker_level', None),
+                    'markers': marker_rows(),
+                    'frame_source': source['frame'],
+                    'frame_after': frame_digest(),
+                    'exit_values': [str(value) for value in
+                                    combo(panel, 'executable')['values']],
+                    'status': status(),
+                }
+                with open(os.path.join(out_dir, 'c312-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(prefix, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+            self.assertEqual(fault['during']['level'], 'l1_2')
+            self.assertEqual(created[0].level, 'l1_3')
+            self.assertIn(('tg_exit_L1_1.scr', 'L1_1', 'L1_1_e_L1_2'),
+                          fault['candidate_exits'])
+            self.assertFalse(any(entry[0] == 'tg_exit_L1_2.scr'
+                                 for entry in fault['candidate_exits']))
+            priest_candidate = next(
+                entry for entry in fault['candidate_speakers']
+                if entry[0] == 'L0.P741_priest1')
+            self.assertTrue(priest_candidate[1])
+            refusal_status = status()
+            self.assertIn('Journey exit refused', refusal_status)
+            self.assertIn('injected C312 destination photo refusal',
+                          refusal_status)
+            self.assertEqual(callback_errors, [])
+            self.assertEqual(frame_digest(), source['frame'])
+            self.assertEqual(marker_rows(), source['markers'])
+            self.assertEqual(panel.journey_marker_level, 'l1_3')
+            self.assertEqual(tuple(combo(panel, 'executable')['values']),
+                             source['exit_values'])
+            self.assertEqual(combo(panel, 'executable').current(),
+                             source['exit_index'])
+            self.assertEqual(combo(panel, 'executable').get(),
+                             source['exit_value'])
+            if combo(panel, 'P1_Kotar'):
+                self.assertEqual(tuple(combo(panel, 'P1_Kotar')['values']),
+                                 source['actor_values'])
+            self.assertEqual(getattr(panel, 'journey_exit_choice'),
+                             source['exit_choice'])
+            self.assertEqual(getattr(panel, 'journey_actor_choice'),
+                             source['actor_choice'])
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             source['xy'])
+            refusal_progress = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(refusal_progress.get(key),
+                                 source['progress'].get(key), key)
+            self.assertIsNone(created[0].view)
+
+            # Retry the same selection; destination frame, hits and selectors
+            # must publish together.
+            gate('before C312 retry take')
+            act('Take selected exit')
+            wait_level('l1_2')
+            self.assertEqual(created[0].level, 'l1_2')
+            destination_frame = frame_digest()
+            self.assertNotEqual(destination_frame, source['frame'])
+            self.assertEqual(panel.journey_marker_level, 'l1_2')
+            destination_markers = marker_rows()
+            self.assertTrue(any(script == 'tg_exit_L1_1.scr'
+                                for _kind, script, _person, _pos
+                                in destination_markers))
+            self.assertFalse(any(script == 'tg_exit_L1_2.scr'
+                                 for _kind, script, _person, _pos
+                                 in destination_markers))
+            exit_values = [str(value)
+                           for value in combo(panel, 'executable')['values']]
+            self.assertFalse(any('tg_exit_L1_2.scr' in value
+                                 for value in exit_values))
+            self.assertTrue(any('tg_exit_L1_1.scr' in value
+                                for value in exit_values))
+            actor_values = [str(value)
+                            for value in combo(panel,
+                                               'P741_priest1')['values']]
+            self.assertTrue(any('P741_priest1' in value
+                                for value in actor_values))
+
+            # The published priest marker drives actual dialogue.
+            priest = next(item for item in panel.journey_markers
+                          if item.get('kind') == 'actor'
+                          and item.get('person_id') == 'L0.P741_priest1')
+            click_marker(priest)
+            wait_page(5224)
+            self.assertEqual(created[0].view['phrase_key'], 5224)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            after_priest = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(after_priest.get(key),
+                                 source['progress'].get(key), key)
+            bracelets = [row for row in created[0]._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+
+            # Unfaulted scheduled control on the shared publication path.
+            gate('before C312 scheduled control')
+            _choose_exit(panel, 'tg_exit_L1_1.scr')
+            gate('before C312 scheduled approach')
+            act('Approach selected exit')
+            deadline = time.monotonic() + 30.0
+            while (time.monotonic() < deadline
+                   and created[0].level == 'l1_2'
+                   and (panel.journey_motion or {}).get('state') != 'MOVING'):
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual((panel.journey_motion or {}).get('state'),
+                             'MOVING')
+            moving = panel.journey_motion
+            step_deadline = time.monotonic() + 30.0
+            while (time.monotonic() < step_deadline
+                   and moving['index'] < 1):
+                panel.update()
+                time.sleep(0.02)
+            self.assertGreater(moving['index'], 0)
+            wait_level('l1_1')
+            motion = panel.journey_motion
+            handoffs = [event for event in motion['events']
+                        if event['event'] == 'exit_handoff']
+            self.assertEqual(len(handoffs), 1)
+            self.assertEqual(panel.journey_marker_level, 'l1_1')
+            self.assertTrue(panel.journey_markers)
+            self.assertTrue(all(item.get('kind') in ('actor', 'exit')
+                                for item in panel.journey_markers))
+            current_scripts = {row['script'] for row in created[0].exit_rows()}
+            final_exit_values = [str(value)
+                                 for value in combo(panel,
+                                                    'executable')['values']]
+            self.assertFalse(any('tg_exit_L1_1.scr' in value
+                                 for value in final_exit_values)
+                             and 'tg_exit_L1_1.scr' not in current_scripts)
+
+            artifact = {
+                'candidate_exit': ['tg_exit_L1_1.scr', 'L1_1',
+                                   'L1_1_e_L1_2'],
+                'candidate_priest': ['L0.P741_priest1',
+                                     list(priest_candidate[1])],
+                'refusal_status': refusal_status,
+                'source_frame_retained': True,
+                'source_markers_retained': True,
+                'source_selectors_retained': True,
+                'destination_frame_changed': True,
+                'destination_marker_level': 'l1_2',
+                'destination_exit_rows_current': True,
+                'destination_actor_rows_current': True,
+                'priest_page': 5224,
+                'priest_reply': 568,
+                'earned_progress_preserved': True,
+                'scheduled_handoffs': len(handoffs),
+                'scheduled_level': created[0].level,
+                'callback_errors': callback_errors,
+            }
+            with open(os.path.join(out_dir, 'c312-destination.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess
