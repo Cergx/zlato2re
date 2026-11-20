@@ -17735,6 +17735,186 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             json.dump(artifact, stream, ensure_ascii=False,
                       sort_keys=True, indent=2)
             stream.write('\n')
+    def test_zzzzzzzzzzzzzz_c324_startup_chapters(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+
+        fpath = os.environ.get('C324_FORWARD_SAVE')
+        gpath = os.environ.get('C324_GUARDIAN_SAVE')
+        if not fpath or not gpath:
+            self.skipTest('C324 chapter save paths are not set')
+        self.assertTrue(os.path.exists(fpath), fpath)
+        self.assertTrue(os.path.exists(gpath), gpath)
+        with open(fpath, 'rb') as stream:
+            fbytes = stream.read()
+        with open(gpath, 'rb') as stream:
+            gbytes = stream.read()
+        fdoc = json.loads(fbytes)
+        gdoc = json.loads(gbytes)
+        self.assertEqual(placed_checkpoint.document_profile(fbytes),
+                         placed_checkpoint.JOURNEY_WALK_PROFILE)
+        self.assertEqual(placed_checkpoint.document_profile(gbytes),
+                         placed_checkpoint.GUARDIAN_WALK_PROFILE)
+        _probe_gate(self, 'before C324 chapter startup')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if child.winfo_class() == 'Button' and (
+                            child.cget('text') == text):
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def run_startup(path, action):
+            created.clear()
+            seen = {}
+            real_read = placed_checkpoint.read_payload
+            reads = []
+
+            def counted_read(target):
+                data = real_read(target)
+                reads.append([os.fspath(target), len(data)])
+                return data
+
+            def fake(root, *args, **kwargs):
+                root.update()
+                _probe_gate(self, 'before C324 chapter startup button')
+                find_text(root, 'Open calculated journey (PORT_ONLY shared session)').invoke()
+                root.update()
+                panels = [w for w in root.winfo_children()
+                          if w.winfo_class() == 'Toplevel']
+                self.assertEqual(len(panels), 1)
+                panel = panels[0]
+                panel.test_hooks['audio_backend'] = None
+                seen.update({'level': created[-1].level,
+                             'entry': dict(created[-1].entry_point or {}),
+                             'xy': [created[-1].walker.x,
+                                    created[-1].walker.y],
+                             'marker': panel.journey_marker_level,
+                             'page': (created[-1].view or {}).get('phrase_key'),
+                             'committed': dict(created[-1].committed),
+                             'rows': [[row['reference'], row['amount']]
+                                      for row in created[-1]._inventory_rows()]})
+                action(panel)
+                panel.destroy()
+                root.destroy()
+
+            record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+            gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                                   record, tkinter.Tk)
+            original = tkinter.Tk.mainloop
+            placed_checkpoint.read_payload = counted_read
+            try:
+                with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                       side_effect=fake):
+                    with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture):
+                            input_play.main([
+                                '--play', 'l1_3',
+                                '--resume-checkpoint', path])
+            finally:
+                placed_checkpoint.read_payload = real_read
+                tkinter.Tk.mainloop = original
+            self.assertEqual(len(reads), 1, reads)
+            return seen
+
+        def forward_action(panel):
+            def act(text):
+                _probe_gate(self, 'before C324 forward %s' % text)
+                find_text(panel, text).invoke()
+                panel.update()
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[-1].view is not None
+                            and created[-1].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('forward page %r not reached' % (page,))
+            _choose_actor(panel, 'P741_priest1')
+            act('Go to selected actor')
+            wait_page(5224)
+            keys = list(created[-1].view['selectable_keys'])
+            reply_buttons(panel)[keys.index(568)].invoke()
+            panel.update()
+            _choose_exit(panel, 'tg_exit_L1_1.scr')
+            act('Take selected exit')
+            deadline = time.monotonic() + 90.0
+            while time.monotonic() < deadline and created[-1].level != 'l1_1':
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(created[-1].level, 'l1_1')
+
+        def guardian_action(panel):
+            _probe_gate(self, 'before C324 guardian return')
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            find_text(panel, 'Take selected exit').invoke()
+            panel.update()
+            deadline = time.monotonic() + 90.0
+            while time.monotonic() < deadline and created[-1].level != 'l1_2':
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(created[-1].level, 'l1_2')
+            self.assertEqual(created[-1].entry_point['name'],
+                             'L1_2_e_L1_1')
+
+        fseen = run_startup(fpath, forward_action)
+        self.assertEqual(fseen['level'], 'l1_2')
+        self.assertEqual(fseen['entry']['name'], 'L1_2_e_L1_3')
+        self.assertEqual(fseen['xy'], [fdoc['walker']['x'], fdoc['walker']['y']])
+        self.assertEqual(fseen['marker'], 'l1_2')
+        self.assertIsNone(fseen['page'])
+        self.assertEqual(fseen['committed'].get('Kotar_povtor'), 1.0)
+        self.assertIn([1019, 1], fseen['rows'])
+        gseen = run_startup(gpath, guardian_action)
+        self.assertEqual(gseen['level'], 'l1_1')
+        self.assertEqual(gseen['entry']['name'], 'L1_1_e_L1_2')
+        self.assertEqual(gseen['xy'], [gdoc['walker']['x'], gdoc['walker']['y']])
+        self.assertEqual(gseen['marker'], 'l1_1')
+        self.assertIsNone(gseen['page'])
+        self.assertEqual(gseen['committed'].get('CryindgGuard_povtor'), 3.0)
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c324-startup-chapters.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({'forward': fseen, 'guardian': gseen,
+                       'read_count_each': 1}, stream,
+                      ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
 class TestJourneyExitPlanner(unittest.TestCase):
     def _session(self, blocked, x=0, y=0):
         from placed_session import PlacedSession

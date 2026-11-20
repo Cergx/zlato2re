@@ -1,10 +1,10 @@
-<!-- re-reports {"cycle_id":"RE-C324","revision":3,"review_baseline":2200,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C324","revision":4,"review_baseline":2201,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C324 r3/G5/N1 — Graphical l1 Journey snapshot continuity.
-Cycle baseline 2198; review baseline 2200; next 2201, review by 2201 before 2202.
-Iterations 2199 and 2200 remain counted; their PARTIAL reports are retained below.
+RE-C324 r4/G5/N1 — Graphical l1 Journey snapshot continuity.
+Cycle baseline 2198; review baseline 2201; next 2202, review by 2202 before 2203.
+Iterations 2199–2201 remain counted; all three PARTIAL reports are retained below.
 
 <!-- re-start {"iteration": 2199, "iteration_id": "Iteration2199", "cycle_id": "RE-C324", "started_utc": "2026-11-20T17:27:48.304600+00:00"} -->
 
@@ -32,4 +32,12 @@ Prefix `27bb7d18…`; route `3141521a…`; forward/guardian/returned saves `cd48
 C324 r3 remaining Load pairs. Earned forward/guardian/returned route: held forward one-read A then separate B; guardian saved and held-loaded l1_1 page-free; packaged return; returned A/B held-loaded in sequence and offered Priest5224/568 consumed; returned startup one-read A with B on disk.
 
 Forward/guardian graphical startup and exact per-chapter progress joins remain. Route `910187e9…`; test73.4s. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2202, "iteration_id": "Iteration2202", "cycle_id": "RE-C324", "started_utc": "2026-11-20T17:59:04.745311+00:00"} -->
+
+<!-- re-report {"iteration": 2202, "iteration_id": "Iteration2202", "cycle_id": "RE-C324", "outcome": "completed", "body_sha256": "d153c09fac1230134e1705fee3c173f061f356517d36321d036501a84ae47118"} -->
+C324 r4 chapter startup continuations. Forward graphical startup read once/installed l1_2 entry L1_2_e_L1_3 XY3570,487 page-free marker l1_2, Kotar1.0 rows812x1000+1019x1; played Priest5224/568 and took guardian exit to l1_1. Guardian startup read once/installed l1_1 entry L1_1_e_L1_2 XY438,520 marker l1_1, Guardian3.0; took packaged return to L1_2_e_L1_1.
+
+Retained old forward read2/install B and route/returned artifacts. Startup artifact `42f506ce…`; test26.3s. PORT_ONLY.
 <!-- /re-report -->

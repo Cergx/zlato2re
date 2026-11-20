@@ -1,0 +1,32 @@
+{
+ "iteration": 2202,
+ "cycle_id": "RE-C324",
+ "revision": 4,
+ "recorded_utc": "2026-11-20T18:02:10Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2202
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "No new product change; C324 chapter payload handoff from 2199 retained. Added forward/guardian graphical startup checks and onward play from resumed panels.",
+ "observed": {
+  "forward_startup": "Forward save A/B graphical startup: one targeted read; panel l1_2 entry L1_2_e_L1_3 XY3570,487 pageNone marker l1_2; committed Kotar_povtor1.0, rows812x1000+1019x1. Then offered Priest5224/568 and packaged guardian exit reached l1_1. c324-startup-chapters.json SHA42f506cecd411c4d83d21ebe8e7da27b2a88ddf17c6496dc7b45665c0253e812.",
+  "guardian_startup": "Guardian graphical startup: one read; panel l1_1 entry L1_1_e_L1_2 XY438,520 pageNone marker l1_1; committed CryindgGuard_povtor3.0; packaged return reached L1_2_e_L1_1.",
+  "retained": "Forward old prefix read2/install B (27bb7d18…); route artifact 910187e9…; returned startup one-read A."
+ },
+ "tests": {
+  "startup_chapters": "OK wall26.3s",
+  "chapter_route": "OK wall73.4s earlier same earned documents"
+ },
+ "acceptance": {
+  "1": "earned forward/guardian/returned documents and old forward witness",
+  "2": "held forward/guardian/returned, returned startup, and forward/guardian startup each observed one targeted read; intact chapter documents",
+  "3": "forward startup played Priest5224/568 then guardian exit; guardian startup took packaged return; progress rows/committed checked on startup chapters"
+ },
+ "limits": [
+  "PORT_ONLY; generated gated Tk; controlled replacement; exact product byte echo per action not retained; no native/world-save claim; optimization UNMEASURED."
+ ]
+}
