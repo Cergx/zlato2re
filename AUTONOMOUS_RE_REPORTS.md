@@ -1,15 +1,14 @@
-<!-- re-reports {"cycle_id":"RE-C330","revision":1,"review_baseline":2208,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C331","revision":1,"review_baseline":2209,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C330 r1/G4/N4 — Packaged l1_1 to l1_1_3 playable outing.
-Cycle baseline and review baseline 2208; next 2209, review by 2212 before 2213.
-The closed C329 reports are archived verbatim in `reviews/archive/RE-C329/iteration-reports.md`.
+RE-C331 r1/G4/N4 — Packaged l10_5 playable arrival.
+Cycle baseline and review baseline 2209; next 2210, review by 2213 before 2214.
+The closed C330 reports are archived verbatim in `reviews/archive/RE-C330/iteration-reports.md`.
+<!-- re-start {"iteration": 2210, "iteration_id": "Iteration2210", "cycle_id": "RE-C331", "started_utc": "2026-11-20T20:16:21.951880+00:00"} -->
 
-<!-- re-start {"iteration": 2209, "iteration_id": "Iteration2209", "cycle_id": "RE-C330", "started_utc": "2026-11-20T19:59:00.436417+00:00"} -->
+<!-- re-report {"iteration": 2210, "iteration_id": "Iteration2210", "cycle_id": "RE-C331", "outcome": "completed", "body_sha256": "451b536e106c325fa16f2a82d3908c7123d217b8fd26090769deae9d30ed1d06"} -->
+C331 l10_5 admission. Added exact edge admission ('l10_1','tg_exit_L10_5.scr','l10_5') shared by listing and travel; l10_5 remains outside global destinations. Commander route owner532/812 and scalar1 preserved. Prefix unsupported Take refused unchanged. Fixed: injected destination failure kept source/selection/frame; retry reached L10_5_e_L10_1 at1086,1138 marker l10_5; map click walked 3 steps to1050,1138 with owner/committed same. l21_2→l10_5 remains refused.
 
-<!-- re-report {"iteration": 2209, "iteration_id": "Iteration2209", "cycle_id": "RE-C330", "outcome": "partial", "body_sha256": "ad641a9d0d102628e70bc3e5083c5f645c561a136263b672ab26a2e5c3bb6f25"} -->
-C330 BLOCKED: l1_1_3 destination cannot be installed. The authored l1_1 row (tg_exit_L1_1_3.scr/L1_1_3_e_L1_1/50,58) is unsupported in walk mode; diagnostic allowlist exposed its trigger point2626,406 but walk_travel raised KeyError levels\lvl\l1_1_3.lvl with source unchanged. levels.pak contains only l1_1_3.sef/sdb and exit scripts, no .lvl/lightmap in any pak. P385 placement37,46/member and evaluator page2125/2126 preflighted, but no Tk consumer route/reply/return is claimed.
-
-Preflight artifact 5a9336d5; no product/test change retained. PORT_ONLY.
+Prefix20.7s/fixed23.4s; artifact4eba408c; edge control75640013. PORT_ONLY.
 <!-- /re-report -->

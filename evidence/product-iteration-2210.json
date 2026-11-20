@@ -1,0 +1,35 @@
+{
+ "iteration": 2210,
+ "cycle_id": "RE-C331",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T20:15:10Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2210
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/placed_terminal.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "Added walk_target_supported plus WALK_EDGE_DESTINATIONS={('l10_1','tg_exit_L10_5.scr','l10_5')}. Exit-row listing and walk_travel use the same predicate; l10_5 is not added to WALK_DESTINATIONS, so other sources/scripts remain unsupported. Existing scene/entry/footprint guards unchanged.",
+ "observed": {
+  "prefix": "Earned Commander route in l10_1: owner532x1+812x1000, committed L12_Colonel_povtor1.0. Pre-change L10_5 row unsupported, Take exact 'selected exit is unsupported: unsupported-target', source snapshot/level unchanged. Prefix artifact 20ceb22e….",
+  "fixed": "L10_5 row walk-exit trigger point0,1079 entry L10_5_e_L10_1 @90,126 dir0. Injected destination Player failure left source snapshot/selection/photo/choices intact; retry same Take reached l10_5 at cell center1086,1138, marker level l10_5, no page. Ordinary map click walked 3 steps to1050,1138 without another handoff; owner532x1+812x1000 and L12_Colonel_povtor1.0 unchanged before/arrival/after.",
+  "edge_control": "l21_2 tg_exit_L10_5.scr row remains unsupported and walk_travel refuses with level unchanged; l10_1 with wrong script refuses; l10_2 control remains supported.",
+  "artifact": "Fixed flow runs/c255-acq-20261120T201402Z-18332-725800/commander-progression-shots/c331-l10_5.json SHA 4eba408c9967f1270739aef61d173afbab2a826e75ad2f949a12b88821142603; edge-negative runs/iteration2210-c331-l10_5/edge-negative.json SHA 756400130b0a36139de628d04875ccd558a4643d1340b58ce5a13fcc2a598605; frames 03 de05317e…, 04 f5410223…, 05 b4f2789e…."
+ },
+ "tests": {
+  "c331_prefix": "OK wall20.7s (20.2s)",
+  "c331_fixed": "OK wall23.4s (22.9s)",
+  "mode": "C331_MODE=prefix/fixed in commander_progression"
+ },
+ "acceptance": {
+  "1": "ordinary l10_1 Commander earning; unsupported row prefix; exact edge live; one handoff L10_5_e_L10_1 at1086,1138 and current marker level",
+  "2": "normal map click 3 steps1050,1138; same session/owner/532x1+812x1000 and scalar1 before/arrival/after, no second handoff",
+  "3": "destination Player-preparation refusal retained source scene/player/row/frame/progress; same Take retry succeeded; no reselection/reopening"
+ },
+ "limits": [
+  "PORT_ONLY; generated/invoked Tk; no reverse edge, NPC offer, save profile, quest/native landing or captured parity; full desktop foreground/pump gating remains partial; optimization UNMEASURED."
+ ]
+}

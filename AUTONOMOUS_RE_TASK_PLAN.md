@@ -1,86 +1,78 @@
-<!-- re-plan {"cycle_id":"RE-C330","revision":1,"status":"active","type":"Packaged l1_1 to l1_1_3 playable outing","global_milestone":"G4","baseline_iteration":2208,"review_baseline":2208,"N":4,"latest_review":"reviews/review-RE-C329.md"} -->
+<!-- re-plan {"cycle_id":"RE-C331","revision":1,"status":"active","type":"Packaged l10_5 playable arrival","global_milestone":"G4","baseline_iteration":2209,"review_baseline":2209,"N":4,"latest_review":"reviews/review-RE-C330.md"} -->
 
-# RE-C330 r1 — Visit l1_1_3 from the earned Guardian route
+# RE-C331 r1 — Open the authored l10_1 → l10_5 route
 
 ## Outcome and accounting
 
-After the earned l1_2→l1_1 handoff and Guardian reply, use the ordinary
-calculated Journey to visit `l1_1_3` via its authored `L1_1_3_e_L1_1`
-entry, play an offered reply with the placed P385, and return via the
-authored `L1_1_e_L1_1_3` entry. Keep the same playable session and earned
-progress. This opens a new area; it is not another marker retargeting test.
+Earn the Commander reward in the ordinary calculated `l10_1` Journey.
+Take the exact authored `tg_exit_L10_5.scr` row to `L10_5_e_L10_1`.
+Install and walk the real `l10_5` scene in the same Journey, leaving the
+earned owner and dialogue progress intact. This is the first playable
+admission of that destination on this path, not a diagnostic level switch.
 
-Baseline/review baseline 2208. N4; next 2209, review by 2212 before 2213.
+Baseline/review baseline 2209. N4; next 2210, review by 2213 before 2214.
 Durably begin before substantive work. Hard maximum ten unique starts,
-including failed and interrupted work.
+including failed or interrupted starts.
 
 ## Dependent work
 
-1. Reuse `evidence/product-iteration-1139.json` as the LoadArea and placed
-   `L1_1.P385_Snake_Summoner` lead, not admission proof. Bind both exact
-   outgoing rows to their live script, trigger domain and named `points_entrance`
-   records. Check real `.lvl`/lightmap/SEF and clear entry centers with the
-   existing resolver, scene loader and port footprint; identify the exact
-   P385 placement/member and reachable offered branch in the actual
-   carried post-Guardian state. Use the shared session/evaluator for the
-   preflight, never a manually promoted scene or seeded variables/items.
-   Use known supported l1_1 entry/offer as the positive control for missing
-   asset or blocked-admission conclusions.
-2. The current `PlacedTerminalSession.exit_rows` and `walk_travel` exclude
-   `l1_1_3` via `WALK_DESTINATIONS`. Once the prerequisites bind, admit the
-   supported outward edge through the existing row and travel checks without
-   promoting any unrelated edge. Reuse `walk_exit_select`, staged scene/player
-   installation and Journey's existing Take publication and speaker consumer.
-   Keep reverse entry validation, usual blocked/missing-resource refusals,
-   and the same owner/session on both sides. No new planner, portal, checkpoint
-   schema, native landing rule or general allowlist expansion.
-3. Verify the following route through the actual intended Tk consumer. Combine
-   adjacent work when appropriate rather than manufacturing one start per
-   bullet. Capture the named blocker if the required inputs cannot be acquired;
-   a source-only join or a fixture alone is not consumer acceptance.
+1. Use the retained C161 `exits` transcript/review for the exact outward
+   edge and entry `(90,126)`, direction 0. C250 records `L10_5` as an
+   unsupported walk row, with adjacent `L10_2` as a positive control.
+   `evidence/native-lvl-binary-blocks.json` names `l10_5.lvl` in the decoded
+   corpus; `evidence/client-dialogue-cs-20261004.json` records one baked
+   layer for each of the 175 `.lvl` maps. Before changing eligibility,
+   bind the current exact `.lvl`, layer, SEF entry, source CSX mask point
+   and clear destination footprint with the existing resolvers and scene/
+   Player preparation. Confirm there is a reachable nearby clear point
+   for a positive walk. Keep a same-population `l10_2` control. If the
+   exact asset, mask or landing is unavailable, retain the first binding
+   failure; do not promote the row or invent coordinates.
+2. Reuse the existing Commander producer (including the 7629 owner reward
+   and authored `L12_Colonel_povtor=1` branch), `exit_rows`, exact script
+   binding, `walk_exit_select`, staged `walk_travel` and Journey Take.
+   Admit only this source/script/target edge; listing and execution must
+   agree. Keep the old target policy for unrelated edges and the existing
+   footprint/transition guards. No new route planner or second player.
+3. Exercise the changed path through the ordinary Tk Journey. Adjacent
+   steps can share a start; background binding or a fixture is not the
+   intended-consumer verdict.
 
 ## Intended consumer acceptance
 
-- Reuse an earned Kotar start and the supported path to Guardian 2237/2238;
-  close the actual offer. On the old build identify the authored l1_1→l1_1_3
-  row and its actual refusal/unavailability without a transition. On the
-  supported build select the live row and invoke ordinary Take. Observe
-  exactly one handoff to `L1_1_3_e_L1_1` with the matching map and player
-  at the decoded entry, no simultaneous source/destination controls, and a
-  current P385 actor reachable using existing movement/interaction.
-- On the installed destination, play an actual emitted P385 offer and one
-  of its visible authored replies, using only carried or ordinarily earned
-  inputs. Observe the reply's supported result. Then Take the live reverse
-  row on the same panel; verify one return to `L1_1_e_L1_1_3`, a usable
-  returned map and ordinary movement or interaction there. Join Hero owner,
-  bracelet 1019×1, Guardian scalar and quest requests/diary across both
-  handoffs, separating any exact authored reply change from a travel effect.
-- At one reached outward destination-prepare boundary, show that a refusal
-  leaves the source scene, player, current rows/choice, photo and carried
-  state installed. Remove the fault and retry the same Take without
-  reopening, then use that same visit for the dialogue/return. Retain only
-  the changed action, one refusal/retry and the intended consumer path.
+- Earn Hero money 1000 and item 532×1 and commit Commander scalar 1 in
+  the normal `l10_1` contact. Bind the pre-change unsupported `L10_5`
+  row; on the repaired build select its live row and use ordinary Take.
+  Observe one handoff to `L10_5_e_L10_1`, current map and player at the
+  decoded cell center, and current-scene controls rather than retained
+  source marker authority.
+- Walk to a different reachable cell using normal destination map input;
+  observe a presented movement step and final position on the live
+  `l10_5` map without another handoff. Join the same session/Hero owner,
+  exact earned item counts and Commander override before Take, on
+  arrival and after walking. No terminal warp or direct state setup.
+- At one reached destination preparation boundary in Take, verify a
+  refusal retains the source scene/player, selected row, frame and
+  earned progress; restore the dependency and retry the same Take
+  without reselection or reopening. Continue on that successful visit.
 
 ## Limits and review
 
-- Follow current STOP/mode/ownership gates. Before live desktop Tk, confirm
-  operator away/idle and a valid authorized target. Gate root/Toplevel
-  creation, before/after focus transitions, every action/pump and any
-  capture with live HWND/PID/foreground checks when a target exists;
-  abort on activity or foreground loss. Do not reuse C329's ungated pump
-  helpers. Background preflight is not a substitute for skipped UI proof.
-- PORT_ONLY. No physical-input, captured/admitted or native parity, no
-  recovery of native occupancy/landing, no newly claimed authored elixir
-  chain, removal-only causality, chapter checkpoint or ending. C045 and
-  C253 verdicts stay unchanged. Protected/legacy inputs read-only; any
-  runtime effects limited to disposable/work under the existing envelope.
-- On a local query failure, repair or pivot within the same target. Early
-  review only on achieved outcome, material invalidation, necessary
-  protected-file change or repeated equivalent failures with no useful
-  in-plan alternative. No fallback warp, data substitution or invented
-  branch. No user prerequisite; UA-C023-ATTACH optional/deferred and
+- PORT_ONLY. No reverse edge, NPC offer, new save profile, quest
+  advancement, native trigger/landing or captured/admitted parity
+  claimed. Unrelated transitions and C330/C045/C253 stay unchanged.
+- Follow STOP/mode/ownership gates; inputs/legacy read-only, runtime
+  effects limited to disposable/work. Before live Tk, require an
+  authorized operator-away/idle envelope. Gate root/Toplevel creation,
+  target HWND/PID and foreground when available, before/after focus,
+  all actions/event pumps and any capture; abort on activity or loss.
+  Do not reuse C329's ungated pump. A real skip is not a UI pass.
+- Repair local methods in-cycle. Review at N or earlier only on
+  material invalidation, achieved outcome, necessary protected-file
+  change or repeated equivalent failure with no useful alternative.
+  No user prerequisite; UA-C023-ATTACH optional/deferred,
   UA-OMO-VERSION fulfilled.
 
-Latest review: `reviews/review-RE-C329.md`. Default verifies specialist
-execution and `reviews/transitions/RE-C329-to-RE-C330.json`, aligns STATE
-and activates, then acknowledges the verified C329 reporter before 2209.
+Latest review: `reviews/review-RE-C330.md`. Default verifies specialist
+execution and `reviews/transitions/RE-C330-to-RE-C331.json`, aligns STATE
+and activates, then acknowledges the verified C330 reporter before 2210.

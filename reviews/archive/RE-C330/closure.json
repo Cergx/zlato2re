@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C330",
+  "final_revision": 1,
+  "status": "blocked",
+  "decision": "close_blocked",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2208,
+  "review_baseline": 2208,
+  "review_budget": 4,
+  "iteration_range": [2209, 2209],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2209],
+  "final_interval_iteration_ids": [2209],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2209": "partial"},
+  "outcome": "BLOCKED PORT_ONLY: the authored l1_1 to l1_1_3 row and entry resolve, but the configured base levels.pak cannot supply levels\\lvl\\l1_1_3.lvl to the ordinary destination loader. P385 offer 2125/2126 was evaluator-only. No scene admission or gameplay change.",
+  "criteria": {
+    "1": "Not met: diagnostic row and exact authored entry bound; opening the destination scene raises KeyError before player construction, no Tk handoff.",
+    "2": "Not attempted in Tk: P385 preflight is a separate evaluator context without the earned route or scene; no reply, return or progress join.",
+    "3": "Not attempted: the missing member is a preflight refusal, not a reached live same-Take fault/retry pair."
+  },
+  "limits": "Base levels.pak loader blocker, not an independently verified all-PAK absence or native impossibility. No native/captured/admitted parity, optimization measurement, product or test change.",
+  "review_path": "reviews/review-RE-C330.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C330/task-plan-r1.md", "sha256": "ffe0dc124747c510f8024f5189bdbd5f70201ec50192a4ff71a696df3f7a3cc1"},
+    {"kind": "reports", "path": "reviews/archive/RE-C330/iteration-reports.md", "sha256": "f82334baeb1d2820f4561d266776aca167657e4401bcabe2b38b2db2a2dc4157"}
+  ],
+  "successor": {"cycle_id": "RE-C331", "revision": 1, "baseline_iteration": 2209, "N": 4, "type": "Packaged l10_5 playable arrival", "global_milestone": "G4"}
+}

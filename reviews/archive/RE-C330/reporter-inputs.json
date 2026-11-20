@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C330",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "blocked",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C331. Use fresh parent-clock recorded_utc for the single C330 reporter; acknowledge before begin 2210.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C330.md",
+      "sha256": "3a19a236fbaacea6ee234a1814ed7d6e96c781dc0832ae856a03c680722d8980"
+    },
+    {
+      "path": "reviews/archive/RE-C330/task-plan-r1.md",
+      "sha256": "ffe0dc124747c510f8024f5189bdbd5f70201ec50192a4ff71a696df3f7a3cc1"
+    },
+    {
+      "path": "reviews/archive/RE-C330/iteration-reports.md",
+      "sha256": "f82334baeb1d2820f4561d266776aca167657e4401bcabe2b38b2db2a2dc4157"
+    },
+    {
+      "path": "reviews/archive/RE-C330/closure.json",
+      "sha256": "dd7ebcbe4275bad135325bac4f93eef5ccd64c0be3701df9221136690c216e26"
+    },
+    {
+      "path": "evidence/product-iteration-2209.json",
+      "sha256": "52594a33e6acf77b4f104760f64b3fa4509c7eb04406973d0a6b38d2b21446d6"
+    },
+    {
+      "path": "runs/iteration2209-c330-preflight/preflight.json",
+      "sha256": "5a9336d51e931da0fdb9610583d9a2aa95f64994f60a3763da9ae287434418f7"
+    }
+  ],
+  "required_report_content": [
+    "RE-C330 r1 CLOSED BLOCKED PORT_ONLY, one start/report 2209 (canonical CLI outcome partial). The configured base loader cannot supply levels\\lvl\\l1_1_3.lvl; no independent all-PAK or native impossibility claim.",
+    "The authored exit/entry and P385 offer 2125/2126 were preflighted; no admitted scene, Tk reply, return or new gameplay. No retained product/test change; optimization unmeasured.",
+    "C331 targets l10_5 through authored l10_1 Take. No user prerequisite, no change to C045/C253. Cite the final review."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C330-to-RE-C331.json"
+}

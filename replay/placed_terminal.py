@@ -84,6 +84,14 @@ class _ReloadingPak:
 
 
 WALK_DESTINATIONS = ('l10_1', 'l10_2', 'l2_1', 'l2_2_1', 'l1_2', 'l1_1', 'l1_3')
+WALK_EDGE_DESTINATIONS = {('l10_1', 'tg_exit_L10_5.scr', 'l10_5')}
+
+
+def walk_target_supported(source_level, script_name, target_level):
+    target = str(target_level).casefold()
+    return (target in WALK_DESTINATIONS
+            or (str(source_level).casefold(), script_name, target)
+            in WALK_EDGE_DESTINATIONS)
 
 
 class PlacedTerminalSession(PlacedSession):
@@ -188,7 +196,8 @@ class PlacedTerminalSession(PlacedSession):
                                     edge.script_name))
                 rows.append(row)
                 continue
-            if edge.target_level.casefold() not in WALK_DESTINATIONS:
+            if not walk_target_supported(edge.source_level, edge.script_name,
+                                              edge.target_level):
                 row['support'] = 'unsupported-target'
                 rows.append(row)
                 continue
@@ -2743,13 +2752,14 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'cannot travel while a page is open; dismiss it first')
         target = str(target_level).casefold()
-        if target not in WALK_DESTINATIONS:
-            raise PlacedSessionRefused(
-                'walk mode supports only l10_1/l10_2/l2_1/l2_2_1/l1_1/l1_2/l1_3, not %s'
-                % target)
         if not isinstance(script_name, str) or not script_name:
             raise PlacedSessionRefused(
                 'walk travel needs the exact packaged script token')
+        if not walk_target_supported(self.level, script_name, target):
+            raise PlacedSessionRefused(
+                'walk mode supports only l10_1/l10_2/l2_1/l2_2_1/l1_1/l1_2/l1_3 '
+                'and the admitted l10_1 tg_exit_L10_5.scr edge, not %s'
+                % target)
         from scene_render import Player, PERSON_UNIT
         from travel import destination_entry_point, load_destination_scene
         edge = self._travel_edge(target, script_name)

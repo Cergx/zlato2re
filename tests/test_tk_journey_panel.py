@@ -4252,6 +4252,195 @@ class TestTkJourneyPanel(unittest.TestCase):
                              {'L12_Colonel_povtor': 1.0})
             stage('scalar1_owner')
             shot('02-scalar1-owner')
+            mode = os.environ.get('C331_MODE')
+            if mode:
+                l102_row = next(row for row in created[0].exit_rows()
+                                if row['target'] == 'L10_2')
+                self.assertTrue(l102_row['executable'])
+                self.assertEqual(l102_row['script'], 'tg_exit_L10_2.scr')
+                combo = select_exit('tg_exit_L10_5.scr')
+                l105_row = next(row for row in created[0].exit_rows()
+                                if row['target'] == 'L10_5')
+                self.assertEqual(l105_row['script'], 'tg_exit_L10_5.scr')
+                self.assertEqual(l105_row['entry_token'], 'L10_5_e_L10_1')
+                before_take = snapshot()
+                before_owner = sorted([row['reference'], row['amount']]
+                                      for row in created[0]._inventory_rows())
+                before_committed = dict(created[0].committed)
+                before_photo = panel.winfo_children()[0].image
+                before_choices = [child.winfo_id() for child in choices()]
+                artifact = {
+                    'mode': mode,
+                    'l10_5_support': l105_row['support'],
+                    'l10_5_point': l105_row['point'],
+                    'l10_5_entry': l105_row['exit_position']
+                                  if 'exit_position' in l105_row
+                                  else l105_row.get('entry_position'),
+                    'l10_2_control_executable': l102_row['executable'],
+                    'owner_before': before_owner,
+                    'committed_before': before_committed,
+                }
+                if mode == 'prefix':
+                    act('Take selected exit')
+                    self.assertIn('selected exit is unsupported: unsupported-target',
+                                  status())
+                    self.assertEqual(created[0].level, 'l10_1')
+                    self.assertEqual(snapshot(), before_take)
+                    artifact['prefix_status'] = status()
+                    with open(os.path.join(out_dir, 'c331-l10_5.json'), 'w',
+                              encoding='utf-8') as stream:
+                        json.dump(artifact, stream, ensure_ascii=False,
+                                  sort_keys=True, indent=2)
+                        stream.write('\n')
+                    panel.destroy()
+                    root.destroy()
+                    return
+                self.assertTrue(l105_row['executable'])
+                import placed_terminal as _placed_terminal
+                self.assertIn(('l10_1', 'tg_exit_L10_5.scr', 'l10_5'),
+                              _placed_terminal.WALK_EDGE_DESTINATIONS)
+                self.assertNotIn('l10_5', _placed_terminal.WALK_DESTINATIONS)
+                try:
+                    combo = select_exit('tg_exit_L10_5.scr')
+                    row = next(row for row in created[0].exit_rows()
+                               if row['target'] == 'L10_5')
+                    self.assertTrue(row['executable'])
+                    self.assertEqual(row['entry_token'], 'L10_5_e_L10_1')
+                    before_take = snapshot()
+                    before_photo = panel.winfo_children()[0].image
+                    before_choices = [child.winfo_id() for child in choices()]
+                    selection = {
+                        'values': tuple(str(value) for value in combo['values']),
+                        'index': combo.current(), 'value': combo.get(),
+                        'choice': getattr(panel, 'journey_exit_choice', None)}
+                    real_player_init = scene_render.Player.__init__
+
+                    def fail_destination(player_self, *args, **kwargs):
+                        real_player_init(player_self, *args, **kwargs)
+                        if player_self.scene.name.casefold() == 'l10_5':
+                            scene_render.Player.__init__ = real_player_init
+                            raise OSError('injected C331 destination failure')
+
+                    scene_render.Player.__init__ = fail_destination
+                    try:
+                        act('Take selected exit')
+                    finally:
+                        scene_render.Player.__init__ = real_player_init
+                    self.assertIn('injected C331 destination failure', status())
+                    self.assertEqual(created[0].level, 'l10_1')
+                    self.assertEqual(snapshot(), before_take)
+                    self.assertEqual(tuple(combo['values']), selection['values'])
+                    self.assertEqual(combo.current(), selection['index'])
+                    self.assertEqual(combo.get(), selection['value'])
+                    self.assertEqual(getattr(panel, 'journey_exit_choice', None),
+                                     selection['choice'])
+                    self.assertIs(panel.winfo_children()[0].image, before_photo)
+                    self.assertEqual([child.winfo_id() for child in choices()],
+                                     before_choices)
+                    artifact['refusal_status'] = status()
+                    shot('03-l10_5-refused')
+                    act('Take selected exit')
+                    deadline = time.monotonic() + 90.0
+                    while (time.monotonic() < deadline
+                           and created[0].level != 'l10_5'):
+                        panel.update()
+                        time.sleep(0.02)
+                    self.assertEqual(created[0].level, 'l10_5')
+                    self.assertEqual(created[0].entry_point['name'],
+                                     'L10_5_e_L10_1')
+                    self.assertEqual([created[0].walker.x, created[0].walker.y],
+                                     [1086, 1138])
+                    self.assertEqual(created[0].entry_point['x'], 90)
+                    self.assertEqual(created[0].entry_point['y'], 126)
+                    self.assertEqual(created[0].entry_point['direction'], 0)
+                    self.assertEqual(getattr(panel, 'journey_marker_level',
+                                             None), 'l10_5')
+                    arrival_owner = sorted(
+                        [entry['reference'], entry['amount']]
+                        for entry in created[0]._inventory_rows())
+                    self.assertEqual(arrival_owner, before_owner)
+                    self.assertEqual(created[0].committed, before_committed)
+                    arrival_xy = [created[0].walker.x, created[0].walker.y]
+                    shot('04-l10_5-arrival')
+                    stage('l10_5_arrival')
+
+                    # Ordinary blank map click to a nearby reachable cell.
+                    label = panel.winfo_children()[0]
+                    image = label.image
+                    ox = max(0, (label.winfo_width() - image.width()) // 2)
+                    oy = max(0, (label.winfo_height() - image.height()) // 2)
+                    boxes = [item['box'] for item in panel.journey_markers]
+                    labels = [item['label_box']
+                              for item in panel.journey_markers]
+                    chosen = None
+                    for distance in (3, 4, 5, 2, 6, 8):
+                        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                            tx = created[0].walker.x + dx * 12 * distance
+                            ty = created[0].walker.y + dy * 12 * distance
+                            if created[0].walker.blocked(tx, ty):
+                                continue
+                            ix = ((tx // 12) * 12 + 6) // 5
+                            iy = ((ty // 9) * 9 + 4) // 5
+                            if not (0 <= ix < image.width()
+                                    and 0 <= iy < image.height()):
+                                continue
+                            if any(b[0] <= ix <= b[2] and b[1] <= iy <= b[3]
+                                   for b in boxes + labels):
+                                continue
+                            chosen = (ix, iy, tx, ty)
+                            break
+                        if chosen:
+                            break
+                    self.assertIsNotNone(chosen)
+                    ix, iy, tx, ty = chosen
+                    gate('before C331 l10_5 ground click')
+                    label.event_generate('<Button-1>', x=ox + ix, y=oy + iy)
+                    panel.update()
+                    token = getattr(panel, 'journey_motion', None)
+                    self.assertIsNotNone(token)
+                    self.assertEqual(token['kind'], 'ground')
+                    deadline = time.monotonic() + 120.0
+                    while (time.monotonic() < deadline
+                           and token.get('state') != 'REACHED'):
+                        panel.update()
+                        time.sleep(0.02)
+                    self.assertEqual(token['state'], 'REACHED')
+                    final_xy = [created[0].walker.x, created[0].walker.y]
+                    self.assertEqual(final_xy, token['endpoint'])
+                    self.assertNotEqual(final_xy, arrival_xy)
+                    self.assertEqual(created[0].level, 'l10_5')
+                    self.assertEqual(
+                        [event for event in token['events']
+                         if event.get('event') == 'exit_handoff'], [])
+                    after_walk_owner = sorted(
+                        [entry['reference'], entry['amount']]
+                        for entry in created[0]._inventory_rows())
+                    self.assertEqual(after_walk_owner, before_owner)
+                    self.assertEqual(created[0].committed, before_committed)
+                    shot('05-l10_5-walked')
+                    stage('l10_5_walked')
+                    artifact.update({
+                        'refusal_source_unchanged': True,
+                        'selection_after_refusal': selection,
+                        'arrival_entry': 'L10_5_e_L10_1',
+                        'arrival_xy': arrival_xy,
+                        'walk_endpoint': final_xy,
+                        'walk_steps': len(token['steps']),
+                        'owner_after': after_walk_owner,
+                        'committed_after': dict(created[0].committed),
+                        'marker_level': getattr(panel, 'journey_marker_level',
+                                                None),
+                    })
+                    with open(os.path.join(out_dir, 'c331-l10_5.json'), 'w',
+                              encoding='utf-8') as stream:
+                        json.dump(artifact, stream, ensure_ascii=False,
+                                  sort_keys=True, indent=2)
+                        stream.write('\n')
+                finally:
+                    pass
+                panel.destroy()
+                root.destroy()
+                return
             select_exit('tg_exit_L10_2.scr')
             act('Take selected exit')
             self.assertEqual(created[0].level, 'l10_2')

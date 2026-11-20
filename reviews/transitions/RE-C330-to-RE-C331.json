@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C330-to-RE-C331",
+  "closed_cycle": "RE-C330",
+  "next_cycle": "RE-C331",
+  "decision": "close_blocked",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C330.md",
+  "review_sha256": "3a19a236fbaacea6ee234a1814ed7d6e96c781dc0832ae856a03c680722d8980",
+  "next_plan_sha256": "024cbb662606dc080b8becd767768c1eb9c742ef7d4b4e6063c499be36c6c8c8",
+  "global_plan_sha256": "ae27f96ded0965c0b0c33c557b8bbe954846f7c18b32248a6b40b40002cc2148",
+  "user_actions_sha256": "0ff6eea3e4e2297100efedfcd6494628067e150959236705d45384a0939d8bf3",
+  "reports_sha256": "b3b0fcc6624445679a3e3a109cef20fcc433af92d4896cfd3028792e93b20827",
+  "history_sha256": "704308ce12c1d19ed36d2e7205ca417737b8ce821c5260b1fce39bdbccec430a",
+  "reporter_inputs_sha256": "9d0489e26dc823b7205388d7a56c8fa753ae6fa6ed532d38cfd4e03bf9449337",
+  "closure_path": "reviews/archive/RE-C330/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C330/task-plan-r1.md",
+      "sha256": "ffe0dc124747c510f8024f5189bdbd5f70201ec50192a4ff71a696df3f7a3cc1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C330/iteration-reports.md",
+      "sha256": "f82334baeb1d2820f4561d266776aca167657e4401bcabe2b38b2db2a2dc4157"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C330/closure.json",
+      "sha256": "dd7ebcbe4275bad135325bac4f93eef5ccd64c0be3701df9221136690c216e26"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "reporter_inputs_path": "reviews/archive/RE-C330/reporter-inputs.json",
+  "iteration_range": [
+    2209,
+    2209
+  ],
+  "preserved_iterations": [
+    2209
+  ],
+  "next_iteration": 2210,
+  "next_review_by": 2213,
+  "successor_N": 4,
+  "application": "Default verifies specialist execution and the transition, aligns factual STATE, activates C331, then dispatches and acknowledges one verified C330 reporter using fresh parent-clock recorded_utc before begin 2210."
+}
