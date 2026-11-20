@@ -1,0 +1,33 @@
+{
+ "iteration": 2199,
+ "cycle_id": "RE-C324",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T17:33:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2199
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "files": [
+  "replay/input_play.py",
+  "replay/placed_terminal.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "walk_load_journey_position, walk_load_guardian_position and walk_load_returned_journey_position accept the caller's selected payload; the forward loader delegates the same payload to the returned installer. Held journey_load and graphical open_journey_panel pass the one payload for forward/guardian/returned profiles; path-only callers still read once. No cache or format change.",
+ "observed": {
+  "returned_prefix": "Old product selected returned A L1_2_e_L1_1, first real read A then replacement valid returned B with entry L1_2_e_L1_3; startup reread B and opened no panel (panel_count0; session remained l1_3 3354,643). c324-prefix.json SHA1c653aca781814fca7910b456e2323a22b9283da49dfde4e299893c6e6356b47.",
+  "returned_fixed": "Fixed startup used one read and installed A: panel l1_2, entry L1_2_e_L1_1 [312,302], XY3750,2722, pageNone, marker l1_2, field path. c324-returned.json SHA5875a21608d4b993fbcf22e08602c97f5f1fb978b170a981632a096565ec633e.",
+  "separate": "A second startup selected replacement B and refused it (panel_count0), so payload was not reused between actions. c324-refusal.json SHA1c653aca781814fca7910b456e2323a22b9283da49dfde4e299893c6e6356b47."
+ },
+ "tests": {
+  "returned_snapshot": "OK wall14.7s"
+ },
+ "acceptance": {
+  "1": "returned old replacement produced actual no-panel/refusal; forward and guardian old replacements not exercised; no earned A/B positions",
+  "2": "returned fixed one-read install and separate B refusal; forward/guardian fixed installs not exercised",
+  "3": "returned page-free entry/XY/marker/field checked; forward Priest/guardian-return/onward chapter play not exercised"
+ },
+ "limits": [
+  "PORT_ONLY; generated gated Tk; only returned chapter exercised with hash-pinned prior artifacts; forward/guardian and onward chapter play incomplete; no new progression, native/captured or world-save claim; optimization UNMEASURED."
+ ]
+}

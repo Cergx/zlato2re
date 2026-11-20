@@ -1677,11 +1677,12 @@ class PlacedTerminalSession(PlacedSession):
             items_pak=items, sdb_pak=sdb,
             requests=self.quest_requests, diary=diary)
 
-    def walk_load_guardian_position(self, path):
+    def walk_load_guardian_position(self, path, payload=None):
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')
-        payload = placed_checkpoint.read_payload(path)
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
         stored = placed_checkpoint.read_guardian_walk_identity(payload)
         expected = self._guardian_walk_identity(stored['identity'])
         identity = dict(expected)
@@ -2053,12 +2054,13 @@ class PlacedTerminalSession(PlacedSession):
         self.delivery = DialogueDelivery(self.delivery.generation, False)
         return committed
 
-    def walk_load_returned_journey_position(self, path):
+    def walk_load_returned_journey_position(self, path, payload=None):
         """Decode the earned L1_2_e_L1_1 return and install it."""
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')
-        payload = placed_checkpoint.read_payload(path)
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
         stored = placed_checkpoint.read_returned_journey_identity(payload)
         stored_identity = stored['identity']
         expected = self._journey_walk_identity(stored_identity)
@@ -2162,15 +2164,17 @@ class PlacedTerminalSession(PlacedSession):
         self._journey_origin_start = tuple(stored_origin['start'])
         return committed
 
-    def walk_load_journey_position(self, path):
+    def walk_load_journey_position(self, path, payload=None):
         """Decode schema16 and install exact destination only after preparation."""
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')
-        payload = placed_checkpoint.read_payload(path)
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
         if (placed_checkpoint.document_profile(payload)
                 == placed_checkpoint.RETURNED_JOURNEY_PROFILE):
-            return self.walk_load_returned_journey_position(path)
+            return self.walk_load_returned_journey_position(
+                path, payload=payload)
         stored = placed_checkpoint.read_journey_walk_identity(payload)
         stored_identity = stored['identity']
         expected = self._journey_walk_identity(stored_identity)

@@ -7449,7 +7449,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if profile == FAREWELL_WALK_PROFILE:
                 session.walk_load_position(path, payload=payload)
             elif profile == GUARDIAN_WALK_PROFILE:
-                session.walk_load_guardian_position(path)
+                session.walk_load_guardian_position(path, payload=payload)
             elif profile == PAID_L10_PROFILE:
                 session.walk_load_paid_l10_position(path, payload=payload)
             elif profile == WALKER_COMPANION_PROFILE:
@@ -7457,9 +7457,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             elif profile == RETURNED_COMMANDER_PROFILE:
                 session.walk_load_returned_commander_position(path)
             elif profile == RETURNED_JOURNEY_PROFILE:
-                session.walk_load_returned_journey_position(path)
+                session.walk_load_returned_journey_position(
+                    path, payload=payload)
             else:
-                session.walk_load_journey_position(path)
+                session.walk_load_journey_position(path, payload=payload)
             journey_panel['ground_goal'] = None
             journey_panel['window'].ground_goal = None
             prepare_journey_panel()
@@ -7519,7 +7520,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     session.walk_load_position(journey_resume_path,
                                                payload=payload)
                 elif profile == GUARDIAN_WALK_PROFILE:
-                    session.walk_load_guardian_position(journey_resume_path)
+                    session.walk_load_guardian_position(
+                        journey_resume_path, payload=payload)
                 elif profile == PAID_L10_PROFILE:
                     session.walk_load_paid_l10_position(
                         journey_resume_path, payload=payload)
@@ -7531,9 +7533,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         journey_resume_path, startup=True)
                 elif profile == RETURNED_JOURNEY_PROFILE:
                     session.walk_load_returned_journey_position(
-                        journey_resume_path)
+                        journey_resume_path, payload=payload)
                 else:
-                    session.walk_load_journey_position(journey_resume_path)
+                    session.walk_load_journey_position(
+                        journey_resume_path, payload=payload)
         except Exception as exc:
             set_port_status('Calculated journey refused: %s' % exc)
             return

@@ -17157,6 +17157,177 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                        'fresh_xy': b_xy}, stream,
                       ensure_ascii=False, sort_keys=True, indent=2)
             stream.write('\n')
+    def test_zzzzzzzzzzzzzz_c324_returned_snapshot(self):
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+
+        _probe_gate(self, 'before C324 returned snapshot')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        source_a = ('runs/c255-acq-20261118T163802Z-22420-771800/'
+                    'save-shots/c296-returned.journey')
+        source_b = ('runs/c255-acq-20261118T163802Z-22420-771800/'
+                    'save-shots/c296-wrong.journey')
+        self.assertTrue(os.path.exists(source_a), source_a)
+        self.assertTrue(os.path.exists(source_b), source_b)
+        path = os.path.join(out_dir, 'c324-returned.journey')
+        with open(source_a, 'rb') as stream:
+            a_bytes = stream.read()
+        with open(source_b, 'rb') as stream:
+            b_bytes = stream.read()
+        self.assertEqual(placed_checkpoint.document_profile(a_bytes),
+                         placed_checkpoint.RETURNED_JOURNEY_PROFILE)
+        self.assertEqual(placed_checkpoint.document_profile(b_bytes),
+                         placed_checkpoint.RETURNED_JOURNEY_PROFILE)
+        with open(path, 'wb') as stream:
+            stream.write(a_bytes)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C324 resumed journey button')
+            button = find_button(root, 'Open calculated journey')
+            self.assertIsNotNone(button)
+            button.invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            result = {
+                'panel_count': len(tops),
+                'level': created[0].level if created else None,
+                'entry': dict(created[0].entry_point or {}) if created else {},
+                'xy': ([created[0].walker.x, created[0].walker.y]
+                       if created else None),
+                'page': None if not created or created[0].view is None
+                else created[0].view['phrase_key'],
+            }
+            if os.environ.get('C324_PREFIX') == '1':
+                with open(os.path.join(out_dir, 'c324-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(result, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                if tops:
+                    tops[0].destroy()
+                root.destroy()
+                return
+            if not tops:
+                with open(os.path.join(out_dir, 'c324-refusal.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(result, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                root.destroy()
+                return
+            panel = tops[0]
+            panel.test_hooks['audio_backend'] = None
+            result['marker'] = panel.journey_marker_level
+
+            def entries(widget):
+                found = []
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'Entry':
+                        found.append(child)
+                    found.extend(entries(child))
+                return found
+            result['path'] = entries(panel)[0].get()
+            with open(os.path.join(out_dir, 'c324-returned.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(result, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        real_read = placed_checkpoint.read_payload
+        reads = []
+
+        def replace_after_first(target):
+            payload = real_read(target)
+            reads.append([os.fspath(target), len(payload)])
+            if len(reads) == 1:
+                with open(path, 'wb') as stream:
+                    stream.write(b_bytes)
+            return payload
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        original = tkinter.Tk.mainloop
+        placed_checkpoint.read_payload = replace_after_first
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.main([
+                            '--play', 'l1_3',
+                            '--resume-checkpoint', path])
+        finally:
+            placed_checkpoint.read_payload = real_read
+            tkinter.Tk.mainloop = original
+        if os.environ.get('C324_PREFIX') == '1':
+            return
+        self.assertEqual(len(reads), 1, reads)
+        with open(os.path.join(out_dir, 'c324-returned.json'), encoding='utf-8') as stream:
+            result = json.load(stream)
+        self.assertEqual(result['panel_count'], 1)
+        self.assertEqual(result['level'], 'l1_2')
+        self.assertEqual(result['entry']['name'], 'L1_2_e_L1_1')
+        self.assertEqual(result['xy'], [3750, 2722])
+        self.assertIsNone(result['page'])
+        self.assertEqual(result['marker'], 'l1_2')
+        self.assertEqual(result['path'], path)
+        self.assertEqual(os.path.getsize(path), len(b_bytes))
+
+        # A separate invocation selects the replacement B and refuses its
+        # wrong returned entry; it does not reuse the first action's payload.
+        created.clear()
+        with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                               side_effect=fake_mainloop):
+            with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                with mock.patch.object(placed_terminal,
+                                       'PlacedTerminalSession',
+                                       side_effect=capture):
+                    input_play.main([
+                        '--play', 'l1_3',
+                        '--resume-checkpoint', path])
+        with open(os.path.join(out_dir, 'c324-refusal.json'), encoding='utf-8') as stream:
+            refused = json.load(stream)
+        self.assertEqual(refused['panel_count'], 0)
 class TestJourneyExitPlanner(unittest.TestCase):
     def _session(self, blocked, x=0, y=0):
         from placed_session import PlacedSession
