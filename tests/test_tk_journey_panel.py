@@ -13045,5 +13045,426 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                                   'roots': 0, 'state': 0, 'toplevel': 0})
 
 
+    def test_zzzzzzzzzzzzzz_c314_bounded_exit_planning(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageTk
+        from pak_reader import Pak
+        from scene_render import load_scene, Player
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C314_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C314_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C314 bounded exit planning')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        def exposed_point(panel, item):
+            box = item['box']
+            others = [other['box'] for other in panel.journey_markers
+                      if other is not item]
+            for px in range(box[0], box[2] + 1):
+                for py in range(box[1], box[3] + 1):
+                    if not any(other[0] <= px <= other[2]
+                               and other[1] <= py <= other[3]
+                               for other in others):
+                        return px, py
+            return (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+
+        def anchors_for(session, row):
+            point = list(row['point'])
+            base_x = point[0] - ((point[0] - session.walker.x % Player.STEP)
+                                 % Player.STEP)
+            base_y = point[1] - ((point[1] - session.walker.y % Player.STEP)
+                                 % Player.STEP)
+            anchors = []
+            for dx in range(-40, 41):
+                for dy in range(-40, 41):
+                    cx = base_x + dx * Player.STEP
+                    cy = base_y + dy * Player.STEP
+                    if (cx < 0 or cy < 0
+                            or cx >= session.walk_scene.width
+                            or cy >= session.walk_scene.height):
+                        continue
+                    anchors.append((abs(cx - point[0])
+                                    + abs(cy - point[1]), cx, cy))
+            return point, [row[1:] for row in sorted(anchors)]
+
+        def legacy_plan(session, row):
+            point, anchors = anchors_for(session, row)
+            calls = 0
+            started = time.perf_counter()
+            for candidate_x, candidate_y in anchors:
+                if session.walker.blocked(candidate_x, candidate_y):
+                    continue
+                calls += 1
+                try:
+                    plan = session._walk_plan_goal(
+                        lambda px, py, cx=candidate_x, cy=candidate_y:
+                        (px, py) == (cx, cy),
+                        'exit:%s' % row['target'],
+                        (candidate_x // 12, candidate_y // 9))
+                except Exception:
+                    continue
+                return {'plan': plan, 'calls': calls,
+                        'seconds': time.perf_counter() - started,
+                        'point': point}
+            return {'plan': None, 'calls': calls,
+                    'seconds': time.perf_counter() - started, 'point': point}
+
+        def new_plan(session, row):
+            _point, anchors = anchors_for(session, row)
+            started = time.perf_counter()
+            try:
+                plan = session._walk_plan_candidates(
+                    anchors, 'exit:%s' % row['target'])
+                return {'plan': plan, 'error': None,
+                        'seconds': time.perf_counter() - started}
+            except Exception as exc:
+                return {'plan': None, 'error': str(exc),
+                        'seconds': time.perf_counter() - started}
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C314 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def wait_level(level, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while (time.monotonic() < deadline
+                       and created[0].level != level):
+                    panel.update()
+                    time.sleep(0.02)
+                if created[0].level != level:
+                    self.fail('level %r not reached: %r'
+                              % (level, status()))
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C314 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def click_marker(item):
+                label = panel.winfo_children()[0]
+                ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+                oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+                px, py = exposed_point(panel, item)
+                gate('before C314 marker click')
+                label.event_generate('<Button-1>', x=ox + px, y=oy + py)
+                panel.update()
+
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            gate('before C314 l1_2 selection')
+            _choose_exit(panel, 'tg_exit_L1_1.scr')
+            row = next(row for row in created[0].exit_rows()
+                       if row['script'] == 'tg_exit_L1_1.scr'
+                       and row['target'] == 'L1_1'
+                       and row['entry_token'] == 'L1_1_e_L1_2')
+            legacy = legacy_plan(created[0], row)
+            self.assertIsNotNone(legacy['plan'])
+            direct = new_plan(created[0], row)
+            self.assertIsNotNone(direct['plan'])
+            self.assertEqual(direct['plan']['search_invocations'], 1)
+            self.assertEqual(direct['plan']['endpoint'],
+                             list(legacy['plan']['endpoint']))
+            self.assertEqual(direct['plan']['runs'],
+                             [list(run) for run in legacy['plan']['runs']])
+            direct_warm = new_plan(created[0], row)
+            self.assertEqual(direct_warm['plan']['endpoint'],
+                             list(legacy['plan']['endpoint']))
+            source_progress = progress()
+            source_xy = [created[0].walker.x, created[0].walker.y]
+            l12_marker = next(item for item in panel.journey_markers
+                              if item.get('kind') == 'exit'
+                              and item.get('script') == 'tg_exit_L1_1.scr')
+            click_marker(l12_marker)
+            motion = panel.journey_motion
+            self.assertIsNotNone(motion)
+            self.assertEqual(motion['endpoint'],
+                             list(direct['plan']['endpoint']))
+            self.assertEqual(motion['runs'],
+                             [list(run) for run in direct['plan']['runs']])
+            self.assertEqual(motion['source'],
+                             list(direct['plan']['source']))
+            moving_deadline = time.monotonic() + 30.0
+            while (time.monotonic() < moving_deadline
+                   and motion['state'] != 'MOVING'):
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(motion['state'], 'MOVING')
+            step_deadline = time.monotonic() + 30.0
+            while time.monotonic() < step_deadline and motion['index'] < 1:
+                panel.update()
+                time.sleep(0.02)
+            self.assertGreater(motion['index'], 0)
+            wait_level('l1_1')
+            l12_destination_level = created[0].level
+            handoffs = [event for event in motion['events']
+                        if event['event'] == 'exit_handoff']
+            self.assertEqual(len(handoffs), 1)
+            arrival = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(arrival.get(key),
+                                 source_progress.get(key), key)
+            self.assertEqual(getattr(panel, 'journey_marker_level'), 'l1_1')
+            gate('before C314 guardian')
+            _choose_actor(panel, 'L1_1.P389_Crying_Guardian')
+            act('Go to selected actor')
+            wait_page(2237)
+            pick(2238)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].committed.get('CryindgGuard_povtor'),
+                             3.0)
+            bracelets = [row for row in created[0]._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+            self.assertEqual(created[0].calculated_diary.roots[0].key, 482)
+            guardian_povtor = created[0].committed.get(
+                'CryindgGuard_povtor')
+
+            # l1_3 remains unsupported; distinguish its checked no-route or
+            # budget outcome and retain the selected choice on refusal.
+            gate('before C314 restart')
+            act('Restart')
+            wait_level('l1_3')
+            gate('before C314 l1_3 selection')
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            l13_row = next(row for row in created[0].exit_rows()
+                           if row['script'] == 'tg_exit_L1_2.scr'
+                           and row['target'] == 'L1_2'
+                           and row['entry_token'] == 'L1_2_e_L1_3')
+            l13_legacy = legacy_plan(created[0], l13_row)
+            self.assertIsNone(l13_legacy['plan'])
+            l13_direct = new_plan(created[0], l13_row)
+            self.assertIsNone(l13_direct['plan'])
+            l13_legacy_warm = legacy_plan(created[0], l13_row)
+            self.assertIsNone(l13_legacy_warm['plan'])
+            l13_direct_warm = new_plan(created[0], l13_row)
+            self.assertIsNone(l13_direct_warm['plan'])
+            self.assertTrue(
+                'no cardinal route' in l13_direct['error']
+                or '65536-anchor limit' in l13_direct['error'],
+                l13_direct['error'])
+            l13_choice = getattr(panel, 'journey_exit_choice', None)
+            l13_xy = [created[0].walker.x, created[0].walker.y]
+            l13_motion = getattr(panel, 'journey_motion', None)
+            gate('before C314 l1_3 approach')
+            act('Approach selected exit')
+            l13_status = status()
+            self.assertIn('Journey exit approach refused', l13_status)
+            if 'no cardinal route' in l13_direct['error']:
+                self.assertIn('no cardinal route', l13_status)
+            else:
+                self.assertIn('65536-anchor limit', l13_status)
+            self.assertEqual(created[0].level, 'l1_3')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             l13_xy)
+            self.assertEqual(getattr(panel, 'journey_exit_choice'),
+                             l13_choice)
+            self.assertIs(getattr(panel, 'journey_motion', None), l13_motion)
+            self.assertIsNone(created[0].view)
+
+            artifact = {
+                'l12_legacy_calls': legacy['calls'],
+                'l12_legacy_seconds': legacy['seconds'],
+                'l12_new_invocations': direct['plan']['search_invocations'],
+                'l12_new_expansions': direct['plan']['search_expansions'],
+                'l12_new_limit_reached': direct['plan'][
+                    'search_limit_reached'],
+                'l12_new_seconds': direct['seconds'],
+                'l12_new_warm_seconds': direct_warm['seconds'],
+                'l12_same_endpoint': direct['plan']['endpoint']
+                == list(legacy['plan']['endpoint']),
+                'l12_same_runs': direct['plan']['runs']
+                == [list(run) for run in legacy['plan']['runs']],
+                'l12_positive_steps': motion['index'] > 0,
+                'l12_handoffs': len(handoffs),
+                'l12_destination_level': l12_destination_level,
+                'guardian_page': 2237,
+                'guardian_reply': 2238,
+                'guardian_povtor': guardian_povtor,
+                'l13_legacy_calls': l13_legacy['calls'],
+                'l13_legacy_seconds': l13_legacy['seconds'],
+                'l13_legacy_warm_calls': l13_legacy_warm['calls'],
+                'l13_legacy_warm_seconds': l13_legacy_warm['seconds'],
+                'l13_new_warm_seconds': l13_direct_warm['seconds'],
+                'l13_new_error': l13_direct['error'],
+                'l13_new_seconds': l13_direct['seconds'],
+                'l13_refusal_status': l13_status,
+                'l13_choice_retained': True,
+                'l13_no_motion': True,
+                'earned_progress_preserved': True,
+            }
+            with open(os.path.join(out_dir, 'c314-bounded-plan.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
+class TestJourneyExitPlanner(unittest.TestCase):
+    def _session(self, blocked, x=0, y=0):
+        from placed_session import PlacedSession
+
+        class Walker:
+            pass
+        walker = Walker()
+        walker.x, walker.y = x, y
+        walker.blocked = blocked
+
+        class Session(PlacedSession):
+            view = None
+            level = 'l1_2'
+        session = Session()
+        session.walker = walker
+        return session
+
+    def test_best_ranked_single_traversal(self):
+        from placed_session import PlacedSessionRefused
+        from placed_terminal import PlacedTerminalSession
+        from scene_render import Player
+
+        open_session = self._session(lambda x, y: False)
+        plan = PlacedTerminalSession._walk_plan_candidates(
+            open_session, [(0, 48), (0, 12)], 'exit:test')
+        self.assertEqual(plan['endpoint'], [0, 48])
+        self.assertEqual(plan['search_invocations'], 1)
+        self.assertEqual(plan['search_best_rank'], 0)
+        self.assertEqual([item[0] for item in plan['search_reached']], [1, 0])
+        self.assertEqual(plan['runs'], [[0, 1, 4]])
+        self.assertFalse(plan['search_limit_reached'])
+
+        bounded = self._session(
+            lambda x, y: not (0 <= x <= 24 and 0 <= y <= 24))
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            PlacedTerminalSession._walk_plan_candidates(
+                bounded, [(0, 48)], 'exit:test')
+        self.assertIn('no cardinal route', str(caught.exception))
+
+        unbounded = self._session(lambda x, y: False)
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            PlacedTerminalSession._walk_plan_candidates(
+                unbounded, [(0, 65536 * Player.STEP)], 'exit:test')
+        self.assertIn('65536-anchor limit', str(caught.exception))
+
+        def failing_blocked(x, y):
+            if (x, y) == (Player.STEP, 0):
+                raise OSError('injected C314 source read failure')
+            return False
+        failing = self._session(failing_blocked)
+        with self.assertRaises(OSError):
+            PlacedTerminalSession._walk_plan_candidates(
+                failing, [(0, 48)], 'exit:test')
+
+
 if __name__ == '__main__':
     unittest.main()

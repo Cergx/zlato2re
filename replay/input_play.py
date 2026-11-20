@@ -6384,9 +6384,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                              % Player.STEP)
         base_y = point[1] - ((point[1] - session.walker.y % Player.STEP)
                              % Player.STEP)
-        plan = None
-        x = y = None
-        cell = None
         candidates = []
         for dx in range(-40, 41):
             for dy in range(-40, 41):
@@ -6397,21 +6394,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     continue
                 candidates.append((abs(cx - point[0]) + abs(cy - point[1]),
                                    cx, cy))
-        for _distance, candidate_x, candidate_y in sorted(candidates):
-                if session.walker.blocked(candidate_x, candidate_y):
-                    continue
-                candidate_cell = (candidate_x // 12, candidate_y // 9)
-                try:
-                    plan = session._walk_plan_goal(
-                        lambda px, py, cx=candidate_x, cy=candidate_y:
-                        (px, py) == (cx, cy),
-                        'exit:%s' % row['target'], candidate_cell)
-                except Exception:
-                    continue
-                x, y, cell = candidate_x, candidate_y, candidate_cell
-                break
-        if plan is None:
-            raise ValueError('no reachable supported exit approach endpoint')
+        anchors = [(cx, cy) for _distance, cx, cy in sorted(candidates)]
+        plan = session._walk_plan_candidates(
+            anchors, 'exit:%s' % row['target'],
+            (point[0] // 12, point[1] // 9))
+        x, y = plan['endpoint']
+        cell = (x // 12, y // 9)
         steps = []
         for dx, dy, count in plan['runs']:
             steps.extend([(dx, dy)] * count)

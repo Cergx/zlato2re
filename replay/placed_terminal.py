@@ -2311,6 +2311,87 @@ class PlacedTerminalSession(PlacedSession):
                 'packaged': packaged, 'endpoint': end, 'steps': len(steps),
                 'runs': runs}
 
+    def _walk_plan_candidates(self, candidates, label, packaged=None):
+        """One bounded cardinal traversal selecting the best ranked anchor."""
+        if self.view is not None:
+            raise PlacedSessionRefused('cannot route while a page is open; dismiss it first')
+        from collections import deque
+        from scene_render import Player
+        anchors = {}
+        for rank, (cx, cy) in enumerate(candidates):
+            anchors.setdefault((int(cx), int(cy)), rank)
+        sx, sy = self.walker.x, self.walker.y
+        if self.walker.blocked(sx, sy):
+            raise PlacedSessionRefused('the current player anchor is blocked')
+        start = (sx, sy)
+        parent = {start: None}
+        reached = []
+
+        def note(node):
+            rank = anchors.get(node)
+            if rank is not None:
+                reached.append((rank, node[0], node[1]))
+                return rank
+            return None
+
+        note(start)
+        queue = deque([start])
+        limit = False
+        best_rank = reached[0][0] if reached else None
+        while queue and best_rank != 0:
+            x, y = queue.popleft()
+            stop = False
+            for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+                nxt = (x + dx * Player.STEP, y + dy * Player.STEP)
+                if nxt in parent:
+                    continue
+                if len(parent) >= 65536:
+                    limit = True
+                    stop = True
+                    break
+                if self.walker.blocked(*nxt):
+                    continue
+                parent[nxt] = (x, y)
+                rank = note(nxt)
+                if rank is not None and (best_rank is None or rank < best_rank):
+                    best_rank = rank
+                    if rank == 0:
+                        stop = True
+                        break
+                queue.append(nxt)
+            if stop:
+                break
+        if not reached:
+            if limit:
+                raise PlacedSessionRefused(
+                    'route search reached the 65536-anchor limit; not proven impossible')
+            raise PlacedSessionRefused(
+                'no cardinal route to %s under the current footprint' % label)
+        best_rank, end_x, end_y = min(reached)
+        steps = []
+        node = (end_x, end_y)
+        while parent[node] is not None:
+            px, py = parent[node]
+            steps.append(((node[0] - px) // Player.STEP,
+                          (node[1] - py) // Player.STEP))
+            node = (px, py)
+        steps.reverse()
+        runs = []
+        for dx, dy in steps:
+            if runs and runs[-1][0] == dx and runs[-1][1] == dy:
+                runs[-1][2] += 1
+            else:
+                runs.append([dx, dy, 1])
+        return {'level': self.level, 'source': start, 'speaker': label,
+                'packaged': packaged, 'endpoint': [end_x, end_y],
+                'steps': len(steps), 'runs': runs,
+                'search_invocations': 1,
+                'search_expansions': len(parent),
+                'search_limit_reached': limit,
+                'search_candidates': len(anchors),
+                'search_best_rank': best_rank,
+                'search_reached': [list(item) for item in reached]}
+
     def walk_plan(self, speaker_id):
         """Structured bounded cardinal plan shared by route rendering and go."""
         from placed_dialogue import nearest_placed_person
