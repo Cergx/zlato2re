@@ -180,7 +180,38 @@ def main():
         result['passive_stage'] = stage()
         result['passive_page'] = result['passive'].get('page')
         act('Party')
-        result['passive_party_status'] = panel.journey_status.cget('text')
+
+        def party_text():
+            window = find(panel, lambda w: w.winfo_class() == 'Toplevel'
+                          and 'journey party' in w.title().lower())
+            if window is None:
+                raise SystemExit('no journey party window')
+
+            def text_widget(widget):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'Text':
+                        return child.get('1.0', 'end-1c')
+                    found = text_widget(child)
+                    if found is not None:
+                        return found
+                return None
+            text = text_widget(window)
+            if text is None:
+                raise SystemExit('journey party text widget missing')
+            return text
+
+        result['passive_party_status'] = party_text()
+
+        def wait_page(expected, timeout=90.0):
+            deadline = time.monotonic() + timeout
+            while time.monotonic() < deadline:
+                panel.update()
+                if (session.view is not None
+                        and session.view['phrase_key'] == expected):
+                    return
+                time.sleep(0.02)
+            raise SystemExit('page %r not reached' % (expected,))
+
         from PIL import ImageGrab
 
         def capture(path):
@@ -225,6 +256,7 @@ def main():
 
         select_actor()
         act('Go to selected actor')
+        wait_page(15090)
         result['reunion_page'] = stage()
         capture(shot_path.replace('.png', '-reunion.png'))
         pick(15088)
@@ -241,6 +273,7 @@ def main():
         capture(shot_path.replace('.png', '-restart.png'))
         select_actor()
         act('Go to selected actor')
+        wait_page(886)
         result['fresh_page'] = stage()
         pick(892)
         result['fresh_consumed'] = stage()

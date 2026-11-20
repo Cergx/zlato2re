@@ -1,0 +1,38 @@
+{
+ "iteration": 2203,
+ "cycle_id": "RE-C325",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T18:27:10Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2203
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "tests/test_tk_journey_panel.py",
+  "tests/companion_gui_reader.py"
+ ],
+ "implementation": "Party button now opens one nonmodal read-only Toplevel owned by the calculated Journey. Updates use session.party_readout/print_party only on committed panel publications and on explicit open when the signature changes. Close/destroy paths release the window; the legacy status dump was removed.",
+ "observed": {
+  "live_lifecycle": "Companion lifecycle opened the real Party window before Zemfira dialogue; earning 4391/4462/568 updated the same widget to code0/flag1. Offered 6645/900 made the same view read members (none), companions 0, retained code0 flag1 active=no and result3.0. Go 15090 reunion made it read one current Zemfira/result2.0 before 15088; 4391/4443/568 then read code1/flag1. Repeated Party kept the same window; Restart cleared code/result in that same view.",
+  "travel": "Excursion kept one Party window through l2_2_1 code0, failure-preserved outward Take, arrival l2_1 unavailable roster with retained code0 active=no, P55 trade preview, packaged return to l2_2_1 current Zemfira/code0, code1, and Restart with unset result.",
+  "lifetime": "Closing the Party view and then Restart left no party window open; Party reactivated exactly one current view; parent panel destroy disposed it without Tcl errors.",
+  "frames": "Readable party window captures: code0 0257e788…, unavailable-retained 91e80f80…, returned 502eae07…, restart 1f8fab3e…; stages.json SHA eb37208b7a659a080993511b8e6a4a34e430f3638b370426ea750903da522481.",
+  "child": "The separate persistence child read the Party Toplevel text and bounded-waited reunion/fresh pages; parent assertions passed."
+ },
+ "tests": {
+  "companion_lifecycle": "OK wall29.8s",
+  "companion_excursion": "OK wall57.7s",
+  "companion_persistence": "OK wall37.9s",
+  "migrated": "Lifecycle/excursion/persistence Party assertions now read the actual Toplevel text; stale status-dump scroll assertion removed."
+ },
+ "acceptance": {
+  "1": "real Party button/window; Zemfira code0/flag1 while dialogue status progressed; same window retained",
+  "2": "same view across offered removal (empty available roster, retained inactive code0/flag1, result3) and authored reunion (one current, result2) then code1/flag1",
+  "3": "same view reports unavailable+retained on packaged outward travel, restored current roster after reverse, Restart clears order/result in still-open view; close does not reopen on publication, reactivation one view, parent close disposes"
+ },
+ "limits": [
+  "PORT_ONLY admitted companion context; generated gated Tk and direct widget text; no native/captured parity, physical input, AI/combat or new progression rules; optimization UNMEASURED."
+ ]
+}

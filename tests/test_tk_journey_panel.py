@@ -115,6 +115,17 @@ def _journey_status(panel):
     return _journey_status(panel)
 
 
+def _wait_status(case, panel, needle, timeout=60.0):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        panel.update()
+        if needle in _journey_status(panel):
+            return
+        time.sleep(0.02)
+    case.fail('%r not reached; status=%r'
+              % (needle, _journey_status(panel)))
+
+
 def _choose_actor(panel, needle):
     def find(widget):
         for child in widget.winfo_children():
@@ -248,6 +259,56 @@ def _journal_view_text(panel):
     if text is None:
         raise AssertionError('journal text widget missing')
     return text
+
+
+def _party_window(panel):
+    import tkinter
+    for child in panel.winfo_children():
+        if child.winfo_class() != 'Toplevel':
+            continue
+        try:
+            if 'journey party' in child.title().lower():
+                return child
+        except tkinter.TclError:
+            pass
+    return None
+
+
+def _party_view_text(panel):
+    window = _party_window(panel)
+    if window is None:
+        raise AssertionError('no journey party window')
+
+    def find_text(widget):
+        for child in widget.winfo_children():
+            if child.winfo_class() == 'Text':
+                return child.get('1.0', 'end-1c')
+            found = find_text(child)
+            if found is not None:
+                return found
+        return None
+    text = find_text(window)
+    if text is None:
+        raise AssertionError('party text widget missing')
+    return text
+
+
+def _capture_party(case, panel, out_dir, name, gate):
+    from PIL import ImageGrab
+    window = _party_window(panel)
+    case.assertIsNotNone(window)
+    gate('before party capture lift %s' % name)
+    window.lift()
+    window.attributes('-topmost', True)
+    window.update_idletasks()
+    window.update()
+    time.sleep(0.15)
+    gate('before party capture %s' % name)
+    x, y = window.winfo_rootx(), window.winfo_rooty()
+    w, h = window.winfo_width(), window.winfo_height()
+    ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(
+        os.path.join(out_dir, name + '.png'))
+    window.attributes('-topmost', False)
 
 
 def _acquisition():
@@ -2711,11 +2772,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             stage('start')
             shot('01-companion-start')
             act('Party')
-            self.assertIn('1. L2_1.P143_Zemfira', status())
-            self.assertIn('companions: 1', status())
+            party_window = _party_window(panel)
+            self.assertIsNotNone(party_window)
+            party_text = _party_view_text(panel)
+            self.assertIn('1. L2_1.P143_Zemfira', party_text)
+            self.assertIn('companions: 1', party_text)
             select_actor('L2_1.P143_Zemfira')
             act('Go to selected actor')
-            self.assertIn('page=886', status())
+            _wait_status(self, panel, 'page=886')
             shot('02-zemfira-page886')
             pick(4391)
             self.assertIn('page=4394', status())
@@ -2727,9 +2791,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                              {'policies': {'L2_1.P143_Zemfira': 0},
                               'flags': {'L2_1.P143_Zemfira': 1}})
             stage('code0_flee')
-            act('Party')
-            self.assertIn('code=0', status())
-            self.assertIn('flag=1', status())
+            self.assertIs(_party_window(panel), party_window)
+            party_text = _party_view_text(panel)
+            self.assertIn('code=0', party_text)
+            self.assertIn('flag=1', party_text)
             shot('03-code0-party')
             act('Open / nearest speaker')
             self.assertIn('page=886', status())
@@ -2768,12 +2833,14 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].party.members, ())
             self.assertEqual(created[0].party_result, 3.0)
             act('Party')
-            self.assertIn('members: (none)', status())
-            self.assertIn('companions: 0', status())
-            self.assertIn('retained orders', status())
-            self.assertIn('code=0', status())
-            self.assertIn('active=no', status())
-            self.assertIn('last authored result: 3.0', status())
+            self.assertIs(_party_window(panel), party_window)
+            party_text = _party_view_text(panel)
+            self.assertIn('members: (none)', party_text)
+            self.assertIn('companions: 0', party_text)
+            self.assertIn('retained orders', party_text)
+            self.assertIn('code=0', party_text)
+            self.assertIn('active=no', party_text)
+            self.assertIn('last authored result: 3.0', party_text)
             stage('removed_empty_inactive')
             shot('05-removed-empty-inactive')
             act('Open / nearest speaker')
@@ -2782,10 +2849,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                              ('L2_1.P143_Zemfira',))
             self.assertEqual(created[0].party_result, 2.0)
             self.assertEqual(created[0].committed.get('HeroHasParty'), 2.0)
-            act('Party')
-            self.assertIn('1. L2_1.P143_Zemfira', status())
-            self.assertIn('companions: 1', status())
-            self.assertIn('last authored result: 2.0', status())
+            self.assertIs(_party_window(panel), party_window)
+            party_text = _party_view_text(panel)
+            self.assertIn('1. L2_1.P143_Zemfira', party_text)
+            self.assertIn('companions: 1', party_text)
+            self.assertIn('last authored result: 2.0', party_text)
             stage('reunion_addback_before_reply')
             shot('06-reunion-addback')
             pick(15088)
@@ -2808,10 +2876,13 @@ class TestTkJourneyPanel(unittest.TestCase):
             before_reads = snapshot()
             read_photo = panel.winfo_children()[0].image
             read_choices = [child.winfo_id() for child in choices()]
+            self.assertIs(_party_window(panel), party_window)
+            party_text = _party_view_text(panel)
+            self.assertIn('code=1', party_text)
+            self.assertIn('flag=1', party_text)
             act('Party')
-            self.assertIn('code=1', status())
-            self.assertIn('flag=1', status())
-            act('Party')
+            self.assertIs(_party_window(panel), party_window)
+            self.assertEqual(_party_view_text(panel), party_text)
             self.assertEqual(snapshot(), before_reads)
             self.assertEqual(created[0].view['phrase_key'], 886)
             self.assertIs(panel.winfo_children()[0].image, read_photo)
@@ -2822,18 +2893,23 @@ class TestTkJourneyPanel(unittest.TestCase):
             act('Dismiss')
             self.assertIsNone(created[0].view)
             act('Restart')
-            self.assertIn('x=1200 y=567', status())
+            self.assertIn('Journey restarted at 1200,567', status())
             self.assertIsNone(created[0].view)
             self.assertEqual(created[0].party.members,
                              ('L2_1.P143_Zemfira',))
             self.assertEqual(created[0].policy_state.stored(),
                              {'policies': {}, 'flags': {}})
             self.assertEqual(created[0].committed, {})
+            self.assertIs(_party_window(panel), party_window)
+            party_text = _party_view_text(panel)
+            self.assertIn('1. L2_1.P143_Zemfira', party_text)
+            self.assertNotIn('code=0', party_text)
+            self.assertNotIn('code=1', party_text)
             stage('restart_fresh')
             shot('08-restart-fresh')
             select_actor('L2_1.P143_Zemfira')
             act('Go to selected actor')
-            self.assertIn('page=886', status())
+            _wait_status(self, panel, 'page=886')
             fresh_keys = list(created[0].view['selectable_keys'])
             self.assertIn(892, fresh_keys)
             pick(892)
@@ -3107,6 +3183,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                     'stage': name,
                     'page': None if session.view is None else
                             session.view['phrase_key'],
+                    'party_window': (None if _party_window(panel) is None
+                                     else str(_party_window(panel))),
+                    'party_text': (None if _party_window(panel) is None
+                                   else _party_view_text(panel)),
                     'roster': None if session.party is None else
                               list(session.party.members),
                     'party_result': session.party_result,
@@ -3175,7 +3255,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('01-start')
             select_actor('L2_1.P143_Zemfira')
             act('Go to selected actor')
-            self.assertIn('page=886', status())
+            _wait_status(self, panel, 'page=886')
             pick(4391)
             pick(4462)
             pick(568)
@@ -3185,6 +3265,13 @@ class TestTkJourneyPanel(unittest.TestCase):
                               'flags': {'L2_1.P143_Zemfira': 1}})
             stage('code0_flee')
             shot('02-code0')
+            act('Party')
+            party_window = _party_window(panel)
+            self.assertIsNotNone(party_window)
+            party_text = _party_view_text(panel)
+            self.assertIn('code=0', party_text)
+            self.assertIn('flag=1', party_text)
+            _capture_party(self, panel, out_dir, 'party-01-code0', gate)
 
             combo = select_exit('tg_exit_L2_1.scr')
             exit_values = tuple(combo['values'])
@@ -3224,11 +3311,13 @@ class TestTkJourneyPanel(unittest.TestCase):
                              'L2_1_e_L2_2_1')
             stage('arrived_l2_1')
             shot('04-arrived-l2_1')
-            act('Party')
-            self.assertIn('roster: unavailable', status())
-            self.assertIn('retained orders', status())
-            self.assertIn('code=0', status())
-            self.assertIn('active=no', status())
+            self.assertIs(_party_window(panel), party_window)
+            party_text = _party_view_text(panel)
+            self.assertIn('roster: unavailable', party_text)
+            self.assertIn('retained orders', party_text)
+            self.assertIn('code=0', party_text)
+            self.assertIn('active=no', party_text)
+            _capture_party(self, panel, out_dir, 'party-02-unavailable-retained', gate)
             stage('l2_1_party_retained')
             shot('05-party-unavailable-retained')
             act('Inventory')
@@ -3239,7 +3328,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             owner_before = snapshot()['current_owner']
             select_actor('L2_1.P55_Korchma_Trader1')
             act('Go to selected actor')
-            self.assertIn('page=11654', status())
+            _wait_status(self, panel, 'page=11654')
             shot('06-p55')
             pick(4293)
             self.assertIsNone(created[0].view)
@@ -3262,13 +3351,6 @@ class TestTkJourneyPanel(unittest.TestCase):
                                         sort_keys=True), preview_text)
             self.assertEqual(snapshot()['current_owner'], owner_before)
             self.assertEqual(created[0]._inventory_rows(), inventory_rows)
-            canvas = panel.journey_status_canvas
-            label = panel.journey_status
-            self.assertIsNotNone(canvas)
-            self.assertGreater(label.winfo_height(), canvas.winfo_height())
-            scrollregion = [int(float(part)) for part in
-                            str(canvas.cget('scrollregion')).split()]
-            self.assertGreater(scrollregion[3], canvas.winfo_height())
             assert_visible(find_exit_combo(panel), 'preview exit selector')
             assert_visible(find_button(panel, 'Take selected exit'),
                            'preview Take selected exit')
@@ -3283,11 +3365,17 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(created[0].party.members,
                              ('L2_1.P143_Zemfira',))
             members_before = created[0].party.members
+            self.assertIs(_party_window(panel), party_window)
+            party_text = _party_view_text(panel)
+            self.assertIn('1. L2_1.P143_Zemfira', party_text)
+            self.assertNotIn('roster: unavailable', party_text)
+            self.assertIn('code=0', party_text)
+            _capture_party(self, panel, out_dir, 'party-03-returned', gate)
             stage('returned_l2_2_1')
             shot('08-returned')
             select_actor('L2_1.P143_Zemfira')
             act('Go to selected actor')
-            self.assertIn('page=886', status())
+            _wait_status(self, panel, 'page=886')
             self.assertEqual(created[0].party.members, members_before)
             stage('returned_page886_no_duplicate')
             pick(4391)
@@ -3299,25 +3387,50 @@ class TestTkJourneyPanel(unittest.TestCase):
             stage('changed_code1')
             shot('09-changed-code1')
             act('Restart')
-            self.assertIn('x=1200 y=567', status())
+            self.assertIn('Journey restarted at 1200,567', status())
             self.assertIsNone(created[0].view)
             self.assertEqual(created[0].party.members,
                              ('L2_1.P143_Zemfira',))
             self.assertEqual(created[0].policy_state.stored(),
                              {'policies': {}, 'flags': {}})
             self.assertEqual(created[0].committed, {})
+            self.assertIs(_party_window(panel), party_window)
+            party_text = _party_view_text(panel)
+            self.assertIn('1. L2_1.P143_Zemfira', party_text)
+            self.assertNotIn('code=0', party_text)
+            self.assertNotIn('code=1', party_text)
+            self.assertIn('last authored result: unset', party_text)
+            _capture_party(self, panel, out_dir, 'party-04-restart', gate)
             stage('restart')
             shot('10-restart')
             select_actor('L2_1.P143_Zemfira')
             act('Go to selected actor')
-            self.assertIn('page=886', status())
+            _wait_status(self, panel, 'page=886')
             fresh_keys = list(created[0].view['selectable_keys'])
             self.assertIn(892, fresh_keys)
             pick(892)
             self.assertIsNone(created[0].view)
             stage('fresh_offer')
             shot('11-fresh-offer')
+            close_button = find_button(party_window, 'Close party')
+            self.assertIsNotNone(close_button)
+            close_button.invoke()
+            panel.update()
+            self.assertIsNone(_party_window(panel))
+            act('Restart')
+            self.assertIsNone(_party_window(panel))
+            act('Party')
+            reactivated = _party_window(panel)
+            self.assertIsNotNone(reactivated)
+            self.assertIsNot(reactivated, party_window)
+            self.assertIn('1. L2_1.P143_Zemfira',
+                          _party_view_text(panel))
             panel.destroy()
+            try:
+                alive = reactivated.winfo_exists()
+            except tkinter.TclError:
+                alive = 0
+            self.assertEqual(alive, 0)
             root.destroy()
 
         original_mainloop = tkinter.Tk.mainloop
@@ -3561,7 +3674,7 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             select_actor('L2_1.P143_Zemfira')
             act('Go to selected actor')
-            self.assertIn('page=886', status())
+            _wait_status(self, panel, 'page=886')
             pick(4391)
             pick(4462)
             pick(568)
@@ -3720,8 +3833,9 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(loaded_b['committed'],
                              {'L23_zevfira_povtor': 4.0})
             act('Party')
-            self.assertIn('members: (none)', status())
-            self.assertIn('last authored result: 3.0', status())
+            party_text = _party_view_text(panel)
+            self.assertIn('members: (none)', party_text)
+            self.assertIn('last authored result: 3.0', party_text)
             act('Inventory')
             act('Journal')
             shot('03-loaded-B-party')

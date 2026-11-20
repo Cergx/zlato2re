@@ -5352,6 +5352,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 panel['status'].configure(text=status + note)
         panel['audio_note'] = note
         update_journey_inventory()
+        update_journey_party()
         sync_journey_trade_preview()
 
     def render_journey_panel():
@@ -5687,19 +5688,84 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Journey dismissed (PORT_ONLY); %s' % session.walk_status())
         return True
 
-    def journey_party():
+    def journey_party_signature():
         session = journey_panel['session']
         if session is None:
-            return
-        out = io.StringIO()
+            return None
         try:
-            session.print_party(out)
-        except Exception as exc:
-            journey_panel['status'].configure(
-                text='Journey party refused: %s' % exc)
+            readout = session.party_readout()
+        except Exception as exc:                      # noqa: BLE001
+            return ('refused', str(exc))
+        return (id(session), repr(readout))
+
+    def update_journey_party(force=False):
+        window = journey_panel.get('party_window')
+        body = journey_panel.get('party_body')
+        if window is None or body is None:
             return
-        journey_panel['status'].configure(
-            text='Journey party (PORT_ONLY):\n%s' % out.getvalue())
+        signature = journey_party_signature()
+        if not force and signature == journey_panel.get('party_signature'):
+            return
+        text = ''
+        error = None
+        session = journey_panel['session']
+        if session is not None:
+            out = io.StringIO()
+            try:
+                session.print_party(out)
+                text = out.getvalue()
+            except Exception as exc:                  # noqa: BLE001
+                error = str(exc)
+        if session is None:
+            text = 'Party unavailable: no installed journey session.'
+        elif error is not None:
+            text = 'Party refused: %s' % error
+        body.configure(state='normal')
+        body.delete('1.0', 'end')
+        body.insert('1.0', text)
+        body.configure(state='disabled')
+        journey_panel['party_signature'] = signature
+
+    def close_journey_party():
+        window = journey_panel.get('party_window')
+        journey_panel['party_window'] = None
+        journey_panel['party_body'] = None
+        journey_panel['party_signature'] = None
+        if window is not None:
+            try:
+                window.destroy()
+            except tkinter.TclError:
+                pass
+
+    def open_journey_party():
+        if journey_panel['session'] is None:
+            return
+        window = journey_panel.get('party_window')
+        if window is not None and window.winfo_exists():
+            window.deiconify()
+            window.lift()
+            if (journey_panel.get('party_signature')
+                    != journey_party_signature()):
+                update_journey_party(force=True)
+            return
+        window = tkinter.Toplevel(journey_panel['window'])
+        window.title('Journey party — installed roster (PORT_ONLY)')
+        tkinter.Label(
+            window,
+            text=('Read-only installed party roster of this same journey '
+                  'session. It follows authored changes and packaged travel '
+                  'without replacing the journey status.'),
+            justify='left', wraplength=620).pack(padx=10, pady=8)
+        body = tkinter.Text(window, width=80, height=14, wrap='word',
+                            state='disabled')
+        body.pack(fill='both', expand=True, padx=10, pady=(0, 8))
+        journey_panel['party_window'] = window
+        journey_panel['party_body'] = body
+        journey_panel['party_signature'] = None
+        tkinter.Button(window, text='Close party',
+                       command=close_journey_party).pack(pady=(0, 8))
+        window.protocol('WM_DELETE_WINDOW', close_journey_party)
+        update_journey_party(force=True)
 
     def journey_trade_preview():
         open_journey_trade_preview()
@@ -7645,7 +7711,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Button(controls, text='List speakers',
                        command=journey_list_speakers).pack(side='left')
         tkinter.Button(actions, text='Party',
-                       command=journey_party).pack(side='left')
+                       command=open_journey_party).pack(side='left')
         tkinter.Button(actions, text='Inventory',
                        command=lambda: journey_text('inventory')).pack(side='left')
         tkinter.Button(actions, text='Recipient owners',
@@ -7679,6 +7745,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'inventory_signature': None, 'inventory_rows': (),
                               'inventory_selection': None,
                               'inventory_error': False,
+                              'party_window': None, 'party_body': None,
+                              'party_signature': None,
                               'trade_window': None, 'trade_list': None,
                               'trade_detail': None, 'trade_page_var': None,
                               'trade_page_text': None, 'trade_binding_text': None,
@@ -7689,6 +7757,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 return
             close_journey_journal()
             close_journey_inventory()
+            close_journey_party()
             close_journey_trade_preview()
             journey_cancel_motion('panel closed')
             # Release only this panel's launcher slot. The receiver and child
