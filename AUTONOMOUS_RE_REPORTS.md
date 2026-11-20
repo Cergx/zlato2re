@@ -1,10 +1,10 @@
-<!-- re-reports {"cycle_id":"RE-C324","revision":2,"review_baseline":2199,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C324","revision":3,"review_baseline":2200,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C324 r2/G5/N2 — Graphical l1 Journey snapshot continuity.
-Cycle baseline 2198; review baseline 2199; next 2200, review by 2201 before 2202.
-Iteration 2199 remains counted; its PARTIAL report is retained below.
+RE-C324 r3/G5/N1 — Graphical l1 Journey snapshot continuity.
+Cycle baseline 2198; review baseline 2200; next 2201, review by 2201 before 2202.
+Iterations 2199 and 2200 remain counted; their PARTIAL reports are retained below.
 
 <!-- re-start {"iteration": 2199, "iteration_id": "Iteration2199", "cycle_id": "RE-C324", "started_utc": "2026-11-20T17:27:48.304600+00:00"} -->
 
@@ -24,4 +24,12 @@ C324 r2 earned chapter route. Old pre-C324 product selected forward A [3558,487]
 Returned graphical startup selected A with B on disk: one read, l1_2 entry L1_2_e_L1_1 XY3750,2722 pageNone marker l1_2. Held guardian/returned and forward/guardian startup remain unexercised; partial.
 
 Prefix `27bb7d18…`; route `3141521a…`; forward/guardian/returned saves `cd486c3b…`/`49b9d5d3…`/`ed34eae0…`; test52.4s. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2201, "iteration_id": "Iteration2201", "cycle_id": "RE-C324", "started_utc": "2026-11-20T17:51:06.620871+00:00"} -->
+
+<!-- re-report {"iteration": 2201, "iteration_id": "Iteration2201", "cycle_id": "RE-C324", "outcome": "partial", "body_sha256": "c1102d0f189983f30e2510541ff186099d49bc1283b378ce1e2bf399f8f19af7"} -->
+C324 r3 remaining Load pairs. Earned forward/guardian/returned route: held forward one-read A then separate B; guardian saved and held-loaded l1_1 page-free; packaged return; returned A/B held-loaded in sequence and offered Priest5224/568 consumed; returned startup one-read A with B on disk.
+
+Forward/guardian graphical startup and exact per-chapter progress joins remain. Route `910187e9…`; test73.4s. PORT_ONLY.
 <!-- /re-report -->

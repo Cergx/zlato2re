@@ -1,0 +1,31 @@
+{
+ "iteration": 2201,
+ "cycle_id": "RE-C324",
+ "revision": 3,
+ "recorded_utc": "2026-11-20T17:53:10Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2201
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "files": [
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "Existing chapter payload handoff from 2199 retained; no new product change. Added held guardian/returned Load and onward returned Priest checks on the earned route.",
+ "observed": {
+  "route": "Earned Kotar/Priest forward A[3558,487]/B[3570,487]; held forward one-read A then separate B; guardian2237/2238 saved and held Load returned l1_1 page-free marker l1_1; packaged return; returned A[3750,2722]/B[3762,2722] held-loaded in sequence; returned Priest5224/568 closed page. c324-route.json SHA910187e9d6751bd7b08abe395aea327c4484369671d5a7b4f286dd9fb07b4065.",
+  "graphical": "Returned startup selected A with B on disk: one read, l1_2 entry L1_2_e_L1_1 XY3750,2722 pageNone marker l1_2.",
+  "old": "Forward old prefix remains read2/install B (27bb7d18…)."
+ },
+ "tests": {
+  "chapter_route": "OK wall73.4s"
+ },
+ "acceptance": {
+  "1": "earned forward/guardian/returned documents and old forward witness",
+  "2": "held forward/guardian/returned and returned startup one-read; forward/guardian startup not exercised",
+  "3": "held guardian onward return, held returned onward Priest5224/568; exact per-chapter progress joins incomplete"
+ },
+ "limits": [
+  "PORT_ONLY; generated gated Tk; forward/guardian graphical startup and full progress joins remain; no native/world-save claim; optimization UNMEASURED."
+ ]
+}

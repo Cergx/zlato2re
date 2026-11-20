@@ -17582,6 +17582,11 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             data['g'] = g_bytes
             self.assertEqual(placed_checkpoint.document_profile(g_bytes),
                              placed_checkpoint.GUARDIAN_WALK_PROFILE)
+            set_path(gpath)
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_1')
+            self.assertIsNone(created[0].view)
+            self.assertEqual(panel.journey_marker_level, 'l1_1')
             # Return to l1_2 and save the returned chapter.
             _choose_exit(panel, 'tg_exit_L1_2.scr')
             act('Take selected exit')
@@ -17602,14 +17607,34 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             self.assertNotEqual(r_a, r_b)
             data.update({'r_a': r_a, 'r_b': r_b,
                          'r_a_xy': r_a_xy, 'r_b_xy': r_b_xy})
+            with open(rpath, 'wb') as stream:
+                stream.write(r_a)
+            set_path(rpath)
+            act('Load journey')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             r_a_xy)
+            with open(rpath, 'wb') as stream:
+                stream.write(r_b)
+            act('Load journey')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             r_b_xy)
+            _choose_actor(panel, 'P741_priest1')
+            act('Go to selected actor')
+            wait_page(5224)
+            pick(568)
+            self.assertIsNone(created[0].view)
             artifact = {
                 'forward': {'a_xy': a_xy, 'b_xy': b_xy,
                             'read_count': 1,
                             'a_sha256': hashlib.sha256(a_bytes).hexdigest(),
                             'b_sha256': hashlib.sha256(b_bytes).hexdigest()},
                 'guardian': {'level': 'l1_1',
+                             'held_loaded': True,
                              'sha256': hashlib.sha256(g_bytes).hexdigest()},
                 'returned': {'a_xy': r_a_xy, 'b_xy': r_b_xy,
+                             'held_a_loaded': True,
+                             'held_b_loaded': True,
+                             'priest_reply': 568,
                              'a_sha256': hashlib.sha256(r_a).hexdigest(),
                              'b_sha256': hashlib.sha256(r_b).hexdigest()},
             }
