@@ -16054,6 +16054,414 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c321_one_load_snapshot(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageTk
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+
+        _probe_gate(self, 'before C321 one-snapshot Load')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        save_path = os.path.join(out_dir, 'c321-snapshot.journey')
+        if os.path.exists(save_path):
+            os.remove(save_path)
+        created = []
+        data_store = {}
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C321 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text, pump=True):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                if pump:
+                    panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def wait_level(level, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while (time.monotonic() < deadline
+                       and created[0].level != level):
+                    panel.update()
+                    time.sleep(0.02)
+                if created[0].level != level:
+                    self.fail('level %r not reached: %r'
+                              % (level, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C321 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def set_path():
+                entry = find_entries(panel)[0]
+                entry.delete(0, 'end')
+                entry.insert(0, save_path)
+                panel.update()
+
+            def move_ground():
+                label = panel.winfo_children()[0]
+                session = created[0]
+                cell = (session.walker.x // 12, session.walker.y // 9)
+                for radius in range(2, 9):
+                    for dx, dy in ((radius, 0), (0, radius),
+                                   (-radius, 0), (0, -radius),
+                                   (radius, radius), (-radius, radius),
+                                   (radius, -radius), (-radius, -radius)):
+                        cx, cy = cell[0] + dx, cell[1] + dy
+                        wx, wy = cx * 12 + 6, cy * 9 + 4
+                        ix, iy = wx // 5, wy // 5
+                        if (ix < 12 or iy < 12
+                                or ix >= label.image.width() - 12
+                                or iy >= label.image.height() - 12):
+                            continue
+                        if any(item['box'][0] <= ix <= item['box'][2]
+                               and item['box'][1] <= iy <= item['box'][3]
+                               for item in panel.journey_markers):
+                            continue
+                        if session.walker.blocked(wx, wy):
+                            continue
+                        ox = max(0, (label.winfo_width()
+                                     - label.image.width()) // 2)
+                        oy = max(0, (label.winfo_height()
+                                     - label.image.height()) // 2)
+                        gate('before C321 ground move')
+                        label.event_generate('<Button-1>',
+                                             x=ox + ix, y=oy + iy)
+                        panel.update()
+                        motion = getattr(panel, 'journey_motion', None) or {}
+                        if (motion.get('state') == 'MOVING'
+                                and motion.get('kind') == 'ground'):
+                            deadline = time.monotonic() + 30.0
+                            while (time.monotonic() < deadline
+                                   and motion.get('index', 0) < 1):
+                                panel.update()
+                                time.sleep(0.02)
+                            if motion.get('index', 0) > 0:
+                                return
+                self.fail('no ground route: %s' % status())
+
+            gate('before C321 Kotar')
+            _choose_actor(panel, 'P1_Kotar')
+            act('Go to selected actor')
+            wait_page(16546)
+            for key in (13649, 15021, 13699):
+                pick(key)
+            self.assertIsNone(created[0].view)
+            move_ground()
+            act('Stop')
+            a_xy = [created[0].walker.x, created[0].walker.y]
+            data_store['a_xy'] = list(a_xy)
+            a_progress = progress()
+            set_path()
+            act('Save journey')
+            self.assertIn('Journey saved', status())
+            with open(save_path, 'rb') as stream:
+                a_bytes = stream.read()
+            self.assertEqual(placed_checkpoint.document_profile(a_bytes),
+                             placed_checkpoint.FAREWELL_WALK_PROFILE)
+            move_ground()
+            act('Stop')
+            b_xy = [created[0].walker.x, created[0].walker.y]
+            data_store['b_xy'] = list(b_xy)
+            self.assertNotEqual(a_xy, b_xy)
+            set_path()
+            act('Save journey')
+            with open(save_path, 'rb') as stream:
+                b_bytes = stream.read()
+            self.assertEqual(placed_checkpoint.document_profile(b_bytes),
+                             placed_checkpoint.FAREWELL_WALK_PROFILE)
+            self.assertNotEqual(a_bytes, b_bytes)
+            data_store['a'] = a_bytes
+            data_store['b'] = b_bytes
+
+            with open(save_path, 'wb') as stream:
+                stream.write(a_bytes)
+            with open(save_path, 'rb') as stream:
+                self.assertEqual(stream.read(), a_bytes)
+            real_read = placed_checkpoint.read_payload
+            reads = []
+
+            def replace_after_first(path):
+                data = real_read(path)
+                reads.append([os.fspath(path), len(data)])
+                if len(reads) == 1:
+                    with open(save_path, 'wb') as stream:
+                        stream.write(b_bytes)
+                return data
+
+            gate('before C321 replaced Load A')
+            placed_checkpoint.read_payload = replace_after_first
+            try:
+                act('Load journey', pump=False)
+            finally:
+                placed_checkpoint.read_payload = real_read
+            loaded_xy = [created[0].walker.x, created[0].walker.y]
+            load_status = status()
+            if os.environ.get('C321_PREFIX') == '1':
+                prefix = {
+                    'read_count': len(reads),
+                    'load_status': load_status,
+                    'a_xy': a_xy, 'b_xy': b_xy, 'loaded_xy': loaded_xy,
+                    'level': created[0].level,
+                    'entry': dict(created[0].entry_point or {}),
+                    'file_is_b': open(save_path, 'rb').read() == b_bytes,
+                }
+                with open(os.path.join(out_dir, 'c321-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(prefix, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+
+            self.assertEqual(len(reads), 1, (load_status, reads))
+            self.assertEqual(loaded_xy, a_xy, (len(reads), load_status, reads))
+            self.assertIn('Journey loaded', load_status)
+            self.assertIsNone(created[0].view)
+            self.assertEqual(created[0].level, 'l1_3')
+            self.assertEqual(panel.journey_marker_level, 'l1_3')
+            with open(save_path, 'rb') as stream:
+                self.assertEqual(stream.read(), b_bytes)
+            first = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(first.get(key), a_progress.get(key), key)
+
+            gate('before C321 separate Load B')
+            act('Load journey')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             b_xy)
+            self.assertIsNone(created[0].view)
+
+            gate('before C321 exit')
+            _choose_exit(panel, 'tg_exit_L1_2.scr')
+            act('Take selected exit')
+            wait_level('l1_2')
+            self.assertEqual(created[0].entry_point['name'],
+                             'L1_2_e_L1_3')
+            gate('before C321 Priest')
+            _choose_actor(panel, 'P741_priest1')
+            act('Go to selected actor')
+            wait_page(5224)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            bracelets = [row for row in created[0]._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+
+            artifact = {
+                'a_xy': a_xy, 'b_xy': b_xy, 'loaded_a_xy': loaded_xy,
+                'same_action_read_count': len(reads),
+                'file_replaced_after_first_read': True,
+                'second_load_xy': b_xy,
+                'priest_page': 5224, 'priest_reply': 568,
+                'bracelet': [1019, 1],
+                'a_sha256': hashlib.sha256(a_bytes).hexdigest(),
+                'b_sha256': hashlib.sha256(b_bytes).hexdigest(),
+            }
+            with open(os.path.join(out_dir, 'c321-load-snapshot.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
+        # Graphical first panel uses the same one-read payload; a later fresh
+        # invocation sees the replacement document.
+        a_bytes = data_store['a']
+        b_bytes = data_store['b']
+        a_xy = data_store['a_xy']
+        b_xy = data_store['b_xy']
+        with open(save_path, 'wb') as stream:
+            stream.write(a_bytes)
+        graph_reads = []
+        real_graph_read = placed_checkpoint.read_payload
+
+        def replace_graph_read(path):
+            data = real_graph_read(path)
+            graph_reads.append([os.fspath(path), len(data)])
+            if len(graph_reads) == 1:
+                with open(save_path, 'wb') as stream:
+                    stream.write(b_bytes)
+            return data
+
+        graph_seen = []
+        graph_created = []
+
+        def capture_graph(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            graph_created.append(session)
+            return session
+
+        def fake_graph_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C321 graphical panel')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+            graph_seen.append({
+                'level': graph_created[0].level,
+                'xy': [graph_created[0].walker.x,
+                       graph_created[0].walker.y],
+                'entry': dict(graph_created[0].entry_point or {}),
+                'page': graph_created[0].view,
+                'marker': panel.journey_marker_level,
+            })
+            panel.destroy()
+            root.destroy()
+
+        record2 = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated2 = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                                record2, tkinter.Tk)
+        placed_checkpoint.read_payload = replace_graph_read
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_graph_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated2):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture_graph):
+                        input_play.main([
+                            '--play', 'l1_3',
+                            '--resume-checkpoint', save_path])
+        finally:
+            placed_checkpoint.read_payload = real_graph_read
+        self.assertEqual(len(graph_reads), 1, (graph_seen, graph_reads))
+        self.assertEqual(graph_seen[0]['level'], 'l1_3')
+        self.assertEqual(graph_seen[0]['xy'], a_xy)
+        self.assertFalse(graph_seen[0]['entry'])
+        self.assertIsNone(graph_seen[0]['page'])
+        self.assertEqual(graph_seen[0]['marker'], 'l1_3')
+        with open(save_path, 'rb') as stream:
+            self.assertEqual(stream.read(), b_bytes)
+
+        graph_seen.clear()
+        graph_created.clear()
+        with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                               side_effect=fake_graph_mainloop):
+            with mock.patch.object(tkinter, 'Tk', side_effect=gated2):
+                with mock.patch.object(placed_terminal,
+                                       'PlacedTerminalSession',
+                                       side_effect=capture_graph):
+                    input_play.main([
+                        '--play', 'l1_3',
+                        '--resume-checkpoint', save_path])
+        self.assertEqual(graph_seen[0]['xy'], b_xy)
+        with open(os.path.join(out_dir, 'c321-graphical.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({'first_read_count': 1,
+                       'first_xy': a_xy,
+                       'replacement_xy': b_xy,
+                       'first_page': None,
+                       'first_marker': 'l1_3',
+                       'fresh_xy': b_xy}, stream,
+                      ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
 class TestJourneyExitPlanner(unittest.TestCase):
     def _session(self, blocked, x=0, y=0):
         from placed_session import PlacedSession

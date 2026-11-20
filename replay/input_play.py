@@ -639,6 +639,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
          dialogue_pages=(), port_only_seed=None, port_only_text=(),
          levels_pak=None, scripts_pak=None, persons_pak=None, sdb_pak=None,
          checkpoint_path=None, resume_checkpoint_path=None,
+         resume_checkpoint_payload=None,
          native_snapshot_id=None, sdb_pak_path=None):
     """Open the viewer; only the proven CScript slice is executable."""
     import tkinter
@@ -772,6 +773,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     resumed_session = None
     resumed_rl5_session = None
     journey_resume_path = None
+    journey_resume_payload = None
     if (resume_checkpoint_path is not None
             and scene.name.casefold() == 'l1_3' and dialogue_pages
             and not port_only_mode):
@@ -783,12 +785,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                        RETURNED_JOURNEY_PROFILE,
                                        WALKER_COMPANION_PROFILE,
                                        document_profile, read_payload)
-        if document_profile(read_payload(resume_checkpoint_path)) in (
+        if resume_checkpoint_payload is not None:
+            payload = resume_checkpoint_payload
+        else:
+            payload = read_payload(resume_checkpoint_path)
+        if document_profile(payload) in (
                 FAREWELL_WALK_PROFILE,
                 JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE,
                 PAID_L10_PROFILE, RETURNED_COMMANDER_PROFILE,
                 RETURNED_JOURNEY_PROFILE, WALKER_COMPANION_PROFILE):
             journey_resume_path = resume_checkpoint_path
+            journey_resume_payload = payload
 
 
     if resume_checkpoint_path is not None and scene.name.casefold() == 'rl_5':
@@ -7437,12 +7444,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                            RETURNED_JOURNEY_PROFILE,
                                            WALKER_COMPANION_PROFILE,
                                            document_profile, read_payload)
-            try:
-                profile = document_profile(read_payload(path))
-            except Exception:
-                profile = None
+            payload = read_payload(path)
+            profile = document_profile(payload)
             if profile == FAREWELL_WALK_PROFILE:
-                session.walk_load_position(path)
+                session.walk_load_position(path, payload=payload)
             elif profile == GUARDIAN_WALK_PROFILE:
                 session.walk_load_guardian_position(path)
             elif profile == PAID_L10_PROFILE:
@@ -7500,9 +7505,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                RETURNED_COMMANDER_PROFILE,
                                                RETURNED_JOURNEY_PROFILE,
                                                WALKER_COMPANION_PROFILE)
-                profile = document_profile(read_payload(journey_resume_path))
+                payload = journey_resume_payload
+                if payload is None:
+                    payload = read_payload(journey_resume_path)
+                profile = document_profile(payload)
                 if profile == FAREWELL_WALK_PROFILE:
-                    session.walk_load_position(journey_resume_path)
+                    session.walk_load_position(journey_resume_path,
+                                               payload=payload)
                 elif profile == GUARDIAN_WALK_PROFILE:
                     session.walk_load_guardian_position(journey_resume_path)
                 elif profile == PAID_L10_PROFILE:
@@ -10334,6 +10343,7 @@ def main(argv=None):
             parser.error('--native-snapshot requires --play rl_5')
 
     resume_journey = False
+    journey_payload = None
     if args.resume_checkpoint is not None:
         try:
             from placed_checkpoint import (FAREWELL_WALK_PROFILE,
@@ -10341,12 +10351,13 @@ def main(argv=None):
                                            GUARDIAN_WALK_PROFILE,
                                            RETURNED_JOURNEY_PROFILE,
                                            document_profile, read_payload)
-            resume_journey = document_profile(
-                read_payload(args.resume_checkpoint)) in (
-                    FAREWELL_WALK_PROFILE, JOURNEY_WALK_PROFILE,
-                    GUARDIAN_WALK_PROFILE, RETURNED_JOURNEY_PROFILE)
+            journey_payload = read_payload(args.resume_checkpoint)
+            resume_journey = document_profile(journey_payload) in (
+                FAREWELL_WALK_PROFILE, JOURNEY_WALK_PROFILE,
+                GUARDIAN_WALK_PROFILE, RETURNED_JOURNEY_PROFILE)
         except Exception:
             resume_journey = False
+            journey_payload = None
     data = pak_data_dir()
     levels = Pak(os.path.join(data, 'levels.pak'))
     scripts, persons = _appearance_paks()
@@ -10386,7 +10397,8 @@ def main(argv=None):
                  levels_pak=levels, scripts_pak=scripts,
                  persons_pak=persons,
                  checkpoint_path=args.checkpoint_path,
-                 resume_checkpoint_path=args.resume_checkpoint)
+                 resume_checkpoint_path=args.resume_checkpoint,
+                 resume_checkpoint_payload=journey_payload)
         else:
             sdb = Pak(os.path.join(data, 'sdb.pak'))
             pages = _observed_kotar_pages(levels, sdb, level)
@@ -10396,6 +10408,7 @@ def main(argv=None):
                  sdb_pak_path=os.path.join(data, 'sdb.pak'),
                  checkpoint_path=args.checkpoint_path,
                  resume_checkpoint_path=args.resume_checkpoint,
+                 resume_checkpoint_payload=journey_payload,
                  native_snapshot_id=args.native_snapshot)
     elif args.smoke:
         pages = _observed_kotar_pages(

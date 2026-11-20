@@ -1,0 +1,34 @@
+{
+ "iteration": 2196,
+ "cycle_id": "RE-C321",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T16:47:40Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2196
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "replay/placed_terminal.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "journey_load now reads the checkpoint once and passes those bytes to walk_load_position for schema15. play accepts resume_checkpoint_payload and keeps one journey_resume_payload from classification; open_journey_panel passes it to walk_load_position. main classifies resume with one read and passes the payload into both play calls. walk_load_position keeps path-only default read for direct/terminal callers. No cache, migration or reuse between actions.",
+ "observed": {
+  "prefix": "Old product with path initially A, first real product read A, then test path replaced by B: same-action read_count2 and installed B [3354,643] instead of selected A [3342,643]; status Journey loaded. c321-prefix.json SHA1b263d504e4adf62b70c9f750866e28dba1afaee447ea590c43adb5057c18474.",
+  "held": "Fixed held Load with same replacement: read_count1, installed A [3342,643] page-free marker l1_3; file was B. Separate same-path Load read B and installed [3354,643]; packaged Take L1_2_e_L1_3 and Priest5224/568 preserved bracelet1019x1. c321-load-snapshot.json SHA87f8c803e13a709581340562599c9feec32babac051c8408c985e79410d49f93; A SHA77c0223a, B SHA dff25732.",
+  "graphical": "--play l1_3 --resume-checkpoint with path A and first read followed by B replacement: first panel read_count1, l1_3 [3342,643], pageNone, marker l1_3; file B. Fresh invocation displayed B [3354,643]. c321-graphical.json SHA54127341fb040bef1accbb9505f24978dafcca32533ca92587fa9913eb9f77d3."
+ },
+ "tests": {
+  "combined_c321": "OK wall46.4s; held+graphical",
+  "c320_regression": "OK wall54.8s with C320_RESTART=1"
+ },
+ "acceptance": {
+  "1": "two real schema15 saves A/B at distinct stopped positions; old product silently installed B after A selection",
+  "2": "fixed same-action read_count1 installed A; separate action installed B; packaged replay preserved earned progress",
+  "3": "graphical main/play/panel used one payload for A; later fresh invocation displayed B"
+ },
+ "limits": [
+  "PORT_ONLY; generated gated Tk; replacement is a controlled project-local path swap after a real product read, not an OS race; read counts/lengths observed, not raw product byte echo; open-page zero-read and mismatched valid-origin guards not separately exercised; no native/world-save claim; optimization UNMEASURED."
+ ]
+}

@@ -1410,9 +1410,14 @@ class PlacedTerminalSession(PlacedSession):
             evaluation_digest=self.owner_evaluation_digest(),
             items_pak=items, sdb_pak=sdb)
 
-    def walk_load_position(self, path):
-        """Decode schema 12/15 and install exact XY only after full preparation."""
-        payload = placed_checkpoint.read_payload(path)
+    def walk_load_position(self, path, payload=None):
+        """Decode schema 12/15 and install exact XY only after full preparation.
+
+        A caller that already selected this profile may pass the exact bytes it
+        read, so one action cannot route by one document and install another.
+        """
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
         profile = placed_checkpoint.document_profile(payload)
         if profile == placed_checkpoint.FAREWELL_WALK_PROFILE:
             stored_identity = placed_checkpoint.read_farewell_walk_identity(
