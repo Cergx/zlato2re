@@ -13791,6 +13791,433 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
+    def test_zzzzzzzzzzzzzz_c316_ground_retarget_registration(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageTk
+        from pak_reader import Pak
+        from scene_render import load_scene, Player
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        path = os.environ.get('C316_SCHEMA16_DOC')
+        if not path:
+            self.skipTest('C316_SCHEMA16_DOC is not set')
+        _probe_gate(self, 'before C316 ground retarget')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button':
+                    try:
+                        if text.lower() in child.cget('text').lower():
+                            return child
+                    except Exception:
+                        pass
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def reply_buttons(panel):
+            frames = [child for child in panel.winfo_children()
+                      if child.winfo_class() == 'Frame']
+            return [child for child in frames[-1].winfo_children()
+                    if child.winfo_class() == 'Button']
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening C316 journey')
+            find_button(root, 'Open calculated journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def progress():
+                stream = io.StringIO()
+                created[0].print_inspect(stream)
+                return json.loads(stream.getvalue())
+
+            def frame_image():
+                photo = panel.winfo_children()[0].image
+                return ImageTk.getimage(photo).convert('RGBA')
+
+            def patch(cell):
+                image = frame_image()
+                gx = (cell[0] * 12 + 6) // 5
+                gy = (cell[1] * 9 + 4) // 5
+                pixels = []
+                for y in range(gy - 3, gy + 4):
+                    for x in range(gx - 3, gx + 4):
+                        if 0 <= x < image.width and 0 <= y < image.height:
+                            pixels.append(image.getpixel((x, y)))
+                return {'x': gx, 'y': gy,
+                        'yellow': sum(1 for r, g, b, a in pixels
+                                      if r > 180 and g > 160 and b < 120),
+                        'sha': hashlib.sha256(
+                            bytes(value for pixel in pixels
+                                  for value in pixel)).hexdigest()}
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r' % (page, status()))
+
+            def pick(key):
+                keys = list(created[0].view['selectable_keys'])
+                self.assertIn(key, keys)
+                gate('before C316 reply %d' % key)
+                reply_buttons(panel)[keys.index(key)].invoke()
+                panel.update()
+
+            def click_marker(item):
+                label = panel.winfo_children()[0]
+                ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+                oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+                box = item['box']
+                others = [other['box'] for other in panel.journey_markers
+                          if other is not item]
+                point = None
+                for px in range(box[0], box[2] + 1):
+                    for py in range(box[1], box[3] + 1):
+                        if not any(other[0] <= px <= other[2]
+                                   and other[1] <= py <= other[3]
+                                   for other in others):
+                            point = (px, py)
+                            break
+                    if point is not None:
+                        break
+                gate('before C316 marker click')
+                label.event_generate('<Button-1>',
+                                     x=ox + point[0], y=oy + point[1])
+                panel.update()
+
+            def target_for(cell, excluded):
+                session = created[0]
+                ix = (cell[0] * 12 + 6) // 5
+                iy = (cell[1] * 9 + 4) // 5
+                mod_x = session.walker.x % Player.STEP
+                mod_y = session.walker.y % Player.STEP
+                xs = [v for v in range(cell[0] * 12, cell[0] * 12 + 12)
+                      if (v - mod_x) % Player.STEP == 0]
+                ys = [v for v in range(cell[1] * 9, cell[1] * 9 + 9)
+                      if (v - mod_y) % Player.STEP == 0]
+                if not xs or not ys:
+                    return None
+                ex = min(xs, key=lambda value: abs(value - ix * 5))
+                ey = min(ys, key=lambda value: abs(value - iy * 5))
+                if (cell[0], cell[1]) in excluded:
+                    return None
+                if session.walker.blocked(ex, ey):
+                    return None
+                if any(marker['box'][0] <= ix <= marker['box'][2]
+                       and marker['box'][1] <= iy <= marker['box'][3]
+                       for marker in panel.journey_markers):
+                    return None
+                try:
+                    plan = session._walk_plan_goal(
+                        lambda px, py: (px, py) == (ex, ey),
+                        'c316:%d,%d' % (cell[0], cell[1]),
+                        (cell[0], cell[1]))
+                except Exception:
+                    return None
+                if list(plan['endpoint']) != [ex, ey]:
+                    return None
+                return {'cell': list(cell), 'image': [ix, iy],
+                        'endpoint': [ex, ey], 'steps': plan['steps']}
+
+            def click_ground(target, now=False):
+                label = panel.winfo_children()[0]
+                ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+                oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+                gate('before C316 ground click')
+                options = {'x': ox + target['image'][0],
+                           'y': oy + target['image'][1]}
+                if now:
+                    options['when'] = 'now'
+                label.event_generate('<Button-1>', **options)
+                if not now:
+                    panel.update()
+
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, path)
+            panel.update()
+            act('Load journey')
+            self.assertEqual(created[0].level, 'l1_2')
+            earned = progress()
+            source_xy = [created[0].walker.x, created[0].walker.y]
+            origin = (source_xy[0] // 12, source_xy[1] // 9)
+            excluded = set()
+            target_a = None
+            for radius in range(2, 10):
+                for dx, dy in ((radius, 0), (0, radius), (-radius, 0),
+                               (0, -radius), (radius, radius),
+                               (-radius, radius), (radius, -radius),
+                               (-radius, -radius)):
+                    candidate = target_for(
+                        (origin[0] + dx, origin[1] + dy), excluded)
+                    if (candidate is not None
+                            and candidate.get('steps', 0) >= 6):
+                        target_a = candidate
+                        break
+                if target_a is not None:
+                    break
+            self.assertIsNotNone(target_a)
+            excluded.add(tuple(target_a['cell']))
+            click_ground(target_a)
+            motion_a = panel.journey_motion
+            self.assertIsNotNone(motion_a)
+            self.assertEqual(motion_a['endpoint'], target_a['endpoint'])
+            deadline = time.monotonic() + 30.0
+            while (time.monotonic() < deadline
+                   and motion_a.get('index', 0) < 1):
+                panel.update()
+                time.sleep(0.02)
+            self.assertGreater(motion_a['index'], 0)
+            self.assertEqual(motion_a['state'], 'MOVING')
+            self.assertIsNotNone(motion_a['after_id'])
+            a_after = motion_a['after_id']
+            a_index = motion_a['index']
+            a_xy = [created[0].walker.x, created[0].walker.y]
+            self.assertEqual(panel.ground_goal['cell'], target_a['cell'])
+            patch_a = patch(target_a['cell'])
+            self.assertGreater(patch_a['yellow'], 0)
+
+            # Choose B from A's presented position after its own tick.
+            target_b = None
+            for radius in range(2, 11):
+                for dx, dy in ((radius, 0), (0, radius), (-radius, 0),
+                               (0, -radius), (radius, radius),
+                               (-radius, radius), (radius, -radius),
+                               (-radius, -radius)):
+                    candidate = target_for(
+                        (created[0].walker.x // 12 + dx,
+                         created[0].walker.y // 9 + dy), excluded)
+                    if (candidate is not None
+                            and patch(candidate['cell'])['yellow'] == 0):
+                        target_b = candidate
+                        break
+                if target_b is not None:
+                    break
+            self.assertIsNotNone(target_b)
+            patch_b = patch(target_b['cell'])
+            self.assertEqual(patch_b['yellow'], 0)
+
+            fault = {'count': 0, 'arm': True}
+            real_after = panel.after
+
+            def refuse_b(delay, callback, *args):
+                if (delay == 1200 and fault['arm']
+                        and sys._getframe(1).f_code.co_name
+                        == 'journey_publish_motion'):
+                    fault['arm'] = False
+                    fault['count'] += 1
+                    panel.after = real_after
+                    raise RuntimeError(
+                        'injected C316 B initial registration failure')
+                return real_after(delay, callback, *args)
+
+            callback_errors = []
+            root.report_callback_exception = (
+                lambda exc, value, traceback: callback_errors.append(str(value)))
+            panel.after = refuse_b
+            try:
+                click_ground(target_b, now=True)
+            finally:
+                panel.after = real_after
+            self.assertEqual(fault['count'], 1)
+            a_after_fault = motion_a['after_id']
+            goal_after = getattr(panel, 'ground_goal', 'missing')
+            patch_a_after = patch(target_a['cell'])
+            patch_b_after = patch(target_b['cell'])
+            status_after = status()
+            if os.environ.get('C316_PREFIX') == '1':
+                prefix = {
+                    'target_a': target_a, 'target_b': target_b,
+                    'a_token_state': motion_a['state'],
+                    'a_index_before': a_index, 'a_after_before': a_after,
+                    'a_after_after_fault': a_after_fault,
+                    'goal_after_fault': goal_after,
+                    'patch_a_before': patch_a,
+                    'patch_b_before': patch_b,
+                    'patch_a_after': patch_a_after,
+                    'patch_b_after': patch_b_after,
+                    'status': status_after,
+                    'callback_errors': callback_errors,
+                }
+                with open(os.path.join(out_dir, 'c316-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(prefix, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+            self.assertEqual(callback_errors, [])
+            self.assertIn('refused scheduling', status_after)
+            self.assertIn('injected C316 B initial registration failure',
+                          status_after)
+            self.assertIs(getattr(panel, 'journey_motion'), motion_a)
+            self.assertEqual(motion_a['state'], 'MOVING')
+            self.assertEqual(motion_a['after_id'], a_after)
+            self.assertEqual(panel.ground_goal['cell'], target_a['cell'])
+            self.assertGreater(patch_a_after['yellow'], 0)
+            self.assertEqual(patch_b_after['yellow'], 0)
+            self.assertEqual(patch_a_after['x'], patch_a['x'])
+            self.assertEqual(patch_a_after['y'], patch_a['y'])
+            self.assertEqual(created[0].level, 'l1_2')
+
+            # Let the retained A callback advance on its own schedule.
+            deadline = time.monotonic() + 5.0
+            while (time.monotonic() < deadline
+                   and motion_a['index'] <= a_index):
+                panel.update()
+                time.sleep(0.02)
+            self.assertGreater(motion_a['index'], a_index)
+            self.assertEqual(motion_a['state'], 'MOVING')
+            with self.assertRaises(tkinter.TclError):
+                root.tk.call('after', 'info', a_after)
+            a_live_after = motion_a['after_id']
+            a_advanced_xy = [created[0].walker.x, created[0].walker.y]
+
+            # Retry the same B click; it starts from A's presented position.
+            click_ground(target_b)
+            motion_b = panel.journey_motion
+            self.assertIsNot(motion_b, motion_a)
+            self.assertEqual(motion_b['endpoint'], target_b['endpoint'])
+            self.assertEqual(motion_b['source'], a_advanced_xy)
+            self.assertEqual(motion_a['state'], 'STOPPED')
+            self.assertEqual(motion_a['reason'], 'retargeted')
+            self.assertIsNone(motion_a['after_id'])
+            with self.assertRaises(tkinter.TclError):
+                root.tk.call('after', 'info', a_live_after)
+            deadline = time.monotonic() + 120.0
+            while (time.monotonic() < deadline
+                   and motion_b.get('state') != 'REACHED'):
+                panel.update()
+                time.sleep(0.02)
+            self.assertEqual(motion_b['state'], 'REACHED')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             target_b['endpoint'])
+            self.assertEqual(panel.ground_goal['cell'], target_b['cell'])
+            patch_b_final = patch(target_b['cell'])
+            self.assertGreater(patch_b_final['yellow'], 0)
+            self.assertEqual(patch(target_a['cell'])['yellow'], 0)
+
+            priest = next(item for item in panel.journey_markers
+                          if item.get('kind') == 'actor'
+                          and item.get('person_id') == 'L0.P741_priest1')
+            click_marker(priest)
+            wait_page(5224)
+            pick(568)
+            self.assertIsNone(created[0].view)
+            after_priest = progress()
+            for key in ('current_owner', 'committed_overrides',
+                        'quest_requests', 'calculated_diary',
+                        'calculated_diary_rows'):
+                self.assertEqual(after_priest.get(key), earned.get(key), key)
+            bracelets = [row for row in created[0]._inventory_rows()
+                         if row['reference'] == 1019]
+            self.assertEqual([(row['reference'], row['amount'])
+                              for row in bracelets], [(1019, 1)])
+
+            artifact = {
+                'target_a': target_a, 'target_b': target_b,
+                'a_after_before': a_after,
+                'a_after_fault': a_after_fault,
+                'a_index_before': a_index,
+                'a_advanced_index': motion_a['index'],
+                'a_live_after_retarget': a_live_after,
+                'refusal_status': status_after,
+                'goal_after_fault': 'A retained',
+                'patch_a_after': patch_a_after,
+                'patch_b_after_fault': patch_b_after,
+                'a_callback_advanced': True,
+                'b_retarget_source': motion_b['source'],
+                'b_destination': target_b['endpoint'],
+                'b_goal_cell': motion_b['cell'],
+                'b_steps': motion_b['index'],
+                'b_final_patch_yellow': patch_b_final['yellow'],
+                'a_final_patch_yellow': patch(target_a['cell'])['yellow'],
+                'priest_page': 5224,
+                'priest_reply': 568,
+                'earned_progress_preserved': True,
+                'callback_errors': callback_errors,
+            }
+            with open(os.path.join(out_dir, 'c316-retarget.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
 class TestJourneyExitPlanner(unittest.TestCase):
     def _session(self, blocked, x=0, y=0):
         from placed_session import PlacedSession

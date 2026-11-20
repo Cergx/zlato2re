@@ -6886,8 +6886,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             motion['reason'] = str(exc)
             # A late timer-registration refusal must restore the receiver that
             # existed before this publication, including an installed stopped
-            # route; previous_motion is None for a stopped retarget.
+            # route; previous_motion is None for a stopped retarget. A refused
+            # ground retarget also repaints the retained goal rather than
+            # leaving the rejected candidate's marker in the source frame.
+            if motion['kind'] == 'ground':
+                journey_panel['ground_goal'] = before_goal
+                journey_panel['window'].ground_goal = before_goal
             journey_set_motion(before_motion)
+            if motion['kind'] == 'ground':
+                try:
+                    prepare_journey_panel()
+                except Exception:
+                    pass
             journey_panel['status'].configure(
                 text='Journey %s (PORT_ONLY) refused scheduling: %s'
                 % (title, exc))
