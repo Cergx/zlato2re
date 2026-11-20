@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C316","revision":4,"review_baseline":2188,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C316","revision":5,"review_baseline":2189,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -52,4 +52,16 @@ For a ground route with steps, publication now registers the 1200 ms timer first
 The r3 build showed the defect at registration: `token_is_a=false`, goal cell B319,64, while A was still shown (`c316-prefix.json` SHA `fb7a7804…`). In the repaired r4 run the same B registration refusal reported A's token, A's goal cell324,68 and A's photo all still installed at the registration call, with zero B preparations and zero recovery redraws; A retained `after#2` and its yellow patch, B stayed unpainted, and A advanced on schedule. A preparation-photo refusal after registration left the pending `after info` set unchanged (candidate cancelled) with A's photo/goal/token usable. The same B click then retried from A's `3870,583`, retired A (`after#3` unpending), advanced B once to `3834,583` cell319,64, and Priest5224→568 closed with earned progress and bracelet1019/1 preserved.
 
 Artifact `c316-retarget.json` SHA `cd42deab…`; run OK attempt1 wall37.8 s. PORT_ONLY; generated gated Tk events. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2190, "iteration_id": "Iteration2190", "cycle_id": "RE-C316", "started_utc": "2026-11-20T09:40:13.803840+00:00"} -->
+
+<!-- re-report {"iteration": 2190, "iteration_id": "Iteration2190", "cycle_id": "RE-C316", "outcome": "completed", "body_sha256": "af84a1466a9281f18766723cf0b98e69f422fa22a6c7da24b2f95c0d75f82185"} -->
+# Iteration2190 — Ticks reject a different motion token
+
+`journey_motion_tick` now receives the motion token that scheduled it and returns immediately when that token is not the current panel token. Every initial and re-arm `after(1200)` registration passes the token. Ground timer-before-frame order, the local goal override and all refusal boundaries are unchanged. Late begin for r5 is disclosed.
+
+Against the r4 build, manually dispatching A's captured stale callback against a live MOVING B advanced B from index0/`3894,595`/events1/`after#8` to index1/`3894,583`/events2/`after#9` (`c316-token-prefix.json` SHA `dc3466c5…`). A current-token positive control executed manually advanced A index1→2 with a real re-arm. After the repair, the same stale A dispatch against MOVING B left B's index, XY, events and `after#9` exactly unchanged; B then advanced on its own registration to `[3834,583]` cell319,64 and Priest5224→568 closed with earned progress and bracelet1019/1. At B's registration refusal A's token, goal cell324,68 and photo were all still installed (`b_prepare=0`); at the preparation-photo refusal the pending `after info` set stayed `[after#4, after#5]` and A's photo/token/goal remained usable.
+
+Artifact `c316-retarget.json` SHA `844c7176…`; run OK attempt1 wall49.7 s. PORT_ONLY; manual foreign dispatch is labeled separately from ordinary Tcl delivery, generated gated Tk events. Optimization UNMEASURED.
 <!-- /re-report -->

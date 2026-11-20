@@ -6620,11 +6620,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                            exit_choice.get('script')))
         return True
 
-    def journey_motion_tick():
-        motion = journey_panel.get('motion')
+    def journey_motion_tick(motion_token=None):
+        motion = (journey_panel.get('motion') if motion_token is None
+                  else motion_token)
         session = journey_panel['session']
         window = journey_panel.get('window')
         if motion is None or session is None or motion.get('state') != 'MOVING':
+            return
+        if journey_panel.get('motion') is not motion:
             return
         if window is None or not window.winfo_exists():
             motion['state'] = 'STOPPED'
@@ -6708,7 +6711,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         journey_motion_status('Journey ground moving')
         try:
-            motion['after_id'] = window.after(1200, journey_motion_tick)
+            motion['after_id'] = window.after(1200, journey_motion_tick, motion)
         except Exception as exc:
             # The presented chunk stays at its position; a missing next
             # callback must never leave a MOVING token behind.
@@ -6854,7 +6857,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'level': plan['level'], 'cell': list(plan['cell']),
                 'endpoint': list(plan['endpoint'])}
             try:
-                ground_timer = window.after(1200, journey_motion_tick)
+                ground_timer = window.after(1200, journey_motion_tick, motion)
             except Exception as exc:
                 motion['state'] = 'STOPPED'
                 motion['reason'] = str(exc)
@@ -6897,7 +6900,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         early_timer = None
         if motion['kind'] == 'ground' and plan['steps']:
             try:
-                early_timer = window.after(1200, journey_motion_tick)
+                early_timer = window.after(1200, journey_motion_tick, motion)
             except Exception as exc:
                 motion['state'] = 'STOPPED'
                 motion['reason'] = str(exc)
@@ -6957,7 +6960,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             early_timer = None
         else:
             try:
-                motion['after_id'] = window.after(1200, journey_motion_tick)
+                motion['after_id'] = window.after(1200, journey_motion_tick, motion)
             except Exception as exc:
                 motion['state'] = 'STOPPED'
                 motion['reason'] = str(exc)

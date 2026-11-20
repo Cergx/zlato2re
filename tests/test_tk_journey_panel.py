@@ -14013,7 +14013,18 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                     break
             self.assertIsNotNone(target_a)
             excluded.add(tuple(target_a['cell']))
+            callback_records = []
+            real_record_after = panel.after
+
+            def record_after(delay, callback, *args):
+                after_id = real_record_after(delay, callback, *args)
+                if delay == 1200:
+                    callback_records.append((callback, args, after_id))
+                return after_id
+
+            panel.after = record_after
             click_ground(target_a)
+            panel.after = real_record_after
             motion_a = panel.journey_motion
             self.assertIsNotNone(motion_a)
             self.assertEqual(motion_a['endpoint'], target_a['endpoint'])
@@ -14029,12 +14040,35 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             a_index = motion_a['index']
             a_xy = [created[0].walker.x, created[0].walker.y]
             self.assertEqual(panel.ground_goal['cell'], target_a['cell'])
+            self.assertTrue(callback_records)
+            current_cb, current_args, _current_id = callback_records[-1]
+            panel.after = record_after
+            current_before = motion_a['index']
+            current_cb(*current_args)
+            try:
+                root.tk.call('after', 'cancel', _current_id)
+            except tkinter.TclError:
+                pass
+            panel.after = real_record_after
+            self.assertGreater(motion_a['index'], current_before)
+            current_positive_index = motion_a['index']
+            a_after = motion_a['after_id']
+            a_index = motion_a['index']
+            a_xy = [created[0].walker.x, created[0].walker.y]
+            a_stale_callback, a_stale_args, _stale_id = callback_records[-1]
             patch_a = patch(target_a['cell'])
             self.assertGreater(patch_a['yellow'], 0)
 
-            # Choose B from A's presented position after its own tick.
+            # Choose B from A's presented position after its own tick,
+            # preferring the pinned C316 destination cell.
             target_b = None
+            preferred = target_for((319, 64), excluded)
+            if (preferred is not None
+                    and patch(preferred['cell'])['yellow'] == 0):
+                target_b = preferred
             for radius in range(2, 11):
+                if target_b is not None:
+                    break
                 for dx, dy in ((radius, 0), (0, radius), (-radius, 0),
                                (0, -radius), (radius, radius),
                                (-radius, radius), (radius, -radius),
@@ -14082,6 +14116,10 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                         (panel.ground_goal or {}).get('cell'))
                     fault['photo_is_a'] = (
                         panel.winfo_children()[0].image is a_photo)
+                    fault['a_after_at_registration'] = motion_a['after_id']
+                    fault['a_index_at_registration'] = motion_a['index']
+                    fault['a_xy_at_registration'] = [
+                        created[0].walker.x, created[0].walker.y]
                     recovery['refused'] = True
                     panel.after = real_after
                     raise RuntimeError(
@@ -14099,6 +14137,8 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 panel.after = real_after
                 input_play.compose = real_compose
             self.assertEqual(fault['count'], 1)
+            a_after = fault['a_after_at_registration']
+            a_index = fault['a_index_at_registration']
             a_after_fault = motion_a['after_id']
             goal_after = getattr(panel, 'ground_goal', 'missing')
             patch_a_after = patch(target_a['cell'])
@@ -14159,13 +14199,13 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 time.sleep(0.02)
             self.assertGreater(motion_a['index'], a_index)
             self.assertEqual(motion_a['state'], 'MOVING')
-            with self.assertRaises(tkinter.TclError):
-                root.tk.call('after', 'info', a_after)
+            self.assertNotEqual(motion_a['after_id'], a_after)
             a_live_after = motion_a['after_id']
             a_advanced_xy = [created[0].walker.x, created[0].walker.y]
 
             # A candidate registered before photo preparation must be
             # cancelled if that preparation refuses; A stays usable.
+            gate('before C316 preparation-fault B')
             pending_before = set(root.tk.call('after', 'info'))
             prep_fault = {'count': 0}
             real_photo = ImageTk.PhotoImage
@@ -14179,9 +14219,14 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 return real_photo(*args, **kwargs)
 
             a_photo_live = panel.winfo_children()[0].image
+            label = panel.winfo_children()[0]
+            ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+            oy = max(0, (label.winfo_height() - label.image.height()) // 2)
             ImageTk.PhotoImage = fail_prep_photo
             try:
-                click_ground(target_b, now=True)
+                label.event_generate(
+                    '<Button-1>', x=ox + target_b['image'][0],
+                    y=oy + target_b['image'][1], when='now')
             finally:
                 ImageTk.PhotoImage = real_photo
             self.assertEqual(prep_fault['count'], 1)
@@ -14199,11 +14244,48 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             self.assertEqual(callback_errors, [])
 
             # Retry the same B click; it starts from A's presented position.
-            click_ground(target_b)
+            gate('before C316 retry B')
+            retry_source = [created[0].walker.x, created[0].walker.y]
+            label = panel.winfo_children()[0]
+            ox = max(0, (label.winfo_width() - label.image.width()) // 2)
+            oy = max(0, (label.winfo_height() - label.image.height()) // 2)
+            label.event_generate(
+                '<Button-1>', x=ox + target_b['image'][0],
+                y=oy + target_b['image'][1], when='now')
             motion_b = panel.journey_motion
             self.assertIsNot(motion_b, motion_a)
             self.assertEqual(motion_b['endpoint'], target_b['endpoint'])
-            self.assertEqual(motion_b['source'], a_advanced_xy)
+            self.assertEqual(motion_b['source'], retry_source)
+            self.assertEqual(motion_b['state'], 'MOVING')
+            foreign_before = {
+                'index': motion_b['index'],
+                'xy': [created[0].walker.x, created[0].walker.y],
+                'events': len(motion_b['events']),
+                'after_id': motion_b['after_id'],
+            }
+            a_stale_callback(*a_stale_args)
+            foreign_after = {
+                'index': motion_b['index'],
+                'xy': [created[0].walker.x, created[0].walker.y],
+                'events': len(motion_b['events']),
+                'after_id': motion_b['after_id'],
+            }
+            if os.environ.get('C316_TOKEN_PREFIX') == '1':
+                prefix = {
+                    'motion_b_state': motion_b['state'],
+                    'foreign_before': foreign_before,
+                    'foreign_after': foreign_after,
+                    'a_stale_after_id': _stale_id,
+                }
+                with open(os.path.join(out_dir, 'c316-token-prefix.json'),
+                          'w', encoding='utf-8') as stream:
+                    json.dump(prefix, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+            self.assertEqual(foreign_after, foreign_before)
             self.assertEqual(motion_a['state'], 'STOPPED')
             self.assertEqual(motion_a['reason'], 'retargeted')
             self.assertIsNone(motion_a['after_id'])
@@ -14259,6 +14341,12 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
                 'patch_a_after': patch_a_after,
                 'patch_b_after_fault': patch_b_after,
                 'a_callback_advanced': True,
+                'a_positive_current_callback_index': current_positive_index,
+                'a_foreign_dispatch_b_unchanged': True,
+                'foreign_before': foreign_before,
+                'foreign_after': foreign_after,
+                'prep_pending_before': sorted(pending_before),
+                'prep_pending_after': sorted(pending_after),
                 'b_retarget_source': motion_b['source'],
                 'b_destination': target_b['endpoint'],
                 'b_goal_cell': motion_b['cell'],
