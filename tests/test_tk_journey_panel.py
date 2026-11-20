@@ -6197,7 +6197,10 @@ class TestTkJourneyPanel(unittest.TestCase):
             finally:
                 input_play.compose = real_compose
             self.assertIs(input_play.compose, real_compose)
-            self.assertIn('failed during presentation', status())
+            self.assertIn('refused presentation', status())
+            self.assertIn('presentation_refused',
+                          [event['event']
+                           for event in panel.journey_motion['events']])
             failed_motion = panel.journey_motion
             self.assertEqual(failed_motion['state'], 'STOPPED')
             self.assertEqual(failed_motion['index'], 1)
