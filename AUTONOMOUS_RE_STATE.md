@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2182
-- Current NEXT: **RE-C313 r1/G2/N3 — iteration2182 COMPLETED: marker live-row refusals named/no callback retaining frame/hits/selection/level/xy/progress; same actor click page5224/568; same exit click positive steps one handoff l1_1 guardian2237/2238 povtor3.0. OK47.499s. Review by2184. PORT_ONLY.**
+- Current NEXT: **RE-C314 r1/G4/N3 — first2183, review by2185. Bound exit planning to one traversal while preserving ranked endpoints and authored handoff. C313 CLOSED PARTIAL (Player/frame identity, full hit geometry, consumed entry, post-guardian diary contents). PORT_ONLY.**
+- Iteration record: **RE-C313 CLOSED PARTIAL (PORT_ONLY; iteration2182; reporter acknowledged).** Marker live-row recovery works; boundary detail partial. Successor C314 activated.
 - Iteration record: **Iteration2182 COMPLETED (RE-C313 r1/G2; cycle1/10).** Marker live-row recovery. PORT_ONLY.
 - Iteration record: **RE-C312 CLOSED PARTIAL (PORT_ONLY; iteration2181; reporter acknowledged).** Staged destination publication works; detail joins partial. Successor C313 activated.
 - Iteration record: **Iteration2181 COMPLETED (RE-C312 r1/G4; cycle1/10).** Staged destination publication. PORT_ONLY.
