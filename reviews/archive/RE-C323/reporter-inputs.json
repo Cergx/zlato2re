@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C323",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C324. Dispatch one C323 reporter with fresh parent-clock recorded_utc; acknowledge before Iteration2199.",
+  "inputs": [
+    {"path": "reviews/review-RE-C323.md", "sha256": "ef1208f55d0b364d043953368765803380f08acdd030b70e68ec66865b2c9565"},
+    {"path": "reviews/archive/RE-C323/task-plan-r1.md", "sha256": "07fec8c635662da718c0577b52725a7089d75a06b0ac985aa8781e7b9447f19e"},
+    {"path": "reviews/archive/RE-C323/iteration-reports.md", "sha256": "8b53bdbbcb80526080e082bf4d8fbe9d3f509bf5e09dc0afde4784f8ca534a48"},
+    {"path": "reviews/archive/RE-C323/closure.json", "sha256": "9ef2b1aa3d74d9f5a55b67c705ad60ac69a0b4f40050f2486bfa1b285a12368e"},
+    {"path": "evidence/product-iteration-2198.json", "sha256": "5c7944757735d0ce07559a3888fe14b15d9b7a257e197da63781bcd7e93ba012"},
+    {"path": "runs/c255-acq-20261120T171626Z-15188-198200/save-shots/c323-prefix.json", "sha256": "fae8f79687764be3cd5fc553bc9664ba40e91f079bf33484f6907176f1ac23e3"},
+    {"path": "runs/c255-acq-20261120T171712Z-7592-32200/save-shots/c323-paid.json", "sha256": "b97711c3630f2ee97fd37c2b30ab5ffb525fb332e4a2213d985702e650c01fe1"},
+    {"path": "runs/c255-acq-20261120T171812Z-7340-507100/save-shots/c323-graphical.json", "sha256": "9ccfc8c39c3bee6c01a562573b07eb86a488624489045ef202a8d335653ec83b"}
+  ],
+  "required_report_content": [
+    "RE-C323 r1 CLOSED PARTIAL PORT_ONLY; one completed start at 2198. After selection of paid schema18 A [1830,2497], the old held action read twice and reported successful load at B [1842,2497]; the walker was already at B and exact product-returned digests are unobserved.",
+    "Fixed held Load and actual matching commander launch read once and restore A at l10_2 with B on disk. Separate held/fresh in-process actions see B; page-free marker and graphical field are checked.",
+    "Exact paid Hero rows (one 812×995, one 532×1) and recipient MON_1_0_1=5 retained. P543 Go page7741 and offered nonpayment invocation exercised; unchanged ownership asserted, resulting reply output not independently asserted.",
+    "Generated/invoked gated Tk and controlled replacement, not an OS race. No new progression, native/captured admission, native commerce, general paid or world-save behavior, or measured optimization. Cite final review."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C323-to-RE-C324.json"
+}

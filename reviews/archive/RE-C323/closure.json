@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C323",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2197,
+  "review_baseline": 2197,
+  "review_budget": 3,
+  "iteration_range": [2198, 2198],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2198],
+  "final_interval_iteration_ids": [2198],
+  "cycle_hard_max": 10,
+  "late_begins": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2198": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: actual paid schema18 held Load and graphical commander resume install selected A with B on disk, exact paid ownership and recipient, and a separate action can consume B. P543 Go and an offered button are exercised. The selected raw-byte join and resulting reply output are not observed to original criteria.",
+  "criteria": {
+    "1": "Core supported: earned different-position paid Saves; prefix reads twice and reports Journey loaded at B. Initial live XY was already B, so source and success status, not XY alone, support the incorrect install; no returned-byte hashes.",
+    "2": "Core supported: one held read installs A page-free with l10_2 marker; separate Load installs B. Exact Hero row multiplicities and recipient map retained through page7741 and offered second button. Resulting page/close/text/reply ID and exact installed entry not independently asserted.",
+    "3": "Core supported: real graphical argv and matching button read once and install A with page-free marker, resume field, exact Hero rows and recipient 5, B on disk; fresh in-process invocation sees B. Counts/lengths rather than exact path/read-digest evidence; not a fresh OS process."
+  },
+  "limits": "Generated/invoked gated Tk and controlled project-local replacement, not an OS race. No new progression or native/captured admission, commerce, generalized paid or world-save claim. Optimization UNMEASURED. No proof-only replay.",
+  "review_path": "reviews/review-RE-C323.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C323/task-plan-r1.md", "sha256": "07fec8c635662da718c0577b52725a7089d75a06b0ac985aa8781e7b9447f19e"},
+    {"kind": "reports", "path": "reviews/archive/RE-C323/iteration-reports.md", "sha256": "8b53bdbbcb80526080e082bf4d8fbe9d3f509bf5e09dc0afde4784f8ca534a48"}
+  ],
+  "successor": {"cycle_id": "RE-C324", "revision": 1, "baseline_iteration": 2198, "N": 3, "type": "Graphical l1 Journey snapshot continuity"}
+}
