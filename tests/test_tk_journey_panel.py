@@ -343,6 +343,35 @@ class TestTkJourneyPanel(unittest.TestCase):
         else:
             os.environ['ZLATO2RE_JOURNEY_AUDIO'] = self._journey_audio_env
 
+    def test_c333_l10_5_owner_rows_exact(self):
+        from types import SimpleNamespace
+        import placed_checkpoint
+
+        def owner(rows):
+            items = [SimpleNamespace(item_reference=reference, amount=amount,
+                                     kind=None, raw_flags=0, stack_limit=0)
+                     for reference, amount in rows]
+            return SimpleNamespace(
+                current_owner=SimpleNamespace(items=tuple(items)))
+
+        good = placed_checkpoint._l10_5_owner(owner(((812, 1000), (532, 1))))
+        self.assertEqual([(row[1], row[2]) for row in good],
+                         [(812, 1000), (532, 1)])
+        with self.assertRaisesRegex(
+                placed_checkpoint.PlacedCheckpointError,
+                'exactly one 532x1 row and one 812x1000 row'):
+            placed_checkpoint._l10_5_owner(
+                owner(((532, 1), (812, 1000), (812, 1000))))
+        with self.assertRaisesRegex(
+                placed_checkpoint.PlacedCheckpointError,
+                'exactly one 532x1 row and one 812x1000 row'):
+            placed_checkpoint._l10_5_owner(owner(((532, 1), (532, 1),
+                                                  (812, 1000))))
+        with self.assertRaisesRegex(
+                placed_checkpoint.PlacedCheckpointError,
+                'exactly one 532x1 row and one 812x1000 row'):
+            placed_checkpoint._l10_5_owner(owner(((812, 1000),)))
+
     def test_setup_failure_registered_cleanup(self):
         from unittest import mock
         import tkinter
@@ -4041,6 +4070,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                 panel.update()
                 _probe_gate(self, label + ': after focus before foreground')
                 hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                pid = ctypes.c_ulong()
+                ctypes.windll.user32.GetWindowThreadProcessId(
+                    hwnd, ctypes.byref(pid))
+                self.assertEqual(pid.value, os.getpid(),
+                                 '%s: target HWND is not this process' % label)
                 if ctypes.windll.user32.GetForegroundWindow() != hwnd:
                     self.fail('%s: journey window is not foreground' % label)
                 _probe_gate(self, label + ': after foreground before effect')
@@ -4087,6 +4121,7 @@ class TestTkJourneyPanel(unittest.TestCase):
 
             def wait_page(page, timeout=40.0):
                 import time
+                gate('before page %s wait' % page)
                 deadline = time.monotonic() + timeout
                 while time.monotonic() < deadline:
                     panel.update()
@@ -4544,6 +4579,38 @@ class TestTkJourneyPanel(unittest.TestCase):
                             self.assertEqual(read_bytes(wrong_path),
                                              wrong_bytes)
                             c333['wrong_entry'] = {
+                                'status': status(),
+                                'source_unchanged': True,
+                                'file_unchanged': True}
+                            # A duplicated valid wallet row must fail for
+                            # owner multiplicity, not entry/parse/resource.
+                            duplicate_path = os.path.join(
+                                out_dir, 'c333-duplicate-owner.journey')
+                            duplicate = json.loads(
+                                saved_bytes.decode('utf-8'))
+                            duplicate['owner']['items'].append(json.loads(
+                                json.dumps(
+                                    duplicate['owner']['items'][0])))
+                            duplicate_bytes = (json.dumps(
+                                duplicate, sort_keys=True,
+                                ensure_ascii=False) + '\n').encode('utf-8')
+                            with open(duplicate_path, 'wb') as stream:
+                                stream.write(duplicate_bytes)
+                            before_duplicate = snapshot()
+                            gate('before C333 duplicate owner path')
+                            path_entry.delete(0, 'end')
+                            path_entry.insert(0, duplicate_path)
+                            gate('before C333 duplicate owner load')
+                            act('Load journey')
+                            self.assertIn('Journey load refused', status())
+                            self.assertIn(
+                                'exactly one 532x1 row and one 812x1000 row',
+                                status())
+                            self.assertEqual(created[0].level, 'l10_5')
+                            self.assertEqual(snapshot(), before_duplicate)
+                            self.assertEqual(read_bytes(duplicate_path),
+                                             duplicate_bytes)
+                            c333['duplicate_owner'] = {
                                 'status': status(),
                                 'source_unchanged': True,
                                 'file_unchanged': True}

@@ -1,3 +1,29 @@
+# 2026-11-21 — RE-C333 r1 review; same-cycle r2 selected
+
+One completed start/report at 2212; cycle/review baseline 2211, interval
+1/4, cycle 1/10. The closed earned P551 l10_5 visit now saves 2683 B as
+schema20. Held Load from l10_1 and an independent graphical argv
+invocation in the same process restore `L10_5_e_L10_1`, walker `(594,1042)`,
+the exact observed Hero pair and both scalars. Both Take routes use the
+live `tg_exit_L10_1.scr` to return at `(174,1282)`. A reached candidate
+Player failure preserves inspected source, installed image, choices and
+file bytes; same-path retry works and a wrong entry refuses.
+
+Generated/invoked Tk PORT_ONLY. Full desktop gating and refusal-time
+selector checks were not established. The schema20 set-based owner guard
+loses row multiplicity, even though the owner decoder preserves all rows.
+This is source-confirmed, not an observed duplicate-load outcome. No native
+or captured parity, D551 money path, lost entrance, arbitrary save
+profile or measured speedup. Reported focused 42.8 s and C332 33.0 s
+are run durations. G5 stays PARTIAL; no cycle close or reporting.
+
+Revise approach in RE-C333 r2/G5/N1; baseline 2211, review baseline 2212,
+next and review by 2213. Correct the exact owner invariant and verify
+duplicate refusal and valid held/graphical restore with authored return
+and the required desktop envelope. Preserve all 2212 accounting and
+verbatim archives. No user prerequisite. Review `reviews/review-RE-C333-r1.md`;
+receipt `reviews/transitions/RE-C333-r1-to-r2.json`.
+
 # 2026-11-21 — RE-C332 r1 closed PARTIAL; RE-C333 selected
 
 One durable start and completed report at 2211; baseline/review baseline

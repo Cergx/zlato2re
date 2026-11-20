@@ -3101,13 +3101,16 @@ def _l10_5_walker_block(walker):
             'x': x, 'y': y, 'step': 12}
 
 
-def _l10_5_owner(owner, items_pak, sdb_pak):
+def _l10_5_owner(owner):
+    """Exactly one sword and one wallet row, in either order."""
     items = tuple((item.kind, item.item_reference, item.amount,
                    item.raw_flags, item.stack_limit)
                   for item in owner.current_owner.items)
-    if {(item[1], item[2]) for item in items} != {(532, 1), (812, 1000)}:
+    rows = sorted((item[1], item[2]) for item in items)
+    if rows != [(532, 1), (812, 1000)]:
         raise PlacedCheckpointError(
-            'l10_5 checkpoint owner is not the earned 532x1+812x1000 pair')
+            'l10_5 checkpoint owner must have exactly one 532x1 row and one '
+            '812x1000 row')
     return items
 
 
@@ -3118,7 +3121,7 @@ def encode_l10_5_walk_checkpoint(identity, committed, owner, walker, origin,
     if _owner_committed_block(committed) != L10_5_COMMITTED:
         raise PlacedCheckpointError(
             'l10_5 committed state is not the closed P551 scalar pair')
-    items = _l10_5_owner(owner, items_pak, sdb_pak)
+    items = _l10_5_owner(owner)
     if _script_owners_block(script_owners or {}, sdb_pak):
         raise PlacedCheckpointError(
             'the l10_5 checkpoint cannot carry script-person item moves')
@@ -3194,7 +3197,7 @@ def decode_l10_5_walk_checkpoint(payload, expected_identity, resource_blobs,
         raise PlacedCheckpointError(
             'l10_5 committed state is not the closed P551 scalar pair')
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
-    _l10_5_owner(owner, items_pak, sdb_pak)
+    _l10_5_owner(owner)
     script_owners = _decode_script_owners_block(
         document['script_owners'], sdb_pak)
     if script_owners:

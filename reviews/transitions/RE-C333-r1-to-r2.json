@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C333-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C333",
+  "next_cycle": "RE-C333",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2212,
+  "review_by_iteration": 2213,
+  "next_iteration": 2213,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2211,
+  "iteration_range": [
+    2212,
+    2212
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2212
+  ],
+  "review_path": "reviews/review-RE-C333-r1.md",
+  "review_sha256": "dbbff1691c8e161501a70301ceaaea70a1f1796c18e7e2b053a39fe5831a5107",
+  "disposition_path": "reviews/archive/RE-C333/revision1-closure.json",
+  "disposition_sha256": "6c1fd43183d8ad4cbc35cd4d0c6607c03bbd4a18800d7afaf599b3ae9483d6fa",
+  "next_plan_sha256": "440541ff53cd3e4707787ced1d9fca2f99b5b66cec8df84d057074249495756b",
+  "global_plan_sha256": "c4df7ccf08deb24ee5ac34c5ba331b5725472135cdddd5b36d5a3a7d68e3a0ca",
+  "user_actions_sha256": "7530636b5fb16732ee37a96d33f43fae577597cab594ad098f2a13d1d17d63f8",
+  "reports_sha256": "262f86f86172bee533fd30a754b23065115f79b0c16d9232010dc632dc5d37db",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "f6ef36c1082b4195334b1c27ef4d5f574a4be133ecec47f894726649fb71dc7b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C333/task-plan-r1.md",
+      "sha256": "ee787f84579191c1152c84ba52238599cf2a7fb5f9546fb7889ac2256e40870d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C333/iteration-reports-r1.md",
+      "sha256": "6e2b7ecef3e1bdd37e7745e596753fdaa37256bfb1790ca2aea44f183cf0c88c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C333/revision1-closure.json",
+      "sha256": "6c1fd43183d8ad4cbc35cd4d0c6607c03bbd4a18800d7afaf599b3ae9483d6fa"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C333-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "75ccf138a2aeeec22ea24f5623ca8f50378d9b9f77389a2094932a35da061da3",
+  "parent_required": "Verify the specialist bridge result, then verify-revision and revise. Align STATE/NEXT before a new begin. No report reset, activation or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2212 and its completed record. Sole Current NEXT: RE-C333 r2/G5/N1 — next 2213, review by 2213: enforce schema20 exact two Hero rows; prove ordinary duplicate refusal and valid reload/return under the required desktop gates (PORT_ONLY)."
+}

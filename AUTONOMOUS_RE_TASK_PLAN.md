@@ -1,39 +1,42 @@
-<!-- re-plan {"cycle_id":"RE-C333","revision":1,"status":"active","type":"Placed excursion persistence","global_milestone":"G5","baseline_iteration":2211,"review_baseline":2211,"N":4,"latest_review":"reviews/review-RE-C332.md"} -->
+<!-- re-plan {"cycle_id":"RE-C333","revision":2,"status":"active","type":"Placed excursion persistence","global_milestone":"G5","baseline_iteration":2211,"review_baseline":2212,"N":1,"latest_review":"reviews/review-RE-C333-r1.md"} -->
 
-# RE-C333 r1 — Save the closed l10_5 visit and return after restore
+# RE-C333 r2 — Enforce exact Hero rows on the closed l10_5 visit
 
 ## Outcome and accounting
 
 Let a player pause after the placed P551 reply and resume the same closed l10_5
 visit, with earned Commander progress intact and the authored return usable.
 The end state is ordinary playable persistence, not an exported fixture or a
-new proof run of C332. Baseline/review baseline 2211. N4; next 2212, review by
-2215 before 2216. Durably begin before substantive work; hard max ten unique
-starts, including failed/interrupted ones.
+new proof run of C332. The r1 earned route works in generated/invoked Tk.
+This revision fixes a profile-scope defect, not a new feature: a duplicate
+valid owner row passes the current set comparison. Cycle baseline 2211;
+review baseline 2212, N1. Next and review by 2213 before 2214. Preserve the
+completed 2212 start/report; hard max ten unique starts including failures.
+Durably begin before substantive work.
 
 ## Dependent work
 
-1. Start from the retained C332 row/state evidence. Bind the existing Save
-   refusal: l10_5 falls through `journey_save` to `_journey_snapshot_identity`,
-   which requires l1_2. Confirm the first actual failing boundary and that the
-   closed P551 visit has the full state needed to round-trip. Bind the exact
-   outward entry `L10_5_e_L10_1` from `l10_1/tg_exit_L10_5.scr`, Commander
-   origin, live clear XY, Hero rows and both authored scalars. Verify any
-   additional live state before choosing the finite profile; refuse rather than
-   silently drop unsupported state.
-2. Reuse the existing versioned checkpoint codec, atomic writer, packaged
-   entry/Player validation and staged Journey installation. Keep the
-   profile bounded to the closed earned visit with owner `532×1`, `812×1000`,
-   `L12_Colonel_povtor=1.0`, `L13_female1_povtor=1.0` and the exact authored
-   entry, not the paid l10_2 or returned Commander boundary. Use matching
-   encoder/decoder restrictions; do not broaden old schemas, admit arbitrary
-   l10_5 edges or substitute a seed, near entry or forced page. Route one
-   selected payload into held Load and normal graphical startup for the proper
-   Commander context; do not reread the path to install unrelated bytes.
-3. Exercise the writer, both readers and continued play below. Reuse the
-   C332 earned route and no more of its proof prefix than needed. Establish a
-   narrow foreground-safe live harness before launching; do not inherit its
-   ungated pumps or the redundant outward injected fault.
+1. Start from the retained 2212 earned schema20 document. Check both the Save
+   path and exact profile encoder/decoder in `replay/placed_checkpoint.py`.
+   `_l10_5_owner` discards multiplicity via a set, while `_decode_owner_block`
+   preserves every decoded row. A duplicate valid `812×1000` row therefore
+   need not fail the current guard. Require exactly one `532×1` and one
+   `812×1000` row in either order on encode/decode. Keep item-template checks,
+   atomic writer, selected-payload handoff and authored entry/clear-XY checks.
+   Use one profile invariant rather than another drifting precheck. Do not
+   change other owner schemas or silently coalesce rows.
+2. Fit one ordinary Journey run to verify this correction and the existing
+   playable scope. Use a project-local copy of the real document with only a
+   valid owner row duplicated. Exercise the writer guard with a focused
+   non-desktop boundary check; the mutated file must fail for owner
+   multiplicity, not entry, parsing, resource identity or a harness skip.
+   Reuse the demonstrated earned route and omit the old C331/C332 Take faults.
+3. Before launching, gate root/Toplevel creation, focus, widget actions,
+   waiting/pumping and target-window capture. Bind target HWND/PID and
+   foreground where each effect requires it; stop at first input/foreground
+   loss. Use one fitted current-consumer check, not a full suite or broader
+   proof/harness rewrite. Background codec checks may proceed if desktop is
+   unavailable, but do not count a skip as UI acceptance.
 
 ## Intended consumer acceptance
 
@@ -53,6 +56,16 @@ starts, including failed/interrupted ones.
   Require a visible refusal, unchanged inspected live state/selection/frame
   and file bytes, then immediate same-file Load retry. Reject a wrong exact
   entry under this profile; keep existing l10_2/returned profile semantics.
+- New distinguishing case: a schema20 copy with two individually valid
+  `812×1000` rows must refuse held Load with no live inventory or view
+  change. Compare owner/scalars, level/entry/XY, visible exit selection
+  and installed frame, and valid/invalid file bytes before/after. Then
+  Load the unmodified earned file on that same panel and take the live
+  return. Keep the existing valid separate graphical-reader/return case
+  in the fitted run and label in-process argv invocation as such. For the
+  preparation fault above, compare the visible selection before any pump
+  can hide a publication change. Prove no duplicate row is serialized by
+  the schema20 writer path; do not add a second profile or a general checker.
   No broad fault matrix and no replay of the C331/C332 Take faults.
 
 ## Limits and review
@@ -71,6 +84,7 @@ starts, including failed/interrupted ones.
   equivalent failure with no useful alternative. No user prerequisite;
   UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
 
-Latest review: `reviews/review-RE-C332.md`. Verify the specialist execution
-and `reviews/transitions/RE-C332-to-RE-C333.json`; activate, then verify and
-acknowledge the C332 reporter before beginning 2212.
+Latest review: `reviews/review-RE-C333-r1.md`. Verify specialist execution,
+then `verify-revision` and `revise` using
+`reviews/transitions/RE-C333-r1-to-r2.json`. No cycle activation, report
+reset or reporter. Recheck the live gates before beginning 2213.

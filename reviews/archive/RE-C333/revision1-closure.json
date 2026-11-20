@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C333",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2211,
+  "old_review_baseline": 2211,
+  "old_review_budget": 4,
+  "review_baseline": 2212,
+  "review_budget": 1,
+  "iteration_range": [
+    2212,
+    2212
+  ],
+  "interval_iterations": [
+    2212
+  ],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [
+    2212
+  ],
+  "outcomes": {
+    "2212": "completed"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The real Save, held Load and second graphical invocation work for the earned visit. The exact-owner guard collapses duplicate rows, and full Tk desktop gates were not established. Repair that bounded schema20 contract without resetting the cycle.",
+  "review_path": "reviews/review-RE-C333-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C333/task-plan-r1.md",
+      "sha256": "ee787f84579191c1152c84ba52238599cf2a7fb5f9546fb7889ac2256e40870d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C333/iteration-reports-r1.md",
+      "sha256": "6e2b7ecef3e1bdd37e7745e596753fdaa37256bfb1790ca2aea44f183cf0c88c"
+    }
+  ]
+}

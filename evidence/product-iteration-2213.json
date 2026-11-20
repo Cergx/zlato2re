@@ -1,0 +1,33 @@
+{
+ "iteration": 2213,
+ "cycle_id": "RE-C333",
+ "revision": 2,
+ "recorded_utc": "2026-11-20T21:54:30Z",
+ "state_integrity": {"recorded_at_iteration": 2213},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/placed_checkpoint.py", "tests/test_tk_journey_panel.py"],
+ "implementation": "Replaced the schema20 owner set comparison with exact ordered multiplicity: exactly one 532x1 and one 812x1000 row in either order, shared by encoder and decoder through _l10_5_owner. Added a focused owner guard test and a consumer duplicate-file refusal. Commander test gate now binds target HWND PID to this process and gates the page wait; existing route unchanged.",
+ "observed": {
+  "owner_guard": "Valid retained document 6d5445e7 decoded owner 812x1000+532x1 and both scalars. Duplicate document e0e732d2 (three rows) refused with 'l10_5 checkpoint owner must have exactly one 532x1 row and one 812x1000 row'.",
+  "consumer": "Earned route saved 2683B same SHA6d5445e7; duplicate-owner file held Load refused with the same multiplicity message, source snapshot unchanged and duplicate file bytes unchanged. Valid held Load restored l10_5 entry L10_5_e_L10_1 at594,1042 no page, owner/scalars intact, and its return reached L10_1_e_L10_5 at174,1282. Wrong entry and injected load failure remained refused with unchanged source/file. Separate graphical startup restored the same state and returned at174,1282."
+ },
+ "artifact": {
+  "consumer_path": "runs/c255-acq-20261120T215302Z-19904-723200/commander-progression-shots/c333-l10_5-resume.json",
+  "consumer_sha256": "72b32607edfc5a0adbfba88fe017e725b2778fb121d2dab745a1d36c3a7de7ef",
+  "frames": {"held_loaded": "46a61c3a85debb989d883461fd14ccdb102ad3bb32a10612575ab78f24b86102",
+             "load_refused": "e7ead10a6ed9ba63e4c81b4ef2ce0748b390c35d261db6738dee23e05d817b2d"},
+  "owner_guard_path": "runs/iteration2213-c333-r2/owner-guard.json",
+  "owner_guard_sha256": "7ff3527ac4005c948d1d0f7dc43938fbdfee1452f29f6023fc311ce9c75573c9"
+ },
+ "tests": {
+  "focused_owner_guard": "OK 0.012s exact-one/duplicate/missing row cases",
+  "c333_consumer_and_owner_guard": "OK 41.045s wall41.6s; valid held/graphical load and return, duplicate/wrong-entry/load failure refusals"
+ },
+ "acceptance": {
+  "1": "Exact one sword and one wallet row enforced by the single encode/decode invariant; duplicate valid row refuses before install",
+  "2": "Ordinary duplicate-owner Load refused for multiplicity with unchanged source and file; valid reload and authored return preserved owner and both scalars",
+  "3": "Target HWND PID and foreground gate applied before actions; page wait gated; full desktop envelope remains partial"
+ },
+ "limits": ["PORT_ONLY generated/invoked Tk; full desktop foreground/pump gating remains partial; no arbitrary l10_5 saves, open-dialogue save, second return profile, D551, lost entrance or native parity; optimization UNMEASURED."]
+}
