@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2190
-- Current NEXT: **RE-C316 r5/G2/N2 — iteration2190 COMPLETED (late begin): token-bound ticks reject stale A callback; old r4 advances B index0→1, fixed B unchanged; current-token positive index2; A token/goal/photo at registration; prep timer sets equal; B one route cell319,64/3834,583 Priest5224/568 progress. Tokenprefixdc3466 final844c7176; OK49.7s. Review by2191. PORT_ONLY.**
+- Current NEXT: **RE-C317 r1/G2/N3 — first2191, review by2193. Recover a failed nonfinal scheduled actor movement chunk without losing the last presented position, then retry the same Go through Priest play. C316 CLOSED PARTIAL (exact refusal comparisons/candidate Tcl identity/ordinary A retirement/desktop gates). PORT_ONLY.**
+- Iteration record: **RE-C316 CLOSED PARTIAL (PORT_ONLY; iterations2186–2190, late 2189/2190; reporter acknowledged).** Token/install recovery works; boundary detail partial. Successor C317 activated.
 - Iteration record: **Iteration2190 COMPLETED (RE-C316 r5/G2; cycle5/10; late begin disclosed).** Token-bound ticks. PORT_ONLY.
 - Iteration record: **Iteration2189 COMPLETED (RE-C316 r4/G2; cycle4/10; late begin disclosed).** Install-after-ready. PORT_ONLY.
 - Iteration record: **Iteration2188 COMPLETED (RE-C316 r3/G2; cycle3/10).** Timer-before-publication. PORT_ONLY.
