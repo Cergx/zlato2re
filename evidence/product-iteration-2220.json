@@ -1,0 +1,33 @@
+{
+ "iteration": 2220,
+ "cycle_id": "RE-C339",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T23:30:00Z",
+ "state_integrity": {"recorded_at_iteration": 2220},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/placed_checkpoint.py", "replay/placed_terminal.py", "replay/input_play.py", "tests/test_tk_journey_panel.py"],
+ "implementation": "Added one shared cave-return committed-state predicate and normalizer for exactly Colonel1 or Colonel2 plus the P551 scalar. The live writer, schema22 encoder and schema22 decoder call it; journey Save dispatch uses the same predicate instead of a literal scalar2 map. Identity, RL_5 origin, reached XY, owner multiplicity, resources, no-request/move and scope checks are unchanged. No new schema, general admission, or other profile semantics changed.",
+ "observed": {
+  "reply": "Pinned C337 schema22 opened actual page7649; offered7651 closed nonreward with no item commands, set L12=1/L13=1, retained owner532x1+812x1000 at2454,1186.",
+  "save": "Actual Save control wrote a new schema22 2694B document with committed L12=1/L13=1, entry L10_1_e_L10_5 direction6, target210,125, origin start2400,1125 and walker2454,1186.",
+  "unsupported": "Structurally valid schema22 copy with only committed L12=3.0 reached the committed-state guard: source display/XY/progress, no open page and file bytes unchanged.",
+  "loads": "Same panel loaded original scalar2 source (L12=2), then the new scalar1 document (L12=1); each presented XY2454,1186, entry L10_1_e_L10_5 and the shared owner, with consumed bytes identical to the respective files.",
+  "continuation": "From restored scalar1, Open produced actual page7644 offers7645/7646; offered7645 closed with no item commands, no owner/request/script-move change and wrote its authored L12=2."
+ },
+ "artifact": {
+  "path": "runs/c255-acq-20261120T232513Z-15396-811200/c339-shots/c339-post-reply.json",
+  "sha256": "ef5ebfa636a6acdb09de7a0bc56812f7b108b98f8d97b88d38c89df60347fa4b",
+  "save_path": "runs/c255-acq-20261120T232513Z-15396-811200/c339-shots/c339-scalar1.journey",
+  "save_sha256": "a34e7f5e80115a732e3a1dda3c73c86f748baf48cd671276449740c149810407",
+  "source_path": "runs/c255-acq-20261120T225607Z-11136-324700/c337-shots/c337-commander.journey",
+  "source_sha256": "54fb63f8ff7415904f27e02e74df52808a64c4d912bd83b8ebba382d206577d9"
+ },
+ "tests": {"c339": "OK 8.001s", "c337_c338_regression": "OK 31.293s combined"},
+ "acceptance": {
+  "1": "Live page7649/7651 at the exact cave-side entry closed Colonel2->1, P5511 and owner retained; actual Save wrote schema22 exact closed entry/XY and distinct origin2400,1125.",
+  "2": "Same panel loaded original scalar2 then new scalar1 with changed progress and exact consumed bytes; live Commander controls remained; page7644 offered7645/7646 and chosen7645 closed nonreward with authored L12=2, no extra owner/request/move.",
+  "3": "Valid schema22 with only committed L12=3.0 refused at the committed-state guard preserving display/XY/progress/choice/file; following Loads succeeded in the same launcher."
+ },
+ "limits": ["PORT_ONLY generated/invoked Tk; same-process GUI only; desktop foreground/pump envelope partial; no separate-process GUI, Restart replay or native parity; 7646 was not consumed and 7650 remains a l10_2-side control; optimization UNMEASURED."]
+}

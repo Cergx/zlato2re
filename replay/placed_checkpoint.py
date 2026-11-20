@@ -3407,6 +3407,28 @@ CAVE_RETURN_ENTRY = {
 CAVE_RETURN_DESTINATION = {'level': 'l10_1', 'target': [210, 125]}
 CAVE_RETURN_COMMITTED = {'L12_Colonel_povtor': 2.0,
                          'L13_female1_povtor': 1.0}
+CAVE_RETURN_COMMITTED_STATES = (
+    CAVE_RETURN_COMMITTED,
+    {'L12_Colonel_povtor': 1.0, 'L13_female1_povtor': 1.0},
+)
+
+
+def cave_return_committed_state(committed):
+    """Return the exact sourced cave-side Commander state or refuse it."""
+    block = _owner_committed_block(committed)
+    if block not in CAVE_RETURN_COMMITTED_STATES:
+        raise PlacedCheckpointError(
+            'cave-return committed state is not Colonel1 or 2 plus the '
+            'P551 scalar')
+    return block
+
+
+def is_cave_return_committed(committed):
+    try:
+        cave_return_committed_state(committed)
+    except PlacedCheckpointError:
+        return False
+    return True
 
 
 def _cave_return_identity_block(identity):
@@ -3472,9 +3494,7 @@ def encode_cave_return_walk_checkpoint(identity, committed, owner, walker,
                                        origin, resource_blobs, session_values,
                                        evaluation_digest, items_pak, sdb_pak,
                                        script_owners=None):
-    if _owner_committed_block(committed) != CAVE_RETURN_COMMITTED:
-        raise PlacedCheckpointError(
-            'cave-return committed state is not scalar2 plus the P551 scalar')
+    committed = cave_return_committed_state(committed)
     _cave_return_owner(owner)
     if _script_owners_block(script_owners or {}, sdb_pak):
         raise PlacedCheckpointError(
@@ -3547,10 +3567,7 @@ def decode_cave_return_walk_checkpoint(payload, expected_identity,
         elif not _same_number(left, right):
             raise PlacedCheckpointError(
                 'cave-return session %r does not match this session' % key)
-    committed = _owner_committed_block(document['committed'])
-    if committed != CAVE_RETURN_COMMITTED:
-        raise PlacedCheckpointError(
-            'cave-return committed state is not scalar2 plus the P551 scalar')
+    committed = cave_return_committed_state(document['committed'])
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
     _cave_return_owner(owner)
     script_owners = _decode_script_owners_block(

@@ -2291,7 +2291,7 @@ class PlacedTerminalSession(PlacedSession):
                 'entry_point': entry}
 
     def walk_save_cave_returned_commander_position(self, target):
-        """Save the closed scalar2 Commander state reached via l10_5."""
+        """Save the closed Colonel1/2 Commander state reached via l10_5."""
         if not getattr(self, 'walk_mode', False):
             raise PlacedSessionRefused(
                 'cave-returned Commander save requires --walk')
@@ -2306,11 +2306,11 @@ class PlacedTerminalSession(PlacedSession):
                 or self.entry_point.get('y') != 142):
             raise PlacedSessionRefused(
                 'the cave-return save requires L10_1_e_L10_5 at the Commander')
-        if dict(self.committed or {}) != {
-                'L12_Colonel_povtor': 2.0,
-                'L13_female1_povtor': 1.0}:
+        if not placed_checkpoint.is_cave_return_committed(
+                dict(self.committed or {})):
             raise PlacedSessionRefused(
-                'the cave-return save requires scalar2 plus the P551 scalar')
+                'the cave-return save requires Colonel1 or 2 plus the '
+                'P551 scalar')
         if self.hero_owner is None:
             raise PlacedSessionRefused(
                 'the cave-return save needs the earned Hero owner')

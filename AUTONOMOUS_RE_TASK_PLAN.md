@@ -1,88 +1,80 @@
-<!-- re-plan {"cycle_id":"RE-C338","revision":1,"status":"active","type":"Connected Journey checkpoint switching","global_milestone":"G5","baseline_iteration":2218,"review_baseline":2218,"N":4,"latest_review":"reviews/review-RE-C337.md"} -->
+<!-- re-plan {"cycle_id":"RE-C339","revision":1,"status":"active","type":"Authored Journey continuation persistence","global_milestone":"G5","baseline_iteration":2219,"review_baseline":2219,"N":4,"latest_review":"reviews/review-RE-C338.md"} -->
 
-# RE-C338 r1 — Switch saved cave and Commander chapters in one Journey
+# RE-C339 r1 — Save the authored post-reply Commander state
 
 ## Outcome and accounting
 
-Load the two earned cave-circuit checkpoints interchangeably in the
-same running Journey. The player can return to the saved walked cave
-position and its earlier Commander progress, then return to the saved
-post-decision Commander state without Restart, relaunch, or replaying
-travel and rewards. Preserve both checkpoint formats and their original
-Commander Restart origin. Baseline/review baseline 2218; N4, first 2219,
-review by 2222 before any 2223 start; hard maximum 10 unique starts.
-Begin durably; count failures and interruption.
+After the player chooses the actual cave-side Commander repeat reply 7651,
+ordinary Save must preserve the resulting stopped, closed state. Ordinary
+Load must restore that exact state from a different Commander scalar, and the
+player must be able to continue the authored conversation without replaying
+the reward or losing the prior P551 state. Baseline/review baseline 2219,
+N4, first 2220, review by 2223 before any 2224 start; hard maximum 10 unique
+starts. Begin durably before substantive work; count failures/interruption.
 
 ## Dependent work
 
-1. Pin and reuse the ordinary writer documents; do not regenerate their
-   progression or construct a positive document in the harness:
-   - C335 cave, schema21, `L21_2_e_L10_5` at `(1182,3046)`, Colonel1/P551=1:
-     `runs/c255-acq-20261120T221954Z-22096-782300/c335-shots/c335-cave.journey`
-     (`99b4282bf22de690aad73ea2a39ab75c76d7b4c4616ad3076a75dbe906e60a84`).
-   - C337 Commander, schema22, `L10_1_e_L10_5` at `(2454,1186)`, Colonel2/P551=1:
-     `runs/c255-acq-20261120T225607Z-11136-324700/c337-shots/c337-commander.journey`
-     (`54fb63f8ff7415904f27e02e74df52808a64c4d912bd83b8ebba382d206577d9`).
-   Both carry `532×1` and `812×1000`, and origin l10_1/RL_5 target `(210,125)`,
-   start `(2400,1125)`. Read source and retained evidence first. The two held
-   readers exclude the other saved receiver; a fresh launcher is not a positive
-   for either new pair. Bind the live origin and exact source entry attributes
-   against packaged edges, not a label, fixture flag, or level name alone.
-2. Extend only these reciprocal held-reader contexts in
-   `walk_load_l21_2_position` and `walk_load_cave_returned_commander_position`.
-   Use existing loaders, single selected payload, resource and origin checks,
-   scene/Player staging and `journey_load`/`prepare_journey_panel` publication.
-   The receiver's scene is reusable only when it matches the scene being
-   installed. Stage the destination markers, choices and photo before
-   publishing; do not rebind the Restart scene to the departed map.
-   Do not edit either schema, extend admission to arbitrary stages, normalize
-   wrong entries, change the l10_2 return guard, or add a second loader/front end.
-3. Start with background-safe source and model checks. Before any live Tk
-   action, require the existing operator-away/idle and STOP gates before
-   creating a root or child, and bind effects to the owned HWND/PID, foreground
-   and focus before dispatch. Recheck before actions and every pump and abort
-   on user activity; do not lift/focus/pump to satisfy a failed gate. Use
-   target-window capture if available; never the C337 desktop rectangle.
-   Use the existing input-gate primitives where applicable. If pre-effect
-   gating cannot be established or is denied, record the explicit non-pass and
-   continue only with background-safe work; a loader pass is not UI acceptance.
+1. Pin C337's earned schema22 input, not a hand-authored positive:
+   `runs/c255-acq-20261120T225607Z-11136-324700/c337-shots/c337-commander.journey`
+   (`54fb63f8ff7415904f27e02e74df52808a64c4d912bd83b8ebba382d206577d9`).
+   Reuse C338's retained page7649/reply7651 result and bind the live
+   producer to the writer and both reader sides. `journey_save` dispatch,
+   `walk_save_cave_returned_commander_position` and the schema22 codec
+   currently require Colonel2/P5511. That source veto is not an observed UI
+   refusal. Confirm the outgoing authored continuation from restored
+   Colonel1/P5511; use the C337 7644/7645 path as the positive lead, not a
+   fabricated reply, automatic re-open or assumption about the actual offer.
+2. Admit exactly the two sourced closed cave-side maps (Colonel1 or 2,
+   P5511) through one predicate shared by live writer and schema22 encode/
+   decode, with the existing Save dispatch and atomic destination install.
+   Preserve original bytes as usable inputs, including schema21 via C338;
+   keep exact entry/target, RL_5 origin, reached XY, owner multiplicity,
+   resources, no-requests/moves and scope checks. Do not generalize state,
+   introduce another schema for the same field, or change separate
+   `L10_1_e_L10_2`, fresh-launcher or other profile semantics.
+3. Start with background-safe source and validating model checks. For any
+   live desktop consumer, use the existing operator-away/idle and STOP
+   gates before root/child creation; bind HWND/PID, foreground and focus
+   before action and every pump, abort on user activity, and use target-
+   window capture if needed. Do not reuse the C338 lift/focus/pump-then-
+   check helper or use an effect to satisfy a failed gate. If unsafe
+   or denied, continue background-safe work and mark the desktop/UI
+   acceptance unverified; a check of the codec alone is not UI play.
 
 ## Intended consumer acceptance
 
-- In one Journey opened from the pinned schema22, ordinary Load of schema21
-  installs the closed cave scene, `(1182,3046)`, cave entry, Colonel1 and
-  current cave exit controls. Then ordinary Load of schema22 in the
-  **same** panel/session installs the closed Commander scene, `(2454,1186)`,
-  return entry, Colonel2 and the live Commander controls. P551=1, exact owner
-  multiplicity, closed boundary and original Restart intent stay intact.
-  No intermediate Restart, travel, handoff, or programmatic state seeding;
-  do not infer a reciprocal switch from two unrelated startup runs. Both
-  stored documents remain byte-identical.
-- On one of the new cross-area Loads, fault a real late destination
-  preparation (photo or current-marker preparation) before publication.
-  The same source scene/XY/progress, installed photo, selections and both
-  documents survive; retry the same Load immediately and observe destination
-  publication, not just a decoder return. Keep one distinguishing wrong
-  receiver entry/origin negative; it must reach the new receiver guard with
-  a valid document, not be masked by a malformed payload.
-- From the restored Commander, use ordinary Open and consume a source-bound
-  offered nonreward reply on actual page 7649 (7650 is a l10_2-side positive
-  control, not cave-side proof). Verify its actual result, no replay/reward
-  duplication, and that Restart after the dialogue reaches the original
-  l10_1 start rather than one of the two adopted points. No independent
-  graphical-startup proof campaign or C337 compatibility replay is required.
+- Open the pinned schema22 in the ordinary Commander Journey. Use the live
+  page 7649 and offered 7651 at `L10_1_e_L10_5`; show Colonel2 → Colonel1,
+  P5511, closed boundary and `532×1`, `812×1000`. Save to a new path through
+  the actual Save control. Verify schema22 writes exact closed state, entry,
+  presented XY and original distinct `l10_1`/`RL_5` origin `(2400,1125)`.
+- In that same panel, Load the original scalar2 document, then Load the
+  newly written scalar1 document. Show changed progress, reached XY and
+  current Commander controls; consumed bytes must match the respective
+  writer/source documents. Open the authored next page and choose an
+  actually offered nonreward reply (expected 7644/7645; verify the source
+  and actual offer). Compare the authored state change, P551 and exact
+  owner/request/move rows without a rewind, extra grant or fixture
+  injection. Nothing should write either checkpoint during Loads.
+- Use one structurally valid schema22 negative that changes only the
+  committed map to an unsupported value and reaches the actual committed-
+  state guard. Refusal must preserve the old display/position/progress,
+  current choice and file bytes. The next Load of the unmodified earned
+  scalar1 file succeeds in the same session; place this negative before
+  that positive, not in a second launcher. An independent GUI process,
+  Restart replay and another cave circuit are not acceptance substitutes.
 
 ## Limits and review
 
-- PORT_ONLY two exact checkpoint/receiver pairs. No native/captured admission,
-  new travel edge, generalized world save, debt quest, or story-ending claim.
+- PORT_ONLY exact cave-side Commander boundary and two authored committed
+  maps; no native/captured admission, world save or quest/debt claim.
 - Review at N or early only on achieved outcome, material invalidation,
   necessary protected-file change or repeated equivalent failure without a
-  useful in-plan alternative. Repair local methods within the cycle; do not split
-  reciprocal switching into two cycles or reopen C335/C337's verification gaps.
+  useful in-plan alternative. Keep writer, both validators and intended
+  consumer in this cycle. No separate proof/fixture-only cycle.
 - No user prerequisite; `UA-C023-ATTACH` optional/deferred,
   `UA-OMO-VERSION` fulfilled. STOP, mode, owner and routing unchanged.
 
-Latest review: `reviews/review-RE-C337.md`. Verify specialist execution
-and `reviews/transitions/RE-C337-to-RE-C338.json`, align factual STATE
-and activate; await one verified C337 closed-cycle reporter before 2219.
+Latest review: `reviews/review-RE-C338.md`. Verify specialist execution
+and `reviews/transitions/RE-C338-to-RE-C339.json`, align factual STATE
+and activate; await one verified C338 closed-cycle reporter before 2220.

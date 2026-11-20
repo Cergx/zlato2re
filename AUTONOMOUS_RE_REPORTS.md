@@ -1,23 +1,23 @@
-<!-- re-reports {"cycle_id":"RE-C338","revision":1,"review_baseline":2218,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C339","revision":1,"review_baseline":2219,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C338 r1/G5/N4 — Switch saved cave and Commander chapters in one Journey.
-Cycle and review baseline 2218; first 2219; review by 2222.
-The closed C337 reports are archived verbatim in `reviews/archive/RE-C337/iteration-reports.md`.
+RE-C339 r1/G5/N4 — Save the authored post-reply Commander state.
+Cycle and review baseline 2219; first 2220; review by 2223.
+The closed C338 reports are archived verbatim in `reviews/archive/RE-C338/iteration-reports.md`.
 
-<!-- re-start {"iteration": 2219, "iteration_id": "Iteration2219", "cycle_id": "RE-C338", "started_utc": "2026-11-20T23:10:57.025871+00:00"} -->
+<!-- re-start {"iteration": 2220, "iteration_id": "Iteration2220", "cycle_id": "RE-C339", "started_utc": "2026-11-20T23:23:03.605066+00:00"} -->
 
-<!-- re-report {"iteration": 2219, "iteration_id": "Iteration2219", "cycle_id": "RE-C338", "outcome": "completed", "body_sha256": "d4f8c5d3ba529b53163baac57d919b6cc915aca34484d028dd5f46307068e137"} -->
-## RE-C338 r1 / iteration 2219 — reciprocal earned-checkpoint Load
+<!-- re-report {"iteration": 2220, "iteration_id": "Iteration2220", "cycle_id": "RE-C339", "outcome": "completed", "body_sha256": "e4ded1e4575782edb187a1344f3821f4e8cc1aa7b505eb294f8c12bb10ef8f39"} -->
+## RE-C339 r1 / iteration 2220 — post-reply Commander persistence
 
-Goal: switch the earned schema21 cave and schema22 Commander chapters in one held Journey without Restart, relaunch, travel or replay.
+Goal: save and restore the exact cave-side Commander state produced by page7649/reply7651, then continue the authored conversation without replaying an item reward or losing P551.
 
-Implementation: `walk_load_l21_2_position` now admits the closed cave-returned Commander origin (`l10_1`, target `210,125`, entry `L10_1_e_L10_5`) and reuses that `l10_1` scene as the stored origin. `walk_load_cave_returned_commander_position` now admits the closed cave origin (`l21_2`, entry `L21_2_e_L10_5`). No schema, profile, admission, `l10_2` guard, loader or publication path changed.
+Implementation: one shared predicate/normalizer accepts exactly Colonel1 or Colonel2 plus the P551 scalar; the live writer, schema22 encoder, schema22 decoder and Journey Save dispatch use it. Identity, RL_5 origin, reached XY, owner multiplicity, resources, no-request/move and scope checks are unchanged; no schema or general admission was added.
 
-Observed: pinned schema22 started at `2454,1186` with L12=2/L13=1 and owner 532×1+812×1000. Ordinary Load installed schema21 at cave `1182,3046`, L12=1/L13=1, same owner and `tg_exit_L10_5.scr`. A valid document mutated only to `L10_1_e_L10_2` refused at the identity guard with source and bytes unchanged. A real late speaker-marker preparation fault after destination install retained the cave scene/walker/XY/progress, installed photo, markers and size, and both documents; the same Load retried and published the Commander state at `2454,1186` with L12=2, live `tg_exit_L10_5.scr` and the shared owner. Open produced actual page7649 with 7650/7651; offered reply7651 closed with no item command, no owner/request/script-move change, wrote its authored L12=1.0 and retained P551=1.
+Observed: the pinned schema22 opened actual page7649 and offered7651 closed nonreward with no item commands, setting L12=1 and retaining L13=1, owner532×1+812×1000 at2454,1186. The actual Save control wrote a new 2694B schema22 document (SHA `a34e7f5e…`) with the exact entry/direction, target210,125, origin start2400,1125 and walker2454,1186. A structurally valid copy with only committed L12=3.0 refused at the committed-state guard with display/XY/progress/choice/file unchanged. The same panel then Loaded the original scalar2 document and the new scalar1 document, each presenting the exact XY, entry and owner with consumed bytes matching their files. From restored scalar1, Open produced actual page7644 with offers7645/7646; offered7645 closed with no item commands, no owner/request/script-move change and wrote its authored L12=2.
 
-Artifact: `runs/c255-acq-20261120T230716Z-7200-116300/c338-shots/c338-switch.json` SHA `5226ae90…`. Tests: C338 OK 7.640s; C337 regression OK 23.405s; C335 regression OK 17.439s. Both stored documents remained byte-identical.
+Artifact: `runs/c255-acq-20261120T232513Z-15396-811200/c339-shots/c339-post-reply.json` SHA `ef5ebfa6…`; new document `c339-scalar1.journey` SHA `a34e7f5e…`. Tests: C339 OK 8.001s; C337+C338 regression OK 31.293s.
 
-Limits: PORT_ONLY generated/invoked Tk, same-process GUI only, full desktop foreground/pump envelope partial, late fault covers marker preparation rather than every publication primitive, 7650 was not consumed as cave-side proof, the `L10_1_e_L10_2` branch was preserved without a fresh run, and there is no native parity or measured optimization. Late begin recorded at 23:10:57Z after substantive work; disclosed and counted.
+Limits: PORT_ONLY generated/invoked Tk, same-process GUI only, desktop foreground/pump envelope partial, no separate-process GUI/Restart replay/native parity, 7646 was not consumed and 7650 remains a l10_2-side control; optimization UNMEASURED.
 <!-- /re-report -->

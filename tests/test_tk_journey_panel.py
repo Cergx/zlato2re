@@ -5901,6 +5901,312 @@ class TestTkJourneyPanel(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original_mainloop
 
+    def test_zzzzzzzz_c339_post_reply_commander(self):
+        from unittest import mock
+        import tkinter
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+
+        out_dir = os.path.join(_acquisition(), 'c339-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        source_path = ('runs/c255-acq-20261120T225607Z-11136-324700/'
+                       'c337-shots/c337-commander.journey')
+        with open(source_path, 'rb') as stream:
+            source_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(source_bytes).hexdigest(),
+            '54fb63f8ff7415904f27e02e74df52808a64c4d912bd83b8ebba382d206577d9')
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        artifact = {}
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C339 launcher')
+
+            def find_text(widget, text):
+                for child in widget.winfo_children():
+                    try:
+                        if text in child.cget('text'):
+                            return child
+                    except Exception:
+                        pass
+                    found = find_text(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            find_text(root, 'l10_1 commander payment journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            panel.test_hooks['audio_backend'] = None
+            session = created[0]
+
+            def gate(label):
+                panel.lift()
+                panel.focus_force()
+                panel.update()
+                hwnd = ctypes.windll.user32.GetAncestor(panel.winfo_id(), 2)
+                pid = ctypes.c_ulong()
+                ctypes.windll.user32.GetWindowThreadProcessId(
+                    hwnd, ctypes.byref(pid))
+                self.assertEqual(pid.value, os.getpid())
+                self.assertEqual(
+                    ctypes.windll.user32.GetForegroundWindow(), hwnd,
+                    '%s: journey foreground lost' % label)
+                _probe_gate(self, label)
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def press(text):
+                gate('before C339 %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def find_entries(widget):
+                found = []
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'Entry':
+                        found.append(child)
+                    found.extend(find_entries(child))
+                return found
+
+            def status():
+                return _journey_status(panel)
+
+            def snapshot():
+                buf = io.StringIO()
+                session.print_inspect(buf)
+                return json.loads(buf.getvalue())
+
+            def owner():
+                return sorted([entry['reference'], entry['amount']]
+                              for entry in session._inventory_rows())
+
+            def choose(key):
+                frames = [child for child in panel.winfo_children()
+                          if child.winfo_class() == 'Frame']
+                buttons = [child for child in frames[-1].winfo_children()
+                           if child.winfo_class() == 'Button']
+                index = list(session.view['selectable_keys']).index(key)
+                gate('before C339 reply %s' % key)
+                buttons[index].invoke()
+                panel.update()
+
+            gate('before C339 open repeat')
+            press('Open / nearest speaker')
+            deadline = time.monotonic() + 120.0
+            while time.monotonic() < deadline:
+                panel.update()
+                if session.view is not None:
+                    break
+                time.sleep(0.02)
+            self.assertIsNotNone(session.view)
+            self.assertEqual(session.view['phrase_key'], 7649)
+            self.assertEqual(list(session.view['selectable_keys']),
+                             [7650, 7651])
+            owner_before = owner()
+            choose(7651)
+            self.assertIsNone(session.view)
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 1.0,
+                              'L13_female1_povtor': 1.0})
+            self.assertEqual(owner(), owner_before)
+            xy = [session.walker.x, session.walker.y]
+            self.assertEqual(xy, [2454, 1186])
+            artifact['reply'] = {'page': 7649, 'reply': 7651,
+                                 'committed': dict(session.committed),
+                                 'xy': xy, 'owner': owner()}
+
+            save_path = os.path.join(out_dir, 'c339-scalar1.journey')
+            path_entry = find_entries(panel)[0]
+            gate('before C339 save path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, save_path)
+            press('Save journey')
+            self.assertIn('Journey saved', status())
+            with open(save_path, 'rb') as stream:
+                saved_bytes = stream.read()
+            self.assertEqual(placed_checkpoint.document_profile(saved_bytes),
+                             placed_checkpoint.CAVE_RETURN_WALK_PROFILE)
+            saved = json.loads(saved_bytes.decode('utf-8'))
+            self.assertEqual(saved['committed'],
+                             {'L12_Colonel_povtor': 1.0,
+                              'L13_female1_povtor': 1.0})
+            self.assertEqual(saved['identity']['entry_point']['name'],
+                             'L10_1_e_L10_5')
+            self.assertEqual(saved['identity']['target'], [210, 125])
+            self.assertEqual(saved['origin']['start'], [2400, 1125])
+            self.assertEqual(saved['origin']['target'], [210, 125])
+            self.assertEqual(saved['walker']['x'], xy[0])
+            self.assertEqual(saved['walker']['y'], xy[1])
+            artifact['save'] = {
+                'bytes': len(saved_bytes),
+                'sha256': hashlib.sha256(saved_bytes).hexdigest(),
+                'committed': saved['committed'],
+                'origin_start': saved['origin']['start'],
+                'xy': xy, 'owner': owner()}
+
+            bad_path = os.path.join(out_dir, 'c339-unsupported.journey')
+            bad = json.loads(saved_bytes.decode('utf-8'))
+            bad['committed']['L12_Colonel_povtor'] = 3.0
+            bad_bytes = (json.dumps(
+                bad, sort_keys=True, ensure_ascii=False) + '\n').encode()
+            with open(bad_path, 'wb') as stream:
+                stream.write(bad_bytes)
+            before_bad = snapshot()
+            gate('before C339 unsupported path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, bad_path)
+            press('Load journey')
+            self.assertIn('Journey load refused', status())
+            self.assertIn('not Colonel1 or 2', status())
+            self.assertEqual(session.level, 'l10_1')
+            self.assertEqual([session.walker.x, session.walker.y], xy)
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 1.0,
+                              'L13_female1_povtor': 1.0})
+            for key in ('identity', 'checkpoint_identity',
+                        'committed_overrides', 'current_owner',
+                        'quest_requests', 'script_owners'):
+                self.assertEqual(snapshot()[key], before_bad[key], key)
+            with open(bad_path, 'rb') as stream:
+                self.assertEqual(stream.read(), bad_bytes)
+            self.assertIsNone(session.view)
+            artifact['unsupported'] = {'status': status(),
+                                       'source_unchanged': True,
+                                       'file_unchanged': True}
+
+            gate('before C339 scalar2 path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, source_path)
+            press('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 2.0,
+                              'L13_female1_povtor': 1.0})
+            self.assertEqual([session.walker.x, session.walker.y], xy)
+            self.assertEqual(session.entry_point['name'],
+                             'L10_1_e_L10_5')
+            self.assertEqual(owner(), owner_before)
+            with open(source_path, 'rb') as stream:
+                self.assertEqual(stream.read(), source_bytes)
+            artifact['scalar2_load'] = {
+                'committed': dict(session.committed), 'xy': xy,
+                'owner': owner()}
+
+            gate('before C339 scalar1 path')
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, save_path)
+            press('Load journey')
+            self.assertIn('Journey loaded', status())
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 1.0,
+                              'L13_female1_povtor': 1.0})
+            self.assertEqual([session.walker.x, session.walker.y], xy)
+            self.assertEqual(owner(), owner_before)
+            with open(save_path, 'rb') as stream:
+                self.assertEqual(stream.read(), saved_bytes)
+            artifact['scalar1_load'] = {
+                'committed': dict(session.committed), 'xy': xy,
+                'owner': owner()}
+
+            gate('before C339 continuation open')
+            press('Open / nearest speaker')
+            deadline = time.monotonic() + 120.0
+            while time.monotonic() < deadline:
+                panel.update()
+                if session.view is not None:
+                    break
+                time.sleep(0.02)
+            self.assertIsNotNone(session.view)
+            self.assertEqual(session.view['phrase_key'], 7644)
+            self.assertEqual(list(session.view['selectable_keys']),
+                             [7645, 7646])
+            choose(7645)
+            self.assertIsNone(session.view)
+            self.assertEqual(session.committed,
+                             {'L12_Colonel_povtor': 2.0,
+                              'L13_female1_povtor': 1.0})
+            closed = dict(session.closed_view or {})
+            self.assertEqual(closed.get('kind'), 'placed_close')
+            self.assertEqual(closed.get('item_commands'), ())
+            self.assertEqual(session.quest_requests, [])
+            self.assertEqual(session.script_owners, {})
+            self.assertEqual(owner(), owner_before)
+            artifact['continuation'] = {
+                'page': 7644, 'reply': 7645,
+                'committed': dict(session.committed),
+                'closed': closed.get('kind'),
+                'item_commands': list(closed.get('item_commands') or ()),
+                'owner': owner()}
+            panel.destroy()
+            root.destroy()
+
+            for path, expected in ((source_path, source_bytes),
+                                   (save_path, saved_bytes)):
+                with open(path, 'rb') as stream:
+                    self.assertEqual(stream.read(), expected, path)
+            with open(os.path.join(out_dir, 'c339-post-reply.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+
+        original_mainloop = tkinter.Tk.mainloop
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record,
+            tkinter.Tk)
+        real_toplevel = tkinter.Toplevel
+
+        def gated_toplevel(*args, **kwargs):
+            _probe_gate(self, 'before C339 Toplevel')
+            obj = real_toplevel(*args, **kwargs)
+            real_focus = obj.focus_force
+
+            def gated_focus(*focus_args, **focus_kwargs):
+                _probe_gate(self, 'before C339 Toplevel focus')
+                return real_focus(*focus_args, **focus_kwargs)
+
+            obj.focus_force = gated_focus
+            return obj
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(
+                                placed_terminal, 'PlacedTerminalSession',
+                                side_effect=capture):
+                            input_play.main([
+                                '--play', 'l1_3',
+                                '--resume-checkpoint', source_path])
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
     def test_zzzzzzzz_commander_progression(self):
         from unittest import mock
         from PIL import ImageGrab

@@ -7536,6 +7536,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Journey save refused: no checkpoint path')
             return
         try:
+            from placed_checkpoint import is_cave_return_committed
             if (session.level.casefold() == 'l1_1'
                     and tuple(session.target) == (38, 51)
                     and session.committed.get('CryindgGuard_povtor') == 3.0):
@@ -7553,9 +7554,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   and tuple(session.target) == (210, 125)
                   and session.entry_point is not None
                   and session.entry_point.get('name') == 'L10_1_e_L10_5'
-                  and session.committed == {
-                      'L12_Colonel_povtor': 2.0,
-                      'L13_female1_povtor': 1.0}):
+                  and is_cave_return_committed(
+                      dict(session.committed or {}))):
                 size = session.walk_save_cave_returned_commander_position(path)
             elif (session.level.casefold() == 'l10_1'
                   and tuple(session.target) == (210, 125)
