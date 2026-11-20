@@ -9,7 +9,8 @@
 - Standalone OpenCode/OmO continuation support is suspended (2026-11-06). Its installation/profile data remains recoverable; the unchanged guide is archived at `docs/archive/opencode-driver-retired-20261106/OPENCODE_AUTONOMOUS.md`. The three historical OpenCode records remain in place (`docs/OPENCODE_GOAL_VERIFICATION.md`, `docs/OPENCODE_OMO_ACTIVATION.md`, `docs/OPENCODE_OMO_MIGRATION.md`), not mandatory continuation instructions. This policy change did not alter STOP/owner, RE accounting, specialist definitions, OMP model providers (opencode-go/opencode-zen), modelRoles or the specialist bridge.
 
 Iteration: 2192
-- Current NEXT: **RE-C318 r1/G5/N3 — iteration2192 COMPLETED: moving ground/actor Load allowed; photo refusal restores source token/photo/goal/progress/bytes (same token advances); retry loads3846,583 goal cleared old ID removed; actor Load then Priest5224/568. Prefixbe67f1 final6d9db3e7; OK33.6s. Review by2194. PORT_ONLY.**
+- Current NEXT: **RE-C319 r1/G5/N3 — first2193, review by2195. Reuse schema15 for graphical Save/Load/resume after Kotar, before the first exit, then take the packaged exit and play Priest. C318 CLOSED PARTIAL (immediate Tcl registration/exact rollback state/old-timer due-bound). PORT_ONLY.**
+- Iteration record: **RE-C318 CLOSED PARTIAL (PORT_ONLY; iteration2192, late begin; reporter acknowledged).** Moving Load works; boundary detail partial. Successor C319 activated.
 - Iteration record: **Iteration2192 COMPLETED (RE-C318 r1/G5; cycle1/10).** Moving ground/actor Load (late begin disclosed). PORT_ONLY.
 - Iteration record: **Iteration2191 COMPLETED (RE-C317 r1/G2; cycle1/10).** Actor chunk presentation recovery. PORT_ONLY.
 - Iteration record: **RE-C316 CLOSED PARTIAL (PORT_ONLY; iterations2186–2190, late 2189/2190; reporter acknowledged).** Token/install recovery works; boundary detail partial. Successor C317 activated.
