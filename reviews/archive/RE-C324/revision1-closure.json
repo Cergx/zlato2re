@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C324",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2198,
+  "old_review_baseline": 2198,
+  "old_review_budget": 3,
+  "review_baseline": 2199,
+  "review_budget": 2,
+  "iteration_range": [2199, 2199],
+  "interval_iterations": [2199],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2199],
+  "outcomes": {"2199": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Returned startup proves a bounded selected-snapshot install with a wrong-entry replacement. Use the two unspent interval starts on a connected earned-writer route and the remaining actual Load, launch and onward-play consumers, not another per-profile proof cycle.",
+  "review_path": "reviews/review-RE-C324-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C324/task-plan-r1.md", "sha256": "0a639b9d36c1253230bc8568640fb2044ac220cf4fc243918a7bee546b802e5a"},
+    {"kind": "reports", "path": "reviews/archive/RE-C324/iteration-reports-r1.md", "sha256": "e17133e2948085a62ad99823fbe9fb7060e5a74a3c0599ce47af67f590b88e21"}
+  ]
+}

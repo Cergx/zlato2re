@@ -1,76 +1,86 @@
-<!-- re-plan {"cycle_id":"RE-C324","revision":1,"status":"active","type":"Graphical l1 Journey snapshot continuity","global_milestone":"G5","baseline_iteration":2198,"review_baseline":2198,"N":3,"latest_review":"reviews/review-RE-C323.md"} -->
+<!-- re-plan {"cycle_id":"RE-C324","revision":2,"status":"active","type":"Graphical l1 Journey snapshot continuity","global_milestone":"G5","baseline_iteration":2198,"review_baseline":2199,"N":2,"latest_review":"reviews/review-RE-C324-r1.md"} -->
 
-# RE-C324 r1 — Restore one selected snapshot across the l1 Journey
+# RE-C324 r2 — Play onward from the selected l1 chapter snapshot
 
 ## Outcome and accounting
 
-Continue the already playable Kotar → Priest → Guardian → Priest route from
-its earned forward l1_2 (schema16), guardian l1_1 (17), and returned l1_2 (19)
-saves. Held Journey Load and `--play l1_3 --resume-checkpoint` followed by
-Open calculated journey must install the bytes that selected the chapter,
-not whatever is at the pathname later. A separate action may select a new
-file. Keep entry, carried progress and authored onward play intact.
+Held Journey Load and `--play l1_3 --resume-checkpoint` → Open calculated
+journey resume the selected closed schema16 forward l1_2, schema17 guardian
+l1_1 or schema19 returned l1_2 snapshot, even if the path changes after
+selection. A new action can select different bytes. Exact chapter entry
+and earned progress survive and the authored route remains playable.
 
-The two graphical dispatches select a profile then call these three
-installers with a path only. The loader reads again; C296's unchanged-file
-graphical acquisition already shows duplicate reads but not a changed
-result. Treat all three live chapters as one route, not one cycle per schema.
+The binding landed at 2199. Returned startup changed from no panel on a
+wrong-entry replacement to installing A with one observed read; a separate
+B-only startup still had no panel. This does not cover an earned same-entry
+replacement, held returned Load, either consumer for forward or guardian,
+or onward play. See the review for precise artifact coverage.
 
-Baseline/review baseline 2198; N3, first 2199, review by 2201 before 2202.
-Ten unique substantive starts maximum. Record a durable begin before
-substantive source work, acquisition or implementation.
+Cycle baseline 2198; review baseline 2199; one PARTIAL start/report 2199
+retained. N2, next 2200, review by 2201 before 2202; unchanged deadline,
+hard ceiling of ten unique starts. Record a durable begin before substantive
+work. This revision does not close the cycle or require a reporter.
 
 ## Intended consumer acceptance
 
-1. Earn the connected route's three closed saves through ordinary play and
-   Save. Reuse C255's forward/guardian producer and C296's packaged return
-   rather than reconstructing player, quest, or item state. Produce valid A/B
-   positions at the same entry for the replacement controls using normal
-   movement and Save; hash/decode actual writer outputs. On the old held
-   forward Load and old returned startup, one-shot replace A with B after
-   the first real targeted read. Capture returned-byte SHA-256 and exact
-   path, and observe the installed B or actual refusal. Held pre-Load XY
-   must differ from B. No injected state, fabricated digest, or OS race claim.
-2. Fixed held Load and fresh graphical invocation each read the selected
-   file once and install it at all three chapters. Repeat the two old
-   replacement controls: install A, leave B on disk, then a separate
-   Load/invocation selects B. The intact-file controls on the other branches
-   need only one actual writer document per chapter. Count/record the
-   exact-path read from graphical `main` through the matching button; don't
-   count a separate harness read as product evidence. No per-schema matrix of
-   equivalent faults.
-3. Compare the installed page-free entry, position, marker and checkpoint
-   field with the selected document; join exact Hero rows, committed
-   scalars, ordered requests and installed diary/root/rows (derived rows
-   against the earned state). From restored forward, play the offered Priest
-   and take the packaged guardian edge. From restored guardian, take the
-   packaged return; from restored returned, play the offered Priest.
-   Observe downstream page/reply outcome and progress, not just button
-   invocation. Preserve existing refusal/publication behavior and the
-   pre-exit and paid handoffs; no broad old-contract rerun.
+1. **Earn discriminating documents on the connected route.** Reuse the C255
+   forward/guardian controls and C296 packaged return. Use the ordinary
+   closed Save control before and after a real admissible move to make
+   same-entry A/B at forward and returned l1_2, and one earned l1_1 save
+   after Guardian 2237 / offered 2238. Decode and hash the actual writer
+   outputs; retain earned progress samples. No edits to save fields or
+   injected player/quest/owner state. Do not repeat the old wrong-entry
+   returned control: it remains a separate r1 witness.
+2. **Test selection against the installed state.** For the old held forward
+   Load and old returned startup, replace A with the applicable earned B
+   after the first real targeted read and observe the actual installed B
+   or refusal. Put the held receiver at an XY different from B before Load.
+   In the matching fixed actions, observe exactly one read returning A,
+   installation of A, and B still on disk; a separate held Load or fresh
+   invocation reads/selects B and installs it. Filter on the exact path
+   and retain ordered hashes of the bytes returned by the real product
+   reader from action entry (`main` for startup) through the matching
+   button. Assert that each declared action was reached. Use intact writer
+   documents and one actual read for the four other chapter/consumer pairs
+   (forward startup, guardian held and startup, returned held). No extra
+   guardian replacement matrix. No helper-only read counts or OS-race claim.
+3. **Play from the installed state.** Before moving, compare the visible
+   page-free chapter, exact entry, XY, marker level and checkpoint field;
+   join exact Hero rows, committed scalars, ordered requests and installed
+   diary/root/derived rows against earned writer state. From restored
+   forward, consume offered Priest 568 from 5224 and take the packaged
+   guardian exit; from restored guardian, take `tg_exit_L1_2.scr` back to
+   `L1_2_e_L1_1`; from restored returned, consume the offered Priest reply.
+   Observe actual downstream pages/closure and retained progress, not just
+   button invocation. Preserve pre-read page-open refusal, path-only
+   callers, held publication recovery and pre-exit/paid handoffs; do not
+   rerun their older proof suites.
 
-## Dependent work and boundaries
+## Dependent checkpoints and boundaries
 
-- Bind the l1 chapter producer and replayable reader states, then implement
-  the same selected-payload handoff across the two graphical callers and
-  the three loaders. Reuse existing typed decoders; keep path-only reads
-  and the pre-read page-open refusal. If the forward installer delegates
-  a returned payload, pass it through. Leave unrelated terminal startup and
-  other profiles out of scope; do not add a format, cache, retry, or router.
-- Close the loop with the ordinary held/launcher controls above. Use named
-  in-run producers or explicit matching hash-pinned artifacts, not implicit
-  ignored run paths or test order. Combine steps if already joined; no quota.
-- PORT_ONLY and controlled project-local replacement. Protected inputs stay
-  read-only. Check live STOP/ownership/mode and gate away/foreground/idle
-  before Tk creation. Recheck HWND/PID and last input after pumps before each
-  desktop effect or capture. If attended, skip before root creation and do
-  background-safe producer/dispatch work; skip is not consumer acceptance.
-  No native/captured admission or world-save claim. No C321–C323 proof replay.
-- Early review only on achieved outcome, materially invalidated route,
+- First, adapt the existing real Save/play sequence rather than its unrelated
+  fault and screenshot work. Verify the held forward old/fixed/separate
+  discriminator as soon as A/B exist; continue from restored forward into
+  the guardian and return producer instead of starting another progression
+  run per schema. No fixture-only milestone if the consumer is reachable.
+- Then use those documents for the remaining held/launch joins, the
+  same-entry returned comparison and onward play. Pass artifacts explicitly
+  with producer IDs and hashes if a second start is used; no implicit ignored
+  run path or test-order dependency. Fix only reached chapter continuity
+  defects at their owner; no new format, cache, retry or router. Combine
+  checkpoints if already joined, not to fill N.
+- PORT_ONLY, project-local controlled replacement; protected inputs stay
+  read-only. Check STOP/ownership/mode and gate away/foreground/idle before
+  Tk creation; recheck HWND/PID and last input after pumps before desktop
+  effects/capture. If attended, skip before root creation and use
+  background-safe producer/dispatch work; a skip is not acceptance. No
+  native/captured admission, general world-save or performance claim.
+- Review early only on achieved outcome, materially invalidated route,
   necessary protected-file change or repeated equivalent failures without
-  useful in-plan alternatives. No new user prerequisite; UA-C023-ATTACH
-  optional/deferred, UA-OMO-VERSION fulfilled. STOP/mode/owner/roles unchanged.
+  useful in-plan alternatives. No partial-proof review per local obstacle,
+  no C321–C323 replay, no new user prerequisite. UA-C023-ATTACH remains
+  optional/deferred, UA-OMO-VERSION fulfilled; STOP/mode/owner/roles unchanged.
 
-Latest review: `reviews/review-RE-C323.md`. Default verifies the specialist
-and transition, aligns factual STATE, activates and awaits one verified
-C323 reporter acknowledgement before the durable begin of 2199.
+Latest review: `reviews/review-RE-C324-r1.md`. Default verifies the specialist,
+uses `verify-revision` then `revise` on `reviews/transitions/RE-C324-r1-to-r2.json`,
+aligns factual STATE/NEXT and passes live gates before the next durable begin.
