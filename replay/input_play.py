@@ -7451,7 +7451,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             elif profile == GUARDIAN_WALK_PROFILE:
                 session.walk_load_guardian_position(path)
             elif profile == PAID_L10_PROFILE:
-                session.walk_load_paid_l10_position(path)
+                session.walk_load_paid_l10_position(path, payload=payload)
             elif profile == WALKER_COMPANION_PROFILE:
                 session.walk_load_companion_position(path)
             elif profile == RETURNED_COMMANDER_PROFILE:
@@ -7521,7 +7521,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 elif profile == GUARDIAN_WALK_PROFILE:
                     session.walk_load_guardian_position(journey_resume_path)
                 elif profile == PAID_L10_PROFILE:
-                    session.walk_load_paid_l10_position(journey_resume_path)
+                    session.walk_load_paid_l10_position(
+                        journey_resume_path, payload=payload)
                 elif profile == WALKER_COMPANION_PROFILE:
                     session.walk_load_companion_position(
                         journey_resume_path, startup=True)

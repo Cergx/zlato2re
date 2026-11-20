@@ -1810,12 +1810,17 @@ class PlacedTerminalSession(PlacedSession):
             self.paid_l10_resource_blobs(identity),
             self.owner_evaluation_digest())
 
-    def walk_load_paid_l10_position(self, path):
-        """Decode and install the paid l10_2 pair only after scene preparation."""
+    def walk_load_paid_l10_position(self, path, payload=None):
+        """Decode and install the paid l10_2 pair only after scene preparation.
+
+        A caller that already selected this profile may pass the exact bytes it
+        read, so one action cannot route by one document and install another.
+        """
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')
-        payload = placed_checkpoint.read_payload(path)
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
         stored = placed_checkpoint.read_paid_l10_identity(payload)
         stored_identity = stored['identity']
         expected = self._journey_walk_identity(stored_identity)

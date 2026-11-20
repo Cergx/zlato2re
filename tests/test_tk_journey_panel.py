@@ -16771,6 +16771,392 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             json.dump(artifact, stream, ensure_ascii=False,
                       sort_keys=True, indent=2)
             stream.write('\n')
+    def test_zzzzzzzzzzzzzz_c323_paid_snapshot(self):
+        from unittest import mock
+        from collections import Counter
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+
+        _probe_gate(self, 'before C323 paid snapshot')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        save_path = os.path.join(out_dir, 'c323-paid.journey')
+        if os.path.exists(save_path):
+            os.remove(save_path)
+        created = []
+        data = {}
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def snapshot():
+            stream = io.StringIO()
+            created[0].print_inspect(stream)
+            return json.loads(stream.getvalue())
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in child.cget('text').lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        original = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C323 commander launch')
+            find_text(root, 'Open l10_1 commander payment journey').invoke()
+            root.update()
+            panel = [w for w in root.winfo_children()
+                     if w.winfo_class() == 'Toplevel'][0]
+            panel.test_hooks['audio_backend'] = None
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before C323 %s' % text)
+                button = find_text(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def wait_page(page, timeout=90.0):
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (created[0].view is not None
+                            and created[0].view['phrase_key'] == page):
+                        return
+                    time.sleep(0.02)
+                self.fail('page %r not reached: %r'
+                          % (page, _journey_status(panel)))
+
+            def choices():
+                frames = [child for child in panel.winfo_children()
+                          if child.winfo_class() == 'Frame']
+                return [child for child in frames[-1].winfo_children()
+                        if child.winfo_class() == 'Button']
+
+            def set_path():
+                entry = find_entries(panel)[0]
+                entry.delete(0, 'end')
+                entry.insert(0, save_path)
+                panel.update()
+
+            def move_ground():
+                label = panel.winfo_children()[0]
+                session = created[0]
+                cell = (session.walker.x // 12, session.walker.y // 9)
+                for radius in range(2, 9):
+                    for dx, dy in ((radius, 0), (0, radius),
+                                   (-radius, 0), (0, -radius)):
+                        cx, cy = cell[0] + dx, cell[1] + dy
+                        wx, wy = cx * 12 + 6, cy * 9 + 4
+                        ix, iy = wx // 5, wy // 5
+                        if (ix < 12 or iy < 12
+                                or ix >= label.image.width() - 12
+                                or iy >= label.image.height() - 12):
+                            continue
+                        if session.walker.blocked(wx, wy):
+                            continue
+                        ox = max(0, (label.winfo_width()
+                                     - label.image.width()) // 2)
+                        oy = max(0, (label.winfo_height()
+                                     - label.image.height()) // 2)
+                        gate('before C323 ground move')
+                        label.event_generate('<Button-1>',
+                                             x=ox + ix, y=oy + iy)
+                        panel.update()
+                        motion = getattr(panel, 'journey_motion', None) or {}
+                        if (motion.get('state') == 'MOVING'
+                                and motion.get('kind') == 'ground'):
+                            deadline = time.monotonic() + 30.0
+                            while (time.monotonic() < deadline
+                                   and motion.get('index', 0) < 1):
+                                panel.update()
+                                time.sleep(0.02)
+                            if motion.get('index', 0) > 0:
+                                return
+                self.fail('no paid ground route: %s'
+                          % _journey_status(panel))
+
+            gate('before C323 commander')
+            _choose_actor(panel, 'L10.P540_Turbernian_Commander')
+            act('Go to selected actor')
+            wait_page(7807)
+            choices()[1].invoke()
+            wait_page(8390)
+            act('Dismiss')
+            _choose_exit(panel, 'tg_exit_L10_2.scr')
+            act('Take selected exit')
+            self.assertEqual(snapshot()['walker']['level'], 'l10_2')
+            _choose_actor(panel, 'L10.P543_Anarchists_Agent')
+            act('Go to selected actor')
+            wait_page(7741)
+            choices()[0].invoke()
+            wait_page(7750)
+            act('Dismiss')
+            self.assertIsNone(created[0].view)
+            rows = Counter((row['reference'], row['amount'])
+                           for row in created[0]._inventory_rows())
+            self.assertEqual(rows, Counter({(812, 995): 1, (532, 1): 1}))
+            recipient = dict(created[0].script_owners.get(
+                'L10.P543_Anarchists_Agent') or {})
+            self.assertEqual(recipient.get('MON_1_0_1'), 5)
+            set_path()
+            act('Save journey')
+            with open(save_path, 'rb') as stream:
+                a_bytes = stream.read()
+            a_xy = [created[0].walker.x, created[0].walker.y]
+            self.assertEqual(placed_checkpoint.document_profile(a_bytes),
+                             placed_checkpoint.PAID_L10_PROFILE)
+            move_ground()
+            act('Stop')
+            b_xy = [created[0].walker.x, created[0].walker.y]
+            self.assertNotEqual(a_xy, b_xy)
+            set_path()
+            act('Save journey')
+            with open(save_path, 'rb') as stream:
+                b_bytes = stream.read()
+            self.assertEqual(placed_checkpoint.document_profile(b_bytes),
+                             placed_checkpoint.PAID_L10_PROFILE)
+            self.assertNotEqual(a_bytes, b_bytes)
+            with open(save_path, 'wb') as stream:
+                stream.write(a_bytes)
+            data.update({'a': a_bytes, 'b': b_bytes,
+                         'a_xy': a_xy, 'b_xy': b_xy,
+                         'recipient': recipient})
+            real_read = placed_checkpoint.read_payload
+            reads = []
+
+            def replace_after_first(path):
+                payload = real_read(path)
+                reads.append([os.fspath(path), len(payload)])
+                if len(reads) == 1:
+                    with open(save_path, 'wb') as stream:
+                        stream.write(b_bytes)
+                return payload
+
+            gate('before C323 replaced Load A')
+            placed_checkpoint.read_payload = replace_after_first
+            try:
+                act('Load journey')
+            finally:
+                placed_checkpoint.read_payload = real_read
+            loaded_xy = [created[0].walker.x, created[0].walker.y]
+            load_status = _journey_status(panel)
+            if os.environ.get('C323_PREFIX') == '1':
+                prefix = {
+                    'read_count': len(reads),
+                    'a_xy': a_xy, 'b_xy': b_xy,
+                    'loaded_xy': loaded_xy,
+                    'load_status': load_status,
+                    'level': created[0].level,
+                    'page': (created[0].view or {}).get('phrase_key'),
+                    'file_is_b': open(save_path, 'rb').read() == b_bytes,
+                }
+                with open(os.path.join(out_dir, 'c323-prefix.json'), 'w',
+                          encoding='utf-8') as stream:
+                    json.dump(prefix, stream, ensure_ascii=False,
+                              sort_keys=True, indent=2)
+                    stream.write('\n')
+                panel.destroy()
+                root.destroy()
+                return
+            self.assertEqual(len(reads), 1, (load_status, reads))
+            self.assertEqual(loaded_xy, a_xy, (len(reads), load_status))
+            self.assertEqual(created[0].level, 'l10_2')
+            self.assertIsNone(created[0].view)
+            self.assertEqual(panel.journey_marker_level, 'l10_2')
+            loaded_rows = Counter(
+                (row['reference'], row['amount'])
+                for row in created[0]._inventory_rows())
+            self.assertEqual(loaded_rows, rows)
+            self.assertEqual(created[0].script_owners.get(
+                'L10.P543_Anarchists_Agent'), recipient)
+            with open(save_path, 'rb') as stream:
+                self.assertEqual(stream.read(), b_bytes)
+            gate('before C323 separate Load B')
+            act('Load journey')
+            self.assertEqual([created[0].walker.x, created[0].walker.y],
+                             b_xy)
+            _choose_actor(panel, 'L10.P543_Anarchists_Agent')
+            act('Go to selected actor')
+            wait_page(7741)
+            nonpayment = choices()
+            self.assertGreaterEqual(len(nonpayment), 2)
+            nonpayment[1].invoke()
+            panel.update()
+            after = snapshot()
+            self.assertEqual(Counter(
+                (row['reference'], row['amount'])
+                for row in created[0]._inventory_rows()), rows)
+            self.assertEqual(created[0].script_owners.get(
+                'L10.P543_Anarchists_Agent'), recipient)
+            artifact = {
+                'a_xy': a_xy, 'b_xy': b_xy,
+                'loaded_a_xy': loaded_xy,
+                'same_action_read_count': len(reads),
+                'read_lengths': [entry[1] for entry in reads],
+                'a_sha256': hashlib.sha256(a_bytes).hexdigest(),
+                'b_sha256': hashlib.sha256(b_bytes).hexdigest(),
+                'second_load_xy': b_xy,
+                'owner_rows': [[812, 995], [532, 1]],
+                'recipient': recipient.get('MON_1_0_1'),
+                'p543_page': 7741,
+                'post_nonpayment_owner': after.get('current_owner') is not None,
+            }
+            with open(os.path.join(out_dir, 'c323-paid.json'), 'w',
+                      encoding='utf-8') as stream:
+                json.dump(artifact, stream, ensure_ascii=False,
+                          sort_keys=True, indent=2)
+                stream.write('\n')
+            panel.destroy()
+            root.destroy()
+
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                               record, tkinter.Tk)
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.play(scene, scale=7, levels_pak=levels,
+                                        scripts_pak=scripts,
+                                        persons_pak=persons, sdb_pak=sdb,
+                                        dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original
+
+        a_bytes = data['a']
+        b_bytes = data['b']
+        a_xy = data['a_xy']
+        b_xy = data['b_xy']
+        with open(save_path, 'wb') as stream:
+            stream.write(a_bytes)
+        graph_reads = []
+        real_graph_read = placed_checkpoint.read_payload
+
+        def replace_graph_read(path):
+            payload = real_graph_read(path)
+            graph_reads.append([os.fspath(path), len(payload)])
+            if len(graph_reads) == 1:
+                with open(save_path, 'wb') as stream:
+                    stream.write(b_bytes)
+            return payload
+
+        seen = []
+
+        def fake_graph(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before C323 graphical commander')
+            find_text(root, 'Open l10_1 commander payment journey').invoke()
+            root.update()
+            panels = [w for w in root.winfo_children()
+                      if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(panels), 1)
+            panel = panels[0]
+            panel.test_hooks['audio_backend'] = None
+            seen.append({
+                'level': created[-1].level,
+                'xy': [created[-1].walker.x, created[-1].walker.y],
+                'marker': panel.journey_marker_level,
+                'page': (created[-1].view or {}).get('phrase_key'),
+                'path': find_entries(panel)[0].get(),
+                'rows': Counter((row['reference'], row['amount'])
+                                for row in created[-1]._inventory_rows()),
+                'recipient': (created[-1].script_owners.get(
+                    'L10.P543_Anarchists_Agent') or {}).get('MON_1_0_1'),
+            })
+            panel.destroy()
+            root.destroy()
+
+        record2 = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated2 = _make_gated_tk(self, lambda label: _probe_gate(self, label),
+                                record2, tkinter.Tk)
+        placed_checkpoint.read_payload = replace_graph_read
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_graph):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated2):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.main([
+                            '--play', 'l1_3',
+                            '--resume-checkpoint', save_path])
+        finally:
+            placed_checkpoint.read_payload = real_graph_read
+        self.assertEqual(len(graph_reads), 1, (seen, graph_reads))
+        self.assertEqual(seen[0]['level'], 'l10_2')
+        self.assertEqual(seen[0]['xy'], a_xy)
+        self.assertEqual(seen[0]['marker'], 'l10_2')
+        self.assertIsNone(seen[0]['page'])
+        self.assertEqual(seen[0]['path'], save_path)
+        self.assertEqual(seen[0]['rows'],
+                         Counter({(812, 995): 1, (532, 1): 1}))
+        self.assertEqual(seen[0]['recipient'], 5)
+        with open(save_path, 'rb') as stream:
+            self.assertEqual(stream.read(), b_bytes)
+
+        seen.clear()
+        with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                               side_effect=fake_graph):
+            with mock.patch.object(tkinter, 'Tk', side_effect=gated2):
+                with mock.patch.object(placed_terminal,
+                                       'PlacedTerminalSession',
+                                       side_effect=capture):
+                    input_play.main([
+                        '--play', 'l1_3',
+                        '--resume-checkpoint', save_path])
+        self.assertEqual(seen[0]['xy'], b_xy)
+        with open(os.path.join(out_dir, 'c323-graphical.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({'first_read_count': 1,
+                       'first_xy': a_xy,
+                       'first_marker': 'l10_2',
+                       'first_page': None,
+                       'first_path': save_path,
+                       'first_owner_rows': [[812, 995], [532, 1]],
+                       'fresh_xy': b_xy}, stream,
+                      ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
 class TestJourneyExitPlanner(unittest.TestCase):
     def _session(self, blocked, x=0, y=0):
         from placed_session import PlacedSession

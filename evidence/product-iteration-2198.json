@@ -1,0 +1,33 @@
+{
+ "iteration": 2198,
+ "cycle_id": "RE-C323",
+ "revision": 1,
+ "recorded_utc": "2026-11-20T17:19:20Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2198
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "replay/placed_terminal.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "walk_load_paid_l10_position accepts the payload already read by the caller. Held journey_load and graphical open_journey_panel pass the selected paid schema18 bytes instead of rereading the path; path-only callers still read once. Strict identity/origin/source/owner/footprint validation is unchanged.",
+ "observed": {
+  "prefix": "Old product with paid schema18 path initially A [1830,2497], first real read A then replacement B: held Load read twice and installed B [1842,2497], status Journey loaded. c323-prefix.json SHAfae8f79687764be3cd5fc553bc9664ba40e91f079bf33484f6907176f1ac23e3.",
+  "held": "Fixed held Load read once, installed A [1830,2497] page-free marker l10_2; rows exactly 812x995 and 532x1, recipient MON_1_0_1=5. Separate Load installed B [1842,2497]; P543 Go page7741 and nonpayment reply kept rows and recipient. c323-paid.json SHAb97711c3630f2ee97fd37c2b30ab5ffb525fb332e4a2213d985702e650c01fe1; A/B SHAfeab17d2/9f1595e7.",
+  "graphical": "--play l1_3 --resume-checkpoint paid A, commander button, first read A then replacement B: one read, panel l10_2 A [1830,2497], pageNone, marker l10_2, field resume path, rows812x995/532x1. Fresh invocation displayed B [1842,2497]. c323-graphical.json SHA9ccfc8c39c3bee6c01a562573b07eb86a488624489045ef202a8d335653ec83b."
+ },
+ "tests": {
+  "paid_snapshot": "OK wall40.5s; held+graphical"
+ },
+ "acceptance": {
+  "1": "real paid pair A/B written at distinct stopped XY; old double-read installed B after A selection",
+  "2": "fixed held action read once/install A, owner multiplicity/recipient exact, separate B and P543 nonpayment unchanged",
+  "3": "graphical matching commander read once/install A; fresh invocation B"
+ },
+ "limits": [
+  "PORT_ONLY; generated gated Tk; controlled project-local replacement not OS race; raw product bytes represented by read counts/lengths, not echoed; no native commerce/world-save claim; optimization UNMEASURED."
+ ]
+}
