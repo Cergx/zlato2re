@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C348",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C349. Supply fresh parent-clock recorded_utc; acknowledge the verified C348 result before begin 2235.",
+  "inputs": [
+    {"path":"reviews/review-RE-C348.md","sha256":"5ccfae514382d83a5141cdadd723cc3e97b577dee78628f10089ed6cc1674f27"},
+    {"path":"reviews/archive/RE-C348/task-plan-r1.md","sha256":"05a1e1740ceb38df7b38f8d279dba2f8b916b0b4d7e98f289bdf86ab7ae68ee7"},
+    {"path":"reviews/archive/RE-C348/iteration-reports.md","sha256":"5f7ee9a1f5e9ecef7bec50121fc97599bd21bc1811a50ae0b7dea4c62dd945b6"},
+    {"path":"reviews/archive/RE-C348/closure.json","sha256":"2d578d43a3d7029d3683882d4d25ede59346f04b75d99c658d2e5c16800ff1eb"},
+    {"path":"evidence/product-iteration-2234.json","sha256":"28842f9f640fc37510218c81e549fcc907de91521ddc1ee026a945a5be81353d"}
+  ],
+  "required_report_content": [
+    "C348 r1 CLOSED PARTIAL; one completed start/report at 2234. Link final review.",
+    "New exact authored palace l10_2_1 → L21_2 edge, legal cave step and cave/capital return to P251 in one ordinary paid2 walking CLI. State retained: L06=41, two ordered requests, paid owner/ledger; final offered continuation writes L11=2 and reopens 13510.",
+    "Inactive control and Player preparation fault/retry were method-level only; no ordinary command-boundary fault observation with earned requests. Preserve the PORT_ONLY label; no graphical/native parity, general cave admission, new checkpoint eligibility, Vega/Konal, item exchange, amulet or quest installation. G4 remains partial; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C348-to-RE-C349.json"
+}

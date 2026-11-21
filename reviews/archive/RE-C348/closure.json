@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C348",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2233,
+  "review_baseline": 2233,
+  "review_budget": 3,
+  "iteration_range": [2234, 2234],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2234],
+  "final_interval_iteration_ids": [2234],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2234":"completed"},
+  "outcome": "PARTIAL PORT_ONLY: exact palace-to-cave edge and earned cave/capital return to the P251 advance work in the ordinary walking CLI. Preparation fault/retry was method-level only, with no earned request-bearing command-boundary observation.",
+  "criteria": {
+    "1": "Exact source/script/target, active mask selection, authored cave entry, clear Player, legal displacement and onward CLI handoffs supported. Inactive point refusal observed at method scope only; no retained pre-change ordinary refusal.",
+    "2": "One paid2 CLI earns L06=41 and ordered requests, carries exact live Hero owner and P543 ledger through seven inspect boundaries and plays P251 13503 to the L11=2 close and reopened 13510. Paid2 unchanged.",
+    "3": "Reached pre-install Player exception and identical-method retry preserve sampled geometry/receiver. Ordinary command catch, explicit no-handoff output and request-bearing progress across the fault not observed."
+  },
+  "limits": "No graphical, native or captured parity, new-entry checkpoint eligibility, generalized cave travel, direct cave-to-palace reverse, Vega/Konal, item exchange, amulet or quest installation. Optimization unmeasured.",
+  "review_path": "reviews/review-RE-C348.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C348/task-plan-r1.md","sha256":"05a1e1740ceb38df7b38f8d279dba2f8b916b0b4d7e98f289bdf86ab7ae68ee7"},
+    {"kind":"reports","path":"reviews/archive/RE-C348/iteration-reports.md","sha256":"5f7ee9a1f5e9ecef7bec50121fc97599bd21bc1811a50ae0b7dea4c62dd945b6"}
+  ],
+  "successor": {"cycle_id":"RE-C349","revision":1,"baseline_iteration":2234,"N":3,"type":"Earned palace-cave checkpoint integration","global_milestone":"G5"}
+}

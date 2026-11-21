@@ -3470,3 +3470,13 @@ RE-C184 r1/G5/N4 — отдельный план, не доставленный 
 **Проверка и ссылки.** Свидетельства `evidence/product-iteration-2228.json`, `evidence/product-iteration-2229.json`, `evidence/product-iteration-2233.json`; итоговый обзор `reviews/review-RE-C347.md`; замыкание `reviews/archive/RE-C347/closure.json`; переход `reviews/transitions/RE-C347-to-RE-C348.json`. C348 r1 — отдельная следующая задача, не результат C347.
 <!-- /re-result -->
 
+<!-- re-result {"kind":"cycle_result","cycle_id":"RE-C348","recorded_utc":"2026-11-21T14:49:35Z"} -->
+**RE-C348 r1 — CLOSED PARTIAL (PORT_ONLY), итерация 2234 (1/10 уникальных стартов; проваленных/прерванных нет; `cycle_closed:true`, `acceptance_met:false`, `project_complete:false`, проект в целом и G4 не завершены; baseline/review_baseline 2233, финальный интервал 1/3).**
+
+**Цель и результат.** Цель — проиграть авторский выход дворца в пещеру с заработанным состоянием P251. Обычный paid2 CLI с ходьбой открыл точное авторское ребро `l10_2_1 → L21_2` через `tg_exit_L21_2.scr`, сделал законный шаг в пещере и вернулся через `L10_5`/`L10_1` к P251. Состояние сохранено: `L06=41`, два упорядоченных запроса StageEnable/StageComplete, оплаченный владелец и ledger P543; финальное продолжение записывает `L11=2` и открывает 13510.
+
+**Пределы.** Отказ по неактивной точке и сбой подготовки Player проверены только на уровне метода; обычного наблюдения сбоя на границе команды с заработанными запросами нет. Метка `PORT_ONLY`: нет графического/нативного паритета, общей допускаемости пещеры, новой пригодности чекпоинта, Vega/Konal, обмена предметов, амулета или установки квеста. G4 остаётся частичным; оптимизация не измерена.
+
+**Проверка и ссылки.** `runs/iteration2234-c348/c348-route.json` SHA `db19bc8a3759385ffe0756e6f329952b82fa356c4d375388c0269c6d5a08d0bf`; CLI SHA `444175fb94863848155220897dfea669fa36b056345f57921d5fe91eb7d65fb4`; edge-control SHA `89395854a1dad0fdaf558f9fa6e173fcf458104870d83f77a426fbc9f5ad1484`; paid2 SHA `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`; свидетельство `evidence/product-iteration-2234.json`; итоговый обзор `reviews/review-RE-C348.md`; замыкание `reviews/archive/RE-C348/closure.json`. C349 — следующая задача, не результат C348.
+<!-- /re-result -->
+

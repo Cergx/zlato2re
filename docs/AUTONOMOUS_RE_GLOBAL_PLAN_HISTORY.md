@@ -1,3 +1,26 @@
+# 2026-11-21 — RE-C348 r1 CLOSED PARTIAL (PORT_ONLY)
+
+One completed start/report, 2234, interval 1/3 and cycle 1/10. The
+ordinary paid2 child earns P251's `L06=41` and both ordered stage
+requests, takes the exact authored `l10_2_1→L21_2` edge, walks in the
+cave and returns via `l10_5→l10_1` to the palace. P251 then plays
+13503→13504→13506→13507 and reopens 13510 after writing `L11=2`.
+All seven inspect samples retain the same Hero owner, sole P543 ledger
+and request pair; paid2 is unchanged. Inactive-point and real Player
+fault/retry controls call the walking method directly; no retained
+ordinary pre-change refusal or request-bearing fault catch and
+same-command retry. G4 remains PARTIAL; no native/graphical/captured
+parity, new-entry checkpoint, generalized cave admission, direct
+cave-to-palace reverse, Vega/Konal, item exchange, amulet or installed
+quest. Optimization UNMEASURED.
+
+Distinct successor RE-C349 r1/G5/N3: make the walked palace-origin
+cave visit durable in ordinary Save/Load and fresh walking CLI resume,
+then play the authored cave/capital return with earned P251 requests.
+Baseline 2234; next 2235; review by 2237. Review
+`reviews/review-RE-C348.md`; closure `reviews/archive/RE-C348/closure.json`;
+receipt `reviews/transitions/RE-C348-to-RE-C349.json`.
+
 # 2026-11-21 — RE-C347 final r6 CLOSED PARTIAL (PORT_ONLY)
 
 Six partial starts/reports 2228–2233, r6 interval 1/1, cycle 6/10, late
