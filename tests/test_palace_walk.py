@@ -14,8 +14,8 @@ for path in (ROOT, os.path.join(ROOT, 'replay')):
 
 import placed_terminal  # noqa: E402
 from scene_render import Player  # noqa: E402
-from travel import (destination_entry_point, exits_from, load_exits,  # noqa: E402
-                    native_trigger_domain)
+from travel import (destination_entry_point, entry_point, exits_from,  # noqa: E402
+                    load_exits, native_trigger_domain)
 
 
 class TestPalaceWalk(unittest.TestCase):
@@ -842,6 +842,102 @@ class TestPalaceWalk(unittest.TestCase):
                              'replies': reopened['replies'],
                              'committed': reopened['committed_overrides']},
                 'route_refusal': 'travel l14_1 tg_exit_GM.scr',
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+
+
+    def test_return_to_l10_1_gm_boundary_cli(self):
+        import subprocess
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+        commands = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'exit-select tg_exit_L10_2.scr 1959 2739',
+            'exit-select tg_exit_L10_1.scr 0 2450',
+            'exit-select tg_exit_GM.scr 2765 1897',
+            'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', paid_path],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        output = run.stdout
+        for line in (
+                'Exit handoff: L10_2_1 entry=L10_2_1_e_L10_2 '
+                'x=152 y=304 direction=0',
+                'Exit handoff: L10_2 entry=L10_2_e_L10_2_1 '
+                'x=38 y=64 direction=5',
+                'Exit handoff: L10_1 entry=L10_1_e_L10_2 '
+                'x=223 y=66 direction=3',
+                "Refused: expected one packaged outgoing exit script "
+                "'tg_exit_GM.scr' from l10_1, found 0; state unchanged."):
+            self.assertIn(line, output)
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        session = placed_terminal.PlacedTerminalSession('l10_1', (210, 125))
+        loadarea, globalmap = load_exits(session.levels)
+        l10_1_loadarea = exits_from('l10_1', loadarea)
+        self.assertEqual(
+            [exit.target_level for exit in l10_1_loadarea
+             if exit.target_level.lower() == 'l14_1'], [])
+        self.assertIn(('l10_1', 'tg_exit_GM.scr'),
+                      [(exit.source_level, exit.script_name)
+                       for exit in globalmap])
+        entry = entry_point(session.levels, 'l14_1', 'GM')
+        self.assertEqual((entry.x, entry.y), (14, 202))
+        domain = native_trigger_domain(
+            session.levels, 'l10_1', 'tg_exit_GM.scr')
+        self.assertEqual(domain['representative_point'], [2765, 1897])
+        self.assertGreater(domain['active_pixels'], 0)
+        hook = session.levels.read(
+            'levels\\single\\l10_1\\scripts\\tg_exit_gm.scr'
+        ).decode('cp1251', 'replace')
+        self.assertIn('RS_GlobalMap()', hook)
+        self.assertNotIn('RS_GlobalMap(', hook.replace('RS_GlobalMap()', ''))
+        colors = session.scripts.read(
+            r'scripts\globalmap\gm_colors.ini').decode('cp1251', 'replace')
+        self.assertIn('loc 27 182 142 "L14_1" 554 1007', colors)
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2229-c347-r2')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c347-r2-cli.log'), 'w',
+                  encoding='utf-8', newline='') as stream:
+            stream.write(output)
+        with open(os.path.join(out_dir, 'c347-r2-gm.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'paid': {'path': paid_path,
+                         'sha256': hashlib.sha256(paid_bytes).hexdigest()},
+                'commands': commands,
+                'handoffs': ['L10_2_1_e_L10_2',
+                             'L10_2_e_L10_2_1',
+                             'L10_1_e_L10_2'],
+                'gm_refusal': ("expected one packaged outgoing exit script "
+                               "tg_exit_GM.scr from l10_1, found 0"),
+                'l10_1_loadarea_targets': [
+                    exit.target_level for exit in l10_1_loadarea],
+                'l10_1_globalmap': ['tg_exit_GM.scr'],
+                'trigger': {'representative_point':
+                            domain['representative_point'],
+                            'active_pixels': domain['active_pixels'],
+                            'resource': domain['resource']},
+                'vega_entry': {'level': 'l14_1', 'name': entry.name,
+                               'x': entry.x, 'y': entry.y},
+                'vega_map_record': 'loc 27 182 142 "L14_1" 554 1007',
+                'hook': 'OnHover result = RS_GlobalMap();',
+                'missing': ('no destination argument, no recovered map '
+                            'selection/availability consumer, no loadarea '
+                            'edge l10_1->L14_1'),
             }, stream, ensure_ascii=False, sort_keys=True, indent=2)
             stream.write('\n')
 

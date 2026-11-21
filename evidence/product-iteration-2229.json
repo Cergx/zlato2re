@@ -1,0 +1,44 @@
+{
+ "iteration": 2229,
+ "cycle_id": "RE-C347",
+ "revision": 2,
+ "recorded_utc": "2026-11-21T13:01:50Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2229
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "files": [
+  "tests/test_palace_walk.py"
+ ],
+ "implementation": "No product code changed. Added an ordinary-CLI return-to-l10_1/GM-boundary test and source joins for the l10_1 global-map trigger, Vega record and l14_1 GM entry.",
+ "observed": {
+  "return": "Ordinary paid2 CLI returned l10_2_1→L10_2_e_L10_2_1 (1959,2739), l10_2→L10_1_e_L10_2 (0,2450), and then refused l10_1 tg_exit_GM.scr at2765,1897: expected one packaged outgoing exit script from l10_1, found0.",
+  "globalmap_source": "l10_1 SEF row L10_1_T3_GM has script tg_exit_GM.scr, active transition; its script OnHover is only result=RS_GlobalMap() with no destination argument. l10_1 loadarea exits contain no L14_1; globalmap list contains only tg_exit_GM.scr.",
+  "vega_record": "scripts\\globalmap\\gm_colors.ini contains loc 27 182 142 \"L14_1\" 554 1007 // вега; l14_1 SEF has GM entry14,202. Map pins/region names identify the area but do not select or admit it.",
+  "trigger": "native_trigger_domain l10_1/tg_exit_GM.scr is active (84200 pixels, representative2765,1897, resource levels\\pack\\l10_1\\bitmaps\\triggers\\trigger_3.csx), so the refusal is the missing load consumer, not an inactive trigger.",
+  "paid_compare": "paid2 bytes matched before/after the ordinary return. No owner/item/quest/dialogue state was changed by the route check."
+ },
+ "artifact": {
+  "gm": "runs/iteration2229-c347-r2/c347-r2-gm.json",
+  "gm_sha256": "d26dc7df39bf0c4a963a02de0feebf5e80575d7664c446659a6e0eb550640680",
+  "cli_log": "runs/iteration2229-c347-r2/c347-r2-cli.log",
+  "cli_log_sha256": "3ffd6cbbf89a951f40138a654ec1cff76c2086582fcdf51860382d661b51d5bb",
+  "route_bind": "runs/iteration2229-c347-r2/route-bind.json",
+  "route_bind_sha256": "b9599c9df00eb14e509a37ec2ff9d5a3aab7d820ffe2045e84bb25c99326b7e5",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "gm_boundary": "1 test OK5.886s",
+  "regression": "final102 tests OK74.353s (palace, cscript subset, placed dialogue)"
+ },
+ "acceptance": {
+  "1": "The supported return path to l10_1 and its Layout entry L10_1_e_L10_2 was played in the ordinary child; the authored GM trigger was read-only queried and its active mask retained.",
+  "2": "The l10_1 global-map hook, Vega L14_1 record and l14_1 GM entry were joined, but no destination selection/availability consumer or loadarea edge was found. The ordinary CLI refusal is the exact first failed boundary.",
+  "3": "No Konal ordinary play, item transfer, amulet, quest install, global-map implementation, direct area boot or native/graphical parity is claimed. No product change."
+ },
+ "limits": [
+  "PORT_ONLY. Missing: the native global-map selection/availability consumer and an authored admitted load from l10_1 tg_exit_GM to l14_1:GM. The map record and GM entry alone are not proof of admission. Reagent producers remain unbound; optimization UNMEASURED."
+ ]
+}
