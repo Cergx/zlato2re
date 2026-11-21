@@ -770,6 +770,47 @@ class TestKotarCscriptSubset(unittest.TestCase):
             evaluate_supported_dialogue(
                 nodes, {'LastPhrase': 0x31AD, 'LastAnswer': 0x3551})
 
+    def test_stage_complete_is_deferred_with_both_arguments(self):
+
+        def node(tag, f64=None, text=None, links=None):
+            return SimpleNamespace(
+                tag=tag, f64=f64, s=text, dword=links or {})
+
+        nodes = [
+            node(50, links={
+                0x10: ('node', 1), 0x14: ('node', 2),
+                0x0C: ('node', 3), 0x08: ('node', 3)}),
+            node(23, text=b'result'),
+            node(48, f64=float(0x07000003),
+                 links={0x18: ('node', 4), 0x1C: ('node', 5)}),
+            node(50, links={
+                0x10: ('node', 6), 0x14: ('node', 7),
+                0x0C: ('node', 8), 0x08: ('node', 8)}),
+            node(22, text=b'never'),
+            node(22, text=b'never_7'),
+            node(23, text=b'result'),
+            node(48, f64=float(0x01000004),
+                 links={0x18: ('node', 9), 0x1C: 0}),
+            node(49, links={0x0C: 0}),
+            node(24, f64=float(0x2337)),
+        ]
+        initial = {'LastPhrase': 0x31AD, 'LastAnswer': 0x3551}
+        result = evaluate_supported_dialogue(nodes, initial)
+        self.assertEqual(result['phrase_key'], 0x2337)
+        self.assertEqual(result['deferred_commands'], ({
+            'command_id': 0x07000003,
+            'reference': 'never',
+            'stage_reference': 'never_7',
+        },))
+        self.assertEqual(result['state_writes'], ())
+        self.assertEqual(initial, {'LastPhrase': 0x31AD, 'LastAnswer': 0x3551})
+
+        nodes[4].s = b'\xE9'
+        with self.assertRaisesRegex(
+                UnsupportedDialogueScript, 'reference is not ASCII'):
+            evaluate_supported_dialogue(
+                nodes, {'LastPhrase': 0x31AD, 'LastAnswer': 0x3551})
+
     def test_location_access_changes_following_branch_without_mutating_inputs(self):
         for word in (2, -1):
             initial = {'LastPhrase': 0, 'LastAnswer': 0,

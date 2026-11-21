@@ -34,7 +34,8 @@ if _REPLAY not in sys.path:
     sys.path.insert(0, _REPLAY)
 
 from dialogue_entry import DialogueEntryError  # noqa: E402
-from cs_dialogue import (D_QUEST_COMPLETE, RS_STAGE_ENABLE,  # noqa: E402
+from cs_dialogue import (D_QUEST_COMPLETE, RS_STAGE_COMPLETE,  # noqa: E402
+                         RS_STAGE_ENABLE,
                          RS_STORYLINE_ENABLE, RS_QUEST_ENABLE,
                          UnsupportedDialogueScript)
 from item_catalog import (ItemTemplateError, packaged_item_description,  # noqa: E402
@@ -58,8 +59,10 @@ QUEST_REQUEST_NAMES = {
     RS_STORYLINE_ENABLE: 'RS_StorylineEnable',
     RS_STAGE_ENABLE: 'RS_StageEnable',
     RS_QUEST_ENABLE: 'RS_QuestEnable',
+    RS_STAGE_COMPLETE: 'RS_StageComplete',
 }
-QUEST_REQUEST_TWO_ARGUMENT = frozenset((RS_STAGE_ENABLE, RS_QUEST_ENABLE))
+QUEST_REQUEST_TWO_ARGUMENT = frozenset((RS_STAGE_ENABLE, RS_QUEST_ENABLE,
+                                        RS_STAGE_COMPLETE))
 
 
 class _ReloadingPak:

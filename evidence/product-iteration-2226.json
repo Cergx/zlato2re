@@ -1,0 +1,62 @@
+{
+ "iteration": 2226,
+ "cycle_id": "RE-C345",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T00:57:20Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2226
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/cs_dialogue.py",
+  "replay/placed_terminal.py",
+  "tests/test_palace_walk.py",
+  "tests/test_cscript_dialogue_subset.py"
+ ],
+ "implementation": "Added RS_StageComplete (0x07000003) as a two-string deferred-request arm, kept independent of the pre-existing uncommitted RS_QuestEnable lines, and taught the terminal quest-request reader to print RS_StageComplete. No travel, scene, title/load, quest-install or checkpoint behavior was added.",
+ "source_mapping": {
+  "correction": "C344 called 0x07000003 WD_TitlesAndLoadArea. That was a byte-order misread: at 0x140426F7 bytes 68 07 00 00 03 are push 0x03000007, whose name pointer 0x140916D0 is WD_TitlesAndLoadArea (handler 0x14040034). The P251 script value is 0x07000003, registered at 0x14042C8B with name pointer 0x14091794 (RS_StageComplete, handler 0x140404B4). The WD label is superseded; no load is inferred.",
+  "registration": "evidence/native-server-full-disassembly-20260916.txt:83026-83034; name VA0x14091794; handler VA0x140404B4.",
+  "handler": "Gate pushes -1,3,3 (two arguments); success pushes the two globals into ecx=[0x14088E04] and calls 0x14058DE0; both success and failure return the constant at 0x140913D0 = 0.0.",
+  "consumer": "Ghidra decompile 0x14058DE0 (query-console.log:45-153): resolves both arguments through [0x14088E0C] vtable+0x2C; returns 0 if either is null/unresolved; on both resolving marks a bit and writes a 0x58-byte record into the bit-indexed list at this+0xC.",
+  "P251_nodes": "script SHA 5bda4574; node846 call0x07000001 with never/never_8; node851 call0x07000003 with never/never_7; branch also writes node842 L06_MarvCapital_s1_GetAmulet and returns page9015/reply13499.",
+  "limits": "Static binding only. The port carries the authored requests and does not model id resolution or installed completion; no native execution, area/title load or quest install is claimed."
+ },
+ "observed": {
+  "ordinary_route": "One held CLI paid2 lifecycle used travel l10_2/tg_exit_L10_2.scr, mask tg_exit_L10_2_1.scr426,472, go P251 (145 steps to1746,1084) and ordinary ordinals through pages13482->9042->14946->9014->15102->13494->13498. Offered13497 was accepted as the signed-in request path.",
+  "handoff": "Reply13497 produced page9015 and authored writes L06_MarvCapital_s1_GetAmulet=41.0 plus two requests: 0x07000001 RS_StageEnable(never,never_8) and 0x07000003 RS_StageComplete(never,never_7). Page9015 text directs the hero to wizard Konal in Vega; offered13499 closed. Same-session open then produced page13503 [13504,13505], the first live consumer of the new committed state.",
+  "refusal": "Injected placed_dialogue_page RuntimeError on the offered13497 action preserved page13498, replies[13497], committed L12/L13, last reply13496 and empty requests. The identical retry produced page9015 with the L06 write and exactly the two requests; no duplicate publication.",
+  "paid_compare": "Before and after the route, owner was 532x1 and812x995, sole script owner L10.P543_Anarchists_Agent MON_1_0_1=5, and L12=2/L13=1 remained. Requests were empty on the final C344 control and are the two authored requests only after13497. paid2 bytes matched.",
+  "control": "C344 offered13484 -> reopened13500 control still passes in the same test module."
+ },
+ "artifact": {
+  "route": "runs/iteration2226-c345/c345-amulet.json",
+  "route_sha256": "88dd6282d2493e7f932c2eb94a458af109f4ba057bbe4659698e57155a8a14a9",
+  "cli_log": "runs/iteration2226-c345/c345-cli.log",
+  "cli_log_sha256": "524be049d0bb3ce7c2a22af105b30d113debf82ef60845098c4c9591467872ed",
+  "refusal": "runs/iteration2226-c345/c345-refusal.json",
+  "refusal_sha256": "4755c05bec51268e483a161282289564f675002c4e29facd2a08a7c74deffdd2",
+  "source_bind": "runs/iteration2226-c345/source-bind.json",
+  "source_bind_sha256": "0c84b1ebdcf996a86abaf1feecd21d7895b15594e3b6e2a84942a2bf2c1500d6",
+  "ghidra_manifest": "runs/iteration2226-c345-stagecomplete/run-manifest.json",
+  "ghidra_manifest_sha256": "db3df0519bd498fb16394e195c613299706cbac3a4717e43de7c19e6fd2de300",
+  "ghidra_console": "runs/iteration2226-c345-stagecomplete/query-console.log",
+  "ghidra_console_sha256": "e2afc255cb1330559ed2b82cca034fa5598f5ac0c7b6daa4ab342925e5320a99",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "focused": "palace suite 4 tests OK; cscript subset+palace 60 tests OK 17.362s; stage-complete unit included",
+  "regression": "final 97 tests OK 53.706s (palace, cscript subset, placed dialogue)"
+ },
+ "report_note": "The recorded finish body names artifact hashes from the test run before the final command-isolation refactor. The authoritative current hashes are in this artifact block; the refactor was retested and regenerated only the PID-bearing CLI log and its derived JSON, not their claimed state.",
+ "acceptance": {
+  "1": "From earned paid2, ordinary CLI offers reached and executed0x07000003 through its actual P251 branch, producing visible page9015, L06=41 and two carried requests; the first reopened consumer page13503 differs from the C344 control.",
+  "2": "Paid owner/recipient/scalars and paid2 bytes were compared; only authored L06 and the two request records changed. A reached page-evaluation refusal preserved offer13498/13497, position and progress; the same offered action retried once without duplicate request publication.",
+  "3": "Source registration, handler arity/return/consumer and P251 operands are bound. No amulet item, quest install, pass, destination, title/load or native/graphical state is claimed."
+ },
+ "limits": [
+  "PORT_ONLY ordinary terminal; static handler/consumer binding, no native execution or quest resolution. The authored never/never_7 and never/never_8 requests are diagnostic carried requests, not installed completion. No graphical desktop, audio or visual parity; optimization UNMEASURED. The deeper amulet item acquisition and Konal/Vega route remain open."
+ ]
+}

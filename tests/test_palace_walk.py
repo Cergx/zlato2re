@@ -344,5 +344,187 @@ class TestPalaceWalk(unittest.TestCase):
             stream.write('\n')
 
 
+    def test_audience_amulet_refusal_retries_without_duplicates(self):
+        import placed_dialogue
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        session = placed_terminal.PlacedTerminalSession('l10_1', (210, 125))
+        session.walk_enable()
+        session.walk_load_cave_returned_commander_position(paid_path)
+        session.walk_travel('l10_2', 'tg_exit_L10_2.scr')
+        session.walk_travel('l10_2_1', 'tg_exit_L10_2_1.scr')
+        session.select_speaker_by_id('L10_2_1.P251_King')
+        for reply in (13483, 13485, 13488, 13490, 13493, 13496):
+            session.choose(reply)
+        self.assertEqual(session.view['phrase_key'], 13498)
+        self.assertEqual(list(session.view['reply_keys']), [13497])
+        before = session.committed.copy()
+
+        with mock.patch.object(placed_dialogue, 'placed_dialogue_page',
+                               side_effect=RuntimeError('injected')):
+            with self.assertRaisesRegex(RuntimeError, 'injected'):
+                session.choose(13497)
+        self.assertEqual(session.view['phrase_key'], 13498)
+        self.assertEqual(list(session.view['reply_keys']), [13497])
+        self.assertEqual(session.committed, before)
+        self.assertEqual(session.last_reply, 13496)
+        self.assertEqual(session.quest_requests, [])
+
+        result = session.choose(13497)
+        self.assertEqual(result['phrase_key'], 9015)
+        self.assertEqual(session.committed['L06_MarvCapital_s1_GetAmulet'],
+                         41.0)
+        self.assertEqual(session.quest_requests, [
+            {'command_id': 0x07000001, 'reference': 'never',
+             'stage_reference': 'never_8'},
+            {'command_id': 0x07000003, 'reference': 'never',
+             'stage_reference': 'never_7'}])
+        self.assertEqual(len(session.quest_requests), 2)
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2226-c345')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c345-refusal.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'injected': 'placed_dialogue.placed_dialogue_page RuntimeError',
+                'before': {'page': 13498, 'replies': [13497],
+                           'committed': before},
+                'refused': {'page': 13498, 'replies': [13497],
+                            'last_reply': 13496, 'committed': before,
+                            'requests': []},
+                'retry': {'page': 9015, 'replies': [13499],
+                          'committed': session.committed,
+                          'requests': session.quest_requests},
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+
+    def test_audience_amulet_stage_complete_cli(self):
+        import subprocess
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+        commands = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King',
+            'open',
+            'choose 1',
+            'choose 1',
+            'choose 2',
+            'choose 1',
+            'choose 1',
+            'choose 2',
+            'choose 1',
+            'inspect',
+            'quest-requests',
+            'choose 1',
+            'open',
+            'inspect',
+            'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', paid_path],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        output = run.stdout
+        for line in (
+                'Page 13482 (L10_2_1.P251_King)',
+                'Choice 1 -> reply 13483.',
+                'Page 9042 (L10_2_1.P251_King)',
+                'Choice 1 -> reply 13485.',
+                'Page 14946 (L10_2_1.P251_King)',
+                'Choice 2 -> reply 13488.',
+                'Page 9014 (L10_2_1.P251_King)',
+                'Choice 1 -> reply 13490.',
+                'Page 15102 (L10_2_1.P251_King)',
+                'Choice 1 -> reply 13493.',
+                'Page 13494 (L10_2_1.P251_King)',
+                'Choice 2 -> reply 13496.',
+                'Page 13498 (L10_2_1.P251_King)',
+                'Choice 1 -> reply 13497.',
+                'Page 9015 (L10_2_1.P251_King)',
+                'Тогда ступай. Я слыхал волшебник Кональ из Веги',
+                '[1] command_id=0x07000001 name=RS_StageEnable '
+                'reference=never stage_reference=never_8',
+                '[2] command_id=0x07000003 name=RS_StageComplete '
+                'reference=never stage_reference=never_7',
+                'Choice 1 -> reply 13499.',
+                'Closed without a page (closed_without_page); the shared '
+                'delivery is retired.',
+                'Page 13503 (L10_2_1.P251_King)',
+                'Replies: 13504, 13505'):
+            self.assertIn(line, output)
+
+        inspected = []
+        for line in output.splitlines():
+            marker = '{"identity"'
+            if marker in line:
+                inspected.append(json.loads(line[line.index(marker):]))
+        self.assertEqual(len(inspected), 2)
+        handoff, reopened = inspected
+        self.assertEqual(handoff['page'], 9015)
+        self.assertEqual(handoff['replies'], [13499])
+        self.assertEqual(handoff['committed_overrides'], {
+            'L12_Colonel_povtor': 2.0,
+            'L13_female1_povtor': 1.0,
+            'L06_MarvCapital_s1_GetAmulet': 41.0})
+        self.assertEqual(handoff['quest_requests'], [
+            {'command_id': 0x07000001, 'reference': 'never',
+             'stage_reference': 'never_8'},
+            {'command_id': 0x07000003, 'reference': 'never',
+             'stage_reference': 'never_7'}])
+        self.assertEqual(handoff['script_owners'], {
+            'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+        self.assertEqual(
+            sorted((item['item_reference'], item['amount'])
+                   for item in handoff['current_owner']['items']),
+            [(532, 1), (812, 995)])
+        self.assertEqual(reopened['page'], 13503)
+        self.assertEqual(reopened['replies'], [13504, 13505])
+        self.assertEqual(reopened['committed_overrides'],
+                         handoff['committed_overrides'])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2226-c345')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c345-cli.log'), 'w',
+                  encoding='utf-8', newline='') as stream:
+            stream.write(output)
+        artifact = {
+            'paid': {'path': paid_path,
+                     'sha256': hashlib.sha256(paid_bytes).hexdigest()},
+            'commands': commands,
+            'stdout_sha256': hashlib.sha256(
+                output.encode('utf-8')).hexdigest(),
+            'route': {
+                'pages': [13482, 9042, 14946, 9014, 15102, 13494,
+                          13498, 9015, 13503],
+                'handoff_page': 9015,
+                'handoff_replies': [13499],
+                'committed': handoff['committed_overrides'],
+                'requests': handoff['quest_requests'],
+                'owner': sorted([item['item_reference'], item['amount']]
+                                for item in handoff['current_owner']['items']),
+                'ledger': handoff['script_owners'],
+                'reopened_page': reopened['page'],
+                'reopened_replies': reopened['replies'],
+            },
+        }
+        with open(os.path.join(out_dir, 'c345-amulet.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(artifact, stream, ensure_ascii=False,
+                      sort_keys=True, indent=2)
+            stream.write('\n')
+
+
 if __name__ == '__main__':
     unittest.main()

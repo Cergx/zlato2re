@@ -49,6 +49,13 @@ ITEM_MOVE_COMMANDS = (RS_PERSON_TRANSFER_ITEM, RS_PERSON_TRANSFER_ALL_ITEMS,
                       RS_PERSON_ADD_ITEM, RS_PERSON_REMOVE_ITEM)
 RS_STORYLINE_ENABLE = 0x07000004
 RS_STAGE_ENABLE = 0x07000001
+# `RS_StageComplete` (0x07000003, handler 0x140404B4): two string arguments.
+# The handler returns the constant at 0x140913D0 = 0.0 either way; on gate
+# success it resolves both ids through [0x14088E04] vtable +0x2C and, only when
+# both resolve, writes a 0x58-byte completion record into a bit-indexed list.
+# This port records the authored request and does not claim installed
+# completion state or resolution of the referenced ids.
+RS_STAGE_COMPLETE = 0x07000003
 RS_SET_LOCATION_ACCESS = 0x07000008
 # The two party commands of the D143 graph. The native Server.dll registry
 # function 0x14042464 registers 0x04000007 with the name pointer 0x14091AC4
@@ -123,6 +130,7 @@ HANDLED_COMMANDS = frozenset((
     RS_SET_LOCATION_ACCESS, RS_PASS_TO_TRADE_PANEL,
     RS_SET_PERSON_PARAMETER_I, RS_SET_TRIBES_RELATION, RS_ADD_TIME,
 ))
+HANDLED_COMMANDS = HANDLED_COMMANDS | frozenset((RS_STAGE_COMPLETE,))
 
 #: The native 15-bit generator used by `RS_GetRandMinMaxI`.
 RAND_LCG_MULTIPLIER = 0x343FD
@@ -751,6 +759,15 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 if command not in HANDLED_COMMANDS:
                     raise UnsupportedDialogueScript(
                         'unsupported command 0x%08X' % command)
+                if command == RS_STAGE_COMPLETE:
+                    arguments = _arguments(nodes, right, 2)
+                    deferred_commands.append({
+                        'command_id': command,
+                        'reference': _string(arguments[0], 'quest'),
+                        'stage_reference': _string(arguments[1], 'stage'),
+                    })
+                    pc = true_next
+                    continue
                 count = (0 if command == RS_PASS_TO_TRADE_PANEL else
                          3 if command in (RS_PERSON_ADD_ITEM,
                                           RS_SET_PERSON_PARAMETER_I,
