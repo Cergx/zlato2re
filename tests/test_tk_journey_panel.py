@@ -18202,6 +18202,174 @@ class TestTkJourneyPanel(unittest.TestCase):
             stream.write('\n')
 
 
+    @unittest.skipUnless(GATE, 'real-Tk r2 palace writer requires ZLATO2RE_TK_UI=1')
+    def test_zzzzzzzzzzz_c351_r2_palace_cave_gui_writer(self):
+        import subprocess
+        from PIL import Image
+        from automation.input_gate import last_input_tick
+        import placed_checkpoint
+
+        _probe_gate(self, 'before C351 r2 refusal witness')
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2238-c351-r2')
+        os.makedirs(out_dir, exist_ok=True)
+        paid1 = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                 'c342-shots/c342-paid1.journey')
+        paid2 = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                 'c342-shots/c342-paid2.journey')
+        with open(paid1, 'rb') as stream:
+            paid1_bytes = stream.read()
+        with open(paid2, 'rb') as stream:
+            paid2_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid1_bytes).hexdigest(),
+            '03de36ba0ac775f44e55237284200755badbac6f443bc8a97cd31b74a25530fd')
+        self.assertEqual(
+            hashlib.sha256(paid2_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+        env = dict(os.environ)
+        env['ZLATO2RE_TK_UI'] = '1'
+        env['ZLATO2RE_JOURNEY_AUDIO'] = '0'
+        refusal = subprocess.run(
+            [sys.executable, os.path.join(ROOT, 'tests',
+                                          'journey_launch_refusal_probe.py')],
+            cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
+        self.assertEqual(refusal.returncode, 0, refusal.stderr or refusal.stdout)
+        refusal_record = json.loads(refusal.stdout)
+        self.assertEqual(
+            {key: refusal_record[key] for key in
+             ('action', 'capture', 'focus', 'mainloop', 'root_requests',
+              'roots', 'state', 'toplevel')},
+            {key: 0 for key in
+             ('action', 'capture', 'focus', 'mainloop', 'root_requests',
+              'roots', 'state', 'toplevel')})
+
+        out_json = os.path.join(out_dir, 'c351-r2-child.json')
+        shot_base = os.path.join(out_dir, 'shot.png')
+        child = subprocess.run(
+            [sys.executable, os.path.join(ROOT, 'tests',
+                                          'palace_cave_gui_writer.py'),
+             paid1, paid2, out_json, shot_base,
+             str(last_input_tick(user32=ctypes.windll.user32))],
+            cwd=ROOT, env=env, capture_output=True, text=True, timeout=600)
+        self.assertEqual(child.returncode, 0, child.stderr or child.stdout)
+        with open(out_json, encoding='utf-8') as stream:
+            result = json.load(stream)
+        self.assertNotEqual(result['pid'], os.getpid())
+        self.assertEqual(result['paid1']['walker']['x'], 2454)
+        self.assertEqual(result['paid1']['walker']['y'], 1186)
+        self.assertEqual(result['paid1']['committed_overrides'][
+            'L12_Colonel_povtor'], 1.0)
+        self.assertNotEqual(result['step'], [2454, 1186])
+        self.assertEqual(result['held_paid2']['walker']['x'], 2454)
+        self.assertEqual(result['held_paid2']['walker']['y'], 1186)
+        self.assertEqual(result['held_paid2']['committed_overrides'], {
+            'L12_Colonel_povtor': 2.0,
+            'L13_female1_povtor': 1.0,
+        })
+        self.assertEqual(result['held_paid2']['quest_requests'], [])
+        self.assertFalse(os.path.exists(result['offer_refusal']['path']))
+        self.assertEqual(result['offer_refusal']['path_exists'], False)
+        earned = result['earned']
+        self.assertEqual(earned['committed_overrides'], {
+            'L06_MarvCapital_s1_GetAmulet': 41.0,
+            'L12_Colonel_povtor': 2.0,
+            'L13_female1_povtor': 1.0,
+        })
+        self.assertEqual(earned['quest_requests'], [
+            {'command_id': 0x07000001, 'reference': 'never',
+             'stage_reference': 'never_8'},
+            {'command_id': 0x07000003, 'reference': 'never',
+             'stage_reference': 'never_7'},
+        ])
+        self.assertEqual(
+            sorted((row['item_reference'], row['amount'])
+                   for row in earned['current_owner']['items']),
+            [(532, 1), (812, 995)])
+        self.assertEqual(earned['script_owners'], {
+            'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+        saved_path = result['save']['path']
+        with open(saved_path, 'rb') as stream:
+            saved_bytes = stream.read()
+        self.assertEqual(hashlib.sha256(saved_bytes).hexdigest(),
+                         result['save']['sha256'])
+        self.assertEqual(
+            placed_checkpoint.document_profile(saved_bytes),
+            placed_checkpoint.PALACE_CAVE_WALK_PROFILE)
+        document = json.loads(saved_bytes.decode('utf-8'))
+        self.assertEqual(document['walker']['x'], result['save']['walked'][0])
+        self.assertEqual(document['walker']['y'], result['save']['walked'][1])
+        self.assertEqual(document['committed'],
+                         result['earned']['committed_overrides'])
+        self.assertEqual(document['requests'],
+                         result['earned']['quest_requests'])
+        self.assertEqual(document['script_owners'],
+                         result['earned']['script_owners'])
+        for name in ('01-king', '02-earned', '03-saved'):
+            path = os.path.join(out_dir, name + '.png')
+            self.assertTrue(os.path.isfile(path), path)
+            image = Image.open(path).convert('RGB')
+            self.assertEqual(image.size, (1000, 990))
+            colors = image.getcolors(maxcolors=100000)
+            self.assertIsNotNone(colors)
+            self.assertGreater(len(colors), 500)
+
+        commands = [
+            'inspect',
+            'exit-select tg_exit_L10_5.scr 1125 3128',
+            'exit-select tg_exit_L10_1.scr 1138 1179',
+            'go L10.P540_Turbernian_Commander', 'open', 'inspect',
+            'choose 2', 'inspect', 'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', saved_path],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn('Page 7649 (L10.P540_Turbernian_Commander)',
+                      run.stdout)
+        self.assertIn('Replies: 7650, 7651', run.stdout)
+        self.assertIn('Choice 2 -> reply 7651.', run.stdout)
+        states = []
+        for line in run.stdout.splitlines():
+            marker = '{"identity"'
+            if marker in line:
+                states.append(json.loads(line[line.index(marker):]))
+        self.assertEqual(len(states), 3)
+        self.assertEqual(states[0]['walker']['x'], result['save']['walked'][0])
+        self.assertEqual(states[0]['walker']['y'], result['save']['walked'][1])
+        self.assertEqual(states[1]['page'], 7649)
+        self.assertEqual(states[1]['committed_overrides'],
+                         result['earned']['committed_overrides'])
+        self.assertEqual(states[1]['quest_requests'],
+                         result['earned']['quest_requests'])
+        self.assertEqual(states[2]['committed_overrides'], dict(
+            states[1]['committed_overrides'], L12_Colonel_povtor=1.0))
+        self.assertEqual(states[2]['quest_requests'],
+                         result['earned']['quest_requests'])
+        self.assertEqual(states[2]['script_owners'], {
+            'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+        with open(paid1, 'rb') as stream:
+            self.assertEqual(stream.read(), paid1_bytes)
+        with open(paid2, 'rb') as stream:
+            self.assertEqual(stream.read(), paid2_bytes)
+        with open(saved_path, 'rb') as stream:
+            self.assertEqual(stream.read(), saved_bytes)
+        with open(os.path.join(out_dir, 'c351-r2.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'refusal': refusal_record,
+                'child': result,
+                'cli': {'pages': [states[1]['page'], states[2]['page']],
+                        'closed': states[2]['committed_overrides']},
+                'inputs': {
+                    'paid1_sha256': hashlib.sha256(paid1_bytes).hexdigest(),
+                    'paid2_sha256': hashlib.sha256(paid2_bytes).hexdigest(),
+                },
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess

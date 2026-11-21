@@ -1,0 +1,57 @@
+{
+ "iteration": 2238,
+ "cycle_id": "RE-C351",
+ "revision": 2,
+ "recorded_utc": "2026-11-21T16:18:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2238
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "tests/palace_cave_gui_writer.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "Added a guarded child-process Tk producer that starts paid1, Steps away, invokes held paid2 Load, earns P251, saves schema23, and an independent CLI consumer acceptance; r2 parent test also runs the foreground-free refusal witness.",
+ "observed": {
+  "refusal_witness": "Mocked STOP reached the gate with zero root/Toplevel/focus/state/mainloop/action/capture effects.",
+  "held_load": "Paid1 launched at L10_1_e_L10_5 XY2454,1186, Colonel1/P5511; Step changed XY; actual Load journey with paid2 restored same panel/entry XY2454,1186, Colonel2/P5511, paid owner/ledger and no L06/requests.",
+  "earn": "Actual Tk exits tg_exit_L10_2.scr and tg_exit_L10_2_1.scr, P251 pages13482→9042→14946→9014→15102→13494→13498→9015 and close; open-offer Save refused with no file; L06=41, ordered StageEnable/StageComplete once, owner/ledger retained.",
+  "save": "tg_exit_L21_2.scr arrival3906,2902; two legal Steps to3918,2914; Save journey wrote 3225-byte schema23 SHA75a467ce with exact identity/XY/progress/requests/owner/ledger.",
+  "cli": "Independent walking CLI resumed the Tk-produced bytes at3918,2914, returned L10_5→L10_1, reached Commander7649 offered7650/7651, chose7651; only L12 2→1; requests/owner/ledger retained; inputs/Tk file unchanged."
+ },
+ "artifact": {
+  "r2": "runs/iteration2238-c351-r2/c351-r2.json",
+  "r2_sha256": "756468c1bbb76df887f65a9ef02c71ac86972bca216e09608a0a3598150e3b05",
+  "child": "runs/iteration2238-c351-r2/c351-r2-child.json",
+  "child_sha256": "4857923990cd8430be3c683ba883970cbe65ff71315865092a1f3b0182d56d2f",
+  "log": "runs/iteration2238-c351-r2/c351-r2-test.log",
+  "log_sha256": "87249e16d128b4c70db8f4f24177c9001c5edb890fe919e5605b01c5f72047bc",
+  "save": "runs/iteration2238-c351-r2/c351-r2-tk-produced.journey",
+  "save_sha256": "75a467ce19b156da4e3e8903f9604b8a6c5c2421c147d083950db8dc02e06e3d",
+  "king": "runs/iteration2238-c351-r2/01-king.png",
+  "king_sha256": "5faaca86d173caeb58f0abdac13bc47c31d2fbfed1a94e4232888ed32fc79b44",
+  "earned": "runs/iteration2238-c351-r2/02-earned.png",
+  "earned_sha256": "34f61c794c9ff51a3d6d2e2e9ce5cb8c5f18cbb32a5190e3e18e4539cef46f67",
+  "saved": "runs/iteration2238-c351-r2/03-saved.png",
+  "saved_sha256": "c925ed50a6de562dd3fcb3c8e7c218c2288a12cfe5e1dee95184c1ead91b5cdb",
+  "paid1": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid1.journey",
+  "paid1_sha256": "03de36ba0ac775f44e55237284200755badbac6f443bc8a97cd31b74a25530fd",
+  "paid2": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid2_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "r2": "real-Tk guarded C351 r2 OK31.975s",
+  "refusal_witness": "zero effects",
+  "c335": "road-origin schema21 Tk save OK17.485s"
+ },
+ "acceptance": {
+  "1": "Refusal witness reaches gate with zero effects; allowed child reaches actual product callbacks.",
+  "2": "Paid1 startup followed by real Step and held paid2 Load changes the same panel to XY2454,1186, Colonel2/P5511, paid owner/ledger, no L06/requests.",
+  "3": "Real P251 path earns L06=41 and ordered requests; open-offer Save refuses; cave Save writes schema23 at3918,2914 with live-state match.",
+  "4": "Distinct CLI consumes exact Tk bytes, returns and plays Commander7649/7651; only L12 2→1; inputs and produced file unchanged; schema21 road save retained."
+ },
+ "limits": [
+  "PORT_ONLY. No native/captured parity, generalized writer/admission, Vega/Konal, item exchange, amulet or installed quest/journal. Optimization UNMEASURED."
+ ]
+}
