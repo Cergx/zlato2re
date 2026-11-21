@@ -307,6 +307,40 @@ def native_trigger_domain(levels_pak, source_level, script_name):
             'boundary': 'strict rectangle interior AND mask index != fill index'}
 
 
+def active_trigger_anchors(levels_pak, source_level, script_name, point,
+                          origin, step, width, height, radius=40):
+    """Player-lattice anchors that are also active strict-interior mask pixels.
+
+    Shared headless rule for the exact cave-return edge: generate anchors on
+    the live Player's step lattice around the representative point, keep only
+    anchors inside the scene and present in the authored mask, and rank them by
+    Manhattan distance. It reads geometry only; no route or handoff is made.
+    """
+    domain = native_trigger_domain(levels_pak, source_level, script_name)
+    point = [int(point[0]), int(point[1])]
+    origin = [int(origin[0]), int(origin[1])]
+    step = int(step)
+    if step < 1:
+        raise ValueError('player step must be positive')
+    base_x = point[0] - ((point[0] - origin[0] % step) % step)
+    base_y = point[1] - ((point[1] - origin[1] % step) % step)
+    active = {tuple(item) for item in domain['active_points']}
+    candidates = []
+    for dx in range(-radius, radius + 1):
+        for dy in range(-radius, radius + 1):
+            cx = base_x + dx * step
+            cy = base_y + dy * step
+            if cx < 0 or cy < 0 or cx >= width or cy >= height:
+                continue
+            if (cx, cy) in active:
+                candidates.append((abs(cx - point[0]) + abs(cy - point[1]),
+                                   cx, cy))
+    candidates.sort()
+    return {'anchors': [(cx, cy) for _distance, cx, cy in candidates],
+            'domain': domain, 'point': point, 'origin': origin,
+            'base': [base_x, base_y], 'candidate_count': len(candidates)}
+
+
 def native_trigger_point(levels_pak, source_level, script_name, x, y):
     """One point in the PORT_ONLY strict-interior trigger mask policy."""
     domain = native_trigger_domain(levels_pak, source_level, script_name)

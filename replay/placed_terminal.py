@@ -48,11 +48,12 @@ from quest_registration import (DiaryRegistrations, QuestCatalog,  # noqa: E402
                                 UnsupportedQuestRegistration)
 from kotar_session import drain_calculated_quest_registrations  # noqa: E402
 from pak_reader import Pak, PakError  # noqa: E402
-from travel import destination_entry_point, exits_from, load_exits  # noqa: E402
+from travel import (active_trigger_anchors, destination_entry_point,  # noqa: E402
+                    exits_from, load_exits)
 import placed_checkpoint  # noqa: E402
 from placed_session import (DEFAULT_LEVEL, DEFAULT_TARGET, POLICY,  # noqa: E402
                             PlacedSession, PlacedSessionRefused,
-                            admitted_party)
+                            PlacedSessionWalkedRefused, admitted_party)
 
 QUEST_REQUEST_NAMES = {
     D_QUEST_COMPLETE: 'RS_QuestComplete',
@@ -1139,9 +1140,12 @@ class PlacedTerminalSession(PlacedSession):
         print('exit-go <script-name> plans to the exact stored source goal of '
               'one outgoing transition script, walks there, refuses if the '
               'player cell does not equal the packaged goal, and only then '
-              'invokes the staged explicit handoff. The TDSC stored position is '
-              'used as a source coordinate; no native trigger extent or radius '
-              'is claimed. Coordinate-free travel remains diagnostic.', file=stream)
+              'invokes the staged explicit handoff. On the exact l21_2 '
+              'tg_exit_L10_5.scr cave edge it instead plans to a reachable '
+              'active mask anchor, validates the actual endpoint as a mask hit, '
+              'and then hands off. The TDSC stored position is used as a source '
+              'coordinate; no native trigger extent or radius is claimed. '
+              'Coordinate-free travel remains diagnostic.', file=stream)
         print('choose <n> selects the displayed current-page choice by its 1..N '
               'ordinal (the Choices line maps it to the packaged source key); a bare '
               'reply key remains the advanced source-key interface.', file=stream)
@@ -3221,11 +3225,35 @@ class PlacedTerminalSession(PlacedSession):
         goal = exit_source_goal(self.levels, self.level, script_name)
         cell = tuple(goal['cell'])
         center = (cell[0] * 12 + 6, cell[1] * 9 + 4)
-        if self.walker.blocked(*center):
+        cave_edge = (
+            self.level.casefold() == 'l21_2'
+            and script_name == 'tg_exit_L10_5.scr'
+            and edge.target_level == 'L10_5')
+        if not cave_edge and self.walker.blocked(*center):
             raise PlacedSessionRefused(
                 'source exit goal cell %s (stored %s) is blocked under the port '
                 'footprint; no source approach or handoff'
                 % (cell, goal['position']))
+        if cave_edge:
+            from scene_render import Player
+            from travel import native_trigger_domain
+            domain = native_trigger_domain(
+                self.levels, self.level, script_name)
+            active = active_trigger_anchors(
+                self.levels, self.level, script_name,
+                domain['representative_point'],
+                (self.walker.x, self.walker.y), Player.STEP,
+                self.walk_scene.width, self.walk_scene.height)
+            if not active['anchors']:
+                raise PlacedSessionRefused(
+                    'no active lattice candidate for the cave exit mask')
+            plan = self._walk_plan_candidates(
+                active['anchors'], 'exit:' + edge.target_level,
+                (domain['representative_point'][0] // 12,
+                 domain['representative_point'][1] // 9))
+            plan.update({'target_level': edge.target_level,
+                         'source_goal': goal, 'active_mask': active})
+            return plan
         plan = self._walk_plan_goal(
             lambda x, y: (x // 12, y // 9) == cell,
             'exit:' + script_name, cell)
@@ -3247,15 +3275,50 @@ class PlacedTerminalSession(PlacedSession):
                            + abs(after[1] - before[1])) // 12)
                 remaining -= chunk
         cell = (self.walker.x // 12, self.walker.y // 9)
-        if cell != tuple(plan['source_goal']['cell']):
-            raise PlacedSessionRefused(
-                'source exit goal not reached: player cell %s != packaged %s; '
-                'no handoff' % (cell, tuple(plan['source_goal']['cell'])))
-        print('Exit goal reached: script=%s stored=%s cell=%s endpoint=%d,%d '
-              'steps=%d PORT_ONLY source-position gate; %s'
-              % (script_name, plan['source_goal']['position'],
-                 plan['source_goal']['cell'], self.walker.x, self.walker.y,
-                 plan['steps'], self.walk_status()), file=stream)
+        active = plan.get('active_mask')
+        if active is not None:
+            endpoint = (self.walker.x, self.walker.y)
+            if endpoint != tuple(plan['endpoint']):
+                error = PlacedSessionWalkedRefused(
+                    'cave exit endpoint %d,%d != planned active anchor %d,%d '
+                    'after %d steps; no handoff'
+                    % (endpoint[0], endpoint[1], plan['endpoint'][0],
+                       plan['endpoint'][1], plan['steps']))
+                raise error
+            from travel import native_trigger_point
+            try:
+                point = native_trigger_point(
+                    self.levels, self.level, script_name, *endpoint)
+            except (OSError, KeyError, ValueError) as exc:
+                error = PlacedSessionWalkedRefused(
+                    'cave arrival mask read failed after %d steps at %d,%d; '
+                    'no handoff (%s)' % (plan['steps'], endpoint[0],
+                                         endpoint[1], exc))
+                raise error
+            if point['status'] != 'hit':
+                error = PlacedSessionWalkedRefused(
+                    'cave arrival point %d,%d is %s, not an active mask '
+                    'pixel after %d steps; no handoff'
+                    % (endpoint[0], endpoint[1], point['status'],
+                       plan['steps']))
+                raise error
+            print('Exit goal reached: script=%s stored=%s cell=%s endpoint=%d,%d '
+                  'steps=%d mask=hit representative=%s PORT_ONLY active-mask '
+                  'arrival gate; %s'
+                  % (script_name, plan['source_goal']['position'],
+                     plan['source_goal']['cell'], self.walker.x, self.walker.y,
+                     plan['steps'], active['point'], self.walk_status()),
+                  file=stream)
+        else:
+            if cell != tuple(plan['source_goal']['cell']):
+                raise PlacedSessionRefused(
+                    'source exit goal not reached: player cell %s != packaged %s; '
+                    'no handoff' % (cell, tuple(plan['source_goal']['cell'])))
+            print('Exit goal reached: script=%s stored=%s cell=%s endpoint=%d,%d '
+                  'steps=%d PORT_ONLY source-position gate; %s'
+                  % (script_name, plan['source_goal']['position'],
+                     plan['source_goal']['cell'], self.walker.x, self.walker.y,
+                     plan['steps'], self.walk_status()), file=stream)
         entry = self.walk_travel(plan['target_level'], script_name)
         print('Exit handoff: %s entry=%s x=%d y=%d direction=%d'
               % (plan['target_level'], entry['name'], entry['x'], entry['y'],
@@ -3992,6 +4055,8 @@ class PlacedTerminalSession(PlacedSession):
                     continue
                 try:
                     self.walk_exit_go(parts[1], stdout)
+                except PlacedSessionWalkedRefused as exc:
+                    print('Refused: %s' % exc, file=stdout)
                 except (PlacedSessionRefused, OSError, KeyError, ValueError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue

@@ -1439,6 +1439,191 @@ class TestPalaceWalk(unittest.TestCase):
 
 
 
+    def test_c353_cave_exit_go_active_mask_fault_retry_and_commander(self):
+        """C353: active mask arrival, walked refusal, same-child retry, return."""
+        paid_path = 'runs/iteration2235-c349/c349-palace-cave.journey'
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            'd77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee')
+        session = placed_terminal.PlacedTerminalSession('l21_2', (325, 322))
+        session.walk_load_palace_cave_position(paid_path, startup=True)
+        before = {
+            'committed': dict(session.committed),
+            'owner': sorted([row['reference'], row['amount']]
+                            for row in session._inventory_rows()),
+            'ledger': {person: dict(rows)
+                       for person, rows in session.script_owners.items()},
+            'requests': [dict(row) for row in session.quest_requests],
+        }
+        self.assertEqual([session.walker.x, session.walker.y], [3906, 2914])
+        out = io.StringIO()
+        with mock.patch('travel.native_trigger_point',
+                        side_effect=OSError('injected C353 arrival mask read')):
+            with self.assertRaises(
+                    placed_terminal.PlacedSessionWalkedRefused) as caught:
+                session.walk_exit_go('tg_exit_L10_5.scr', out)
+        self.assertIn('arrival mask read failed after 250 steps at 1122,3130',
+                      str(caught.exception))
+        self.assertEqual(session.level, 'l21_2')
+        self.assertEqual([session.walker.x, session.walker.y], [1122, 3130])
+        self.assertIsNone(session.view)
+        self.assertEqual(dict(session.committed), before['committed'])
+        self.assertEqual(sorted([row['reference'], row['amount']]
+                                for row in session._inventory_rows()),
+                         before['owner'])
+        self.assertEqual({person: dict(rows)
+                          for person, rows in session.script_owners.items()},
+                         before['ledger'])
+        self.assertEqual([dict(row) for row in session.quest_requests],
+                         before['requests'])
+
+        # A non-hit arrival is a walked refusal, never a synthetic position.
+        # Exercise the ordinary line consumer's catch path too: it must not
+        # append the generic "state unchanged" claim after real steps.
+        handler_out = io.StringIO()
+        with mock.patch('travel.native_trigger_point',
+                        return_value={'status': 'transparent'}):
+            code = session.run(
+                stdin=io.StringIO('exit-go tg_exit_L10_5.scr\nquit\n'),
+                stdout=handler_out)
+        self.assertEqual(code, 0)
+        self.assertIn('Refused: cave arrival point 1122,3130 is transparent',
+                      handler_out.getvalue())
+        self.assertNotIn('state unchanged', handler_out.getvalue())
+        self.assertEqual([session.walker.x, session.walker.y], [1122, 3130])
+
+        retry = io.StringIO()
+        entry = session.walk_exit_go('tg_exit_L10_5.scr', retry)
+        self.assertEqual(entry['name'], 'L10_5_e_L21_2')
+        self.assertEqual(session.level, 'l10_5')
+        self.assertEqual([session.walker.x, session.walker.y], [510, 436])
+        self.assertIn('steps=0 mask=hit representative=[1125, 3128]',
+                      retry.getvalue())
+        self.assertIn('Exit handoff: L10_5 entry=L10_5_e_L21_2 x=42 y=48',
+                      retry.getvalue())
+
+        onward = io.StringIO()
+        returned = session.walk_exit_select(
+            'tg_exit_L10_1.scr', 1138, 1179, onward)
+        self.assertEqual(returned['name'], 'L10_1_e_L10_5')
+        self.assertEqual(session.level, 'l10_1')
+        session.walk_go('L10.P540_Turbernian_Commander', onward)
+        page = session.walk_open()
+        self.assertEqual(page['phrase_key'], 7649)
+        self.assertEqual(list(page['selectable_keys']), [7650, 7651])
+        result = session.choose(7651)
+        self.assertEqual(result['kind'], 'placed_close')
+        self.assertEqual(dict(session.committed),
+                         dict(before['committed'],
+                              **{'L12_Colonel_povtor': 1.0}))
+        self.assertEqual(sorted([row['reference'], row['amount']]
+                                for row in session._inventory_rows()),
+                         before['owner'])
+        self.assertEqual({person: dict(rows)
+                          for person, rows in session.script_owners.items()},
+                         before['ledger'])
+        self.assertEqual([dict(row) for row in session.quest_requests],
+                         before['requests'])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2242-c353')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c353-cli.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'paid': {'path': paid_path,
+                         'sha256': hashlib.sha256(paid_bytes).hexdigest()},
+                'cave': {'start': [3906, 2914],
+                         'endpoint': [1122, 3130],
+                         'representative': [1125, 3128],
+                         'mask': 'hit',
+                         'steps': 250},
+                'fault': {'read': 'injected C353 arrival mask read',
+                          'walked_xy': [1122, 3130],
+                          'unchanged': {'committed': before['committed'],
+                                        'owner': before['owner'],
+                                        'ledger': before['ledger'],
+                                        'requests': before['requests']}},
+                'retry': {'steps': 0, 'entry': entry['name'],
+                          'xy': [510, 436]},
+                'return': {'entry': returned['name'],
+                           'commander_page': 7649,
+                           'replies': [7650, 7651],
+                           'chosen': 7651,
+                           'committed': dict(session.committed)},
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+
+
+    def test_c353_paid2_cave_exit_go_from_road_side_arrival(self):
+        """C353 plan route: paid2 l10_1→l10_5→l21_2, 3 east, cave exit-go."""
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+        session = placed_terminal.PlacedTerminalSession('l10_1', (210, 125))
+        session.walk_enable()
+        session.walk_load_cave_returned_commander_position(paid_path)
+        before = {
+            'committed': dict(session.committed),
+            'owner': sorted([row['reference'], row['amount']]
+                            for row in session._inventory_rows()),
+            'ledger': {person: dict(rows)
+                       for person, rows in session.script_owners.items()},
+        }
+        l105 = tuple(native_trigger_domain(
+            session.levels, 'l10_1', 'tg_exit_L10_5.scr')[
+                'representative_point'])
+        l212 = tuple(native_trigger_domain(
+            session.levels, 'l10_5', 'tg_exit_L21_2.scr')[
+                'representative_point'])
+        session.walk_exit_select('tg_exit_L10_5.scr', *l105, io.StringIO())
+        self.assertEqual(session.level, 'l10_5')
+        session.walk_exit_select('tg_exit_L21_2.scr', *l212, io.StringIO())
+        self.assertEqual(session.level, 'l21_2')
+        self.assertEqual([session.walker.x, session.walker.y], [1146, 3046])
+        session.walk_run(1, 0, 3)
+        self.assertEqual([session.walker.x, session.walker.y], [1182, 3046])
+        out = io.StringIO()
+        entry = session.walk_exit_go('tg_exit_L10_5.scr', out)
+        self.assertEqual(entry['name'], 'L10_5_e_L21_2')
+        self.assertEqual(session.level, 'l10_5')
+        self.assertEqual([session.walker.x, session.walker.y], [510, 436])
+        self.assertIn('endpoint=1122,3130 steps=12 mask=hit', out.getvalue())
+        self.assertIn('representative=[1125, 3128]', out.getvalue())
+        self.assertEqual(dict(session.committed), before['committed'])
+        self.assertEqual(sorted([row['reference'], row['amount']]
+                                for row in session._inventory_rows()),
+                         before['owner'])
+        self.assertEqual({person: dict(rows)
+                          for person, rows in session.script_owners.items()},
+                         before['ledger'])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2242-c353')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c353-paid2.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'paid': {'path': paid_path,
+                         'sha256': hashlib.sha256(paid_bytes).hexdigest()},
+                'route': {'l10_1_exit_point': list(l105),
+                          'l10_5_exit_point': list(l212),
+                          'l21_2_entry_xy': [1146, 3046],
+                          'walked_east_xy': [1182, 3046]},
+                'cave': {'endpoint': [1122, 3130],
+                         'representative': [1125, 3128],
+                         'steps': 12, 'mask': 'hit'},
+                'handoff': {'entry': entry['name'], 'xy': [510, 436]},
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+
 
 if __name__ == '__main__':
     unittest.main()

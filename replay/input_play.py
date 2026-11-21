@@ -6517,16 +6517,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and row['script'] == 'tg_exit_L10_5.scr'
             and row['target'] == 'L10_5')
         if cave_edge:
-            from travel import native_trigger_domain
-            domain = native_trigger_domain(
-                session.levels, session.level, row['script'])
-            active = {tuple(item) for item in domain['active_points']}
-            candidates = [item for item in candidates
-                          if (item[1], item[2]) in active]
-            if not candidates:
+            from travel import active_trigger_anchors
+            active = active_trigger_anchors(
+                session.levels, session.level, row['script'], point,
+                (session.walker.x, session.walker.y), Player.STEP,
+                session.walk_scene.width, session.walk_scene.height)
+            anchors = active['anchors']
+            if not anchors:
                 raise ValueError(
                     'no active lattice candidate for the cave exit mask')
-        anchors = [(cx, cy) for _distance, cx, cy in sorted(candidates)]
+        else:
+            anchors = [(cx, cy) for _distance, cx, cy in sorted(candidates)]
         plan = session._walk_plan_candidates(
             anchors, 'exit:%s' % row['target'],
             (point[0] // 12, point[1] // 9))

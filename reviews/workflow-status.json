@@ -82,5 +82,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C353",
+    "reason": "C353 r1 iteration2242 completed: paid2/cli cave exit-go reaches active endpoint1122,3130 mask hit and entry510,436; walked read/non-hit refusals retain state, retry0 steps; Commander7651 with owner/ledger/requests retained. Review acceptance and unrelated full-suite save-profile failures.",
+    "agent_id": null
+  }
 }

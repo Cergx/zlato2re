@@ -52,8 +52,9 @@ class TestExitDiscovery(unittest.TestCase):
         self.assertIn('exit-select tg_exit_L10_2.scr 2880 262', text)
         self.assertIn('target=L10_2; PORT_ONLY strict-interior/fill-key policy',
                       text)
-        self.assertIn('(walk travel unsupported target=L10_5; packaged '
-                      'diagnostic only) script=tg_exit_L10_5.scr', text)
+        self.assertIn('exit-select tg_exit_L10_5.scr 0 1079', text)
+        self.assertIn('target=L10_5; PORT_ONLY strict-interior/fill-key policy',
+                      text)
         self.assertIn('(entry unavailable; no executable command) target=RL_24',
                       text)
         self.assertNotIn('  travel ', text)

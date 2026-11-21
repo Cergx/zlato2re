@@ -85,6 +85,10 @@ class PlacedSessionRefused(RuntimeError):
     """A command the live session cannot perform; published state is unchanged."""
 
 
+class PlacedSessionWalkedRefused(PlacedSessionRefused):
+    """A refusal after the command already moved the live walker."""
+
+
 class PlacedSession:
     """One placed conversation with its committed overrides and publication."""
 

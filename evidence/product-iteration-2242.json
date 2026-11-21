@@ -1,0 +1,59 @@
+{
+ "iteration": 2242,
+ "cycle_id": "RE-C353",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T17:15:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2242
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/travel.py",
+  "replay/placed_session.py",
+  "replay/placed_terminal.py",
+  "replay/input_play.py",
+  "tests/test_palace_walk.py",
+  "tests/test_exit_discovery.py",
+  "tests/test_placed_terminal.py"
+ ],
+ "implementation": [
+  "Added headless travel.active_trigger_anchors (Player-lattice intersect active strict-interior mask, ranked by Manhattan distance).",
+  "CLI walk_exit_plan/walk_exit_go use it only for exact l21_2/tg_exit_L10_5.scr/L10_5; arrival re-reads the actual endpoint and requires mask hit.",
+  "Added PlacedSessionWalkedRefused so the line consumer does not append a false state-unchanged claim after real steps.",
+  "Tk journey_exit_plan now uses the same active-anchor helper; other exit-go/exit-select behavior unchanged."
+ ],
+ "observed": {
+  "paid2_route": "paid2 CLI l10_1 exit-select[0,1079] -> L10_5, exit-select[464,191] -> L21_2 entry1146,3046, walk 1 0 3 ->1182,3046.",
+  "cave_exit": "exit-go tg_exit_L10_5.scr walked 12 legal steps from1182,3046 to active endpoint1122,3130 (representative1125,3128), mask=hit, handed off once to L10_5_e_L21_2, Player510,436.",
+  "fault": "Injected arrival mask read failed after 250 steps from the schema23 route at1122,3130; level/owner/ledger/progress stayed, no destination/page, handler printed no state-unchanged claim. Real retry from same endpoint made 0 steps and handed off once.",
+  "contrast": "Patched transparent arrival point1122,3130 refused without synthetic position or handoff.",
+  "return": "Onward tg_exit_L10_1.scr reached L10_1_e_L10_5; Commander page7649 offered7650/7651, choosing7651 set L12=1 while owner532x1+812x995, P543 MON5, P551/progress and ordered P251 requests stayed."
+ },
+ "artifacts": {
+  "cli": "runs/iteration2242-c353/c353-cli.json",
+  "cli_sha256": "a00da5c6ed43b25d2d7f366e025b086b49419c5b35ab5f6e0cf1266d4ac50645",
+  "paid2": "runs/iteration2242-c353/c353-paid2.json",
+  "paid2_sha256": "81b27e59e9f8da48e2c0565f3adb69137ecfd1e701b076ff0f9566817740e529",
+  "cli_log": "runs/iteration2242-c353/c353-cli-paid2.log",
+  "cli_log_sha256": "2f26b65a1d1b6a5b22367429e0969eac25559a51fd60305a49a95d1bd06ae7d3",
+  "palace_log": "runs/iteration2242-c353/palace-walk.log",
+  "palace_log_sha256": "9f59a8cdd6b13474ad3de21ca37cc5c5524d85a34e2fe248d58fcca36a5f8c00"
+ },
+ "tests": {
+  "focused": "C353 active-mask/fault/retry/Commander OK3.623s; paid2 route OK3.551s",
+  "palace": "tests.test_palace_walk 14 OK72.771s",
+  "exit": "tests.test_exit_goal/exit_discovery pass; placed-travel 10 OK19.340s",
+  "tk": "C350 gated Tk cave consumer OK18.529s after shared-rule refactor",
+  "full_placed_terminal": "209 tests, 1 failure + 6 errors in pre-existing save-profile paths (guardian checkpoint does not represent script-person item moves; missing temp A/B/journey files). C353 touched none of those paths."
+ },
+ "acceptance": {
+  "1": "paid2 ordinary CLI/line consumer performs positive legal steps, reports actual endpoint1122,3130 as mask hit (not representative), and installs L10_5_e_L21_2 once at510,436.",
+  "2": "Arrival mask read fault after steps publishes no destination/page, retains live XY/owner/ledger/progress, does not claim starting XY unchanged; same child retry makes 0 steps and one handoff.",
+  "3": "Non-hit contrast refuses without synthetic position or ownership change; wrong edge remains refused by existing edge selection.",
+  "4": "Onward exit reaches L10_1_e_L10_5 and the real Commander offer; only the chosen reply consequence L12=1 changes, with owner/P543/P551/requests retained. Paid2/checkpoint bytes unchanged."
+ },
+ "limits": [
+  "PORT_ONLY calculated movement/exit integration; no native occupancy, cursor, timing, trigger, landing or dialogue parity; no generalized trigger/area, schema, commerce or optimization. G4 remains partial."
+ ]
+}
