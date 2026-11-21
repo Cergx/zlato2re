@@ -1,3 +1,20 @@
+# 2026-11-21 — RE-C352 r1 PARTIAL, revised to r2 (PORT_ONLY)
+
+One research-only start/report at 2239, interval 1/3, cycle 1/10.
+P55 page 11654/offer 4293 opens the person-bound `inv009_armor_trader`
+preview of 417 definition rows. The 2239 check uses direct session calls,
+not a new ordinary walking run; no purchase product. Server activation
+does not provide stock. Client merchant row authority and availability,
+quote, funds and settlement remain unbound. G3 stays PARTIAL; optimization
+UNMEASURED. C179's prior closed verdict remains unchanged.
+
+Same C352 r2/G3/N3: use Client `trade.scr` construction to find the first
+merchant-side row reader and bind its actor/item/availability to the
+authoritative producer. Original walking purchase/refusal acceptance
+unchanged. Cycle baseline 2238, review baseline 2239, next 2240, review by
+2242. No reset or reporter. Review `reviews/review-RE-C352-r1.md`;
+revision receipt `reviews/transitions/RE-C352-r1-to-r2.json`.
+
 # 2026-11-21 — RE-C351 final r2 CLOSED PARTIAL (PORT_ONLY)
 
 Two completed starts/reports 2237–2238; final interval 1/1, cycle 2/10.

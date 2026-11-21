@@ -1,0 +1,33 @@
+{
+ "iteration": 2240,
+ "cycle_id": "RE-C352",
+ "revision": 2,
+ "recorded_utc": "2026-11-21T16:50:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2240
+ },
+ "status": "REPORTED",
+ "outcome": "research-only",
+ "files": [
+  "runs/iteration2240-c352/reproduce.py"
+ ],
+ "observed": {
+  "constructor": "Client.dll 0x120708e0 constructs the trade panel and pushes string VA0x121296d0, byte-identical to scripts\\UI\\trade.scr; it creates UI children and calls 0x1203f95c.",
+  "selection": "Generic selected-person projection at 0x1203d774..0x1203d7aa stores selected object +0x10/+0xc and global +0x66c/+0x6f8/+0x6fc into panel +0x190/+0x194/+0x1a0/+0x1a4/+0x1a8. Runtime association to P55 is not proven.",
+  "first_stock_rows": "0x1206fbc0 reads panel +0x190, resolves it through 0x120a4b24, walks container count +0x10 and active bitmap +0x14, and resolves rows through 0x120a5e90/0x120a5f60. Three sibling builders use panel +0x194/+0x198/+0x1a4/+0x1a8.",
+  "quote_helper": "0x1206e8d0 reads item +0x10, +0xb4, +0xb0, modifier count +0x74/array +0x78, skill source 0x12110f28 and global 0x12106bc0+0x8c; constants 0.0025,0.75,0.85,-1.0,2.5,-0.1,1.0. This is a Client price/quantity computation, not yet joined to packaged .itm fields.",
+  "first_unbound_join": "The Client item record +0xb4 and its +0x10 price/quantity semantics are not joined to a packaged .itm field or the Server item loader; server-side stock authority, funds test, debit/transfer and refresh are not bound. No executable quote or purchase was added."
+ },
+ "artifact": {
+  "static": "runs/iteration2240-c352/client-trade-panel.json",
+  "static_sha256": "8b775210bdd282e3b401f9858355767470bc9d439612e139f6733abc76caae14",
+  "reproduce": "runs/iteration2240-c352/reproduce.py",
+  "reproduce_sha256": "787b00eb78d88f96230221ae2b817404a20e8569a967fec7ec8127420a28e453"
+ },
+ "tests": {
+  "prior_boundary": "tests.test_placed_terminal P55 boundary/preview 2 tests OK3.818s (iteration2239)"
+ },
+ "limits": [
+  "Static section-mapped disassembly only. No runtime trade panel, no P55 panel association, no stock, price, currency, funds, purchase, transaction, native/captured parity or installed quest. PORT_ONLY. Optimization UNMEASURED."
+ ]
+}

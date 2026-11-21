@@ -1,6 +1,6 @@
-<!-- re-plan {"cycle_id":"RE-C352","revision":1,"status":"active","type":"Source-bound P55 merchant transaction","global_milestone":"G3","baseline_iteration":2238,"review_baseline":2238,"N":3,"latest_review":"reviews/review-RE-C351.md"} -->
+<!-- re-plan {"cycle_id":"RE-C352","revision":2,"status":"active","type":"Source-bound P55 merchant transaction","global_milestone":"G3","baseline_iteration":2238,"review_baseline":2239,"N":3,"latest_review":"reviews/review-RE-C352-r1.md"} -->
 
-# RE-C352 r1 — One source-bound purchase from P55
+# RE-C352 r2 — One source-bound purchase from P55
 
 ## Outcome and accounting
 
@@ -12,33 +12,41 @@ commit path before changing ownership. If one of those joins cannot be
 established, the honest partial/blocked result is the **first reached
 unbound join** with a controlled boundary, not another preview.
 
-Cycle and review baseline 2238, N3: next 2239, review by 2241/before
-2242, hard maximum ten unique starts. The prior two begins were late:
-after live gates, observe `start_recorded` for
-`python tools/re_workflow.py begin --iteration 2239` before substantive
-work. Do the same for each later start; review/setup do not consume N.
+Cycle baseline 2238, review baseline 2239. The research-only 2239
+start/report remains counted (cycle 1/10, new interval 0/3). Next 2240,
+review by 2242/before 2243; hard maximum ten unique starts. After live
+gates and before substantive work, observe `start_recorded` from
+`python tools/re_workflow.py begin --iteration 2240`; likewise for each
+later start. Review and setup do not consume N.
 
 ## Bounded dependent work
 
-1. Reuse C183's ordinary P55/4293 offer and C302's placed-person/resource
-   binding (`reviews/review-RE-C183-r3.md`,
-   `reviews/review-RE-C302-r2-close.md`). Start on the supported
-   `l2_2_1→l2_1` route, or the existing admitted walking entry if the same
-   offer is emitted there. Trace the accepted offer's exact command
-   through its consumer, using existing sources and exact actor/resource
-   identity. Separate `inv009_armor_trader` definition rows from current
-   merchant stock. Follow only the next reached producer/reader for one
-   row, not a general inventory/command census.
-2. Require source evidence joining one purchased item and quantity,
-   merchant owner and live available amount, currency and price
-   calculation, actual eligibility, and commit to the Hero owner. Use
-   prior C165/C209 payment only as an ownership comparator, never as a
-   merchant implementation. If static evidence needs a native trial,
-   use only an already supported, gated route to this action in the
-   disposable runtime; do not assume the P55 native action is reachable.
-   If necessary data remains unbound, retain a matched positive witness
-   for the observation method, label the precise remaining join, and
-   review rather than making up stock, price, currency or owner data.
+1. Reuse C183/C302's ordinary P55 offer/person/resource binding and
+   2239's direct boundary control; do not replay them as a new outcome.
+   In the configured legacy reference, reuse any concrete commerce code
+   as read-only leads, not evidence. Start from the native Client consumer,
+   not C179's Server person/manager constructor and vtable route. The
+   retained `Client.dll` literal `scripts\UI\trade.scr`
+   (`evidence/pe-inventory.json`) anchors the bounded trace: its actual
+   constructor/caller → merchant-side row writer/reader → source of the
+   item identity and available amount for the merchant activated by
+   the panel-open handoff. Use `evidence/product-iteration-1827.json` for
+   the Server activation boundary, not as proof of delivery to Client.
+   IDs 48–50 in the packaged trade layout are candidates only; prove
+   which container carries the merchant's rows by following its inputs.
+   Use the same method on the `inv_gui.scr` construction/carried-row
+   binding as a positive control. Retain concrete call/data edges and
+   distinguish the actual stock authority from the definition rows.
+2. If the live merchant row is joined, follow that one row to its quote,
+   source currency and eligibility, and bind the commit of the debit and
+   one transfer to Hero. Use C165/C209 only as ownership comparators.
+   A visible window, constructor, numeric handle or raw tuple is not a
+   join. If static acquisition needs runtime, use only a demonstrably
+   supported gated route in disposable/work; no assumed P55 admission
+   or reuse of failed native targeting. If the bounded Client route is
+   materially invalidated with no useful in-plan alternative, retain
+   the matched control and first unbound edge for an honest partial
+   close, not a speculative purchase, preview redo or renamed cycle.
 3. If bound, implement the smallest reached purchase using the existing
    live owners and transaction boundary. Start from a real funded
    receiver; follow a required input producer if the selected row demands
@@ -80,6 +88,8 @@ protected-file change or repeated equivalent failure with no useful
 in-plan alternative. `UA-C023-ATTACH` optional/deferred;
 `UA-OMO-VERSION` fulfilled.
 
-Latest review: `reviews/review-RE-C351.md`. Verify and apply
-`reviews/transitions/RE-C351-to-RE-C352.json`, then wait for the
-verified and acknowledged C351 report before 2239.
+Latest review: `reviews/review-RE-C352-r1.md`. After independently
+verifying the specialist bridge and binding the run ID, run
+`verify-revision` then `revise` with
+`reviews/transitions/RE-C352-r1-to-r2.json`. No activation, report reset
+or closed-cycle reporter for this revision.

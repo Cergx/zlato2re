@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C352",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2238,
+  "old_review_baseline": 2238,
+  "old_review_budget": 3,
+  "review_baseline": 2239,
+  "review_budget": 3,
+  "iteration_range": [2239, 2239],
+  "interval_iterations": [2239],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2239],
+  "outcomes": {"2239": "research-only"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The ordinary calculated path provides a resource preview, and the recorded native Server path provides activation only. Try one distinct, bounded Client panel-consumer acquisition: join the activated P55 identity to the authoritative live item/availability behind its first merchant-side row. The original purchase acceptance remains unchanged.",
+  "review_path": "reviews/review-RE-C352-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C352/task-plan-r1.md", "sha256": "823a5e64f1a0efcf3e8dd73bedd74bbca1ad62b5807103aba00fbfc9b75ae2eb"},
+    {"kind": "reports", "path": "reviews/archive/RE-C352/iteration-reports-r1.md", "sha256": "682b5bfe6c5be07640497a74974329d7de543ec9f15864b22f2a8c96f73372dd"}
+  ]
+}

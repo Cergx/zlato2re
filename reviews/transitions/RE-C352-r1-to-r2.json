@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C352-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C352",
+  "next_cycle": "RE-C352",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2239,
+  "review_by_iteration": 2242,
+  "next_iteration": 2240,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2238,
+  "iteration_range": [
+    2239,
+    2239
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2239
+  ],
+  "review_path": "reviews/review-RE-C352-r1.md",
+  "review_sha256": "8f1c13bd43ec88439977d298b529e3ecabdb521c988bed44bc7b623e702d14cb",
+  "disposition_path": "reviews/archive/RE-C352/revision1-closure.json",
+  "disposition_sha256": "35f325abd73a2d4b070063a0375ee2ec28844c0deb57500634912e599c9bda51",
+  "next_plan_sha256": "7a354cd0aa4042a813674c06a682fa653a100c8118d4700076dff066a1dd2152",
+  "global_plan_sha256": "1f6979f69d6169acc03ec4a38afd6a86b8051cd2497fb52f684c1442755d95b5",
+  "user_actions_sha256": "97ecebe0c6aafc41ba7d27f7bbdc6ecd41cb1dc5909186d3401d210050fb99de",
+  "reports_sha256": "455ec37ba297eb33c894fea5d331d83b027fca1e1f60039d5bc597f7bcdcccbe",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "6e35ecb992a6b67024a366447e81a877fbb7f5be0ab2a8da399d55ef6bddabbe",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C352/task-plan-r1.md",
+      "sha256": "823a5e64f1a0efcf3e8dd73bedd74bbca1ad62b5807103aba00fbfc9b75ae2eb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C352/iteration-reports-r1.md",
+      "sha256": "682b5bfe6c5be07640497a74974329d7de543ec9f15864b22f2a8c96f73372dd"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C352/revision1-closure.json",
+      "sha256": "35f325abd73a2d4b070063a0375ee2ec28844c0deb57500634912e599c9bda51"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C352-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "af299765d3f4537986992e88996bc0d361a0178cf8468e99d7213b9d633b5602",
+  "parent_required": "Verify the specialist bridge and bind its actual run ID. Run verify-revision, align factual STATE/NEXT and apply revise. No reset, activation or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2239 and its research-only record. Sole Current NEXT: RE-C352 r2/G3/N3 — next 2240, review by 2242: bind the Client trade panel's first live P55 merchant-stock row to its authority before quote/settlement or Buy (PORT_ONLY)."
+}
