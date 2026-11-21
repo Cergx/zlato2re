@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C347","revision":4,"review_baseline":2230,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C347","revision":5,"review_baseline":2231,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C347 r4/G4/N1 — Bind the selected Vega request to an actual load and entry; play earned Konal only through that admission.
-Cycle baseline 2227; review baseline 2230; next 2231; review before 2232. Starts 2228–2230 remain counted.
+RE-C347 r5/G4/N1 — Trace the installed Vega request to committed admission; play earned Konal only through that admission.
+Cycle baseline 2227; review baseline 2231; next 2232; review before 2233. Starts 2228–2231 remain counted.
 The closed C346 reports are archived verbatim in `reviews/archive/RE-C346/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2228, "iteration_id": "Iteration2228", "cycle_id": "RE-C347", "started_utc": "2026-11-21T12:38:42.673736+00:00"} -->
@@ -90,5 +90,39 @@ The consumer of the Client engine request object `+0xc` (written by `0x425934`) 
 - `runs/iteration2231-exe-map-handler/query-console.log` sha256 `4319c17ec9c26e4403d6de92d9aeeffcd8275904e01429926ff1e77f69653aa9`
 - `runs/iteration2230-exe-loadarea-handler/query-console.log` sha256 `330bc93524030a9e383911acf82413ee79217f2b40850d34535ce284c50a1f35`
 - `runs/iteration2230-exe-loadarea-start/query-console.log` sha256 `d9a95d22b9ddcbe1b9787c749eec95d7e6271deb6310cc45fdf7d1e0b2f5998b`
+- Paid2 `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey` sha256 `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2232, "iteration_id": "Iteration2232", "cycle_id": "RE-C347", "started_utc": "2026-11-21T14:07:23.931684+00:00"} -->
+
+<!-- re-report {"iteration": 2232, "iteration_id": "Iteration2232", "cycle_id": "RE-C347", "outcome": "partial", "body_sha256": "9339a8c47a30f1ab775aa2305626cafec8424f60f8d4f098ef70f22326d10407"} -->
+## RE-C347 r5 / Iteration 2232 — PARTIAL
+
+Assignment: trace the installed request slots and the three named level-name caller arguments to committed `l14_1:GM`; play earned Konal only through that admission.
+
+### Bound / enumerated
+
+- The engine request object is created by `GoldenLand.exe 0x42ca7c` at `0x469d5c` and stored at engine `+0xac`; its vtable is `0x484620`.
+- Slots: `+0x18` setter writes the destination at `+0xc`; `+0x24` getter returns `+0xc`; `+0x28` count; `+0x34` returns `+0x974`; `+0x20` copies 32 bytes to `+0x954`; `+0x1c` appends a string to list `+0x114`; `+0x3c` clears.
+- Slot `+0x24` has only its vtable installation at `0x484644`; no code caller was found.
+- No reader of request-object `+0xc` was found in Client.dll or GoldenLand.exe. Map selection writes the request and sets map state 3.
+- The three level-name callers (`0x42ca7c` startup, `0x41d618` level dialog, `0x402460` descriptor constructor) call `0x402354` but do not read request `+0xc`.
+
+### First unbound link
+
+The packet/queue send or dispatch that consumes request `+0xc` and joins the selected `L14_1` string to `map`/`load_area` remains unlocated. No `l14_1:GM` admission, earned Konal play, reagent producer, exchange, amulet or quest install is claimed.
+
+### Limits
+
+- No product code changed; paid2 unchanged (`81e689c3…`).
+- Static read-only Ghidra project copies with `cleanup_verified: true`; no product regression suite required.
+- `PORT_ONLY`; first unbound is the request `+0xc` packet/queue dispatch. Optimization `UNMEASURED`.
+
+### Artifacts
+
+- `runs/iteration2232-c347-r5/request-slots.json` sha256 `635ce241ad70085468ef54f4306f680a3c3f4c502d61ba0bea84f3c4865f175f`
+- `runs/iteration2232-request-getter-callers/query-console.log` sha256 `57e6fbbd31c2feb338658de43c71c0f192bccf9348631aeac89bf5afedb91038`
+- `runs/iteration2232-level-name-callers2/query-console.log` sha256 `d3ce99d5a84d479ebb8f685604229f5fcd9f04345233157cf0636acedc568b04`
+- `runs/iteration2231-exe-map-handler/query-console.log` sha256 `4319c17ec9c26e4403d6de92d9aeeffcd8275904e01429926ff1e77f69653aa9`
 - Paid2 `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey` sha256 `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`
 <!-- /re-report -->

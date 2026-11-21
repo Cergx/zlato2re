@@ -1,0 +1,43 @@
+{
+ "iteration": 2232,
+ "cycle_id": "RE-C347",
+ "revision": 5,
+ "recorded_utc": "2026-11-21T14:10:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2232
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "files": [],
+ "implementation": "No product code changed. Enumerated the installed engine request-object slots, checked slot readers/callers, and re-checked the three level-name callers.",
+ "observed": {
+  "request_object": "GoldenLand.exe creates request object 0x469d5c at 0x42ca7c and stores it at engine+0xac. Vtable 0x484620.",
+  "slots": "+0x18 setter writes destination at +0xc; +0x24 getter returns +0xc; +0x28 count; +0x34 returns +0x974; +0x20 copies 32 bytes to +0x954; +0x1c appends a string to list +0x114; +0x3c clears.",
+  "readers": "No code caller of slot +0x24 (only its vtable installation at 0x484644). No reader of request+0xc was found in Client.dll or GoldenLand.exe. Map selection only writes the request and sets map state3.",
+  "level_name_callers": "0x42ca7c (startup), 0x41d618 (level dialog), 0x402460 (descriptor constructor) all call 0x402354 but none reads request+0xc.",
+  "first_unbound": "The packet/queue send or dispatch that consumes request+0xc and joins the Vega string to map/load_area remains unlocated. No l14_1:GM admission or Konal play is claimed."
+ },
+ "artifact": {
+  "chain": "runs/iteration2232-c347-r5/request-slots.json",
+  "chain_sha256": "635ce241ad70085468ef54f4306f680a3c3f4c502d61ba0bea84f3c4865f175f",
+  "getter_callers": "runs/iteration2232-request-getter-callers/query-console.log",
+  "getter_callers_sha256": "57e6fbbd31c2feb338658de43c71c0f192bccf9348631aeac89bf5afedb91038",
+  "level_name_callers": "runs/iteration2232-level-name-callers2/query-console.log",
+  "level_name_callers_sha256": "d3ce99d5a84d479ebb8f685604229f5fcd9f04345233157cf0636acedc568b04",
+  "map_handler": "runs/iteration2231-exe-map-handler/query-console.log",
+  "map_handler_sha256": "4319c17ec9c26e4403d6de92d9aeeffcd8275904e01429926ff1e77f69653aa9",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "static": "Read-only Ghidra project copies; cleanup_verified true; no product regression suite because no product code changed."
+ },
+ "acceptance": {
+  "1": "Installed request slots and their setters/getters are enumerated.",
+  "2": "No consumer of request+0xc or caller of slot+0x24 was located; the three level-name callers do not join the selected string.",
+  "3": "No ordinary Konal play, item transfer, amulet, quest install, global-map runtime, direct area boot or parity claim."
+ },
+ "limits": [
+  "PORT_ONLY. First unbound: request+0xc packet/queue send or dispatch. Reagent producers remain unbound; optimization UNMEASURED."
+ ]
+}
