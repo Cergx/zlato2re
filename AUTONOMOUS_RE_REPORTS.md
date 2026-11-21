@@ -1,10 +1,10 @@
-<!-- re-reports {"cycle_id":"RE-C352","revision":2,"review_baseline":2239,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C352","revision":3,"review_baseline":2240,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C352 r2/G3/N3 — One source-bound P55 purchase in the ordinary walking consumer.
-Cycle baseline 2238; review baseline 2239; next 2240; review by 2242/before 2243.
-The r1 research-only start/report 2239 is retained. Closed C351 reports: `reviews/archive/RE-C351/iteration-reports.md`.
+RE-C352 r3/G3/N2 — One source-bound P55 purchase in the ordinary walking consumer.
+Cycle baseline 2238; review baseline 2240; next 2241; review by 2242/before 2243.
+The research-only starts/reports 2239–2240 are retained. Closed C351 reports: `reviews/archive/RE-C351/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2239, "iteration_id": "Iteration2239", "cycle_id": "RE-C352", "started_utc": "2026-11-21T16:28:51.295865+00:00"} -->
 
@@ -76,4 +76,41 @@ Static section-mapped disassembly only. No runtime trade panel, P55 panel associ
 
 - `runs/iteration2240-c352/client-trade-panel.json` sha256 `8b775210bdd282e3b401f9858355767470bc9d439612e139f6733abc76caae14`
 - `runs/iteration2240-c352/reproduce.py` sha256 `787b00eb78d88f96230221ae2b817404a20e8569a967fec7ec8127420a28e453`
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2241, "iteration_id": "Iteration2241", "cycle_id": "RE-C352", "started_utc": "2026-11-21T16:51:50.681845+00:00"} -->
+
+<!-- re-report {"iteration": 2241, "iteration_id": "Iteration2241", "cycle_id": "RE-C352", "outcome": "research-only", "body_sha256": "d253cf56d142edf8963fa6a99eab9651ed95426565232566260754334d50ce48"} -->
+## RE-C352 r3 / Iteration 2241 — RESEARCH-ONLY (PORT_ONLY)
+
+### Result
+
+The panel `+0x190` row source now resolves through explicit container maps. No quote or purchase was implemented; the writer of those maps and the P55 `.inv` projection remain unbound.
+
+### Observed
+
+- `0x1203d774..0x1203d7aa` stores selected entry `+0x10` into panel `+0x190` and selected entry `+0xc` into panel `+0x1a0`.
+- `0x120a4b24` adds 8 to the container object and resolves the panel id through map helper `0x12003a1c`.
+- `0x120a5e90` maps an active index to `[container+0xc][index]` and checks the global active bitmap at `0x12110edc+0x18/+0x1c`.
+- `0x120a5f60` scans `[container+0xc]` for the record id and returns `[container+0x14][id]`.
+- `0x1206fbc0` walks panel `+0x190`, container count `+0x10`, bitmap `+0x14`, then those two helpers per row.
+
+### First unbound join
+
+Who writes the selected trade-container `+0xc/+0x14` maps, how P55 `.inv` definition rows are projected into them, and the server stock/funds/debit/transfer authority remain unbound. No store or map is fabricated from packaged rows.
+
+### Verification
+
+- `runs/iteration2241-c352/reproduce.py` rechecks section-mapped bytes and asserts the panel stores, map helper, index array, record array and row builder.
+- Prior P55 boundary/preview tests: 2 OK3.818s.
+- Evidence validator: 0 failures.
+
+### Limits
+
+Static section-mapped disassembly only. No runtime P55 association, stock, row authority, price, funds, debit/transfer, purchase, native parity or installed quest. `PORT_ONLY`; optimization UNMEASURED.
+
+### Artifacts
+
+- `runs/iteration2241-c352/row-provenance.json` sha256 `421727c246e80319616a58d5df8a919972824f95a1252d66bc54b7d8637c728c`
+- `runs/iteration2241-c352/reproduce.py` sha256 `15e5abae773b0da6bae61c89ab2e9fd10ee8a78944676f9268a1006418fed1fd`
 <!-- /re-report -->

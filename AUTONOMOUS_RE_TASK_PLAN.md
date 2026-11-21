@@ -1,6 +1,6 @@
-<!-- re-plan {"cycle_id":"RE-C352","revision":2,"status":"active","type":"Source-bound P55 merchant transaction","global_milestone":"G3","baseline_iteration":2238,"review_baseline":2239,"N":3,"latest_review":"reviews/review-RE-C352-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C352","revision":3,"status":"active","type":"Source-bound P55 merchant transaction","global_milestone":"G3","baseline_iteration":2238,"review_baseline":2240,"N":2,"latest_review":"reviews/review-RE-C352-r2.md"} -->
 
-# RE-C352 r2 — One source-bound purchase from P55
+# RE-C352 r3 — One source-bound purchase from P55
 
 ## Outcome and accounting
 
@@ -12,41 +12,43 @@ commit path before changing ownership. If one of those joins cannot be
 established, the honest partial/blocked result is the **first reached
 unbound join** with a controlled boundary, not another preview.
 
-Cycle baseline 2238, review baseline 2239. The research-only 2239
-start/report remains counted (cycle 1/10, new interval 0/3). Next 2240,
-review by 2242/before 2243; hard maximum ten unique starts. After live
-gates and before substantive work, observe `start_recorded` from
-`python tools/re_workflow.py begin --iteration 2240`; likewise for each
-later start. Review and setup do not consume N.
+Cycle baseline 2238, review baseline 2240. Both research-only starts
+and reports (2239–2240) remain counted (cycle 2/10, new interval 0/2).
+Next 2241, review by 2242/before 2243; hard maximum ten unique starts.
+After live gates and before substantive work, observe `start_recorded`
+from `python tools/re_workflow.py begin --iteration 2241`; likewise for
+any later start. Review and setup do not consume N.
 
 ## Bounded dependent work
 
-1. Reuse C183/C302's ordinary P55 offer/person/resource binding and
-   2239's direct boundary control; do not replay them as a new outcome.
-   In the configured legacy reference, reuse any concrete commerce code
-   as read-only leads, not evidence. Start from the native Client consumer,
-   not C179's Server person/manager constructor and vtable route. The
-   retained `Client.dll` literal `scripts\UI\trade.scr`
-   (`evidence/pe-inventory.json`) anchors the bounded trace: its actual
-   constructor/caller → merchant-side row writer/reader → source of the
-   item identity and available amount for the merchant activated by
-   the panel-open handoff. Use `evidence/product-iteration-1827.json` for
-   the Server activation boundary, not as proof of delivery to Client.
-   IDs 48–50 in the packaged trade layout are candidates only; prove
-   which container carries the merchant's rows by following its inputs.
-   Use the same method on the `inv_gui.scr` construction/carried-row
-   binding as a positive control. Retain concrete call/data edges and
-   distinguish the actual stock authority from the definition rows.
-2. If the live merchant row is joined, follow that one row to its quote,
-   source currency and eligibility, and bind the commit of the debit and
-   one transfer to Hero. Use C165/C209 only as ownership comparators.
-   A visible window, constructor, numeric handle or raw tuple is not a
-   join. If static acquisition needs runtime, use only a demonstrably
-   supported gated route in disposable/work; no assumed P55 admission
-   or reuse of failed native targeting. If the bounded Client route is
-   materially invalidated with no useful in-plan alternative, retain
-   the matched control and first unbound edge for an honest partial
-   close, not a speculative purchase, preview redo or renamed cycle.
+1. **One bounded producer acquisition in 2241.** Reuse C183/C302 for
+   the actual offered P55 identity and 2239 for the read-only boundary;
+   do not rerun either as a milestone. Consult concrete commerce code
+   in the configured legacy tree as read-only leads if present. Use
+   `evidence/product-iteration-1827.json` only for Server actor activation.
+   Start at the retained `runs/iteration2240-c352/fbc0.disasm`:
+   panel `+0x190` → `0x120a4b24` on the receiver at `0x12110edc` →
+   count/bitmap → row through `0x120a5e90/0x120a5f60`. Work backwards
+   from that resolver and row helper to the insertion/update that feeds
+   this row. Join stable P55 selection/activation to the correct side
+   and the row's item instance/reference and available amount, including
+   their authoritative producer. A bitmap slot is not an amount; equal
+   numeric handles on opposite sides are not identity. Use a known
+   `inv_gui.scr` carried row as a same-method positive control, and
+   a wrong or invalid handle or inactive slot as a reached contrast.
+   Retain concrete reader/writer edges, the controls and the first
+   unbound value if no join. No manager/constructor census, broad
+   `.itm` field scans or unproven P55 runtime target route.
+2. **Conditional continuation by 2242.** Only after that row is joined
+   and exposes a concrete next edge, follow its actual quote caller,
+   item field writers (`+0x10/+0xb4/+0xb0` only where reached), currency,
+   eligibility/funds and authoritative commit of debit plus one transfer.
+   The 2240 helper's field reads, displayed constants and literal
+   formula shape are not a bound quote or loader mapping. C165/C209
+   are ownership comparators only. If the producer route is materially
+   invalidated with no useful in-plan alternative, retain the controlled
+   boundary for honest PARTIAL review; no chase for a quota or another
+   automatic extension.
 3. If bound, implement the smallest reached purchase using the existing
    live owners and transaction boundary. Start from a real funded
    receiver; follow a required input producer if the selected row demands
@@ -88,8 +90,8 @@ protected-file change or repeated equivalent failure with no useful
 in-plan alternative. `UA-C023-ATTACH` optional/deferred;
 `UA-OMO-VERSION` fulfilled.
 
-Latest review: `reviews/review-RE-C352-r1.md`. After independently
+Latest review: `reviews/review-RE-C352-r2.md`. After independently
 verifying the specialist bridge and binding the run ID, run
 `verify-revision` then `revise` with
-`reviews/transitions/RE-C352-r1-to-r2.json`. No activation, report reset
+`reviews/transitions/RE-C352-r2-to-r3.json`. No activation, report reset
 or closed-cycle reporter for this revision.

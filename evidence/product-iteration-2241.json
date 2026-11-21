@@ -1,0 +1,34 @@
+{
+ "iteration": 2241,
+ "cycle_id": "RE-C352",
+ "revision": 3,
+ "recorded_utc": "2026-11-21T17:00:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2241
+ },
+ "status": "REPORTED",
+ "outcome": "research-only",
+ "files": [
+  "runs/iteration2241-c352/reproduce.py"
+ ],
+ "observed": {
+  "panel_projection": "0x1203d774..0x1203d7aa stores selected entry +0x10 into panel +0x190 and selected entry +0xc into panel +0x1a0. The first is the id resolved by the row builder; the second is the person id.",
+  "container_lookup": "0x120a4b24 adds 8 to the container object and resolves the panel id through the map helper 0x12003a1c.",
+  "index_mapping": "0x120a5e90 maps an active index to `[container+0xc][index]` and checks the global active bitmap at 0x12110edc+0x18/+0x1c.",
+  "record_mapping": "0x120a5f60 scans `[container+0xc]` for the record id and returns `[container+0x14][id]`.",
+  "row_builder": "0x1206fbc0 uses panel +0x190, count container+0x10, bitmap container+0x14, then 0x120a5e90/0x120a5f60 for each row."
+ },
+ "first_unbound_join": "Who writes the selected trade-container +0xc/+0x14 maps, how P55 .inv definition rows are projected into them, and the server stock/funds/debit/transfer authority remain unbound. No store/map is constructed from packaged rows and no purchase is implemented.",
+ "artifact": {
+  "row_provenance": "runs/iteration2241-c352/row-provenance.json",
+  "row_provenance_sha256": "421727c246e80319616a58d5df8a919972824f95a1252d66bc54b7d8637c728c",
+  "reproduce": "runs/iteration2241-c352/reproduce.py",
+  "reproduce_sha256": "15e5abae773b0da6bae61c89ab2e9fd10ee8a78944676f9268a1006418fed1fd"
+ },
+ "tests": {
+  "prior_boundary": "P55 boundary/preview 2 tests OK3.818s (iteration2239)"
+ },
+ "limits": [
+  "Static section-mapped disassembly only. No runtime P55 association, stock, row authority, price, funds, debit/transfer, purchase, native parity or installed quest. PORT_ONLY; optimization UNMEASURED."
+ ]
+}

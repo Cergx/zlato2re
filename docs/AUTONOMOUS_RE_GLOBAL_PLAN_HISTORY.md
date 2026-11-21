@@ -1,3 +1,21 @@
+# 2026-11-21 — RE-C352 r2 PARTIAL, revised to r3 (PORT_ONLY)
+
+Two research-only starts retained (2239–2240), r2 interval 1/3,
+cycle 2/10. The P55 preview is still read-only. Client `trade.scr`
+construction, first generic Client container reader and candidate
+quote-field reads are static findings. P55 actor/side identity and the
+authoritative item/amount producer are not joined. The retained repro
+does not validate a price formula or the executable item-loader
+mapping. No quote, funds, transfer, new playable behavior or native
+P55 panel observation; G3 remains PARTIAL, optimization UNMEASURED.
+
+Same C352 r3/G3/N2: acquire one P55 row producer from the reached
+Client resolver, with a matched carried-row control, before pursuing
+settlement. Purchase acceptance unchanged. Cycle baseline 2238,
+review baseline 2240, next 2241, same checkpoint by 2242. No reset
+or reporter. Review `reviews/review-RE-C352-r2.md`; revision receipt
+`reviews/transitions/RE-C352-r2-to-r3.json`.
+
 # 2026-11-21 — RE-C352 r1 PARTIAL, revised to r2 (PORT_ONLY)
 
 One research-only start/report at 2239, interval 1/3, cycle 1/10.
