@@ -1,0 +1,41 @@
+{
+ "iteration": 2225,
+ "cycle_id": "RE-C344",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T00:39:35Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2225
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "tests/test_palace_walk.py"
+ ],
+ "implementation": "Added one background-safe ordinary-CLI test. No product code changed: the earned paid2 document already reaches P251 through the existing l10_1->l10_2->l10_2_1 route and page flow. The test drives only emitted argv/stdin commands and parses the emitted inspect state.",
+ "observed": {
+  "route": "One `python -m replay.placed_terminal --walk --resume-checkpoint paid2` lifecycle used travel l10_2/tg_exit_L10_2.scr, mask-selected tg_exit_L10_2_1.scr at active point426,472, and go P251_King: 145 steps from computed1830,2740 to1746,1084 (distance6).",
+  "placement": "CLI speakers emitted P251 at packaged placement139,114 and member scripts\\dialogs\\scen1\\l10_2_1.p251_king.d251.age.cs; no P253 page/reply/pass interaction occurred on this lifecycle.",
+  "offer": "Entry page13482 emitted replies [13483,13484]; choose 2 selected offered13484 and closed with authored write L11_Turbern_King_povtor=1.0.",
+  "consequence": "Immediate same-session open produced page13500 with replies [13496,13501], differing from the pre-choice entry offer. This is the carried scalar read by a live next page, not a forced page; choose2/13501 then closed cleanly.",
+  "paid_compare": "Inspect state still showed L12_Colonel_povtor2.0, L13_female1_povtor1.0, owner532x1+812x995, sole script owner L10.P543_Anarchists_Agent MON_1_0_1=5, zero quest requests; paid2 bytes matched its pinned SHA before and after."
+ },
+ "artifact": {
+  "path": "runs/iteration2225-c344/c344-audience.json",
+  "sha256": "56d5030a8d2f87bd970486ff5922231f81bb082bfaf32efb43afb1ab5135a2b9",
+  "cli_log": "runs/iteration2225-c344/c344-cli.log",
+  "cli_log_sha256": "57371cfb2ce377421816fef2f821ac8323bd664d8bea020d8933df43a4bdf78a",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "palace": "OK 8.432s (2 tests: C343 route + C344 audience CLI)"
+ },
+ "acceptance": {
+  "1": "Ordinary held CLI argv lifecycle consumed the earned paid document and emitted live edge actions; legal go route reached the source-resolved P251 placement/member and an actually offered continuation was chosen by ordinal.",
+  "2": "The authored write L11_Turbern_King_povtor=1.0 was immediately consumed by the reopened P251 page13500 offer [13496,13501]. Paid owner, P543 recipient5, Colonel/female scalars and empty requests were compared before/after and unchanged.",
+  "3": "Route did not replay P253 payment/page16082 or seed any pass/scalar; P251 entry was reached with no P253 interaction, so no guard was fabricated. No new save profile and no product change."
+ },
+ "limits": [
+  "PORT_ONLY terminal route; no graphical desktop/native audience admission, proximity, audio or visual parity. Only the offered decline/reopen continuation was played; choosing the deeper amulet offer reaches page13498/reply13497 and then fails closed on unmodeled command0x07000003 (registered name WD_TitlesAndLoad) in an authored branch, so no amulet/quest consequence is claimed. P253 pass branch wasn't replayed. Optimization UNMEASURED."
+ ]
+}

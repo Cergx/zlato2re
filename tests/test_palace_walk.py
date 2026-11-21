@@ -223,5 +223,126 @@ class TestPalaceWalk(unittest.TestCase):
             stream.write('\n')
 
 
+    def test_audience_cli_reopen_consequence(self):
+        import subprocess
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+        commands = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'speakers',
+            'go L10_2_1.P251_King',
+            'open',
+            'choose 2',
+            'open',
+            'choose 2',
+            'inspect',
+            'owners',
+            'inventory',
+            'quest-requests',
+            'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', paid_path],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        output = run.stdout
+        self.assertIn('Travelled to l10_2 entry=L10_2_e_L10_1', output)
+        self.assertIn(
+            'Exit handoff: L10_2_1 entry=L10_2_1_e_L10_2 '
+            'x=152 y=304 direction=0', output)
+        member = ('x=139 y=114 person=L10_2_1.P251_King '
+                  'display=Король Гуннар Третий '
+                  'member=scripts\\dialogs\\scen1\\'
+                  'l10_2_1.p251_king.d251.age.cs')
+        self.assertIn(member, output)
+        self.assertIn(
+            'Arrived: speaker=L10_2_1.P251_King source=1830,2740 '
+            'endpoint=1746,1084 steps=145', output)
+        self.assertIn('Page 13482 (L10_2_1.P251_King)', output)
+        self.assertIn('Replies: 13483, 13484', output)
+        self.assertIn('Choice 2 -> reply 13484.', output)
+        self.assertIn('committed L11_Turbern_King_povtor=1.', output)
+        self.assertIn('Page 13500 (L10_2_1.P251_King)', output)
+        self.assertIn('Replies: 13496, 13501', output)
+        self.assertIn('Choice 2 -> reply 13501.', output)
+        self.assertIn(
+            'person=L10.P543_Anarchists_Agent item=MON_1_0_1 '
+            'reference=812 amount=5', output)
+        self.assertIn('kind=18 reference=812 amount=995', output)
+        self.assertIn('kind=0 reference=532 amount=1', output)
+        self.assertIn('requests: 0 (empty carried ledger)', output)
+
+        inspected = None
+        for line in output.splitlines():
+            if line.startswith('session> {"identity"'):
+                inspected = json.loads(line.split('session> ', 1)[1])
+                break
+        self.assertIsNotNone(inspected, 'CLI inspect JSON absent')
+        self.assertEqual(inspected['identity']['level'], 'l10_2_1')
+        self.assertEqual(inspected['identity']['entry_point']['name'],
+                         'L10_2_1_e_L10_2')
+        self.assertEqual(inspected['walker']['x'], 1746)
+        self.assertEqual(inspected['walker']['y'], 1084)
+        self.assertEqual(inspected['committed_overrides'], {
+            'L12_Colonel_povtor': 2.0,
+            'L13_female1_povtor': 1.0,
+            'L11_Turbern_King_povtor': 1.0})
+        self.assertEqual(inspected['script_owners'], {
+            'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+        self.assertEqual(inspected['quest_requests'], [])
+        self.assertEqual(
+            sorted((item['item_reference'], item['amount'])
+                   for item in inspected['current_owner']['items']),
+            [(532, 1), (812, 995)])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2225-c344')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c344-cli.log'), 'w',
+                  encoding='utf-8', newline='') as stream:
+            stream.write(output)
+        artifact = {
+            'paid': {'path': paid_path,
+                     'sha256': hashlib.sha256(paid_bytes).hexdigest()},
+            'commands': commands,
+            'stdout_sha256': hashlib.sha256(
+                output.encode('utf-8')).hexdigest(),
+            'route': {
+                'level': 'l10_2_1',
+                'entry': inspected['identity']['entry_point'],
+                'member': ('scripts\\dialogs\\scen1\\'
+                           'l10_2_1.p251_king.d251.age.cs'),
+                'placement': [139, 114],
+                'walker': {'x': inspected['walker']['x'],
+                           'y': inspected['walker']['y']},
+                'page': 13482,
+                'replies': [13483, 13484],
+                'chosen': 13484,
+                'committed': inspected['committed_overrides'],
+                'reopened_page': 13500,
+                'reopened_replies': [13496, 13501],
+                'owner': sorted([item['item_reference'], item['amount']]
+                                for item in inspected['current_owner']['items']),
+                'ledger': inspected['script_owners'],
+                'requests': inspected['quest_requests'],
+            },
+        }
+        with open(os.path.join(out_dir, 'c344-audience.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(artifact, stream, ensure_ascii=False,
+                      sort_keys=True, indent=2)
+            stream.write('\n')
+
+
 if __name__ == '__main__':
     unittest.main()
