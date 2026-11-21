@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-21 — Iteration2234 — C348 closed partial; C349 planned (PORT_ONLY)
+# Autonomous RE global plan — Last reconciled: 2026-11-21 — Iteration2235 — C349 closed completed; C350 planned (PORT_ONLY)
 
 ## Authority and read path
 
@@ -16,7 +16,7 @@ This compact file owns current whole-project strategy, milestone status and comp
 | Combat | None | Envelope AUTHORIZED | No grounded action/target/consumer | Deferred; companion policy readout is not AI/combat | LOOP spine |
 | Loot / trade | Bounded graphical P543 payment and l10_2 paid-state persistence. C340 restores or clears the paid pair at `L10_1_e_L10_2`; C341 takes it through the cave; C342 saves and restores both cave-side Commander phases and plays without another debit. C343–C346 retain the paid pair through the palace route and P253/P251 replies. C302 actual P55 reply4293 opens a person-bound resource with retained page/detail on range refusal and persistent dismissal through shared refresh. PORT_ONLY | Envelope AUTHORIZED | No stock/price/purchase/world-commerce authority, no post-dismissal Step test for C302 or general repeat-payment guard. The 13504 rejection does not check, consume or transfer items | Require a real producer and authored reader before changing ownership; do not promote P55/P543 to generic commerce | evidence2081/2084–2085/2166–2167/2221–2227; C267/C269/C281/C302/C323/C340–C346 closes |
 | Quests / ending | Guardian root482/child483/date/rows retained through reverse travel; C299 displays the installed diary during movement and updates after the real Kotar farewell PORT_ONLY. C344's actual P251 reopen consumes a repeat scalar. C345's amulet branch carries ordered StageEnable/StageComplete requests and reopens after `L06=41`; C346 and C347 r1 change only the King's repeat state at their tested item-showing closes | Pinned native root482/child483/pending0; the P251 StageComplete handler is statically bound only | Earlier C253 quest chain remains unbound; no connected ending. C345 corrects `0x07000003` to `RS_StageComplete`; `WD_TitlesAndLoadArea` is `0x03000007`. No P251 quest installation, amulet acquisition or load observed; Konal gate is detached | Carry the actual earned L06=41 into Konal's placed reader if the admission is bound. Do not infer quest installation from carried requests | evidence2077/2161/2163/2224–2228; C265/C299/C300/C343–C347 reviews |
-| Save / load | Finite l1 and l10 profiles PORT_ONLY. C318 supports moving Load; C319–C324 cover pre-exit, chapter and selected snapshots. C333 schema20 covers the exact closed l10_5 visit. C335 and C341 schema21 restore the walked road-origin cave unpaid or with the observed paid Colonel2/P5511 state. C337–C339 schema22 covers both unpaid cave-side Commander states and reciprocal cave/Commander Load; C342 saves and restores both paid phases with payment source pins, one-read held Loads, unpaid reset and actual resume/Commander play. C340 schema16 covers exact paid `L10_1_e_L10_2`. C344–C348 use ordinary `--walk --resume-checkpoint` paid2 to play P251 without rewriting it | No native world parity | C341 schema21 paid-source pins/startup remain unverified. C342 held position contrast and full desktop envelope unmet; no production paid schema22 graphical startup claim. C348's palace-origin cave visit and earned royal requests are outside schema21 | C349 tests and implements exact walked request-bearing cave Save/Load and distinct ordinary resume; no old-profile widening | evidence2192–2202/2211–2215/2218–2227/2234; C318–C324/C333/C335/C337–C348 closes |
+| Save / load | Finite l1 and l10 profiles PORT_ONLY. C318 supports moving Load; C319–C324 cover pre-exit, chapter and selected snapshots. C333 schema20 covers the exact closed l10_5 visit. C335 and C341 schema21 restore the walked road-origin cave unpaid or with observed paid Colonel2/P5511. C337–C339 schema22 covers both unpaid cave-side Commander states and reciprocal cave/Commander Load; C342 adds both paid phases. C340 schema16 covers exact paid `L10_1_e_L10_2`. C349 schema23 restores the walked palace-origin cave with earned P251 requests in ordinary held and fresh CLI, then plays the return | No native world parity | C341 schema21 paid-source pins/startup remain unverified. C342 held XY contrast and full desktop envelope unmet; no production paid schema22 graphical startup claim. Schema23 is not routed through Tk Journey | C350 binds the existing earned schema23 document to real Tk resume and held Load, then plays cave/road return to Commander | evidence2192–2202/2211–2215/2218–2227/2234–2235; C318–C324/C333/C335/C337–C349 closes |
 | Rendering / camera / UI / audio | Scheduled motion, actor-to-ground Stop/retarget and independent live Journal PORT_ONLY. C300 r2 dispatches authored Kotar voice after reply publication through work/game | Envelope AUTHORIZED; native dialogue audio handoff unresolved | Two stream cursors advanced; no device-output claim, direct refused-page no-play or exact copied-resource cleanup proof | Preserve the bounded voice and Journal paths; no proof-only replay | evidence2101/2112/2161/2162–2163; C300 close |
 
 Dynamic native RE is AUTHORIZED under the operator envelope 2026-11-13 (`runs/opencode-migration/operator-desktop-resumption-20261113.md`), which supersedes all prior desktop-pause plan text: single primary, STOP/pending gates authoritative, authoritative/legacy roots immutable, executable runtime only `runtime/disposable/work`, active desktop work only while the operator is away (foreground/idle gates, abort on user activity), target-window capture preferred, transient patches restored, no persistence/policy changes. Every cycle plan names one game-system outcome or one decisive blocker fact; proof-only/read-only convenience cycles are disallowed unless they unblock integration. Verification budget: assert changed behavior + intended consumer only; full terminal file only for red contract/regression; reuse canonical evidence, forbid re-deriving settled facts.
@@ -69,6 +69,16 @@ ledger. Inactive and Player refusal/retry were method-level only;
 request-bearing ordinary command-boundary fault proof is missing.
 No native/graphical parity, generalized cave admission, checkpoint at
 the new entry, Vega/Konal or installed quest. G4 remains PARTIAL.
+
+C349 CLOSED COMPLETED r1: one completed start 2235. Ordinary schema23
+Save, held Load after walking elsewhere, and distinct OS process resume
+restore the exact palace-origin cave visit at `(3906,2914)`, with paid
+ownership, ledger and the ordered P251 request pair. Named wrong-entry
+and reordered-request Loads refuse before install; the same child retries
+the valid file. Both restored paths play the return and P251's 13507
+close (`L11=2`) and reopen 13510. No graphical/native save parity,
+broadened profile, Vega/Konal or quest installation. G5 remains PARTIAL.
+Optimization UNMEASURED.
 
 C283 CLOSED COMPLETED r1 at2113, one completed start, interval1/3: actor
 moving Save, fault/retry, stopped Load and offered continuation supported at
@@ -754,12 +764,12 @@ no occupancy/landing, native/captured parity, quest advancement or speedup.
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest review: `reviews/review-RE-C348.md`. C348 is closed PARTIAL;
-its one completed start/report remains intact. C349 r1/G5/N3: cycle
-and review baseline 2234, first 2235, review by 2237. Save and restore
-the exact walked palace-origin cave visit with earned P251 requests
-and play its existing return in the ordinary CLI after transition
-activation and verified C348 reporting. No native world-save parity,
-old-profile widening or Vega claim. `project_complete:false`.
+Latest review: `reviews/review-RE-C349.md`. C349 is closed COMPLETED
+at its bounded ordinary-CLI scope. C350 r1/G5/N3: cycle and review
+baseline 2235, first 2236, review by 2238. Make the same earned schema23
+document playable in calculated Tk Journey, through graphical resume and
+held Load, cave/road return and an offered Commander continuation. No
+graphical writer, new profile or native parity. Activate and verify C349
+reporting first. `project_complete:false`.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.

@@ -1,3 +1,24 @@
+# 2026-11-21 — RE-C349 r1 CLOSED COMPLETED (PORT_ONLY)
+
+One completed start/report at 2235, interval 1/3 and cycle 1/10.
+The ordinary CLI saves the earned schema23 palace-origin cave visit at
+walked `(3906,2914)`, after a pre-change no-file refusal. Held Load after
+moving and a separate walking CLI process restore the same position, paid
+Hero/sole P543 ledger, `L06=41`/Colonel2/P5511 and ordered P251 requests.
+Wrong-entry and reordered-request documents refuse before install, then
+the held child loads the unchanged good bytes. Both restored paths take
+the cave/capital/palace return, play 13503→13506→13507 and reopen 13510,
+adding only `L11=2`. No duplicate request or payment. Schema21/22 remain
+unchanged; no graphical/captured/native parity, broader checkpoint,
+Vega/Konal, amulet or installed quest. G5 PARTIAL; optimization UNMEASURED.
+
+Distinct successor RE-C350 r1/G5/N3: load or resume the existing earned
+schema23 document in the calculated Tk Journey and play the cave/road
+return and an offered Commander continuation with P251 progress retained.
+Baseline 2235; next 2236; review by 2238. Review
+`reviews/review-RE-C349.md`; closure `reviews/archive/RE-C349/closure.json`;
+receipt `reviews/transitions/RE-C349-to-RE-C350.json`.
+
 # 2026-11-21 — RE-C348 r1 CLOSED PARTIAL (PORT_ONLY)
 
 One completed start/report, 2234, interval 1/3 and cycle 1/10. The

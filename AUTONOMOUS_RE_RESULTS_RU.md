@@ -3480,3 +3480,13 @@ RE-C184 r1/G5/N4 — отдельный план, не доставленный 
 **Проверка и ссылки.** `runs/iteration2234-c348/c348-route.json` SHA `db19bc8a3759385ffe0756e6f329952b82fa356c4d375388c0269c6d5a08d0bf`; CLI SHA `444175fb94863848155220897dfea669fa36b056345f57921d5fe91eb7d65fb4`; edge-control SHA `89395854a1dad0fdaf558f9fa6e173fcf458104870d83f77a426fbc9f5ad1484`; paid2 SHA `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`; свидетельство `evidence/product-iteration-2234.json`; итоговый обзор `reviews/review-RE-C348.md`; замыкание `reviews/archive/RE-C348/closure.json`. C349 — следующая задача, не результат C348.
 <!-- /re-result -->
 
+<!-- re-result {"kind":"cycle_result","cycle_id":"RE-C349","recorded_utc":"2026-11-21T15:18:22Z"} -->
+**RE-C349 r1 — CLOSED COMPLETED (PORT_ONLY), итерация 2235 (1/10 уникальных стартов; проваленных/прерванных нет; `cycle_closed:true`, `acceptance_met:true`, `project_complete:false`, проект в целом и G5 не завершены; baseline/review_baseline 2234, финальный интервал 1/3).**
+
+**Цель и результат.** Цель — сохранить и возобновить пройденный пещерный визит из дворца с заработанными запросами P251. Новый schema23 Save обычного CLI у точного пещерного входа `L21_2_e_L10_2_1` и пройденной точки `3906,2914` (центр входа `3906,2902`) записывает документ, который held Load после перемещения и fresh resume в другом процессе восстанавливают в точную XY, оплаченного owner/ledger и упорядоченные запросы P251. Wrong-entry и reordered-request документы отказывают, затем тот же child загружает валидный файл. Сохранённые байты и paid2 не изменены.
+
+**Восстановленные пути.** Оба восстановленных пути проходят пещерный/столичный/дворцовый возврат и P251 13503→13504→13506→13507; добавляется только `L11=2`, открывается 13510. Нет повторного списания/запроса, графического/нативного/захваченного паритета, общего профиля, Vega/Konal, амулета или установленного квеста. G5 остаётся частичным; оптимизация не измерена.
+
+**Проверка и ссылки.** `runs/iteration2235-c349/c349-palace-cave.journey` SHA `d77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee`; `c349-checkpoint.json` SHA `a4b2ff9f01b451a8c727f5e557bb578af3162f6d8519659aa762bf646e96b81e`; `c349-cli.log` SHA `04f2f824ee09a02eddbd5fc152d067db3a26874b37f85fc6cb94f706b548c4b2`; первый отказ SHA `637a360805fa8e40e833f74187fcc58ceb7524237cef77dc9838c5aed827334e`; свидетельство `evidence/product-iteration-2235.json`; итоговый обзор `reviews/review-RE-C349.md`; замыкание `reviews/archive/RE-C349/closure.json`; переход `reviews/transitions/RE-C349-to-RE-C350.json`.
+<!-- /re-result -->
+

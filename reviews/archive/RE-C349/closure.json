@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C349",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2234,
+  "review_baseline": 2234,
+  "review_budget": 3,
+  "iteration_range": [2235, 2235],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2235],
+  "final_interval_iteration_ids": [2235],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [],
+  "outcomes": {"2235":"completed"},
+  "outcome": "COMPLETED PORT_ONLY: ordinary schema23 Save, held Load and fresh OS process resume restore the walked palace-origin cave position, exact earned P251 requests and paid owner/ledger; both restore paths play the cave/capital/palace return to P251 close and reopen.",
+  "criteria": {
+    "1": "Earned ordinary Save at l21_2:L21_2_e_L10_2_1 XY3906,2914 differs from entry center; held and fresh readers publish exact position and closed earned progress. Paid2 and saved bytes remain unchanged.",
+    "2": "Wrong entry and reversed requests refuse before install and with no false success, then valid same-child Load succeeds. Checkpoint-path preservation follows the inspected pre-install guard; no refusal-time internal path sample. Schema21/22 remain unchanged.",
+    "3": "Both readers play the authored return to P251 page13503, offered13504/13507 via13506 and reopened13510. Only L11=2 is added; no duplicate request or second payment."
+  },
+  "limits": "No graphical, native, captured or world-save parity, second phase, broader profile, Vega/Konal, item exchange, amulet or quest/journal installation. G5 stays partial; optimization unmeasured.",
+  "review_path": "reviews/review-RE-C349.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C349/task-plan-r1.md","sha256":"7dffba3ac9c4a5fdb709b97564a72fc969d5c2baf174e6e7b54e55706af1bf48"},
+    {"kind":"reports","path":"reviews/archive/RE-C349/iteration-reports.md","sha256":"fc68e117f9ad62d98dc67aab05689c26a043447eb4a5638291f9927cfb3fa3dd"}
+  ],
+  "successor": {"cycle_id":"RE-C350","revision":1,"baseline_iteration":2235,"N":3,"type":"Graphical palace-cave checkpoint integration","global_milestone":"G5"}
+}
