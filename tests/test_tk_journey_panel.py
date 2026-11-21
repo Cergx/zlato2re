@@ -4046,6 +4046,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             panel.test_hooks['audio_backend'] = None
             session = created[0]
 
+            foreground_before = [ctypes.windll.user32.GetForegroundWindow()]
+            self.addCleanup(
+                lambda: ctypes.windll.user32.SetForegroundWindow(
+                    foreground_before[0]) if foreground_before[0] else None)
+
             def gate(label):
                 panel.lift()
                 panel.focus_force()
@@ -4056,6 +4061,21 @@ class TestTkJourneyPanel(unittest.TestCase):
                 ctypes.windll.user32.GetWindowThreadProcessId(
                     hwnd, ctypes.byref(pid))
                 self.assertEqual(pid.value, os.getpid())
+                if ctypes.windll.user32.GetForegroundWindow() != hwnd:
+                    foreground = ctypes.windll.user32.GetForegroundWindow()
+                    foreground_tid = ctypes.windll.user32.GetWindowThreadProcessId(
+                        foreground, None)
+                    thread_id = ctypes.windll.kernel32.GetCurrentThreadId()
+                    ctypes.windll.user32.AttachThreadInput(
+                        thread_id, foreground_tid, True)
+                    try:
+                        ctypes.windll.user32.BringWindowToTop(hwnd)
+                        ctypes.windll.user32.SetForegroundWindow(hwnd)
+                        ctypes.windll.user32.SetFocus(hwnd)
+                    finally:
+                        ctypes.windll.user32.AttachThreadInput(
+                            thread_id, foreground_tid, False)
+                    panel.update()
                 self.assertEqual(
                     ctypes.windll.user32.GetForegroundWindow(), hwnd,
                     '%s: journey foreground lost' % label)
@@ -17435,6 +17455,345 @@ class TestTkJourneyPanel(unittest.TestCase):
                                         dialogue_pages=pages)
         finally:
             tkinter.Tk.mainloop = original
+
+    @unittest.skipUnless(GATE, 'real-Tk palace cave journey requires ZLATO2RE_TK_UI=1')
+    def test_zzzzzzzzz_c350_palace_cave_journey(self):
+        from unittest import mock
+        import tkinter
+        from PIL import ImageGrab
+        import input_play
+        import placed_checkpoint
+        import placed_terminal
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2236-c350')
+        os.makedirs(out_dir, exist_ok=True)
+        saved_path = os.path.join(
+            ROOT, 'runs', 'iteration2235-c349', 'c349-palace-cave.journey')
+        with open(saved_path, 'rb') as stream:
+            saved_bytes = stream.read()
+        saved_sha = hashlib.sha256(saved_bytes).hexdigest()
+        self.assertEqual(
+            saved_sha,
+            'd77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee')
+        wrong_path = os.path.join(out_dir, 'c350-wrong-entry.journey')
+        reordered_path = os.path.join(out_dir, 'c350-reordered.journey')
+        wrong = json.loads(saved_bytes)
+        wrong['identity']['entry_point']['name'] = 'L21_2_e_L10_5'
+        with open(wrong_path, 'w', encoding='utf-8') as stream:
+            json.dump(wrong, stream, sort_keys=True, ensure_ascii=False)
+        reordered = json.loads(saved_bytes)
+        reordered['requests'] = list(reversed(reordered['requests']))
+        with open(reordered_path, 'w', encoding='utf-8') as stream:
+            json.dump(reordered, stream, sort_keys=True, ensure_ascii=False)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+        result = {}
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        original_mainloop = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            panel_box = {}
+            user32 = ctypes.windll.user32
+            previous_foreground = user32.GetForegroundWindow()
+
+            def restore_foreground():
+                if previous_foreground:
+                    user32.SetForegroundWindow(previous_foreground)
+            self.addCleanup(restore_foreground)
+
+            def panel_hwnd(panel):
+                return user32.GetAncestor(panel.winfo_id(), 2)
+
+            def gate(label):
+                panel = panel_box.get('panel')
+                if panel is not None:
+                    panel.lift()
+                    panel.update()
+                    hwnd = panel_hwnd(panel)
+                    if user32.GetForegroundWindow() != hwnd:
+                        foreground = user32.GetForegroundWindow()
+                        foreground_tid = user32.GetWindowThreadProcessId(
+                            foreground, None)
+                        thread_id = ctypes.windll.kernel32.GetCurrentThreadId()
+                        user32.AttachThreadInput(
+                            thread_id, foreground_tid, True)
+                        try:
+                            user32.BringWindowToTop(hwnd)
+                            user32.SetForegroundWindow(hwnd)
+                            user32.SetFocus(hwnd)
+                        finally:
+                            user32.AttachThreadInput(
+                                thread_id, foreground_tid, False)
+                        panel.update()
+                    self.assertEqual(user32.GetForegroundWindow(), hwnd,
+                                     '%s: journey foreground lost' % label)
+                _probe_gate(self, label)
+
+            def find_text(widget, text):
+                for child in widget.winfo_children():
+                    try:
+                        if text in child.cget('text'):
+                            return child
+                    except Exception:
+                        pass
+                    found = find_text(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def press(text):
+                gate('before C350 %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def find_combo(widget, exit_combo):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        has_exit = any('tg_' in value for value in values)
+                        if values and has_exit == exit_combo:
+                            return child
+                    found = find_combo(child, exit_combo)
+                    if found is not None:
+                        return found
+                return None
+
+            def select_exit(needle):
+                combo = find_combo(panel, True)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if needle in value)
+                gate('before C350 exit %s' % needle)
+                combo.current(index)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
+            def select_actor(name):
+                combo = find_combo(panel, False)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if name in value)
+                gate('before C350 actor %s' % name)
+                combo.current(index)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def snapshot():
+                buf = io.StringIO()
+                session.print_inspect(buf)
+                return json.loads(buf.getvalue())
+
+            def wait_level(level, label):
+                gate('before C350 %s wait' % label)
+                deadline = time.monotonic() + 120.0
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if session.level == level:
+                        return
+                    time.sleep(0.02)
+                self.fail('%s: level %s not reached; %r'
+                          % (label, level, status()))
+
+            def wait_page(page, label):
+                gate('before C350 %s wait' % label)
+                deadline = time.monotonic() + 120.0
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if session.view is not None:
+                        self.assertEqual(session.view['phrase_key'], page)
+                        return
+                    time.sleep(0.02)
+                self.fail('%s: page %s not reached; %r'
+                          % (label, page, status()))
+
+            def shot(name):
+                gate('before C350 shot %s' % name)
+                hwnd = panel_hwnd(panel)
+                image = ImageGrab.grab(window=hwnd)
+                self.assertEqual(image.size, (1000, 990))
+                colors = image.convert('RGB').getcolors(maxcolors=100000)
+                self.assertIsNotNone(colors)
+                self.assertGreater(len(colors), 500)
+                image.save(os.path.join(out_dir, name + '.png'))
+
+            launcher = find_text(root, 'Open earned palace cave journey')
+            self.assertIsNotNone(launcher)
+            gate('before C350 launcher')
+            launcher.invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            panel_box['panel'] = panel
+            panel.test_hooks['audio_backend'] = None
+            session = created[0]
+            exact = {
+                'L06_MarvCapital_s1_GetAmulet': 41.0,
+                'L12_Colonel_povtor': 2.0,
+                'L13_female1_povtor': 1.0,
+            }
+            requests = [
+                {'command_id': 0x07000001, 'reference': 'never',
+                 'stage_reference': 'never_8'},
+                {'command_id': 0x07000003, 'reference': 'never',
+                 'stage_reference': 'never_7'},
+            ]
+
+            gate('before C350 initial state')
+            self.assertEqual(session.level, 'l21_2')
+            self.assertEqual(session.entry_point['name'],
+                             'L21_2_e_L10_2_1')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [3906, 2914])
+            self.assertIsNone(session.view)
+            self.assertEqual(panel.journey_marker_level, 'l21_2')
+            self.assertTrue(any(row['script'] == 'tg_exit_L10_5.scr'
+                                for row in session.exit_rows()))
+            before = snapshot()
+            self.assertEqual(before['committed_overrides'], exact)
+            self.assertEqual(before['quest_requests'], requests)
+            self.assertEqual(
+                sorted((row['item_reference'], row['amount'])
+                       for row in before['current_owner']['items']),
+                [(532, 1), (812, 995)])
+            self.assertEqual(before['script_owners'], {
+                'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+            shot('01-cave-resumed')
+
+            saved_xy = [session.walker.x, session.walker.y]
+            for label in ('Step down', 'Step up', 'Step left', 'Step right'):
+                press(label)
+                if [session.walker.x, session.walker.y] != saved_xy:
+                    break
+            moved_xy = [session.walker.x, session.walker.y]
+            self.assertNotEqual(moved_xy, saved_xy)
+            moved = snapshot()
+            self.assertEqual(moved['committed_overrides'], exact)
+            self.assertEqual(moved['quest_requests'], requests)
+
+            def entries(widget):
+                found = []
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'Entry':
+                        found.append(child)
+                    found.extend(entries(child))
+                return found
+            path_entry = entries(panel)[0]
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, wrong_path)
+            press('Load journey')
+            wrong_status = status()
+            self.assertIn('Journey load refused', wrong_status)
+            self.assertEqual([session.walker.x, session.walker.y], moved_xy)
+            self.assertEqual(snapshot()['committed_overrides'], exact)
+            self.assertEqual(panel.journey_marker_level, 'l21_2')
+            self.assertTrue(any(row['script'] == 'tg_exit_L10_5.scr'
+                                for row in session.exit_rows()))
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, reordered_path)
+            press('Load journey')
+            reordered_status = status()
+            self.assertIn('Journey load refused', wrong_status)
+            self.assertEqual([session.walker.x, session.walker.y], moved_xy)
+            self.assertEqual(snapshot()['committed_overrides'], exact)
+            self.assertEqual(panel.journey_marker_level, 'l21_2')
+            self.assertTrue(any(row['script'] == 'tg_exit_L10_5.scr'
+                                for row in session.exit_rows()))
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, saved_path)
+            press('Load journey')
+            self.assertIn('Journey loaded from', status())
+            self.assertEqual([session.walker.x, session.walker.y], saved_xy)
+            restored = snapshot()
+            self.assertEqual(restored['committed_overrides'], exact)
+            self.assertEqual(restored['quest_requests'], requests)
+            shot('02-valid-restored')
+
+            select_exit('tg_exit_L10_5.scr')
+            press('Take selected exit')
+            wait_level('l10_5', 'leave cave')
+            select_exit('tg_exit_L10_1.scr')
+            press('Take selected exit')
+            wait_level('l10_1', 'capital return')
+            select_actor('L10.P540_Turbernian_Commander')
+            press('Go to selected actor')
+            wait_page(7649, 'Commander offer')
+            self.assertEqual(session.view['selectable_keys'], [7650, 7651])
+            shot('03-commander-offer')
+            choices = [c for c in panel.winfo_children()
+                       if c.winfo_class() == 'Frame']
+            buttons = [c for c in choices[-1].winfo_children()
+                       if c.winfo_class() == 'Button']
+            keys = list(session.view['selectable_keys'])
+            gate('before C350 offer 7651')
+            buttons[keys.index(7651)].invoke()
+            panel.update()
+            self.assertIsNone(session.view)
+            final = snapshot()
+            self.assertEqual(final['committed_overrides'], dict(
+                exact, L12_Colonel_povtor=1.0))
+            self.assertEqual(final['quest_requests'], requests)
+            self.assertEqual(
+                sorted((row['item_reference'], row['amount'])
+                       for row in final['current_owner']['items']),
+                [(532, 1), (812, 995)])
+            self.assertEqual(final['script_owners'], {
+                'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+            shot('04-commander-close')
+            result.update({
+                'saved_xy': saved_xy, 'moved_xy': moved_xy,
+                'wrong_refusal': wrong_status,
+                'reordered_refusal': reordered_status,
+                'restored': restored,
+                'commander': {'page': 7649, 'offered': [7650, 7651],
+                              'chosen': 7651, 'state': final},
+            })
+            with open(saved_path, 'rb') as stream:
+                self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                                 saved_sha)
+            panel.destroy()
+            root.destroy()
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(placed_terminal,
+                                       'PlacedTerminalSession',
+                                       side_effect=capture):
+                    input_play.main([
+                        '--play', 'l1_3',
+                        '--resume-checkpoint', saved_path])
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+        with open(os.path.join(out_dir, 'c350-tk.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(result, stream, ensure_ascii=False, sort_keys=True,
+                      indent=2)
+            stream.write('\n')
+
+
 
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):

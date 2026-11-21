@@ -1,0 +1,57 @@
+{
+ "iteration": 2236,
+ "cycle_id": "RE-C350",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T15:52:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2236
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/input_play.py",
+  "tests/test_tk_journey_panel.py"
+ ],
+ "implementation": "Wired PALACE_CAVE_WALK_PROFILE into production Tk argv/resume routing, the calculated Journey launcher/context, held Load dispatch, and the schema23 installer; added a gated real-Tk acceptance test.",
+ "observed": {
+  "launch": "Production argv `--play l1_3 --resume-checkpoint runs/iteration2235-c349/c349-palace-cave.journey` reached the launcher and the earned palace-cave button; the panel started at l21_2 XY3906,2914 with L06=41, Colonel2/P5511, ordered StageEnable/StageComplete, owner532x1+812x995, P543 MON_1_0_1=5.",
+  "held": "Panel moved to legal XY3906,2926; wrong-entry and reordered-request Load attempts refused with the panel/state intact; the unchanged valid document then loaded and restored XY3906,2914 and exact progress.",
+  "return": "Real Journey controls selected tg_exit_L10_5.scr and tg_exit_L10_1.scr; the panel arrived at l10_1, selected L10.P540_Turbernian_Commander, reached page7649 offered7650/7651, and chose7651. Final L12=1, L13=1, L06=41; requests, owner and P543 ledger retained; no duplicate request/payment.",
+  "graphics": "Window-targeted captures show the actual cave panel, restored panel, Commander offer and closed Commander state. Foreground was activated under the idle/STOP gate and restored afterward; no user input was injected.",
+  "preserved": "Paid2 and schema23 saved bytes unchanged after the graphical session."
+ },
+ "artifact": {
+  "tk": "runs/iteration2236-c350/c350-tk.json",
+  "tk_sha256": "b1ebf211d53cf0e11917f803e881e678a5f3a9eed56ac6271c1459ea8ad62a01",
+  "log": "runs/iteration2236-c350/c350-test.log",
+  "log_sha256": "1a632bc0e44a1834fb0ac68ac626c2ad7ed61f018408d0e3d8d4f52f419656bd",
+  "cave": "runs/iteration2236-c350/01-cave-resumed.png",
+  "cave_sha256": "6ac46f5789500f64549550b58ce31cf78519bc5760c54a335eab38490db048be",
+  "restored": "runs/iteration2236-c350/02-valid-restored.png",
+  "restored_sha256": "0655c26dd3e3e64b36d301f6616e8b42fc0c7965547dfd42cebe064cd2317a9e",
+  "commander_offer": "runs/iteration2236-c350/03-commander-offer.png",
+  "commander_offer_sha256": "7568563e195edeb8126493671c274aea5133085bd14ee8b5791df787aff47356",
+  "commander_close": "runs/iteration2236-c350/04-commander-close.png",
+  "commander_close_sha256": "fa2da155f9192c9f4b28949f2852863fd191f6f3faf0a24059d6e46668fac785",
+  "saved": "runs/iteration2235-c349/c349-palace-cave.journey",
+  "saved_sha256": "d77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "c350": "real-Tk C350 acceptance OK18.519s",
+  "c334": "existing real-Tk C334 round trip OK11.872s",
+  "launch_refusal": "TestJourneyLaunchRefusal 19 tests OK318.392s (10 skipped, Tk env)",
+  "viewer": "viewer consumer/walk/dialogue 18 tests OK20.643s (6 skipped)",
+  "cli": "C349 schema23 CLI checkpoint OK15.130s"
+ },
+ "acceptance": {
+  "1": "Production argv selects the schema23 resume, the earned palace-cave launcher obtains a coherent cave map/walker/exit/actor panel, and held Load accepts the unchanged document.",
+  "2": "A malformed entry/reordered document refuses without replacing the live panel; the unchanged earned file then loads in the same panel.",
+  "3": "Actual Journey controls play the cave/capital return and Commander page7649 offered7651, preserving L06=41, ordered P251 requests, paid owner and P543 ledger; only the source-backed Commander L12 change occurs.",
+  "4": "Window-targeted screenshots prove the graphical surface; paid2 and saved bytes remain unchanged; schema21/22 and ordinary CLI behavior retained."
+ },
+ "limits": [
+  "PORT_ONLY. No native/graphical parity, second phase, generalized checkpoint/area admission, Vega/Konal, item exchange, amulet or installed quest/journal. Optimization UNMEASURED."
+ ]
+}

@@ -801,6 +801,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     resumed_rl5_session = None
     journey_resume_path = None
     journey_resume_payload = None
+    palace_cave_resume = False
     if (resume_checkpoint_path is not None
             and scene.name.casefold() == 'l1_3' and dialogue_pages
             and not port_only_mode):
@@ -810,6 +811,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                        CAVE_RETURN_WALK_PROFILE,
                                        L10_5_WALK_PROFILE,
                                        L21_2_WALK_PROFILE,
+                                       PALACE_CAVE_WALK_PROFILE,
                                        PAID_L10_PROFILE,
                                        RETURNED_COMMANDER_PROFILE,
                                        RETURNED_JOURNEY_PROFILE,
@@ -824,10 +826,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 JOURNEY_WALK_PROFILE, GUARDIAN_WALK_PROFILE,
                 CAVE_RETURN_WALK_PROFILE,
                 L10_5_WALK_PROFILE, L21_2_WALK_PROFILE,
+                PALACE_CAVE_WALK_PROFILE,
                 PAID_L10_PROFILE, RETURNED_COMMANDER_PROFILE,
                 RETURNED_JOURNEY_PROFILE, WALKER_COMPANION_PROFILE):
             journey_resume_path = resume_checkpoint_path
             journey_resume_payload = payload
+            palace_cave_resume = (
+                document_profile(payload) == PALACE_CAVE_WALK_PROFILE)
 
 
     if resume_checkpoint_path is not None and scene.name.casefold() == 'rl_5':
@@ -7622,6 +7627,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                            CAVE_RETURN_WALK_PROFILE,
                                            L10_5_WALK_PROFILE,
                                            L21_2_WALK_PROFILE,
+                                           PALACE_CAVE_WALK_PROFILE,
                                            PAID_L10_PROFILE,
                                            RETURNED_COMMANDER_PROFILE,
                                            RETURNED_JOURNEY_PROFILE,
@@ -7646,6 +7652,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 session.walk_load_l21_2_position(path, payload=payload)
             elif profile == CAVE_RETURN_WALK_PROFILE:
                 session.walk_load_cave_returned_commander_position(
+                    path, payload=payload)
+            elif profile == PALACE_CAVE_WALK_PROFILE:
+                session.walk_load_palace_cave_position(
                     path, payload=payload)
             elif profile == RETURNED_JOURNEY_PROFILE:
                 session.walk_load_returned_journey_position(
@@ -7685,12 +7694,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 session = PlacedTerminalSession(level='l2_2_1',
                                                 target=(110, 63),
                                                 allow_tk=True)
+            elif context == 'l21_2':
+                session = PlacedTerminalSession(level='l21_2',
+                                                target=(325, 322),
+                                                allow_tk=True)
             else:
                 session = PlacedTerminalSession(level='l1_3', target=(284, 68),
                                                 allow_tk=True)
-            session.walk_enable()
             resume_profile = None
             resume_applies = journey_resume_path is not None
+            payload = None
+            profile = None
             if journey_resume_path is not None:
                 from placed_checkpoint import (FAREWELL_WALK_PROFILE,
                                                GUARDIAN_WALK_PROFILE,
@@ -7698,6 +7712,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 from placed_checkpoint import (CAVE_RETURN_WALK_PROFILE,
                                                L10_5_WALK_PROFILE,
                                                L21_2_WALK_PROFILE,
+                                               PALACE_CAVE_WALK_PROFILE,
                                                PAID_L10_PROFILE,
                                                RETURNED_COMMANDER_PROFILE,
                                                RETURNED_JOURNEY_PROFILE,
@@ -7707,44 +7722,55 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     payload = read_payload(journey_resume_path)
                 profile = document_profile(payload)
                 resume_profile = profile
-                if profile == FAREWELL_WALK_PROFILE:
+                if profile == PALACE_CAVE_WALK_PROFILE:
+                    resume_applies = context == 'l21_2'
+                elif profile == FAREWELL_WALK_PROFILE:
                     resume_applies = context == 'l1_3'
                 elif profile == L10_5_WALK_PROFILE:
                     resume_applies = context == 'l10_1'
                 elif profile in (L21_2_WALK_PROFILE,
                                  CAVE_RETURN_WALK_PROFILE):
                     resume_applies = context == 'l10_1'
-            if resume_applies:
-                if profile == FAREWELL_WALK_PROFILE:
-                    session.walk_load_position(journey_resume_path,
-                                               payload=payload)
-                elif profile == GUARDIAN_WALK_PROFILE:
-                    session.walk_load_guardian_position(
-                        journey_resume_path, payload=payload)
-                elif profile == PAID_L10_PROFILE:
-                    session.walk_load_paid_l10_position(
-                        journey_resume_path, payload=payload)
-                elif profile == L10_5_WALK_PROFILE:
-                    session.walk_load_l10_5_position(
-                        journey_resume_path, payload=payload, startup=True)
-                elif profile == L21_2_WALK_PROFILE:
-                    session.walk_load_l21_2_position(
-                        journey_resume_path, payload=payload, startup=True)
-                elif profile == CAVE_RETURN_WALK_PROFILE:
-                    session.walk_load_cave_returned_commander_position(
-                        journey_resume_path, payload=payload, startup=True)
-                elif profile == WALKER_COMPANION_PROFILE:
-                    session.walk_load_companion_position(
-                        journey_resume_path, startup=True)
-                elif profile == RETURNED_COMMANDER_PROFILE:
-                    session.walk_load_returned_commander_position(
-                        journey_resume_path, payload=payload, startup=True)
-                elif profile == RETURNED_JOURNEY_PROFILE:
-                    session.walk_load_returned_journey_position(
-                        journey_resume_path, payload=payload)
-                else:
-                    session.walk_load_journey_position(
-                        journey_resume_path, payload=payload)
+            if context == 'l21_2':
+                if profile != PALACE_CAVE_WALK_PROFILE or not resume_applies:
+                    raise PlacedSessionRefused(
+                        'the palace cave journey requires the earned schema23 '
+                        'palace cave checkpoint')
+                session.walk_load_palace_cave_position(
+                    journey_resume_path, payload=payload, startup=True)
+            else:
+                session.walk_enable()
+                if resume_applies:
+                    if profile == FAREWELL_WALK_PROFILE:
+                        session.walk_load_position(journey_resume_path,
+                                                   payload=payload)
+                    elif profile == GUARDIAN_WALK_PROFILE:
+                        session.walk_load_guardian_position(
+                            journey_resume_path, payload=payload)
+                    elif profile == PAID_L10_PROFILE:
+                        session.walk_load_paid_l10_position(
+                            journey_resume_path, payload=payload)
+                    elif profile == L10_5_WALK_PROFILE:
+                        session.walk_load_l10_5_position(
+                            journey_resume_path, payload=payload, startup=True)
+                    elif profile == L21_2_WALK_PROFILE:
+                        session.walk_load_l21_2_position(
+                            journey_resume_path, payload=payload, startup=True)
+                    elif profile == CAVE_RETURN_WALK_PROFILE:
+                        session.walk_load_cave_returned_commander_position(
+                            journey_resume_path, payload=payload, startup=True)
+                    elif profile == WALKER_COMPANION_PROFILE:
+                        session.walk_load_companion_position(
+                            journey_resume_path, startup=True)
+                    elif profile == RETURNED_COMMANDER_PROFILE:
+                        session.walk_load_returned_commander_position(
+                            journey_resume_path, payload=payload, startup=True)
+                    elif profile == RETURNED_JOURNEY_PROFILE:
+                        session.walk_load_returned_journey_position(
+                            journey_resume_path, payload=payload)
+                    else:
+                        session.walk_load_journey_position(
+                            journey_resume_path, payload=payload)
         except Exception as exc:
             set_port_status('Calculated journey refused: %s' % exc)
             return
@@ -8035,6 +8061,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Button(details_parent if display_fit_mode else root,
                        text='Open l2_2_1 Zemfira companion journey (PORT_ONLY)',
                        command=lambda: open_journey_panel('l2_2_1')).pack()
+        if palace_cave_resume:
+            tkinter.Button(
+                details_parent if display_fit_mode else root,
+                text='Open earned palace cave journey (PORT_ONLY)',
+                command=lambda: open_journey_panel('l21_2')).pack()
         journey_launcher['status'] = tkinter.Label(
             details_parent if display_fit_mode else root, text='',
             wraplength=max(260, frame_width), justify='left', anchor='w')
@@ -10572,11 +10603,13 @@ def main(argv=None):
                                            JOURNEY_WALK_PROFILE,
                                            GUARDIAN_WALK_PROFILE,
                                            RETURNED_JOURNEY_PROFILE,
+                                           PALACE_CAVE_WALK_PROFILE,
                                            document_profile, read_payload)
             journey_payload = read_payload(args.resume_checkpoint)
             resume_journey = document_profile(journey_payload) in (
                 FAREWELL_WALK_PROFILE, JOURNEY_WALK_PROFILE,
-                GUARDIAN_WALK_PROFILE, RETURNED_JOURNEY_PROFILE)
+                GUARDIAN_WALK_PROFILE, RETURNED_JOURNEY_PROFILE,
+                PALACE_CAVE_WALK_PROFILE)
         except Exception:
             resume_journey = False
             journey_payload = None
