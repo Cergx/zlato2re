@@ -3490,3 +3490,13 @@ RE-C184 r1/G5/N4 — отдельный план, не доставленный 
 **Проверка и ссылки.** `runs/iteration2235-c349/c349-palace-cave.journey` SHA `d77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee`; `c349-checkpoint.json` SHA `a4b2ff9f01b451a8c727f5e557bb578af3162f6d8519659aa762bf646e96b81e`; `c349-cli.log` SHA `04f2f824ee09a02eddbd5fc152d067db3a26874b37f85fc6cb94f706b548c4b2`; первый отказ SHA `637a360805fa8e40e833f74187fcc58ceb7524237cef77dc9838c5aed827334e`; свидетельство `evidence/product-iteration-2235.json`; итоговый обзор `reviews/review-RE-C349.md`; замыкание `reviews/archive/RE-C349/closure.json`; переход `reviews/transitions/RE-C349-to-RE-C350.json`.
 <!-- /re-result -->
 
+<!-- re-result {"kind":"cycle_result","cycle_id":"RE-C350","recorded_utc":"2026-11-21T15:54:01Z"} -->
+**RE-C350 r1 — CLOSED PARTIAL (PORT_ONLY), итерация 2236 (1/10 уникальных стартов, COMPLETED; проваленных/прерванных нет; `cycle_closed:true`, `acceptance_met:false`, `project_complete:false`, проект в целом и G5 не завершены; baseline/review_baseline 2235, финальный интервал 1/3).**
+
+**Цель и результат.** Цель — загрузить и возобновить заработанный schema23-визит в пещеру в графическом Tk Journey и проиграть пещерно-дорожный возврат к Commander. Точный пещерный документ загружается на пройденной XY `3906,2914` после законного шага; документы wrong-entry и reordered-request отказывают, после чего та же кнопка Load загружает валидный файл. Пещерные/дорожные контролы возвращают к Commander 7649→7651; сохранены `L06=41`, `P551=1`, упорядоченная пара P251, оплаченный owner/ledger; в сравнённой карте меняется только Colonel2→1. Графическое resume и held Load — новое игровое поведение, но не графический writer.
+
+**Пределы.** Полное сравнение photo/selector/path/progress в момент отказа и pre-effect desktop gating не показаны; вмешательство пользователя не заявлено. Нет нативного/захваченного паритета, общего save, Vega/Konal, амулета или установленного квеста. G5 частичен; оптимизация **UNMEASURED**.
+
+**Проверка и ссылки.** `runs/iteration2236-c350/c350-tk.json` SHA `b1ebf211d53cf0e11917f803e881e678a5f3a9eed56ac6271c1459ea8ad62a01`; `runs/iteration2236-c350/01-cave-resumed.png` SHA `6ac46f5789500f64549550b58ce31cf78519bc5760c54a335eab38490db048be`; `runs/iteration2236-c350/03-commander-offer.png` SHA `7568563e195edeb8126493671c274aea5133085bd14ee8b5791df787aff47356`; свидетельство `evidence/product-iteration-2236.json`; итоговый обзор `reviews/review-RE-C350.md`; замыкание `reviews/archive/RE-C350/closure.json`; переход `reviews/transitions/RE-C350-to-RE-C351.json`. C351 — только направление, не результат.
+<!-- /re-result -->
+

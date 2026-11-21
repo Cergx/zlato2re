@@ -1,16 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C350",
+  "active_cycle": "RE-C351",
   "last_transition": {
-    "id": "RE-C349-to-RE-C350",
-    "receipt": "reviews/transitions/RE-C349-to-RE-C350.json"
+    "id": "RE-C350-to-RE-C351",
+    "receipt": "reviews/transitions/RE-C350-to-RE-C351.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C350",
-    "reason": "C350 r1 iteration2236 completed: production Tk argv resumes schema23 cave, malformed/valid held Load, real Journey return, Commander page7649 offered7651, P251 progress retained; C350 real-Tk OK18.5s, C334 OK, launch-refusal/viewer/CLI regressions OK. Early review on achieved outcome.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

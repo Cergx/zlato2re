@@ -1,3 +1,25 @@
+# 2026-11-21 — RE-C350 r1 CLOSED PARTIAL (PORT_ONLY)
+
+One completed start/report at 2236, interval 1/3, cycle 1/10. Production
+graphical argv and the actual launcher restore walked schema23 palace
+cave `(3906,2914)`, and held Load restores it after a legal step and two
+named refusals. The cave and road controls take the same player to
+Commander page 7649; offered 7651 closes with only Colonel2→1, retaining
+`L06=41`, P5511, paid Hero/sole P543 ledger and ordered P251 requests.
+The full refusal-time photo/selector/path/progress comparison is absent.
+Four real Tk captures do not prove the required fail-closed gate: the
+driver can focus or pump before checking control/idle. No actual user
+interference claimed. No graphical writer, native/captured parity,
+broader checkpoint, Vega/Konal, exchange, amulet or installed quest.
+G5 remains PARTIAL; optimization UNMEASURED.
+
+Distinct successor RE-C351 r1/G5/N4: earn the palace-cave visit in Tk
+from paid2, write it via `Save journey` as schema23 and continue in the
+ordinary walking reader using the Tk-produced bytes. Baseline 2236;
+next 2237; review by 2240. Review `reviews/review-RE-C350.md`; closure
+`reviews/archive/RE-C350/closure.json`; receipt
+`reviews/transitions/RE-C350-to-RE-C351.json`.
+
 # 2026-11-21 — RE-C349 r1 CLOSED COMPLETED (PORT_ONLY)
 
 One completed start/report at 2235, interval 1/3 and cycle 1/10.

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C350",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C351. Supply fresh parent-clock recorded_utc; acknowledge the verified C350 result before begin 2237.",
+  "inputs": [
+    {"path":"reviews/review-RE-C350.md","sha256":"4522ed6b39914fd08f0a08ddf806f20cb99c7d5bbe2c9b51615db504f14d9679"},
+    {"path":"reviews/archive/RE-C350/task-plan-r1.md","sha256":"d09c2c5ae09407d4aeb412bff43c99f264e27e2ede917485050fcc8ba268ede0"},
+    {"path":"reviews/archive/RE-C350/iteration-reports.md","sha256":"4cf50f9c43f5f412851b718a2ef0506d88379f44ccb8f913f94b289b37ede0e4"},
+    {"path":"reviews/archive/RE-C350/closure.json","sha256":"4dde2e3a5268b9d6698c78e06a3257ff276f6f8d4bf436ad280ee7a8118c6f92"},
+    {"path":"evidence/product-iteration-2236.json","sha256":"5b4c94e5893e13934cbe71f9950ce6416dfef3ca4f826c6c8ca297111eee0eda"}
+  ],
+  "required_report_content": [
+    "C350 r1 CLOSED PARTIAL (PORT_ONLY); one completed start/report at 2236. Link final review. Graphical resume and held Load are new playable behavior, not a graphical writer.",
+    "The exact schema23 cave loads at walked XY3906,2914 after a legal step, named wrong-entry/reordered-request refusals and same-button valid retry. Cave/road controls return to Commander 7649→7651; L06=41, P5511, ordered P251 pair and paid owner/ledger retained, with Colonel2→1 only.",
+    "Full refusal-time photo/selector/path/progress comparison and pre-effect desktop gating were not demonstrated; no user interference claimed. No native/captured parity, generalized save, Vega/Konal, amulet or installed quest. G5 remains partial; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C350-to-RE-C351.json"
+}
