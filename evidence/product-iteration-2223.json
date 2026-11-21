@@ -1,0 +1,40 @@
+{
+ "iteration": 2223,
+ "cycle_id": "RE-C342",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T00:14:00Z",
+ "state_integrity": {"recorded_at_iteration": 2223},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/placed_checkpoint.py", "replay/placed_session.py", "replay/placed_terminal.py", "tests/test_tk_journey_panel.py", "tests/schema22_paid_resume_reader.py"],
+ "implementation": "Added one schema22 state predicate shared by encoder, decoder, live writer and both installers. Unpaid Colonel1/2+P5511 cases remain with 812x1000+532x1 and empty ledger. Paid Colonel1/2+P5511 phases admit exactly 812x995+532x1 and sole L10.P543_Anarchists_Agent/MON_1_0_1=5, reusing _paid_l10_pair. Paid documents additionally pin the exact packaged P543 payer and Commander reader members resolved through placed_person_entry; unpaid pins remain valid. Both installers replace the decoded ledger (including empty). One selected payload per action. Schemas16/18/20/21 and travel edges untouched.",
+ "observed": {
+  "prechange": "Detached pre-C342 worktree e953ffacd (plus current uncommitted cs_dialogue/host_paths needed to run) reached the paid return L10_1_e_L10_5 at174,1282 with L12=2, paid pair and sole ledger; actual Save refused 'requires exactly one 532x1 and one 812x1000 row' without a file.",
+  "paid2": "From C341 paid cave the live exit rows returned to L10_1_e_L10_5; Go Commander page7649 offered7650/7651; Dismiss and ordinary Save wrote 3010B schema22 SHA81e689c3 with paid owner/ledger, L12=2/L13=1, entry, origin2400,1125 and XY2454,1186.",
+  "paid1": "The already reachable page7649/offered7651 closed without another item or request, set L12=1 and ordinary Save wrote 3010B SHA03de36ba with the paid pair/ledger and same entry/XY.",
+  "unpaid_load": "Same panel one-read Load of C339 unpaid scalar1 installed owner812x1000+532x1, empty ledger, L12=1/L13=1 at2454,1186.",
+  "bad_payment": "Valid paid2 copy changing only MON amount to4 refused at paid recipient guard; unpaid source/XY/no page, live exit selector, photo, markers and file bytes unchanged.",
+  "loads": "One-read paid2 Load restored L12=2 paid pair/ledger/XY and page7649/7651 closed to L12=1; one-read paid1 Load restored L12=1 and page7644/7645 closed to L12=2. No item commands or quest requests.",
+  "resume_installer": "Background-safe tests/schema22_paid_resume_reader.py called the real PlacedSession.resume on paid2: owner812x995+532x1, sole ledger, L12=2, entry L10_1_e_L10_5; then walk_go/walk_open reached page7649/7650/7651 and 7651 left L12=1 with the paid pair and no item commands."
+ },
+ "artifact": {
+  "path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid-return.json",
+  "sha256": "be1be2559ce6f68664e19ebdf4fb7f990c5b7ce6fede2b6b75eabe1aa366752a",
+  "paid2_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid2_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d",
+  "paid1_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid1.journey",
+  "paid1_sha256": "03de36ba0ac775f44e55237284200755badbac6f443bc8a97cd31b74a25530fd",
+  "prechange_refusal": "runs/iteration2223-c342/prechange-refusal.log",
+  "prechange_refusal_sha256": "454ba6e72f54679894d30fd8841d5486b26fad7b27eb134b0fe1aaba331fe066"
+ },
+ "tests": {
+  "c342": "OK 24.712s",
+  "c337_c339_c341_regression": "OK 54.734s"
+ },
+ "acceptance": {
+  "1": "Pre-change Save refused at the paid return. Actual paid2/paid1 Saves join live XY/entry/origin/owner/ledger and both phases; no repeat payment or item/quest effect.",
+  "2": "Same panel one-read unpaid then paid2 then paid1 Loads install exact entry/XY/scalars/owner/ledger; page7649/7651 and page7644/7645 continuations work; paid docs pin both packaged reader sources; PlacedSession.resume reader restored paid2 and played 7649/7651.",
+  "3": "Valid paid2 copy with only MON4 refused at payment guard preserving observed state/display/files; original paid2 then loaded on the same consumer."
+ },
+ "limits": ["PORT_ONLY generated/invoked Tk; same-process GUI only; full desktop foreground/pump envelope partial; no native/captured availability, world save or generic payment/debt claim; paid phase admission binds the two observed maps and one ledger; pre-change refusal is a background worktree prefix control; optimization UNMEASURED."]
+}

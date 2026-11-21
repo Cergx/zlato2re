@@ -1206,6 +1206,24 @@ class PlacedSession:
             blobs[member] = self.levels.read(member)
         return blobs
 
+    def cave_return_paid_resource_blobs(self):
+        """Exact P543 payer and Commander reader members for a paid return."""
+        from dialogue_entry import placed_person_entry
+
+        blobs = {}
+        bindings = (('l10_2', (158, 283), 'L10.P543_Anarchists_Agent'),
+                    ('l10_1', (210, 125), 'L10.P540_Turbernian_Commander'))
+        for level, position, person_id in bindings:
+            record = placed_person_entry(
+                self.levels, self.scripts, level, position=position)
+            if record.get('person_id') != person_id:
+                raise PlacedSessionRefused(
+                    'paid return source %s does not resolve to %s'
+                    % (level, person_id))
+            member = record['dialogue_member']
+            blobs[member] = self.scripts.read(member)
+        return blobs
+
     def farewell_walk_resource_blobs(self):
         """The farewell sources plus the l1_3 scene admission for spatial saves."""
         blobs = self.farewell_resource_blobs()
@@ -1974,11 +1992,14 @@ class PlacedSession:
                 stored['identity'])
             items, sdb = self._owner_paks()
             blobs = self.journey_walk_resource_blobs(identity)
+            paid_blobs = dict(blobs)
+            paid_blobs.update(self.cave_return_paid_resource_blobs())
             try:
-                committed, owner, walker, origin = (
+                committed, owner, script_owners, walker, origin = (
                     placed_checkpoint.decode_cave_return_walk_checkpoint(
                         payload, identity, blobs, self.session_values(),
-                        self.owner_evaluation_digest(), items, sdb))
+                        self.owner_evaluation_digest(), items, sdb,
+                        paid_resource_blobs=paid_blobs))
             except placed_checkpoint.PlacedCheckpointError as exc:
                 raise PlacedSessionRefused(
                     'cave-return checkpoint refused: %s' % exc) from exc
@@ -1987,7 +2008,7 @@ class PlacedSession:
             self.entry_point = dict(identity['entry_point'])
             self.committed = committed
             self.hero_owner = owner
-            self.script_owners = {}
+            self.script_owners = dict(script_owners)
             self.checkpoint_path = path
             self.resumed = True
             self.quest_requests = []

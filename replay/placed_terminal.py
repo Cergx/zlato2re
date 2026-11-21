@@ -2306,15 +2306,11 @@ class PlacedTerminalSession(PlacedSession):
         if self.hero_owner is None:
             raise PlacedSessionRefused(
                 'the cave-return save needs the earned Hero owner')
-        rows = sorted((item.item_reference, item.amount)
-                      for item in self.hero_owner.current_owner.items)
-        if rows != [(532, 1), (812, 1000)]:
-            raise PlacedSessionRefused(
-                'the cave-return save requires exactly one 532x1 and one '
-                '812x1000 row')
-        if self.script_owners:
-            raise PlacedSessionRefused(
-                'the cave-return checkpoint cannot carry script item moves')
+        try:
+            committed, script_owners = placed_checkpoint.cave_return_walk_state(
+                self.committed, self.hero_owner, self.script_owners)
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(str(exc)) from exc
         if getattr(self, 'quest_requests', None):
             raise PlacedSessionRefused(
                 'the cave-return checkpoint cannot carry quest requests')
@@ -2336,11 +2332,14 @@ class PlacedTerminalSession(PlacedSession):
         walker = {'level': 'l10_1', 'target': [210, 125],
                   'start': list(origin['start']), 'x': x, 'y': y, 'step': 12}
         items, sdb = self._owner_paks()
+        blobs = self.journey_walk_resource_blobs(identity)
+        if script_owners:
+            blobs.update(self.cave_return_paid_resource_blobs())
         return placed_checkpoint.save_cave_return_walk_checkpoint(
-            target, identity, self.committed, self.hero_owner, walker,
-            origin, self.journey_walk_resource_blobs(identity),
+            target, identity, committed, self.hero_owner, walker,
+            origin, blobs,
             self.session_values(), self.owner_evaluation_digest(), items, sdb,
-            script_owners=self.script_owners)
+            script_owners=script_owners)
 
     def walk_load_cave_returned_commander_position(self, path, payload=None,
                                                    startup=False):
@@ -2371,11 +2370,14 @@ class PlacedTerminalSession(PlacedSession):
                 'return, the closed cave state nor the Commander launcher')
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
+        paid_blobs = dict(blobs)
+        paid_blobs.update(self.cave_return_paid_resource_blobs())
         try:
-            committed, owner, walker, stored_origin = (
+            committed, owner, script_owners, walker, stored_origin = (
                 placed_checkpoint.decode_cave_return_walk_checkpoint(
                     payload, identity, blobs, self.session_values(),
-                    self.owner_evaluation_digest(), items, sdb))
+                    self.owner_evaluation_digest(), items, sdb,
+                    paid_resource_blobs=paid_blobs))
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'cave-return checkpoint refused: %s' % exc) from exc
@@ -2402,7 +2404,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_start = [int(value) for value in stored_origin['start']]
         self.hero_owner = owner
         self.committed = committed
-        self.script_owners = {}
+        self.script_owners = dict(script_owners)
         self.quest_requests = []
         self.calculated_quests = None
         self.calculated_diary = None

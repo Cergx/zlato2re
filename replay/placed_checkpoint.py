@@ -3479,6 +3479,29 @@ def is_cave_return_committed(committed):
     return True
 
 
+CAVE_RETURN_UNPAID_ROWS = [(532, 1), (812, 1000)]
+CAVE_RETURN_PAID_ROWS = [(532, 1), (812, 995)]
+
+
+def cave_return_walk_state(committed, owner, ledger):
+    """Validate the unpaid or paid cave-side Commander return phases."""
+    block = cave_return_committed_state(committed)
+    rows = sorted((item.item_reference, item.amount)
+                  for item in owner.current_owner.items)
+    ledger = dict(ledger or {})
+    if rows == CAVE_RETURN_UNPAID_ROWS:
+        if ledger:
+            raise PlacedCheckpointError(
+                'unpaid cave-return state carries a recipient ledger')
+        return block, {}
+    if rows == CAVE_RETURN_PAID_ROWS:
+        _paid_l10_pair(owner, ledger)
+        return block, ledger
+    raise PlacedCheckpointError(
+        'cave-return owner is neither 812x1000+532x1 unpaid nor '
+        '812x995+532x1 paid')
+
+
 def _cave_return_identity_block(identity):
     block = _journey_identity_block(identity)
     entry = dict(block['entry_point'])
@@ -3542,11 +3565,9 @@ def encode_cave_return_walk_checkpoint(identity, committed, owner, walker,
                                        origin, resource_blobs, session_values,
                                        evaluation_digest, items_pak, sdb_pak,
                                        script_owners=None):
-    committed = cave_return_committed_state(committed)
-    _cave_return_owner(owner)
-    if _script_owners_block(script_owners or {}, sdb_pak):
-        raise PlacedCheckpointError(
-            'the cave-return checkpoint cannot carry script-person item moves')
+    script_owners = _script_owners_block(script_owners or {}, sdb_pak)
+    committed, script_owners = cave_return_walk_state(
+        committed, owner, script_owners)
     document = {
         'schema': CAVE_RETURN_WALK_SCHEMA,
         'profile': CAVE_RETURN_WALK_PROFILE,
@@ -3558,7 +3579,7 @@ def encode_cave_return_walk_checkpoint(identity, committed, owner, walker,
         'evaluation_sha256': _digest(evaluation_digest),
         'resource_sha256': resource_fingerprints(resource_blobs),
         'owner': _owner_block(owner, items_pak, sdb_pak),
-        'script_owners': _script_owners_block(script_owners or {}, sdb_pak),
+        'script_owners': script_owners,
         'walker': _cave_return_walker_block(walker),
     }
     return json.dumps(document, sort_keys=True,
@@ -3583,7 +3604,8 @@ def read_cave_return_walk_identity(payload):
 
 def decode_cave_return_walk_checkpoint(payload, expected_identity,
                                        resource_blobs, expected_session,
-                                       evaluation_digest, items_pak, sdb_pak):
+                                       evaluation_digest, items_pak, sdb_pak,
+                                       paid_resource_blobs=None):
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
                      'committed', 'session', 'evaluation_sha256',
@@ -3601,9 +3623,6 @@ def decode_cave_return_walk_checkpoint(payload, expected_identity,
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'cave-return evaluation snapshot does not match the packaged grants')
-    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
-        raise PlacedCheckpointError(
-            'cave-return resource identity does not match the configured sources')
     stored_session = _session_block(document['session'])
     expected_block = _session_block(expected_session)
     for key in _SESSION_KEYS:
@@ -3617,15 +3636,19 @@ def decode_cave_return_walk_checkpoint(payload, expected_identity,
                 'cave-return session %r does not match this session' % key)
     committed = cave_return_committed_state(document['committed'])
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
-    _cave_return_owner(owner)
     script_owners = _decode_script_owners_block(
         document['script_owners'], sdb_pak)
-    if script_owners:
+    committed, script_owners = cave_return_walk_state(
+        committed, owner, script_owners)
+    expected_resources = (paid_resource_blobs if script_owners
+                          else resource_blobs)
+    if expected_resources is None or document['resource_sha256'] != (
+            resource_fingerprints(expected_resources)):
         raise PlacedCheckpointError(
-            'the cave-return checkpoint cannot carry script-person item moves')
+            'cave-return resource identity does not match the configured sources')
     walker = _cave_return_walker_block(document['walker'])
     origin = _cave_return_origin_block(document['origin'])
-    return committed, owner, walker, origin
+    return committed, owner, script_owners, walker, origin
 
 
 def save_cave_return_walk_checkpoint(path, identity, committed, owner, walker,
