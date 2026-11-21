@@ -88,6 +88,7 @@ WALK_EDGE_DESTINATIONS = {
     ('l10_1', 'tg_exit_L10_5.scr', 'l10_5'),
     ('l10_5', 'tg_exit_L21_2.scr', 'l21_2'),
     ('l21_2', 'tg_exit_L10_5.scr', 'l10_5'),
+    ('l10_2', 'tg_exit_L10_2_1.scr', 'l10_2_1'),
 }
 
 
@@ -3218,7 +3219,8 @@ class PlacedTerminalSession(PlacedSession):
         if not walk_target_supported(self.level, script_name, target):
             raise PlacedSessionRefused(
                 'walk mode supports only l10_1/l10_2/l2_1/l2_2_1/l1_1/l1_2/l1_3 '
-                'and the admitted l10_1 tg_exit_L10_5.scr edge, not %s'
+                'and the admitted l10_1 tg_exit_L10_5.scr, l10_5/l21_2 and '
+                'l10_2 tg_exit_L10_2_1.scr edges, not %s'
                 % target)
         from scene_render import Player, PERSON_UNIT
         from travel import destination_entry_point, load_destination_scene

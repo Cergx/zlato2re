@@ -1,0 +1,34 @@
+{
+ "iteration": 2224,
+ "cycle_id": "RE-C343",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T00:26:00Z",
+ "state_integrity": {"recorded_at_iteration": 2224},
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": ["replay/placed_terminal.py", "tests/test_palace_walk.py"],
+ "implementation": "Added only ('l10_2','tg_exit_L10_2_1.scr','l10_2_1') to WALK_EDGE_DESTINATIONS and updated the refusal text. The existing walk_exit_select mask point, packaged edge, destination scene/Player staging and reverse travel path are unchanged; WALK_DESTINATIONS, schemas and other edges are untouched.",
+ "observed": {
+  "prechange": "Current pre-change code restored paid2 to l10_2 L10_2_e_L10_1 and walk_travel('l10_2_1','tg_exit_L10_2_1.scr') refused 'walk mode supports only ... not l10_2_1' without mutation.",
+  "preflight": "Packaged forward edge resolved to L10_2_1_e_L10_2 (152,304,direction0) with trigger_1.csx representative active point(426,472); reverse resolved to L10_2_e_L10_2_1 (38,64,direction5). l10_2_1.lvl, single l10_2_1.sef and lightmap loaded.",
+  "refusal": "Injected destination Player preparation failure on the exact mask-selected action retained source scene/walker identity, XY318,2497 entry L10_2_e_L10_1, committed, paid owner/ledger, no page and the same selected script/point.",
+  "destination": "Identical action then installed l10_2_1 entry L10_2_1_e_L10_2 at computed clear Player1830,2740; committed and paid owner/ledger unchanged.",
+  "dialogue": "walk_go reached P253 Kings Guard at3906,2608; actual page16079 offered16080/568; offered16080 returned page16082, wrote hero_has_propusk_to_king=0.0, with no item commands or quest requests and paid pair/ledger retained.",
+  "reverse": "After Dismiss, mask-selected tg_exit_L10_2.scr returned L10_2_e_L10_2_1; a legal destination step moved the walker to462,592 while committed paid pair/ledger remained intact and paid2 bytes were unchanged."
+ },
+ "artifact": {
+  "path": "runs/iteration2224-c343/c343-palace.json",
+  "sha256": "646dfa25d24f7743292ef6d3d216fd3b24a9919c52dd50359552c23002d65fc5",
+  "prechange_refusal": "runs/iteration2224-c343/prechange-refusal.log",
+  "prechange_refusal_sha256": "51618f3db6b4411f14bf8cca05bd0842cffebb9407558c162bdea2932fac80d7",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {"palace": "OK 4.797s", "c334_c342_regression": "OK 36.297s"},
+ "acceptance": {
+  "1": "Paid2 restored in one terminal lifecycle, existing l10_1->l10_2 edge used, exact mask-selected l10_2->l10_2_1 action reached entry152,304 and computed Player1830,2740 without forced position/private installer.",
+  "2": "Legal walk reached P253 and offered16080 produced its actual page16082/delta; owner532x1+812x995, sole recipient5, Colonel/P551 and requests compared across travel; reverse row returned L10_2_e_L10_2_1 and walking worked.",
+  "3": "Reached destination Player preparation refusal preserved source scene/walker/entry/XY/page/progress/paid rows and selected source; identical action then succeeded, with source/doc bytes pinned."
+ },
+ "limits": ["PORT_ONLY exact palace edge; generated/invoked terminal movement, no native/captured trigger or landing parity, no graphical/desktop assertion, no new save schema or general palace progression; P253 page16082 was dismissed, not explored; optimization UNMEASURED."]
+}
