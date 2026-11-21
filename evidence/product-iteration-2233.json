@@ -1,0 +1,43 @@
+{
+ "iteration": 2233,
+ "cycle_id": "RE-C347",
+ "revision": 6,
+ "recorded_utc": "2026-11-21T14:19:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2233
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "files": [],
+ "implementation": "No product code changed. Traced the Client map-close callback, corrected the runtime host-object identity, and showed the callback is a UI action lookup rather than admission.",
+ "observed": {
+  "close": "Client 0x120ba1e8 state1/3 calls FUN_120b974c, always-true FUN_120e65b4, map cleanup FUN_120b9d1c, then DAT_12110954 vtable+8(0xc,-1).",
+  "host_identity": "DAT_12110954 is reassigned at Client 0x120cb0eb to a 0x2c-byte object from FUN_1203dd74 (vtable 0x121261b4); the GetClientAPI engine+0x94 value is overwritten at runtime.",
+  "slot8": "vtable+8 0x1203dd20 looks up 16-bit key0xc in object+4, stores it at object+0xc and returns. No level string, map/load_area command or level-manager start.",
+  "continuation": "0x1203bfb8 calls the map close/render then 0x120cc260 debug overlay and render commit; 0x120864bc is multiplayer menu init. No level transition.",
+  "first_unbound": "The packet/queue dispatch consuming request+0xc remains unlocated; the map-close UI action does not join the selected Vega name to l14_1:GM."
+ },
+ "artifact": {
+  "chain": "runs/iteration2233-c347-r6/map-close.json",
+  "chain_sha256": "b1f98509287fa3434f01c24315d646e7c310427a6dc7405aec9bbb4fb58d6496",
+  "slot8": "runs/iteration2233-host-slot8-client/query-console.log",
+  "slot8_sha256": "51218397387480ea484da991b2432970195f942ea21776b351c1b762cfd894f6",
+  "continuation": "runs/iteration2233-host-continuation/query-console.log",
+  "continuation_sha256": "770ed9d9eee50cc11f833d18fd742306a7db4a35d9e1069db056b16669a46aac",
+  "host_ctor": "runs/iteration2233-client-host-ctor/query-console.log",
+  "host_ctor_sha256": "141bab7024f3ceaf89841a7cd70be27f9d565ae0014ca9733495aa78390d914d",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "static": "Read-only Ghidra project copies; cleanup_verified true for successful queries; no product regression suite because no product code changed."
+ },
+ "acceptance": {
+  "1": "Map-close callback and runtime host object are traced through slot+8.",
+  "2": "Slot+8 is a UI action-table lookup with no level argument or load call; host continuation is render/UI only.",
+  "3": "No selected-name-to-l14_1:GM join, admission, Konal play, item transfer, amulet, quest install or parity claim."
+ },
+ "limits": [
+  "PORT_ONLY. First unbound: request+0xc packet/queue dispatch. Reagent producers remain unbound; optimization UNMEASURED."
+ ]
+}

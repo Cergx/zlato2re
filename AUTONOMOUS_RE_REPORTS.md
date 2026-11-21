@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C347","revision":5,"review_baseline":2231,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C347","revision":6,"review_baseline":2232,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C347 r5/G4/N1 — Trace the installed Vega request to committed admission; play earned Konal only through that admission.
-Cycle baseline 2227; review baseline 2231; next 2232; review before 2233. Starts 2228–2231 remain counted.
+RE-C347 r6/G4/N1 — Trace the map-close callback to authored Vega admission; play earned Konal only through that admission.
+Cycle baseline 2227; review baseline 2232; next 2233; review before 2234. Starts 2228–2232 remain counted.
 The closed C346 reports are archived verbatim in `reviews/archive/RE-C346/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2228, "iteration_id": "Iteration2228", "cycle_id": "RE-C347", "started_utc": "2026-11-21T12:38:42.673736+00:00"} -->
@@ -124,5 +124,38 @@ The packet/queue send or dispatch that consumes request `+0xc` and joins the sel
 - `runs/iteration2232-request-getter-callers/query-console.log` sha256 `57e6fbbd31c2feb338658de43c71c0f192bccf9348631aeac89bf5afedb91038`
 - `runs/iteration2232-level-name-callers2/query-console.log` sha256 `d3ce99d5a84d479ebb8f685604229f5fcd9f04345233157cf0636acedc568b04`
 - `runs/iteration2231-exe-map-handler/query-console.log` sha256 `4319c17ec9c26e4403d6de92d9aeeffcd8275904e01429926ff1e77f69653aa9`
+- Paid2 `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey` sha256 `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2233, "iteration_id": "Iteration2233", "cycle_id": "RE-C347", "started_utc": "2026-11-21T14:16:04.198573+00:00"} -->
+
+<!-- re-report {"iteration": 2233, "iteration_id": "Iteration2233", "cycle_id": "RE-C347", "outcome": "partial", "body_sha256": "6f3e816ba3d91448b3502a0bdf11e0050a82aa00693f900dec9a0a3fd996854e"} -->
+## RE-C347 r6 / Iteration 2233 — PARTIAL
+
+Assignment: trace the Client map-close callback `0x120ba1e8` through `DAT_12110954` vtable `+8` and its immediate host continuation; a UI-mode switch alone is not admission.
+
+### Traced
+
+- Client `0x120ba1e8` state 1/3 calls `FUN_120b974c`, the always-true `FUN_120e65b4`, map cleanup `FUN_120b9d1c`, then `DAT_12110954` vtable `+8(0xc,-1)`.
+- `DAT_12110954` is reassigned at Client `0x120cb0eb` to a 0x2c-byte object created by `FUN_1203dd74` with vtable `0x121261b4`. The earlier GetClientAPI `engine+0x94` value is not the runtime host object.
+- Vtable `+8` = `0x1203dd20`. It looks up 16-bit key `0xc` in the container at object `+4`, stores the key at object `+0xc`, and returns. It does not take a level string, call `map`/`load_area`, or start the level manager.
+- Host continuation `0x1203bfb8` calls the map close/render, then `0x120cc260` (debug overlay) and render commit; `0x120864bc` is a multiplayer menu initializer. No level transition.
+
+### Result
+
+The map-close callback is a UI action-table lookup, not admission. The packet/queue dispatch consuming the selected request `+0xc` string remains unlocated. No `l14_1:GM` admission, earned Konal play, reagent producer, exchange, amulet or quest install is claimed.
+
+### Limits
+
+- No product code changed; paid2 unchanged (`81e689c3…`).
+- Static read-only Ghidra project copies; no product regression suite required.
+- `PORT_ONLY`; first unbound is the request `+0xc` packet/queue dispatch. Optimization `UNMEASURED`.
+
+### Artifacts
+
+- `runs/iteration2233-c347-r6/map-close.json` sha256 `b1f98509287fa3434f01c24315d646e7c310427a6dc7405aec9bbb4fb58d6496`
+- `runs/iteration2233-host-slot8-client/query-console.log` sha256 `51218397387480ea484da991b2432970195f942ea21776b351c1b762cfd894f6`
+- `runs/iteration2233-host-continuation/query-console.log` sha256 `770ed9d9eee50cc11f833d18fd742306a7db4a35d9e1069db056b16669a46aac`
+- `runs/iteration2233-client-host-ctor/query-console.log` sha256 `141bab7024f3ceaf89841a7cd70be27f9d565ae0014ca9733495aa78390d914d`
 - Paid2 `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey` sha256 `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`
 <!-- /re-report -->
