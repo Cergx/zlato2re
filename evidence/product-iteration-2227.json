@@ -1,0 +1,54 @@
+{
+ "iteration": 2227,
+ "cycle_id": "RE-C346",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T12:28:39Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2227
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "tests/test_palace_walk.py"
+ ],
+ "implementation": "No product code changed. Added ordinary-CLI and direct-control acceptance tests for P251 page13503 offered13504, after source reading showed no inventory predicate on that branch.",
+ "source_binding": {
+  "member": "scripts\\dialogs\\scen1\\l10_2_1.p251_king.d251.age.cs",
+  "member_sha256": "5bda4574c61fc7f2bb12da25588951b62c69fc3655db574bff9327383885eeba",
+  "predicate": "Node91 compares LastPhrase==13503 and selects node724; node725 compares LastAnswer==13504 and selects node730. The executed path has no RS_GetItemCountI/RS_TestPersonHasItem or other item/ownership command: only D_Say13506, D_PlaySound King\\fu_kakaja.ogg and D_Answer13507 occur.",
+  "continuation": "Node711 LastAnswer==13507 leads to node717, which writes L11_Turbern_King_povtor=2.0, then node720 closes. Reopening P251 emits page13510 with offers13508/12873.",
+  "control": "Node700 LastAnswer==13505 leads to node706, which writes result=0.0 and closes without a page; reopening returns page13503 unchanged.",
+  "limit": "No inventory-dependent alternate exists on the 13504 branch. The textual offer to show magic items is not an inventory predicate and no item was transferred or consumed."
+ },
+ "observed": {
+  "before": "Ordinary CLI resumed paid2, used the recorded l10_2 and palace-mask route, reached page13503 [13504,13505], and inspected live owner 812x995 money +532x1 sword, sole P543 MON5, L06=41, L12=2/L13=1, two carried requests, no L11.",
+  "response": "Offered13504 emitted page13506 with the King rejecting the shown junk, reply13507. Offered13507 closed and wrote L11_Turbern_King_povtor=2.0.",
+  "continuation": "Same-session open emitted page13510 [13508,12873] with the same owner, ledger, L06 and requests; only L11 changed.",
+  "control": "Offered13505 closed without a page, wrote no L11, and reopening returned page13503 [13504,13505].",
+  "paid_compare": "paid2 bytes SHA matched before and after; no item producer, Vega/Konal route or item transfer was needed or claimed."
+ },
+ "artifact": {
+  "route": "runs/iteration2227-c346/c346-item-show.json",
+  "route_sha256": "2df28fcbd7995639fbc765e00eb9bdddf645c5820f5a741840817afd6d29bc65",
+  "cli_log": "runs/iteration2227-c346/c346-cli.log",
+  "cli_log_sha256": "d582f5ae645f2bbd958b0e262fd66f7dff817edfe79ae5938fac448a2819c719",
+  "control": "runs/iteration2227-c346/c346-control.json",
+  "control_sha256": "54bf191393dfc203a5262fa53292c792db88c1b6b0b6da5e604a4be43d5f8780",
+  "source_bind": "runs/iteration2227-c346/source-bind.json",
+  "source_bind_sha256": "86d08c6e273a6de19be10091849a9e1cb20680b67eb375a0f670fa8cd1e179c0",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "palace": "6 tests OK 21.813s",
+  "regression": "99 tests OK 67.968s (palace, cscript subset, placed dialogue)"
+ },
+ "acceptance": {
+  "1": "Ordinary paid2 CLI recorded live owner before13504, played offered13504 to page13506, played13507, and observed the first continuation page13510 [13508,12873].",
+  "2": "Source binding shows no item/ownership predicate on this branch, so no producer was fabricated. Live owner rows, P543 recipient, Colonel/P551/L06 and ordered requests were compared before/after; only L11=2 changed. The 13505 control closes without that write and reopens13503.",
+  "3": "paid2 bytes matched; no forced page, injected ownership, item grant, quest installation, Vega travel or exchange is claimed."
+ },
+ "limits": [
+  "PORT_ONLY ordinary terminal and direct control; no native/graphical parity. The offered item-show response is unconditional in source, so the Konal/Vega item producer remains untested and not required here. No amulet acquisition or installed quest; optimization UNMEASURED."
+ ]
+}

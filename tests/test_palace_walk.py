@@ -526,5 +526,173 @@ class TestPalaceWalk(unittest.TestCase):
             stream.write('\n')
 
 
+    def test_audience_item_show_control_13505(self):
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        session = placed_terminal.PlacedTerminalSession('l10_1', (210, 125))
+        session.walk_enable()
+        session.walk_load_cave_returned_commander_position(paid_path)
+        session.walk_travel('l10_2', 'tg_exit_L10_2.scr')
+        session.walk_travel('l10_2_1', 'tg_exit_L10_2_1.scr')
+        session.select_speaker_by_id('L10_2_1.P251_King')
+        for reply in (13483, 13485, 13488, 13490, 13493, 13496,
+                      13497, 13499):
+            session.choose(reply)
+        session.select_speaker_by_id('L10_2_1.P251_King')
+        before = session.committed.copy()
+        result = session.choose(13505)
+        self.assertEqual(result['kind'], 'closed_without_page')
+        self.assertIsNone(session.view)
+        self.assertNotIn('L11_Turbern_King_povtor', session.committed)
+        self.assertEqual(session.committed, before)
+        reopened = session.select_speaker_by_id('L10_2_1.P251_King')
+        self.assertEqual(reopened['phrase_key'], 13503)
+        self.assertEqual(reopened['reply_keys'], [13504, 13505])
+        self.assertEqual(session.committed, before)
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2227-c346')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c346-control.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'offered': [13504, 13505], 'selected': 13505,
+                'closed': result['kind'], 'committed': session.committed,
+                'reopened_page': reopened['phrase_key'],
+                'reopened_replies': reopened['reply_keys'],
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+
+    def test_audience_item_show_response_cli(self):
+        import subprocess
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+        commands = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King',
+            'open',
+            'choose 1',
+            'choose 1',
+            'choose 2',
+            'choose 1',
+            'choose 1',
+            'choose 2',
+            'choose 1',
+            'choose 1',
+            'open',
+            'inspect',
+            'quest-requests',
+            'choose 1',
+            'choose 1',
+            'open',
+            'inspect',
+            'owners',
+            'inventory',
+            'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', paid_path],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        output = run.stdout
+        for line in (
+                'Page 13503 (L10_2_1.P251_King)',
+                'Replies: 13504, 13505',
+                'Choice 1 -> reply 13504.',
+                'Page 13506 (L10_2_1.P251_King)',
+                'Фу, какая ерунда! У меня в коллекции все это уже есть!',
+                'Choice 1 -> reply 13507.',
+                'Closed the conversation; committed '
+                'L11_Turbern_King_povtor=2.',
+                'Page 13510 (L10_2_1.P251_King)',
+                'Replies: 13508, 12873',
+                '[1] command_id=0x07000001 name=RS_StageEnable '
+                'reference=never stage_reference=never_8',
+                '[2] command_id=0x07000003 name=RS_StageComplete '
+                'reference=never stage_reference=never_7',
+                'kind=18 reference=812 amount=995',
+                'kind=0 reference=532 amount=1',
+                'person=L10.P543_Anarchists_Agent item=MON_1_0_1 '
+                'reference=812 amount=5'):
+            self.assertIn(line, output)
+
+        inspected = []
+        for line in output.splitlines():
+            marker = '{"identity"'
+            if marker in line:
+                inspected.append(json.loads(line[line.index(marker):]))
+        self.assertEqual(len(inspected), 2)
+        before, after = inspected
+        self.assertEqual(before['page'], 13503)
+        self.assertEqual(before['replies'], [13504, 13505])
+        self.assertEqual(before['committed_overrides'],
+                         {'L12_Colonel_povtor': 2.0,
+                          'L13_female1_povtor': 1.0,
+                          'L06_MarvCapital_s1_GetAmulet': 41.0})
+        self.assertEqual(after['page'], 13510)
+        self.assertEqual(after['replies'], [13508, 12873])
+        self.assertEqual(after['committed_overrides'], {
+            'L12_Colonel_povtor': 2.0,
+            'L13_female1_povtor': 1.0,
+            'L06_MarvCapital_s1_GetAmulet': 41.0,
+            'L11_Turbern_King_povtor': 2.0})
+        requests = [
+            {'command_id': 0x07000001, 'reference': 'never',
+             'stage_reference': 'never_8'},
+            {'command_id': 0x07000003, 'reference': 'never',
+             'stage_reference': 'never_7'}]
+        self.assertEqual(before['quest_requests'], requests)
+        self.assertEqual(after['quest_requests'], requests)
+        for state in (before, after):
+            self.assertEqual(state['script_owners'], {
+                'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+            self.assertEqual(
+                sorted((item['item_reference'], item['amount'])
+                       for item in state['current_owner']['items']),
+                [(532, 1), (812, 995)])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2227-c346')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c346-item-show.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'paid': {'path': paid_path,
+                         'sha256': hashlib.sha256(paid_bytes).hexdigest()},
+                'commands': commands,
+                'before': {'page': before['page'],
+                           'replies': before['replies'],
+                           'committed': before['committed_overrides'],
+                           'requests': before['quest_requests'],
+                           'owner': sorted(
+                               [item['item_reference'], item['amount']]
+                               for item in before['current_owner']['items']),
+                           'ledger': before['script_owners']},
+                'response': {'selected': 13504, 'page': 13506,
+                             'reply': 13507, 'closed': 'placed_close'},
+                'after': {'page': after['page'],
+                          'replies': after['replies'],
+                          'committed': after['committed_overrides'],
+                          'requests': after['quest_requests'],
+                          'owner': sorted(
+                              [item['item_reference'], item['amount']]
+                              for item in after['current_owner']['items']),
+                          'ledger': after['script_owners']},
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+        with open(os.path.join(out_dir, 'c346-cli.log'), 'w',
+                  encoding='utf-8', newline='') as stream:
+            stream.write(output)
+
+
 if __name__ == '__main__':
     unittest.main()
