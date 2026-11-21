@@ -17795,6 +17795,413 @@ class TestTkJourneyPanel(unittest.TestCase):
 
 
 
+    @unittest.skipUnless(GATE, 'real-Tk palace cave writer requires ZLATO2RE_TK_UI=1')
+    def test_zzzzzzzzzz_c351_palace_cave_tk_writer(self):
+        from unittest import mock
+        import tkinter
+        import subprocess
+        from PIL import ImageGrab
+        import input_play
+        import placed_checkpoint
+        import placed_terminal
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2237-c351')
+        os.makedirs(out_dir, exist_ok=True)
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+        saved_path = os.path.join(out_dir, 'c351-tk-produced.journey')
+        offer_path = os.path.join(out_dir, 'c351-open-offer.journey')
+        for path in (saved_path, offer_path):
+            if os.path.exists(path):
+                os.remove(path)
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+        artifact = {}
+
+        def capture(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        original_mainloop = tkinter.Tk.mainloop
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            panel_box = {}
+            user32 = ctypes.windll.user32
+            previous_foreground = user32.GetForegroundWindow()
+
+            def restore_foreground():
+                if previous_foreground:
+                    user32.SetForegroundWindow(previous_foreground)
+            self.addCleanup(restore_foreground)
+
+            def panel_hwnd(panel):
+                return user32.GetAncestor(panel.winfo_id(), 2)
+
+            def gate(label):
+                panel = panel_box.get('panel')
+                if panel is not None:
+                    panel.lift()
+                    panel.update()
+                    hwnd = panel_hwnd(panel)
+                    if user32.GetForegroundWindow() != hwnd:
+                        foreground = user32.GetForegroundWindow()
+                        foreground_tid = user32.GetWindowThreadProcessId(
+                            foreground, None)
+                        thread_id = ctypes.windll.kernel32.GetCurrentThreadId()
+                        user32.AttachThreadInput(thread_id, foreground_tid, True)
+                        try:
+                            user32.BringWindowToTop(hwnd)
+                            user32.SetForegroundWindow(hwnd)
+                            user32.SetFocus(hwnd)
+                        finally:
+                            user32.AttachThreadInput(
+                                thread_id, foreground_tid, False)
+                        panel.update()
+                    self.assertEqual(user32.GetForegroundWindow(), hwnd,
+                                     '%s: journey foreground lost' % label)
+                _probe_gate(self, label)
+
+            def find_text(widget, text):
+                for child in widget.winfo_children():
+                    try:
+                        if text in child.cget('text'):
+                            return child
+                    except Exception:
+                        pass
+                    found = find_text(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def find_button(widget, text):
+                for child in widget.winfo_children():
+                    if (child.winfo_class() == 'Button'
+                            and child.cget('text') == text):
+                        return child
+                    found = find_button(child, text)
+                    if found is not None:
+                        return found
+                return None
+
+            def press(text):
+                gate('before C351 %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                button.invoke()
+                panel.update()
+
+            def find_combo(widget, exits):
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'TCombobox':
+                        values = [str(value) for value in child['values']]
+                        has_exit = any('tg_' in value for value in values)
+                        if values and has_exit == exits:
+                            return child
+                    found = find_combo(child, exits)
+                    if found is not None:
+                        return found
+                return None
+
+            def select_exit(needle):
+                combo = find_combo(panel, True)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if needle in value)
+                gate('before C351 exit %s' % needle)
+                combo.current(index)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
+            def select_actor(name):
+                combo = find_combo(panel, False)
+                values = [str(value) for value in combo['values']]
+                index = next(i for i, value in enumerate(values)
+                             if name in value)
+                gate('before C351 actor %s' % name)
+                combo.current(index)
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+
+            def status():
+                return _journey_status(panel)
+
+            def snapshot():
+                buf = io.StringIO()
+                session.print_inspect(buf)
+                return json.loads(buf.getvalue())
+
+            def wait_level(level, entry, label):
+                gate('before C351 %s wait' % label)
+                deadline = time.monotonic() + 180.0
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if (session.level == level and session.entry_point
+                            and session.entry_point.get('name') == entry):
+                        return
+                    time.sleep(0.02)
+                self.fail('%s: %s/%s not reached; %r'
+                          % (label, level, entry, status()))
+
+            def wait_page(page, label):
+                gate('before C351 %s wait' % label)
+                deadline = time.monotonic() + 180.0
+                while time.monotonic() < deadline:
+                    panel.update()
+                    if session.view is not None:
+                        self.assertEqual(session.view['phrase_key'], page)
+                        return
+                    time.sleep(0.02)
+                self.fail('%s: page %s not reached; %r'
+                          % (label, page, status()))
+
+            def choose(key):
+                frames = [child for child in panel.winfo_children()
+                          if child.winfo_class() == 'Frame']
+                buttons = [child for child in frames[-1].winfo_children()
+                           if child.winfo_class() == 'Button']
+                index = list(session.view['selectable_keys']).index(key)
+                gate('before C351 reply %s' % key)
+                buttons[index].invoke()
+                panel.update()
+
+            def entries(widget):
+                found = []
+                for child in widget.winfo_children():
+                    if child.winfo_class() == 'Entry':
+                        found.append(child)
+                    found.extend(entries(child))
+                return found
+
+            def shot(name):
+                gate('before C351 shot %s' % name)
+                image = ImageGrab.grab(window=panel_hwnd(panel))
+                self.assertEqual(image.size, (1000, 990))
+                image.save(os.path.join(out_dir, name + '.png'))
+
+            launcher = find_text(root, 'l10_1 commander payment journey')
+            self.assertIsNotNone(launcher)
+            gate('before C351 launcher')
+            launcher.invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            panel_box['panel'] = panel
+            panel.test_hooks['audio_backend'] = None
+            session = created[0]
+            path_entry = entries(panel)[0]
+
+            gate('before C351 paid2 state')
+            self.assertEqual(session.level, 'l10_1')
+            self.assertEqual(session.entry_point['name'], 'L10_1_e_L10_5')
+            self.assertEqual([session.walker.x, session.walker.y],
+                             [2454, 1186])
+            self.assertEqual(session.quest_requests, [])
+            self.assertNotIn('L06_MarvCapital_s1_GetAmulet',
+                             session.committed)
+            self.assertEqual(
+                sorted((row['item_reference'], row['amount'])
+                       for row in snapshot()['current_owner']['items']),
+                [(532, 1), (812, 995)])
+            artifact['start'] = snapshot()
+
+            select_exit('tg_exit_L10_2.scr')
+            press('Take selected exit')
+            wait_level('l10_2', 'L10_2_e_L10_1', 'palace approach')
+            select_exit('tg_exit_L10_2_1.scr')
+            press('Take selected exit')
+            wait_level('l10_2_1', 'L10_2_1_e_L10_2', 'palace arrival')
+            select_actor('L10_2_1.P251_King')
+            press('Go to selected actor')
+            wait_page(13482, 'King opening')
+            self.assertEqual(list(session.view['selectable_keys']),
+                             [13483, 13484])
+            shot('01-king-opening')
+
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, offer_path)
+            before_offer = snapshot()
+            press('Save journey')
+            self.assertIn('Journey save refused', status())
+            self.assertFalse(os.path.exists(offer_path))
+            self.assertEqual(session.view['phrase_key'], 13482)
+            self.assertEqual(list(session.view['selectable_keys']),
+                             [13483, 13484])
+            self.assertEqual(snapshot(), before_offer)
+            artifact['offer_refusal'] = {
+                'page': 13482,
+                'status': status(),
+                'path': offer_path,
+                'path_exists': os.path.exists(offer_path),
+            }
+
+            for key, page in ((13483, 9042), (13485, 14946),
+                              (13488, 9014), (13490, 15102),
+                              (13493, 13494), (13496, 13498),
+                              (13497, 9015), (13499, None)):
+                choose(key)
+                if page is not None:
+                    wait_page(page, 'page %s' % page)
+                else:
+                    self.assertIsNone(session.view)
+            earned = snapshot()
+            self.assertEqual(earned['committed_overrides'], {
+                'L06_MarvCapital_s1_GetAmulet': 41.0,
+                'L12_Colonel_povtor': 2.0,
+                'L13_female1_povtor': 1.0,
+            })
+            self.assertEqual(earned['quest_requests'], [
+                {'command_id': 0x07000001, 'reference': 'never',
+                 'stage_reference': 'never_8'},
+                {'command_id': 0x07000003, 'reference': 'never',
+                 'stage_reference': 'never_7'},
+            ])
+            self.assertEqual(
+                sorted((row['item_reference'], row['amount'])
+                       for row in earned['current_owner']['items']),
+                [(532, 1), (812, 995)])
+            self.assertEqual(earned['script_owners'], {
+                'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+            shot('02-earned-close')
+
+            select_exit('tg_exit_L21_2.scr')
+            press('Take selected exit')
+            wait_level('l21_2', 'L21_2_e_L10_2_1', 'cave arrival')
+            arrival_xy = [session.walker.x, session.walker.y]
+            self.assertEqual(arrival_xy, [3906, 2902])
+            for _step in range(2):
+                before_step = [session.walker.x, session.walker.y]
+                for label in ('Step down', 'Step up', 'Step left',
+                              'Step right'):
+                    press(label)
+                    if [session.walker.x, session.walker.y] != before_step:
+                        break
+                self.assertNotEqual([session.walker.x, session.walker.y],
+                                    before_step)
+            walked_xy = [session.walker.x, session.walker.y]
+            self.assertNotEqual(walked_xy, arrival_xy)
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, saved_path)
+            press('Save journey')
+            self.assertIn('Journey saved', status())
+            self.assertTrue(os.path.exists(saved_path))
+            with open(saved_path, 'rb') as stream:
+                saved_bytes = stream.read()
+            self.assertEqual(placed_checkpoint.document_profile(saved_bytes),
+                             placed_checkpoint.PALACE_CAVE_WALK_PROFILE)
+            saved_doc = json.loads(saved_bytes.decode('utf-8'))
+            self.assertEqual(saved_doc['walker']['x'], walked_xy[0])
+            self.assertEqual(saved_doc['walker']['y'], walked_xy[1])
+            self.assertEqual(saved_doc['identity']['entry_point']['name'],
+                             'L21_2_e_L10_2_1')
+            self.assertEqual(saved_doc['committed'], {
+                'L06_MarvCapital_s1_GetAmulet': 41.0,
+                'L12_Colonel_povtor': 2.0,
+                'L13_female1_povtor': 1.0,
+            })
+            self.assertEqual(saved_doc['requests'], earned['quest_requests'])
+            self.assertEqual(saved_doc['script_owners'], {
+                'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
+            shot('03-saved-cave')
+            artifact['save'] = {
+                'path': saved_path,
+                'sha256': hashlib.sha256(saved_bytes).hexdigest(),
+                'bytes': len(saved_bytes),
+                'arrival_xy': arrival_xy,
+                'walked_xy': walked_xy,
+                'committed': saved_doc['committed'],
+                'requests': saved_doc['requests'],
+                'owner': [(row['item_reference'], row['amount'])
+                          for row in saved_doc['owner']['items']],
+                'ledger': saved_doc['script_owners'],
+            }
+            panel.destroy()
+            root.destroy()
+
+        try:
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(placed_terminal,
+                                       'PlacedTerminalSession',
+                                       side_effect=capture):
+                    input_play.main([
+                        '--play', 'l1_3',
+                        '--resume-checkpoint', paid_path])
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+
+        with open(saved_path, 'rb') as stream:
+            saved_bytes = stream.read()
+        self.assertEqual(hashlib.sha256(saved_bytes).hexdigest(),
+                         artifact['save']['sha256'])
+        self.assertFalse(os.path.exists(offer_path))
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        commands = [
+            'inspect',
+            'exit-select tg_exit_L10_5.scr 1125 3128',
+            'exit-select tg_exit_L10_1.scr 1138 1179',
+            'go L10.P540_Turbernian_Commander', 'open', 'inspect',
+            'choose 2', 'inspect', 'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', saved_path],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn('Page 7649 (L10.P540_Turbernian_Commander)',
+                      run.stdout)
+        self.assertIn('Replies: 7650, 7651', run.stdout)
+        self.assertIn('Choice 2 -> reply 7651.', run.stdout)
+        states = []
+        for line in run.stdout.splitlines():
+            marker = '{"identity"'
+            if marker in line:
+                states.append(json.loads(line[line.index(marker):]))
+        self.assertEqual(len(states), 3)
+        self.assertEqual(states[0]['identity']['level'], 'l21_2')
+        self.assertEqual(states[1]['page'], 7649)
+        self.assertEqual(states[1]['committed_overrides'], {
+            'L06_MarvCapital_s1_GetAmulet': 41.0,
+            'L12_Colonel_povtor': 2.0,
+            'L13_female1_povtor': 1.0,
+        })
+        self.assertEqual(states[1]['quest_requests'],
+                         artifact['save']['requests'])
+        self.assertEqual(
+            sorted((row['item_reference'], row['amount'])
+                   for row in states[1]['current_owner']['items']),
+            [(532, 1), (812, 995)])
+        self.assertEqual(states[2]['committed_overrides'], dict(
+            states[1]['committed_overrides'], L12_Colonel_povtor=1.0))
+        self.assertEqual(states[2]['quest_requests'],
+                         artifact['save']['requests'])
+        self.assertEqual(states[2]['script_owners'], {
+            'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+        with open(saved_path, 'rb') as stream:
+            self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                             artifact['save']['sha256'])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+        artifact['cli'] = {'pages': [states[1]['page'], states[2]['page']],
+                           'closed': states[2]['committed_overrides']}
+        with open(os.path.join(out_dir, 'c351-tk.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(artifact, stream, ensure_ascii=False, sort_keys=True,
+                      indent=2)
+            stream.write('\n')
+
+
 class TestJourneyLaunchRefusal(unittest.TestCase):
     def test_launch_refusal_zero_effects(self):
         import subprocess

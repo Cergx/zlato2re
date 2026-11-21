@@ -5,7 +5,6 @@
     "id": "RE-C350-to-RE-C351",
     "receipt": "reviews/transitions/RE-C350-to-RE-C351.json"
   },
-  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -85,5 +84,11 @@
         }
       }
     }
+  },
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C351",
+    "reason": "C351 r1 iteration2237 completed with disclosed late begin: Tk paid2→P251→cave, open-offer Save refusal, Save journey schema23 at3906,2926, independent CLI return/Commander7651 with progress retained; C351 OK28.6s, C335/C334/viewer regressions OK. Early review on achieved outcome.",
+    "agent_id": null
   }
 }
