@@ -1,0 +1,56 @@
+{
+ "iteration": 2235,
+ "cycle_id": "RE-C349",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T15:05:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2235
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/placed_checkpoint.py",
+  "replay/placed_session.py",
+  "replay/placed_terminal.py",
+  "tests/test_palace_walk.py"
+ ],
+ "implementation": "Added schema23 palace-cave request profile, exact save/load writers/readers, terminal save/load dispatch, fresh --walk --resume-checkpoint startup and read-only checkpoint-info; no schema21/22 change.",
+ "observed": {
+  "first_refusal": "Pre-implementation ordinary save at l21_2:L21_2_e_L10_2_1 refused with the existing commander/journey/companion guard; new path did not exist.",
+  "saved": "Schema23, 3225 bytes, saved walked XY3906,2914 (entry center3906,2902), origin2400,1125; exact L06=41,L12=2,L13=1; StageEnable(never,never_8)/StageComplete(never,never_7); owner532x1+812x995; P543 MON_1_0_1=5.",
+  "held": "One ordinary paid2 CLI earned the P251 requests, saved at the cave, moved to3906,2902, refused a wrong-entry document and a reversed-request document without installing, restored the exact bytes on the same child to3906,2914, returned via l10_5/l10_1 and played P251 13503->13504->13506->13507; only L11=2 added; reopened13510[13508,12873].",
+  "fresh": "A different OS process resumed the same saved bytes at3906,2914 with the same progress/requests, returned via l10_5/l10_1 and played the same P251 close/reopen.",
+  "preserved": "Paid2 and saved schema23 bytes unchanged before/after both sessions; wrong documents refused by entry identity and ordered P251 pair with live XY/progress retained; no duplicate request or second payment."
+ },
+ "artifact": {
+  "checkpoint": "runs/iteration2235-c349/c349-palace-cave.journey",
+  "checkpoint_sha256": "d77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee",
+  "checkpoint_meta": "runs/iteration2235-c349/c349-checkpoint.json",
+  "checkpoint_meta_sha256": "a4b2ff9f01b451a8c727f5e557bb578af3162f6d8519659aa762bf646e96b81e",
+  "cli_log": "runs/iteration2235-c349/c349-cli.log",
+  "cli_log_sha256": "04f2f824ee09a02eddbd5fc152d067db3a26874b37f85fc6cb94f706b548c4b2",
+  "first_refusal": "runs/iteration2235-c349/first-refusal.json",
+  "first_refusal_sha256": "637a360805fa8e40e833f74187fcc58ceb7524237cef77dc9838c5aed827334e",
+  "first_refusal_log": "runs/iteration2235-c349/first-refusal.log",
+  "first_refusal_log_sha256": "6e78a3da63a335c6b7816c2d48f4272951da49045eaad6b59125f3a8978eb8d5",
+  "wrong_entry": "runs/iteration2235-c349/c349-wrong-entry.journey",
+  "wrong_entry_sha256": "986c7428c61feef9d9f12fb25928803afebff123da4e0f13baf094d98ca02d1c",
+  "reordered": "runs/iteration2235-c349/c349-reordered.journey",
+  "reordered_sha256": "5bd33f0cb29d7ae4e0be1f3cdd9022a20cd992f25c5dec9f9e05ecaee87c827b",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "focused": "test_palace_cave_checkpoint_cli OK 16.235s",
+  "regression": "129 tests OK 172.951s (palace, placed checkpoint, cscript subset, placed dialogue)"
+ },
+ "acceptance": {
+  "1": "Ordinary save publishes schema23 at a legal walked cave XY distinct from entry center; decoded identity/owner/ledger/scalars/ordered requests join live inspect.",
+  "2": "Held Load after different XY restores saved XY and exact progress; wrong-entry and reordered-request documents refuse before install and the same child then loads the valid bytes.",
+  "3": "Fresh --walk --resume-checkpoint process publishes saved XY/progress and both restored paths play l10_5->l10_1->P251 close 13503->13507 and reopen13510; only L11 is added.",
+  "4": "Paid2 and saved bytes unchanged; no duplicate requests/payment; schema21/22 unchanged and regression retained."
+ },
+ "limits": [
+  "PORT_ONLY. No native/graphical parity, generalized checkpoint/area admission, second phase, Vega/Konal, amulet or installed quest/journal. Optimization UNMEASURED."
+ ]
+}

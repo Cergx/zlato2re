@@ -22,7 +22,8 @@ import json
 import os
 import tempfile
 
-from cs_dialogue import RS_QUEST_ENABLE, RS_STAGE_ENABLE, RS_STORYLINE_ENABLE
+from cs_dialogue import (RS_QUEST_ENABLE, RS_STAGE_COMPLETE, RS_STAGE_ENABLE,
+                         RS_STORYLINE_ENABLE)
 
 SCHEMA = 2
 PROFILE = 'calculated-placed-guardian-closed-progress-v2'
@@ -3658,6 +3659,223 @@ def save_cave_return_walk_checkpoint(path, identity, committed, owner, walker,
     path = resolve_path(path)
     payload = encode_cave_return_walk_checkpoint(
         identity, committed, owner, walker, origin, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak,
+        script_owners=script_owners)
+    return _atomic_write(path, payload)
+
+
+PALACE_CAVE_WALK_SCHEMA = 23
+PALACE_CAVE_WALK_PROFILE = (
+    'calculated-placed-palace-cave-request-walk-closed-progress-v1')
+PALACE_CAVE_ENTRY = {
+    'name': 'L21_2_e_L10_2_1', 'x': 325, 'y': 322, 'direction': 0,
+    'source_level': 'l10_2_1', 'script_name': 'tg_exit_L21_2.scr',
+    'target_level': 'L21_2'}
+PALACE_CAVE_DESTINATION = {'level': 'l21_2', 'target': [325, 322]}
+PALACE_CAVE_COMMITTED = {
+    'L06_MarvCapital_s1_GetAmulet': 41.0,
+    'L12_Colonel_povtor': 2.0,
+    'L13_female1_povtor': 1.0,
+}
+PALACE_CAVE_REQUESTS = (
+    {'command_id': RS_STAGE_ENABLE, 'reference': 'never',
+     'stage_reference': 'never_8'},
+    {'command_id': RS_STAGE_COMPLETE, 'reference': 'never',
+     'stage_reference': 'never_7'},
+)
+
+
+def palace_cave_committed_block(committed):
+    block = _owner_committed_block(committed)
+    if block != PALACE_CAVE_COMMITTED:
+        raise PlacedCheckpointError(
+            'palace cave committed state is not the exact pre-L11 earned '
+            'palace progress')
+    return block
+
+
+def _palace_cave_requests_block(requests):
+    if isinstance(requests, str) or not isinstance(requests, (list, tuple)):
+        raise PlacedCheckpointError('palace cave requests must be a sequence')
+    rows = []
+    for request in requests:
+        if not isinstance(request, dict):
+            raise PlacedCheckpointError('a palace cave request is not an object')
+        if set(request) != {'command_id', 'reference', 'stage_reference'}:
+            raise PlacedCheckpointError(
+                'a palace cave request must carry exactly command_id, '
+                'reference and stage_reference')
+        if (not isinstance(request['command_id'], int)
+                or isinstance(request['command_id'], bool)):
+            raise PlacedCheckpointError(
+                'palace cave request command id is not an integer')
+        if (not isinstance(request['reference'], str)
+                or not request['reference']):
+            raise PlacedCheckpointError(
+                'palace cave request reference is empty')
+        if (not isinstance(request['stage_reference'], str)
+                or not request['stage_reference']):
+            raise PlacedCheckpointError(
+                'palace cave request stage_reference is empty')
+        rows.append({'command_id': request['command_id'],
+                     'reference': request['reference'],
+                     'stage_reference': request['stage_reference']})
+    if rows != list(PALACE_CAVE_REQUESTS):
+        raise PlacedCheckpointError(
+            'palace cave requests are not the exact ordered P251 pair')
+    return rows
+
+
+def palace_cave_walk_state(committed, owner, ledger, requests):
+    block = palace_cave_committed_block(committed)
+    rows = _palace_cave_requests_block(requests)
+    _paid_l10_pair(owner, ledger)
+    return block, rows, dict(ledger or {})
+
+
+def _palace_cave_identity_block(identity):
+    block = _journey_identity_block(identity)
+    entry = dict(block['entry_point'])
+    if (entry.get('target_level', '').casefold() != 'l21_2'
+            or entry.get('source_level', '').casefold() != 'l10_2_1'
+            or entry.get('script_name') != 'tg_exit_L21_2.scr'
+            or entry.get('name') != 'L21_2_e_L10_2_1'
+            or entry.get('x') != 325 or entry.get('y') != 322
+            or entry.get('direction') != 0
+            or block.get('level', '').casefold() != 'l21_2'
+            or block.get('target') != [325, 322]):
+        raise PlacedCheckpointError(
+            'palace cave checkpoint identity is not the reached cave entry')
+    entry['target_level'] = 'L21_2'
+    block['entry_point'] = entry
+    return block
+
+
+def _palace_cave_origin_block(origin):
+    block = _journey_walk_origin_block(origin, L10_5_ORIGIN)
+    if block['level'].casefold() != 'l10_1' or block['target'] != [210, 125]:
+        raise PlacedCheckpointError(
+            'palace cave checkpoint origin is not the Commander l10_1 start')
+    return block
+
+
+def _palace_cave_walker_block(walker):
+    if not isinstance(walker, dict):
+        raise PlacedCheckpointError('palace cave walker must be an object')
+    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    if (str(walker['level']).casefold() != 'l21_2'
+            or list(walker['target']) != [325, 322]
+            or not isinstance(walker['start'], (list, tuple))
+            or len(walker['start']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool)
+                       and v >= 0 for v in walker['start'])):
+        raise PlacedCheckpointError(
+            'palace cave walker identity is not the cave destination')
+    x = _u32(walker['x'], 'palace cave walker x')
+    y = _u32(walker['y'], 'palace cave walker y')
+    if _u32(walker['step'], 'palace cave walker step') != 12:
+        raise PlacedCheckpointError('palace cave walker step must be 12')
+    return {'level': 'l21_2', 'target': [325, 322],
+            'start': [int(walker['start'][0]), int(walker['start'][1])],
+            'x': x, 'y': y, 'step': 12}
+
+
+def encode_palace_cave_walk_checkpoint(identity, committed, owner, walker,
+                                       origin, requests, resource_blobs,
+                                       session_values, evaluation_digest,
+                                       items_pak, sdb_pak, script_owners=None):
+    script_owners = _script_owners_block(script_owners or {}, sdb_pak)
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('committed overrides must be an object')
+    committed_block, request_block, script_owners = palace_cave_walk_state(
+        committed, owner, script_owners, requests)
+    document = {
+        'schema': PALACE_CAVE_WALK_SCHEMA,
+        'profile': PALACE_CAVE_WALK_PROFILE,
+        'boundary': 'closed',
+        'identity': _palace_cave_identity_block(identity),
+        'origin': _palace_cave_origin_block(origin),
+        'committed': committed_block,
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': script_owners,
+        'requests': request_block,
+        'walker': _palace_cave_walker_block(walker),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_palace_cave_walk_identity(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'walker'), 'checkpoint')
+    if (document['schema'] != PALACE_CAVE_WALK_SCHEMA
+            or document['profile'] != PALACE_CAVE_WALK_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a palace cave request document')
+    return {'identity': _palace_cave_identity_block(document['identity']),
+            'origin': _palace_cave_origin_block(document['origin']),
+            'walker': _palace_cave_walker_block(document['walker'])}
+
+
+def decode_palace_cave_walk_checkpoint(payload, expected_identity,
+                                       resource_blobs, expected_session,
+                                       evaluation_digest, items_pak, sdb_pak):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'walker'), 'checkpoint')
+    if (document['schema'] != PALACE_CAVE_WALK_SCHEMA
+            or document['profile'] != PALACE_CAVE_WALK_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a palace cave request document')
+    if document['identity'] != _palace_cave_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'palace cave identity does not match the authored cave edge')
+    _palace_cave_origin_block(document['origin'])
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'palace cave evaluation snapshot does not match the packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'palace cave resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'palace cave session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'palace cave session %r does not match this session' % key)
+    committed = _owner_committed_block(document['committed'])
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    script_owners = _decode_script_owners_block(
+        document['script_owners'], sdb_pak)
+    committed, requests, script_owners = palace_cave_walk_state(
+        committed, owner, script_owners, document['requests'])
+    walker = _palace_cave_walker_block(document['walker'])
+    origin = _palace_cave_origin_block(document['origin'])
+    return committed, owner, script_owners, requests, walker, origin
+
+
+def save_palace_cave_walk_checkpoint(path, identity, committed, owner, walker,
+                                     origin, requests, resource_blobs,
+                                     session_values, evaluation_digest,
+                                     items_pak, sdb_pak, script_owners=None):
+    path = resolve_path(path)
+    payload = encode_palace_cave_walk_checkpoint(
+        identity, committed, owner, walker, origin, requests, resource_blobs,
         session_values, evaluation_digest, items_pak, sdb_pak,
         script_owners=script_owners)
     return _atomic_write(path, payload)

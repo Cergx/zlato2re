@@ -726,6 +726,8 @@ class PlacedSession:
     ORDERED_JOURNEY_POINT = {'level': 'l2_1', 'target': (233, 155),
                              'area_key': 'RL_5'}
     GUARDIAN_PROFILE = {'level': 'l93_4', 'target': (103, 122), 'area_key': 'RL_5'}
+    PALACE_CAVE_PROFILE = {'level': 'l21_2', 'target': (325, 322),
+                           'area_key': 'RL_5'}
     OWNER_PROFILE = {'level': 'l10_1', 'target': (210, 125), 'area_key': 'RL_5'}
     P551_PROFILE = {'level': 'l10_1_4', 'target': (29, 40), 'area_key': 'RL_5'}
     SCALAR_RETURN_PROFILE = {'level': 'l2_1', 'target': (233, 155),
@@ -1094,6 +1096,25 @@ class PlacedSession:
                     and self.entry_point.get('name') == 'L1_1_e_L1_2'
                     and self.committed.get('CryindgGuard_povtor') == 3.0):
                 return 'guardian_walk'
+            palace_entry = placed_checkpoint.PALACE_CAVE_ENTRY
+            if (self.level.casefold() == 'l21_2'
+                    and tuple(self.target) == (325, 322)
+                    and self.entry_point.get('name') == palace_entry['name']
+                    and self.entry_point.get('x') == palace_entry['x']
+                    and self.entry_point.get('y') == palace_entry['y']
+                    and self.entry_point.get('direction')
+                    == palace_entry['direction']
+                    and self.entry_point.get('source_level', '').casefold()
+                    == palace_entry['source_level']
+                    and self.entry_point.get('script_name')
+                    == palace_entry['script_name']
+                    and self.entry_point.get('target_level', '').casefold()
+                    == palace_entry['target_level'].casefold()):
+                if require_owner and (self.hero_owner is None
+                                      or not self.hero_owner.current_owner.items):
+                    raise PlacedSessionRefused(
+                        'no earned calculated Hero owner is available to save')
+                return 'palace_cave'
             if (self.level == 'l10_2'
                     and self.entry_point.get('name') == 'L10_2_e_L10_1'
                     and self.hero_owner is not None):

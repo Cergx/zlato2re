@@ -5,7 +5,12 @@
     "id": "RE-C348-to-RE-C349",
     "receipt": "reviews/transitions/RE-C348-to-RE-C349.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C349",
+    "reason": "C349 r1 iteration2235 completed: schema23 palace-cave save/held-load/fresh-resume preserves walked XY and earned P251 requests; wrong-entry/reordered refusals; both restore paths play the return and P251 close/reopen; 129 tests OK. Early review on achieved outcome.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

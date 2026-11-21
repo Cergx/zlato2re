@@ -154,6 +154,33 @@ class PlacedTerminalSession(PlacedSession):
             return
         self.calculated_quests, self.calculated_diary, self.calculated_diary_rows = prepared
 
+    def checkpoint_info(self, path=None):
+        selected = self.checkpoint_path if path is None else path
+        if selected is None:
+            return super().checkpoint_info(path)
+        payload = placed_checkpoint.read_payload(selected)
+        if (placed_checkpoint.document_profile(payload)
+                != placed_checkpoint.PALACE_CAVE_WALK_PROFILE):
+            return super().checkpoint_info(path)
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot inspect a checkpoint while a page is open; dismiss or '
+                'answer it first')
+        stored = placed_checkpoint.read_palace_cave_walk_identity(payload)
+        identity = self._journey_walk_identity(stored['identity'])
+        items, sdb = self._owner_paks()
+        blobs = self.journey_walk_resource_blobs(identity)
+        blobs.update(self.cave_return_paid_resource_blobs())
+        committed, owner, script_owners, requests, walker, _origin = (
+            placed_checkpoint.decode_palace_cave_walk_checkpoint(
+                payload, identity, blobs, self.session_values(),
+                self.owner_evaluation_digest(), items, sdb))
+        return {'path': str(placed_checkpoint.resolve_path(selected)),
+                'payload': payload, 'document': json.loads(payload),
+                'committed': committed, 'owner': owner,
+                'script_owners': script_owners, 'requests': requests,
+                'walker': walker, 'profile': 'palace_cave'}
+
     def resume(self, *args, **kwargs):
         self._loaded_farewell = False
         result = super().resume(*args, **kwargs)
@@ -977,6 +1004,39 @@ class PlacedTerminalSession(PlacedSession):
                          'progress is unchanged.')
             print('\n'.join(lines), file=stream)
             return
+        if info.get('profile') == 'palace_cave':
+            walker = info['walker']
+            lines.extend([
+                '  saved walker (SAVED, NOT LIVE): level=%s target=%s '
+                'origin=%s xy=%s,%s step=%s'
+                % (walker['level'], walker['target'], walker['start'],
+                   walker['x'], walker['y'], walker['step']),
+                '  saved ordered requests (stored order, NOT executed):',
+            ])
+            for ordinal, row in enumerate(info['requests'], 1):
+                command_id = row['command_id']
+                lines.append(
+                    '    [%d] command_id=0x%08x name=%s reference=%s '
+                    'stage_reference=%s'
+                    % (ordinal, command_id,
+                       QUEST_REQUEST_NAMES.get(command_id, 'unknown'),
+                       row['reference'], row['stage_reference']))
+            lines.append('  saved committed (deterministic order):')
+            for name, value in sorted(info['committed'].items()):
+                lines.append('    %s=%g' % (name, value))
+            owner = info['owner']
+            lines.append('  saved owner rows (document order):')
+            for row in owner.current_owner.items:
+                lines.append('    reference=%s amount=%s'
+                             % (row.item_reference, row.amount))
+            lines.append('  saved script ledger: %s'
+                         % (info['script_owners'],))
+            lines.append('  SAVED inspection only: no owner/overrides/walker/'
+                         'requests installed, path not adopted, resumed not '
+                         'set, page not opened or retired, file not written; '
+                         'live progress is unchanged.')
+            print('\n'.join(lines), file=stream)
+            return
         if info.get('profile') in ('walker_owner', 'walker_companion'):
             walker = info['walker']
             lines.extend([
@@ -1158,8 +1218,9 @@ class PlacedTerminalSession(PlacedSession):
               'PORT_ONLY Player step (optional count 1..256), status prints player cell/nearest, and open '
               'resolves only the nearest packaged speaker from live player XY. '
               'Remote speaker selection and travel refuse in walk mode; save '
-              'requires the closed commander, the journey P552 end, or the closed '
-              'Zemfira companion boundary within reach, and load re-enters a '
+              'requires the closed commander, the journey P552 end, the closed '
+              'Zemfira companion boundary within reach, or the reached palace '
+              'cave with the ordered P251 requests, and load re-enters a '
               'resumed journey at its packaged entry with no page (a companion '
               'document keeps the live walker and opens no page); restart returns to the declared start without opening a page.', file=stream)
 
@@ -2236,6 +2297,149 @@ class PlacedTerminalSession(PlacedSession):
         self.committed = committed
         self.script_owners = dict(script_owners)
         self.quest_requests = []
+        self.calculated_quests = None
+        self.calculated_diary = None
+        self.calculated_diary_rows = ()
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        from interaction import DialoguePresentation
+        from placed_session import DialogueDelivery
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        self.invocation_identity = {
+            'level': stored_origin['level'],
+            'target': tuple(stored_origin['target']),
+            'area_key': stored_origin['area_key'],
+            'seed': stored_origin['seed']}
+        self._journey_origin_start = tuple(stored_origin['start'])
+        return committed
+
+    def walk_save_palace_cave_position(self, target):
+        """Save the walked palace-origin cave visit with the P251 requests."""
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused(
+                'palace cave save requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot save while a page is open; dismiss it first')
+        entry = self.entry_point or {}
+        if (self.level.casefold() != 'l21_2'
+                or tuple(self.target) != (325, 322)
+                or entry.get('name') != 'L21_2_e_L10_2_1'
+                or entry.get('x') != 325 or entry.get('y') != 322
+                or entry.get('direction') != 0
+                or entry.get('source_level', '').casefold() != 'l10_2_1'
+                or entry.get('script_name') != 'tg_exit_L21_2.scr'
+                or entry.get('target_level', '').casefold() != 'l21_2'):
+            raise PlacedSessionRefused(
+                'the palace cave save requires L21_2_e_L10_2_1 at the '
+                'exact cave destination')
+        if self.hero_owner is None:
+            raise PlacedSessionRefused(
+                'the palace cave save needs the earned Hero owner')
+        if getattr(self, 'calculated_quests', None) is not None:
+            raise PlacedSessionRefused(
+                'the palace cave checkpoint cannot carry installed quests')
+        if getattr(self, 'calculated_diary', None) is not None:
+            raise PlacedSessionRefused(
+                'the palace cave checkpoint cannot carry a calculated diary')
+        try:
+            placed_checkpoint.palace_cave_walk_state(
+                self.committed, self.hero_owner, self.script_owners,
+                self.quest_requests)
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(str(exc)) from exc
+        x, y = self.walker.x, self.walker.y
+        if (x < 0 or y < 0 or x >= self.walk_scene.width
+                or y >= self.walk_scene.height):
+            raise PlacedSessionRefused(
+                'the live palace cave walker position is outside the frame')
+        if self.walker.blocked(x, y):
+            raise PlacedSessionRefused(
+                'the live palace cave walker position is blocked')
+        identity = dict(self.identity())
+        identity['target'] = [325, 322]
+        identity['entry_point'] = dict(entry)
+        origin = self.journey_walk_origin()
+        walker = {'level': 'l21_2', 'target': [325, 322],
+                  'start': list(origin['start']), 'x': x, 'y': y, 'step': 12}
+        items, sdb = self._owner_paks()
+        blobs = self.journey_walk_resource_blobs(identity)
+        blobs.update(self.cave_return_paid_resource_blobs())
+        return placed_checkpoint.save_palace_cave_walk_checkpoint(
+            target, identity, self.committed, self.hero_owner, walker,
+            origin, self.quest_requests, blobs, self.session_values(),
+            self.owner_evaluation_digest(), items, sdb,
+            script_owners=self.script_owners)
+
+    def walk_load_palace_cave_position(self, path, payload=None, startup=False):
+        """Install the saved walked palace cave XY and ordered P251 requests."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
+        if placed_checkpoint.document_profile(payload) != (
+                placed_checkpoint.PALACE_CAVE_WALK_PROFILE):
+            raise PlacedSessionRefused(
+                'checkpoint is not the palace cave request profile')
+        stored = placed_checkpoint.read_palace_cave_walk_identity(payload)
+        identity = self._journey_walk_identity(stored['identity'])
+        at_cave = (self.level.casefold() == 'l21_2'
+                   and self.entry_point is not None
+                   and self.entry_point.get('name') == 'L21_2_e_L10_2_1')
+        fresh = (self.level.casefold() == 'l21_2'
+                 and tuple(self.target) == (325, 322)
+                 and self.entry_point is None)
+        if not (at_cave or fresh):
+            raise PlacedSessionRefused(
+                'the palace cave checkpoint matches neither the reached cave '
+                'nor a fresh cave launch')
+        items, sdb = self._owner_paks()
+        blobs = self.journey_walk_resource_blobs(identity)
+        blobs.update(self.cave_return_paid_resource_blobs())
+        try:
+            committed, owner, script_owners, requests, walker, stored_origin = (
+                placed_checkpoint.decode_palace_cave_walk_checkpoint(
+                    payload, identity, blobs, self.session_values(),
+                    self.owner_evaluation_digest(), items, sdb))
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(
+                'palace cave checkpoint refused: %s' % exc) from exc
+        x, y = walker['x'], walker['y']
+        from scene_render import Player as _Player, load_scene
+        if at_cave:
+            scene = self.walk_scene
+        else:
+            scene = load_scene(self.levels, 'l21_2', self.levels,
+                               self.scripts, None)
+        prepared = _Player(scene, x, y)
+        if prepared.blocked(x, y):
+            raise PlacedSessionRefused(
+                'checkpoint palace cave walker position is blocked or outside '
+                'the frame')
+        origin_scene = getattr(self, 'walk_origin_scene', None)
+        if origin_scene is None:
+            origin_scene = load_scene(self.levels, 'l10_1', self.levels,
+                                      self.scripts, None)
+        self.level = 'l21_2'
+        self.target = [325, 322]
+        self.area_key = identity['area_key']
+        self.entry_point = dict(identity['entry_point'])
+        self.walk_mode = True
+        self.walk_scene = scene
+        self.walker = prepared
+        self.walk_origin_scene = origin_scene
+        self.walk_start = [int(value) for value in stored_origin['start']]
+        self.hero_owner = owner
+        self.committed = committed
+        self.script_owners = dict(script_owners)
+        self.quest_requests = [dict(request) for request in requests]
         self.calculated_quests = None
         self.calculated_diary = None
         self.calculated_diary_rows = ()
@@ -3382,34 +3586,42 @@ class PlacedTerminalSession(PlacedSession):
                         continue
                 try:
                     if getattr(self, 'walk_mode', False):
-                        self.walk_require_save_context()
-                        if self._checkpoint_profile(require_owner=True) == 'owner':
-                            size = self.walk_save_position(target)
+                        profile = self._checkpoint_profile(require_owner=True)
+                        if profile == 'palace_cave':
+                            size = self.walk_save_palace_cave_position(target)
                             self.checkpoint_path = str(target)
                             saved = {'path': str(target), 'bytes': size,
                                      'committed': dict(self.committed),
-                                     'profile': 'walker_owner'}
-                        elif self._checkpoint_profile(require_owner=True) == 'farewell':
-                            size = self.walk_save_position(target)
-                            self.checkpoint_path = str(target)
-                            saved = {'path': str(target), 'bytes': size,
-                                     'committed': dict(self.committed),
-                                     'profile': 'farewell_walk'}
-                        elif self._checkpoint_profile(require_owner=True) == 'journey':
-                            size = self.walk_save_position(target)
-                            self.checkpoint_path = str(target)
-                            saved = {'path': str(target), 'bytes': size,
-                                     'committed': dict(self.committed),
-                                     'profile': 'journey_walk'}
-                        elif (self.walk_companion_context() is not None
-                              and self._checkpoint_profile(require_owner=True) == 'companion'):
-                            size = self.walk_save_companion_position(target)
-                            self.checkpoint_path = str(target)
-                            saved = {'path': str(target), 'bytes': size,
-                                     'committed': dict(self.committed),
-                                     'profile': 'walker_companion'}
+                                     'profile': 'palace_cave_walk'}
                         else:
-                            saved = self.save(target)
+                            self.walk_require_save_context()
+                            if profile == 'owner':
+                                size = self.walk_save_position(target)
+                                self.checkpoint_path = str(target)
+                                saved = {'path': str(target), 'bytes': size,
+                                         'committed': dict(self.committed),
+                                         'profile': 'walker_owner'}
+                            elif profile == 'farewell':
+                                size = self.walk_save_position(target)
+                                self.checkpoint_path = str(target)
+                                saved = {'path': str(target), 'bytes': size,
+                                         'committed': dict(self.committed),
+                                         'profile': 'farewell_walk'}
+                            elif profile == 'journey':
+                                size = self.walk_save_position(target)
+                                self.checkpoint_path = str(target)
+                                saved = {'path': str(target), 'bytes': size,
+                                         'committed': dict(self.committed),
+                                         'profile': 'journey_walk'}
+                            elif (self.walk_companion_context() is not None
+                                  and profile == 'companion'):
+                                size = self.walk_save_companion_position(target)
+                                self.checkpoint_path = str(target)
+                                saved = {'path': str(target), 'bytes': size,
+                                         'committed': dict(self.committed),
+                                         'profile': 'walker_companion'}
+                            else:
+                                saved = self.save(target)
                     else:
                         saved = self.save(target)
                 except (PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError,
@@ -3438,7 +3650,8 @@ class PlacedTerminalSession(PlacedSession):
                         if (hinted not in (
                                 placed_checkpoint.WALKER_COMPANION_PROFILE,
                                 placed_checkpoint.FAREWELL_WALK_PROFILE,
-                                placed_checkpoint.JOURNEY_WALK_PROFILE)
+                                placed_checkpoint.JOURNEY_WALK_PROFILE,
+                                placed_checkpoint.PALACE_CAVE_WALK_PROFILE)
                                 and self.walk_companion_context() is None):
                             self.walk_require_commander('load')
                     profile = placed_checkpoint.document_profile(
@@ -3468,6 +3681,11 @@ class PlacedTerminalSession(PlacedSession):
                             raise PlacedSessionRefused(
                                 'the guardian walker profile requires --walk')
                         committed = self.walk_load_guardian_position(path)
+                    elif profile == placed_checkpoint.PALACE_CAVE_WALK_PROFILE:
+                        if not getattr(self, 'walk_mode', False):
+                            raise PlacedSessionRefused(
+                                'the palace cave request profile requires --walk')
+                        committed = self.walk_load_palace_cave_position(path)
                     else:
                         committed = self.resume(
                             path, preparation=(self.prepare_walk_geometry
@@ -3914,6 +4132,9 @@ def main(argv=None):
                 stored = placed_checkpoint.read_guardian_walk_identity(payload)['identity']
             elif profile == placed_checkpoint.RETURNED_JOURNEY_PROFILE:
                 stored = placed_checkpoint.read_returned_journey_identity(payload)['identity']
+            elif profile == placed_checkpoint.PALACE_CAVE_WALK_PROFILE:
+                stored = placed_checkpoint.read_palace_cave_walk_identity(
+                    payload)['identity']
             else:
                 stored = None
             if stored is not None:
@@ -3927,7 +4148,8 @@ def main(argv=None):
             payload = placed_checkpoint.read_payload(args.resume_checkpoint)
             profile = placed_checkpoint.document_profile(payload)
             if profile in (placed_checkpoint.FAREWELL_WALK_PROFILE,
-                           placed_checkpoint.JOURNEY_WALK_PROFILE):
+                           placed_checkpoint.JOURNEY_WALK_PROFILE,
+                           placed_checkpoint.PALACE_CAVE_WALK_PROFILE):
                 adopted = None
             elif profile == placed_checkpoint.WALKER_COMPANION_PROFILE:
                 adopted = placed_checkpoint.read_walker_companion_position(payload)
@@ -3957,29 +4179,34 @@ def main(argv=None):
                                   placed_checkpoint.FAREWELL_WALK_PROFILE,
                                   placed_checkpoint.JOURNEY_WALK_PROFILE,
                                   placed_checkpoint.GUARDIAN_WALK_PROFILE,
-                                  placed_checkpoint.RETURNED_JOURNEY_PROFILE))
+                                  placed_checkpoint.RETURNED_JOURNEY_PROFILE,
+                                  placed_checkpoint.PALACE_CAVE_WALK_PROFILE))
             if walker_profile:
                 if not args.walk:
                     raise PlacedSessionRefused(
                         'the walker-position profile requires --walk')
-                if placed_checkpoint.document_profile(payload) in (
-                        placed_checkpoint.JOURNEY_WALK_PROFILE,
-                        placed_checkpoint.GUARDIAN_WALK_PROFILE,
-                        placed_checkpoint.RETURNED_JOURNEY_PROFILE):
-                    session.walk_adopt_journey_entry(args.resume_checkpoint)
-                session.walk_enable()
                 profile = placed_checkpoint.document_profile(payload)
-                if profile == placed_checkpoint.WALKER_COMPANION_PROFILE:
-                    session.walk_load_companion_position(args.resume_checkpoint, startup=True)
-                elif profile == placed_checkpoint.JOURNEY_WALK_PROFILE:
-                    session.walk_load_journey_position(args.resume_checkpoint)
-                elif profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:
-                    session.walk_load_guardian_position(args.resume_checkpoint)
-                elif profile == placed_checkpoint.RETURNED_JOURNEY_PROFILE:
-                    session.walk_load_returned_journey_position(
-                        args.resume_checkpoint)
+                if profile == placed_checkpoint.PALACE_CAVE_WALK_PROFILE:
+                    session.walk_load_palace_cave_position(
+                        args.resume_checkpoint, startup=True)
                 else:
-                    session.walk_load_position(args.resume_checkpoint)
+                    if profile in (
+                            placed_checkpoint.JOURNEY_WALK_PROFILE,
+                            placed_checkpoint.GUARDIAN_WALK_PROFILE,
+                            placed_checkpoint.RETURNED_JOURNEY_PROFILE):
+                        session.walk_adopt_journey_entry(args.resume_checkpoint)
+                    session.walk_enable()
+                    if profile == placed_checkpoint.WALKER_COMPANION_PROFILE:
+                        session.walk_load_companion_position(args.resume_checkpoint, startup=True)
+                    elif profile == placed_checkpoint.JOURNEY_WALK_PROFILE:
+                        session.walk_load_journey_position(args.resume_checkpoint)
+                    elif profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:
+                        session.walk_load_guardian_position(args.resume_checkpoint)
+                    elif profile == placed_checkpoint.RETURNED_JOURNEY_PROFILE:
+                        session.walk_load_returned_journey_position(
+                            args.resume_checkpoint)
+                    else:
+                        session.walk_load_position(args.resume_checkpoint)
                 resumed_walk = True
             else:
                 session.resume(
@@ -3996,7 +4223,8 @@ def main(argv=None):
             # invocation from the strict resumed placement, before auto-open.
             # A journey document instead keeps its stored l1_3 Restart origin.
             journey = (args.walk and placed_checkpoint.document_profile(payload)
-                       == placed_checkpoint.JOURNEY_WALK_PROFILE)
+                       in (placed_checkpoint.JOURNEY_WALK_PROFILE,
+                           placed_checkpoint.PALACE_CAVE_WALK_PROFILE))
             if not journey:
                 session.adopt_resumed_invocation()
     if args.walk and not resumed_walk:

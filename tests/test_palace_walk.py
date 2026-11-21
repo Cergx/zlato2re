@@ -1210,5 +1210,235 @@ class TestPalaceWalk(unittest.TestCase):
             stream.write('\n')
 
 
+    def test_palace_cave_checkpoint_cli(self):
+        import subprocess
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2235-c349')
+        os.makedirs(out_dir, exist_ok=True)
+        saved_path = os.path.join(out_dir, 'c349-palace-cave.journey')
+        wrong_entry = os.path.join(out_dir, 'c349-wrong-entry.journey')
+        reordered = os.path.join(out_dir, 'c349-reordered.journey')
+        for path in (saved_path, wrong_entry, reordered):
+            if os.path.exists(path):
+                os.remove(path)
+
+        def identities(output):
+            rows = []
+            for line in output.splitlines():
+                marker = '{"identity"'
+                if marker in line:
+                    rows.append(json.loads(line[line.index(marker):]))
+            return rows
+
+        def run(commands, paid=True):
+            argv = [sys.executable, '-m', 'replay.placed_terminal', '--walk']
+            if paid:
+                argv.extend(['--resume-checkpoint', paid_path])
+            return subprocess.run(
+                argv, cwd=ROOT, input='\n'.join(commands) + '\n',
+                capture_output=True, text=True, timeout=300)
+
+        setup = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King', 'open',
+            'choose 1', 'choose 1', 'choose 2', 'choose 1',
+            'choose 1', 'choose 2', 'choose 1', 'choose 1',
+            'exit-select tg_exit_L21_2.scr 417 1644',
+            'walk 0 1 1', 'save ' + saved_path, 'quit',
+        ]
+        setup_run = run(setup)
+        self.assertEqual(setup_run.returncode, 0, setup_run.stderr)
+        self.assertIn('Saved ', setup_run.stdout)
+        with open(saved_path, 'rb') as stream:
+            saved_bytes = stream.read()
+        saved_sha = hashlib.sha256(saved_bytes).hexdigest()
+        document = json.loads(saved_bytes)
+        self.assertEqual(document['schema'], 23)
+        self.assertEqual(document['profile'],
+                         'calculated-placed-palace-cave-request-walk-closed-progress-v1')
+        self.assertEqual(document['walker']['x'], 3906)
+        self.assertEqual(document['walker']['y'], 2914)
+
+        wrong = json.loads(saved_bytes)
+        wrong['identity']['entry_point']['name'] = 'L21_2_e_L10_5'
+        with open(wrong_entry, 'w', encoding='utf-8') as stream:
+            json.dump(wrong, stream, sort_keys=True, ensure_ascii=False)
+        bad = json.loads(saved_bytes)
+        bad['requests'] = list(reversed(bad['requests']))
+        with open(reordered, 'w', encoding='utf-8') as stream:
+            json.dump(bad, stream, sort_keys=True, ensure_ascii=False)
+        with open(wrong_entry, 'rb') as stream:
+            wrong_sha = hashlib.sha256(stream.read()).hexdigest()
+        with open(reordered, 'rb') as stream:
+            reordered_sha = hashlib.sha256(stream.read()).hexdigest()
+
+        commands = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King', 'open',
+            'choose 1', 'choose 1', 'choose 2', 'choose 1',
+            'choose 1', 'choose 2', 'choose 1', 'choose 1',
+            'exit-select tg_exit_L21_2.scr 417 1644',
+            'walk 0 1 1', 'save ' + saved_path, 'inspect',
+            'walk 0 -1 1', 'inspect',
+            'load ' + wrong_entry, 'inspect',
+            'load ' + reordered, 'inspect',
+            'load ' + saved_path, 'inspect',
+            'exit-select tg_exit_L10_5.scr 1125 3128',
+            'exit-select tg_exit_L10_1.scr 1138 1179', 'inspect',
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King', 'open', 'inspect',
+            'choose 1', 'choose 1', 'inspect',
+            'open', 'inspect', 'quit',
+        ]
+        held = run(commands)
+        self.assertEqual(held.returncode, 0, held.stderr)
+        self.assertIn(
+            'Refused: palace cave checkpoint identity is not the reached '
+            'cave entry; state unchanged.', held.stdout)
+        self.assertIn(
+            'Refused: palace cave checkpoint refused: palace cave requests '
+            'are not the exact ordered P251 pair; state unchanged.',
+            held.stdout)
+        states = identities(held.stdout)
+        self.assertEqual(len(states), 9)
+        exact = {
+            'L06_MarvCapital_s1_GetAmulet': 41.0,
+            'L12_Colonel_povtor': 2.0,
+            'L13_female1_povtor': 1.0,
+        }
+        requests = [
+            {'command_id': 0x07000001, 'reference': 'never',
+             'stage_reference': 'never_8'},
+            {'command_id': 0x07000003, 'reference': 'never',
+             'stage_reference': 'never_7'},
+        ]
+        for state in states[:5]:
+            self.assertEqual(state['committed_overrides'], exact)
+            self.assertEqual(state['quest_requests'], requests)
+        self.assertEqual([states[0]['walker']['x'],
+                          states[0]['walker']['y']], [3906, 2914])
+        self.assertEqual([states[1]['walker']['x'],
+                          states[1]['walker']['y']], [3906, 2902])
+        self.assertEqual([states[2]['walker']['x'],
+                          states[2]['walker']['y']], [3906, 2902])
+        self.assertEqual([states[3]['walker']['x'],
+                          states[3]['walker']['y']], [3906, 2902])
+        self.assertEqual([states[4]['walker']['x'],
+                          states[4]['walker']['y']], [3906, 2914])
+        self.assertEqual(states[5]['identity']['level'], 'l10_1')
+        self.assertEqual(states[5]['committed_overrides'], exact)
+        self.assertEqual(states[6]['page'], 13503)
+        self.assertEqual(states[6]['committed_overrides'], exact)
+        closed, reopened = states[7], states[8]
+        self.assertEqual(closed['committed_overrides'], dict(
+            exact, L11_Turbern_King_povtor=2.0))
+        self.assertEqual(closed['quest_requests'], requests)
+        self.assertEqual(reopened['page'], 13510)
+        self.assertEqual(reopened['committed_overrides'],
+                         closed['committed_overrides'])
+        self.assertEqual(reopened['replies'], [13508, 12873])
+        self.assertEqual(
+            sorted((row['item_reference'], row['amount'])
+                   for row in closed['current_owner']['items']),
+            [(532, 1), (812, 995)])
+        self.assertEqual(closed['script_owners'], {
+            'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+        with open(saved_path, 'rb') as stream:
+            self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                             saved_sha)
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        # The fresh child must consume the saved document itself.
+        fresh = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', saved_path],
+            cwd=ROOT,
+            input=('\n'.join([
+                'checkpoint-info ' + saved_path,
+                'inspect',
+                'exit-select tg_exit_L10_5.scr 1125 3128',
+                'exit-select tg_exit_L10_1.scr 1138 1179',
+                'travel l10_2 tg_exit_L10_2.scr',
+                'exit-select tg_exit_L10_2_1.scr 426 472',
+                'go L10_2_1.P251_King', 'open', 'inspect',
+                'choose 1', 'choose 1', 'inspect',
+                'open', 'inspect', 'quit']) + '\n'),
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(fresh.returncode, 0, fresh.stderr)
+        self.assertIn('schema: 23; profile: '
+                      'calculated-placed-palace-cave-request-walk-closed-'
+                      'progress-v1', fresh.stdout)
+        self.assertIn('xy=3906,2914', fresh.stdout)
+        self.assertIn('name=RS_StageEnable reference=never '
+                      'stage_reference=never_8', fresh.stdout)
+        fresh_states = identities(fresh.stdout)
+        self.assertEqual(len(fresh_states), 4)
+        self.assertEqual([fresh_states[0]['walker']['x'],
+                          fresh_states[0]['walker']['y']], [3906, 2914])
+        self.assertEqual(fresh_states[0]['committed_overrides'], exact)
+        self.assertEqual(fresh_states[0]['quest_requests'], requests)
+        self.assertEqual(fresh_states[1]['page'], 13503)
+        self.assertEqual(fresh_states[1]['committed_overrides'], exact)
+        self.assertEqual(fresh_states[2]['committed_overrides'], dict(
+            exact, L11_Turbern_King_povtor=2.0))
+        self.assertEqual(fresh_states[2]['quest_requests'], requests)
+        self.assertEqual(fresh_states[3]['page'], 13510)
+        self.assertEqual(fresh_states[3]['committed_overrides'],
+                         fresh_states[2]['committed_overrides'])
+        with open(saved_path, 'rb') as stream:
+            self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                             saved_sha)
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        with open(os.path.join(out_dir, 'c349-checkpoint.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'paid': {'path': paid_path,
+                         'sha256': hashlib.sha256(paid_bytes).hexdigest()},
+                'saved': {'path': saved_path, 'sha256': saved_sha,
+                          'bytes': len(saved_bytes), 'schema': 23,
+                          'walker': document['walker'],
+                          'committed': document['committed'],
+                          'requests': document['requests']},
+                'wrong_entry': {'path': wrong_entry, 'sha256': wrong_sha,
+                                'refusal': 'palace cave checkpoint identity '
+                                           'is not the reached cave entry'},
+                'reordered': {'path': reordered, 'sha256': reordered_sha,
+                              'refusal': 'palace cave requests are not the '
+                                         'exact ordered P251 pair'},
+                'held': {'levels': [state['identity']['level']
+                                    for state in states],
+                         'closed': closed['committed_overrides'],
+                         'reopened': reopened['page']},
+                'fresh': {'levels': [state['identity']['level']
+                                     for state in fresh_states],
+                          'saved_walker': fresh_states[0]['walker'],
+                          'closed': fresh_states[2]['committed_overrides'],
+                          'reopened': fresh_states[3]['page']},
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+        with open(os.path.join(out_dir, 'c349-cli.log'), 'w',
+                  encoding='utf-8', newline='') as stream:
+            stream.write(setup_run.stdout)
+            stream.write('\n=== held ===\n')
+            stream.write(held.stdout)
+            stream.write('\n=== fresh ===\n')
+            stream.write(fresh.stdout)
+
+
+
+
 if __name__ == '__main__':
     unittest.main()
