@@ -694,5 +694,157 @@ class TestPalaceWalk(unittest.TestCase):
             stream.write(output)
 
 
+    def test_konal_amulet_gate_requires_l06(self):
+        import placed_dialogue  # noqa: F401  (documents direct evaluator path)
+
+        level = placed_terminal.PlacedTerminalSession('l14_1', (139, 114))
+        base = level.select_speaker_by_id('L14.P569_Invisible_Mage')
+        self.assertEqual(base['phrase_key'], 16099)
+        self.assertEqual(base['reply_keys'], [16101, 777])
+        self.assertNotIn(16110, base['reply_keys'])
+        level.dismiss()
+
+        paid_stage = {'L06_MarvCapital_s1_GetAmulet': 41.0,
+                      'L11_Turbern_King_povtor': 2.0,
+                      'L12_Colonel_povtor': 2.0,
+                      'L13_female1_povtor': 1.0}
+        level.committed.update(paid_stage)
+        offered = level.select_speaker_by_id('L14.P569_Invisible_Mage')
+        self.assertEqual(offered['phrase_key'], 16099)
+        self.assertEqual(offered['reply_keys'], [16101, 777, 16110])
+        result = level.choose(16110)
+        self.assertEqual(result['phrase_key'], 634)
+        self.assertEqual(result['reply_keys'], [16112])
+        self.assertEqual(result['state_writes'],
+                         (('L06_MarvCapital_s1_GetAmulet', 42.0),))
+        self.assertEqual(result['deferred_commands'], (
+            {'command_id': 0x07000003, 'reference': 'never',
+             'stage_reference': 'never_8'},
+            {'command_id': 0x07000001, 'reference': 'never',
+             'stage_reference': 'never_9'}))
+        closed = level.choose(16112)
+        self.assertEqual(closed['kind'], 'closed_without_page')
+        self.assertEqual(level.committed['L06_MarvCapital_s1_GetAmulet'],
+                         42.0)
+        reopened = level.select_speaker_by_id('L14.P569_Invisible_Mage')
+        self.assertEqual(reopened['phrase_key'], 9947)
+        self.assertEqual(reopened['reply_keys'], [9948])
+        self.assertIn('оба реагента', reopened['lines'][0])
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2228-c347')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'konal-gate.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'placement': offered['position'],
+                'person': offered['person_id'],
+                'member': offered['dialogue_member'],
+                'base': {'page': base['phrase_key'],
+                         'replies': base['reply_keys']},
+                'with_l06_41': {'page': offered['phrase_key'],
+                                'replies': offered['reply_keys']},
+                'amulet_reply': {'selected': 16110,
+                                 'page': result['phrase_key'],
+                                 'replies': result['reply_keys'],
+                                 'writes': result['state_writes'],
+                                 'deferred': result['deferred_commands']},
+                'reopen': {'page': reopened['phrase_key'],
+                           'replies': reopened['reply_keys'],
+                           'line': reopened['lines'][0]},
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+
+    def test_audience_repeat_13508_and_no_vega_route_cli(self):
+        import subprocess
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+        commands = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King',
+            'open',
+            'choose 1', 'choose 1', 'choose 2', 'choose 1',
+            'choose 1', 'choose 2', 'choose 1', 'choose 1',
+            'open', 'choose 1', 'choose 1',
+            'open', 'choose 1',
+            'inspect', 'quest-requests', 'choose 1',
+            'open', 'inspect', 'dismiss',
+            'travel l14_1 tg_exit_GM.scr',
+            'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', paid_path],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        output = run.stdout
+        for line in (
+                'Page 13510 (L10_2_1.P251_King)',
+                'Choice 1 -> reply 13508.',
+                'Page 13509 (L10_2_1.P251_King)',
+                'Опять ерунда! Не приходи ко мне больше, пока не найдешь '
+                'чего-нибудь стоящее!',
+                'Choice 1 -> reply 12782.',
+                'Closed the conversation; committed '
+                'L11_Turbern_King_povtor=1.',
+                'Page 13503 (L10_2_1.P251_King)',
+                'Refused: walk mode supports only l10_1/l10_2/l2_1/l2_2_1/'
+                'l1_1/l1_2/l1_3 and the admitted l10_1 tg_exit_L10_5.scr, '
+                'l10_5/l21_2 and l10_2 tg_exit_L10_2_1.scr edges, not l14_1'):
+            self.assertIn(line, output)
+
+        inspected = []
+        for line in output.splitlines():
+            marker = '{"identity"'
+            if marker in line:
+                inspected.append(json.loads(line[line.index(marker):]))
+        self.assertEqual(len(inspected), 2)
+        repeat, reopened = inspected
+        self.assertEqual(repeat['page'], 13509)
+        self.assertEqual(repeat['committed_overrides'][
+            'L11_Turbern_King_povtor'], 2.0)
+        self.assertEqual(reopened['page'], 13503)
+        self.assertEqual(reopened['committed_overrides'][
+            'L11_Turbern_King_povtor'], 1.0)
+        self.assertEqual(repeat['script_owners'],
+                         {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+        self.assertEqual(repeat['quest_requests'], reopened['quest_requests'])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2228-c347')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c347-cli.log'), 'w',
+                  encoding='utf-8', newline='') as stream:
+            stream.write(output)
+        with open(os.path.join(out_dir, 'c347-repeat.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'paid': {'path': paid_path,
+                         'sha256': hashlib.sha256(paid_bytes).hexdigest()},
+                'commands': commands,
+                'repeat': {'page': repeat['page'],
+                           'replies': repeat['replies'],
+                           'committed': repeat['committed_overrides'],
+                           'requests': repeat['quest_requests'],
+                           'owner': sorted(
+                               [i['item_reference'], i['amount']]
+                               for i in repeat['current_owner']['items']),
+                           'ledger': repeat['script_owners']},
+                'reopened': {'page': reopened['page'],
+                             'replies': reopened['replies'],
+                             'committed': reopened['committed_overrides']},
+                'route_refusal': 'travel l14_1 tg_exit_GM.scr',
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+
+
 if __name__ == '__main__':
     unittest.main()

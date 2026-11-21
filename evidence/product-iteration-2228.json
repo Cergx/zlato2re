@@ -1,0 +1,46 @@
+{
+ "iteration": 2228,
+ "cycle_id": "RE-C347",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T12:47:50Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2228
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "files": [
+  "tests/test_palace_walk.py"
+ ],
+ "implementation": "No product code changed. Added ordinary-CLI repeat/route-refusal acceptance and a direct source-gated Konal probe.",
+ "observed": {
+  "repeat_control": "Ordinary paid2 CLI took offered13508 from page13510; page13509 emitted only reply12782; selecting12782 closed and wrote L11_Turbern_King_povtor=1.0; reopening returned page13503 [13504,13505]. This is a no-advance rejection, not the amulet advancement.",
+  "konal_gate": "Direct l14_1 probe: page16099 offers only[16101,777] with base state; adding the paid-stage L06=41 causes third offer16110. Selecting16110 emits page634, writes L06_MarvCapital_s1_GetAmulet=42.0, records StageComplete(never,never_8) then StageEnable(never,never_9), and closes; reopening P569 emits page9947 asking for both reagents (hydra iron and the King's nail clippings).",
+  "placement": "P569 is at l14_1 placement55,154, member scripts\\dialogs\\scen1\\l14.p569_invisible_mage.d569.age.cs; l14_1 has entry GM at14,202 and L14_1_e_L14_2 at118,17.",
+  "route_boundary": "From paid2/l10_2_1 the packaged loadarea exits are only L21_2 and L10_2; there is no globalmap exit on l10_2_1. Ordinary CLI travel l14_1 tg_exit_GM.scr refused: walk mode supports ... not l14_1. No source transition/entry from the palace to l14_1 GM or L14_1_e_L14_2 was bound, so the Konal gate was not consumed in the paid route.",
+  "paid_compare": "During the ordinary repeat, owner812x995+532x1, sole P543 MON_1_0_1=5 and the two ordered requests remained; only L11 changed. paid2 bytes matched before/after. The direct Konal probe used only L06/L11 overrides and does not claim paid owner consumption."
+ },
+ "artifact": {
+  "repeat": "runs/iteration2228-c347/c347-repeat.json",
+  "repeat_sha256": "0181cc6593064c1b1d24a9e54cfcf2ad1ad919f3737fa3d2a4ff12fde00eac46",
+  "cli_log": "runs/iteration2228-c347/c347-cli.log",
+  "cli_log_sha256": "74ce2a082154e946a1bbe624d5d23b0a04e86e016e8ebd611c516fa50ea0680e",
+  "konal_gate": "runs/iteration2228-c347/konal-gate.json",
+  "konal_gate_sha256": "b1d055ecddeb9abe9c28685102e40c041dc8031ba668a05a264cf386ca71bcca",
+  "source_bind": "runs/iteration2228-c347/source-bind.json",
+  "source_bind_sha256": "aeac0c95dc689be04b670e61a78cafd14cdf4dc6679d032990d02dfacc78a601",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "palace": "8 tests OK 27.225s",
+  "regression": "final101 tests OK 68.383s (palace, cscript subset, placed dialogue)"
+ },
+ "acceptance": {
+  "1": "Offered13508 was played in the ordinary paid2 CLI and retained as the no-advance control (page13509, L11 reset to1, reopen13503).",
+  "2": "The first distinct amulet gate was source-bound to P569 page16099 reply16110, gated by L06=41, producing L06=42 and reagent instructions. The required ordinary transition into l14_1 is absent: no l10_2_1 globalmap exit and the CLI refuses l14_1.",
+  "3": "No item transfer/exchange, amulet acquisition, quest installation, Konal/Vega consumer acceptance, forced page or direct area boot is claimed. paid2 bytes and paid owner/ledger/requests were preserved in the played route."
+ },
+ "limits": [
+  "PORT_ONLY. The Konal producer is placement/script/state-bound and directly probed with only L06/L11 overrides, not reached through an authored ordinary transition from paid2; reagent producers and the l14_1 global-map entry path remain unbound. No native/graphical parity; optimization UNMEASURED."
+ ]
+}
