@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C351",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2236,
+  "old_review_baseline": 2236,
+  "old_review_budget": 4,
+  "review_baseline": 2237,
+  "review_budget": 1,
+  "iteration_range": [2237, 2237],
+  "interval_iterations": [2237],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2237],
+  "outcomes": {"2237": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2237],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The writer and independent walking continuation work PORT_ONLY, but the run uses startup resume instead of the planned held paid2 Load and the desktop driver does not fail closed before effects. A single gated held-Load-to-Save route can reach the original outcome without replacing it.",
+  "review_path": "reviews/review-RE-C351-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C351/task-plan-r1.md", "sha256": "ab9e447fa1e56d2a723455a1897597fd5141c8b7b52b7155e8499aecbf3989a4"},
+    {"kind": "reports", "path": "reviews/archive/RE-C351/iteration-reports-r1.md", "sha256": "2a9a310434f29e4fce0b46451d8280e2dc2102142c12e8262e54f01ff16583ab"}
+  ]
+}

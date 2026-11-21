@@ -1,90 +1,85 @@
-<!-- re-plan {"cycle_id":"RE-C351","revision":1,"status":"active","type":"Graphical earned palace-cave checkpoint production","global_milestone":"G5","baseline_iteration":2236,"review_baseline":2236,"N":4,"latest_review":"reviews/review-RE-C350.md"} -->
+<!-- re-plan {"cycle_id":"RE-C352","revision":1,"status":"active","type":"Source-bound P55 merchant transaction","global_milestone":"G3","baseline_iteration":2238,"review_baseline":2238,"N":3,"latest_review":"reviews/review-RE-C351.md"} -->
 
-# RE-C351 r1 — Earn and save the palace-cave visit in Tk Journey
+# RE-C352 r1 — One source-bound purchase from P55
 
 ## Outcome and accounting
 
-Let a player take the restored paid Commander state through the actual Tk
-palace route, earn the King's request, walk into the cave and save there
-with `Save journey`. Use the existing exact schema23 writer and prove that
-the resulting file is playable in the ordinary walking reader. C349's CLI
-writer and C350's Tk readers are not a graphical producer. G5 stays PARTIAL.
-Cycle and review baseline 2236; N4, next 2237, review by 2240 before 2241.
-Hard maximum ten unique starts, including failed/interrupted work.
+From the reachable `l2_1` trader `L2_1.P55_Korchma_Trader1`, use the
+ordinary walking consumer to take the actual page 11654 offer 4293 and,
+if the reached source supports it, complete one purchase of one unit
+from that trader. Bind the real merchant stock, price/currency and
+commit path before changing ownership. If one of those joins cannot be
+established, the honest partial/blocked result is the **first reached
+unbound join** with a controlled boundary, not another preview.
 
-## Dependent work
+Cycle and review baseline 2238, N3: next 2239, review by 2241/before
+2242, hard maximum ten unique starts. The prior two begins were late:
+after live gates, observe `start_recorded` for
+`python tools/re_workflow.py begin --iteration 2239` before substantive
+work. Do the same for each later start; review/setup do not consume N.
 
-1. After verified C350 reporting and live continuation gates, record
-   `python tools/re_workflow.py begin --iteration 2237`. Start with the
-   earned `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey`
-   (SHA-256 `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`)
-   via the production `l10_1` Commander Journey launcher and its held
-   Load. It is schema22, not the schema23 document that the cycle must
-   produce. After Load the paid2 state has no P251 requests or `L06=41`.
-   Retain the ordinary widget-path first refusal or identify the first
-   real dependency if the starting path cannot reach Save yet.
-2. Reuse `exit_rows`, exact current-row Take and the ordinary actor
-   Go/reply controls. C348's `c348-cli.log` and `evidence/product-iteration-2234.json`
-   bind `tg_exit_L10_2.scr`, `tg_exit_L10_2_1.scr`, `L10_2_1.P251_King`,
-   the 13482→13498 branch, offered 13497→9015 and offered 13499
-   closing. They also bind `tg_exit_L21_2.scr`→`L21_2_e_L10_2_1`;
-   these are producer leads, not Tk acceptance. Consume actual widget
-   offers, don't seed or jump to the earned page. Fix only the exact
-   required path if an actual supported edge or P251 publication refuses.
-3. `input_play.py:journey_save` currently only dispatches the road-origin
-   cave to its specialized saver. Route the exact palace-origin context
-   to `PlacedTerminalSession.walk_save_palace_cave_position`; leave
-   identity/state/position validation and encoding in the existing writer.
-   Keep road-origin schema21 and other writers/readers unchanged. Use a
-   fresh project-local run directory and never rerun into pinned inputs.
-4. In that same panel take a legal cave step after the authored arrival,
-   save into a new output path and bind the bytes and visible success to
-   the live panel. Use one independent ordinary walking CLI launched
-   against those exact bytes, not the C349 file or a rewritten equivalent.
-   Reuse the proved cave/capital return and offered Commander continuation.
-   Finish in the same start if ready; N is a checkpoint, not a quota.
+## Bounded dependent work
 
-## Intended consumer acceptance
+1. Reuse C183's ordinary P55/4293 offer and C302's placed-person/resource
+   binding (`reviews/review-RE-C183-r3.md`,
+   `reviews/review-RE-C302-r2-close.md`). Start on the supported
+   `l2_2_1→l2_1` route, or the existing admitted walking entry if the same
+   offer is emitted there. Trace the accepted offer's exact command
+   through its consumer, using existing sources and exact actor/resource
+   identity. Separate `inv009_armor_trader` definition rows from current
+   merchant stock. Follow only the next reached producer/reader for one
+   row, not a general inventory/command census.
+2. Require source evidence joining one purchased item and quantity,
+   merchant owner and live available amount, currency and price
+   calculation, actual eligibility, and commit to the Hero owner. Use
+   prior C165/C209 payment only as an ownership comparator, never as a
+   merchant implementation. If static evidence needs a native trial,
+   use only an already supported, gated route to this action in the
+   disposable runtime; do not assume the P55 native action is reachable.
+   If necessary data remains unbound, retain a matched positive witness
+   for the observation method, label the precise remaining join, and
+   review rather than making up stock, price, currency or owner data.
+3. If bound, implement the smallest reached purchase using the existing
+   live owners and transaction boundary. Start from a real funded
+   receiver; follow a required input producer if the selected row demands
+   one. Observe the quote/offer, buy one unit via the ordinary walking
+   command loop, and use live Hero inventory and the same merchant's
+   refreshed stock/offer as the consumers of the resulting committed
+   delta. Use actual source bounds and identifiers; no hardcoded offer
+   from a detached fixture.
 
-- A real production Tk panel Loads paid2 and earns the branch in the panel.
-  Match actual selected exit tokens and displayed palace actor/replies.
-  Observe 9015 and the authored close after 13499, with exact `L06=41`,
-  Colonel2/P5511 and StageEnable(`never`,`never_8`) then
-  StageComplete(`never`,`never_7`) once each, while the `532×1` + `812×995`
-  Hero owner and sole P543 `MON_1_0_1=5` survive.
-- Take the current palace→cave row to `l21_2:L21_2_e_L10_2_1` at
-  `(3906,2902)` and visibly step to a different legal XY. Ordinary
-  `Save journey` writes schema23 at the requested path and reports success;
-  inspect actual file identity, walked XY, progress, ordered requests and
-  paid ledger/owner against the live receiver. A distinguishing unsupported
-  writer context (e.g. the open P251 offer before leaving) refuses with
-  the proposed output absent and the live offer unchanged; keep the input
-  paid2 bytes identical and verify the existing road-origin writer/reader
-  narrowly if shared dispatch changes.
-- A distinct `python replay/placed_terminal.py --walk --resume-checkpoint
-  <Tk-produced-file>` process restores that exact walked cave state, takes
-  the cave/road return through `l10_5` to `l10_1` and plays the emitted
-  Commander page7649 offered7651. Only the authored Colonel2→1 scalar
-  delta; ordered requests/paid owner/ledger preserved, no duplicate
-  payment or installed quest. A decode alone does not satisfy acceptance.
+## Observable acceptance
 
-## Boundaries and review
+- The ordinary held child reaches the placed P55 offer and identifies
+  the exact purchasable row, quote and settlement boundary from live
+  stock, not a preview ordinal or the raw SEF tuple.
+- One accepted command debits the source-backed amount, transfers exactly
+  one unit to Hero, updates the actual merchant stock and any
+  source-bound currency sink/recipient, and is visible in the next
+  ordinary inventory and merchant readouts. Other items, progress and
+  requests remain unchanged unless the reached source requires a
+  specific side effect. Read-only preview still works without purchase.
+- One reachable, source-bound rejected quote/item/funds case leaves
+  both owners unchanged and publishes the appropriate refusal. Verify
+  with one narrow ordinary scenario and the affected contract check;
+  a mocked transaction, preview pass or disconnected parser does not
+  satisfy the outcome.
 
-Calculated PORT_ONLY, not captured/admitted or native parity. No schema
-change, unrelated palace branches, generalized admission, global map,
-Vega/Konal, item exchange, amulet grant, installed quest or Journal.
-Real Tk needs affirmative operator-away/STOP/owner/idle checks before
-root creation, lift/focus, each simulated widget input and capture, plus
-foreground verification before actions and checks around pumps/waits.
-Do not use C342/C350's focus-first helper; after foreground loss or
-operator activity abort rather than reclaim focus. If gates refuse,
-continue background-safe source/product work; don't claim graphical
-play from a skipped check. No proof-finalizer for C350. Early review only
-on achieved outcome, material invalidation, protected-file necessity or
-repeated equivalent failure with no useful in-plan alternative. Keep
-mode/STOP/owner/roles and protected roots unchanged.
-`UA-C023-ATTACH` optional/deferred; `UA-OMO-VERSION` fulfilled.
+## Scope and gates
 
-Latest review: `reviews/review-RE-C350.md`. Apply
-`reviews/transitions/RE-C350-to-RE-C351.json` through `verify-transition`
-and `activate`; required C350 reporting precedes successor RE.
+One P55 item, no generalized commerce, sale, restock, equipment, save
+schema, other trader, or world simulation. Calculated behavior is
+PORT_ONLY; no native/captured/admitted parity without separate native
+evidence. No speculative repair, old C351 desktop-driver reuse, or
+C183/C302 proof replay. Prefer foreground-free acquisition/CLI; any
+desktop work requires live STOP/owner/mode, operator-away/idle and
+foreground gates before effects. Protected inputs immutable; runtime
+only disposable/work. Local method changes need no review. Review
+after N or on achieved outcome, material route invalidation, necessary
+protected-file change or repeated equivalent failure with no useful
+in-plan alternative. `UA-C023-ATTACH` optional/deferred;
+`UA-OMO-VERSION` fulfilled.
+
+Latest review: `reviews/review-RE-C351.md`. Verify and apply
+`reviews/transitions/RE-C351-to-RE-C352.json`, then wait for the
+verified and acknowledged C351 report before 2239.

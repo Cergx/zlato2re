@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C351",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2236,
+  "review_baseline": 2237,
+  "review_budget": 1,
+  "iteration_range": [2237, 2238],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2237, 2238],
+  "final_interval_iteration_ids": [2238],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2237, 2238],
+  "outcomes": {"2237":"completed","2238":"completed"},
+  "outcome": "PARTIAL PORT_ONLY: Tk paid1 startup, real Step and held paid2 Load, earned P251 branch and schema23 writer, and fresh walking CLI return/Commander7651 work. The active Tk driver does not meet mandatory pre-effect desktop gating and the CLI full continuity pair is missing.",
+  "criteria": {
+    "1": "Partial: separate mocked STOP fitted-entry refusal; allowed driver pumps/focuses/edits before required checks, no discriminating mapped foreground-loss refusal on that driver.",
+    "2": "Supported: the actual held Load distinguishes paid2 from stepped paid1 in the same panel, with restored XY, Colonel/P551, paid owner/ledger and no L06/requests.",
+    "3": "Supported: authored P251 close and ordered requests, open-offer Save refusal, authored cave arrival and two steps, visible Save and exact schema23 rows/ledger and progress at 3918,2914.",
+    "4": "Partial: independent CLI reads exact file and plays the return/Commander7651; request/scalar, close ledger and checkpoint bytes compared. Full CLI initial identity/progress and reply-time Hero/ledger/diary continuity samples missing."
+  },
+  "limits": "No native/captured/admitted or world-save parity, new schema, generalized admission, Vega/Konal, exchange, amulet or installed quest/journal. G5 stays partial; optimization unmeasured.",
+  "review_path": "reviews/review-RE-C351.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C351/task-plan-r2.md","sha256":"bf3db5f1507ccd7701755563463eb4e07b19b992d30c6b76d0872d1678c88cff"},
+    {"kind":"reports","path":"reviews/archive/RE-C351/iteration-reports.md","sha256":"c7e98d9e69b382df79a5d261c76207397b52cdc6afd627d2ce980dc0bf2ea48c"}
+  ],
+  "superseded_revision_closure": "reviews/archive/RE-C351/revision1-closure.json",
+  "successor": {"cycle_id":"RE-C352","revision":1,"baseline_iteration":2238,"N":3,"type":"Source-bound P55 merchant transaction","global_milestone":"G3"}
+}

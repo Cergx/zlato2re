@@ -1,3 +1,47 @@
+# 2026-11-21 — RE-C351 final r2 CLOSED PARTIAL (PORT_ONLY)
+
+Two completed starts/reports 2237–2238; final interval 1/1, cycle 2/10.
+Both durable begins were late, disclosed and counted; neither report
+was rewritten. Actual production Tk argv paid1 → Step → held Load paid2
+restores `(2454,1186)`, Colonel1→2, paid owner/ledger and no L06/requests.
+The actual King branch earns `L06=41` and ordered StageEnable/StageComplete,
+refuses open-offer Save and writes schema23 from walked palace-cave
+`(3918,2914)`. A distinct walking CLI uses those exact bytes and plays
+cave/road return and Commander7649/7651 with Colonel2→1. Both inputs and
+the save remain byte-identical. The CLI does not retain the full owner/
+ledger/diary before/after join. The separate pre-root STOP witness does
+not close the allowed driver's pre-effect gaps: it pumps, focuses and
+edits path fields before required checks. No rerun with these drivers.
+No native/captured parity, wider checkpoint, installed quest, amulet,
+exchange or Vega/Konal. G5 stays PARTIAL; optimization UNMEASURED.
+
+Distinct successor RE-C352 r1/G3/N3, baseline/review 2238, next 2239,
+review by 2241: bind and play one purchase from P55's actual offer if
+live stock, quote and commit can be joined; no preview-derived commerce.
+Review `reviews/review-RE-C351.md`; closure
+`reviews/archive/RE-C351/closure.json`; receipt
+`reviews/transitions/RE-C351-to-RE-C352.json`.
+
+# 2026-11-21 — RE-C351 r1 PARTIAL, revised to r2 (PORT_ONLY)
+
+One completed start/report at 2237, interval 1/4, cycle 1/10. Late
+durable begin disclosed and counted once. Production argv/Commander
+launcher, not the held Load button, restored paid2. Real Tk earns the
+P251 request pair, refuses Save on open page 13482 and writes 3225-byte
+schema23 at walked palace-cave `(3906,2926)`. A distinct ordinary CLI reads
+those bytes and plays cave/road return and Commander 7649→7651. No
+native/captured/admitted parity or installed quest. The driver repeated
+focus-first gating and the retained reply samples do not join the whole
+paid owner/ledger state. No actual interference alleged. G5 remains
+PARTIAL; optimization UNMEASURED.
+
+Same C351 r2/G5/N1: from argv paid1, Step and actually held-Load paid2
+before the earned Tk Save and ordinary CLI continuation. The desktop
+driver must fail closed before effects and use fresh output paths.
+Cycle baseline 2236, review baseline 2237, next 2238, review before 2239.
+No report reset or reporter. Review `reviews/review-RE-C351-r1.md`;
+revision receipt `reviews/transitions/RE-C351-r1-to-r2.json`.
+
 # 2026-11-21 — RE-C350 r1 CLOSED PARTIAL (PORT_ONLY)
 
 One completed start/report at 2236, interval 1/3, cycle 1/10. Production

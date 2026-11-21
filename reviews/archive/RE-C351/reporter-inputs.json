@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C351",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C352. Supply fresh parent-clock recorded_utc; acknowledge the verified C351 result before begin 2239.",
+  "inputs": [
+    {"path":"reviews/review-RE-C351.md","sha256":"68e33a549f1f9548df90b52d5dd5f9c4da9081cf333092b1f142387b009571c1"},
+    {"path":"reviews/archive/RE-C351/task-plan-r2.md","sha256":"bf3db5f1507ccd7701755563463eb4e07b19b992d30c6b76d0872d1678c88cff"},
+    {"path":"reviews/archive/RE-C351/iteration-reports.md","sha256":"c7e98d9e69b382df79a5d261c76207397b52cdc6afd627d2ce980dc0bf2ea48c"},
+    {"path":"reviews/archive/RE-C351/closure.json","sha256":"714c271a5a7814aa1241d7644dedabe5a4d57c848cf8cd71b0cc0401098bd9dd"},
+    {"path":"evidence/product-iteration-2237.json","sha256":"ce1a1574db5538a423a6823c45d919d8d98064b0eac975b9db31d393e28c3bd6"},
+    {"path":"evidence/product-iteration-2238.json","sha256":"8df60989d87028cda560169f0000fe4d15c09fca026a3321e8085263abafad2d"}
+  ],
+  "required_report_content": [
+    "C351 final r2 CLOSED PARTIAL, PORT_ONLY, iterations 2237–2238; both late begins disclosed and counted, link final review.",
+    "Real Tk held paid2 Load after Step from paid1; authored King branch earns ordered requests, open-offer Save refuses, walked cave Save writes schema23 at 3918,2914. Independent CLI reads those exact bytes and plays Commander7651.",
+    "Separate STOP witness does not prove allowed driver's desktop safety; full CLI owner/ledger continuity is not observed. No native/captured parity, generalized schema or installed quest. G5 still partial."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C351-to-RE-C352.json"
+}

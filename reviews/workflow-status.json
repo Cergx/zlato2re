@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C351",
+  "active_cycle": "RE-C352",
   "last_transition": {
-    "id": "RE-C351-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C351-r1-to-r2.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C351-to-RE-C352",
+    "receipt": "reviews/transitions/RE-C351-to-RE-C352.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -83,10 +81,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C351",
-    "reason": "C351 r2 iteration2238 completed with disclosed late begin: guarded child Tk paid1→Step→held paid2 Load→P251→cave Save schema23 at3918,2914; zero-effect STOP refusal witness; independent CLI return/Commander7651; C351 r2 OK32.0s, C335 OK17.5s. Early review on achieved outcome.",
-    "agent_id": null
-  }
+  "review": null
 }
