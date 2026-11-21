@@ -1,0 +1,59 @@
+{
+ "iteration": 2230,
+ "cycle_id": "RE-C347",
+ "revision": 3,
+ "recorded_utc": "2026-11-21T13:46:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2230
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "files": [],
+ "implementation": "No product code changed. Used the existing read-only Ghidra runner with a local uncommitted CreateAndDump.java choice extension to record the native global-map reader, eligibility gate, destination setter, and the exact first unbound consumer.",
+ "tooling_note": "tools/ghidra/run_readonly_project_copy.py contains pre-existing uncommitted changes plus the one-line CreateAndDump choice; the whole file was deliberately left uncommitted to avoid transferring unrelated work.",
+ "late_begin": {
+  "reason": "Substantive static analysis preceded the durable begin for iteration2230; begin recorded at 2026-11-21T13:44:13Z.",
+  "disclosed": true
+ },
+ "observed": {
+  "client_reader": "Client.dll 0x120bab6c constructs the global-map object and calls 0x120b4b20; its gm_colors parser 0x120b85e8 reads scripts\\globalmap\\gm_colors.ini (sha256 ef5bc632...), handles no_way_zone/region/loc/crime_zone/sub_loc, stores color->packed(region<<24|type<<16|ordinal) at this+0x193d0 and name->GM entry x,y at this+0x19420.",
+  "vega_row": "The same parser path accepts loc 27 182 142 \"L14_1\" 554 1007 and sub_loc L14_2/L14_3; positive-control location L1_1 (79 248 77,173,274) is accepted by the same loc branch.",
+  "eligibility": "Client.dll 0x120b6b3c builds \"<location>_state\" and reads it through engine+0xd0 -> server variable API. Value 0.0 blocks arrival (constant 0x12131488=0.0); zlato_vars.scr declares L14_1_state=1, so Vega passes the recovered gate. The same check passes L1_1_state=1.",
+  "destination_write": "On arrival, Client sets the map state and writes the selected location into the engine request object via GoldenLand.exe vtable slot +0x18 (0x425934), which copies the string to request+0xc. It also calls +0x14/+0x3c/+0x20 setters.",
+  "first_unbound": "No consumer of request+0xc and no committed level-manager call carrying L14_1 was located. GoldenLand.exe 0x4184ac is a per-frame level-manager update taking a timer pointer (0x408fd4 reads the first dword) and calling Server API +0xc; it is not a destination dispatch.",
+  "server_frame": "Server API +0xc 0x1405cbc4 reads the timer value, then 0x1402a2a4 formats map %s or load_area %s from the server current-level buffer DAT_1408fc1c. This path does not receive the Vega destination, so it cannot be used as admission proof.",
+  "server_globalmap": "Server RS_GlobalMap is registered id 0x7000010 at 0x14042464 with thunk 0x140415a0. The console transition command 0x1400e0fc formats WD_LoadArea(\"%s\",\"GM\") but is a separate console route."
+ },
+ "artifact": {
+  "chain": "runs/iteration2230-c347-r3/gm-native-chain.json",
+  "chain_sha256": "58543a1150d6df28254039b67bff76f581ca705d5b0300eb81b147c2130674a4",
+  "parser_log": "runs/iteration2230-gm-colors-parsers2/query-console.log",
+  "parser_log_sha256": "efa522534b5dec76014ec1787cd7cc0cde70fe98b8f504bc17d4d49c290c7390",
+  "eligibility_log": "runs/iteration2230-map-arrival-handler/query-console.log",
+  "eligibility_log_sha256": "33a1c9c6b5a1ba3bdd19b6fade988f85c8b500bc41660fe8e337cc1a0a6b06ba",
+  "exe_setter_log": "runs/iteration2230-exe-dispatch-bind/query-console.log",
+  "exe_setter_log_sha256": "4ee9359c0087076f42e5772e74f1532f8dc7dce845c52e95fcbdaf946ce6d267",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d",
+  "module_sha256": {
+   "Client.dll": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+   "Server.dll": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+   "GoldenLand.exe": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+  },
+  "gm_colors_sha256": "ef5bc63294a09530f3b4e2428b8fb5bd8340dd9fd6cda6522ed4cf48b9c17c5c",
+  "zlato_vars_sha256": "4bf64fd7d3b68cc4dcabf05d564cd986a3d26c59825d8f0257c2848a24f0e726"
+ },
+ "tests": {
+  "tooling": "CreateAndDump.java ran through run_readonly_project_copy.py for EXE 0x425934/0x4184ac; cleanup_verified true, project hashes unchanged.",
+  "regression": "No product code changed; no product regression suite required. Static artifacts and packaged hashes were recomputed for evidence."
+ },
+ "acceptance": {
+  "1": "Native gm_colors reader and record layout are bound; L14_1 and positive-control L1_1 both traverse the same loc branch.",
+  "2": "Native eligibility gate is bound (non-zero <loc>_state); L14_1_state=1 passes.",
+  "3": "Committed dispatch is NOT bound: the selected string is written to the engine request object, but its consumer and the l14_1:GM load were not located.",
+  "4": "No ordinary Konal play, item transfer, amulet, quest install, global-map runtime, direct area boot, or native/graphical parity is claimed."
+ },
+ "limits": [
+  "PORT_ONLY. First unbound link: engine request object +0xc (written by GoldenLand.exe 0x425934) has no located consumer that commits l14_1:GM. The previously suspected server API +0xc is a per-frame timer update, not a destination dispatch. Reagent producers remain unbound; optimization UNMEASURED."
+ ]
+}
