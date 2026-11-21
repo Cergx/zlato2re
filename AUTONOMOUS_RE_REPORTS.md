@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C347","revision":3,"review_baseline":2229,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C347","revision":4,"review_baseline":2230,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C347 r3/G4/N3 — Trace Vega's authored selection/eligibility/dispatch and play earned Konal only through the bound admission.
-Cycle baseline 2227; review baseline 2229; first 2230; review by 2232. Starts 2228 and 2229 remain counted.
+RE-C347 r4/G4/N1 — Bind the selected Vega request to an actual load and entry; play earned Konal only through that admission.
+Cycle baseline 2227; review baseline 2230; next 2231; review before 2232. Starts 2228–2230 remain counted.
 The closed C346 reports are archived verbatim in `reviews/archive/RE-C346/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2228, "iteration_id": "Iteration2228", "cycle_id": "RE-C347", "started_utc": "2026-11-21T12:38:42.673736+00:00"} -->
@@ -56,4 +56,39 @@ Therefore no ordinary `l14_1:GM` admission, no Konal play, and no item/quest/amu
 - Module sha256: Client.dll `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16`; Server.dll `418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837`; GoldenLand.exe `7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff`.
 - `gm_colors.ini` sha256 `ef5bc63294a09530f3b4e2428b8fb5bd8340dd9fd6cda6522ed4cf48b9c17c5c`; `zlato_vars.scr` sha256 `4bf64fd7d3b68cc4dcabf05d564cd986a3d26c59825d8f0257c2848a24f0e726`.
 - Paid2 `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey` sha256 `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2231, "iteration_id": "Iteration2231", "cycle_id": "RE-C347", "started_utc": "2026-11-21T13:58:03.469961+00:00"} -->
+
+<!-- re-report {"iteration": 2231, "iteration_id": "Iteration2231", "cycle_id": "RE-C347", "outcome": "partial", "body_sha256": "335cef6a96cad5f2a23f5eafda44182896eeaf20393f43eeb7f6c6b94b5cac6a"} -->
+## RE-C347 r4 / Iteration 2231 — PARTIAL
+
+Assignment: bind the Vega request at receiver `+0xc` to the committed `l14_1:GM` load and exact GM entry; play earned Konal only through that admission.
+
+### Bound
+
+- `GoldenLand.exe 0x41de24` registers `load_area` -> `0x41d828` (string `0x483444`) and `map` -> `0x41d86c` (string `0x483424`).
+- Both handlers call `FUN_00402354(DAT_00469b7c, arg)` then `FUN_00418600(level_manager, 0)`. They differ only in the cvar at `DAT_00469c38+0x8c`: `map` writes 0, `load_area` writes 1.
+- `0x418600` is the committed level-manager start. The exact `levels\lvl\l14_1.lvl` resource exists (293400 bytes, sha256 `a0d8b51274bbabc9ad8f37eb1efec7869762b6c63e43f010aaaeb9d58d4f062e`), with SEF GM entry `14,202`.
+- Positive control: `levels\lvl\l1_1.lvl` exists (311939 bytes, sha256 `a5fc29cd6cbe618a9cbf66fb52a1c3b77b2a9dafc9550cb6d8885ca72f63ce65`) and shares the same handler/start path.
+- Server `0x1403ff1c` (`WD_LoadArea`) formats `"map %s"` and executes the EXE `map` command; Server `0x1402a2a4` is the current-level map/load_area path, not the Client request consumer.
+
+### First unbound link
+
+The consumer of the Client engine request object `+0xc` (written by `0x425934`) that chooses `map` vs `load_area` and passes the selected `L14_1` string was not located. The command handlers and level start are bound; the request-to-command join is not. No `l14_1:GM` admission, earned Konal play, reagent producer, exchange, amulet or quest install is claimed.
+
+### Limits
+
+- No product code changed.
+- No product regression suite was required; static queries used read-only disposable Ghidra project copies with `cleanup_verified: true`.
+- Paid2 bytes were not modified (`81e689c3…`).
+- `PORT_ONLY`; first unbound link is the request-object `+0xc` consumer / map-vs-load_area argument pass. Reagent producers remain unbound; optimization `UNMEASURED`.
+
+### Artifacts
+
+- `runs/iteration2231-c347-r4/loadarea-chain.json` sha256 `4c1e60228a24d7fc3f93ececcb939b91974a77370709552acaa55ee5e0f404ba`
+- `runs/iteration2231-exe-map-handler/query-console.log` sha256 `4319c17ec9c26e4403d6de92d9aeeffcd8275904e01429926ff1e77f69653aa9`
+- `runs/iteration2230-exe-loadarea-handler/query-console.log` sha256 `330bc93524030a9e383911acf82413ee79217f2b40850d34535ce284c50a1f35`
+- `runs/iteration2230-exe-loadarea-start/query-console.log` sha256 `d9a95d22b9ddcbe1b9787c749eec95d7e6271deb6310cc45fdf7d1e0b2f5998b`
+- Paid2 `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey` sha256 `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`
 <!-- /re-report -->

@@ -1,0 +1,44 @@
+{
+ "iteration": 2231,
+ "cycle_id": "RE-C347",
+ "revision": 4,
+ "recorded_utc": "2026-11-21T14:02:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2231
+ },
+ "status": "REPORTED",
+ "outcome": "partial",
+ "files": [],
+ "implementation": "No product code changed. Bound the EXE map/load_area command handlers, shared level-name setter and level-manager start; verified the exact l14_1 level resource and retained the unbound request-object consumer.",
+ "observed": {
+  "registration": "GoldenLand.exe 0x41de24 registers load_area -> 0x41d828 (string0x483444), map -> 0x41d86c (string0x483424), and single_start -> 0x41d8b0 (string0x483574).",
+  "handlers": "Both map and load_area call FUN_00402354(DAT_00469b7c,arg) then FUN_00418600(level_manager,0). They differ only in cvar DAT_00469c38+0x8c (map=0, load_area=1). This is the committed level-manager start.",
+  "server_join": "Server 0x1403ff1c is the WD_LoadArea script handler; it formats \"map %s\" and executes the EXE map command. Server 0x1402a2a4 handles the current-level map/load_area path and is not the Client request consumer.",
+  "resources": "levels\\lvl\\l14_1.lvl exists (293400 bytes, sha256 a0d8b512...); positive-control levels\\lvl\\l1_1.lvl exists (311939 bytes, sha256 a5fc29cd...). l14_1 SEF GM entry is14,202 (C347 r2).",
+  "first_unbound": "The consumer of the Client engine request object +0xc (written by 0x425934) that chooses map vs load_area and passes the selected location was not located. No l14_1:GM admission or Konal play is claimed."
+ },
+ "artifact": {
+  "chain": "runs/iteration2231-c347-r4/loadarea-chain.json",
+  "chain_sha256": "4c1e60228a24d7fc3f93ececcb939b91974a77370709552acaa55ee5e0f404ba",
+  "map_handler": "runs/iteration2231-exe-map-handler/query-console.log",
+  "map_handler_sha256": "4319c17ec9c26e4403d6de92d9aeeffcd8275904e01429926ff1e77f69653aa9",
+  "loadarea_handler": "runs/iteration2230-exe-loadarea-handler/query-console.log",
+  "loadarea_handler_sha256": "330bc93524030a9e383911acf82413ee79217f2b40850d34535ce284c50a1f35",
+  "level_start": "runs/iteration2230-exe-loadarea-start/query-console.log",
+  "level_start_sha256": "d9a95d22b9ddcbe1b9787c749eec95d7e6271deb6310cc45fdf7d1e0b2f5998b",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "static": "Read-only Ghidra project copies; cleanup_verified true and unchanged per-file hashes. No product regression suite because no product code changed."
+ },
+ "acceptance": {
+  "1": "Native map/load_area command handlers and level-manager start are bound; both share the same level-name setter and start.",
+  "2": "l14_1 and positive-control l1_1 packaged level resources both exist; no missing-resource blocker.",
+  "3": "The Client request-object +0xc consumer that joins the selected Vega string to map/load_area remains unbound.",
+  "4": "No ordinary Konal play, item transfer, amulet, quest install, global-map runtime, direct area boot or parity claim."
+ },
+ "limits": [
+  "PORT_ONLY. First unbound: request+0xc consumer / map-vs-load_area selection and argument pass. Reagent producers remain unbound; optimization UNMEASURED."
+ ]
+}
