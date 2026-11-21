@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C352",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies strategist execution and transition, aligns STATE and activates C353. Supply fresh parent-clock recorded_utc; acknowledge the verified C352 result before begin 2242.",
+  "inputs": [
+    {"path":"reviews/review-RE-C352.md","sha256":"7a6fb4ee26f865767891e727dee5aaaab4349261012ed69b911235b427890109"},
+    {"path":"reviews/archive/RE-C352/task-plan-r3.md","sha256":"01bb462eee1e06399bd950e026a467dee29005cae611e55190acae0b6b6f95e7"},
+    {"path":"reviews/archive/RE-C352/iteration-reports.md","sha256":"afb543a3b68cdf08ae039c0c135f9a02a441bcbb3521a1560a27023a9643985a"},
+    {"path":"reviews/archive/RE-C352/closure.json","sha256":"5b767bf71bc8cf793b4ab924decdc30dcbe8facfa9adf9e7126e63e2308f7a4a"},
+    {"path":"evidence/product-iteration-2239.json","sha256":"693b9c490d01761b4672021be742cb47450f2d0e5521cb8b6ff7936b31bc3e81"},
+    {"path":"evidence/product-iteration-2240.json","sha256":"a91c083f9736948c133ce5cb4b416371481068d889a77f578f45815971e0bea2"},
+    {"path":"evidence/product-iteration-2241.json","sha256":"273e99992ff041bd941b8644c8681fc28f493296bc255c34c34d7501f3535d39"}
+  ],
+  "required_report_content": [
+    "C352 final r3 CLOSED PARTIAL at PORT_ONLY scope; 2239–2241 all research-only, all three counted; link the final review.",
+    "Pre-existing P55 offer4293 opens 417 resource-definition rows, not stock. Static Client trade layout and selected-container row lookup were localized; not observed as the live P55 stock writer.",
+    "Authoritative P55 item/availability producer, quote/funds and debit/transfer/refresh unbound; no purchase, owner change, new playable behavior or native parity. G3 still partial."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C352-to-RE-C353.json"
+}

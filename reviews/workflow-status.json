@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C352",
+  "active_cycle": "RE-C353",
   "last_transition": {
-    "id": "RE-C352-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C352-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C352-to-RE-C353",
+    "receipt": "reviews/transitions/RE-C352-to-RE-C353.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -84,10 +82,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C352",
-    "reason": "C352 r3 iteration2241: panel +0x190 row maps resolved to container +0xc/+0x14; writer/P55 projection and server stock/funds/debit/transfer still unbound; same research-only outcome across r1-r3 with no useful in-plan alternative. Review honest PARTIAL close or name one achievable next join.",
-    "agent_id": null
-  }
+  "review": null
 }

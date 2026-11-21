@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C352",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2238,
+  "review_baseline": 2240,
+  "review_budget": 2,
+  "iteration_range": [2239, 2241],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2239, 2240, 2241],
+  "final_interval_iteration_ids": [2241],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "outcomes": {"2239":"research-only","2240":"research-only","2241":"research-only"},
+  "outcome": "PARTIAL PORT_ONLY: the existing P55 offer leads to a read-only preview. Client trade layout and generic selected-container row reads are statically localized; the P55-specific authoritative row writer, live item/amount, quote and settlement remain unbound. No new playable behavior or purchase.",
+  "criteria": {
+    "1": "Unmet: no ordinary live purchasable P55 row, quote or settlement boundary. The resource preview is not stock.",
+    "2": "Not attempted: no new debit, transfer or refreshed stock without a source-supported transaction.",
+    "3": "Not attempted: no reached source-bound purchase rejection. Planned carried-row/invalid-slot comparison is not retained."
+  },
+  "limits": "No native P55 panel capture/admission, stock/availability, price/currency, funds, settlement, ownership change or parity. G3 remains partial; optimization unmeasured.",
+  "review_path": "reviews/review-RE-C352.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C352/task-plan-r3.md","sha256":"01bb462eee1e06399bd950e026a467dee29005cae611e55190acae0b6b6f95e7"},
+    {"kind":"reports","path":"reviews/archive/RE-C352/iteration-reports.md","sha256":"afb543a3b68cdf08ae039c0c135f9a02a441bcbb3521a1560a27023a9643985a"}
+  ],
+  "superseded_revision_closures": [
+    {"path":"reviews/archive/RE-C352/revision1-closure.json","sha256":"35f325abd73a2d4b070063a0375ee2ec28844c0deb57500634912e599c9bda51"},
+    {"path":"reviews/archive/RE-C352/revision2-closure.json","sha256":"5e7db81f3b5f03d5208e73245b3d04673c2e5355611f8e535e8fcc2c28b2dddf"}
+  ],
+  "successor": {"cycle_id":"RE-C353","revision":1,"baseline_iteration":2241,"N":3,"type":"Ordinary walking cave exit integration","global_milestone":"G4"}
+}

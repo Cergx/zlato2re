@@ -3510,3 +3510,13 @@ RE-C184 r1/G5/N4 — отдельный план, не доставленный 
 **Проверка и ссылки.** `runs/iteration2238-c351-r2/c351-r2-tk-produced.journey` SHA `75a467ce19b156da4e3e8903f9604b8a6c5c2421c147d083950db8dc02e06e3d`; `c351-r2.json` SHA `756468c1bbb76df887f65a9ef02c71ac86972bca216e09608a0a3598150e3b05`; `03-saved.png` SHA `c925ed50a6de562dd3fcb3c8e7c218c2288a12cfe5e1dee95184c1ead91b5cdb`; свидетельства `evidence/product-iteration-2237.json` и `evidence/product-iteration-2238.json`; замыкание `reviews/archive/RE-C351/closure.json`; переход `reviews/transitions/RE-C351-to-RE-C352.json`. C352 — только направление, не результат.
 <!-- /re-result -->
 
+<!-- re-result {"kind":"cycle_result","cycle_id":"RE-C352","recorded_utc":"2026-11-21T17:00:04Z"} -->
+**RE-C352 final r3 — CLOSED PARTIAL (PORT_ONLY), итерации 2239–2241 (3/10 уникальных стартов; все три research-only и учтены; проваленных/прерванных нет; `cycle_closed:true`, `acceptance_met:false`, `project_complete:false`, проект в целом и G3 не завершены; baseline 2238, review_baseline 2240, финальный интервал 1/2).**
+
+**Цель и результат.** Цель — одна подтверждённая источником покупка P55 в обычном walking-потребителе. Существующее предложение P55 page11654/offer4293 открывает person-bound превью `inv009_armor_trader` из 417 строк определения ресурсов — это не живой склад: строки содержат только id/reference/name/description и пятиядерные tuples, без цены, валюты, количества и доступности; owner/overrides/ledger не меняются. Статически локализованы Client `trade.scr` конструктор, выбор panel `+0x190` и поиск строки выбранного контейнера `0x120a4b24`/`0x120a5e90`/`0x120a5f60`; это чтение, а не наблюдённый живой P55 stock writer. Новой игровой механики не добавлено.
+
+**Пределы.** Авторитетный P55 producer предметов/доступности, quote/funds и debit/transfer/refresh остаются несвязанными; покупки, изменения owner, нового играбельного поведения и нативного паритета нет. G3 остаётся частичным; оптимизация **UNMEASURED**. Итоговый обзор: `reviews/review-RE-C352.md`.
+
+**Проверка и ссылки.** `evidence/product-iteration-2239.json`, `evidence/product-iteration-2240.json`, `evidence/product-iteration-2241.json`; замыкание `reviews/archive/RE-C352/closure.json` SHA `5b767bf71bc8cf793b4ab924decdc30dcbe8facfa9adf9e7126e63e2308f7a4a`; архив отчётов `reviews/archive/RE-C352/iteration-reports.md` SHA `afb543a3b68cdf08ae039c0c135f9a02a441bcbb3521a1560a27023a9643985a`. C353 — только направление, не результат.
+<!-- /re-result -->
+

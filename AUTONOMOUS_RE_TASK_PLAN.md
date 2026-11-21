@@ -1,97 +1,88 @@
-<!-- re-plan {"cycle_id":"RE-C352","revision":3,"status":"active","type":"Source-bound P55 merchant transaction","global_milestone":"G3","baseline_iteration":2238,"review_baseline":2240,"N":2,"latest_review":"reviews/review-RE-C352-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C353","revision":1,"status":"active","type":"Ordinary walking cave exit integration","global_milestone":"G4","baseline_iteration":2241,"review_baseline":2241,"N":3,"latest_review":"reviews/review-RE-C352.md"} -->
 
-# RE-C352 r3 — One source-bound purchase from P55
+# RE-C353 r1 — Walk to the active cave return in the ordinary terminal
 
 ## Outcome and accounting
 
-From the reachable `l2_1` trader `L2_1.P55_Korchma_Trader1`, use the
-ordinary walking consumer to take the actual page 11654 offer 4293 and,
-if the reached source supports it, complete one purchase of one unit
-from that trader. Bind the real merchant stock, price/currency and
-commit path before changing ownership. If one of those joins cannot be
-established, the honest partial/blocked result is the **first reached
-unbound join** with a controlled boundary, not another preview.
+On the exact packaged `l21_2` / `tg_exit_L10_5.scr` / `L10_5` edge,
+make ordinary `exit-go` walk the controlled Player to a reachable active
+mask pixel, revalidate that same live point, and hand off once to
+`L10_5_e_L21_2`. Continue through the authored return and an offered
+Commander action with the earned owner and progress. This is an explicit
+calculated command, not automatic native trigger activation.
 
-Cycle baseline 2238, review baseline 2240. Both research-only starts
-and reports (2239–2240) remain counted (cycle 2/10, new interval 0/2).
-Next 2241, review by 2242/before 2243; hard maximum ten unique starts.
-After live gates and before substantive work, observe `start_recorded`
-from `python tools/re_workflow.py begin --iteration 2241`; likewise for
-any later start. Review and setup do not consume N.
+Cycle/review baseline 2241, interval 0/3, cycle 0/10. First 2242;
+checkpoint by 2244/before 2245. Check live gates and record
+`python tools/re_workflow.py begin --iteration 2242` before substantive
+work (and the corresponding begin for each later start). No C352
+accounting carries into this distinct cycle; all three C352 starts are archived.
 
-## Bounded dependent work
+## Necessary reuse and dependent work
 
-1. **One bounded producer acquisition in 2241.** Reuse C183/C302 for
-   the actual offered P55 identity and 2239 for the read-only boundary;
-   do not rerun either as a milestone. Consult concrete commerce code
-   in the configured legacy tree as read-only leads if present. Use
-   `evidence/product-iteration-1827.json` only for Server actor activation.
-   Start at the retained `runs/iteration2240-c352/fbc0.disasm`:
-   panel `+0x190` → `0x120a4b24` on the receiver at `0x12110edc` →
-   count/bitmap → row through `0x120a5e90/0x120a5f60`. Work backwards
-   from that resolver and row helper to the insertion/update that feeds
-   this row. Join stable P55 selection/activation to the correct side
-   and the row's item instance/reference and available amount, including
-   their authoritative producer. A bitmap slot is not an amount; equal
-   numeric handles on opposite sides are not identity. Use a known
-   `inv_gui.scr` carried row as a same-method positive control, and
-   a wrong or invalid handle or inactive slot as a reached contrast.
-   Retain concrete reader/writer edges, the controls and the first
-   unbound value if no join. No manager/constructor census, broad
-   `.itm` field scans or unproven P55 runtime target route.
-2. **Conditional continuation by 2242.** Only after that row is joined
-   and exposes a concrete next edge, follow its actual quote caller,
-   item field writers (`+0x10/+0xb4/+0xb0` only where reached), currency,
-   eligibility/funds and authoritative commit of debit plus one transfer.
-   The 2240 helper's field reads, displayed constants and literal
-   formula shape are not a bound quote or loader mapping. C165/C209
-   are ownership comparators only. If the producer route is materially
-   invalidated with no useful in-plan alternative, retain the controlled
-   boundary for honest PARTIAL review; no chase for a quota or another
-   automatic extension.
-3. If bound, implement the smallest reached purchase using the existing
-   live owners and transaction boundary. Start from a real funded
-   receiver; follow a required input producer if the selected row demands
-   one. Observe the quote/offer, buy one unit via the ordinary walking
-   command loop, and use live Hero inventory and the same merchant's
-   refreshed stock/offer as the consumers of the resulting committed
-   delta. Use actual source bounds and identifiers; no hardcoded offer
-   from a detached fixture.
+1. Use the existing paid2 `--walk --resume-checkpoint` input (pin in
+   `evidence/product-iteration-2238.json`), live l10_1→l10_5→l21_2
+   exits, and three legal steps east from the road-side cave arrival
+   `(1146,3046)` to reproduce `(1182,3046)` through ordinary commands.
+   Use `evidence/product-iteration-2214.json` and the C336 reachability
+   witness (`evidence/product-iteration-2217.json`, endpoint `(1122,3130)`
+   versus representative `(1125,3128)`) to scope acquisition. C335's
+   schema21 is the recorded reachability source, not a new terminal
+   reader requirement. Inspect the actual cave `exit-go` result as the
+   changed-surface baseline; do not claim a historical command failure.
+2. Bind the exact live edge, mask, legal footprint and destination
+   entry. Make the existing `walk_exit_plan`/`walk_exit_go` use an
+   active-only ranked endpoint on that edge, one bounded cardinal
+   traversal, real steps, arrival membership and existing staged
+   `walk_travel`. Reuse `travel.native_trigger_domain` / `native_trigger_point`,
+   `_walk_plan_candidates` and the existing cave rule in `journey_exit_plan`;
+   keep shared mask/candidate rules headless, with no second walker,
+   planner, command, or Tk import in CLI. Keep cap, no route, source
+   read refusal and wrong edge distinct; do not select the
+   representative point as a fallback. No change to unrelated
+   `exit-go`, explicit `exit-select`, Tk motion, or checkpoints. If
+   sharing moves the existing Tk rule, verify that affected consumer
+   under live desktop gates; no old C336/C351 driver reuse.
+3. Use one ordinary held CLI scenario, with observation at the
+   real command/preparation boundary and the affected narrow check.
+   Use emitted exit rows and offered reply mapping, not private
+   scene installers or manufactured progress. Finish implementation
+   and consumer smoke in the same milestone when supported; N is
+   not a quota.
 
 ## Observable acceptance
 
-- The ordinary held child reaches the placed P55 offer and identifies
-  the exact purchasable row, quote and settlement boundary from live
-  stock, not a preview ordinal or the raw SEF tuple.
-- One accepted command debits the source-backed amount, transfers exactly
-  one unit to Hero, updates the actual merchant stock and any
-  source-bound currency sink/recipient, and is visible in the next
-  ordinary inventory and merchant readouts. Other items, progress and
-  requests remain unchanged unless the reached source requires a
-  specific side effect. Read-only preview still works without purchase.
-- One reachable, source-bound rejected quote/item/funds case leaves
-  both owners unchanged and publishes the appropriate refusal. Verify
-  with one narrow ordinary scenario and the affected contract check;
-  a mocked transaction, preview pass or disconnected parser does not
-  satisfy the outcome.
+- From the reached cave state, `exit-go tg_exit_L10_5.scr` executes
+  positive legal cardinal steps, reports the actual Player endpoint
+  as a mask hit (not the row's representative point), and installs
+  `L10_5_e_L21_2` once at `(510,436)`. The ordinary onward exit reaches
+  `L10_1_e_L10_5`; use the actual restored paid-state Commander offer,
+  preserving the live Hero and P543 rows, P551 and requests except
+  for the authored consequence of the chosen Commander reply.
+- Reach one arrival mask read fault after the executed steps. No
+  destination or dialogue is published; the real stopped cave XY,
+  owner, ledger and progress remain, and the refusal must not claim
+  the command's starting XY was unchanged. Restore the reader and
+  repeat the identical command in the same child, from the reached
+  endpoint, with no repeated steps and one successful handoff. One
+  genuinely non-hit or wrong-current-edge contrast refuses without
+  synthesizing a position, changing ownership, or handing off.
+- Existing unrelated stored-cell behaviour/refusals and remote
+  `exit-select` retain their own semantics. Keep the source
+  checkpoint bytes and protected inputs unchanged. No native
+  occupancy, cursor, timing, trigger or landing parity claim.
 
-## Scope and gates
+## Gates and exclusions
 
-One P55 item, no generalized commerce, sale, restock, equipment, save
-schema, other trader, or world simulation. Calculated behavior is
-PORT_ONLY; no native/captured/admitted parity without separate native
-evidence. No speculative repair, old C351 desktop-driver reuse, or
-C183/C302 proof replay. Prefer foreground-free acquisition/CLI; any
-desktop work requires live STOP/owner/mode, operator-away/idle and
-foreground gates before effects. Protected inputs immutable; runtime
-only disposable/work. Local method changes need no review. Review
-after N or on achieved outcome, material route invalidation, necessary
-protected-file change or repeated equivalent failure with no useful
-in-plan alternative. `UA-C023-ATTACH` optional/deferred;
-`UA-OMO-VERSION` fulfilled.
+No new area/edge, schema, general trigger semantics, Vega/Konal, P55
+commerce, or earlier-cycle acceptance promotion. PORT_ONLY.
+Prefer foreground-free CLI; any affected desktop check requires
+live operator-away/idle/foreground/ownership gates before effects.
+Runtime only in `runtime/disposable/work`, immutable authoritative and
+legacy roots. Review at N or earlier only for achieved outcome,
+material invalidation, necessary protected-file change or repeated
+equivalent failure with no useful in-plan alternative. No user-only
+prerequisite; `UA-C023-ATTACH` optional/deferred; `UA-OMO-VERSION` fulfilled.
 
-Latest review: `reviews/review-RE-C352-r2.md`. After independently
-verifying the specialist bridge and binding the run ID, run
-`verify-revision` then `revise` with
-`reviews/transitions/RE-C352-r2-to-r3.json`. No activation, report reset
-or closed-cycle reporter for this revision.
+Latest review: `reviews/review-RE-C352.md`. Default verifies the bridge
+and `reviews/transitions/RE-C352-to-RE-C353.json`, aligns factual STATE,
+activates, then verifies and acknowledges one C352 reporter before 2242.

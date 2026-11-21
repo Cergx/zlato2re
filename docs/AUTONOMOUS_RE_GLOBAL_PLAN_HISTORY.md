@@ -1,3 +1,24 @@
+# 2026-11-21 — RE-C352 final r3 CLOSED PARTIAL (PORT_ONLY)
+
+Three research-only starts/reports, 2239–2241; final interval 1/2,
+cycle 3/10. Preserve r1/r2 archives. P55 page 11654/offer 4293 still
+opens the 417-row `inv009_armor_trader` resource preview with no
+owner change. Client `trade.scr` construction and the generic selected
+container row read through panel `+0x190`, `0x120a4b24` and `+0xc/+0x14`
+are static findings. No P55-specific writer/side/availability join
+or matched row controls; no quote, funds, transfer, stock refresh,
+purchase, new playable behavior or native parity. G3 stays PARTIAL.
+C179 remains unchanged. Optimization UNMEASURED.
+
+Successor C353 r1/G4/N3, baseline/review 2241, next 2242, review by
+2244: walk ordinary `exit-go` to an active pixel of the exact
+`l21_2 → L10_5` return mask, revalidate the reached Player XY, hand
+off and play the authored return with earned progress. Reuse C336's
+reachability witness without replaying its desktop acceptance. C352
+review `reviews/review-RE-C352.md`; transition
+`reviews/transitions/RE-C352-to-RE-C353.json`. One C352 reporter
+after C353 activation, before 2242.
+
 # 2026-11-21 — RE-C352 r2 PARTIAL, revised to r3 (PORT_ONLY)
 
 Two research-only starts retained (2239–2240), r2 interval 1/3,
