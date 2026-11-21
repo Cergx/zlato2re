@@ -5,7 +5,12 @@
     "id": "RE-C347-to-RE-C348",
     "receipt": "reviews/transitions/RE-C347-to-RE-C348.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C348",
+    "reason": "C348 r1 iteration2234 completed: exact l10_2_1->L21_2 edge, inactive/prep-retry, full earned cave-capital CLI to P251 13503/13510; 104 tests OK. Early review on achieved outcome.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

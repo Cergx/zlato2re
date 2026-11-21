@@ -797,7 +797,8 @@ class TestPalaceWalk(unittest.TestCase):
                 'Page 13503 (L10_2_1.P251_King)',
                 'Refused: walk mode supports only l10_1/l10_2/l2_1/l2_2_1/'
                 'l1_1/l1_2/l1_3 and the admitted l10_1 tg_exit_L10_5.scr, '
-                'l10_5/l21_2 and l10_2 tg_exit_L10_2_1.scr edges, not l14_1'):
+                'l10_5/l21_2, l10_2 tg_exit_L10_2_1.scr and l10_2_1 '
+                'tg_exit_L21_2.scr edges, not l14_1'):
             self.assertIn(line, output)
 
         inspected = []
@@ -938,6 +939,273 @@ class TestPalaceWalk(unittest.TestCase):
                 'missing': ('no destination argument, no recovered map '
                             'selection/availability consumer, no loadarea '
                             'edge l10_1->L14_1'),
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+
+
+    def test_l10_2_1_l21_2_edge_and_inactive_control(self):
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+
+        edges, _ = load_exits(placed_terminal.PlacedTerminalSession(
+            'l10_1', (210, 125)).levels)
+        forward = [edge for edge in exits_from('l10_2_1', edges)
+                   if edge.target_level.casefold() == 'l21_2'
+                   and edge.script_name == 'tg_exit_L21_2.scr']
+        self.assertEqual(len(forward), 1)
+        entry = destination_entry_point(
+            placed_terminal.PlacedTerminalSession(
+                'l10_1', (210, 125)).levels, forward[0])
+        self.assertEqual(
+            (entry.name, entry.x, entry.y, entry.direction),
+            ('L21_2_e_L10_2_1', 325, 322, 0))
+        self.assertTrue(placed_terminal.walk_target_supported(
+            'l10_2_1', 'tg_exit_L21_2.scr', 'l21_2'))
+        self.assertFalse(placed_terminal.walk_target_supported(
+            'l10_2', 'tg_exit_L21_2.scr', 'l21_2'))
+        self.assertFalse(placed_terminal.walk_target_supported(
+            'l10_2_1', 'tg_exit_L10_2.scr', 'l21_2'))
+
+        session = placed_terminal.PlacedTerminalSession('l10_1', (210, 125))
+        session.walk_enable()
+        session.walk_load_cave_returned_commander_position(paid_path)
+        session.walk_travel('l10_2', 'tg_exit_L10_2.scr')
+        session.walk_travel('l10_2_1', 'tg_exit_L10_2_1.scr')
+        domain = native_trigger_domain(
+            session.levels, 'l10_2_1', 'tg_exit_L21_2.scr')
+        self.assertEqual(domain['rectangle'], [393, 1642, 100, 160])
+        self.assertEqual(domain['active_pixels'], 5832)
+        active = tuple(domain['active_points'][0])
+        self.assertEqual(session.exit_point(
+            'tg_exit_L21_2.scr', *active)['status'], 'hit')
+        inactive = (450, 1700)
+        inactive_status = session.exit_point(
+            'tg_exit_L21_2.scr', *inactive)['status']
+        self.assertNotEqual(inactive_status, 'hit')
+
+        before = {
+            'level': session.level, 'entry': dict(session.entry_point),
+            'scene': session.walk_scene, 'walker': session.walker,
+            'xy': [session.walker.x, session.walker.y],
+            'committed': dict(session.committed),
+            'owner': sorted([row['reference'], row['amount']]
+                            for row in session._inventory_rows()),
+            'ledger': {person: dict(rows)
+                       for person, rows in session.script_owners.items()},
+        }
+        with self.assertRaises(placed_terminal.PlacedSessionRefused):
+            session.walk_exit_select(
+                'tg_exit_L21_2.scr', *inactive, io.StringIO())
+        self.assertEqual(session.level, before['level'])
+        self.assertEqual(session.entry_point, before['entry'])
+        self.assertIs(session.walk_scene, before['scene'])
+        self.assertIs(session.walker, before['walker'])
+        self.assertEqual([session.walker.x, session.walker.y], before['xy'])
+        self.assertEqual(dict(session.committed), before['committed'])
+        self.assertEqual(sorted([row['reference'], row['amount']]
+                                for row in session._inventory_rows()),
+                         before['owner'])
+        self.assertEqual({person: dict(rows)
+                          for person, rows in session.script_owners.items()},
+                         before['ledger'])
+
+        real_init = Player.__init__
+
+        def fail_cave(player_self, *args, **kwargs):
+            real_init(player_self, *args, **kwargs)
+            if player_self.scene.name.casefold() == 'l21_2':
+                Player.__init__ = real_init
+                raise OSError('injected C348 cave destination failure')
+
+        with mock.patch.object(Player, '__init__', fail_cave):
+            with self.assertRaisesRegex(OSError,
+                                        'injected C348 cave destination'):
+                session.walk_exit_select(
+                    'tg_exit_L21_2.scr', *active, io.StringIO())
+        self.assertEqual(session.level, before['level'])
+        self.assertEqual(session.entry_point, before['entry'])
+        self.assertIs(session.walk_scene, before['scene'])
+        self.assertIs(session.walker, before['walker'])
+        self.assertEqual([session.walker.x, session.walker.y], before['xy'])
+        self.assertIsNone(session.view)
+
+        result = session.walk_exit_select(
+            'tg_exit_L21_2.scr', *active, io.StringIO())
+        self.assertEqual(result['name'], 'L21_2_e_L10_2_1')
+        self.assertEqual(session.level, 'l21_2')
+        self.assertEqual(session.walk_scene.name, 'l21_2')
+        self.assertEqual([session.walker.x, session.walker.y], [3906, 2902])
+        self.assertFalse(session.walker.blocked(
+            session.walker.x, session.walker.y))
+        before_step = (session.walker.x, session.walker.y)
+        session.walk_step(0, 1)
+        self.assertEqual((session.walker.x, session.walker.y),
+                         (before_step[0], before_step[1] + 12))
+        self.assertEqual(dict(session.committed), before['committed'])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2234-c348')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'edge-control.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'paid': {'path': paid_path,
+                         'sha256': hashlib.sha256(paid_bytes).hexdigest()},
+                'edge': {'source': 'l10_2_1',
+                         'script': 'tg_exit_L21_2.scr',
+                         'target': 'l21_2',
+                         'entry': {'name': entry.name, 'x': entry.x,
+                                   'y': entry.y, 'direction': entry.direction}},
+                'domain': {'rectangle': domain['rectangle'],
+                           'active_pixels': domain['active_pixels'],
+                           'active_point': list(active),
+                           'inactive_point': list(inactive),
+                           'inactive_status': inactive_status},
+                'prep_refusal': {
+                    'error': 'injected C348 cave destination failure',
+                    'retry': 'same active point after callable restore'},
+                'arrival': {'level': result['target_level'],
+                            'entry': result['name'],
+                            'start_xy': [3906, 2902],
+                            'legal_step_xy': [3906, 2914]},
+                'preserved': {'committed': before['committed'],
+                              'owner': before['owner'],
+                              'ledger': before['ledger']},
+            }, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write('\n')
+
+    def test_palace_cave_capital_return_cli(self):
+        import subprocess
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+
+        session = placed_terminal.PlacedTerminalSession('l10_1', (210, 125))
+        session.walk_enable()
+        session.walk_load_cave_returned_commander_position(paid_path)
+        session.walk_travel('l10_2', 'tg_exit_L10_2.scr')
+        session.walk_travel('l10_2_1', 'tg_exit_L10_2_1.scr')
+        cave_point = tuple(native_trigger_domain(
+            session.levels, 'l10_2_1', 'tg_exit_L21_2.scr')['active_points'][0])
+        l10_5_point = tuple(native_trigger_domain(
+            session.levels, 'l21_2', 'tg_exit_L10_5.scr')['active_points'][0])
+        l10_1_point = tuple(native_trigger_domain(
+            session.levels, 'l10_5', 'tg_exit_L10_1.scr')['active_points'][0])
+        commands = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King', 'open',
+            'choose 1', 'choose 1', 'choose 2', 'choose 1',
+            'choose 1', 'choose 2', 'choose 1', 'choose 1', 'inspect',
+            'exit-select tg_exit_L21_2.scr %d %d' % cave_point,
+            'inspect', 'walk 0 1 1', 'inspect',
+            'exit-select tg_exit_L10_5.scr %d %d' % l10_5_point,
+            'exit-select tg_exit_L10_1.scr %d %d' % l10_1_point,
+            'inspect',
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King', 'open', 'inspect',
+            'choose 1', 'choose 1', 'inspect',
+            'open', 'inspect', 'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', paid_path],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        output = run.stdout
+        self.assertNotIn('Refused:', output)
+        for line in (
+                'Exit handoff: L21_2 entry=L21_2_e_L10_2_1 x=325 y=322 direction=0',
+                'Walker: x=3906 y=2914 cell=325,323 blocked=False',
+                'Exit handoff: L10_5 entry=L10_5_e_L21_2 x=42 y=48 direction=4',
+                'Exit handoff: L10_1 entry=L10_1_e_L10_5 x=14 y=142 direction=6',
+                'Page 13482 (L10_2_1.P251_King)',
+                'Page 9015 (L10_2_1.P251_King)',
+                'Page 13503 (L10_2_1.P251_King)',
+                'Choice 1 -> reply 13504.',
+                'Page 13506 (L10_2_1.P251_King)',
+                'Choice 1 -> reply 13507.',
+                'Closed the conversation; committed '
+                'L11_Turbern_King_povtor=2.',
+                'Page 13510 (L10_2_1.P251_King)'):
+            self.assertIn(line, output)
+
+        inspected = []
+        for line in output.splitlines():
+            marker = '{"identity"'
+            if marker in line:
+                inspected.append(json.loads(line[line.index(marker):]))
+        self.assertEqual(len(inspected), 7)
+        self.assertEqual([state['identity']['level'] for state in inspected],
+                         ['l10_2_1', 'l21_2', 'l21_2', 'l10_1',
+                          'l10_2_1', 'l10_2_1', 'l10_2_1'])
+        earned = inspected[0]['committed_overrides']
+        self.assertEqual(earned, {
+            'L12_Colonel_povtor': 2.0,
+            'L13_female1_povtor': 1.0,
+            'L06_MarvCapital_s1_GetAmulet': 41.0})
+        for state in inspected[1:5]:
+            self.assertEqual(state['committed_overrides'], earned)
+        final_closed, reopened = inspected[5], inspected[6]
+        self.assertEqual(final_closed['committed_overrides'], {
+            'L12_Colonel_povtor': 2.0,
+            'L13_female1_povtor': 1.0,
+            'L06_MarvCapital_s1_GetAmulet': 41.0,
+            'L11_Turbern_King_povtor': 2.0})
+        self.assertEqual(final_closed['quest_requests'], [
+            {'command_id': 0x07000001, 'reference': 'never',
+             'stage_reference': 'never_8'},
+            {'command_id': 0x07000003, 'reference': 'never',
+             'stage_reference': 'never_7'}])
+        self.assertEqual(reopened['page'], 13510)
+        self.assertEqual(reopened['replies'], [13508, 12873])
+        self.assertEqual(reopened['quest_requests'],
+                         final_closed['quest_requests'])
+        self.assertEqual(final_closed['script_owners'], {
+            'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+        self.assertEqual(
+            sorted((item['item_reference'], item['amount'])
+                   for item in final_closed['current_owner']['items']),
+            [(532, 1), (812, 995)])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2234-c348')
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, 'c348-cli.log'), 'w',
+                  encoding='utf-8', newline='') as stream:
+            stream.write(output)
+        with open(os.path.join(out_dir, 'c348-route.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({
+                'paid': {'path': paid_path,
+                         'sha256': hashlib.sha256(paid_bytes).hexdigest()},
+                'commands': commands,
+                'handoffs': ['L10_2_1_e_L10_2', 'L21_2_e_L10_2_1',
+                             'L10_5_e_L21_2', 'L10_1_e_L10_5'],
+                'levels': [state['identity']['level'] for state in inspected],
+                'earned': earned,
+                'closed': final_closed['committed_overrides'],
+                'closed_requests': final_closed['quest_requests'],
+                'reopened': {'page': reopened['page'],
+                             'replies': reopened['replies']},
+                'owner': sorted(
+                    (item['item_reference'], item['amount'])
+                    for item in final_closed['current_owner']['items']),
+                'ledger': final_closed['script_owners'],
             }, stream, ensure_ascii=False, sort_keys=True, indent=2)
             stream.write('\n')
 

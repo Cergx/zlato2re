@@ -1,0 +1,47 @@
+{
+ "iteration": 2234,
+ "cycle_id": "RE-C348",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T14:36:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2234
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/placed_terminal.py",
+  "tests/test_palace_walk.py"
+ ],
+ "implementation": "Added the exact source-bound (l10_2_1,tg_exit_L21_2.scr,l21_2) walk edge; updated the supported-edge refusal text; added exact inactive-point/preparation-refusal/arrival/legal-step and full earned cave-capital CLI tests.",
+ "observed": {
+  "edge": "l10_2_1 tg_exit_L21_2.scr -> L21_2 entry L21_2_e_L10_2_1 x=325 y=322 direction=0; domain rectangle[393,1642,100,160], 5832 active pixels, active point417,1644, inactive450,1700 transparent.",
+  "admission": "Exact edge only. walk_target_supported accepts (l10_2_1,tg_exit_L21_2.scr,l21_2) and rejects a different source or script; l21_2 remains absent from WALK_DESTINATIONS.",
+  "fault": "Injected Player preparation failure on l21_2 leaves level/entry/scene/walker/XY/view unchanged; same active point retries to L21_2_e_L10_2_1 at3906,2902 with blockedFalse; step0,1 moves to3906,2914.",
+  "route": "One ordinary paid2 CLI child: l10_2_1->L21_2; walk; L21_2->L10_5->L10_1; re-enter palace; P251 13503->13504->13506->13507 closed L11=2; reopened13510[13508,12873].",
+  "state": "At first P251 close and at L21_2 arrival, after cave step, at L10_1 return and through the final P251 close: L06=41, requests StageEnable(never,never_8)/StageComplete(never,never_7), owner532x1+812x995, P543 MON_1_0_1=5 retained; only L11=2 added at final close; no duplicates or second payment.",
+  "paid": "paid2 SHA256 81e689c3... unchanged before/after."
+ },
+ "artifact": {
+  "route": "runs/iteration2234-c348/c348-route.json",
+  "route_sha256": "db19bc8a3759385ffe0756e6f329952b82fa356c4d375388c0269c6d5a08d0bf",
+  "cli": "runs/iteration2234-c348/c348-cli.log",
+  "cli_sha256": "444175fb94863848155220897dfea669fa36b056345f57921d5fe91eb7d65fb4",
+  "edge": "runs/iteration2234-c348/edge-control.json",
+  "edge_sha256": "89395854a1dad0fdaf558f9fa6e173fcf458104870d83f77a426fbc9f5ad1484",
+  "paid_path": "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey",
+  "paid_sha256": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+ },
+ "tests": {
+  "focused": "2 tests OK18.430s",
+  "regression": "104 tests OK100.048s (palace, cscript subset, placed dialogue)"
+ },
+ "acceptance": {
+  "1": "Exact authored l10_2_1->L21_2 exit/entry/domain admitted; inactive point refuses without handoff; different source/script rejected.",
+  "2": "Arrival scene/Player at325,322 (3906,2902) unblocked; legal nonzero step to3906,2914; preparation refusal preserves state and identical retry hands off once.",
+  "3": "One ordinary CLI child reaches earned P251 close, cave, capital return, second P251 13503 continuation and reopened13510; state/owner/ledger/requests retained; only L11 changes at final close.",
+  "4": "paid2 bytes unchanged; no second payment, duplicate request, checkpoint inference or generalized l21_2/global map admission."
+ },
+ "limits": [
+  "PORT_ONLY. Not claimed: native/graphical parity, checkpoint eligibility at the new entry, generalized l21_2 admission, Konal/Vega. Optimization UNMEASURED."
+ ]
+}
