@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C347",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2227,
+  "old_review_baseline": 2229,
+  "old_review_budget": 3,
+  "review_baseline": 2230,
+  "review_budget": 1,
+  "iteration_range": [2228, 2230],
+  "interval_iterations": [2230],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2228, 2229, 2230],
+  "outcomes": {"2228": "partial", "2229": "partial", "2230": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2230],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The suspected server timer path does not dispatch the map selection. Resolve the selected request on its own receiver and bind one committed Vega admission, retaining earned Konal as the actual acceptance consumer.",
+  "review_path": "reviews/review-RE-C347-r3.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C347/task-plan-r3.md", "sha256": "532f33c40f8d9e25187e7a2f2e77c6e0946d858ed5dab3b9074081eae35b2c07"},
+    {"kind": "reports", "path": "reviews/archive/RE-C347/iteration-reports-r3.md", "sha256": "76bfde0410aee2d119ecd1a51f49f459d539d9caa119121518860a28707d1cc4"}
+  ]
+}

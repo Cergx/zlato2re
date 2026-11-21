@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C347",
+  "final_revision": 6,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2227,
+  "review_baseline": 2232,
+  "review_budget": 1,
+  "iteration_range": [2228, 2233],
+  "counted_iterations": 6,
+  "cycle_started_iteration_ids": [2228, 2229, 2230, 2231, 2232, 2233],
+  "final_interval_iteration_ids": [2233],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2230],
+  "outcomes": {"2228":"partial","2229":"partial","2230":"partial","2231":"partial","2232":"partial","2233":"partial"},
+  "outcome": "PARTIAL PORT_ONLY: ordinary paid2 rejection and separate capital return work; detached Konal gate and static map endpoints retained, with no selected-name-to-admission join and no new gameplay.",
+  "criteria": {
+    "1": "Ordinary P251 rejection control and separate paid2 return supported; direct outgoing lookup refuses destinationless GM hook, not a tested chooser refusal.",
+    "2": "P569 16110/634/16112, L06=42, ordered requests and reopen 9947 are detached with staged scalars. Earned ordinary P251-to-Konal play and progress/owner join unmet.",
+    "3": "Static Vega row, request write, UI close and independent load endpoints are useful, but selected destination admission and actual eligibility remain unjoined. Packet/queue is not established. R6's pinned slot query emits NO FUNCTION; no independently retained slot decompile in that log."
+  },
+  "limits": "No Vega admission, new product behavior, reagents, exchange, amulet, quest installation, or captured/graphical/native parity. No pre-bound native chooser route in the retained evidence. Optimization unmeasured. Preserve the 2228 CLI log digest discrepancy.",
+  "review_path": "reviews/review-RE-C347.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C347/task-plan-r6.md","sha256":"c6cebe0c752b61866114602288f24ffb135e5beea158c746b5cb1874ed518f33"},
+    {"kind":"reports","path":"reviews/archive/RE-C347/iteration-reports.md","sha256":"f149365e3fb40b5279ced63fce5a40f9472aaadd09065df65a0441c469adae25"}
+  ],
+  "successor": {"cycle_id":"RE-C348","revision":1,"baseline_iteration":2233,"N":3,"type":"Authored palace–cave travel integration","global_milestone":"G4"}
+}

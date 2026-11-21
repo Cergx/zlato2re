@@ -1,85 +1,78 @@
-<!-- re-plan {"cycle_id":"RE-C343","revision":1,"status":"active","type":"Playable palace approach and dialogue","global_milestone":"G4","baseline_iteration":2223,"review_baseline":2223,"N":4,"latest_review":"reviews/review-RE-C342.md"} -->
+<!-- re-plan {"cycle_id":"RE-C348","revision":1,"status":"active","type":"Authored palace–cave travel integration","global_milestone":"G4","baseline_iteration":2233,"review_baseline":2233,"N":3,"latest_review":"reviews/review-RE-C347.md"} -->
 
-# RE-C343 r1 — Walk into the palace from the paid Journey
+# RE-C348 r1 — Play the authored palace-to-cave route with earned state
 
 ## Outcome and accounting
 
-Carry the earned paid Journey through the exact `l10_2 → l10_2_1` handoff,
-walk to and play one placed palace dialogue, then return to `l10_2` with the
-carried progress intact apart from any sourced reply effect. This is a new
-walking destination, not support for another save profile. Baseline/review
-baseline 2223, N4, first 2224, review by 2227 before any 2228 start; hard
-maximum 10 unique starts. Begin durably; count failed/interrupted starts.
+Leave the paid palace visit through its distinct `l10_2_1→l21_2` packaged exit,
+walk in the authored destination, and continue via the existing cave/capital
+return to P251 with the state earned in that same ordinary walking CLI. This
+is a new travel connection; it does not solve Vega admission or play Konal.
 
-## Dependencies and work
+G4 remains PARTIAL. Cycle and review baseline 2233, N3: first 2234, review
+by 2236 before 2237, earlier on achieved outcome or a material blocker.
+Hard maximum ten unique starts; failed/interrupted/research starts count.
+All C347 starts/reports remain in its archive.
 
-1. Reuse `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey`
-   (`81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`).
-   Establish ordinary `--walk --resume-checkpoint` on that exact Commander
-   context or use the already supported held Journey Load if the desktop gate
-   passes. Do not synthesize owner/state or rerun the cave/payment prefix.
-   Use the existing `l10_1`/`tg_exit_L10_2.scr` edge. C194's retained
-   `runs/iteration1911-c194/canonical/child.out:58–62,85–92` binds the
-   nonwalking route: `l10_2`/`tg_exit_L10_2_1.scr` to `L10_2_1_e_L10_2`
-   `(152,304)` direction 0, then `l10_2_1`/`tg_exit_L10_2.scr` to
-   `L10_2_e_L10_2_1` `(38,64)` direction 5. This does not prove a walking
-   handoff. Capture the actual current walk refusal before changing it.
-2. Through existing packaged resolvers, bind both live exit rows, mask
-   points, exact `.sef` entries, configured `.lvl`/lightmap and clear
-   Player center landings. Bind one reachable single-player palace speaker
-   and one offered reply using live placement, dialogue member and the
-   current carried state. Inspect P253 guard first; P251/P252 are bounded
-   alternatives only if actual placements, paths and supported replies
-   resolve. `evidence/pak-content-manifest-20261004.json:3907–3927` gives
-   member leads, not placed admission. Retain the source digests and exact
-   failed dependency if any; no guessed fallback geometry or dialogue.
-3. If those inputs close, admit only
-   `('l10_2', 'tg_exit_L10_2_1.scr', 'l10_2_1')` through the shared walk
-   listing/transition gate. Reuse staged scene/Player installation and
-   existing interaction. The exact reverse targets already-supported
-   `l10_2`; prove it, don't broaden the allowlist. No new world/save schema,
-   generic portal, actor injection, route-wide refactor or additional edge.
-   Local resolver, guard or harness repairs within this outcome do not
-   require another review.
+## Dependent work
+
+1. After successor activation, acknowledged C347 reporting and live workflow
+   gates, run `python tools/re_workflow.py begin --iteration 2234` before
+   substantive work. `evidence/product-iteration-2228.json` records `L21_2`
+   among the palace load-area targets. Resolve exactly that palace source
+   script, trigger row/domain and destination entry through existing packaged
+   readers. Check the actual arrival center and a legal step on the loaded
+   cave scene; C334's different `L21_2_e_L10_5` entry is a positive control,
+   not a substitute. Compare the already supported palace exit to `l10_2`.
+   Reuse the existing resolver and inspect configured legacy only as a
+   read-only lead if applicable. If the entry, active hit, scene or valid
+   landing is absent, retain the exact distinguishing refusal and seek early
+   review rather than forcing admission.
+2. Observe the pre-change boundary in the ordinary CLI. Reuse the shared
+   `walk_target_supported` and staged scene/Player installation; admit only
+   the source-bound `(l10_2_1, exact script, l21_2)` edge if required, not
+   `l21_2` globally. Keep all existing exact edges and refusal semantics.
+   Do not resume, save or infer checkpoint eligibility at this new entry.
+3. Reuse C345's paid2 producer and C334/C336's known cave return, with exact
+   rows resolved in the current scene. From the retained paid2 document,
+   one ordinary `python -m replay.placed_terminal --walk --resume-checkpoint
+   runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey`
+   child goes through `l10_2` to P251 and takes the emitted 13497→9015→13499
+   close to earn `L06=41` and the two ordered requests. Use the ordinary exact
+   mask-selected palace exit, take a legal nonzero cave walk, then take
+   `l21_2→l10_5→l10_1` and the existing palace ingress. Walk to P251, open
+   emitted page 13503 and play the offered 13504→13506→13507 continuation.
+   Finish implementation and checks in the same start when ready; N is not
+   a quota.
 
 ## Intended consumer acceptance
 
-- In one ordinary `placed_terminal.py --walk` lifecycle (or compliant held
-  Tk Journey), restore the earned paid state, use the current source exits
-  and the exact mask-gated forward action (`exit-select` with a resolved
-  active point or actual equivalent Journey Take). Observe the new scene,
-  exact entry/facing and computed clear Player XY; do not substitute C194's
-  nonwalking `travel` receipt, force a position, or call a private installer.
-- Walk positive legal steps in the destination to the resolved speaker.
-  Open and consume an actual offered reply; compare live owner (`532×1`,
-  `812×995`), sole P543 recipient5, Colonel/P551, requests and source bytes
-  across travel and compare the reply's actual authorized delta separately.
-  Return via the live `tg_exit_L10_2.scr` row to exact `L10_2_e_L10_2_1`
-  and show working destination walking. No replay of P543 payment.
-- Observe one reached destination-preparation refusal while attempting the
-  new edge, followed by the identical action succeeding on the same
-  receiver. Compare the source scene/walker, entry/XY, page, carried state
-  and selected source; retain the exact input bytes. If preflight fails at
-  a necessary asset, geometry or script dependency, retain a controlled
-  exact blocker with a known working edge control rather than a fake map,
-  unchecked admission or fixture-only completion.
+- Actual CLI output and travel state join the exact authored source script,
+  accepted mask point, cave destination/entry/Player, legal displacement and
+  each onward published scene. Test an inactive point on the new exit; it
+  must not hand off. Do not infer a direct reverse edge or use diagnostic
+  travel to replace the new mask action.
+- In one child, compare live Hero rows, sole P543 paid ledger, Colonel/P551,
+  L06/L11 and both ordered requests after the earned close, at new arrival,
+  after cave walking, on the palace return and through the next P251 close.
+  Only the source-backed L11 change may follow that last close; confirm its
+  actual reopened page 13510. Paid2 bytes unchanged; no second payment or
+  duplicate requests. Use emitted offers, not forced pages.
+- If product changes, reach the new edge's scene/Player preparation
+  refusal through the same ordinary command path. Confirm exact observed
+  source state/position/progress and no handoff, then restore the callable
+  and retry the identical selection on the same receiver to hand off once.
+  Focused verification only; static recovery alone is not acceptance.
 
-## Limits and review
+## Boundaries and review
 
-- PORT_ONLY. No native/captured admission, trigger/landing parity,
-  native quest or general palace progression. Terminal acceptance does
-  not assert graphical/physical-input coverage.
-- Stay background-safe by default. Do not run the C342 Tk helper. If
-  exercising the Journey UI, pass live STOP/owner/away/idle gates before
-  root/child creation; bind target HWND/PID/foreground/focus before
-  effects/actions and pumps, abort immediately on real activity, and
-  capture only the target. If refused, continue background checks and
-  record GUI unverified. No user prerequisite; `UA-C023-ATTACH`
-  optional/deferred, `UA-OMO-VERSION` fulfilled.
-- Review at N or early only on achieved outcome, material route/scope
-  invalidation, protected-file change or equivalent failures with no
-  useful in-plan alternative. STOP/mode/owner/roles unchanged.
+PORT_ONLY unless independently observed in original runtime. Background CLI
+is the intended consumer; no desktop needed. No generalized area admission,
+new reverse edge or checkpoint, seeded items/flags, global map, Konal, quest
+installation or parity claim. Keep protected roots read-only and all mode,
+STOP, ownership and model routing rules. No user-only prerequisite.
+`UA-C023-ATTACH` optional/deferred; `UA-OMO-VERSION` fulfilled.
 
-Latest review: `reviews/review-RE-C342.md`. Verify specialist execution and
-`reviews/transitions/RE-C342-to-RE-C343.json`, align factual STATE and
-activate; await one verified C342 closed-cycle reporter before 2224.
+Latest review: `reviews/review-RE-C347.md`. Apply
+`reviews/transitions/RE-C347-to-RE-C348.json` through `verify-transition` and
+`activate`; required C347 reporting precedes successor RE.

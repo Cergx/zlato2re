@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C347",
+  "revision": 5,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 6,
+  "baseline_iteration": 2227,
+  "old_review_baseline": 2231,
+  "old_review_budget": 1,
+  "review_baseline": 2232,
+  "review_budget": 1,
+  "iteration_range": [2228, 2232],
+  "interval_iterations": [2232],
+  "counted_iterations": 5,
+  "cycle_started_iteration_ids": [2228, 2229, 2230, 2231, 2232],
+  "outcomes": {"2228": "partial", "2229": "partial", "2230": "partial", "2231": "partial", "2232": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_iterations": [2230],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The installed request slots and inspected load arguments do not join the selected destination to admission. The retained map-completion callback supplies one distinct owner/continuation anchor for the unchanged outcome.",
+  "review_path": "reviews/review-RE-C347-r5.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C347/task-plan-r5.md", "sha256": "2654de607f5381147c8c0be8168bf74b317ff8e94f300111009ca5fd020bb5f6"},
+    {"kind": "reports", "path": "reviews/archive/RE-C347/iteration-reports-r5.md", "sha256": "5f55862a9be5d6d94b4a104d0a6891a68e5c1b5f53340b8ac3e36a308004eefb"}
+  ]
+}

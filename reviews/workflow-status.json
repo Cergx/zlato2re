@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C347",
+  "active_cycle": "RE-C348",
   "last_transition": {
-    "id": "RE-C347-r5-to-r6",
-    "receipt": "reviews/transitions/RE-C347-r5-to-r6.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C347-to-RE-C348",
+    "receipt": "reviews/transitions/RE-C347-to-RE-C348.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C347",
-    "reason": "C347 r6 iteration2233 partial: map-close callback is UI action lookup, not admission; request+0xc packet/queue dispatch still unbound; no Konal play. Review due.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

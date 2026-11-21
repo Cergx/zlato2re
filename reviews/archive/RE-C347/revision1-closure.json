@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C347",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2227,
+  "old_review_baseline": 2227,
+  "old_review_budget": 4,
+  "review_baseline": 2228,
+  "review_budget": 3,
+  "iteration_range": [2228, 2228],
+  "interval_iterations": [2228],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2228],
+  "outcomes": {"2228": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "P251 13508 repeats rejection and the tested palace-to-l14_1 command is refused before edge lookup. Check one bounded authored admission from the l10_1 return with the earned state; preserve the original amulet-chain consumer outcome.",
+  "review_path": "reviews/review-RE-C347-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C347/task-plan-r1.md", "sha256": "5b35dc62253e5a7e232a19b216dbff55f726936aae7dc9966c654ab49bde144b"},
+    {"kind": "reports", "path": "reviews/archive/RE-C347/iteration-reports-r1.md", "sha256": "8bedce1450d2527ebe4906d44ecb9964e8ec4fad70f07e5ad7da872183c84b14"}
+  ]
+}

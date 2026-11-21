@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C347",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Verify strategist execution and transition, align STATE and activate C348. Supply fresh parent-clock recorded_utc; acknowledge the verified C347 result before begin 2234.",
+  "inputs": [
+    {"path":"reviews/review-RE-C347.md","sha256":"3ffb9198642dc6b2dfb2d60b78b8c721e799b1efe3d3d1731d90d058ddeb7ad4"},
+    {"path":"reviews/archive/RE-C347/task-plan-r6.md","sha256":"c6cebe0c752b61866114602288f24ffb135e5beea158c746b5cb1874ed518f33"},
+    {"path":"reviews/archive/RE-C347/iteration-reports.md","sha256":"f149365e3fb40b5279ced63fce5a40f9472aaadd09065df65a0441c469adae25"},
+    {"path":"reviews/archive/RE-C347/closure.json","sha256":"065aaec1979b804a46899ab6a231e16c6db4a8ab743961f30edf261e51f47da4"},
+    {"path":"evidence/product-iteration-2228.json","sha256":"a4d233ff384e613bd5c704bdb9edf48a350a2bdd6bb9a290b40213c565abc48f"},
+    {"path":"evidence/product-iteration-2229.json","sha256":"c56571e211a0d21d74747e4936dd3724cfe202bd065750b1ff3de67fb6b506f7"},
+    {"path":"evidence/product-iteration-2233.json","sha256":"dcda972eb949012bd9ebcb124b2aa64d56fd8c422af4c74a9cc35d7aba6f4420"}
+  ],
+  "required_report_content": [
+    "C347 final r6 CLOSED PARTIAL, six partial starts 2228–2233 (late begin 2230); link final review. No product behavior added.",
+    "Ordinary paid2 no-advance rejection 13508→13509→12782, reopen 13503; separate paid2 capital return refuses at destinationless GM/direct-exit lookup. These are PORT_ONLY, not an earned P251→Konal route.",
+    "Konal gate is detached, with staged scalars. Static Vega parse/write and load endpoints were bound separately; the inspected map-close path provided no selected-name handoff. The packet/queue mechanism was not established.",
+    "No Vega admission, earned Konal play, reagents, exchange, amulet, installed quest or native parity. G4 remains partial; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C347-to-RE-C348.json"
+}

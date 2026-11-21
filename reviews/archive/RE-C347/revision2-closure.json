@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C347",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2227,
+  "old_review_baseline": 2228,
+  "old_review_budget": 3,
+  "review_baseline": 2229,
+  "review_budget": 3,
+  "iteration_range": [
+    2228,
+    2229
+  ],
+  "interval_iterations": [
+    2229
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2228,
+    2229
+  ],
+  "outcomes": {
+    "2228": "partial",
+    "2229": "partial"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Ordinary paid return reaches the capital but the destinationless map hook cannot use the existing LoadArea command. Follow the exact Vega row through the native map selection/eligibility/dispatch reader in one targeted acquisition; preserve the earned Konal consumer outcome.",
+  "review_path": "reviews/review-RE-C347-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C347/task-plan-r2.md",
+      "sha256": "9411b9186a50c630d26172297f1ff8ba9f61f3a6e516e3caf84fe33197ea4ee7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C347/iteration-reports-r2.md",
+      "sha256": "db4372655c03be811aec559c55cc4a40b5cb7d8e44b6bbbb97823523e0fccbd4"
+    }
+  ]
+}

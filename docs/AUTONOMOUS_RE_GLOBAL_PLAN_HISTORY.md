@@ -1,3 +1,395 @@
+# 2026-11-21 — RE-C347 final r6 CLOSED PARTIAL (PORT_ONLY)
+
+Six partial starts/reports 2228–2233, r6 interval 1/1, cycle 6/10, late
+begin 2230 retained. Ordinary paid2 rejection 13508→13509→12782 returns
+13503, and a separate paid2 child returns from the palace to the capital.
+The destinationless `RS_GlobalMap()` hook refuses in direct-exit lookup,
+not in a tested chooser. Detached Konal supplies a control, not earned
+play. Static work binds Vega parsing, the selected request write and
+separate load endpoints; the inspected map-close UI path supplies no name
+handoff. The pinned slot dump does not decompile; packet/queue transport is
+unproved. No ordinary Vega admission, Konal, new gameplay, reagents,
+exchange, amulet, installed quest or parity. Optimization UNMEASURED;
+G4 remains PARTIAL. Preserve the 2228 CLI-log digest discrepancy.
+
+Distinct successor RE-C348 r1/G4/N3: after verified C347 reporting, bind
+and play the authored palace `l10_2_1→l21_2` exit, then the existing cave
+return with earned P251 state. Baseline 2233; next 2234; review by 2236.
+Review `reviews/review-RE-C347.md`; closure
+`reviews/archive/RE-C347/closure.json`; receipt
+`reviews/transitions/RE-C347-to-RE-C348.json`.
+
+# 2026-11-21 — RE-C347 r5→r6, same outcome (PORT_ONLY)
+
+Five canonical partial starts/reports (2228–2232), r5 interval 1/1, cycle
+5/10; late begin 2230 retained. Paid2 P251 rejection and separate return
+remain PORT_ONLY. R5 resolves the installed request slots and checks the
+named load arguments. The getter query returns one DATA reference, not
+proof against indirect calls; the selected-name-to-`l14_1:GM` join is still
+unlocated and may not involve either console command. No ordinary Konal,
+product change, reagent, item exchange, installed quest or native parity.
+Optimization UNMEASURED; G4 remains PARTIAL.
+
+`revise_approach`: baseline 2227, review baseline 2232, N1, next 2233,
+review before 2234. Follow `0x120ba1e8`'s map-close callback on
+`DAT_12110954` through output `[7]` of `GetClientAPI` and the actual
+immediate host continuation. A shared mode callback is not itself
+admission. Retain the earned Konal consumer acceptance unchanged; no
+report reset or reporter. Review `reviews/review-RE-C347-r5.md`;
+receipt `reviews/transitions/RE-C347-r5-to-r6.json`.
+
+# 2026-11-21 — RE-C347 r4→r5, same outcome (PORT_ONLY)
+
+Four canonical partial starts/reports (2228–2231), r4 interval 1/1, cycle
+4/10; 2230 late begin retained. The EXE `map`/`load_area` handlers share
+the name setter and level start; the exact `l14_1.lvl` and `GM` row exist.
+These load-side controls do not show that the Client request field is read
+or that either command carries the selected Vega name. No ordinary Konal,
+product change, reagent, item exchange, quest install or native parity.
+Optimization UNMEASURED; G4 remains PARTIAL.
+
+`extend_budget`: baseline 2227, review baseline 2231, N1, next 2232 and
+review before 2233. Use one receiver/argument slice on installed request
+slots and already named load-side callers. Play the unchanged earned Konal
+consumer only through bound admission. No reset or reporter. Review
+`reviews/review-RE-C347-r4.md`; receipt `reviews/transitions/RE-C347-r4-to-r5.json`.
+
+# 2026-11-21 — RE-C347 r3→r4, same outcome (PORT_ONLY)
+
+Three canonical partial starts/reports (2228–2230), r3 interval 1/3, cycle 3/10;
+2230 late begin disclosed. The paid2 return and rejection control remain
+independent of the unplayed earned P251→Konal route. Native static evidence binds
+the Vega/L1_1 map-row branch, the zero check for a found `<loc>_state`, and the
+selected-location request write. The declaration `L14_1_state=1` passes that
+test on paper; no earned runtime value was sampled. The Server `+0xc` timer
+path does not take that request. No request read joined to `l14_1:GM`, ordinary
+Konal play, new product behavior, item exchange, installed quest or native
+parity. Optimization UNMEASURED; G4 remains PARTIAL.
+
+`revise_approach`: baseline 2227, review baseline 2230, N1, next 2231 and
+review before 2232. Follow the concrete request receiver to committed
+admission and play the unchanged earned Konal consumer if the join is ready.
+No report reset or reporter. Review `reviews/review-RE-C347-r3.md`;
+receipt `reviews/transitions/RE-C347-r3-to-r4.json`.
+
+# 2026-11-21 — RE-C347 r2→r3, same outcome (PORT_ONLY)
+
+Two canonical partial starts/reports (2228–2229), r2 interval 1/3, cycle 2/10.
+Ordinary paid2 returns from the palace to `l10_1:L10_1_e_L10_2`, and then
+refuses `tg_exit_GM.scr` as an outgoing `WD_LoadArea` script. That child did
+not play P251 or inspect earned `L06=41` and the request pair on return.
+The active trigger, Vega color/location record and `l14_1:GM (14,202)`
+are source-bound separately. No selection, eligibility read or load
+through that entry has been observed. Detached Konal remains a lead, not
+earned travel/play; no added product behavior, exchange, installed quest
+or native/desktop parity. Optimization UNMEASURED.
+
+`revise_approach`: same earned Konal consumer target and preserved accounting,
+baseline 2227, review baseline 2229, N3, first 2230 and review by 2232.
+Trace the native `gm_colors.ini` reader through one exact selected row,
+its actual availability input and committed admission to Vega; use a
+same-reader positive control before inferring a negative. `L14_1_state`
+is a declared candidate, not a proven eligibility decision. Only after a
+full join, consume P251's real producer through the return and Konal.
+No report reset or reporter. G4 remains PARTIAL. Review
+`reviews/review-RE-C347-r2.md`; receipt
+`reviews/transitions/RE-C347-r2-to-r3.json`.
+
+# 2026-11-21 — RE-C347 r1→r2, same outcome (PORT_ONLY)
+
+One canonical partial start/report (2228), old interval 1/4, cycle 1/10.
+The earned paid2 ordinary CLI plays P251's offered 13508 from 13510,
+publishes rejection 13509, closes via 12782 to L11=1 and reopens 13503.
+Hero, P543 recipient, L06/L12/L13, requests and paid2 bytes are retained.
+Placed Konal P569 is source-bound to `l14_1`; 16099/16110→634, L06=42,
+ordered requests and reopen 9947 are supported in a detached probe, not
+through earned-owner admission. The observing test seeds four scalars.
+The direct `travel l14_1 tg_exit_GM.scr` refusal precedes edge lookup;
+no authored Vega admission, installed quest, exchange or parity is claimed.
+
+`revise_approach`: preserve the original first distinct authored
+advancement outcome and all starts. Baseline 2227, review baseline 2228,
+N3, next 2229 and review by 2231. Check one exact admission on the
+reachable capital return before staging any travel. G4 remains PARTIAL;
+no cycle close, report reset or reporter. Optimization UNMEASURED.
+Review `reviews/review-RE-C347-r1.md`; receipt
+`reviews/transitions/RE-C347-r1-to-r2.json`.
+
+# 2026-11-21 — RE-C346 r1 closed COMPLETED (PORT_ONLY); RE-C347 selected
+
+One canonical completed start/report, 2227; baseline/review baseline 2226,
+interval 1/4, cycle 1/10. Ordinary paid2 CLI through the prior palace route
+takes P251's offered 13504 from 13503, sees rejection page 13506, and plays
+13507, which closes and commits `L11_Turbern_King_povtor=2.0`. Same-session
+open publishes 13510 [13508,12873]. The exact 13504 branch tests phrase and
+reply, not ownership, so the conditional item producer is unnecessary.
+Direct-session 13505 control closes without a page or L11 write; reopen
+returns 13503.
+
+Hero 812×995/532×1, sole P543 MON×5, L06/L12/L13 and both ordered requests
+remain unchanged, as do paid2 bytes. No product change, transfer, amulet
+grant, quest installation, Konal/Vega travel or graphical/captured/native
+parity. C345 remains partial; G4 remains PARTIAL; optimization UNMEASURED.
+
+RE-C347 r1/G4/N4 starts at offered 13508 and targets distinct authored
+amulet-chain advancement with its real prerequisite and ordinary consumer.
+Baseline/review baseline 2227, first 2228, review by 2231. Review
+`reviews/review-RE-C346.md`, archive/reporter inputs `reviews/archive/RE-C346/`,
+receipt `reviews/transitions/RE-C346-to-RE-C347.json`.
+
+# 2026-11-21 — RE-C345 r1 closed PARTIAL; RE-C346 selected
+
+One canonical completed start/report, 2226; baseline/review baseline 2225,
+interval 1/4, cycle 1/10. The earned paid2 ordinary CLI takes P251's offered
+13497 to page 9015, commits `L06_MarvCapital_s1_GetAmulet=41.0` and carries
+`RS_StageEnable(never, never_8)` and `RS_StageComplete(never, never_7)`.
+Offered 13499 closes; same-session `open` reads the resulting state into
+page 13503 with offers 13504/13505. Paid owner/recipient and Colonel/P551
+agree with the earned document; paid2 bytes match. Separate page-evaluation
+fault preserves offer/last reply/scalars/requests and retries exactly once;
+fault-time position/owner and pre-branch live CLI inspect are not retained.
+The pre-change unsupported refusal is reported, not captured in pinned stdout.
+
+P251's `0x07000003` is `RS_StageComplete`; the C344 name
+`WD_TitlesAndLoadArea` belongs to `0x03000007`. Static handler evidence, not
+installed quest state or native runtime. No load, Konal/Vega travel, item
+transfer, amulet acquisition or graphical/captured/native parity. The immutable
+report's route/log hashes precede the final refactor; current pins are in
+`evidence/product-iteration-2226.json`. C344 verdict unchanged; PORT_ONLY,
+optimization UNMEASURED, G4 remains PARTIAL.
+
+RE-C346 r1/G4/N4 plays P251's actual 13504 item-showing offer from the
+earned state: bind the live-owner predicate, then play its first response and
+next offer; follow a qualifying item's real producer only if required.
+Baseline/review baseline 2226, first 2227, review by 2230. Final review
+`reviews/review-RE-C345.md`, archive/reporter inputs `reviews/archive/RE-C345/`,
+receipt `reviews/transitions/RE-C345-to-RE-C346.json`.
+
+# 2026-11-21 — RE-C344 r1 closed PARTIAL; RE-C345 selected
+
+One canonical completed start/report, 2225; baseline/review baseline 2224,
+interval 1/4, cycle 1/10; no failed/interrupted starts. The ordinary
+`--walk --resume-checkpoint` CLI takes earned paid2 through `l10_2` and
+the exact palace mask `(426,472)`, then walks 145 steps to `(1746,1084)`.
+P251 is the packaged placement `(139,114)` with the `D251.age.cs` member.
+Page 13482 offers 13483/13484; offered 13484 commits
+`L11_Turbern_King_povtor=1.0`; same-session Open reads it into page 13500
+with 13496/13501, and 13501 closes. No P253 interaction or seeded pass.
+Final live owner 532×1/812×995, sole P543 recipient5 and Colonel2/P5511
+agree with the earned document. Paid2 bytes match before and after; the
+empty live requests readout is post-route only. The test uses a fixed
+stdin script with the actual emitted offers checked; no product code.
+
+The deeper 13498/13497 refusal on `0x07000003` is reported but absent from
+the pinned withdrawal/reopen stdout. The retained Server listing spells
+the registered name `WD_TitlesAndLoadArea`; operands, native effect and
+downstream consumer are not established. No amulet, quest install, pass
+grant, graphical/native parity or C343 verdict promotion. PORT_ONLY,
+optimization UNMEASURED; G4 remains PARTIAL.
+
+RE-C345 r1/G4/N4 targets the distinct amulet-request branch: bind the
+reached command and its required input, wire the exact source-backed
+handoff and play its first real downstream action. Baseline/review
+baseline 2225, first 2226, review by 2229. Final review
+`reviews/review-RE-C344.md`, archives/reporter inputs `reviews/archive/RE-C344/`,
+receipt `reviews/transitions/RE-C344-to-RE-C345.json`.
+
+# 2026-11-21 — RE-C343 r1 closed PARTIAL; RE-C344 selected
+
+One canonical completed start/report, 2224; baseline/review baseline 2223,
+interval 1/4, cycle 1/10; no failed/interrupted starts. Pre-change direct
+`walk_travel` refused the palace. The sole added `l10_2`/`tg_exit_L10_2_1.scr`
+edge uses the decoded mask at `(426,472)` and lands at `L10_2_1_e_L10_2`
+`(152,304)` direction 0, Player `(1830,2740)`. A reached one-shot destination
+Player fault keeps the inspected source receiver at `(318,2497)`; the
+identical mask action succeeds. Legal walking reaches P253 `(3906,2608)`.
+Offered 16080 on 16079 leads to 16082 with `hero_has_propusk_to_king=0.0`, no
+item commands or queued requests at that observation, and retained
+Colonel2/P5511, 532×1, 812×995 and sole P543 recipient5. Dismiss and the
+reverse mask action install `L10_2_e_L10_2_1`; a legal step reaches `(462,592)`.
+Paid2 bytes are unchanged across the scenario.
+
+C343 exercised real product methods in one session, not ordinary command
+dispatch or held Tk. Full request, source-byte and selector observations are
+incomplete; no native/captured/graphical parity, pass grant, new persistence
+or general palace claim. G4 remains PARTIAL. Optimization UNMEASURED.
+
+RE-C344 r1/G4/N4 targets new royal-audience progression. Reuse the earned
+paid2 document and exact palace edge. Bind P251 placement, entry and any
+actual access dependency to an authored producer, then play the offered
+continuation and its first consequential read on the ordinary held surface.
+Baseline/review baseline 2224, first 2225, review by 2228. Final review
+`reviews/review-RE-C343.md`, archives/reporter inputs `reviews/archive/RE-C343/`,
+receipt `reviews/transitions/RE-C343-to-RE-C344.json`.
+
+# 2026-11-21 — RE-C342 r1 closed PARTIAL; RE-C343 selected
+
+One canonical completed start/report, 2223; baseline/review baseline
+2222, interval 1/4, cycle 1/10. No failed/interrupted starts. In the
+background pre-change control the reached paid Commander writer refused
+without a file. The live cave return and ordinary Commander Save now
+write both paid schema22 phases at `L10_1_e_L10_5` / `(2454,1186)`,
+with distinct RL_5 origin `(2400,1125)`, 812×995, 532×1, sole P543
+recipient5, Colonel2 or Colonel1 plus P5511, and exact P543/P540 pins.
+Actual offered 7651 and 7645 continue those phases without re-debit or
+new item/quest effects. Contrasting one-read held Loads clear or restore
+the ledger; amount4 reaches the guard and preserves the sampled panel
+and rejected file, then the valid paid2 Load succeeds. A separate
+non-GUI resume reader plays paid2 through 7649/7651.
+
+All held Loads used the same XY; the position challenge and mandated
+desktop pre-effect/pump envelope are unmet. Generated/invoked same-process
+Tk only; no native, captured, production graphical paid-schema22 startup,
+generic debt or world-save claim. C341 and G5 remain PARTIAL. Optimization
+UNMEASURED.
+
+RE-C343 r1/G4/N4 targets a distinct playable visit via `l10_2`'s exact
+edge to `l10_2_1`. Reuse the earned C342 state and C194's verified named
+entries; require current configured scene, mask and clear landing plus a
+source-bound reachable palace reply, then demonstrate actual walking,
+dialogue and reciprocal return. No new persistence schema. Baseline/review
+baseline 2223, first 2224, review by 2227. Final review
+`reviews/review-RE-C342.md`, archives and reporter inputs
+`reviews/archive/RE-C342/`, receipt
+`reviews/transitions/RE-C342-to-RE-C343.json`.
+
+# 2026-11-21 — RE-C341 r1 closed PARTIAL; RE-C342 selected
+
+One canonical completed start/report, 2222; baseline/review baseline
+2221, interval 1/4, cycle 1/10. No failed/interrupted starts. Earned
+paid 7644/7645 and exact `l10_1→l10_5→l21_2` brought Colonel2/P5511,
+812×995, 532×1 and the sole P543 recipient5 to the cave. A prior
+background live-writer control refused; ordinary Save now writes 2728 B
+schema21 at `(1194,3046)`, with entry `L21_2_e_L10_5` and distinct
+origin `(2400,1125)`. Same-panel one-read Loads restore unpaid
+`(1182,3046)`/empty ledger and then paid `(1194,3046)`/recipient5.
+An amount4 copy reaches the payment guard with sampled live state,
+exit selector, photo, markers and rejected bytes retained. The restored
+route returns via `L10_5_e_L21_2` and `L10_1_e_L10_5`; offered 7651
+closes to Colonel1/P5511 with the payment and no new item commands or
+requests.
+
+Payment-specific source pins and paid base/startup execution are absent;
+the generated/invoked same-process Tk run did not establish full
+foreground/focus/pump gates. No native, physical-input, generic debt
+or world-save parity; optimization UNMEASURED. G5 remains PARTIAL.
+
+RE-C342 r1/G5/N4 targets the distinct closed paid Commander return in
+schema22, covering the two reachable phases at `L10_1_e_L10_5` in one
+cycle. Use the earned C341 cave and live return rows, contrast pinned
+unpaid and newly written paid documents and play the matching replies
+after restore. No intermediate road Save, new schema or travel edge.
+Baseline/review baseline 2222, first 2223, review by 2226. Final review
+`reviews/review-RE-C341.md`, archives and reporter inputs
+`reviews/archive/RE-C341/`, receipt
+`reviews/transitions/RE-C341-to-RE-C342.json`.
+
+# 2026-11-21 — RE-C340 r1 closed PARTIAL; RE-C341 selected
+
+One canonical completed start/report, 2221; baseline/review baseline
+2220, interval 1/4, cycle 1/10. No failed or interrupted starts. Ordinary
+Journey took the exact l10_2 road, played P543 7741/7742→7750 and carried
+812×995, 532×1 and the sole P543 recipient5 back to `L10_1_e_L10_2`.
+The closed Commander Save wrote 1892-byte schema16 at `(2598,1078)`,
+with original RL_5 start `(2400,1125)` and Colonel1/P5511. Same-panel
+one-read Loads first cleared the carried recipient and P551 on the
+earned unpaid document, then restored both on the paid document.
+Played 7644/7645 kept the pair without added commands or requests and
+authored Colonel2.
+
+The amount4 negative reached the recipient guard and kept inspected
+owner/ledger/progress/XY, photo, markers and negative bytes. Full
+refusal selection/page and desktop foreground/pump evidence is
+incomplete. Same-process generated/invoked Tk PORT_ONLY, no native or
+world-save parity. The old Commander test stops at stale Restart
+wording; optimization UNMEASURED. G5 stays PARTIAL.
+
+RE-C341 r1/G5/N4 makes the distinct paid post-7645 visit to `l21_2`
+durable using the existing cave profile. Use the reached cave position,
+contrast existing unpaid and earned paid files, then take the authored
+return and play 7651 with payment intact. No new schema or travel
+edge. Baseline/review baseline 2221, first 2222, review by 2225.
+Final review `reviews/review-RE-C340.md`, archives and reporter inputs
+`reviews/archive/RE-C340/`, receipt
+`reviews/transitions/RE-C340-to-RE-C341.json`.
+
+# 2026-11-21 — RE-C339 r1 closed PARTIAL; RE-C340 selected
+
+One canonical completed start/report, 2220; baseline/review baseline
+2219, interval 1/4, cycle 1/10. No failed or interrupted start. Ordinary
+Journey played cave-side page7649/reply7651 and saved the authored closed
+Colonel1/P5511 state in 2694-byte schema22 at `L10_1_e_L10_5`,
+`(2454,1186)`, with exact `532×1`, `812×1000` and distinct RL_5 origin
+`(2400,1125)`. The same panel Loaded the original Colonel2, then the
+new Colonel1, and played 7644/7645 without a reward, restoring Colonel2.
+The unsupported Colonel3-only variant hit the committed-map guard and
+retained the inspected source and file. Actual consumed-byte records and
+refusal display/choice comparisons are absent. Same-process invoked Tk
+PORT_ONLY; full desktop gate, Restart and native/captured parity unproved;
+optimization UNMEASURED. G5 stays PARTIAL.
+
+RE-C340 r1/G5/N4 targets the distinct P543 payment return. Use the earned
+C339 state and existing two-way packaged route, make one actual payment,
+then save and rejoin the debit/recipient and carried progress from both
+paid and unpaid documents at `L10_1_e_L10_2`. Do not add a schema or
+replay C339 to fill evidence gaps. Baseline/review baseline 2220, first
+2221, review by 2224. Final review `reviews/review-RE-C339.md`, archives
+and reporter inputs `reviews/archive/RE-C339/`, receipt
+`reviews/transitions/RE-C339-to-RE-C340.json`.
+
+# 2026-11-21 — RE-C338 r1 closed PARTIAL; RE-C339 selected
+
+One canonical completed start/report, 2219; baseline/review baseline
+2218, interval 1/4, cycle 1/10. Late begin disclosed and counted; no failed
+or interrupted starts. Ordinary held Load switched from the earned schema22
+Commander at `L10_1_e_L10_5` `(2454,1186)` to the earned schema21 cave
+at `L21_2_e_L10_5` `(1182,3046)` and back, with live exit controls,
+Colonel2→1→2, P5511 and unchanged `532×1`, `812×1000`. Both documents
+are byte-identical at scenario exit. No Restart, relaunch or travel to switch.
+
+Wrong entry refused at the document identity check. Reached late marker
+preparation refusal preserved the inspected cave model/XY/photo/markers
+and Commander bytes; the same Load recovered. Selector/refusal-time cave
+byte joins are unobserved. Open offered 7650/7651 on actual page7649.
+7651 closed nonreward and authored Colonel1 with the owner and P5511
+retained. Restart following the reply was not invoked. Generated/invoked
+Tk PORT_ONLY; full pre-effect/desktop gate and native parity unproved;
+optimization UNMEASURED. G5 remains PARTIAL.
+
+RE-C339 r1/G5/N4 binds that authored post-7651 state to the existing finite
+cave-side writer and codec, including a changed-progress ordinary Load and
+actual continuation. No new profile, no native promotion and no C338
+proof-only repeat. Baseline/review baseline 2219, first 2220, review by
+2223. Final review `reviews/review-RE-C338.md`, archives and reporter inputs
+`reviews/archive/RE-C338/`, transition `reviews/transitions/RE-C338-to-RE-C339.json`.
+
+# 2026-11-21 — RE-C337 r1 closed PARTIAL; RE-C338 selected
+
+One canonical completed start/report, 2218; baseline and review baseline
+2217, interval 1/4, cycle 1/10. No failed/interrupted start. From the
+earned cave save, ordinary travel through l10_5 reached
+`L10_1_e_L10_5` at `(174,1282)`. Live Commander page 7644/reply 7645
+closed with `L12_Colonel_povtor=2.0`, `L13_female1_povtor=1.0` and
+unchanged `532×1`, `812×1000`.
+
+Schema22 saves the stopped `(2454,1186)` state independently of the
+l10_1 Restart origin `(2400,1125)`. Held Load after a Step and same-process
+graphical resume restore the closed state and Open reaches 7649/7650/7651.
+Reached Player-preparation refusal retains the inspected state/photo/file,
+then same-file retry succeeds. A wrong l10_2 entry identity refuses. The
+older profile is source-preserved only; separate graphical process, actual
+Restart and complete desktop gates are unacquired. Generated/invoked Tk
+PORT_ONLY; no native/captured parity, general saving or measured speedup.
+G5 remains PARTIAL; no C335/C336 promotion.
+
+C338 r1/G5/N4: ordinary reciprocal held Load between the two earned
+schema21 cave and schema22 Commander checkpoints, through current
+presentation and authored Commander play. Keep the schemas and exact
+provenance; no Restart to switch. Baseline/review baseline 2218, first
+2219, review by 2222. Final review `reviews/review-RE-C337.md`, archives
+and reporter inputs `reviews/archive/RE-C337/`, transition
+`reviews/transitions/RE-C337-to-RE-C338.json`.
+
 # 2026-11-21 — RE-C336 r2 closed PARTIAL; RE-C337 selected
 
 Two canonical completed starts/reports, 2216–2217; cycle baseline 2215,
