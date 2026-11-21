@@ -81,5 +81,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C352",
+    "reason": "C352 r1 iteration2239 research-only: P55 offer/preview bounded, but stock/price/funds/debit/transfer unbound; no purchase implemented; focused boundary tests OK3.8s. Review first-unbound-join close or bounded next acquisition.",
+    "agent_id": null
+  }
 }

@@ -4957,6 +4957,47 @@ else:
                 break
         self.assertEqual(checked, 12)
 
+    def test_p55_offer_exposes_no_purchase_quote_or_commit(self):
+        """The authored 4293 close carries a panel request, not a quote."""
+        from inv_reader import parse_inv
+
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        before_owner = session.hero_owner
+        before_ledger = {person: dict(rows)
+                         for person, rows in session.script_owners.items()}
+        before_committed = dict(session.committed)
+        session.open()
+        closed = session.choose(4293)
+        preview = session.trade_preview
+        self.assertIsNotNone(preview)
+        for absent in ('price', 'quantity', 'stock', 'currency', 'cost',
+                       'funds', 'payment'):
+            self.assertNotIn(absent, closed)
+            self.assertNotIn(absent, preview)
+        for empty in ('item_commands', 'party_commands', 'audio_commands',
+                      'deferred_commands', 'state_writes'):
+            self.assertEqual(closed[empty], ())
+        self.assertTrue(closed['trade_panel_requested'])
+        self.assertIn('native trade window is not modelled', closed['policy'])
+        self.assertEqual(set(preview), {
+            'person_id', 'display_name', 'position', 'inventory_reference',
+            'resource_member', 'rows', 'policy'})
+        self.assertEqual(set(preview['rows'][0]), {
+            'id', 'item_reference', 'packaged_name',
+            'packaged_description', 'raw_numbers'})
+        member = preview['resource_member']
+        parsed = parse_inv(session.scripts.read(member))
+        self.assertEqual(set(parsed['header']), {
+            'regenerate_chance', 'chance_decrease', 'quantity_decrease'})
+        self.assertEqual(len(parsed['items']), 417)
+        self.assertTrue(all(len(row['nums']) == 5
+                            for row in parsed['items']))
+        self.assertIs(session.hero_owner, before_owner)
+        self.assertEqual({person: dict(rows)
+                          for person, rows in session.script_owners.items()},
+                         before_ledger)
+        self.assertEqual(dict(session.committed), before_committed)
+
     def test_trade_preview_refuses_without_a_person_bound_resource(self):
         """A trade request with no SEF inventory reference installs nothing."""
         import placed_dialogue

@@ -1,0 +1,40 @@
+{
+ "iteration": 2239,
+ "cycle_id": "RE-C352",
+ "revision": 1,
+ "recorded_utc": "2026-11-21T16:40:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2239
+ },
+ "status": "REPORTED",
+ "outcome": "research-only",
+ "files": [
+  "tests/test_placed_terminal.py"
+ ],
+ "implementation": "Added a focused regression boundary test; no purchase or commerce implementation because stock/price/funds/commit are unbound.",
+ "observed": {
+  "offer": "P55 L2_1.P55_Korchma_Trader1 page11654 offered4293 closes to a trade_panel_requested placed_close with empty item/party/audio/deferred/state effect lists.",
+  "preview": "Preview is person-bound inv009_armor_trader, 417 rows, first MON_1_0_1 raw [1,10,100,500,1000], last MAT_1_15_1 raw [1,100,10,1,6]; row keys only id/item_reference/name/description/raw_numbers.",
+  "inv": "Header keys only regenerate_chance/chance_decrease/quantity_decrease; all 417 rows are five-number raw tuples; no price, currency, stock or availability field.",
+  "state": "Owner object, committed overrides and script ledger are unchanged by opening/browsing/accepting the offer.",
+  "unbound": "The native trade window stock projection, price/currency formula, Hero funds test, debit/transfer commit and refreshed merchant stock are not bound. Prior native evidence: 0x14041558 only guards, calls 0x14028404, writes DAT_14088DE8+0x5528=1 and reads no inventory/quantity/price; authored dialogue has 37 panel calls and zero Add/Remove trade commands."
+ },
+ "artifact": {
+  "boundary": "runs/iteration2239-c352/p55-boundary.json",
+  "boundary_sha256": "9b58c097e03601adeeabb56a43dd2babd99e67c9cc0cd2fd038e4815be309d3f",
+  "log": "runs/iteration2239-c352/p55-test.log",
+  "log_sha256": "1aad14c0efe36634ad765b86f25134c7bb8f7823ac24c6058fe23868cf7dfd8c"
+ },
+ "tests": {
+  "boundary": "2 P55 preview/boundary tests OK 3.818s"
+ },
+ "acceptance": {
+  "1": "Positive witness reaches exact P55 page11654/offer4293 and reads the live 417-row resource.",
+  "2": "No purchasable row/quote/settlement can be identified: no price/currency/stock/availability/funds/commit field exists in the parsed source or accepted close.",
+  "3": "No transfer, debit or owner change is implemented or claimed; the honest result is the first unbound join.",
+  "4": "Read-only preview and existing owner/progress behavior unchanged."
+ },
+ "limits": [
+  "PORT_ONLY. No purchase, stock, price, currency, funds, transaction, native/Captured parity or installed quest. Optimization UNMEASURED."
+ ]
+}
