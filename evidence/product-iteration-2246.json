@@ -1,0 +1,52 @@
+{
+ "iteration": 2246,
+ "cycle_id": "RE-C355",
+ "revision": 1,
+ "recorded_utc": "2026-11-26T15:35:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2246
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "tests/test_palace_walk.py"
+ ],
+ "implementation": "No product quest state was added. The ordinary P251 test now reads diary after evidence page9015 and after reopened13503; both remain empty while the two authored requests and paid owner/ledger stay exact.",
+ "source_binding": {
+  "commands": "P251 nodes846/851 emit RS_StageEnable(never,never_8) then RS_StageComplete(never,never_7); catalog keys root48, child56, child55.",
+  "handlers": "StageEnable 0x1404040c -> writer 0x14059030; StageComplete 0x140404b4 -> writer 0x14058de0; both resolve both string ids through [0x14088e0c] vtable+0x2c and queue 0x58-byte records; StageComplete record status field is1.",
+  "drain": "0x1405a46c: unknown root allocates a root from the record; existing root with missing child and status0 appends it, missing child with status1 is ignored (C794 fixture cases missing-stage-nonzero-ignored and stage-enable-then-complete-ordered).",
+  "p251_result": "Enable(child56,status0) creates/admits root48/child56; Complete(child55,status1) then finds no child55 and is ignored. No completed child55 and no distinct never_7 completion can be projected from this route.",
+  "producer_census": "The only RS_StageEnable(never,never_7) producers are l11_2.p242 and l11_1_1.p247 (plus scen1 duplicates); both levels are outside the packaged exit closure of l10_2_1. The only RS_StorylineQuestEnable(never) producer is l43_1.p0_trup, also outside. Reachable l10_2_1.p253 and P251 only complete never_7; they do not enable it.",
+  "first_unbound_edge": "Prior admission/enable of root48 child55 (never_7) by a reachable authored producer. The retained paid2 checkpoint carries no requests/diary, so this route starts without it.",
+  "positive_control": "Kotar StorylineEnable(road)+StageEnable(road,road_1) installs root482/child483 and a localized diary row through the same QuestRegistrations/DiaryRegistrations consumer; test_quest_registration 11 tests OK."
+ },
+ "observed": {
+  "ordinary_route": "Ordinary --walk --resume-checkpoint paid2 earned13497, published9015 with exactly the two requests, closed13499, reopened13503. diary printed the explicit empty state after both 9015 and 13503; no installed row appeared. Owner532+812, P543 MON5, L06 and paid bytes remained exact.",
+  "no_install": "No partial never_8 or false never_7 completion was written; the requests remain the separate carried diagnostic ledger."
+ },
+ "artifacts": {
+  "diary_log": "runs/iteration2246-c355/c355-p251-diary.log",
+  "diary_log_sha256": "678466fed1967aeea2f4eead4f9ac689543a15daf1c3306c7a604410728060bd",
+  "diary_summary": "runs/iteration2246-c355/c355-p251-diary.json",
+  "diary_summary_sha256": "c3188bdd34f8dccb37b9f5e3302470f0c424eb24a89d40158550e0d9c628ef4b",
+  "source_bind": "runs/iteration2246-c355/c355-source-bind.json",
+  "source_bind_sha256": "9df6a4d5b6c24baf8e4cd4779e25ba21a0ee7b9c973848ba939e75eeee16ff49",
+  "stage_consumers": "runs/iteration2246-stage-consumers/query-console.log",
+  "stage_consumers_sha256": "abb5cabf739626b22443c5986ef7c938d2de7bc82c943c6ac7ea2d6adafc0a43",
+  "stage_drain": "runs/iteration2246-stage-drain/query-console.log",
+  "stage_drain_sha256": "4d812c7f9182f8c92cbe9774e58f92370ecafd62db99263c8dbf1cd566c9b832"
+ },
+ "tests": {
+  "palace_and_quest": "26 tests OK77.940s",
+  "focused_p251": "test_audience_amulet_stage_complete_cli OK4.063s"
+ },
+ "acceptance": {
+  "1": "PARTIAL/no-install boundary: the ordinary P251 route reads an empty live diary after 9015 and 13503; requests/owner/ledger stay exact. The source-bound completion is a no-op, so no fake root/stage or completed verdict is presented.",
+  "2": "No invented stage or partial publication; the carried requests remain separate and no false never_7 completion is shown. Kotar root482/483 positive control proves the catalog/diary consumer still installs when a root/child is authored and admitted.",
+  "3": "First unbound edge: reachable prior enable of never_7/child55. Its authored enablers are l11_2/l11_1_1 (outside the l10_2_1 exit closure); l10_2_1 guard/P251 only complete it. Native execution and any pre-existing native Journal state remain unobserved."
+ },
+ "limits": [
+  "PORT_ONLY static source + packaged order + foreground-free port route. No native execution of the stage-first batch, no native Journal/save parity, no generalized quest/diary support, no l11_2 route, no item/amulet/pass/commerce work. Optimization UNMEASURED."
+ ]
+}

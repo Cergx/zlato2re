@@ -82,5 +82,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C355",
+    "reason": "C355 r1 iteration2246 completed research-only boundary: P251 StageEnable(child56) plus missing-child status1 StageComplete(child55) is a source-bound no-op; prior never_7 admission producers are outside l10_2_1 closure; live diary empty, Kotar482/483 positive, 26 tests OK. Review partial close/no-install boundary.",
+    "agent_id": null
+  }
 }
