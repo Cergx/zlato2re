@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C356",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2246,
+  "old_review_baseline": 2247,
+  "old_review_budget": 2,
+  "review_baseline": 2248,
+  "review_budget": 1,
+  "iteration_range": [2247, 2248],
+  "interval_iterations": [2248],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2247, 2248],
+  "outcomes": {"2247": "completed", "2248": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R2's second SEF read fails during entry resolution, before destination validation. Earlier entry-read refusal/retry, wrong edges, walking refusal and resumed D551 play are supported. Keep deadline 2249 and target only the missing post-entry validation read and joined retry.",
+  "review_path": "reviews/review-RE-C356-r2.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C356/task-plan-r2.md","sha256":"f167c2b59cdcd05f51ff636f4372567a55d90f67ecc9b75661f78826298dd33e"},
+    {"kind":"reports","path":"reviews/archive/RE-C356/iteration-reports-r2.md","sha256":"56d68c79a9a1199bebe2c0040b6c2028b03dfbc0b65bfc85ab1e4d52eb26251f"}
+  ]
+}

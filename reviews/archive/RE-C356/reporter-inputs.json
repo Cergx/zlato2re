@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C356",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "completed",
+  "dispatch_only_after": "Default verifies the strategist bridge receipt and transition, aligns STATE and activates C357. Supply fresh parent-clock recorded_utc and acknowledge the verified C356 result before begin 2250.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C356.md",
+      "sha256": "663ef2ca4f262ca200dbed15785f746805ea6d02688ac163994234a651deada8"
+    },
+    {
+      "path": "reviews/archive/RE-C356/task-plan-r3.md",
+      "sha256": "b946e2d1f603fd22c50d4c41691fdfe649b3ccf144d493b3ce5f6a8416dadd69"
+    },
+    {
+      "path": "reviews/archive/RE-C356/iteration-reports.md",
+      "sha256": "e36af7fca3e55dd334d42f0623a3b9ef4106f091113e8739f24b21b8b8a32d5b"
+    },
+    {
+      "path": "reviews/archive/RE-C356/closure.json",
+      "sha256": "d5a2da834c0c9153956e5515dc60195b4e73f46fa80277c3230c253057091bf9"
+    },
+    {
+      "path": "evidence/product-iteration-2247.json",
+      "sha256": "04691dad6f014556f88e73e69eb88ef9de1d018874c3b241c4bac470e1bed0b4"
+    },
+    {
+      "path": "evidence/product-iteration-2248.json",
+      "sha256": "179e243104fc40d45d212a62945a6c1ea9910a79fd916e2755689b803780bc2c"
+    },
+    {
+      "path": "evidence/product-iteration-2249.json",
+      "sha256": "e5154ca8bb49ebf118b45efe7104f12c65b10b4f07f4087184cf6fa32a71ea7f"
+    }
+  ],
+  "required_report_content": [
+    "C356 final r3 CLOSED COMPLETED, PORT_ONLY; all three completed starts and reports 2247–2249. Link the final review; C356 added one exact packaged nonwalking SEF-only travel edge.",
+    "Production startup closes paid P543 without re-debit; the exact l10_2→l10_1_4 edge opens Grimhild (D551), plays offered 9734, and reopens 5175/8036. Hero 532×1 + 812×995, sole P543 recipient MON_1_0_1=5 and paid bytes are unchanged; only L11=1 and the ordered once-only L10_money request pair are added.",
+    "The reached post-entry SEF validation fault refuses and preserves the sampled state, restores the binding, and an identical retry on that line-handler receiver produces one handoff and plays the dialogue. R2 entry fault is not validation proof. Walking still refuses. No installed Diary, debt settlement, debtor response or native/graphical/captured parity. G4 remains partial; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C356-to-RE-C357.json"
+}

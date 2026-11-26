@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-26 — Iteration2246 — C355 closed partial
+# Autonomous RE global plan — Last reconciled: 2026-11-26 — Iteration2249 — C356 close / C357 selected
 
 ## Authority and read path
 
@@ -809,14 +809,22 @@ no occupancy/landing, native/captured parity, quest advancement or speedup.
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest review: `reviews/review-RE-C355.md`. C355 CLOSED PARTIAL after one
-completed research-only start. P251 plays through the reopen and retains both
-requests and the paid owner/ledger; the calculated Diary is empty. Static
-absent-child55 completion is ignored after child56 enable on that input.
-No product install or native Journal result. Successor C356 r1/G4/N3
-(baseline 2246, next 2247, review by 2249) targets a distinct nonwalking
-placed route through the exact `l10_2→l10_1_4` edge to D551, using the
-earned owner and the existing SEF/placed dialogue. P55 purchase and Vega
-remain deferred. `project_complete:false`.
+Latest review: `reviews/review-RE-C356.md`. C356 CLOSED COMPLETED final
+r3 (three completed starts 2247–2249): paid nonwalking `l10_2→l10_1_4`
+takes the exact SEF edge and plays D551 through 9734 and reopen
+5175/8036, retaining paid owner/ledger and input bytes. The real
+post-entry SEF read refusal retains the sampled source state and restores
+the binding; the same receiver retries the command to one handoff and
+the played debt assignment. The scalar and ordered `L10_money` pair are
+not debtor response, settlement or installed Diary. Walking still
+refuses. No native/captured parity or measured optimization.
+
+C357 r1/G4/N3 follows the earned assignment over the authored return to
+the debtor, binds the actual reader and plays the distinct supported
+reply against a nonaccepted control. First 2250, review by 2252, after the
+one closed-C356 reporter. G4 PARTIAL; C194/C226/C355 unchanged. P55
+purchase and Vega remain deferred; no user prerequisite.
+
+`project_complete:false`.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.

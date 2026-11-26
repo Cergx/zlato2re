@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C356",
+  "final_revision": 3,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2246,
+  "review_baseline": 2248,
+  "review_budget": 1,
+  "iteration_range": [2247, 2249],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2247, 2248, 2249],
+  "final_interval_iteration_ids": [2249],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": [],
+  "outcomes": {"2247":"completed","2248":"completed","2249":"completed"},
+  "outcome": "COMPLETED PORT_ONLY: the paid l10_2 nonwalking terminal takes the exact SEF-backed edge to L10_1_4_e_L10_2, admits and plays D551, and retains paid state. The reached post-entry validator read refusal preserves the declared state and restores the read binding; the same receiver retries the exact travel and plays the debt assignment and no-money follow-up.",
+  "criteria": {
+    "1": "Production nonwalking startup closes P543 without a second debit, takes the emitted exact edge to (52,60,0), and discovers and opens the live D551 placement at (29,40).",
+    "2": "The same admitted receiver plays 9734, reopens 5175 and takes 8036; only L11_Turbern_Capital_n3_GetMoney=1.0 and the exact ordered once-only L10_money request pair are added. Hero and P543 ledger and input bytes are retained.",
+    "3": "Five ordinary line-handler mismatch refusals; separate real walk refusal with walker at (318,2497). The real post-entry validator SEF read faults with no handoff/page and equal immediate declared snapshots; binding restored, identical command retried after read-only inspect, one handoff and played D551 on the same receiver. R2's entry-resolution fault is not a post-entry witness."
+  },
+  "limits": "No debtor response, money transfer, debt settlement, installed Diary, wider SEF admission, walkable D551 scene, save/profile change, native/captured/graphical parity or earlier-cycle promotion. G4 remains partial; optimization unmeasured.",
+  "review_path": "reviews/review-RE-C356.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C356/task-plan-r3.md","sha256":"b946e2d1f603fd22c50d4c41691fdfe649b3ccf144d493b3ce5f6a8416dadd69"},
+    {"kind":"reports","path":"reviews/archive/RE-C356/iteration-reports.md","sha256":"e36af7fca3e55dd334d42f0623a3b9ef4106f091113e8739f24b21b8b8a32d5b"}
+  ],
+  "successor": {"cycle_id":"RE-C357","revision":1,"baseline_iteration":2249,"N":3,"type":"Connected placed debtor response","global_milestone":"G4"}
+}

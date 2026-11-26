@@ -1,80 +1,81 @@
-<!-- re-plan {"cycle_id":"RE-C356","revision":1,"status":"active","type":"Connected placed debt progression","global_milestone":"G4","baseline_iteration":2246,"review_baseline":2246,"N":3,"latest_review":"reviews/review-RE-C355.md"} -->
+<!-- re-plan {"cycle_id":"RE-C357","revision":1,"status":"active","type":"Connected placed debtor response","global_milestone":"G4","baseline_iteration":2249,"review_baseline":2249,"N":3,"latest_review":"reviews/review-RE-C356.md"} -->
 
-# RE-C356 r1 — Reach and play the P551 debt dialogue from the paid capital route
+# RE-C357 r1 — Play the debtor's response to the earned D551 assignment
 
 ## Outcome and accounting
 
-Connect the earned paid `l10_2` session to the distinct `l10_1_4`
-D551 debt dialogue through the exact authored exit, keeping the owner and
-payment. Target the ordinary **nonwalking placed terminal**, not a walkable
-scene: the D551 placement and dialogue already have a single-player SEF
-source, but the shared travel path ordinarily requires destination `.lvl`.
-The new outcome is connected play without restarting at D551 or staging its
-inputs, not another detached request replay or an installed quest.
+In the ordinary nonwalking placed terminal, follow Grimhild's authored
+request to speak to Ketil and play the first distinct authored debtor
+response enabled by taking that assignment. Keep the paid P543 state on
+the same receiver through the D551 close, authored return and debtor
+reply. A return ending at the already-supported generic P552 page 1620 /
+reply 3285 alone is a control, not the new outcome.
 
-Cycle/review baseline 2246; interval 0/3, cycle 0/10. First 2247; review
-by 2249/before 2250. After transition and verified C355 reporting, recheck
-the live workflow, STOP and ownership gates and record
-`python tools/re_workflow.py begin --iteration 2247` before substantive work.
+Cycle/review baseline 2249; interval 0/3, cycle 0/10. First 2250, review by
+2252/before 2253. After transition and verified C356 reporting, recheck
+workflow, STOP and ownership and durably record
+`python tools/re_workflow.py begin --iteration 2250` before substantive work.
 
 ## Required inputs and dependent work
 
-1. Use the earned nonwalking paid schema5 producer from
-   `evidence/product-iteration-2245.json`: `l10_2:L10_2_e_L10_1`, Hero
-   `532×1 + 812×995`, sole recipient P543 `MON_1_0_1=5`. The retained
-   `runs/iteration2245-c354/lifecycle/paid.json` SHA-256 is
+1. Reuse the earned nonwalking paid schema5 producer
+   (`evidence/product-iteration-2245.json`): `l10_2:L10_2_e_L10_1`,
+   Hero `532×1 + 812×995`, sole P543 recipient `MON_1_0_1=5`.
+   `runs/iteration2245-c354/lifecycle/paid.json` SHA-256
    `b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9`.
-   Regenerate from the same ordinary producer if needed; never synthesize a
-   paid owner. Close the real P543 offer without re-debit before travel.
-2. Reuse the C194 archive's exact single-player script lead:
-   `levels\single\l10_2\scripts\tg_exit_l10_1_4.scr`, SHA-256
-   `5f1ad61e8e415a5b04a968d1231bdacdd7a6149918e97b438fff998b343b538b`,
-   calls `WD_LoadArea("L10_1_4","L10_1_4_e_L10_2")`. Bind the live `exits`
-   row, script token, named entry and exact destination SEF through the
-   configured resolver. Confirm the first ordinary refusal. The
-   `PlacedSession.travel_to` `.lvl` membership check is a concrete
-   source-inspected candidate after entry lookup, not proof every earlier
-   input resolves. Reuse the existing `p551_resource_blobs` source identity
-   and D551 placement `(29,40)` from evidence1700/1707 and C191.
-3. If bound, enable only that source/script/destination/entry for the
-   nonwalking consumer, with real SEF-backed entry/placement validation and
-   fallible preparation before live publication. Reuse travel, speaker
-   discovery, dialogue and request delivery. Do not allow bare arbitrary
-   destinations, remove required geometry from walking or graphical paths,
-   copy a level, substitute the `l10_5` P551 contact, seed coordinates or
-   preinstall requests. If an exact input cannot be bound, record the first
-   missing link and a positive control; do not claim the route is playable.
+   If unavailable, regenerate through ordinary payment at a new path,
+   not by seeding an owner. Reuse C356's P543 7741/7289 no-redebit close
+   and emitted `tg_exit_L10_1_4.scr` handoff; D551 9733 names Ketil, and
+   offered 9734 earns the actual scalar and ordered request pair. Do not
+   redo C356's validation-fault run.
+2. Bind the documented reverse `tg_exit_L10_2.scr` to the live
+   `l10_1_4` edge and named `L10_2_e_L10_1_4` entry; pin the exact
+   single-player script and entry. Bind the named debtor to the actual
+   placement and dialogue member. Prior C194/C226 `L10.P552_Debtor` at
+   `(247,129)` with page 1620 and 3285 is a positive baseline, not proof
+   of the identity or of a D551-dependent offer. Resolve the exact
+   authored reader, offer and reply effect from that member and the
+   state its branch actually consumes. Do not assume that the reader
+   uses the D551 scalar alone or infer a money effect from dialogue text.
+3. Use one production paid line session for the full earned branch and a
+   matched nonaccepted control from the same input through the same
+   arrival and speaker, without earning 9734. Follow any concrete
+   required writer the reader actually needs if reachable with bounded
+   supported play. Fix only an observed evaluator/admission/delivery
+   gap using the existing source-backed handlers; no product change if
+   connected distinct play already works. If source contradicts the
+   lead or a necessary input cannot be reached, retain the baseline
+   positive and identify the first exact gap; do not substitute generic
+   3285, a free-standing debtor launch or a speculative implementation.
 
 ## Observable acceptance
 
-- In one actual nonwalking `python -m replay.placed_terminal --resume-checkpoint`
-  process, play/close the paid P543 offer, use `exits` and `travel` with the
-  emitted exact token, and observe the real `L10_1_4_e_L10_2` arrival.
-  Use live `speakers`/`speaker` and bind `L10.P551_Debted_Woman` to
-  `scripts\dialogs\l10_1\l10.p551_debted_woman.d551.age.cs`. No fresh
-  D551 invocation or test-only `select_speaker` substitutes for travel.
-- Consume the authored D551 offers through 9734, then reopen to 5175
-  and play offered 8036. Check the earned `L11_Turbern_Capital_n3_GetMoney=1.0`
-  and the ordered `RS_QuestEnable(L10_money,hvarung)` /
-  `RS_StageEnable(L10_money,L10_money_1)` pair, without duplicate request or
-  changed paid owner/recipient/input bytes. These are diagnostic requests,
-  not an installed Diary or a debt settlement.
-- Show the exact permission boundary on normal commands: wrong script or
-  destination refuses without publication; walking remains unsupported.
-  Where new fallible destination preparation is introduced, observe one
-  reached source refusal with retained source entry/progress and same
-  command retry to the played continuation. Verify only the changed edge
-  and adjacent normal travel/dialogue behavior.
+- Use actual `exits` and `speakers` output on the held earned receiver.
+  Observe the resolved return, exact debtor identity/member and a
+  page/offer difference tied to the authored reader against the matched
+  nonaccepted arm. Record the earned scalar and exact ordered diagnostic
+  pair on the return, not a fabricated Diary or manually installed flag.
+- Take an emitted reply on the distinct branch and observe its authored
+  next page, close or effect. Compare paid owner, sole P543 recipient,
+  paid input bytes and carried progression at arrival and after play;
+  assert only source-bound additional deltas. No debt reward or
+  currency transfer unless its exact authored writer and resulting
+  owner delta are both bound and observed. If a necessary effect is
+  unbound, the complete continuation remains partial.
+- If a changed path adds fallible preparation, check one reached named
+  refusal with no new publication and the identical retry through the new
+  playable branch. Otherwise retain C356's existing refusal evidence.
+  Run only changed-path consumer checks; no broad revalidation cycle.
 
 ## Boundaries and review
 
-PORT_ONLY, foreground-free. No native/captured, graphical, walkable-scene,
-save-profile, P251 Diary, Vega/Konal, money transfer or commerce change.
-Protect configured inputs; write only within project root. C194/C355 verdicts
-are unchanged. Review at N or only on the documented early-review triggers;
-fix local query/harness issues in cycle. No user prerequisite;
+PORT_ONLY, foreground-free. No generic settlement or trade, installed
+Diary, Save/profile expansion, walking/graphical D551, native/captured
+parity, P251 or Vega/Konal. Preserve C194/C226/C355/C356 and protected
+inputs. Review at N or the documented early-review triggers; local
+source/harness repairs remain in plan. No user prerequisite;
 `UA-C023-ATTACH` optional/deferred, `UA-OMO-VERSION` fulfilled.
 
-Latest review: `reviews/review-RE-C355.md`. Default verifies and activates
-`reviews/transitions/RE-C355-to-RE-C356.json`, then verifies and acknowledges
-the one closed-C355 reporter before 2247.
+Latest review: `reviews/review-RE-C356.md`. Verify and activate
+`reviews/transitions/RE-C356-to-RE-C357.json`, then verify and acknowledge
+the one C356 closed-cycle reporter before 2250.

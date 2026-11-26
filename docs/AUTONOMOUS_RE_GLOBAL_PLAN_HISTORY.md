@@ -1,3 +1,60 @@
+# 2026-11-26 — RE-C356 CLOSED COMPLETED final r3; RE-C357 selected
+
+Three completed starts/reports 2247–2249, cycle 3/10, final interval 1/1.
+Production nonwalking paid P543 closes without re-debit, then the exact
+SEF-backed edge reaches `L10_1_4_e_L10_2` `(52,60,0)` and plays D551
+9734, reopen 5175 and 8036. Five wrong-edge refusals, a separate real
+walking refusal, and a reached post-entry validation read refusal are
+supported. The latter restores the read binding and preserves the
+declared state; the identical command on that receiver produces one
+handoff and the played route. R2's earlier entry-resolution fault is
+not validator evidence. Hero and paid P543 ledger/bytes are retained;
+only the D551 scalar and ordered `L10_money` request pair are added.
+PORT_ONLY; no debtor response, settlement, installed Diary, walking
+D551, native/captured parity or measured optimization. G4 stays PARTIAL.
+
+RE-C357 r1/G4/N3 targets the distinct debtor-side response to the
+earned assignment via the exact authored return and a matched
+nonaccepted control. First 2250, review by 2252. Review
+`reviews/review-RE-C356.md`, transition
+`reviews/transitions/RE-C356-to-RE-C357.json`; one C356 reporter after
+activation and before 2250. No user prerequisite.
+
+# 2026-11-26 — RE-C356 r2 reviewed; r3 continues the same cycle
+
+Two completed starts/reports 2247–2248 retained, cycle 2/10, r2 interval
+1/2. The exact paid `l10_2→l10_1_4` nonwalking entry and played D551
+continuation remain supported PORT_ONLY. Five ordinary wrong-edge controls
+refuse without handoff, and the actual walk command refuses with the
+walker retained at `(318,2497)`. The injected second SEF read fails in
+entry resolution, before the new D551 validator. The held line handler's
+same travel retry hands off once and plays 9734, reopen 5175 and 8036;
+the paid owner/ledger/bytes and exact committed scalar/request pair are
+retained. No installed Diary, settlement or native/captured parity.
+
+`revise_approach`: same cycle, r3/G4/N1, baseline 2246, review baseline
+2248, next and review by 2249. Reach the actual post-entry validation SEF
+read, capture the named refusal, restore the binding and retry through the
+played continuation. Review `reviews/review-RE-C356-r2.md`; receipt
+`reviews/transitions/RE-C356-r2-to-r3.json`. No report reset, reporter,
+new cycle or user prerequisite. G4 PARTIAL; optimization UNMEASURED.
+
+# 2026-11-26 — RE-C356 r1 reviewed; r2 continues the same cycle
+
+One completed start/report 2247 (interval 1/3, cycle 1/10), preserved.
+The paid nonwalking terminal closes P543 without re-debit, takes the exact
+SEF-backed `l10_2→l10_1_4` edge, admits D551 and plays 9734, reopen 5175 and
+8036. Paid state and the exact ordered requests remain; no installed Diary,
+settlement or native/walking parity. Wrong token/target/case and reached SEF
+failure/retry are direct method controls. The ordinary process is a success
+witness only; the actual walking command's refusal is unobserved.
+
+`revise_approach`: r2/G4/N2, original baseline 2246, review baseline 2247,
+first 2248, unchanged review deadline 2249. Prove ordinary refusal and the
+identical retry through D551, not a new play feature. No report reset or
+reporter. Review `reviews/review-RE-C356-r1.md`, receipt
+`reviews/transitions/RE-C356-r1-to-r2.json`. G4 PARTIAL; optimization UNMEASURED.
+
 # 2026-11-26 — RE-C355 CLOSED PARTIAL r1; RE-C356 selected
 
 One completed research-only start/report 2246, cycle 1/10, interval 1/3.

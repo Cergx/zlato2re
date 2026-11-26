@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C356",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2246,
+  "old_review_baseline": 2246,
+  "old_review_budget": 3,
+  "review_baseline": 2247,
+  "review_budget": 2,
+  "iteration_range": [2247, 2247],
+  "interval_iterations": [2247],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2247],
+  "outcomes": {"2247": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Ordinary paid arrival and D551 play are supported. Mismatch, walking and injected SEF-source refusals were direct method controls only; an ordinary held paid line session has not shown pre-retry retention or the same-command retry through played D551. Keep the original review deadline 2249 and complete that acceptance in-cycle.",
+  "review_path": "reviews/review-RE-C356-r1.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C356/task-plan-r1.md","sha256":"0dfb8e169efebd012cb3a7d9404d9568b764f93324073e21350ecfb96225efed"},
+    {"kind":"reports","path":"reviews/archive/RE-C356/iteration-reports-r1.md","sha256":"6631450b150adc89dfb1289c159b4c33270e507774d7cbbd8ee58f0c53a908c9"}
+  ]
+}

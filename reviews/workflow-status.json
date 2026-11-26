@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C356",
+  "active_cycle": "RE-C357",
   "last_transition": {
-    "id": "RE-C356-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C356-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C356-to-RE-C357",
+    "receipt": "reviews/transitions/RE-C356-to-RE-C357.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -84,10 +82,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C356",
-    "reason": "C356 r3 iteration2249 completed: post-entry real-validator SEF fault exact output/state retained/binding restored; same-receiver retry one handoff to D551 and full debt route with owner retained; r2 early fault superseded. Review closure.",
-    "agent_id": null
-  }
+  "review": null
 }
