@@ -1,0 +1,134 @@
+{
+ "iteration": 2248,
+ "cycle_id": "RE-C356",
+ "revision": 2,
+ "recorded_utc": "2026-11-26T16:10:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2248
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [],
+ "implementation": "No additional product change in r2. The r1 SEF-only edge implementation is unchanged; r2 drives the ordinary line handler through mismatched-token/target/case/foreign refusals, a reached SEF-read fault and identical retry, then the D551 debt route, plus an actual walking startup refusal.",
+ "observations": {
+  "wrong_refusals": "Held line handler from paid l10_2 emitted five named travel refusals: wrong target l10_1, wrong script tg_exit_L10_1.scr, lowercase token, foreign tg_exit_L10_5.scr, and wrong target l10_2_1. Each pre/post state (level,target,entry,page,publication,owner,ledger,committed,requests,checkpoint path,paid SHA) was identical.",
+  "source_fault": "The first exact tg_exit_L10_1_4.scr travel reached an injected SEF member read after edge/entry resolution and refused with \"travel source read failed: injected SEF member failure\"; pre/post state identical at l10_2 paid entry, owner/ledger/path/bytes unchanged. The identical command then made exactly one handoff to L10_1_4_e_L10_2(52,60).",
+  "joined_debt": "From that retry the same receiver admitted D551 at29,40 and played 16931→3255→9731→9733→9734, reopen5175[8036], 8036 close; L11=1 and ordered QuestEnable/StageEnable appear once, owner532+812/P543MON5 retained, paid bytes unchanged.",
+  "walking": "Actual --walk l10_1 process travelled to l10_2 (walker318,2497); exact travel l10_1_4 then refused at the actual walk boundary (\"not l10_1_4; state unchanged\"), with walker318,2497 retained and no destination handoff."
+ },
+ "artifacts": {
+  "fault_harness": "runs/iteration2248-c356-r2/fault_line.py",
+  "harness_sha256": "74a717a2268b5cce3e023b23995a4d5323695c5fe6797c052b2b1caf8ad044af",
+  "fault_json": "runs/iteration2248-c356-r2/fault_line.json",
+  "fault_json_sha256": "bf43499de141989481be4a0e7cb78879692ee402419a0fcbb89e9a6a206cd927",
+  "verification": "runs/iteration2248-c356-r2/verification.json",
+  "verification_sha256": "423b683d0caa717b5db1889029df4408e9cac89f916f015ca3ca0d96b40afeec",
+  "walk_log": "runs/iteration2248-c356-r2/c356-walk-refusal.log",
+  "walk_log_sha256": "6d4bd3857ace456623e0edf9a5b2fedebaa616f4aa306820cea911569ce1417f",
+  "walk_json": "runs/iteration2248-c356-r2/c356-walk-refusal.json",
+  "walk_json_sha256": "d9ba983f00c6a37182f9c4c52be725c3e2023743da3a70f5aefd99694de8f5b5"
+ },
+ "verification": {
+  "controls": {
+   "fault_harness_sha256": "74a717a2268b5cce3e023b23995a4d5323695c5fe6797c052b2b1caf8ad044af",
+   "fault_json_sha256": "bf43499de141989481be4a0e7cb78879692ee402419a0fcbb89e9a6a206cd927",
+   "walk_log_sha256": "6d4bd3857ace456623e0edf9a5b2fedebaa616f4aa306820cea911569ce1417f",
+   "wrong_refusals": 5,
+   "wrong_state_preserved": {
+    "travel l10_1 tg_exit_L10_1_4.scr": true,
+    "travel l10_1_4 tg_exit_L10_1.scr": true,
+    "travel l10_1_4 tg_exit_l10_1_4.scr": true,
+    "travel l10_1_4 tg_exit_L10_5.scr": true,
+    "travel l10_2_1 tg_exit_L10_1_4.scr": true
+   },
+   "all_wrong_state_preserved": true,
+   "fault_reached": true,
+   "fault_state_preserved": true,
+   "fault_refusal": true,
+   "handoffs_on_retry": 1,
+   "retry_after": {
+    "level": "l10_1_4",
+    "target": [
+     52,
+     60
+    ],
+    "entry": {
+     "name": "L10_1_4_e_L10_2",
+     "x": 52,
+     "y": 60,
+     "direction": 0,
+     "source_level": "l10_2",
+     "script_name": "tg_exit_L10_1_4.scr",
+     "target_level": "L10_1_4"
+    },
+    "page": null,
+    "closed_kind": null,
+    "owner": [
+     [
+      532,
+      1
+     ],
+     [
+      812,
+      995
+     ]
+    ],
+    "ledger": {
+     "L10.P543_Anarchists_Agent": {
+      "MON_1_0_1": 5
+     }
+    },
+    "committed": {},
+    "requests": [],
+    "checkpoint_path": "runs/iteration2245-c354/lifecycle/paid.json",
+    "paid_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+    "publication": {
+     "view": false,
+     "published": null,
+     "delivery_active": false,
+     "presentation_closed": true
+    }
+   },
+   "final_requests": [
+    {
+     "command_id": 117440514,
+     "reference": "L10_money",
+     "stage_reference": "hvarung"
+    },
+    {
+     "command_id": 117440513,
+     "reference": "L10_money",
+     "stage_reference": "L10_money_1"
+    }
+   ],
+   "final_owner": [
+    [
+     532,
+     1
+    ],
+    [
+     812,
+     995
+    ]
+   ],
+   "final_ledger": {
+    "L10.P543_Anarchists_Agent": {
+     "MON_1_0_1": 5
+    }
+   },
+   "paid_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+   "walk_refusal": true,
+   "walk_no_handoff": true,
+   "walk_player_retained": true
+  },
+  "r1_regression": "222 tests OK625.783s retained from iteration2247; r2 changed no product/test source."
+ },
+ "acceptance": {
+  "1": "Retained r1 actual nonwalking route remains the observed paid→D551 join.",
+  "2": "All five wrong commands and the reached SEF fault preserved the complete sampled source state; the fault retry made exactly one handoff; the joined D551 route retained once-only L11/request pair and owner/ledger/bytes.",
+  "3": "Actual walking startup at l10_2 refused the exact SEF edge with the walker retained; no destination page or handoff."
+ },
+ "limits": [
+  "PORT_ONLY calculated terminal. Harness process is an actual OS process driving the real line handler, not a native/graphical run. No installed Diary, debt settlement, schema, commerce, walking scene, native/captured parity or full-game completion. Optimization UNMEASURED."
+ ]
+}

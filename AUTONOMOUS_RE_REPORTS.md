@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C356","revision":1,"review_baseline":2246,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C356","revision":2,"review_baseline":2247,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C356 r1/G4/N3 — Connected placed debt progression on the paid route.
-Cycle/review baseline 2246; first 2247, review by 2249/before 2250.
+RE-C356 r2/G4/N2 — Connected placed debt progression on the paid route.
+Cycle baseline 2246; review baseline 2247; interval starts 2248, review by 2249/before 2250.
 Closed C355 reports: `reviews/archive/RE-C355/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2247, "iteration_id": "Iteration2247", "cycle_id": "RE-C356", "started_utc": "2026-11-26T15:39:56.457787+00:00"} -->
@@ -47,4 +47,38 @@ Wrong script/target/casefold and foreign source refuse unchanged; walking still 
 ### Limits
 
 PORT_ONLY calculated terminal. No native/captured/graphical/walking-scene parity, generalized SEF-only travel, installed Diary/debt settlement, schema change, money transfer, commerce, Vega/Konal or full-game completion. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2248, "iteration_id": "Iteration2248", "cycle_id": "RE-C356", "started_utc": "2026-11-26T16:00:56.553544+00:00"} -->
+
+<!-- re-report {"iteration": 2248, "iteration_id": "Iteration2248", "cycle_id": "RE-C356", "outcome": "completed", "body_sha256": "5cdd303261a0a52662b01958e55319a2ed1b1877263ece3919045ea08541a607"} -->
+## RE-C356 r2 / Iteration 2248 — COMPLETED (PORT_ONLY)
+
+### Result
+
+The r1 connected paid→D551 route is retained. r2 drives the same ordinary line handler through the required refusal/retry and walking controls; no additional product change was needed.
+
+### Observed
+
+- Five named travel refusals from paid `l10_2`: wrong target `l10_1`, wrong script `tg_exit_L10_1.scr`, lowercase token, foreign `tg_exit_L10_5.scr`, and target `l10_2_1`. Each pre/post state — level, target, entry, page, publication, owner, ledger, committed, requests, checkpoint path and paid SHA — was identical.
+- The first exact `tg_exit_L10_1_4.scr` travel reached an injected SEF member read after the exact edge and entry resolved. It refused with `travel source read failed: injected SEF member failure`; pre/post state stayed the paid l10_2 entry. The identical command then made exactly one handoff to `L10_1_4_e_L10_2 (52,60)`.
+- From that retry, the same receiver admitted D551 at `(29,40)` and played 16931→3255→9731→9733→9734, reopen 5175 `[8036]`, 8036 close. `L11_Turbern_Capital_n3_GetMoney=1.0` and the ordered QuestEnable/StageEnable pair appear once; owner 532×1 + 812×995, P543 MON5 and paid bytes are retained.
+- Actual `--walk` startup travelled to l10_2 at walker `318,2497`; the exact `travel l10_1_4` then refused at the real walk boundary with walker and scene retained and no destination handoff.
+
+### Verification
+
+- `runs/iteration2248-c356-r2/verify_controls.py`: all five wrong refusals preserved state, fault reached/preserved/retried once, walking refused/no handoff/Player retained.
+- r1 222-test regression retained; r2 changed no product or test source.
+- Evidence validator: 0 failures.
+
+### Artifacts
+
+- `runs/iteration2248-c356-r2/fault_line.py` SHA `74a717a2268b5cce3e023b23995a4d5323695c5fe6797c052b2b1caf8ad044af`
+- `runs/iteration2248-c356-r2/fault_line.json` SHA `bf43499de141989481be4a0e7cb78879692ee402419a0fcbb89e9a6a206cd927`
+- `runs/iteration2248-c356-r2/verification.json` SHA `423b683d0caa717b5db1889029df4408e9cac89f916f015ca3ca0d96b40afeec`
+- `runs/iteration2248-c356-r2/c356-walk-refusal.log` SHA `6d4bd3857ace456623e0edf9a5b2fedebaa616f4aa306820cea911569ce1417f`
+
+### Limits
+
+PORT_ONLY. The harness is an actual OS process driving the real line handler, not native/graphical parity. No installed Diary/debt settlement, schema, commerce, walking scene, native/captured or full-game completion. Optimization UNMEASURED.
 <!-- /re-report -->
