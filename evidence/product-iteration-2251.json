@@ -1,0 +1,233 @@
+{
+ "iteration": 2251,
+ "cycle_id": "RE-C358",
+ "revision": 1,
+ "recorded_utc": "2026-11-26T16:45:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2251
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "tests/test_placed_terminal.py"
+ ],
+ "implementation": "No report-back product state was added. The C357 focused test now regenerates the paid fixture through ordinary play when absent, removing the retained-run dependency.",
+ "source_binding": {
+  "d551_member": "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs",
+  "d551_sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5",
+  "d551_condition_names": [
+   "L11_Turbern_Capital_n3_GetMoney",
+   "L11_Woman_povtor",
+   "LastAnswer",
+   "LastPhrase"
+  ],
+  "no_kredit_reader": "D551 contains no L11_Kredit_man_povtor reference; only debtor member and dialogs_special\\zlato_vars.scr contain that state, neither is a report-back dialogue reader.",
+  "first_gap": "No authored D551 (or reachable) report-back predicate/consumer reads Kredit=3 or the repayment owner delta. Page5175[8036] is the generic assignment follow-up and closes without page/effect in both arms."
+ },
+ "observed": {
+  "collection": "Actual CLI paid→D551→Ketil8057→8068→Kredit3/owner8121495→return D551: page5175[8036]; 8036 closes without page or additional owner/committed/request delta.",
+  "control": "Same paid/D551 path, Ketil8060 accepted-assignment/no-collection: owner812995/Kredit2; return D551 page5175[8036] and 8036 closes identically.",
+  "retained": "Both arms retain P543 ledger, sword532×1, exact ordered requests, L11=1 and paid bytes; only the C357 debtor delta differs."
+ },
+ "artifacts": {
+  "collection_log": "runs/iteration2251-c358/c358-collection.log",
+  "collection_log_sha256": "88cff9b54055fa717fe607731f6c0040c773788d448c881d60daeaefb16464dc",
+  "control_log": "runs/iteration2251-c358/c358-control.log",
+  "control_log_sha256": "a901ff0d3d47e7120fd071b15640bd2b676834849dc7511b33bbff0350b56d9e",
+  "source_bind": "runs/iteration2251-c358/c358-source-bind.json",
+  "source_bind_sha256": "d0ef15dd7087ab16efd422ffad9cb784e6727002deea8796a609e34409084083",
+  "verification": "runs/iteration2251-c358/verification.json",
+  "verification_sha256": "1a34ce5729109c30f17b0844e16b6769b7b0f905d4f4f9d21afcf1e99096f764"
+ },
+ "verification": {
+  "collection_log_sha256": "88cff9b54055fa717fe607731f6c0040c773788d448c881d60daeaefb16464dc",
+  "control_log_sha256": "a901ff0d3d47e7120fd071b15640bd2b676834849dc7511b33bbff0350b56d9e",
+  "collection_page": 5175,
+  "control_page": 5175,
+  "collection_reply": true,
+  "control_reply": true,
+  "collection_close": true,
+  "control_close": true,
+  "collection_state": [
+   {
+    "page": 5175,
+    "level": "l10_1_4",
+    "target": [
+     29,
+     40
+    ],
+    "entry": "L10_1_4_e_L10_2",
+    "committed": {
+     "L11_Turbern_Capital_n3_GetMoney": 1.0,
+     "L11_Kredit_man_povtor": 3.0
+    },
+    "owner": [
+     [
+      532,
+      1
+     ],
+     [
+      812,
+      1495
+     ]
+    ],
+    "ledger": {
+     "L10.P543_Anarchists_Agent": {
+      "MON_1_0_1": 5
+     }
+    },
+    "requests": [
+     {
+      "command_id": 117440514,
+      "reference": "L10_money",
+      "stage_reference": "hvarung"
+     },
+     {
+      "command_id": 117440513,
+      "reference": "L10_money",
+      "stage_reference": "L10_money_1"
+     }
+    ]
+   },
+   {
+    "page": null,
+    "level": "l10_1_4",
+    "target": [
+     29,
+     40
+    ],
+    "entry": "L10_1_4_e_L10_2",
+    "committed": {
+     "L11_Turbern_Capital_n3_GetMoney": 1.0,
+     "L11_Kredit_man_povtor": 3.0
+    },
+    "owner": [
+     [
+      532,
+      1
+     ],
+     [
+      812,
+      1495
+     ]
+    ],
+    "ledger": {
+     "L10.P543_Anarchists_Agent": {
+      "MON_1_0_1": 5
+     }
+    },
+    "requests": [
+     {
+      "command_id": 117440514,
+      "reference": "L10_money",
+      "stage_reference": "hvarung"
+     },
+     {
+      "command_id": 117440513,
+      "reference": "L10_money",
+      "stage_reference": "L10_money_1"
+     }
+    ]
+   }
+  ],
+  "control_state": [
+   {
+    "page": 5175,
+    "level": "l10_1_4",
+    "target": [
+     29,
+     40
+    ],
+    "entry": "L10_1_4_e_L10_2",
+    "committed": {
+     "L11_Turbern_Capital_n3_GetMoney": 1.0,
+     "L11_Kredit_man_povtor": 2.0
+    },
+    "owner": [
+     [
+      532,
+      1
+     ],
+     [
+      812,
+      995
+     ]
+    ],
+    "ledger": {
+     "L10.P543_Anarchists_Agent": {
+      "MON_1_0_1": 5
+     }
+    },
+    "requests": [
+     {
+      "command_id": 117440514,
+      "reference": "L10_money",
+      "stage_reference": "hvarung"
+     },
+     {
+      "command_id": 117440513,
+      "reference": "L10_money",
+      "stage_reference": "L10_money_1"
+     }
+    ]
+   },
+   {
+    "page": null,
+    "level": "l10_1_4",
+    "target": [
+     29,
+     40
+    ],
+    "entry": "L10_1_4_e_L10_2",
+    "committed": {
+     "L11_Turbern_Capital_n3_GetMoney": 1.0,
+     "L11_Kredit_man_povtor": 2.0
+    },
+    "owner": [
+     [
+      532,
+      1
+     ],
+     [
+      812,
+      995
+     ]
+    ],
+    "ledger": {
+     "L10.P543_Anarchists_Agent": {
+      "MON_1_0_1": 5
+     }
+    },
+    "requests": [
+     {
+      "command_id": 117440514,
+      "reference": "L10_money",
+      "stage_reference": "hvarung"
+     },
+     {
+      "command_id": 117440513,
+      "reference": "L10_money",
+      "stage_reference": "L10_money_1"
+     }
+    ]
+   }
+  ],
+  "d551_reads_kredit": false,
+  "kredit_members": [
+   "scripts\\dialogs\\l10_1\\l10.p552_debtor.d552.age.cs",
+   "scripts\\dialogs_special\\zlato_vars.scr"
+  ],
+  "first_gap": "No D551 (or other reachable) authored report-back predicate/consumer reads L11_Kredit_man_povtor or the repayment owner delta; only generic assignment follow-up 5175/8036 is authored.",
+  "paid_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+  "no_refusals": true,
+  "all_checks": true
+ },
+ "acceptance": {
+  "1": "Both actual CLI arms reach D551 page5175[8036]; no source-backed page/offer difference exists.",
+  "2": "8036 closes with no owner/committed/request delta; paid bytes/ledger/sword retained; control similarly retains assignment/no collection.",
+  "3": "First unbound edge is the absent authored report-back predicate/consumer for Kredit/repayment; D551 does not read Kredit. No product state invented. C357 regression now regenerates its paid fixture."
+ },
+ "limits": [
+  "PORT_ONLY actual CLI + static script scan. No native/captured/graphical, payment to Grimhild, settlement, installed Diary, generalized commerce, P251, Vega/Konal or full-game completion. Optimization UNMEASURED."
+ ]
+}

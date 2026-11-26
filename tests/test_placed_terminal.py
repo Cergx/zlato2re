@@ -31,6 +31,26 @@ def _run(session, script):
     return code, out.getvalue()
 
 
+def _c354_paid_fixture():
+    """Generate the paid P543 input through ordinary play when absent."""
+    import hashlib
+    path = 'runs/iteration2245-c354/lifecycle/paid.json'
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO(
+            '7629\ndismiss\ntravel L10_2\nspeaker 158 283\n'
+            '7742\n7744\ndismiss\nsave %s\nquit\n' % path), stdout=out)
+        if code != 0:
+            raise AssertionError(out.getvalue())
+    with open(path, 'rb') as stream:
+        got = hashlib.sha256(stream.read()).hexdigest()
+    if got != 'b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9':
+        raise AssertionError('unexpected paid fixture hash %s' % got)
+    return path
+
+
 def _transition_snapshot(session):
     """Freeze supported mutable state, not aliases to the live containers."""
     return json.loads(json.dumps({
@@ -4219,7 +4239,7 @@ else:
         import hashlib
         import subprocess
 
-        paid_path = ('runs/iteration2245-c354/lifecycle/paid.json')
+        paid_path = _c354_paid_fixture()
         with open(paid_path, 'rb') as stream:
             paid_bytes = stream.read()
         self.assertEqual(
@@ -4299,7 +4319,7 @@ else:
         """C357: earned D551 assignment opens the debtor's distinct response."""
         import hashlib
 
-        paid_path = 'runs/iteration2245-c354/lifecycle/paid.json'
+        paid_path = _c354_paid_fixture()
         with open(paid_path, 'rb') as stream:
             paid_bytes = stream.read()
         self.assertEqual(
