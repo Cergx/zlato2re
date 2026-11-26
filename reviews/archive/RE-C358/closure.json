@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C358",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2250,
+  "review_baseline": 2250,
+  "review_budget": 3,
+  "iteration_range": [2251, 2251],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2251],
+  "final_interval_iteration_ids": [2251],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": [],
+  "outcomes": {"2251": "completed"},
+  "outcome": "PARTIAL PORT_ONLY: earned collection and accepted-assignment/no-collection both reach Grimhild 5175/8036 and close without additional effect. No distinguishing authored creditor-side report-back was bound or installed. One completed research-only boundary; no new gameplay.",
+  "criteria": {
+    "1": "Exact emitted return edge and live D551 placement supported. Kredit3/owner812×1495 and Kredit2/owner812×995 both open 5175 [8036] and close identically. Distinguishing source-backed response/delivery unmet; the retained D551 binding has no Kredit predicate.",
+    "2": "Both arms retain the exact assignment scalar, ordered L10_money requests, the P543 ledger, sword and paid input bytes. No further owner, scalar or request delta on 8036; no settlement or installed quest.",
+    "3": "No changed product or fallible preparation. Reuse C356 travel refusal coverage. Recorded missing-file check regenerated the ordinary paid fixture at its original digest. No reviewer runtime/tests."
+  },
+  "limits": "PORT_ONLY; no native/captured or graphical parity, generalized settlement or whole-game completion. No claim that an indirect or native reader is impossible. Optimization unmeasured. Report placeholder hashes superseded by product-iteration-2251 evidence and the final review.",
+  "review_path": "reviews/review-RE-C358.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C358/task-plan-r1.md","sha256":"a5e9f8e374c243e49a89fbc38a1d18a8c2984aba3caf67ac470a1699c4d40e8d"},
+    {"kind":"reports","path":"reviews/archive/RE-C358/iteration-reports.md","sha256":"93ef2225d21334e25cb851085cd502618f48f2547999fabdb2f438c9f0402ac3"}
+  ],
+  "successor": {"cycle_id":"RE-C359","revision":1,"baseline_iteration":2251,"N":3,"type":"Earned Ketil repayment Save/Load","global_milestone":"G5"}
+}

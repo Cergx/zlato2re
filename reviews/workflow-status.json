@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C358",
+  "active_cycle": "RE-C359",
   "last_transition": {
-    "id": "RE-C357-to-RE-C358",
-    "receipt": "reviews/transitions/RE-C357-to-RE-C358.json"
+    "id": "RE-C358-to-RE-C359",
+    "receipt": "reviews/transitions/RE-C358-to-RE-C359.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -82,10 +82,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C358",
-    "reason": "C358 r1 iteration2251 completed research-only boundary: collection and accepted-no-collection both reach D551 page5175[8036] and close without effect; D551 reads no Kredit/repayment state; first report-back consumer gap. Paid fixture regression now regenerates. Review partial close/boundary.",
-    "agent_id": null
-  }
+  "review": null
 }

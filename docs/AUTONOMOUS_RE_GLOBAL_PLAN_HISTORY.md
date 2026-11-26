@@ -1,3 +1,25 @@
+# 2026-11-26 — RE-C358 CLOSED PARTIAL r1; RE-C359 selected
+
+One completed research-only start/report 2251, interval 1/3, cycle
+1/10. Both paid arms earn the D551 assignment and return to Ketil.
+Collection plays the offered 8068 and 2129 (Hero 812×995→1495,
+Kredit=3); the matched accepted/no-collection 8060 control closes
+with 812×995 and Kredit=2. Both take the same exact return
+to Grimhild and open 5175 [8036]. The offer closes without a
+further effect in either arm; the retained D551 binding has no
+repayment-state predicate. Sword, P543 ledger, ordered requests,
+assignment and paid input bytes survive. No report-back, settlement,
+Diary or added gameplay; no native/captured/graphical parity.
+Missing paid fixture regenerated at its original hash. Two report
+SHA placeholders are corrected in canonical evidence and the review,
+not in the archived report. G4 PARTIAL; optimization UNMEASURED.
+
+RE-C359 r1/G5/N3 targets the distinct player-facing Save/Load of the
+closed, earned P552 repayment and its actual held/fresh resumed play.
+First 2252, review by 2254. Review `reviews/review-RE-C358.md`;
+transition `reviews/transitions/RE-C358-to-RE-C359.json`. One C358
+reporter after activation and before 2252. No user prerequisite.
+
 # 2026-11-26 — RE-C357 CLOSED COMPLETED r1; RE-C358 selected
 
 One completed start/report 2250, interval 1/3, cycle 1/10. Paid

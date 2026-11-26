@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-26 — Iteration2250 — C357 close / C358 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-26 — Iteration2251 — C358 close / C359 selected
 
 ## Authority and read path
 
@@ -809,7 +809,7 @@ no occupancy/landing, native/captured parity, quest advancement or speedup.
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest review: `reviews/review-RE-C357.md`. C357 CLOSED COMPLETED at
+Previous review: `reviews/review-RE-C357.md`. C357 CLOSED COMPLETED at
 2250 (r1, one completed start, interval 1/3, cycle 1/10). On the same
 paid nonwalking CLI receiver, Grimhild's earned assignment enables
 Ketil 8057 rather than matched control 1620 after the exact authored
@@ -821,11 +821,22 @@ and post-entry refusal/retry stand; walking still refuses. No
 creditor-side delivery, installed Diary or native/captured parity.
 Optimization UNMEASURED.
 
-C358 r1/G4/N3 targets the distinct creditor-side report-back after
-repayment, through the same authored edge to Grimhild and against
-an assignment-accepted/no-collection control. First 2251, review by
-2253, after the closed-C357 reporter. G4 PARTIAL; C194/C226/C355
-unchanged. P55 purchase and Vega remain deferred; no user prerequisite.
+Latest review: `reviews/review-RE-C358.md`. C358 CLOSED PARTIAL at
+2251 (r1, one completed research-only start, interval 1/3, cycle 1/10).
+Collection (Kredit3, 1495 coins) and assignment-accepted/no-collection
+(Kredit2, 995) both return to Grimhild 5175 [8036] and close without a
+further effect. The retained D551 binding has no repayment predicate;
+no creditor-side report-back added. Paid input regeneration now
+removes the focused checks' dependency on a prior run. G4 PARTIAL;
+C194/C226/C355 unchanged. Optimization UNMEASURED.
+
+C359 r1/G5/N3 targets new Save/Load of the earned closed P552 repayment
+and actual resumed play. Current journey schema5 cannot store the
+ordered requests with the paid return identity; P551 schema9 cannot
+store the paid owner/ledger. Keep both old profiles, bind one closed
+nonwalking return boundary, and play its real P552 continuation from
+held Load and fresh startup. First 2252, review by 2254, after the
+closed-C358 reporter. G5 PARTIAL; P55 purchase and Vega remain deferred.
 
 `project_complete:false`.
 
