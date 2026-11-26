@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C355",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2245,
+  "review_baseline": 2245,
+  "review_budget": 3,
+  "iteration_range": [2246, 2246],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2246],
+  "final_interval_iteration_ids": [2246],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": [],
+  "outcomes": {"2246":"completed"},
+  "outcome": "PARTIAL PORT_ONLY: no installed two-stage P251 result. The ordinary paid route retains the authored requests and paid state with an empty calculated Diary. For the scoped input, the native source drain admits root48/child56 on enable and ignores the status1 completion for absent child55; prior child55 enable producers lie outside the retained packaged exit closure.",
+  "criteria": {
+    "1": "PARTIAL: ordinary offered 13497 to 9015, offered 13499 close and reopen 13503 with both requests and paid owner/ledger retained. Diary empty; no installed stage result.",
+    "2": "Bounded negative and positive control: no fictitious or partial install; Kotar root482/child483 still exercises the catalog and Diary projection. No new install fault/retry contract.",
+    "3": "Scoped blocker established: the identified never_7 enables are outside the inspected l10_2_1 exit closure; missing-child status1 completion is a source no-op after enable of child56. No live native execution or broader reachability claim."
+  },
+  "limits": "No gameplay or product quest state added; no native Journal, save or captured/admitted parity, amulet acquisition, Vega/Konal or commerce. G4 stays partial; optimization unmeasured.",
+  "review_path": "reviews/review-RE-C355.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C355/task-plan-r1.md","sha256":"1b6cb242c637c42c441bb2e12eefaaa3d0556db93f551649cda932ba8564a26d"},
+    {"kind":"reports","path":"reviews/archive/RE-C355/iteration-reports.md","sha256":"8eeebc41f4fd8456710e63d2d7210e26eeb87324582510758f9a2059afac5949"}
+  ],
+  "successor": {"cycle_id":"RE-C356","revision":1,"baseline_iteration":2246,"N":3,"type":"Connected placed debt progression","global_milestone":"G4"}
+}

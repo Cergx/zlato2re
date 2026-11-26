@@ -1,3 +1,21 @@
+# 2026-11-26 — RE-C355 CLOSED PARTIAL r1; RE-C356 selected
+
+One completed research-only start/report 2246, cycle 1/10, interval 1/3.
+Ordinary paid2 plays P251 13497 → 9015 → 13499 and reopens 13503.
+The calculated Diary remains empty; the ordered `never_8` enable
+and `never_7` completion requests, `L06=41` and paid owner/ledger remain.
+The static drain admits root48/child56, then ignores absent child55's
+status1 completion on that input. The identified child55 enables in
+`l11_2`/`l11_1_1` are outside the inspected palace load-area closure.
+Kotar root482/child483 is the positive Diary control. No installed quest,
+new gameplay, native execution or measured optimization. G4 remains PARTIAL.
+
+RE-C356 r1/G4/N3 targets the independent paid `l10_2` → `l10_1_4`
+nonwalking placed travel and D551 debt continuation on the same owner.
+First 2247, review by 2249. Review `reviews/review-RE-C355.md`; transition
+`reviews/transitions/RE-C355-to-RE-C356.json`; one C355 reporter after
+activation and before 2247. No user prerequisite.
+
 # 2026-11-26 — RE-C354 CLOSED PARTIAL r1; RE-C355 selected
 
 One completed start/report 2245, cycle 1/10, interval 1/3. The
