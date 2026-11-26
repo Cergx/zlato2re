@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C357",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2249,
+  "review_baseline": 2249,
+  "review_budget": 3,
+  "iteration_range": [2250, 2250],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2250],
+  "final_interval_iteration_ids": [2250],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": [],
+  "outcomes": {"2250": "completed"},
+  "outcome": "COMPLETED PORT_ONLY: ordinary paid placed-terminal play earns the D551 assignment, takes the exact authored return and plays the distinct Ketil repayment branch against the same-arrival nonaccepted control. Existing evaluator; no product change.",
+  "criteria": {
+    "1": "Live exits select tg_exit_L10_2.scr to L10_2_e_L10_1_4 (44,154,5); speakers identifies L10.P552_Debtor at (247,129) and his bound member. Node 403 reads the earned assignment scalar; earned 8057 [8058,8060] and nonaccepted 1620 [3285] are observed.",
+    "2": "Offered 8068 publishes 16933 [2129] and the bound add-item effect is exactly +500 on Hero 812. Reply 2129 commits Kredit=3; control 3285 has no owner or request delta. Paid bytes, 532×1 and sole P543 recipient 5 retained; earned assignment and original ordered pair preserved.",
+    "3": "No changed product or new fallible preparation; retain C356's refusal/retry evidence. Artifact digests and raw CLI snapshots checked; recorded focused test passed on the retained fixture, not portable without it."
+  },
+  "limits": "No report-back or payment to Grimhild, Ketil-owner debit, generic settlement, installed Diary, native/captured/graphical parity or whole-game completion. G4 remains partial; optimization unmeasured.",
+  "review_path": "reviews/review-RE-C357.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C357/task-plan-r1.md","sha256":"bab5e57b20db6aa71be3b9662cdca107f376986cfb6af9277562245d48c7fbb2"},
+    {"kind":"reports","path":"reviews/archive/RE-C357/iteration-reports.md","sha256":"34cb065feb8e672a1c312fd464f44b3949d52e441b75f3aeccfb339b9e13c06c"}
+  ],
+  "successor": {"cycle_id":"RE-C358","revision":1,"baseline_iteration":2250,"N":3,"type":"Connected placed debt report-back","global_milestone":"G4"}
+}

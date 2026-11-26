@@ -3556,3 +3556,13 @@ RE-C184 r1/G5/N4 — отдельный план, не доставленный 
 **Пределы.** Нет installed Diary, debt settlement, debtor response, debtor-side progression, money transfer, wider SEF admission, walking D551 scene, native/captured/graphical или graphical parity. G4 остаётся частичным; 222-тестовый regression r1 сохранён, r2/r3 не меняли product/test source. Оптимизация **UNMEASURED** (длительности проверок — не сравнение). Итоговый обзор: `reviews/review-RE-C356.md`; замыкание `reviews/archive/RE-C356/closure.json`; переход `reviews/transitions/RE-C356-to-RE-C357.json`. C357 — только направление, не результат C356.
 <!-- /re-result -->
 
+<!-- re-result {"kind":"cycle_result","cycle_id":"RE-C357","recorded_utc":"2026-11-26T16:30:11Z"} -->
+**RE-C357 r1 — CLOSED COMPLETED (PORT_ONLY), итерация 2250 (1/10 уникальных стартов, completed; проваленных/прерванных нет; `cycle_closed:true`, `acceptance_met:true`, `project_complete:false`, проект в целом и G4 не завершены; baseline/review_baseline 2249, финальный интервал 1/3).**
+
+**Цель и результат.** Цель — проиграть первый отдельный авторский ответ должника, открытый заработанной D551-задачей Гримхильд, сохранив оплаченного P543-владельца. В обычном nonwalking terminal заработанный D551 9734 (`L11=1`, точная упорядоченная пара) и возврат `tg_exit_L10_2.scr` приводят в `L10_2_e_L10_1_4 (44,154,5)`; `speakers` связывает Ketil `L10.P552_Debtor` на `(247,129)`. Заработанная ветка открывает 8057 `[8058,8060]`, контроль без 9734 — 1620 `[3285]`; предложенные 8058/8062/8065 ведут на 8061/8064/8067, ответ 8068 (на 8067) открывает 16933 `[2129]` и даёт Hero ровно +500 (812 995→1495). Ответ 2129 закрывает с `L11_Kredit_man_povtor=3.0`. P543 ledger (единственный `MON_1_0_1=5`), меч 532×1, paid-байты и once-only запросы сохранены.
+
+**Пределы.** Продукт не изменён: существующий evaluator уже играет эту ветку. Нет платежа Гримхильд, установленного Diary, общего settlement/commerce, второго debit и нативного/графического паритета; G4 частичен, оптимизация **UNMEASURED**. Сфокусированный regression прошёл за 3.088 с, но зависит от сохранённого runs-фикстура; его переносимость поручена C358 и здесь не исправлена.
+
+**Проверка и ссылки.** `evidence/product-iteration-2250.json`; `runs/iteration2250-c357/c357-earned.log` SHA `7e5e13a9d3a6873f3f1dd99cc0a1f9b3e5ab1b164d08575aa4a1cc48eac277db`; итоговый обзор `reviews/review-RE-C357.md`; замыкание `reviews/archive/RE-C357/closure.json`; переход `reviews/transitions/RE-C357-to-RE-C358.json`. C358 — только направление, не результат C357.
+<!-- /re-result -->
+

@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C357",
+  "active_cycle": "RE-C358",
   "last_transition": {
-    "id": "RE-C356-to-RE-C357",
-    "receipt": "reviews/transitions/RE-C356-to-RE-C357.json"
+    "id": "RE-C357-to-RE-C358",
+    "receipt": "reviews/transitions/RE-C357-to-RE-C358.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -82,10 +82,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C357",
-    "reason": "C357 r1 iteration2250 completed: earned D551 scalar opens debtor8057→8068 with source-bound RS_PersonAddItem500 (812 995→1495) and Kredit3; matched control1620/3285 no delta; paid/ledger/requests retained; focused test3.088s. Review completion.",
-    "agent_id": null
-  }
+  "review": null
 }

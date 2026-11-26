@@ -1,3 +1,26 @@
+# 2026-11-26 — RE-C357 CLOSED COMPLETED r1; RE-C358 selected
+
+One completed start/report 2250, interval 1/3, cycle 1/10. Paid
+production nonwalking CLI earns D551 9734, takes `tg_exit_L10_2.scr`
+to `L10_2_e_L10_1_4` `(44,154,5)` and reaches Ketil `(247,129)`.
+The bound assignment reader opens 8057 `[8058,8060]` instead of
+control 1620 `[3285]`. Offered 8068 on page 8067 publishes 16933,
+with one source-bound +500 on Hero coin reference 812 (995→1495).
+Reply 2129 commits `L11_Kredit_man_povtor=3.0`. The sword,
+sole paid P543 recipient 5, paid bytes and exact ordered request
+pair are retained; control has no owner delta or requests. No
+product change, creditor-side delivery, installed Diary or
+native/captured/graphical parity. C356 refusal evidence unchanged;
+focused check 3.088 s on a retained local input, not an optimization
+benchmark. G4 PARTIAL, project incomplete.
+
+RE-C358 r1/G4/N3 targets the authored creditor-side report-back
+after the same earned repayment, against an accepted-assignment
+control without collection. First 2251, review by 2253. Review
+`reviews/review-RE-C357.md`, transition
+`reviews/transitions/RE-C357-to-RE-C358.json`; one C357 reporter after
+activation and before 2251. No user prerequisite.
+
 # 2026-11-26 — RE-C356 CLOSED COMPLETED final r3; RE-C357 selected
 
 Three completed starts/reports 2247–2249, cycle 3/10, final interval 1/1.
