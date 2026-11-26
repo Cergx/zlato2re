@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C356","revision":2,"review_baseline":2247,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C356","revision":3,"review_baseline":2248,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C356 r2/G4/N2 — Connected placed debt progression on the paid route.
-Cycle baseline 2246; review baseline 2247; interval starts 2248, review by 2249/before 2250.
+RE-C356 r3/G4/N1 — Connected placed debt progression; post-entry validation refusal and played retry.
+Cycle baseline 2246; review baseline 2248; interval starts 2249, review by 2249/before 2250.
 Closed C355 reports: `reviews/archive/RE-C355/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2247, "iteration_id": "Iteration2247", "cycle_id": "RE-C356", "started_utc": "2026-11-26T15:39:56.457787+00:00"} -->
@@ -81,4 +81,37 @@ The r1 connected paid→D551 route is retained. r2 drives the same ordinary line
 ### Limits
 
 PORT_ONLY. The harness is an actual OS process driving the real line handler, not native/graphical parity. No installed Diary/debt settlement, schema, commerce, walking scene, native/captured or full-game completion. Optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2249, "iteration_id": "Iteration2249", "cycle_id": "RE-C356", "started_utc": "2026-11-26T16:12:27.361523+00:00"} -->
+
+<!-- re-report {"iteration": 2249, "iteration_id": "Iteration2249", "cycle_id": "RE-C356", "outcome": "completed", "body_sha256": "12f863fc15a1c0d49349a7061bb749cb7fffeefc6be50d3ca0c0469400d849f7"} -->
+## RE-C356 r3 / Iteration 2249 — COMPLETED (PORT_ONLY)
+
+### Result
+
+The missing post-entry validation refusal is now observed on the real validator, and the identical retry joins the D551 debt route. r1 product code is unchanged.
+
+### Observed
+
+- Five wrong line commands from paid `l10_2` named-refuse and preserve the complete sampled receiver state.
+- Exact `travel l10_1_4 tg_exit_L10_1_4.scr` reaches the real `_validate_sef_only_travel` with edge `l10_2/tg_exit_L10_1_4.scr/L10_1_4/L10_1_4_e_L10_2`, entry `(52,60,0)` and requested member `levels\single\l10_1_4\l10_1_4.sef`. A one-shot `OSError` raised inside that validator produces exactly `Refused: SEF destination source refused: injected post-entry SEF member failure`; no handoff or destination page. The original read binding is restored.
+- The identical line on the same paid receiver then publishes exactly one handoff to `L10_1_4_e_L10_2 (52,60)`, admits D551 at `(29,40)`, plays 16931→3255→9731→9733→9734, reopens 5175 `[8036]`, and takes 8036. Only `L11_Turbern_Capital_n3_GetMoney=1.0` and the exact ordered once-only `RS_QuestEnable`/`RS_StageEnable` pair appear; owner 532×1 + 812×995, P543 MON5 and paid bytes are retained.
+- r2's early entry-read fault is superseded by this post-entry validation fault. The actual walking refusal at `(318,2497)` with no handoff is retained.
+
+### Verification
+
+- `runs/iteration2249-c356-r3/verify_controls.py`: all five wrong controls preserve state; validator was called; edge/entry/member exact; SEF read failed; binding restored; one retry handoff; joined debt state exact.
+- No product/test source changed; r1 222-test regression retained.
+- Validator 0 failures.
+
+### Artifacts
+
+- `runs/iteration2249-c356-r3/fault_line.py` SHA `73b1418ce78618ea570315e6ee37b33dfce6fa12ecaa0917cbf3644e7edb4057`
+- `runs/iteration2249-c356-r3/fault_line.json` SHA `7a14dcc8869336c9f10c387b21817109e4c6ae292202aa71e7faaf0b01e14c64`
+- `runs/iteration2249-c356-r3/verification.json` SHA `9714ffb898139b30f3c9915a0295c5965f0e835a34d960ed407258c7e40bc363`
+
+### Limits
+
+PORT_ONLY actual OS harness driving the real line handler. No native/captured/graphical, walking D551 scene, generalized SEF travel, Save/profile, installed Diary/debt settlement, P251, Vega/Konal, commerce or full-game completion. Optimization UNMEASURED.
 <!-- /re-report -->

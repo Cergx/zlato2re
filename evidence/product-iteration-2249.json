@@ -1,0 +1,108 @@
+{
+ "iteration": 2249,
+ "cycle_id": "RE-C356",
+ "revision": 3,
+ "recorded_utc": "2026-11-26T16:20:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2249
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [],
+ "implementation": "No product change in r3. The r1 SEF-only l10_1_4 edge and D551 validation remain; r3 scopes the one-shot SEF read fault to the real _validate_sef_only_travel call after the outgoing graph and exact entry resolve.",
+ "observations": {
+  "wrong_controls": "Five wrong line commands from paid l10_2 named-refuse and preserve the complete sampled receiver state.",
+  "post_entry_fault": "The exact travel reaches the real validator with edge l10_2/tg_exit_L10_1_4.scr/L10_1_4/L10_1_4_e_L10_2, entry (52,60,0), requested SEF levels\\single\\l10_1_4\\l10_1_4.sef. The one-shot OSError is raised inside the real validator, which emits \"SEF destination source refused: injected post-entry SEF member failure\"; no handoff/page. The original read binding is restored after the fault.",
+  "retry": "The identical line on the same paid receiver publishes exactly one handoff to L10_1_4_e_L10_2(52,60), then speakers/speaker D551 and 16931→3255→9731→9733→9734→5175/8036; L11 once, ordered request pair once, owner/ledger/paid bytes retained.",
+  "walking": "Retained actual --walk refusal with walker318,2497 and no handoff."
+ },
+ "artifacts": {
+  "fault_harness": "runs/iteration2249-c356-r3/fault_line.py",
+  "harness_sha256": "73b1418ce78618ea570315e6ee37b33dfce6fa12ecaa0917cbf3644e7edb4057",
+  "fault_json": "runs/iteration2249-c356-r3/fault_line.json",
+  "fault_json_sha256": "7a14dcc8869336c9f10c387b21817109e4c6ae292202aa71e7faaf0b01e14c64",
+  "verification": "runs/iteration2249-c356-r3/verification.json",
+  "verification_sha256": "9714ffb898139b30f3c9915a0295c5965f0e835a34d960ed407258c7e40bc363",
+  "walk_json": "runs/iteration2248-c356-r2/c356-walk-refusal.json",
+  "walk_json_sha256": "d9ba983f00c6a37182f9c4c52be725c3e2023743da3a70f5aefd99694de8f5b5"
+ },
+ "verification": {
+  "fault_harness_sha256": "73b1418ce78618ea570315e6ee37b33dfce6fa12ecaa0917cbf3644e7edb4057",
+  "fault_json_sha256": "7a14dcc8869336c9f10c387b21817109e4c6ae292202aa71e7faaf0b01e14c64",
+  "wrong_refusals": 5,
+  "wrong_state_preserved": {
+   "travel l10_1 tg_exit_L10_1_4.scr": true,
+   "travel l10_1_4 tg_exit_L10_1.scr": true,
+   "travel l10_1_4 tg_exit_l10_1_4.scr": true,
+   "travel l10_1_4 tg_exit_L10_5.scr": true,
+   "travel l10_2_1 tg_exit_L10_1_4.scr": true
+  },
+  "all_wrong_state_preserved": true,
+  "fault_refusal": true,
+  "fault_state_preserved": true,
+  "validator_called": true,
+  "validator_edge": {
+   "source": "l10_2",
+   "script": "tg_exit_L10_1_4.scr",
+   "target": "L10_1_4",
+   "entry_token": "L10_1_4_e_L10_2"
+  },
+  "validator_entry": [
+   "L10_1_4_e_L10_2",
+   52,
+   60,
+   0
+  ],
+  "validator_member": "levels\\single\\l10_1_4\\l10_1_4.sef",
+  "sef_read_failed": true,
+  "original_read_binding_restored": true,
+  "handoffs_on_retry": 1,
+  "retry_entry": {
+   "name": "L10_1_4_e_L10_2",
+   "x": 52,
+   "y": 60,
+   "direction": 0,
+   "source_level": "l10_2",
+   "script_name": "tg_exit_L10_1_4.scr",
+   "target_level": "L10_1_4"
+  },
+  "final_requests": [
+   {
+    "command_id": 117440514,
+    "reference": "L10_money",
+    "stage_reference": "hvarung"
+   },
+   {
+    "command_id": 117440513,
+    "reference": "L10_money",
+    "stage_reference": "L10_money_1"
+   }
+  ],
+  "final_owner": [
+   [
+    532,
+    1
+   ],
+   [
+    812,
+    995
+   ]
+  ],
+  "final_ledger": {
+   "L10.P543_Anarchists_Agent": {
+    "MON_1_0_1": 5
+   }
+  },
+  "paid_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+  "walk_refusal_retained": true,
+  "walk_player_retained": true
+ },
+ "acceptance": {
+  "1": "Refused command output is exactly the post-entry validation refusal; no handoff/destination page; immediate pre/post snapshots copied; binding restored; retry one handoff.",
+  "2": "Joined D551 route writes only L11=1 and the exact ordered once-only QuestEnable/StageEnable pair; owner532+812/P543MON5/path/paid bytes unchanged.",
+  "3": "r1 production startup, r2 five wrong-edge refusals, actual walk refusal at318,2497 and no handoff retained; no product/test rerun needed."
+ },
+ "limits": [
+  "PORT_ONLY actual OS harness driving the real line handler; no native/graphical/captured, walking D551 scene, generalized SEF travel, Save/profile, installed Diary, debt settlement, P251, Vega/Konal, commerce or full-game completion. Optimization UNMEASURED."
+ ]
+}
