@@ -1,0 +1,130 @@
+{
+ "iteration": 2250,
+ "cycle_id": "RE-C357",
+ "revision": 1,
+ "recorded_utc": "2026-11-26T16:35:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2250
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "tests/test_placed_terminal.py"
+ ],
+ "implementation": "No product change was needed: the existing evaluator already plays the authored debtor branch. Added one focused regression test pinning earned vs nonaccepted debtor behavior.",
+ "source_binding": {
+  "debtor": "L10.P552_Debtor at l10_2 (247,129), member scripts\\dialogs\\l10_1\\l10.p552_debtor.d552.age.cs SHA 796d2d685be5ad8fb3ed4a70f387eb0efc5d436f9dab5199abbee448088741d9.",
+  "branch": "Debtor node403 compares L11_Turbern_Capital_n3_GetMoney; control (0/absent) opens1620[3285], earned1.0 opens8057[8058,8060].",
+  "writer": "Debtor page8068 branch nodes207/234 call RS_PersonAddItem(Hero,MON_1_0_1,500), matching the observed owner delta 812:995→1495; page16933 reply2129 closes with L11_Kredit_man_povtor=3.0."
+ },
+ "observed": {
+  "earned": "Actual CLI from paid P543: D551 earns L11=1/requests, reverse exits tg_exit_L10_2.scr -> L10_2_e_L10_1_4(44,154), speakers/speaker P552, page8057[8058,8060], 8058→8061→8064→8067→8068, owner812 995→1495, page16933[2129], 2129 close Kredit=3.0; requests exactly once and owner/ledger otherwise retained.",
+  "control": "Same input/arrival/speaker without earning9734: page1620[3285], 3285 close with no owner delta, no requests, only L11_Woman_povtor=2.0 from the D551 decline.",
+  "paid": "Paid bytes unchanged in both arms; P543 ledger and 532×1 retained."
+ },
+ "artifacts": {
+  "earned_log": "runs/iteration2250-c357/c357-earned.log",
+  "earned_log_sha256": "7e5e13a9d3a6873f3f1dd99cc0a1f9b3e5ab1b164d08575aa4a1cc48eac277db",
+  "earned_json": "runs/iteration2250-c357/c357-earned.json",
+  "earned_json_sha256": "ee09d0d4430cd32cc6a180369287ee196dbf953e469099749c2f49c53d7ff0fc",
+  "control_log": "runs/iteration2250-c357/c357-control.log",
+  "control_log_sha256": "61ba7d43d836864e0f53ad6281c19ed457758817959f954ebd8175a5b1685d00",
+  "control_json": "runs/iteration2250-c357/c357-control.json",
+  "control_json_sha256": "23bca538f839c7a2d1bb67acce4dd3c7f081759d75e10794894342e144c2b0cc",
+  "source_bind": "runs/iteration2250-c357/c357-source-bind.json",
+  "source_bind_sha256": "7a9cf1c058f11caa4a5d0ce4af2779daab0574fd8c4cdd9efe932c20e3ce2d78",
+  "verification": "runs/iteration2250-c357/verification.json",
+  "verification_sha256": "e1d5e08659d4c652f3c6a3da56c469a597d4f1b82a9b9d054fe293f468e8daef"
+ },
+ "verification": {
+  "earned_log_sha256": "7e5e13a9d3a6873f3f1dd99cc0a1f9b3e5ab1b164d08575aa4a1cc48eac277db",
+  "control_log_sha256": "61ba7d43d836864e0f53ad6281c19ed457758817959f954ebd8175a5b1685d00",
+  "paid_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+  "earned_pages": [
+   16931,
+   3255,
+   9731,
+   9733,
+   5175,
+   8057,
+   8061,
+   8064,
+   8067,
+   16933
+  ],
+  "control_pages": [
+   16931,
+   1620
+  ],
+  "earned_debtor_page": 8057,
+  "control_debtor_page": 1620,
+  "earned_replies": true,
+  "earned_entry": "L10_2_e_L10_1_4",
+  "control_requests_empty": true,
+  "earned_owner_before": [
+   [
+    532,
+    1
+   ],
+   [
+    812,
+    995
+   ]
+  ],
+  "earned_owner_after": [
+   [
+    532,
+    1
+   ],
+   [
+    812,
+    1495
+   ]
+  ],
+  "earned_owner_delta": 500,
+  "earned_final_commit": {
+   "L11_Turbern_Capital_n3_GetMoney": 1.0,
+   "L11_Kredit_man_povtor": 3.0
+  },
+  "control_owner": [
+   [
+    532,
+    1
+   ],
+   [
+    812,
+    995
+   ]
+  ],
+  "control_committed": {
+   "L11_Woman_povtor": 2.0
+  },
+  "source_writer": [
+   {
+    "node": 207,
+    "command": "RS_PersonAddItem",
+    "person": "Hero",
+    "item": "MON_1_0_1",
+    "amount": 500.0
+   },
+   {
+    "node": 234,
+    "command": "RS_PersonAddItem",
+    "person": "Hero",
+    "item": "MON_1_0_1",
+    "amount": 500.0
+   }
+  ],
+  "no_refusals": true,
+  "requests_once": true,
+  "all_checks": true
+ },
+ "acceptance": {
+  "1": "Actual exits/speakers show the exact return, debtor identity/member and page/reply difference tied to the earned L11 scalar vs matched control.",
+  "2": "Earned branch writes only the source-bound L11_Kredit_man_povtor=3.0 and the exact RS_PersonAddItem500 delta; control has no owner delta/requests; paid bytes/ledger retained.",
+  "3": "No changed path added fallible preparation; C356 refusal evidence retained. Focused C357 test OK3.088s."
+ },
+ "limits": [
+  "PORT_ONLY ordinary terminal. No native/captured/graphical, debt settlement beyond the observed500 repayment, installed Diary, commerce/transfer beyond the exact add-item writer, P251, Vega/Konal or full-game completion. Optimization UNMEASURED."
+ ]
+}

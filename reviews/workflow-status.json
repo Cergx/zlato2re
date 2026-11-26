@@ -82,5 +82,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C357",
+    "reason": "C357 r1 iteration2250 completed: earned D551 scalar opens debtor8057→8068 with source-bound RS_PersonAddItem500 (812 995→1495) and Kredit3; matched control1620/3285 no delta; paid/ledger/requests retained; focused test3.088s. Review completion.",
+    "agent_id": null
+  }
 }

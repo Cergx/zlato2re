@@ -4295,6 +4295,79 @@ else:
         with open(paid_path, 'rb') as stream:
             self.assertEqual(stream.read(), paid_bytes)
 
+    def test_c357_debtor_response_differs_after_earned_d551_assignment(self):
+        """C357: earned D551 assignment opens the debtor's distinct response."""
+        import hashlib
+
+        paid_path = 'runs/iteration2245-c354/lifecycle/paid.json'
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            'b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9')
+
+        def reach(debt):
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            session.resume(paid_path)
+            session.open()
+            session.select_ordinal(2)
+            session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
+            session.select_speaker_by_id('L10.P551_Debted_Woman')
+            if debt:
+                for key in (8004, 8008, 9732, 9734):
+                    session.choose(key)
+                self.assertEqual(session.committed,
+                                 {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+                session.open()
+                session.choose(8036)
+            else:
+                session.choose(8006)
+                self.assertEqual(session.committed, {'L11_Woman_povtor': 2.0})
+            session.travel_to('l10_2', 'tg_exit_L10_2.scr')
+            session.select_speaker_by_id('L10.P552_Debtor')
+            return session
+
+        control = reach(False)
+        self.assertEqual(control.view['phrase_key'], 1620)
+        self.assertEqual(list(control.view['reply_keys']), [3285])
+        self.assertEqual(
+            sorted((item.item_reference, item.amount)
+                   for item in control.hero_owner.current_owner.items),
+            [(532, 1), (812, 995)])
+        self.assertEqual(control.quest_requests, [])
+
+        earned = reach(True)
+        self.assertEqual(earned.entry_point['name'], 'L10_2_e_L10_1_4')
+        self.assertEqual(earned.view['phrase_key'], 8057)
+        self.assertEqual(list(earned.view['reply_keys']), [8058, 8060])
+        earn_requests = [
+            {'command_id': 0x07000002, 'reference': 'L10_money',
+             'stage_reference': 'hvarung'},
+            {'command_id': 0x07000001, 'reference': 'L10_money',
+             'stage_reference': 'L10_money_1'}]
+        self.assertEqual(earned.quest_requests, earn_requests)
+        for key in (8058, 8062, 8065):
+            earned.choose(key)
+        self.assertEqual(earned.view['phrase_key'], 8067)
+        result = earned.choose(8068)
+        self.assertEqual(result['phrase_key'], 16933)
+        self.assertEqual(list(result['reply_keys']), [2129])
+        self.assertEqual(
+            sorted((item.item_reference, item.amount)
+                   for item in earned.hero_owner.current_owner.items),
+            [(532, 1), (812, 1495)])
+        self.assertEqual(earned.committed,
+                         {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+        self.assertEqual(earned.quest_requests, earn_requests)
+        closed = earned.choose(2129)
+        self.assertEqual(closed['kind'], 'placed_close')
+        self.assertEqual(earned.committed, {
+            'L11_Turbern_Capital_n3_GetMoney': 1.0,
+            'L11_Kredit_man_povtor': 3.0})
+        self.assertEqual(earned.quest_requests, earn_requests)
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
     def test_an_injected_owner_writer_failure_refuses_and_the_retry_succeeds(self):
         import tempfile
         import placed_checkpoint
