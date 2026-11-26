@@ -1474,15 +1474,76 @@ class TestPalaceWalk(unittest.TestCase):
             return real_point(*args, **kwargs)
 
         handler_out = io.StringIO()
+        handoffs = []
+        real_travel = session.walk_travel
+
+        def counted_travel(*args, **kwargs):
+            result = real_travel(*args, **kwargs)
+            handoffs.append(args)
+            return result
+
+        session.walk_travel = counted_travel
+        boundary = {}
+
+        class Driver:
+            stage = 0
+
+            def readline(self):
+                if self.stage == 0:
+                    self.stage = 1
+                    return 'exit-go tg_exit_L10_5.scr\n'
+                if self.stage == 1:
+                    boundary['mask'] = {
+                        'level': session.level,
+                        'xy': [session.walker.x, session.walker.y],
+                        'page': session.view,
+                        'handoffs': len(handoffs),
+                        'committed': dict(session.committed),
+                        'owner': sorted([row['reference'], row['amount']]
+                                        for row in session._inventory_rows()),
+                        'ledger': {person: dict(rows)
+                                   for person, rows in
+                                   session.script_owners.items()},
+                        'requests': [dict(row) for row in
+                                     session.quest_requests],
+                    }
+                    assert boundary['mask']['level'] == 'l21_2'
+                    assert boundary['mask']['xy'] == [1122, 3130]
+                    assert boundary['mask']['page'] is None
+                    assert boundary['mask']['handoffs'] == 0
+                    self.stage = 2
+                    return 'exit-go tg_exit_L10_5.scr\n'
+                if self.stage == 2:
+                    boundary['retry'] = {
+                        'level': session.level,
+                        'xy': [session.walker.x, session.walker.y],
+                        'handoffs': len(handoffs),
+                    }
+                    assert boundary['retry'] == {
+                        'level': 'l10_5', 'xy': [510, 436], 'handoffs': 1}
+                    self.stage = 3
+                    return 'exit-go tg_exit_L10_5.scr\n'
+                if self.stage == 3:
+                    assert len(handoffs) == 1
+                    self.stage = 4
+                    return 'exit-select tg_exit_L10_1.scr 1138 1179\n'
+                if self.stage == 4:
+                    self.stage = 5
+                    return 'go L10.P540_Turbernian_Commander\n'
+                if self.stage == 5:
+                    self.stage = 6
+                    return 'open\n'
+                if self.stage == 6:
+                    self.stage = 7
+                    return 'choose 2\n'
+                if self.stage == 7:
+                    self.stage = 8
+                    return 'inspect\n'
+                return 'quit\n'
+
         with mock.patch('travel.native_trigger_point',
                         side_effect=fail_mask_once):
-            code = session.run(stdin=io.StringIO(
-                'exit-go tg_exit_L10_5.scr\n'
-                'exit-go tg_exit_L10_5.scr\n'
-                'exit-go tg_exit_L10_5.scr\n'
-                'exit-select tg_exit_L10_1.scr 1138 1179\n'
-                'go L10.P540_Turbernian_Commander\n'
-                'open\nchoose 2\ninspect\nquit\n'), stdout=handler_out)
+            code = session.run(stdin=Driver(), stdout=handler_out)
         self.assertEqual(code, 0)
         text = handler_out.getvalue()
         refusals = [line for line in text.splitlines() if 'Refused:' in line]
@@ -1512,17 +1573,11 @@ class TestPalaceWalk(unittest.TestCase):
                          dict(before['committed'],
                               **{'L12_Colonel_povtor': 1.0}))
         self.assertIsNone(session.view)
-        self.assertEqual(dict(session.committed),
-                         dict(before['committed'],
-                              **{'L12_Colonel_povtor': 1.0}))
-        self.assertEqual(sorted([row['reference'], row['amount']]
-                                for row in session._inventory_rows()),
-                         before['owner'])
-        self.assertEqual({person: dict(rows)
-                          for person, rows in session.script_owners.items()},
-                         before['ledger'])
-        self.assertEqual([dict(row) for row in session.quest_requests],
-                         before['requests'])
+        self.assertEqual(len(handoffs), 2)  # cave handoff + onward exit-select
+        self.assertEqual(boundary['mask']['committed'], before['committed'])
+        self.assertEqual(boundary['mask']['owner'], before['owner'])
+        self.assertEqual(boundary['mask']['ledger'], before['ledger'])
+        self.assertEqual(boundary['mask']['requests'], before['requests'])
         with open(paid_path, 'rb') as stream:
             self.assertEqual(stream.read(), paid_bytes)
 
@@ -1546,6 +1601,7 @@ class TestPalaceWalk(unittest.TestCase):
                                         'requests': before['requests']}},
                 'retry': {'steps': 0, 'entry': 'L10_5_e_L21_2',
                           'xy': [510, 436]},
+                'boundary': boundary,
                 'return': {'entry': 'L10_1_e_L10_5',
                            'commander_page': 7649,
                            'replies': [7650, 7651],
@@ -1584,11 +1640,60 @@ class TestPalaceWalk(unittest.TestCase):
                 raise OSError('injected C353 destination preparation')
 
         out = io.StringIO()
+        handoffs = []
+        real_travel = session.walk_travel
+
+        def counted_travel(*args, **kwargs):
+            result = real_travel(*args, **kwargs)
+            handoffs.append(args)
+            return result
+
+        session.walk_travel = counted_travel
+        boundary = {}
+
+        class Driver:
+            stage = 0
+
+            def readline(self):
+                if self.stage == 0:
+                    self.stage = 1
+                    return 'exit-go tg_exit_L10_5.scr\n'
+                if self.stage == 1:
+                    boundary['fault'] = {
+                        'level': session.level,
+                        'xy': [session.walker.x, session.walker.y],
+                        'page': session.view,
+                        'handoffs': len(handoffs),
+                        'committed': dict(session.committed),
+                        'owner': sorted([row['reference'], row['amount']]
+                                        for row in session._inventory_rows()),
+                        'ledger': {person: dict(rows)
+                                   for person, rows in
+                                   session.script_owners.items()},
+                        'requests': [dict(row) for row in
+                                     session.quest_requests],
+                    }
+                    assert boundary['fault']['level'] == 'l21_2'
+                    assert boundary['fault']['xy'] == [1122, 3130]
+                    assert boundary['fault']['page'] is None
+                    assert boundary['fault']['handoffs'] == 0
+                    self.stage = 2
+                    return 'exit-go tg_exit_L10_5.scr\n'
+                if self.stage == 2:
+                    boundary['retry'] = {
+                        'level': session.level,
+                        'xy': [session.walker.x, session.walker.y],
+                        'handoffs': len(handoffs),
+                    }
+                    assert boundary['retry'] == {
+                        'level': 'l10_5', 'xy': [510, 436], 'handoffs': 1}
+                    self.stage = 3
+                    return 'quit\n'
+                return 'quit\n'
+
         with mock.patch.object(scene_render.Player, '__init__',
                                fail_destination_once):
-            code = session.run(stdin=io.StringIO(
-                'exit-go tg_exit_L10_5.scr\n'
-                'exit-go tg_exit_L10_5.scr\nquit\n'), stdout=out)
+            code = session.run(stdin=Driver(), stdout=out)
         self.assertEqual(code, 0)
         text = out.getvalue()
         refusals = [line for line in text.splitlines() if 'Refused:' in line]
@@ -1604,6 +1709,11 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertEqual(session.level, 'l10_5')
         self.assertEqual([session.walker.x, session.walker.y], [510, 436])
         self.assertIsNone(session.view)
+        self.assertEqual(len(handoffs), 1)
+        self.assertEqual(boundary['fault']['committed'], before['committed'])
+        self.assertEqual(boundary['fault']['owner'], before['owner'])
+        self.assertEqual(boundary['fault']['ledger'], before['ledger'])
+        self.assertEqual(boundary['fault']['requests'], before['requests'])
         self.assertEqual(dict(session.committed), before['committed'])
         self.assertEqual(sorted([row['reference'], row['amount']]
                                 for row in session._inventory_rows()),
@@ -1628,6 +1738,7 @@ class TestPalaceWalk(unittest.TestCase):
                           'steps': 250},
                 'retry': {'steps': 0, 'entry': 'L10_5_e_L21_2',
                           'xy': [510, 436]},
+                'boundary': boundary,
                 'unchanged': before,
             }, stream, ensure_ascii=False, sort_keys=True, indent=2)
             stream.write('\n')

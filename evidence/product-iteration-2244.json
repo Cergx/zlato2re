@@ -1,0 +1,43 @@
+{
+ "iteration": 2244,
+ "cycle_id": "RE-C353",
+ "revision": 3,
+ "recorded_utc": "2026-11-26T14:25:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2244
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "late_begin_disclosed": true,
+ "late_begin_note": "The r3 boundary-observer test edits were prepared before begin 2244 was recorded; iteration2244 is the single counted r3 start and no second start is claimed.",
+ "files": [
+  "tests/test_palace_walk.py"
+ ],
+ "implementation": "Converted both cave refusal/retry tests to Driver-based in-process line consumers that stop between commands, inspect the installed session state, and count actual walk_travel handoffs per command.",
+ "observed": {
+  "mask_boundary": "After the 250-step arrival and mask-read refusal: level l21_2, XY1122,3130, page None, handoffs0, committed/owner/ledger/requests equal pre-command. The identical command then made0 steps, mask hit, one handoff to L10_5_e_L21_2@510,436.",
+  "destination_boundary": "After the 250-step arrival and destination-preparation refusal: level l21_2, XY1122,3130, page None, handoffs0, same committed/owner/ledger/requests. The identical command then made0 steps, one handoff, level l10_5/XY510,436.",
+  "return": "The held mask sequence continued through wrong-edge refusal, exit-select L10_1, Commander page7649, choose7651; owner532x1+812x995, P543 MON5 and ordered P251 requests retained; only L12=1 changed.",
+  "handoff_counts": "Mask sequence boundary handoffs0 before retry and1 after retry; destination sequence boundary0 before retry and1 after; final mask sequence handoffs2 including the onward exit-select."
+ },
+ "artifacts": {
+  "cli": "runs/iteration2243-c353/c353-r2-cli.json",
+  "cli_sha256": "7c26a0760e15087e991783aa526bdd81d607b062a9dba4f91856039e91bf756a",
+  "destination": "runs/iteration2243-c353/c353-r2-destination.json",
+  "destination_sha256": "30501b0b41d34e488f93d9cc6184574939303bfe6d012fd65abc3a9e51e4f709",
+  "regression": "runs/iteration2243-c353/regression-r3.log",
+  "regression_sha256": "8c0d4353785fdc692735b5715b01fcf2c95d508784c81a0d4c5a0026d1d371f8"
+ },
+ "tests": {
+  "regression": "tests.test_palace_walk+exit_goal+exit_discovery 21 OK103.113s"
+ },
+ "acceptance": {
+  "1": "Both ordinary cave refusals are observed at the stopped source before retry: level/XY/page/handoffs and carried owner/ledger/progress are sampled through a Driver between commands.",
+  "2": "Both identical retries occur in the same held line consumer, make0 steps and produce exactly one handoff each.",
+  "3": "The mask sequence plays the Commander return7651 and preserves owner/ledger/requests except L12=1.",
+  "4": "No product change was needed in r3; prior r2 destination-wrap remains the behavior under test."
+ },
+ "limits": [
+  "In-process line consumer, not an OS child; PORT_ONLY movement/exit integration; no native occupancy/cursor/timing/trigger/landing/dialogue parity, generalized trigger/area, schema, commerce or optimization. G4 remains partial."
+ ]
+}

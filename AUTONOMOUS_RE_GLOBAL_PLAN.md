@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-26 — Iteration2242 — C353 revised
+# Autonomous RE global plan — Last reconciled: 2026-11-26 — Iteration2243 — C353 revised
 
 ## Authority and read path
 
@@ -107,13 +107,15 @@ C352 CLOSED PARTIAL final r3: three research-only starts 2239–2241.
 P55 preview remains read-only; generic Client layout and selected row
 maps are bound statically, not the P55 writer, quote or transaction.
 No new playable behavior. C179 unchanged. Optimization UNMEASURED.
-C353 r1 adds exact cave-to-road active-mask walking to ordinary `exit-go`:
-the paid2 CLI walks to `(1122,3130)` and continues to Commander7651.
-Request-bearing read-fault and retry checks are split across method and
-command surfaces; a late destination preparation refusal still takes
-the generic unchanged-state handler after a walk (source finding).
-C353 r2 keeps the same outcome and targets this refusal boundary. G3/G4
-remain PARTIAL; optimization UNMEASURED.
+C353 ordinary cave-to-road `exit-go` walks to live `(1122,3130)` and
+hands off to `L10_5_e_L21_2`; the paid2 route continues to Commander7651.
+R2 makes reached mask and destination-preparation refusals name the
+actual cave stop and supports identical zero-step retries and the
+request-bearing Commander return in the line consumer. Missing:
+direct post-refusal/pre-retry receiver samples and command-bounded
+publication counts. Same C353 r3/G4/N1 at 2244 targets those observations
+without extending the original checkpoint. G3/G4 remain PARTIAL;
+optimization UNMEASURED.
 
 C283 CLOSED COMPLETED r1 at2113, one completed start, interval1/3: actor
 moving Save, fault/retry, stopped Load and offered continuation supported at

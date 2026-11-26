@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C353-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C353",
+  "next_cycle": "RE-C353",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2243,
+  "review_by_iteration": 2244,
+  "next_iteration": 2244,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2241,
+  "iteration_range": [
+    2242,
+    2243
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2242,
+    2243
+  ],
+  "review_path": "reviews/review-RE-C353-r2.md",
+  "review_sha256": "8b9e128649f1ca5ff86e31c0cde070a8aaacb2b91e2c8dd2ba1b94367d496050",
+  "disposition_path": "reviews/archive/RE-C353/revision2-closure.json",
+  "disposition_sha256": "a8831a33529c850367204cad37f3644b0d5cc56cddb4d993d01ae4b74fef1f62",
+  "next_plan_sha256": "3f2212c76ea19203520a2ebd9bbcaa924f4a8d122ba948d50e36bc4cb2ac355f",
+  "global_plan_sha256": "70a9e737210ce2349fcd2a0a80205042cb08f507f68700aed9a39fffb1ccc1d2",
+  "user_actions_sha256": "1a1e78b813369c773631eb85e376793e7be7b3f83bb2aa3f40e0cb45872c2350",
+  "reports_sha256": "40551dd898fb7d8b795a554df374b13b9adb4c3656cb9925d206c22eb36764d4",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "87a39a88d00a46e0ae4e2e3ba1a5419cc7cf0b0ef4ca85490dbe4dfb31782cac",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C353/task-plan-r2.md",
+      "sha256": "c1a71583c6a7c0e2669b39020af5b7f93c58e6c6dac717062a955eb821b58239"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C353/iteration-reports-r2.md",
+      "sha256": "bf98b57b579ef0489f585eb1cd5ec7cb6a9ef4e78c01a8988fc08d3e12251b04"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C353/revision2-closure.json",
+      "sha256": "a8831a33529c850367204cad37f3644b0d5cc56cddb4d993d01ae4b74fef1f62"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C353-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "047ea7554174baf8d2150da59b1916ea9eb8a51a02091f82e5ac2261755d98c5",
+  "parent_required": "Independently verify the specialist bridge and bind its actual run ID. Run verify-revision, align factual STATE/NEXT, then apply revise. No reset, activation or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2243 and both completed records. Say held in-process line consumer for the 2243 fault runs, not OS child. Sole Current NEXT: RE-C353 r3/G4/N1 — next and review by 2244: observe both ordinary cave exit-go refusals at the stopped source before the identical zero-step retry, then play the Commander return (PORT_ONLY)."
+}

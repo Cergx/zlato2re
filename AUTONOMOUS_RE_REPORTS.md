@@ -1,10 +1,10 @@
-<!-- re-reports {"cycle_id":"RE-C353","revision":2,"review_baseline":2242,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C353","revision":3,"review_baseline":2243,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C353 r2/G4/N2 — Finish the ordinary walking cave-return command.
-Cycle baseline 2241; review baseline 2242; next 2243; review by 2244/before 2245.
-Iteration 2242 remains counted and intact. Closed C352 reports: `reviews/archive/RE-C352/iteration-reports.md`.
+RE-C353 r3/G4/N1 — Observe the ordinary walking cave-exit refusals before retry.
+Cycle baseline 2241; review baseline 2243; next and review by 2244/before 2245.
+Iterations 2242–2243 remain counted and intact. Closed C352 reports: `reviews/archive/RE-C352/iteration-reports.md`.
 
 
 <!-- re-start {"iteration": 2242, "iteration_id": "Iteration2242", "cycle_id": "RE-C353", "started_utc": "2026-11-21T17:01:33.361409+00:00"} -->
@@ -82,6 +82,44 @@ Exact cave `exit-go tg_exit_L10_5.scr` now reports both post-walk arrival-mask a
 - `runs/iteration2243-c353/c353-r2-cli.json` SHA `a00da5c6ed43b25d2d7f366e025b086b49419c5b35ab5f6e0cf1266d4ac50645`
 - `runs/iteration2243-c353/c353-r2-destination.json` SHA `55ee7d5ac4ca6a253d54cf8dd9483151cfff5f489c5dfecc0f333aae7e6f50a1`
 - `runs/iteration2243-c353/regression.log` SHA `a8a6ca5d02d5a1454e8737587e195606960808480ac49a1f046c21c6832d6357`
+
+### Limits
+
+PORT_ONLY calculated movement/exit integration. No native occupancy, cursor, timing, trigger, landing or dialogue parity; no generalized trigger/area, schema, commerce or optimization. G4 remains partial.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2244, "iteration_id": "Iteration2244", "cycle_id": "RE-C353", "started_utc": "2026-11-26T14:18:47.720668+00:00"} -->
+
+<!-- re-report {"iteration": 2244, "iteration_id": "Iteration2244", "cycle_id": "RE-C353", "outcome": "completed", "body_sha256": "de13ad682941e7b51abc1f0a797c4a075dcf53ee609752e2c89ed5f63cdb7adb"} -->
+## RE-C353 r3 / Iteration 2244 — COMPLETED (late begin disclosed; PORT_ONLY)
+
+### Result
+
+Both ordinary cave `exit-go` refusal paths are now observed at the stopped source before the identical retry, with handoffs counted per command.
+
+### Observed
+
+- Driver-based in-process line consumer stopped between commands.
+- Mask-read refusal boundary: level `l21_2`, XY `(1122,3130)`, page none, handoffs 0, committed/owner/ledger/requests equal pre-command. Identical retry made 0 steps, `mask=hit`, one handoff to `L10_5_e_L21_2` at `(510,436)`.
+- Destination-preparation refusal boundary: same level/XY/page/handoffs 0 and retained carried state. Identical retry made 0 steps and one handoff to `l10_5` at `(510,436)`.
+- The mask sequence then passed the wrong-current-edge refusal, `exit-select` to `L10_1_e_L10_5`, Commander page7649 and choice7651; owner `532×1 + 812×995`, P543 MON5 and ordered P251 requests remained, with only `L12=1` changed.
+- Handoff counts: 0 before each retry, 1 after each retry; final mask sequence count 2 including the onward exit-select.
+
+### Accounting
+
+The r3 test edits were prepared before `begin --iteration 2244`; iteration2244 is the single counted r3 start and no second start is claimed. Late begin disclosed.
+
+### Verification
+
+- `tests.test_palace_walk + test_exit_goal + test_exit_discovery`: 21 OK103.113s.
+- Evidence validator 0 failures.
+- In-process line consumer, not an OS child. Full placed-terminal suite retains its separate pre-existing save-profile failures.
+
+### Artifacts
+
+- `runs/iteration2243-c353/c353-r2-cli.json` SHA `7c26a0760e15087e991783aa526bdd81d607b062a9dba4f91856039e91bf756a`
+- `runs/iteration2243-c353/c353-r2-destination.json` SHA `30501b0b41d34e488f93d9cc6184574939303bfe6d012fd65abc3a9e51e4f709`
+- `runs/iteration2243-c353/regression-r3.log` SHA `8c0d4353785fdc692735b5715b01fcf2c95d508784c81a0d4c5a0026d1d371f8`
 
 ### Limits
 

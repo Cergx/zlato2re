@@ -1,3 +1,20 @@
+# 2026-11-26 — RE-C353 r2 PARTIAL acceptance; revised to r3 (PORT_ONLY)
+
+Completed starts/reports 2242–2243 retained (r2 interval 1/2,
+cycle 2/10). The paid2 path walks 12 steps to a real cave mask hit
+at `(1122,3130)` and plays Commander7651. R2's held in-process line
+tests show both post-walk refusals naming the stopped point after 250
+steps, identical zero-step retry and the request-bearing return with
+only `L12` changed. The tests do not inspect the live receiver between
+refusal and retry or count handoffs per command. Neither whole-state
+refusal preservation nor OS child continuity is claimed from r2.
+
+Same C353 r3/G4/N1, baseline 2241, review baseline 2243, next and review
+by 2244 as before: observe each real refusal before retry and join the
+played return. No native/captured parity, save-profile repair or measured
+optimization. G4 stays PARTIAL. Review `reviews/review-RE-C353-r2.md`;
+receipt `reviews/transitions/RE-C353-r2-to-r3.json`. No reset or reporter.
+
 # 2026-11-26 — RE-C353 r1 PARTIAL acceptance; revised to r2 (PORT_ONLY)
 
 Completed start/report 2242 retained (r1 interval 1/3, cycle 1/10).

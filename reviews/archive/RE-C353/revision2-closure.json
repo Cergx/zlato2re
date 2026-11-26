@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C353",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2241,
+  "old_review_baseline": 2242,
+  "old_review_budget": 2,
+  "review_baseline": 2243,
+  "review_budget": 1,
+  "iteration_range": [
+    2242,
+    2243
+  ],
+  "interval_iterations": [
+    2243
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2242,
+    2243
+  ],
+  "outcomes": {
+    "2242": "completed",
+    "2243": "completed"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Both ordinary refusal diagnostics and zero-step retries work. The retained joined r2 sequences do not observe the installed stop state after either refusal and before retry, or bind no publication and exactly one handoff to the command boundaries. Preserve the existing outcome and final checkpoint by 2244.",
+  "review_path": "reviews/review-RE-C353-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C353/task-plan-r2.md",
+      "sha256": "c1a71583c6a7c0e2669b39020af5b7f93c58e6c6dac717062a955eb821b58239"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C353/iteration-reports-r2.md",
+      "sha256": "bf98b57b579ef0489f585eb1cd5ec7cb6a9ef4e78c01a8988fc08d3e12251b04"
+    }
+  ]
+}
