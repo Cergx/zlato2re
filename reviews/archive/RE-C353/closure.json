@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C353",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2241,
+  "review_baseline": 2243,
+  "review_budget": 1,
+  "iteration_range": [2242, 2244],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2242, 2243, 2244],
+  "final_interval_iteration_ids": [2244],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": [2244],
+  "outcomes": {"2242":"completed","2243":"completed","2244":"completed"},
+  "outcome": "PARTIAL PORT_ONLY: paid2 ordinary cave exit walks to the live active mask and takes the authored handoff; both injected post-walk refusals retain the sampled stopped state and retry without repeated steps; the request-bearing return plays Commander 7651. The strict r3 child, full refusal state and publication joins remain incomplete.",
+  "criteria": {
+    "1": "Supported: paid2 walks 12 steps to (1122,3130), not representative (1125,3128), with exact cave and capital handoffs; separate schema23 held line sequence plays Commander 7651 with paid owner, P543/P551/P251 retained and only L12 changed.",
+    "2": "Partial: both injected faults after 250 steps leave the sampled cave stop, closed page, carried projections and zero successful travel calls; identical zero-step retries each succeed once. Not OS pipe children; no immediate entry/receiver/path/bytes comparison, action-bounded handoff output or full wrong-edge before/after pair.",
+    "3": "Bounded compatibility: reported narrow stored-cell/discovery/selection and prior Tk smoke; consumed schema23 file unchanged across each tested sequence. No broader protection or native parity certification."
+  },
+  "limits": "Exact calculated edge only; not native/captured/admitted trigger, occupancy, landing, timing or quest behavior. G4 remains partial. Optimization unmeasured.",
+  "review_path": "reviews/review-RE-C353.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C353/task-plan-r3.md","sha256":"3f2212c76ea19203520a2ebd9bbcaa924f4a8d122ba948d50e36bc4cb2ac355f"},
+    {"kind":"reports","path":"reviews/archive/RE-C353/iteration-reports.md","sha256":"329ac1aa2ab87fda91cacf1dcfe3e9d12f12219aa3f9a68893b504650421a86c"}
+  ],
+  "superseded_revision_closures": [
+    {"path":"reviews/archive/RE-C353/revision1-closure.json","sha256":"5516631af6ff347ebe4fb18379a9930c8ae4c6c52dc3cf8bb5c10cf1ec240282"},
+    {"path":"reviews/archive/RE-C353/revision2-closure.json","sha256":"a8831a33529c850367204cad37f3644b0d5cc56cddb4d993d01ae4b74fef1f62"}
+  ],
+  "successor": {"cycle_id":"RE-C354","revision":1,"baseline_iteration":2244,"N":3,"type":"Paid placed-terminal persistence repair","global_milestone":"G5"}
+}

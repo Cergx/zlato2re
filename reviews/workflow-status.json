@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C353",
+  "active_cycle": "RE-C354",
   "last_transition": {
-    "id": "RE-C353-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C353-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C353-to-RE-C354",
+    "receipt": "reviews/transitions/RE-C353-to-RE-C354.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -84,10 +82,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C353",
-    "reason": "C353 r3 iteration2244 completed (late begin disclosed): Driver observed both cave refusals at stopped source with0 handoffs, identical retries0 steps/1 handoff each, Commander7651 with owner/ledger/requests retained. N1 review due.",
-    "agent_id": null
-  }
+  "review": null
 }

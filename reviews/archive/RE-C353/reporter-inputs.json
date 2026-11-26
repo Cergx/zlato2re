@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C353",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies strategist execution and transition, aligns STATE and activates C354. Supply a fresh parent-clock recorded_utc; acknowledge the verified C353 result before begin 2245.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C353.md",
+      "sha256": "a5f76cf587388ee79454103d7bc9585d5b775cea1556d46fc00799a887433df3"
+    },
+    {
+      "path": "reviews/archive/RE-C353/task-plan-r3.md",
+      "sha256": "3f2212c76ea19203520a2ebd9bbcaa924f4a8d122ba948d50e36bc4cb2ac355f"
+    },
+    {
+      "path": "reviews/archive/RE-C353/iteration-reports.md",
+      "sha256": "329ac1aa2ab87fda91cacf1dcfe3e9d12f12219aa3f9a68893b504650421a86c"
+    },
+    {
+      "path": "reviews/archive/RE-C353/closure.json",
+      "sha256": "80a8703c571f7e4453465e5a0c55db415574856d58ae79c4fc02f9d158f80cca"
+    },
+    {
+      "path": "evidence/product-iteration-2244.json",
+      "sha256": "0161563feda9f5e6d9e074afa221dc28f024680e4e64f64435a4e3e0401eb1c1"
+    }
+  ],
+  "required_report_content": [
+    "C353 final r3 CLOSED PARTIAL, PORT_ONLY; 2242–2244 all counted, late begin 2244 disclosed; link final review.",
+    "Ordinary paid2 exit-go walks 12 steps to active cave point (1122,3130), hands off to the road, then the request-bearing route returns and plays Commander 7651 with only L12 changed.",
+    "After each injected fault, the held in-process consumer retains the sampled stopped cave state and the same command retries with zero steps and one successful travel call. OS child, full refusal-state and command-bounded output publication are not established. No native/captured parity; G4 remains partial."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C353-to-RE-C354.json"
+}

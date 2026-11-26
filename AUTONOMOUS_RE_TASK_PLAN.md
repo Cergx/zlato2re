@@ -1,88 +1,88 @@
-<!-- re-plan {"cycle_id":"RE-C353","revision":3,"status":"active","type":"Ordinary walking cave exit integration","global_milestone":"G4","baseline_iteration":2241,"review_baseline":2243,"N":1,"latest_review":"reviews/review-RE-C353-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C354","revision":1,"status":"active","type":"Paid placed-terminal persistence repair","global_milestone":"G5","baseline_iteration":2244,"review_baseline":2244,"N":3,"latest_review":"reviews/review-RE-C353.md"} -->
 
-# RE-C353 r3 — Observe the ordinary walking cave-exit refusals before retry
+# RE-C354 r1 — Restore the ordinary paid P543 journey Save/Load
 
 ## Outcome and accounting
 
-On the exact packaged `l21_2` / `tg_exit_L10_5.scr` / `L10_5` edge,
-make ordinary `exit-go` walk the controlled Player to a reachable active
-mask pixel, revalidate that same live point, and hand off once to
-`L10_5_e_L21_2`. Continue through the authored return and an offered
-Commander action with the earned owner and progress. This is an explicit
-calculated command, not automatic native trigger activation.
+The foreground-free **nonwalking** placed terminal can save a closed,
+authored P543 payment on the Commander-to-agent route as its documented
+schema5 journey, load and continue from that paid state, and resume it
+in a distinct terminal process. Do not replay the debit or synthesize
+the agent's ledger. This repairs a player-visible save failure, not
+another cave proof or a new persistence system.
 
-Cycle baseline 2241, review baseline 2243. Both completed starts 2242
-and 2243 remain counted (cycle 2/10, interval 0/1). Next and review by
-2244, before 2245, the original deadline. Check live gates and record
-`python tools/re_workflow.py begin --iteration 2244` before substantive
-work. No cycle rename, report reset or new reporter.
+Cycle/review baseline 2244, interval 0/3, cycle 0/10. First 2245; review
+by 2247/before 2248. After verified transition, reporter acknowledgement
+and live workflow/ownership/STOP gates, record
+`python tools/re_workflow.py begin --iteration 2245` before substantive
+work. All C353 starts and reports remain in their archive.
 
 ## Necessary reuse and dependent work
 
-1. Reuse the C349 schema23 input and its SHA-256 from the `paid`
-   record in `runs/iteration2243-c353/c353-r2-destination.json`.
-   It starts at `(3906,2914)` with paid owner, P551 and P251 requests.
-   Use existing placed-terminal startup with `--walk --resume-checkpoint`
-   and the actual line loop in two foreground-free held pipe children.
-   Keep raw command/input, stdout/stderr, PID and ordered state observations
-   under unique iteration-2244 paths. Do not rerun tests that overwrite
-   retained 2242/2243 artifacts or use their summary JSON as observations.
-2. Reach the arrival mask lookup and destination preparation after the
-   250 executed steps in separate runs. Scope one-shot `OSError` hooks
-   inside `travel.native_trigger_point` and the `l10_5` destination
-   preparation (`travel.load_destination_scene` or the existing
-   destination `Player` constructor). Bind each hook to the exact target,
-   retain the site actually reached, and restore the original callable
-   for retry. Report an injected fault as such; do not call the constructor
-   control a failed disk read. No failure injection at `walk_exit_go`,
-   `walk_travel` or the publication layer.
-3. Inspect before the fault, at the next prompt before the identical
-   retry, immediately after retry, and around the genuine wrong-edge
-   and played return boundaries. Use `inspect` for presented state and a
-   passive scene/Player observation if needed for receiver identity and
-   checkpoint path. Compare emitted observations, not constants or
-   final-only state; count publications in each action's output. Reuse
-   the existing paid2 positive route and r1 Tk result, with no Tk rerun.
-   Change port code only if the direct observation exposes a same-edge
-   defect. At 2244, bring the exact achieved/unmet results to review.
+1. Follow the actual nonwalking `save` call to
+   `PlacedSession._checkpoint_profile()` and `PlacedSession.save()`;
+   use the red named cases in `runs/iteration2242-c353/placed-terminal.log`,
+   not another broad reproduction. Trace the exact `paid_l10` dispatch
+   and the existing schema5 writer and reader. Compare the graphical
+   spatial caller in `replay/input_play.py` and its explicit
+   `walk_save_paid_l10_position` use. The working spatial paid writer
+   is not the nonwalking writer. Do not infer a common cause for
+   downstream missing-output cases without the join.
+2. Keep the schema5 paid producer in the ordinary nonwalking Save
+   route and preserve its existing reader, reconstruction and resource
+   checks. Repair the dispatch at the owning boundary; keep spatial
+   paid admission/Save/Load, unpaid journeys and unsupported guardian,
+   quest/party/open-page guards intact. No dropped script owners,
+   fallback write on error, or compatibility shim. When the source
+   supports the repair, implement and smoke the actual changed consumer
+   in the same iteration; a study/fixture alone is not acceptance.
+3. Exercise the bounded data lifecycle via the normal
+   `python -m replay.placed_terminal` line consumer: Commander
+   `(210,125)` and offered 7629; packaged `travel L10_2` and P543
+   `(158,283)`; authored payment chain already consumed by
+   `tests/test_placed_terminal.py` and documented in `replay/README.md`.
+   Use emitted offers and unique files under the current run, preserving
+   raw input/output and post-write bytes. Verify the existing named
+   paid regressions and one unaffected producer/reader control; update
+   incidental byte-length assertions only where they obscure the
+   actual schema/identity/ownership contract. A full matrix is not
+   the first check.
 
 ## Observable acceptance
 
-- Retain the r1 paid2 road-side positive result: `(1182,3046)` → 12
-  legal cardinal steps → live `(1122,3130)` `mask=hit`, different from
-  representative `(1125,3128)`, then one `L10_5_e_L21_2` handoff to
-  `(510,436)`. An ordinary schema23 retry/return must also reach
-  `L10_1_e_L10_5` and Commander 7649 / offered 7651 with the Hero and
-  P543 rows, P551 and the ordered P251 requests retained, changing
-  only the authored `L12` consequence.
-- For each reached fault, observe the named refusal at the real stopped
-  cave XY `(1122,3130)` after 250 steps, no `state unchanged` suffix, no
-  destination/page and no handoff line. The post-refusal observation
-  before retry must retain the source entry, scene/Player, closed page,
-  Hero rows, P543 ledger, committed values, ordered requests, adopted
-  path and source checkpoint bytes; only XY reflects legal walking.
-  Restore the callable and reissue the identical command in that child:
-  zero steps from that stop, one handoff, Player `(510,436)`. One
-  genuine wrong-current-edge refusal or real non-hit preserves state
-  without a handoff; bind a before/after pair rather than a substring
-  anywhere in the session.
-- Existing unrelated stored-cell behavior/refusals and remote
-  `exit-select` retain their own semantics. Keep source checkpoint
-  bytes and protected inputs unchanged. No native occupancy, cursor,
-  timing, trigger or landing parity claim.
+- In one held terminal, write the earned unpaid Commander state and the
+  earned paid agent state to distinct paths. The paid file is schema5
+  at exact `L10_2_e_L10_1` and P543, with Hero `812×995 + 532×1` and
+  only the live P543 `MON_1_0_1=5` ledger. The unpaid state has
+  `812×1000 + 532×1` and no move ledger. Observe named successful
+  writes and compare decoded payload to the live readout; no fixture
+  owner assignment or passing on an absent/stale output.
+- Load unpaid over paid, then the paid file over unpaid through the
+  actual `load` command. Read each restored identity, owner, ledger,
+  committed state and adopted path before opening dialogue. Open the
+  actual restored P543 page and perform an offered continuation
+  without re-earning the payment. Verify one invalid-document or
+  open-page Load refusal at the command boundary preserves the live
+  target/progress/path and the valid files; retry the valid file in
+  the same session. Save As writes and adopts the requested new path
+  without changing either original.
+- An independent OS process `--resume-checkpoint` consumes the exact
+  paid bytes with the documented invocation, uses the actual resumed
+  P543 offer, and does not reapply the move. Scoped existing paid
+  round-trip/Restart and unaffected-profile regressions pass; no new
+  claim for the full suite without executing it.
 
 ## Gates and exclusions
 
-No new area/edge, schema, save-profile repair, general trigger semantics,
-Vega/Konal, P55 commerce, or earlier-cycle acceptance promotion. PORT_ONLY.
-Prefer foreground-free CLI; any affected desktop check requires
-live operator-away/idle/foreground/ownership gates before effects.
-Runtime only in `runtime/disposable/work`, immutable authoritative and
-legacy roots. Review at N or earlier only for achieved outcome,
-material invalidation, necessary protected-file change or repeated
-equivalent failure with no useful in-plan alternative. No user-only
-prerequisite; `UA-C023-ATTACH` optional/deferred; `UA-OMO-VERSION` fulfilled.
+PORT_ONLY. No new schema, native or graphical parity, spatial paid
+profile expansion, commerce, quest installation, cave finalizer or
+unrelated save matrix rewrite. Foreground-free; protect configured
+inputs and keep intentional writes project-local. Review at N or
+earlier only on achieved outcome, material invalidation, necessary
+protected-file change or repeated equivalent failures without a useful
+in-plan alternative. No new user prerequisite; `UA-C023-ATTACH`
+optional/deferred; `UA-OMO-VERSION` fulfilled.
 
-Latest review: `reviews/review-RE-C353-r2.md`. Default verifies the bridge
-and `reviews/transitions/RE-C353-r2-to-r3.json`, aligns factual STATE/NEXT,
-then applies `revise`. No `activate` or reporter; revision archives are immutable.
+Latest review: `reviews/review-RE-C353.md`. Default verifies and applies
+`reviews/transitions/RE-C353-to-RE-C354.json`, then awaits the single
+closed C353 reporter and acknowledges it before 2245.

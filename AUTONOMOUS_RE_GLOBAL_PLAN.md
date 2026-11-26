@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-26 — Iteration2243 — C353 revised
+# Autonomous RE global plan — Last reconciled: 2026-11-26 — Iteration2244 — C353 closed partial
 
 ## Authority and read path
 
@@ -107,15 +107,14 @@ C352 CLOSED PARTIAL final r3: three research-only starts 2239–2241.
 P55 preview remains read-only; generic Client layout and selected row
 maps are bound statically, not the P55 writer, quote or transaction.
 No new playable behavior. C179 unchanged. Optimization UNMEASURED.
-C353 ordinary cave-to-road `exit-go` walks to live `(1122,3130)` and
-hands off to `L10_5_e_L21_2`; the paid2 route continues to Commander7651.
-R2 makes reached mask and destination-preparation refusals name the
-actual cave stop and supports identical zero-step retries and the
-request-bearing Commander return in the line consumer. Missing:
-direct post-refusal/pre-retry receiver samples and command-bounded
-publication counts. Same C353 r3/G4/N1 at 2244 targets those observations
-without extending the original checkpoint. G3/G4 remain PARTIAL;
-optimization UNMEASURED.
+C353 CLOSED PARTIAL final r3: three completed starts 2242–2244; 2244
+late begin disclosed. Ordinary cave-to-road `exit-go` walks to live
+mask hit `(1122,3130)` and hands off to `L10_5_e_L21_2`. Mask and
+destination-preparation refusals preserve the sampled stopped state in
+the held in-process line loop; identical zero-step retries and the
+request-bearing Commander7651 return work. OS child startup, full
+receiver/path/bytes pairs and command-bounded publication are not
+proven. G4 stays PARTIAL; no native parity. Optimization UNMEASURED.
 
 C283 CLOSED COMPLETED r1 at2113, one completed start, interval1/3: actor
 moving Save, fault/retry, stopped Load and offered continuation supported at
@@ -801,14 +800,14 @@ no occupancy/landing, native/captured parity, quest advancement or speedup.
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest review: `reviews/review-RE-C353-r1.md`. C353 stays open, 2242
-completed and counted. C353 r2/G4/N2: cycle baseline 2241, review
-baseline 2242, next 2243, review by 2244. Join walked mask-read
-and downstream destination-preparation refusals to the ordinary
-same-child retry and played return; no change to other exits or saves.
-The full terminal save-profile run is red (1 failure, 6 errors);
-track separately from this edge rather than re-running the matrix.
-Verify and apply the same-cycle revision. No reset or new reporter.
-`project_complete:false`.
+Latest review: `reviews/review-RE-C353.md`. C353 CLOSED PARTIAL, all
+three starts counted. Successor C354 r1/G5/N3 (baseline 2244, next 2245,
+review by 2247) restores nonwalking Save/Load after the authored P543
+payment. The paid profile selector can route this writer to a guardian
+refusal even though the existing schema5 codec represents the ledger.
+Preserve spatial paid Save/Load. The retained terminal log was red
+(1 failure, 6 errors); diagnose the first failed paid Save, not missing
+downstream files, and verify the actual paid reader and played reload.
+P55 purchase and Vega remain deferred. `project_complete:false`.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.

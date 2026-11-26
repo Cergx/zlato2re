@@ -1,3 +1,23 @@
+# 2026-11-26 — RE-C353 CLOSED PARTIAL final r3; RE-C354 selected
+
+Three completed starts/reports 2242–2244, cycle 3/10, final interval
+1/1, 2244 late begin disclosed and counted. Paid2 walks 12 steps to the
+actual cave-mask hit `(1122,3130)` and takes `L10_5_e_L21_2`. After both
+injected faults the held in-process line loop observes the stopped cave
+and carried state; each identical retry makes zero steps and one
+successful travel call. The request-bearing Commander7651 continuation
+changes only `L12`. Missing OS-child proofs, full refusal-state joins
+and command-bounded output prevent a completed r3 verdict. Prior r2
+output paths were reused; archives/report bytes are preserved without
+re-pinning. No native/captured parity or measured optimization.
+
+G4 remains PARTIAL. RE-C354 r1/G5/N3 targets the distinct nonwalking
+paid P543 persistence repair: retain the schema5 producer/reader and
+actual played paid/unpaid reload, leaving spatial paid Save untouched.
+First 2245, review by 2247. Review `reviews/review-RE-C353.md`;
+transition `reviews/transitions/RE-C353-to-RE-C354.json`; one C353
+reporter after activation and before 2245.
+
 # 2026-11-26 — RE-C353 r2 PARTIAL acceptance; revised to r3 (PORT_ONLY)
 
 Completed starts/reports 2242–2243 retained (r2 interval 1/2,

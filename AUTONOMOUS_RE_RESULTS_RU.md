@@ -3520,3 +3520,13 @@ RE-C184 r1/G5/N4 — отдельный план, не доставленный 
 **Проверка и ссылки.** `evidence/product-iteration-2239.json`, `evidence/product-iteration-2240.json`, `evidence/product-iteration-2241.json`; замыкание `reviews/archive/RE-C352/closure.json` SHA `5b767bf71bc8cf793b4ab924decdc30dcbe8facfa9adf9e7126e63e2308f7a4a`; архив отчётов `reviews/archive/RE-C352/iteration-reports.md` SHA `afb543a3b68cdf08ae039c0c135f9a02a441bcbb3521a1560a27023a9643985a`. C353 — только направление, не результат.
 <!-- /re-result -->
 
+<!-- re-result {"kind":"cycle_result","cycle_id":"RE-C353","recorded_utc":"2026-11-26T14:26:58Z"} -->
+**RE-C353 final r3 — CLOSED PARTIAL (PORT_ONLY), итерации 2242–2244 (3/10 уникальных стартов, все учтены; поздний begin 2244 раскрыт; проваленных/прерванных нет; `cycle_closed:true`, `acceptance_met:false`, `project_complete:false`, проект в целом и G4 не завершены; baseline 2241, review_baseline 2243, финальный интервал 1/1).**
+
+**Цель и результат.** Цель — наблюдать обычные отказы пещерного `exit-go` в остановленной точке до повтора. Заработанный paid2 `exit-go tg_exit_L10_5.scr` прошёл 12 шагов к живой активной точке `(1122,3130)` (не представительской `(1125,3128)`) и один раз передал в `L10_5_e_L21_2`; route с запросами вернулся и проиграл Commander 7649→7651, изменив только `L12=1` при сохранённых owner `532×1 + 812×995`, P543 MON5, P551 и упорядоченных P251. Это calculated travel, не нативный/захваченный триггер.
+
+**Отказы и повторы.** После каждой инъекции (чтение маски и подготовка destination `Player`) удержанный in-process потребитель сохранил снятое остановленное состояние пещеры `(1122,3130)`, закрытую страницу и прежние owner/ledger/requests при нуле handoff; та же команда повторилась с нулём шагов и одним успешным `walk_travel`. OS-child, полное состояние отказа и command-bounded публикация вывода не установлены. r3 не добавил новой игровой механики — изменены только тесты.
+
+**Пределы.** Нет нативного/захваченного паритета, обобщённой mask/occupancy/landing, тайминга, квеста или завершения; G4 остаётся частичным. Повторно использованные пути `c353-r2-*.json` соответствуют r3-пинам, а не архивным r2; ранний `c353-cli.json` пуст. Оптимизация **UNMEASURED**. Итоговый обзор: `reviews/review-RE-C353.md`; замыкание `reviews/archive/RE-C353/closure.json` SHA `80a8703c571f7e4453465e5a0c55db415574856d58ae79c4fc02f9d158f80cca`; переход `reviews/transitions/RE-C353-to-RE-C354.json`. C354 — следующая задача, не результат C353.
+<!-- /re-result -->
+
