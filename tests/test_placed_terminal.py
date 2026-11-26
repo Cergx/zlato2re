@@ -4092,6 +4092,128 @@ else:
             with open(b, 'rb') as stream:
                 self.assertEqual(stream.read(), b_bytes)
 
+    def test_c354_nonwalking_paid_journey_save_load_and_resume(self):
+        """C354: ordinary paid Save/Load is schema5, with live restore and a child."""
+        import hashlib
+        import subprocess
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            unpaid = os.path.join(base, 'unpaid.json')
+            paid = os.path.join(base, 'paid.json')
+            copy = os.path.join(base, 'paid-copy.json')
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            out = io.StringIO()
+            code = session.run(stdin=io.StringIO(
+                '7629\ndismiss\nsave %s\n'
+                'travel L10_2\nspeaker 158 283\n7742\n7744\ndismiss\n'
+                'save %s\n'
+                'load %s\ninspect\nload %s\ninspect\n'
+                'open\nload %s\ninspect\ndismiss\nload %s\n'
+                'open\nchoose 2\ninspect\nsave %s\nquit\n'
+                % (unpaid, paid, unpaid, paid, unpaid, paid, copy)),
+                stdout=out)
+            self.assertEqual(code, 0)
+            text = out.getvalue()
+            self.assertIn('Refused: cannot load while a page is open', text)
+            self.assertIn('Page 7741 (L10.P543_Anarchists_Agent)', text)
+            self.assertIn('Choice 2 -> reply 7289.', text)
+            self.assertIn('Saved 1583 bytes', text)
+            self.assertIn('Saved 2056 bytes', text)
+            self.assertEqual(os.path.getsize(unpaid), 1583)
+            self.assertEqual(os.path.getsize(paid), 2056)
+            self.assertEqual(os.path.getsize(copy), 2056)
+            with open(unpaid, 'rb') as stream:
+                unpaid_bytes = stream.read()
+            with open(paid, 'rb') as stream:
+                paid_bytes = stream.read()
+            with open(copy, 'rb') as stream:
+                self.assertEqual(stream.read(), paid_bytes)
+            self.assertEqual(session.checkpoint_path, copy)
+            self.assertEqual(session.hero_owner.current_owner.items[0].amount, 995)
+            self.assertEqual(session.script_owners,
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
+
+            document = json.loads(paid_bytes.decode('utf-8'))
+            self.assertEqual(document['schema'], 5)
+            self.assertEqual(
+                document['profile'],
+                'calculated-placed-hero-journey-closed-progress-v1')
+            self.assertEqual(document['identity']['level'], 'l10_2')
+            self.assertEqual(document['identity']['entry_point']['name'],
+                             'L10_2_e_L10_1')
+            self.assertEqual(
+                sorted((row['item_reference'], row['amount'])
+                       for row in document['owner']['items']),
+                [(532, 1), (812, 995)])
+            self.assertEqual(document['script_owners'],
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+
+            # Both actual load commands restored the live states before open.
+            snapshots = []
+            for line in text.splitlines():
+                start = line.find('{"identity"')
+                if start < 0:
+                    continue
+                try:
+                    snapshots.append(json.loads(line[start:]))
+                except ValueError:
+                    pass
+            unpaid_live = [row for row in snapshots
+                           if row.get('identity', {}).get('level') == 'l10_1'
+                           and row.get('resumed')]
+            paid_live = [row for row in snapshots
+                         if row.get('identity', {}).get('level') == 'l10_2'
+                         and row.get('resumed')]
+            self.assertTrue(unpaid_live)
+            self.assertEqual(unpaid_live[0]['current_owner']['items'][0]['amount'],
+                             1000)
+            self.assertEqual(unpaid_live[0]['script_owners'], {})
+            self.assertTrue(paid_live)
+            self.assertEqual(paid_live[0]['current_owner']['items'][0]['amount'],
+                             995)
+            self.assertEqual(paid_live[0]['script_owners'],
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+            self.assertEqual(paid_live[0]['committed_overrides'], {})
+            refusal_live = [row for row in snapshots
+                            if row.get('page') == 7741]
+            self.assertTrue(refusal_live)
+            self.assertEqual(refusal_live[0]['identity']['level'], 'l10_2')
+            self.assertEqual(
+                refusal_live[0]['current_owner']['items'][0]['amount'], 995)
+            self.assertEqual(refusal_live[0]['script_owners'],
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+
+            # A distinct OS process consumes the exact paid bytes and uses the
+            # resumed offer without reapplying the payment.
+            child = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal',
+                 '--resume-checkpoint', paid],
+                cwd=ROOT, input='inspect\nchoose 2\ninspect\nquit\n',
+                capture_output=True, text=True, timeout=300)
+            self.assertEqual(child.returncode, 0, child.stderr)
+            self.assertIn('Page 7741 (L10.P543_Anarchists_Agent)',
+                          child.stdout)
+            self.assertIn('Choice 2 -> reply 7289.', child.stdout)
+            self.assertNotIn('Refused:', child.stdout)
+            child_snapshots = []
+            for line in child.stdout.splitlines():
+                start = line.find('{"identity"')
+                if start < 0:
+                    continue
+                try:
+                    child_snapshots.append(json.loads(line[start:]))
+                except ValueError:
+                    pass
+            self.assertTrue(child_snapshots)
+            self.assertEqual(
+                child_snapshots[-1]['current_owner']['items'][0]['amount'], 995)
+            self.assertEqual(child_snapshots[-1]['script_owners'],
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+            with open(unpaid, 'rb') as stream:
+                self.assertEqual(stream.read(), unpaid_bytes)
+            with open(paid, 'rb') as stream:
+                self.assertEqual(stream.read(), paid_bytes)
+
     def test_an_injected_owner_writer_failure_refuses_and_the_retry_succeeds(self):
         import tempfile
         import placed_checkpoint
@@ -4226,10 +4348,18 @@ else:
             with open(b, 'rb') as stream:
                 self.assertEqual(stream.read(), b_bytes)
 
-            snapshot = _transition_snapshot(loader)
-            with self.assertRaises(PlacedSessionRefused):
-                loader.resume(a)
-            self.assertEqual(_transition_snapshot(loader), snapshot)
+            # C354: the unpaid owner document is loadable over the paid
+            # journey; it restores l10_1 and clears the live P543 ledger.
+            loader.resume(a)
+            self.assertEqual(loader.level, 'l10_1')
+            self.assertEqual(loader.hero_owner.current_owner.items[0].amount,
+                             1000)
+            self.assertEqual(loader.script_owners, {})
+            self.assertEqual(loader.checkpoint_path, a)
+            with open(a, 'rb') as stream:
+                self.assertEqual(stream.read(), a_bytes)
+            with open(b, 'rb') as stream:
+                self.assertEqual(stream.read(), b_bytes)
 
     def test_load_b_adopts_its_path_and_save_as_preserves_the_branch(self):
         import tempfile

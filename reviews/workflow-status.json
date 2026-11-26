@@ -82,5 +82,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C354",
+    "reason": "C354 r1 iteration2245 completed: nonwalk paid P543 save now schema5; cross-load paid/unpaid, open-page refusal/retry, Save As, OS child no re-debit; full placed-terminal 210 OK605.869s. Review acceptance and full-suite evidence.",
+    "agent_id": null
+  }
 }

@@ -1,0 +1,51 @@
+{
+ "iteration": 2245,
+ "cycle_id": "RE-C354",
+ "revision": 1,
+ "recorded_utc": "2026-11-26T14:45:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2245
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/placed_session.py",
+  "replay/placed_checkpoint.py",
+  "tests/test_placed_terminal.py"
+ ],
+ "implementation": [
+  "Nonwalking paid l10_2 state now selects the existing schema5 journey writer; spatial walk_mode retains paid_l10/schema18.",
+  "Explicit owner Load over a live paid journey validates the owner document against its own l10_1 sibling context, then installs that identity/owner while clearing the paid ledger.",
+  "Added placed_checkpoint.read_owner_identity for the bounded cross-context validation."
+ ],
+ "observed": {
+  "writes": "Held nonwalking terminal wrote unpaid 1583-byte schema3 owner and paid 2056-byte schema5 journey at L10_2_e_L10_1/P543. Paid owner rows 812x995+532x1, only P543 MON_1_0_1=5, committed empty.",
+  "loads": "Same held terminal loaded unpaid owner over paid journey; inspect showed l10_1 owner812x1000+532x1 and empty ledger; then loaded paid journey over it; inspect showed l10_2 entry L10_2_e_L10_1 with 995/1 and P543=5.",
+  "refusal": "An open P543 page made the unpaid Load refuse; inspect retained l10_2/995/ledger5/page7741 and both files. Dismiss then paid Load succeeded; open P543 offered 7742/7289; choice7289 did not reapply the debit.",
+  "save_as": "Save As wrote and adopted paid-copy at the same 2056 bytes/SHA as paid; unpaid/paid originals remained byte-identical.",
+  "child": "Independent --resume-checkpoint child consumed paid bytes, displayed page7741, chose7289, retained owner995/ledger5, and left paid bytes unchanged."
+ },
+ "artifacts": {
+  "lifecycle": "runs/iteration2245-c354/c354-lifecycle.json",
+  "lifecycle_sha256": "b154bbaff34bcb43819350a02be703ed9ab596b274843ba06b7e0b45fc6f8660",
+  "paid": "runs/iteration2245-c354/lifecycle/paid.json",
+  "paid_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+  "unpaid": "runs/iteration2245-c354/lifecycle/unpaid.json",
+  "unpaid_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+  "full_log": "runs/iteration2245-c354/placed-terminal-final.log",
+  "full_log_sha256": "d0d8ea5dd11abaca6618999119ee01ebf75528ea6545e3eef1a757257c3e23f5"
+ },
+ "tests": {
+  "full_placed_terminal": "210 tests OK605.869s",
+  "lifecycle": "C354 paid save/load/refusal/SaveAs/child OK4.725s"
+ },
+ "acceptance": {
+  "1": "Unpaid and paid writes are distinct and successful; paid is schema5 exact identity/P543 with 995+1 owner and only ledger5.",
+  "2": "Unpaid Load over paid and paid Load over unpaid both restore live identity/owner/ledger/committed path state before opening; restored P543 offer7289 plays without re-debit.",
+  "3": "Open-page Load refusal preserved live target/owner/ledger/page and both files; retry valid same session succeeded; Save As adopted copy without changing originals.",
+  "4": "Independent OS child resumed paid bytes, played the P543 offer, retained paid ownership and did not reapply the move; full placed-terminal suite210 OK."
+ },
+ "limits": [
+  "PORT_ONLY nonwalking persistence repair; no native/graphical/save parity, new schema, spatial paid profile change, commerce, quest installation or full-game completion. Optimization UNMEASURED."
+ ]
+}

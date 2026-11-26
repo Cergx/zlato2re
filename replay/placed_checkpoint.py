@@ -615,6 +615,24 @@ def _decode_owner_document(payload, expected_identity, resource_blobs,
             {name: float(value) for name, value in committed.items()}, owner)
 
 
+def read_owner_identity(payload):
+    """Read the bounded identity of an owner document without installing state."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner'),
+          'checkpoint')
+    if document['schema'] != OWNER_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != OWNER_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    return _owner_identity_block(document['identity'])
+
+
 def decode_owner_checkpoint(payload, expected_identity, resource_blobs,
                             expected_session, evaluation_digest, items_pak, sdb_pak):
     """Decode the calculated-owner profile; no live state is touched here."""

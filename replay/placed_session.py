@@ -1128,7 +1128,10 @@ class PlacedSession:
                 if (rows == {(812, 995), (532, 1)}
                         and set(ledger) == {'MON_1_0_1'}
                         and int(ledger['MON_1_0_1']) == 5):
-                    return 'paid_l10'
+                    # The nonwalking terminal uses the schema5 journey writer;
+                    # only the spatial paid profile owns the schema18 walker doc.
+                    return ('paid_l10' if getattr(self, 'walk_mode', False)
+                            else 'journey')
                 return 'journey'
             return 'journey'
         if (self.level == self.COMPANION_PROFILE['level']
@@ -2123,22 +2126,74 @@ class PlacedSession:
         if profile not in (placed_checkpoint.OWNER_PROFILE, placed_checkpoint.PROFILE):
             raise placed_checkpoint.PlacedCheckpointError(
                 'checkpoint profile %r is not supported' % profile)
-        if self.script_owners:
-            raise PlacedSessionRefused(
-                'the live script-person item moves are not representable by this checkpoint')
         context = self._checkpoint_profile(require_owner=False)
         owner = None
         if profile == placed_checkpoint.OWNER_PROFILE:
-            if context != 'owner':
+            if context == 'owner':
+                if self.script_owners:
+                    raise PlacedSessionRefused(
+                        'the live script-person item moves are not representable '
+                        'by this checkpoint')
+                items, sdb = self._owner_paks()
+                committed, owner = placed_checkpoint.decode_owner_checkpoint(
+                    payload, self.identity(), self.owner_resource_blobs(),
+                    self.session_values(),
+                    evaluation_digest=self.owner_evaluation_digest(),
+                    items_pak=items, sdb_pak=sdb)
+            elif context in ('journey', 'paid_l10'):
+                # An explicit owner Load may replace the live paid journey: the
+                # document names its own l10_1 context, so validate against a
+                # sibling context for those packaged sources before moving self.
+                stored = placed_checkpoint.read_owner_identity(payload)
+                sibling = PlacedSession(
+                    level=stored['level'], target=tuple(stored['target']),
+                    area_key=stored['area_key'], scripts_pak=self.scripts,
+                    levels_pak=self.levels, sdb_pak=self.sdb,
+                    items_pak=self.items, publish=self.publish)
+                items, sdb = sibling._owner_paks()
+                committed, owner = placed_checkpoint.decode_owner_checkpoint(
+                    payload, stored, sibling.owner_resource_blobs(),
+                    sibling.session_values(),
+                    evaluation_digest=sibling.owner_evaluation_digest(),
+                    items_pak=items, sdb_pak=sdb)
+                self.level = stored['level']
+                self.target = tuple(stored['target'])
+                self.area_key = stored['area_key']
+                self.entry_point = None
+                self.rows, self.counts = sibling.rows, sibling.counts
+                self.session = sibling.session
+                self.persons = sibling.persons
+                self.party = sibling.party
+                self.policy_state = AllyPolicyState()
+                self.party_result = None
+                self.policy_result = None
+                self.quest_requests = []
+                self.calculated_quests = None
+                self.calculated_diary = None
+                self.calculated_diary_rows = ()
+                self.script_owners = {}
+                self.hero_owner = owner
+                self.committed = committed
+                self.checkpoint_path = path
+                self.resumed = True
+                self.view = None
+                self.closed_view = None
+                self.last_reply = None
+                self.published = None
+                self.last_clear_header = None
+                self.trade_preview = None
+                self.presentation = DialoguePresentation(None)
+                self.delivery = DialogueDelivery(self.delivery.generation, False)
+                return committed
+            else:
                 raise PlacedSessionRefused(
                     'this checkpoint describes the l10_1 commander owner, but the '
                     'live context is %s' % context)
-            items, sdb = self._owner_paks()
-            committed, owner = placed_checkpoint.decode_owner_checkpoint(
-                payload, self.identity(), self.owner_resource_blobs(),
-                self.session_values(), evaluation_digest=self.owner_evaluation_digest(),
-                items_pak=items, sdb_pak=sdb)
         else:
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the live script-person item moves are not representable by '
+                    'this checkpoint')
             if context != 'guardian':
                 raise PlacedSessionRefused(
                     'this checkpoint describes the l93_4 guardian, but the live '
