@@ -1,3 +1,24 @@
+# 2026-11-26 — RE-C354 CLOSED PARTIAL r1; RE-C355 selected
+
+One completed start/report 2245, cycle 1/10, interval 1/3. The
+nonwalking paid P543 profile now saves schema5 at `L10_2_e_L10_1` with
+Hero 812×995 + 532×1 and only P543 MON5. Direct Commander owner and
+paid journey Load in both directions in the held line consumer. Open
+page refusal retains the sampled state; valid Load retries, Save As
+copies exact bytes and a distinct OS child plays offered 7289 without
+a second debit. The writer/cross-load hold is in-process, not a held
+`-m` child. Individual path readouts and complete immediate refusal
+pairs are missing. Spatial paid writer unchanged; final placed-terminal
+module 210 OK. No new schema, native/graphical parity, commerce or
+quest installation. G5 remains PARTIAL; optimization UNMEASURED.
+
+RE-C355 r1/G4/N3 targets the distinct installed quest/Diary consumer
+of the earned P251 stage pair, starting with the exact root and stage
+prerequisites. First 2246, review by 2248. Review
+`reviews/review-RE-C354.md`; transition
+`reviews/transitions/RE-C354-to-RE-C355.json`; one C354 reporter after
+activation and before 2246. No user prerequisite.
+
 # 2026-11-26 — RE-C353 CLOSED PARTIAL final r3; RE-C354 selected
 
 Three completed starts/reports 2242–2244, cycle 3/10, final interval

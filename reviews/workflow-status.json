@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C354",
+  "active_cycle": "RE-C355",
   "last_transition": {
-    "id": "RE-C353-to-RE-C354",
-    "receipt": "reviews/transitions/RE-C353-to-RE-C354.json"
+    "id": "RE-C354-to-RE-C355",
+    "receipt": "reviews/transitions/RE-C354-to-RE-C355.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -82,10 +82,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C354",
-    "reason": "C354 r1 iteration2245 completed: nonwalk paid P543 save now schema5; cross-load paid/unpaid, open-page refusal/retry, Save As, OS child no re-debit; full placed-terminal 210 OK605.869s. Review acceptance and full-suite evidence.",
-    "agent_id": null
-  }
+  "review": null
 }

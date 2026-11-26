@@ -1,88 +1,89 @@
-<!-- re-plan {"cycle_id":"RE-C354","revision":1,"status":"active","type":"Paid placed-terminal persistence repair","global_milestone":"G5","baseline_iteration":2244,"review_baseline":2244,"N":3,"latest_review":"reviews/review-RE-C353.md"} -->
+<!-- re-plan {"cycle_id":"RE-C355","revision":1,"status":"active","type":"Authored palace quest-stage consumption","global_milestone":"G4","baseline_iteration":2245,"review_baseline":2245,"N":3,"latest_review":"reviews/review-RE-C354.md"} -->
 
-# RE-C354 r1 — Restore the ordinary paid P543 journey Save/Load
+# RE-C355 r1 — Install the earned P251 quest stages in the live Diary
 
 ## Outcome and accounting
 
-The foreground-free **nonwalking** placed terminal can save a closed,
-authored P543 payment on the Commander-to-agent route as its documented
-schema5 journey, load and continue from that paid state, and resume it
-in a distinct terminal process. Do not replay the debit or synthesize
-the agent's ledger. This repairs a player-visible save failure, not
-another cave proof or a new persistence system.
+Turn the earned palace amulet handoff into a real calculated quest-stage
+transition, if the exact authored root, prior stage and consumer support it.
+The normal walking terminal must show the installed result in `diary`,
+not merely echo requests. If the source disproves installation on this
+route or a required authored producer cannot be established within scope,
+close with that exact boundary, not a fake row or a completed installation
+verdict. No Vega/Konal, pass, amulet item, trade or schema work.
 
-Cycle/review baseline 2244, interval 0/3, cycle 0/10. First 2245; review
-by 2247/before 2248. After verified transition, reporter acknowledgement
+Cycle/review baseline 2245, interval 0/3, cycle 0/10. First 2246; review
+by 2248/before 2249. After verified transition, C354 reporter acknowledgement
 and live workflow/ownership/STOP gates, record
-`python tools/re_workflow.py begin --iteration 2245` before substantive
-work. All C353 starts and reports remain in their archive.
+`python tools/re_workflow.py begin --iteration 2246` before substantive
+work. C354 accounting stays in its archive.
 
 ## Necessary reuse and dependent work
 
-1. Follow the actual nonwalking `save` call to
-   `PlacedSession._checkpoint_profile()` and `PlacedSession.save()`;
-   use the red named cases in `runs/iteration2242-c353/placed-terminal.log`,
-   not another broad reproduction. Trace the exact `paid_l10` dispatch
-   and the existing schema5 writer and reader. Compare the graphical
-   spatial caller in `replay/input_play.py` and its explicit
-   `walk_save_paid_l10_position` use. The working spatial paid writer
-   is not the nonwalking writer. Do not infer a common cause for
-   downstream missing-output cases without the join.
-2. Keep the schema5 paid producer in the ordinary nonwalking Save
-   route and preserve its existing reader, reconstruction and resource
-   checks. Repair the dispatch at the owning boundary; keep spatial
-   paid admission/Save/Load, unpaid journeys and unsupported guardian,
-   quest/party/open-page guards intact. No dropped script owners,
-   fallback write on error, or compatibility shim. When the source
-   supports the repair, implement and smoke the actual changed consumer
-   in the same iteration; a study/fixture alone is not acceptance.
-3. Exercise the bounded data lifecycle via the normal
-   `python -m replay.placed_terminal` line consumer: Commander
-   `(210,125)` and offered 7629; packaged `travel L10_2` and P543
-   `(158,283)`; authored payment chain already consumed by
-   `tests/test_placed_terminal.py` and documented in `replay/README.md`.
-   Use emitted offers and unique files under the current run, preserving
-   raw input/output and post-write bytes. Verify the existing named
-   paid regressions and one unaffected producer/reader control; update
-   incidental byte-length assertions only where they obscure the
-   actual schema/identity/ownership contract. A full matrix is not
-   the first check.
+1. Reuse `evidence/product-iteration-2226.json`, SHA-256
+   `3d72f50c5fa11d3d346f61aafc7dfc376f35b5a564d358195ac6037ccdefb085`,
+   `reviews/review-RE-C345.md`, and the paid2 walking P251 route in
+   `tests/test_palace_walk.py`. It earns 13497 at page 13498, displays
+   9015 and sets `L06=41`, then offered 13499 closes and `open` yields
+   13503. The two requests already exist at **page publication**:
+   `RS_StageEnable(never,never_8)` then `RS_StageComplete(never,never_7)`.
+   Trace those exact operands through native registration and lookup,
+   including the admitted-root/prior-stage checks and the distinguishing
+   success/no-op branch of the retained StageComplete path. Do not infer
+   the result from handler return `0.0`. Resolve the actual technical and
+   localized keys with `replay/quest_registration.py:QuestCatalog` and
+   the configured PAK resolver. Use Kotar root482/child483 as the positive
+   control for catalog and diary projection; a filtered zero is not evidence.
+2. Sample the ordinary P251 route's installed roots/stages just before
+   13497. If a prerequisite is missing, trace only its exact input
+   binding back to a reachable authored producer, or establish the
+   source-bound refusal/no-op boundary. Stage presence in a table, a
+   configured save variable, detached taps and a fabricated root do not
+   earn it. Keep the target at this batch; no census of other quests or
+   repeat of C253/C347. If evidence is sufficient, implement the finite
+   StageComplete/enable behavior at the supported publication boundary
+   and exercise the ordinary consumer in the same iteration where feasible.
+   Reuse `QuestRegistrations`, the existing notification drain and the
+   `diary` command. The present close-only delta path cannot consume requests
+   already appended on 13497 just by allowing another command ID. Do not
+   replay the accumulated request ledger or install partial state on refusal.
+3. Only if needed, follow one missing source-to-receiver join or verify
+   the narrow installed behavior and a negative/control in the intended
+   terminal. Do not spend starts on generic diary tooling, a fixture-only
+   substitute, or repeating a method without new evidence.
 
 ## Observable acceptance
 
-- In one held terminal, write the earned unpaid Commander state and the
-  earned paid agent state to distinct paths. The paid file is schema5
-  at exact `L10_2_e_L10_1` and P543, with Hero `812×995 + 532×1` and
-  only the live P543 `MON_1_0_1=5` ledger. The unpaid state has
-  `812×1000 + 532×1` and no move ledger. Observe named successful
-  writes and compare decoded payload to the live readout; no fixture
-  owner assignment or passing on an absent/stale output.
-- Load unpaid over paid, then the paid file over unpaid through the
-  actual `load` command. Read each restored identity, owner, ledger,
-  committed state and adopted path before opening dialogue. Open the
-  actual restored P543 page and perform an offered continuation
-  without re-earning the payment. Verify one invalid-document or
-  open-page Load refusal at the command boundary preserves the live
-  target/progress/path and the valid files; retry the valid file in
-  the same session. Save As writes and adopts the requested new path
-  without changing either original.
-- An independent OS process `--resume-checkpoint` consumes the exact
-  paid bytes with the documented invocation, uses the actual resumed
-  P543 offer, and does not reapply the move. Scoped existing paid
-  round-trip/Restart and unaffected-profile regressions pass; no new
-  claim for the full suite without executing it.
+- In one ordinary `python -m replay.placed_terminal --walk --resume-checkpoint`
+  session, earn the necessary preconditions through supported play,
+  follow the emitted 13497 → 9015 → offered 13499 route, and read the live
+  `diary` and installed root/stage projection at the supported boundary.
+  Show exact distinct `never_8` enable and `never_7` completion, bound to
+  source and played state, with no duplicate notification or double
+  application on reopen. Confirm 13503 and the paid owner/ledger stay
+  correct (`532×1 + 812×995`, P543 MON5, earned scalars and ordered request
+  pair intact). A request-only readout or decoded catalog is not success.
+- Contrast a real unmet prerequisite or reached preparation refusal:
+  no invented stage, false completion or partial publication. If a
+  valid staged operation is refused by a reached source fault, observe
+  the held state and the same offered action's retry. Retain the Kotar
+  diary positive and existing request-only paths; no unverified broader
+  quest support or silent loss of new installed state on Save.
+- If no authored prerequisite/consumer can be joined, name the first
+  unbound edge and which positive control rules out a broken query.
+  Distinguish proven no-op from merely unobserved; do not add product
+  state or label the diary objective accepted.
 
 ## Gates and exclusions
 
-PORT_ONLY. No new schema, native or graphical parity, spatial paid
-profile expansion, commerce, quest installation, cave finalizer or
-unrelated save matrix rewrite. Foreground-free; protect configured
-inputs and keep intentional writes project-local. Review at N or
-earlier only on achieved outcome, material invalidation, necessary
-protected-file change or repeated equivalent failures without a useful
-in-plan alternative. No new user prerequisite; `UA-C023-ATTACH`
-optional/deferred; `UA-OMO-VERSION` fulfilled.
-
-Latest review: `reviews/review-RE-C353.md`. Default verifies and applies
-`reviews/transitions/RE-C353-to-RE-C354.json`, then awaits the single
-closed C353 reporter and acknowledges it before 2245.
+PORT_ONLY. Start with retained native source evidence, exact packaged
+records and a foreground-free port consumer. No speculative native
+palace route; any necessary native experiment needs an independently
+supported acquisition path and the existing operator-away gates. Protect
+configured inputs and keep intentional writes project-local. Early review
+only on achieved outcome, material invalidation, necessary protected-file
+change or repeated equivalent failures without a useful in-plan alternative.
+No new user prerequisite; `UA-C023-ATTACH` optional/deferred;
+`UA-OMO-VERSION` fulfilled. Latest review: `reviews/review-RE-C354.md`.
+Default verifies and applies `reviews/transitions/RE-C354-to-RE-C355.json`,
+then verifies and acknowledges the one closed C354 reporter before 2246.
