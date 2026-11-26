@@ -602,6 +602,16 @@ elsewhere, or a wrong arity refuses before any state change; bare
 no parallel same-source/same-target edges, so no such ambiguity is claimed from
 the packaged data. Success output now also prints the selected `script=`.
 
+One nonwalking edge is additionally admitted without a destination `.lvl`:
+`l10_2` `tg_exit_L10_1_4.scr` → `L10_1_4` entry `L10_1_4_e_L10_2` `(52,60)`
+direction0. The destination is a single-player SEF-only area; travel validates
+that exact entry plus the packaged `L10.P551_Debted_Woman` placement `(29,40)`,
+its `l10_1\l10.p551_debted_woman.d551.age` script and resolved dialogue member
+before moving the live level. This is a single source-pinned exception, not a
+general SEF-only destination policy; walking still requires the destination
+scene `.lvl`. After travel, select the woman with
+`speaker L10.P551_Debted_Woman` to play the authored debt route.
+
 ### Restarting the calculated RL_5 scenario (PORT_ONLY)
 
 At a settled, synchronized, closed-dialogue boundary, use **Restart calculated

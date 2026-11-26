@@ -1,0 +1,56 @@
+{
+ "iteration": 2247,
+ "cycle_id": "RE-C356",
+ "revision": 1,
+ "recorded_utc": "2026-11-26T15:55:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2247
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/placed_session.py",
+  "replay/README.md",
+  "tests/test_placed_terminal.py",
+  "tests/test_placed_travel_script.py"
+ ],
+ "implementation": {
+  "travel": "Added one source-pinned SEF-only nonwalking destination contract for l10_2 tg_exit_L10_1_4.scr -> L10_1_4 entry L10_1_4_e_L10_2 (52,60,0). The existing .lvl check remains for every other destination and for walking.",
+  "validation": "Before live publication, travel validates the exact SEF member, D551 placement (29,40), DOWN_RIGHT, scr_dialog l10_1\\l10.p551_debted_woman.d551.age and resolved scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs; any read/shape failure refuses without moving level/target/entry/progress.",
+  "documentation": "README documents the single exception and that walking still requires .lvl."
+ },
+ "observed": {
+  "actual_process": "python -m replay.placed_terminal --resume-checkpoint paid opened P543 7741; choose2 closed without re-debit; travel exact token printed Travelled to l10_1_4 entry=L10_1_4_e_L10_2 x=52 y=60 direction=0; speakers listed L10.P551_Debted_Woman at (29,40); speaker opened 16931.",
+  "d551_route": "Authored 16931 -> 8004/3255 -> 8008/9731 -> 9732/9733 -> 9734 close wrote only L11_Turbern_Capital_n3_GetMoney=1.0; open produced 5175 [8036]; 8036 closed without another page and did not duplicate requests.",
+  "requests": "Exact ordered RS_QuestEnable(L10_money,hvarung) then RS_StageEnable(L10_money,L10_money_1), one each, still diagnostic not installed Diary.",
+  "retained": "All three inspect snapshots at l10_1_4 target29,40 entry L10_1_4_e_L10_2 kept owner 532x1+812x995, ledger P543 MON5 and paid bytes unchanged."
+ },
+ "permissions": {
+  "wrong": "Wrong script, foreign script, wrong target and lowercase token refuse before level/target/entry move.",
+  "walking": "walk_mode still refuses the SEF destination because destination .lvl is required; no walking exception.",
+  "fault_retry": "Injected second-stage SEF read failure refused at l10_2 with state retained; the identical command retried successfully to the same exact entry."
+ },
+ "tests": {
+  "regression": "tests.test_placed_terminal + tests.test_placed_travel_script: 222 tests OK625.783s",
+  "focused_route": "C356 paid route test OK1.788s",
+  "focused_travel": "C356 travel permission/fault test OK1.444s"
+ },
+ "artifacts": {
+  "log": "runs/iteration2247-c356/c356-paid-d551.log",
+  "log_sha256": "e5ad1122b66c0d2e63dbd3bf48175bc75beccf66f22da715cd65a4250a870f26",
+  "summary": "runs/iteration2247-c356/c356-paid-d551.json",
+  "summary_sha256": "807b67f5306def267a776b890cbc81a27de6a575e80c887806aa3bf8c760a181",
+  "regression": "runs/iteration2247-c356/regression.log",
+  "regression_sha256": "6b5b2ff0db6e2b74ab5afca1d1bc07457bd8c0080f9654786563d030cbbc63be",
+  "paid": "runs/iteration2245-c354/lifecycle/paid.json",
+  "paid_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+ },
+ "acceptance": {
+  "1": "Actual nonwalking process played/closes paid P543, selected the exact emitted token, arrived at L10_1_4_e_L10_2, and admitted the live D551 speaker/member.",
+  "2": "D551 authored offers through9734, reopen5175 and 8036 played; L11 and the ordered request pair are exact, not duplicated; paid owner/ledger/bytes unchanged.",
+  "3": "Wrong script/destination/foreign/casefold and walking refuse unchanged; injected SEF source failure retained entry/progress and the same command retried to the played continuation."
+ },
+ "limits": [
+  "PORT_ONLY calculated terminal. No native/captured/graphical/walking-scene parity, generalized SEF-only travel, installed Diary/debt settlement, schema change, money transfer, commerce, Vega/Konal or full-game completion. Optimization UNMEASURED."
+ ]
+}

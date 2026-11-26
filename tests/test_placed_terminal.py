@@ -4214,6 +4214,87 @@ else:
             with open(paid, 'rb') as stream:
                 self.assertEqual(stream.read(), paid_bytes)
 
+    def test_c356_paid_route_reaches_d551_and_plays_the_debt(self):
+        """C356: paid l10_2 travels the exact SEF edge and plays P551."""
+        import hashlib
+        import subprocess
+
+        paid_path = ('runs/iteration2245-c354/lifecycle/paid.json')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            'b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9')
+        commands = (
+            'choose 2\n'
+            'exits\n'
+            'travel l10_1_4 tg_exit_L10_1_4.scr\n'
+            'speakers\n'
+            'speaker L10.P551_Debted_Woman\n'
+            '8004\n8008\n9732\n9734\n'
+            'inspect\nopen\ninspect\n8036\ninspect\n'
+            'quest-requests\nquit\n')
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--resume-checkpoint', paid_path],
+            cwd=ROOT, input=commands, capture_output=True, text=True,
+            timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        output = run.stdout
+        for line in (
+                'Page 7741 (L10.P543_Anarchists_Agent)',
+                'Travelled to l10_1_4 entry=L10_1_4_e_L10_2 x=52 y=60 '
+                'direction=0 script=tg_exit_L10_1_4.scr',
+                'Speakers in l10_1_4',
+                'x=29 y=40 person=L10.P551_Debted_Woman',
+                'member=scripts\\dialogs\\l10_1\\'
+                'l10.p551_debted_woman.d551.age.cs',
+                'Page 16931 (L10.P551_Debted_Woman)',
+                'Page 3255 (L10.P551_Debted_Woman)',
+                'Page 9731 (L10.P551_Debted_Woman)',
+                'Page 9733 (L10.P551_Debted_Woman)',
+                'committed L11_Turbern_Capital_n3_GetMoney=1',
+                'Page 5175 (L10.P551_Debted_Woman)',
+                'Replies: 8036',
+                'name=RS_QuestEnable reference=L10_money '
+                'stage_reference=hvarung',
+                'name=RS_StageEnable reference=L10_money '
+                'stage_reference=L10_money_1'):
+            self.assertIn(line, output)
+        self.assertNotIn('Refused:', output)
+
+        inspected = []
+        for line in output.splitlines():
+            marker = '{"identity"'
+            if marker in line:
+                inspected.append(json.loads(line[line.index(marker):]))
+        self.assertEqual(len(inspected), 3)
+        closed, reopened, after = inspected
+        for state in inspected:
+            self.assertEqual(state['identity']['level'], 'l10_1_4')
+            self.assertEqual(state['identity']['target'], [29, 40])
+            self.assertEqual(state['identity']['entry_point']['name'],
+                             'L10_1_4_e_L10_2')
+            self.assertEqual(state['committed_overrides'],
+                             {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+            self.assertEqual(
+                sorted((item['item_reference'], item['amount'])
+                       for item in state['current_owner']['items']),
+                [(532, 1), (812, 995)])
+            self.assertEqual(state['script_owners'], {
+                'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+            self.assertEqual(state['quest_requests'], [
+                {'command_id': 0x07000002, 'reference': 'L10_money',
+                 'stage_reference': 'hvarung'},
+                {'command_id': 0x07000001, 'reference': 'L10_money',
+                 'stage_reference': 'L10_money_1'}])
+        self.assertIsNone(closed['page'])
+        self.assertEqual(reopened['page'], 5175)
+        self.assertEqual(reopened['replies'], [8036])
+        self.assertIsNone(after['page'])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
     def test_an_injected_owner_writer_failure_refuses_and_the_retry_succeeds(self):
         import tempfile
         import placed_checkpoint

@@ -160,6 +160,59 @@ class TravelScriptSelectionTest(unittest.TestCase):
         self.assertEqual(entry['name'], 'L10_2_e_L10_1')
         self.assertEqual(session.level, 'l10_2')
 
+    def test_c356_sef_only_l10_1_4_edge_is_exact_and_fault_retryable(self):
+        session = PlacedTerminalSession(level='l10_2', target=(158, 283))
+        before = _state(session)
+        for target, script in (
+                ('l10_1_4', 'tg_exit_L10_1.scr'),
+                ('l10_1', 'tg_exit_L10_1_4.scr'),
+                ('l10_1_4', 'tg_exit_l10_1_4.scr')):
+            with self.subTest(target=target, script=script):
+                with self.assertRaises(PlacedSessionRefused):
+                    session.travel_to(target, script)
+                self.assertEqual(_state(session), before)
+
+        # Walking keeps its destination-scene requirement: the exact edge is
+        # still refused before any live level/target moves.
+        session.walk_mode = True
+        with self.assertRaises(PlacedSessionRefused) as raised:
+            session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
+        self.assertIn('destination level resource', str(raised.exception))
+        self.assertEqual(_state(session), before)
+        del session.walk_mode
+
+        class FlakySef:
+            def __init__(self, pak):
+                self.pak = pak
+                self.sef = 'levels\\single\\l10_1_4\\l10_1_4.sef'
+                self.fail_at = 3
+                self.reads = 0
+
+            @property
+            def by_name(self):
+                return self.pak.by_name
+
+            def read(self, name):
+                if name == self.sef:
+                    self.reads += 1
+                    if self.reads == self.fail_at:
+                        raise OSError('injected SEF source failure')
+                return self.pak.read(name)
+
+        session.levels = FlakySef(session.levels)
+        with self.assertRaises(PlacedSessionRefused) as raised:
+            session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
+        self.assertIn('SEF destination source refused: injected SEF source failure',
+                      str(raised.exception))
+        self.assertEqual(_state(session), before)
+        entry = session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
+        self.assertEqual(entry['name'], 'L10_1_4_e_L10_2')
+        self.assertEqual((entry['x'], entry['y'], entry['direction']), (52, 60, 0))
+        self.assertEqual(session.level, 'l10_1_4')
+        self.assertEqual(session.target, (52, 60))
+        self.assertEqual(session.speaker_rows()[0]['person_id'],
+                         'L10.P551_Debted_Woman')
+
     def test_successful_travel_retires_the_source_preview_but_refusal_preserves_it(self):
         session = PlacedTerminalSession(level='l2_1', target=(233, 155))
         session.open()

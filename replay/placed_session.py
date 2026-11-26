@@ -35,6 +35,20 @@ from quest_registration import (DiaryRegistrations, QuestCatalog,  # noqa: E402
                                 QuestRegistrations)
 DEFAULT_LEVEL = 'l93_4'
 DEFAULT_TARGET = (103, 122)
+# The one nonwalking LoadArea destination whose area is packaged only as a
+# single-player SEF (no levels\lvl\l10_1_4.lvl).  The tuple is
+# (source level, script, target level, entry) -> exact entry/placement source.
+SEF_ONLY_TRAVEL = {
+    ('l10_2', 'tg_exit_L10_1_4.scr', 'l10_1_4', 'L10_1_4_e_L10_2'): {
+        'entry': ('L10_1_4_e_L10_2', 52, 60, 0),
+        'sef': 'levels\\single\\l10_1_4\\l10_1_4.sef',
+        'person': 'L10.P551_Debted_Woman',
+        'position': (29, 40),
+        'scr_dialog': 'l10_1\\l10.p551_debted_woman.d551.age',
+        'dialogue_member': ('scripts\\dialogs\\l10_1\\'
+                            'l10.p551_debted_woman.d551.age.cs'),
+    },
+}
 POLICY = ('PORT_ONLY calculated placed dialogue; the packaged page, replies, '
           'carried variables and text are real. Native actor admission, '
           'proximity, movement, timing, audio and native RNG are not claimed.')
@@ -2340,8 +2354,13 @@ class PlacedSession:
                 % (edge.entry, edge.target_level))
         level_key = 'levels\\lvl\\' + edge.target_level.casefold() + '.lvl'
         if level_key not in self.levels.by_name:
-            raise PlacedSessionRefused(
-                'destination level resource %s is unavailable' % level_key)
+            contract = SEF_ONLY_TRAVEL.get((
+                self.level.casefold(), edge.script_name,
+                edge.target_level.casefold(), edge.entry))
+            if (getattr(self, 'walk_mode', False) or contract is None):
+                raise PlacedSessionRefused(
+                    'destination level resource %s is unavailable' % level_key)
+            self._validate_sef_only_travel(edge, entry, contract)
         destination_party = admitted_party(self.levels, edge.target_level.casefold())
         # A successful cross-level travel ends the source conversation. Retire
         # the source closed receipt/resource preview through the existing
@@ -2361,6 +2380,43 @@ class PlacedSession:
             'script_name': edge.script_name, 'target_level': edge.target_level,
         }
         return self.entry_point
+
+    def _validate_sef_only_travel(self, edge, entry, contract):
+        """Validate the exact SEF-backed nonwalking destination before publication."""
+        want = contract['entry']
+        got = (entry.name, entry.x, entry.y, entry.direction)
+        if got != want:
+            raise PlacedSessionRefused(
+                'SEF destination entry does not match the authored source')
+        sef = contract['sef']
+        if sef not in self.levels.by_name:
+            raise PlacedSessionRefused(
+                'destination SEF resource %s is unavailable' % sef)
+        try:
+            rows = level_inhabitants(self.levels, 'l10_1_4')
+            person = [row for row in rows
+                      if row[0] == contract['person']
+                      and tuple(row[1]) == contract['position']]
+            if len(person) != 1:
+                raise PlacedSessionRefused(
+                    'destination SEF does not contain the exact %s placement'
+                    % contract['person'])
+            if (person[0][4] != contract['scr_dialog']
+                    or str(person[0][2]).upper() != 'DOWN_RIGHT'):
+                raise PlacedSessionRefused(
+                    'destination SEF placement does not match the authored source')
+            placed = placed_person_entry(
+                self.levels, self.scripts, 'l10_1_4',
+                position=contract['position'])
+        except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+            raise PlacedSessionRefused(
+                'SEF destination source refused: %s' % exc) from exc
+        if (placed.get('person_id') != contract['person']
+                or tuple(placed.get('position') or ()) != contract['position']
+                or placed.get('scr_dialog') != contract['scr_dialog']
+                or placed.get('dialogue_member') != contract['dialogue_member']):
+            raise PlacedSessionRefused(
+                'destination SEF placement does not match the authored source')
 
     # -- same-level speaker selection -------------------------------------
     def _snapshot_transition(self):

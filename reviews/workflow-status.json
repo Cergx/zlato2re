@@ -82,5 +82,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C356",
+    "reason": "C356 r1 iteration2247 completed: paid l10_2 travels exact SEF l10_1_4 edge, validates D551, plays 16931→9734→5175→8036 with owner/ledger/bytes unchanged; wrong/walk/SEF-fault refusals retry; 222 tests OK625.783s. Review acceptance.",
+    "agent_id": null
+  }
 }
