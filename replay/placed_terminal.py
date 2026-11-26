@@ -3319,7 +3319,15 @@ class PlacedTerminalSession(PlacedSession):
                   % (script_name, plan['source_goal']['position'],
                      plan['source_goal']['cell'], self.walker.x, self.walker.y,
                      plan['steps'], self.walk_status()), file=stream)
-        entry = self.walk_travel(plan['target_level'], script_name)
+        try:
+            entry = self.walk_travel(plan['target_level'], script_name)
+        except (PlacedSessionRefused, OSError, KeyError, ValueError) as exc:
+            if active is None:
+                raise
+            raise PlacedSessionWalkedRefused(
+                'cave destination preparation failed after %d steps at %d,%d; '
+                'no handoff (%s)'
+                % (plan['steps'], self.walker.x, self.walker.y, exc)) from exc
         print('Exit handoff: %s entry=%s x=%d y=%d direction=%d'
               % (plan['target_level'], entry['name'], entry['x'], entry['y'],
                  entry['direction']), file=stream)

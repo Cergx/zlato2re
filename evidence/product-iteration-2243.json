@@ -1,0 +1,45 @@
+{
+ "iteration": 2243,
+ "cycle_id": "RE-C353",
+ "revision": 2,
+ "recorded_utc": "2026-11-26T14:20:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2243
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/placed_terminal.py",
+  "tests/test_palace_walk.py"
+ ],
+ "implementation": "Wrapped exact cave destination preparation failures after real steps in PlacedSessionWalkedRefused, so the line consumer reports the actual stopped point instead of state unchanged. Converted the mask-read fault/retry to one held CLI sequence and added a destination-preparation fault/retry sequence.",
+ "observed": {
+  "mask_held_cli": "One session.run sequence: cave exit-go walked250 steps, arrival mask read failed at1122,3130, printed a refusal without state unchanged; identical command retried with0 steps, mask hit, one handoff to L10_5_e_L21_2 at510,436; wrong current edge then refused; exit-select/go/open/choose7651 played the return.",
+  "destination_fault": "Same cave start: destination preparation failed once after250 steps at1122,3130; refusal named the real stopped point and no state-unchanged claim; identical command retried with0 steps and handed off once; owner/ledger/progress/requests retained.",
+  "return": "Commander page7649 offered7650/7651; choose7651 changed only L12 to1, preserving owner532x1+812x995, P543 MON5 and ordered P251 requests.",
+  "state": "Paid2/checkpoint bytes unchanged; no page or destination published on either fault."
+ },
+ "artifacts": {
+  "cli": "runs/iteration2243-c353/c353-r2-cli.json",
+  "cli_sha256": "a00da5c6ed43b25d2d7f366e025b086b49419c5b35ab5f6e0cf1266d4ac50645",
+  "destination": "runs/iteration2243-c353/c353-r2-destination.json",
+  "destination_sha256": "55ee7d5ac4ca6a253d54cf8dd9483151cfff5f489c5dfecc0f333aae7e6f50a1",
+  "regression": "runs/iteration2243-c353/regression.log",
+  "regression_sha256": "a8a6ca5d02d5a1454e8737587e195606960808480ac49a1f046c21c6832d6357"
+ },
+ "tests": {
+  "focused_mask": "OK3.355s",
+  "focused_destination": "OK2.867s",
+  "regression": "tests.test_palace_walk+exit_goal+exit_discovery 21 OK103.708s",
+  "prior_full_placed_terminal": "unchanged pre-existing 1 failure+6 errors in save-profile paths outside C353"
+ },
+ "acceptance": {
+  "1": "Exact cave exit-go still walks to active1122,3130 and installs L10_5_e_L21_2 at510,436.",
+  "2": "Both arrival mask-read and destination-preparation faults after steps report the actual stopped XY, publish no destination/page, retain owner/ledger/progress and do not claim state unchanged; identical same-child retries make0 steps and hand off once.",
+  "3": "Wrong current edge refuses without handoff; played return reaches Commander7651 with only L12 changed.",
+  "4": "Paid2/checkpoint bytes and unrelated explicit exit-select semantics unchanged."
+ },
+ "limits": [
+  "PORT_ONLY calculated movement/exit integration; no native occupancy/cursor/timing/trigger/landing/dialogue parity, generalized trigger/area, schema, commerce or optimization. G4 remains partial."
+ ]
+}

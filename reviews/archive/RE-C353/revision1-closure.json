@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C353",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2241,
+  "old_review_baseline": 2241,
+  "old_review_budget": 3,
+  "review_baseline": 2242,
+  "review_budget": 2,
+  "iteration_range": [2242, 2242],
+  "interval_iterations": [2242],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2242],
+  "outcomes": {"2242": "completed"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Ordinary paid2 cave return works. The request-bearing arrival-read refusal and immediate retry are not joined through the line consumer; downstream destination-preparation failure can still claim unchanged state after the Player moved. Keep the original outcome and deadline by 2244 while closing this command-boundary defect.",
+  "review_path": "reviews/review-RE-C353-r1.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C353/task-plan-r1.md","sha256":"93cfb4368f889f84307c61555e58215df7c7e99a4a6667a9b50551ba9ca93ebe"},
+    {"kind":"reports","path":"reviews/archive/RE-C353/iteration-reports-r1.md","sha256":"61e566845b76971447b753ec194468b4337d048650e94dd3a97a55ee8180e461"}
+  ]
+}

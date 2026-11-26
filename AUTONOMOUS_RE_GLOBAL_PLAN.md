@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-21 — Iteration2241 — C352 closed partial
+# Autonomous RE global plan — Last reconciled: 2026-11-26 — Iteration2242 — C353 revised
 
 ## Authority and read path
 
@@ -107,9 +107,13 @@ C352 CLOSED PARTIAL final r3: three research-only starts 2239–2241.
 P55 preview remains read-only; generic Client layout and selected row
 maps are bound statically, not the P55 writer, quote or transaction.
 No new playable behavior. C179 unchanged. Optimization UNMEASURED.
-C353 targets exact cave-to-road active-mask walking in ordinary
-`exit-go`, where existing CLI uses a stored-cell plan and Tk has
-a bounded active-mask witness. G3/G4 remain PARTIAL.
+C353 r1 adds exact cave-to-road active-mask walking to ordinary `exit-go`:
+the paid2 CLI walks to `(1122,3130)` and continues to Commander7651.
+Request-bearing read-fault and retry checks are split across method and
+command surfaces; a late destination preparation refusal still takes
+the generic unchanged-state handler after a walk (source finding).
+C353 r2 keeps the same outcome and targets this refusal boundary. G3/G4
+remain PARTIAL; optimization UNMEASURED.
 
 C283 CLOSED COMPLETED r1 at2113, one completed start, interval1/3: actor
 moving Save, fault/retry, stopped Load and offered continuation supported at
@@ -795,13 +799,14 @@ no occupancy/landing, native/captured parity, quest advancement or speedup.
 Bounded play is admitted PORT_ONLY. Manual scene/camera/placement/HUD/slots, calculated seeds/checkpoint policy are not natural native simulation. No unrestricted VM or integrated ending accepted. Preserve current mode/STOP/owner/roles; only operator clears STOP. No user-only prerequisite; optional UA-C023-ATTACH does not block background work, UA-OMO-VERSION fulfilled.
 
 ## History and updates
-Latest review: `reviews/review-RE-C352.md`. C352 is closed partial;
-all three research-only starts (2239–2241) and earlier revisions are
-archived. C353 r1/G4/N3: baseline and review baseline 2241, next
-2242, review by 2244. Reuse the existing cave mask, bounded walker
-and return consumer for real movement-to-exit in the ordinary CLI.
-No new admission, native parity, P55 commerce, or G4 completion.
-Verify and activate the successor, then complete one C352 reporter
-before the next RE start. `project_complete:false`.
+Latest review: `reviews/review-RE-C353-r1.md`. C353 stays open, 2242
+completed and counted. C353 r2/G4/N2: cycle baseline 2241, review
+baseline 2242, next 2243, review by 2244. Join walked mask-read
+and downstream destination-preparation refusals to the ordinary
+same-child retry and played return; no change to other exits or saves.
+The full terminal save-profile run is red (1 failure, 6 errors);
+track separately from this edge rather than re-running the matrix.
+Verify and apply the same-cycle revision. No reset or new reporter.
+`project_complete:false`.
 
 Strategist updates this compact file and prepends genuine close/revision records to history without changing existing historical bytes. Keep stable milestone IDs and factual limits; default alone owns STATE/NEXT and pending/ack status. Only genuine closed cycles create reporting; only ready verified transition activates a successor.

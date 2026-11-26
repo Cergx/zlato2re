@@ -1,3 +1,22 @@
+# 2026-11-26 — RE-C353 r1 PARTIAL acceptance; revised to r2 (PORT_ONLY)
+
+Completed start/report 2242 retained (r1 interval 1/3, cycle 1/10).
+The ordinary paid2 `exit-go tg_exit_L10_5.scr` walks 12 steps to
+the actual active cave point `(1122,3130)` (not representative
+`(1125,3128)`), enters `L10_5_e_L21_2` and continues to Commander7651.
+The request-bearing schema23 read fault after 250 steps, line-consumer
+synthetic non-hit and successful zero-step retry are separate checks.
+No joined positive-step line fault/retry. Source shows that downstream
+destination preparation can still print `state unchanged` after
+walking. No native/captured parity or measured optimization.
+
+Same C353 r2/G4/N2: repair and verify the exact post-walk refusal
+boundary, with genuine contrast and ordinary same-child retry/return.
+Cycle baseline 2241, review baseline 2242, next 2243, deadline 2244
+unchanged. Full terminal save-profile failures tracked separately.
+G4 remains PARTIAL. Review `reviews/review-RE-C353-r1.md`; receipt
+`reviews/transitions/RE-C353-r1-to-r2.json`. No reset or reporter.
+
 # 2026-11-21 — RE-C352 final r3 CLOSED PARTIAL (PORT_ONLY)
 
 Three research-only starts/reports, 2239–2241; final interval 1/2,

@@ -1,10 +1,10 @@
-<!-- re-reports {"cycle_id":"RE-C353","revision":1,"review_baseline":2241,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C353","revision":2,"review_baseline":2242,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C353 r1/G4/N3 — Walk the ordinary `exit-go` cave return to an active mask point.
-Cycle and review baseline 2241; next 2242; review by 2244/before 2245.
-Closed C352 reports: `reviews/archive/RE-C352/iteration-reports.md`.
+RE-C353 r2/G4/N2 — Finish the ordinary walking cave-return command.
+Cycle baseline 2241; review baseline 2242; next 2243; review by 2244/before 2245.
+Iteration 2242 remains counted and intact. Closed C352 reports: `reviews/archive/RE-C352/iteration-reports.md`.
 
 
 <!-- re-start {"iteration": 2242, "iteration_id": "Iteration2242", "cycle_id": "RE-C353", "started_utc": "2026-11-21T17:01:33.361409+00:00"} -->
@@ -47,4 +47,43 @@ The exact `l21_2 / tg_exit_L10_5.scr / L10_5` ordinary `exit-go` now walks to a 
 ### Limits
 
 PORT_ONLY calculated movement/exit integration. No native occupancy, cursor, timing, trigger, landing or dialogue parity; no generalized trigger/area, schema, commerce, saved-profile repair or optimization. G4 remains partial.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2243, "iteration_id": "Iteration2243", "cycle_id": "RE-C353", "started_utc": "2026-11-26T14:06:43.095071+00:00"} -->
+
+<!-- re-report {"iteration": 2243, "iteration_id": "Iteration2243", "cycle_id": "RE-C353", "outcome": "completed", "body_sha256": "0bdb0ad155764ebceb0dc376e997ae8a38d14cef64463bd5c75b18c1e1b31266"} -->
+## RE-C353 r2 / Iteration 2243 — COMPLETED (PORT_ONLY)
+
+### Result
+
+Exact cave `exit-go tg_exit_L10_5.scr` now reports both post-walk arrival-mask and destination-preparation refusals at the real stopped point, and both same-child retries resume from that point without repeated steps.
+
+### Observed
+
+- One held line-consumer sequence from the schema23 cave start: `exit-go` walked 250 steps, the arrival mask read failed once at `(1122,3130)`, and the refusal named that stopped point without `state unchanged`; the identical command retried with `steps=0`, `mask=hit`, and handed off once to `L10_5_e_L21_2` at `(510,436)`.
+- The same held sequence then exercised the wrong current edge (`tg_exit_L10_5.scr` at `l10_5`), which refused before the return; `exit-select tg_exit_L10_1.scr 1138 1179`, `go Commander`, `open`, `choose 2` reached page7649/reply7651.
+- Separate same-child destination-preparation fault: after 250 steps at `(1122,3130)`, the refusal named the real stopped point and retained XY/owner/ledger/progress/requests; the identical command retried with `steps=0` and handed off once.
+- Choosing7651 changed only `L12=1`; owner `532×1 + 812×995`, P543 MON5 and ordered P251 requests remained. Paid2/checkpoint bytes unchanged.
+
+### Implementation
+
+- `walk_exit_go` converts a destination-preparation failure after an active-mask arrival into `PlacedSessionWalkedRefused`, so the line consumer prints the actual stopped point rather than a false unchanged-state claim.
+- `PlacedSessionWalkedRefused` remains the only walked-refusal path; non-walked failures keep the existing `state unchanged` wording.
+
+### Verification
+
+- Mask held-CLI test OK3.355s; destination fault/retry test OK2.867s.
+- `tests.test_palace_walk + test_exit_goal + test_exit_discovery`: 21 OK103.708s.
+- Evidence validator 0 failures.
+- Full placed-terminal suite still has its separate pre-existing save-profile failures; C353 does not touch those paths.
+
+### Artifacts
+
+- `runs/iteration2243-c353/c353-r2-cli.json` SHA `a00da5c6ed43b25d2d7f366e025b086b49419c5b35ab5f6e0cf1266d4ac50645`
+- `runs/iteration2243-c353/c353-r2-destination.json` SHA `55ee7d5ac4ca6a253d54cf8dd9483151cfff5f489c5dfecc0f333aae7e6f50a1`
+- `runs/iteration2243-c353/regression.log` SHA `a8a6ca5d02d5a1454e8737587e195606960808480ac49a1f046c21c6832d6357`
+
+### Limits
+
+PORT_ONLY calculated movement/exit integration. No native occupancy, cursor, timing, trigger, landing or dialogue parity; no generalized trigger/area, schema, commerce or optimization. G4 remains partial.
 <!-- /re-report -->

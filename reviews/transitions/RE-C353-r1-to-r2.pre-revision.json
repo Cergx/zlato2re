@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_pre_revision_recovery",
+  "cycle_id": "RE-C353",
+  "current_revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "review_pending": true,
+  "baseline_iteration": 2241,
+  "review_baseline": 2241,
+  "preserved_iterations": [2242],
+  "task_plan_path": "reviews/archive/RE-C353/task-plan-r1.md",
+  "task_plan_sha256": "93cfb4368f889f84307c61555e58215df7c7e99a4a6667a9b50551ba9ca93ebe",
+  "reports_path": "reviews/archive/RE-C353/iteration-reports-r1.md",
+  "reports_sha256": "61e566845b76971447b753ec194468b4337d048650e94dd3a97a55ee8180e461",
+  "global_plan_sha256": "e3571cbf01823671af85a64552fac3459ac709a86141ca3e746a7a73ae56ade7",
+  "user_actions_sha256": "d20b9f105b26b86a7b5c2fa4710fa7f4fd4f504d5e683fcc091b73ddd9bd548f",
+  "history_sha256": "e2db611cbe9420216eaaa824541da4934a4d3e2fa5da62a35abd88a5413f8760",
+  "workflow_status_sha256": "cb9994e450c9971c3f27ede935875fbec3f16486dd2891cb696d017793c5e197",
+  "prior_activation_path": "reviews/transitions/RE-C352-to-RE-C353.json",
+  "prior_activation_sha256": "e50e27b22cabc838b0092487ff6414a25b424dad01421934696becdaf49b606b"
+}
