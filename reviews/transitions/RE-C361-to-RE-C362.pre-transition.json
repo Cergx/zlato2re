@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "pre_transition_recovery",
+  "transition_id": "RE-C361-to-RE-C362",
+  "closed_cycle": "RE-C361",
+  "next_cycle": "RE-C362",
+  "decision": "close_completed",
+  "counted_iterations": 1,
+  "iteration_range": [2254, 2254],
+  "cycle_closed": true,
+  "verified_archives": [
+    {"kind":"review","path":"reviews/review-RE-C361.md","sha256":"e428101e07d473e5e0adf747a343350ee9a2a46924e33bc0e20907ad911a703b"},
+    {"kind":"task_plan","path":"reviews/archive/RE-C361/task-plan-r1.md","sha256":"899d8113de4b4e10cac336ef0dcb45685fd0b718059f29aad588a5703448a6da"},
+    {"kind":"reports","path":"reviews/archive/RE-C361/iteration-reports.md","sha256":"cf939ba906fd154cfdf4ed7b842217218c7d280629bf1c0418c713412b0c8a2c"},
+    {"kind":"closure","path":"reviews/archive/RE-C361/closure.json","sha256":"866c1fef63290daae6d547a86fb935d6d9604075b406555948279eb7295be4d3"}
+  ],
+  "pre_replacement_sources": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "899d8113de4b4e10cac336ef0dcb45685fd0b718059f29aad588a5703448a6da",
+    "AUTONOMOUS_RE_REPORTS.md": "cf939ba906fd154cfdf4ed7b842217218c7d280629bf1c0418c713412b0c8a2c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e881643136288b555a2c2d355733c717ebbf0c3c4234df113c22bae9ed923b06",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "e4e2a5329214c73f28d7f0475a572c7138bd815759be1c2306a2ffd39691891f"
+  },
+  "remaining": [
+    "prepend C361 close/C362 selection to global-plan history",
+    "reconcile compact global plan and Russian user actions",
+    "write C362 task plan",
+    "reset active REPORTS only after all close artifacts verify",
+    "hash final owner files and write the ready transition receipt last"
+  ]
+}

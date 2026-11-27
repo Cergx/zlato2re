@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2253 — C360 close / C361 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2254 — C361 close / C362 selected
 
 ## Authority and read path
 
@@ -55,8 +55,22 @@ quest, an amulet grant, Vega travel or native parity. G4 remains PARTIAL.
 C356–C357 connect the paid P543 session through exact nonwalking SEF travel to
 D551 and the earned P552 repayment PORT_ONLY. C358 establishes no D551
 report-back on the tested route. C359/C360 persist the closed repayment and
-resume it in CLI/graphical Journey without regrant. C361 targets the remaining
-production graphical acquisition from an unloaded session. G4/G5 remain PARTIAL.
+resume it in CLI/graphical Journey without regrant. C361 CLOSED COMPLETED:
+one completed start 2254 adds ordinary unloaded production graphical debt
+acquisition through visible controls, exact SEF terminal presentation,
+wrong-edge preservation/retry and byte-identical schema24 Save plus distinct
+and held graphical resume. Final affected coverage 226 tests OK683.803s;
+optimization UNMEASURED. No native/captured parity, physical movement,
+generalized SEF travel, report-back, installed quest/Diary or commerce.
+
+C362 targets the remaining detached debt effect. Bind both arguments of
+`RS_QuestEnable(L10_money,hvarung)` and the exact catalog records, install
+only the source-supported debt registration through the existing quest/diary
+consumer, expose it in the existing Journey journal, and preserve it through
+a bounded versioned repaid-debt checkpoint while retaining schema24 v1 read
+compatibility. Ordinary C361 graphical play, visible journal, Save, distinct
+resume and held Load are the intended consumer; no duplicate registration,
+debit or grant. G4/G5 remain PARTIAL; no whole quest VM or native parity.
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin
 2230 retained. The ordinary 13508 rejection and separate paid2 capital

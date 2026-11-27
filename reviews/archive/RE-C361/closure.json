@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C361",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "acceptance_scope": "Declared PORT_ONLY production nonwalking Journey acquisition of the authored P552 repayment from an unloaded session, with exact existing schema24 Save, distinct graphical resume and held Load.",
+  "project_complete": false,
+  "baseline_iteration": 2253,
+  "review_baseline": 2253,
+  "review_budget": 3,
+  "iteration_range": [2254, 2254],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2254],
+  "final_interval_iteration_ids": [2254],
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": [],
+  "outcomes": {"2254": "completed"},
+  "outcome": "COMPLETED PORT_ONLY nonwalking graphical debt acquisition: real foreground-gated visible controls earned and closed P552 from an ordinary unloaded Journey, retained exact owner/ledger/scalars/requests, refused a reached wrong edge without state loss, and saved/resumed strict schema24 without regrant.",
+  "criteria": {
+    "1": "Met: one explicit nonwalking l10_1(210,125) production Journey used PlacedTerminalSession(allow_tk=True), installed no walker and performed no resume; visible controls played Commander7629 through paid P543, exact SEF D551 and P552 2129 with coin path 1000->995->1495 and exact final state.",
+    "2": "Met: exact nonwalking l10_1->l10_2->l10_1_4->l10_2 handoffs retained; SEF-only destination was a labelled source-bound terminal without fabricated scene/player geometry and .lvl failures still propagated.",
+    "3": "Met: reached open-page wrong-edge travel preserved page7748, selected exit and session state, then the identical valid retry succeeded once; walker-dependent actions refused.",
+    "4": "Met: visible Save wrote the existing 2417-byte schema24 v1; distinct graphical resume and held visible Load consumed those exact bytes, published 16934 [16935] and closed with one real reply without regrant; child-process Tk regression and 226 affected tests passed as recorded."
+  },
+  "limits": "PORT_ONLY calculated nonwalking Journey only. No native/captured parity, physical actor/XY/scene movement, generalized SEF travel, creditor report-back, installed quest/Diary effect, new repayment producer/schema, commerce, P251/Vega/Konal or whole-game completion. Optimization UNMEASURED; final authoritative 683.803 s is verification duration, not a benchmark.",
+  "corrections": "The immutable finish body/report records 692.148 s; the final regression log/evidence record 226 tests OK683.803s after the disclosed focus-callback correction. C360 artifact hashes were regenerated after generalized status text; immutable C360/C361 reports were not rewritten.",
+  "review_path": "reviews/review-RE-C361.md",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C361/task-plan-r1.md","sha256":"899d8113de4b4e10cac336ef0dcb45685fd0b718059f29aad588a5703448a6da"},
+    {"kind":"reports","path":"reviews/archive/RE-C361/iteration-reports.md","sha256":"cf939ba906fd154cfdf4ed7b842217218c7d280629bf1c0418c713412b0c8a2c"}
+  ],
+  "successor": {"cycle_id":"RE-C362","revision":1,"baseline_iteration":2254,"N":3,"type":"Durable production debt quest registration and journal continuity","global_milestone":"G4"}
+}

@@ -1,3 +1,34 @@
+# 2026-11-27 — RE-C361 CLOSED COMPLETED r1; RE-C362 selected
+
+One completed start/report 2254, interval 1/3, cycle 1/10. The production
+`l1_3` launcher opens one explicit nonwalking debt Journey at
+`l10_1(210,125)` without a checkpoint, walker or resume. Real gated pointer
+controls play Commander7629, paid P543, exact SEF-only D551 and P552 2129;
+coins go 1000→995→1495 and final Hero is 812×1495+532×1 with Turbern1,
+Kredit3, sole P543 MON5 and the ordered `L10_money` pair. A reached wrong
+edge preserves page/selection/state and valid retry succeeds. The SEF view
+is a labelled terminal, not a fabricated scene. Visible Save writes the
+existing 2417-byte schema24 v1; distinct graphical resume and held Load
+play 16934/16935 without regrant. Final authoritative affected coverage is
+226 tests OK683.803s after the disclosed focus-callback correction; the
+immutable report's earlier 692.148s remains preserved. C360 artifact hashes
+were regenerated after generalized status text. PORT_ONLY only: no native/
+captured parity, physical movement, generalized SEF travel, creditor
+report-back, installed quest/Diary, commerce or whole-game completion.
+Optimization UNMEASURED; G4/G5 remain PARTIAL.
+
+RE-C362 r1/G4/N3 targets the next detached effect: bind both arguments of
+`RS_QuestEnable(L10_money,hvarung)` and the exact catalog records, install
+only the source-supported debt registration through the existing quest/
+diary consumer, expose it in the existing Journey journal, and preserve
+that state through a bounded versioned repaid-debt checkpoint. Schema24
+v1 must remain readable and byte-stable. Ordinary C361 graphical play,
+visible journal, Save, distinct resume and held Load are the intended
+consumer; no duplicate registration, debit or grant. First 2255, review
+by 2257/before 2258. Review `reviews/review-RE-C361.md`; transition
+`reviews/transitions/RE-C361-to-RE-C362.json`; one C361 reporter after
+activation and before 2255. No user prerequisite.
+
 # 2026-11-27 — RE-C360 CLOSED COMPLETED r1; RE-C361 selected
 
 One completed start/report 2253, interval 1/3, cycle 1/10. Production
