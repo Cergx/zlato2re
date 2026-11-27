@@ -24,13 +24,20 @@
     ],
     "authoritative_sef": "levels\\single\\l2_1\\l2_1.sef in Data/levels.pak names L2_1.P55_Korchma_Trader1 at (233,155), scr_inv inv009_armor_trader and scr_dialog l2_1\\l2_1.p55_korchma_trader1.d55.age; no trade/person container-name field is present.",
     "held": "Product1821 binds reachable l2_1/L2_1.P55_Korchma_Trader1 page11654 reply4293 to SEF scripts\\inventory\\inv009_armor_trader.inv (417 resource rows). Product1826 excludes dialogue-script stock writers. Product800 binds mode0 .inv restore over actor+0xC/+0x10. Product921 binds fresh-Hero producer and money loader. Products2240/2241 bind Client trade-panel projection +0x190 and container map/index/record readers.",
-    "first_unbound_join": "After the named source checks, actor+0xC/+0x10 are distinct allocated containers and the two dual-routine loops differ in chance/quantity scaling, but no source joins either container to trade-stock versus personal ownership, or joins one inv009_armor_trader row to a positive loader-produced quantity under world/RNG gates. Resource-row ordinals and numeric tuple ratios are not a quantity."
+    "first_unbound_join": "Proven: actor+0xC/+0x10 hold distinct allocated container objects; the dual routine resolves both, first loop raw chance/min/max and sets its container +0x1C=1 (0x1404B51F), second loop divides chance by actor+0x38 and quantity bounds by actor+0x3C and sets its container +0x1C=0 (0x1404B8A2). Unproven: external owner names for the two containers, which one the Client stock panel reads, and one inv009_armor_trader row with positive loader-produced quantity under world/RNG gates. Resource-row ordinals and numeric tuple ratios are not a quantity."
+  },
+  "authoritative_bytes": {
+    "Server.dll": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "Data/levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "levels\\single\\l2_1\\l2_1.sef member (15806 bytes)": "a92f0b065120a321f4f0e72119e51a741a109de01cae3105d0e1d56f23c7ccf8",
+    "disassembled_range": "Server.dll VA 0x1404B1C0, 800 instructions via tools/pedis.py; creator VA 0x14018990, 300 instructions; allocator VA 0x1404BC04, 80 instructions"
   },
   "decision_gate": "Owner and quantity gates remain open after source checks; per plan item 1 no producer, preview or purchase code was installed. Request early review.",
   "tests": {
     "validator": "python tools/validate_evidence.py: evidence files 2595, failures 0"
   },
+  "post_finish_correction": "After finish/body SHA fbc2b898..., this evidence was corrected to distinguish proven container/loop facts from unproven owner names and to bind current authoritative bytes; no claim or workflow state changed.",
   "limits": [
-    "Static evidence reuse and hash verification only; no executable producer, native execution, graphical acceptance, price, purchase, owner mutation, product change or new save schema. PORT_ONLY. Optimization UNMEASURED."
+    "Fresh authoritative x86/SEF source checks plus prior evidence reuse; no executable producer, native execution, graphical acceptance, price, purchase, owner mutation, product change or new save schema. PORT_ONLY. Optimization UNMEASURED."
   ]
 }
