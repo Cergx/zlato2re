@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C364",
+    "reason": "C364 r1 source checks done: two containers/loops decoded but owner-role and generated-quantity joins remain open; early decision requested.",
+    "agent_id": null
+  }
 }

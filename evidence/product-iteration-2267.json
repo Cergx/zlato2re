@@ -1,0 +1,36 @@
+{
+  "iteration": 2267,
+  "cycle_id": "RE-C364",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T09:52:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 2267
+  },
+  "status": "PARTIAL_RESEARCH_ONLY",
+  "outcome": "partial",
+  "observed": {
+    "source_inputs": [
+      {"path": "evidence/product-iteration-1821.json", "sha256": "500f8ec52812d0f3d3afda5de4e0ee8f86ab3cf91a0e1362c5d585730b0ecccc"},
+      {"path": "evidence/product-iteration-1826.json", "sha256": "38b52ceb2677440d62aaefec2b822ce2667f145be07d97dd464e797b76c8f06f"},
+      {"path": "evidence/product-iteration-800.json", "sha256": "71ab11a727d255298dbb22ca4939d42bb8ccfbe304de7414cb3b49ec6b2c64fb"},
+      {"path": "evidence/product-iteration-921.json", "sha256": "25652afb643529c8d4b35853f37326852fc1372c7e77fd8086252d0baf7402f6"},
+      {"path": "evidence/product-iteration-2240.json", "sha256": "a91c083f9736948c133ce5cb4b416371481068d889a77f578f45815971e0bea2"},
+      {"path": "evidence/product-iteration-2241.json", "sha256": "273e99992ff041bd941b8644c8681fc28f493296bc255c34c34d7501f3535d39"}
+    ],
+    "source_checks": [
+      {"path": "runs/iteration2267-c364/probe-dual-owner.txt", "sha256": "62afa6cbfe59390d81bb0ae7b50750038727217f03943ef8e26c0cd9cd91b4a0", "observed": "Full authoritative Server.dll 0x1404B1C0 decoded: two container handles resolved at 0x1404B1F1/0x1404B200; literal scripts\\inventory\\%s.inv at VA 0x1408E57C receives the third argument, not actor+0xC/+0x10. First loop uses raw min/max from actor+0x50/0x54 via 0x1404E3A4 and 0x1404DBEC; second loop uses scaled chance/bounds from actor+0x38/+0x3C."},
+      {"path": "runs/iteration2267-c364/probe-creator.txt", "sha256": "f9b793fba3e2df4216c13e1a49a98c3c9f56705fb6823c1d34f967a2ffbc26d0", "observed": "Creator 0x14018990: first container allocated via 0x1404BC04 into actor+0xC (0x14018A4E/0x14018A56); second allocated into actor+0x10 in the non-Hero branch (0x14018BCA/0x14018BD5); both passed with scr_inv buffer to 0x1404B1C0 at 0x14018D19."},
+      {"path": "runs/iteration2267-c364/probe-container-init.txt", "sha256": "ae0d9570d180f73171bada4191a3dac3ec42a73bc451af4640a4216bdd1788e9", "observed": "0x1404BC04 allocates a 0x13C-byte container, increments manager+8 and inserts into manager+0xC map via 0x14004D00; no trade:/person: literal exists in Server.dll, so native container-name strings remain unbound."}
+    ],
+    "authoritative_sef": "levels\\single\\l2_1\\l2_1.sef in Data/levels.pak names L2_1.P55_Korchma_Trader1 at (233,155), scr_inv inv009_armor_trader and scr_dialog l2_1\\l2_1.p55_korchma_trader1.d55.age; no trade/person container-name field is present.",
+    "held": "Product1821 binds reachable l2_1/L2_1.P55_Korchma_Trader1 page11654 reply4293 to SEF scripts\\inventory\\inv009_armor_trader.inv (417 resource rows). Product1826 excludes dialogue-script stock writers. Product800 binds mode0 .inv restore over actor+0xC/+0x10. Product921 binds fresh-Hero producer and money loader. Products2240/2241 bind Client trade-panel projection +0x190 and container map/index/record readers.",
+    "first_unbound_join": "After the named source checks, actor+0xC/+0x10 are distinct allocated containers and the two dual-routine loops differ in chance/quantity scaling, but no source joins either container to trade-stock versus personal ownership, or joins one inv009_armor_trader row to a positive loader-produced quantity under world/RNG gates. Resource-row ordinals and numeric tuple ratios are not a quantity."
+  },
+  "decision_gate": "Owner and quantity gates remain open after source checks; per plan item 1 no producer, preview or purchase code was installed. Request early review.",
+  "tests": {
+    "validator": "python tools/validate_evidence.py: evidence files 2595, failures 0"
+  },
+  "limits": [
+    "Static evidence reuse and hash verification only; no executable producer, native execution, graphical acceptance, price, purchase, owner mutation, product change or new save schema. PORT_ONLY. Optimization UNMEASURED."
+  ]
+}
