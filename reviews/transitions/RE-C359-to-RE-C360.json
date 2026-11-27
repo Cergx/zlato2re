@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C359-to-RE-C360",
+  "closed_cycle": "RE-C359",
+  "next_cycle": "RE-C360",
+  "review_path": "reviews/review-RE-C359.md",
+  "review_sha256": "9c7a14432037412be3754a2e98b184148e61dcbd335bbcecb4b70d40e9fc72df",
+  "next_plan_sha256": "731e7f51d166aa572c25854feea014e557d6774a2b72fc66fcf2ccbd2143fd20",
+  "global_plan_sha256": "acbad5c80026a3241920fe0c6426af87b4fb8f1917c94b505649c820c4c95ffd",
+  "user_actions_sha256": "052b2577204bc01e62ddc66ad141cf06039b079d9e862bc08c19668b1ebed836",
+  "reports_sha256": "a5adfdfc5800b3cc674545859bf417b90521e59fc7f478d1a99d7b0c2df8bfe8",
+  "closure_path": "reviews/archive/RE-C359/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C359/task-plan-r1.md",
+      "sha256": "38e4b52f97e124d8e794d87d5fa3f0888fd6ba4f9519aaa659a404bcda982ead"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C359/iteration-reports.md",
+      "sha256": "d1e4b0177aabe401f58f1d502ef0aa22b2fa2d15d647300fab3e2a368674cb7f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C359/closure.json",
+      "sha256": "05547dea276d7b01d928d7055f442806d1e3d26068c8bc2cdcbfa9a735690160"
+    }
+  ]
+}

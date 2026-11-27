@@ -1,83 +1,79 @@
-<!-- re-plan {"cycle_id":"RE-C359","revision":1,"status":"active","type":"Earned Ketil repayment Save/Load","global_milestone":"G5","baseline_iteration":2251,"review_baseline":2251,"N":3,"latest_review":"reviews/review-RE-C358.md"} -->
+<!-- re-plan {"cycle_id":"RE-C360","revision":1,"status":"active","type":"Graphical Journey consumer for repaid P552 schema24","global_milestone":"G5","baseline_iteration":2252,"review_baseline":2252,"N":3,"latest_review":"reviews/review-RE-C359.md"} -->
 
-# RE-C359 r1 — Save and resume Ketil's earned repayment
+# RE-C360 r1 — Resume Ketil's repaid visit in the graphical Journey
 
 ## Outcome and accounting
 
-Make the ordinary nonwalking placed terminal save a closed repaid P552
-visit and restore it through both held `load` and independent
-`--resume-checkpoint`. The player can continue with the live, packaged
-Ketil offer after restore, without losing the 500 coins, assignment or
-carried requests or rerunning the grant during restore. This is new
-persisted play, not a report-back, Diary or existing-save proof cycle.
+Make the production calculated Journey panel consume C359's already earned
+schema24 closed P552 repayment as a nonwalking `l10_2(247,129)` session.
+The player can Load the same file through the visible panel or a fresh
+`--resume-checkpoint` launch, see the source-backed 16934 `[16935]` offer,
+answer it without another grant, and Save the closed result through the
+existing strict codec. This is new graphical playback and persistence,
+not a new repayment producer, codec/schema or native-save claim.
 
-Cycle/review baseline 2251; interval 0/3, cycle 0/10. First 2252,
-review by 2254/before 2255. After verified activation and C358 reporting,
-recheck workflow, STOP and ownership and durably record
-`python tools/re_workflow.py begin --iteration 2252` before substantive work.
+Cycle/review baseline 2252; interval 0/3, cycle 0/10. First 2253,
+review by 2255/before 2256. After verified transition activation and
+C359 reporting, recheck workflow, STOP and ownership and durably record
+`python tools/re_workflow.py begin --iteration 2253` before substantive work.
 
 ## Required inputs and dependent work
 
-1. Use the ordinary paid producer from C354 and the exact C356/C357
-   route (`evidence/product-iteration-2245.json`, `-2249.json`, `-2250.json`,
-   and C358's `product-iteration-2251.json`; resolve the full paths under
-   `evidence/`). If the C354 paid file is absent, earn it in a check-local
-   output path, not by supplying seeded state. Play D551 9734, return by
-   the emitted `travel L10_2 tg_exit_L10_2.scr` to `L10_2_e_L10_1_4`
-   `(44,154,5)`, select the actual `L10.P552_Debtor` at `(247,129)`,
-   take the emitted 8058/8062/8065/8068/2129 choices and close. This
-   state must come from play; the paid schema5 file is an input, not
-   the repaid fixture. Observe the ordinary current Save refusal and
-   bind the actual repaid reopen/next offer before shaping the codec.
-2. Follow `PlacedSession._checkpoint_profile`, `save`, journey source
-   reconstruction and both Load/startup dispatch paths. Schema5
-   cannot carry the ordered requests; schema9 P551 cannot carry the
-   paid owner, ledger and return entry. Reuse existing strict bounded
-   codec, source binding and atomic write/install; do not widen
-   either old format or add a parallel persistence framework. Admit
-   only the source-bound closed nonwalking repaid visit; use the same
-   domain for writer and readers. Expose any changed reader through
-   the real CLI, not a direct decoder call standing in for play.
-3. Write a new file in the ordinary loop. Restore that same file in a
-   held receiver with a deliberately different earned live state
-   (the accepted/no-collection Kredit2 branch is a suitable control)
-   and from an independent CLI startup. Play the actual offered
-   continuation on restore against the uninterrupted repaid replay.
-   Do not hardcode a non-repeat policy if the authored branch differs.
+1. Reuse `evidence/product-iteration-2252.json` and the ordinary earned
+   `runs/iteration2252-c359/repaid.json` as the input, not a hand-built
+   schema24 state. If that retained file is absent, regenerate it through
+   the existing ordinary paid C354/C356/C357 route into a check-local path.
+   Keep schema24, its strict domain and the CLI behavior unchanged.
+2. Follow both production resume-profile recognizers in
+   `replay/input_play.py` (`play` and `main`) and the Journey-panel opener.
+   They currently admit walking profiles but omit `DEBT_REPAID_PROFILE`.
+   Add that profile to the existing dispatch and create one explicit
+   nonwalking `l10_2` Journey context using `PlacedTerminalSession` with
+   `allow_tk=True`. Do not call `walk_enable`, move the scene/player or
+   invent a second persistence path. Preserve all existing profile/context
+   behavior.
+3. Drive the real panel under the established foreground/input gates.
+   A fresh production `--resume-checkpoint` launch must open the source-backed
+   page; use one actual reply click followed by a fresh page/state check.
+   In a held panel, start from a different ordinary live state, Load the
+   same earned file, then use the visible Save/Load controls at a closed
+   boundary. Reuse the panel's existing rollback and atomic writer; do not
+   substitute direct decoder calls or synthetic Tk events for acceptance.
 
 ## Observable acceptance
 
-- A real post-2129 `save` writes the exact entry/speaker identity,
-  closed scalar population (`L11_Turbern_Capital_n3_GetMoney=1.0`,
-  `L11_Kredit_man_povtor=3.0`), Hero 812×1495 and 532×1, exact paid
-  P543 recipient `MON_1_0_1=5`, and ordered
-  `RS_QuestEnable(L10_money,hvarung)` then
-  `RS_StageEnable(L10_money,L10_money_1)` once. No synthetic quest,
-  owner, diary or transient page state in the file.
-- The ordinary held and fresh readers reconstruct the same package
-  sources and entry, restore those fields and actually publish/play
-  the source-backed P552 continuation. Distinguish passive restore
-  from startup auto-open and from any later selected reply. Neither
-  restore reapplies the grant; prove with the immediate owner/result
-  observations and unchanged paid and saved input bytes. Observe any
-  later grant only if the original authored offer actually permits it.
-- A Save while an offer is open writes no replacement. One reached
-  bad-entry or wrong-request Load refuses without adopting the path,
-  changing the active receiver or modifying bytes; a valid Load on
-  that receiver works. Reuse current input/atomic-save coverage where
-  applicable and verify the actual changed path with focused checks.
-  No permanent regression requires an ignored prior run.
+- Fresh graphical startup reconstructs the exact packaged entry and restores
+  `L11_Turbern=1.0`, `Kredit=3.0`, Hero `812×1495 + 532×1`, sole P543
+  `MON_1_0_1=5` and the ordered `L10_money` request pair. The visible panel
+  publishes source-backed 16934 `[16935]`; one real reply selection closes
+  without another owner/scalar/request delta. Retain a frame or pixel proof
+  of the actual page and the post-reply closed state.
+- Held visible Load replaces a different live owner/committed snapshot with
+  the same exact state and publishes the same offer. A distinct graphical
+  process resumes the same document with the same result. Saved and paid
+  input bytes remain unchanged; neither restore regrants the 500 coins.
+- Closed-boundary Save through the Journey panel writes the same strict
+  schema24 profile to a new project-local file. Save with 16934 open writes
+  no replacement. Reached wrong-entry and wrong-request Loads preserve the
+  current panel, selected path and file bytes; a valid retry on that same
+  panel works. Existing walk-writer exclusion and non-journey receiver
+  refusal stay intact.
+- Exercise the actual changed production path with focused checks and the
+  existing affected terminal/Tk coverage. A green decoder-only test is not
+  intended-consumer acceptance. No permanent regression may require an
+  ignored prior run.
 
 ## Boundaries and review
 
-PORT_ONLY and foreground-free. One closed repaid P552 return checkpoint;
-no other debt branches, wider SEF admission, walking/Tk or native/captured
-parity, report-back/delivery, installed Diary/quest VM, commerce, P251 or
-Vega/Konal. C354 schema5, prior P551 schema9 and spatial profiles stay
-compatible. Follow a concrete source/caller dependency within the plan;
-review at N, achieved scope or documented material invalidation. No
-user prerequisite; UA-C023-ATTACH optional, UA-OMO-VERSION fulfilled.
+PORT_ONLY calculated Journey only. No new paid/debt branch, graphical earning
+from an unloaded start, schema widening, walking repayment, scene/actor
+repositioning, native/captured parity, creditor report-back, installed
+Diary/quest VM, commerce, P251 or Vega/Konal. Keep C354 schema5, P551 schema9,
+spatial profiles and C359 CLI behavior compatible. Follow a concrete
+source/caller dependency within this target; review at N, achieved scope or
+documented material invalidation. No user prerequisite; UA-C023-ATTACH
+optional, UA-OMO-VERSION fulfilled.
 
-Latest review: `reviews/review-RE-C358.md`. Verify and activate
-`reviews/transitions/RE-C358-to-RE-C359.json`, then verify and acknowledge
-the one C358 reporter before 2252.
+Latest review: `reviews/review-RE-C359.md`. Verify and activate
+`reviews/transitions/RE-C359-to-RE-C360.json`, then verify and acknowledge
+the one C359 reporter before 2253.

@@ -191,7 +191,7 @@ Reference and legacy agreement can strengthen a hypothesis or motivate a probe, 
 Each autonomous iteration:
 
 1. read `AUTONOMOUS_RE_LOOP.md`;
-2. read `AUTONOMOUS_RE_STATE.md`, especially the single authoritative `Current NEXT`;
+2. read the live compact header of `AUTONOMOUS_RE_STATE.md` through its sole authoritative `Current NEXT`, including mode and Iteration; read additional STATE history and canonical evidence when the current task or recovery requires it, not the entire history at every entry;
 3. read/apply `docs/AUTONOMOUS_WORKFLOW.md` and `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`;
 4. inspect the actual repo, evidence and observing tests needed to verify that `Current NEXT` is still valid;
 5. reconcile unfinished accounting, check live status/budget/pending work, and record a separate durable `begin` before substantive RE; keep only this iteration in execution todos;
@@ -212,6 +212,14 @@ Do **not** yield merely because one local fact was discovered. One address, xref
 Do not make iterations artificially long; the unit is a meaningful milestone, not elapsed time. If the first observation immediately enables implementation/regression, continue to that implementation in the same iteration. After two failures of materially the same approach, pivot. A blocked experiment is not a reason to stop the project; choose another high-value route consistent with the current mode.
 
 If verification cannot be performed for the changed surface, say so explicitly and mark the claim unverified rather than letting a checklist entry stand in for proof.
+
+### Entry and verification authority (workflow-study reconciliation, 2026-11-05)
+
+The compact entry rule does not truncate STATE or weaken accounting: keep the full searchable history and lesson high-water. Read through NEXT wherever it moves, not a fixed line count; active TASK_PLAN, REPORTS, workflow status and `python tools/re_workflow.py status` remain mandatory before substantive work.
+
+`tests/run_all.py` is the existing aggregate suite entry: it discovers `tests/test_*.py` and runs each file in a separate process, including custom runners. Module self-checks and focused test files are scoped verification, not the whole suite; there is no fixed nine-module full pass. Historical skill bodies, including manually readable hidden skills, do not override the live code, root rules, current plan or these verification limits.
+
+Suite identity is not execution permission. C154 closed PARTIAL: known pre-spawn/pre-root containment and visible skips are supported, not blanket background-suite safety. Under C155 use focused known foreground-free checks plus actual ordinary terminal smoke, not the full suite or desktop paths. When an aggregate run is otherwise authorized and safe, report its TOTAL together with skips; a skip is not an executed pass. A green suite alone is never intended-consumer acceptance.
 
 ### Scenario oracle
 
@@ -248,14 +256,19 @@ A single blocked experiment is not a reason to stop the whole session: move to a
 ## 12. Persistent cycle dispatch (bootstrap946 addition)
 
 This appended section clarifies planning authority without replacing the policy
-above: STATE is factual authority and contains the only Current NEXT; GLOBAL_PLAN
-owns global outcomes and TASK_PLAN owns the active bounded cycle. OMP todo is the
+above: STATE is factual authority and contains the only Current NEXT;
+`AUTONOMOUS_RE_GLOBAL_PLAN.md` is the compact authority for current strategy,
+milestone status and completion criteria; TASK_PLAN owns the active bounded cycle.
+Read `docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md` only when historical cycle
+context or recovery requires it, never as a mandatory entry read. OMP todo is the
 iteration execution plan. Follow `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md` and the
 persistent cycle section of AGENTS.md; existing runtime/safety boundaries remain.
 
 Before **each iteration**, including continuation under the same authorized driver,
-read STATE, TASK_PLAN, REPORTS and workflow status and run
-`python tools/re_workflow.py status` before substantive work. Reconcile every
+read the live compact STATE header through mode, Iteration and sole Current NEXT,
+active TASK_PLAN, REPORTS and workflow status, and run
+`python tools/re_workflow.py status` before substantive work. Read additional STATE
+history and canonical evidence on task/recovery demand. Reconcile every
 started iteration, including failures/interruption; record separate begin/finish,
 report, verification, cleanup and coherent commit for each. N budgets one review
 interval, not the cycle or project. Every unique substantive start counts,
@@ -330,75 +343,61 @@ duplicate specialists or mark the overall objective complete merely because one
 iteration/cycle finished. Reviews/reporting consume no RE iterations.
 Historical bootstrap946 alone ended without Iteration947.
 
-The operator authorizes either existing native continuation environment; an explicit
-continue instruction selects its receiving environment as the ONE primary for that
-run. Selection does not renew RE permission or authorize simultaneous primaries.
-The selected native driver supplies continuation, not RE accounting, review/reporting,
-ownership or STOP enforcement. No custom loop, scheduler, watcher or adapter.
-Both environments use the same separate begin/finish, STATE/NEXT, N/10-start,
-cleanup/commit/report, verified specialist and protected-input gates above.
+OMP's existing native `/loop` is the sole supported continuation driver. An explicit
+OMP continue instruction authorizes ONE primary under standing authorization.
+The driver supplies continuation, not RE accounting, review/reporting, ownership
+or STOP enforcement. No custom loop, scheduler, watcher or adapter.
+Separate begin/finish, STATE/NEXT, N/10-start, cleanup/commit/report, verified
+specialist and protected-input gates above remain unchanged.
 Specialists remain `re-strategist` via OMP `@slow` and `re-results-reporter` via
-OMP `@task`, through the existing bridge and verified receipts regardless of primary.
+OMP `@task`, through the existing bridge with independently verified role,
+definition identity, execution, actual usage and non-empty result receipts.
 Model routes are operator-owned; no provider/model/thinking-level gate or change.
 
-Before a handoff, verify the previous native loop's session-specific stop/exit
-evidence and inactive native state, no active request or child task, reconciled
-owner/session/process identity and liveness, live STOP and workflow/accounting
-facts. Process absence alone is insufficient. A live or ambiguous owner blocks a
-second primary. A stale owner record may be reconciled using those combined facts;
-a stale PID/status alone neither authorizes takeover nor blocks forever. Preserve
-the reconciliation evidence; do not terminate an unverified process or infer stop
-from raw request abort/Esc. Resume an interrupted iteration from its existing begin
-and retained artifacts/status, never another begin. An environment switch consumes
-no start, closes no cycle and creates no report or reporter.
+Before a new OMP primary claims ownership, verify the previous primary's native
+session-specific stop/exit evidence and inactive state, no active request or child
+task, reconciled owner/session/process identity and liveness, live STOP and
+workflow/accounting facts. Keep `runs/opencode-control/owner.json` at its historical
+path. Process absence alone is insufficient. A live or ambiguous owner blocks a
+second primary. Reconcile a stale owner using those combined facts or the bounded
+crash-exit procedure below; a stale PID/status alone neither authorizes takeover
+nor blocks forever. Preserve evidence; never terminate an unverified process or
+infer stop from raw request abort/Esc. Resume an interrupted iteration from its
+existing begin and retained artifacts/status, never another begin. Ownership
+recovery consumes no start, closes no cycle and creates no report or reporter.
 
 Stop conditions are an explicit operator stop (including a soft pause), the shared
 operator STOP marker (`runs/opencode-control/STOP`), a genuinely user-only action,
 an unrecoverable infrastructure/provider failure after bounded diagnosis, or verified
-whole-project completion. Use the selected driver's native stop/cancel and verify
-inactive state; safely clean owned work and preserve pending/accounting state
-without retry spin. Only the operator clears STOP. A pause does not switch
-environments; a new explicit continue request selects its environment but does not
-clear STOP. Ordinary milestones, N exhaustion, incomplete acceptance and changed
-approach are decision/continuation points, not stops or whole-project completion.
+whole-project completion. Toggle OMP `/loop` off and verify inactive native state,
+requests and children; safely clean owned work and preserve pending/accounting
+state without retry spin. Only the operator clears STOP; a new explicit continue
+request does not clear it. Ordinary milestones, N exhaustion, incomplete acceptance
+and changed approach are decision/continuation points, not stops or whole-project
+completion.
 No additional approval gate beyond standing authorization/safety. Optional help
 cannot block independent work. Mode, protected-input, runtime ownership and
 explicit UAC-confirmation boundaries remain unchanged. This policy does not launch
-a primary; a bounded specialist must not start either native driver.
+a primary; a bounded specialist must not start the native driver.
 
-### OMP primary guidance
+### OMP-only continuation
 
-When the operator's explicit continue instruction is received in OMP, use OMP's
-existing native `/loop` after the common live gates and prior-owner reconciliation.
-Do not launch OpenCode as an alternate primary. Use the installed OMP version's
-verified native loop stop/cancel and session-state evidence for pause/handoff;
-request interruption alone does not establish loop inactivity.
-
-### OpenCode primary guidance
-
-When the operator's explicit continue instruction is received in isolated
-OpenCode1.19.3, use official OmO4.14.1 native `/ralph-loop` in that profile only.
-Native Ralph is the sole continuation driver IN THIS ENVIRONMENT; competing
-todo-continuation-enforcer/Atlas/start-work/ulw-loop paths stay disabled.
-Use session-native `/cancel-ralph`; interrupt an in-flight request as needed,
-verify no request/child remains active and reconcile native state before exit or
-handoff. Do not substitute raw abort/Esc for verified native cancellation.
-
-The 2026-10-19 activation and earlier two-continuation/193.07-second idle proof are
-historical readiness evidence, not live STOP/ownership authority:
-`docs/OPENCODE_GOAL_VERIFICATION.md` and
-`runs/omo-4.14.1-activation-20261019/strategist-activation-decision.md`.
-Failed4.19.4 Goal remains archived, not active or a version-choice blocker.
-No package patch, credential transfer, model-map/config change, new driver or
-further version approval is introduced by this dual-environment policy.
+Use `docs/OMP_AUTONOMOUS.md` for the existing OMP `/loop` after the live STOP,
+ownership and workflow gates pass. `Esc` interrupts a turn but does not disable
+the loop; toggle `/loop` off and verify native state and inactive requests/children
+before releasing ownership. Preserve the historical STOP/owner paths, unfinished
+begins and pending gates. Standalone OpenCode/OmO continuation support is suspended;
+retained profiles and archived instructions are recovery material, not another
+supported primary. A crash without a cancellation receipt uses the bounded
+owner-recovery procedure below, never an automatic restart.
 
 ### Crash-exit owner recovery (2026-10-23 clarification)
 
 The session-specific exit/closure gate above concerns present execution capability,
 not proof that an orderly native cancel was the last historical action. After an
 emergency/crash exit, a missing historical cancel receipt need not block recovery
-forever. Normal live handoff still requires the native stop/cancel and verification
-above; this is not permission to replace cancellation with process termination.
+forever. Normal owner release still requires native stop and verification above;
+this is not permission to replace cancellation with process termination.
 
 Default may record an evidence-backed crash-exit closure and mark a stale owner
 `released` only when ALL of these combined facts are retained under project_root:
@@ -412,7 +411,7 @@ Default may record an evidence-backed crash-exit closure and mark a stale owner
 3. A current process/session/task inventory must establish that no old executor,
    server, request, child or specialist can continue that owner. Correlate process
    identities/parents and native task records, not just one PID or executable name.
-   Account for surviving other-environment processes, including bounded specialists;
+   Account for every surviving execution channel, including bounded specialists;
    no competing primary, live execution channel or unresolved ownership may remain.
    Any retained loop marker must be inert without an executor; do not reopen/resume
    that old session before native cancellation/state reconciliation.
@@ -427,4 +426,4 @@ unmapped/live executor, active or unresolved request/child, incomplete inventory
 uncertain session binding blocks release; missing history alone does not. Recheck
 live facts before claim if the snapshot has aged or state changed. Recovery itself
 starts no driver/RE iteration, revises no plan/budget, closes no cycle and creates
-no reporter; subsequent explicit selection still passes every shared gate.
+no reporter; a subsequent OMP ownership claim still passes every shared gate.

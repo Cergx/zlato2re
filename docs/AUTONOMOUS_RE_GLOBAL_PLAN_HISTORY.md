@@ -1,3 +1,28 @@
+# 2026-11-27 — RE-C359 CLOSED COMPLETED r1; RE-C360 selected
+
+One completed start/report 2252, interval 1/3, cycle 1/10; late begin
+disclosed and counted. The strict schema24 codec stores the exact closed
+P552 repayment at `l10_2(247,129)` / `L10_2_e_L10_1_4`, Kredit3,
+Hero812×1495+532×1, sole P543 MON5 and the ordered `L10_money` pair.
+Held Load from Kredit2/owner995 and independent CLI startup both play
+16934/16935 without regrant and retain saved/paid bytes. Open-page Save,
+wrong entry/request, extra owner, walk-writer exclusion and non-journey
+Load refusal; valid retry works. The reader's walk-mode guard is
+source-inspected. The immutable finish body's tightened-log SHA
+is corrected in STATE/evidence, not rewritten. PORT_ONLY CLI only; no
+graphical/native/captured parity, creditor report-back, installed quest
+or whole-game completion. 224 tests OK655.346s is verification duration,
+not a benchmark; optimization UNMEASURED. G5 remains PARTIAL.
+
+RE-C360 r1/G5/N3 targets the missing production graphical Journey consumer
+for the already earned schema24 state. Wire the existing profile into both
+`input_play` resume recognizers and one nonwalking `l10_2` panel context;
+prove visible fresh/held Load, actual 16934/16935 play, closed Save and
+refusal/retry without walking or widening the codec. First 2253, review by
+2255. Review `reviews/review-RE-C359.md`; transition
+`reviews/transitions/RE-C359-to-RE-C360.json`; one C359 reporter after
+activation and before 2253. No user prerequisite.
+
 # 2026-11-26 — RE-C358 CLOSED PARTIAL r1; RE-C359 selected
 
 One completed research-only start/report 2251, interval 1/3, cycle
