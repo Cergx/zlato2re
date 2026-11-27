@@ -2466,6 +2466,145 @@ class PlacedTerminalSession(PlacedSession):
         self._journey_origin_start = tuple(stored_origin['start'])
         return committed
 
+    def walk_save_commander_close_position(self, target):
+        """Save the earned closed Commander boundary with ordered requests."""
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('commander close save requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot save while a page is open; dismiss it first')
+        entry = self.entry_point or {}
+        close_entry = placed_checkpoint.COMMANDER_CLOSE_ENTRY
+        if (self.level.casefold() != 'l10_1'
+                or tuple(self.target) not in ((210, 125), (14, 142))
+                or entry.get('name') != close_entry['name']
+                or entry.get('x') != close_entry['x']
+                or entry.get('y') != close_entry['y']
+                or entry.get('direction') != close_entry['direction']
+                or entry.get('source_level', '').casefold()
+                != close_entry['source_level']
+                or entry.get('script_name') != close_entry['script_name']
+                or entry.get('target_level', '').casefold()
+                != close_entry['target_level'].casefold()):
+            raise PlacedSessionRefused(
+                'the commander close save requires L10_1_e_L10_5 at the '
+                'exact reached capital entry')
+        if (getattr(self, 'calculated_quests', None) is not None
+                or getattr(self, 'calculated_diary', None) is not None):
+            raise PlacedSessionRefused(
+                'the commander close checkpoint cannot carry installed quests')
+        try:
+            placed_checkpoint.commander_close_state(
+                self.committed, self.hero_owner, self.script_owners,
+                self.quest_requests)
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(str(exc)) from exc
+        x, y = self.walker.x, self.walker.y
+        if (x < 0 or y < 0 or x >= self.walk_scene.width
+                or y >= self.walk_scene.height or self.walker.blocked(x, y)):
+            raise PlacedSessionRefused(
+                'the live commander close walker position is outside the '
+                'frame or blocked')
+        identity = dict(self.identity())
+        identity['entry_point'] = dict(entry)
+        identity['target'] = [14, 142]
+        origin = self.journey_walk_origin()
+        walker = {'level': 'l10_1', 'target': [14, 142],
+                  'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
+        items, sdb = self._owner_paks()
+        blobs = self.paid_l10_resource_blobs(identity)
+        return placed_checkpoint.save_commander_close_checkpoint(
+            target, identity, self.committed, self.hero_owner, walker,
+            origin, self.quest_requests, blobs, self.session_values(),
+            self.owner_evaluation_digest(), items, sdb,
+            script_owners=self.script_owners)
+
+    def walk_load_commander_close_position(self, path, payload=None,
+                                           startup=False):
+        """Install the exact post-7651 XY, requests and paid state."""
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused(
+                'the commander close request profile requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
+        if placed_checkpoint.document_profile(payload) != (
+                placed_checkpoint.COMMANDER_CLOSE_PROFILE):
+            raise PlacedSessionRefused(
+                'checkpoint is not the commander close request profile')
+        stored = placed_checkpoint.read_commander_close_identity(payload)
+        identity = self._journey_walk_identity(stored['identity'])
+        at_capital = (self.level.casefold() == 'l10_1'
+                      and self.entry_point is not None
+                      and self.entry_point.get('name')
+                      == placed_checkpoint.COMMANDER_CLOSE_ENTRY['name'])
+        fresh = (self.level.casefold() == 'l10_1'
+                 and tuple(self.target) == (14, 142)
+                 and self.entry_point is None)
+        if not (at_capital or fresh):
+            raise PlacedSessionRefused(
+                'the commander close checkpoint matches neither the reached '
+                'capital boundary nor a fresh capital launch')
+        items, sdb = self._owner_paks()
+        blobs = self.paid_l10_resource_blobs(identity)
+        try:
+            committed, owner, script_owners, requests, walker, stored_origin = (
+                placed_checkpoint.decode_commander_close_checkpoint(
+                    payload, identity, blobs, self.session_values(),
+                    self.owner_evaluation_digest(), items, sdb))
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(
+                'commander close checkpoint refused: %s' % exc) from exc
+        from scene_render import Player as _Player, load_scene
+        scene = self.walk_scene if at_capital else load_scene(
+            self.levels, 'l10_1', self.levels, self.scripts, None)
+        x, y = walker['x'], walker['y']
+        prepared = _Player(scene, x, y)
+        if prepared.blocked(x, y):
+            raise PlacedSessionRefused(
+                'checkpoint commander close walker position is blocked or '
+                'outside the frame')
+        origin_scene = getattr(self, 'walk_origin_scene', None)
+        if origin_scene is None:
+            origin_scene = load_scene(self.levels, 'l10_1', self.levels,
+                                      self.scripts, None)
+        self.level = 'l10_1'
+        self.target = [14, 142]
+        self.area_key = identity['area_key']
+        self.entry_point = dict(identity['entry_point'])
+        self.walk_mode = True
+        self.walk_scene = scene
+        self.walker = prepared
+        self.walk_origin_scene = origin_scene
+        self.walk_start = [int(value) for value in stored_origin['start']]
+        self.hero_owner = owner
+        self.committed = committed
+        self.script_owners = dict(script_owners)
+        self.quest_requests = [dict(request) for request in requests]
+        self.calculated_quests = None
+        self.calculated_diary = None
+        self.calculated_diary_rows = ()
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        from interaction import DialoguePresentation
+        from placed_session import DialogueDelivery
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        self.invocation_identity = {
+            'level': stored_origin['level'],
+            'target': tuple(stored_origin['target']),
+            'area_key': stored_origin['area_key'],
+            'seed': stored_origin['seed']}
+        self._journey_origin_start = tuple(stored_origin['start'])
+        return committed
+
     def _cave_return_identity(self, stored):
         from travel import destination_entry_point, exits_from, load_exits
         entry = dict(stored['entry_point'])
@@ -3670,6 +3809,12 @@ class PlacedTerminalSession(PlacedSession):
                             saved = {'path': str(target), 'bytes': size,
                                      'committed': dict(self.committed),
                                      'profile': 'palace_cave_walk'}
+                        elif profile == 'commander_close':
+                            size = self.walk_save_commander_close_position(target)
+                            self.checkpoint_path = str(target)
+                            saved = {'path': str(target), 'bytes': size,
+                                     'committed': dict(self.committed),
+                                     'profile': 'commander_close'}
                         else:
                             self.walk_require_save_context()
                             if profile == 'owner':
@@ -3763,6 +3908,8 @@ class PlacedTerminalSession(PlacedSession):
                             raise PlacedSessionRefused(
                                 'the palace cave request profile requires --walk')
                         committed = self.walk_load_palace_cave_position(path)
+                    elif profile == placed_checkpoint.COMMANDER_CLOSE_PROFILE:
+                        committed = self.walk_load_commander_close_position(path)
                     else:
                         committed = self.resume(
                             path, preparation=(self.prepare_walk_geometry
@@ -4214,6 +4361,9 @@ def main(argv=None):
             elif profile == placed_checkpoint.PALACE_CAVE_WALK_PROFILE:
                 stored = placed_checkpoint.read_palace_cave_walk_identity(
                     payload)['identity']
+            elif profile == placed_checkpoint.COMMANDER_CLOSE_PROFILE:
+                stored = placed_checkpoint.read_commander_close_identity(
+                    payload)['identity']
             else:
                 stored = None
             if stored is not None:
@@ -4228,7 +4378,8 @@ def main(argv=None):
             profile = placed_checkpoint.document_profile(payload)
             if profile in (placed_checkpoint.FAREWELL_WALK_PROFILE,
                            placed_checkpoint.JOURNEY_WALK_PROFILE,
-                           placed_checkpoint.PALACE_CAVE_WALK_PROFILE):
+                           placed_checkpoint.PALACE_CAVE_WALK_PROFILE,
+                           placed_checkpoint.COMMANDER_CLOSE_PROFILE):
                 adopted = None
             elif profile == placed_checkpoint.WALKER_COMPANION_PROFILE:
                 adopted = placed_checkpoint.read_walker_companion_position(payload)
@@ -4259,7 +4410,8 @@ def main(argv=None):
                                   placed_checkpoint.JOURNEY_WALK_PROFILE,
                                   placed_checkpoint.GUARDIAN_WALK_PROFILE,
                                   placed_checkpoint.RETURNED_JOURNEY_PROFILE,
-                                  placed_checkpoint.PALACE_CAVE_WALK_PROFILE))
+                                  placed_checkpoint.PALACE_CAVE_WALK_PROFILE,
+                                  placed_checkpoint.COMMANDER_CLOSE_PROFILE))
             if walker_profile:
                 if not args.walk:
                     raise PlacedSessionRefused(
@@ -4267,6 +4419,10 @@ def main(argv=None):
                 profile = placed_checkpoint.document_profile(payload)
                 if profile == placed_checkpoint.PALACE_CAVE_WALK_PROFILE:
                     session.walk_load_palace_cave_position(
+                        args.resume_checkpoint, startup=True)
+                elif profile == placed_checkpoint.COMMANDER_CLOSE_PROFILE:
+                    session.walk_enable()
+                    session.walk_load_commander_close_position(
                         args.resume_checkpoint, startup=True)
                 else:
                     if profile in (
@@ -4303,7 +4459,8 @@ def main(argv=None):
             # A journey document instead keeps its stored l1_3 Restart origin.
             journey = (args.walk and placed_checkpoint.document_profile(payload)
                        in (placed_checkpoint.JOURNEY_WALK_PROFILE,
-                           placed_checkpoint.PALACE_CAVE_WALK_PROFILE))
+                           placed_checkpoint.PALACE_CAVE_WALK_PROFILE,
+                           placed_checkpoint.COMMANDER_CLOSE_PROFILE))
             if not journey:
                 session.adopt_resumed_invocation()
     if args.walk and not resumed_walk:

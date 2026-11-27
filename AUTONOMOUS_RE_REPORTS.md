@@ -56,3 +56,13 @@ RE-C369 r2 closes the N interval with schema25 installed and tested: the earned 
 <!-- re-report {"iteration": 2291, "iteration_id": "Iteration2291", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "d276fa9e8a3d512401ce17521699d8687427e675f3001d673a3eb64d10648f85"} -->
 RE-C369 r3 bound the schema25 wiring anchors: `PlacedSession._checkpoint_profile` palace-cave branch, `PlacedTerminalSession` palace-cave save/load methods, terminal save/load dispatch, and argv resume profile enumeration. Schema25 is not yet admitted by any ordinary entry point; Save/Load/resume remains refused. No product change. PORT_ONLY research; review at 2293.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2292, "iteration_id": "Iteration2292", "cycle_id": "RE-C369", "started_utc": "2026-11-28T00:04:00Z", "recorded_late": true, "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"} -->
+
+<!-- re-report {"iteration": 2292, "iteration_id": "Iteration2292", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "1445ed494e1d5eecc29d28a934340b6ef5cda79e8a175459a4af3558d1b985cf"} -->
+Accounting disclosure: the durable `begin` for iteration 2292 was recorded after the implementation and tests ran; it is recorded now, counted normally, and no earlier row was rewritten or renumbered.
+
+RE-C369 r3 wired schema25 into the ordinary terminal: earned post-7651 Save writes 2333 bytes; held/fresh Load and argv resume restore the exact capital entry and XY (2454,1186) with Colonel1, L06=41, female1=1 and the ordered P251 pair. The restored continuation opens Commander page 7644 and consumes authored reply 7645, changing only Colonel 1->2 while requests remain unchanged. Five focused tests OK in 27.414s.
+
+Held-child refusal/retry after movement is still pending. PORT_ONLY terminal; no native parity or optimization claim.
+<!-- /re-report -->

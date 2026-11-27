@@ -1,0 +1,14 @@
+{
+  "iteration": 2292,
+  "cycle_id": "RE-C369",
+  "revision": 3,
+  "recorded_utc": "2026-11-27T23:58:00Z",
+  "state_integrity": {"recorded_at_iteration": 2292},
+  "status": "IMPLEMENTED_ORDINARY_SAVE_RESUME_NEXT_REPLY",
+  "outcome": "partial",
+  "implementation": {
+    "product": "Wired schema25 into PlacedSession._checkpoint_profile, PlacedTerminalSession.save/load methods, terminal save/load dispatch, startup level adoption, walker-profile gate and invocation-origin selection. Ordinary earned save writes exactly 2333 bytes with Colonel1/female1/L06=41 and the ordered P251 pair; fresh --walk --resume-checkpoint restores (2454,1186) and entry L10_1_e_L10_5, opens page 7644 and consumes authored reply 7645 (Colonel 1->2) with requests unchanged.",
+    "tests": "tests.test_commander_close_checkpoint plus closest C368/C353 consumer tests: 5 tests OK in 27.414s."
+  },
+  "limits": ["PORT_ONLY terminal; no held-child refusal/retry proof yet, no native/graphical parity or optimization claim."]
+}

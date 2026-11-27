@@ -91,5 +91,54 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
                 session.owner_evaluation_digest(), items, sdb)
 
 
+    def test_ordinary_save_fresh_resume_and_next_reply(self):
+        import subprocess
+        import tempfile
+
+        output_dir = os.path.join(ROOT, 'runs', 'iteration2291-c369')
+        target = os.path.join(tempfile.mkdtemp(dir=output_dir), 'earned.journey')
+        commands = COMMANDS + ['save ' + target, 'inspect', 'quit']
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', PAID_PATH],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertNotIn('Refused:', run.stdout)
+        self.assertIn('Saved 2333 bytes to %s' % target, run.stdout)
+        self.assertTrue(os.path.exists(target))
+        with open(target, 'rb') as handle:
+            payload = handle.read()
+        self.assertEqual(len(payload), 2333)
+        self.assertEqual(pc.document_profile(payload),
+                         pc.COMMANDER_CLOSE_PROFILE)
+
+        resumed = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', target],
+            cwd=ROOT,
+            input='inspect\ngo L10.P540_Turbernian_Commander\nopen\n'
+                  'inspect\nchoose 1\ninspect\nquit\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(resumed.returncode, 0, resumed.stderr)
+        self.assertNotIn('Refused:', resumed.stdout)
+        self.assertIn('Page 7644 (L10.P540_Turbernian_Commander)',
+                      resumed.stdout)
+        self.assertIn('Choice 1 -> reply 7645.', resumed.stdout)
+        rows = [json.loads(line[line.index('{"identity"'):])
+                for line in resumed.stdout.splitlines()
+                if '{"identity"' in line]
+        self.assertTrue(rows)
+        first, last = rows[0], rows[-1]
+        self.assertEqual(first['walker']['x'], 2454)
+        self.assertEqual(first['walker']['y'], 1186)
+        self.assertEqual(first['committed_overrides'], pc.COMMANDER_COMMITTED)
+        self.assertEqual(first['quest_requests'], list(pc.PALACE_CAVE_REQUESTS))
+        expected_after = dict(pc.COMMANDER_COMMITTED,
+                              L12_Colonel_povtor=2.0)
+        self.assertEqual(last['committed_overrides'], expected_after)
+        self.assertEqual(last['quest_requests'], list(pc.PALACE_CAVE_REQUESTS))
+
+
 if __name__ == '__main__':
     unittest.main()

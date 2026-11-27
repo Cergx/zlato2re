@@ -1149,6 +1149,28 @@ class PlacedSession:
                     raise PlacedSessionRefused(
                         'no earned calculated Hero owner is available to save')
                 return 'palace_cave'
+            close_entry = placed_checkpoint.COMMANDER_CLOSE_ENTRY
+            if (self.level.casefold() == 'l10_1'
+                    and tuple(self.target) == (210, 125)
+                    and self.entry_point.get('name') == close_entry['name']
+                    and self.entry_point.get('x') == close_entry['x']
+                    and self.entry_point.get('y') == close_entry['y']
+                    and self.entry_point.get('direction')
+                    == close_entry['direction']
+                    and self.entry_point.get('source_level', '').casefold()
+                    == close_entry['source_level']
+                    and self.entry_point.get('script_name')
+                    == close_entry['script_name']
+                    and self.entry_point.get('target_level', '').casefold()
+                    == close_entry['target_level'].casefold()
+                    and set(self.committed)
+                    == set(placed_checkpoint.COMMANDER_COMMITTED)
+                    and self.committed.get('L12_Colonel_povtor') == 1.0):
+                if require_owner and (self.hero_owner is None
+                                      or not self.hero_owner.current_owner.items):
+                    raise PlacedSessionRefused(
+                        'no earned calculated Hero owner is available to save')
+                return 'commander_close'
             entry = self.entry_point or {}
             debt_entry = placed_checkpoint.DEBT_REPAID_ENTRY
             rows = {(item.item_reference, item.amount)
