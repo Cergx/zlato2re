@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C365",
+    "reason": "C365 r2 N boundary: live pointer gate measured and refused; PORT_ONLY held Load and round-trip acceptance complete. Decision requested.",
+    "agent_id": null
+  }
 }

@@ -38,3 +38,11 @@ RE-C365 r2 repaired the visible held Load boundary: after an accepted schema24 d
 
 Verification: five focused debt panel tests OK in 100.033s. PORT_ONLY mocked-mainloop child; real foreground pointer proof and native/captured parity remain unverified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2274, "iteration_id": "Iteration2274", "cycle_id": "RE-C365", "started_utc": "2026-11-27T13:41:35.981610+00:00"} -->
+
+<!-- re-report {"iteration": 2274, "iteration_id": "Iteration2274", "cycle_id": "RE-C365", "outcome": "partial", "body_sha256": "bbacfc14f8599d72f25b0a2c490367b609d2d17729470f08f0c43e788c501391"} -->
+RE-C365 r2 measured the live-desktop safety gate and refused: last input idle was 34109 ms, below the required 120000 ms, and the foreground window was the operator's Orca client (pid 23500), not a target Tk panel. No cursor move, click, key or window activation was performed; real pointer proof stays unverified.
+
+PORT_ONLY acceptance from iterations 2270–2273 remains committed: fresh startup and visible held Load both complete the exact P552/P551 nonwalking round trip, with open-page and reached post-adoption faults refusing and retrying; five focused tests OK in 100.033s. Review requested at the N boundary.
+<!-- /re-report -->

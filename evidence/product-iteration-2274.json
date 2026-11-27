@@ -1,0 +1,19 @@
+{
+  "iteration": 2274,
+  "cycle_id": "RE-C365",
+  "revision": 2,
+  "recorded_utc": "2026-11-27T13:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2274},
+  "status": "BLOCKED_LIVE_POINTER_GATE",
+  "outcome": "partial",
+  "measured_gate": {
+    "last_input_idle_ms": 34109,
+    "required_idle_ms": 120000,
+    "foreground_hwnd": 132166,
+    "foreground_pid": 23500,
+    "foreground_title": "Orca",
+    "decision": "refuse live pointer input: idle below 120s and foreground is the operator client, not a target Tk panel. No cursor move, click, key or window activation performed."
+  },
+  "covered_by_port_only_tests": "Fresh startup and held Load both complete the exact P552/P551 round trip; open-page and post-adoption faults refuse and retry; five focused tests OK in 100.033s (iteration2273).",
+  "limits": ["No real foreground-gated pointer proof, native/captured parity or optimization claim. Mocked-mainloop child remains the acceptance surface."]
+}
