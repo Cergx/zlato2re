@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C363",
+  "active_cycle": "RE-C364",
   "last_transition": {
-    "id": "RE-C363-r3-to-r4",
-    "receipt": "reviews/transitions/RE-C363-r3-to-r4.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C363-to-RE-C364",
+    "receipt": "reviews/transitions/RE-C363-to-RE-C364.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -19,27 +17,31 @@
   ],
   "last_review": {
     "cycle_id": "RE-C363",
-    "revision": 3,
-    "review_path": "reviews/review-RE-C363-r3.md",
-    "receipt": "reviews/transitions/RE-C363-r3-to-r4.json",
-    "disposition": "reviews/archive/RE-C363/revision3-closure.json",
+    "revision": 4,
+    "review_path": "reviews/review-RE-C363-r4.md",
+    "receipt": "reviews/transitions/RE-C363-to-RE-C364.json",
+    "disposition": "reviews/archive/RE-C363/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261127T085519Z-499bc377",
-    "decision": "revise_approach",
+    "agent_id": "20261127T091512Z-5e508265",
+    "decision": "close_partial",
     "authorized": {
-      "revision": 4,
-      "review_budget": 2,
-      "review_baseline": 2265,
+      "next_cycle": "RE-C364",
+      "revision": 1,
+      "review_budget": 3,
+      "review_baseline": 2266,
       "cycle_hard_max": 10,
-      "starts_preserved": [
-        2263,
-        2264,
-        2265
-      ]
+      "starts_preserved": [2263, 2264, 2265, 2266]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C363",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C363-to-RE-C364.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C362",
@@ -94,10 +96,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C363",
-    "reason": "C363 r4 final interval: full helper decoded but add/remove direction and P55 mode1 merchant identity remain unbound; purchase attempt ends. Decision requested on closure or new bounded route.",
-    "agent_id": null
-  }
+  "review": null
 }

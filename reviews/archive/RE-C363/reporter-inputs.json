@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C363",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies strategist execution and transition, aligns STATE and activates C364. Supply a fresh parent-clock recorded_utc; acknowledge the verified C363 result before begin 2267.",
+  "inputs": [
+    {"path": "reviews/review-RE-C363-r4.md", "sha256": "0abc8c1576e009f2c6c6d1d3eae0da03ef3c659b215a81da7bd45cad0b29bd32"},
+    {"path": "reviews/archive/RE-C363/task-plan-r4.md", "sha256": "d075d1205aec5998f22c0a95c307ab088cd5245a6d2b4f07e799f6d52c546474"},
+    {"path": "reviews/archive/RE-C363/iteration-reports.md", "sha256": "2d00fc383b544195498c0f5e88e9e60bc79616a57648a1b6c1abcb68a7d6af19"},
+    {"path": "reviews/archive/RE-C363/closure.json", "sha256": "bb1620492e3ed6a46b2def3d5c6d9a831e6b9a97089ce3b9fb9ae44da8725b99"},
+    {"path": "evidence/product-iteration-2266.json", "sha256": "25f39bc7db3eca6a62a538474234936d54fb97151a6474434fc41840bf8b4bc7"},
+    {"path": "runs/iteration2266-c363/finish-body-r4.md", "sha256": "72dac9d0e9f016bce97e563921775c201aa4ec6242b0f0cf6081343351eab905"},
+    {"path": "evidence/product-iteration-1138.json", "sha256": "67fe51fb1c2021b78be293d1d92125874fe997243f7673e63f9a94ebc51d0538"},
+    {"path": "evidence/product-iteration-883.json", "sha256": "58d8f521f090d4ac9650a1110e9def27fcdbf29f8faa710e8fee15fee3c5da3a"},
+    {"path": "evidence/product-iteration-786.json", "sha256": "500b325b58a1019c3a94e27d46ca21ca26113b28c87e4002731e71469f6b7718"}
+  ],
+  "required_report_content": [
+    "C363 final r4 CLOSED PARTIAL at PORT_ONLY research scope; 2263-2266 all partial research-only and all four counted; link the final review.",
+    "Selector-0x0e transport and MON_1_0_1 money-helper path were retained. Existing product1138/883/786 evidence classifies 0x1404CAE8 as remove and 0x1404CD28 as add; the reached selector-0x0e subtype1 path transfers money only, not an item purchase.",
+    "P55 mode1 stock/personal owner roles, one generated merchant row/quantity, valuation and the item-side trade action remain unbound. No purchase, owner mutation, product change, native execution, graphical acceptance or new playable behavior was added; the 417-row preview remains read-only.",
+    "C364 now targets the distinct required merchant-stock producer and visible generated-quantity preview, not purchase code. G3 remains PARTIAL; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C363-to-RE-C364.json"
+}

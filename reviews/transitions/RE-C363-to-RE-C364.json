@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C363-to-RE-C364",
+  "closed_cycle": "RE-C363",
+  "next_cycle": "RE-C364",
+  "closed_cycle_outcome": "partial",
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_review_budget": 3,
+  "baseline_iteration": 2266,
+  "review_baseline": 2266,
+  "next_iteration": 2267,
+  "review_by_iteration": 2269,
+  "closed_cycle_iteration_range": [2263, 2266],
+  "closed_cycle_counted_iterations": 4,
+  "closed_cycle_hard_max": 10,
+  "review_path": "reviews/review-RE-C363-r4.md",
+  "review_sha256": "0abc8c1576e009f2c6c6d1d3eae0da03ef3c659b215a81da7bd45cad0b29bd32",
+  "next_plan_sha256": "abd24c5b1dd9772b2518ee05a1fa9b730039ff94bae16eb137cb556857c88c9d",
+  "global_plan_sha256": "b67b0e9054a97d8acbf849d80325e933dc6dc83395c9e015aaabe82d21583c54",
+  "user_actions_sha256": "4f79ca4fd67fc98f0f2c1b27c5fd366623810fe55f3f52cbaa6ebff3dba3607b",
+  "reports_sha256": "157b5084e22e736db9b1e0be704d43775a2aa6fc1564e8f8db8f870efe794ac9",
+  "closure_path": "reviews/archive/RE-C363/closure.json",
+  "closure_sha256": "bb1620492e3ed6a46b2def3d5c6d9a831e6b9a97089ce3b9fb9ae44da8725b99",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C363/task-plan-r4.md",
+      "sha256": "d075d1205aec5998f22c0a95c307ab088cd5245a6d2b4f07e799f6d52c546474"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C363/iteration-reports.md",
+      "sha256": "2d00fc383b544195498c0f5e88e9e60bc79616a57648a1b6c1abcb68a7d6af19"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C363/closure.json",
+      "sha256": "bb1620492e3ed6a46b2def3d5c6d9a831e6b9a97089ce3b9fb9ae44da8725b99"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "665168213b7d16e0f1fe86c35411493cc07f568644d62da82000a23c958ff5cc",
+  "reporter_input_path": "reviews/archive/RE-C363/reporter-inputs.json",
+  "reporter_input_sha256": "df6b9d9e74e6c23b990ee69a5f9cafff4ba07bd9d1ff44a3724a262ecf6d6893",
+  "recovery_path": "reviews/transitions/RE-C363-to-RE-C364.pre-transition.json",
+  "recovery_sha256": "a2a1983f27fbe6a24ce8c8deeefcadd0c9c369d19b0ef0664830948ecbd74cae",
+  "report_reset": true,
+  "reporter_required": true,
+  "parent_required": "Verify the specialist bridge receipt and bind its actual run ID. Run verify-transition, align factual STATE/sole NEXT, then activate. Dispatch and verify one closed-C363 re-results-reporter with a fresh parent-clock recorded_utc; acknowledge before begin2267. Re-read live STOP/owner/workflow gates before substantive work.",
+  "recommended_state_alignment": "Keep Iteration: 2266, mode, STOP, owner, roles and all four C363 partial research-only records. Record RE-C363 CLOSED PARTIAL (2263-2266; selector0x0e money path retained, add/remove semantics corrected from products1138/883/786, no item purchase or product change; reporter pending until acknowledged). Replace the sole Current NEXT with: RE-C364 r1/G3/N3 - next2267 after verified C363 close and reporter acknowledgement: bind P55 mode1 stock/personal owner roles and one deterministic generated inv009_armor_trader row, then show the exact item/reference/quantity through ordinary terminal/graphical previews without price, Buy/Sell, debit or item transfer (PORT_ONLY). Any open owner/quantity source gate ends the interval without code. C352/C362 remain CLOSED PARTIAL; C361 repayment/schema24 v1 continuity remains accepted."
+}

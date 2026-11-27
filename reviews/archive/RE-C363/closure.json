@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C363",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2262,
+  "review_baseline": 2265,
+  "review_budget": 2,
+  "iteration_range": [2263, 2266],
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [2263, 2264, 2265, 2266],
+  "final_interval_iteration_ids": [2266],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": [],
+  "outcomes": {
+    "2263": "partial",
+    "2264": "partial",
+    "2265": "partial",
+    "2266": "partial"
+  },
+  "canonical_reports": [
+    {"iteration": 2263, "iteration_id": "Iteration2263", "cycle_id": "RE-C363", "outcome": "partial", "body_sha256": "69a035411092116f5ff0fa533ff27e73fb7f4fb50f90746730c7a2418f2eb6af"},
+    {"iteration": 2264, "iteration_id": "Iteration2264", "cycle_id": "RE-C363", "outcome": "partial", "body_sha256": "e43ba90131a071fff21352b05fb9f76363ab0e4f85ff81c84b30f030771f5c3e"},
+    {"iteration": 2265, "iteration_id": "Iteration2265", "cycle_id": "RE-C363", "outcome": "partial", "body_sha256": "509147c8a75cfa52dc2c47bbce209586409210343ef05fc146e8d00dc93ba5c1"},
+    {"iteration": 2266, "iteration_id": "Iteration2266", "cycle_id": "RE-C363", "outcome": "partial", "body_sha256": "2810b86af2702f4abcb69e905619284284c5a6df01238e8bbb58a3358827abce"}
+  ],
+  "outcome": "PARTIAL research-only: selector-0x0e transport/mapping, MON_1_0_1 key, money-helper call order and the full 0x1404CAE8 body were retained. Existing product1138/883/786 evidence classifies 0x1404CAE8 as remove and 0x1404CD28 as add. The reached selector-0x0e subtype1 path transfers money only and does not prove an item purchase. P55 mode1 owner roles, one generated merchant row/quantity, valuation and the item-side trade action remain unbound. No purchase, owner mutation, product change, native execution or graphical acceptance.",
+  "criteria": {
+    "1": "Unmet: no source-supported ordinary P55 purchase or exact debit/item/stock refresh.",
+    "2": "Unmet: P55 mode1 stock/personal owner roles, generated item/quantity, price and item-side action are not joined.",
+    "3": "Met as a stop boundary: r4 implemented nothing after the named source gate remained open, and this review closes the attempt instead of authorizing another standalone probe.",
+    "4": "Met as research correction: add/remove semantics are reconciled from products1138/883/786; selector0x0e is not promoted to purchase proof."
+  },
+  "limits": "The 417-row P55 resource preview remains read-only. C352 and C362 remain CLOSED PARTIAL. C361 repayment/schema24 v1 continuity remains accepted PORT_ONLY. No native/captured parity, generalized commerce, sale/restock, item transfer, save-schema expansion or whole-game completion. Optimization UNMEASURED.",
+  "corrections": "The r4 statement that add/remove direction is unbound is superseded by product1138 (0x1404CAE8 subtracts/removes and deletes exhausted slots), product883 (0x1404CD28 adds/merges) and product786 (trade-specific sibling callers). 0x140484C8 adds to the second resolved container and removes from the first; P55 role names remain open. Selector0x0e reaches a MON_1_0_1 money transfer with no item key/count, so it is not purchase proof. Product941 selector2 is an interaction transport control, not an item-transfer control.",
+  "review_path": "reviews/review-RE-C363-r4.md",
+  "review_sha256": "0abc8c1576e009f2c6c6d1d3eae0da03ef3c659b215a81da7bd45cad0b29bd32",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C363/task-plan-r4.md", "sha256": "d075d1205aec5998f22c0a95c307ab088cd5245a6d2b4f07e799f6d52c546474"},
+    {"kind": "reports", "path": "reviews/archive/RE-C363/iteration-reports.md", "sha256": "2d00fc383b544195498c0f5e88e9e60bc79616a57648a1b6c1abcb68a7d6af19"}
+  ],
+  "successor": {
+    "cycle_id": "RE-C364",
+    "revision": 1,
+    "baseline_iteration": 2266,
+    "review_baseline": 2266,
+    "N": 3,
+    "type": "P55 merchant-stock producer and visible generated-quantity preview",
+    "global_milestone": "G3"
+  }
+}

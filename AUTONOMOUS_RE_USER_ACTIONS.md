@@ -2,16 +2,15 @@
 
 Сейчас помощь пользователя не требуется.
 
-**C363 r4/G3/N2 — текущая задача:** одна реальная покупка у P55 через обычный
-terminal. Start2263–2265 сохранены как partial/research-only; цикл открыт
-3/10. Review baseline2265; next2266; review by2267. Завершить полное декодирование
-helper/quote chain, явно классифицировать selector`0x0e` (покупка, продажа или
-другой transfer) и связать P55 mode1 merchant owner/item/amount/price. Только
-при полном source gate — одна ordinary buy с точным stock/funds отказом и
-identical retry. Если хотя бы один именованный join останется открытым — код
-не писать и закрыть цикл PARTIAL на следующем review. Preview417 остаётся
-read-only; C352 CLOSED PARTIAL. Native/captured parity, общий commerce и schema
-expansion не входят.
+**C364 r1/G3/N3 — текущая задача:** один реальный generated stock record для
+P55 через обычный terminal/graphical preview. C363 закрыт PARTIAL (2263–2266,
+4/10): selector`0x0e` переносит только `MON_1_0_1`, покупка не доказана.
+Связать mode1 stock/personal owner роли и один deterministic row/quantity из
+`inv009_armor_trader`; показать точный item/reference/quantity без цены,
+Buy/Sell, debit или item transfer. Если owner/quantity source gate останется
+открытым — код не писать и завершить interval review. Preview417 остаётся
+resource-only; C352/C362 CLOSED PARTIAL. Native/captured parity, общий commerce
+и schema expansion не входят.
 
 **C362 закрыт PARTIAL (PORT_ONLY, 2255–2262).** Child localized text key221 и
 реальный native P551 invocation остаются UNBOUND; долг не установлен.

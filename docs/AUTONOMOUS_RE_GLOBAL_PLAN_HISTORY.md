@@ -1,3 +1,57 @@
+# 2026-11-27 — RE-C363 final r4 review; CLOSED PARTIAL, C364 selected
+
+Four partial research-only starts/reports2263–2266, cycle4/10; final interval
+1/2. No purchase, owner mutation, product change, native execution or graphical
+acceptance. Evidence2266 SHA
+25f39bc7db3eca6a62a538474234936d54fb97151a6474434fc41840bf8b4bc7 is
+authoritative; the assignment reports validator0 failures across2594 files.
+Canonical stripped report-body SHA
+2810b86af2702f4abcb69e905619284284c5a6df01238e8bbb58a3358827abce matches
+the archived REPORTS. C361 repayment/schema24 v1 continuity remains accepted
+PORT_ONLY behavior; C352 and C362 remain CLOSED PARTIAL.
+
+C363 retained Client→host→Server selector-0x0e transport/mapping, the
+MON_1_0_1 key, money-helper call order and the full0x1404CAE8 body. The final
+review corrects the claimed direction gap: existing product1138 proves
+0x1404CAE8 subtracts/removes and deletes exhausted slots; product883 proves
+0x1404CD28 adds/merges; product786 supplies trade-specific sibling callers.
+0x140484C8 adds to its second resolved container and removes from its first;
+P55 source/target role names remain open. The reached selector-0x0e subtype1
+path transfers money only and carries no item key/count, so it is not purchase
+proof. Product941 selector2 is an interaction transport control, not an
+item-transfer control.
+
+P55 person/SEF identity and inv009_armor_trader are already bound by product1821.
+Mode1 stock/personal owner roles, one genuinely generated row/quantity,
+valuation and the item-side trade action remain UNBOUND. C352 plus C363 total
+seven research-only starts without commerce. R4 repeated add/remove work
+already present in the corpus; no eighth standalone helper/callee probe is
+authorized. Close honestly under the r4 stop condition and preserve all four
+starts/reports plus six unused ceiling starts as cycle history.
+
+C364 r1/G3/N3 selects the distinct required merchant-stock producer, not a
+renamed purchase attempt. Baseline/review baseline2266; next2267; review by
+2269/before2270. First bind P55 actor+0xC/+0x10 through creator0x14018D19 and
+dual routine0x1404B1C0 to named stock/personal containers, join SEF
+inv009_armor_trader and Client panel+0x190/maps, and select one actual row with
+a source-supported positive deterministic quantity under documented level/seed
+gates. Reuse products1138/883/786/800/921/1821/1826/2240/2241 and the existing
+inventory RNG/fill; Hero money is the positive control. Then show only that
+generated item/reference/quantity through ordinary terminal and graphical
+previews, with all other rows resource-only. No price, Buy/Sell, debit, item
+transfer, synthetic quantities or save-schema expansion. If2267 leaves the
+owner/quantity gate open, implement nothing and review early. PORT_ONLY; no
+native/captured parity, generalized commerce or whole-game claim. Optimization
+UNMEASURED; G3/G4/G5 remain PARTIAL; no user prerequisite.
+
+Review `reviews/review-RE-C363-r4.md`; closure
+`reviews/archive/RE-C363/closure.json`; reporter inputs
+`reviews/archive/RE-C363/reporter-inputs.json`; ready transition receipt, written
+last, `reviews/transitions/RE-C363-to-RE-C364.json`. Default verifies the bridge
+and transition, aligns STATE/NEXT, activates C364, then dispatches and verifies
+one C363 reporter before begin2267.
+
+
 # 2026-11-27 — RE-C362 final r8 review; CLOSED PARTIAL, C363 selected
 
 Eight partial research-only starts/reports2255–2262, cycle8/10; final interval

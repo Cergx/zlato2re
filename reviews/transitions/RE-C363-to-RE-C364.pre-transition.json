@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C363-to-RE-C364",
+  "closed_cycle": "RE-C363",
+  "next_cycle": "RE-C364",
+  "decision": "close_partial",
+  "reason": "C363 r4 left P55 mode1 owner/item/quantity/price and the item-side trade action unbound. Retained evidence 1138/883/786 already classifies 0x1404CD28 as add and 0x1404CAE8 as remove; selector 0x0e reaches a MON_1_0_1 money transfer, not an item purchase. Per the r4 stop condition, close the purchase attempt and select the distinct required merchant-stock producer.",
+  "source_files": [
+    {"path": "AUTONOMOUS_RE_TASK_PLAN.md", "sha256": "d075d1205aec5998f22c0a95c307ab088cd5245a6d2b4f07e799f6d52c546474"},
+    {"path": "AUTONOMOUS_RE_REPORTS.md", "sha256": "2d00fc383b544195498c0f5e88e9e60bc79616a57648a1b6c1abcb68a7d6af19"},
+    {"path": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "sha256": "640ed48cd9fa9b41489b3cc3440353597100b247fbf1ff304f68e8291173e51d"},
+    {"path": "AUTONOMOUS_RE_USER_ACTIONS.md", "sha256": "da9d5b4eceb69e38b7e51a2835f00fef4d4d5c171bb30cef6f8fd6364d65ac17"},
+    {"path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md", "sha256": "b70e9c47e4b10413550f7cf8690d06d35ab4807582344987ace2590623830f58"},
+    {"path": "evidence/product-iteration-2266.json", "sha256": "25f39bc7db3eca6a62a538474234936d54fb97151a6474434fc41840bf8b4bc7"},
+    {"path": "runs/iteration2266-c363/finish-body-r4.md", "sha256": "72dac9d0e9f016bce97e563921775c201aa4ec6242b0f0cf6081343351eab905"}
+  ],
+  "planned_archives": [
+    "reviews/archive/RE-C363/task-plan-r4.md",
+    "reviews/archive/RE-C363/iteration-reports.md",
+    "reviews/archive/RE-C363/closure.json"
+  ],
+  "accounting": {
+    "baseline_iteration": 2262,
+    "review_baseline": 2265,
+    "review_budget": 2,
+    "iteration_range": [2263, 2266],
+    "counted_iterations": 4,
+    "cycle_hard_max": 10,
+    "remaining_ceiling_starts": 6,
+    "outcomes": {"2263": "partial", "2264": "partial", "2265": "partial", "2266": "partial"}
+  },
+  "report_reset_after_verified_archives": true,
+  "reporter_required_after_activation": true,
+  "state_edit_by_reviewer": false,
+  "note": "Recovery record written before any owner-file replacement. Archive source bytes verbatim and verify their hashes before resetting REPORTS."
+}
