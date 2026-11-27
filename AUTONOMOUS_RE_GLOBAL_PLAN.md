@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2277 — C366 revised in cycle
+# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2278 — C366 closed partial; C367 selected
 
 ## Authority and read path
 
@@ -158,16 +158,23 @@ photo-preparation fault or identical-frame retention. Five focused tests OK
 99.190 s; pointer gate refused without input. No native/captured parity,
 installed quest, commerce, schema expansion or optimization claim.
 
-**Selected: C366 r2/G2/N1**, cycle baseline 2275, review baseline 2277;
-both partial starts 2276–2277 remain counted (2/10). Next 2278; review
-before 2279. Narrow moving-actor marker guard is implemented, but the
-exact l10_5 retarget, registration refusal/retry and P551 5077/568 are
-unverified. Two desktop refusals without input rule out further probes
-for this interval. Bind the earned C331/C332 routes and exercise the
-production callback without desktop input; report widget/pointer limits
-separately. No new planner, broader marker unlock, C365 proof work,
-native/captured claim, REPORTS reset or reporter. G2/G3/G4/G5 stay PARTIAL.
-Latest review: `reviews/review-RE-C366-r1.md`.
+C366 CLOSED PARTIAL final r2: three partial starts/reports 2276–2278
+(3/10, final interval 1/1). Narrow moving actor-to-different-actor
+marker gate landed; 2277 was r1 despite its report label. Compile and
+two terminal walk tests passed, not the Tk marker callback. Live desktop
+gate refused without input; r2 found no existing window-free callback
+seam. Exact l10_5 retarget, B registration refusal/retry and P551/568
+on B remain unverified. No native/captured parity or optimization claim.
+
+**Selected: C367 r1/G4/N3**, cycle/review baseline 2278, next 2279,
+review by 2281. Use the earned C348 P251 close to walk to a live mask
+hit on the exact palace `tg_exit_L21_2.scr` edge, then play the maintained
+P251 return. `exit-select` already takes that edge without the source
+walk; C353 supplies active-mask arrival only for cave-to-road
+`exit-go`. Require a reachable anchor and the exact landing/retry in
+the ordinary terminal before acceptance. No desktop or C366 proof rerun,
+new planner, generalized travel, installed quest or schema. G2/G4 remain
+PARTIAL. Latest review: `reviews/review-RE-C366.md`.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin

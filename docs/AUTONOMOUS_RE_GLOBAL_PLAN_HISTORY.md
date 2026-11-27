@@ -1,3 +1,31 @@
+# 2026-11-27 — RE-C366 final r2 CLOSED PARTIAL; RE-C367 selected
+
+Cycle baseline 2275, final review baseline 2277. The three partial
+starts/reports 2276–2278 count (3/10; final interval 1/1). None failed,
+interrupted or unfinished; seven unused ceiling starts do not transfer.
+The 2277 report's r2 label is wrong; the r1 plan was still in force.
+
+The product now admits a different current actor marker while moving
+to an actor and reuses the token-bound Go publisher. The source ordering,
+compile and two terminal walking tests do not verify the Tk consumer.
+Desktop safety gates refused without input; r2 found no existing
+window-free callback boundary. Exact l10_5 P756→P551 replacement,
+registration refusal/retry and P551 5077/568 with the authored state
+delta remain unverified; no native/captured parity, real pointer proof
+or optimization. G2 remains PARTIAL. No further proof-only cycle.
+
+C367 r1/G4/N3 (baseline 2278, next 2279, review by 2281) selects a
+distinct ordinary terminal action: walk the earned P251 visit to an
+actual active pixel of `tg_exit_L21_2.scr` and take the exact cave
+handoff, then play the maintained P251 return. Reuse C348's producer
+and C353's bounded mask planner and arrival contract, not desktop input.
+G4 remains PARTIAL.
+
+Review: `reviews/review-RE-C366.md`; closure:
+`reviews/archive/RE-C366/closure.json`; transition:
+`reviews/transitions/RE-C366-to-RE-C367.json`. One C366 reporter is due
+after verified activation.
+
 # 2026-11-27 — RE-C366 r1 early review; revised in-cycle to r2
 
 Two partial starts/reports 2276–2277 retained (2/10; r1 interval 2/3).

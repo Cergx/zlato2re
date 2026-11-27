@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C366-to-RE-C367",
+  "closed_cycle": "RE-C366",
+  "next_cycle": "RE-C367",
+  "closed_cycle_outcome": "partial",
+  "next_revision": 1,
+  "next_global_milestone": "G4",
+  "next_review_budget": 3,
+  "baseline_iteration": 2278,
+  "review_baseline": 2278,
+  "next_iteration": 2279,
+  "review_by_iteration": 2281,
+  "closed_cycle_iteration_range": [
+    2276,
+    2278
+  ],
+  "closed_cycle_counted_iterations": 3,
+  "closed_cycle_hard_max": 10,
+  "review_path": "reviews/review-RE-C366.md",
+  "review_sha256": "3369570232c75a339108702a1ad0146f8d40cb7279858a786b6ac5fd267b1f68",
+  "next_plan_sha256": "57c907fc11c1cacd7d8e7c186086f50dea83027bee30a671c35e6bdc2550db20",
+  "global_plan_sha256": "50ae68cfb8943f86ca5a649733d5a2341b1a410d23296489dc903e549bea0b98",
+  "user_actions_sha256": "3d68d7629a79b6abe59e21837734e727f49a60e380a30aa873b596367cb1e2e5",
+  "reports_sha256": "02b8bdce59e35f9fee929edeb93a68c22dd7543eba8a541cb0cd9086ef5a093b",
+  "closure_path": "reviews/archive/RE-C366/closure.json",
+  "closure_sha256": "844a63a3c14bd2ce2c5a2f6c47f2d95353ac29260011fb76bc32100613c7292e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C366/task-plan-r2.md",
+      "sha256": "a9ee371c3fc800e43c39cef7709ee12c71caf3dee541532a9f4208accf759bbf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C366/iteration-reports.md",
+      "sha256": "bb4ed068d1a88dabf2d0b384e701cad772271bee844af8d90175900ab5b65e9f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C366/closure.json",
+      "sha256": "844a63a3c14bd2ce2c5a2f6c47f2d95353ac29260011fb76bc32100613c7292e"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "bd22dc0c8f65a6a0e9f82f61b53d706809bc25f78876fdca3dba8c2760002ce9",
+  "reporter_input_path": "reviews/archive/RE-C366/reporter-inputs.json",
+  "reporter_input_sha256": "4df1f247eaa3e34a469fa4a654342faa641770a9b59b013e9432f6b64ba6f211",
+  "recovery_path": "reviews/transitions/RE-C366-to-RE-C367.pre-transition.json",
+  "recovery_sha256": "89beaf50110c99be2da0e9eea44f4f6f98a6989e32375c6f13666fd794bd343b",
+  "report_reset": true,
+  "reporter_required": true,
+  "parent_required": "Verify specialist bridge execution and bind actual run ID. Verify transition, align STATE, activate, then verify and acknowledge one C366 reporter using a fresh parent-clock recorded_utc before begin 2279. Re-read STOP/owner/workflow gates.",
+  "recommended_state_alignment": "Keep Iteration: 2278, mode, STOP, ownership, roles, searchable STATE history and all C366 starts. Record C366 final r2 CLOSED PARTIAL: narrowed marker guard landed; exact l10_5 P756→P551 retarget, B registration refusal/retry and P551 reply 568 on that route remain unverified. 2277 was r1. Desktop refused without input; no existing window-free callback seam. Sole Current NEXT: RE-C367 r1/G4/N3 — next 2279, review by 2281: walk the earned P251 palace visit through a live tg_exit_L21_2.scr mask hit into the cave, then play the maintained P251 return (PORT_ONLY, background terminal)."
+}
