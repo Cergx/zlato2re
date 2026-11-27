@@ -85,5 +85,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C362",
+    "reason": "C362 r4 partial: tab-1 root/city-tail admission decoded, but ordered child append and native +0x10 bitmap selector allocation remain unbound; temporary diagnostic product edits restored to HEAD. Request decision on selector recovery or honest partial closure.",
+    "agent_id": null
+  }
 }

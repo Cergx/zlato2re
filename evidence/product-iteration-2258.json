@@ -1,0 +1,38 @@
+{
+ "iteration": 2258,
+ "cycle_id": "RE-C362",
+ "revision": 4,
+ "recorded_utc": "2026-11-27T06:55:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2258
+ },
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "outcome": "Journal tab-1 root admission, city tail word and bitmap-index consumption were decoded from Client.dll, but native root/child +0x10 allocation and ordered existing-key child membership remain unbound. No quest install, checkpoint extension or journal row was published; both temporarily modified product files were restored to pre-r4 HEAD.",
+ "product_change": false,
+ "inputs": {
+  "review_transition": {"path": "reviews/transitions/RE-C362-r3-to-r4.json", "sha256": "870363ea7572f1a659e7ed39cfd2b24559eb03ee2810c6cfc68f7796587b32ee"},
+  "client_receiver_evidence": {"path": "evidence/product-iteration-876.json", "sha256": "a97c30308bf96cb3b2542ee30a2ca47f7422e9ffd0b9a06b10ccb53c8c3a5eeb"},
+  "module_inventory": {"path": "evidence/inventory.json", "sha256": "062bb84f642944a5f23c15e10b09a294cf9becbb7daf0eba40e159d433e182c5"},
+  "probe_artifact": {"path": "runs/iteration2258-c362/probe-tab1-selector.txt", "sha256": "bce802dfdff22c228e2fecfec563294f9bf6233276f7d8c95639b79b6765bb00"}
+ },
+ "consumer_findings": {
+  "tab1_gate": "FUN_1207f5cc requires record dword3 (+0x0C)==0 and consumes dword21 (+0x54) as the city tail word; this is the consumer for RS_QuestEnable-style roots, not tab 0's flag_word!=0 path.",
+  "host_decoder": "GoldenLand.exe 0x411a42-0x411a81 packs bit30 into +0x0C and bits22..29 into +0x10; the bit30=0 branch at 0x411b50 reads one extra stream word into +0x54 and skips +0x14..+0x44 date fields.",
+  "receiver": "FUN_120806bc new-key path copies all 0x58 bytes and consumes record +0x10 as the bitmap index at 0x12080b12/0x12080bae/0x12080bb4.",
+  "root_admission": "PROVED: a new key with +0x0C==0 and +0x54=0 is inserted in the tab-1 backing map and bitmap.",
+  "ordered_child": "UNBOUND: the ordered P551 batch delivers root first and child second via the existing-key branch at 0x1208083d; that append path's membership and localized text selection were not decoded here.",
+  "selector_allocation": "UNBOUND: native root/child +0x10 bitmap index allocation was not recovered. Synthetic 0/None must not be installed or persisted."
+ },
+ "decision_gate": "TASK_PLAN step2/4 stop condition remains active: a projected visible field still depends on an unbound selector. No quest registration, journey Journal row, schema24 v2, native parity or whole-game completion is claimed.",
+ "reverts": {
+  "product_files": ["replay/quest_registration.py", "replay/placed_terminal.py"],
+  "verify": "post-restore `git diff --exit-code -- replay/quest_registration.py replay/placed_terminal.py` exit 0; focused tests tests.test_quest_registration + tests.test_quest_progress: 15 tests OK after restore"
+ },
+ "tests": {
+  "evidence_validation": "python tools/validate_evidence.py failures: 0 (final tree, 2586 evidence files)",
+  "product_tests": "not applicable; no retained product change"
+ },
+ "limits": [
+  "Static read-only Client/host disassembly and local diagnostic projection only. No native/captured parity, quest install, schema extension, graphical Journal acceptance or whole-game completion. Optimization UNMEASURED."
+ ]
+}

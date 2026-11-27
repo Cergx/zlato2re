@@ -35,3 +35,27 @@ The observed stage pending record contains non-zero tail dwords 17/18 that are n
 
 Per the r3 gate, no quest registration, journal row, schema24 v2, graphical install or product change was made. Early review is requested for the next bounded source/runtime route.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2258, "iteration_id": "Iteration2258", "cycle_id": "RE-C362", "started_utc": "2026-11-27T06:30:28.211909+00:00"} -->
+
+<!-- re-report {"iteration": 2258, "iteration_id": "Iteration2258", "cycle_id": "RE-C362", "outcome": "partial", "body_sha256": "185361a7678a2fa1b10f4cc2d1afea2e077bad9027ca7080141e2ac00e104ae5"} -->
+# RE-C362 r4 — research-only partial
+
+Decoded the Journal tab-1 consumer chain in authoritative Client.dll
+(`fbf213b4…`). `FUN_1207f5cc` requires record `+0x0C == 0` and consumes
+`+0x54` as the city tail word; `FUN_120806bc` consumes `+0x10` as the
+tab-1 bitmap index. A new-key insertion path admits a root with those
+fields. The ordered P551 batch instead delivers root first and child
+second through the existing-key append path at `0x1208083d`, whose
+membership and localized text selection remain undecoded. Native root
+and child `+0x10` allocation is unbound, so no synthetic selector may be
+installed or persisted.
+
+A temporary diagnostic projection was built to test the route and then
+fully reverted. `replay/quest_registration.py` and `replay/placed_terminal.py`
+match pre-r4 HEAD exactly; focused quest tests pass (15 OK). No quest
+registration, Journey Journal row, schema24 v2, native parity or
+graphical acceptance is claimed. Evidence: `evidence/product-iteration-2258.json`,
+validator failures 0. Request an early strategist decision on the
+bounded selector route or an honest partial/blocked closure.
+<!-- /re-report -->
