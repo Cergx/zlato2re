@@ -50,3 +50,9 @@ PORT_ONLY codec proof; no native parity or optimization claim.
 <!-- re-report {"iteration": 2290, "iteration_id": "Iteration2290", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "d744480a33361f475cd415010b5c5cab9f22188e4e70025a55def9f2bde93f5a"} -->
 RE-C369 r2 closes the N interval with schema25 installed and tested: the earned post-7651 capital boundary round-trips to 2333 bytes, and a reordered P251 request pair is refused on decode. Three focused tests OK in 15.922s. Ordinary Save/Load/resume and the authored next-reply acceptance remain pending. PORT_ONLY; review at N.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2291, "iteration_id": "Iteration2291", "cycle_id": "RE-C369", "started_utc": "2026-11-27T23:39:21.814913+00:00"} -->
+
+<!-- re-report {"iteration": 2291, "iteration_id": "Iteration2291", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "d276fa9e8a3d512401ce17521699d8687427e675f3001d673a3eb64d10648f85"} -->
+RE-C369 r3 bound the schema25 wiring anchors: `PlacedSession._checkpoint_profile` palace-cave branch, `PlacedTerminalSession` palace-cave save/load methods, terminal save/load dispatch, and argv resume profile enumeration. Schema25 is not yet admitted by any ordinary entry point; Save/Load/resume remains refused. No product change. PORT_ONLY research; review at 2293.
+<!-- /re-report -->

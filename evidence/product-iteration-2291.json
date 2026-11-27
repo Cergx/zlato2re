@@ -1,0 +1,11 @@
+{
+  "iteration": 2291,
+  "cycle_id": "RE-C369",
+  "revision": 3,
+  "recorded_utc": "2026-11-27T23:44:00Z",
+  "state_integrity": {"recorded_at_iteration": 2291},
+  "status": "RESEARCH_ONLY_WIRING_ANCHORS_BOUND",
+  "outcome": "partial",
+  "observation": "Bound the three ordinary entry points for schema25: `PlacedSession._checkpoint_profile` selects `palace_cave` at replay/placed_session.py:1146; `PlacedTerminalSession.walk_save_palace_cave_position` / `walk_load_palace_cave_position` at replay/placed_terminal.py:2326/2384 form the save/load pattern; terminal `save` dispatch at :3666, `load` dispatch at :3765, and argv resume startup at :4258 enumerate walker profiles. Schema25 is not yet included in any of these, so ordinary Save/Load/resume remains refused. No product change this start.",
+  "limits": ["PORT_ONLY research; no consumer proof, native parity or optimization claim."]
+}
