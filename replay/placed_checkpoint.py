@@ -3899,6 +3899,184 @@ def save_palace_cave_walk_checkpoint(path, identity, committed, owner, walker,
     return _atomic_write(path, payload)
 
 
+# A closed Commander boundary after the earned reply 7651.  Schema23 cannot
+# carry this state: it binds the cave entry, Colonel2 and Restart-lattice XY.
+COMMANDER_CLOSE_SCHEMA = 25
+COMMANDER_CLOSE_PROFILE = (
+    'calculated-placed-commander-close-request-walk-v1')
+COMMANDER_COMMITTED = {
+    'L06_MarvCapital_s1_GetAmulet': 41.0,
+    'L12_Colonel_povtor': 1.0,
+    'L13_female1_povtor': 1.0,
+}
+COMMANDER_CLOSE_ENTRY = {
+    'name': 'L10_1_e_L10_5', 'x': 14, 'y': 142, 'direction': 6,
+    'source_level': 'l10_5', 'script_name': 'tg_exit_L10_1.scr',
+    'target_level': 'L10_1'}
+COMMANDER_CLOSE_DESTINATION = {'level': 'l10_1', 'target': [14, 142]}
+COMMANDER_CLOSE_WALKER = {
+    'start': [2400, 1125], 'x': 2454, 'y': 1186, 'step': 12}
+
+
+def commander_close_committed_block(committed):
+    block = _owner_committed_block(committed)
+    if block != COMMANDER_COMMITTED:
+        raise PlacedCheckpointError(
+            'commander close committed state is not the exact post-7651 map')
+    return block
+
+
+def commander_close_state(committed, owner, ledger, requests):
+    block = commander_close_committed_block(committed)
+    rows = _palace_cave_requests_block(requests)
+    _paid_l10_pair(owner, ledger)
+    return block, rows, dict(ledger or {})
+
+
+def _commander_close_identity_block(identity):
+    block = _journey_identity_block(identity)
+    entry = dict(block['entry_point'])
+    if (entry.get('target_level', '').casefold() != 'l10_1'
+            or entry.get('source_level', '').casefold() != 'l10_5'
+            or entry.get('script_name') != 'tg_exit_L10_1.scr'
+            or entry.get('name') != 'L10_1_e_L10_5'
+            or entry.get('x') != 14 or entry.get('y') != 142
+            or entry.get('direction') != 6
+            or block.get('level', '').casefold() != 'l10_1'
+            or block.get('target') != [14, 142]):
+        raise PlacedCheckpointError(
+            'commander close identity is not the reached capital entry')
+    entry['target_level'] = 'L10_1'
+    block['entry_point'] = entry
+    return block
+
+
+def _commander_close_walker_block(walker):
+    if not isinstance(walker, dict):
+        raise PlacedCheckpointError('commander close walker must be an object')
+    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    if (str(walker['level']).casefold() != 'l10_1'
+            or list(walker['target']) != [14, 142]
+            or list(walker['start']) != COMMANDER_CLOSE_WALKER['start']
+            or _u32(walker['x'], 'walker x') != COMMANDER_CLOSE_WALKER['x']
+            or _u32(walker['y'], 'walker y') != COMMANDER_CLOSE_WALKER['y']
+            or _u32(walker['step'], 'walker step') != 12):
+        raise PlacedCheckpointError(
+            'commander close walker is not the earned post-7651 boundary')
+    return dict(COMMANDER_CLOSE_DESTINATION,
+                start=list(COMMANDER_CLOSE_WALKER['start']),
+                x=COMMANDER_CLOSE_WALKER['x'],
+                y=COMMANDER_CLOSE_WALKER['y'], step=12)
+
+
+def _commander_close_origin_block(origin):
+    block = _journey_walk_origin_block(origin, L10_5_ORIGIN)
+    if block['level'].casefold() != 'l10_1' or block['target'] != [210, 125]:
+        raise PlacedCheckpointError(
+            'commander close origin is not the Commander l10_1 start')
+    return block
+
+
+def encode_commander_close_checkpoint(
+        identity, committed, owner, walker, origin, requests, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak,
+        script_owners=None):
+    script_owners = _script_owners_block(script_owners or {}, sdb_pak)
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('committed overrides must be an object')
+    block, request_block, script_owners = commander_close_state(
+        committed, owner, script_owners, requests)
+    document = {
+        'schema': COMMANDER_CLOSE_SCHEMA,
+        'profile': COMMANDER_CLOSE_PROFILE,
+        'boundary': 'closed',
+        'identity': _commander_close_identity_block(identity),
+        'origin': _commander_close_origin_block(origin),
+        'committed': block,
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': script_owners,
+        'requests': request_block,
+        'walker': _commander_close_walker_block(walker),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_commander_close_identity(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'walker'), 'checkpoint')
+    if (document['schema'] != COMMANDER_CLOSE_SCHEMA
+            or document['profile'] != COMMANDER_CLOSE_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a commander close request document')
+    return {'identity': _commander_close_identity_block(document['identity']),
+            'origin': _commander_close_origin_block(document['origin']),
+            'walker': _commander_close_walker_block(document['walker'])}
+
+
+def decode_commander_close_checkpoint(
+        payload, expected_identity, resource_blobs, expected_session,
+        evaluation_digest, items_pak, sdb_pak):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'walker'), 'checkpoint')
+    if (document['schema'] != COMMANDER_CLOSE_SCHEMA
+            or document['profile'] != COMMANDER_CLOSE_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a commander close request document')
+    if document['identity'] != _commander_close_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'commander close identity does not match the earned capital entry')
+    _commander_close_origin_block(document['origin'])
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'commander close evaluation snapshot does not match packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'commander close resource identity does not match configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'commander close session %r does not match' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'commander close session %r does not match' % key)
+    committed = _owner_committed_block(document['committed'])
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    script_owners = _decode_script_owners_block(
+        document['script_owners'], sdb_pak)
+    committed, requests, script_owners = commander_close_state(
+        committed, owner, script_owners, document['requests'])
+    walker = _commander_close_walker_block(document['walker'])
+    origin = _commander_close_origin_block(document['origin'])
+    return committed, owner, script_owners, requests, walker, origin
+
+
+def save_commander_close_checkpoint(
+        path, identity, committed, owner, walker, origin, requests,
+        resource_blobs, session_values, evaluation_digest, items_pak, sdb_pak,
+        script_owners=None):
+    path = resolve_path(path)
+    payload = encode_commander_close_checkpoint(
+        identity, committed, owner, walker, origin, requests, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak,
+        script_owners=script_owners)
+    return _atomic_write(path, payload)
+
 # A closed, nonwalking repaid P552 visit at l10_2.  Neither schema5 (no
 # ordered requests) nor schema9 (no paid owner/ledger/entry) can carry this
 # state, so it has one exact bounded profile shared by writer and readers.

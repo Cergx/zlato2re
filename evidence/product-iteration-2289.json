@@ -1,0 +1,14 @@
+{
+  "iteration": 2289,
+  "cycle_id": "RE-C369",
+  "revision": 2,
+  "recorded_utc": "2026-11-27T23:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2289},
+  "status": "IMPLEMENTED_BOUNDED_CODEC",
+  "outcome": "partial",
+  "implementation": {
+    "product": "Added schema25 `calculated-placed-commander-close-request-walk-v1` codec in replay/placed_checkpoint.py: exact post-7651 committed map {L06=41, Colonel=1, female1=1}, capital entry L10_1_e_L10_5 (14,142,6), walker (2454,1186) from start (2400,1125) with no lattice relaxation beyond this exact boundary, ordered P251 requests, paid-owner and resource validators. Ordinary Save/Load/resume wiring not yet added.",
+    "tests": "tests/test_commander_close_checkpoint.py round-trips the earned CLI-equivalent state to 2333 bytes and refuses a reordered request pair; with the closest C368 CLI consumer: 3 tests OK in 15.922s."
+  },
+  "limits": ["PORT_ONLY codec proof; no Save/Load/resume, native parity or optimization claim."]
+}

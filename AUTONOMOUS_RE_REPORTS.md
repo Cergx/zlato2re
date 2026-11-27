@@ -36,3 +36,11 @@ RE-C369 r2 read the schema23 palace-cave codec and isolated the post-7651 delta:
 
 PORT_ONLY terminal; no native parity, desktop input or optimization claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2289, "iteration_id": "Iteration2289", "cycle_id": "RE-C369", "started_utc": "2026-11-27T23:21:36.833097+00:00"} -->
+
+<!-- re-report {"iteration": 2289, "iteration_id": "Iteration2289", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "bd139125c0ace502ad41d5f35c0bb4b683ee05e3808bc59c5c16d231ec2863b6"} -->
+RE-C369 r2 added schema25 `calculated-placed-commander-close-request-walk-v1` in replay/placed_checkpoint.py. It admits only the earned post-7651 boundary: capital entry L10_1_e_L10_5 (14,142,6), walker (2454,1186) from start (2400,1125), Colonel1/female1 1/L06=41, ordered P251 requests and paid owner/resource fingerprints. The new test round-trips the earned state to 2333 bytes and refuses a reordered request pair; with the closest C368 CLI consumer, 3 tests OK in 15.922s. Ordinary Save/Load/resume wiring is not yet added.
+
+PORT_ONLY codec proof; no native parity or optimization claim.
+<!-- /re-report -->
