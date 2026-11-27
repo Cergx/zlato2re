@@ -1,3 +1,34 @@
+# 2026-11-28 — RE-C368 final r1 CLOSED PARTIAL; RE-C369 selected
+
+Cycle/review baseline 2281. Three canonical partial starts/reports
+2282–2284 (3/10, interval 3/3); none failed, interrupted or unfinished.
+The reports' r2/r3 labels do not denote plan revisions.
+
+Ordinary paid2 `--walk` earns P251, then walks palace→cave→road→capital
+through three `exit-go` legs at `(414,1648)`, `(1122,3130)` and
+`(1134,1180)` after 158/251/114 steps, each `mask=hit`; four total
+handoff publications include the earlier palace entrance. The same child
+plays Commander 7649/7651 and closes with Colonel1/P5511/L06=41, Hero
+`532×1 + 812×995`, sole P543 MON5 and the ordered P251 request pair.
+The road fault is reached at the method boundary: stopped XY and
+owner/requests retained, zero additional steps on the same-operation
+retry. No reached ordinary road refusal, full pre-return progress
+comparison or distinct capital-center sample. Four focused tests OK in
+20.844 s as recorded, not a benchmark. PORT_ONLY; no native/captured
+parity, desktop input or installed quest. G4 remains PARTIAL.
+
+C369 r1/G5/N3 (baseline 2284, first 2285, review by 2287) targets a new
+durable Commander close after the earned P251 walking return. Schema22
+omits these requests and schema23 is cave-bound. Earn the exact close,
+Save in the ordinary CLI, restore held and fresh from the produced bytes
+and play an authored continuation without losing the paid pair or the
+ordered P251 requests. G5 remains PARTIAL.
+
+Review: `reviews/review-RE-C368.md`; closure:
+`reviews/archive/RE-C368/closure.json`; transition:
+`reviews/transitions/RE-C368-to-RE-C369.json`. One C368 reporter is due
+after verified activation.
+
 # 2026-11-28 — RE-C367 final r1 CLOSED PARTIAL; RE-C368 selected
 
 Cycle/review baseline 2278. Three canonical partial starts/reports

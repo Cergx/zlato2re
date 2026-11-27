@@ -1,73 +1,76 @@
-<!-- re-plan {"cycle_id":"RE-C368","revision":1,"status":"active","type":"Walk the earned palace-origin cave return through both live exits to the Commander","global_milestone":"G4","baseline_iteration":2281,"review_baseline":2281,"N":3,"latest_review":"reviews/review-RE-C367.md"} -->
-# RE-C368 r1 — Walk from the palace-origin cave to the capital Commander
+<!-- re-plan {"cycle_id":"RE-C369","revision":1,"status":"active","type":"Persist the earned request-bearing Commander close in the walking terminal","global_milestone":"G5","baseline_iteration":2284,"review_baseline":2284,"N":3,"latest_review":"reviews/review-RE-C368.md"} -->
+# RE-C369 r1 — Save and resume the Commander close after the palace return
 
 ## Outcome and accounting
 
-Leave the earned palace-origin `l21_2` visit on foot, walk the road
-`l10_5` to its live capital exit, and play the Commander in `l10_1`.
-The existing return uses a supplied mask point on the road. The generic
-`exit-go` path gates on the stored source cell, not an active mask read.
-The new outcome is a continuous walking return without either supplied
-exit point or a direct travel command between cave arrival and Commander.
+Make the ordinary `--walk` player able to save at the reached position
+after earning P251 progress, walking the cave and road exits and closing
+Commander reply 7651, then resume and play from it with the two P251 requests, paid
+ownership and Commander phase intact. Schema22 admits only Colonel/P551
+and no requests; schema23 carries the pair at the palace-origin cave,
+not the capital. This is a new durable play state, not another C368
+travel proof or a general checkpoint format.
 
-Cycle/review baseline 2281; N3. First 2282, review by 2284 before 2285.
-Default verifies and activates the C367 close, acknowledges its reporter,
-aligns STATE and passes live STOP/owner/workflow gates before
-`python tools/re_workflow.py begin --iteration 2282`.
+Cycle/review baseline 2284; N3. First 2285; review by 2287, before 2288.
+Default verifies the C368 close, aligns STATE, activates it, acknowledges
+its reporter and passes live STOP/owner/workflow gates before
+`python tools/re_workflow.py begin --iteration 2285`.
 
 ## Dependent route
 
-1. Reuse the C367 paid2/P251 producer in `tests/test_palace_walk.py` and
-   its live palace exit. Continue from the actual `L21_2_e_L10_2_1`
-   arrival. Reuse C353's existing `exit-go tg_exit_L10_5.scr` on the
-   cave-to-road leg; its retained path and Commander reply are controls,
-   not substitutions for the uninterrupted ordinary run. From the
-   resulting road walker bind the exact packaged `tg_exit_L10_1.scr` row,
-   active domain, stored-cell baseline and clear `L10_1_e_L10_5` entry
-   (14,142). C332/C336 and C353's `exit-select` are positive edge controls,
-   not proof that the road walker reaches an active lattice point.
-2. If the joined route supports it, reuse the existing bounded
-   active-anchor planner, arrival read and staged handoff for just the
-   road-to-capital edge. Do not modify admission, footprint, collision
-   or search limits to make the point reachable. If the stored cell is
-   already active it still needs a live `hit` before committing travel.
-   At a reached inactive or unreadable arrival, verify ordinary
-   refusal/no handoff at the real stopped position; restore the real
-   read and retry the identical road command without walking again.
-3. Drive the ordinary `--walk` line consumer from the paid2/P251
-   producer through both return `exit-go` commands and from the staged
-   capital landing to the Commander. Use focused edge and caller checks.
-   Merging diagnosis, implementation and consumer acceptance in one
-   start is fine when all prerequisites are satisfied.
+1. Reuse `test_c368_continuous_live_exit_go_to_commander_cli` in
+   `tests/test_palace_walk.py`: pinned paid2 → earned P251 request branch
+   → three real `exit-go` legs → offered 7651. From that actual close,
+   identify the reached ordinary Save guard and the live Commander
+   identity, XY and carried state; record a fresh-path pre-change
+   attempt. C342 paid1's 7644/7645 is the positive control for the
+   next offer, not proof with P251 progress present.
+2. Reuse the exact Commander geometry/identity and staged install from
+   schema22, and schema23's ordered-request and provenance validators.
+   Use the existing bounded versioned checkpoint mechanism to admit
+   only the observed post-7651 state. Keep schema22/23 identities,
+   accepted populations and document contracts unchanged. Wire the
+   ordinary walking Save, held Load and argv resume together; validate
+   resource provenance, paid owner/ledger, complete scalar map,
+   ordered requests, Restart origin and clear XY before installation.
+3. In the real walking line consumer, write the earned state to a
+   fresh path, change walker XY using legal movement, refuse a document
+   with the request pair reordered, and load the valid file on the
+   same child. A distinct OS process must resume from those exact
+   writer bytes. Both readers then open the live Commander and play
+   the supported authored next reply. Combine dependent milestones
+   when the prerequisites and consumer fit in one start.
 
 ## Observable acceptance
 
-- On each return leg actual player movement reaches a live active
-  mask pixel checked at the same XY, with one handoff each. Cave lands
-  at `L10_5_e_L21_2`; road lands at `L10_1_e_L10_5` `(14,142)`
-  and clear Player `(174,1282)`. No `exit-select`, direct `travel`,
-  staged cave checkpoint, coordinate setup or injected progress on the
-  return leg.
-- The road's reached arrival refusal names the retained XY and has no
-  handoff output or level/entry/page/progress change beyond the preceding
-  walk. Sample the same receiver immediately; restore the read and retry
-  from that receiver with zero extra steps and one handoff. Distinguish
-  an early planning error from an arrival refusal.
-- In capital, reach the offered Commander 7649/7651 and consume 7651.
-  Compare against the earned pre-return state: only authored Colonel
-  2→1 changes; P551 and `L06=41`, owner `532×1 + 812×995`, P543 MON5,
-  the exact ordered P251 request pair and paid2 bytes remain unchanged.
+- Save from the closed 7651 boundary, not an injected snapshot or a
+  prebuilt success file. The document binds exact `L10_1_e_L10_5`
+  and reached XY, `L06=41`, Colonel1, P5511, Hero `532×1 + 812×995`,
+  sole P543 `MON_1_0_1=5`, and ordered StageEnable(`never`,`never_8`)
+  then StageComplete(`never`,`never_7`). The named output and actual
+  bytes agree; paid2 input bytes remain unchanged.
+- Refuse a schema-shaped reordered pair through ordinary Load after
+  moving to a different XY. The same child retains geometry, closed
+  page, progress, paid state and adopted path; no success publication.
+  Then valid Load restores the saved XY and exact boundary. Distinct
+  ordinary `--walk --resume-checkpoint` restores the same snapshot
+  before opening the Commander. No file rewrite on load or refusal.
+- Each restored continuation opens the actual next offer and consumes
+  the corresponding reply (expected 7644/7645, Colonel1→2; bind it in
+  this state). Compare installed state before and after the reply:
+  only the authored change, no second debit, grant or extra request.
+  Run focused new and directly affected schema22/23 reader/writer checks.
 
 ## Boundaries and review
 
-Calculated PORT_ONLY terminal action. No native/captured parity, desktop
-input, new checkpoint/schema, generalized exit-policy change, journal
-install, commerce or Vega. Keep C367, C353 and C348 closure limits as
-historical facts. Optimization unmeasured; no broad suite or benchmark.
-No new user prerequisite; live STOP, ownership and protected-root rules
-apply. If bounded planning/read fails without an in-plan alternative,
-record the first missing join and retain the explicit point-selected
-return rather than proving a route by staging the destination.
+Background ordinary terminal, calculated PORT_ONLY. No graphical,
+native/captured, generic save, quest/Diary installation, commerce,
+Vega or optimization claim. No need to persist transient page history.
+Use fresh project-local outputs; do not overwrite pinned fixtures.
+No new user prerequisite; live STOP, ownership and protected-root
+rules remain. If the exact earned state or authored continuation
+cannot be bound after an in-plan pivot, record the first missing join
+and review without weakening old profiles or staging a success.
 Review at N or earlier under normal workflow rules.
 
-Latest review: `reviews/review-RE-C367.md`.
+Latest review: `reviews/review-RE-C368.md`.

@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2281 — C367 closed partial; C368 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2284 — C368 closed partial; C369 selected
 
 ## Authority and read path
 
@@ -176,13 +176,25 @@ were method-level; ordinary refusal publication, exact handoff count
 and the full original progress comparison were not established.
 PORT_ONLY; no native/captured parity, desktop input or optimization.
 
-**Selected: C368 r1/G4/N3**, cycle/review baseline 2281, first 2282,
-review by 2284. Walk the earned palace-origin cave→road→capital return
-with both live masks and no supplied exit coordinates on that leg.
-Reuse C353's cave walk and the C348 road edge; bind and implement the
-road's live arrival gate, then play Commander 7649/7651 with earned P251
-and paid state retained. G4 remains PARTIAL; no new schema, installed
-quest, Vega, P55 or native claim. Latest review: `reviews/review-RE-C367.md`.
+C368 CLOSED PARTIAL final r1/G4: three canonical partial starts/reports
+2282–2284 (3/10, interval 3/3), not three revisions. Ordinary walking CLI
+earns P251 progress, walks palace→cave→road→capital in 158/251/114 steps
+with a live mask hit on each leg and four total handoff publications,
+and closes Commander 7651 with Colonel1, P5511, L06=41, paid owner/ledger
+and ordered requests. The road-read fault reaches `(1134,1180)` and
+retries with zero more steps at the method boundary only; full ordinary
+refusal and pre-return preservation pairs are unproved. Four focused
+tests OK in 20.844 s as recorded, not a benchmark. PORT_ONLY; G4 remains
+PARTIAL. No native/captured parity or new desktop work.
+
+**Selected: C369 r1/G5/N3**, cycle/review baseline 2284, first 2285,
+review by 2287. The request-bearing Commander close cannot use schema22
+(no requests, only Colonel/P551) or schema23 (cave identity, Colonel2).
+Persist the actual earned close in the ordinary walking CLI, restore
+at the reached XY via held and independent readers, and play the next
+offered reply with the paid pair and P251 requests retained. G5 remains
+PARTIAL. P55 stock, Vega, native parity and quest install are out of scope.
+Latest review: `reviews/review-RE-C368.md`.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin

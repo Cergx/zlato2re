@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C368",
+  "active_cycle": "RE-C369",
   "last_transition": {
-    "id": "RE-C367-to-RE-C368",
-    "receipt": "reviews/transitions/RE-C367-to-RE-C368.json"
+    "id": "RE-C368-to-RE-C369",
+    "receipt": "reviews/transitions/RE-C368-to-RE-C369.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -16,29 +16,32 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C367",
+    "cycle_id": "RE-C368",
     "revision": 1,
-    "review_path": "reviews/review-RE-C367.md",
-    "receipt": "reviews/transitions/RE-C367-to-RE-C368.json",
-    "disposition": "reviews/archive/RE-C367/closure.json",
+    "review_path": "reviews/review-RE-C368.md",
+    "receipt": "reviews/transitions/RE-C368-to-RE-C369.json",
+    "disposition": "reviews/archive/RE-C368/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261127T203602Z-c99019f2",
+    "agent_id": "20261127T225759Z-76194b0c",
     "decision": "close_partial",
     "authorized": {
-      "next_cycle": "RE-C368",
+      "next_cycle": "RE-C369",
       "revision": 1,
       "review_budget": 3,
-      "review_baseline": 2281,
+      "review_baseline": 2284,
       "cycle_hard_max": 10,
-      "starts_preserved": [
-        2279,
-        2280,
-        2281
-      ]
+      "starts_preserved": [2282, 2283, 2284]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C368",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C368-to-RE-C369.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C362",
@@ -93,10 +96,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C368",
-    "reason": "C368 N=3 interval complete: continuous live-mask return to Commander, road fault/retry and exact CLI handoff counts accepted PORT_ONLY. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }
