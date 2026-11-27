@@ -1,0 +1,24 @@
+{
+ "iteration": 2264,
+ "cycle_id": "RE-C363",
+ "revision": 2,
+ "recorded_utc": "2026-11-27T08:35:00Z",
+ "state_integrity": {"recorded_at_iteration": 2264},
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "outcome": "Regenerated x86 disassembly for the reviewer-named settlement chain: Client 0x1206dbb0, host 0x40fee4/0x4167fb and Server 0x140294A0. Full mode1 merchant-stock identity and the selector-0x0e debit/transfer contract remain unbound; no purchase implementation or product change.",
+ "product_change": false,
+ "inputs": {
+  "review_transition": {"path": "reviews/transitions/RE-C363-r1-to-r2.json", "sha256": "b59fcac8a42dc5049369ac9270820d18a3a36dac7096cbadc9211c6028bd6080"},
+  "settlement_probe": {"path": "runs/iteration2264-c363/probe-settlement.txt", "sha256": "83cdcdc11e81d91b3355c9713c19a20b4e64a0efcc1bf7a4c8706b5948551efa"},
+  "r1_evidence": {"path": "evidence/product-iteration-2263.json", "sha256": "2a057c1f085d3c3063d4c1de64a4b61f1ec69177e7d8c3c935d6b69a4cef309a"},
+  "selector_table": {"path": "runs/iteration2264-c363/probe-selector0e.txt", "sha256": "9507b1bf7a4d4180bcf1fde5a14c42fa78169a3e658196ba7b2d582fef71f73f"}
+ },
+"findings": {
+  "client": "0x1206dbb0 reads offer/balance state; 0x1206dc4d..0x1206dc52 packs (balance,0,1,0x0e). Host 0x40FF2B..0x40FF8E serializes selector and three fields; Server 0x140294A0 reads selector at [ebp+0xC], params at +0x10/+0x14/+0x18; 0x140299DA forwards subtype=1 and quantity=balance.",
+  "settlement": "Matched controls: .data1 VA 0x1408F834 -> 0x140299DA -> handler 0x1402F0A8. Subtype 1 at 0x1402F331..0x1402F43A touches actor inventories +0x4E8/+0x4E4 and calls 0x140484C8 for positive balance.",
+  "unbound": "Exact helper/owner effects of 0x140484C8/0x14048518, and mode1 merchant-stock identity/item/quantity/price."
+ },
+ "decision_gate": "Stop before purchase code per r2 task plan; request strategist decision.",
+ "tests": {"evidence_validation": "python tools/validate_evidence.py failures: 0", "product_tests": "not applicable; no product change"},
+ "limits": ["Static x86 disassembly and retained evidence only. No native execution, purchase or graphical acceptance. Optimization UNMEASURED."]
+}

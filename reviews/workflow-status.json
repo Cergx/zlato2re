@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C363",
+    "reason": "C363 r2 partial: selector-0x0e mapping closed (subtype=1, quantity=balance); exact helper/owner effects of 0x140484C8/0x14048518 and mode1 merchant-stock identity unbound. Decision requested before purchase code.",
+    "agent_id": null
+  }
 }

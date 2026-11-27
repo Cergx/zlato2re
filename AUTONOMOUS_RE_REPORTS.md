@@ -23,3 +23,24 @@ product change was attempted. Evidence: `evidence/product-iteration-2263.json`,
 validator failures 0. Request an early strategist decision on a bounded route
 or honest closure.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2264, "iteration_id": "Iteration2264", "cycle_id": "RE-C363", "started_utc": "2026-11-27T08:29:01.079150+00:00"} -->
+
+<!-- re-report {"iteration": 2264, "iteration_id": "Iteration2264", "cycle_id": "RE-C363", "outcome": "partial", "body_sha256": "e43ba90131a071fff21352b05fb9f76363ab0e4f85ff81c84b30f030771f5c3e"} -->
+# RE-C363 r2 — research-only partial, stop before purchase
+
+Regenerated x86 disassembly for Client `0x1206DBB0`, host `0x40FEE4`/
+`0x4167FB` and Server `0x140294A0`. Client `0x1206DC4D..0x1206DC52` packs
+`(balance,0,1,0x0e)`; host `0x40FF2B..0x40FF8E` serializes selector and fields;
+Server `0x140294A0` reads selector at `[ebp+0xC]` and params at
+`+0x10/+0x14/+0x18`; `0x140299DA` forwards subtype=1 and quantity=balance.
+The `.data1` selector table target `0x1408F834 -> 0x140299DA` is a matched
+control.
+
+Subtype 1 at `0x1402F331..0x1402F43A` touches actor inventories
+`+0x4E8/+0x4E4` and calls `0x140484C8` for positive balance. First unbound
+edge: exact helper/owner effects of `0x140484C8`/`0x14048518` and mode1
+merchant-stock identity/item/quantity/price. No purchase implementation,
+owner mutation, product change or graphical acceptance was attempted.
+Evidence: `evidence/product-iteration-2264.json`, validator failures 0.
+<!-- /re-report -->
