@@ -1,3 +1,32 @@
+# 2026-11-27 — RE-C364 final r3 review; CLOSED PARTIAL, C365 selected
+
+Three partial/research-only starts and reports 2267–2269; cycle3/10, final
+interval1/3, seven unused ceiling starts do not transfer. No product change
+or new gameplay. P55 page11654/reply4293 still opens the read-only 417-row
+resource preview (PORT_ONLY), not generated stock. C352/C363 and C362
+remain CLOSED PARTIAL; the C361 graphical repayment and schema24 v1 stand.
+
+2267 binds distinct Server mode1 container IDs and raw/scaled generation
+loops; 2268 binds generic Client projection, not a P55 entry writer. 2269
+decodes `0x120C6130` indexed registration: mask comes from parameter
+`+0x10`, the new object is stored at the parameter index, occupancy count
+belongs to `[this+0x3DC]`, not the stored entry. Exact P55 entry/Server
+producer, stock vs personal roles and a positive generated item/ref/quantity
+remain unbound. Park the route pending a new P55-specific identity witness;
+no generic scan, purchase, owner mutation, native/captured admission or
+graphical acceptance. Evidence2269 is retained; review documents the
+occupancy attribution correction. Optimization UNMEASURED.
+
+C365 r1/G4/N3 starts after verified closure, activation and C364 reporting.
+Baseline/review2269; next2270, review by2272. Enable the restored graphical
+schema24 Journey to use the existing exact nonwalking round trip to
+Grimhild and back to Ketil, carrying owner, ledger, scalars and requests
+without regrant. Generic follow-up 5175/8036 only, no invented report-back,
+new schema, walker or native parity. G3/G4/G5 remain PARTIAL.
+
+Review `reviews/review-RE-C364.md`; archives and reporter inputs under
+`reviews/archive/RE-C364/`; transition `reviews/transitions/RE-C364-to-RE-C365.json`.
+
 # 2026-11-27 — RE-C364 r2 early review; revised in-cycle to r3
 
 Partial/research-only starts/reports2267–2268 retained (2/10); r2
