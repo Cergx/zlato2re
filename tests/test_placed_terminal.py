@@ -4694,6 +4694,29 @@ print('C360_PANEL_OK')
             self.assertEqual(child.returncode, 0, child.stderr)
             self.assertIn('C360_PANEL_OK', child.stdout)
 
+    def test_c361_production_panel_earns_and_saves_repayment(self):
+        """C361: the produced Journey route writes the earned schema24 bytes."""
+        import subprocess
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            saved = os.path.join(base, 'debt-earned.json')
+            result_path = os.path.join(base, 'debt-result.json')
+            child = subprocess.run(
+                [sys.executable, os.path.join('tests', 'c361_debt_panel_child.py'),
+                 ROOT, saved, result_path],
+                cwd=ROOT, capture_output=True, text=True, timeout=300)
+            self.assertEqual(child.returncode, 0, child.stderr)
+            with open(result_path, 'r', encoding='utf-8') as stream:
+                result = json.load(stream)
+            self.assertEqual(result['stages'], [
+                'commander-grant', 'paid-debit', 'open-page-refusal',
+                'sef-assignment', 'repayment-closed', 'visible-save'])
+            self.assertEqual(result['sha256'],
+                             'a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34'
+                             'ba05589d961ae48f17bda')
+
+
 
 
     def test_an_injected_owner_writer_failure_refuses_and_the_retry_succeeds(self):

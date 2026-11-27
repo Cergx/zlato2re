@@ -1,0 +1,65 @@
+{
+ "acceptance": {
+  "1": "Fresh production launcher earned the closed repayment without a checkpoint; exact owner 812x1495+532x1, Turbern=1, Kredit=3, sole P543 MON5 and ordered L10_money pair reached through visible controls.",
+  "2": "Exact nonwalking l10_1 to l10_2, SEF-only l10_1_4 and return handoffs retained; no walker, `.lvl`, actor or player geometry invented.",
+  "3": "Open-page wrong-edge refusal preserved state/selection and valid retry succeeded; all walker-dependent actions refused.",
+  "4": "Strict schema24 Save, distinct graphical resume and held visual Load consumed the same 2417-byte file without another grant."
+ },
+ "artifacts": {
+  "closed_png": "runs/iteration2254-c361/repayment-closed.png",
+  "closed_png_sha256": "9547ec4ebf83dbc46747395fa02b01d8417cc86e4626b7cd016cbd9d92381318",
+  "earned": "runs/iteration2254-c361/real-earned.json",
+  "earned_sha256": "a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34ba05589d961ae48f17bda",
+  "offer_png": "runs/iteration2254-c361/repayment-offer.png",
+  "offer_png_sha256": "25cda1bff3376be2f0d68949419a63d6dbac4eefd13c7de9ac324bbef9cc733d",
+  "real_debt": "runs/iteration2254-c361/real-debt.json",
+  "real_debt_sha256": "d87e96509d699aa699a790dc41a2083d7e15c5864c9a21db61e780584187e651",
+  "regression": "runs/iteration2254-c361/regression.log",
+  "regression_sha256": "de25795b9888195400eefbe36cb6d258036a17f0f30b0b44524b1176d01de5eb",
+  "resume_fresh": "runs/iteration2254-c361/resume-fresh-real-tk.json",
+  "resume_fresh_sha256": "5a6743e0e388e0fdcae237a9bfcf4d1f3c8e58cafaf33bceac71301178f2a21f",
+  "resume_held": "runs/iteration2254-c361/resume-held-real-tk.json",
+  "resume_held_sha256": "c27c49a316a0b70f5fec1e8615860f30e1226622d693a6aefaf7a0a15bc5885a",
+  "sef_png": "runs/iteration2254-c361/sef-terminal.png",
+  "sef_png_sha256": "2da94fc4336f8cde36547582b944c777e770bf3c7577fa4892437311741f5dc7"
+ },
+ "corrections": {
+  "c360_artifacts": "C361 generalized the nonwalking panel status text, so the C360 real-Tk artifacts were regenerated from the same earned input; evidence/product-iteration-2253.json records the new authoritative hashes without rewriting its finish body.",
+  "focus_callback": "After the finish body was recorded, `clear_if_focus_left_viewer` was corrected to catch the transient KeyError from a destroyed ttk combo popup. The real pointer proof was regenerated without callback exceptions; the focused test and full 226-test suite were rerun. The immutable finish body was not rewritten."
+ },
+ "cycle_id": "RE-C361",
+ "files": [
+  "replay/input_play.py",
+  "replay/README.md",
+  "tests/test_placed_terminal.py",
+  "tests/c361_debt_panel_child.py",
+  "evidence/product-iteration-2253.json",
+  "AUTONOMOUS_RE_STATE.md"
+ ],
+ "implementation": {
+  "context": "One explicit nonwalking debt-Journey context opens l10_1(210,125) with allow_tk=True from the l1_3 launcher, installs no walker, performs no resume and keeps a panel mode flag across level changes.",
+  "controls": "Visible speaker admission, packaged page replies and the exact exit selector drive travel through session.travel_to under transition rollback; open-page travel refuses and the identical valid retry succeeds. SEF-only l10_1_4 gets a source-bound terminal frame with no marker geometry; real .lvl read failures propagate.",
+  "persistence": "The closed P552 visit saves through C360's strict schema24 path; all walker-dependent actions still refuse."
+ },
+ "iteration": 2254,
+ "limits": [
+  "PORT_ONLY calculated nonwalking Journey. No native/captured parity, physical actor/XY/scene movement, generalized SEF travel, new repayment producer/schema, report-back, installed quest VM, commerce, P251/Vega/Konal or whole-game completion. Optimization UNMEASURED."
+ ],
+ "observed": {
+  "gates": "All page/reply/exit/speaker/Save actions used foreground-gated real pointer clicks, including combobox arrow and popup-list item selection; listbox `see` was only scroll setup. Window-targeted frames retain the SEF terminal, offer and closed state.",
+  "refusal": "A reached open-page wrong-edge travel refused with page, exit selection, owner/ledger/requests/committed state and input bytes preserved; the identical valid travel then succeeded once.",
+  "route": "Ordinary unloaded play: Commander7629 grants 1000; P543 7742 debits to 995 and records sole MON_1_0_1=5; exact SEF handoff to l10_1_4(52,60) admits D551; 8004/8008/9732/9734 assign Turbern=1; Grimhild8036 closes; exact return to l10_2(44,154) and P552(247,129); 8058/8062/8065/8068/2129 grant 500 and close Kredit=3.",
+  "save": "Visible Save wrote 2417 bytes schema24 byte-identical to the earned C359 document; a distinct production --resume-checkpoint process and a held visual Load consumed those exact bytes and played 16934/16935 without regrant."
+ },
+ "outcome": "completed",
+ "recorded_utc": "2026-11-27T05:23:24Z",
+ "revision": 1,
+ "state_integrity": {
+  "recorded_at_iteration": 2254
+ },
+ "status": "REPORTED",
+ "tests": {
+  "focused": "Child-process Tk regression drives the full authored route, open-page refusal/retry and visible Save: OK17s; saved SHA matches the earned fixture.",
+  "full": "tests.test_placed_terminal + tests.test_placed_travel_script: 226 tests OK683.803s (after focus-callback correction)"
+ }
+}

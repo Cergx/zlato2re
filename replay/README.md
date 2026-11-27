@@ -599,6 +599,16 @@ only after the page closes. The panel renders a static packaged frame and opens
 the restored target through `session.open()`; no debug walker, scene/player
 repositioning or native occupancy claim is introduced.
 
+The same panel can earn the repayment from an ordinary unloaded session. The
+`l1_3` launcher's nonwalking debt Journey opens `l10_1(210,125)` with
+`allow_tk=True` and no walker. Visible speaker admission, page replies and the
+exit selector drive the authored Commander → P543 → exact SEF `l10_1_4` → D551
+→ P552 chain without scene or player movement. SEF-only `l10_1_4` uses an
+explicitly labelled source-bound terminal frame with no marker geometry; real
+`.lvl` failures still propagate. Travel uses the exact packaged edge script
+under the shared rollback, open-page travel refuses, and the closed visit is
+Saved through the same strict schema24 path.
+
 The supported route is `l10_1` edge `tg_exit_L10_2.scr` → `L10_2` entry
 `L10_2_e_L10_1` `(26,277)` direction7, destination speaker
 `L10.P552_Debtor` at `(247,129)` page1620 reply3285, then reverse

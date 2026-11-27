@@ -10,14 +10,14 @@
   "earned_sha256": "a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34ba05589d961ae48f17bda",
   "fresh": "runs/iteration2253-c360/fresh-real-tk.json",
   "fresh_page_png": "runs/iteration2253-c360/fresh-page.png",
-  "fresh_page_sha256": "f5deacb289bdd6d7fca0198157abfdfbe242a1dc8f26d19aa4bea1ddd9c7bb27",
+  "fresh_page_sha256": "dbc91dd54e78375e1e2a93c8200ab8be35b0305ee8c3610769784219e0aa1e7e",
   "fresh_reply_png": "runs/iteration2253-c360/fresh-reply.png",
-  "fresh_reply_sha256": "4606ecda00db96e184c2cfc620183d133606e654295cd7f504b32c67bbce8121",
-  "fresh_sha256": "db28bcece66bb0a2c29ee8eb17e8633f81cf745216a76b91d260324c67984c06",
+  "fresh_reply_sha256": "a2736fdafe9be5d184593c68b22da3f3588a229ea5a66d618a6eb0d363046b87",
+  "fresh_sha256": "afbd9ebfae4c1db4d63c8ee3faa23d795f0f82cda0771ce9cbb794e86e01ae04",
   "held": "runs/iteration2253-c360/held-real-tk.json",
   "held_reply_png": "runs/iteration2253-c360/held-reply.png",
-  "held_reply_sha256": "4606ecda00db96e184c2cfc620183d133606e654295cd7f504b32c67bbce8121",
-  "held_sha256": "a60041d3f40a9f8c66316809805548873faed8d752fc98ffa0b150131058ad52",
+  "held_reply_sha256": "a2736fdafe9be5d184593c68b22da3f3588a229ea5a66d618a6eb0d363046b87",
+  "held_sha256": "ecd5b6e4f67ba2a989f57b7f20285bde042cc5ccca587ca791cae2bff106ebb8",
   "paid": "runs/iteration2245-c354/lifecycle/paid.json",
   "paid_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
   "panel_saved": "runs/iteration2253-c360/held-good.json",
@@ -26,6 +26,9 @@
   "regression_sha256": "5afb199742bba08ac6d32c2b010a42a1b9db149de7a372eacb57dd359a52c984",
   "wrong_entry": "runs/iteration2253-c360/wrong-entry.json",
   "wrong_entry_sha256": "5f575b244cfb202b4d8df75d5b345cfa31a75dc9c12c6c48ddd6cae5714c67bb"
+ },
+ "corrections": {
+  "c361_regenerated_hashes": "After C361 generalized the nonwalking panel status text, the C360 real-Tk harness was rerun against the same earned input; artifact hashes above are the regenerated authoritative values. The immutable C360 finish body and reporter entry retain the earlier hashes and were not rewritten. Core observed behavior, ownership/scalar deltas, refusals and 225-test result are unchanged."
  },
  "cycle_id": "RE-C360",
  "files": [

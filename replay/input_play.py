@@ -4967,7 +4967,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 focused = root.focus_get()
                 if focused is None or getattr(focused, 'tk', None) is not root.tk:
                     held_dialogue_digits.clear()
-            except tkinter.TclError:
+            except (tkinter.TclError, KeyError):
                 held_dialogue_digits.clear()
         try:
             root.after_idle(clear_if_focus_left_viewer)
@@ -5246,7 +5246,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     calculated_clock_toggle_button = None
     travel_notice_label = None
     journey_panel = {'window': None, 'session': None, 'label': None,
-                     'status': None, 'choices': None}
+                     'status': None, 'choices': None, 'nonwalking_debt': False}
     journey_launcher = {'status': None}
 
     _GROUND_GOAL_UNSET = object()
@@ -5256,12 +5256,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return (str(getattr(session, 'level', '')).casefold() == 'l10_2'
                 and not getattr(session, 'walk_mode', False))
 
+    def _nonwalking_panel(session):
+        return (journey_panel.get('nonwalking_debt')
+                or _nonwalking_l10_2_panel(session))
 
     def _walker_action_refused(action):
-        if _nonwalking_l10_2_panel(journey_panel.get('session')):
+        if _nonwalking_panel(journey_panel.get('session')):
             journey_panel['status'].configure(
-                text='Journey %s refused: the repaid P552 session is '
-                     'nonwalking' % action)
+                text='Journey %s refused: this session is nonwalking' % action)
             return True
         return False
 
@@ -5270,13 +5272,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if panel['window'] is None or panel['session'] is None:
             return
         session = panel['session']
-        if _nonwalking_l10_2_panel(session):
-            # Static packaged scene only; no debug player is created or moved.
-            from scene_render import load_scene as _load_journey_scene
-            still = _load_journey_scene(session.levels,
-                                        session.level.casefold(),
-                                        session.levels, session.scripts, None)
-            frame = compose(still, None, sprite, scale=5)
+        sef_terminal = False
+        if _nonwalking_panel(session):
+            lvl_key = 'levels\\lvl\\%s.lvl' % session.level.casefold()
+            sef_terminal = lvl_key not in session.levels.by_name
+            if sef_terminal:
+                from PIL import Image, ImageDraw as _ImageDraw
+                from ui_font import ui_font as _ui_font
+                frame = Image.new('RGB', (600, 180), (16, 16, 16))
+                _ImageDraw.Draw(frame).text(
+                    (16, 16),
+                    'PORT_ONLY source-bound terminal view: %s has no '
+                    'packaged .lvl; no actor, occupancy or player geometry '
+                    'is invented.' % session.level,
+                    fill=(220, 220, 220), font=_ui_font(12))
+            else:
+                from scene_render import load_scene as _load_journey_scene
+                still = _load_journey_scene(session.levels,
+                                            session.level.casefold(),
+                                            session.levels, session.scripts,
+                                            None)
+                frame = compose(still, None, sprite, scale=5)
         else:
             frame = compose(session.walk_scene, session.walker, sprite, scale=5)
         from PIL import ImageDraw
@@ -5286,7 +5302,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         markers = []
         rows = session.speaker_rows()
         exit_rows = list(session.exit_rows())
-        for row in rows:
+        marker_rows = [] if sef_terminal else rows
+        marker_exits = [] if sef_terminal else exit_rows
+        for row in marker_rows:
             world_x = row['position'][0] * 12 + 6
             world_y = row['position'][1] * 9 + 4
             image_x, image_y = world_x // 5, world_y // 5
@@ -5316,7 +5334,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                             'box': box, 'label': label_text,
                             'label_box': [int(text_box[0]), int(text_box[1]),
                                           int(text_box[2]), int(text_box[3])]})
-        for exit_row in exit_rows:
+        for exit_row in marker_exits:
             if not exit_row.get('executable') or not exit_row.get('point'):
                 continue
             world_x, world_y = exit_row['point']
@@ -5356,7 +5374,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         goal = (panel.get('ground_goal')
                 if ground_goal_override is _GROUND_GOAL_UNSET
                 else ground_goal_override)
-        if goal is not None and goal.get('level') == session.level:
+        if (goal is not None and not sef_terminal
+                and goal.get('level') == session.level):
             goal_x = goal['cell'][0] * 12 + 6
             goal_y = goal['cell'][1] * 9 + 4
             gx, gy = goal_x // 5, goal_y // 5
@@ -5365,8 +5384,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             draw.line((gx - 6, gy, gx + 6, gy), fill=(255, 235, 70))
             draw.line((gx, gy - 5, gx, gy + 5), fill=(255, 235, 70))
         view = session.view
-        status = ('Nonwalking repaid P552 session at (247,129); no scene or '
-                  'player is moved.' if _nonwalking_l10_2_panel(session)
+        status = ('Nonwalking calculated Journey; no scene or player is '
+                  'moved.' if _nonwalking_panel(session)
                   else session.walk_status())
         if view is not None:
             frame = overlay_dialogue(frame, tuple(view.get('lines') or ()),
@@ -5478,7 +5497,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='Journey action refused: stop the active ground route first')
             return
-        if _nonwalking_l10_2_panel(session):
+        if _nonwalking_panel(session):
             before = session._snapshot_transition()
             try:
                 if session.view is None:
@@ -5630,7 +5649,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def journey_take_exit_choice(choice, previous_choice=None,
                                  restore_previous=False):
-        if _walker_action_refused('take exit'):
+        if (not journey_panel.get('nonwalking_debt')
+                and _walker_action_refused('take exit')):
             return
 
         session = journey_panel['session']
@@ -5672,6 +5692,38 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         before_exit_index = exit_combo.current() if exit_combo else -1
         before_actor_values = tuple(actor_combo['values']) if actor_combo else ()
         before_actor_index = actor_combo.current() if actor_combo else -1
+        if journey_panel.get('nonwalking_debt'):
+            before_snapshot = None
+            try:
+                rows = session.exit_rows()
+                matches = [row for row in rows
+                           if row['script'] == choice['script']
+                           and row['target'] == choice['target']
+                           and row['entry_token'] == choice['entry_token']
+                           and row['command'] == choice['command']]
+                if not matches:
+                    raise ValueError(
+                        'selected exit is no longer in the current scene')
+                row = matches[0]
+                if not row['executable']:
+                    raise ValueError('selected exit is unsupported: %s%s'
+                                     % (row['support'],
+                                        (': ' + row['reason'])
+                                        if row['reason'] else ''))
+                before_snapshot = session._snapshot_transition()
+                session.travel_to(choice['target'], choice['script'])
+                prepare_journey_panel()
+                journey_panel['status'].configure(
+                    text='Journey travelled %s -> %s without walking'
+                         % (choice['target'], choice['script']))
+            except Exception as exc:
+                if before_snapshot is not None:
+                    session._restore_transition(before_snapshot)
+                journey_panel.update(before_selector_state)
+                set_exit_choice(before_choice)
+                journey_panel['status'].configure(
+                    text='Journey exit refused: %s' % exc)
+            return
         try:
             rows = session.exit_rows()
             matches = [row for row in rows
@@ -5726,7 +5778,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
 
     def journey_take_exit():
-        if _walker_action_refused('take exit'):
+        if (not journey_panel.get('nonwalking_debt')
+                and _walker_action_refused('take exit')):
             return
 
         journey_take_exit_choice(journey_panel.get('exit_choice'))
@@ -5773,8 +5826,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text='Journey dismiss refused: %s; the same offer is retained'
                 % exc)
             return False
+        status = ('closed page retained' if _nonwalking_panel(session)
+                  else session.walk_status())
         journey_panel['status'].configure(
-            text='Journey dismissed (PORT_ONLY); %s' % session.walk_status())
+            text='Journey dismissed (PORT_ONLY); %s' % status)
         return True
 
     def journey_party_signature():
@@ -6481,7 +6536,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             combo.current(match)
 
     def journey_select_actor(_event=None):
-        if _walker_action_refused('actor selection'):
+        if (not journey_panel.get('nonwalking_debt')
+                and _walker_action_refused('actor selection')):
             return
 
         combo = journey_panel.get('actor_selector')
@@ -6499,6 +6555,32 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['status'].configure(
             text='Journey actor selected: %s at %d,%d'
             % (row['display_name'], row['position'][0], row['position'][1]))
+
+    def journey_admit_selected_speaker():
+        if not journey_panel.get('nonwalking_debt'):
+            journey_panel['status'].configure(
+                text='Journey speaker admission refused: not a nonwalking debt Journey')
+            return
+        choice = journey_panel.get('actor_choice')
+        session = journey_panel['session']
+        if session is None or not isinstance(choice, dict):
+            journey_panel['status'].configure(
+                text='Journey speaker admission refused: select a packaged row')
+            return
+        before = session._snapshot_transition()
+        try:
+            session.select_speaker_by_id(choice['person_id'])
+            prepare_journey_panel()
+            journey_panel['status'].configure(
+                text='Journey speaker admitted: %s' % choice['person_id'])
+        except Exception as exc:
+            session._restore_transition(before)
+            try:
+                prepare_journey_panel()
+            except Exception:
+                pass
+            journey_panel['status'].configure(
+                text='Journey speaker admission refused: %s' % exc)
 
     def journey_go_actor_choice(choice, previous_choice=None,
                                 restore_previous=False):
@@ -7803,8 +7885,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if journey_panel['window'] is not None:
             return
         from placed_terminal import PlacedTerminalSession
+        journey_panel['nonwalking_debt'] = context == 'debt'
         try:
-            if context == 'l10_1':
+            if context == 'debt':
+                session = PlacedTerminalSession(level='l10_1',
+                                                target=(210, 125),
+                                                allow_tk=True)
+            elif context == 'l10_1':
                 session = PlacedTerminalSession(level='l10_1',
                                                 target=(210, 125),
                                                 allow_tk=True)
@@ -7865,6 +7952,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     session.resume(journey_resume_path, payload=payload)
                 # A restored repayment stays nonwalking: no debug mover,
                 # scene/player repositioning or walk_mode is installed.
+            elif context == 'debt':
+                # Ordinary unloaded debt acquisition installs no mover and
+                # performs no resume/walk setup; every handoff is direct.
+                pass
             elif context == 'l21_2':
                 if profile != PALACE_CAVE_WALK_PROFILE or not resume_applies:
                     raise PlacedSessionRefused(
@@ -7972,6 +8063,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_load).pack(side='left')
         tkinter.Button(controls, text='Open / nearest speaker',
                        command=journey_open_or_choose).pack(side='left')
+        if journey_panel.get('nonwalking_debt'):
+            tkinter.Button(controls, text='Admit selected speaker',
+                           command=journey_admit_selected_speaker).pack(side='left')
         from tkinter import ttk
         exit_selector = ttk.Combobox(exit_controls, textvariable=exit_var,
                                      state='readonly', width=52)
@@ -8195,6 +8289,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Button(details_parent if display_fit_mode else root,
                        text='Open l2_2_1 Zemfira companion journey (PORT_ONLY)',
                        command=lambda: open_journey_panel('l2_2_1')).pack()
+        tkinter.Button(details_parent if display_fit_mode else root,
+                       text='Open nonwalking debt Journey (PORT_ONLY)',
+                       command=lambda: open_journey_panel('debt')).pack()
         if palace_cave_resume:
             tkinter.Button(
                 details_parent if display_fit_mode else root,
