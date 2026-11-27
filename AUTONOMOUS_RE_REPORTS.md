@@ -13,3 +13,11 @@ RE-C364 r1 remains RESEARCH-ONLY/PARTIAL. Reused and hash-verified products 1821
 
 First missing edge: no source joins either container to trade-stock versus personal ownership, or one `inv009_armor_trader` row to a positive loader-produced quantity under world/RNG gates. Per plan, no producer, preview or purchase code was installed. Validator failures: 0. Early review requested.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2268, "iteration_id": "Iteration2268", "cycle_id": "RE-C364", "started_utc": "2026-11-27T11:25:22.890011+00:00"} -->
+
+<!-- re-report {"iteration": 2268, "iteration_id": "Iteration2268", "cycle_id": "RE-C364", "outcome": "partial", "body_sha256": "b711a548f20b806079f88abc0c8d66692f1e2d131cec495cb2ff20800749f436"} -->
+RE-C364 r2 remains RESEARCH-ONLY/PARTIAL. Authoritative Client.dll projection was decoded: selected entry from global 0x12110F28+0x3D8 feeds panel +0x190 via entry +0x10 and panel +0x1A0 via entry +0xC, followed by row builders. Selected-list pointer writer 0x12037219 and initializer 0x12039571 were located; a broad paired +0xC/+0x10 store scan yielded many generic candidates but no source-backed join to the P55 entry, its provider/decoder or Server origin.
+
+Corrected r1 evidence: actor+0xC/+0x10 hold numeric container IDs (product1833), not pointers. Stock versus personal role and one positive generated inv009_armor_trader item/quantity remain unbound. No preview, purchase, owner mutation, product change or graphical acceptance. Validator failures 0. Early review requested.
+<!-- /re-report -->

@@ -1,0 +1,29 @@
+{
+  "iteration": 2268,
+  "cycle_id": "RE-C364",
+  "revision": 2,
+  "recorded_utc": "2026-11-27T11:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2268},
+  "status": "PARTIAL_RESEARCH_ONLY",
+  "outcome": "partial",
+  "authoritative_bytes": {
+    "Client.dll": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "Server.dll": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+  },
+  "observed": {
+    "client_projection": "Authoritative Client.dll 0x1203D774..0x1203D7AA: selected entry from global 0x12110F28 list at +0x3D8 indexed by EDI; entry +0x10 -> panel +0x190, global +0x66C -> +0x194, entry +0xC -> panel +0x1A0, globals +0x6F8/+0x6FC -> +0x1A4/+0x1A8. Row builders 0x1206FBC0/0x1206F5BC/0x1206EFB8/0x12070198 follow.",
+    "list_writer": "0x12037219 stores the computed selected-list pointer at global+0x3D8; 0x12039571 initializes it to zero. Broad paired +0xC/+0x10 writer scan produced many generic candidates and no source-backed join to the P55 selected entry.",
+    "probes": [
+      {"path": "runs/iteration2268-c364/probe-client-writer.txt", "sha256": "65e59abb427eb063bade73a27822f0e69c2d889bee08b556d84a32c6aee54543"},
+      {"path": "runs/iteration2268-c364/probe-client-writer-scan.txt", "sha256": "6c6c954a571d81af32ec6971abff8116bc496f391359de8d5a61dd65982e6f2f"},
+      {"path": "runs/iteration2268-c364/probe-3d8-writers.txt", "sha256": "4938548d67c3a4fbce18826df979623d4968afea4de935499fa637690c04e3ec"},
+      {"path": "runs/iteration2268-c364/probe-39500.txt", "sha256": "57271ea8ac7fa6fd37f523eb6330e18299093d92f30323e97010c2fd40077734"},
+      {"path": "runs/iteration2268-c364/probe-37200.txt", "sha256": "9d6ba98ef0f966d4fb382010291d0c1e5d28f199a229e4af9d39075202be5b80"},
+      {"path": "runs/iteration2268-c364/probe-entry-writers.txt", "sha256": "ffa5e4d13e06c59bb0e2e50238b20897877e99186bf82b4db3c1f7462a09c776"}
+    ],
+    "first_unbound_join": "The selected-entry +0x10/+0xC source writer, reached provider/decoder, and Server-origin identity are not joined to P55. Stock versus personal role and one positive generated inv009_armor_trader item/quantity remain unbound; no preview code was installed."
+  },
+  "decision_gate": "Per r2 plan, the selected-writer/origin chain is exhausted without a join at this start; record the precise boundary and request review without code.",
+  "tests": {"validator": "python tools/validate_evidence.py: failures 0"},
+  "limits": ["Static authoritative disassembly only. PORT_ONLY; no stock, purchase, owner mutation, product change, native execution or graphical acceptance. Optimization UNMEASURED."]
+}

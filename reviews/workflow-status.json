@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C364",
+    "reason": "C364 r2 selected-entry writer/origin chain exhausted without P55 stock/quantity join; early decision requested.",
+    "agent_id": null
+  }
 }
