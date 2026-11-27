@@ -14,3 +14,11 @@ RE-C365 r1 completed the source-bound schema24 round-trip route and added a focu
 
 Focused test result: 1 test OK in 18.573s. No product code changed. Graphical panel assertion, fault-retry proof and native/captured parity remain for the next interval. Validator failures 0.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2271, "iteration_id": "Iteration2271", "cycle_id": "RE-C365", "started_utc": "2026-11-27T12:43:07.200527+00:00"} -->
+
+<!-- re-report {"iteration": 2271, "iteration_id": "Iteration2271", "cycle_id": "RE-C365", "outcome": "partial", "body_sha256": "adc66fb68059a8db8ac059a76f38089ad7a52ee917c220f1b52a79c6b56843e5"} -->
+RE-C365 r2 implemented the production-panel gate for restored schema24: after `session.resume`, the panel keeps its nonwalking debt mode so exact exits travel without installing a walker, while walker-only controls still refuse. The graphical child drives P552 16934/16935, open-page exit refusal, the exact SEF exit to l10_1_4(52,60), P551 5175/8036, return to l10_2, P552 16934/16935, SEF return and P551 5175 without a second grant; owner, committed overrides, requests and script owners are unchanged.
+
+Verification: four focused debt panel tests OK in 70.852s. PORT_ONLY with mocked Tk mainloop; no native/captured parity, real pointer input or fault-retry proof yet. Review by 2272.
+<!-- /re-report -->

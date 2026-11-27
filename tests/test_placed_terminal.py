@@ -4624,8 +4624,7 @@ def fake_mainloop(root, *args, **kwargs):
         created[0].print_inspect(buf)
         return json.loads(buf.getvalue())
     for label in ('Restart', 'Step up', 'Local map',
-                  'Go to selected actor', 'Approach selected exit',
-                  'Take selected exit'):
+                  'Go to selected actor', 'Approach selected exit'):
         button = find_text(panel, label)
         assert button is not None, label
         before = snapshot()
@@ -4769,6 +4768,35 @@ print('C360_PANEL_OK')
             self.assertFalse(getattr(session, 'walk_mode', False))
             self.assertEqual(session._checkpoint_profile(), 'journey')
             self.assertEqual(state(), before)
+
+    def test_c365_graphical_panel_round_trip_without_second_grant(self):
+        """C365: the production panel drives the exact restored round trip."""
+        import subprocess
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            saved = os.path.join(base, 'debt-earned.json')
+            earned_result = os.path.join(base, 'earned-result.json')
+            child = subprocess.run(
+                [sys.executable, os.path.join('tests', 'c361_debt_panel_child.py'),
+                 ROOT, saved, earned_result],
+                cwd=ROOT, capture_output=True, text=True, timeout=300)
+            self.assertEqual(child.returncode, 0, child.stderr)
+
+            result_path = os.path.join(base, 'panel-result.json')
+            panel = subprocess.run(
+                [sys.executable,
+                 os.path.join('tests', 'c365_panel_roundtrip_child.py'),
+                 ROOT, saved, result_path],
+                cwd=ROOT, capture_output=True, text=True, timeout=300)
+            self.assertEqual(panel.returncode, 0, panel.stderr)
+            self.assertIn('C365_PANEL_ROUNDTRIP_OK', panel.stdout)
+            with open(result_path, 'r', encoding='utf-8') as stream:
+                result = json.load(stream)
+            self.assertEqual(result['stages'], [
+                'restored-ketil', 'open-refusal', 'sef-out',
+                'grimhild-close', 'ketil-return', 'reopen'])
+            self.assertEqual(result['owner']['items'][0]['amount'], 1495)
 
 
 

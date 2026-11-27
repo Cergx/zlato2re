@@ -1,0 +1,15 @@
+{
+  "iteration": 2271,
+  "cycle_id": "RE-C365",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T12:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2271},
+  "status": "IMPLEMENTED_LIMITED_GRAPHICAL_ACCEPTANCE",
+  "outcome": "partial",
+  "implementation": {
+    "product": "replay/input_play.py:7952-7956 sets the panel-scoped nonwalking debt gate after restored schema24 resume, so exact exits stay available without creating a walker; walker-only controls still refuse.",
+    "tests": "tests/c365_panel_roundtrip_child.py drives the production panel through P552 16934/16935, open-page exit refusal, exact SEF exit l10_1_4(52,60), P551 5175/8036, return to l10_2, P552 16934/16935, SEF return and P551 5175; asserts unchanged owner/committed/requests/script_owners. tests/test_placed_terminal.py adds the owning test and updates the C360 refusal list for the new exit behavior.",
+    "verification": "Four focused debt panel tests OK in 70.852s (C360 consumer, C361 earning, C365 terminal round trip, C365 graphical round trip)."
+  },
+  "limits": ["PORT_ONLY calculated panel with mocked Tk mainloop; no native/captured parity, foreground-gated pointer input, fault-injection retry or optimization claim."]
+}

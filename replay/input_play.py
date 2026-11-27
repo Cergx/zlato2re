@@ -7950,8 +7950,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                             'the repaid P552 journey requires the earned '
                             'schema24 repaid debt checkpoint')
                     session.resume(journey_resume_path, payload=payload)
-                # A restored repayment stays nonwalking: no debug mover,
-                # scene/player repositioning or walk_mode is installed.
+                    # The restored repayment has no walker; its exact exits
+                    # remain available through the same nonwalking gate used
+                    # by the ordinary debt Journey.
+                    journey_panel['nonwalking_debt'] = True
             elif context == 'debt':
                 # Ordinary unloaded debt acquisition installs no mover and
                 # performs no resume/walk setup; every handoff is direct.
