@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C362",
+  "revision": 6,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 7,
+  "baseline_iteration": 2254,
+  "old_review_baseline": 2259,
+  "old_review_budget": 2,
+  "review_baseline": 2260,
+  "review_budget": 2,
+  "iteration_range": [2255, 2260],
+  "interval_iterations": [2260],
+  "counted_iterations": 6,
+  "cycle_started_iteration_ids": [2255, 2256, 2257, 2258, 2259, 2260],
+  "outcomes": {"2255": "partial", "2256": "partial", "2257": "partial", "2258": "partial", "2259": "partial", "2260": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R6 closed the exported root selector allocation and proved ordered root-then-child subordinate copy/count increment, but the omitted Client range leaves bitmap insertion and child text unbound, and P551's manager +0x8C branch remains unbound. Six research-only starts show fragmentation; one final two-start revision is allowed only as a source-to-product milestone, not another standalone decoder pass. Bind both remaining joins, implement and persist the exact debt projection in the same start, then verify the real graphical consumer; otherwise stop before install and review early.",
+  "review_path": "reviews/review-RE-C362-r6.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r6.md",
+      "sha256": "fc4ac58582491b8fa5646ca05b2a1e7b875667d372136162025f291386f44d34"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports-r6.md",
+      "sha256": "090a984623f841f066d15c194bcdf336e370248f2837ebfb19c55d8d01ae3807"
+    }
+  ]
+}

@@ -1,3 +1,44 @@
+# 2026-11-27 — RE-C362 r6 early review; r7 revise_approach, cycle open
+
+Six partial research-only starts/reports2255–2260, cycle6/10; new review
+baseline2260 and interval N2. No product change, installed debt row,
+checkpoint extension, native/captured parity or cycle close. Evidence2260
+SHA d977ae2c41c83a0dffc7c95c27bc5a2c6f6ad55df7b9bc744115440f2f5a32cf
+is authoritative over the immutable finish body. C361's graphical
+acquisition and schema24 v1 Save/resume remain accepted PORT_ONLY behavior.
+
+R6 closed the exported root selector allocation: fill consumer0x1405aa30/33
+writes 0xff-count for a new root and0x1405a780/783 writes 0x1ff-count for
+completion. Client0x1208083d–0x12080979 proves ordered subordinate 0x58-byte
+copy and root child-count increment. The omitted0x12080866–0x120808d5 range
+leaves bitmap insertion and child localized-text selection UNBOUND; the
+categorical “does not set bitmap” finish wording is withdrawn. P551's manager
+DAT_1407FC0C+0x8C branch remains UNBOUND. Selector/child probe SHA-256 values
+are f6976957d2ed78cbd4bcdc68d86305f4e337bd33ff043c74b8f6eb697abf2627 and
+acf1282b74f8f0e97dc088fdfbd0ebf6cb57b67e12afac7991d2fbaed053da16.
+
+Six research-only starts show fragmentation, so R7 does not fund another
+standalone decoder pass. Iteration2261 must finish the exact omitted Client
+range and localized-text builder join, and bind P551's actual manager+0x8C
+branch by direct source proof or one bounded native call-site observation if
+source is insufficient. Only if both joins close does the same iteration
+install and persist the exact L10_money/L10_money_1/hvarung projection and
+strict schema24 v2 through the existing registries/drain. Unknown names/cities,
+duplicates, incoherent or partial batches and source faults must preserve
+owner, ledger, committed values, registry and pending requests. Schema24 v1
+bytes/read compatibility remain unchanged without silent install. If either
+join remains unbound, stop before product changes and review early.
+
+Iteration2262 verifies ordinary C361 graphical Journal/Save/distinct-resume/
+held-Load behavior without duplicate registration, debit or grant, including
+the retained child-process Tk regression and malformed-v2 refusal/retry.
+Review by2262/before2263. No reporter, REPORTS reset or closed-cycle
+activation. Review `reviews/review-RE-C362-r6.md`; revision receipt
+`reviews/transitions/RE-C362-r6-to-r7.json`. Optimization UNMEASURED;
+G4/G5 remain PARTIAL; no user prerequisite.
+
+
+
 # 2026-11-27 — RE-C362 r5 early review; r6 revise_approach, cycle open
 
 Five partial research-only starts/reports2255–2259, cycle5/10; new review

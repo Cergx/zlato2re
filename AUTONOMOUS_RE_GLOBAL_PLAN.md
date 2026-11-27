@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2259 — C362 r5 review / r6 revised
+# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2260 — C362 r6 review / r7 revised
 
 ## Authority and read path
 
@@ -63,59 +63,45 @@ and held graphical resume. Final affected coverage 226 tests OK683.803s;
 optimization UNMEASURED. No native/captured parity, physical movement,
 generalized SEF travel, report-back, installed quest/Diary or commerce.
 
-C362 r1/G4/N3 recorded one partial research-only start2255 and no product
-change. `L10_money` resolves to key220 (`Долги`) and `L10_money_1` to key221
-with the packaged Grimhild description. The early review corrected the
-search premise: the second QuestEnable argument uses the distinct host
-API+0x4C provider, which retained host initializer code binds to
-`sdb\diary\cities_tech.sdb`.
+C362 r1–r5 recorded five partial research-only starts2255–2259 and no
+product change. `L10_money` resolves to key220 (`Долги`), `L10_money_1` to
+key221 with the packaged Grimhild description, and `hvarung` to cities_tech
+key0 after XOR 0xAA. The 0x58-byte record maps key +0x00, child +0x04,
+value +0x08, root/stage flag +0x0C and city +0x54. Client tab-1 builder
+FUN_1207f5cc requires +0x0C==0 and consumes +0x54; FUN_120806bc consumes
++0x10 as the bitmap index. Server manager0x14059f8c branches on
+DAT_1407FC0C+0x8C; its semantics and P551's actual branch remain UNBOUND,
+not clock state. Both writer branches leave local +0x10 uninitialized, but
+the exported selector is assigned later by the fill consumer. Temporary
+diagnostic work was reverted; no quest install, schema24 v2 or graphical
+acceptance was claimed.
 
-C362 r2 recorded a second partial research-only start2256 and no product
-change. API+0x40 receives single_quest_tech provider0x46C348; API+0x44
-receives single_quest_lit0x46C344; API+0x4C receives cities_tech0x46C338.
-`hvarung` is key0 in XOR-0xAA cities_tech.sdb, with same-table `som` key10
-and authored l89 as positive controls. The immutable finish body's earlier
-+0x40 global wording is corrected by evidence/STATE, not rewritten.
+C362 r6 recorded a sixth partial research-only start2260 and no product
+change. Evidence/product-iteration-2260.json SHA
+d977ae2c41c83a0dffc7c95c27bc5a2c6f6ad55df7b9bc744115440f2f5a32cf is
+authoritative over the immutable finish body. Fill consumer0x1405aa30/33
+writes 0xff-count for a new root and0x1405a780/783 writes 0x1ff-count for
+completion. Client0x1208083d–0x12080979 allocates/copies a subordinate
+0x58-byte record and increments the root child count. The omitted
+0x12080866–0x120808d5 range leaves bitmap insertion and child localized-text
+selection UNBOUND; the categorical “does not set bitmap” wording is withdrawn.
+P551's manager+0x8C branch remains UNBOUND. Probe SHA-256 values are
+f6976957d2ed78cbd4bcdc68d86305f4e337bd33ff043c74b8f6eb697abf2627 and
+acf1282b74f8f0e97dc088fdfbd0ebf6cb57b67e12afac7991d2fbaed053da16.
 
-C362 r3 recorded a third partial research-only start2257 and no product
-change. The 0x58-byte record maps key +0x00, child +0x04, value +0x08,
-root/stage flag +0x0C and city +0x54; manager array/presence offsets are
-bound. Observed stage dwords17/18 (+0x44/+0x48) are non-zero and not
-initialized by that writer; absent-root allocation and full native tail
-semantics remain unproven.
-
-C362 r4 recorded a fourth partial research-only start2258 and no product
-change. Client tab-1 builder FUN_1207f5cc requires record +0x0C==0 and
-consumes +0x54 as the city tail; receiver FUN_120806bc consumes +0x10 as
-the bitmap index and admits a new root with those fields. Ordered root-then-
-child delivery instead uses the existing-key append at0x1208083d, whose
-membership/text selection and native root/child +0x10 allocation remain
-unbound. The temporary diagnostic projection was fully reverted; focused
-quest tests pass15. No quest install, schema24 v2 or graphical acceptance.
-
-C362 r5 recorded a fifth partial research-only start2259 and no product
-change. The corrected Server manager branch at0x14059f8c reads manager
-`DAT_1407FC0C+0x8C`; its semantics and P551's actual branch remain UNBOUND,
-not clock state. The zero-value body stores the city key at record+0x54 and
-the nonzero body delegates to0x1405a21c. Both writer branches leave record
-+0x10 uninitialized, while Client consumes that field as the tab-1 bitmap
-index. Evidence2259 is authoritative over the immutable finish body.
-
-C362 r6 keeps the cycle open at5/10 with review baseline2259 and N2. The
-writer-only result does not settle the serialized value: C924 observes root
-482 selector255 after the subsequent0x1405A46C fill. Iteration2260 therefore
-traces post-writer drain/serializer normalization through0x1405A879 and host
-command0x16, binds the manager+0x8C constructor/writes to P551's actual
-branch, and decodes Client existing-key append0x1208083d. C924/C925/C928 are
-controls, not debt values. Only if all three joins close does the same
-iteration add the exact debt root/child projection and strict schema24 v2
-through the existing registries/drain, preserving v1 bytes and atomic
-refusal behavior. No synthetic selector, neutral zero, arbitrary port
-ordinal, generic RS_QuestEnable or name-based installment is authorized.
-If any join remains unbound, stop before product changes and review early.
-Iteration2261 verifies ordinary C361 graphical Journal/Save/distinct-resume/
-held-Load behavior without duplicate registration, debit or grant.
-G4/G5 remain PARTIAL; no full quest VM, native parity or whole-game claim.
+C362 r7 keeps the cycle open at6/10 with review baseline2260 and N2. Six
+research-only starts show fragmentation, so no standalone decoder pass is
+funded. Iteration2261 must finish the omitted Client range and prove child
+localized-text consumption, and bind P551's actual manager+0x8C branch by
+direct source proof or one bounded native call-site observation if source is
+insufficient. Only if both joins close does the same iteration install the
+exact L10_money/L10_money_1/hvarung root/child projection and strict schema24
+v2 through the existing registries/drain, preserving v1 bytes and atomic
+refusal behavior. Otherwise stop before product changes and review early.
+Iteration2262 verifies ordinary C361 graphical Journal/Save/distinct-resume/
+held-Load behavior without duplicate registration, debit or grant. Review by
+2262/before2263. No synthetic selector, generic RS_QuestEnable, native parity
+or whole-game claim. G4/G5 remain PARTIAL.
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin
 2230 retained. The ordinary 13508 rejection and separate paid2 capital
