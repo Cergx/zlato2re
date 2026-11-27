@@ -31,17 +31,14 @@
       "review_budget": 3,
       "review_baseline": 2278,
       "cycle_hard_max": 10,
-      "starts_preserved": [2276, 2277, 2278]
+      "starts_preserved": [
+        2276,
+        2277,
+        2278
+      ]
     }
   },
-  "reporting": {
-    "status": "pending",
-    "cycle_id": "RE-C366",
-    "kind": "cycle_result",
-    "agent_id": null,
-    "input_receipt": "reviews/transitions/RE-C366-to-RE-C367.json",
-    "recorded_utc_required": true
-  },
+  "reporting": null,
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C362",
