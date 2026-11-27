@@ -22,3 +22,11 @@ RE-C366 r2 re-measured the live-desktop gate and refused: last input idle was 85
 
 The narrow actor-to-actor retarget gate implemented at 2276 remains source-complete and checker-clean, but exact l10_5 P756→P551 production acceptance, B scheduling refusal/retry and reply 568 remain unverified. Generated Tk callbacks would not substitute for real pointer proof. PORT_ONLY; no native parity or whole-game completion.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2278, "iteration_id": "Iteration2278", "cycle_id": "RE-C366", "started_utc": "2026-11-27T15:00:18.629869+00:00"} -->
+
+<!-- re-report {"iteration": 2278, "iteration_id": "Iteration2278", "cycle_id": "RE-C366", "outcome": "partial", "body_sha256": "1c1fd7fb304215c8caf0b8f579c4c0cef5cdb7968a5a15315b979655f5358fbf"} -->
+RE-C366 r2 searched for the authorized window-free callback route and found none: `journey_marker_click` is a Tk-panel closure depending on event coordinates, image label, marker rows and panel state, with no exported seam in replay/tools/tests. The live desktop gate still refuses input. No cloned handler, generated input or new display infrastructure was substituted.
+
+Source-complete from r1: the narrow actor-to-actor retarget guard and token-bound publisher. Exact l10_5 P756→P551 retarget, B registration refusal/retry and P551 reply 568 remain unverified. PORT_ONLY; no native parity or whole-game completion.
+<!-- /re-report -->

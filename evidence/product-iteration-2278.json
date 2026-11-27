@@ -1,0 +1,16 @@
+{
+  "iteration": 2278,
+  "cycle_id": "RE-C366",
+  "revision": 2,
+  "recorded_utc": "2026-11-27T15:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2278},
+  "status": "RESEARCH_ONLY_PARTIAL",
+  "outcome": "partial",
+  "observed": {
+    "product_gate": "replay/input_play.py marker click permits a MOVING actor marker retarget only for a different current actor marker; existing journey_publish_motion retires the previous token.",
+    "seam_search": "No existing window-free callback seam exports journey_marker_click or its panel-bound state; grep across replay/tools/tests found none. The marker handler is a closure inside the Tk panel builder and consumes event coordinates, image_label, markers and journey_panel state.",
+    "live_gate": "Measured desktop gate still refuses (idle below 120s, foreground Orca); no input sent."
+  },
+  "first_missing_edge": "No source-backed window-free route exists to invoke the exact production marker callback with a live walking session; creating a new seam or cloned handler is not the same consumer and was not substituted. Exact l10_5 P756→P551 retarget/refusal/retry/reply568 remains unverified.",
+  "limits": ["PORT_ONLY; no native parity, generated input or optimization claim."]
+}

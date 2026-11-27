@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C366",
+    "reason": "C366 r2 N1: no window-free production marker seam and live gate refuses; exact l10_5 consumer proof unavailable. Decision requested.",
+    "agent_id": null
+  }
 }
