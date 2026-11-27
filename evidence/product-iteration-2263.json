@@ -12,13 +12,15 @@
   "authoritative_probe": {"path": "runs/iteration2263-c363/probe-trade-edges.txt", "sha256": "0c068211c6e344441816220f185f6fe45213f1213a19db09243a8003fcbf3910"},
   "two_container_control": {"path": "evidence/product-iteration-800.json", "sha256": "71ab11a727d255298dbb22ca4939d42bb8ccfbe304de7414cb3b49ec6b2c64fb"},
   "legacy_verify": {"resolver": "legacy_zlato2", "path": "tools/verify-native-trade.mjs", "sha256": "43089e55d7da31410e41b0f77e89df675e40e13316f5b0259b6f11c75800afc3"},
-  "legacy_re_notes": {"resolver": "legacy_zlato2", "path": "docs/reverse-engineering.md", "sha256": "22e72eeed08e26ac1e6db815a794e33a0cdf731447636a00524c473f21daed53"}
+  "legacy_re_notes": {"resolver": "legacy_zlato2", "path": "docs/reverse-engineering.md", "sha256": "22e72eeed08e26ac1e6db815a794e33a0cdf731447636a00524c473f21daed53"},
+  "dual_caller_probe": {"path": "runs/iteration2263-c363/probe-dual-caller.txt", "sha256": "eca4db469d5e665d773f41f682062d890023ad6b01d64c120c4c868f2acd76d5"}
  },
  "findings": {
   "legacy_lead": "Trade.ts models multiplier 2.5-0.1*alchemySkill, durability factor 0.75+0.0025*durability, special price contributions and buy/sell quote; legacy only, requires authoritative validation.",
   "server": "0x1404B1C0 has a full x86 prologue and calls 0x1404BF8C on two stack arguments. Matched positive control: product-iteration-800 binds the same function to per-actor .inv restore/initialization over two distinct mapped containers, row creation via 0x1404E3A4 and quantity write at +0xB0; current entry-probe bytes confirm the same prologue target, but P55 merchant-stock generation and owner/item mapping remain unbound.",
   "legacy_verify": "Legacy verify-native-trade.mjs asserts multiplier 2.5/1.5/1, addon perks, durability 0.75..1, barrel/axe prices and a sample quote; legacy expectations only, not current authoritative constraints.",
   "legacy_re_notes": "Legacy RE notes name 0x1404B1C0 the dual person generator with `trade:` merchant stock and `person:` personal inventory, level rating from hero level+Scout/Tactics bonuses, and decreased personal chance/quantity; leads requiring current-source validation, not proof for P55.",
+  "dual_caller": "Creator 0x14018d0c-0x14018d19 passes actor+0xC/+0x10 and technical-name buffer to 0x1404B1C0; 0x1404BF8C resolves two named containers via 0x14004F14. Authoritative P55 name/owner binding remains the first unbound edge.",
   "client": "0x1206e8d0 and 0x1206dbb0 entry points disassembled in x86 mode; quote/balance and host action 0x0e debit/transfer join remain unbound.",
   "unbound": "P55 actor identity, merchant stock inventory, item instance/reference, quantity, base price and special/durability contributions, and authoritative server debit/transfer consumer."
  },
