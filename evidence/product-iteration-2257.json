@@ -1,0 +1,43 @@
+{
+ "iteration": 2257,
+ "cycle_id": "RE-C362",
+ "revision": 3,
+ "recorded_utc": "2026-11-27T06:30:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2257
+ },
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "outcome": "Consumer record layout partially closed from retained native observation and manager disassembly; stack-derived tail words remain unbound, so no quest install was implemented.",
+ "product_change": false,
+ "inputs": {
+  "native_observation": {"path": "runs/iteration924-quest-drain/quest-observation.json", "sha256": "974b6e235f56ce0069795f818a28f48514a7ed69a5ac6ea46606a8e6367fb9ca"},
+  "raw_disassembly": {"path": "runs/iteration1714-c158-receiver/raw-disassembly.txt", "sha256": "2137a2de09b106c0e7120dfc67851b6f0fd1389380d1171458ae01966839b899"},
+  "prior_evidence": {"path": "evidence/product-iteration-924.json", "sha256": "87037f47f3cf965b127059f81c28348c4ca9dea418e3b15de4b068b1ae1e9b49"}
+ },
+ "field_map": {
+  "record_size": "0x58 bytes / 22 dwords; manager 0x14059F6C copies fields +0x00..+0x54 into manager array slot.",
+  "quest_key": "+0x00 = first resolver result (L10_money key 220)",
+  "child": "+0x04 = child key, -1 (0xFFFFFFFF) at root writer",
+  "value_word": "+0x08 = 0 in the observed road/road_1 root and stage pending records",
+  "flag_status": "+0x0C = 1 for observed root enable request, -1 for observed stage enable request",
+  "city_key": "+0x54 = second resolver result (hvarung key 0 by static binding; not observed natively in this iteration)",
+  "presence": "manager +0x0C bitmap indexed by allocation slot; manager +0x04 array stores 0x58-byte records",
+  "observed_root": "runs/iteration924 slot0 dwords [482, -1, 0, 1, ...]; full SHA 1e7daa305f8ba2195e05cb87277ada38a3484664c950d2611fa3a082dc47b2ac",
+  "observed_stage": "runs/iteration924 slot1 dwords [482, 483, 0, -1, ...]; full SHA ef4b0953087053c6d8f2b41008ff22b97bc5361502e1380a6dc4ed8eb1f66291"
+ },
+ "stack_tail": {
+  "finding": "Observed stage pending record has non-zero tail dwords 17/18 (1763244/1763348) that are not supplied by the two quest string arguments; the earlier synthetic-stack emulation used zero there and is diagnostic only.",
+  "status": "UNBOUND: source of visibility/selector/date tail words from 0x14059030 call context not proved"
+ },
+ "absent_root": {
+  "status": "UNBOUND: 0x14059030 missing-root allocation/map path not exercised for the debt quest in this iteration"
+ },
+ "decision_gate": "Plan step2 still requires consumed record fields, absent-root allocation and stack tail relevance proved by source plus native save/runtime controls. No product implementation, schema24 v2, journal row or graphical acceptance was attempted.",
+ "tests": {
+  "evidence_validation": "python tools/validate_evidence.py failures: 0",
+  "product_tests": "not applicable; no product change"
+ },
+ "limits": [
+  "Static/diagnostic RE only. No native/captured parity, quest install, quest VM, checkpoint extension or whole-game completion. Optimization UNMEASURED."
+ ]
+}

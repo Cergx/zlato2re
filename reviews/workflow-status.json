@@ -84,5 +84,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C362",
+    "reason": "C362 r3 partial: 0x58 record header and city field mapped, but stage stack-tail words and absent-root allocation remain unproven. Plan gate forbids install; early decision requested.",
+    "agent_id": null
+  }
 }

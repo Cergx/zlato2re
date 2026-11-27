@@ -25,3 +25,13 @@ Lookup contract: vtable 0x47F808 slot +0x2C = 0x408E84; hash lookup 0x4031C4 com
 
 Server-side record fields, StageEnable absent-root allocation and stack-derived visibility/selector/date words remain unproven. Per the active plan, no quest installation, journal row, schema extension or product change was made. Early review requested for the next bounded source route.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2257, "iteration_id": "Iteration2257", "cycle_id": "RE-C362", "started_utc": "2026-11-27T06:24:13.344315+00:00"} -->
+
+<!-- re-report {"iteration": 2257, "iteration_id": "Iteration2257", "cycle_id": "RE-C362", "outcome": "partial", "body_sha256": "1c4c2ace3444257b09e114d6669d3b4f9a49852a54338f4eb8e9abc43d235f3d"} -->
+C362 r3 research-only/partial (PORT_ONLY). Closed part of the native record layout from two retained sources: the observed road/road_1 pending records of iteration924 and the raw 0x14059F6C manager disassembly of iteration1714. The 0x58-byte record has quest key at +0x00, child key at +0x04 (-1 for a root writer), value word 0 at +0x08, root/stage flag 1/-1 at +0x0C, and the second resolver result (city key) at +0x54. The manager sets a presence bitmap at +0x0C and copies the record into its +0x04 array.
+
+The observed stage pending record contains non-zero tail dwords 17/18 that are not derived from the two command strings; the prior synthetic-stack emulation used zeros there and is diagnostic only. Missing-root allocation/map in 0x14059030 and the stack-derived visibility/selector/date words remain unbound.
+
+Per the r3 gate, no quest registration, journal row, schema24 v2, graphical install or product change was made. Early review is requested for the next bounded source/runtime route.
+<!-- /re-report -->
