@@ -14,3 +14,11 @@ RE-C367 r1 applied the existing C353 active-mask planner and arrival gate to the
 
 Four focused tests OK in 27.091s. PORT_ONLY terminal; no native trigger/landing parity or desktop input.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2280, "iteration_id": "Iteration2280", "cycle_id": "RE-C367", "started_utc": "2026-11-27T20:27:15.393647+00:00"} -->
+
+<!-- re-report {"iteration": 2280, "iteration_id": "Iteration2280", "cycle_id": "RE-C367", "outcome": "partial", "body_sha256": "fe4560386bd0bf0c5565931a1506d266e34b7afc8fef8cd9bec0a21662737fe9"} -->
+RE-C367 r2 added ordinary `--walk` terminal acceptance for the exact palace live-mask edge. From the pinned earned checkpoint, the line consumer walks 158 real steps to (414,1648), reads mask=hit, installs the single L21_2_e_L10_2_1 (325,322,0) handoff, and plays the maintained return through reply 13507 to page 13510 with L06=41, L11=2 and owner 532x1+812x995.
+
+Five focused palace tests OK in 34.791s. PORT_ONLY terminal; no native trigger/landing parity, desktop input or optimization claim. Review at 2281.
+<!-- /re-report -->

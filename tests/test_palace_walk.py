@@ -1309,6 +1309,63 @@ class TestPalaceWalk(unittest.TestCase):
         with open(paid_path, 'rb') as stream:
             self.assertEqual(stream.read(), paid_bytes)
 
+    def test_palace_live_mask_exit_go_cli_with_return(self):
+        """C367: the ordinary walking line consumer accepts the live mask edge."""
+        import subprocess
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        levels = placed_terminal.PlacedTerminalSession(
+            'l10_1', (210, 125)).levels
+        l10_5_point = tuple(native_trigger_domain(
+            levels, 'l21_2', 'tg_exit_L10_5.scr')['active_points'][0])
+        l10_1_point = tuple(native_trigger_domain(
+            levels, 'l10_5', 'tg_exit_L10_1.scr')['active_points'][0])
+        commands = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King', 'open',
+            'choose 1', 'choose 1', 'choose 2', 'choose 1',
+            'choose 1', 'choose 2', 'choose 1', 'choose 1',
+            'exit-go tg_exit_L21_2.scr',
+            'exit-select tg_exit_L10_5.scr %d %d' % l10_5_point,
+            'exit-select tg_exit_L10_1.scr %d %d' % l10_1_point,
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King', 'open',
+            'choose 1', 'choose 1', 'inspect',
+            'open', 'inspect', 'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', paid_path],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        output = run.stdout
+        self.assertNotIn('Refused:', output)
+        self.assertIn(
+            'Exit goal reached: script=tg_exit_L21_2.scr stored=[393, 1642] '
+            'cell=[33, 182] endpoint=414,1648 steps=158 mask=hit', output)
+        self.assertIn(
+            'Exit handoff: L21_2 entry=L21_2_e_L10_2_1 x=325 y=322 direction=0',
+            output)
+        self.assertIn('Choice 1 -> reply 13507.', output)
+        self.assertIn('Page 13510 (L10_2_1.P251_King)', output)
+        states = [json.loads(line[line.index('{"identity"'):])
+                  for line in output.splitlines() if '{"identity"' in line]
+        self.assertEqual(len(states), 2)
+        final = states[-1]
+        self.assertEqual(final['page'], 13510)
+        self.assertEqual(final['committed_overrides']['L06_MarvCapital_s1_GetAmulet'],
+                         41.0)
+        self.assertEqual(final['committed_overrides']['L11_Turbern_King_povtor'],
+                         2.0)
+        self.assertEqual(
+            sorted((item['item_reference'], item['amount'])
+                   for item in final['current_owner']['items']),
+            [(532, 1), (812, 995)])
+
 
     def test_palace_cave_checkpoint_cli(self):
         import subprocess

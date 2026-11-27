@@ -1,0 +1,14 @@
+{
+  "iteration": 2280,
+  "cycle_id": "RE-C367",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T20:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2280},
+  "status": "IMPLEMENTED_LIMITED_CLI_ACCEPTANCE",
+  "outcome": "partial",
+  "implementation": {
+    "test": "tests/test_palace_walk.py::TestPalaceWalk::test_palace_live_mask_exit_go_cli_with_return drives the ordinary --walk line consumer from the pinned earned checkpoint through P251 close, exit-go to the live cave mask, and the maintained return to 13510.",
+    "verification": "CLI output asserts 158 real steps to endpoint 414,1648 with mask=hit, the single L21_2_e_L10_2_1 (325,322,0) handoff, reply 13507, page 13510, L06=41, L11=2 and owner 532x1+812x995. Five focused palace tests OK in 34.791s."
+  },
+  "limits": ["PORT_ONLY terminal; no native trigger/landing parity, desktop input or optimization claim."]
+}
