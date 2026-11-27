@@ -9,13 +9,14 @@
  "product_change": false,
  "inputs": {
   "review_transition": {"path": "reviews/transitions/RE-C362-r6-to-r7.json", "sha256": "9666ced0356c89bccdfbb45322614f1d9745198b368ef26c4c74e331a1703665"},
-  "append_guards_probe": {"path": "runs/iteration2261-c362/probe-append-guards.txt", "sha256": "b6cd8f7c252b0fed5c713206f6756c89e9b7c1da45665e4077e28fb0de0eeb94"},
+  "append_guards_probe": {"path": "runs/iteration2261-c362/probe-append-guards.txt", "sha256": "f028e6bad4f08002f82f5a5c4c536b605ac66c0bc53c2e3b66000c3485296ca8"},
   "child_append_probe": {"path": "runs/iteration2260-c362/probe-child-append.txt", "sha256": "acf1282b74f8f0e97dc088fdfbd0ebf6cb57b67e12afac7991d2fbaed053da16"},
   "bitset_query": {"path": "evidence/native-client-gui-routing-boundary-20260915.json", "sha256": "ec9438b9e5afbbdeedcd616312c3ebc920e2f67025ec551168b6c138f9f5cb80"},
   "save_ui_callee": {"path": "evidence/client-save-subsystem-20261003.json", "sha256": "69fe7fdc9eab836db6ac76a91a2d903c4e8ad1717581bd7ac01703403f82cd47"},
   "lvl_blocks": {"path": "evidence/native-lvl-binary-blocks.json", "sha256": "5e1de319589e0fe0e4ea3cf4a14c95a2589b8253c02f8bdf6cdce1188c9d5faa"},
-  "text_provider": {"path": "evidence/product-iteration-840.json", "sha256": "672cc6d6f9f43a514c2a94164fc85270dbd7672b84235e0cc97e99e0bdfa9bcb"},
-  "message_sink": {"path": "evidence/native-client-api-getclientapi.json", "sha256": "92f8f60a159b34b9c226e15dd801ad193365a05a02e1335a12ffa85ae310176d"}
+  "text_provider": {"path": "evidence/product-iteration-839.json", "sha256": "fa83ef5cf0fb78d99923fd9167a44571b534bd69d2e2a861bbd23befec3fb12a"},
+  "text_provider_api": {"path": "evidence/native-client-api-getclientapi.json", "sha256": "92f8f60a159b34b9c226e15dd801ad193365a05a02e1335a12ffa85ae310176d"},
+  "message_sink": {"path": "evidence/product-iteration-840.json", "sha256": "672cc6d6f9f43a514c2a94164fc85270dbd7672b84235e0cc97e99e0bdfa9bcb"}
  },
  "findings": {
   "client_bitmap": "CLOSED NEGATIVE: no direct diary-bitmap write in 0x12080866-0x120808d5; bounded callees cannot mutate diary receiver 0x12110BA0.",
