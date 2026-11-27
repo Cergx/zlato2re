@@ -153,7 +153,7 @@ def fake_mainloop(root, *args, **kwargs):
     stages.append('open-page-refusal')
 
     dismiss(panel)
-    select_exit(panel, 'tg_exit_L10_1_4.scr')
+    assert exit_combo.get() == wrong_selected
     take_exit(panel)
     assert session.level == 'l10_1_4'
     assert session.target == (52, 60)

@@ -1,0 +1,42 @@
+{
+ "iteration": 2255,
+ "cycle_id": "RE-C362",
+ "revision": 1,
+ "recorded_utc": "2026-11-27T05:50:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2255
+ },
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "outcome": "Native RS_QuestEnable second-argument semantics remain unbound; no debt quest installation was attempted.",
+ "product_change": false,
+ "inputs": {
+  "retained_evidence": [
+   {"path": "evidence/product-iteration-1706.json", "sha256": "a090aa21abbe1b546d04e90fc6ce8ecd66579815a07a3eed5b70bb0eab111b46"},
+   {"path": "evidence/product-iteration-1709.json", "sha256": "5d4d6f53e2d5b6ac1e53229de7a4ddce396625daf78fe1d4f2a058536981ad1f"},
+   {"path": "evidence/product-iteration-1712.json", "sha256": "dc2aee7aa7d089d062b1ca74c1fc203f555089241e9bd636a22b47e66206deca"},
+   {"path": "evidence/product-iteration-1714.json", "sha256": "3fc4e84e5f742116bfebf8c767cf90963ccf9bfb3768a7bb1cba8e4a51639494"},
+   {"path": "evidence/product-iteration-1715.json", "sha256": "27f5dff9bf90743fcedbf02f1dc735d09af782b1985b9500cc95be551ae88de6"}
+  ],
+  "raw_disassembly": {"path": "runs/iteration1714-c158-receiver/raw-disassembly.txt", "sha256": "2137a2de09b106c0e7120dfc67851b6f0fd1389380d1171458ae01966839b899"}
+ },
+ "native_findings": {
+  "handler": "RS_QuestEnable command id 0x07000002 maps to handler 0x14040448; retained disassembly shows a guard call, then pushes globals 0x14089748/0x14089740 into manager 0x14059F6C and always returns zero double 0x140913C0.",
+  "manager": "0x14059F6C consults manager 0x1407FC0C+0x8C, resolves strings through provider vtables 0x14088E0C/0x14088E08, builds a 0x58-byte record and inserts it; exact record fields, persistent writer and downstream reader remain unbound in the retained trail.",
+  "sibling": "0x14040484 calls 0x1405A21C with only 0x14089740, distinguishing the single-argument storyline handler from the two-argument quest handler."
+ },
+ "catalog_binding": {
+  "method": "QuestCatalog.from_pak(sdb.pak) with positive-control names and packaged script string survey.",
+  "L10_money": {"quest_key": 220, "localized_title": "Долги"},
+  "L10_money_1": {"quest_key": 221, "localized_text": "Женщина по имени Гримхильда попросила меня вернуть долг с человека по имени Кетиль. Он одолжил у нее крупную сумму монет, и уже давно не отдает."},
+  "hvarung": "Not present in single_quest_tech.sdb, single_quest_lit.sdb, any of the 45 sdb tables, or the quest catalog. It appears as the second RS_QuestEnable argument in compiled D551 dialog scripts.",
+  "control": "starosta resolves to quest key 308 ('Борьба за власть'), while its paired second argument 'som' is likewise absent from the quest catalog; this confirms the second argument is not a quest reference key."
+ },
+ "blocker": "The exact role of the second RS_QuestEnable argument (hvarung), its record field/writer and its downstream reader cannot be bound from the retained evidence. The active plan forbids name-based substitution, so no quest registration, journal row or checkpoint extension was implemented.",
+ "tests": {
+  "focused": "C361 child-process Journey regression still OK after a temporary defensive change was reverted to the exact C361-final product code; no C362 product test applies.",
+  "evidence_validation": "python tools/validate_evidence.py failures: 0"
+ },
+ "limits": [
+  "PORT_ONLY research-only iteration. No native/captured parity, no general quest VM, no installed debt registration, no localized diary install and no schema change. Optimization UNMEASURED."
+ ]
+}

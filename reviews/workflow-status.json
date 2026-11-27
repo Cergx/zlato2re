@@ -82,5 +82,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C362",
+    "reason": "C362 r1 materially blocked: RS_QuestEnable second argument hvarung and record writer/reader remain unbound; plan forbids name-based substitution. Early decision requested before any quest installation.",
+    "agent_id": null
+  }
 }
