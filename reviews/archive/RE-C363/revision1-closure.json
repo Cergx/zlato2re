@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C363",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2262,
+  "old_review_baseline": 2262,
+  "old_review_budget": 3,
+  "review_baseline": 2263,
+  "review_budget": 2,
+  "iteration_range": [2263, 2263],
+  "interval_iterations": [2263],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2263],
+  "outcomes": {"2263": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R1 stopped correctly before purchase, but its schedule incorrectly combined source validation with implementation before the P55 producer and selector-0x0e settlement joins were closed. Retain the same purchase outcome and start2263; revise to a bounded creator-branch plus Client-host-Server selector-0x0e route, reusing the already-bound SEF loader and Client container maps. No generic row/offset census, synthetic stock, native click hunt or purchase code before the join closes.",
+  "review_path": "reviews/review-RE-C363-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C363/task-plan-r1.md",
+      "sha256": "1ab2ef6eb797cba899983c4f2637b846fa8a1898f8a3ff0e3cf434c895d17585"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C363/iteration-reports-r1.md",
+      "sha256": "58b991f32c25bd4339a25551cadcf61a6ede11f4c7e8f04a5179b2da90172620"
+    }
+  ]
+}

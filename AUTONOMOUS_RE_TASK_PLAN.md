@@ -1,5 +1,5 @@
-<!-- re-plan {"cycle_id":"RE-C363","revision":1,"status":"active","type":"One source-bound P55 purchase through the ordinary terminal consumer","global_milestone":"G3","baseline_iteration":2262,"review_baseline":2262,"N":3,"latest_review":"reviews/review-RE-C362.md"} -->
-# RE-C363 r1 — One real P55 purchase from generated merchant stock
+<!-- re-plan {"cycle_id":"RE-C363","revision":2,"status":"active","type":"One source-bound P55 purchase through the ordinary terminal consumer","global_milestone":"G3","baseline_iteration":2262,"review_baseline":2263,"N":2,"latest_review":"reviews/review-RE-C363-r1.md"} -->
+# RE-C363 r2 — Close P55 stock and selector-0x0e settlement, then buy once
 
 ## Outcome and accounting
 Turn the existing reachable P55 offer into one actual, source-supported
@@ -10,59 +10,65 @@ inventories. A reached insufficient-funds or preparation refusal preserves
 both owners, Hero money and the open offer; the identical valid action retries
 once.
 
-This is a new G3 outcome, not a C352 acceptance promotion and not a continuation
-of C362's unbound debt row. C352 remains CLOSED PARTIAL. C362 remains CLOSED
-PARTIAL at 8/10; its unused ceiling starts do not transfer.
+This is the same G3 outcome as r1, not a C352 acceptance promotion and not a
+continuation of C362's unbound debt row. C352 remains CLOSED PARTIAL. C362
+remains CLOSED PARTIAL at 8/10 and its result is acknowledged; its unused
+ceiling starts do not transfer.
 
-Cycle/review baseline 2262; N3, interval 0/3, cycle 0/10. Next 2263; review by
-2265/before2266. After verified transition activation, live STOP/owner/workflow
-gates and required C362 reporting acknowledgement, record
-`python tools/re_workflow.py begin --iteration 2263` before substantive work.
+Cycle baseline 2262; review baseline 2263; N2, interval 0/2, cycle 1/10.
+Start2263 is preserved as partial/research-only. Next 2264; review by
+2265/before2266. After verified revision application and live STOP/owner/
+workflow gates, record `python tools/re_workflow.py begin --iteration 2264`
+before substantive work. N2 is a bounded integration interval, not a quota.
 
 ## Concrete inputs and dependent work
-1. **2263 — validate the producer and quote/commit contract, then implement the
-   smallest supported stock projection.** Read the configured legacy tree's
-   concrete `src/game/systems/Trade.ts`, `tools/verify-native-trade.mjs` and
-   relevant `docs/reverse-engineering.md` sections first, strictly read-only.
-   They identify Server dual-inventory generation `0x1404B1C0`, the existing
-   single-inventory generator `0x140489EC`, Client valuation
-   `0x1206e8d0..0x1206ec5c`, and quote/balance commit
-   `0x1206dbb0..0x1206dcd6` / host action `0x0e`. Treat these as leads only.
-   Validate the current authoritative Server/Client edges, exact P55 actor
-   identity, which inventory is merchant stock, item instance/reference,
-   availability quantity, base price and special/durability contributions.
-   Bind the authoritative server debit/transfer consumer of action `0x0e`
-   before any ownership mutation. Use the existing `replay/inventory.py`
-   Hero fill/RNG and `replay/item_catalog.py`; do not create a parallel stock
-   convention. Select one item from actual generated stock, not a preview
-   ordinal or hardcoded offer. If the producer or commit cannot be joined,
-   retain the first unbound edge with a matched positive control and stop
-   before product installation for early honest review.
-2. **2264 — one ordinary atomic buy boundary.** Add one bounded buy action to
-   the existing `replay/placed_terminal.py` trade consumer. Prepare quote,
-   debit, one-unit Hero delta and merchant-stock delta before publication.
-   Unknown item, absent/insufficient stock, insufficient funds, duplicate
-   commit, malformed source or preparation failure leaves both inventories,
-   Hero money, unrelated rows/scalars/requests and the open offer unchanged.
-   No generic barter, sale, restock, equipment, combat or new UI framework.
-   The 417-row resource preview remains read-only and is not transaction
-   acceptance.
-3. **2265 — intended-consumer proof; repair only if exposed.** From the ordinary
-   reachable `L2_1.P55_Korchma_Trader1` dialogue, take page11654 offer4293 and
-   execute the real buy command for the source-backed item. Verify exact quote,
-   Hero debit, one-unit transfer, merchant quantity/row refresh and unchanged
-   unrelated state in the next ordinary inventory/trade readouts. Reach one
-   insufficient-funds refusal and then the identical valid retry on the same
-   receiver. If 2264 exposes a concrete product/consumer defect, use this start
-   for its focused fix and reverification; otherwise review early. No detached
-   direct-call or decoder-only acceptance.
+1. **2264 — close the P55 producer and selector-0x0e settlement contract.**
+   Reuse C179/1832/1833's SEF `scr_inv` loader and numeric container-ID map,
+   C352's Client selected-entry/row maps, product800's mode0 restore control,
+   product921's `FUN_14018990` creator anchor and product941's executable
+   Client→host→Server action bridge. Validate current authoritative bytes;
+   legacy `Trade.ts`, `verify-native-trade.mjs` and RE notes remain leads only.
+   On Server, prove the `FUN_14018990` person-definition `+0x220` trader gate,
+   the two owner IDs and mode1 `0x1404B1C0` call at `0x14018D19`; join exact
+   P55 identity to the normal merchant side, not the decreased personal side.
+   Select one actual generated item/amount through existing
+   `replay/inventory.py` RNG/fill and `replay/item_catalog.py`, not a preview
+   ordinal or hardcoded offer.
+   Decode the remainder of Client `0x1206dbb0..0x1206dcd6` to its host writer;
+   follow the product941 bridge through GoldenLand `0x40FEE4`, command3
+   receiver `0x4167FB`, Server provider vtable `+0x3C` and `0x140294A0`.
+   Extract selector `0x0e`'s jump-table target at
+   `0x1408F7FC + 0x0e*4 = 0x1408F834`; bind its source/target/offer/money
+   operands, funds refusal and exact debit/transfer order. Use action2 only as
+   a transport positive control and C165/C209 only as ownership comparators.
+   If either join remains unbound, retain the first missing edge with matched
+   controls and stop before product installation for early review. If both
+   close and the smallest boundary is supported, implementation may continue
+   in this same start; do not manufacture a separate decoder/fixture finalizer.
+2. **2265 — ordinary atomic buy and intended-consumer proof.**
+   Add one bounded buy action to the existing `replay/placed_terminal.py`
+   trade consumer, reusing the existing owner/transaction/publication paths.
+   Prepare quote, debit, one-unit Hero delta and merchant-stock delta before
+   publication. Unknown item, absent/insufficient stock, insufficient funds,
+   duplicate commit, malformed source or preparation failure leaves both
+   inventories, Hero money, unrelated rows/scalars/requests and the open offer
+   unchanged. From ordinary reachable `L2_1.P55_Korchma_Trader1`, take
+   page11654 offer4293 and execute the real buy command for the source-backed
+   item. Verify exact quote, Hero debit, one-unit transfer, merchant
+   quantity/row refresh and unchanged unrelated state in the next ordinary
+   inventory/trade readouts. Reach one insufficient-funds refusal and then the
+   identical valid retry on the same receiver. Use this start for a focused
+   repair only if 2264 exposes a concrete product/consumer defect. No detached
+   direct-call or decoder-only acceptance; do not start2265 if 2264 stopped at
+   an unbound source gate and review is pending.
 
 ## Observable acceptance
-- Retained source/result evidence joins P55 identity to the native dual-stock
-  writer, one real generated item/amount, native valuation inputs and the
-  authoritative debit/transfer commit. Positive controls use the existing
-  Hero fill and packaged item price records; a wrong/inactive item or
-  insufficient stock is a reached contrast, not a guessed bitmap amount.
+- Retained source/result evidence joins P55 identity to the native mode1
+  dual-stock writer, one real generated merchant item/amount, native valuation
+  inputs and the authoritative selector-0x0e debit/transfer commit. Positive
+  controls use the existing Hero fill, action2 transport and packaged item
+  price records; a wrong/inactive item or insufficient stock is a reached
+  contrast, not a guessed bitmap amount.
 - The ordinary command loop buys exactly one unit once. Hero money changes by
   the exact quoted amount; Hero gains exactly one item instance; merchant
   stock loses exactly one unit; the next live readouts agree. Other owners,
@@ -79,17 +85,18 @@ PORT_ONLY one P55 item and one buy direction in the live ordinary terminal.
 No native/captured/admitted parity, generalized commerce, sale, restock,
 equipment, combat, other trader, save-schema expansion, native world-save
 format or whole-game claim. Preserve C165/C209 payment, C301/C304 inventory,
-C302 preview/paging and C352's closed verdict. Protected inputs immutable;
-configured legacy remains read-only; runtime effects only under the existing
-operator envelope and disposable/work rules.
+C302 preview/paging and C352's closed verdict. The 417-row resource preview
+remains read-only and is not transaction acceptance. Protected inputs
+immutable; configured legacy remains read-only; runtime effects only under
+the existing operator envelope and disposable/work rules.
 
 Review at N, achieved scope, material producer/commit invalidation, necessary
 protected-file change or repeated equivalent failure without a useful in-plan
-alternative. Do not spend a start on another generic Client row/offset census.
-No user prerequisite; UA-C023-ATTACH optional/deferred; UA-OMO-VERSION
+alternative. Do not spend a start on another generic Client row/offset census,
+loader-handle chase, tuple sample or blind native merchant click/projection
+hunt. No user prerequisite; UA-C023-ATTACH optional/deferred; UA-OMO-VERSION
 fulfilled. Optimization UNMEASURED.
 
-Latest review: `reviews/review-RE-C362.md`. Default verifies the specialist
-bridge and `reviews/transitions/RE-C362-to-RE-C363.json`, aligns factual
-STATE/NEXT, activates, then completes one verified C362 results report before
-begin2263.
+Latest review: `reviews/review-RE-C363-r1.md`. Default verifies the specialist
+bridge and `reviews/transitions/RE-C363-r1-to-r2.json`, aligns factual
+STATE/NEXT, then applies `revise`. No activation, REPORTS reset or reporter.
