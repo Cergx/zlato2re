@@ -60,3 +60,17 @@ No purchase implementation, owner mutation, product change or graphical
 acceptance was attempted. Evidence: `evidence/product-iteration-2265.json`,
 validator failures 0. Request a strategist decision.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2266, "iteration_id": "Iteration2266", "cycle_id": "RE-C363", "started_utc": "2026-11-27T09:11:27.200084+00:00"} -->
+
+<!-- re-report {"iteration": 2266, "iteration_id": "Iteration2266", "cycle_id": "RE-C363", "outcome": "partial", "body_sha256": "2810b86af2702f4abcb69e905619284284c5a6df01238e8bbb58a3358827abce"} -->
+# RE-C363 r4 — research-only partial, purchase attempt ends
+
+Decoded the full `0x1404CAE8` transfer helper: it iterates container slots and
+calls `0x1404DBEC`/`0x1404DD6C`, but the add/remove classification and the exact
+P55 mode1 merchant identity/item/quantity/price remain unbound. Per the r4
+plan, no purchase was implemented and no owner mutation, product change or
+graphical acceptance was attempted. Request the strategist decision on closure
+or a new bounded route. Evidence: `evidence/product-iteration-2266.json`,
+validator failures 0.
+<!-- /re-report -->

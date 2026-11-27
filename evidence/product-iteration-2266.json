@@ -1,0 +1,21 @@
+{
+ "iteration": 2266,
+ "cycle_id": "RE-C363",
+ "revision": 4,
+ "recorded_utc": "2026-11-27T09:20:00Z",
+ "state_integrity": {"recorded_at_iteration": 2266},
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "outcome": "Final purchase interval: decoded full 0x1404CAE8 body showing item iteration and calls to 0x1404DBEC/0x1404DD6C, but did not conclusively classify add/remove direction or bind P55 mode1 merchant identity/item/quantity/price. No purchase, owner mutation, product change or graphical acceptance. Per r4 plan, request next review rather than install.",
+ "product_change": false,
+ "inputs": {
+  "review_transition": {"path": "reviews/transitions/RE-C363-r3-to-r4.json", "sha256": "eb4cc9eff7a1bb9022db656c9adddbf4eb211b44376bc8290009fb60e09369dd"},
+  "r3_evidence": {"path": "evidence/product-iteration-2265.json", "sha256": "8cdb1e65cf3353f5ce4e423d61a1e7807b835d7c740eb77af51e4ad15e6759c7"}
+ },
+ "findings": {
+  "helper": "0x1404CAE8 iterates container slots, calls 0x1406BF2A and 0x1404DBEC/0x1404DD6C; exact add/remove classification remains unbound.",
+  "unbound": "P55 mode1 merchant identity/item/quantity/price and exact purchase direction."
+ },
+ "decision_gate": "Stop before purchase code; r4 review must decide closure or a new bounded route.",
+ "tests": {"evidence_validation": "python tools/validate_evidence.py failures: 0", "product_tests": "not applicable; no product change"},
+ "limits": ["Static x86 disassembly only. No purchase, native execution or graphical acceptance. Optimization UNMEASURED."]
+}

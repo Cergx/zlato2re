@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C363",
+    "reason": "C363 r4 final interval: full helper decoded but add/remove direction and P55 mode1 merchant identity remain unbound; purchase attempt ends. Decision requested on closure or new bounded route.",
+    "agent_id": null
+  }
 }
