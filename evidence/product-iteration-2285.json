@@ -1,0 +1,12 @@
+{
+  "iteration": 2285,
+  "cycle_id": "RE-C369",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T23:12:00Z",
+  "state_integrity": {"recorded_at_iteration": 2285},
+  "status": "RESEARCH_ONLY_PRECHANGE_SAVE_REFUSAL",
+  "outcome": "partial",
+  "observation": "Ordinary --walk CLI from pinned paid2 checkpoint walked the three live-mask exits, reached Commander 7649/7651 and chose 7651; then `save <fresh project-local path>` refused with `the live walker position is off the 12px lattice; state unchanged.`. No output file created. This is the fresh-path pre-change attempt; no checkpoint format or Save wiring changed.",
+  "next": "Bind the exact post-7651 walker XY/entry and the earned schema22/23 state, then add a bounded versioned profile admitted only by that state.",
+  "limits": ["PORT_ONLY terminal; no native parity, desktop input or optimization claim."]
+}
