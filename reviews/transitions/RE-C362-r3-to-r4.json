@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C362-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C362",
+  "next_cycle": "RE-C362",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2257,
+  "review_by_iteration": 2260,
+  "next_iteration": 2258,
+  "current_revision": 3,
+  "next_revision": 4,
+  "baseline_iteration": 2254,
+  "iteration_range": [2255, 2257],
+  "cycle_started_iterations": 3,
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [2255, 2256, 2257],
+  "review_path": "reviews/review-RE-C362-r3.md",
+  "review_sha256": "61759eb2bb43f600ec8125c928b6dd64ea4ccd73da06d1458a5f7cc0758c0732",
+  "disposition_path": "reviews/archive/RE-C362/revision3-closure.json",
+  "disposition_sha256": "abc40ef505b71a1a1cf34a0e1e2b5eea92ddbd571561b752383a66450dc0d59f",
+  "next_plan_sha256": "d9dba29c3e956bc1f01b6d6b50004d8d4fb0f7162bf6f22d50e660b3788537ec",
+  "global_plan_sha256": "5ae80b3be184f2e8d8a93a15a2a486a57140f49570e6671dac482d3452a1be01",
+  "user_actions_sha256": "93c9cb2fec8de56c3f2b8bc1a26c7bf740576f4c51002cf5666a45ef94f2f8a2",
+  "reports_sha256": "ae7b56ff392b378852955ae21dfd7993de267e929039177d34250fbd77100f9a",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "71fb7894017bb665a8b82727d2fcad5e4aa935bebf76d0e399944f91d1160295",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r3.md",
+      "sha256": "2cd05dc8c4428846bdfddd41c46224317e590d77ae429aa7b79d56384734a239"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports-r3.md",
+      "sha256": "2b115c8d130fd8beb097f1edb3010dc6ee6b3d041aad71f90accf4ce9510b50f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C362/revision3-closure.json",
+      "sha256": "abc40ef505b71a1a1cf34a0e1e2b5eea92ddbd571561b752383a66450dc0d59f"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C362-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "5572ab7732e9e4e8c2455091add88a7b5f3fd3517197ee736b76b7b5eb681d4d",
+  "parent_required": "Verify the specialist bridge receipt and bind its actual run ID. Run verify-revision, align factual STATE/NEXT, then apply revise. No activation, REPORTS reset or closed-cycle reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2257, mode, STOP, owner, roles and all three partial research-only records. Add a compact r3 review/r4 revision record preserving starts2255/2256/2257, baseline2254, review baseline2257 and N3. Replace the sole Current NEXT with: RE-C362 r4/G4/N3 — next 2258, review by 2260: prove only the serialized/consumed/port-persisted debt root-child projection, explicitly exclude unbound opaque native bytes, then install the packaged debt Journal row and strict schema24 v2; verify ordinary C361 graphical Save, distinct resume and held Load without duplicate registration/debit/grant (PORT_ONLY). Stop before install if a projected visible/date field still depends on unbound stack."
+}

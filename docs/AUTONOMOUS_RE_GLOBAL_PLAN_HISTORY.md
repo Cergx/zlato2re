@@ -1,3 +1,44 @@
+# 2026-11-27 — RE-C362 r3 early review; r4 revise_approach, cycle open
+
+Three partial research-only starts/reports2255–2257, cycle3/10; new review
+baseline2257 and interval N3. No product change, installed debt row,
+checkpoint extension, native/captured parity or cycle close. The immutable
+2257 finish-body hash remains
+1c4c2ace3444257b09e114d6669d3b4f9a49852a54338f4eb8e9abc43d235f3d.
+C361's graphical acquisition and schema24 v1 Save/resume remain accepted
+PORT_ONLY behavior.
+
+R3 joined the retained C924 runtime records with the 0x14059F6C manager
+listing: 0x58-byte record key +0x00, child +0x04, value +0x08, root/stage
+flag +0x0C and city +0x54; manager array/presence offsets are bound. The
+observed stage record's dwords17/18 (+0x44/+0x48) are non-zero and not
+initialized by that writer. Full native tail semantics and absent-root
+allocation remain unproven.
+
+R3's gate correctly stopped installation but still required a full native
+record/allocator proof before reusing the supported calculated projection.
+C925 already binds host command0x16, Client0x00411980 and tab-0 registration;
+C928 proves neutral child selector0 and excludes opaque stage extras. R4
+therefore proves only fields serialized, consumed or persisted by the
+selected calculated host→Client/checkpoint projection, with C924/C925/C928
+and retained native save controls. Opaque +0x44/+0x48 may be excluded only
+after source shows they do not cross that projection; native persistence of
+omitted bytes remains UNKNOWN, not irrelevant. No synthetic-stack or
+name-based installment is authorized.
+
+First2258 closes that field-authority table and absent-root semantic order.
+Then2259 adds bounded QuestEnable root admission, forced XOR-0xAA city
+validation and strict schema24 v2 with v1 byte/read compatibility. Iteration
+2260 verifies ordinary C361 graphical Journal/Save/distinct-resume/held-Load
+play without duplicate registration, debit or grant. A projected visible/date
+field still dependent on unbound stack stops before install. Review by2260/
+before2261. No reporter, REPORTS reset or closed-cycle activation. Review
+`reviews/review-RE-C362-r3.md`; revision receipt
+`reviews/transitions/RE-C362-r3-to-r4.json`. Optimization UNMEASURED;
+G4/G5 remain PARTIAL; no user prerequisite.
+
+
+
 # 2026-11-27 — RE-C362 r2 early review; r3 revise_approach, cycle open
 
 Two partial research-only starts/reports2255–2256, cycle2/10; new review

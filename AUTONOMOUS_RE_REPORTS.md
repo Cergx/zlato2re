@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C362","revision":3,"review_baseline":2256,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C362","revision":4,"review_baseline":2257,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C362 r3/G4/N4 — Close the consumed native fields, then install and persist the debt quest.
-Cycle baseline 2254; review baseline 2256; interval 0/4, cycle 2/10. First 2257, review by 2260/before 2261.
+RE-C362 r4/G4/N3 — Prove the consumed projection, then install and persist the debt quest.
+Cycle baseline 2254; review baseline 2257; interval 0/3, cycle 3/10. First 2258, review by 2260/before 2261. Starts/reports 2255/2256/2257 preserved verbatim.
 Closed C361 reports: `reviews/archive/RE-C361/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2255, "iteration_id": "Iteration2255", "cycle_id": "RE-C362", "started_utc": "2026-11-27T05:37:31.482630+00:00"} -->

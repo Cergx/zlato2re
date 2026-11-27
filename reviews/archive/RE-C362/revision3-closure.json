@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C362",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2254,
+  "old_review_baseline": 2256,
+  "old_review_budget": 4,
+  "review_baseline": 2257,
+  "review_budget": 3,
+  "iteration_range": [2255, 2257],
+  "interval_iterations": [2257],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2255, 2256, 2257],
+  "outcomes": {"2255": "partial", "2256": "partial", "2257": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R3 correctly refused installation but its acceptance gate still required a full native record-field and allocator proof before using the already supported calculated quest/diary projection. Revise to prove only the fields that the selected host-to-Client and checkpoint consumers actually transmit, consume or persist, classify other copied words with source evidence, and retain explicit PORT_ONLY exclusions for opaque native bytes. Preserve all three research-only starts; no name-based or synthetic-stack installment.",
+  "review_path": "reviews/review-RE-C362-r3.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r3.md",
+      "sha256": "2cd05dc8c4428846bdfddd41c46224317e590d77ae429aa7b79d56384734a239"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports-r3.md",
+      "sha256": "2b115c8d130fd8beb097f1edb3010dc6ee6b3d041aad71f90accf4ce9510b50f"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<!-- re-reports {"cycle_id":"RE-C362","revision":3,"review_baseline":2256,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C362 r3/G4/N4 — Close the consumed native fields, then install and persist the debt quest.
+Cycle baseline 2254; review baseline 2256; interval 0/4, cycle 2/10. First 2257, review by 2260/before 2261.
+Closed C361 reports: `reviews/archive/RE-C361/iteration-reports.md`.
+
+<!-- re-start {"iteration": 2255, "iteration_id": "Iteration2255", "cycle_id": "RE-C362", "started_utc": "2026-11-27T05:37:31.482630+00:00"} -->
+
+<!-- re-report {"iteration": 2255, "iteration_id": "Iteration2255", "cycle_id": "RE-C362", "outcome": "partial", "body_sha256": "4d92661f97ea74a60b6134c55078f039b2c120d984b99f15590e6fff938aa8b5"} -->
+C362 r1 research-only/partial (PORT_ONLY). Reused the retained native RE trail: evidence iterations 1706/1709/1712/1714/1715 and the hash-pinned raw disassembly `runs/iteration1714-c158-receiver/raw-disassembly.txt` (`2137a2de…`). RS_QuestEnable id 0x07000002 maps to handler 0x14040448; the retained disassembly shows the guard, globals 0x14089748/0x14089740 passed to manager 0x14059F6C, vtable string resolution and a 0x58-byte record insertion. Exact record fields, persistent writer and downstream reader remain unbound.
+
+Packaged catalog control: `L10_money` resolves to quest key 220 with localized title `Долги`; `L10_money_1` resolves to key 221 with the Grimhild debt description. `hvarung` is absent from the quest catalog, all 45 sdb tables and the catalog; the control pair `starosta`/`som` confirms the second RS_QuestEnable argument is not a quest reference key. Its semantic role cannot be inferred from names.
+
+The active plan explicitly forbids substituting name-based behavior. Therefore no quest registration, journal row, checkpoint extension or product change was made. A temporary defensive panel change was reverted to the exact C361-final product code. Early review is requested because the debt semantics are materially unbound; the next step must either bind the second argument/writer/reader from source or record a scope decision.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2256, "iteration_id": "Iteration2256", "cycle_id": "RE-C362", "started_utc": "2026-11-27T06:09:53.929252+00:00"} -->
+
+<!-- re-report {"iteration": 2256, "iteration_id": "Iteration2256", "cycle_id": "RE-C362", "outcome": "partial", "body_sha256": "e9f039f48b913aa76a5e832a20d74e187564a691033b836741382384280e67b5"} -->
+C362 r2 research-only/partial (PORT_ONLY). Statically bound both resolver providers of RS_QuestEnable from the authoritative GoldenLand.exe (SHA `7854019e...`). The API table base 0x46C200 receives single_quest_tech provider at +0x40 (global 0x46C344) and cities_tech provider at +0x4C (global 0x46C338). `hvarung` is the first row of `sdb\diary\cities_tech.sdb` (SHA `481f638d...`) with numeric key 0 after XOR 0xAA decoding; positive control `som` is key 10 in the same table and is used as the second argument in authored l89 `RS_QuestEnable('starosta','som')`. `walk_sdb_auto` misclassified this payload as plaintext; the absence of the SDB magic and the host loader at 0x408A00 prove XOR 0xAA.
+
+Lookup contract: vtable 0x47F808 slot +0x2C = 0x408E84; hash lookup 0x4031C4 compares strings and returns the node; insertion 0x408808/0x4088BE stores the SDB key at node+4. A miss leaves the out-parameter untouched; a hit with key 0 writes 0 and returns success. Thus the second argument is a city technical name, not a quest key and not a missing value.
+
+Server-side record fields, StageEnable absent-root allocation and stack-derived visibility/selector/date words remain unproven. Per the active plan, no quest installation, journal row, schema extension or product change was made. Early review requested for the next bounded source route.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2257, "iteration_id": "Iteration2257", "cycle_id": "RE-C362", "started_utc": "2026-11-27T06:24:13.344315+00:00"} -->
+
+<!-- re-report {"iteration": 2257, "iteration_id": "Iteration2257", "cycle_id": "RE-C362", "outcome": "partial", "body_sha256": "1c4c2ace3444257b09e114d6669d3b4f9a49852a54338f4eb8e9abc43d235f3d"} -->
+C362 r3 research-only/partial (PORT_ONLY). Closed part of the native record layout from two retained sources: the observed road/road_1 pending records of iteration924 and the raw 0x14059F6C manager disassembly of iteration1714. The 0x58-byte record has quest key at +0x00, child key at +0x04 (-1 for a root writer), value word 0 at +0x08, root/stage flag 1/-1 at +0x0C, and the second resolver result (city key) at +0x54. The manager sets a presence bitmap at +0x0C and copies the record into its +0x04 array.
+
+The observed stage pending record contains non-zero tail dwords 17/18 that are not derived from the two command strings; the prior synthetic-stack emulation used zeros there and is diagnostic only. Missing-root allocation/map in 0x14059030 and the stack-derived visibility/selector/date words remain unbound.
+
+Per the r3 gate, no quest registration, journal row, schema24 v2, graphical install or product change was made. Early review is requested for the next bounded source/runtime route.
+<!-- /re-report -->
