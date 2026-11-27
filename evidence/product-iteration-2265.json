@@ -1,0 +1,23 @@
+{
+ "iteration": 2265,
+ "cycle_id": "RE-C363",
+ "revision": 3,
+ "recorded_utc": "2026-11-27T09:00:00Z",
+ "state_integrity": {"recorded_at_iteration": 2265},
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "outcome": "Decoded the two money-transfer direction helpers called by 0x140484C8 for key MON_1_0_1. 0x1404CD28 rejects zero quantity and routes through 0x1404DBEC; 0x1404CAE8 was decoded but its direction relative to merchant stock versus Hero funds is not conclusively bound. P55 mode1 merchant-stock identity/item/quantity/price remains unbound. No purchase implementation or product change.",
+ "product_change": false,
+ "inputs": {
+  "review_transition": {"path": "reviews/transitions/RE-C363-r2-to-r3.json", "sha256": "75638a92afb95e18cd234a4b5ab35c9bddc0e83825479ed9f4747dc185f2bba7"},
+  "directions_probe": {"path": "runs/iteration2265-c363/probe-transfer-directions.txt", "sha256": "51414f55146a99c140bf2ca4f615e08802d8df951c3fcef42edd37115f255a98"},
+  "r2_evidence": {"path": "evidence/product-iteration-2264.json", "sha256": "b2c6bfd18ce27a18c3b525ee8439f573ed2d5d38ec9a9bd15c20c1717e0e7c8a"}
+ },
+"findings": {
+  "helper_a": "0x1404CD28 rejects zero quantity, resolves an item container through 0x14088DFC and calls 0x1404DBEC.",
+  "helper_b": "0x1404CAE8 disassembled; exact add/remove direction and container roles remain unbound.",
+  "unbound": "P55 mode1 merchant-stock identity/item/quantity/price and the exact Hero-vs-merchant debit direction."
+ },
+ "decision_gate": "Stop before purchase code; request strategist decision.",
+ "tests": {"evidence_validation": "python tools/validate_evidence.py failures: 0", "product_tests": "not applicable; no product change"},
+ "limits": ["Static x86 disassembly only. No native execution, purchase or graphical acceptance. Optimization UNMEASURED."]
+}

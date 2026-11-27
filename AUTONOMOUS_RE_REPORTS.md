@@ -44,3 +44,19 @@ merchant-stock identity/item/quantity/price. No purchase implementation,
 owner mutation, product change or graphical acceptance was attempted.
 Evidence: `evidence/product-iteration-2264.json`, validator failures 0.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2265, "iteration_id": "Iteration2265", "cycle_id": "RE-C363", "started_utc": "2026-11-27T08:51:40.149048+00:00"} -->
+
+<!-- re-report {"iteration": 2265, "iteration_id": "Iteration2265", "cycle_id": "RE-C363", "outcome": "partial", "body_sha256": "509147c8a75cfa52dc2c47bbce209586409210343ef05fc146e8d00dc93ba5c1"} -->
+# RE-C363 r3 — research-only partial, stop before purchase
+
+Decoded the two money-transfer direction helpers called by `0x140484C8` for
+key `MON_1_0_1`. `0x1404CD28` rejects zero quantity, resolves a container
+through `0x14088DFC` and routes through `0x1404DBEC`; `0x1404CAE8` was
+disassembled but its add/remove direction and container roles remain unbound.
+P55 mode1 merchant-stock identity/item/quantity/price also remain unbound.
+
+No purchase implementation, owner mutation, product change or graphical
+acceptance was attempted. Evidence: `evidence/product-iteration-2265.json`,
+validator failures 0. Request a strategist decision.
+<!-- /re-report -->

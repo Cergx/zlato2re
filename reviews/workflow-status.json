@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C363",
+    "reason": "C363 r3 partial: transfer helpers decoded but add/remove direction and P55 mode1 merchant identity unbound. Decision requested before purchase code.",
+    "agent_id": null
+  }
 }
