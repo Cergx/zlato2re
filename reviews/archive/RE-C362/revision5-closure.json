@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C362",
+  "revision": 5,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 6,
+  "baseline_iteration": 2254,
+  "old_review_baseline": 2258,
+  "old_review_budget": 2,
+  "review_baseline": 2259,
+  "review_budget": 2,
+  "iteration_range": [2255, 2259],
+  "interval_iterations": [2259],
+  "counted_iterations": 5,
+  "cycle_started_iteration_ids": [2255, 2256, 2257, 2258, 2259],
+  "outcomes": {"2255": "partial", "2256": "partial", "2257": "partial", "2258": "partial", "2259": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R5 corrected the Server manager branch and proved both writer branches leave record +0x10 uninitialized, but C924 already observes root selector255 after the subsequent drain. The remaining concrete route is post-writer drain/serializer normalization, the manager +0x8C branch binding for P551, and the Client ordered existing-key append—not another writer-only census. Revise to one source-to-implementation milestone followed by ordinary graphical consumer acceptance; preserve all five starts and forbid synthetic selectors.",
+  "review_path": "reviews/review-RE-C362-r5.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r5.md",
+      "sha256": "e54c07eeb0fb08dcddb7ec12763429187d9951ff75f7f4ad701180fb2163fe01"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports-r5.md",
+      "sha256": "844e0e0a8c4dfd5418a8ee159f4190ebd35bbefdc748965dd3b3d5eef2dd2d5f"
+    }
+  ]
+}

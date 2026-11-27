@@ -1,3 +1,43 @@
+# 2026-11-27 — RE-C362 r5 early review; r6 revise_approach, cycle open
+
+Five partial research-only starts/reports2255–2259, cycle5/10; new review
+baseline2259 and interval N2. No product change, installed debt row,
+checkpoint extension, native/captured parity or cycle close. Evidence2259
+SHA b3a34e320d8d617eadfe82d67bbb30140be356bccde04805f82e2f252d3e90a2
+is authoritative over the immutable finish body. C361's graphical
+acquisition and schema24 v1 Save/resume remain accepted PORT_ONLY behavior.
+
+R5 corrected the Server manager branch: 0x14059f8c reads manager
+DAT_1407FC0C+0x8C, whose semantics and P551's actual branch remain UNBOUND,
+not clock state. The zero-value body stores the city key at record+0x54; the
+nonzero body delegates to0x1405a21c. Both writer branches leave record+0x10
+uninitialized, and Client FUN_120806bc consumes it as the tab-1 bitmap index.
+No slot ordinal, selector255 or synthetic zero may be transplanted.
+
+The writer-only result does not settle the serialized value. C924 observes
+root482 selector255 after the subsequent0x1405A46C fill. R6 therefore targets
+post-writer drain/serializer normalization through0x1405A879 and host command
+0x16, the manager+0x8C constructor/writes and P551 branch, and Client ordered
+existing-key append0x1208083d. C924/C925/C928 remain controls, not debt values.
+
+Iteration2260 must close all three joins and, only if they close, install the
+exact L10_money/L10_money_1/hvarung root/child projection and strict schema24
+v2 through the existing registries/drain in the same milestone. Unknown
+names/cities, duplicates, incoherent or partial batches and source faults
+must preserve owner, ledger, committed values, registry and pending requests.
+Schema24 v1 bytes/read compatibility remain unchanged without silent install.
+If any join remains unbound, stop before product changes and review early.
+
+Iteration2261 verifies ordinary C361 graphical Journal/Save/distinct-resume/
+held-Load behavior without duplicate registration, debit or grant, including
+the retained child-process Tk regression and malformed-v2 refusal/retry.
+Review by2261/before2262. No reporter, REPORTS reset or closed-cycle
+activation. Review `reviews/review-RE-C362-r5.md`; revision receipt
+`reviews/transitions/RE-C362-r5-to-r6.json`. Optimization UNMEASURED;
+G4/G5 remain PARTIAL; no user prerequisite.
+
+
+
 # 2026-11-27 — RE-C362 r4 early review; r5 revise_approach, cycle open
 
 Four partial research-only starts/reports2255–2258, cycle4/10; new review

@@ -1,5 +1,5 @@
-<!-- re-plan {"cycle_id":"RE-C362","revision":5,"status":"active","type":"Source-bound calculated debt quest registration and journal continuity","global_milestone":"G4","baseline_iteration":2254,"review_baseline":2258,"N":2,"latest_review":"reviews/review-RE-C362-r4.md"} -->
-# RE-C362 r5 — Bind the exact selector/append, then land the debt projection
+<!-- re-plan {"cycle_id":"RE-C362","revision":6,"status":"active","type":"Source-bound calculated debt quest registration and journal continuity","global_milestone":"G4","baseline_iteration":2254,"review_baseline":2259,"N":2,"latest_review":"reviews/review-RE-C362-r5.md"} -->
+# RE-C362 r6 — Finish drain selector/branch binding, then land the debt projection
 
 ## Outcome and accounting
 Turn C361's earned `L10_money` request pair into one source-supported,
@@ -13,29 +13,36 @@ This is a bounded calculated projection, not a full native record/wire clone,
 general quest VM or native-save claim. Native bytes outside the proved
 serialized/consumed/port-persisted projection are explicitly excluded.
 
-Cycle baseline 2254; review baseline 2258; interval 0/2, cycle 4/10.
-Iterations2255, 2256, 2257 and 2258 remain preserved partial research-only
-starts/reports. First r5 iteration2259; review by2260/before2261. After
-verified revision activation, recheck workflow, STOP and ownership and
-durably record `python tools/re_workflow.py begin --iteration 2259` before
+Cycle baseline 2254; review baseline 2259; interval 0/2, cycle 5/10.
+Iterations2255, 2256, 2257, 2258 and 2259 remain preserved partial
+research-only starts/reports. First r6 iteration2260; review by2261/before2262.
+After verified revision activation, recheck workflow, STOP and ownership and
+durably record `python tools/re_workflow.py begin --iteration 2260` before
 substantive work.
 
 ## Required inputs and dependent work
-1. In iteration2259, close exactly two source joins before any product edit.
-   Reuse the proved resolver bindings: argument1 `L10_money` uses host API+0x40
-   -> Server `DAT_14088E0C` -> `single_quest_tech.sdb`, key220; argument2
-   `hvarung` uses host API+0x4C -> Server `DAT_14088E08` ->
+1. In iteration2260, close exactly three corrected source joins before any
+   product edit. Reuse the proved resolver bindings: argument1 `L10_money`
+   uses host API+0x40 -> Server `DAT_14088E0C` -> `single_quest_tech.sdb`,
+   key220; argument2 `hvarung` uses host API+0x4C -> Server `DAT_14088E08` ->
    `cities_tech.sdb`, key0 after forced XOR 0xAA. `L10_money_1` is key221;
    same-table `som` key10 and authored l89 are positive controls.
+   - Server post-writer selector: start at `0x14059f6c`, follow the record
+     through `0x1405A46C -> 0x1405A879` and the host command0x16 serializer,
+     and prove where `+0x10` is written or normalized after the writer. Both
+     writer branches leave it uninitialized; C924's post-fill root482 dword4
+     selector255 is a control, not a debt value. Distinguish the manager's
+     presence/bitmap slot index from the serialized Client bitmap index.
+     Prove the root and child output selectors for the flag0/city tab-1 path.
+   - P551 branch: bind construction/write sites for manager
+     `DAT_1407FC0C+0x8C` and prove P551's actual branch. Zero selects the
+     city/flag0 body and nonzero delegates to `0x1405a21c`; the field's
+     semantics remain UNBOUND, not clock state. Use a supported native control
+     or direct source proof; do not infer the branch from another mode use.
    - Client: decode the existing-key append at `0x1208083d` far enough to
      prove ordered root-then-child membership and the localized text selected
      by tab-1 builder `FUN_1207f5cc`. Reuse the batch receiver, native
      root482/child483 runtime/save controls and C925's calculated positive.
-   - Server: join absent-root admission `0x1405A46C -> 0x1405A879` and the
-     bitmap scan/slot insertion at `0x1405A05C–0x1405A1F4` to host descriptor
-     bits22..29 (`+0x10`). Prove the actual root and child selector values.
-     Use retained native controls; do not substitute synthetic stack execution,
-     a guessed allocator ABI, a neutral zero or an arbitrary port ordinal.
 2. Produce a field-by-field authority table for key, child, value, flag,
    date, selector and city: serialized, consumed, normalized, port-persisted
    or explicitly excluded. Opaque +0x44/+0x48 bytes may be omitted only with
@@ -43,8 +50,8 @@ substantive work.
    omitted bytes remains UNKNOWN; do not call them irrelevant or authorize
    synthetic zero bytes. Correct the shared SDB helper's stale plaintext-cities
    comment and use forced XOR-0xAA decoding for the active provider.
-3. If and only if both joins close, implement the bounded exact debt path in
-   the same iteration2259. Add only `L10_money`/`L10_money_1`/`hvarung` root
+3. If and only if all three joins close, implement the bounded exact debt path
+   in the same iteration2260. Add only `L10_money`/`L10_money_1`/`hvarung` root
    admission through the existing `QuestRegistrations`,
    `DiaryRegistrations`, `drain_calculated_quest_registrations` and production
    close boundary. This is not a general `RS_QuestEnable` arm or name-based
@@ -60,10 +67,10 @@ substantive work.
    mismatched v2 quest state before live installation. Restore
    `calculated_quests`, `calculated_diary` and `calculated_diary_rows` on held
    Load and fresh graphical resume.
-5. If either source join remains unbound, stop before product installation,
-   retain the focused evidence and request early review. Do not spend 2260 on
+5. If any source join remains unbound, stop before product installation,
+   retain the focused evidence and request early review. Do not spend 2261 on
    an invented selector, synthetic row or decoder-only fixture.
-6. In iteration2260, drive the intended production consumer from an ordinary
+6. In iteration2261, drive the intended production consumer from an ordinary
    unloaded C361 session through visible speaker/reply/exit controls. The
    existing Journey Journal must show the packaged debt row. Save the closed
    result, consume those exact bytes in a distinct
@@ -79,8 +86,9 @@ substantive work.
 
 ## Observable acceptance
 - A retained source/result record proves both resolver providers, active
-  `hvarung` key0, the Client ordered existing-key child append, the Server
-  root/child `+0x10` allocation and each projected field's authority. Native
+  `hvarung` key0, the post-writer drain/serializer source of root/child
+  `+0x10`, P551's actual manager `+0x8C` branch, the Client ordered
+  existing-key child append, and each projected field's authority. Native
   root482/child483 save/runtime controls agree on the represented
   key/child/value/flag/date/selector projection. Opaque +0x44/+0x48 bytes are
   excluded only if source proves they are not serialized or consumed by the
@@ -115,16 +123,16 @@ acquisition, C360 resume, C359 CLI, C354 schema5, P551 schema9 and spatial
 profiles. A deliberate versioned debt-checkpoint extension is in scope;
 widening unrelated schemas is not. Optimization UNMEASURED.
 
-Review at N, achieved scope, an unbound projected field, source/control
+Review at N, achieved scope, an unbound projected field, branch/source/control
 mismatch, failure to bind either selected consumer, repeated equivalent
 failures without a useful in-plan alternative or necessary protected-file
-change. If 2259 cannot authorize installation, stop before product changes
+change. If 2260 cannot authorize installation, stop before product changes
 and review early; do not manufacture a row. At the interval end, extend or
 revise only with a concrete remaining route; otherwise close honestly and
 select a different useful task. No user prerequisite; UA-C023-ATTACH
 optional/deferred; UA-OMO-VERSION fulfilled.
 
-Latest review: `reviews/review-RE-C362-r4.md`. Default verifies
-`reviews/transitions/RE-C362-r4-to-r5.json` with `verify-revision`, aligns
+Latest review: `reviews/review-RE-C362-r5.md`. Default verifies
+`reviews/transitions/RE-C362-r5-to-r6.json` with `verify-revision`, aligns
 factual STATE/NEXT, then applies `revise`. No activation, report reset or
 closed-cycle reporter.
