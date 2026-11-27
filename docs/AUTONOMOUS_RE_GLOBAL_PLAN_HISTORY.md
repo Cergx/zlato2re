@@ -1,3 +1,25 @@
+# 2026-11-27 — RE-C366 r1 early review; revised in-cycle to r2
+
+Two partial starts/reports 2276–2277 retained (2/10; r1 interval 2/3).
+Cycle baseline 2275, r2 review baseline 2277, N1; next 2278, review
+before 2279. No cycle closure, REPORTS reset or reporter.
+
+2276 opens the narrow moving actor-to-actor marker guard by source.
+The actor publisher prepares B's presentation before registering B's
+timer and restores A on refusal by source; the immediate refusal and
+same-marker retry remain unobserved. 2277 is r1 in canonical plan/evidence,
+regardless of the report's r2 label. Desktop checks refused twice without
+input (latest 85,891 ms idle vs 120,000 ms, Orca foreground). Two terminal
+walk checks passed; the live marker check skipped. No exact l10_5
+retarget, P551 reply on that path, pointer delivery, native/captured
+admission or parity. Optimization unmeasured.
+
+One bounded r2 interval binds the actual packaged A/B routes and exercises
+the production callback, reached refusal and P551 5077/568 without desktop
+input. No graphical acceptance from no-window evidence; G2 stays PARTIAL.
+Review: `reviews/review-RE-C366-r1.md`; revision:
+`reviews/transitions/RE-C366-r1-to-r2.json`.
+
 # 2026-11-27 — RE-C365 final r3 CLOSED PARTIAL; RE-C366 selected
 
 Cycle baseline 2269, final review baseline 2274, interval 1/1 and cycle

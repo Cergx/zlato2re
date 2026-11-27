@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2275 — C365 closed; C366 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2277 — C366 revised in cycle
 
 ## Authority and read path
 
@@ -158,14 +158,16 @@ photo-preparation fault or identical-frame retention. Five focused tests OK
 99.190 s; pointer gate refused without input. No native/captured parity,
 installed quest, commerce, schema expansion or optimization claim.
 
-**Selected: C366 r1/G2/N3**, baseline/review baseline 2275; next 2276,
-review by 2278. Let one different current actor marker redirect a moving
-actor approach on the calculated walking Journey. Reuse earned C331/C332
-`l10_5` arrival, verify real distinct routes, and continue through the
-placed P551 5077/568 offer. Preserve prior route on refusal and retire it
-only once on success. No new planner, generalized marker unlock or further
-C365 proof-only work. G2/G3/G4/G5 remain PARTIAL.
-Latest review: `reviews/review-RE-C365.md`.
+**Selected: C366 r2/G2/N1**, cycle baseline 2275, review baseline 2277;
+both partial starts 2276–2277 remain counted (2/10). Next 2278; review
+before 2279. Narrow moving-actor marker guard is implemented, but the
+exact l10_5 retarget, registration refusal/retry and P551 5077/568 are
+unverified. Two desktop refusals without input rule out further probes
+for this interval. Bind the earned C331/C332 routes and exercise the
+production callback without desktop input; report widget/pointer limits
+separately. No new planner, broader marker unlock, C365 proof work,
+native/captured claim, REPORTS reset or reporter. G2/G3/G4/G5 stay PARTIAL.
+Latest review: `reviews/review-RE-C366-r1.md`.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin

@@ -1,11 +1,11 @@
-<!-- re-reports {"cycle_id":"RE-C366","revision":1,"review_baseline":2275,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C366","revision":2,"review_baseline":2277,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C366 r1/G2/N3 — Redirect a moving actor approach from the current Journey map.
-Baseline/review 2275; first 2276 after verified C365 closure, C366 activation
-and acknowledged C365 reporting. Review by 2278, before 2279.
-Closed C365 reports: `reviews/archive/RE-C365/iteration-reports.md`.
+RE-C366 r2/G2/N1 — Redirect a moving actor approach from the current Journey map.
+Cycle baseline 2275; review baseline 2277; both r1 starts/reports preserved.
+Next 2278; review before 2279. No cycle close or report reset.
+Pre-revision reports: `reviews/archive/RE-C366/iteration-reports-r1.md`.
 
 <!-- re-start {"iteration": 2276, "iteration_id": "Iteration2276", "cycle_id": "RE-C366", "started_utc": "2026-11-27T14:01:46.595048+00:00"} -->
 
