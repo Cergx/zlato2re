@@ -1,3 +1,23 @@
+# 2026-11-28 — RE-C369 r2 interval review; r3 authorized, cycle open
+
+Cycle baseline 2284; review baseline 2290. Canonical partial starts/reports
+2285–2290 preserved (r1: 2285–2287; r2: 2288–2290; interval 3/3; cycle
+6/10). No failed, interrupted or unfinished start.
+
+R2 added the bounded schema25 post-7651 codec for capital entry
+`L10_1_e_L10_5`, walker `(2454,1186)` and the exact paid/P251 state. The
+in-process earned-state codec yields 2333 bytes and rejects a reordered
+request pair (three focused checks reported OK in 15.922 s). No ordinary
+Save, Load, fresh resume or authored next reply with this profile.
+
+`revise_approach` keeps C369/G5; r3/N3 starts 2291, review by 2293. Wire
+the ordinary walking writer and both readers; bind the packaged sources
+and Restart origin, then prove reached refusal/valid retry and actual
+Commander continuation on both readers. Calculated PORT_ONLY; no
+native/captured parity, graphics, installed quest or measured optimization.
+G5 remains PARTIAL. Review: `reviews/review-RE-C369-r2.md`; revision receipt:
+`reviews/transitions/RE-C369-r2-to-r3.json`. No cycle close or reporter.
+
 # 2026-11-28 — RE-C369 r1 interval review; r2 authorized, cycle open
 
 Cycle baseline 2284; review baseline 2287. Three canonical partial starts

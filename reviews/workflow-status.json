@@ -2,8 +2,8 @@
   "schema": 1,
   "active_cycle": "RE-C369",
   "last_transition": {
-    "id": "RE-C369-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C369-r1-to-r2.json",
+    "id": "RE-C369-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C369-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
@@ -19,23 +19,26 @@
   ],
   "last_review": {
     "cycle_id": "RE-C369",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C369-r1.md",
-    "receipt": "reviews/transitions/RE-C369-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C369/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C369-r2.md",
+    "receipt": "reviews/transitions/RE-C369-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C369/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261127T231432Z-64928159",
+    "agent_id": "20261127T233158Z-61ea7ea1",
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
+      "revision": 3,
       "review_budget": 3,
-      "review_baseline": 2287,
+      "review_baseline": 2290,
       "cycle_hard_max": 10,
       "starts_preserved": [
         2285,
         2286,
-        2287
+        2287,
+        2288,
+        2289,
+        2290
       ]
     }
   },
@@ -94,10 +97,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C369",
-    "reason": "C369 r2 N=3 interval: schema25 post-7651 codec installed and codec tests pass; ordinary Save/Load/resume and next-reply acceptance pending. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }

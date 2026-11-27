@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C369-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C369",
+  "next_cycle": "RE-C369",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2290,
+  "review_by_iteration": 2293,
+  "next_iteration": 2291,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2284,
+  "iteration_range": [
+    2285,
+    2290
+  ],
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2285,
+    2286,
+    2287,
+    2288,
+    2289,
+    2290
+  ],
+  "review_path": "reviews/review-RE-C369-r2.md",
+  "review_sha256": "897a83b86fe5973f2e635ef0ff0a9e87349ea73435b9401b48b08eba6b620946",
+  "next_plan_sha256": "ff8ad6404c5eb9bb11b18022085fde4de47aace0643ecb21ace030bfed61253e",
+  "global_plan_sha256": "e8f5b823e022c17c384b9b76d2709b9a35fe3b382f00bfbba88e82ae7a29721f",
+  "user_actions_sha256": "4825ff51b95ee74795267f490c1d0d94a98dd44588a2a80808c285a108923ba1",
+  "reports_sha256": "b1d3de6794b84a657d1c5eb21f66bcf77735c26d38e6ace664822dfaf2f51865",
+  "disposition_path": "reviews/archive/RE-C369/revision2-closure.json",
+  "disposition_sha256": "761c5d91de01064856579d7f94c528b352f642499b3ec8dba49123a82e9551f0",
+  "recovery_path": "reviews/transitions/RE-C369-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "99f792026e0078f160a0fbc35eefd8045c99a63049163f60e85db84e317c8c8b",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "521ae15d2c113d2b164cb2bdf79eb8026d7bb1a237e686995b1a79536dbc8033",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C369/task-plan-r2.md",
+      "sha256": "2077601825ff534fde86a6131e21470eb961bcd3e4fb297aeca27a581db3d2bf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C369/iteration-reports-r2.md",
+      "sha256": "e0c5edfb16fa6aebca565f103ec2d404cabd8dd2078978d2724ebff6d78894f7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C369/revision2-closure.json",
+      "sha256": "761c5d91de01064856579d7f94c528b352f642499b3ec8dba49123a82e9551f0"
+    }
+  ],
+  "parent_required": "Verify specialist bridge receipt and bind its actual run ID; verify-revision, align factual STATE, then revise. No activate, REPORTS reset or reporter. Recheck live STOP/owner/workflow gates before begin 2291.",
+  "recommended_state_alignment": "Keep Iteration 2290, mode, STOP, owner, roles, accounting and historical lessons. R2 is codec-only, PORT_ONLY. Sole Current NEXT after verified revision: RE-C369 r3/G5/N3 — next 2291, review by 2293. Wire schema25 ordinary walking Save, held Load and independent argv resume, then prove exact XY/Restart and paid/P251 retention, reached reordered-pair refusal and valid retry, and both readers playing the next authored Commander reply (PORT_ONLY)."
+}

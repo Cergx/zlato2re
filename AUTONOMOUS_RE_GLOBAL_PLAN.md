@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2287 — C369 revised in place
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2290 — C369 revised in place
 
 ## Authority and read path
 
@@ -187,17 +187,17 @@ refusal and pre-return preservation pairs are unproved. Four focused
 tests OK in 20.844 s as recorded, not a benchmark. PORT_ONLY; G4 remains
 PARTIAL. No native/captured parity or new desktop work.
 
-**Active: C369 r2/G5/N3**, cycle baseline 2284, review baseline 2287,
-first 2288, review by 2290. Effort to date: three partial, research-only
-starts/reports 2285–2287, all r1 (3/10). The earned P251 walking route plays
-Commander 7649/7651 PORT_ONLY; post-close Save refused off the Restart
-lattice at `(2454,1186)` and wrote no file. Implement a bounded distinct
-walking profile using schema22 capital geometry and schema23 ordered P251
-validation without widening either. Require ordinary Save, held and
-independent restore of exact XY, and the next authored reply with paid
-state and requests intact. No new product behavior yet; G5 is PARTIAL.
-P55 stock, Vega, native parity and quest install are out of scope.
-Latest review: `reviews/review-RE-C369-r1.md`. No cycle close or reporter.
+**Active: C369 r3/G5/N3**, cycle baseline 2284, review baseline 2290,
+first 2291, review by 2293. Six canonical partial starts/reports 2285–2290
+remain counted (6/10: three r1, three r2). The earned paid2 walking route
+closes Commander 7651 PORT_ONLY. R2's schema25 codec admits exact capital XY
+`(2454,1186)`, paid owner/ledger and ordered P251 requests; it round-trips
+the in-process earned state and rejects the reversed pair. It has no ordinary
+Save/Load or argv resume. Wire all three, bind the live P251 source and
+Restart/entry, then prove same-child refusal and retry, distinct process
+restore, and the next authored reply on both. Keep old profiles unchanged.
+G5 stays PARTIAL; no native/captured parity, quest install, commerce or Vega.
+Latest review: `reviews/review-RE-C369-r2.md`. No cycle close or reporter.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin
