@@ -684,7 +684,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if port_only_mode:
                 raise ValueError('the RL_5 checkpoint resume is not a '
                                  'port-only seed run')
-        elif scene.name.casefold() == 'l10_1':
+        elif scene.name.casefold() in ('l10_1', 'l10_2'):
             resume_checkpoint_path = _project_output_dir(resume_checkpoint_path)
         elif (scene.name.casefold() != 'l1_3' or port_only_mode
                 or not dialogue_pages):
@@ -816,6 +816,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                        RETURNED_COMMANDER_PROFILE,
                                        RETURNED_JOURNEY_PROFILE,
                                        WALKER_COMPANION_PROFILE,
+                                       DEBT_REPAID_PROFILE,
                                        document_profile, read_payload)
         if resume_checkpoint_payload is not None:
             payload = resume_checkpoint_payload
@@ -834,6 +835,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             palace_cave_resume = (
                 document_profile(payload) == PALACE_CAVE_WALK_PROFILE)
 
+
+    if (resume_checkpoint_path is not None
+            and scene.name.casefold() == 'l10_2'):
+        from placed_checkpoint import (DEBT_REPAID_PROFILE,
+                                       document_profile, read_payload)
+        payload = (resume_checkpoint_payload if resume_checkpoint_payload is not None
+                   else read_payload(resume_checkpoint_path))
+        if document_profile(payload) == DEBT_REPAID_PROFILE:
+            journey_resume_path = resume_checkpoint_path
+            journey_resume_payload = payload
 
     if resume_checkpoint_path is not None and scene.name.casefold() == 'rl_5':
         # RE-C042: the calculated RL_5 session's own strict PORT_ONLY
@@ -5240,12 +5251,34 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     _GROUND_GOAL_UNSET = object()
 
+    def _nonwalking_l10_2_panel(session):
+        """A closed l10_2 session has no debug walker and must not gain one."""
+        return (str(getattr(session, 'level', '')).casefold() == 'l10_2'
+                and not getattr(session, 'walk_mode', False))
+
+
+    def _walker_action_refused(action):
+        if _nonwalking_l10_2_panel(journey_panel.get('session')):
+            journey_panel['status'].configure(
+                text='Journey %s refused: the repaid P552 session is '
+                     'nonwalking' % action)
+            return True
+        return False
+
     def prepare_journey_panel(ground_goal_override=_GROUND_GOAL_UNSET):
         panel = journey_panel
         if panel['window'] is None or panel['session'] is None:
             return
         session = panel['session']
-        frame = compose(session.walk_scene, session.walker, sprite, scale=5)
+        if _nonwalking_l10_2_panel(session):
+            # Static packaged scene only; no debug player is created or moved.
+            from scene_render import load_scene as _load_journey_scene
+            still = _load_journey_scene(session.levels,
+                                        session.level.casefold(),
+                                        session.levels, session.scripts, None)
+            frame = compose(still, None, sprite, scale=5)
+        else:
+            frame = compose(session.walk_scene, session.walker, sprite, scale=5)
         from PIL import ImageDraw
         from ui_font import ui_font
         draw = ImageDraw.Draw(frame)
@@ -5332,7 +5365,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             draw.line((gx - 6, gy, gx + 6, gy), fill=(255, 235, 70))
             draw.line((gx, gy - 5, gx, gy + 5), fill=(255, 235, 70))
         view = session.view
-        status = session.walk_status()
+        status = ('Nonwalking repaid P552 session at (247,129); no scene or '
+                  'player is moved.' if _nonwalking_l10_2_panel(session)
+                  else session.walk_status())
         if view is not None:
             frame = overlay_dialogue(frame, tuple(view.get('lines') or ()),
                                      speaker=view.get('speaker'),
@@ -5442,6 +5477,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if (journey_panel.get('motion') or {}).get('state') == 'MOVING':
             journey_panel['status'].configure(
                 text='Journey action refused: stop the active ground route first')
+            return
+        if _nonwalking_l10_2_panel(session):
+            before = session._snapshot_transition()
+            try:
+                if session.view is None:
+                    session.open()
+                prepare_journey_panel()
+            except Exception as exc:
+                session._restore_transition(before)
+                try:
+                    prepare_journey_panel()
+                except Exception:
+                    pass
+                journey_panel['status'].configure(
+                    text='Journey open refused: %s' % exc)
             return
         before = session._snapshot_transition()
         before.update({
@@ -5580,6 +5630,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def journey_take_exit_choice(choice, previous_choice=None,
                                  restore_previous=False):
+        if _walker_action_refused('take exit'):
+            return
+
         session = journey_panel['session']
         if session is None:
             return
@@ -5673,6 +5726,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
 
     def journey_take_exit():
+        if _walker_action_refused('take exit'):
+            return
+
         journey_take_exit_choice(journey_panel.get('exit_choice'))
 
     def journey_owners():
@@ -6266,6 +6322,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
 
     def journey_step(dx, dy):
+        if _walker_action_refused('step'):
+            return
+
         session = journey_panel['session']
         if session is None:
             return
@@ -6302,6 +6361,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Journey step (%d,%d): %s' % (dx, dy, status))
 
     def journey_local_map():
+        if _walker_action_refused('local map'):
+            return
+
         session = journey_panel['session']
         if session is None:
             return
@@ -6419,6 +6481,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             combo.current(match)
 
     def journey_select_actor(_event=None):
+        if _walker_action_refused('actor selection'):
+            return
+
         combo = journey_panel.get('actor_selector')
         if combo is None:
             return
@@ -6437,13 +6502,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def journey_go_actor_choice(choice, previous_choice=None,
                                 restore_previous=False):
+        if _walker_action_refused('go to actor'):
+            return
+
         journey_actor_approach(choice, previous_choice=previous_choice,
                                restore_previous=restore_previous)
 
     def journey_go_selected_actor():
+        if _walker_action_refused('go to actor'):
+            return
+
         journey_go_actor_choice(journey_panel.get('actor_choice'))
 
     def journey_ground_endpoint(image_x, image_y):
+        if _walker_action_refused('ground endpoint'):
+            return None
+
         from scene_render import Player
         session = journey_panel['session']
         cell = (int(image_x) * 5 // 12, int(image_y) * 5 // 9)
@@ -6468,6 +6542,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'endpoint': [x, y]}
 
     def journey_exit_plan(choice):
+        if _walker_action_refused('exit plan'):
+            return
+
         from scene_render import Player
         session = journey_panel['session']
         if session is None:
@@ -6545,6 +6622,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                          'point': point, 'command': row['command']}}
 
     def journey_exit_approach():
+        if _walker_action_refused('exit approach'):
+            return
+
         session = journey_panel['session']
         if session is None:
             return False
@@ -6563,6 +6643,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return journey_publish_motion(plan, 'exit', active if moving else None)
 
     def journey_ground_plan(image_x, image_y):
+        if _walker_action_refused('ground plan'):
+            return
+
         from scene_render import Player
         session = journey_panel['session']
         if session is None:
@@ -6919,6 +7002,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
 
     def journey_actor_plan(choice):
+        if _walker_action_refused('actor plan'):
+            return
+
         session = journey_panel['session']
         if session is None:
             return None
@@ -7183,6 +7269,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def journey_actor_approach(choice, previous_choice=None,
                                restore_previous=False):
+        if _walker_action_refused('actor approach'):
+            return
+
         session = journey_panel['session']
         if session is None:
             return False
@@ -7231,6 +7320,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return True
 
     def journey_ground_move(image_x, image_y):
+        if _walker_action_refused('ground move'):
+            return
+
         session = journey_panel['session']
         if session is None:
             return
@@ -7256,10 +7348,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_motion_status('Journey ground stopped')
 
     def journey_marker_at(image_x, image_y):
+        if _walker_action_refused('marker lookup'):
+            return None
+
         return journey_map_marker_hit(journey_panel.get('markers') or (),
                                       image_x, image_y)
 
     def journey_marker_select(event):
+        if _walker_action_refused('marker selection'):
+            return
+
         """Select a rendered current exit without walking or taking it."""
         session = journey_panel['session']
         if session is None:
@@ -7337,6 +7435,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                tuple(row['point'])))
 
     def journey_marker_click(event):
+        if _walker_action_refused('marker click'):
+            return
+
         session = journey_panel['session']
         if session is None:
             return
@@ -7465,6 +7566,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                               % exc)
 
     def journey_restart():
+        if _walker_action_refused('restart'):
+            return
+
         session = journey_panel['session']
         if session is None:
             return
@@ -7568,6 +7672,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   and session.entry_point is not None
                   and session.entry_point.get('name') == 'L10_1_e_L10_2'):
                 size = session.walk_save_returned_commander_position(path)
+            elif (not getattr(session, 'walk_mode', False)
+                  and session._checkpoint_profile(require_owner=False)
+                  == 'debt_repaid'):
+                size = session.save(path)['bytes']
             elif session.level.casefold() == 'l10_2':
                 size = session.walk_save_paid_l10_position(path)
             elif (session.level.casefold() == 'l10_5'
@@ -7632,6 +7740,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             from placed_checkpoint import (FAREWELL_WALK_PROFILE,
                                            GUARDIAN_WALK_PROFILE,
                                            CAVE_RETURN_WALK_PROFILE,
+                                           DEBT_REPAID_PROFILE,
                                            L10_5_WALK_PROFILE,
                                            L21_2_WALK_PROFILE,
                                            PALACE_CAVE_WALK_PROFILE,
@@ -7642,7 +7751,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                            document_profile, read_payload)
             payload = read_payload(path)
             profile = document_profile(payload)
-            if profile == FAREWELL_WALK_PROFILE:
+            if profile == DEBT_REPAID_PROFILE:
+                session.resume(path, payload=payload)
+            elif profile == FAREWELL_WALK_PROFILE:
                 session.walk_load_position(path, payload=payload)
             elif profile == GUARDIAN_WALK_PROFILE:
                 session.walk_load_guardian_position(path, payload=payload)
@@ -7705,6 +7816,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 session = PlacedTerminalSession(level='l21_2',
                                                 target=(325, 322),
                                                 allow_tk=True)
+            elif context == 'l10_2':
+                session = PlacedTerminalSession(level='l10_2',
+                                                target=(247, 129),
+                                                allow_tk=True)
             else:
                 session = PlacedTerminalSession(level='l1_3', target=(284, 68),
                                                 allow_tk=True)
@@ -7717,6 +7832,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                GUARDIAN_WALK_PROFILE,
                                                document_profile, read_payload)
                 from placed_checkpoint import (CAVE_RETURN_WALK_PROFILE,
+                                               DEBT_REPAID_PROFILE,
                                                L10_5_WALK_PROFILE,
                                                L21_2_WALK_PROFILE,
                                                PALACE_CAVE_WALK_PROFILE,
@@ -7729,7 +7845,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     payload = read_payload(journey_resume_path)
                 profile = document_profile(payload)
                 resume_profile = profile
-                if profile == PALACE_CAVE_WALK_PROFILE:
+                if profile == DEBT_REPAID_PROFILE:
+                    resume_applies = context == 'l10_2'
+                elif profile == PALACE_CAVE_WALK_PROFILE:
                     resume_applies = context == 'l21_2'
                 elif profile == FAREWELL_WALK_PROFILE:
                     resume_applies = context == 'l1_3'
@@ -7738,7 +7856,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 elif profile in (L21_2_WALK_PROFILE,
                                  CAVE_RETURN_WALK_PROFILE):
                     resume_applies = context == 'l10_1'
-            if context == 'l21_2':
+            if context == 'l10_2':
+                if journey_resume_path is not None:
+                    if profile != DEBT_REPAID_PROFILE or not resume_applies:
+                        raise PlacedSessionRefused(
+                            'the repaid P552 journey requires the earned '
+                            'schema24 repaid debt checkpoint')
+                    session.resume(journey_resume_path, payload=payload)
+                # A restored repayment stays nonwalking: no debug mover,
+                # scene/player repositioning or walk_mode is installed.
+            elif context == 'l21_2':
                 if profile != PALACE_CAVE_WALK_PROFILE or not resume_applies:
                     raise PlacedSessionRefused(
                         'the palace cave journey requires the earned schema23 '
@@ -8073,6 +8200,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 details_parent if display_fit_mode else root,
                 text='Open earned palace cave journey (PORT_ONLY)',
                 command=lambda: open_journey_panel('l21_2')).pack()
+    if scene.name.casefold() == 'l10_2':
+        tkinter.Button(
+            details_parent if display_fit_mode else root,
+            text='Open earned repaid P552 journey (PORT_ONLY)',
+            command=lambda: open_journey_panel('l10_2')).pack()
         journey_launcher['status'] = tkinter.Label(
             details_parent if display_fit_mode else root, text='',
             wraplength=max(260, frame_width), justify='left', anchor='w')
@@ -10591,8 +10723,10 @@ def main(argv=None):
     if args.resume_checkpoint is not None:
         # RE-C042: the calculated RL_5 session has its own strict PORT_ONLY
         # checkpoint profile, so the resume is admitted for it as well.
-        if not args.play or level.casefold() not in ('l1_3', 'rl_5', 'l10_1'):
-            parser.error('--resume-checkpoint requires --play l1_3, rl_5 or l10_1')
+        if not args.play or level.casefold() not in ('l1_3', 'rl_5', 'l10_1',
+                                                    'l10_2'):
+            parser.error('--resume-checkpoint requires --play l1_3, rl_5, '
+                         'l10_1 or l10_2')
     if args.checkpoint_path is not None:
         if not args.play or level.casefold() not in ('l1_3', 'rl_5', 'l10_1'):
             parser.error('--checkpoint-path requires --play l1_3, rl_5 or l10_1')
@@ -10611,6 +10745,7 @@ def main(argv=None):
                                            GUARDIAN_WALK_PROFILE,
                                            RETURNED_JOURNEY_PROFILE,
                                            PALACE_CAVE_WALK_PROFILE,
+                                           DEBT_REPAID_PROFILE,
                                            CAVE_RETURN_WALK_PROFILE,
                                            L10_5_WALK_PROFILE,
                                            L21_2_WALK_PROFILE,
@@ -10624,7 +10759,8 @@ def main(argv=None):
                 GUARDIAN_WALK_PROFILE, RETURNED_JOURNEY_PROFILE,
                 PALACE_CAVE_WALK_PROFILE, CAVE_RETURN_WALK_PROFILE,
                 L10_5_WALK_PROFILE, L21_2_WALK_PROFILE, PAID_L10_PROFILE,
-                RETURNED_COMMANDER_PROFILE, WALKER_COMPANION_PROFILE)
+                DEBT_REPAID_PROFILE, RETURNED_COMMANDER_PROFILE,
+                WALKER_COMPANION_PROFILE)
         except Exception:
             resume_journey = False
             journey_payload = None

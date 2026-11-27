@@ -1714,12 +1714,18 @@ class PlacedSession:
         return {'path': os.path.abspath(target), 'bytes': size,
                 'committed': dict(self.committed), 'profile': profile}
 
-    def resume(self, path, preparation=None):
+    def resume(self, path, preparation=None, payload=None):
         """Strict resume BEFORE any page is published."""
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')
-        payload = placed_checkpoint.read_payload(path)
+        path = placed_checkpoint.resolve_path(path)
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
+        elif (not isinstance(payload, (bytes, bytearray))
+              or len(payload) > placed_checkpoint.MAX_CHECKPOINT_BYTES):
+            raise PlacedSessionRefused(
+                'checkpoint payload exceeds the bounded size')
         profile = placed_checkpoint.document_profile(payload)
         if self.quest_requests and profile not in (
                 placed_checkpoint.P551_REQUEST_PROFILE,

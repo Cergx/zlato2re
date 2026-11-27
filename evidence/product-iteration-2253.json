@@ -1,0 +1,64 @@
+{
+ "acceptance": {
+  "1": "Fresh graphical startup reconstructed the packaged entry and exact schema24 state; source-backed 16934 [16935] was real-click answered once with no regrant.",
+  "2": "Held panel started from the ordinary owner995/Kredit2 state, refused wrong request and wrong entry through visible Load with preservation, then valid Load and real reply produced the same closed state; a distinct graphical process resumed the same file.",
+  "3": "Closed Save through the visible control wrote the same strict schema24 bytes to a new project-local file; open-page Save refused; all walker-dependent visible actions refuse without changing session state.",
+  "4": "Optional payload does not bypass the project/immutable-root path boundary; focused child-process regression avoids poisoning later terminal tests."
+ },
+ "artifacts": {
+  "earned": "runs/iteration2252-c359/repaid.json",
+  "earned_sha256": "a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34ba05589d961ae48f17bda",
+  "fresh": "runs/iteration2253-c360/fresh-real-tk.json",
+  "fresh_page_png": "runs/iteration2253-c360/fresh-page.png",
+  "fresh_page_sha256": "f5deacb289bdd6d7fca0198157abfdfbe242a1dc8f26d19aa4bea1ddd9c7bb27",
+  "fresh_reply_png": "runs/iteration2253-c360/fresh-reply.png",
+  "fresh_reply_sha256": "4606ecda00db96e184c2cfc620183d133606e654295cd7f504b32c67bbce8121",
+  "fresh_sha256": "db28bcece66bb0a2c29ee8eb17e8633f81cf745216a76b91d260324c67984c06",
+  "held": "runs/iteration2253-c360/held-real-tk.json",
+  "held_reply_png": "runs/iteration2253-c360/held-reply.png",
+  "held_reply_sha256": "4606ecda00db96e184c2cfc620183d133606e654295cd7f504b32c67bbce8121",
+  "held_sha256": "a60041d3f40a9f8c66316809805548873faed8d752fc98ffa0b150131058ad52",
+  "paid": "runs/iteration2245-c354/lifecycle/paid.json",
+  "paid_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+  "panel_saved": "runs/iteration2253-c360/held-good.json",
+  "panel_saved_sha256": "a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34ba05589d961ae48f17bda",
+  "regression": "runs/iteration2253-c360/regression-final.log",
+  "regression_sha256": "5afb199742bba08ac6d32c2b010a42a1b9db149de7a372eacb57dd359a52c984",
+  "wrong_entry": "runs/iteration2253-c360/wrong-entry.json",
+  "wrong_entry_sha256": "5f575b244cfb202b4d8df75d5b345cfa31a75dc9c12c6c48ddd6cae5714c67bb"
+ },
+ "cycle_id": "RE-C360",
+ "files": [
+  "replay/input_play.py",
+  "replay/placed_session.py",
+  "replay/README.md",
+  "tests/test_placed_terminal.py"
+ ],
+ "finish_body_sha256": "5936da6b401cc815c0d65d64b101faab22f2431d4a399662cfc08b38f7e026fe",
+ "implementation": {
+  "dispatch": "input_play.main and play now recognise DEBT_REPAID_PROFILE for l10_2; one explicit nonwalking l10_2 Journey context uses PlacedTerminalSession(allow_tk=True) with no walk_enable, scene/player movement or second persistence path.",
+  "panel": "The shared panel renders a static packaged frame for nonwalking l10_2, opens the restored target through session.open() with transition snapshot/restore, and keeps reply-button publication unchanged. All walker-dependent visible actions refuse without state change.",
+  "persistence": "Visible Load and Save journey dispatch the already-read payload through the strict schema24 codec; PlacedSession.resume accepts an optional payload but always resolves the path through placed_checkpoint.resolve_path and bounds supplied bytes."
+ },
+ "iteration": 2253,
+ "limits": [
+  "PORT_ONLY calculated Journey. No native/captured parity, actor/XY/scene movement, generalized travel, report-back, installed quest VM, commerce, new producer/schema or whole-game completion. Optimization UNMEASURED."
+ ],
+ "observed": {
+  "fresh": "A distinct graphical --play l10_2 --resume-checkpoint process restored the earned schema24 document, published page 16934 [16935], and one foreground-gated real click on the visible reply closed without any owner, scalar or request delta.",
+  "gates": "Real pointer input used foreground HWND/PID identity and a >=120s physical-idle interval; no keyboard injection remained after the earlier interrupted probe. Window-targeted screenshots retained page and post-reply frames.",
+  "held": "A held panel was first driven through the ordinary paid/no-collection route to owner 812x995 + 532x1 and Kredit=2. Wrong-request and wrong-entry Loads through the visible control refused with panel, selected path, session state and input hashes preserved; a valid Load then restored owner812x1495, Kredit=3 and the ordered request pair.",
+  "save": "Save with 16934 open refused and wrote no replacement; Save after the real reply click wrote 2417 bytes through the strict codec, byte-identical to the earned input. A fresh graphical reply and visible Save were re-proven after every transactional fix."
+ },
+ "outcome": "completed",
+ "recorded_utc": "2026-11-27T03:53:12Z",
+ "revision": 1,
+ "state_integrity": {
+  "recorded_at_iteration": 2253
+ },
+ "status": "REPORTED",
+ "tests": {
+  "focused": "tests.test_placed_terminal.PlacedTerminalTest.test_c360_journey_panel_consumes_repaid_schema24: OK (child process owns Tk; visible reply, walker-action refusals and visible Save).",
+  "full": "tests.test_placed_terminal + tests.test_placed_travel_script: 225 tests OK676.924s"
+ }
+}

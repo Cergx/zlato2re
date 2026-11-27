@@ -4551,6 +4551,151 @@ else:
         with open(paid_path, 'rb') as stream:
             self.assertEqual(stream.read(), paid_bytes)
 
+    def test_c360_journey_panel_consumes_repaid_schema24(self):
+        """C360: the production Journey panel uses the closed repayment state."""
+        import subprocess
+        import tempfile
+
+        paid_path = _c354_paid_fixture()
+
+        def route(session):
+            session.resume(paid_path)
+            session.open()
+            session.select_ordinal(2)
+            session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
+            session.select_speaker_by_id('L10.P551_Debted_Woman')
+            for key in (8004, 8008, 9732, 9734):
+                session.choose(key)
+            session.open()
+            session.choose(8036)
+            session.travel_to('l10_2', 'tg_exit_L10_2.scr')
+            session.select_speaker_by_id('L10.P552_Debtor')
+            for key in (8058, 8062, 8065, 8068, 2129):
+                session.choose(key)
+            return session
+
+        # The child owns Tk: importing it in the parent would make every
+        # later terminal test refuse to construct a session.
+        child_code = r'''
+import os
+import sys
+import tkinter
+from unittest import mock
+
+repo, saved = sys.argv[1], sys.argv[2]
+sys.path[:0] = [repo, os.path.join(repo, 'replay')]
+import input_play
+import placed_terminal
+
+created = []
+real_session = placed_terminal.PlacedTerminalSession
+
+def capture(*args, **kwargs):
+    session = real_session(*args, **kwargs)
+    created.append(session)
+    return session
+
+def find_text(widget, text):
+    for child in widget.winfo_children():
+        try:
+            if text in child.cget('text'):
+                return child
+        except Exception:
+            pass
+        found = find_text(child, text)
+        if found is not None:
+            return found
+    return None
+
+def fake_mainloop(root, *args, **kwargs):
+    root.update()
+    launcher = find_text(root, 'Open earned repaid P552 journey')
+    assert launcher is not None
+    launcher.invoke()
+    root.update()
+    panels = [w for w in root.winfo_children()
+              if isinstance(w, tkinter.Toplevel)]
+    assert len(panels) == 1
+    panel = panels[0]
+    import io
+    import json
+    def snapshot():
+        buf = io.StringIO()
+        created[0].print_inspect(buf)
+        return json.loads(buf.getvalue())
+    for label in ('Restart', 'Step up', 'Local map',
+                  'Go to selected actor', 'Approach selected exit',
+                  'Take selected exit'):
+        button = find_text(panel, label)
+        assert button is not None, label
+        before = snapshot()
+        button.invoke()
+        panel.update()
+        assert 'nonwalking' in panel.journey_status.cget('text'), label
+        assert snapshot() == before, label
+    find_text(panel, 'Open / nearest speaker').invoke()
+    panel.update()
+    session = created[0]
+    assert session.view['phrase_key'] == 16934
+    assert list(session.view['selectable_keys']) == [16935]
+    assert not getattr(session, 'walk_mode', False)
+    assert not hasattr(session, 'walker')
+    reply = find_text(panel, '1.')
+    assert reply is not None
+    reply.invoke()
+    panel.update()
+    assert session.view is None
+    assert session.last_reply == 16935
+    assert session._checkpoint_profile() == 'debt_repaid'
+    entries = []
+    def collect_entries(widget):
+        for child in widget.winfo_children():
+            if child.winfo_class() == 'Entry':
+                entries.append(child)
+            collect_entries(child)
+    collect_entries(panel)
+    assert entries
+    entries[0].delete(0, 'end')
+    entries[0].insert(0, sys.argv[3])
+    panel.update()
+    find_text(panel, 'Save journey').invoke()
+    panel.update()
+    assert 'Journey saved' in panel.journey_status.cget('text')
+    with open(sys.argv[3], 'r', encoding='utf-8') as fh:
+        written = json.load(fh)
+    assert written['schema'] == 24
+    assert written['profile'] == (
+        'calculated-placed-debt-repaid-closed-progress-v1')
+    panel.destroy()
+    root.destroy()
+
+with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                       side_effect=fake_mainloop):
+    with mock.patch.object(placed_terminal, 'PlacedTerminalSession',
+                           side_effect=capture):
+        input_play.main(['--play', 'l10_2', '--resume-checkpoint', saved])
+print('C360_PANEL_OK')
+'''
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            saved = os.path.join(base, 'repaid.json')
+            target = os.path.join(base, 'panel-saved.json')
+            writer = route(PlacedTerminalSession(level='l10_1',
+                                                 target=(210, 125)))
+            self.assertEqual(writer.save(saved)['profile'], 'debt_repaid')
+            with open(saved, 'rb') as stream:
+                saved_bytes = stream.read()
+            outside = os.path.join(tempfile.gettempdir(), 'c360-outside.json')
+            with self.assertRaises(ValueError):
+                PlacedTerminalSession(level='l10_1', target=(210, 125)).resume(
+                    outside, payload=saved_bytes)
+            child = subprocess.run(
+                [sys.executable, '-c', child_code, ROOT, saved, target],
+                cwd=ROOT, capture_output=True, text=True, timeout=300)
+            self.assertEqual(child.returncode, 0, child.stderr)
+            self.assertIn('C360_PANEL_OK', child.stdout)
+
+
+
     def test_an_injected_owner_writer_failure_refuses_and_the_retry_succeeds(self):
         import tempfile
         import placed_checkpoint

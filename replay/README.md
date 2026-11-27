@@ -590,6 +590,14 @@ P551 request schema can carry that combined state, so this profile is admitted
 only after Ketil's reply 2129 closes; held `load` and a fresh
 `--resume-checkpoint` restore the same document and publish the source-backed
 16934 `[16935]` continuation without reapplying the grant.
+The production Journey panel also consumes this profile. `input_play --play
+l10_2 --resume-checkpoint <schema24>` recognises the closed document, opens the
+nonwalking `L10_2 (247,129)` session and exposes the same 16934 `[16935]`
+continuation; the panel's visible `Load journey` control replaces a plain
+`l10_2` session only at a closed boundary, and `Save journey` writes schema24
+only after the page closes. The panel renders a static packaged frame and opens
+the restored target through `session.open()`; no debug walker, scene/player
+repositioning or native occupancy claim is introduced.
 
 The supported route is `l10_1` edge `tg_exit_L10_2.scr` → `L10_2` entry
 `L10_2_e_L10_1` `(26,277)` direction7, destination speaker
