@@ -1,0 +1,15 @@
+{
+  "iteration": 2282,
+  "cycle_id": "RE-C368",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T20:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2282},
+  "status": "IMPLEMENTED_LIMITED_CONTINUOUS_RETURN",
+  "outcome": "partial",
+  "implementation": {
+    "product": "replay/placed_terminal.py walk_exit_plan applies the same bounded active-mask gate to the exact road-to-capital edge (l10_5, tg_exit_L10_1.scr, L10_1).",
+    "tests": "Continuous --walk CLI goes palace→cave→road→capital via three exit-go legs (158/251/114 real steps, each mask=hit), reaches Commander 7649/7651 and consumes 7651 with Colonel 2→1. Road mask-read fault retains XY (1134,1180) and owner/requests; same-command retry adds zero steps and hands off once to L10_1_e_L10_5 (14,142,6).",
+    "verification": "Four focused palace tests OK in 21.738s."
+  },
+  "limits": ["PORT_ONLY terminal; no native/captured parity, desktop input or optimization claim."]
+}

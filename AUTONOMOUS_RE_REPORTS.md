@@ -6,3 +6,11 @@ RE-C368 r1/G4/N3 — Walk from the palace-origin cave to the capital Commander.
 Cycle/review baseline 2281; first 2282; review by 2284, before 2285.
 Closed C367 reports: `reviews/archive/RE-C367/iteration-reports.md`.
 No C368 start or report yet.
+
+<!-- re-start {"iteration": 2282, "iteration_id": "Iteration2282", "cycle_id": "RE-C368", "started_utc": "2026-11-27T20:43:34.970240+00:00"} -->
+
+<!-- re-report {"iteration": 2282, "iteration_id": "Iteration2282", "cycle_id": "RE-C368", "outcome": "partial", "body_sha256": "240bd08ff6a2f994e606c61d682d787a1c6399535096cefba2187bcfbe8eb2e6"} -->
+RE-C368 r1 applied the bounded active-mask gate to the exact road-to-capital edge l10_5/tg_exit_L10_1.scr→L10_1. The ordinary --walk terminal now travels palace→cave→road→capital using three exit-go legs (158/251/114 real steps, each mask=hit), reaches Commander 7649/7651 and consumes 7651 with Colonel 2→1 while owner, P543 ledger, L06=41 and ordered P251 requests remain intact. A reached road mask-read failure retains XY (1134,1180) and carried state; the same command retries with zero extra steps and one L10_1_e_L10_5 (14,142,6) handoff.
+
+Four focused tests OK in 21.738s. PORT_ONLY terminal; no native parity or desktop input.
+<!-- /re-report -->

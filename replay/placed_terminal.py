@@ -3231,7 +3231,10 @@ class PlacedTerminalSession(PlacedSession):
              and edge.target_level == 'L10_5')
             or (self.level.casefold() == 'l10_2_1'
                 and script_name == 'tg_exit_L21_2.scr'
-                and edge.target_level == 'L21_2'))
+                and edge.target_level == 'L21_2')
+            or (self.level.casefold() == 'l10_5'
+                and script_name == 'tg_exit_L10_1.scr'
+                and edge.target_level == 'L10_1'))
         if not cave_edge and self.walker.blocked(*center):
             raise PlacedSessionRefused(
                 'source exit goal cell %s (stored %s) is blocked under the port '

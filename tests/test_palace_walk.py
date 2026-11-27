@@ -1373,6 +1373,124 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertEqual(final['script_owners'], {
             'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
 
+    def test_c368_continuous_live_exit_go_to_commander_cli(self):
+        """C368: the earned cave visit walks out through both live masks."""
+        import subprocess
+
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        commands = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King', 'open',
+            'choose 1', 'choose 1', 'choose 2', 'choose 1',
+            'choose 1', 'choose 2', 'choose 1', 'choose 1',
+            'exit-go tg_exit_L21_2.scr',
+            'exit-go tg_exit_L10_5.scr',
+            'exit-go tg_exit_L10_1.scr',
+            'go L10.P540_Turbernian_Commander', 'open',
+            'choose 2', 'inspect', 'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', paid_path],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        output = run.stdout
+        self.assertNotIn('Refused:', output)
+        for line in (
+                'endpoint=414,1648 steps=158 mask=hit',
+                'Exit handoff: L21_2 entry=L21_2_e_L10_2_1 x=325 y=322 direction=0',
+                'endpoint=1122,3130 steps=251 mask=hit',
+                'Exit handoff: L10_5 entry=L10_5_e_L21_2 x=42 y=48 direction=4',
+                'endpoint=1134,1180 steps=114 mask=hit',
+                'Exit handoff: L10_1 entry=L10_1_e_L10_5 x=14 y=142 direction=6',
+                'Page 7649 (L10.P540_Turbernian_Commander)',
+                'Choice 2 -> reply 7651.'):
+            self.assertIn(line, output)
+        states = [json.loads(line[line.index('{"identity"'):])
+                  for line in output.splitlines() if '{"identity"' in line]
+        self.assertEqual(len(states), 1)
+        final = states[0]
+        committed = final['committed_overrides']
+        self.assertEqual(committed['L12_Colonel_povtor'], 1.0)
+        self.assertEqual(committed['L13_female1_povtor'], 1.0)
+        self.assertEqual(committed['L06_MarvCapital_s1_GetAmulet'], 41.0)
+        self.assertEqual(final['quest_requests'], [
+            {'command_id': 0x07000001, 'reference': 'never',
+             'stage_reference': 'never_8'},
+            {'command_id': 0x07000003, 'reference': 'never',
+             'stage_reference': 'never_7'}])
+        self.assertEqual(final['script_owners'], {
+            'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+        self.assertEqual(
+            sorted((item['item_reference'], item['amount'])
+                   for item in final['current_owner']['items']),
+            [(532, 1), (812, 995)])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(
+                hashlib.sha256(stream.read()).hexdigest(),
+                '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+
+    def test_c368_road_live_mask_fault_retry_and_commander(self):
+        """C368: road-to-capital arrival refusal retains the walked position."""
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        session = placed_terminal.PlacedTerminalSession(
+            'l10_1', (210, 125))
+        session.walk_enable()
+        session.walk_load_cave_returned_commander_position(paid_path)
+        session.run(stdin=io.StringIO(
+            'travel l10_2 tg_exit_L10_2.scr\n'
+            'exit-select tg_exit_L10_2_1.scr 426 472\n'
+            'go L10_2_1.P251_King\nopen\n'
+            'choose 1\nchoose 1\nchoose 2\nchoose 1\n'
+            'choose 1\nchoose 2\nchoose 1\nchoose 1\n'
+            'exit-go tg_exit_L21_2.scr\n'
+            'exit-go tg_exit_L10_5.scr\n'), stdout=io.StringIO())
+
+        def snapshot():
+            buf = io.StringIO()
+            session.print_inspect(buf)
+            return json.loads(buf.getvalue())
+
+        before = snapshot()
+        self.assertEqual(session.level, 'l10_5')
+        original = travel.native_trigger_point
+        with mock.patch.object(travel, 'native_trigger_point',
+                               mock.Mock(side_effect=OSError('road fault'))):
+            with self.assertRaises(
+                    placed_terminal.PlacedSessionWalkedRefused) as refused:
+                session.walk_exit_go('tg_exit_L10_1.scr', io.StringIO())
+        self.assertIn('mask read failed after 114 steps', str(refused.exception))
+        stopped = snapshot()
+        self.assertEqual(session.level, 'l10_5')
+        self.assertEqual((session.walker.x, session.walker.y), (1134, 1180))
+        self.assertIsNone(session.view)
+        self.assertEqual(stopped['current_owner'], before['current_owner'])
+        self.assertEqual(stopped['quest_requests'], before['quest_requests'])
+
+        retry_out = io.StringIO()
+        entry = session.walk_exit_go('tg_exit_L10_1.scr', retry_out)
+        self.assertEqual(entry['name'], 'L10_1_e_L10_5')
+        self.assertEqual((entry['x'], entry['y'], entry['direction']),
+                         (14, 142, 6))
+        self.assertIn('steps=0 ', retry_out.getvalue())
+        self.assertIn('mask=hit', retry_out.getvalue())
+        out = io.StringIO()
+        session.run(stdin=io.StringIO(
+            'go L10.P540_Turbernian_Commander\nopen\nchoose 2\ninspect\nquit\n'),
+            stdout=out)
+        self.assertNotIn('Refused:', out.getvalue())
+        self.assertIn('Choice 2 -> reply 7651.', out.getvalue())
+        final = [json.loads(line[line.index('{"identity"'):])
+                 for line in out.getvalue().splitlines()
+                 if '{"identity"' in line][-1]
+        self.assertEqual(final['committed_overrides']['L12_Colonel_povtor'], 1.0)
+        self.assertEqual(final['quest_requests'], before['quest_requests'])
+        self.assertEqual(final['script_owners'], before['script_owners'])
+
 
     def test_palace_cave_checkpoint_cli(self):
         import subprocess
