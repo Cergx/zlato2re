@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C362",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2254,
+  "old_review_baseline": 2254,
+  "old_review_budget": 3,
+  "review_baseline": 2255,
+  "review_budget": 3,
+  "iteration_range": [2255, 2255],
+  "interval_iterations": [2255],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2255],
+  "outcomes": {"2255": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R1 correctly refused name-based installation, but searched for hvarung in the quest catalog. The second RS_QuestEnable argument is resolved through the distinct host API +0x4C provider, which the retained host initializer binds to sdb\\diary\\cities_tech.sdb. Revise to prove that provider's exact hvarung result and the real StageEnable-only missing-root drain before any implementation.",
+  "review_path": "reviews/review-RE-C362-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r1.md",
+      "sha256": "9bb8b671d8a20944a3f4cb2ed96988087d4863a2931ac19a7f61bdd0c2ddb02b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports-r1.md",
+      "sha256": "7f8ca66976354322cc4960b02783689b7a84cfc75c30185d1d27c818ba7c8549"
+    }
+  ]
+}
