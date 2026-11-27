@@ -1,0 +1,12 @@
+{
+  "iteration": 2288,
+  "cycle_id": "RE-C369",
+  "revision": 2,
+  "recorded_utc": "2026-11-27T23:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2288},
+  "status": "RESEARCH_ONLY_SCHEMA25_CONTRACT_BOUND",
+  "outcome": "partial",
+  "observation": "Read schema23 palace-cave codec (`PALACE_CAVE_WALK_SCHEMA=23`, profile `calculated-placed-palace-cave-request-walk-closed-progress-v1`) and its exact committed block {L06=41, Colonel=2, female1=1} and ordered P251 request pair. The earned post-7651 boundary differs exactly in Colonel=1 and walker l10_1 target [14,142], start [2400,1125], XY (2454,1186), step12; schema23's cave identity and `_journey_walker_block` lattice check cannot admit it. No codec or Save wiring changed yet.",
+  "next": "Add the bounded versioned post-7651 codec by reusing schema23 ordered-request/paid-owner/resource validators with the exact capital identity and off-lattice XY, then wire Save/Load/resume.",
+  "limits": ["PORT_ONLY terminal; no native parity, desktop input or optimization claim."]
+}

@@ -28,3 +28,11 @@ PORT_ONLY terminal; no native parity, desktop input or optimization claim.
 <!-- re-report {"iteration": 2287, "iteration_id": "Iteration2287", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "d4e5ca2548dca27e2427ddb38265796411d931f54c0260c5e2a857f748930ba4"} -->
 RE-C369 r3 closes the N interval with the earned post-7651 Save baseline and exact off-lattice boundary bound from ordinary CLI inspect. No checkpoint format, Save wiring or product code changed; the observable acceptance (save, held/fresh resume and authored next reply) remains unmet. PORT_ONLY terminal; review at N.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2288, "iteration_id": "Iteration2288", "cycle_id": "RE-C369", "started_utc": "2026-11-27T23:20:18.504841+00:00"} -->
+
+<!-- re-report {"iteration": 2288, "iteration_id": "Iteration2288", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "3e93cbdacb6e2b4f4f5a79e5c943713a6117ae744dd23e90176a2e0052cfe17f"} -->
+RE-C369 r2 read the schema23 palace-cave codec and isolated the post-7651 delta: the earned capital boundary has Colonel=1 instead of 2 and an exact off-lattice walker (l10_1, target [14,142], start [2400,1125], XY (2454,1186)); schema23's cave identity and 12px lattice guard cannot admit it. Ordered P251 requests and paid owner validators are reusable. No codec or Save wiring changed.
+
+PORT_ONLY terminal; no native parity, desktop input or optimization claim.
+<!-- /re-report -->
