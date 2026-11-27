@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C368",
+    "reason": "C368 N=3 interval complete: continuous live-mask return to Commander, road fault/retry and exact CLI handoff counts accepted PORT_ONLY. Decision requested.",
+    "agent_id": null
+  }
 }

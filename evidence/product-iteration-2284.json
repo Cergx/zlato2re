@@ -1,0 +1,11 @@
+{
+  "iteration": 2284,
+  "cycle_id": "RE-C368",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T23:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2284},
+  "status": "INTERVAL_COMPLETE_PORT_ONLY",
+  "outcome": "partial",
+  "summary": "Across 2282–2283 the exact road-to-capital edge joined the bounded active-mask gate; the ordinary CLI walked palace→cave→road→capital by three exit-go legs with one handoff each, reached Commander 7649/7651 and consumed 7651 with Colonel 2→1. Road mask-read refusal retained XY (1134,1180) and carried state; same-command retry added zero steps. CLI pins four total handoffs, closed page and last_reply 7651. Four focused tests OK in 20.844s at r2.",
+  "limits": ["PORT_ONLY terminal; no native/captured parity, desktop input or optimization claim. Review at N."]
+}
