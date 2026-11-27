@@ -21,3 +21,11 @@ RE-C364 r2 remains RESEARCH-ONLY/PARTIAL. Authoritative Client.dll projection wa
 
 Corrected r1 evidence: actor+0xC/+0x10 hold numeric container IDs (product1833), not pointers. Stock versus personal role and one positive generated inv009_armor_trader item/quantity remain unbound. No preview, purchase, owner mutation, product change or graphical acceptance. Validator failures 0. Early review requested.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2269, "iteration_id": "Iteration2269", "cycle_id": "RE-C364", "started_utc": "2026-11-27T11:34:42.637659+00:00"} -->
+
+<!-- re-report {"iteration": 2269, "iteration_id": "Iteration2269", "cycle_id": "RE-C364", "outcome": "partial", "body_sha256": "8f51b4d5c5817c6801456d687b18be05902af6af32e02033595e6be36eb62d06"} -->
+RE-C364 r3 remains RESEARCH-ONLY/PARTIAL. Authoritative Client.dll 0x120C6130 was decoded: parameter+0x10 & 0x3E hashes through 0x120C1EF8; the created object is stored at [this+0x3D8][parameter+0] and its +0xC count/bitmap and category counters are updated. This corrects r2: selected-entry +0x10 is a registration category bitmask, not a proven container selector.
+
+The registered object and its parameter are not tied to P55, a Server producer, stock versus personal role, or a positive generated inv009_armor_trader item/quantity. No preview, purchase, owner mutation, product change or graphical acceptance. Validator failures 0. Early review requested.
+<!-- /re-report -->

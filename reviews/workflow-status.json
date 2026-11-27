@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C364",
+    "reason": "C364 r3 indexed registration decoded but exact P55 entry join and generated quantity remain unbound; early decision requested.",
+    "agent_id": null
+  }
 }

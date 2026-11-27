@@ -1,0 +1,18 @@
+{
+  "iteration": 2269,
+  "cycle_id": "RE-C364",
+  "revision": 3,
+  "recorded_utc": "2026-11-27T11:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2269},
+  "status": "PARTIAL_RESEARCH_ONLY",
+  "outcome": "partial",
+  "observed": {
+    "probes": [{"path": "runs/iteration2269-c364/probe-registered-index.txt", "sha256": "28dfdb8fd857109d285b8cc0a48e40e06e2fc3eb547b95d33cdb55d47af5b4b4"}],
+    "registration": "Authoritative Client.dll 0x120C6130 takes a parameter object, hashes parameter+0x10 & 0x3E through 0x120C1EF8, calls the created object's vtable+4 with the parameter, and stores the created object at [this+0x3D8][parameter+0]. It then updates that object's +0xC count/bitmap and increments category counters for parameter+0x10 values 2/4/8/0x10/0x20 at this+0x438..0x448.",
+    "correction": "r2's label of selected-entry +0x10 as a container selector is unsupported; +0x10 here is a category-bitmask input to registration. Same-offset stores alone do not attribute the P55 entry.",
+    "first_unbound_join": "No source ties the registered object or its parameter to P55, a Server producer, stock versus personal role, or a positive generated inv009_armor_trader item/quantity. No preview or purchase code was installed."
+  },
+  "decision_gate": "Route failed to join the exact P55 entry; record boundary and request review without code.",
+  "tests": {"validator": "python tools/validate_evidence.py: failures 0"},
+  "limits": ["Static authoritative disassembly only. PORT_ONLY; no stock, purchase, owner mutation, product change, native execution or graphical acceptance. Optimization UNMEASURED."]
+}
