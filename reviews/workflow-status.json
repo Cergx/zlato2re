@@ -86,5 +86,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C362",
+    "reason": "C362 r5: Server writer never initializes +0x10 selector consumed by Client tab-1; stop-before-install gate met. Decision requested on bounded route or honest closure.",
+    "agent_id": null
+  }
 }

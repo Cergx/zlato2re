@@ -1,0 +1,34 @@
+{
+ "iteration": 2259,
+ "cycle_id": "RE-C362",
+ "revision": 5,
+ "recorded_utc": "2026-11-27T07:00:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2259
+ },
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "outcome": "Server manager 0x14059f6c gates on DAT_1407FC0C+0x8C: zero clock runs a flag0/city-tail body that initializes +0x00/+0x04/+0x08/+0x0C/+0x54 but not +0x10; nonzero clock delegates to 0x1405a21c (flag1/tab0) and also leaves +0x10 uninitialized. P551's actual clock state is UNBOUND. Client consumes +0x10 as the tab-1 bitmap index; stop-before-install met; no quest install, schema24 v2 or graphical acceptance.",
+ "product_change": false,
+ "inputs": {
+  "review_transition": {"path": "reviews/transitions/RE-C362-r4-to-r5.json", "sha256": "4ef00d7aa68b5fc1480a988d2985bc2fd57c82e8efee86f14d2233400de9dba2"},
+  "retained_disassembly": {"path": "runs/iteration1714-c158-receiver/raw-disassembly.txt", "sha256": "2137a2de09b106c0e7120dfc67851b6f0fd1389380d1171458ae01966839b899"},
+  "client_probe": {"path": "runs/iteration2258-c362/probe-tab1-selector.txt", "sha256": "bce802dfdff22c228e2fecfec563294f9bf6233276f7d8c95639b79b6765bb00"},
+  "server_probe": {"path": "runs/iteration2259-c362/probe-server-selector.txt", "sha256": "2a2ecb647f6bc1c7e1b7c97e4ad14d62bd1b2e65fb4f99eb01e4feb258921591"},
+  "module_inventory": {"path": "evidence/inventory.json", "sha256": "062bb84f642944a5f23c15e10b09a294cf9becbb7daf0eba40e159d433e182c5"}
+ },
+ "server_writer": {
+  "handler": "0x14040448 pushes resolver results 0x14089748/0x14089740 and calls manager 0x14059f6c.",
+  "clock_gate": "0x14059f8c branches on DAT_1407FC0C+0x8C; zero uses the two-argument city body, nonzero pushes one arg and calls 0x1405a21c (storyline/flag1/tab0). P551 clock state UNBOUND; the city/tab-1 body is not the unconditional RS_QuestEnable path.",
+  "initialized": "Zero-clock record base stack+0x70: +0x00 quest key, +0x04 -1 child sentinel, +0x08 value 0, +0x0C flag 0, +0x54 city key at stack+0xc4.",
+  "uninitialized": "Zero-clock +0x10 is stack+0x80; the storyline writer at 0x1405a21c also leaves record +0x10 uninitialized. No slot ordinal, observed selector255 or synthetic zero may be substituted.",
+  "consumer": "Client FUN_120806bc uses +0x10 as the tab-1 bitmap index; no source-supported selector is available in either branch."
+ },
+ "decision_gate": "R5 stop condition met before installation. The immutable finish body predates the clock-gate correction; this evidence record is authoritative. No quest registration, Journey Journal row, schema24 v2, native parity or whole-game completion is claimed.",
+ "tests": {
+  "evidence_validation": "python tools/validate_evidence.py failures: 0",
+  "product_tests": "not applicable; no product change"
+ },
+ "limits": [
+  "Static read-only disassembly of authoritative modules plus retained artifacts only. No native/captured parity, quest install, schema extension or graphical acceptance. Optimization UNMEASURED."
+ ]
+}

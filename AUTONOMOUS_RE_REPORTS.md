@@ -59,3 +59,24 @@ graphical acceptance is claimed. Evidence: `evidence/product-iteration-2258.json
 validator failures 0. Request an early strategist decision on the
 bounded selector route or an honest partial/blocked closure.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2259, "iteration_id": "Iteration2259", "cycle_id": "RE-C362", "started_utc": "2026-11-27T06:52:47.563223+00:00"} -->
+
+<!-- re-report {"iteration": 2259, "iteration_id": "Iteration2259", "cycle_id": "RE-C362", "outcome": "partial", "body_sha256": "a365a06cf77e4713d48d6971c940837a65a830f0af8ae0eef28f92b5c870a39c"} -->
+# RE-C362 r5 — research-only partial, stop before install
+
+The Server `RS_QuestEnable` manager at `0x14059f6c` initializes the
+0x58-byte record fields `+0x00` (quest key), `+0x04` (child sentinel),
+`+0x08` (value 0), `+0x0C` (flag 0) and `+0x54` (city key). It never
+writes `+0x10` (stack `+0x80`); the manager copies that uninitialized
+stack word into the slot at `0x1405a0c4`/`0x1405a0c7` and `0x1405a18d`.
+Client `FUN_120806bc` consumes `+0x10` as the tab-1 bitmap index, so no
+source-supported debt selector can be projected.
+
+No slot ordinal, observed storyline selector255, or synthetic zero can
+substitute for this uninitialized field. No quest registration, Journey
+Journal row, schema24 v2, native parity or graphical acceptance was
+attempted. Evidence: `evidence/product-iteration-2259.json`, validator
+failures 0. Request an early strategist decision on the bounded route
+or honest partial/blocked closure.
+<!-- /re-report -->
