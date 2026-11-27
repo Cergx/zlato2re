@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C369",
+    "reason": "C369 N=3 interval complete: post-7651 Save refusal and exact off-lattice boundary bound; no product change or observable acceptance yet. Decision requested.",
+    "agent_id": null
+  }
 }

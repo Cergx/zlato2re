@@ -22,3 +22,9 @@ RE-C369 r2 bound the exact post-7651 boundary from ordinary inspect: level l10_1
 
 PORT_ONLY terminal; no native parity, desktop input or optimization claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2287, "iteration_id": "Iteration2287", "cycle_id": "RE-C369", "started_utc": "2026-11-27T23:13:45.058487+00:00"} -->
+
+<!-- re-report {"iteration": 2287, "iteration_id": "Iteration2287", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "d4e5ca2548dca27e2427ddb38265796411d931f54c0260c5e2a857f748930ba4"} -->
+RE-C369 r3 closes the N interval with the earned post-7651 Save baseline and exact off-lattice boundary bound from ordinary CLI inspect. No checkpoint format, Save wiring or product code changed; the observable acceptance (save, held/fresh resume and authored next reply) remains unmet. PORT_ONLY terminal; review at N.
+<!-- /re-report -->
