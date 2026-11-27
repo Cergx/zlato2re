@@ -10,7 +10,8 @@
  "inputs": {
   "review_transition": {"path": "reviews/transitions/RE-C362-r7-to-r8.json", "sha256": "e93f758020cb2ea4ce74bd0e097cba57dfb0bdd29e47c70aa86a2051c212fe06"},
   "corrected_r7_evidence": {"path": "evidence/product-iteration-2261.json", "sha256": "50cdd3bf85f1f517ab164f0c6bbf0ba007f0770251313c6c7d72cb0f8f2f5106"},
-  "p551_branch": {"path": "evidence/native-server-14071c21-rdata-20260916.txt", "sha256": "1904d0114ccee59ed89b9b2a04c41818ac58323ff0623664551a8a7dd6c2b283"}
+  "p551_branch": {"path": "evidence/native-server-14071c21-rdata-20260916.txt", "sha256": "1904d0114ccee59ed89b9b2a04c41818ac58323ff0623664551a8a7dd6c2b283"},
+  "branch_constructor": {"path": "evidence/native-server-full-disassembly-20260916.txt", "sha256": "46dcc59ffb848d30c207079a73a3ce0d0f83410a7e68fc05af022095c8f313c0"}
  },
  "findings": {
   "closed": "root selector 0xff-count/0x1ff-count; ordered subordinate 0x58 copy and child-count increment; no direct diary-bitmap write in decoded append range with bounded callees; manager +0x8C is gv_is_multiplayer with single-player zero-branch control.",
