@@ -1,0 +1,53 @@
+{
+ "iteration": 2252,
+ "cycle_id": "RE-C359",
+ "revision": 1,
+ "recorded_utc": "2026-11-26T16:55:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2252
+ },
+ "status": "REPORTED",
+ "outcome": "completed",
+ "files": [
+  "replay/placed_checkpoint.py",
+  "replay/placed_session.py",
+  "replay/README.md",
+  "tests/test_placed_terminal.py"
+ ],
+ "implementation": {
+  "codec": "Added schema24 calculated-placed-debt-repaid-closed-progress-v1: exact l10_2(247,129)/L10_2_e_L10_2 entry, committed L11_Turbern=1.0 + Kredit=3.0, Hero812x1495+532x1, sole P543 MON5, exact ordered L10_money requests, strict resource/evaluation/session binds.",
+  "dispatch": "_checkpoint_profile admits only the closed repaid state; Save and both Load/startup share one codec. Journey schema5, P551 schema9 and spatial paid profiles remain unchanged.",
+  "admission": "Reader rebinds the stored identity through reconstructed_journey_identity, requires allow_journey and nonwalking, and strict ledger population is exactly one P543 row; extra synthetic owners are refused."
+ },
+ "observed": {
+  "write": "Repaid P552 post-2129 save wrote 2417 bytes schema24 with exact identity, scalars, owner, ledger and request pair; open-page save refused and did not replace the file.",
+  "held": "From the live accepted/no-collection Kredit2/owner995 state, wrong-request document refused with PlacedCheckpointError and complete state/path retained; valid held load restored Kredit3/owner1495 and published 16934[16935]; 16935 closed without regrant.",
+  "fresh": "Independent --resume-checkpoint restored the same document, auto-opened 16934, took 16935 and closed once; owner/ledger/requests/paid bytes unchanged.",
+  "bytes": "Saved and paid input SHA unchanged before/after readers."
+ },
+ "artifacts": {
+  "saved": "runs/iteration2252-c359/repaid.json",
+  "saved_sha256": "a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34ba05589d961ae48f17bda",
+  "bad": "runs/iteration2252-c359/bad-requests.json",
+  "bad_sha256": "4e601e4696c13ecef1568730eeb5957339b956ead78a789a244e1ed18342881a",
+  "lifecycle": "runs/iteration2252-c359/c359-lifecycle.json",
+  "lifecycle_sha256": "1e36964744940a62a9383cfbe5e4a120ea30e3417d7728cd54d9f3372367758d",
+  "regression": "runs/iteration2252-c359/regression.log",
+  "regression_sha256": "7244bd7f97a19fac6590df22f30931a73776682a0db0678941d972f7b1a1ab59",
+  "regression_tightened": "runs/iteration2252-c359/regression-tightened.log",
+  "regression_tightened_sha256": "b479150384dcd2489afc2708e4457957d1a4e198fa2a530bba97503c57bfad66"
+ },
+ "tests": {
+  "full": "tests.test_placed_terminal + tests.test_placed_travel_script: 224 tests OK655.346s (tightened)",
+  "focused": "C359 held/fresh lifecycle incl negative receiver/ledger/entry tests OK8.777s"
+ },
+ "acceptance": {
+  "1": "Save writes exact bounded repaid state; no synthetic quest/owner/diary/page.",
+  "2": "Held and fresh readers reconstruct same package sources/entry and play 16934/16935 without reapplying the grant; startup auto-open distinguished from selected reply.",
+  "3": "Open-page Save and bad-request Load refuse with state/path/bytes preserved; valid held retry works; fresh CLI works; no ignored-run regression.",
+  "tightened": "Wrong ledger population, wrong entry, walk-mode profile and non-journey receiver all refuse; late start reconciled and disclosed."
+ },
+ "limits": [
+  "PORT_ONLY calculated terminal. No native/captured/graphical, report-back, installed Diary/quest VM, generalized commerce, walking/Tk or full-game completion. Optimization UNMEASURED."
+ ]
+}

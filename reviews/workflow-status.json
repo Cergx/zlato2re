@@ -82,5 +82,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C359",
+    "reason": "C359 r1 iteration2252 completed with tightened schema24: reconstructed journey identity, allow_journey/nonwalking, exact ledger population and negative receiver/ledger/entry tests; held+fresh restore plays16934/16935 without regrant; 224 tests OK655.346s. Late start and cleared premature review disclosed.",
+    "agent_id": null
+  }
 }

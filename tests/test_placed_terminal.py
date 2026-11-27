@@ -4388,6 +4388,169 @@ else:
         with open(paid_path, 'rb') as stream:
             self.assertEqual(stream.read(), paid_bytes)
 
+    def test_c359_repaid_debt_checkpoint_restores_held_and_fresh(self):
+        """C359: the closed repaid P552 visit has one strict saved state."""
+        import hashlib
+        import subprocess
+        import tempfile
+
+        paid_path = _c354_paid_fixture()
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+
+        def route(session, repay):
+            session.resume(paid_path)
+            session.open()
+            session.select_ordinal(2)
+            session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
+            session.select_speaker_by_id('L10.P551_Debted_Woman')
+            for key in (8004, 8008, 9732, 9734):
+                session.choose(key)
+            session.open()
+            session.choose(8036)
+            session.travel_to('l10_2', 'tg_exit_L10_2.scr')
+            session.select_speaker_by_id('L10.P552_Debtor')
+            if repay:
+                for key in (8058, 8062, 8065, 8068, 2129):
+                    session.choose(key)
+            else:
+                session.choose(8060)
+            return session
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            saved = os.path.join(base, 'repaid.json')
+            writer = route(
+                PlacedTerminalSession(level='l10_1', target=(210, 125)), True)
+            self.assertEqual(writer._checkpoint_profile(), 'debt_repaid')
+            written = writer.save(saved)
+            self.assertEqual(written['profile'], 'debt_repaid')
+            with open(saved, 'rb') as stream:
+                saved_bytes = stream.read()
+            document = json.loads(saved_bytes)
+            self.assertEqual(document['schema'], 24)
+            self.assertEqual(document['profile'],
+                             'calculated-placed-debt-repaid-closed-progress-v1')
+            self.assertEqual(document['identity']['level'], 'l10_2')
+            self.assertEqual(document['identity']['target'], [247, 129])
+            self.assertEqual(document['identity']['entry_point']['name'],
+                             'L10_2_e_L10_1_4')
+            self.assertEqual(document['committed'], {
+                'L11_Turbern_Capital_n3_GetMoney': 1.0,
+                'L11_Kredit_man_povtor': 3.0})
+            self.assertEqual(document['requests'], list(
+                placed_checkpoint.P551_REQUESTS))
+
+            page = writer.open()
+            self.assertEqual(page['phrase_key'], 16934)
+            with self.assertRaises(PlacedSessionRefused):
+                writer.save(saved)
+            with open(saved, 'rb') as stream:
+                self.assertEqual(stream.read(), saved_bytes)
+            writer.dismiss()
+
+            bad = json.loads(saved_bytes)
+            bad['requests'][1]['stage_reference'] = 'L10_money_2'
+            bad_path = os.path.join(base, 'bad-requests.json')
+            with open(bad_path, 'w', encoding='utf-8') as stream:
+                json.dump(bad, stream, sort_keys=True)
+            reader = route(
+                PlacedTerminalSession(level='l10_1', target=(210, 125)), False)
+            before = _transition_snapshot(reader)
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+                reader.resume(bad_path)
+            self.assertEqual(_transition_snapshot(reader), before)
+            self.assertEqual(reader.checkpoint_path, before['checkpoint_path'])
+
+            extra = json.loads(saved_bytes)
+            extra['script_owners']['L10.P999_Synthetic'] = {
+                'MON_1_0_1': 5}
+            extra_path = os.path.join(base, 'extra-owner.json')
+            with open(extra_path, 'w', encoding='utf-8') as stream:
+                json.dump(extra, stream, sort_keys=True)
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+                reader.resume(extra_path)
+            self.assertEqual(_transition_snapshot(reader), before)
+
+            wrong_entry = json.loads(saved_bytes)
+            wrong_entry['identity']['entry_point']['name'] = 'L10_2_e_L10_1'
+            entry_path = os.path.join(base, 'wrong-entry.json')
+            with open(entry_path, 'w', encoding='utf-8') as stream:
+                json.dump(wrong_entry, stream, sort_keys=True)
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+                reader.resume(entry_path)
+            self.assertEqual(_transition_snapshot(reader), before)
+
+            walker = route(
+                PlacedTerminalSession(level='l10_1', target=(210, 125)), True)
+            walker.walk_mode = True
+            self.assertNotEqual(walker._checkpoint_profile(), 'debt_repaid')
+
+            non_journey = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            non_journey.allow_journey = False
+            with self.assertRaises(PlacedSessionRefused):
+                non_journey.resume(saved)
+
+            restored = reader.resume(saved)
+            self.assertEqual(restored, document['committed'])
+            self.assertEqual(reader.level, 'l10_2')
+            self.assertEqual(reader.target, (247, 129))
+            self.assertEqual(reader.entry_point['name'], 'L10_2_e_L10_1_4')
+            self.assertEqual(reader.committed, document['committed'])
+            self.assertEqual(reader.quest_requests,
+                             list(placed_checkpoint.P551_REQUESTS))
+            self.assertEqual(
+                sorted((item.item_reference, item.amount)
+                       for item in reader.hero_owner.current_owner.items),
+                [(532, 1), (812, 1495)])
+            self.assertEqual(reader.script_owners, {
+                'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+            follow = reader.open()
+            self.assertEqual(follow['phrase_key'], 16934)
+            self.assertEqual(list(follow['reply_keys']), [16935])
+            closed = reader.choose(16935)
+            self.assertEqual(closed['kind'], 'closed_without_page')
+            self.assertEqual(
+                sorted((item.item_reference, item.amount)
+                       for item in reader.hero_owner.current_owner.items),
+                [(532, 1), (812, 1495)])
+            self.assertEqual(reader.quest_requests,
+                             list(placed_checkpoint.P551_REQUESTS))
+
+            child = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal',
+                 '--resume-checkpoint', saved],
+                cwd=ROOT, input='inspect\n16935\ninspect\nquit\n',
+                capture_output=True, text=True, timeout=300)
+            self.assertEqual(child.returncode, 0, child.stderr)
+            self.assertIn('Page 16934 (L10.P552_Debtor)', child.stdout)
+            self.assertEqual(child.stdout.count(
+                'Closed without a page (closed_without_page);'), 1)
+            snapshots = []
+            for line in child.stdout.splitlines():
+                marker = '{"identity"'
+                if marker in line:
+                    snapshots.append(json.loads(line[line.index(marker):]))
+            self.assertEqual(len(snapshots), 2)
+            for state in snapshots:
+                self.assertEqual(state['identity']['level'], 'l10_2')
+                self.assertEqual(state['identity']['target'], [247, 129])
+                self.assertEqual(state['identity']['entry_point']['name'],
+                                 'L10_2_e_L10_1_4')
+                self.assertEqual(state['committed_overrides'],
+                                 document['committed'])
+                self.assertEqual(state['quest_requests'],
+                                 list(placed_checkpoint.P551_REQUESTS))
+                self.assertEqual(
+                    sorted((item['item_reference'], item['amount'])
+                           for item in state['current_owner']['items']),
+                    [(532, 1), (812, 1495)])
+                self.assertEqual(state['script_owners'], {
+                    'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+            with open(saved, 'rb') as stream:
+                self.assertEqual(stream.read(), saved_bytes)
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
+
     def test_an_injected_owner_writer_failure_refuses_and_the_retry_succeeds(self):
         import tempfile
         import placed_checkpoint

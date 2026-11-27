@@ -3897,3 +3897,138 @@ def save_palace_cave_walk_checkpoint(path, identity, committed, owner, walker,
         session_values, evaluation_digest, items_pak, sdb_pak,
         script_owners=script_owners)
     return _atomic_write(path, payload)
+
+
+# A closed, nonwalking repaid P552 visit at l10_2.  Neither schema5 (no
+# ordered requests) nor schema9 (no paid owner/ledger/entry) can carry this
+# state, so it has one exact bounded profile shared by writer and readers.
+DEBT_REPAID_SCHEMA = 24
+DEBT_REPAID_PROFILE = 'calculated-placed-debt-repaid-closed-progress-v1'
+DEBT_REPAID_POINT = {'level': 'l10_2', 'target': [247, 129],
+                     'area_key': 'RL_5', 'seed': 12345}
+DEBT_REPAID_ENTRY = {
+    'name': 'L10_2_e_L10_1_4', 'x': 44, 'y': 154, 'direction': 5,
+    'source_level': 'l10_1_4', 'script_name': 'tg_exit_L10_2.scr',
+    'target_level': 'L10_2'}
+DEBT_REPAID_COMMITTED = {
+    'L11_Turbern_Capital_n3_GetMoney': 1.0,
+    'L11_Kredit_man_povtor': 3.0}
+DEBT_REPAID_OWNER_ROWS = ((812, 1495), (532, 1))
+DEBT_REPAID_RECIPIENT = 'L10.P543_Anarchists_Agent'
+DEBT_REPAID_ITEM = 'MON_1_0_1'
+
+
+def _debt_repaid_state(owner, script_owners, committed, requests):
+    rows = sorted((item.item_reference, item.amount)
+                  for item in owner.current_owner.items)
+    if rows != sorted(DEBT_REPAID_OWNER_ROWS):
+        raise PlacedCheckpointError(
+            'repaid Hero owner is not exactly 812=1495 and 532=1')
+    if set(script_owners) != {DEBT_REPAID_RECIPIENT}:
+        raise PlacedCheckpointError('repaid ledger has unsupported persons')
+    ledger = script_owners.get(DEBT_REPAID_RECIPIENT) or {}
+    if set(ledger) != {DEBT_REPAID_ITEM}:
+        raise PlacedCheckpointError('repaid P543 recipient is unsupported')
+    try:
+        amount = int(ledger[DEBT_REPAID_ITEM])
+    except (TypeError, ValueError):
+        raise PlacedCheckpointError('repaid P543 amount is invalid')
+    if amount != 5:
+        raise PlacedCheckpointError('repaid P543 recipient is not MON_1_0_1=5')
+    canonical = _owner_committed_block(committed)
+    if canonical != DEBT_REPAID_COMMITTED:
+        raise PlacedCheckpointError('repaid committed scalars are not the authored pair')
+    canonical_requests = _p551_requests_block(requests)
+    if canonical_requests != list(P551_REQUESTS):
+        raise PlacedCheckpointError('repaid requests are not the authored pair')
+    return canonical, canonical_requests
+
+
+def encode_debt_repaid_checkpoint(identity, committed, owner, script_owners,
+                                  requests, resource_blobs, session_values,
+                                  evaluation_digest, items_pak, sdb_pak):
+    committed, requests = _debt_repaid_state(
+        owner, script_owners, committed, requests)
+    document = {
+        'schema': DEBT_REPAID_SCHEMA,
+        'profile': DEBT_REPAID_PROFILE,
+        'boundary': 'closed',
+        'identity': _journey_identity_block(identity),
+        'committed': committed,
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': _script_owners_block(script_owners, sdb_pak),
+        'requests': requests,
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_debt_repaid_identity(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256',
+                     'owner', 'script_owners', 'requests'), 'checkpoint')
+    if (document['schema'] != DEBT_REPAID_SCHEMA
+            or document['profile'] != DEBT_REPAID_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError('checkpoint is not a repaid debt document')
+    identity = _journey_identity_block(document['identity'])
+    if (identity['level'].casefold() != DEBT_REPAID_POINT['level']
+            or list(identity['target']) != DEBT_REPAID_POINT['target']
+            or identity['area_key'] != DEBT_REPAID_POINT['area_key']
+            or identity['seed'] != DEBT_REPAID_POINT['seed']
+            or identity['entry_point'] != _journey_entry_block(DEBT_REPAID_ENTRY)):
+        raise PlacedCheckpointError('repaid identity is not the authored P552 visit')
+    return {'identity': identity}
+
+
+def decode_debt_repaid_checkpoint(payload, expected_identity, resource_blobs,
+                                  expected_session, evaluation_digest,
+                                  items_pak, sdb_pak):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256',
+                     'owner', 'script_owners', 'requests'), 'checkpoint')
+    if (document['schema'] != DEBT_REPAID_SCHEMA
+            or document['profile'] != DEBT_REPAID_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError('checkpoint is not a repaid debt document')
+    if document['identity'] != _journey_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'repaid identity does not match the reconstructed P552 visit')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'repaid evaluation snapshot does not match the packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'repaid resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'repaid session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'repaid session %r does not match this session' % key)
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    ledger = _decode_script_owners_block(document['script_owners'], sdb_pak)
+    committed, requests = _debt_repaid_state(
+        owner, ledger, document['committed'], document['requests'])
+    return {'committed': committed, 'owner': owner, 'script_owners': ledger,
+            'requests': requests}
+
+
+def save_debt_repaid_checkpoint(path, identity, committed, owner, script_owners,
+                                requests, resource_blobs, session_values,
+                                evaluation_digest, items_pak, sdb_pak):
+    path = resolve_path(path)
+    payload = encode_debt_repaid_checkpoint(
+        identity, committed, owner, script_owners, requests, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak)
+    return _atomic_write(path, payload)

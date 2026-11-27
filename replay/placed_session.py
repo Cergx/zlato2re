@@ -785,6 +785,22 @@ class PlacedSession:
         blobs.update(self.text_blobs)
         return blobs
 
+    def debt_repaid_resource_blobs(self, identity):
+        """Sources for a closed repaid P552 visit and its carried P551 grant."""
+        blobs = self.journey_owner_resource_blobs(identity)
+        sef = 'levels\\single\\l10_1_4\\l10_1_4.sef'
+        if sef not in self.levels.by_name:
+            raise PlacedSessionRefused('the P551 source SEF is not packaged')
+        blobs[sef] = self.levels.read(sef)
+        from dialogue_entry import placed_person_entry
+        record = placed_person_entry(
+            self.levels, self.scripts, 'l10_1_4', position=(29, 40))
+        if record.get('person_id') != 'L10.P551_Debted_Woman':
+            raise PlacedSessionRefused('the P551 placement does not match the source')
+        blobs[record['dialogue_member']] = self.scripts.read(
+            record['dialogue_member'])
+        return blobs
+
     def joint_return_resource_blobs(self, identity):
         """The finite sources for the joint companion scalar/order return."""
         blobs = self.journey_resource_blobs(identity)
@@ -1133,6 +1149,33 @@ class PlacedSession:
                     raise PlacedSessionRefused(
                         'no earned calculated Hero owner is available to save')
                 return 'palace_cave'
+            entry = self.entry_point or {}
+            debt_entry = placed_checkpoint.DEBT_REPAID_ENTRY
+            rows = {(item.item_reference, item.amount)
+                    for item in self.hero_owner.current_owner.items} \
+                if self.hero_owner is not None else set()
+            ledger = self.script_owners.get('L10.P543_Anarchists_Agent') or {}
+            if (not getattr(self, 'walk_mode', False)
+                    and getattr(self, 'allow_journey', False)
+                    and self.level == 'l10_2'
+                    and tuple(self.target) == (247, 129)
+                    and (entry.get('name') == debt_entry['name']
+                         and entry.get('x') == debt_entry['x']
+                         and entry.get('y') == debt_entry['y']
+                         and entry.get('direction') == debt_entry['direction']
+                         and entry.get('source_level', '').casefold()
+                         == debt_entry['source_level']
+                         and entry.get('script_name') == debt_entry['script_name']
+                         and entry.get('target_level', '').casefold()
+                         == debt_entry['target_level'].casefold())
+                    and rows == set(placed_checkpoint.DEBT_REPAID_OWNER_ROWS)
+                    and set(ledger) == {'MON_1_0_1'}
+                    and int(ledger.get('MON_1_0_1', 0)) == 5
+                    and dict(self.committed)
+                    == placed_checkpoint.DEBT_REPAID_COMMITTED
+                    and list(self.quest_requests)
+                    == list(placed_checkpoint.P551_REQUESTS)):
+                return 'debt_repaid'
             if (self.level == 'l10_2'
                     and self.entry_point.get('name') == 'L10_2_e_L10_1'
                     and self.hero_owner is not None):
@@ -1466,7 +1509,7 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'cannot save while a page is open; dismiss or answer it first')
         profile = self._checkpoint_profile(require_owner=True)
-        if self.quest_requests and profile not in ('p551', 'farewell'):
+        if self.quest_requests and profile not in ('p551', 'farewell', 'debt_repaid'):
             raise PlacedSessionRefused(
                 'the progress checkpoint does not represent committed quest/stage requests')
         # Schema 8 represents stored companion orders; the owner and journey
@@ -1479,7 +1522,21 @@ class PlacedSession:
         target = path or self.checkpoint_path
         if not target:
             raise PlacedSessionRefused('no checkpoint path was selected')
-        if profile == 'farewell':
+        if profile == 'debt_repaid':
+            identity = dict(self.identity(), entry_point=self.entry_point)
+            try:
+                blobs = self.debt_repaid_resource_blobs(identity)
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'repaid debt source refused: %s' % exc) from exc
+            items, sdb = self._owner_paks()
+            size = placed_checkpoint.save_debt_repaid_checkpoint(
+                target, identity, self.committed, self.hero_owner,
+                self.script_owners, self.quest_requests, blobs,
+                self.session_values(),
+                evaluation_digest=self.owner_evaluation_digest(),
+                items_pak=items, sdb_pak=sdb)
+        elif profile == 'farewell':
             diary = getattr(self, 'calculated_diary', None)
             if diary is None:
                 raise PlacedSessionRefused(
@@ -1666,7 +1723,8 @@ class PlacedSession:
         profile = placed_checkpoint.document_profile(payload)
         if self.quest_requests and profile not in (
                 placed_checkpoint.P551_REQUEST_PROFILE,
-                placed_checkpoint.FAREWELL_PROFILE):
+                placed_checkpoint.FAREWELL_PROFILE,
+                placed_checkpoint.DEBT_REPAID_PROFILE):
             raise PlacedSessionRefused(
                 'the live quest/stage requests are not representable by this checkpoint')
         if self.policy_state.has_orders() and profile not in (
@@ -2000,6 +2058,44 @@ class PlacedSession:
             # of publishing an unrelated person's former decision.
             self.policy_result = None
             return committed
+        if profile == placed_checkpoint.DEBT_REPAID_PROFILE:
+            if not getattr(self, 'allow_journey', False) \
+                    or getattr(self, 'walk_mode', False):
+                raise PlacedSessionRefused(
+                    'a repaid debt checkpoint needs the nonwalking journey consumer')
+            stored = placed_checkpoint.read_debt_repaid_identity(payload)
+            identity = self.reconstructed_journey_identity(stored['identity'])
+            try:
+                blobs = self.debt_repaid_resource_blobs(identity)
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'repaid debt source refused: %s' % exc) from exc
+            items, sdb = self._owner_paks()
+            decoded = placed_checkpoint.decode_debt_repaid_checkpoint(
+                payload, identity, blobs, self.session_values(),
+                self.owner_evaluation_digest(), items, sdb)
+            self.level = identity['level']
+            self.target = tuple(identity['target'])
+            self.entry_point = dict(identity['entry_point'])
+            self.committed = decoded['committed']
+            self.hero_owner = decoded['owner']
+            self.script_owners = decoded['script_owners']
+            self.quest_requests = [dict(row) for row in decoded['requests']]
+            self.checkpoint_path = path
+            self.resumed = True
+            self.view = None
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
+            self.party_result = None
+            self.policy_result = None
+            return decoded['committed']
         if profile == placed_checkpoint.P551_REQUEST_PROFILE:
             if self.script_owners:
                 raise PlacedSessionRefused(

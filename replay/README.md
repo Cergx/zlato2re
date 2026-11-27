@@ -580,6 +580,17 @@ PORT_ONLY conversation admission. Destination Save/Load must refuse while the
 strict checkpoint profile is switched; return to `l10_1(210,125)`/`RL_5` and
 use the existing schema3 profile.
 
+A closed, nonwalking repaid P552 visit uses one additional bounded profile
+(`schema 24`, `calculated-placed-debt-repaid-closed-progress-v1`, Iteration2252).
+It stores exactly `L10_2 (247,129)` with the `L10_2_e_L10_1_4` entry, Hero
+`812×1495 + 532×1`, the sole P543 `MON_1_0_1=5` recipient, the two authored
+`L11_Turbern_Capital_n3_GetMoney=1.0` / `L11_Kredit_man_povtor=3.0` scalars and
+the exact ordered `L10_money` request pair. Neither the journey schema nor the
+P551 request schema can carry that combined state, so this profile is admitted
+only after Ketil's reply 2129 closes; held `load` and a fresh
+`--resume-checkpoint` restore the same document and publish the source-backed
+16934 `[16935]` continuation without reapplying the grant.
+
 The supported route is `l10_1` edge `tg_exit_L10_2.scr` → `L10_2` entry
 `L10_2_e_L10_1` `(26,277)` direction7, destination speaker
 `L10.P552_Debtor` at `(247,129)` page1620 reply3285, then reverse
