@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C362","revision":4,"review_baseline":2257,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C362","revision":5,"review_baseline":2258,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C362 r4/G4/N3 — Prove the consumed projection, then install and persist the debt quest.
-Cycle baseline 2254; review baseline 2257; interval 0/3, cycle 3/10. First 2258, review by 2260/before 2261. Starts/reports 2255/2256/2257 preserved verbatim.
+RE-C362 r5/G4/N2 — Bind the exact selector/append, then land the debt projection.
+Cycle baseline 2254; review baseline 2258; interval 0/2, cycle 4/10. First 2259, review by 2260/before 2261. Starts/reports 2255/2256/2257/2258 preserved verbatim.
 Closed C361 reports: `reviews/archive/RE-C361/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2255, "iteration_id": "Iteration2255", "cycle_id": "RE-C362", "started_utc": "2026-11-27T05:37:31.482630+00:00"} -->

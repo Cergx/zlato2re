@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C362",
+  "revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 5,
+  "baseline_iteration": 2254,
+  "old_review_baseline": 2257,
+  "old_review_budget": 3,
+  "review_baseline": 2258,
+  "review_budget": 2,
+  "iteration_range": [2255, 2258],
+  "interval_iterations": [2258],
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [2255, 2256, 2257, 2258],
+  "outcomes": {"2255": "partial", "2256": "partial", "2257": "partial", "2258": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R4 proved the tab-1 root/city-tail/bitmap-index consumer but left the ordered existing-key child append and native +0x10 allocation unbound. Four research-only starts have not produced the debt row. Revise to one bounded source-to-implementation milestone that joins the known Client existing-key branch and Server bitmap/slot allocator, implements only the exact source-supported debt projection if both joins close, and then one ordinary graphical consumer-acceptance milestone. Preserve all starts and forbid synthetic selectors or generic RS_QuestEnable support.",
+  "review_path": "reviews/review-RE-C362-r4.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r4.md",
+      "sha256": "d9dba29c3e956bc1f01b6d6b50004d8d4fb0f7162bf6f22d50e660b3788537ec"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports-r4.md",
+      "sha256": "bbb081a915b61ffe13ba1554d7f87a2672e134cf27633e7ecb59517c1ca715b1"
+    }
+  ]
+}

@@ -1,3 +1,37 @@
+# 2026-11-27 — RE-C362 r4 early review; r5 revise_approach, cycle open
+
+Four partial research-only starts/reports2255–2258, cycle4/10; new review
+baseline2258 and interval N2. No product change, installed debt row,
+checkpoint extension, native/captured parity or cycle close. The canonical
+2258 finish-body hash remains
+185361a7678a2fa1b10f4cc2d1afea2e077bad9027ca7080141e2ac00e104ae5.
+C361's graphical acquisition and schema24 v1 Save/resume remain accepted
+PORT_ONLY behavior.
+
+R4 proved the Client tab-1 root gate (`+0x0C==0`), city tail (`+0x54`) and
+bitmap-index consumption (`+0x10`). Ordered root-then-child delivery instead
+uses the existing-key append at0x1208083d; child membership/text selection
+and native root/child +0x10 allocation remain unbound. The temporary
+diagnostic projection was fully reverted and focused tests passed15.
+
+The remaining route is bounded, but another standalone source-only start is
+not funded. R5 iteration2259 joins the Client existing-key append and Server
+0x1405A05C–0x1405A1F4 bitmap/slot allocator through0x1405A46C→0x1405A879.
+If both joins close, the same iteration installs only the exact debt
+projection and strict schema24 v2 through the existing registries/drain.
+No synthetic selector, neutral zero, arbitrary port ordinal or generic
+RS_QuestEnable arm is authorized. If either join remains unbound, stop before
+product installation and review early.
+
+Iteration2260 verifies ordinary C361 graphical Journal/Save/distinct-resume/
+held-Load behavior without duplicate registration, debit or grant, including
+the retained child-process Tk regression and malformed-v2 refusal/retry.
+Review by2260/before2261. No reporter, REPORTS reset or closed-cycle
+activation. Review `reviews/review-RE-C362-r4.md`; revision receipt
+`reviews/transitions/RE-C362-r4-to-r5.json`. Optimization UNMEASURED;
+G4/G5 remain PARTIAL; no user prerequisite.
+
+
 # 2026-11-27 — RE-C362 r3 early review; r4 revise_approach, cycle open
 
 Three partial research-only starts/reports2255–2257, cycle3/10; new review
