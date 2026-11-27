@@ -87,5 +87,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C362",
+    "reason": "C362 r6 partial post-finish correction: selector join closed; ordered child append proves subordinate copy and root child-count increment, but bitmap insertion and child text remain UNBOUND; P551 +0x8C branch also UNBOUND. Decision requested; stop before install.",
+    "agent_id": null
+  }
 }

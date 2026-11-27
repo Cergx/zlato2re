@@ -80,3 +80,25 @@ attempted. Evidence: `evidence/product-iteration-2259.json`, validator
 failures 0. Request an early strategist decision on the bounded route
 or honest partial/blocked closure.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2260, "iteration_id": "Iteration2260", "cycle_id": "RE-C362", "started_utc": "2026-11-27T07:04:04.510402+00:00"} -->
+
+<!-- re-report {"iteration": 2260, "iteration_id": "Iteration2260", "cycle_id": "RE-C362", "outcome": "partial", "body_sha256": "3d05b6293eb8a546a51a44399f1d9646c3ab4110cc57af55ce88c0546113edf2"} -->
+# RE-C362 r6 — research-only partial
+
+The root selector join is closed: the Server fill consumer writes
+`0xff-count` for a new root and `0x1ff-count` for an existing-root
+completion into the exported `+0x10`.
+
+In this iteration the Client ordered root-then-child append path was
+decoded at `0x1208083d`–`0x12080979`: a subordinate 0x58-byte record is
+allocated, its fields are copied, and the root child count is
+incremented. Unlike new-key root insertion, this path does not set the
+tab-1 bitmap bit or store a key at a bitmap index. Child localized-text
+consumption and P551's manager `+0x8C` branch remain unbound.
+
+No quest registration, Journey Journal row, schema24 v2, native parity
+or graphical acceptance was attempted. Evidence:
+`evidence/product-iteration-2260.json`, validator failures 0. Request an
+early strategist decision on the remaining joins or honest closure.
+<!-- /re-report -->

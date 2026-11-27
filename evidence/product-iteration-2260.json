@@ -1,0 +1,32 @@
+{
+ "iteration": 2260,
+ "cycle_id": "RE-C362",
+ "revision": 6,
+ "recorded_utc": "2026-11-27T07:10:00Z",
+ "state_integrity": {
+  "recorded_at_iteration": 2260
+ },
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "outcome": "Post-finish correction: root selector allocation is closed. Ordered root-then-child delivery proves a subordinate 0x58-byte copy and root child-count increment, but the omitted 0x12080866-0x120808d5 range does not establish bitmap insertion or child localized-text consumption; both are UNBOUND. P551's manager +0x8C branch remains UNBOUND. No quest install, schema24 v2 or graphical acceptance.",
+ "product_change": false,
+ "inputs": {
+  "review_transition": {"path": "reviews/transitions/RE-C362-r5-to-r6.json", "sha256": "cd9b2380ca2772cccb4a14e0f575135b66f45c3049da6569dfe3d27c382f8c53"},
+  "selector_probe": {"path": "runs/iteration2260-c362/probe-selector-allocation.txt", "sha256": "f6976957d2ed78cbd4bcdc68d86305f4e337bd33ff043c74b8f6eb697abf2627"},
+  "child_append_probe": {"path": "runs/iteration2260-c362/probe-child-append.txt", "sha256": "acf1282b74f8f0e97dc088fdfbd0ebf6cb57b67e12afac7991d2fbaed053da16"},
+  "client_module": {"path": "evidence/inventory.json", "sha256": "062bb84f642944a5f23c15e10b09a294cf9becbb7daf0eba40e159d433e182c5"}
+ },
+ "joins": {
+  "server_selector": "CLOSED by evidence2259 correction: fill consumer writes 0xff-count (new root) and 0x1ff-count (completion) to exported +0x10.",
+  "p551_branch": "UNBOUND: manager DAT_1407FC0C+0x8C semantics and the branch taken by the packaged debt batch remain unproven.",
+  "client_child_append": "PARTIAL: ordered existing-key delivery allocates/copies a subordinate 0x58-byte record and increments the root child count at 0x1208083d-0x12080979. Bitmap insertion and child localized-text selection are UNBOUND; the categorical 'does not set bitmap' claim in the immutable finish body is withdrawn.",
+  "child_text": "UNBOUND: do not project key221 description as consumed by the visible Journal."
+ },
+ "decision_gate": "Stop-before-install remains active for P551 branch and child text. No quest registration, Journey Journal row, schema24 v2, native parity or whole-game completion is claimed. Immutable finish body predates this correction; this evidence record is authoritative.",
+ "tests": {
+  "evidence_validation": "python tools/validate_evidence.py failures: 0",
+  "product_tests": "not applicable; no product change"
+ },
+ "limits": [
+  "Static read-only Client/Server disassembly and retained artifacts only. No native/captured parity, quest install, schema extension or graphical acceptance. Optimization UNMEASURED."
+ ]
+}
