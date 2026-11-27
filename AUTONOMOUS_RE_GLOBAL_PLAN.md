@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2278 — C366 closed partial; C367 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2281 — C367 closed partial; C368 selected
 
 ## Authority and read path
 
@@ -166,15 +166,23 @@ gate refused without input; r2 found no existing window-free callback
 seam. Exact l10_5 retarget, B registration refusal/retry and P551/568
 on B remain unverified. No native/captured parity or optimization claim.
 
-**Selected: C367 r1/G4/N3**, cycle/review baseline 2278, next 2279,
-review by 2281. Use the earned C348 P251 close to walk to a live mask
-hit on the exact palace `tg_exit_L21_2.scr` edge, then play the maintained
-P251 return. `exit-select` already takes that edge without the source
-walk; C353 supplies active-mask arrival only for cave-to-road
-`exit-go`. Require a reachable anchor and the exact landing/retry in
-the ordinary terminal before acceptance. No desktop or C366 proof rerun,
-new planner, generalized travel, installed quest or schema. G2/G4 remain
-PARTIAL. Latest review: `reviews/review-RE-C366.md`.
+C367 CLOSED PARTIAL final r1: three canonical partial starts/reports
+2279–2281 (3/10, interval 3/3), not three revisions. Ordinary walking
+terminal reaches the palace cave mask after 158 steps at `(414,1648)`
+and enters `L21_2_e_L10_2_1`. Maintained return plays P251 13507 and
+reopens 13510 with `L06=41`, `L11=2`, paid owner, sole P543 MON5 and
+ordered requests. The reached mask-read refusal and zero-step retry
+were method-level; ordinary refusal publication, exact handoff count
+and the full original progress comparison were not established.
+PORT_ONLY; no native/captured parity, desktop input or optimization.
+
+**Selected: C368 r1/G4/N3**, cycle/review baseline 2281, first 2282,
+review by 2284. Walk the earned palace-origin cave→road→capital return
+with both live masks and no supplied exit coordinates on that leg.
+Reuse C353's cave walk and the C348 road edge; bind and implement the
+road's live arrival gate, then play Commander 7649/7651 with earned P251
+and paid state retained. G4 remains PARTIAL; no new schema, installed
+quest, Vega, P55 or native claim. Latest review: `reviews/review-RE-C367.md`.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin

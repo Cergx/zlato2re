@@ -1,3 +1,32 @@
+# 2026-11-28 — RE-C367 final r1 CLOSED PARTIAL; RE-C368 selected
+
+Cycle/review baseline 2278. Three canonical partial starts/reports
+2279–2281 (3/10, interval 3/3); none failed, interrupted or unfinished.
+The reports' r2/r3 labels do not denote plan revisions.
+
+Ordinary `--walk` takes 158 steps to the exact palace cave exit at
+`(414,1648)` with `mask=hit` and hands off to `L21_2_e_L10_2_1`
+`(325,322,0)`. The maintained P251 return plays 13507 and reopens 13510
+with `L06=41`, `L11=2`, Hero `532×1 + 812×995`, sole P543 MON5 and
+the ordered `never_8` enable/`never_7` complete pair. The reached
+one-shot read fault stops at the anchor; same-session retry takes zero
+steps. That fault was a method test: reached CLI refusal publication,
+full refusal-time progress and the original Colonel/P551 comparison
+remain unverified. Positive CLI handoff presence is not exact count.
+Final recorded focused checks: 3 OK/17.712 s. PORT_ONLY; no
+native/captured parity, desktop play, quest install or measured speedup.
+
+C368 r1/G4/N3 (baseline 2281, first 2282, review by 2284) targets the
+distinct earned cave→road→capital return on foot. Reuse the existing
+cave live approach and add the exact road live arrival only if backed
+by the real walker and authored edge. Play Commander 7649/7651 without
+supplied points on the two return legs. G4 stays PARTIAL.
+
+Review: `reviews/review-RE-C367.md`; closure:
+`reviews/archive/RE-C367/closure.json`; transition:
+`reviews/transitions/RE-C367-to-RE-C368.json`. One C367 reporter is due
+after verified activation.
+
 # 2026-11-27 — RE-C366 final r2 CLOSED PARTIAL; RE-C367 selected
 
 Cycle baseline 2275, final review baseline 2277. The three partial
