@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C362","revision":1,"review_baseline":2254,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C362","revision":2,"review_baseline":2255,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C362 r1/G4/N3 — Install and persist the earned debt quest in the production Journey.
-Cycle/review baseline 2254; first 2255, review by 2257/before 2258.
+RE-C362 r2/G4/N3 — Bind the real debt command effect, then install and persist it.
+Cycle baseline 2254; review baseline 2255; interval 0/3, cycle 1/10. First 2256, review by 2258/before 2259.
 Closed C361 reports: `reviews/archive/RE-C361/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2255, "iteration_id": "Iteration2255", "cycle_id": "RE-C362", "started_utc": "2026-11-27T05:37:31.482630+00:00"} -->

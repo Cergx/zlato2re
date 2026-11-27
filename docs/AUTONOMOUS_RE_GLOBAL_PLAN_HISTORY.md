@@ -1,3 +1,42 @@
+# 2026-11-27 — RE-C362 r1 early review; r2 revise_approach, cycle open
+
+One partial research-only start/report2255, cycle1/10; new review baseline
+2255 and interval N3. No product change, installed debt row, checkpoint
+extension, native/captured parity or cycle close. The immutable finish-body
+text hash remains 4d92661f97ea74a60b6134c55078f039b2c120d984b99f15590e6fff938aa8b5.
+C361's graphical acquisition and schema24 v1 Save/resume remain accepted
+PORT_ONLY behavior.
+
+R1 correctly refused name-based installation but searched for `hvarung` in
+the quest catalog. Retained source identifies a distinct second resolver:
+Server DAT14088E08 comes from host API+0x4C; GoldenLand initializer0x42D082
+stores the provider at0x46C338 and0x42D08E loads string0x485BA0, mapped to
+`sdb\diary\cities_tech.sdb`. Constructor0x408EB0 installs vtable0x47F808;
+slot+0x2C targets exact string lookup0x408E84. Host API builder0x42C591
+copies the object to API+0x4C. Argument1 `L10_money` remains the API+0x40
+single-quest-tech key220; `L10_money_1` is key221 with packaged debt text.
+
+R2 first proves the active cities-tech `hvarung` hit/miss, including archive
+overlay and a same-table positive control. It then executes actual native
+0x14059F6C,0x14059030 and0x1405A46C bytes with resource-backed resolver
+and controlled allocator/map ABI boundaries, comparing Kotar482/483 and
+existing-root controls. Absent-root allocator/map calls are explicit; an
+emulator fault is not a no-op. StageEnable copies stack-derived tail words,
+including Client visibility at record+0x0C; native save/runtime or exact
+call-context stack preimage proof is required for visible/date fields.
+A synthetic zero stack is not acceptance.
+
+Only a proved visible root/child transition may be implemented through the
+existing QuestRegistrations/DiaryRegistrations consumer, persisted as a
+bounded schema24 v2 extension with v1 byte compatibility, and verified in the
+ordinary C361 graphical producer/journal/Save/distinct-resume/held-Load path.
+If the visible/date contract remains unbound after2256, review again rather
+than manufacturing a row. First2256, review by2258/before2259. No reporter,
+REPORTS reset or closed-cycle activation. Review
+`reviews/review-RE-C362-r1.md`; revision receipt
+`reviews/transitions/RE-C362-r1-to-r2.json`. Optimization UNMEASURED;
+G4/G5 remain PARTIAL; no user prerequisite.
+
 # 2026-11-27 — RE-C361 CLOSED COMPLETED r1; RE-C362 selected
 
 One completed start/report 2254, interval 1/3, cycle 1/10. The production
