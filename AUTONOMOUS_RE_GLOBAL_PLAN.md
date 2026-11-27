@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2272 — C365 revised in-cycle
+# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2274 — C365 revised in-cycle
 
 ## Authority and read path
 
@@ -147,19 +147,19 @@ No exact entry/Server producer, named owners or positive generated row.
 The read-only 417-row preview is unchanged. No new gameplay, native/captured
 admission, graphical acceptance or commerce; optimization UNMEASURED.
 
-**Selected: C365 r2/G4/N2**, cycle baseline2269/review baseline2272,
-next2273, review by2274. Starts/reports2270–2272 remain partial (3/10).
-The fresh schema24 graphical Journey can use the exact nonwalking Ketil →
-Grimhild → Ketil route via production Tk callbacks with a mocked mainloop,
-retaining sampled owner/progress without regrant. The r1 fault fires at
-travel entry, not destination preparation; exact frame rollback and real
-foreground pointer proof remain unverified. The held `l10_2` Load restores
-the document but does not adopt the travel/admission mode and Admit control.
-R2 integrates this same-panel reader, verifies the exact route and reached
-destination-preparation retry, and preserves schema24 v1, unloaded play and
-walker refusals. No report-back, installed quest, native/captured parity
-or optimization claim. G3/G4/G5 stay PARTIAL; C365 remains open.
-Latest review: `reviews/review-RE-C365-r1.md`.
+**Selected: C365 r3/G4/N1**, cycle baseline2269/review baseline2274,
+next2275, review before2276. Starts/reports2270–2274 remain partial (5/10).
+Fresh argv and visible held schema24 Load both play the exact nonwalking
+Ketil–Grimhild–Ketil route through invoked production Tk widgets with
+mocked mainloop, PORT_ONLY. The 2273 fault was after travel adoption but
+before actual preparation; level/row retry is observed, frame equality
+is not. Held Load packs Admit before fallible preparation and can leave
+it visible on refusal. R3 repairs that publication boundary and checks
+the reached Load/Take photo refusals and same-action retries in one route.
+Idle/foreground refused pointer input at 2274; no desktop wait or
+pointer-only interval. No new schema, report-back, installed quest,
+native/captured parity or optimization claim. G3/G4/G5 remain PARTIAL.
+Latest review: `reviews/review-RE-C365-r2.md`.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin

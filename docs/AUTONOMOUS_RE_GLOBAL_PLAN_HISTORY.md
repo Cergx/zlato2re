@@ -1,3 +1,25 @@
+# 2026-11-27 — RE-C365 r2 interval review; revised in-cycle to r3
+
+Five partial starts/reports2270–2274 retained (5/10; final r2 interval2/2).
+Cycle baseline2269, r3 review baseline2274, N1; next2275, review before2276.
+No cycle closure, REPORTS reset or reporter.
+
+Fresh and held schema24 startup/Load play the exact nonwalking
+Ketil–Grimhild–Ketil route through production Tk callbacks with mocked
+mainloop (PORT_ONLY). The post-adoption Take wrapper raises before actual
+preparation and does not assert the frame, though level/selected index
+and same-row retry are observed. R2 held Load creates Admit before the
+candidate frame; the refusal branch restores mode but leaves the control.
+R3 fixes that product boundary and takes actual candidate-photo fault
+samples on Load and Take, followed by same-action retry and authored play.
+
+2274 gate refused (34,109 ms idle / 120,000 required; Orca foreground);
+no input delivered. No pointer-only extension, native/captured parity,
+installed debt quest or commerce. Five focused checks OK in 100.033 s
+as recorded; optimization UNMEASURED. G3/G4/G5 stay PARTIAL.
+Review `reviews/review-RE-C365-r2.md`; receipt
+`reviews/transitions/RE-C365-r2-to-r3.json`.
+
 # 2026-11-27 — RE-C365 r1 interval review; revised in-cycle to r2
 
 Three partial starts/reports2270–2272 retained (3/10; interval3/3).

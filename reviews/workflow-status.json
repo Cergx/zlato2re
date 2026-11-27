@@ -2,8 +2,8 @@
   "schema": 1,
   "active_cycle": "RE-C365",
   "last_transition": {
-    "id": "RE-C365-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C365-r1-to-r2.json",
+    "id": "RE-C365-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C365-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
@@ -19,23 +19,25 @@
   ],
   "last_review": {
     "cycle_id": "RE-C365",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C365-r1.md",
-    "receipt": "reviews/transitions/RE-C365-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C365/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C365-r2.md",
+    "receipt": "reviews/transitions/RE-C365-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C365/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261127T130326Z-91968454",
+    "agent_id": "20261127T134252Z-ac513a99",
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
-      "review_budget": 2,
-      "review_baseline": 2272,
+      "revision": 3,
+      "review_budget": 1,
+      "review_baseline": 2274,
       "cycle_hard_max": 10,
       "starts_preserved": [
         2270,
         2271,
-        2272
+        2272,
+        2273,
+        2274
       ]
     }
   },
@@ -94,10 +96,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C365",
-    "reason": "C365 r2 N boundary: live pointer gate measured and refused; PORT_ONLY held Load and round-trip acceptance complete. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }
