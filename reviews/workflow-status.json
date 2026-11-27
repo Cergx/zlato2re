@@ -82,5 +82,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C360",
+    "reason": "C360 r1 achieved scoped PORT_ONLY graphical acceptance: fresh and held real-Tk reply, visible Save, negative Load preservation, walker-action refusals, path-bound payload, 225 tests OK; review decision requested at interval 1/3.",
+    "agent_id": null
+  }
 }
