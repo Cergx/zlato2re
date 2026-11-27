@@ -15,3 +15,5 @@ Packaged catalog control: `L10_money` resolves to quest key 220 with localized t
 
 The active plan explicitly forbids substituting name-based behavior. Therefore no quest registration, journal row, checkpoint extension or product change was made. A temporary defensive panel change was reverted to the exact C361-final product code. Early review is requested because the debt semantics are materially unbound; the next step must either bind the second argument/writer/reader from source or record a scope decision.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2256, "iteration_id": "Iteration2256", "cycle_id": "RE-C362", "started_utc": "2026-11-27T06:09:53.929252+00:00"} -->
