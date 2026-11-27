@@ -140,5 +140,6 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
         self.assertEqual(last['quest_requests'], list(pc.PALACE_CAVE_REQUESTS))
 
 
+
 if __name__ == '__main__':
     unittest.main()

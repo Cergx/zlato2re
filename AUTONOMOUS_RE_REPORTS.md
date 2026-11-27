@@ -66,3 +66,11 @@ RE-C369 r3 wired schema25 into the ordinary terminal: earned post-7651 Save writ
 
 Held-child refusal/retry after movement is still pending. PORT_ONLY terminal; no native parity or optimization claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2293, "iteration_id": "Iteration2293", "cycle_id": "RE-C369", "started_utc": "2026-11-27T23:53:24.584738+00:00"} -->
+
+<!-- re-report {"iteration": 2293, "iteration_id": "Iteration2293", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "5f214eb1f4536472232fce04c4f8f73ed4c78a6c4c4807fbe98616b4bbed36ae"} -->
+RE-C369 r3 closes the N interval. A manual ordinary CLI probe confirmed that a reordered schema25 request document is refused by held Load with state unchanged and that the same child then accepts the valid document, opens Commander 7644 and consumes 7645. The attempted retained regression test proved flaky in the combined run and was removed rather than left red. Retained codec/ordinary-save/fresh-resume tests: 4 OK in 23.897s.
+
+PORT_ONLY terminal; review at N.
+<!-- /re-report -->

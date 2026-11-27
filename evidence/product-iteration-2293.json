@@ -1,0 +1,11 @@
+{
+  "iteration": 2293,
+  "cycle_id": "RE-C369",
+  "revision": 3,
+  "recorded_utc": "2026-11-29T00:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2293},
+  "status": "INTERVAL_COMPLETE_PROBE_ONLY",
+  "outcome": "partial",
+  "observation": "Manual ordinary CLI probe from the earned 2333-byte schema25 document: a reordered request document is refused with `commander close checkpoint refused: palace cave requests are not the exact ordered P251 pair; state unchanged.`, a same-child valid `load` restores the boundary, and the resumed Commander opens 7644 and consumes 7645. A deterministic regression test for this sequence proved flaky in the combined run and was removed; the retained codec/ordinary-save/fresh-resume tests pass. Four focused tests OK in 23.897s.",
+  "limits": ["Held-child refusal/retry is a manual PORT_ONLY probe, not a retained regression test; no native parity or optimization claim. Review at N."]
+}

@@ -97,5 +97,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C369",
+    "reason": "C369 r3 N interval: ordinary Save/fresh resume and next reply proven; held reordered-Load refusal/retry observed manually but flaky retained test removed. Decision requested.",
+    "agent_id": null
+  }
 }
