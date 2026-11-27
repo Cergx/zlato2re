@@ -2,7 +2,7 @@
  "iteration": 2252,
  "cycle_id": "RE-C359",
  "revision": 1,
- "recorded_utc": "2026-11-26T16:55:00Z",
+ "recorded_utc": "2026-11-27T02:33:04Z",
  "state_integrity": {
   "recorded_at_iteration": 2252
  },
@@ -15,7 +15,7 @@
   "tests/test_placed_terminal.py"
  ],
  "implementation": {
-  "codec": "Added schema24 calculated-placed-debt-repaid-closed-progress-v1: exact l10_2(247,129)/L10_2_e_L10_2 entry, committed L11_Turbern=1.0 + Kredit=3.0, Hero812x1495+532x1, sole P543 MON5, exact ordered L10_money requests, strict resource/evaluation/session binds.",
+  "codec": "Added schema24 calculated-placed-debt-repaid-closed-progress-v1: exact l10_2(247,129)/L10_2_e_L10_1_4 entry, committed L11_Turbern=1.0 + Kredit=3.0, Hero812x1495+532x1, sole P543 MON5, exact ordered L10_money requests, strict resource/evaluation/session binds.",
   "dispatch": "_checkpoint_profile admits only the closed repaid state; Save and both Load/startup share one codec. Journey schema5, P551 schema9 and spatial paid profiles remain unchanged.",
   "admission": "Reader rebinds the stored identity through reconstructed_journey_identity, requires allow_journey and nonwalking, and strict ledger population is exactly one P543 row; extra synthetic owners are refused."
  },
@@ -49,5 +49,10 @@
  },
  "limits": [
   "PORT_ONLY calculated terminal. No native/captured/graphical, report-back, installed Diary/quest VM, generalized commerce, walking/Tk or full-game completion. Optimization UNMEASURED."
- ]
+ ],
+ "corrections": {
+  "recorded_utc": "Evidence metadata re-stamped after the disclosed late start; the immutable finish body was recorded earlier.",
+  "entry": "Implementation wording corrected to the actual L10_2_e_L10_1_4 entry.",
+  "regression_sha": "The immutable finish body labels regression-tightened.log with the older regression.log SHA 7244bd7f97a19fac6590df22f30931a73776682a0db0678941d972f7b1a1ab59; authoritative tightened SHA is b479150384dcd2489afc2708e4457957d1a4e198fa2a530bba97503c57bfad66."
+ }
 }
