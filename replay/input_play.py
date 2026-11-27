@@ -7561,9 +7561,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         active_motion = journey_panel.get('motion') or {}
         if (marker is not None and active_motion.get('state') == 'MOVING'
                 and active_motion.get('kind') != 'ground'):
-            journey_panel['status'].configure(
-                text='Journey marker refused: stop the active route first')
-            return
+            retarget_actor = (
+                marker.get('kind') == 'actor'
+                and active_motion.get('kind') == 'actor'
+                and (marker.get('person_id') != active_motion.get('person_id')
+                     or list(marker.get('position') or [])
+                     != list(active_motion.get('position') or [])))
+            if not retarget_actor:
+                journey_panel['status'].configure(
+                    text='Journey marker refused: stop the active route first')
+                return
         if marker is None:
             journey_ground_move(image_x, image_y)
             return

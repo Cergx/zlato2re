@@ -1,0 +1,15 @@
+{
+  "iteration": 2276,
+  "cycle_id": "RE-C366",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T14:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2276},
+  "status": "IMPLEMENTED_UNVERIFIED_CONSUMER",
+  "outcome": "partial",
+  "implementation": {
+    "product": "replay/input_play.py:7561-7573 now permits a MOVING actor marker click only when the target is a different current actor; same actor, exit, ground and open-page conflicts still refuse. Existing journey_publish_motion already retires the previous actor token and stages B from the presented walker state.",
+    "verification": "python -m py_compile replay/input_play.py OK; focused tests.test_journey_walk 2 tests OK in 20.712s. c326 live-desktop marker redirect test skipped by the measured desktop gate with and without the opt-in flag."
+  },
+  "unverified": "No production walking-panel acceptance of the exact l10_5 P756→P551 retarget, one-shot B scheduling refusal/retry, or P551 reply 568 with L13_female1_povtor=1.0 in this start.",
+  "limits": ["PORT_ONLY; no native/captured parity, real pointer proof or optimization claim."]
+}
