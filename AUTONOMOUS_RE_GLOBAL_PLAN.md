@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2284 — C368 closed partial; C369 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2287 — C369 revised in place
 
 ## Authority and read path
 
@@ -187,14 +187,17 @@ refusal and pre-return preservation pairs are unproved. Four focused
 tests OK in 20.844 s as recorded, not a benchmark. PORT_ONLY; G4 remains
 PARTIAL. No native/captured parity or new desktop work.
 
-**Selected: C369 r1/G5/N3**, cycle/review baseline 2284, first 2285,
-review by 2287. The request-bearing Commander close cannot use schema22
-(no requests, only Colonel/P551) or schema23 (cave identity, Colonel2).
-Persist the actual earned close in the ordinary walking CLI, restore
-at the reached XY via held and independent readers, and play the next
-offered reply with the paid pair and P251 requests retained. G5 remains
-PARTIAL. P55 stock, Vega, native parity and quest install are out of scope.
-Latest review: `reviews/review-RE-C368.md`.
+**Active: C369 r2/G5/N3**, cycle baseline 2284, review baseline 2287,
+first 2288, review by 2290. Effort to date: three partial, research-only
+starts/reports 2285–2287, all r1 (3/10). The earned P251 walking route plays
+Commander 7649/7651 PORT_ONLY; post-close Save refused off the Restart
+lattice at `(2454,1186)` and wrote no file. Implement a bounded distinct
+walking profile using schema22 capital geometry and schema23 ordered P251
+validation without widening either. Require ordinary Save, held and
+independent restore of exact XY, and the next authored reply with paid
+state and requests intact. No new product behavior yet; G5 is PARTIAL.
+P55 stock, Vega, native parity and quest install are out of scope.
+Latest review: `reviews/review-RE-C369-r1.md`. No cycle close or reporter.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin

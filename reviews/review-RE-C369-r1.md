@@ -1,0 +1,17 @@
+# RE-C369 r1 interval review — revise approach; keep cycle open
+
+**Decision: `revise_approach` → RE-C369 r2/G5/N3.** Cycle baseline 2284, review baseline 2287; first 2288, review by 2290 before 2291. All three starts and final reports 2285–2287 are canonical partial, research-only in substance (3/3 interval, 3/10 cycle); none failed, interrupted or unfinished. The labels r2/r3 in later report bodies and r3 in STATE do not denote plan revisions. Preserve report bytes; correct the factual label in STATE.
+
+## Observed and still missing
+
+- Evidence 2285–2287 plus the C368 ordinary consumer test bind the paid2 → P251 → three live-mask exits → Commander 7649/7651 route. At the closed boundary, the fresh-path ordinary Save refused with no file. `inspect` binds `l10_1`, `L10_1_e_L10_5` `(14,142,6)`, Commander target `(210,125)`, walker `(2454,1186)`, Restart start `(2400,1125)`, step 12. Live minus Restart is `(54,61)`, residues `(6,1)`. The authored exit landing and the invocation Restart origin serve different purposes.
+- The source routes unmatched traveled `journey` Save through `walk_save_position`, which applies the Restart-relative lattice before the specialized writer. Removing that condition generically would not make this state valid: schema22 admits the two Colonel/P551-only phases and rejects requests, while schema23 requires the palace-origin cave and Colonel2. The schema22 geometry/entry and staged reader, and schema23's ordered request/paid validation and ordinary dispatch, are usable precedents without widening either population. Carry P251's actual authored source in the new profile's provenance; the paid-return helper binds P543/P540, not P251.
+- No new product code, successful post-7651 Save, held/fresh restore, or played next reply with this saved state. C342 paid1's 7644/7645 is a control, not evidence of the request-bearing continuation. PORT_ONLY; no native/captured admission or parity, graphical play, quest installation, commerce, or measured speedup. G5 remains PARTIAL.
+
+## Why revise instead of close
+
+The interval bound a concrete, testable implementation gap. Three starts were spent observing one boundary; do not spend another start reproducing the refusal or extracting a standalone fixture. Start with the bounded profile and production plumbing. Reuse the paid2 route as the actual writer, then prove same-child refusal/retry with changed XY and independent process restore/play. N3 budgets implementation, verification and concrete repair if needed, not three required starts; review early on achieved outcome or the normal invalidation conditions. No user prerequisite. No runtime, tests, or builds run by this reviewer.
+
+## Default handoff
+
+Keep `Iteration: 2287`, mode, STOP, ownership, roles and all searchable history. Correct the compact header to **RE-C369 r1 interval complete: three research-only partial starts; ordinary post-7651 Save refused, no file or product change; acceptance unmet**. After verified specialist execution, verify the revision, align factual STATE and replace the sole NEXT with: **RE-C369 r2/G5/N3 — next 2288, review by 2290: implement the bounded post-7651 walking checkpoint using the earned C368 route; preserve exact live XY, Restart origin, P251 request order and the paid state, then prove ordinary Save, same-child refusal/retry and independent resume into the authored next reply (PORT_ONLY).** Apply `revise` with `reviews/transitions/RE-C369-r1-to-r2.json`, not `activate`. No cycle close, no REPORTS reset, no reporter. Recheck live gates before begin.

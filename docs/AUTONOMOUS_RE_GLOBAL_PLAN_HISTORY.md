@@ -1,3 +1,23 @@
+# 2026-11-28 — RE-C369 r1 interval review; r2 authorized, cycle open
+
+Cycle baseline 2284; review baseline 2287. Three canonical partial starts
+and reports 2285–2287 (3/3 interval; 3/10 cycle); none failed, interrupted
+or unfinished. The r2/r3 words in the finish bodies are not plan revisions.
+
+Ordinary paid2 walking CLI earns P251, traverses three live-mask exits
+and closes Commander 7649/7651. Save refuses before writing at live
+`(2454,1186)`, off the 12px lattice relative to Restart `(2400,1125)`.
+The reached entry is `L10_1_e_L10_5` `(14,142,6)`. No product change,
+successful Save, resume, or next-reply acceptance. PORT_ONLY; no native
+or graphical parity, no captured admission, quest install or optimization claim.
+
+`revise_approach` keeps C369/G5 and all accounting. r2/N3 starts 2288,
+review by 2290: implement the bounded checkpoint using schema22 entry and
+geometry with schema23 ordered-request/paid checks; prove ordinary Save,
+held refusal and retry, independent resume, and the next authored reply.
+G5 remains PARTIAL. Review: `reviews/review-RE-C369-r1.md`; revision receipt:
+`reviews/transitions/RE-C369-r1-to-r2.json`. No cycle close or reporter.
+
 # 2026-11-28 — RE-C368 final r1 CLOSED PARTIAL; RE-C369 selected
 
 Cycle/review baseline 2281. Three canonical partial starts/reports

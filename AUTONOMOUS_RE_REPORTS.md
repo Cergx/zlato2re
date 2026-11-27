@@ -1,11 +1,11 @@
-<!-- re-reports {"cycle_id":"RE-C369","revision":1,"review_baseline":2284,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C369","revision":2,"review_baseline":2287,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C369 r1/G5/N3 — Save and resume the earned request-bearing Commander close.
-Cycle/review baseline 2284; first 2285; review by 2287, before 2288.
+RE-C369 r2/G5/N3 — Implement Save and resume for the earned request-bearing Commander close.
+Cycle baseline 2284; review baseline 2287; first 2288; review by 2290, before 2291.
 Closed C368 reports: `reviews/archive/RE-C368/iteration-reports.md`.
-No C369 start or report yet.
+Starts/reports 2285–2287 below are r1, preserved verbatim, including the r2/r3 labels in their bodies.
 
 <!-- re-start {"iteration": 2285, "iteration_id": "Iteration2285", "cycle_id": "RE-C369", "started_utc": "2026-11-27T23:06:49.325858+00:00"} -->
 
