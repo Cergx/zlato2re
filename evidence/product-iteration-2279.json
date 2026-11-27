@@ -1,0 +1,15 @@
+{
+  "iteration": 2279,
+  "cycle_id": "RE-C367",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T15:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2279},
+  "status": "IMPLEMENTED_LIMITED_LIVE_MASK_WALK",
+  "outcome": "partial",
+  "implementation": {
+    "product": "replay/placed_terminal.py walk_exit_plan now applies the C353 active-mask planner/arrival gate to the exact earned palace edge (l10_2_1, tg_exit_L21_2.scr, L21_2), without a new planner or admission policy.",
+    "test": "tests/test_palace_walk.py::TestPalaceWalk::test_palace_live_mask_exit_go_fault_retry_and_return walks 158 real steps to anchor 414,1648, injects one arrival mask-read refusal holding that stopped XY/owner/requests, then retries the same command with zero extra steps and one handoff to L21_2_e_L10_2_1 (325,322,0), followed by the maintained P251 return to 13507/13510 with 532x1+812x995, L06=41 and ordered requests unchanged.",
+    "verification": "Four focused palace tests OK in 27.091s."
+  },
+  "limits": ["PORT_ONLY terminal; no native trigger/landing parity, desktop input or optimization claim."]
+}

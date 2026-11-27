@@ -1190,6 +1190,7 @@ class TestPalaceWalk(unittest.TestCase):
         with open(paid_path, 'rb') as stream:
             self.assertEqual(stream.read(), paid_bytes)
 
+
         out_dir = os.path.join(ROOT, 'runs', 'iteration2234-c348')
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, 'c348-cli.log'), 'w',
@@ -1215,6 +1216,98 @@ class TestPalaceWalk(unittest.TestCase):
                 'ledger': final_closed['script_owners'],
             }, stream, ensure_ascii=False, sort_keys=True, indent=2)
             stream.write('\n')
+    def test_palace_live_mask_exit_go_fault_retry_and_return(self):
+        """C367: earned palace walk reaches a live cave mask, refuses once, retries."""
+        paid_path = ('runs/c255-acq-20261121T000948Z-13404-338000/'
+                     'c342-shots/c342-paid2.journey')
+        with open(paid_path, 'rb') as stream:
+            paid_bytes = stream.read()
+        self.assertEqual(
+            hashlib.sha256(paid_bytes).hexdigest(),
+            '81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d')
+
+        session = placed_terminal.PlacedTerminalSession('l10_1', (210, 125))
+        session.walk_enable()
+        session.walk_load_cave_returned_commander_position(paid_path)
+        setup = io.StringIO()
+        session.run(stdin=io.StringIO(
+            'travel l10_2 tg_exit_L10_2.scr\n'
+            'exit-select tg_exit_L10_2_1.scr 426 472\n'
+            'go L10_2_1.P251_King\nopen\n'
+            'choose 1\nchoose 1\nchoose 2\nchoose 1\n'
+            'choose 1\nchoose 2\nchoose 1\nchoose 1\n'), stdout=setup)
+
+        def snapshot():
+            buf = io.StringIO()
+            session.print_inspect(buf)
+            return json.loads(buf.getvalue())
+
+        before = snapshot()
+        self.assertEqual(session.level, 'l10_2_1')
+        self.assertIsNone(session.view)
+        original = travel.native_trigger_point
+        calls = []
+
+        def flaky(*args, **kwargs):
+            calls.append(args)
+            if len(calls) == 1:
+                raise OSError('injected palace arrival mask read failure')
+            return original(*args, **kwargs)
+
+        with mock.patch.object(travel, 'native_trigger_point', flaky):
+            with self.assertRaises(
+                    placed_terminal.PlacedSessionWalkedRefused) as refused:
+                session.walk_exit_go('tg_exit_L21_2.scr', io.StringIO())
+        self.assertIn('mask read failed after', str(refused.exception))
+        stopped = snapshot()
+        self.assertEqual(session.level, 'l10_2_1')
+        self.assertEqual((session.walker.x, session.walker.y), (414, 1648))
+        self.assertIsNone(session.view)
+        self.assertEqual(stopped['current_owner'], before['current_owner'])
+        self.assertEqual(stopped['quest_requests'], before['quest_requests'])
+
+        retry_out = io.StringIO()
+        entry = session.walk_exit_go('tg_exit_L21_2.scr', retry_out)
+        self.assertEqual(entry['name'], 'L21_2_e_L10_2_1')
+        self.assertEqual((entry['x'], entry['y'], entry['direction']),
+                         (325, 322, 0))
+        self.assertEqual(len(calls), 1)
+        self.assertIn('steps=0 ', retry_out.getvalue())
+        self.assertEqual(session.level, 'l21_2')
+        self.assertEqual((session.walker.x, session.walker.y), (3906, 2902))
+
+        l10_5_point = tuple(native_trigger_domain(
+            session.levels, 'l21_2', 'tg_exit_L10_5.scr')['active_points'][0])
+        l10_1_point = tuple(native_trigger_domain(
+            session.levels, 'l10_5', 'tg_exit_L10_1.scr')['active_points'][0])
+        return_out = io.StringIO()
+        session.run(stdin=io.StringIO(
+            'exit-select tg_exit_L10_5.scr %d %d\n' % l10_5_point
+            + 'exit-select tg_exit_L10_1.scr %d %d\n' % l10_1_point
+            + 'travel l10_2 tg_exit_L10_2.scr\n'
+            'exit-select tg_exit_L10_2_1.scr 426 472\n'
+            'go L10_2_1.P251_King\nopen\n'
+            'choose 1\nchoose 1\ninspect\nopen\ninspect\nquit\n'),
+            stdout=return_out)
+        output = return_out.getvalue()
+        self.assertNotIn('Refused:', output)
+        self.assertIn('Choice 1 -> reply 13507.', output)
+        self.assertIn('Page 13510 (L10_2_1.P251_King)', output)
+        final = [json.loads(line[line.index('{"identity"'):])
+                 for line in output.splitlines() if '{"identity"' in line][-1]
+        self.assertEqual(final['page'], 13510)
+        self.assertEqual(final['committed_overrides']['L11_Turbern_King_povtor'],
+                         2.0)
+        self.assertEqual(final['committed_overrides']['L06_MarvCapital_s1_GetAmulet'],
+                         41.0)
+        self.assertEqual(final['quest_requests'], before['quest_requests'])
+        self.assertEqual(final['script_owners'], before['script_owners'])
+        self.assertEqual(
+            sorted((item['item_reference'], item['amount'])
+                   for item in final['current_owner']['items']),
+            [(532, 1), (812, 995)])
+        with open(paid_path, 'rb') as stream:
+            self.assertEqual(stream.read(), paid_bytes)
 
 
     def test_palace_cave_checkpoint_cli(self):
