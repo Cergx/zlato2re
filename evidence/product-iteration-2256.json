@@ -12,12 +12,13 @@
    "name": "som",
    "source": "same cities_tech.sdb table and the authored l89 RS_QuestEnable('starosta','som') script"
   },
-  "provider1": "0x42CF62 pushes string VA 0x485B28 (sdb\\diary\\single_quest_tech.sdb) into provider 0x46C348; 0x42CFA1 stores the provider in 0x46C348 (API+0x40). QuestCatalog independently resolves L10_money to key 220 and L10_money_1 to key 221. 0x46C344 is the following single_quest_lit provider at API+0x44.",
+  "provider1": "0x42CF62 pushes string VA 0x485B28 (sdb\\diary\\single_quest_tech.sdb); 0x42CF67 loads provider 0x46C348 into ecx and 0x42CF6D calls 0x408A00 to ingest that table. 0x42CFA1 stores the subsequently allocated single_quest_lit provider in 0x46C344 (API+0x44). QuestCatalog independently resolves L10_money to key 220 and L10_money_1 to key 221.",
   "provider2": "0x42D08E pushes string VA 0x485BA0 (sdb\\diary\\cities_tech.sdb) into provider 0x46C338 (API+0x4C); the single absolute .text reference to 0x485BA0 is at 0x42D08F. This is the second RS_QuestEnable argument provider.",
   "xor": "walk_sdb_auto picked key 0 by readability, but the SDB magic is absent and bytes decode with XOR key 0xAA; 0x408A00 applies XOR 0xAA when the loaded payload lacks the 'SDB ' magic. Forcing walk_sdb(..., 0xAA) decodes 16 city rows."
  },
  "corrections": {
-  "api_table_offsets": "Post-finish correction: the initial record misassigned 0x46C344 to API+0x40; the builder copies 0x46C348 to +0x40 and 0x46C344 to +0x44. The cities_tech/API+0x4C binding is unchanged."
+  "api_table_offsets": "Post-finish correction: the initial record misassigned 0x46C344 to API+0x40; the builder copies 0x46C348 to +0x40 and 0x46C344 to +0x44. The cities_tech/API+0x4C binding is unchanged.",
+  "provider1_allocation": "Post-finish correction: 0x42CFA1 stores the following single_quest_lit provider in 0x46C344; single_quest_tech is ingested into 0x46C348 by the 0x42CF6D call."
  },
  "cycle_id": "RE-C362",
  "decision_gate": "Plan step2 is not proved; no quest registration, journal row, schema extension or product code was added. Early review requested for the next bounded source route.",
