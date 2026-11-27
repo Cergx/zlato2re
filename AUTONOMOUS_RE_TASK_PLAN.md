@@ -1,79 +1,96 @@
-<!-- re-plan {"cycle_id":"RE-C360","revision":1,"status":"active","type":"Graphical Journey consumer for repaid P552 schema24","global_milestone":"G5","baseline_iteration":2252,"review_baseline":2252,"N":3,"latest_review":"reviews/review-RE-C359.md"} -->
+<!-- re-plan {"cycle_id":"RE-C361","revision":1,"status":"active","type":"Production nonwalking graphical debt acquisition","global_milestone":"G4","baseline_iteration":2253,"review_baseline":2253,"N":3,"latest_review":"reviews/review-RE-C360.md"} -->
 
-# RE-C360 r1 — Resume Ketil's repaid visit in the graphical Journey
+# RE-C361 r1 — Earn and close Ketil's repayment in the production Journey
 
 ## Outcome and accounting
 
-Make the production calculated Journey panel consume C359's already earned
-schema24 closed P552 repayment as a nonwalking `l10_2(247,129)` session.
-The player can Load the same file through the visible panel or a fresh
-`--resume-checkpoint` launch, see the source-backed 16934 `[16935]` offer,
-answer it without another grant, and Save the closed result through the
-existing strict codec. This is new graphical playback and persistence,
-not a new repayment producer, codec/schema or native-save claim.
+Make one production calculated Journey earn and close the authored P552
+repayment without a pre-earned checkpoint. Start at the existing calculated
+`l10_1(210,125)` Commander context, keep the whole debt route nonwalking, use
+visible speaker/exit/reply controls, and Save the closed result through C360's
+existing strict schema24 path. A distinct graphical resume must consume those
+exact bytes and play 16934/16935 without another grant.
 
-Cycle/review baseline 2252; interval 0/3, cycle 0/10. First 2253,
-review by 2255/before 2256. After verified transition activation and
-C359 reporting, recheck workflow, STOP and ownership and durably record
-`python tools/re_workflow.py begin --iteration 2253` before substantive work.
+This connects existing payment, exact SEF travel, D551/P552 dialogue and
+persistence. It is not a new producer, schema, native-save claim or another
+proof-only checkpoint cycle.
+
+Cycle/review baseline 2253; interval 0/3, cycle 0/10. First 2254,
+review by 2257/before 2258. After verified transition activation and C360
+reporting, recheck workflow, STOP and ownership and durably record
+`python tools/re_workflow.py begin --iteration 2254` before substantive work.
 
 ## Required inputs and dependent work
 
-1. Reuse `evidence/product-iteration-2252.json` and the ordinary earned
-   `runs/iteration2252-c359/repaid.json` as the input, not a hand-built
-   schema24 state. If that retained file is absent, regenerate it through
-   the existing ordinary paid C354/C356/C357 route into a check-local path.
-   Keep schema24, its strict domain and the CLI behavior unchanged.
-2. Follow both production resume-profile recognizers in
-   `replay/input_play.py` (`play` and `main`) and the Journey-panel opener.
-   They currently admit walking profiles but omit `DEBT_REPAID_PROFILE`.
-   Add that profile to the existing dispatch and create one explicit
-   nonwalking `l10_2` Journey context using `PlacedTerminalSession` with
-   `allow_tk=True`. Do not call `walk_enable`, move the scene/player or
-   invent a second persistence path. Preserve all existing profile/context
-   behavior.
-3. Drive the real panel under the established foreground/input gates.
-   A fresh production `--resume-checkpoint` launch must open the source-backed
-   page; use one actual reply click followed by a fresh page/state check.
-   In a held panel, start from a different ordinary live state, Load the
-   same earned file, then use the visible Save/Load controls at a closed
-   boundary. Reuse the panel's existing rollback and atomic writer; do not
-   substitute direct decoder calls or synthetic Tk events for acceptance.
+1. Reuse the production `PlacedTerminalSession` route and regressions from
+   C354/C356/C357, the strict schema24 codec from C359, and the production
+   panel/load/save proof from C360. Bind the actual Journey mode predicate,
+   frame preparation, exit selector, reply publication and Save/Load callers
+   before editing. The acceptance producer must be ordinary unloaded play;
+   retained schema24 or schema5 files are controls, not the starting state.
+2. Add one explicit nonwalking debt-Journey context beginning at
+   `l10_1(210,125)` with `PlacedTerminalSession(allow_tk=True)`. Carry an
+   explicit panel mode across level changes instead of inferring nonwalking
+   from `l10_2`. Do not call `walk_enable`, create a walker, move the player,
+   or change existing walking/spatial profile behavior. Keep C360's earned
+   `l10_2 --resume-checkpoint` launcher and strict reader intact.
+3. Render the packaged frame where a destination `.lvl` exists. For SEF-only
+   `l10_1_4`, show an explicitly labelled source-bound terminal view; do not
+   invent a `.lvl`, actor, occupancy or scene geometry. Let the existing exit
+   selector invoke exact `session.travel_to(target, script)` under the shared
+   transition snapshot/restore. All walker-dependent actions still refuse.
+4. Drive the real panel from an ordinary unloaded session through the
+   authored chain: Commander7629; `tg_exit_L10_2.scr`; P543 7742/7744;
+   `tg_exit_L10_1_4.scr`; D551 8004/8008/9732/9734, reopen5175/8036;
+   reverse `tg_exit_L10_2.scr`; P552 8058/8062/8065/8068/2129. Follow emitted
+   offers and fresh page/state checks. Use visible controls and actual
+   foreground-gated pointer selection for acceptance; direct session methods
+   are diagnostics/refusal controls only.
+5. At closed P552, use visible Save to write schema24. Resume those exact
+   bytes in a distinct production graphical process and through a held visible
+   Load from a different live state. Reuse C360's wrong-entry/wrong-request
+   guards; add only the new route's open-page/wrong-edge preservation and
+   valid-retry checks. Keep permanent regressions independent of ignored prior
+   runs by generating the producer through ordinary play.
 
 ## Observable acceptance
 
-- Fresh graphical startup reconstructs the exact packaged entry and restores
-  `L11_Turbern=1.0`, `Kredit=3.0`, Hero `812×1495 + 532×1`, sole P543
-  `MON_1_0_1=5` and the ordered `L10_money` request pair. The visible panel
-  publishes source-backed 16934 `[16935]`; one real reply selection closes
-  without another owner/scalar/request delta. Retain a frame or pixel proof
-  of the actual page and the post-reply closed state.
-- Held visible Load replaces a different live owner/committed snapshot with
-  the same exact state and publishes the same offer. A distinct graphical
-  process resumes the same document with the same result. Saved and paid
-  input bytes remain unchanged; neither restore regrants the 500 coins.
-- Closed-boundary Save through the Journey panel writes the same strict
-  schema24 profile to a new project-local file. Save with 16934 open writes
-  no replacement. Reached wrong-entry and wrong-request Loads preserve the
-  current panel, selected path and file bytes; a valid retry on that same
-  panel works. Existing walk-writer exclusion and non-journey receiver
-  refusal stay intact.
-- Exercise the actual changed production path with focused checks and the
-  existing affected terminal/Tk coverage. A green decoder-only test is not
-  intended-consumer acceptance. No permanent regression may require an
-  ignored prior run.
+- A fresh production launcher opens the debt Journey without a checkpoint.
+  The actual route reaches `L10_2_e_L10_1_4` at P552 `(247,129)` and closes via
+  2129 with `L11_Turbern_Capital_n3_GetMoney=1.0`, `Kredit=3.0`, Hero
+  `812×1495 + 532×1`, sole P543 `MON_1_0_1=5`, and exactly one ordered
+  `L10_money` request pair. The observed coin path is 1000→995→1495; no
+  duplicate debit or grant is allowed.
+- Exact nonwalking handoffs are retained: `l10_1 → l10_2` via
+  `tg_exit_L10_2.scr`, `l10_2 → l10_1_4` via `tg_exit_L10_1_4.scr` to
+  `L10_1_4_e_L10_2 (52,60,0)`, and reverse `l10_1_4 → l10_2` via
+  `tg_exit_L10_2.scr`. The panel remains nonwalking throughout; SEF-only D551
+  is presented truthfully without a fabricated scene or player.
+- One reached wrong-edge or open-page travel refusal preserves the current
+  panel, selected exit, page/state, owner/ledger/requests and input bytes; the
+  identical valid action then succeeds once. Existing walker-action refusals
+  and C360 negative Load guards remain intact.
+- Closed visible Save writes the existing strict schema24 document. A distinct
+  `--play l10_2 --resume-checkpoint` process restores those exact bytes,
+  publishes 16934 `[16935]`, and one real visible reply closes without an
+  owner/scalar/request delta. Held visible Load and Save As preserve the same
+  state and bytes. Retain window-targeted page/closed frames plus pre/post
+  state and hash joins.
+- Exercise the changed production path with a child-process Tk regression and
+  the affected placed-terminal/travel coverage. A decoder-only or synthetic
+  Tk-event pass is not intended-consumer acceptance.
 
 ## Boundaries and review
 
-PORT_ONLY calculated Journey only. No new paid/debt branch, graphical earning
-from an unloaded start, schema widening, walking repayment, scene/actor
-repositioning, native/captured parity, creditor report-back, installed
-Diary/quest VM, commerce, P251 or Vega/Konal. Keep C354 schema5, P551 schema9,
-spatial profiles and C359 CLI behavior compatible. Follow a concrete
-source/caller dependency within this target; review at N, achieved scope or
-documented material invalidation. No user prerequisite; UA-C023-ATTACH
-optional, UA-OMO-VERSION fulfilled.
+PORT_ONLY calculated nonwalking Journey. No native/captured parity, physical
+actor/XY/scene movement, generalized SEF travel, new repayment producer or
+schema, creditor report-back, installed Diary/quest VM, commerce, P251 or
+Vega/Konal. Preserve C354 schema5, P551 schema9, spatial profiles, C359 CLI
+and C360 earned-resume behavior. Review at N, achieved scope, documented
+material invalidation, necessary protected-file change or repeated equivalent
+failures without a useful in-plan alternative. No user prerequisite;
+UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
 
-Latest review: `reviews/review-RE-C359.md`. Verify and activate
-`reviews/transitions/RE-C359-to-RE-C360.json`, then verify and acknowledge
-the one C359 reporter before 2253.
+Latest review: `reviews/review-RE-C360.md`. Default verifies and activates
+`reviews/transitions/RE-C360-to-RE-C361.json`, then verifies and acknowledges
+the one C360 reporter before 2254.

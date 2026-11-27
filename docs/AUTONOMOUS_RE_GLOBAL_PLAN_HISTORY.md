@@ -1,3 +1,27 @@
+# 2026-11-27 — RE-C360 CLOSED COMPLETED r1; RE-C361 selected
+
+One completed start/report 2253, interval 1/3, cycle 1/10. Production
+`input_play` recognises strict schema24 for `l10_2`; the nonwalking
+Journey restores the exact repaid owner/ledger/scalars/requests and
+publishes 16934/16935. Distinct fresh and held real-Tk consumers use
+one foreground-gated visible reply click with no regrant. Held
+wrong-request/wrong-entry Loads preserve panel/path/state/input hashes;
+valid retry works. Open-page Save refuses and closed visible Save writes
+byte-identical 2417-byte schema24. The supplied payload remains bounded
+and path-checked. Recorded affected coverage: 225 tests OK676.924s,
+verification duration rather than a benchmark; optimization UNMEASURED.
+No native/captured parity, actor/XY/scene movement, generalized travel,
+graphical earning from an unloaded session, creditor report-back,
+installed quest VM, commerce or whole-game completion. G5 stays PARTIAL.
+
+RE-C361 r1/G4/N3 targets the remaining production graphical acquisition.
+Add one explicit nonwalking debt-Journey context from the calculated
+l10_1 Commander through P543, exact SEF travel, D551 and P552; use the
+existing strict schema24 Save and C360 resume. First 2254, review by
+2257. Review `reviews/review-RE-C360.md`; transition
+`reviews/transitions/RE-C360-to-RE-C361.json`; one C360 reporter after
+activation and before 2254. No user prerequisite.
+
 # 2026-11-27 — RE-C359 CLOSED COMPLETED r1; RE-C360 selected
 
 One completed start/report 2252, interval 1/3, cycle 1/10; late begin

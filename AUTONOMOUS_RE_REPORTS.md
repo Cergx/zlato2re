@@ -1,19 +1,7 @@
-<!-- re-reports {"cycle_id":"RE-C360","revision":1,"review_baseline":2252,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C361","revision":1,"review_baseline":2253,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C360 r1/G5/N3 — Graphical Journey consumer for repaid P552 schema24.
-Cycle/review baseline 2252; first 2253, review by 2255/before 2256.
-Closed C359 reports: `reviews/archive/RE-C359/iteration-reports.md`.
-
-<!-- re-start {"iteration": 2253, "iteration_id": "Iteration2253", "cycle_id": "RE-C360", "started_utc": "2026-11-27T02:50:09.504184+00:00"} -->
-
-<!-- re-report {"iteration": 2253, "iteration_id": "Iteration2253", "cycle_id": "RE-C360", "outcome": "completed", "body_sha256": "5936da6b401cc815c0d65d64b101faab22f2431d4a399662cfc08b38f7e026fe"} -->
-C360 r1 completed (PORT_ONLY). Production calculated Journey now consumes the earned strict schema24 repaid P552 document. `input_play.main`/`play` recognise `DEBT_REPAID_PROFILE` for `l10_2`; one explicit nonwalking `l10_2(247,129)` context uses `PlacedTerminalSession(allow_tk=True)` with no `walk_enable`, scene/player movement or new persistence path. The shared panel renders a static packaged frame, opens the restored target through `session.open()` under transition snapshot/restore, preserves reply-button creation, and refuses every walker-dependent visible action without state change. Visible Load/Save pass the already-read payload through the strict codec; optional `PlacedSession.resume(..., payload=...)` still resolves the path through `placed_checkpoint.resolve_path()` and bounds supplied bytes.
-
-Fresh real-Tk proof (`runs/iteration2253-c360/fresh-real-tk.json`, SHA `db28bcece66bb0a2c29ee8eb17e8633f81cf745216a76b91d260324c67984c06`): a distinct `--play l10_2 --resume-checkpoint` process restored the exact packaged entry, owner `812x1495 + 532x1`, `L11_Turbern=1.0`, `Kredit=3.0`, sole P543 `MON_1_0_1=5` and ordered `L10_money` requests; page `16934 [16935]` was published and the visible reply was selected with one foreground-gated real pointer click (`fresh-page.png` SHA `f5deacb289bdd6d7fca0198157abfdfbe242a1dc8f26d19aa4bea1ddd9c7bb27`, post-reply `fresh-reply.png` SHA `4606ecda00db96e184c2cfc620183d133606e654295cd7f504b32c67bbce8121`). No owner, scalar or request delta followed.
-
-Held real-Tk proof (`runs/iteration2253-c360/held-real-tk.json`, SHA `a60041d3f40a9f8c66316809805548873faed8d752fc98ffa0b150131058ad52`): the panel first reached the ordinary paid/no-collection owner `812x995 + 532x1` and `Kredit=2.0` state through C354/C356/C357 route choices. Wrong-request and reached wrong-entry Loads through the visible control were refused with panel identity, selected path, session state and input hashes preserved; the valid retry restored the exact repaid state and published the same offer. One real reply click closed it; `Save journey` refused while the page was open and then wrote 2417 bytes to `held-good.json` (SHA `a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34ba05589d961ae48f17bda`), byte-identical to the earned input `runs/iteration2252-c359/repaid.json`. Post-reply `held-reply.png` SHA `4606ecda00db96e184c2cfc620183d133606e654295cd7f504b32c67bbce8121`. Wrong-entry input `wrong-entry.json` SHA `5f575b244cfb202b4d8df75d5b345cfa31a75dc9c12c6c48ddd6cae5714c67bb`.
-
-Verification: focused `tests.test_placed_terminal.PlacedTerminalTest.test_c360_journey_panel_consumes_repaid_schema24` OK in a child process that owns Tk (visible reply, walker-action refusals, visible Save, supplied-payload path-boundary refusal); full `tests.test_placed_terminal + tests.test_placed_travel_script`: 225 tests OK 676.924s (`runs/iteration2253-c360/regression-final.log` SHA `5afb199742bba08ac6d32c2b010a42a1b9db149de7a372eacb57dd359a52c984`). Real input used foreground HWND/PID identity and a >=120s physical-idle interval; window-targeted screenshots were retained. No native/captured parity, actor/XY/scene movement, generalized travel, report-back, installed quest VM, commerce, new producer/schema or whole-game completion is claimed. Optimization UNMEASURED.
-<!-- /re-report -->
+RE-C361 r1/G4/N3 — Earn and close Ketil's repayment in the production Journey.
+Cycle/review baseline 2253; first 2254, review by 2257/before 2258.
+Closed C360 reports: `reviews/archive/RE-C360/iteration-reports.md`.
