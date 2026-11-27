@@ -1,0 +1,16 @@
+{
+  "iteration": 2275,
+  "cycle_id": "RE-C365",
+  "revision": 3,
+  "recorded_utc": "2026-11-27T13:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2275},
+  "status": "IMPLEMENTED_LIMITED_LOAD_CLEANUP",
+  "outcome": "partial",
+  "implementation": {
+    "product": "input_play journey_load now removes the Admit selected speaker control when a Load is refused and the panel was not in nonwalking mode; accepted schema24 Load still publishes the control.",
+    "test": "tests/c365_panel_roundtrip_child.py held mode first submits a missing path, asserts refusal, no Admit control and unchanged view, then Loads the valid document and completes the round trip.",
+    "verification": "Five focused debt panel tests OK in 99.190s."
+  },
+  "scope_correction": "The r2 injected fault occurs after travel adoption but before frame preparation; it proved level and selection rollback, not identical-frame retention. The r3 repair addresses the separate refused-Load control defect; identical-frame photo-preparation proof remains unverified.",
+  "limits": ["PORT_ONLY mocked-mainloop child; no real foreground pointer input, native/captured parity or optimization claim."]
+}

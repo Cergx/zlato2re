@@ -97,9 +97,16 @@ def fake_mainloop(root, *args, **kwargs):
         entries = [w for w in all_widgets(panel)
                    if w.winfo_class() == 'Entry']
         assert entries
+        old_view = session.view
+        entries[0].insert(0, os.path.join(repo, 'runs', 'missing-load.json'))
+        panel.update()
+        find_text(panel, 'Load journey').invoke()
+        panel.update()
+        assert 'refused' in panel.journey_status.cget('text')
+        assert find_text(panel, 'Admit selected speaker') is None
+        assert session.view == old_view
         entries[0].delete(0, 'end')
         entries[0].insert(0, saved)
-        panel.update()
         find_text(panel, 'Load journey').invoke()
         panel.update()
         assert 'Journey loaded' in panel.journey_status.cget('text')

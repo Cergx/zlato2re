@@ -46,3 +46,11 @@ RE-C365 r2 measured the live-desktop safety gate and refused: last input idle wa
 
 PORT_ONLY acceptance from iterations 2270–2273 remains committed: fresh startup and visible held Load both complete the exact P552/P551 nonwalking round trip, with open-page and reached post-adoption faults refusing and retrying; five focused tests OK in 100.033s. Review requested at the N boundary.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2275, "iteration_id": "Iteration2275", "cycle_id": "RE-C365", "started_utc": "2026-11-27T13:48:46.811675+00:00"} -->
+
+<!-- re-report {"iteration": 2275, "iteration_id": "Iteration2275", "cycle_id": "RE-C365", "outcome": "partial", "body_sha256": "36a7d1011a03bdad1e912bea9d88d97457d84f2343c58c7312bcdf59b875d786"} -->
+RE-C365 r3 repaired the refused held-Load control defect: when a Load fails on a panel that was not in nonwalking mode, the unusable Admit selected speaker control is removed; a valid schema24 Load still publishes it and completes the exact P552/P551 round trip. The held-mode child now checks the missing-path refusal, unchanged view and absent control before the valid retry.
+
+Scope correction: the r2 injected fault fires after travel adoption but before frame preparation; it proved level/selection rollback, not identical-frame retention. Five focused tests OK in 99.190s. Real pointer input, identical-frame photo-preparation proof and native parity remain unverified. Review at N1.
+<!-- /re-report -->

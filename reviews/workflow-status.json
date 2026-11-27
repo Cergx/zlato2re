@@ -96,5 +96,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C365",
+    "reason": "C365 r3 N1: refused held-Load control defect repaired and 5 focused tests pass; identical-frame photo proof and real pointer input remain unverified. Decision requested.",
+    "agent_id": null
+  }
 }

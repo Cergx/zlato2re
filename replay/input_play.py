@@ -7876,6 +7876,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             prepare_journey_panel()
         except Exception as exc:
             journey_panel['nonwalking_debt'] = before_mode
+            if not before_mode:
+                speaker_controls = journey_panel.get('speaker_controls')
+                if speaker_controls is not None:
+                    for widget in list(speaker_controls.winfo_children()):
+                        try:
+                            label = widget.cget('text')
+                        except Exception:
+                            continue
+                        if label == 'Admit selected speaker':
+                            widget.destroy()
             journey_panel['ground_goal'] = before_goal
             journey_panel['window'].ground_goal = before_window_goal
             for key, value in before.items():
