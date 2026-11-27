@@ -102,3 +102,21 @@ or graphical acceptance was attempted. Evidence:
 `evidence/product-iteration-2260.json`, validator failures 0. Request an
 early strategist decision on the remaining joins or honest closure.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2261, "iteration_id": "Iteration2261", "cycle_id": "RE-C362", "started_utc": "2026-11-27T07:13:16.507675+00:00"} -->
+
+<!-- re-report {"iteration": 2261, "iteration_id": "Iteration2261", "cycle_id": "RE-C362", "outcome": "partial", "body_sha256": "59754f725a9fd64bff55ba7568b129f48fb951de66b83cb075ceaf0f24588e31"} -->
+# RE-C362 r7 — research-only partial
+
+Decoded the previously omitted Client existing-key child append range
+`0x12080866-0x120808d5`: guards and notifications, with no direct
+diary-bitmap write in the decoded range. Calls to `0x120c4dfc` and
+`0x1209b840` have side effects not bounded here, so child membership and
+localized-text consumption remain UNBOUND. P551's manager `+0x8C`
+branch also remains unbound.
+
+No quest registration, Journal row, schema24 v2, native parity or
+graphical acceptance was attempted. Evidence:
+`evidence/product-iteration-2261.json`, validator failures 0. Request a
+strategist decision on the remaining joins or honest closure.
+<!-- /re-report -->

@@ -88,5 +88,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C362",
+    "reason": "C362 r7 partial: no direct bitmap write proved in decoded append range; callee side effects/child membership/text and P551 +0x8C branch UNBOUND. Decision requested.",
+    "agent_id": null
+  }
 }

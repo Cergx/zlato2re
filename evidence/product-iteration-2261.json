@@ -1,0 +1,23 @@
+{
+ "iteration": 2261,
+ "cycle_id": "RE-C362",
+ "revision": 7,
+ "recorded_utc": "2026-11-27T07:20:00Z",
+ "state_integrity": {"recorded_at_iteration": 2261},
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "outcome": "Decoded the previously omitted existing-key child append range 0x12080866-0x120808d5: guards and notifications, with no direct diary-bitmap write in the decoded range. Calls to 0x120c4dfc and 0x1209b840 have side effects not bounded here, so child membership/text consumption remains UNBOUND. P551 manager +0x8C branch also remains unbound. No quest install, schema24 v2 or graphical acceptance.",
+ "product_change": false,
+ "inputs": {
+  "review_transition": {"path": "reviews/transitions/RE-C362-r6-to-r7.json", "sha256": "9666ced0356c89bccdfbb45322614f1d9745198b368ef26c4c74e331a1703665"},
+  "append_guards_probe": {"path": "runs/iteration2261-c362/probe-append-guards.txt", "sha256": "7d4b78c6521b86c0db716ee2d5e26ad77536179d9fb32ead7ae3ffd2745e4de3"},
+  "child_append_probe": {"path": "runs/iteration2260-c362/probe-child-append.txt", "sha256": "acf1282b74f8f0e97dc088fdfbd0ebf6cb57b67e12afac7991d2fbaed053da16"}
+ },
+ "findings": {
+  "client_bitmap": "PARTIAL NEGATIVE: no direct diary-bitmap/bit-index/store occurs in 0x12080866-0x120808d5; callees 0x120c4dfc/0x1209b840 side effects and child membership remain UNBOUND.",
+  "child_text": "UNBOUND: no tab-1 text-selection path for the subordinate child was decoded; do not project key221 description as consumed.",
+  "p551_branch": "UNBOUND: manager DAT_1407FC0C+0x8C semantics and packaged debt branch remain unproven."
+ },
+ "decision_gate": "Stop-before-install remains active. No quest registration, Journal row, schema24 v2, native parity or whole-game completion is claimed.",
+ "tests": {"evidence_validation": "python tools/validate_evidence.py failures: 0", "product_tests": "not applicable; no product change"},
+ "limits": ["Static read-only disassembly only. No native/captured parity, quest install or graphical acceptance. Optimization UNMEASURED."]
+}
