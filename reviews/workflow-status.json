@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C361",
+  "active_cycle": "RE-C362",
   "last_transition": {
-    "id": "RE-C360-to-RE-C361",
-    "receipt": "reviews/transitions/RE-C360-to-RE-C361.json"
+    "id": "RE-C361-to-RE-C362",
+    "receipt": "reviews/transitions/RE-C361-to-RE-C362.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -82,10 +82,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C361",
-    "reason": "C361 r1 achieved scoped PORT_ONLY production nonwalking debt acquisition: real gated pointer route, open-page refusal/retry, strict Save, distinct resume and held Load; 226 tests OK; reviewer decision requested at interval 1/3.",
-    "agent_id": null
-  }
+  "review": null
 }
