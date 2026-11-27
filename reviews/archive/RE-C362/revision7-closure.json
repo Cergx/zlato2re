@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C362",
+  "revision": 7,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 8,
+  "baseline_iteration": 2254,
+  "old_review_baseline": 2260,
+  "old_review_budget": 2,
+  "review_baseline": 2261,
+  "review_budget": 3,
+  "iteration_range": [2255, 2261],
+  "interval_iterations": [2261],
+  "counted_iterations": 7,
+  "cycle_started_iteration_ids": [2255, 2256, 2257, 2258, 2259, 2260, 2261],
+  "outcomes": {"2255": "partial", "2256": "partial", "2257": "partial", "2258": "partial", "2259": "partial", "2260": "partial", "2261": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R7 proved no direct diary-bitmap write in the decoded append range, but callee side effects, child membership/text and P551's manager +0x8C branch remain unbound. Seven research-only starts show fragmentation. One final three-start interval is authorized only as a whole call-graph closure coupled to same-iteration implementation, followed by real graphical consumer acceptance; no blind native P551 run, standalone decoder pass, synthetic selector or generic RS_QuestEnable. If either join remains unbound, stop before install and close honestly.",
+  "review_path": "reviews/review-RE-C362-r7.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r7.md",
+      "sha256": "ed3338c6b4a5e78da3c8922720b25007eb812945ce8670aa63a8a6d884086b0f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports-r7.md",
+      "sha256": "50545fce0066cb72d946a0860b29ca24f77794763a4a44887bcc2a400a9f4df5"
+    }
+  ]
+}

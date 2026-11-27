@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2260 — C362 r6 review / r7 revised
+# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2261 — C362 r7 review / r8 revised
 
 ## Authority and read path
 
@@ -15,8 +15,8 @@ This compact file owns current whole-project strategy, milestone status and comp
 | Travel | Exact l1/l10 PORT_ONLY handoffs; C295 destination compose, C303 timer rollback, C310 select-only and explicit Take, C311 arrival-read recovery, C312 staged destination map, C313 marker-read retry. C314 uses one ranked traversal with early best-eligible stop; l1_2 still hands off to guardian on the prior scheduled contract. C315 refused Take restores the stopped source goal. C328 restores destination walking; C329 lets a current exit redirect moving ground. C331 adds exact l10_1→l10_5 Take and destination walking; C332 plays a placed reply and returns through `L10_1_e_L10_5` with both scalars and Commander progress. C333 takes that return after held and graphical restore. C334 adds exactly the l10_5↔l21_2 Take pair, three visible cave steps and reciprocal return with carried progress. C336 filters exact cave candidates to active mask points, walks to an actual hit and retries a reached arrival read refusal before the l10_5 handoff and onward l10_1 Take. C340 carries a live P543 payment back to `L10_1_e_L10_2`. C343 adds the exact l10_2→l10_2_1 walking edge and demonstrates the reverse using live mask points; C344–C347 consume the forward edge in the ordinary CLI. C347 r2 observes the paid2 reverse to `L10_1_e_L10_2` in the ordinary CLI | Envelope AUTHORIZED; trigger and landing predicate unknown. C347 r3 binds GM row parsing and the zero gate for a found variable; r4 binds the EXE command handlers and level-manager start, not an earned native selection or arrival | C330: base loader cannot supply `levels\lvl\l1_1_3.lvl`. C331–C336 desktop envelopes incomplete; C334 refusal-time checkpoint bytes not compared. C314 measured l1_3 refusal ~0.0136 s vs 19.35–19.92 s; l1_2 ~11–13 ms slower than one legacy sample; raw pairs/desktop gaps. C315 ordinary Step, redraw pixels and boundary joins incomplete. C336 distinguishing ranking/non-hit and l1_2 scheduled compatibility not observed. C343's original reverse proof is method-level; C347 r2 adds ordinary reverse but no held Tk or earned L06/requests join. The capital's destinationless `RS_GlobalMap()` is not a `WD_LoadArea` exit. R6's inspected UI path does not join the selected name to a committed `l14_1:GM` load | C348 binds the distinct packaged palace→cave edge, then plays it and the existing onward return in one paid CLI child; Vega deferred | evidence1139/1911/2168–2170/2178–2185/2207–2217/2221/2224–2233; C161/C194/C250/C286/C295/C303/C310–C315/C328–C336/C340/C342–C347 reviews |
 | Combat | None | Envelope AUTHORIZED | No grounded action/target/consumer | Deferred; companion policy readout is not AI/combat | LOOP spine |
 | Loot / trade | Bounded P543 scripted payment and paid-state persistence PORT_ONLY. Actual P55 reply4293 opens the person-bound 417-row resource preview, not owned stock; C302 recovers range refusal and dismissal in its observed refresh scope | Server actor activation and generic Client trade layout/row reader localized statically; native P55 panel unobserved | C352 CLOSED PARTIAL: panel `+0x190` resolves the generic row maps, but the authoritative P55 writer/side/item/amount, quote and settlement are unbound. P543 is not commerce; P251 reply13504 does not exchange items | Pause purchase until a concrete producer or source/identity-gated native route exists; preserve read-only preview | evidence1826–1827/2081/2084–2085/2166–2167/2221–2227/2239–2241; C179/C302/C352 reviews |
-| Quests / ending | Guardian root482/child483/date/rows retained through reverse travel; C299 displays the installed diary during movement and updates after the real Kotar farewell PORT_ONLY. C345's P251 amulet branch carries the ordered StageEnable/StageComplete requests and reopens after `L06=41`; C355 observes an empty installed Diary at 9015 and 13503. C361 earns the debt request pair; C362 r1/r2/r3/r4/r5 add no installed row | Pinned native root482/child483/pending0; C355 binds the stage writers and drain statically, not live native P251 execution. C362 r2 binds API+0x40 to single_quest_tech (`L10_money` key220), API+0x4C to cities_tech (`hvarung` key0, XOR 0xAA), and the exact lookup hit/miss contract; r3 maps 0x58-byte key/child/value/flag/city fields; r4 proves tab-1 `+0x0C==0`, city `+0x54` and `+0x10` bitmap-index consumption; r5 proves `0x14059f8c` branches on manager `DAT_1407FC0C+0x8C`, stores city at `+0x54`, and both writer branches leave `+0x10` uninitialized | Ordered root-then-child delivery uses Client existing-key append0x1208083d; child membership/text, post-writer `+0x10` drain/serializer normalization, `+0x8C` semantics and P551's actual branch remain unbound. No debt registration, journal row or checkpoint extension was installed | R6/2260 traces `0x1405A46C→0x1405A879` and host0x16 serialization, binds the manager branch and Client append, and installs only the exact source-supported projection in the same iteration; no synthetic selector or generic RS_QuestEnable | evidence2077/2161/2163/2224–2228/2246/2254–2259; C265/C299/C300/C343–C347/C355/C361/C362 reviews |
-| Save / load | Finite l1/l10 profiles PORT_ONLY. C318 supports moving Load; C319–C324 cover pre-exit, chapter and selected snapshots. C333 schema20 covers l10_5; C335/C341 road-cave schema21; C337–C339/C342 Commander schema22; C340 paid return schema16. C349 writes and restores palace-cave schema23 in CLI; C350 reads it in Tk. C351 r2 takes actual held paid2 Load, earns and writes walked palace-cave schema23 in Tk, and an independent CLI resumes and plays Commander7651. C354 restores nonwalking paid schema5 Save, held paid/unpaid cross-load and independent no-redebit continuation. C359 adds strict schema24 for the closed repaid P552 visit; held and independent CLI readers play 16934/16935 without regrant. C360 adds production fresh/held real-Tk schema24 resume, visible reply and byte-identical closed Save without walking. C361 earns that schema24 state through ordinary unloaded production graphical play | No native world parity | C341 paid-source pins/startup and C342 held XY/desktop proof gaps remain for their scopes. C350 refusal-time joins incomplete. C351 desktop pre-effect order and full CLI continuity pair not established. C354 held producer is in-process. C362 has no installed debt quest/diary state or schema extension yet | R6 may add strict schema24 v2 only after post-writer `+0x10` normalization, P551's manager branch and the ordered Client child append are proved; preserve v1 bytes and stop before install on any unbound join | evidence2192–2202/2211–2215/2218–2227/2234–2238/2245/2252–2259; C318–C324/C335–C351/C354/C359–C362 closes and reviews |
+| Quests / ending | Guardian root482/child483/date/rows retained through reverse travel; C299 displays the installed diary during movement and updates after the real Kotar farewell PORT_ONLY. C345's P251 amulet branch carries the ordered StageEnable/StageComplete requests and reopens after `L06=41`; C355 observes an empty installed Diary at 9015 and 13503. C361 earns the debt request pair; C362 r1–r7 add no installed row | Pinned native root482/child483/pending0; C355 binds the stage writers and drain statically, not live native P251 execution. C362 binds both resolver providers, key220/key221/city key0, projected record fields, exported root selector allocation and ordered subordinate copy/count. R7 proves no direct bitmap write in the decoded append range, but callee side effects, child membership/text and P551's manager `+0x8C` branch remain UNBOUND | No debt registration, journal row or checkpoint extension was installed. Actual native P551 invocation is not established by retained iteration867 evidence | R8/2262 closes the whole Client child-text/membership and Server P551 `+0x8C` call-graph in one bounded batch; only if both prove, install the exact projection and strict schema24 v2 in the same start. No blind native P551 run, synthetic selector or generic RS_QuestEnable | evidence2077/2161/2163/2224–2228/2246/2254–2261; C265/C299/C300/C343–C347/C355/C361/C362 reviews |
+| Save / load | Finite l1/l10 profiles PORT_ONLY. C318 supports moving Load; C319–C324 cover pre-exit, chapter and selected snapshots. C333 schema20 covers l10_5; C335/C341 road-cave schema21; C337–C339/C342 Commander schema22; C340 paid return schema16. C349 writes and restores palace-cave schema23 in CLI; C350 reads it in Tk. C351 r2 takes actual held paid2 Load, earns and writes walked palace-cave schema23 in Tk, and an independent CLI resumes and plays Commander7651. C354 restores nonwalking paid schema5 Save, held paid/unpaid cross-load and independent no-redebit continuation. C359 adds strict schema24 for the closed repaid P552 visit; held and independent CLI readers play 16934/16935 without regrant. C360 adds production fresh/held real-Tk schema24 resume, visible reply and byte-identical closed Save without walking. C361 earns that schema24 state through ordinary unloaded production graphical play | No native world parity | C341 paid-source pins/startup and C342 held XY/desktop proof gaps remain for their scopes. C350 refusal-time joins incomplete. C351 desktop pre-effect order and full CLI continuity pair not established. C354 held producer is in-process. C362 has no installed debt quest/diary state or schema extension yet | R8 may add strict schema24 v2 only after the Client child consumer and P551 manager branch are proved; preserve v1 bytes and stop before install on any unbound join | evidence2192–2202/2211–2215/2218–2227/2234–2238/2245/2252–2261; C318–C324/C335–C351/C354/C359–C362 closes and reviews |
 | Rendering / camera / UI / audio | Scheduled motion, actor-to-ground Stop/retarget and independent live Journal PORT_ONLY. C300 r2 dispatches authored Kotar voice after reply publication through work/game | Envelope AUTHORIZED; native dialogue audio handoff unresolved | Two stream cursors advanced; no device-output claim, direct refused-page no-play or exact copied-resource cleanup proof | Preserve the bounded voice and Journal paths; no proof-only replay | evidence2101/2112/2161/2162–2163; C300 close |
 
 Dynamic native RE is AUTHORIZED under the operator envelope 2026-11-13 (`runs/opencode-migration/operator-desktop-resumption-20261113.md`), which supersedes all prior desktop-pause plan text: single primary, STOP/pending gates authoritative, authoritative/legacy roots immutable, executable runtime only `runtime/disposable/work`, active desktop work only while the operator is away (foreground/idle gates, abort on user activity), target-window capture preferred, transient patches restored, no persistence/policy changes. Every cycle plan names one game-system outcome or one decisive blocker fact; proof-only/read-only convenience cycles are disallowed unless they unblock integration. Verification budget: assert changed behavior + intended consumer only; full terminal file only for red contract/regression; reuse canonical evidence, forbid re-deriving settled facts.
@@ -89,19 +89,30 @@ P551's manager+0x8C branch remains UNBOUND. Probe SHA-256 values are
 f6976957d2ed78cbd4bcdc68d86305f4e337bd33ff043c74b8f6eb697abf2627 and
 acf1282b74f8f0e97dc088fdfbd0ebf6cb57b67e12afac7991d2fbaed053da16.
 
-C362 r7 keeps the cycle open at6/10 with review baseline2260 and N2. Six
-research-only starts show fragmentation, so no standalone decoder pass is
-funded. Iteration2261 must finish the omitted Client range and prove child
-localized-text consumption, and bind P551's actual manager+0x8C branch by
-direct source proof or one bounded native call-site observation if source is
-insufficient. Only if both joins close does the same iteration install the
-exact L10_money/L10_money_1/hvarung root/child projection and strict schema24
-v2 through the existing registries/drain, preserving v1 bytes and atomic
-refusal behavior. Otherwise stop before product changes and review early.
-Iteration2262 verifies ordinary C361 graphical Journal/Save/distinct-resume/
-held-Load behavior without duplicate registration, debit or grant. Review by
-2262/before2263. No synthetic selector, generic RS_QuestEnable, native parity
-or whole-game claim. G4/G5 remain PARTIAL.
+C362 r7 recorded a seventh partial research-only start2261 and no product
+change. Evidence/product-iteration-2261.json SHA
+6465cf8ff20ff18b0e733bfbabc05c33e76c86f407ef2e63be464075e3d92ab1 is
+authoritative; validator reported 0 failures. The decoded
+0x12080866–0x120808d5 range contains guards/notifications and no direct
+diary-bitmap write. Callees0x120c4dfc/0x1209b840 side effects, child
+membership and localized-text consumption remain UNBOUND. P551's manager
++0x8C branch remains UNBOUND. Probe SHA-256 is
+7d4b78c6521b86c0db716ee2d5e26ad77536179d9fb32ead7ae3ffd2745e4de3.
+Retained iteration867 evidence does not establish an actual native P551
+invocation, so a blind native run is not a guaranteed producer.
+
+C362 r8 keeps the cycle open at7/10 with review baseline2261 and N3. Seven
+research-only starts show fragmentation; this is the final authorized
+interval. Iteration2262 must close the whole Client child-text/membership and
+Server P551 manager+0x8C call-graph in one bounded batch and, only if both
+joins prove, immediately install the exact L10_money/L10_money_1/hvarung
+projection and strict schema24 v2 through the existing registries/drain.
+Iteration2263 verifies ordinary C361 graphical Journal/Save/distinct-resume/
+held-Load behavior without duplicate registration, debit or grant.
+Iteration2264 is repair/reverification only for a concrete defect exposed by
+2263; otherwise review early. Review by2264/before2265. No blind native P551
+run, synthetic selector, generic RS_QuestEnable, decoder-only milestone,
+native parity or whole-game claim. G4/G5 remain PARTIAL.
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin
 2230 retained. The ordinary 13508 rejection and separate paid2 capital
@@ -902,14 +913,15 @@ Fresh and held real-Tk evidence plus 225 affected tests are retained.
 No native/captured parity, actor/XY/scene movement or graphical earning
 from an unloaded session. G5 remains PARTIAL; optimization UNMEASURED.
 
-Latest review: `reviews/review-RE-C362-r3.md`. C362 r3 is OPEN/PARTIAL at
-iteration2257, three research-only starts, cycle3/10; decision `revise_approach`
-to r4/G4/N3 with review baseline2257. R3 mapped the 0x58-byte header and city
-field but left stage tail and absent-root allocation unproven. R4 narrows the
-gate to the serialized/consumed/port-persisted projection, explicitly excludes
-opaque native bytes, then implements and verifies the bounded debt Journal and
-schema24 v2. First2258, review by2260. Apply
-`reviews/transitions/RE-C362-r3-to-r4.json` through `verify-revision` then
+Latest review: `reviews/review-RE-C362-r7.md`. C362 r7 is OPEN/PARTIAL at
+iteration2261, seven research-only starts, cycle7/10; decision
+`revise_approach` to r8/G4/N3 with review baseline2261. R7 proved no direct
+bitmap write in the decoded append range, but callee side effects, child
+membership/text and P551's manager+0x8C branch remain unbound. R8 is the final
+interval: one whole call-graph closure coupled to same-start installation,
+then real graphical consumer acceptance; 2264 is repair/reverification only.
+First2262, review by2264. Apply
+`reviews/transitions/RE-C362-r7-to-r8.json` through `verify-revision` then
 `revise`; no activation, report reset or reporter. P55 purchase and Vega remain
 deferred.
 

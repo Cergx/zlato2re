@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C362","revision":7,"review_baseline":2260,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C362","revision":8,"review_baseline":2261,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C362 r7/G4/N2 — Close child-text and P551 branch joins, then land the debt projection.
-Cycle baseline 2254; review baseline 2260; interval 0/2, cycle 6/10. First 2261, review by 2262/before 2263. Starts/reports 2255–2260 preserved verbatim.
+RE-C362 r8/G4/N3 — Whole call-graph closure, same-start install, real consumer.
+Cycle baseline 2254; review baseline 2261; interval 0/3, cycle 7/10. First 2262, review by 2264/before 2265. Starts/reports 2255–2261 preserved verbatim.
 Closed C361 reports: `reviews/archive/RE-C361/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2255, "iteration_id": "Iteration2255", "cycle_id": "RE-C362", "started_utc": "2026-11-27T05:37:31.482630+00:00"} -->

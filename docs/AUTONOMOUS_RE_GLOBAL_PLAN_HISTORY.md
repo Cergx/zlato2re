@@ -1,3 +1,41 @@
+# 2026-11-27 — RE-C362 r7 early review; r8 revise_approach, cycle open
+
+Seven partial research-only starts/reports2255–2261, cycle7/10; new review
+baseline2261 and final interval N3. No product change, installed debt row,
+checkpoint extension, native/captured parity or cycle close. Evidence2261
+SHA 6465cf8ff20ff18b0e733bfbabc05c33e76c86f407ef2e63be464075e3d92ab1 is
+authoritative; validator reported 0 failures. C361's graphical acquisition
+and schema24 v1 Save/resume remain accepted PORT_ONLY behavior.
+
+R7 decoded Client0x12080866–0x120808d5 as guards/notifications with no
+direct diary-bitmap write. Callees0x120c4dfc/0x1209b840 side effects, child
+membership and localized-text consumption remain UNBOUND. P551's manager
+DAT_1407FC0C+0x8C branch remains UNBOUND. Probe SHA-256 is
+7d4b78c6521b86c0db716ee2d5e26ad77536179d9fb32ead7ae3ffd2745e4de3.
+Retained iteration867 evidence does not establish an actual native P551
+invocation; a blind native run is not a guaranteed producer.
+
+Seven research-only starts show fragmentation. R8 is the final authorized
+interval and does not fund another omitted-range probe. Iteration2262 closes
+the whole Client child-text/membership and Server P551 manager+0x8C
+call-graph in one bounded batch. Only if both joins prove does the same start
+install the exact L10_money/L10_money_1/hvarung projection and strict schema24
+v2 through the existing registries/drain, preserving v1 bytes and atomic
+refusal behavior. Native sampling is allowed only after an existing supported
+P551 invocation is demonstrated; otherwise direct source proof is required.
+
+Iteration2263 verifies ordinary C361 graphical Journal/Save/distinct-resume/
+held-Load behavior without duplicate registration, debit or grant, including
+the retained child-process Tk regression and malformed-v2 refusal/retry.
+Iteration2264 is repair/reverification only for a concrete defect exposed by
+2263; otherwise review early. Review by2264/before2265. No synthetic selector,
+generic RS_QuestEnable, decoder-only milestone, report reset or closed-cycle
+reporter. Review `reviews/review-RE-C362-r7.md`; revision receipt
+`reviews/transitions/RE-C362-r7-to-r8.json`. Optimization UNMEASURED;
+G4/G5 remain PARTIAL; no user prerequisite.
+
+
+
 # 2026-11-27 — RE-C362 r6 early review; r7 revise_approach, cycle open
 
 Six partial research-only starts/reports2255–2260, cycle6/10; new review

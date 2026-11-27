@@ -5,19 +5,24 @@
  "recorded_utc": "2026-11-27T07:20:00Z",
  "state_integrity": {"recorded_at_iteration": 2261},
  "status": "PARTIAL_RESEARCH_ONLY",
- "outcome": "Decoded the previously omitted existing-key child append range 0x12080866-0x120808d5: guards and notifications, with no direct diary-bitmap write in the decoded range. Calls to 0x120c4dfc and 0x1209b840 have side effects not bounded here, so child membership/text consumption remains UNBOUND. P551 manager +0x8C branch also remains unbound. No quest install, schema24 v2 or graphical acceptance.",
+ "outcome": "Post-review correction: the decoded append range has no direct diary-bitmap write. Retained evidence bounds 0x120c4dfc as a bounds-checked bitset/resource-state query and 0x1209b840 as a save/UI object call on 0x12110EC4; 0x121109A4 is the text provider and 0x12110D9C the message sink, not diary receiver 0x12110BA0. Direct child-bitmap join is CLOSED NEGATIVE. Only child localized-row text and P551 manager +0x8C branch remain UNBOUND. No quest install, schema24 v2 or graphical acceptance.",
  "product_change": false,
  "inputs": {
   "review_transition": {"path": "reviews/transitions/RE-C362-r6-to-r7.json", "sha256": "9666ced0356c89bccdfbb45322614f1d9745198b368ef26c4c74e331a1703665"},
-  "append_guards_probe": {"path": "runs/iteration2261-c362/probe-append-guards.txt", "sha256": "7d4b78c6521b86c0db716ee2d5e26ad77536179d9fb32ead7ae3ffd2745e4de3"},
-  "child_append_probe": {"path": "runs/iteration2260-c362/probe-child-append.txt", "sha256": "acf1282b74f8f0e97dc088fdfbd0ebf6cb57b67e12afac7991d2fbaed053da16"}
+  "append_guards_probe": {"path": "runs/iteration2261-c362/probe-append-guards.txt", "sha256": "b6cd8f7c252b0fed5c713206f6756c89e9b7c1da45665e4077e28fb0de0eeb94"},
+  "child_append_probe": {"path": "runs/iteration2260-c362/probe-child-append.txt", "sha256": "acf1282b74f8f0e97dc088fdfbd0ebf6cb57b67e12afac7991d2fbaed053da16"},
+  "bitset_query": {"path": "evidence/native-client-gui-routing-boundary-20260915.json", "sha256": "ec9438b9e5afbbdeedcd616312c3ebc920e2f67025ec551168b6c138f9f5cb80"},
+  "save_ui_callee": {"path": "evidence/client-save-subsystem-20261003.json", "sha256": "69fe7fdc9eab836db6ac76a91a2d903c4e8ad1717581bd7ac01703403f82cd47"},
+  "lvl_blocks": {"path": "evidence/native-lvl-binary-blocks.json", "sha256": "5e1de319589e0fe0e4ea3cf4a14c95a2589b8253c02f8bdf6cdce1188c9d5faa"},
+  "text_provider": {"path": "evidence/product-iteration-840.json", "sha256": "672cc6d6f9f43a514c2a94164fc85270dbd7672b84235e0cc97e99e0bdfa9bcb"},
+  "message_sink": {"path": "evidence/native-client-api-getclientapi.json", "sha256": "92f8f60a159b34b9c226e15dd801ad193365a05a02e1335a12ffa85ae310176d"}
  },
  "findings": {
-  "client_bitmap": "PARTIAL NEGATIVE: no direct diary-bitmap/bit-index/store occurs in 0x12080866-0x120808d5; callees 0x120c4dfc/0x1209b840 side effects and child membership remain UNBOUND.",
-  "child_text": "UNBOUND: no tab-1 text-selection path for the subordinate child was decoded; do not project key221 description as consumed.",
+  "client_bitmap": "CLOSED NEGATIVE: no direct diary-bitmap write in 0x12080866-0x120808d5; bounded callees cannot mutate diary receiver 0x12110BA0.",
+  "child_text": "UNBOUND: no tab-1 localized-row text-selection path for the subordinate child was decoded; do not project key221 description as consumed.",
   "p551_branch": "UNBOUND: manager DAT_1407FC0C+0x8C semantics and packaged debt branch remain unproven."
  },
- "decision_gate": "Stop-before-install remains active. No quest registration, Journal row, schema24 v2, native parity or whole-game completion is claimed.",
+ "decision_gate": "Stop-before-install remains active for child text and P551 branch. No quest registration, Journal row, schema24 v2, native parity or whole-game completion is claimed. Immutable finish body predates this correction; this evidence is authoritative.",
  "tests": {"evidence_validation": "python tools/validate_evidence.py failures: 0", "product_tests": "not applicable; no product change"},
- "limits": ["Static read-only disassembly only. No native/captured parity, quest install or graphical acceptance. Optimization UNMEASURED."]
+ "limits": ["Static read-only disassembly and retained evidence only. No native/captured parity, quest install or graphical acceptance. Optimization UNMEASURED."]
 }

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C362-r7-to-r8",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C362",
+  "next_cycle": "RE-C362",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2261,
+  "review_by_iteration": 2264,
+  "next_iteration": 2262,
+  "current_revision": 7,
+  "next_revision": 8,
+  "baseline_iteration": 2254,
+  "iteration_range": [2255, 2261],
+  "cycle_started_iterations": 7,
+  "counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [2255, 2256, 2257, 2258, 2259, 2260, 2261],
+  "review_path": "reviews/review-RE-C362-r7.md",
+  "review_sha256": "3617eb18f26029f91f1d11fa197418a89c1c19f3d4fdbe10877795d9b0bd02a0",
+  "disposition_path": "reviews/archive/RE-C362/revision7-closure.json",
+  "disposition_sha256": "0836ea5f63de04de606421c6a75bacd3ca5507ad2aad63b4238c908cf7b0afd4",
+  "next_plan_sha256": "b6e0c4286008e62a7b63fb5892819b16b0954532241afecdc4d6f20a37399b82",
+  "global_plan_sha256": "22b8dda7dcf0bc88322a0c05b99b2f2119c736b7a5aefc3a6f17242a407b601a",
+  "user_actions_sha256": "c96bac9b67f7d9eb694ea92522e9a102ff150241d5c4f5b2b75cb8c556486446",
+  "reports_sha256": "6f5ca2a2813bf646b983090b01551330571bebe0f03ed7d48991f4f26c93ef71",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "bdd46bb48eefd2f819e643a36c718c85bbf40b1739441992ab5b71801f908a3e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r7.md",
+      "sha256": "ed3338c6b4a5e78da3c8922720b25007eb812945ce8670aa63a8a6d884086b0f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports-r7.md",
+      "sha256": "50545fce0066cb72d946a0860b29ca24f77794763a4a44887bcc2a400a9f4df5"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C362/revision7-closure.json",
+      "sha256": "0836ea5f63de04de606421c6a75bacd3ca5507ad2aad63b4238c908cf7b0afd4"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C362-r7-to-r8.pre-revision.json",
+  "recovery_sha256": "0f6f5b9f34dfe6bc161a99055e6bd06aa2a29bca0f6e8e028a98193a74ba57ab",
+  "parent_required": "Verify the specialist bridge receipt and bind its actual run ID. Run verify-revision, align factual STATE/NEXT, then apply revise. No activation, REPORTS reset or closed-cycle reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2261, mode, STOP, owner, roles and all seven partial research-only records. Add a compact r7 review/r8 revision record preserving starts2255–2261, baseline2254, review baseline2261 and N3. Replace the sole Current NEXT with: RE-C362 r8/G4/N3 — next 2262, review by 2264: close the full Client child-text/membership and Server P551 +0x8C call-graph in one bounded batch; only if both prove, install and persist the exact L10_money/L10_money_1/hvarung projection and strict schema24 v2 in the same iteration. Iteration2263 verifies ordinary C361 graphical Journal/Save/distinct-resume/held-Load behavior without duplicate registration/debit/grant (PORT_ONLY). No blind native P551 run, synthetic selector or standalone decoder-only milestone; if either join remains unbound, stop before install and close honestly."
+}
