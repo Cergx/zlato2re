@@ -1,0 +1,15 @@
+{
+  "iteration": 2273,
+  "cycle_id": "RE-C365",
+  "revision": 2,
+  "recorded_utc": "2026-11-27T13:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2273},
+  "status": "IMPLEMENTED_LIMITED_HELD_LOAD",
+  "outcome": "partial",
+  "implementation": {
+    "product": "input_play journey_load now sets the nonwalking debt gate after accepted schema24 Load and adds the Admit selected speaker control to the existing panel; placed_session._snapshot_transition now carries level so a post-adoption preparation failure restores the source level.",
+    "test": "tests/c365_panel_roundtrip_child.py held mode loads via the visible Load button, then drives the exact round trip. Its injected OSError now fires after real travel adoption and before panel publication; refusal restores source level/frame and selected exit, and the same row succeeds once.",
+    "verification": "Five focused debt panel tests OK in 100.033s."
+  },
+  "limits": ["PORT_ONLY mocked-mainloop Tk child; no real foreground pointer input, native/captured parity or optimization claim."]
+}

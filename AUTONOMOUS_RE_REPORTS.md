@@ -30,3 +30,11 @@ RE-C365 r3 added a reached destination-preparation fault to the production-panel
 
 Verification: four focused debt panel tests OK in 71.150s. Real foreground-gated pointer proof was not attempted without a measured operator-away idle/foreground gate; no native/captured parity is claimed. Review at N.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2273, "iteration_id": "Iteration2273", "cycle_id": "RE-C365", "started_utc": "2026-11-27T13:09:12.605077+00:00"} -->
+
+<!-- re-report {"iteration": 2273, "iteration_id": "Iteration2273", "cycle_id": "RE-C365", "outcome": "partial", "body_sha256": "c1f6309fdec6d4a44a29547a060bd669116c211422204a8bb1ceaf54670fd907"} -->
+RE-C365 r2 repaired the visible held Load boundary: after an accepted schema24 document the panel sets its nonwalking debt gate and publishes the Admit selected speaker control. `placed_session._snapshot_transition` now carries level, so the reached preparation fault (injected after real travel adoption and before new frame publication) restores the source level, frame and selected exit; the same row succeeds once on retry. The complete P552/P551 route then holds with unchanged owner, committed overrides, requests and script owners.
+
+Verification: five focused debt panel tests OK in 100.033s. PORT_ONLY mocked-mainloop child; real foreground pointer proof and native/captured parity remain unverified.
+<!-- /re-report -->

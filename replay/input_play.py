@@ -7815,6 +7815,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'invocation_identity', '_journey_origin_start')
         missing = object()
         before = {key: getattr(session, key, missing) for key in keys}
+        before_mode = journey_panel.get('nonwalking_debt')
         before_goal = journey_panel.get('ground_goal')
         before_window_goal = getattr(journey_panel.get('window'),
                                      'ground_goal', None)
@@ -7835,6 +7836,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             profile = document_profile(payload)
             if profile == DEBT_REPAID_PROFILE:
                 session.resume(path, payload=payload)
+                journey_panel['nonwalking_debt'] = True
+                speaker_controls = journey_panel.get('speaker_controls')
+                if speaker_controls is not None and not any(
+                        getattr(w, 'cget', lambda _k: '')('text')
+                        == 'Admit selected speaker'
+                        for w in speaker_controls.winfo_children()):
+                    tkinter.Button(
+                        speaker_controls, text='Admit selected speaker',
+                        command=journey_admit_selected_speaker).pack(side='left')
             elif profile == FAREWELL_WALK_PROFILE:
                 session.walk_load_position(path, payload=payload)
             elif profile == GUARDIAN_WALK_PROFILE:
@@ -7865,6 +7875,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['window'].ground_goal = None
             prepare_journey_panel()
         except Exception as exc:
+            journey_panel['nonwalking_debt'] = before_mode
             journey_panel['ground_goal'] = before_goal
             journey_panel['window'].ground_goal = before_window_goal
             for key, value in before.items():
@@ -8051,7 +8062,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         exit_controls = tkinter.Frame(window)
         exit_controls.pack(fill='x')
         controls = tkinter.Frame(window)
-        controls.pack(fill='x')
+        journey_panel['speaker_controls'] = controls
         actions = tkinter.Frame(window)
         actions.pack(fill='x')
         motion_controls = tkinter.Frame(window)

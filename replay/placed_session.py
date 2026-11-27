@@ -2524,6 +2524,7 @@ class PlacedSession:
     def _snapshot_transition(self):
         """Retain live handles; prepared transitions replace their effects."""
         snapshot = {
+            'level': self.level,
             'target': self.target,
             'entry_point': self.entry_point,
             'view': self.view,

@@ -4798,6 +4798,33 @@ print('C360_PANEL_OK')
                 'sef-out', 'grimhild-close', 'ketil-return', 'reopen'])
             self.assertEqual(result['owner']['items'][0]['amount'], 1495)
 
+    def test_c365_held_load_enables_round_trip_and_post_adoption_retry(self):
+        """C365 r2: a held Load publishes usable nonwalking controls."""
+        import subprocess
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            saved = os.path.join(base, 'debt-earned.json')
+            earned_result = os.path.join(base, 'earned-result.json')
+            child = subprocess.run(
+                [sys.executable, os.path.join('tests', 'c361_debt_panel_child.py'),
+                 ROOT, saved, earned_result],
+                cwd=ROOT, capture_output=True, text=True, timeout=300)
+            self.assertEqual(child.returncode, 0, child.stderr)
+
+            result_path = os.path.join(base, 'held-result.json')
+            panel = subprocess.run(
+                [sys.executable,
+                 os.path.join('tests', 'c365_panel_roundtrip_child.py'),
+                 ROOT, saved, result_path, 'held'],
+                cwd=ROOT, capture_output=True, text=True, timeout=300)
+            self.assertEqual(panel.returncode, 0, panel.stderr)
+            self.assertIn('C365_PANEL_ROUNDTRIP_OK', panel.stdout)
+            with open(result_path, 'r', encoding='utf-8') as stream:
+                result = json.load(stream)
+            self.assertEqual(result['stages'][0], 'restored-ketil')
+            self.assertEqual(result['owner']['items'][0]['amount'], 1495)
+
 
 
 

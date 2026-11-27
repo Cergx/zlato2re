@@ -2,6 +2,7 @@ import io, json, os, sys, tkinter
 from unittest import mock
 
 repo, saved, result_path = sys.argv[1:4]
+held_load = len(sys.argv) > 4 and sys.argv[4] == 'held'
 sys.path[:0] = [repo, os.path.join(repo, 'replay')]
 import input_play
 import placed_terminal
@@ -56,7 +57,11 @@ def take_exit(panel, needle):
 
 def admit(panel, needle):
     choose_combo(panel, needle)
-    find_text(panel, 'Admit selected speaker').invoke()
+    button = find_text(panel, 'Admit selected speaker')
+    if button is None:
+        print('BUTTONS', [w.cget('text') for w in all_widgets(panel)
+                         if w.winfo_class() == 'Button'], file=sys.stderr)
+    button.invoke()
     panel.update()
 
 
@@ -88,6 +93,17 @@ def fake_mainloop(root, *args, **kwargs):
     assert len(panels) == 1
     panel = panels[0]
     session = created[0]
+    if held_load:
+        entries = [w for w in all_widgets(panel)
+                   if w.winfo_class() == 'Entry']
+        assert entries
+        entries[0].delete(0, 'end')
+        entries[0].insert(0, saved)
+        panel.update()
+        find_text(panel, 'Load journey').invoke()
+        panel.update()
+        assert 'Journey loaded' in panel.journey_status.cget('text')
+        assert session.level == 'l10_2'
     before = state()
 
     find_text(panel, 'Open / nearest speaker').invoke()
@@ -112,10 +128,11 @@ def fake_mainloop(root, *args, **kwargs):
     fault = {'pending': True}
 
     def flaky_travel(instance, *args, **kwargs):
+        adopted = real_travel(instance, *args, **kwargs)
         if fault['pending']:
             fault['pending'] = False
             raise OSError('injected destination preparation failure')
-        return real_travel(instance, *args, **kwargs)
+        return adopted
 
     with mock.patch.object(real_session, 'travel_to', flaky_travel):
         find_text(panel, 'Take selected exit').invoke()
@@ -155,5 +172,8 @@ with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
                        side_effect=fake_mainloop):
     with mock.patch.object(placed_terminal, 'PlacedTerminalSession',
                            side_effect=capture):
-        input_play.main(['--play', 'l10_2', '--resume-checkpoint', saved])
+        argv = ['--play', 'l10_2']
+        if not held_load:
+            argv += ['--resume-checkpoint', saved]
+        input_play.main(argv)
 print('C365_PANEL_ROUNDTRIP_OK')
