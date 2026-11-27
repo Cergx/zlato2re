@@ -22,3 +22,11 @@ RE-C367 r2 added ordinary `--walk` terminal acceptance for the exact palace live
 
 Five focused palace tests OK in 34.791s. PORT_ONLY terminal; no native trigger/landing parity, desktop input or optimization claim. Review at 2281.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2281, "iteration_id": "Iteration2281", "cycle_id": "RE-C367", "started_utc": "2026-11-27T20:34:11.666901+00:00"} -->
+
+<!-- re-report {"iteration": 2281, "iteration_id": "Iteration2281", "cycle_id": "RE-C367", "outcome": "partial", "body_sha256": "6b9cde6f6647faac22cf9c5b6a08e5df775fa56a6a0cf6cb4243e1fcfb04d360"} -->
+RE-C367 r3 completed the acceptance contract: the ordinary CLI path now pins the reopened state's ordered StageEnable(never,never_8)/StageComplete(never,never_7) requests and the sole P543 MON_1_0_1=5 ledger row in addition to the live-mask walk, one-shot refusal/retry and maintained P251 return. Three focused tests OK in 17.712s.
+
+PORT_ONLY terminal proof; no native trigger/landing parity, desktop input or optimization claim. Review at N.
+<!-- /re-report -->

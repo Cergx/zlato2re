@@ -1365,6 +1365,13 @@ class TestPalaceWalk(unittest.TestCase):
             sorted((item['item_reference'], item['amount'])
                    for item in final['current_owner']['items']),
             [(532, 1), (812, 995)])
+        self.assertEqual(final['quest_requests'], [
+            {'command_id': 0x07000001, 'reference': 'never',
+             'stage_reference': 'never_8'},
+            {'command_id': 0x07000003, 'reference': 'never',
+             'stage_reference': 'never_7'}])
+        self.assertEqual(final['script_owners'], {
+            'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
 
 
     def test_palace_cave_checkpoint_cli(self):

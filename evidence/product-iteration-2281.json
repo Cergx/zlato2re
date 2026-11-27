@@ -1,0 +1,14 @@
+{
+  "iteration": 2281,
+  "cycle_id": "RE-C367",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T20:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2281},
+  "status": "IMPLEMENTED_LIMITED_ACCEPTANCE_COMPLETE",
+  "outcome": "partial",
+  "implementation": {
+    "test": "CLI active-mask test now also asserts the emitted reopened state's ordered StageEnable(never,never_8)/StageComplete(never,never_7) requests and sole P543 MON_1_0_1=5 ledger row.",
+    "verification": "Three focused tests OK in 17.712s."
+  },
+  "limits": ["PORT_ONLY terminal; no native parity or desktop input. Review at N."]
+}

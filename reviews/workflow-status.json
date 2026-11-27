@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C367",
+    "reason": "C367 N=3 interval complete: live palace mask exit-go, fault/retry, CLI and maintained P251 return accepted PORT_ONLY. Decision requested.",
+    "agent_id": null
+  }
 }
