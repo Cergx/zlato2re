@@ -89,5 +89,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C362",
+    "reason": "C362 r8 partial: only child localized-row text selection remains UNBOUND; manager +0x8C=gv_is_multiplayer branch CLOSED with single-player control. Decision requested (closure/successor or bounded text route).",
+    "agent_id": null
+  }
 }

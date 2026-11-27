@@ -120,3 +120,24 @@ graphical acceptance was attempted. Evidence:
 `evidence/product-iteration-2261.json`, validator failures 0. Request a
 strategist decision on the remaining joins or honest closure.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2262, "iteration_id": "Iteration2262", "cycle_id": "RE-C362", "started_utc": "2026-11-27T07:23:29.453760+00:00"} -->
+
+<!-- re-report {"iteration": 2262, "iteration_id": "Iteration2262", "cycle_id": "RE-C362", "outcome": "partial", "body_sha256": "055086cd4b6ba82d5eeb4f8d9a5d7a25cc29b850db79765bad1f2a57d365e701"} -->
+# RE-C362 r8 — research-only partial, stop before install
+
+The bounded call-graph batch did not authorize installation. Closed joins:
+root selector allocation (0xff-count/0x1ff-count), ordered subordinate
+record copy and child-count increment, no direct diary-bitmap write in the
+decoded append range with bounded callees, and manager +0x8C branch
+semantics (`gv_is_multiplayer`: 0 single-player city/tab1, nonzero
+multiplayer storyline/tab0). The ordinary C361 single-player route is the
+zero-branch control.
+
+Only child localized-row text selection remains UNBOUND; actual native P551
+invocation was not observed. Per r8 plan, stop before install and request a
+strategist decision; recommend honest partial closure with a successor at
+8/10 starts. No quest registration, schema24 v2, native execution or
+graphical acceptance was attempted. Evidence: `evidence/product-iteration-2262.json`,
+validator failures 0.
+<!-- /re-report -->

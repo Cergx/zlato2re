@@ -1,0 +1,22 @@
+{
+ "iteration": 2262,
+ "cycle_id": "RE-C362",
+ "revision": 8,
+ "recorded_utc": "2026-11-27T07:30:00Z",
+ "state_integrity": {"recorded_at_iteration": 2262},
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "outcome": "R8 bounded call-graph closure did not authorize installation. Retained Server rdata binds constructor name VA 0x1408C9E4 as gv_is_multiplayer, so the 0x14059f8c branch on manager DAT_1407FC0C+0x8C is multiplayer-mode selection; the ordinary C361 single-player route is the zero-branch control. Only child localized-row text selection remains UNBOUND. No quest install, schema24 v2, native execution or graphical acceptance.",
+ "product_change": false,
+ "inputs": {
+  "review_transition": {"path": "reviews/transitions/RE-C362-r7-to-r8.json", "sha256": "e93f758020cb2ea4ce74bd0e097cba57dfb0bdd29e47c70aa86a2051c212fe06"},
+  "corrected_r7_evidence": {"path": "evidence/product-iteration-2261.json", "sha256": "50cdd3bf85f1f517ab164f0c6bbf0ba007f0770251313c6c7d72cb0f8f2f5106"},
+  "p551_branch": {"path": "evidence/native-server-14071c21-rdata-20260916.txt", "sha256": "1904d0114ccee59ed89b9b2a04c41818ac58323ff0623664551a8a7dd6c2b283"}
+ },
+ "findings": {
+  "closed": "root selector 0xff-count/0x1ff-count; ordered subordinate 0x58 copy and child-count increment; no direct diary-bitmap write in decoded append range with bounded callees; manager +0x8C is gv_is_multiplayer with single-player zero-branch control.",
+  "unbound": "child localized-row text selection for key221; native P551 invocation remains unproven but the manager mode branch is bound.",
+  "decision": "Per r8 plan, stop before installation and request strategist closure decision; cycle at 8/10 starts."
+ },
+ "tests": {"evidence_validation": "python tools/validate_evidence.py failures: 0", "product_tests": "not applicable; no product change"},
+ "limits": ["Static read-only RE and retained evidence only. No native/captured parity, quest install or graphical acceptance. Optimization UNMEASURED."]
+}
