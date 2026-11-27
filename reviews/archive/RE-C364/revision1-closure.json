@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C364",
+  "revision": 1,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 2,
+  "baseline_iteration": 2266,
+  "old_review_baseline": 2266,
+  "old_review_budget": 3,
+  "review_baseline": 2267,
+  "review_budget": 3,
+  "iteration_range": [2267, 2267],
+  "interval_iterations": [2267],
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2267],
+  "outcomes": {"2267": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R1 distinguished the creator's two containers and loops but could not identify P55 merchant stock by that route. Trace the selected Client entry to its writer and distinguish the reached mode1 actor pair from the separate SEF person-record loader before generating or displaying one sourced record. Preserve the original outcome and all accounting.",
+  "review_path": "reviews/review-RE-C364-r1.md",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C364/task-plan-r1.md", "sha256": "abd24c5b1dd9772b2518ee05a1fa9b730039ff94bae16eb137cb556857c88c9d"},
+    {"kind": "reports", "path": "reviews/archive/RE-C364/iteration-reports-r1.md", "sha256": "3cf837ad9f1ef344c6617751c451d46151333fe63608e8f0092e285ad43676bc"}
+  ]
+}

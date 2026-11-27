@@ -1,5 +1,5 @@
-<!-- re-plan {"cycle_id":"RE-C364","revision":1,"status":"active","type":"P55 merchant-stock producer and visible generated-quantity preview","global_milestone":"G3","baseline_iteration":2266,"review_baseline":2266,"N":3,"latest_review":"reviews/review-RE-C363-r4.md"} -->
-# RE-C364 r1 — Produce one source-backed P55 merchant stock record
+<!-- re-plan {"cycle_id":"RE-C364","revision":2,"status":"active","type":"P55 merchant-stock producer and visible generated-quantity preview","global_milestone":"G3","baseline_iteration":2266,"review_baseline":2267,"N":3,"latest_review":"reviews/review-RE-C364-r1.md"} -->
+# RE-C364 r2 — Trace P55's selected stock writer, then show one generated row
 
 ## Outcome and accounting
 Turn the existing reachable P55 offer into one visible, source-generated
@@ -13,10 +13,10 @@ RE-C363 is CLOSED PARTIAL at 4/10 (2263–2266). Its selector-0x0e path is a
 CLOSED PARTIAL; C361 repayment/schema24 v1 continuity remains accepted.
 Neither closed cycle's unused ceiling starts transfer.
 
-Cycle baseline2266; review baseline2266; N3, interval0/3, cycle0/10.
-Next2267; review by2269/before2270. After verified transition activation,
-one acknowledged C363 reporter and live STOP/owner/workflow gates, record
-`python tools/re_workflow.py begin --iteration 2267` before substantive work.
+Cycle baseline2266; review baseline2267; N3, interval0/3, cycle1/10.
+Start/report2267 stays partial/research-only. Next2268; review by2270/before2271.
+After verified specialist execution, revision application, and live STOP/owner/workflow
+gates, record `python tools/re_workflow.py begin --iteration 2268` before substantive work.
 N3 is a maximum, not a quota.
 
 ## Closed inputs and first missing join
@@ -26,37 +26,48 @@ offered reply4293 and SEF `inv009_armor_trader` (417 resource rows). Products
 `0x140484C8` adds to its second resolved container and removes from its first.
 The reached selector-0x0e subtype1 path carries money only and no item key.
 
-Product800 binds mode0 `.inv` restore over actor+0xC/+0x10; product921 binds
-the fresh-Hero producer and the existing single-row money loader. Product2263
-retains creator `0x14018D19` calling dual routine `0x1404B1C0` with actor
-handles, but the authoritative P55 mode1 stock/personal role names and one
-generated row/quantity are not joined. Client panel+0x190 and container row
-maps are statically bound by C352. Item price and the item-side trade action
-remain separate later dependencies.
+Product800 binds mode0 `.inv` restore; 2267 binds creator `0x14018D19` to two
+separate actor `+0xC/+0x10` IDs and distinguishes the raw and scaled loops in
+`0x1404B1C0`. Their roles and P55 reachability are unbound. Products1832/1833
+give a distinct person-record `0x14023AA0 → 0x140489EC → +0x10` numeric-ID
+route, not proof that this is the same object or path. Products921/922 bind
+the fresh-Hero loader, five row columns and a fixed-quantity control.
+Products2240/2241 locate Client `+0x190` selection/row reads; the selected-entry
+and resolved collection/registry writers remain unjoined. Product890 is the
+carried-item traversal control. Item price and item-side action are out of scope.
 
 ## Dependent route
-1. **2267 — owner/quantity source gate.** Reuse products1138/883/786/800/921/
-   1821/1826/2240/2241 and the retained C363 probes; validate current
-   authoritative bytes before claims. Decode only the reached creator/dual
-   routine/loader bodies needed to name P55 actor+0xC and+0x10 as trade-stock
-   versus personal containers. Bind SEF `inv009_armor_trader` to the mode1
-   trade-stock side and to Client panel+0x190/container maps. Recover the
-   `.inv` row/loader mapping and select one actual row with a source-supported
-   positive deterministic quantity under documented world-level and RNG-seed
-   gates. Reuse `replay/inventory.py` `NativeRandom32`/`parse_inv` and
-   `replay/item_catalog.py`; the existing Hero money row is the positive
-   control. Wrong/missing item, failed level gate and zero/nonpositive quantity
-   are matched contrasts. Do not infer price from numeric tuple ratios or use
-   a preview ordinal/hardcoded amount. If owner role or quantity remains open,
-   retain the first missing edge, implement nothing and request early review.
-2. **2268 — smallest producer and visible consumer.** Implement only the
-   selected merchant record through existing inventory and placed-preview
-   paths. The ordinary P55 preview shows its exact technical item, resolved
-   reference, positive quantity and source provenance. All unselected rows
+1. **2268 — selected P55 writer and one quantity.** Start at Client
+   `0x1203D774–0x1203D7AA`: trace the base and the same entry's `+0xC`
+   (person ID) and `+0x10` (container selector) to their actual writer and
+   reached provider/decoder. Join the P55 identity to the Server origin and
+   the same selector through panel `+0x190`, `0x120A4B24` and `0x1206FBC0`
+   to the descriptor population and active registry writer for that row.
+   Use the carried/personal path as a matched control and a distinct or
+   invalid selector as a contrast. Prove which of the two mode1 containers
+   is stock and which is personal by actual use; do not identify them by
+   matching offsets or a container flag. The distinct person-record loader
+   is a competing source to discriminate, not a substitute mode1 acceptance.
+   Reuse products1832/1833/890/922/2240/2241/2267 and validate authoritative
+   bytes. No fresh allocator, literal, interface or generic reader census.
+   If the selected writer/origin chain is exhausted without a join or refutes
+   the mode1 premise, record the precise boundary and review without code.
+   On a positive join, prove one actual `inv009_armor_trader` row/ref and its
+   positive quantity through native world, level-offset, chance, draw order,
+   quantity and applicable cap/merge gates. Reuse `parse_inv` from
+   `replay/inv_reader.py`, `NativeRandom32` from `replay/inventory.py` and the
+   existing item catalog; Hero money is the control, not the P55 algorithm.
+   Name loader-entry world and seed. Do not reseed mid-table or infer a
+   range algorithm or value from tuple ratios. Retain wrong/missing item,
+   rejected level/RNG and zero/nonpositive contrasts.
+2. **2269 — smallest producer and visible consumer.** Only after the complete
+   source gate, implement the selected merchant record through existing
+   inventory and placed-preview paths. The ordinary P55 preview shows its
+   exact technical item, resolved reference, positive quantity and source provenance. All unselected rows
    remain resource-only; no synthetic stock quantities, quote, Buy/Sell
    control, funds mutation or item transfer. Preserve owner/money/ledger/
    ordered requests and the existing paging/detail behavior.
-3. **2269 — intended-consumer proof or focused repair only.** From ordinary
+3. **2270 — intended-consumer proof or focused repair only.** From ordinary
    reachable P55, verify page11654→4293 publishes the same generated record in
    the real terminal and existing graphical preview. Close/dismiss/reopen
    without duplication. Restart/load behavior must be deterministic or
@@ -87,13 +98,13 @@ claim. The 417-row resource preview is not transaction acceptance. Protected
 inputs remain immutable; configured legacy remains read-only; runtime effects
 stay under the operator envelope and `runtime/disposable/work` rules.
 
-Review at N, achieved scope, material owner/producer invalidation, necessary
-protected-file change or repeated equivalent failure without a useful
-in-plan alternative. If2267 leaves the owner/quantity gate open, do not spend
-2268 on a standalone callee dump. No user prerequisite; UA-C023-ATTACH remains
-optional/deferred; UA-OMO-VERSION fulfilled. Optimization UNMEASURED.
+Review at N, achieved scope, material writer/origin invalidation, necessary
+protected-file change or repeated equivalent failure without a useful in-plan
+alternative. Do not dispatch over a local query error. A bounded source route
+that ends without the writer/producer join does not authorize an isolated callee
+dump or product code. No user prerequisite; UA-C023-ATTACH remains optional/deferred;
+UA-OMO-VERSION fulfilled. Optimization UNMEASURED.
 
-Latest review: `reviews/review-RE-C363-r4.md`. Default verifies the specialist
-bridge and `reviews/transitions/RE-C363-to-RE-C364.json`, aligns factual
-STATE/NEXT, then applies closed-cycle `activate`. One C363 reporter is required
-before substantive C364 work.
+Latest review: `reviews/review-RE-C364-r1.md`. Default verifies the bridge and
+`reviews/transitions/RE-C364-r1-to-r2.json`, aligns factual STATE/NEXT and applies
+`revise`; no `activate`, REPORTS reset or reporter. The r1 report remains verbatim.

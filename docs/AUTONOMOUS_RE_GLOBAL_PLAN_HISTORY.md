@@ -1,3 +1,24 @@
+# 2026-11-27 — RE-C364 r1 early review; revised in-cycle to r2
+
+Start/report2267 remains partial research-only (1/10). Baseline2266
+preserved; r2 review baseline2267, N3, next2268, review by2270. No cycle
+closure, REPORTS reset or reporter. No product or gameplay change.
+Ordinary P55 page11654/reply4293 still opens the PORT_ONLY 417-row resource
+preview, not stock. No native P55 panel, inventory mutation or purchase.
+
+2267 binds distinct actor `+0xC/+0x10` manager IDs and mode1 generation
+loops with raw vs scaled bounds, not stock/personal roles. Products1832/1833
+describe the separate SEF person-record loader at `0x14023AA0 → 0x140489EC`.
+R2 starts at Client selected-entry `+0xC/+0x10`/panel `+0x190` and traces to
+the matching writer/registry and authoritative P55 Server origin. Require
+the original mode1 role and generated-row/quantity joins before visible
+terminal/graphical integration; no additional standalone callee or allocator
+scan. Optimization UNMEASURED. G3 remains PARTIAL.
+
+Review `reviews/review-RE-C364-r1.md`; revision disposition
+`reviews/archive/RE-C364/revision1-closure.json`; apply
+`reviews/transitions/RE-C364-r1-to-r2.json` through `verify-revision` / `revise`.
+
 # 2026-11-27 — RE-C363 final r4 review; CLOSED PARTIAL, C364 selected
 
 Four partial research-only starts/reports2263–2266, cycle4/10; final interval

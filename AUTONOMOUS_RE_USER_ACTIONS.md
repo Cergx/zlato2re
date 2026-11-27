@@ -2,15 +2,12 @@
 
 Сейчас помощь пользователя не требуется.
 
-**C364 r1/G3/N3 — текущая задача:** один реальный generated stock record для
-P55 через обычный terminal/graphical preview. C363 закрыт PARTIAL (2263–2266,
-4/10): selector`0x0e` переносит только `MON_1_0_1`, покупка не доказана.
-Связать mode1 stock/personal owner роли и один deterministic row/quantity из
-`inv009_armor_trader`; показать точный item/reference/quantity без цены,
-Buy/Sell, debit или item transfer. Если owner/quantity source gate останется
-открытым — код не писать и завершить interval review. Preview417 остаётся
-resource-only; C352/C362 CLOSED PARTIAL. Native/captured parity, общий commerce
-и schema expansion не входят.
+**C364 r2/G3/N3 — текущая задача:** проследить, кто записывает выбранный
+контейнер P55 в клиентской панели, и отличить путь mode1 от отдельного
+загрузчика записи персонажа. Исследование2267 учтено (1/10); цикл не закрыт.
+Только после подтверждения источника показать один предмет и его количество
+в обычном терминале и графическом окне. Сейчас видны 417 строк ресурса,
+не склад. Цены, покупки, списание средств и перенос предметов не входят.
 
 **C362 закрыт PARTIAL (PORT_ONLY, 2255–2262).** Child localized text key221 и
 реальный native P551 invocation остаются UNBOUND; долг не установлен.
