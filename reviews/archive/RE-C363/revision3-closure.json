@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C363",
+  "revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 4,
+  "baseline_iteration": 2262,
+  "old_review_baseline": 2264,
+  "old_review_budget": 3,
+  "review_baseline": 2265,
+  "review_budget": 2,
+  "iteration_range": [2263, 2265],
+  "interval_iterations": [2265],
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [2263, 2264, 2265],
+  "outcomes": {"2263": "partial", "2264": "partial", "2265": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R3 proved the MON_1_0_1 key and helper A zero guard but did not finish helper B or the required Client quote/P55 identity joins; the retained probe stops at 0x1404CBBE. Preserve the same purchase outcome and all three starts. Authorize one final two-start interval using complete-function decompilation, explicit buy-versus-transfer classification and same-start implementation only after the full source gate closes. A remaining named gap ends the purchase attempt at the next review rather than funding another standalone probe.",
+  "review_path": "reviews/review-RE-C363-r3.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C363/task-plan-r3.md",
+      "sha256": "daffaa62ad4f3d30f5ecb2deb9e895fafb44bd104ccd74241b9351ccb41e15e4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C363/iteration-reports-r3.md",
+      "sha256": "49eb51e638dd1f43fc8cac26e489fc961c2012c9ca370620ec5b7e5d35b31b88"
+    }
+  ]
+}

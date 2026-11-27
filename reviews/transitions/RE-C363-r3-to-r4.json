@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C363-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C363",
+  "next_cycle": "RE-C363",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2265,
+  "review_by_iteration": 2267,
+  "next_iteration": 2266,
+  "current_revision": 3,
+  "next_revision": 4,
+  "baseline_iteration": 2262,
+  "iteration_range": [2263, 2265],
+  "cycle_started_iterations": 3,
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [2263, 2264, 2265],
+  "review_path": "reviews/review-RE-C363-r3.md",
+  "review_sha256": "2d231fd5eebbd5f1175e840302ba2a050e677e38b552a48c5971c206ee534e1e",
+  "disposition_path": "reviews/archive/RE-C363/revision3-closure.json",
+  "disposition_sha256": "eea881ed65f6b7440b20f3a0f809981abe66f19fef3f2a40270c83ede27d15a4",
+  "next_plan_sha256": "d075d1205aec5998f22c0a95c307ab088cd5245a6d2b4f07e799f6d52c546474",
+  "global_plan_sha256": "640ed48cd9fa9b41489b3cc3440353597100b247fbf1ff304f68e8291173e51d",
+  "user_actions_sha256": "da9d5b4eceb69e38b7e51a2835f00fef4d4d5c171bb30cef6f8fd6364d65ac17",
+  "reports_sha256": "16fb8c1cd3811d2ef7fcd8ac24068ee4905cb86d51feaabf13da709e9c7aa6c0",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C363/task-plan-r3.md",
+      "sha256": "daffaa62ad4f3d30f5ecb2deb9e895fafb44bd104ccd74241b9351ccb41e15e4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C363/iteration-reports-r3.md",
+      "sha256": "49eb51e638dd1f43fc8cac26e489fc961c2012c9ca370620ec5b7e5d35b31b88"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C363/revision3-closure.json",
+      "sha256": "eea881ed65f6b7440b20f3a0f809981abe66f19fef3f2a40270c83ede27d15a4"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C363-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "471ec05a482b09b0467ed37add0032f4e0bfdd41c1ec9b91b20b9f76599ecb9d",
+  "parent_required": "Verify the specialist bridge receipt and bind its actual run ID. Run verify-revision, align factual STATE/sole NEXT, then apply revise. No closed-cycle verify-transition/activate, REPORTS reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2265, mode, STOP, owner, roles and all history/lessons. Record RE-C363 r3 partial research-only superseded by verified r4 revise_approach; cycle remains open at 3/10, review baseline2265, N2, next2266, review by2267. Replace the sole Current NEXT with: RE-C363 r4/G3/N2 — next2266, review by2267: classify selector-0x0e and close complete helper/quote/P55 mode1 owner/item/price semantics; implement in the same start only if every named join proves a purchase, then exercise one atomic ordinary P55 buy with exact owner/stock/funds refusal-retry (PORT_ONLY). Any remaining named source gap ends the purchase attempt at the next review. C352 and C362 remain CLOSED PARTIAL; C362 reporting is acknowledged."
+}
