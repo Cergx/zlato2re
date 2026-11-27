@@ -4716,6 +4716,60 @@ print('C360_PANEL_OK')
                              'a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34'
                              'ba05589d961ae48f17bda')
 
+    def test_c365_schema24_round_trip_keeps_repayment_state(self):
+        """C365: a restored schema24 session completes the nonwalking round trip."""
+        import subprocess
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            saved = os.path.join(base, 'debt-earned.json')
+            result_path = os.path.join(base, 'debt-result.json')
+            child = subprocess.run(
+                [sys.executable, os.path.join('tests', 'c361_debt_panel_child.py'),
+                 ROOT, saved, result_path],
+                cwd=ROOT, capture_output=True, text=True, timeout=300)
+            self.assertEqual(child.returncode, 0, child.stderr)
+            with open(saved, 'rb') as stream:
+                self.assertEqual(
+                    __import__('hashlib').sha256(stream.read()).hexdigest(),
+                    'a4b3372a5b58d3ef4fa8e7064ad92c1db43ab228e34'
+                    'ba05589d961ae48f17bda')
+
+            session = PlacedTerminalSession(
+                level='l10_1', target=(210, 125), allow_tk=True)
+            session.resume(saved)
+
+            def state():
+                buf = io.StringIO()
+                session.print_inspect(buf)
+                rows = json.loads(buf.getvalue())
+                return {key: rows.get(key) for key in (
+                    'current_owner', 'committed_overrides',
+                    'quest_requests', 'script_owners')}
+
+            before = state()
+            session.select_speaker_by_id('L10.P552_Debtor')
+            self.assertEqual(session.view['phrase_key'], 16934)
+            with self.assertRaises(PlacedSessionRefused):
+                session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
+            session.choose(16935)
+            self.assertIsNone(session.view)
+            session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
+            self.assertEqual((session.level, session.target), ('l10_1_4', (52, 60)))
+            session.select_speaker_by_id('L10.P551_Debted_Woman')
+            self.assertEqual(session.view['phrase_key'], 5175)
+            session.choose(8036)
+            session.travel_to('l10_2', 'tg_exit_L10_2.scr')
+            session.select_speaker_by_id('L10.P552_Debtor')
+            self.assertEqual(session.view['phrase_key'], 16934)
+            session.choose(16935)
+            session.travel_to('l10_1_4', 'tg_exit_L10_1_4.scr')
+            session.select_speaker_by_id('L10.P551_Debted_Woman')
+            self.assertEqual(session.view['phrase_key'], 5175)
+            self.assertFalse(getattr(session, 'walk_mode', False))
+            self.assertEqual(session._checkpoint_profile(), 'journey')
+            self.assertEqual(state(), before)
+
 
 
 

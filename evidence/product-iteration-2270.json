@@ -5,12 +5,12 @@
   "recorded_utc": "2026-11-27T11:50:00Z",
   "state_integrity": {"recorded_at_iteration": 2270},
   "status": "PARTIAL_RESEARCH_ONLY",
-  "outcome": "partial",
-  "observed": {
-    "existing_route": "tests/test_placed_terminal.py:4554 test_c360_journey_panel_consumes_repaid_schema24 binds the production panel's paid route: resume paid fixture, open P543, exit l10_1_4, D551 replies 8004/8008/9732/9734, Grimhild 8036, travel l10_2, P552 replies 8058/8062/8065/8068/2129.",
-    "nonwalking_gate": "replay/input_play.py:5254-5261 keeps panel-scoped nonwalking mode; 5695-5718 takes a validated exact exit without walker when the mode is set, snapshots and restores state on refusal.",
-    "focused_check": "python -m unittest tests.test_placed_terminal.PlacedTerminalTest.test_c360_journey_panel_consumes_repaid_schema24: 1 test OK in 10.698s."
+  "implementation": {
+    "test": "tests/test_placed_terminal.py::PlacedTerminalTest::test_c365_schema24_round_trip_keeps_repayment_state",
+    "route": "restored schema24 -> P552 16934/16935 -> exact SEF exit l10_1_4(52,60) -> P551 5175/8036 -> exact exit l10_2 -> P552 16934/16935 -> exact SEF exit -> P551 5175; open-page exit refusal and unchanged owner/committed/requests/script_owners asserted.",
+    "focused_check": "python -m unittest tests.test_placed_terminal.PlacedTerminalTest.test_c365_schema24_round_trip_keeps_repayment_state: 1 test OK in 18.573s",
+    "product_code_changed": false
   },
-  "first_unbound_join": "No graphical round-trip assertion yet exists from restored schema24 through Grimhild and back to Ketil without a second grant; no product code changed in this start.",
+  "first_unbound_join": "Graphical panel assertion for the same round trip and the reached preparation-fault retry remain unverified; no native/captured parity is claimed.",
   "limits": ["PORT_ONLY focused consumer check and static route binding; no native/captured parity or optimization claim."]
 }
