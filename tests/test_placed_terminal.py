@@ -4794,8 +4794,8 @@ print('C360_PANEL_OK')
             with open(result_path, 'r', encoding='utf-8') as stream:
                 result = json.load(stream)
             self.assertEqual(result['stages'], [
-                'restored-ketil', 'open-refusal', 'sef-out',
-                'grimhild-close', 'ketil-return', 'reopen'])
+                'restored-ketil', 'open-refusal', 'fault-refusal',
+                'sef-out', 'grimhild-close', 'ketil-return', 'reopen'])
             self.assertEqual(result['owner']['items'][0]['amount'], 1495)
 
 

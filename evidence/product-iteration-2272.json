@@ -1,0 +1,15 @@
+{
+  "iteration": 2272,
+  "cycle_id": "RE-C365",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T13:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2272},
+  "status": "IMPLEMENTED_LIMITED_FAULT_RETRY",
+  "outcome": "partial",
+  "implementation": {
+    "test": "tests/c365_panel_roundtrip_child.py injects one OSError into the real session travel method on the first exact SEF exit; the panel refuses without moving, retains the selected exit row and closed source frame, and the same row succeeds on retry. The graphical round trip then completes to P551 5175.",
+    "verification": "Four focused debt panel tests OK in 71.150s after the fault step."
+  },
+  "live_desktop": "Not attempted: no measured operator-away idle/foreground gate in this start, so real foreground pointer proof stays unverified rather than simulated.",
+  "limits": ["PORT_ONLY mocked-mainloop Tk child; no native/captured parity, real pointer input or optimization claim."]
+}

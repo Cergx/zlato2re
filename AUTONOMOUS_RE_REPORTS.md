@@ -22,3 +22,11 @@ RE-C365 r2 implemented the production-panel gate for restored schema24: after `s
 
 Verification: four focused debt panel tests OK in 70.852s. PORT_ONLY with mocked Tk mainloop; no native/captured parity, real pointer input or fault-retry proof yet. Review by 2272.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2272, "iteration_id": "Iteration2272", "cycle_id": "RE-C365", "started_utc": "2026-11-27T12:53:19.792721+00:00"} -->
+
+<!-- re-report {"iteration": 2272, "iteration_id": "Iteration2272", "cycle_id": "RE-C365", "outcome": "partial", "body_sha256": "dcc6d08b2d3a92bc011400cc9f666dae9f34e56eb7efdb338cac6fd052a457f1"} -->
+RE-C365 r3 added a reached destination-preparation fault to the production-panel child: one injected OSError on the exact SEF exit refuses without moving, preserves the closed source frame and selected exit row, and the same row succeeds once on retry. The complete P552/P551 nonwalking round trip then holds with unchanged owner, committed overrides, requests and script owners.
+
+Verification: four focused debt panel tests OK in 71.150s. Real foreground-gated pointer proof was not attempted without a measured operator-away idle/foreground gate; no native/captured parity is claimed. Review at N.
+<!-- /re-report -->

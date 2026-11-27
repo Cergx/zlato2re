@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C365",
+    "reason": "C365 N=3 interval complete: fault-refusal retry and mocked-panel round trip verified; real foreground pointer proof remains unverified. Decision requested.",
+    "agent_id": null
+  }
 }

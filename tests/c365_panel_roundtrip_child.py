@@ -67,6 +67,7 @@ def reply(panel, number=1):
     panel.update()
 
 
+
 def state():
     buf = io.StringIO()
     created[0].print_inspect(buf)
@@ -97,9 +98,35 @@ def fake_mainloop(root, *args, **kwargs):
     assert 'cannot travel while a page is open' in panel.journey_status.cget('text')
     reply(panel)
     assert session.view is None
+    exit_combo = None
+    for widget in all_widgets(panel):
+        if (widget.winfo_class() == 'TCombobox'
+                and any('tg_exit_L10_1_4.scr' in value
+                        for value in tuple(widget['values']))):
+            exit_combo = widget
+            break
+    assert exit_combo is not None
+    choose_combo(panel, 'L10_1_4 tg_exit_L10_1_4.scr')
+    selected_index = exit_combo.current()
+    real_travel = real_session.travel_to
+    fault = {'pending': True}
 
-    take_exit(panel, 'L10_1_4 tg_exit_L10_1_4.scr')
+    def flaky_travel(instance, *args, **kwargs):
+        if fault['pending']:
+            fault['pending'] = False
+            raise OSError('injected destination preparation failure')
+        return real_travel(instance, *args, **kwargs)
+
+    with mock.patch.object(real_session, 'travel_to', flaky_travel):
+        find_text(panel, 'Take selected exit').invoke()
+        panel.update()
+    assert session.level == 'l10_2' and session.view is None
+    assert 'refused' in panel.journey_status.cget('text')
+    assert exit_combo.current() == selected_index
+    find_text(panel, 'Take selected exit').invoke()
+    panel.update()
     assert session.level == 'l10_1_4' and session.target == (52, 60)
+
     admit(panel, 'L10.P551_Debted_Woman')
     assert session.view['phrase_key'] == 5175
     reply(panel)
@@ -115,8 +142,9 @@ def fake_mainloop(root, *args, **kwargs):
     assert not getattr(session, 'walk_mode', False)
     assert state() == before
     with open(result_path, 'w', encoding='utf-8') as stream:
-        json.dump({'stages': ['restored-ketil', 'open-refusal', 'sef-out',
-                              'grimhild-close', 'ketil-return', 'reopen'],
+        json.dump({'stages': ['restored-ketil', 'open-refusal', 'fault-refusal',
+                              'sef-out', 'grimhild-close', 'ketil-return',
+                              'reopen'],
                    'owner': before['current_owner']}, stream,
                   ensure_ascii=False)
     panel.destroy()
