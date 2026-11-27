@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C363",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2262,
+  "old_review_baseline": 2263,
+  "old_review_budget": 2,
+  "review_baseline": 2264,
+  "review_budget": 3,
+  "iteration_range": [2263, 2264],
+  "interval_iterations": [2264],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2263, 2264],
+  "outcomes": {"2263": "partial", "2264": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R2 closed the Client-host-Server transport and selector-0x0e dispatch but not purchase semantics. The first word is only a transmitted amount, actor +0x4D4/+0x4E4/+0x4E8 are not proven inventories, and helper 0x140484C8 adds before invoking the void remove primitive without a proven funds preflight. Preserve the same purchase outcome and both starts; revise to one decisive helper/owner/item/price closure batch, with implementation only after the named source gate closes.",
+  "review_path": "reviews/review-RE-C363-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C363/task-plan-r2.md",
+      "sha256": "9299c9f58135fc816de6cd780efdfa7c982cbafaabc8abca8d8c17422a117f39"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C363/iteration-reports-r2.md",
+      "sha256": "d2077d7378ed159fe68016dd16649353523ef184f484b46b7b1a41157ca3b39d"
+    }
+  ]
+}

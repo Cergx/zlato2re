@@ -1,10 +1,10 @@
-<!-- re-reports {"cycle_id":"RE-C363","revision":2,"review_baseline":2263,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C363","revision":3,"review_baseline":2264,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C363 r2/G3/N2 — Close P55 stock and selector-0x0e settlement, then buy once.
-Cycle baseline 2262; review baseline 2263; interval 0/2, cycle 1/10. Next 2264, review by 2265/before 2266.
-Start2263 remains preserved as partial/research-only. Closed C362 reports: `reviews/archive/RE-C362/iteration-reports.md`.
+RE-C363 r3/G3/N3 — Resolve selector-0x0e owner semantics and P55 mode1 stock, then buy once.
+Cycle baseline 2262; review baseline 2264; interval 0/3, cycle 2/10. Next 2265, review by 2267/before 2268.
+Starts2263 and2264 remain preserved as partial/research-only. Closed C362 reports: `reviews/archive/RE-C362/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2263, "iteration_id": "Iteration2263", "cycle_id": "RE-C363", "started_utc": "2026-11-27T08:00:17.539994+00:00"} -->
 
