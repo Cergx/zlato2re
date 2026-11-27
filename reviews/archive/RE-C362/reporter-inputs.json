@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C362",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies strategist execution and transition, aligns STATE and activates C363. Supply fresh parent-clock recorded_utc; acknowledge the verified C362 result before begin 2263.",
+  "inputs": [
+    {"path": "reviews/review-RE-C362.md", "sha256": "3bb1e8aa1244fc0cfabb0142302c79b414b0f89fb44bd13d615c69b69da268ad"},
+    {"path": "reviews/archive/RE-C362/task-plan-r8.md", "sha256": "b6e0c4286008e62a7b63fb5892819b16b0954532241afecdc4d6f20a37399b82"},
+    {"path": "reviews/archive/RE-C362/iteration-reports.md", "sha256": "a5753c3418852d09876d8c7c485a6633ddf48bfcafdcb131fc099ea1c704a89b"},
+    {"path": "reviews/archive/RE-C362/closure.json", "sha256": "41059f87e015882efc83f63857d588f6497cc0a8d321032e3ef0fafdfccc0590"},
+    {"path": "evidence/product-iteration-2262.json", "sha256": "940779240297b4a3668fddb1f6b2786848688c2b6d079b88c0e1f8034c5a2cd6"},
+    {"path": "runs/iteration2262-c362/finish-body-r8.md", "sha256": "ecf36d85544b6c3b63c42e89e4b6bba1927f1d1a475d899469735d957435c14e"},
+    {"path": "runs/iteration2262-c362/probe-city-refresh.txt", "sha256": "55c9b3f43c1f2fc86e9d41d3c7c9e59fc9ed8b2c7312d744b960ab207ddb0ea1"}
+  ],
+  "required_report_content": [
+    "C362 final r8 CLOSED PARTIAL at PORT_ONLY research scope; 2255-2262 all partial research-only, all eight counted; link the final review.",
+    "C361 graphical repayment/schema24 v1 continuity remains accepted. C362 bound debt resolvers, keys, projected fields, root selector, ordered child copy/count, root-only city refresh and gv_is_multiplayer; no installed debt row or schema24 v2.",
+    "Child localized-row text selection and actual native P551 invocation remain unbound; no quest install, native execution, graphical acceptance or new playable behavior. G4/G5 remain partial; optimization unmeasured."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C362-to-RE-C363.json"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "status": "pre_transition",
+  "transition_id": "RE-C362-to-RE-C363",
+  "closed_cycle": "RE-C362",
+  "next_cycle": "RE-C363",
+  "state_iteration": 2262,
+  "review_pending": true,
+  "source_paths": {
+    "task_plan": {"path": "AUTONOMOUS_RE_TASK_PLAN.md", "sha256": "b6e0c4286008e62a7b63fb5892819b16b0954532241afecdc4d6f20a37399b82"},
+    "reports": {"path": "AUTONOMOUS_RE_REPORTS.md", "sha256": "a5753c3418852d09876d8c7c485a6633ddf48bfcafdcb131fc099ea1c704a89b"},
+    "global_plan": {"path": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "sha256": "22b8dda7dcf0bc88322a0c05b99b2f2119c736b7a5aefc3a6f17242a407b601a"},
+    "user_actions": {"path": "AUTONOMOUS_RE_USER_ACTIONS.md", "sha256": "c96bac9b67f7d9eb694ea92522e9a102ff150241d5c4f5b2b75cb8c556486446"},
+    "history": {"path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md", "sha256": "bdd46bb48eefd2f819e643a36c718c85bbf40b1739441992ab5b71801f908a3e"},
+    "workflow_status": {"path": "reviews/workflow-status.json", "sha256": "b098131ad18b3715418393ed63bef14b1ccf258b109fb8ce852ed30ee7b5db8a"},
+    "evidence": {"path": "evidence/product-iteration-2262.json", "sha256": "940779240297b4a3668fddb1f6b2786848688c2b6d079b88c0e1f8034c5a2cd6"}
+  },
+  "archive_first": true,
+  "reports_reset_only_after_verified_archives": true,
+  "receipt_last": true,
+  "notes": "Preserve the live pending review and all eight starts. This recovery record is not an activation or reporter receipt."
+}

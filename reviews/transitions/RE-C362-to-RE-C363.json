@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C362-to-RE-C363",
+  "closed_cycle": "RE-C362",
+  "next_cycle": "RE-C363",
+  "closed_cycle_outcome": "partial",
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_review_budget": 3,
+  "baseline_iteration": 2262,
+  "review_baseline": 2262,
+  "next_iteration": 2263,
+  "review_by_iteration": 2265,
+  "closed_cycle_iteration_range": [2255, 2262],
+  "closed_cycle_counted_iterations": 8,
+  "closed_cycle_hard_max": 10,
+  "review_path": "reviews/review-RE-C362.md",
+  "review_sha256": "3bb1e8aa1244fc0cfabb0142302c79b414b0f89fb44bd13d615c69b69da268ad",
+  "next_plan_sha256": "1ab2ef6eb797cba899983c4f2637b846fa8a1898f8a3ff0e3cf434c895d17585",
+  "global_plan_sha256": "3c973697ab92b787cbcba60538dc7f08f31d47e50859fce148cfb11e28026546",
+  "user_actions_sha256": "6a75cf62a6209d78b5539687691cc628e7edc398a13cfcb09f82666d37dd1849",
+  "reports_sha256": "376ec12cf42055c825659eadda6cf052af8ed35900b5301b8c1b1c795e5efa4a",
+  "closure_path": "reviews/archive/RE-C362/closure.json",
+  "closure_sha256": "41059f87e015882efc83f63857d588f6497cc0a8d321032e3ef0fafdfccc0590",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r8.md",
+      "sha256": "b6e0c4286008e62a7b63fb5892819b16b0954532241afecdc4d6f20a37399b82"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports.md",
+      "sha256": "a5753c3418852d09876d8c7c485a6633ddf48bfcafdcb131fc099ea1c704a89b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C362/closure.json",
+      "sha256": "41059f87e015882efc83f63857d588f6497cc0a8d321032e3ef0fafdfccc0590"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "b70e9c47e4b10413550f7cf8690d06d35ab4807582344987ace2590623830f58",
+  "reporter_input_path": "reviews/archive/RE-C362/reporter-inputs.json",
+  "reporter_input_sha256": "d90e6d83dd4d45bb05ac354ab5e8d315ef7bb270042b0268e2f59f350c1730e1",
+  "recovery_path": "reviews/transitions/RE-C362-to-RE-C363.pre-transition.json",
+  "recovery_sha256": "5427cd8f4ca19ca41fbd7488fc480ea7955fe12e3bbeb2d4444139c43068ef95",
+  "report_reset": true,
+  "reporter_required": true,
+  "parent_required": "Verify the specialist bridge receipt and bind its actual run ID. Run verify-transition, align factual STATE/NEXT, then activate. Dispatch and verify one closed-C362 re-results-reporter; acknowledge before begin2263. Re-read live STOP/owner/workflow gates before substantive work.",
+  "recommended_state_alignment": "Keep Iteration: 2262, mode, STOP, owner, roles and all eight partial research-only records. Record RE-C362 CLOSED PARTIAL (PORT_ONLY research; 2255-2262; debt row not installed; reporter pending until acknowledged). Replace the sole Current NEXT with: RE-C363 r1/G3/N3 - next 2263, review by 2265: validate the legacy-led native dual-stock/quote/commit route and play one real P55 purchase through the ordinary terminal consumer with exact owner/stock/funds refusal-retry behavior (PORT_ONLY)."
+}

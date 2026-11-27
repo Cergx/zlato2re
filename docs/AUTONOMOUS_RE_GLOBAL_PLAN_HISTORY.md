@@ -1,3 +1,40 @@
+# 2026-11-27 — RE-C362 final r8 review; CLOSED PARTIAL, C363 selected
+
+Eight partial research-only starts/reports2255–2262, cycle8/10; final interval
+1/3. No product change, installed debt row, schema24 v2, native execution or
+graphical acceptance. Evidence2262 SHA
+940779240297b4a3668fddb1f6b2786848688c2b6d079b88c0e1f8034c5a2cd6 is
+authoritative; validator reported 0 failures. C361's graphical repayment and
+schema24 v1 Save/resume remain accepted PORT_ONLY behavior.
+
+R8 closed root selector0xff-count/0x1ff-count, ordered subordinate copy/count,
+the bounded no-direct-bitmap-write append range, root-only city refresh
+0x1207fa41–0x1207fabf and manager DAT_1407FC0C+0x8C=gv_is_multiplayer with
+C361 zero-branch control. City refresh skips +0x0C!=0 children. Child
+localized-row text selection for key221 and actual native P551 invocation
+remain UNBOUND. Probe SHA55c9b3f43c1f2fc86e9d41d3c7c9e59fc9ed8b2c7312d744b960ab207ddb0ea1.
+
+Eight starts show fragmented acquisition. No new concrete child-text source
+was identified, so a ninth callee/row-builder probe is not authorized. Close
+honestly under the r8 stop condition; preserve every start/report and both
+remaining ceiling starts as cycle history, not transferable budget.
+
+C363 r1/G3/N3 selects one real P55 purchase through the ordinary terminal.
+The materially new route is the configured read-only legacy tree's concrete
+dual-stock generator lead0x1404B1C0, existing0x140489EC, Client valuation
+0x1206e8d0..0x1206ec5c and quote/balance commit0x1206dbb0..0x1206dcd6/action0x0e.
+These leads require current authoritative validation. Iteration2263 binds and
+implements the smallest actual merchant stock/quote producer;2264 adds one
+atomic ordinary buy boundary;2265 plays P55 11654→4293 and verifies exact
+debit, one-unit transfer, stock refresh and insufficient-funds refusal/retry.
+C352 remains CLOSED PARTIAL and is not promoted. PORT_ONLY one item; no
+synthetic stock, generalized commerce, native/captured parity or schema
+expansion. Review by2265/before2266. Optimization UNMEASURED; G3/G4/G5 remain
+PARTIAL; no user prerequisite. Review `reviews/review-RE-C362.md`; transition
+receipt `reviews/transitions/RE-C362-to-RE-C363.json`.
+
+
+
 # 2026-11-27 — RE-C362 r7 early review; r8 revise_approach, cycle open
 
 Seven partial research-only starts/reports2255–2261, cycle7/10; new review

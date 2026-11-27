@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C362",
+  "final_revision": 8,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2254,
+  "review_baseline": 2261,
+  "review_budget": 3,
+  "iteration_range": [2255, 2262],
+  "counted_iterations": 8,
+  "cycle_started_iteration_ids": [2255, 2256, 2257, 2258, 2259, 2260, 2261, 2262],
+  "final_interval_iteration_ids": [2262],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 2,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "late_begin_disclosed": [],
+  "outcomes": {
+    "2255": "partial",
+    "2256": "partial",
+    "2257": "partial",
+    "2258": "partial",
+    "2259": "partial",
+    "2260": "partial",
+    "2261": "partial",
+    "2262": "partial"
+  },
+  "outcome": "PARTIAL PORT_ONLY research: debt resolver providers, key220/key221/city key0, projected record fields, root selector allocation, ordered child copy/count, root-only city refresh and gv_is_multiplayer branch were bound. Child localized-row text selection and actual native P551 invocation remain unbound; no quest install, schema24 v2, native execution or graphical acceptance.",
+  "criteria": {
+    "1": "Unmet: no source-supported installed L10_money root/child projection or visible packaged debt row.",
+    "2": "Unmet: no schema24 v2 writer/reader or restored installed quest state.",
+    "3": "Unmet: no ordinary graphical Journal/Save/distinct-resume/held-Load acceptance for an installed debt quest.",
+    "4": "Met as research boundary: r8 stopped before product installation rather than fabricating a selector, row or native invocation."
+  },
+  "limits": "C361's earned repayment and schema24 v1 continuity remain accepted PORT_ONLY behavior. C362 adds no playable quest effect. No native/captured parity, full 0x58-byte record or command0x16 clone, general RS_QuestEnable, quest VM, completion/ending, report-back, commerce or whole-game completion. Optimization UNMEASURED.",
+  "corrections": "Evidence2262 is authoritative over immutable finish wording. The manager +0x8C branch is gv_is_multiplayer with C361 zero-branch control; it is not clock state. City refresh 0x1207fa41-0x1207fabf skips +0x0C!=0 child records and does not select key221 text. Earlier r5/r6/r7 unbound-branch wording is historical and superseded only by this final review.",
+  "review_path": "reviews/review-RE-C362.md",
+  "review_sha256": "3bb1e8aa1244fc0cfabb0142302c79b414b0f89fb44bd13d615c69b69da268ad",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r8.md",
+      "sha256": "b6e0c4286008e62a7b63fb5892819b16b0954532241afecdc4d6f20a37399b82"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports.md",
+      "sha256": "a5753c3418852d09876d8c7c485a6633ddf48bfcafdcb131fc099ea1c704a89b"
+    }
+  ],
+  "successor": {
+    "cycle_id": "RE-C363",
+    "revision": 1,
+    "baseline_iteration": 2262,
+    "N": 3,
+    "type": "One source-bound P55 purchase through the ordinary terminal consumer",
+    "global_milestone": "G3"
+  }
+}

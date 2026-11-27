@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C362",
+  "active_cycle": "RE-C363",
   "last_transition": {
-    "id": "RE-C362-r7-to-r8",
-    "receipt": "reviews/transitions/RE-C362-r7-to-r8.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C362-to-RE-C363",
+    "receipt": "reviews/transitions/RE-C362-to-RE-C363.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -43,7 +41,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C362",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C362-to-RE-C363.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C180",
@@ -89,10 +94,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C362",
-    "reason": "C362 r8 partial: only child localized-row text selection remains UNBOUND; manager +0x8C=gv_is_multiplayer branch CLOSED with single-player control. Decision requested (closure/successor or bounded text route).",
-    "agent_id": null
-  }
+  "review": null
 }

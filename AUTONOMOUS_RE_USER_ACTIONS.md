@@ -2,21 +2,21 @@
 
 Сейчас помощь пользователя не требуется.
 
-**C361 (PORT_ONLY Journey) завершён.** Графическая панель зарабатывает и
-закрывает repayment с обычного незагруженного сеанса: P543 → D551 → P552,
-монеты 1000→995→1495, затем точный schema24 Save и восстановление без
-повторного начисления.
-**C362 r8 (PORT_ONLY Journey): долг ещё не установлен.** Root selector и
-ordered root-then-child copy/count уже доказаны. В r7 диапазон
-`0x12080866–0x120808d5` не содержит прямого bitmap write, но side effects
-`0x120c4dfc`/`0x1209b840`, child membership/text и ветка P551 через
-`DAT_1407FC0C+0x8C` остаются недоказанными. Финальный интервал r8/N3:
-2262 закрывает оба join одним bounded call-graph batch и только при успехе
-сразу устанавливает точную проекцию долга и schema24 v2; 2263 проверяет
-`Долги` и описание Grimhild в журнале, Save и distinct/held resume без
-повторного начисления. 2264 — только repair/reverification. Слепой native
-P551 run, synthetic selector и decoder-only этап запрещены. Сейчас помощь
-пользователя не требуется.
+**C362 закрыт PARTIAL (PORT_ONLY, 2255–2262).** Запрошенный долг не установлен:
+закрыты resolver/key220/key221/city key0, root selector, ordered child
+copy/count, root-only city refresh и ветка `gv_is_multiplayer`. Выбор
+локализованного текста child key221 и реальный native P551 invocation остаются
+UNBOUND. Девятый probing того же child-text маршрута не авторизован; никаких
+synthetic selector/row, schema24 v2 или новой gameplay нет. C361 repayment и
+schema24 v1 Save/resume остаются принятыми PORT_ONLY.
+
+**C363 r1/G3/N3 — следующая задача:** одна реальная покупка у P55 через обычный
+terminal. Сначала проверить конкретный legacy-led native маршрут dual-stock
+`0x1404B1C0`, valuation `0x1206e8d0..0x1206ec5c` и commit
+`0x1206dbb0..0x1206dcd6`/action`0x0e`; затем купить один сгенерированный item
+с точным debit/transfer/stock refresh и reached insufficient-funds
+refusal/identical retry. C352 остаётся CLOSED PARTIAL; preview не считается
+покупкой. Native/captured parity, общий commerce и schema expansion не входят.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 
