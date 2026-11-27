@@ -17,3 +17,11 @@ The active plan explicitly forbids substituting name-based behavior. Therefore n
 <!-- /re-report -->
 
 <!-- re-start {"iteration": 2256, "iteration_id": "Iteration2256", "cycle_id": "RE-C362", "started_utc": "2026-11-27T06:09:53.929252+00:00"} -->
+
+<!-- re-report {"iteration": 2256, "iteration_id": "Iteration2256", "cycle_id": "RE-C362", "outcome": "partial", "body_sha256": "e9f039f48b913aa76a5e832a20d74e187564a691033b836741382384280e67b5"} -->
+C362 r2 research-only/partial (PORT_ONLY). Statically bound both resolver providers of RS_QuestEnable from the authoritative GoldenLand.exe (SHA `7854019e...`). The API table base 0x46C200 receives single_quest_tech provider at +0x40 (global 0x46C344) and cities_tech provider at +0x4C (global 0x46C338). `hvarung` is the first row of `sdb\diary\cities_tech.sdb` (SHA `481f638d...`) with numeric key 0 after XOR 0xAA decoding; positive control `som` is key 10 in the same table and is used as the second argument in authored l89 `RS_QuestEnable('starosta','som')`. `walk_sdb_auto` misclassified this payload as plaintext; the absence of the SDB magic and the host loader at 0x408A00 prove XOR 0xAA.
+
+Lookup contract: vtable 0x47F808 slot +0x2C = 0x408E84; hash lookup 0x4031C4 compares strings and returns the node; insertion 0x408808/0x4088BE stores the SDB key at node+4. A miss leaves the out-parameter untouched; a hit with key 0 writes 0 and returns success. Thus the second argument is a city technical name, not a quest key and not a missing value.
+
+Server-side record fields, StageEnable absent-root allocation and stack-derived visibility/selector/date words remain unproven. Per the active plan, no quest installation, journal row, schema extension or product change was made. Early review requested for the next bounded source route.
+<!-- /re-report -->

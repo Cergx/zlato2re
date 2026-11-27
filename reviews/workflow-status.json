@@ -83,5 +83,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C362",
+    "reason": "C362 r2 resolver providers are statically bound but native record/StageEnable/visibility/date contract remains unproven. Plan forbids name-based install; early decision requested for next source route.",
+    "agent_id": null
+  }
 }

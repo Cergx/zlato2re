@@ -1,0 +1,63 @@
+{
+ "bindings": {
+  "api_table": "GoldenLand.exe API table base 0x46C200 is built at 0x42C500-0x42C613; offset +0x40 receives global 0x46C348 (single_quest_tech) at 0x42C578/0x42C57D, +0x44 receives 0x46C344 (single_quest_lit), and +0x4C receives 0x46C338 (cities_tech).",
+  "hvarung": {
+   "key": 0,
+   "meaning": "cities_tech.sdb technical city name; second RS_QuestEnable argument resolves to numeric key 0",
+   "row": "hvarung"
+  },
+  "lookup_contract": "vtable 0x47F808 slot +0x2C is 0x408E84; it calls hash lookup 0x4031C4 (string compare in bucket chain) and returns [node+4], which insertion 0x408808/0x4088BE sets to the SDB numeric key. Lookup miss returns null and leaves the out-parameter untouched; a hit with key 0 returns 1 and writes 0.",
+  "positive_control": {
+   "key": 10,
+   "name": "som",
+   "source": "same cities_tech.sdb table and the authored l89 RS_QuestEnable('starosta','som') script"
+  },
+  "provider1": "0x42CF62 pushes string VA 0x485B28 (sdb\\diary\\single_quest_tech.sdb) into provider 0x46C348; 0x42CFA1 stores the provider in 0x46C348 (API+0x40). QuestCatalog independently resolves L10_money to key 220 and L10_money_1 to key 221. 0x46C344 is the following single_quest_lit provider at API+0x44.",
+  "provider2": "0x42D08E pushes string VA 0x485BA0 (sdb\\diary\\cities_tech.sdb) into provider 0x46C338 (API+0x4C); the single absolute .text reference to 0x485BA0 is at 0x42D08F. This is the second RS_QuestEnable argument provider.",
+  "xor": "walk_sdb_auto picked key 0 by readability, but the SDB magic is absent and bytes decode with XOR key 0xAA; 0x408A00 applies XOR 0xAA when the loaded payload lacks the 'SDB ' magic. Forcing walk_sdb(..., 0xAA) decodes 16 city rows."
+ },
+ "corrections": {
+  "api_table_offsets": "Post-finish correction: the initial record misassigned 0x46C344 to API+0x40; the builder copies 0x46C348 to +0x40 and 0x46C344 to +0x44. The cities_tech/API+0x4C binding is unchanged."
+ },
+ "cycle_id": "RE-C362",
+ "decision_gate": "Plan step2 is not proved; no quest registration, journal row, schema extension or product code was added. Early review requested for the next bounded source route.",
+ "inputs": {
+  "cities_tech_sdb": {
+   "resource": "sdb\\diary\\cities_tech.sdb",
+   "sha256": "481f638dc1f6159bc2ffa96316885a4202d8e92a3b546f6a070eec7a3a335828"
+  },
+  "host": {
+   "path": "authoritative_zlato2/GoldenLand.exe",
+   "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+  },
+  "probe_output": {
+   "path": "runs/iteration2256-c362/probe-cities.txt",
+   "sha256": "6718f5d8ceb4aaf57179f5ccc9263562ec39986a0c236e61b6f3e534db955620"
+  },
+  "probe_script": {
+   "path": "runs/iteration2256-c362/probe_cities_provider.py",
+   "sha256": "36857cd61604d7b452908dd621afa2fb0b29828a0d458ba3e6a01903f5dadc15"
+  }
+ },
+ "iteration": 2256,
+ "limits": [
+  "Static, read-only RE of authoritative inputs. No native/captured parity, emulator execution, quest VM, installed debt registration or whole-game completion. Optimization UNMEASURED."
+ ],
+ "open_questions": [
+  "Server-side 0x14059F6C record fields and writer/reader for the two resolver results",
+  "StageEnable 0x14059030 / 0x1405A46C absent-root allocation and pending/root/child status transitions",
+  "Stack-derived visibility/selector/date words required for the localized journal projection"
+ ],
+ "outcome": "Resolver providers for both RS_QuestEnable arguments are statically bound; native visible/date fields remain unproven, so no quest install was implemented.",
+ "product_change": false,
+ "recorded_utc": "2026-11-27T06:25:00Z",
+ "revision": 2,
+ "state_integrity": {
+  "recorded_at_iteration": 2256
+ },
+ "status": "PARTIAL_RESEARCH_ONLY",
+ "tests": {
+  "evidence_validation": "python tools/validate_evidence.py failures: 0",
+  "product_tests": "not applicable; no product change"
+ }
+}
