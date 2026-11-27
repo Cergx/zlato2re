@@ -1,0 +1,14 @@
+{
+  "iteration": 2283,
+  "cycle_id": "RE-C368",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T22:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2283},
+  "status": "IMPLEMENTED_LIMITED_EXPORT_COUNT",
+  "outcome": "partial",
+  "implementation": {
+    "test": "C368 CLI test now asserts exactly four handoff publications across the earned run (palace entry, cave, road, capital) and the final closed Commander page with last_reply 7651.",
+    "verification": "Four focused tests OK in 20.844s."
+  },
+  "limits": ["PORT_ONLY terminal; no native parity, desktop input or optimization claim. Review at N."]
+}

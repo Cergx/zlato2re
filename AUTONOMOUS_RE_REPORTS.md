@@ -14,3 +14,11 @@ RE-C368 r1 applied the bounded active-mask gate to the exact road-to-capital edg
 
 Four focused tests OK in 21.738s. PORT_ONLY terminal; no native parity or desktop input.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2283, "iteration_id": "Iteration2283", "cycle_id": "RE-C368", "started_utc": "2026-11-27T22:16:55.251196+00:00"} -->
+
+<!-- re-report {"iteration": 2283, "iteration_id": "Iteration2283", "cycle_id": "RE-C368", "outcome": "partial", "body_sha256": "138ac019e5e2be41557590fb18a16fd0cec40e2d0165be9281f2995e790870ea"} -->
+RE-C368 r2 strengthened the ordinary CLI proof: exactly four handoff publications across the earned run (palace entry, cave, road, capital), with the final Commander page closed and `last_reply=7651`. Four focused tests OK in 20.844s.
+
+PORT_ONLY terminal; no native parity, desktop input or optimization claim. Review at 2284.
+<!-- /re-report -->

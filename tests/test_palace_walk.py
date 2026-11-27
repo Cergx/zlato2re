@@ -1413,6 +1413,11 @@ class TestPalaceWalk(unittest.TestCase):
                   for line in output.splitlines() if '{"identity"' in line]
         self.assertEqual(len(states), 1)
         final = states[0]
+        handoffs = [line for line in output.splitlines()
+                    if 'Exit handoff:' in line]
+        self.assertEqual(len(handoffs), 4)
+        self.assertIsNone(final['page'])
+        self.assertEqual(final['last_reply'], 7651)
         committed = final['committed_overrides']
         self.assertEqual(committed['L12_Colonel_povtor'], 1.0)
         self.assertEqual(committed['L13_female1_povtor'], 1.0)
