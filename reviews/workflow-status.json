@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C369",
+    "reason": "C369 r2 N=3 interval: schema25 post-7651 codec installed and codec tests pass; ordinary Save/Load/resume and next-reply acceptance pending. Decision requested.",
+    "agent_id": null
+  }
 }

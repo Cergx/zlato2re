@@ -1,0 +1,11 @@
+{
+  "iteration": 2290,
+  "cycle_id": "RE-C369",
+  "revision": 2,
+  "recorded_utc": "2026-11-27T23:34:00Z",
+  "state_integrity": {"recorded_at_iteration": 2290},
+  "status": "INTERVAL_COMPLETE_CODEC_ONLY",
+  "outcome": "partial",
+  "summary": "Starts 2288-2289 bound and installed the schema25 post-7651 codec: exact capital entry/walker, Colonel1/female1/L06, ordered P251 requests and paid-owner/resource fingerprints; the new test round-trips 2333 bytes and refuses a reordered pair. 3 focused tests OK in 15.922s. Ordinary Save/Load/resume and next-reply acceptance remain unimplemented. PORT_ONLY.",
+  "limits": ["No native/graphical parity, desktop input or optimization claim."]
+}

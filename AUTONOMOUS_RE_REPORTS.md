@@ -44,3 +44,9 @@ RE-C369 r2 added schema25 `calculated-placed-commander-close-request-walk-v1` in
 
 PORT_ONLY codec proof; no native parity or optimization claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2290, "iteration_id": "Iteration2290", "cycle_id": "RE-C369", "started_utc": "2026-11-27T23:31:08.188437+00:00"} -->
+
+<!-- re-report {"iteration": 2290, "iteration_id": "Iteration2290", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "d744480a33361f475cd415010b5c5cab9f22188e4e70025a55def9f2bde93f5a"} -->
+RE-C369 r2 closes the N interval with schema25 installed and tested: the earned post-7651 capital boundary round-trips to 2333 bytes, and a reordered P251 request pair is refused on decode. Three focused tests OK in 15.922s. Ordinary Save/Load/resume and the authored next-reply acceptance remain pending. PORT_ONLY; review at N.
+<!-- /re-report -->
