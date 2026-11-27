@@ -1,0 +1,18 @@
+{
+  "iteration": 2277,
+  "cycle_id": "RE-C366",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T14:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2277},
+  "status": "BLOCKED_LIVE_DESKTOP_GATE",
+  "outcome": "partial",
+  "measured_gate": {
+    "idle_ms": 85891,
+    "required_idle_ms": 120000,
+    "foreground": "Orca",
+    "decision": "refuse live map clicks/focus/capture; no input sent"
+  },
+  "closed": "Narrow actor-to-actor retarget gate is implemented in replay/input_play.py; py_compile and 2 focused journey-walk tests passed at 2276. c326 live marker test skips with and without ZLATO2RE_LIVE_DESKTOP=1 under the same safety gate.",
+  "unverified": "Exact l10_5 P756→P551 production retarget, B scheduling refusal/retry, P551 reply 568 and L13_female1_povtor=1.0; generated Tk callbacks would not count as real pointer proof.",
+  "limits": ["No native/captured parity or optimization claim."]
+}

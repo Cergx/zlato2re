@@ -14,3 +14,11 @@ RE-C366 r1 opened the narrow map-retarget gate: a MOVING actor marker click may 
 
 Verification: py_compile OK; focused tests.test_journey_walk 2 tests OK in 20.712s. The live-desktop c326 marker test skipped under the measured gate with and without the opt-in flag. No production l10_5 P756→P551 acceptance, B scheduling refusal/retry, or P551 reply 568 was proved in this start. PORT_ONLY; no native parity or real pointer input.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2277, "iteration_id": "Iteration2277", "cycle_id": "RE-C366", "started_utc": "2026-11-27T14:52:43.458495+00:00"} -->
+
+<!-- re-report {"iteration": 2277, "iteration_id": "Iteration2277", "cycle_id": "RE-C366", "outcome": "partial", "body_sha256": "bd11e3d58988c4f756a1debf28e4de1f52b0fa4a8ef5f474470fbc2af7f5ae57"} -->
+RE-C366 r2 re-measured the live-desktop gate and refused: last input idle was 85891 ms, below the required 120000 ms, and the foreground window was the operator's Orca client. No focus change, map click, key or capture was performed. The c326 live marker test also skips under the same gate with and without the opt-in flag.
+
+The narrow actor-to-actor retarget gate implemented at 2276 remains source-complete and checker-clean, but exact l10_5 P756→P551 production acceptance, B scheduling refusal/retry and reply 568 remain unverified. Generated Tk callbacks would not substitute for real pointer proof. PORT_ONLY; no native parity or whole-game completion.
+<!-- /re-report -->

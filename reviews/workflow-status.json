@@ -96,5 +96,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C366",
+    "reason": "C366 r2 live desktop gate refused again; narrow retarget gate implemented but exact l10_5 consumer proof unavailable. Decision requested.",
+    "agent_id": null
+  }
 }
