@@ -1,78 +1,77 @@
-<!-- re-plan {"cycle_id":"RE-C365","revision":3,"status":"active","type":"Schema24-restored graphical debt Journey travel continuation","global_milestone":"G4","baseline_iteration":2269,"review_baseline":2274,"N":1,"latest_review":"reviews/review-RE-C365-r2.md"} -->
-# RE-C365 r3 — Make held schema24 Load publish admission atomically
+<!-- re-plan {"cycle_id":"RE-C366","revision":1,"status":"active","type":"Retarget a moving actor approach from the current Journey map","global_milestone":"G2","baseline_iteration":2275,"review_baseline":2275,"N":3,"latest_review":"reviews/review-RE-C365.md"} -->
+# RE-C366 r1 — Redirect a moving actor approach with one map click
 
 ## Outcome and accounting
 
-Fresh argv resume and held `Load journey` already continue the earned
-nonwalking Ketil–Grimhild–Ketil Journey through production Tk callbacks.
-On held Load, the panel packs Admit after resume but before preparing the
-new frame. A preparation refusal restores state and mode but leaves the
-new button visible and unusable. Finish the original held-reader outcome
-by repairing that publication boundary. This is not a pointer-only interval.
+Let a walking Journey player change their mind en route to one speaker:
+click a different current, uniquely bound actor marker and walk straight
+into that actor's ordinary offered dialogue without pressing Stop or Go.
+`journey_marker_click` currently rejects actor-to-actor retargets before
+row matching; `journey_actor_approach` already passes the live previous
+token to the motion publisher. Change the map action, not the path planner.
 
-Cycle baseline2269; review baseline2274; next2275; N1, review before2276.
-All five partial starts/reports2270–2274 count (5/10); no reset or reporter.
-After verified revision, STATE alignment and live STOP/owner/workflow
-gates, record `python tools/re_workflow.py begin --iteration 2275` before
-substantive work.
+Cycle/review baseline 2275; N3, first 2276, review by 2278 before 2279.
+After verifying C365 transition and acknowledged reporting, aligning
+factual STATE/NEXT and passing live STOP/owner/workflow gates, record
+`python tools/re_workflow.py begin --iteration 2276` before substantive work.
 
-## One dependent route
+## Dependent route
 
-1. Reuse the C361 earned schema24 bytes, strict reader and C365 child.
-   Start the real nonwalking `l10_2` panel without argv resume or Admit.
-   Invoke `Load journey` and trigger one candidate `ImageTk.PhotoImage`
-   refusal in `prepare_journey_panel` after the real reader adopted the
-   document. Observe the pre-fix dangling control. Do not replace
-   `resume` or the panel with a stub.
-2. Make Load publish the nonwalking mode, usable Admit and prepared
-   frame together with the restored session. No visible change on
-   refusal other than its status. Reuse the existing button, travel
-   carrier and load path; preserve fresh startup, unloaded debt play
-   and walking-profile refusal. No codec changes.
-3. Replace the C365 Take wrapper that raises after `travel_to` with a
-   one-shot fault at the actual photo preparation, conditioned on
-   the adopted outbound `l10_1_4` arrival. Retain direct source frame
-   and selection observations. Use the same held panel through both
-   retry boundaries and the ordinary authored play after them.
+1. Reuse C331/C332's earned Commander reward and exact packaged
+   `l10_1 → l10_5` Take into `L10_5_e_L10_1`; no manual coordinate or owner
+   injection. Bind two current unique packaged actor rows to markers and
+   real walk plans. Use `L0.P756_killer2 (74,104)` as the candidate first
+   actor and the played `L10.P551_Debted_Woman (43,109)` as the target.
+   A live P756 row is not a reachable walk: require an actual multi-step
+   A approach and a distinct path to P551 from its presented intermediate
+   position. If P756 is unsuitable, use another source-backed unique
+   l10_5 actor with a reached multi-step approach, or record the precise
+   blocker. Reproduce the old map refusal while A continues.
+2. Enable the narrow `MOVING actor → different current actor` map action
+   after live row revalidation. Reuse the same planner, lifecycle and
+   token-bound publisher as Go. B plans from the last presented XY, not
+   A's destination. Stage B and retire A only on accepted replacement.
+   Preserve stationary/ground behavior, right-click select-only and the
+   existing blocks on open pages, exit-motion conflicts and ambiguous or
+   stale rows. Do not restart A on a click on the same actor.
+3. Exercise the ordinary bound map click in one held production walking
+   panel and close the P551 reply. Use one reached one-shot B scheduling
+   refusal followed by the same live click, and the directly affected
+   existing ground/actor/exit checks. Local driver fixes and source
+   pivots within this target do not require review.
 
 ## Observable acceptance
 
-- Refused Load after real resume: the initially absent Admit stays
-  absent and Take is not armed; same source photo/pixels, marker/choice
-  state, selectors, session identity, owner/progress, adopted path and
-  input document bytes. Record the reached fault and no escaped Tk
-  callback error. Invoke the same Load on the same path: exactly one
-  usable Admit and the restored nonwalking scene with Take available.
-- Close Ketil P552 16934/16935. Open-page Take refuses without consuming
-  the offer or moving; close the offered reply and retain the selected
-  edge. Take `tg_exit_L10_1_4.scr` toward
-  `L10_1_4_e_L10_2(52,60,0)`; the reached photo-preparation refusal
-  retains the exact closed source frame, scene and row. Retry the same
-  Take once without selecting again. Admit P551 at `(29,40)` and consume
-  offered 8036 from 5175. Take `tg_exit_L10_2.scr` to exact
-  `L10_2_e_L10_1_4(44,154,5)` and select/Admit P552 `(247,129)`;
-  consume 16935 from 16934 without another grant.
-- Join the earned input and the observed refusal/arrival/closed progress:
-  Hero `812×1495 + 532×1`, sole P543 `MON_1_0_1=5`, Turbern=1, Kredit=3,
-  exact ordered `L10_money` requests and file bytes. No second debit,
-  grant or settlement. Keep walker-only refusals and the fresh/unloaded
-  paths with the focused C365 and directly affected checks.
+- The actual first approach advances on A's token. A reached B timer
+  registration refusal leaves A live, selected, and able to advance;
+  no B page, no unexplained position jump or lost earned progress.
+  Compare the visible selector and backing choice immediately, not
+  after further pumping. The same B click retries on the same panel
+  without Stop, another selection action or a different route.
+- After retry, B starts at the presented XY, A retires once and no
+  callback bound to A advances B or opens A's dialogue. B reaches the
+  live P551 row, offers 5077/568 and consumes 568 with
+  `L13_female1_povtor=1.0` as the authored delta; close with the earned
+  Commander scalar and exact `532×1 + 812×1000` owner retained. Named
+  conflicts leave the current movement/selection intact.
+- Exercise production Tk binding/control code; mocked callbacks or an
+  isolated planner are diagnostics, not acceptance. Generated Tk input
+  is not real pointer proof. Use the existing safe pre-spawn and window
+  gates (or a supported isolated graphical environment); no attended
+  focus/pump/capture and no waiting solely for device-input proof.
 
-## Boundaries and next review
+## Boundaries and review
 
-Calculated PORT_ONLY; no real pointer proof, native/captured admission,
-world walking, generalized SEF travel, report-back, Journal installation,
-commerce or new schema. Protected inputs and legacy stay immutable.
-Require the existing safe Tk execution envelope before spawning; use a
-supported isolated graphical route if available, never activate an
-attended desktop. No waiting or new user prerequisite for pointer proof.
-P55 stock and C362 Journal stay parked. Optimization unmeasured.
+Calculated PORT_ONLY. No new planner, global motion unlock, save schema,
+native/captured admission or parity, installed quest, commerce, or C365
+photo-proof rerun. Protected roots and legacy remain immutable. P55 stock
+and C362 Journal remain parked; optimization unmeasured.
 
-At the one-start checkpoint, review for honest closure with any remaining
-limits; no further interval just to refine samples or await pointer
-access. Earlier review only for achieved scope, material route
-invalidation, necessary protected-file change or repeated equivalent
-failure without a useful in-plan alternative; immediate safety stops hold.
+Review at N or earlier for achieved outcome, material route invalidation,
+necessary protected-file change or repeated equivalent failure with no
+useful in-plan alternative. Immediate safety stops remain. A blocked
+candidate does not license a synthetic speaker, forced desktop access or
+a test-only replacement for the actual consumer.
 
-Latest review: `reviews/review-RE-C365-r2.md`. In-cycle receipt:
-`reviews/transitions/RE-C365-r2-to-r3.json`.
+Latest review: `reviews/review-RE-C365.md`. Transition:
+`reviews/transitions/RE-C365-to-RE-C366.json`.

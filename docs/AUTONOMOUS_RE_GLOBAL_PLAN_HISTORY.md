@@ -1,3 +1,29 @@
+# 2026-11-27 — RE-C365 final r3 CLOSED PARTIAL; RE-C366 selected
+
+Cycle baseline 2269, final review baseline 2274, interval 1/1 and cycle
+6/10. Preserve all six partial starts and reports 2270–2275, without
+failed, interrupted or unfinished starts. The four unused ceiling starts
+do not transfer.
+
+Production Tk controls invoked in a mocked-mainloop child continue fresh
+and held schema24 through the exact named nonwalking Ketil–Grimhild–Ketil
+route. The held Load exception path now removes the unusable Admit widget
+when prior nonwalking mode was off; valid Load enables authored play.
+Missing-path refusal occurs before widget creation, so the test does not
+exercise the fixed leak. The post-travel wrapper supports level/row
+rollback and same-row retry, not actual photo-preparation faults or
+identical-frame retention. The desktop gate refused real pointer input.
+Five recorded focused tests OK 99.190 s; optimization unmeasured. No
+native/captured parity, new schema, report-back, installed Journal or
+commerce. G4/G5 remain PARTIAL.
+
+Successor C366 r1/G2/N3 (baseline 2275, next 2276) targets a distinct
+playable map input: redirect an active actor approach to a different
+current actor on the earned `l10_5` walking route, then play P551 5077/568.
+One C365 reporter is due after verified activation. Review:
+`reviews/review-RE-C365.md`; closure: `reviews/archive/RE-C365/closure.json`;
+transition: `reviews/transitions/RE-C365-to-RE-C366.json`.
+
 # 2026-11-27 — RE-C365 r2 interval review; revised in-cycle to r3
 
 Five partial starts/reports2270–2274 retained (5/10; final r2 interval2/2).

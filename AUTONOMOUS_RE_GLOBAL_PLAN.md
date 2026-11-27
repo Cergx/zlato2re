@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2274 — C365 revised in-cycle
+# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2275 — C365 closed; C366 selected
 
 ## Authority and read path
 
@@ -147,19 +147,25 @@ No exact entry/Server producer, named owners or positive generated row.
 The read-only 417-row preview is unchanged. No new gameplay, native/captured
 admission, graphical acceptance or commerce; optimization UNMEASURED.
 
-**Selected: C365 r3/G4/N1**, cycle baseline2269/review baseline2274,
-next2275, review before2276. Starts/reports2270–2274 remain partial (5/10).
-Fresh argv and visible held schema24 Load both play the exact nonwalking
-Ketil–Grimhild–Ketil route through invoked production Tk widgets with
-mocked mainloop, PORT_ONLY. The 2273 fault was after travel adoption but
-before actual preparation; level/row retry is observed, frame equality
-is not. Held Load packs Admit before fallible preparation and can leave
-it visible on refusal. R3 repairs that publication boundary and checks
-the reached Load/Take photo refusals and same-action retries in one route.
-Idle/foreground refused pointer input at 2274; no desktop wait or
-pointer-only interval. No new schema, report-back, installed quest,
-native/captured parity or optimization claim. G3/G4/G5 remain PARTIAL.
-Latest review: `reviews/review-RE-C365-r2.md`.
+C365 CLOSED PARTIAL final r3: six partial starts/reports 2270–2275
+(6/10, final interval 1/1). Fresh argv and held schema24 Load play the named
+nonwalking Ketil–Grimhild–Ketil round trip through invoked production Tk
+widgets (mocked mainloop), PORT_ONLY. Held Load now removes an unusable
+Admit on refusal from an unarmed panel; valid retry publishes usable Admit.
+The missing-path test fails before resume/widget creation. The Take wrapper
+proves post-adoption level/selection rollback and retry, not a reached
+photo-preparation fault or identical-frame retention. Five focused tests OK
+99.190 s; pointer gate refused without input. No native/captured parity,
+installed quest, commerce, schema expansion or optimization claim.
+
+**Selected: C366 r1/G2/N3**, baseline/review baseline 2275; next 2276,
+review by 2278. Let one different current actor marker redirect a moving
+actor approach on the calculated walking Journey. Reuse earned C331/C332
+`l10_5` arrival, verify real distinct routes, and continue through the
+placed P551 5077/568 offer. Preserve prior route on refusal and retire it
+only once on success. No new planner, generalized marker unlock or further
+C365 proof-only work. G2/G3/G4/G5 remain PARTIAL.
+Latest review: `reviews/review-RE-C365.md`.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin

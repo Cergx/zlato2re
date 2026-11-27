@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C365",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default verifies strategist execution and transition, aligns STATE and activates C366. Supply fresh parent-clock recorded_utc. Acknowledge the verified C365 block before begin 2276.",
+  "inputs": [
+    {
+      "path": "reviews/review-RE-C365.md",
+      "sha256": "b065e7c4f36fc62bf938507c20745aa552bef2cc55704889ab1d5b0f1e557064"
+    },
+    {
+      "path": "reviews/archive/RE-C365/task-plan-r3.md",
+      "sha256": "38822e427585f2d015f649bca7f27adba35201cfa3aee1571b80ad386d54bc04"
+    },
+    {
+      "path": "reviews/archive/RE-C365/iteration-reports.md",
+      "sha256": "68405da720ed8d6f4f5174a91babfdbb611bdef5099f06df513ed9f6c8b8058d"
+    },
+    {
+      "path": "reviews/archive/RE-C365/closure.json",
+      "sha256": "f062769895f5ec559bcb09c09b698a3647e9d31cc2519dcce2ad0063d3801ff1"
+    },
+    {
+      "path": "evidence/product-iteration-2273.json",
+      "sha256": "0fdc0dbc83123f918529e915210e9b9ddaacca0ddb50e1fc4b5fcd47f381a081"
+    },
+    {
+      "path": "evidence/product-iteration-2274.json",
+      "sha256": "265daf3359c61628024943c897bcd460afe3f65fd3e0b13bed55bfa9c3567731"
+    },
+    {
+      "path": "evidence/product-iteration-2275.json",
+      "sha256": "ef8e00a86d47bfb95e13173ebaa45c275a0ce9dd897710e6c53997048127cd94"
+    }
+  ],
+  "required_report_content": [
+    "C365 final r3 CLOSED PARTIAL: all six partial starts/reports 2270–2275; link the final review.",
+    "PORT_ONLY fresh argv and held schema24 Load play the exact named nonwalking Ketil–Grimhild–Ketil route via invoked production Tk widgets; sampled carried owner/progress remain and no second grant observed.",
+    "Refused held Load cleanup removes unusable Admit if present; missing-path test refuses before adoption and does not reach that leak. Valid retry publishes usable Admit. The Take wrapper proves post-adoption level/selection rollback and retry, not a photo-preparation failure or identical frames.",
+    "Five focused checks passed (99.190 s). Pointer input refused by the desktop gate; no native/captured parity, installed debt Journal, commerce or schema expansion. Optimization unmeasured.",
+    "C366 is a different map-input action: retarget one moving actor approach to another actor on the ordinary walking Journey."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C365-to-RE-C366.json"
+}

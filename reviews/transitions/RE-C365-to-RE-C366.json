@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C365-to-RE-C366",
+  "closed_cycle": "RE-C365",
+  "next_cycle": "RE-C366",
+  "closed_cycle_outcome": "partial",
+  "next_revision": 1,
+  "next_global_milestone": "G2",
+  "next_review_budget": 3,
+  "baseline_iteration": 2275,
+  "review_baseline": 2275,
+  "next_iteration": 2276,
+  "review_by_iteration": 2278,
+  "closed_cycle_iteration_range": [
+    2270,
+    2275
+  ],
+  "closed_cycle_counted_iterations": 6,
+  "closed_cycle_hard_max": 10,
+  "review_path": "reviews/review-RE-C365.md",
+  "review_sha256": "b065e7c4f36fc62bf938507c20745aa552bef2cc55704889ab1d5b0f1e557064",
+  "next_plan_sha256": "b86a41cfd8d3c4bf588c32b529c7ab6e27e94bdadb9ce7c8129272ce7d56fae3",
+  "global_plan_sha256": "3337dd478d982516c206a1455f8c0e8953426ed2e99561eccf4e52028be50c98",
+  "user_actions_sha256": "790c50100e9cfb97d2becc0a27c093ef6fdd1bd821ddb2797d6a3a6545ced251",
+  "reports_sha256": "e1d1ba81f7c55132cfb5745ba2cff5b8d0f97aa8bbb3b93749475715b6986426",
+  "closure_path": "reviews/archive/RE-C365/closure.json",
+  "closure_sha256": "f062769895f5ec559bcb09c09b698a3647e9d31cc2519dcce2ad0063d3801ff1",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C365/task-plan-r3.md",
+      "sha256": "38822e427585f2d015f649bca7f27adba35201cfa3aee1571b80ad386d54bc04"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C365/iteration-reports.md",
+      "sha256": "68405da720ed8d6f4f5174a91babfdbb611bdef5099f06df513ed9f6c8b8058d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C365/closure.json",
+      "sha256": "f062769895f5ec559bcb09c09b698a3647e9d31cc2519dcce2ad0063d3801ff1"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "06a4b3b4c8c3abd77a98ebad3e0bd270de7e9252f8cd4677d4e51ed0c3d04b92",
+  "reporter_input_path": "reviews/archive/RE-C365/reporter-inputs.json",
+  "reporter_input_sha256": "b7d12dae6fbf55fac26158f637f8028070dea25fb64da84c9a8f4fb30feed1b3",
+  "recovery_path": "reviews/transitions/RE-C365-to-RE-C366.pre-transition.json",
+  "recovery_sha256": "af48179e05e80e3725b531e9668d9a09b4c25a8ab69741ea92692e632113f2e2",
+  "report_reset": true,
+  "reporter_required": true,
+  "parent_required": "Verify the specialist bridge receipt and bind the actual run ID. Verify transition, align factual STATE, activate, then dispatch and verify one C365 reporter with fresh parent-clock recorded_utc and acknowledge before begin 2276. Re-read STOP/owner/workflow gates.",
+  "recommended_state_alignment": "Keep Iteration: 2275, mode, STOP, owner, roles, prior lessons and all six C365 starts. Record C365 final r3 CLOSED PARTIAL: fresh/held schema24 PORT_ONLY route and limited Admit cleanup; missing path refuses before the leak; Take proved level/selection rollback and retry, not actual photo failure. Pointer gate refused; no native/captured parity. Sole Current NEXT: RE-C366 r1/G2/N3 — next 2276, review by 2278: let one current actor marker redirect an active approach to a different actor, then play the placed l10_5 P551 offer (PORT_ONLY)."
+}
