@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C362",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2254,
+  "old_review_baseline": 2255,
+  "old_review_budget": 3,
+  "review_baseline": 2256,
+  "review_budget": 4,
+  "iteration_range": [2255, 2256],
+  "interval_iterations": [2256],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [2255, 2256],
+  "outcomes": {"2255": "partial", "2256": "partial"},
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "R2 proved both resolver providers and the key-0 hvarung hit, but its single-iteration native-effect gate still conflated structural writer/drain execution with proof of visible and persisted fields. Revise to close the exact consumer field map and stack-tail relevance first, use native save/runtime controls for every field that reaches the projection, and treat native-byte emulation as corroboration rather than installment authority.",
+  "review_path": "reviews/review-RE-C362-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C362/task-plan-r2.md",
+      "sha256": "d9ee8fc1c75a9f02ac780e62c73587f5a3a3d9077192560f9acde46817520daa"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C362/iteration-reports-r2.md",
+      "sha256": "b74108723857709b162533600b59523372c5804973ee5ba3e218c87ad858493b"
+    }
+  ]
+}

@@ -1,3 +1,42 @@
+# 2026-11-27 — RE-C362 r2 early review; r3 revise_approach, cycle open
+
+Two partial research-only starts/reports2255–2256, cycle2/10; new review
+baseline2256 and interval N4. No product change, installed debt row,
+checkpoint extension, native/captured parity or cycle close. The immutable
+2256 finish-body hash remains
+e9f039f48b913aa76a5e832a20d74e187564a691033b836741382384280e67b5;
+evidence/STATE retain the post-finish API+0x40/+0x44 provider correction.
+C361's graphical acquisition and schema24 v1 Save/resume remain accepted
+PORT_ONLY behavior.
+
+R2 proved both resolver providers. API+0x40 receives single_quest_tech
+provider0x46C348, API+0x44 receives single_quest_lit0x46C344, and API+0x4C
+receives cities_tech0x46C338. `hvarung` is key0 in XOR-0xAA
+cities_tech.sdb; same-table `som` key10 and authored l89 are positive
+controls. `L10_money`/`L10_money_1` remain keys220/221.
+
+R2's monolithic native-effect gate did not close the visible/persisted
+contract. StageEnable0x14059030 initializes the two keys and status zero,
+but its copied tail from record+0x0C is not initialized by that writer.
+Synthetic stack execution can corroborate structure, not authorize a row,
+selector or date. R3 first joins writer/drain, command0x16, Client tab-0
+and save readers, classifying every copied word as consumed, normalized,
+persisted or irrelevant. Root482/child483 native save/runtime controls are
+required for visible/persisted fields. The retained native-byte harness
+then corroborates the empty-manager debt transition with explicit
+allocator/map ABI boundaries; opaque stack bytes remain diagnostic only.
+
+Only an agreed proved projection may be implemented through the existing
+QuestRegistrations/DiaryRegistrations consumer, persisted as bounded
+schema24 v2 with v1 byte compatibility, and verified in ordinary C361
+graphical producer/journal/Save/distinct-resume/held-Load play. A consumed
+unbound stack field stops before install. First2257, review by2260/before
+2261. No reporter, REPORTS reset or closed-cycle activation. Review
+`reviews/review-RE-C362-r2.md`; revision receipt
+`reviews/transitions/RE-C362-r2-to-r3.json`. Optimization UNMEASURED;
+G4/G5 remain PARTIAL; no user prerequisite.
+
+
 # 2026-11-27 — RE-C362 r1 early review; r2 revise_approach, cycle open
 
 One partial research-only start/report2255, cycle1/10; new review baseline

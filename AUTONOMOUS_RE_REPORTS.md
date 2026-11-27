@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C362","revision":2,"review_baseline":2255,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C362","revision":3,"review_baseline":2256,"N":4} -->
 
 # Active autonomous RE iteration reports
 
-RE-C362 r2/G4/N3 — Bind the real debt command effect, then install and persist it.
-Cycle baseline 2254; review baseline 2255; interval 0/3, cycle 1/10. First 2256, review by 2258/before 2259.
+RE-C362 r3/G4/N4 — Close the consumed native fields, then install and persist the debt quest.
+Cycle baseline 2254; review baseline 2256; interval 0/4, cycle 2/10. First 2257, review by 2260/before 2261.
 Closed C361 reports: `reviews/archive/RE-C361/iteration-reports.md`.
 
 <!-- re-start {"iteration": 2255, "iteration_id": "Iteration2255", "cycle_id": "RE-C362", "started_utc": "2026-11-27T05:37:31.482630+00:00"} -->
