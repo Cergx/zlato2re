@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2269 — C364 closed partial; C365 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-27 — Iteration2272 — C365 revised in-cycle
 
 ## Authority and read path
 
@@ -147,14 +147,19 @@ No exact entry/Server producer, named owners or positive generated row.
 The read-only 417-row preview is unchanged. No new gameplay, native/captured
 admission, graphical acceptance or commerce; optimization UNMEASURED.
 
-**Selected: C365 r1/G4/N3**, baseline/review2269, next2270, review by2272.
-Join the exact restored schema24 graphical Journey to the existing
-nonwalking travel and speaker carrier. Close Ketil, make the packaged
-l10_2 ↔ l10_1_4 round trip, play Grimhild's generic 5175/8036 and reopen
-Ketil without a second grant. Preserve unloaded play, strict schema24,
-owner and requests; no report-back, installed quest or native parity.
-Proof is the actual restored panel, not a new save fixture or a CLI replay.
-G3/G4/G5 stay PARTIAL. Latest review: `reviews/review-RE-C364.md`.
+**Selected: C365 r2/G4/N2**, cycle baseline2269/review baseline2272,
+next2273, review by2274. Starts/reports2270–2272 remain partial (3/10).
+The fresh schema24 graphical Journey can use the exact nonwalking Ketil →
+Grimhild → Ketil route via production Tk callbacks with a mocked mainloop,
+retaining sampled owner/progress without regrant. The r1 fault fires at
+travel entry, not destination preparation; exact frame rollback and real
+foreground pointer proof remain unverified. The held `l10_2` Load restores
+the document but does not adopt the travel/admission mode and Admit control.
+R2 integrates this same-panel reader, verifies the exact route and reached
+destination-preparation retry, and preserves schema24 v1, unloaded play and
+walker refusals. No report-back, installed quest, native/captured parity
+or optimization claim. G3/G4/G5 stay PARTIAL; C365 remains open.
+Latest review: `reviews/review-RE-C365-r1.md`.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin

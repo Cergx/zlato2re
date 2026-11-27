@@ -1,3 +1,26 @@
+# 2026-11-27 — RE-C365 r1 interval review; revised in-cycle to r2
+
+Three partial starts/reports2270–2272 retained (3/10; interval3/3).
+Cycle baseline2269, r2 review baseline2272 and N2; next2273, review by2274.
+No cycle closure, REPORTS reset or reporter. The assignment and interval
+reports called later work “r2/r3”; live plan metadata was r1/G4.
+
+Fresh argv schema24 restore gains the exact nonwalking Ketil–Grimhild–Ketil
+Tk control path PORT_ONLY. The child invokes widgets with mocked mainloop;
+owner, committed overrides, request pair and script owners are stable in
+the sampled round trip. The first-call `travel_to` fault proves early
+refusal and retry, not reached destination-preparation/frame preservation.
+Four focused tests passed in 71.150 s as reported; optimization UNMEASURED.
+No new real pointer, native/captured, installed Journal or commerce proof.
+
+R2 completes the distinct missing held `l10_2` Load intake of this same
+route: the accepted strict reader must also adopt the panel mode and show
+Admit without a walker. Refused Load must not arm them. Keep fresh/unloaded
+play, and exercise the actual destination frame preparation boundary and
+same-row retry. Real foreground proof only under the existing safety gates.
+G3/G4/G5 remain PARTIAL. Review `reviews/review-RE-C365-r1.md`; revision
+receipt `reviews/transitions/RE-C365-r1-to-r2.json`.
+
 # 2026-11-27 — RE-C364 final r3 review; CLOSED PARTIAL, C365 selected
 
 Three partial/research-only starts and reports 2267–2269; cycle3/10, final

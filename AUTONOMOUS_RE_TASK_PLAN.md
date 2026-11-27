@@ -1,51 +1,57 @@
-<!-- re-plan {"cycle_id":"RE-C365","revision":1,"status":"active","type":"Schema24-restored graphical debt Journey travel continuation","global_milestone":"G4","baseline_iteration":2269,"review_baseline":2269,"N":3,"latest_review":"reviews/review-RE-C364.md"} -->
-# RE-C365 r1 — Continue the restored debt Journey past Ketil
+<!-- re-plan {"cycle_id":"RE-C365","revision":2,"status":"active","type":"Schema24-restored graphical debt Journey travel continuation","global_milestone":"G4","baseline_iteration":2269,"review_baseline":2272,"N":2,"latest_review":"reviews/review-RE-C365-r1.md"} -->
+# RE-C365 r2 — Continue the restored debt Journey after held Load
 
 ## Outcome and accounting
 
-A player who restores the earned schema24 P552 repayment can use the
-production graphical Journey to visit Grimhild and return to Ketil on the
-same nonwalking session. The current restored `l10_2` panel can play
-16934/16935 but cannot use the debt Journey's Take and Admit controls.
-This adds playable travel and speaker admission after restore, not new
-debt logic or another proof of existing persistence.
+A player who restores the earned schema24 P552 repayment can use the same
+production graphical Journey to visit Grimhild and return to Ketil without
+walking. Fresh argv resume now drives the route through invoked Tk controls.
+The ordinary held `l10_2` Load can restore repayment, but does not adopt
+the debt travel mode or publish the Admit control on a panel opened without
+it. Close that missing reader path, not a new debt or persistence feature.
 
-Baseline/review baseline2269; next2270, N3, review by2272/before2273.
-After verified C364 close/activation, one acknowledged C364 reporter, and
-live STOP/owner/workflow gates, run `python tools/re_workflow.py begin --iteration 2270`
-before substantive work. N is a maximum, not a quota.
-C364 CLOSED PARTIAL (2267–2269, 3/10); P55 stock and commerce are parked.
-C362's installed debt Journal remains unbound and out of scope.
+Cycle baseline2269; review baseline2272; next2273, N2, review by2274/before2275.
+All three partial starts/reports2270–2272 count (3/10), no reset or reporter.
+After the verified r2 revision and live STOP/owner/workflow gates, run
+`python tools/re_workflow.py begin --iteration 2273` before substantive work.
+N is a maximum, not a quota. P55 stock/commerce and the C362 debt Journal
+source gap remain parked.
 
 ## Reuse and dependent work
 
-1. Bind both route ends from C356–C358 and products2249–2251. The exact
-   `tg_exit_L10_1_4.scr` from `l10_2` leads to `L10_1_4_e_L10_2(52,60,0)`.
-   D551's packaged `L10.P551_Debted_Woman(29,40)` offers generic
-   5175/8036 on the matched repaid CLI route, not a repayment reader.
-   `tg_exit_L10_2.scr` returns to `L10_2_e_L10_1_4(44,154,5)` and
-   `L10.P552_Debtor(247,129)` can be selected from packaged placement again.
-   Reuse the earned product2254/C361 schema24 document and the strict
-   C359/C360 startup and held Load readers. Confirm the production
-   `replay/input_play.py` mode/caller boundary: restored l10_2 is rendered
-   nonwalking, but `nonwalking_debt` gates Take, selector and Admit.
-2. Join only the supported restored visit to the existing nonwalking
-   debt carrier. Reuse current exit/speaker rows, `travel_to`,
-   `SEF_ONLY_TRAVEL`, and the existing labelled SEF terminal frame and
-   normal `l10_2` frame. Keep a session-scoped mode across both levels,
-   not a current-level guess or permission minted by a failed Load.
-   Retain the ordinary unloaded debt route and existing walking and
-   Save/Load boundaries. No invented geometry, parallel travel route,
-   broadened writer or checkpoint migration.
-3. On the same production panel, play the round trip from fresh
-   `--play l10_2 --resume-checkpoint` and from an accepted held visible
-   schema24 Load. Use the focused graphical route check and, when the
-   live desktop envelope permits, actual foreground/idle-gated controls
-   and window-targeted frames. Direct session calls or fixture injection
-   do not count as intended-consumer proof. If desktop is unavailable,
-   keep that acceptance unverified rather than simulating real input.
+1. Follow C360/C361's visible held nonwalking `l10_2` reader: start before
+   repayment restore, with no debt travel mode, and Load the earned
+   product2254/C361 schema24 bytes using the existing strict codec. Repair
+   the `journey_load`/panel publication boundary for this path: accepted
+   Load exposes usable Take and Admit together with the restored state.
+   Scope the mode to the admitted session across level changes, not to the
+   current level or document type alone. Reuse the existing controls and
+   travel carrier; keep walking schema24 refusal and unloaded play intact.
+   Through the same visible Load button, a rejected file or reached
+   preparation refusal must retain source state/controls/path; retry of
+   the valid document in the same panel must work and play the route.
+2. Use the exact packaged route already joined in C356–C358 and
+   products2249–2251: `tg_exit_L10_1_4.scr` →
+   `L10_1_4_e_L10_2(52,60,0)`, P551 `(29,40)`, then `tg_exit_L10_2.scr` →
+   `L10_2_e_L10_1_4(44,154,5)` and P552 `(247,129)`. Check one reached
+   destination preparation fault after travel adoption and before new
+   frame publication, not a stubbed `travel_to` entry failure. Retain the
+   exact source photo/frame identity and selected row on refusal; clear
+   the fault and Take the same row once. Reuse the existing C365 startup
+   and focused affected checks, not an aggregate replay. Where the
+   standing desktop envelope actually passes, also drive the production
+   controls with real foreground/idle-gated input and retain target-window
+   frames. Otherwise keep pointer proof unverified; do not simulate it or
+   extend the cycle just to wait for desktop access.
 
 ## Observable acceptance
+
+- From an already-open nonwalking `l10_2` panel without debt travel controls
+  enabled, a refused Load leaves frame, selection, live owner/progress,
+  adopted path and control availability unchanged. The same panel accepts
+  the earned document through `Load journey`, shows the currently usable
+  travel/speaker controls and completes the route below. The fresh argv
+  path still completes it. No direct session calls as a substitute.
 
 - Close restored Ketil 16934/16935; select and Take the current packaged
   outbound row; see the exact SEF arrival; select/Admit Grimhild and take
@@ -75,5 +81,5 @@ invalidation, necessary protected-file change or repeated equivalent
 failure without a useful in-plan alternative. Local repairs do not
 require a review. No new user prerequisite; no optimization claim.
 
-Latest review: `reviews/review-RE-C364.md`. Transition:
-`reviews/transitions/RE-C364-to-RE-C365.json`.
+Latest review: `reviews/review-RE-C365-r1.md`. In-cycle receipt:
+`reviews/transitions/RE-C365-r1-to-r2.json`.
