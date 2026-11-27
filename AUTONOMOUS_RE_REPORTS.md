@@ -14,3 +14,11 @@ RE-C369 r1 recorded the fresh-path pre-change attempt. The ordinary --walk termi
 
 PORT_ONLY terminal; no native parity, desktop input or optimization claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2286, "iteration_id": "Iteration2286", "cycle_id": "RE-C369", "started_utc": "2026-11-27T23:10:35.315180+00:00"} -->
+
+<!-- re-report {"iteration": 2286, "iteration_id": "Iteration2286", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "a2f51f8ddbd70d4297951a5b7b0be32deda7d7b115fe23082e906ff58cdd39aa"} -->
+RE-C369 r2 bound the exact post-7651 boundary from ordinary inspect: level l10_1, entry L10_1_e_L10_5 (14,142,6), walker (2454,1186), start (2400,1125), step 12. The x/y deltas (6 and 1) are off the 12px lattice, explaining the fresh-path Save refusal. No checkpoint format or Save wiring changed.
+
+PORT_ONLY terminal; no native parity, desktop input or optimization claim.
+<!-- /re-report -->

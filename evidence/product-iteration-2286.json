@@ -1,0 +1,12 @@
+{
+  "iteration": 2286,
+  "cycle_id": "RE-C369",
+  "revision": 1,
+  "recorded_utc": "2026-11-27T23:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2286},
+  "status": "RESEARCH_ONLY_EXACT_BOUNDARY_BOUND",
+  "outcome": "partial",
+  "observation": "Ordinary --walk CLI inspect after earned Commander 7651 reports level l10_1, entry L10_1_e_L10_5 (14,142,6), walker x=2454 y=1186, start [2400,1125], step 12. Both deltas are off the 12px lattice (6 and 1), which explains the pre-change Save refusal at this exact boundary. No checkpoint format or Save wiring changed.",
+  "next": "Admit this exact post-7651 boundary through a bounded versioned profile with complete ordered-request and paid-state validators; preserve schema22/23 contracts.",
+  "limits": ["PORT_ONLY terminal; no native parity, desktop input or optimization claim."]
+}
