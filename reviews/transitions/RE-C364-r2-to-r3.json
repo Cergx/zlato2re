@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C364-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C364",
+  "next_cycle": "RE-C364",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2268,
+  "review_by_iteration": 2271,
+  "next_iteration": 2269,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2266,
+  "iteration_range": [
+    2267,
+    2268
+  ],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    2267,
+    2268
+  ],
+  "review_path": "reviews/review-RE-C364-r2.md",
+  "disposition_path": "reviews/archive/RE-C364/revision2-closure.json",
+  "recovery_path": "reviews/transitions/RE-C364-r2-to-r3.pre-revision.json",
+  "next_plan_sha256": "a8ce3f9539a263da241ea7ecfa90c7abdd22e3fa62fb45695b94a8c4583669c1",
+  "global_plan_sha256": "d1b8ba382537c75d0c13c867f1cc3c982ed4cb3eda6f7ca19ecf3d6bad97d592",
+  "user_actions_sha256": "fff5220ad62addf1bbecdc5c6bfeedb7622c8ff83ae3e3eb58c057aba3c16173",
+  "reports_sha256": "16e01d20cbbe4ba5316e97d1a8efdc3e968237f359e3bb72d4222061b385f262",
+  "review_sha256": "eddff525af3acb782a8ddf38da70bfb6afc7a59fdbc4db44689a358dfb5c16aa",
+  "disposition_sha256": "8e78be451a43053595fff6814176d60b5270525821def46e4f8b64290a5c14d4",
+  "recovery_sha256": "db462e6a154c6ff934187a6c2a9b3815315ece24c5993f5f61c3ca51366fa420",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C364/task-plan-r2.md",
+      "sha256": "02bb53b9377e5888e8481b097b64c56a0f8afd06cfc3232172c48588aa9a7887"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C364/iteration-reports-r2.md",
+      "sha256": "ef56c5371e5cd284d4468a99f5cd29bf45e5d7cac5fa12e6d309173dd19fd30c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C364/revision2-closure.json",
+      "sha256": "8e78be451a43053595fff6814176d60b5270525821def46e4f8b64290a5c14d4"
+    }
+  ],
+  "iteration2268_evidence_path": "evidence/product-iteration-2268.json",
+  "iteration2268_evidence_sha256": "fcff27edbacb97bdea8dde7239fdc3d9b19900231668563c0bd965c6dc9dcc30",
+  "parent_required": "Verify the specialist bridge and bind its actual run ID; verify-revision, align STATE and apply revise. No activation, REPORTS reset or reporter.",
+  "recommended_state_alignment": "Keep Iteration: 2268 and all history/lessons, mode, STOP, owner and roles. Record both partial starts and qualify the same-offset store attribution; they are not established writers of the selected P55 entry. Sole Current NEXT after verification and normal gates: RE-C364 r3 / G3 / N3 — next2269, review by2271: bind the indexed P55 descriptor registration at Client `0x120C6130`, distinguish the native Server loaders, and prove one generated quantity before integrating the ordinary terminal and graphical previews. No code if the source gate fails; no purchase."
+}

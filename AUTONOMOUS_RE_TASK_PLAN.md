@@ -1,5 +1,5 @@
-<!-- re-plan {"cycle_id":"RE-C364","revision":2,"status":"active","type":"P55 merchant-stock producer and visible generated-quantity preview","global_milestone":"G3","baseline_iteration":2266,"review_baseline":2267,"N":3,"latest_review":"reviews/review-RE-C364-r1.md"} -->
-# RE-C364 r2 — Trace P55's selected stock writer, then show one generated row
+<!-- re-plan {"cycle_id":"RE-C364","revision":3,"status":"active","type":"P55 merchant-stock producer and visible generated-quantity preview","global_milestone":"G3","baseline_iteration":2266,"review_baseline":2268,"N":3,"latest_review":"reviews/review-RE-C364-r2.md"} -->
+# RE-C364 r3 — Bind P55's indexed descriptor, then show one generated stock row
 
 ## Outcome and accounting
 Turn the existing reachable P55 offer into one visible, source-generated
@@ -13,10 +13,10 @@ RE-C363 is CLOSED PARTIAL at 4/10 (2263–2266). Its selector-0x0e path is a
 CLOSED PARTIAL; C361 repayment/schema24 v1 continuity remains accepted.
 Neither closed cycle's unused ceiling starts transfer.
 
-Cycle baseline2266; review baseline2267; N3, interval0/3, cycle1/10.
-Start/report2267 stays partial/research-only. Next2268; review by2270/before2271.
+Cycle baseline2266; review baseline2268; N3, interval0/3, cycle2/10.
+Starts/reports2267–2268 stay partial/research-only. Next2269; review by2271/before2272.
 After verified specialist execution, revision application, and live STOP/owner/workflow
-gates, record `python tools/re_workflow.py begin --iteration 2268` before substantive work.
+gates, record `python tools/re_workflow.py begin --iteration 2269` before substantive work.
 N3 is a maximum, not a quota.
 
 ## Closed inputs and first missing join
@@ -32,48 +32,55 @@ separate actor `+0xC/+0x10` IDs and distinguishes the raw and scaled loops in
 give a distinct person-record `0x14023AA0 → 0x140489EC → +0x10` numeric-ID
 route, not proof that this is the same object or path. Products921/922 bind
 the fresh-Hero loader, five row columns and a fixed-quantity control.
-Products2240/2241 locate Client `+0x190` selection/row reads; the selected-entry
-and resolved collection/registry writers remain unjoined. Product890 is the
-carried-item traversal control. Item price and item-side action are out of scope.
+Products2240/2241 and 2268 bind the generic selected-entry projection.
+The stores at `0x12037219` and `0x12039571` are not proof of selected-entry
+registration on `0x12110F28`. The retained Client constructor at `0x120C6870`
+installs vptr `0x121332A0` and allocates the auxiliary pointer table at `+0x3D8`.
+`evidence/native-lvl-binary-blocks.json` binds `0x120C6130` to an indexed
+registration and occupancy update with a kind4 example; P55 reachability is
+unbound. Product890 controls carried-item traversal. Product1827's trade
+request receiver is an activation lead, not stock population. Price and
+item-side action are out of scope.
 
 ## Dependent route
-1. **2268 — selected P55 writer and one quantity.** Start at Client
-   `0x1203D774–0x1203D7AA`: trace the base and the same entry's `+0xC`
-   (person ID) and `+0x10` (container selector) to their actual writer and
-   reached provider/decoder. Join the P55 identity to the Server origin and
-   the same selector through panel `+0x190`, `0x120A4B24` and `0x1206FBC0`
-   to the descriptor population and active registry writer for that row.
-   Use the carried/personal path as a matched control and a distinct or
-   invalid selector as a contrast. Prove which of the two mode1 containers
-   is stock and which is personal by actual use; do not identify them by
-   matching offsets or a container flag. The distinct person-record loader
-   is a competing source to discriminate, not a substitute mode1 acceptance.
-   Reuse products1832/1833/890/922/2240/2241/2267 and validate authoritative
-   bytes. No fresh allocator, literal, interface or generic reader census.
-   If the selected writer/origin chain is exhausted without a join or refutes
-   the mode1 premise, record the precise boundary and review without code.
-   On a positive join, prove one actual `inv009_armor_trader` row/ref and its
-   positive quantity through native world, level-offset, chance, draw order,
-   quantity and applicable cap/merge gates. Reuse `parse_inv` from
-   `replay/inv_reader.py`, `NativeRandom32` from `replay/inventory.py` and the
-   existing item catalog; Hero money is the control, not the P55 algorithm.
-   Name loader-entry world and seed. Do not reseed mid-table or infer a
-   range algorithm or value from tuple ratios. Retain wrong/missing item,
-   rejected level/RNG and zero/nonpositive contrasts.
-2. **2269 — smallest producer and visible consumer.** Only after the complete
-   source gate, implement the selected merchant record through existing
-   inventory and placed-preview paths. The ordinary P55 preview shows its
-   exact technical item, resolved reference, positive quantity and source provenance. All unselected rows
-   remain resource-only; no synthetic stock quantities, quote, Buy/Sell
-   control, funds mutation or item transfer. Preserve owner/money/ledger/
-   ordered requests and the existing paging/detail behavior.
-3. **2270 — intended-consumer proof or focused repair only.** From ordinary
-   reachable P55, verify page11654→4293 publishes the same generated record in
-   the real terminal and existing graphical preview. Close/dismiss/reopen
-   without duplication. Restart/load behavior must be deterministic or
-   explicitly refused; no new save schema. A reached source/preparation
-   refusal preserves owner/money/ledger/requests and the identical valid retry
-   succeeds once. No detached direct-call or decoder-only acceptance.
+1. **2269 — descriptor registration to one sourced quantity.** Start at
+   `0x120C6130 → 0x120C1EF8 →` factory object's vtable `+0x04`, then the
+   indexed store and occupancy update. Reuse the existing kind4 registration
+   as a shape control; confirm the kind2 (`EF_PERSON`) candidate can produce
+   the **same** receiver, occupied index and entry seen at
+   `0x1203D76B/0x1203D771/0x1203D774`; trace entry fields `+0xC/+0x10`
+   through the initializer inputs and registration caller to the provider/decoder.
+   Require an explicit P55 authored identity join, not kind alone; check
+   a rejected selector and the matched carried-item path. The `0x120C6498`
+   copy to `+0x3E8` is not the indexed registration into `+0x3D8`.
+   Join the reached Server origin and the same selector through panel
+   `+0x190`, `0x120A4B24` and `0x1206FBC0` to the actual descriptor and
+   registry entry. Distinguish the `0x14018D19 → 0x1404B1C0` mode1 actor
+   pair from the independent `0x14023AA0 → 0x140489EC` person-record
+   loader; prove stock and personal roles by use, not by matching offsets.
+   If the focused route is refuted or ends without that join, retain the
+   first missing edge and review without code. No new generic displacement,
+   allocator, interface, literal or slot census.
+   On a positive join, bind one actual `inv009_armor_trader` row/ref and
+   its positive quantity through ordered world, level-offset, chance, draw,
+   quantity and applicable cap/merge gates. Reuse `parse_inv`,
+   `NativeRandom32` and the existing item catalog; Hero money is a loader
+   control, not the P55 algorithm. Name the loader-entry world and seed; no
+   per-row reseeding or tuple-ratio inference. Include wrong/missing item,
+   rejected level/RNG and zero/nonpositive contrasts. An open source gate
+   still means no implementation.
+2. **2270 — smallest producer and visible consumer.** Only after the complete
+   source gate, integrate that single merchant record through the existing
+   inventory and placed-preview paths. The ordinary preview shows its exact
+   technical item/ref, positive quantity and provenance. All unselected rows
+   stay resource-only; preserve paging/detail, owner, money, scalars, ledger
+   and ordered requests. No quotes, Buy/Sell controls or item transfer.
+3. **2271 — intended-consumer proof or focused repair.** Actual reachable P55
+   page11654→4293 publishes the same row in ordinary terminal and graphical
+   consumers. Close/dismiss/reopen without duplication. Restart/load remains
+   deterministic or explicitly refuses; no new schema. A reached source or
+   preparation refusal preserves the declared state and the identical valid
+   retry succeeds once. No detached decoder/fixture acceptance.
 
 ## Observable acceptance
 - Source evidence names both P55 mode1 containers, identifies the trade-stock
@@ -98,13 +105,15 @@ claim. The 417-row resource preview is not transaction acceptance. Protected
 inputs remain immutable; configured legacy remains read-only; runtime effects
 stay under the operator envelope and `runtime/disposable/work` rules.
 
-Review at N, achieved scope, material writer/origin invalidation, necessary
-protected-file change or repeated equivalent failure without a useful in-plan
-alternative. Do not dispatch over a local query error. A bounded source route
-that ends without the writer/producer join does not authorize an isolated callee
-dump or product code. No user prerequisite; UA-C023-ATTACH remains optional/deferred;
-UA-OMO-VERSION fulfilled. Optimization UNMEASURED.
+Review at N, achieved scope, material source-route invalidation, necessary
+protected-file change, or repeated equivalent failure without a useful
+in-plan alternative. Do not dispatch over a local query error. If the
+indexed-registration route ends without the writer/producer join, do not
+replace it with another generic scan or install product code. No user
+prerequisite; UA-C023-ATTACH stays optional/deferred; UA-OMO-VERSION is
+fulfilled. Optimization UNMEASURED.
 
-Latest review: `reviews/review-RE-C364-r1.md`. Default verifies the bridge and
-`reviews/transitions/RE-C364-r1-to-r2.json`, aligns factual STATE/NEXT and applies
-`revise`; no `activate`, REPORTS reset or reporter. The r1 report remains verbatim.
+Latest review: `reviews/review-RE-C364-r2.md`. Default verifies the bridge and
+`reviews/transitions/RE-C364-r2-to-r3.json`, aligns factual STATE/NEXT, and
+applies `revise`; no `activate`, REPORTS reset or reporter. Both reports
+remain verbatim.

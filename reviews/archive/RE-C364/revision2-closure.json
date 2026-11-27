@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C364",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "successor_revision": 3,
+  "baseline_iteration": 2266,
+  "old_review_baseline": 2267,
+  "old_review_budget": 3,
+  "review_baseline": 2268,
+  "review_budget": 3,
+  "iteration_range": [
+    2267,
+    2268
+  ],
+  "interval_iterations": [
+    2268
+  ],
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [
+    2267,
+    2268
+  ],
+  "outcomes": {
+    "2267": "partial",
+    "2268": "partial"
+  },
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "The generic +0x3D8 stores do not register the selected entry. Reuse the prior indexed registration seam at 0x120C6130 and discriminate the P55 descriptor and actual Server producer before any preview implementation.",
+  "review_path": "reviews/review-RE-C364-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C364/task-plan-r2.md",
+      "sha256": "02bb53b9377e5888e8481b097b64c56a0f8afd06cfc3232172c48588aa9a7887"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C364/iteration-reports-r2.md",
+      "sha256": "ef56c5371e5cd284d4468a99f5cd29bf45e5d7cac5fa12e6d309173dd19fd30c"
+    }
+  ]
+}

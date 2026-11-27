@@ -1,3 +1,26 @@
+# 2026-11-27 — RE-C364 r2 early review; revised in-cycle to r3
+
+Partial/research-only starts/reports2267–2268 retained (2/10); r2
+interval1/3. Baseline2266 unchanged; r3 review baseline2268, N3, next2269,
+review by2271. No cycle closure, REPORTS reset or reporter.
+
+2268 confirms the generic Client selected-entry projection, not the P55
+producer. `0x12037219` derives its same-offset value from geometry-related
+metadata; `0x12039571` clears the slot on a receiver with vptr `0x12125D08`.
+Neither establishes insertion into the `0x12110F28` selector table. The
+retained `0x120C6130` registration provides a bounded entry-write route:
+join the exact P55 entry, occupied index and provider to the actual Server
+source, distinguish actor mode1 from the separate person-record loader,
+and prove stock vs personal roles and one positive generated quantity.
+No further generic store scan. Only then integrate one row into both regular
+previews. No product change, native/captured parity or trade transaction;
+the 417-row PORT_ONLY resource preview remains read-only. G3 PARTIAL.
+Optimization UNMEASURED.
+
+Review `reviews/review-RE-C364-r2.md`; disposition
+`reviews/archive/RE-C364/revision2-closure.json`; apply
+`reviews/transitions/RE-C364-r2-to-r3.json` with `verify-revision` / `revise`.
+
 # 2026-11-27 — RE-C364 r1 early review; revised in-cycle to r2
 
 Start/report2267 remains partial research-only (1/10). Baseline2266
