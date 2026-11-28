@@ -1,14 +1,14 @@
 # Действия пользователя
-
 Сейчас помощь пользователя не требуется.
 
-**RE-C384 r1/G5/N3 заменён ревизией, цикл открыт; выбран r2/G5/N1:**
-Schema26 для обоих закрытых post-8390 веток7634/7635, обычный paid2 Save,
-held/fresh happy-path resume и пассивное открытие Commander без повторной
-награды доказаны PORT_ONLY. Held Load передаёт сохранённую ветку как
-собственное ожидание; обычный wrong-branch отказ, полные state/file joins и
-артефакты детей отсутствуют. Start2369 связывает ожидаемую ветку, проверяет
-четыре мутации через обычный Load и сохраняет доказательства.
+**RE-C384 r3/G5/N1, цикл открыт, 4/10; r2 заменён ревизией:**
+Schema26, обычный paid2 Save, fresh/held happy-path resume, пассивное открытие
+Commander без повторной награды и исправленное held expected-branch ожидание
+доказаны PORT_ONLY. Обычный wrong-branch Load отказал, valid retry succeeded.
+Start2370 завершает уже заданный приём: четыре мутации через обычный Load,
+полные before/refusal state/file joins, same-branch Load из изменённого live
+состояния и structured child/source artifacts. Новый product code — только
+при достигнутом дефекте.
 
 Tk/desktop, native parity, open-page Save, Vega/Konal, commerce и optimization
 остаются отложенными. Сейчас помощь пользователя не требуется.

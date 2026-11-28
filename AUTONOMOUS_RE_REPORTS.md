@@ -1,15 +1,15 @@
-<!-- re-reports {"cycle_id":"RE-C384","revision":2,"review_baseline":2368,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C384","revision":3,"review_baseline":2369,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C384 r2/G5/N1 — close held expected-branch and ordinary preservation acceptance.
-Baseline2365; review baseline2368; next2369; review by2369. Starts/reports2366–2368 preserved.
+RE-C384 r3/G5/N1 — complete ordinary mutation preservation and retained-artifact acceptance.
+Baseline2365; review baseline2369; next2370; review by2370. Starts/reports2366–2369 preserved.
 RE-C383 final r1 is CLOSED PARTIAL at3/10; all three canonical partial
 starts/reports2363–2365 remain preserved in
 `reviews/archive/RE-C383/iteration-reports-r1.md`.
 C383 review/closure: `reviews/review-RE-C383-r1.md`,
-`reviews/archive/RE-C383/closure.json`. One C383 reporter is required after
-successor activation.
+`reviews/archive/RE-C383/closure.json`. Reporter `20261128T100848Z-d526b2d4`
+is acknowledged.
 C380 final r3 remains CLOSED PARTIAL at8/10; its starts/reports2347–2354
 remain in `reviews/archive/RE-C380/iteration-reports-r3.md`.
 

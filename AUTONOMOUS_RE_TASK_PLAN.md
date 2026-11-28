@@ -1,63 +1,74 @@
-<!-- re-plan {"cycle_id":"RE-C384","revision":2,"status":"active","type":"Closed post-8390 reward-branch checkpoint and ordinary no-regrant continuation","global_milestone":"G5","baseline_iteration":2365,"review_baseline":2368,"N":1,"latest_review":"reviews/review-RE-C384-r1.md"} -->
-# RE-C384 r2 — Close the held expected-branch and ordinary preservation gap
+<!-- re-plan {"cycle_id":"RE-C384","revision":3,"status":"active","type":"Closed post-8390 reward-branch checkpoint and ordinary no-regrant continuation","global_milestone":"G5","baseline_iteration":2365,"review_baseline":2369,"N":1,"latest_review":"reviews/review-RE-C384-r2.md"} -->
+# RE-C384 r3 — Complete ordinary mutation preservation and artifact acceptance
 
 ## Outcome and accounting
 
-RE-C384 r1 is superseded, not closed. Its verbatim final plan and all three
-canonical partial starts/reports2366–2368 are preserved at
-`reviews/archive/RE-C384/task-plan-r1.md` and
-`reviews/archive/RE-C384/iteration-reports-r1.md`; the revision disposition is
-`reviews/archive/RE-C384/revision-r1-to-r2.json`.
+RE-C384 r2 is superseded, not closed. Its verbatim final plan and all four
+canonical partial starts/reports2366–2369 are preserved at
+`reviews/archive/RE-C384/task-plan-r2.md` and
+`reviews/archive/RE-C384/iteration-reports-r2.md`; the revision disposition is
+`reviews/archive/RE-C384/revision-r2-to-r3.json`.
 
-Schema26 codec, ordinary paid2 Save, fresh/held happy-path restore and passive
-no-regrant reopen are accepted PORT_ONLY behavior. R1's direct wrong-branch
-codec mutation is fixed, but held ordinary Load passes the stored branch as its
-own expectation. Complete consumer refusal/state/file joins and retained child
-artifacts are absent. Keep baseline2365, take review baseline2368 and authorize
-**N1: start2369 only, review by2369**. All three prior starts remain partial and
-count (cycle3/10). No reporter or cycle reset.
+Schema26 codec, ordinary paid2 Save, fresh/held happy-path restore, passive
+Commander no-regrant reopen and the repaired held expected-branch guard are
+accepted PORT_ONLY behavior. R2 proved ordinary wrong-branch refusal and a
+same-child valid retry, but compared only walker/committed/owner/requests/page.
+The other three mutations remain codec-only; full pre-refusal equality, a
+same-branch Load from changed live state and the structured child/source
+artifact manifest remain absent. Keep baseline2365, take review baseline2369
+and authorize **N1: start2370 only, review by2370**. All four prior starts remain
+partial and count (cycle4/10). No reporter, closure or report reset.
 
-Default verifies `reviews/transitions/RE-C384-r1-to-r2.json`, aligns STATE,
-applies `revise`, rechecks STOP/owner/workflow gates, then begins2369.
+Default verifies `reviews/transitions/RE-C384-r2-to-r3.json`, aligns STATE,
+applies `revise`, rechecks STOP/owner/workflow gates, then begins2370.
 
 ## One integrated outcome
 
-**2369 — reached consumer defect and acceptance proof only.** Bind held Load's
-expected branch to the current earned closed branch when one exists; fresh
-startup still accepts either stored earned branch. Keep the codec, Save and
-existing happy paths. Exercise wrong-branch, altered-owner, reordered-request
-and wrong-origin documents through the real ordinary terminal `load` command.
-For every refusal, retain complete declared live-state and file-byte
-preservation, then prove one successful retry with the unchanged valid file.
-Repair only product code reached by this proof and rerun directly affected
-post-8390/checkpoint tests once.
+**2370 — finish the already-declared ordinary consumer acceptance only.** Extend
+`tests/test_post_8390_checkpoint.py` through real ordinary terminal `load`
+commands. Submit wrong-branch, altered-owner, reordered-request and wrong-origin
+documents. Capture a complete `inspect` row immediately before each refusal and
+immediately after it; require exact structural equality, including identity,
+branch/last_reply, closed page/replies, walker/origin, committed map, owner,
+requests, script owners, party, Diary and delivery/publication fields. Require
+the mutated input and unchanged valid document to retain exact bytes/digests,
+then load the unchanged valid document successfully once.
+
+Also earn one branch, change its live walker through an ordinary supported
+move, and Load the same-branch valid file. Assert restoration of the saved
+walker/origin and every declared resumed field. Fresh startup acceptance of
+both stored branches and passive no-regrant reopen remain accepted; do not
+rebuild them except where the shared assertion helper directly covers them.
+
+Retain a machine-readable child manifest with PID, argv, exact command input,
+stdout/stderr paths and hashes, source hashes, document hashes and complete
+before/refusal/retry snapshots under `runs/iteration2370-c384/`. Change product
+code only if this ordinary proof reaches a concrete defect; otherwise this is
+harness/evidence completion. Rerun the directly affected post-8390 checkpoint
+test file once after the final edit.
 
 ## Observable acceptance
 
-- Held Load from a different live state of the same earned branch succeeds and
-  restores branch/last_reply, identity, walker/origin, committed map, owner,
-  ledger, requests, script owners, party, Diary and closed page. A held
-  wrong-branch document refuses before publication; fresh startup may restore
-  either earned branch.
-- Each of the four mutated documents is submitted through ordinary `load`.
-  The receiver, branch/page, identity, walker/origin, committed map, owner,
-  ledger, requests, script owners, party and Diary remain exactly unchanged;
-  input bytes and the valid document remain byte-identical. The unchanged valid
-  document then succeeds once.
-- Fresh and held ordinary readers still passively reopen Commander without a
-  duplicate sword, debit, request or progression change. Replace the current
-  nonempty-digest assertion with exact before/after bytes or digests.
-- Retain child PID/argv/commands/stdout/stderr/input/output/source hashes and
-  the complete before/refusal/after snapshots under `runs/iteration2369-c384/`.
-  Evidence remains PORT_ONLY.
+- All four mutated documents are issued through ordinary `load`; every refusal
+  has an exact complete before/after live-row join and byte-preserved mutated
+  and valid files, followed by one successful valid retry.
+- Held same-branch Load from a deliberately different live walker restores the
+  saved branch/last_reply, identity, walker/origin, committed map, owner,
+  ledger, requests, script owners, party, Diary and closed page.
+- The retained manifest joins each child process, exact commands, streams,
+  source/document hashes and before/refusal/retry snapshots. No assertion may
+  be a nonempty-digest, source-text, length-only or bare not-throw check.
+- The focused post-8390 checkpoint test passes after the final edit. Evidence
+  remains PORT_ONLY; no graphical/native parity is implied.
 
 ## Necessary reuse and boundaries
 
 Reuse `tests/test_post_8390_checkpoint.py`,
 `replay/placed_terminal.py:walk_load_post_8390_position`,
 `replay/placed_checkpoint.py:decode_post_8390_checkpoint`, the pinned paid2
-route and r1's ordinary Save/fresh/held producers. Do not rebuild accepted
-codec or route behavior unless this consumer repair reaches it.
+route, r1's ordinary Save/fresh/held producers and r2's retained child logs.
+Do not rebuild accepted codec, branch semantics or route behavior unless this
+proof reaches a defect.
 
 No production Tk/graphical writer, OS input, screenshot/visual proof,
 native/game/debugger launch, new route planner, generic checkpoint framework,
@@ -67,4 +78,4 @@ Early review only for achieved outcome, materially invalidated scope,
 protected-file change, repeated equivalent failures without a useful
 in-plan alternative, or immediate safety stop.
 
-G5 remains PARTIAL. Latest review: `reviews/review-RE-C384-r1.md`.
+G5 remains PARTIAL. Latest review: `reviews/review-RE-C384-r2.md`.

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C384-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "cycle_id": "RE-C384",
+  "next_cycle": "RE-C384",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "baseline_iteration": 2365,
+  "review_baseline": 2369,
+  "next_iteration": 2370,
+  "review_by_iteration": 2370,
+  "preserved_iterations": [2366, 2367, 2368, 2369],
+  "cycle_counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "cycle_remaining_ceiling_starts": 6,
+  "acceptance_met": false,
+  "reporter_required": false,
+  "report_reset": false,
+  "review_path": "reviews/review-RE-C384-r2.md",
+  "review_sha256": "538129ab3d6476ef6d68bcd917393fbad419833f62eb60ebcbe73680234c87af",
+  "disposition_path": "reviews/archive/RE-C384/revision-r2-to-r3.json",
+  "disposition_sha256": "b4a2330e561afc98b5c0103c7e38a83bd2cf638fe901fb9437b3d1d348b08368",
+  "next_plan_sha256": "c4341eb3905c6974abf10577c3ad86cd38dade3a94113eb72156629bef7d6932",
+  "global_plan_sha256": "8393b2161b7ca89f7fde4b5e2dfb4f6343328e38c28a564e6b70820d1702fefa",
+  "user_actions_sha256": "8004f130ffe2fd0449cec80627e2c3a7cf0728089d9d84ede094a8473285d185",
+  "reports_sha256": "283949a78c16e2751539263ee7c82f045ecd0c8f0a727f0d1d847d8e8d33f4b2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C384/task-plan-r2.md",
+      "sha256": "d0361cee70cfe02449edb0b38f65b2be9b0388f19954002961d7063b48477b78"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C384/iteration-reports-r2.md",
+      "sha256": "276d569ef6846ad1fc2254deac8780cc005271dfcd6744521b67b50d792ffae2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C384/revision-r2-to-r3.json",
+      "sha256": "b4a2330e561afc98b5c0103c7e38a83bd2cf638fe901fb9437b3d1d348b08368"
+    }
+  ],
+  "parent_required": "Independently verify the actual strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C384-r2-to-r3.json, align factual STATE/NEXT without rewriting owner edits, then run python tools/re_workflow.py revise --receipt reviews/transitions/RE-C384-r2-to-r3.json. Do not run closed-cycle activate/verify-transition, reset reports or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2370.",
+  "recommended_state_alignment": "Keep Iteration: 2369, mode, STOP, ownership, role mappings, all four C384 starts/reports and searchable STATE history. Record RE-C384 r2 superseded, cycle open at 4/10; schema26 ordinary Save/fresh/held/no-regrant and held expected-branch wrong-branch refusal/valid retry are PORT_ONLY. The other three ordinary mutation joins, full pre/post state equality, changed-live-state same-branch restore and structured child/source artifacts remain open. Sole Current NEXT after verified revision: RE-C384 r3/G5/N1 — next 2370, review by 2370: complete four ordinary mutation refusals with full pre/post state and file joins, same-branch changed-live-state restore, and retained child/source artifacts (PORT_ONLY)."
+}
