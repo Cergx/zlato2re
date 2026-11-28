@@ -2,15 +2,12 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C378 r2/G2/N2 — производственное графическое продолжение Commander8390:**
-r1 заменён, не закрыт: starts/reports2339–2341 сохранены как partial (3/10).
-Orca не проверяла объявленный window-free маршрут с mocked mainloop. R2 напрямую
-запускает реальные Tk дети через production `input_play.main`: fresh и held Load,
-обе ветки7634/7635, точные packaged records, полное сохранение состояния,
-отказы unoffered/duplicate Open и отсутствие повторного эффекта. Foreground,
-pointer, screenshot и live-desktop preflight запрещены. Исправляется только
-достигнутый дефект. Цикл пересматривается и закрывается не позднее2343.
-Помощь пользователя не требуется.
+**RE-C379 r1/G2/N3 — обычное терминальное продолжение Commander8390:**
+C378 закрыт partial (5/10): gated real-Tk control прошёл, но production Tk дети
+не потребили ветки7634/7635. C379 использует уже работающий ordinary-terminal
+маршрут: точные packaged records, обе ветки, полное сравнение состояния,
+unoffered refusal и пассивный close/reopen без повторного эффекта. Starts
+2344–2346; production Tk и desktop отложены. Помощь пользователя не требуется.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 
