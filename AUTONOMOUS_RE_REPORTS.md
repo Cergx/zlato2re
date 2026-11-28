@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C384","revision":1,"review_baseline":2365,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C384","revision":2,"review_baseline":2368,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C384 r1/G5/N3 — persist both closed post-8390 reward branches and resume without regrant.
-Baseline/review baseline2365; next2366; review by2368.
+RE-C384 r2/G5/N1 — close held expected-branch and ordinary preservation acceptance.
+Baseline2365; review baseline2368; next2369; review by2369. Starts/reports2366–2368 preserved.
 RE-C383 final r1 is CLOSED PARTIAL at3/10; all three canonical partial
 starts/reports2363–2365 remain preserved in
 `reviews/archive/RE-C383/iteration-reports-r1.md`.

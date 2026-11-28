@@ -1,17 +1,17 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2365 — C384 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2368 — C384 r2 selected
 
-**Current revision: RE-C384 r1/G5/N3 (baseline/review baseline2365, next2366; C383 reporter required after activation).**
-C383 final r1 is CLOSED PARTIAL at3/10. All three canonical partial
-starts/reports2363–2365 remain preserved. Schema27 binds the exact closed
-post-12873 palace-cave state, saves an ordinary paid2 3242-byte document,
-restores held/fresh and plays Commander7649→7651 with only Colonel2→1.
-Production Journey controls are wired and compile, but the declared
-background-safe graphical child was not invoked; real Tk was refused by
-foreground Orca before input. No graphical earned acceptance or native parity.
-C384 selects exact schema26 persistence for both closed post-8390 reward
-branches and ordinary held/fresh no-regrant continuation. C380 remains CLOSED
-PARTIAL at8/10; its starts do not transfer. No Tk/desktop, open-page Save,
-native parity, Vega/Konal, commerce or optimization claim.
+**Current revision: RE-C384 r2/G5/N1 (baseline2365, review baseline2368, next2369; C383 reporter acknowledged).**
+C384 r1 is superseded, not closed: all three canonical partial starts/reports
+2366–2368 remain preserved. Schema26 covers both closed post-8390 branches
+7634/7635 with Hero812×995+532×2, exact capital identity/walker/origin,
+committed map and packaged P540 pins. Ordinary paid2 Save, held/fresh happy-path
+resume and passive no-regrant reopen are PORT_ONLY. Held Load currently uses
+the stored branch as its own expectation; ordinary wrong-branch refusal,
+complete state/file preservation and retained child artifacts remain open.
+C383 final r1 remains CLOSED PARTIAL at3/10 with schema27 ordinary Save,
+held/fresh resume and static Journey wiring; no graphical earned acceptance.
+C380 remains CLOSED PARTIAL at8/10; its starts do not transfer. No native parity,
+Tk/desktop, open-page Save, Vega/Konal, commerce or optimization claim.
 G2/G3/G4/G5 remain PARTIAL.
 
 
@@ -383,13 +383,23 @@ graphical child ran; foreground Orca refused real Tk before input. No graphical
 earned acceptance, native parity or optimization. Review:
 `reviews/review-RE-C383-r1.md`; archives: `reviews/archive/RE-C383/`.
 
-C384 r1/G5/N3 keeps baseline/review baseline2365 and permits starts2366–2368.
-Add one exact schema26 closed post-8390 reward-branch profile for7634/7635,
-including earned Hero532=2 and the exact ordinary state. Prove both branch
-Save producers, held/fresh readers, passive Commander reopen and no duplicate
-sword/payment/request/progression. Keep schema25/schema27 unchanged; no live
-page, graphical/Tk child, native parity, Vega/Konal, commerce or optimization.
-G5 remains PARTIAL.
+C384 r1/G5/N3 is superseded, not closed: all three canonical partial
+starts/reports2366–2368 count (3/10, interval3/3). Schema26 codec, ordinary
+paid2 Save, held/fresh happy-path restore and passive Commander no-regrant
+reopen are accepted PORT_ONLY. R1's direct wrong-branch codec guard works, but
+`walk_load_post_8390_position` passes the stored branch as its own expectation;
+the held test loads the other branch and masks the consumer gap. Four codec
+mutations refuse, but ordinary Load publication/state/file joins and retained
+child artifacts are absent. Affected16 tests OK124.319s; optimization
+UNMEASURED. Review:`reviews/review-RE-C384-r1.md`; r1 archives:
+`reviews/archive/RE-C384/`.
+
+C384 r2/G5/N1 keeps baseline2365, takes review baseline2368 and authorizes only
+start2369. Bind held expected-branch semantics, exercise all four mutations
+through ordinary Load with complete state/file preservation and one valid
+retry, retain child artifacts and rerun affected tests once. No reporter, cycle
+close, graphical/native parity, open-page/generalized save, new route, quest
+install, commerce or optimization work. G5 remains PARTIAL.
 
 
 

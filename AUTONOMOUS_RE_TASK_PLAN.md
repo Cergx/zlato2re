@@ -1,82 +1,70 @@
-<!-- re-plan {"cycle_id":"RE-C384","revision":1,"status":"active","type":"Closed post-8390 reward-branch checkpoint and ordinary no-regrant continuation","global_milestone":"G5","baseline_iteration":2365,"review_baseline":2365,"N":3,"latest_review":"reviews/review-RE-C383-r1.md"} -->
-# RE-C384 r1 — Persist both closed post-8390 reward branches and resume without regrant
+<!-- re-plan {"cycle_id":"RE-C384","revision":2,"status":"active","type":"Closed post-8390 reward-branch checkpoint and ordinary no-regrant continuation","global_milestone":"G5","baseline_iteration":2365,"review_baseline":2368,"N":1,"latest_review":"reviews/review-RE-C384-r1.md"} -->
+# RE-C384 r2 — Close the held expected-branch and ordinary preservation gap
 
 ## Outcome and accounting
 
-RE-C383 final r1 is CLOSED PARTIAL at3/10. All three canonical partial
-starts/reports2363–2365 remain preserved verbatim in
-`reviews/archive/RE-C383/iteration-reports-r1.md`; final plan, reports and
-closure are `reviews/archive/RE-C383/task-plan-r1.md`,
-`reviews/archive/RE-C383/iteration-reports-r1.md` and
-`reviews/archive/RE-C383/closure.json`.
+RE-C384 r1 is superseded, not closed. Its verbatim final plan and all three
+canonical partial starts/reports2366–2368 are preserved at
+`reviews/archive/RE-C384/task-plan-r1.md` and
+`reviews/archive/RE-C384/iteration-reports-r1.md`; the revision disposition is
+`reviews/archive/RE-C384/revision-r1-to-r2.json`.
 
-C383 proved schema27 ordinary Save, held/fresh resume and Commander
-7649→7651 continuation. Production Journey wiring is static only; no graphical
-child ran. C380 remains CLOSED PARTIAL at8/10 and is not revised or renamed.
-C381 supplies the closed post-8390 branch boundary and visible reward state.
+Schema26 codec, ordinary paid2 Save, fresh/held happy-path restore and passive
+no-regrant reopen are accepted PORT_ONLY behavior. R1's direct wrong-branch
+codec mutation is fixed, but held ordinary Load passes the stored branch as its
+own expectation. Complete consumer refusal/state/file joins and retained child
+artifacts are absent. Keep baseline2365, take review baseline2368 and authorize
+**N1: start2369 only, review by2369**. All three prior starts remain partial and
+count (cycle3/10). No reporter or cycle reset.
 
-Keep baseline/review baseline2365. **N3: starts2366–2368 maximum.** Default
-verifies `reviews/transitions/RE-C383-to-RE-C384.json`, aligns STATE, activates,
-then dispatches and acknowledges one C383 reporter. Recheck STOP/owner/workflow
-gates before `python tools/re_workflow.py begin --iteration 2366`.
+Default verifies `reviews/transitions/RE-C384-r1-to-r2.json`, aligns STATE,
+applies `revise`, rechecks STOP/owner/workflow gates, then begins2369.
 
 ## One integrated outcome
 
-1. **2366 — exact schema26 codec and ordinary producers.** Add one versioned
-   closed post-8390 profile covering branch identity7634/7635, earned Hero
-   `812×995 + 532×2`, exact committed map, walker/origin, sole P543 ledger,
-   ordered P251 requests, script owners, party/Diary and packaged pins. Derive
-   every scalar from earned ordinary children; do not infer unseen values.
-   Reuse atomic writer/staged installer patterns. Keep schema25/schema27 and
-   every other profile unchanged. Record schema25's exact owner532=1 refusal;
-   do not serialize a live page or invent delivery ids.
-2. **2367 — ordinary Save, held/fresh resume and no-regrant continuation.**
-   From pinned paid2/schema25, play7646→8390 and each branch7634→10433 or
-   7635→7648, dismiss without answering and Save. In the same child Load from
-   a different live state; in distinct processes resume the same bytes.
-   Passively reopen Commander and prove no duplicate sword, payment, request
-   or progression. Require wrong-branch, altered-owner, reordered-request and
-   wrong-origin refusals with complete declared state/file preservation and
-   one valid retry.
-3. **2368 — reached defect only, otherwise review early.** Repair only a
-   defect reached by the ordinary consumer and rerun directly affected
-   checkpoint/Commander tests. Do not manufacture a third start.
+**2369 — reached consumer defect and acceptance proof only.** Bind held Load's
+expected branch to the current earned closed branch when one exists; fresh
+startup still accepts either stored earned branch. Keep the codec, Save and
+existing happy paths. Exercise wrong-branch, altered-owner, reordered-request
+and wrong-origin documents through the real ordinary terminal `load` command.
+For every refusal, retain complete declared live-state and file-byte
+preservation, then prove one successful retry with the unchanged valid file.
+Repair only product code reached by this proof and rerun directly affected
+post-8390/checkpoint tests once.
 
 ## Observable acceptance
 
-- One exact schema26 writer/reader pair round-trips each closed post-8390
-  branch byte-stably, with branch identity and earned owner532=2 preserved.
-  Schema25 and schema27 remain unchanged; no live page is stored.
-- Distinct ordinary children earn both branches through emitted offers,
-  dismiss, save, restore held/fresh and passively reopen Commander. No second
-  sword grant, debit, request or progression appears.
-- Wrong-branch, altered-owner, reordered-request and wrong-origin documents
-  refuse before publication with complete declared live-state and file-byte
-  preservation; the unchanged valid document then succeeds once.
+- Held Load from a different live state of the same earned branch succeeds and
+  restores branch/last_reply, identity, walker/origin, committed map, owner,
+  ledger, requests, script owners, party, Diary and closed page. A held
+  wrong-branch document refuses before publication; fresh startup may restore
+  either earned branch.
+- Each of the four mutated documents is submitted through ordinary `load`.
+  The receiver, branch/page, identity, walker/origin, committed map, owner,
+  ledger, requests, script owners, party and Diary remain exactly unchanged;
+  input bytes and the valid document remain byte-identical. The unchanged valid
+  document then succeeds once.
+- Fresh and held ordinary readers still passively reopen Commander without a
+  duplicate sword, debit, request or progression change. Replace the current
+  nonempty-digest assertion with exact before/after bytes or digests.
 - Retain child PID/argv/commands/stdout/stderr/input/output/source hashes and
-  complete declared before/after/refusal snapshots: identity, walker,
-  committed map, owner, ledger, requests, script owners, party, Diary and
-  closed page/branch.
-- Evidence is PORT_ONLY. No native/captured parity, physical pointer,
-  foreground/capture, open-page Save, generalized world save, Vega/Konal,
-  amulet/quest installation, commerce or optimization claim.
+  the complete before/refusal/after snapshots under `runs/iteration2369-c384/`.
+  Evidence remains PORT_ONLY.
 
 ## Necessary reuse and boundaries
 
-Reuse C377's ordinary8390 branch children, C380's dismiss/schema25 owner
-blocker, C381's inventory/passive-reopen consumer, C383's schema27 codec and
-ordinary dispatch patterns, `tests/test_commander_close_checkpoint.py`,
-`replay/placed_checkpoint.py`, `replay/placed_terminal.py` and
-`replay/placed_session.py`. C380's eight starts stay archived and do not
-transfer budget or acceptance.
+Reuse `tests/test_post_8390_checkpoint.py`,
+`replay/placed_terminal.py:walk_load_post_8390_position`,
+`replay/placed_checkpoint.py:decode_post_8390_checkpoint`, the pinned paid2
+route and r1's ordinary Save/fresh/held producers. Do not rebuild accepted
+codec or route behavior unless this consumer repair reaches it.
 
 No production Tk/graphical writer, OS input, screenshot/visual proof,
 native/game/debugger launch, new route planner, generic checkpoint framework,
-P55/C362/Vega reopening, installed quest/Diary, commerce or production fault
-hook. Default may repair local ordinary-consumer harness issues within this
-outcome without review. Early review only for achieved outcome, materially
-invalidated route/scope, necessary protected-file change, repeated equivalent
-failures without a useful in-plan alternative, or immediate safety stop. User
-assistance is not required.
+open-page Save, generalized save, P55/C362/Vega reopening, installed
+quest/Diary, commerce or optimization work. User assistance is not required.
+Early review only for achieved outcome, materially invalidated scope,
+protected-file change, repeated equivalent failures without a useful
+in-plan alternative, or immediate safety stop.
 
-G5 remains PARTIAL. Latest review: `reviews/review-RE-C383-r1.md`.
+G5 remains PARTIAL. Latest review: `reviews/review-RE-C384-r1.md`.
