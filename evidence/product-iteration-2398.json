@@ -1,0 +1,12 @@
+{
+  "iteration": 2398,
+  "cycle_id": "RE-C390",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T16:58:00Z",
+  "state_integrity": {"recorded_at_iteration": 2398},
+  "status": "FINITE_P252_PREDECESSOR_CENSUS_COMPLETE",
+  "outcome": "partial",
+  "observation": "Finite packaged census enumerated all literal 14512/14522/14524 nodes and six LastAnswer guard nodes for those plus 2749/12857 predecessors. The graph is bounded; no ordinary paid2 state emits the required LastAnswer chain, and native fallback remains gated. No source-bound ordinary producer was found, so no stage40/pass was earned or seeded. Review requested for honest partial close.",
+  "verification": "python -m unittest tests.test_c390_pass_admission -v: 1 test OK in 0.021s; validator failures 0.",
+  "limits": ["PORT_ONLY; no earned pass or P253 consequence."]
+}

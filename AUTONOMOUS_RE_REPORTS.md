@@ -32,3 +32,7 @@ RE-C390 r2 found no supported ordinary state emitting LastAnswer14512/GetAmulet4
 <!-- /re-report -->
 
 <!-- re-start {"iteration": 2398, "iteration_id": "Iteration2398", "cycle_id": "RE-C390", "started_utc": "2026-11-28T16:50:31.689451+00:00"} -->
+
+<!-- re-report {"iteration": 2398, "iteration_id": "Iteration2398", "cycle_id": "RE-C390", "outcome": "partial", "body_sha256": "bb5d41f49aa5142e7ecb9683e4358b3b34a8b3f6b15f35cf03c0b184efc225d5"} -->
+RE-C390 r2 completed the finite packaged P252 predecessor census: all 14512/14522/14524 literals and six LastAnswer guards are bound; no ordinary paid2 producer emits that chain and native fallback is gated. No pass seeded or earned. One test OK in 0.021s. Honest partial review requested. PORT_ONLY.
+<!-- /re-report -->

@@ -69,6 +69,21 @@ class TestC390AdmissionGraph(unittest.TestCase):
                    and any(p252[child].s == b'QST_1_0_78'
                            for child in node.dwords)]
         self.assertEqual(writers, [813, 842])
+        literals = {}
+        for key in (14512.0, 14522.0, 14524.0):
+            literals[str(int(key))] = [index for index, node
+                                       in enumerate(p252)
+                                       if node.f64 == key]
+        self.assertEqual(literals, {
+            '14512': [435, 796, 825, 876], '14522': [420, 454],
+            '14524': [58, 427]})
+        inbound = [index for index, node in enumerate(p252)
+                   if node.tag == 7 and 16 in node.dword
+                   and 20 in node.dword
+                   and p252[target(node.dword[16])].s == b'LastAnswer'
+                   and p252[target(node.dword[20])].f64 in
+                   (14512.0, 14522.0, 14524.0, 2749.0, 12857.0)]
+        self.assertEqual(len(inbound), 6)
         for parent_index, inner_index, writer_index in zip(
                 (808, 837), (811, 840), writers):
             parent = p252[parent_index]
