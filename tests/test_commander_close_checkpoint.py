@@ -435,5 +435,51 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
         self.assertIn('reference=532 amount=2', retried.getvalue())
         self.assertEqual(snapshot(), before)
 
+    def test_c382_live_p251_reply_12873_closes_without_page(self):
+        import subprocess
+
+        commands = [
+            'travel l10_2 tg_exit_L10_2.scr',
+            'exit-select tg_exit_L10_2_1.scr 426 472',
+            'go L10_2_1.P251_King', 'open',
+            'choose 1', 'choose 1', 'choose 2', 'choose 1',
+            'choose 1', 'choose 2', 'choose 1', 'choose 1',
+            'open', 'inspect', 'quest-requests',
+            'choose 1', 'choose 1', 'open', 'inspect',
+            'choose 2', 'inspect', 'quit',
+        ]
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', PAID_PATH],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertNotIn('Refused:', run.stdout)
+        self.assertIn('Page 13510 (L10_2_1.P251_King)', run.stdout)
+        self.assertIn('Replies: 13508, 12873', run.stdout)
+        self.assertIn('Choice 2 -> reply 12873.', run.stdout)
+        self.assertIn('Closed without a page (closed_without_page); '
+                      'the shared delivery is retired.', run.stdout)
+        rows = [json.loads(line[line.index('{"identity"'):])
+                for line in run.stdout.splitlines()
+                if '{"identity"' in line]
+        final = rows[-1]
+        self.assertIsNone(final['page'])
+        self.assertEqual(final['last_reply'], 12873)
+        self.assertEqual(final['committed_overrides'], {
+            'L12_Colonel_povtor': 2.0,
+            'L13_female1_povtor': 1.0,
+            'L06_MarvCapital_s1_GetAmulet': 41.0,
+            'L11_Turbern_King_povtor': 2.0})
+        self.assertEqual(
+            [(item['item_reference'], item['amount'])
+             for item in final['current_owner']['items']],
+            [(812, 995), (532, 1)])
+        self.assertEqual(final['quest_requests'], [
+            {'command_id': 0x07000001, 'reference': 'never',
+             'stage_reference': 'never_8'},
+            {'command_id': 0x07000003, 'reference': 'never',
+             'stage_reference': 'never_7'}])
+
 if __name__ == '__main__':
     unittest.main()

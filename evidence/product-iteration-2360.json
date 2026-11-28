@@ -1,0 +1,12 @@
+{
+  "iteration": 2360,
+  "cycle_id": "RE-C382",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T09:14:00Z",
+  "state_integrity": {"recorded_at_iteration": 2360},
+  "status": "LIVE_P251_12873_CONSEQUENCE_PROVEN",
+  "outcome": "partial",
+  "observation": "Added tests.test_commander_close_checkpoint.TestCommanderCloseCheckpoint.test_c382_live_p251_reply_12873_closes_without_page. From earned paid2, ordinary terminal reached page 13510 with replies [13508,12873]; choosing 12873 produced 'Closed without a page (closed_without_page); the shared delivery is retired.' Committed L11_Turbern_King_povtor=2, ordered P251 requests and owner 812=995/532=1 were retained with no authored grant or page.",
+  "verification": "python -m unittest tests.test_commander_close_checkpoint.TestCommanderCloseCheckpoint.test_c382_live_p251_reply_12873_closes_without_page -v: 1 test OK in 3.743s.",
+  "limits": ["PORT_ONLY ordinary-terminal consequence; no graphical/native parity."]
+}
