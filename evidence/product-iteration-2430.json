@@ -1,0 +1,11 @@
+{
+  "iteration": 2430,
+  "cycle_id": "RE-C402",
+  "recorded_utc": "2026-11-28T23:22:00Z",
+  "state_integrity": {"recorded_at_iteration": 2430},
+  "status": "C402_L3_3_ENTRY_SEF_REFUSAL",
+  "outcome": "partial",
+  "observation": "On returned L3_1, an OSError injected for the exact l3_3 .sef archive read during the enabled L3_3 passage produced a named pre-mutation refusal. Live scene L3_1, Player object/position, observer count and committed podstrekatel_povtor=3.0 were preserved. Restoring the read and pressing the same widget then reached L3_3_e_L3_1 (157,38,5) with a movable Player and retained 3.0.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK19.130s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK29.070s.",
+  "limits": ["PORT_ONLY active-point action.", "Fault is a controlled OSError on the entry SEF read.", "Native parity parked."]
+}

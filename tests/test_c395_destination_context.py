@@ -170,6 +170,28 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertIn('levels\\lvl\\l3_1.lvl', reads)
             case.assertEqual(len(reads['levels\\lvl\\l3_1.lvl']), 64)
             case.assertTrue(any('trigger_19.csx' in key for key in reads))
+            held_l31 = controls['player']
+            held_l31_pos = (held_l31.x, held_l31.y)
+            seen_l31 = len(observed)
+            real_read = pak_reader.Pak.read
+
+            def failing_l33_sef(pak, key, *args, **kwargs):
+                low = str(key).casefold()
+                if 'l3_3' in low and low.endswith('.sef'):
+                    raise OSError('injected L3_3 entry SEF read refusal')
+                return real_read(pak, key, *args, **kwargs)
+
+            with mock.patch.object(pak_reader.Pak, 'read', autospec=True,
+                                   side_effect=failing_l33_sef):
+                buttons[0].invoke()
+                root.update()
+            case.assertIn('injected L3_3 entry SEF read refusal',
+                          controls['state']['travel_status'])
+            case.assertEqual(len(observed), seen_l31)
+            case.assertIs(controls['player'], held_l31)
+            case.assertEqual((held_l31.x, held_l31.y), held_l31_pos)
+            case.assertEqual(controls['state']['committed_overrides'][
+                'podstrekatel_povtor'], 3.0)
             buttons[0].invoke()
             root.update()
             case.assertEqual(observed[-1][1].casefold(), 'l3_3')
