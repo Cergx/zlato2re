@@ -1,0 +1,12 @@
+{
+  "iteration": 2365,
+  "cycle_id": "RE-C383",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T10:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2365},
+  "status": "GRAPHICAL_WIRING_STATIC_ONLY",
+  "outcome": "partial",
+  "observation": "Wired POST_AUDIENCE_PROFILE into production Journey resume detection, Save, held Load, panel startup and viewer CLI resume tuples, with a dedicated l1_3 launcher button. Real Tk acceptance was refused by the foreground gate: hwnd 1115264, pid 9880, title Orca. No physical pointer or graphical earned sequence was attempted.",
+  "verification": "py_compile replay/input_play.py replay/placed_terminal.py replay/placed_session.py replay/placed_checkpoint.py passed; python -m unittest tests.test_palace_walk tests.test_commander_close_checkpoint tests.test_post_audience_checkpoint: 32 tests OK in 191.451s.",
+  "limits": ["PORT_ONLY; graphical earned acceptance refused by foreground gate. Schema27 and ordinary CLI proofs remain valid."]
+}

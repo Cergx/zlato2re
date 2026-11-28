@@ -24,3 +24,9 @@ RE-C383 r1 added schema27 post-audience palace-cave codec from an earned paid2 i
 <!-- re-report {"iteration": 2364, "iteration_id": "Iteration2364", "cycle_id": "RE-C383", "outcome": "partial", "body_sha256": "3af2c84f6a844e3e0997657fe95145ca251d95509ad3f0a1ea5c727ca782a9a9"} -->
 RE-C383 r1 wired schema27 into ordinary Save/Load/startup. Earned paid2 state saved at cave XY (3906,2914); held and fresh children resumed, and Commander 7649→7651 changed only Colonel 2→1 with L11=2, requests and owner exact. Four mutation refusals preserved the valid document. Three focused tests OK in 21.380s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2365, "iteration_id": "Iteration2365", "cycle_id": "RE-C383", "started_utc": "2026-11-28T09:52:42.974455+00:00"} -->
+
+<!-- re-report {"iteration": 2365, "iteration_id": "Iteration2365", "cycle_id": "RE-C383", "outcome": "partial", "body_sha256": "4e7cf534ed28fe253534e2d7b17edff53872c7c9d4a9640e8b7259d3d0848630"} -->
+RE-C383 r1 at N3: schema27 codec, ordinary Save, held/fresh resume and Commander 7649/7651 continuation proven PORT_ONLY. Production Journey controls were wired for the profile but real Tk acceptance was refused by the foreground gate (Orca). py_compile passed; 32 affected tests OK in 191.451s. Close partial.
+<!-- /re-report -->

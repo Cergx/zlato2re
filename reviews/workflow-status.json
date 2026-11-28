@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C383",
+    "reason": "RE-C383 r1 N3 complete: schema27 ordinary proof; graphical static only due foreground gate; 32 tests OK. Decision requested.",
+    "agent_id": null
+  }
 }

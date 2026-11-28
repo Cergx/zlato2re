@@ -823,6 +823,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     journey_resume_payload = None
     palace_cave_resume = False
     commander_close_resume = False
+    post_audience_resume = False
     if (resume_checkpoint_path is not None
             and scene.name.casefold() == 'l1_3' and dialogue_pages
             and not port_only_mode):
@@ -833,6 +834,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                        L10_5_WALK_PROFILE,
                                        L21_2_WALK_PROFILE,
                                        PALACE_CAVE_WALK_PROFILE,
+                                       POST_AUDIENCE_PROFILE,
                                        COMMANDER_CLOSE_PROFILE,
                                        PAID_L10_PROFILE,
                                        RETURNED_COMMANDER_PROFILE,
@@ -850,6 +852,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 CAVE_RETURN_WALK_PROFILE,
                 L10_5_WALK_PROFILE, L21_2_WALK_PROFILE,
                 PALACE_CAVE_WALK_PROFILE,
+                POST_AUDIENCE_PROFILE,
                 PAID_L10_PROFILE, RETURNED_COMMANDER_PROFILE,
                 RETURNED_JOURNEY_PROFILE, WALKER_COMPANION_PROFILE,
                 COMMANDER_CLOSE_PROFILE):
@@ -859,6 +862,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 document_profile(payload) == PALACE_CAVE_WALK_PROFILE)
             commander_close_resume = (
                 document_profile(payload) == COMMANDER_CLOSE_PROFILE)
+            post_audience_resume = (
+                document_profile(payload) == POST_AUDIENCE_PROFILE)
 
 
     if (resume_checkpoint_path is not None
@@ -7853,6 +7858,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   and session.entry_point is not None
                   and session.entry_point.get('name') == 'L21_2_e_L10_2_1'
                   and session._checkpoint_profile(require_owner=True)
+                  == 'post_audience'):
+                size = session.walk_save_post_audience_position(path)
+            elif (session.level.casefold() == 'l21_2'
+                  and session.entry_point is not None
+                  and session.entry_point.get('name') == 'L21_2_e_L10_2_1'
+                  and session._checkpoint_profile(require_owner=True)
                   == 'palace_cave'):
                 size = session.walk_save_palace_cave_position(path)
             elif (session.level.casefold() == 'l10_1'
@@ -7932,6 +7943,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                            L10_5_WALK_PROFILE,
                                            L21_2_WALK_PROFILE,
                                            PALACE_CAVE_WALK_PROFILE,
+                                           POST_AUDIENCE_PROFILE,
                                            COMMANDER_CLOSE_PROFILE,
                                            PAID_L10_PROFILE,
                                            RETURNED_COMMANDER_PROFILE,
@@ -7977,6 +7989,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     path, payload=payload)
             elif profile == COMMANDER_CLOSE_PROFILE:
                 session.walk_load_commander_close_position(
+                    path, payload=payload)
+            elif profile == POST_AUDIENCE_PROFILE:
+                session.walk_load_post_audience_position(
                     path, payload=payload)
             else:
                 session.walk_load_journey_position(path, payload=payload)
@@ -8068,6 +8083,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                L10_5_WALK_PROFILE,
                                                L21_2_WALK_PROFILE,
                                                PALACE_CAVE_WALK_PROFILE,
+                                               POST_AUDIENCE_PROFILE,
                                                COMMANDER_CLOSE_PROFILE,
                                                PAID_L10_PROFILE,
                                                RETURNED_COMMANDER_PROFILE,
@@ -8091,6 +8107,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     resume_applies = context == 'l10_1'
                 elif profile == COMMANDER_CLOSE_PROFILE:
                     resume_applies = context == 'l10_1'
+                elif profile == POST_AUDIENCE_PROFILE:
+                    resume_applies = context == 'l21_2'
             if context == 'l10_2':
                 if journey_resume_path is not None:
                     if profile != DEBT_REPAID_PROFILE or not resume_applies:
@@ -8107,12 +8125,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 # performs no resume/walk setup; every handoff is direct.
                 pass
             elif context == 'l21_2':
-                if profile != PALACE_CAVE_WALK_PROFILE or not resume_applies:
+                if profile not in (PALACE_CAVE_WALK_PROFILE,
+                                   POST_AUDIENCE_PROFILE) or not resume_applies:
                     raise PlacedSessionRefused(
-                        'the palace cave journey requires the earned schema23 '
-                        'palace cave checkpoint')
-                session.walk_load_palace_cave_position(
-                    journey_resume_path, payload=payload, startup=True)
+                        'the palace cave journey requires its earned cave '
+                        'request checkpoint')
+                if profile == POST_AUDIENCE_PROFILE:
+                    session.walk_load_post_audience_position(
+                        journey_resume_path, payload=payload, startup=True)
+                else:
+                    session.walk_load_palace_cave_position(
+                        journey_resume_path, payload=payload, startup=True)
             else:
                 session.walk_enable()
                 if resume_applies:
@@ -8449,6 +8472,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             tkinter.Button(
                 details_parent if display_fit_mode else root,
                 text='Open earned palace cave journey (PORT_ONLY)',
+                command=lambda: open_journey_panel('l21_2')).pack()
+        if post_audience_resume:
+            tkinter.Button(
+                details_parent if display_fit_mode else root,
+                text='Open earned post-audience cave journey (PORT_ONLY)',
                 command=lambda: open_journey_panel('l21_2')).pack()
         if commander_close_resume:
             tkinter.Button(
@@ -11000,6 +11028,7 @@ def main(argv=None):
                                            GUARDIAN_WALK_PROFILE,
                                            RETURNED_JOURNEY_PROFILE,
                                            PALACE_CAVE_WALK_PROFILE,
+                                           POST_AUDIENCE_PROFILE,
                                            COMMANDER_CLOSE_PROFILE,
                                            DEBT_REPAID_PROFILE,
                                            CAVE_RETURN_WALK_PROFILE,
@@ -11013,7 +11042,8 @@ def main(argv=None):
             resume_journey = document_profile(journey_payload) in (
                 FAREWELL_WALK_PROFILE, JOURNEY_WALK_PROFILE,
                 GUARDIAN_WALK_PROFILE, RETURNED_JOURNEY_PROFILE,
-                PALACE_CAVE_WALK_PROFILE, CAVE_RETURN_WALK_PROFILE,
+                PALACE_CAVE_WALK_PROFILE, POST_AUDIENCE_PROFILE,
+                CAVE_RETURN_WALK_PROFILE,
                 L10_5_WALK_PROFILE, L21_2_WALK_PROFILE, PAID_L10_PROFILE,
                 DEBT_REPAID_PROFILE, RETURNED_COMMANDER_PROFILE,
                 WALKER_COMPANION_PROFILE, COMMANDER_CLOSE_PROFILE)
