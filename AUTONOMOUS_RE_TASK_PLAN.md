@@ -1,94 +1,73 @@
-<!-- re-plan {"cycle_id":"RE-C400","revision":2,"status":"active","type":"Production p344 re-entry consumes committed dialogue state","global_milestone":"G2","baseline_iteration":2418,"review_baseline":2420,"N":2,"latest_review":"reviews/review-RE-C400-r1.md"} -->
-# RE-C400 r2 — Production p344 re-entry with atomic refusal and same-action recovery
+<!-- re-plan {"cycle_id":"RE-C401","revision":1,"status":"active","type":"Playable packaged L3_2 egress","global_milestone":"G4","baseline_iteration":2421,"review_baseline":2421,"N":3,"latest_review":"reviews/review-RE-C400-r2.md"} -->
+# RE-C401 r1 — One playable packaged exit from L3_2 after p344
 
 ## Outcome and accounting
 
-Baseline2418; review baseline2420; next2421; review by2422 (N=2).
-Both canonical partial starts/reports2419–2420 remain live (cycle2/10,
-r1 interval2/3). No failed, interrupted or unfinished starts. R1 and its
-pre-revision REPORTS are preserved verbatim under `reviews/archive/RE-C400/`.
-This is an approach revision, not a cycle close or a reporter input.
+Baseline/review baseline2421; next2422, review by2424 (N=3), cycle0/10
+until its first durable start. C400 final r2 closed PARTIAL at3/10;
+starts/reports2419–2421 remain verbatim in its archive and do not transfer.
+Default verifies the strategist and `reviews/transitions/RE-C400-to-RE-C401.json`,
+aligns STATE/NEXT, activates, and verifies/acknowledges one C400 reporter before
+begin2422. Recheck STOP, owner and workflow gates.
 
-Same outcome: after the exact T38 load and ordinary p344 interaction,
-reply2803 commits only `podstrekatel_povtor=3.0`; ordinary re-entry consumes
-that value in the exact authored reply context and publishes the p344
-close carrying the evaluator write `4.0`. Today that bounded success route
-works through production callbacks; `4.0` is not committed and `item=1.0`
-is not an inventory delta. A missing required input still clears a published
-page. The wrapper's static action list and split tests are not acceptance.
-
-Default verifies the actual specialist and
-`reviews/transitions/RE-C400-r1-to-r2.json`, aligns STATE/NEXT and applies
-`revise`. Recheck STOP/owner/workflow/reporting before begin2421. No `activate`,
-REPORTS reset or reporter for this revision.
+Deliver one explicit PORT_ONLY exit from the live T38-installed L3_2 scene
+after p344 reply2803 has closed, into a scene where the supported Player can
+still move and the earned `podstrekatel_povtor=3.0` remains committed. Prefer
+return to L3_1 if the package proves that edge; T38 does not prove its inverse.
+This adds a playable transition. It does not reopen C400's control/fault-matrix
+audit, commit `4.0`, or persist any field to disk.
 
 ## Dependent work and checkpoints
 
-1. **2421 — close the product refusal boundary.** Stage the current-area
-   read, p344/Player selection and evaluation before replacing the published
-   view or committed state. Bind the exact T38 entry `L3_2_e_L3_1 (24,154,7)`,
-   actual current Player position and p344 `(110,85)` to the selected package
-   actor, configured slot3 `BT_INFO` L3_1 source and its text/session inputs.
-   Validate the committed `3.0` and `LastPhrase=16871`, `LastAnswer=2803`,
-   `item=1.0` against that context before evaluation. Do not mistake cached
-   generic approach hints for live session input or require the Player to stand
-   at the arrival cell. Preserve an already published page on a required-input
-   fault; restore just the failed read and retry the same ordinary action.
-   Preserve the unmodified-input control and RL_5 isolation.
-2. **2422 — verify the repaired route in one continuous production viewer.**
-   Use a distinct, gated mocked-mainloop OS child. Invoke the real exact T38
-   load and Run widget or its bound Return/R action, and actual P/digit control
-   handlers for open, 2803 selection and re-open. Observe live `Player.step`,
-   p344/page16871, the `3.0` commit and re-open close with `4.0` in evaluator
-   output and committed state still `3.0`. Drive every named refusal below
-   through the control that consumes that input and verify same-action retry.
-   Attach actual events/snapshots to the current run; do not layer a fresh
-   launcher over the three split tests or write to the old C398 run.
+1. **2422 — bind the outbound producer and consumer.** Reuse `replay/travel.py`:
+   select one L3_2 single-player SEF transition with an exact local script and
+   `WD_LoadArea` tuple, joined TDSC resource/mask with an active point,
+   packaged destination `.lvl` and exact `points_entrance` record. Check an
+   adjacent or wrong resource/entry and nonblocked destination placement using
+   the current `PERSON_UNIT` convention. Follow the current viewer's
+   one-shot `travel_edge`, `scene_changed` and disabled button to the adoption
+   boundary. If the reciprocal candidate fails, one other exact supported
+   L3_2 exit may fill the same outcome; no graph-wide wiring. If no supported
+   tuple fits, record the first missing source/placement predicate before
+   product work. No invented reciprocal name, coordinate or trigger.
+2. **2423 — make the exact exit playable in production.** Reuse the live
+   installed Player, `exact_t38_handoff` staging pattern, current travel
+   control and scene-adoption/refresh path in `replay/input_play.py`. Expose
+   the proven L3_2 edge on current-area adoption, not by reopening another
+   viewer. Stage domain/scene/entry/Player before publication. Replace
+   area-local context and retire the old closed dialogue presentation; retain
+   the earned committed value and unrelated populations. Keep the original
+   forward T38 and unrelated travel behavior intact. An explicit active-point
+   PORT_ONLY action is sufficient; do not claim native walk-to-trigger,
+   hit-testing or occupancy adjustment, or special-case around ownership,
+   window or active-dialogue guards.
+3. **2424 — prove continuity at the actual exit control.** Start exact T38 in
+   the existing gated production viewer, earn the named p344 close without
+   fixture state injection, and drive the new exit widget/bound action from
+   the live L3_2 scene. Fail a required source or destination read under the
+   new action after it is enabled; assert the named diagnosis and preserved
+   current scene, Player/position, displayed view, committed and unrelated
+   state. Restore only that read and retry the same action in the same viewer.
+   Observe exact destination entry/Player publication and an ordinary valid
+   step on the destination map. Retain actual inputs, read-path digests and
+   action/snapshot pairs for this edge; no literal event list or old run path.
 
-## Observable acceptance
+## Observable acceptance and boundaries
 
-- Entry, current Player, path, target, opening page, selected reply, exact
-  commit and re-entry close form one observed sequence in the same viewer.
-  The configured unmodified control still produces page16871/reply2803;
-  the authored reply context without committed `3.0` yields close write `3.0`.
-  No authored graph, synthetic page, route, save, position or seed override
-  in the positive arm; no persisted `4.0` or inventory grant.
-- Independently fault scene, named entry, actual current Player position
-  (blocked/unreachable at the relevant action), target, configured seed, text,
-  session identity and missing required input. Prove each reached its named
-  refusal, not an earlier sibling check. Restore exactly the injected fault;
-  retry the same control. For missing input, the preimage must include a
-  non-null published page and its replies; retain that page on refusal.
-  Join exact declared pre/refusal/retry and arrival snapshots for live scene,
-  Player/position, target, published view, committed/context fields and
-  unrelated owner/party/script/quest/Diary populations. Only diagnostics
-  may change on refusal. RL_5 remains isolated.
-- Retain parent→child identity, actual argv and streams, observed events and
-  paired pre/post hashes of the executing product/test code and actual input
-  paths: configured slot3 and relevant `levels.pak`, `scripts.pak`, `sdb.pak`
-  members/resources. Bind those bytes to the read paths, not a substitute
-  slot copy. Gate before root/Toplevel and each pump/wait; no foreground
-  activation or physical pointer. Mocked-mainloop remains PORT_ONLY.
-
-## Reuse, review and boundaries
-
-Reuse C395/C396 installed Player and current-area source, C398 path/fault
-controls, C399 real bindings and close commit, and C400's exact re-entry
-guard. Work in the existing `replay/input_play.py`, `replay/dialogue_entry.py`,
-`replay/placed_dialogue.py` and movement path; reuse/repair the focused
-`test_c395_destination_context`, `test_c396_l3_2_producer`,
-`test_c398_fault_provenance`, `test_c399_control_boundaries` and
-`test_c400_os_child_acceptance` observation seams as needed. No second driver,
-helper-only proof, whole suite or standalone provenance-only milestone.
-
-Close COMPLETED only on source-bound ordinary consumption and full acceptance.
-Review at N or early only on achieved outcome, materially invalidated route,
-necessary protected-file change or repeated equivalent failures with no useful
-in-plan alternative. No quota starts. Immediate safety stops apply.
-
-No native launch/debugger/UAC wait, native/captured/graphical parity, new
-schema, generalized travel, P55/Vega/Konal, quest/Diary installation, commerce,
-combat, protected-root mutation or speculative optimization. Native T38
-provider `+0x08` and controlled Client Player join stay parked. No user action
-required. Latest review: `reviews/review-RE-C400-r1.md`. G2/G4 remain PARTIAL;
-`project_complete:false`; optimization UNMEASURED.
+- One source-bound outbound tuple consumes the actual packaged resources;
+  the exact entry, live destination Player movement and retained `3.0` are
+  observable in one production viewer. No resource-only scene switch,
+  synthetic landing, reopening another process, `4.0` commit or inventory grant.
+- One reached refusal and same-control retry preserve the declared state
+  except diagnostics on refusal. Observe the original T38 entry still works.
+  Use affected travel/viewer checks only; no whole suite or repetition of the
+  remaining C400 fault matrix. Mocked mainloop requires the existing Tk
+  opt-in/background gates; no foreground activation or physical input.
+- Review at N, or early for achieved outcome, materially invalidated route,
+  protected-file prerequisite or repeated equivalent failures with no in-plan
+  alternative. No quota starts. Preserve immediate safety stops and accounting.
+- No native launch/debugger/UAC wait, protected-root mutation, native/captured/
+  graphical parity, save/schema changes, generalized travel, quest/Diary,
+  commerce or combat. Native T38 `+0x08`/controlled-Client Player remain parked.
+  No user action. Optimization UNMEASURED. Latest review:
+  `reviews/review-RE-C400-r2.md`. G2/G4 remain PARTIAL; `project_complete:false`.
