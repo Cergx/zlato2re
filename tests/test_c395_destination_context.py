@@ -78,6 +78,18 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual(view['person_id'], 'L3_2.P344_Marvian_Podstrekatel')
             case.assertEqual(view['phrase_key'], 16871)
             case.assertEqual(view['reply_keys'], [2803])
+            seen_open = len(observed)
+            open_player = controls['player']
+            open_position = (open_player.x, open_player.y)
+            buttons[0].invoke()
+            root.update()
+            case.assertEqual(
+                controls['state']['travel_status'],
+                'PORT_ONLY refusal: close the current placed dialogue before travel')
+            case.assertIs(controls['state']['placed_view'], view)
+            case.assertIs(controls['player'], open_player)
+            case.assertEqual((open_player.x, open_player.y), open_position)
+            case.assertEqual(len(observed), seen_open)
             published = controls['state']['placed_view']
             with mock.patch.object(
                     dialogue_entry, 'configured_area_save_inputs',
@@ -109,6 +121,18 @@ class TestC395DestinationContext(unittest.TestCase):
             held_position = (held_player.x, held_player.y)
             held_committed = dict(controls['state']['committed_overrides'])
             seen = len(observed)
+            with mock.patch.object(
+                    input_play, '_approachable',
+                    side_effect=OSError('injected staged context refusal')):
+                buttons[0].invoke()
+                root.update()
+            case.assertIn('injected staged context refusal',
+                          controls['state']['travel_status'])
+            case.assertEqual(len(observed), seen)
+            case.assertIs(controls['player'], held_player)
+            case.assertEqual((held_player.x, held_player.y), held_position)
+            case.assertEqual(controls['state']['committed_overrides'],
+                             held_committed)
             original_read = pak_reader.Pak.read
 
             def failing_read(pak, key, *args, **kwargs):

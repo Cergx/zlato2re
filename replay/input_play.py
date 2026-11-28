@@ -4583,8 +4583,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         nonlocal static_hud_layer, port_only_seed, port_only_text
         nonlocal travel_edge, travel_button
         if (travel_edge is None or state['scene_changed'] or state['done']
-                or state['walking'] or state['inventory_visible']
-                or not presentation.closed):
+                or state['walking'] or state['inventory_visible']):
             return
         placed = state.get('placed_view')
         if placed is not None and placed.get('kind') != 'placed_close':
@@ -4592,6 +4591,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'PORT_ONLY refusal: close the current placed dialogue before travel')
             viewport_status_label.configure(text=state['travel_status'])
             refresh()
+            return
+        if not presentation.closed:
             return
         if any(state[name] is not None for name in (
                 'global_map_window', 'trade_window', 'save_window',

@@ -1,0 +1,11 @@
+{
+  "iteration": 2427,
+  "cycle_id": "RE-C401",
+  "recorded_utc": "2026-11-28T22:48:00Z",
+  "state_integrity": {"recorded_at_iteration": 2427},
+  "status": "C401_OPEN_PAGE_AND_STAGED_READ_REFUSALS",
+  "outcome": "partial",
+  "observation": "The enabled Return widget was invoked while p344 page16871 was open: it refused before any exit read and preserved the same page object, choices, Player object/position, observer count and committed 3.0. After reply close, OSError in the newly staged destination-context read (_approachable) also refused before mutation with the same preservation. The real l3_1.lvl Pak.read fault then refused similarly, and the same widget retried into L3_1 (194,64,3) with a movable Player and retained 3.0.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK14.652s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK25.378s.",
+  "limits": ["PORT_ONLY active-point action.", "Faults are controlled exceptions at exact production reads.", "Native parity parked."]
+}
