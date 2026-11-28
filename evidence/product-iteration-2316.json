@@ -1,0 +1,11 @@
+{
+  "iteration": 2316,
+  "cycle_id": "RE-C372",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T03:24:00Z",
+  "state_integrity": {"recorded_at_iteration": 2316},
+  "status": "RESEARCH_ONLY_CALLBACK_ANCHORS",
+  "outcome": "partial",
+  "observation": "Window-free work located production Tk callback anchors: replay/input_play.py journey_save at :7747, journey_load at :7822, open_journey_panel at :7945, with schema25 branches already wired. Foreground remains Orca, so no real Tk widget/input/capture evidence was produced; no callback regression was added in this start. Visible earned Save, moved invalid held Load preservation/same-button retry and distinct fresh graphical reader remain unproven. PORT_ONLY.",
+  "limits": ["No graphical acceptance, native parity or optimization claim."]
+}
