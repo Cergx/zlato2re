@@ -35,3 +35,9 @@ RE-C378 final interval: Orca foreground blocked production Tk fresh/held childre
 <!-- re-report {"iteration": 2342, "iteration_id": "Iteration2342", "cycle_id": "RE-C378", "outcome": "partial", "body_sha256": "dfa653ddac7c62e2958f13bb375327092b94e62325c5254be73a13c6ce3afa44"} -->
 RE-C378 r2 measured operator idle 21510.6s and ran a gated real-Tk positive control (C334 round trip) with 1 test OK in 12.862s. No distinct production Tk fresh/held child consumed both Commander 8390 continuations; packaged binding, graphical retention and no duplicate re-entry remain unproven. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2343, "iteration_id": "Iteration2343", "cycle_id": "RE-C378", "started_utc": "2026-11-28T07:01:21.309534+00:00"} -->
+
+<!-- re-report {"iteration": 2343, "iteration_id": "Iteration2343", "cycle_id": "RE-C378", "outcome": "partial", "body_sha256": "aca513612820d6b2547a61ef310f39723029082575be78c6a4e39161fcd57d5f"} -->
+RE-C378 final interval: gated real-Tk positive control passed under 21510.6s idle, but no distinct production Tk fresh/held child consumed both Commander 8390 continuations. Packaged binding, graphical retention and no duplicate re-entry remain unproven. PORT_ONLY.
+<!-- /re-report -->

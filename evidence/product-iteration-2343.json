@@ -1,0 +1,11 @@
+{
+  "iteration": 2343,
+  "cycle_id": "RE-C378",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T07:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2343},
+  "status": "FINAL_INTERVAL_COMPLETE_TK_CONTROL_ONLY",
+  "outcome": "partial",
+  "summary": "Starts 2339-2343 confirmed the foreground refusal, re-read the updated codec skill, and passed a gated real-Tk positive control under 21510.6s idle. No distinct production Tk fresh/held child consumed both Commander 8390 continuations; packaged binding, graphical retention and no duplicate re-entry remain unproven. PORT_ONLY; review requested at 5/10.",
+  "limits": ["No graphical 8390 continuation acceptance, native parity or optimization measurement."]
+}

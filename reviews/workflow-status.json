@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C378",
+    "reason": "C378 final interval: real-Tk control passed but no production Tk 8390 child proof. Decision requested.",
+    "agent_id": null
+  }
 }
