@@ -22,7 +22,12 @@ class TestC395DestinationContext(unittest.TestCase):
         observed = []
         approached = []
 
-        def observer(state, scene, player):
+        controls = {}
+
+        def observer(state, scene, player, callbacks=None):
+            controls.update(callbacks or {})
+            controls['state'] = state
+            controls['player'] = player
             observed.append((dict(state.get('installed_port_context', {})),
                              scene.name, player))
 
@@ -49,6 +54,20 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual(len(buttons), 1)
             buttons[0].invoke()
             root.update()
+            player = controls['player']
+            before = (player.x, player.y)
+            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                if controls['step'](dx, dy):
+                    break
+            case.assertNotEqual((player.x, player.y), before)
+            after_step = (player.x, player.y)
+            offset_before = list(controls['viewport']['offset'])
+            controls['pan'](1, 0)
+            case.assertNotEqual(controls['viewport']['offset'], offset_before)
+            case.assertEqual((player.x, player.y), after_step)
+            controls['placed']()
+            case.assertIsNone(controls['state']['placed_view'])
+            case.assertIn('RL_5', controls['state']['placed_error'])
             root.destroy()
 
         original = tkinter.Tk.mainloop
@@ -69,7 +88,11 @@ class TestC395DestinationContext(unittest.TestCase):
         case.assertEqual(context['entry'], {'name': 'L3_2_e_L3_1', 'x': 24,
                                            'y': 154, 'direction': 7})
         case.assertIsNotNone(player)
-        case.assertEqual(context['actor_position'], [player.x, player.y])
+        import scene_render
+        unit = scene_render.PERSON_UNIT
+        case.assertEqual(context['actor_position'],
+                         [24 * unit[0] + unit[0] // 2,
+                          154 * unit[1] + unit[1] // 2])
         case.assertGreater(context['person_count'], 0)
         case.assertNotEqual(context['seed'], {'x': 24, 'y': 154})
 

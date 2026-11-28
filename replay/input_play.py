@@ -4526,6 +4526,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 pass
             state['movement_after_id'] = None
         refresh()
+    def step_port_player(dx, dy):
+        if state['done'] or state['walking'] or player is None:
+            return False
+        moved = bool(player.step(dx, dy))
+        if moved:
+            refresh()
+        return moved
+
     def run_port_only_scene_switch():
         nonlocal scene, player, viewport_size, sef_inventory_records
         nonlocal static_hud_layer, port_only_seed, port_only_text
@@ -4584,7 +4592,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'person_count': len(scene.persons),
             }
             if PORT_INSTALL_OBSERVER is not None:
-                PORT_INSTALL_OBSERVER(state, scene, player)
+                PORT_INSTALL_OBSERVER(state, scene, player, {
+                    'step': step_port_player, 'pan': pan_viewport,
+                    'approach': run_port_only_approach,
+                    'placed': open_placed_here, 'viewport': viewport})
         state['scene_changed'] = True
         hide_kotar_dismiss_control()
         state['current_person_owner'] = None
@@ -4820,12 +4831,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                    len(view['reply_keys']), audio_note))
             refresh()
             return
+        if scene.name.casefold() != 'rl_5':
+            state['placed_view'] = None
+            state['placed_error'] = (
+                'placed session inputs are pinned to RL_5; current area %s '
+                'has no supported placed-session reader' % scene.name)
+            set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
+            refresh()
+            return
         try:
             rows, counts = configured_area_save_inputs('RL_5')
             values = {name: value for name, value, _flags in rows}
-            # The interactive path supplies every session input the configured
-            # save can produce, so a graph that needs the Hero sheet, the item
-            # census or the dialog flag answers here exactly as in the corpus.
             view = placed_view_at_player_pixels(
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x, player.y), rows, counts,

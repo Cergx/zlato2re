@@ -1,0 +1,11 @@
+{
+  "iteration": 2408,
+  "cycle_id": "RE-C395",
+  "recorded_utc": "2026-11-28T18:42:00Z",
+  "state_integrity": {"recorded_at_iteration": 2408},
+  "status": "DESTINATION_CONTROL_CONSUMER_ACCEPTED_PORT_ONLY",
+  "outcome": "partial",
+  "observation": "Production callback publishes installed L3_2 scene/Player, entry, control callbacks and viewport. Real mocked-mainloop consumer stepped the installed Player, panned the viewport without moving it, and refused RL_5-pinned placed dialogue before mutation in L3_2. T38 stale refusal/same-button retry and exact entry remain retained. Native T38 remains unobserved, so no native parity.",
+  "verification": "python -m py_compile replay/input_play.py; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context tests.test_c393_viewer_handoff tests.test_c393_exact_edge tests.test_travel: 14 tests OK10.154s.",
+  "limits": ["PORT_ONLY; exact unrelated population preservation and native parity remain unproved."]
+}
