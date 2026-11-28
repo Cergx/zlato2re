@@ -1,0 +1,12 @@
+{
+  "iteration": 2361,
+  "cycle_id": "RE-C382",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T09:19:00Z",
+  "state_integrity": {"recorded_at_iteration": 2361},
+  "status": "SOURCE_CLOSURE_BOUND",
+  "outcome": "partial",
+  "observation": "Parsed the exact member scripts\\dialogs\\scen1\\l10_2_1.p251_king.d251.age.cs (SHA 5bda4574c61fc7f2bb12da25588951b62c69fc3655db574bff9327383885eeba). The LastAnswer==12873 branch node657-665 reaches tag48 command 0x01000005 (D_CLOSE_DIALOG) with numeric argument 0, matching the ordinary child's closed_without_page result. Positive controls: node1265 D_SAY 0x01000004 with page13503, node1269 D_PLAY_SOUND 0x01000007 with King\\nu_tak_chto.ogg. Retained child argv, command stream, stdout/stderr hashes and parsed node dump under runs/iteration2361-c382/.",
+  "verification": "python -m unittest tests.test_commander_close_checkpoint.TestCommanderCloseCheckpoint.test_c382_packaged_12873_close_closure_and_control -v: 1 test OK in 0.013s.",
+  "limits": ["PORT_ONLY; the first consequence is a close/no-op, not an item/scalar/page mutation. Graphical/native parity and new Save/Load profile remain parked."]
+}

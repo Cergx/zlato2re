@@ -18,3 +18,9 @@ RE-C380 final r3 remains CLOSED PARTIAL at8/10; its canonical starts/reports
 <!-- re-report {"iteration": 2360, "iteration_id": "Iteration2360", "cycle_id": "RE-C382", "outcome": "partial", "body_sha256": "e2ad1bd45cb43ea597a856121748b941e0ba0423a59d46806fab4a7102af5ee4"} -->
 RE-C382 r1 added an ordinary-terminal test: live P251 page 13510 offered [13508,12873]; reply 12873 closed without a page, retired shared delivery, and retained L11_Turbern_King_povtor=2, ordered requests and owner 812=995/532=1. Focused test OK in 3.743s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2361, "iteration_id": "Iteration2361", "cycle_id": "RE-C382", "started_utc": "2026-11-28T09:11:34.935711+00:00"} -->
+
+<!-- re-report {"iteration": 2361, "iteration_id": "Iteration2361", "cycle_id": "RE-C382", "outcome": "partial", "body_sha256": "ee7d4e93f1ba91dae9925e0dec8dbd03dd82c4ad648e4832a77814619f94636f"} -->
+RE-C382 r1 parsed the exact P251 CScript member and bound LastAnswer==12873 to D_CLOSE_DIALOG(0), matching the ordinary child's closed_without_page. D_SAY13503 and D_PLAY_SOUND served as positive controls. Child argv, stream hashes and node dump retained; focused test OK in 0.013s. PORT_ONLY.
+<!-- /re-report -->

@@ -481,5 +481,39 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
             {'command_id': 0x07000003, 'reference': 'never',
              'stage_reference': 'never_7'}])
 
+    def test_c382_packaged_12873_close_closure_and_control(self):
+        import hashlib
+
+        from cs_reader import read_cs
+        from pak_reader import Pak
+        from automation.host_paths import resolve_host_path
+
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        member = ('scripts\\dialogs\\scen1\\'
+                  'l10_2_1.p251_king.d251.age.cs')
+        raw = Pak(os.path.join(base, 'scripts.pak')).read(member)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         '5bda4574c61fc7f2bb12da25588951b62c69fc3655db574'
+                         'bff9327383885eeba')
+        nodes = read_cs(raw)['nodes']
+        self.assertEqual(nodes[657].tag, 23)
+        self.assertEqual(nodes[657].s, b'LastAnswer')
+        self.assertEqual((nodes[658].tag, nodes[658].f64), (24, 12873.0))
+        self.assertEqual(nodes[659].tag, 49)
+        self.assertEqual(nodes[661].dword[12][1], 662)
+        self.assertEqual(nodes[662].tag, 50)
+        self.assertEqual(nodes[663].s, b'result')
+        self.assertEqual((nodes[664].tag, nodes[664].f64),
+                         (48, float(0x01000005)))
+        self.assertEqual(nodes[664].dword[24][1], 665)
+        self.assertEqual((nodes[665].tag, nodes[665].f64), (24, 0.0))
+        self.assertEqual((nodes[1265].tag, nodes[1265].f64),
+                         (48, float(0x01000004)))
+        self.assertEqual((nodes[1266].tag, nodes[1266].f64),
+                         (24, 13503.0))
+        self.assertEqual((nodes[1269].tag, nodes[1269].f64),
+                         (48, float(0x01000007)))
+        self.assertEqual(nodes[1270].s, b'King\\nu_tak_chto.ogg')
+
 if __name__ == '__main__':
     unittest.main()
