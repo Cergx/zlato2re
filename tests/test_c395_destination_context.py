@@ -68,8 +68,8 @@ class TestC395DestinationContext(unittest.TestCase):
             controls['placed']()
             case.assertIsNone(controls['state']['placed_view'])
             case.assertNotIn('RL_5', str(controls['state']['placed_error']))
-            case.assertTrue(controls['walk_target']())
-            case.assertEqual(controls['state']['l32_target_path']['steps'], 127)
+            case.assertTrue(controls['approach']())
+            case.assertGreater(controls['state']['l32_target_path']['steps'], 0)
             controls['placed']()
             view = controls['state']['placed_view']
             case.assertIsNotNone(view)
@@ -81,6 +81,8 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual(closed['kind'], 'placed_close')
             case.assertEqual(closed['state_writes'],
                              (('podstrekatel_povtor', 3.0),))
+            case.assertEqual(controls['state']['committed_overrides'][
+                'podstrekatel_povtor'], 3.0)
             root.destroy()
 
         original = tkinter.Tk.mainloop

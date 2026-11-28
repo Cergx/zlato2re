@@ -1,0 +1,11 @@
+{
+  "iteration": 2418,
+  "cycle_id": "RE-C399",
+  "recorded_utc": "2026-11-28T20:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2418},
+  "status": "REAL_ACTION_OS_CHILD_ACCEPTANCE",
+  "outcome": "partial",
+  "observation": "Distinct background-safe OS child invoked real production controls, walked the current installed Player with Player.step to p344, published page16871, committed podstrekatel_povtor=3.0 before close, and proved stale-scene/missing-input refusals with valid retries. Current-position, unknown-target and blocked-start controls passed. Child PID/argv/stdout/stderr and pre/post product/test/resource hashes retained. Native T38 parity remains parked.",
+  "verification": "python -m unittest tests.test_c399_control_boundaries: 3 OK1.223s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c399_os_child_acceptance: 1 OK17.965s.",
+  "limits": ["PORT_ONLY; native provider/Player gap remains unproven."]
+}

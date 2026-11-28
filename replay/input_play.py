@@ -4716,6 +4716,50 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             set_port_status('Use ordinary arrow steps; commander admission uses '
                             'the current player position, not the placement replay.')
             return
+        context = state.get('installed_port_context')
+        if (scene.name.casefold() == 'l3_2' and player is not None
+                and context is not None
+                and context.get('scene', '').casefold() == 'l3_2'
+                and context.get('entry') == {
+                    'name': 'L3_2_e_L3_1', 'x': 24, 'y': 154,
+                    'direction': 7}):
+            from walk_admission import l32_target_path_from_current
+            start = (player.x, player.y)
+            result = l32_target_path_from_current(levels_pak, start)
+            if result['status'] != 'PACKAGED':
+                set_port_status('PORT_ONLY refusal: p344 path %s from current '
+                                'position (visited=%s, limit=%s)'
+                                % (result['status'], result.get('visited'),
+                                   result.get('limit')))
+                refresh()
+                return
+            for x, y in result['path'][1:]:
+                dx = (x > player.x) - (x < player.x)
+                dy = (y > player.y) - (y < player.y)
+                if not player.step(dx, dy) or player.blocked(player.x, player.y):
+                    player.x, player.y = start
+                    set_port_status('PORT_ONLY refusal: ordinary step blocked '
+                                    'on the pinned p344 path; position restored')
+                    refresh()
+                    return
+                update_port_proximity()
+            state['l32_target_path'] = {
+                'status': result['status'], 'steps': result['steps'],
+                'visited': result['visited'], 'limit': result['limit'],
+                'start': list(result['start']),
+                'end': [player.x, player.y]}
+            set_port_status('PORT_ONLY: %d ordinary Player steps from the '
+                            'current position to the pinned L3.2 target.'
+                            % result['steps'])
+            refresh()
+            return True
+        if scene.name.casefold() == 'l3_2' and player is not None:
+            set_port_status('PORT_ONLY refusal: stale L3_2 installation context; '
+                            'no generic placement replay is admitted')
+            refresh()
+            return False
+
+
         if port_only_seed is None:
             set_port_status(
                 'PORT_ONLY refusal: current %s area has no supported approach '
@@ -4985,6 +5029,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             set_port_status('placed dialogue: %s' % exc)
             refresh()
             return True
+        if (scene.name.casefold() == 'l3_2' and next_view is not None
+                and next_view.get('kind') == 'placed_close'
+                and next_view.get('person_id') == 'L3_2.P344_Marvian_Podstrekatel'):
+            writes = dict(next_view.get('state_writes') or ())
+            expected = {'podstrekatel_povtor': 3.0}
+            if writes != expected:
+                state['placed_view'] = None
+                state['placed_error'] = 'unexpected L3.2 close-write set'
+                set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
+                refresh()
+                return True
+            committed = dict(state.setdefault('committed_overrides', {}))
+            committed.update(expected)
+            state['committed_overrides'] = committed
+
         if next_view is None:
             state['placed_view'] = None
             state['placed_error'] = None

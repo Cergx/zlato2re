@@ -66,17 +66,16 @@ class TestC398FaultProvenance(unittest.TestCase):
             case.assertEqual(len(buttons), 1)
             buttons[0].invoke()
             root.update()
-            case.assertTrue(controls['walk_target']())
             before = snap()
-            events.append(('arrival', before))
-
             context = controls['state']['installed_port_context']
             original = context['scene']
             context['scene'] = 'l1_3'
-            case.assertFalse(controls['walk_target']())
+            case.assertFalse(controls['approach']())
             case.assertEqual(snap(), before)
             events.append(('stale_scene_refusal', snap()))
             context['scene'] = original
+            case.assertTrue(controls['approach']())
+            events.append(('arrival', snap()))
 
             with mock.patch.object(dialogue_entry, 'configured_area_save_inputs',
                                    side_effect=dialogue_entry.DialogueEntryError(

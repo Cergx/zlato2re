@@ -1,0 +1,11 @@
+{
+  "iteration": 2417,
+  "cycle_id": "RE-C399",
+  "recorded_utc": "2026-11-28T20:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2417},
+  "status": "REAL_ACTION_CURRENT_PLAYER_AND_COMMIT_WIRED",
+  "outcome": "partial",
+  "observation": "Real Run/Return/R callback now plans from the actual current Player position, walks via Player.step with blocked recheck and rollback, refuses stale L3_2 context before generic fallback, and atomically commits podstrekatel_povtor=3.0 before close publication. Observer-only walk callback retained but no longer used by acceptance tests. Existing widget and fault tests invoke the real control: 1 OK8.571s and 1 OK7.284s.",
+  "verification": "python -m py_compile replay/input_play.py replay/walk_admission.py; gated widget tests individually OK.",
+  "limits": ["PORT_ONLY; separate OS-child full provenance acceptance remains for2418."]
+}
