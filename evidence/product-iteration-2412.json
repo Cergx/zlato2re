@@ -1,0 +1,11 @@
+{
+  "iteration": 2412,
+  "cycle_id": "RE-C397",
+  "recorded_utc": "2026-11-28T19:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2412},
+  "status": "NATIVE_ADMISSION_MISSING_ACTOR_LINK",
+  "outcome": "partial",
+  "observation": "Pinned exact TDSC row/ordinal with adjacent-row control and three native static evidence hashes: Client TDSC consumer bridge (0x120391F0/0x12039244), Server WD_LoadArea handler FUN_1403ff1c and `map %s` dispatch. No evidence joins this trigger's receiver to L3_2 entry adjustment or player landing; C397 plan requires stopping at that first missing link rather than inferring it from the port helper.",
+  "verification": "python -m unittest tests.test_c397_native_admission -v: 1 test OK0.134s.",
+  "limits": ["PORT_ONLY; static receiver/load chain bound, destination actor/landing link absent."]
+}
