@@ -1,0 +1,12 @@
+{
+  "iteration": 2368,
+  "cycle_id": "RE-C384",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T10:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2368},
+  "status": "AFFECTED_TESTS_OK",
+  "outcome": "partial",
+  "observation": "Affected acceptance: tests.test_post_8390_checkpoint, tests.test_commander_close_checkpoint and tests.test_post_audience_checkpoint: 16 tests OK in 124.319s. Schema26 ordinary no-regrant proofs remain valid; no graphical/native parity.",
+  "verification": "python -m unittest tests.test_post_8390_checkpoint tests.test_commander_close_checkpoint tests.test_post_audience_checkpoint: 16 tests OK.",
+  "limits": ["PORT_ONLY cycle; review due at N3."]
+}

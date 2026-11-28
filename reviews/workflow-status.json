@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C384",
+    "reason": "RE-C384 r1 N3 complete: schema26 ordinary no-regrant proof, 16 tests OK. Decision requested.",
+    "agent_id": null
+  }
 }

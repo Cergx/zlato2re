@@ -24,3 +24,9 @@ RE-C384 r1 added schema26 closed post-8390 codec covering both earned branches 7
 <!-- re-report {"iteration": 2367, "iteration_id": "Iteration2367", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "f2aaf61d6d0bf42c551f1f5ae4acae149b5c899a01de67cd16130c0d3596ba15"} -->
 RE-C384 r1 wired schema26 into ordinary Save/Load/startup. Both post-8390 branches earned from paid2, dismissed and saved; held/fresh resume preserved owner 532=2, committed map, requests and walker; passive Commander reopen added no duplicate grant. Expected-branch guard added after wrong-branch mutation test exposed a missing check. Three tests OK in 36.744s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2368, "iteration_id": "Iteration2368", "cycle_id": "RE-C384", "started_utc": "2026-11-28T10:21:27.574452+00:00"} -->
+
+<!-- re-report {"iteration": 2368, "iteration_id": "Iteration2368", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "4e63a88a22acbbb33d655286b73cc521715288fd993f0da7e868f18ad9574254"} -->
+RE-C384 r1 at N3: schema26 codec and ordinary Save/held+fresh resume for both closed post-8390 branches, no-regrant passive reopen, and four mutation refusals proven PORT_ONLY. Expected-branch guard repaired a reached defect. Affected tests (post-8390, commander close, post-audience) 16 OK in 124.319s. Review due.
+<!-- /re-report -->
