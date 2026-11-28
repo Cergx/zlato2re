@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C375",
+    "reason": "C375 final interval: distinct-child 7646 proof passed; packaged-branch and graphical parity unproven. Decision requested.",
+    "agent_id": null
+  }
 }

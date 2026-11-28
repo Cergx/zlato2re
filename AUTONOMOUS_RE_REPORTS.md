@@ -26,3 +26,9 @@ RE-C375 final interval located existing Tk expectations that Commander offers re
 <!-- re-report {"iteration": 2330, "iteration_id": "Iteration2330", "cycle_id": "RE-C375", "outcome": "partial", "body_sha256": "5e4b71ec4ac4ac2bdf87a0943a8d122e0ef43308f20868c071c8f4225de2ee40"} -->
 RE-C375 r2 added a distinct-child ordinary walking-terminal test: producer earned schema25, reader chose Commander reply 7646, reached page 8390 with replies [7634,7635], preserved walker/committed/request state, and refused duplicate reopen while the page was open. Focused test OK in 7.589s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2331, "iteration_id": "Iteration2331", "cycle_id": "RE-C375", "started_utc": "2026-11-28T05:52:11.031199+00:00"} -->
+
+<!-- re-report {"iteration": 2331, "iteration_id": "Iteration2331", "cycle_id": "RE-C375", "outcome": "partial", "body_sha256": "9e1ee6abf77f480e8a0715c46ccaeaf30404dbbe13c9adf7fd5f1ab6a17d6101"} -->
+RE-C375 r2 final interval: distinct ordinary producer/reader children proved Commander reply 7646 reaches page 8390 with replies [7634,7635], exact walker/committed/request retention and refused duplicate reopen; focused test OK 7.589s. Packaged-branch binding beyond the observed result, graphical and native parity remain unproven. PORT_ONLY.
+<!-- /re-report -->
