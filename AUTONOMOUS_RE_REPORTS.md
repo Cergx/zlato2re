@@ -50,3 +50,9 @@ RE-C387 r2 regression: the existing gated C334 Tk positive control passed in 11.
 <!-- re-report {"iteration": 2383, "iteration_id": "Iteration2383", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "5eda849ca2c45f9f832c64020d697539bee45a6a1c466fe4e03984d4c883c3ef"} -->
 RE-C387 r3 added zero-call sentinels for Tk focus/lift/tkraise and four Win32 foreground APIs, asserted none fired, and captured declared full snapshots after retry, around stale replay and after close. Manifest adds child argv, action labels and pre/post digests for test, product and fixture provenance. One behavioral test OK in 50.353s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2384, "iteration_id": "Iteration2384", "cycle_id": "RE-C387", "started_utc": "2026-11-28T14:03:32.809078+00:00"} -->
+
+<!-- re-report {"iteration": 2384, "iteration_id": "Iteration2384", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "32f868d7882c58ddc7b9ef25dcaf9f9da641c581960f96baa7096b1f8a9269de"} -->
+RE-C387 r3 integration regression: the C387 production marker consumer and gated C334 Tk positive control passed together after sentinel/full-snapshot edits. Two tests OK in 49.738s. No product defect reached; review requested. PORT_ONLY.
+<!-- /re-report -->

@@ -1,0 +1,12 @@
+{
+  "iteration": 2384,
+  "cycle_id": "RE-C387",
+  "revision": 3,
+  "recorded_utc": "2026-11-28T14:08:00Z",
+  "state_integrity": {"recorded_at_iteration": 2384},
+  "status": "INTEGRATION_REGRESSION_PASS",
+  "outcome": "partial",
+  "observation": "After the zero-call sentinel and full-snapshot edits, ran the C387 production marker consumer and the existing gated C334 Tk positive control together. Both passed; no product defect reached. All claims remain PORT_ONLY.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c387_marker_retarget tests.test_tk_journey_panel.TestTkJourneyPanel.test_zzzzzzzz_c334_l21_2_round_trip: 2 tests OK in 49.738s.",
+  "limits": ["PORT_ONLY; no OS pointer, screenshot, native parity or optimization."]
+}
