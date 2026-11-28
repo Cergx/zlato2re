@@ -1,70 +1,77 @@
-<!-- re-plan {"cycle_id":"RE-C378","revision":1,"status":"active","type":"Production graphical consumption of Commander 8390 continuations through window-free real Tk children","global_milestone":"G2","baseline_iteration":2338,"review_baseline":2338,"N":3,"latest_review":"reviews/review-RE-C377.md"} -->
-# RE-C378 r1 — Commander 8390 continuations through production graphical children
+<!-- re-plan {"cycle_id":"RE-C378","revision":2,"status":"active","type":"Direct window-free production Tk consumption of Commander 8390 continuations without foreground gating","global_milestone":"G2","baseline_iteration":2338,"review_baseline":2341,"N":2,"latest_review":"reviews/review-RE-C378-r1.md"} -->
+# RE-C378 r2 — Direct production Tk children for both Commander 8390 branches
 
 ## Outcome and accounting
 
-C377 final r1 is CLOSED PARTIAL at3/10. Its three canonical partial
-starts/reports2336–2338 are preserved in `reviews/archive/RE-C377/`. Distinct
-ordinary-terminal children played7634→10433 and7635→7648, each granting
-`SWR_1_02_` reference532 1→2 while reference812 stayed995; selected state and
-unoffered-reply refusal were retained. Packaged writer binding, complete
-unrelated-state audit, post-continuation reopen and graphical consumption remain
+C378 r1 is superseded, not closed. Starts/reports2339–2341 remain `partial`
+and preserved in `reviews/archive/RE-C378/iteration-reports-r1.md` (3/10).
+They measured Orca or re-read the schema25 skill but never invoked the declared
+window-free production Tk children. That foreground refusal did not exercise
+the mocked-mainloop route. C377's accepted ordinary-terminal continuations are
+unchanged; packaged binding, graphical retention and duplicate-open proof remain
 open.
 
-Keep the new cycle baseline/review baseline2338. **N3, starts2339–2341 maximum.**
-Review and genuinely close by2341 whether acceptance is complete or partial.
-N is a ceiling, not a quota. Default verifies/activates
-`reviews/transitions/RE-C377-to-RE-C378.json`, aligns STATE, waits for acknowledged
-C377 reporting, rechecks STOP/owner/workflow gates, then runs
-`python tools/re_workflow.py begin --iteration 2339`.
+Keep cycle baseline2338. Review baseline is2341; **N2, starts2342–2343 maximum.**
+This is the final bounded interval: review and genuinely close at2343 whether
+acceptance is complete or partial. No cycle close, REPORTS reset, activation or
+reporter is authorized by this revision. Default verifies/applies
+`reviews/transitions/RE-C378-r1-to-r2.json`, aligns STATE, rechecks
+STOP/owner/workflow gates, then runs
+`python tools/re_workflow.py begin --iteration 2342`.
 
 ## One integrated outcome
 
-1. **2339 — packaged binding and fresh production graphical children.** Reuse
-   C375/C377's ordinary producer and pinned paid2 input
+1. **2342 — fresh production children, both branches, child first.** Reuse the
+   C375/C377 ordinary producer and pinned paid2 input
    `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey`
    SHA `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`
-   to earn schema25. Bind7634/7635 to exact packaged page/effect records. In
-   distinct window-free OS children, invoke production `input_play.main` with
-   real Tk widgets, deterministic mocked mainloop and
-   `--play l10_1 --resume-checkpoint`; use actual Open/reply controls to play
-   both continuations. Retain PIDs, argv, bytes/hashes and observed results.
-2. **2340 — held production Load and full preservation.** In another distinct
-   window-free child, start ordinary l10_1 production Journey, put the earned
-   path in the real path entry and invoke `Load journey`. Play both
-   continuations through production controls. Compare complete
-   before/after/after-refusal/after-reopen state and source bytes/path. Repair
-   only a reached source-backed defect.
-3. **2341 — reserved for a concrete defect exposed by2340 and focused
-   reverification.** Otherwise review early on achieved scope. No standalone
-   fixture, detached evaluator, source census or infrastructure start.
+   to earn schema25. Bind7634/7635 to exact packaged page/effect records. Create
+   and directly run a C365-pattern Commander child in a distinct OS process per
+   branch: real Tk widgets, deterministic mocked mainloop, production
+   `input_play.main(['--play','l10_1','--resume-checkpoint',...])`, actual
+   `Open / nearest speaker` and reply controls. Do not call foreground, pointer,
+   screenshot or live-desktop preflight helpers. Retain PIDs, argv, exact
+   checkpoint/input/output hashes, invoked controls and observed pages/effects.
+   If the child reaches a harness or product defect, repair only that defect and
+   rerun the child in the same start. A source-only, gate-only or skill-review
+   finish is forbidden.
+2. **2343 — held production Load, refusals and no duplicate re-entry.** In a
+   distinct OS child per branch, start ordinary l10_1 production Journey, put
+   the earned path in the real path entry and invoke `Load journey`; consume the
+   branch through production controls. Compare complete state/source pairs,
+   exercise unoffered-reply and duplicate-open refusals, and close/reopen without
+   a second effect. Repair only a reached source-backed defect, rerun every
+   affected fresh/held consumer, then review and close by2343.
 
 ## Observable acceptance
 
-- Use `tests/c365_panel_roundtrip_child.py`'s window-free real-widget pattern.
-  Do not invoke the unrelated foreground/pointer/screenshot gate. Retain
-  distinct producer/graphical-child PIDs and argv, pinned paid2/schema25 bytes
-  and hashes, actual production control invocations and output hashes.
-- Fresh and held production paths restore `(2454,1186)` before open, reach
-  page7644 `[7645,7646]`, invoke7646 once and reach8390 `[7634,7635]`.
-- For both branches, assert source-predicted7634→10433 and7635→7648 with
-  reference532 1→2 and reference812=995. Enumerate ordered commands, state
-  writes, item moves and requests; do not infer semantics from ordinal
-  position or symmetry.
-- Full before/after/after-refusal/after-reopen inspections preserve sole P543
+- Every branch and entry path has a real production-widget child result. Use
+  `tests/c365_panel_roundtrip_child.py` and its C365 invokers as the pattern, not
+  a cloned panel, detached evaluator, direct choice method or terminal-only
+  continuation. A child that exits before invoking production controls is not
+  acceptance.
+- Fresh and held consumers restore `(2454,1186)` before open, reach page7644
+  `[7645,7646]`, invoke7646 once and reach8390 `[7634,7635]`. Branch7634 reaches
+  10433; branch7635 reaches7648. Each changes `SWR_1_02_` reference532 1→2 while
+  reference812 stays995.
+- Join each observed result to exact packaged page/effect records. Enumerate
+  ordered commands, state writes, item moves and requests; do not infer semantics
+  from ordinal position or symmetry.
+- Full before/after/after-refusal/after-reopen comparisons preserve sole P543
   `MON_1_0_1=5`, ordered P251 enable/complete pair, `COMMANDER_COMMITTED`,
-  walker/entry/origin, every unrelated scalar, publication and requests except
-  changes explicitly authored by the selected branch. Close/reopen shows no
-  duplicate effect.
-- One unoffered reply and one duplicate Open per branch are refused with exact
-  state preservation. Held Load leaves source bytes/path unchanged and reaches
-  the same post-branch state without a second effect.
-- Focused checks cover the C375/C377 checkpoint children, production schema25
-  fresh/held branches, the new real-widget child and palace/walk caller. Broad
-  Tk, aggregate suite, desktop and native runtime are not acceptance.
+  walker/entry/origin, Hero and script owners, party/party result, calculated
+  Diary and rows, every unrelated scalar, publication and request except the
+  selected branch's authored delta.
+- One unoffered reply and one duplicate Open per branch refuse with exact state
+  preservation. Close/reopen shows no duplicate grant, debit, request or
+  progression. Held Load leaves source bytes/path unchanged and reaches the same
+  post-branch state without a second effect.
+- Focused checks cover the new real-widget child, C375/C377 checkpoint children,
+  production schema25 fresh/held terminal branches and the palace/walk caller.
+  Broad Tk, aggregate suite, desktop and native runtime are not acceptance.
 - This is production-widget PORT_ONLY evidence only: real Tk widgets with a
-  mocked mainloop, no OS pointer, foreground, screenshot/visual,
-  native/captured admission or parity claim.
+  mocked mainloop, no OS pointer, foreground, screenshot/visual, native/captured
+  admission or parity claim.
 
 ## Necessary reuse and boundaries
 
@@ -84,9 +91,9 @@ achieved outcome, materially invalidated route/scope, necessary protected-file
 change, repeated equivalent failures without a useful in-plan alternative, or
 immediate safety stop. User assistance is not required.
 
-At2341, close `completed` only if both branches execute through both production
+At2343, close `completed` only if both branches execute through both production
 entry paths with packaged binding, full state retention, refusals and no
 duplicate re-entry; otherwise close `partial` with the exact reached behavior.
 G2/G5 remain PARTIAL.
 
-Latest review: `reviews/review-RE-C377.md`.
+Latest review: `reviews/review-RE-C378-r1.md`.

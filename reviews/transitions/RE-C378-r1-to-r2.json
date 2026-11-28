@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C378-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C378",
+  "next_cycle": "RE-C378",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2341,
+  "review_by_iteration": 2343,
+  "next_iteration": 2342,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2338,
+  "iteration_range": [2339, 2341],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "final_interval": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [2339, 2340, 2341],
+  "review_path": "reviews/review-RE-C378-r1.md",
+  "review_sha256": "891f900649f3e9d4a908869f1ec87220db1ce63a48e629dc9d824234ae5ae3a8",
+  "next_plan_sha256": "9f459694a11451392e2f8127e775723b48c5a8a6e2722a7deed6e3cbcaaa3311",
+  "global_plan_sha256": "58bb354d12aa65ecfd82ca3aa94ae2c0f6b622b63dc652173de53a5475a0da2a",
+  "user_actions_sha256": "e7be6cac1fffa2392417396efbdc143b8ea8d0deb44b123213858b40a03b4a32",
+  "reports_sha256": "cfc2024b6d5c44400ab321498844cb4db9b201f7d23371b756b9103d3118aa92",
+  "disposition_path": "reviews/archive/RE-C378/revision1-closure.json",
+  "disposition_sha256": "42b8e1c19e7bf6a65fba9e6ed58c69bb13911d9a916e7677af4d1ba069707e7c",
+  "recovery_path": "reviews/transitions/RE-C378-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "78f80323d8e23002e2f04d68d9e00c45072c178766971c01682eb5d23d4315bf",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C378/task-plan-r1.md",
+      "sha256": "375722f6b76cae2210770e2173e62e29eda8a6121429c3f7fe114f9e73e27d66"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C378/iteration-reports-r1.md",
+      "sha256": "7004dc9e66aeee8be90e47858d800805371b476d46317adfdc3bfd8734c4fd0f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C378/revision1-closure.json",
+      "sha256": "42b8e1c19e7bf6a65fba9e6ed58c69bb13911d9a916e7677af4d1ba069707e7c"
+    }
+  ],
+  "parent_required": "Independently verify the actual strategist bridge receipt/result and bind its run ID. Run verify-revision with this receipt, align factual STATE/NEXT without rewriting owner files, then revise. Do not activate, reset REPORTS or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2342; review and genuinely close by 2343.",
+  "recommended_state_alignment": "Keep Iteration: 2341, mode, STOP, ownership, role mappings, all three C378 starts/reports and searchable STATE history. Record RE-C378 r1 interval complete and r2 revise_approach: no production Tk child consumed either continuation; the Orca refusal did not exercise the declared window-free route. Starts/reports 2339-2341 remain partial (3/10), review baseline 2341, N2 final interval. Sole Current NEXT: RE-C378 r2/G2/N2 FINAL — next 2342, review and close by 2343: directly run fresh production Tk children for both Commander 8390 branches, then held Load consumers with packaged binding, full state retention, refusals and no duplicate re-entry; no foreground gate (PORT_ONLY). No reporter is required for this in-cycle revision."
+}

@@ -1,22 +1,21 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2338 — C377 closed partial; C378 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2341 — C378 r1 superseded; r2 revise approach
 
-**Current revision: RE-C378 r1/G2/N3 (C377 CLOSED PARTIAL; reporter pending).**
-C377 final r1 closed PARTIAL: baseline/review baseline2335; final review
-baseline2338. All three canonical partial starts/reports2336–2338 are preserved
-(3/10; final interval3/3). Distinct ordinary-terminal children played Commander
-8390 continuations7634→10433 and7635→7648, each granting `SWR_1_02_` reference532
-1→2 while reference812 stayed995; selected owner/ledger/request/walker/party/
-Diary state and unoffered-reply refusal were retained. Packaged writer binding,
-complete unrelated-scalar/publication comparison, post-continuation reopen,
-production graphical consumption and native parity remain unproven. C377
-reporting is required after verified C378 activation and before2339.
-C378 r1 keeps baseline/review baseline2338 and takes N3 for starts2339–2341.
-Integrate both accepted ordinary continuations into production graphical fresh
-and held consumers through distinct window-free real Tk children using C365's
-mocked-mainloop pattern. Require packaged binding, full state retention,
-refusal/reopen without duplicate effect and repair only a reached defect. No OS
-pointer/foreground/capture, new schema, graphical Save writer, native parity or
-optimization claim. G2/G5 remain PARTIAL.
+**Current revision: RE-C378 r2/G2/N2 (cycle open; no reporter).**
+C378 r1 added no executable behavior or intended-consumer observation. All
+three canonical partial starts/reports2339–2341 are preserved (3/10). Orca was
+measured, but the declared route was window-free real Tk with a mocked mainloop;
+the foreground refusal never exercised that route. C377's accepted ordinary
+8390 continuations remain unchanged. Packaged writer binding, complete
+unrelated-state audit, graphical retention, refusal/reopen and native parity
+remain unproven.
+C378 r2 keeps baseline2338, takes review baseline2341 and N2 for starts2342–2343.
+The method changes to direct C365-pattern child execution: no foreground,
+pointer, screenshot or live-desktop preflight; actual production `input_play.main`
+with real Tk widgets and a deterministic mocked mainloop. Run fresh and held
+consumers for both branches, bind exact packaged records, compare full state,
+prove refusals and no duplicate re-entry, and repair only a reached defect.
+Review and genuinely close by2343. No new schema, graphical Save writer, native
+parity or optimization claim. G2/G5 remain PARTIAL.
 
 ## Authority and read path
 
@@ -321,15 +320,26 @@ unrelated-scalar/publication comparison, post-continuation reopen, production
 graphical consumption, native parity and optimization remain unproven. Review:
 `reviews/review-RE-C377.md`; archives: `reviews/archive/RE-C377/`.
 
-C378 r1/G2/N3 selects the intended production graphical consumer for both
-accepted ordinary continuations. Use distinct window-free OS children with real
-Tk widgets, mocked mainloop and C365's child pattern; do not substitute an
-unrelated foreground gate. Bind7634/7635 to exact packaged records, invoke the
-actual fresh-resume and held-Load controls, require full state retention and
-refusal/reopen without duplicate effect, and repair only a reached defect. No OS
-pointer/foreground/capture, new schema, graphical Save writer, native/captured
-parity, C374 retarget, C373 rollback rework, P55/C362/Vega reopen or optimization
-claim. Review and close by2341; user assistance is not required.
+C378 r1/G2/N3 is superseded, not closed: starts/reports2339–2341 remain
+partial and preserved (3/10). All three failed to invoke the declared
+window-free production Tk children. The recorded Orca refusal is an unrelated
+operational gate, not evidence that the mocked-mainloop route cannot run.
+C377's ordinary-terminal continuations remain accepted PORT_ONLY behavior;
+packaged binding, graphical retention and duplicate-open proof remain open.
+
+C378 r2/G2/N2 keeps baseline2338, takes review baseline2341 and permits only
+starts2342–2343. R2 changes method, not outcome: directly create and run a
+C365-pattern Commander child per branch and entry path through production
+`input_play.main`, with real Tk widgets, deterministic mocked mainloop and no
+foreground/pointer/screenshot/live-desktop preflight. Require exact packaged
+records, both8390 branches, full owner/ledger/request/scalar/walker/publication
+retention, unoffered-reply and duplicate-open refusals, close/reopen without a
+second effect, and unchanged held-Load source bytes/path. Repair only a reached
+defect and rerun affected consumers. Review and close by2343; no reporter for
+this revision. No new schema, graphical Save writer, native/captured parity,
+C374 retarget, C373 rollback rework, P55/C362/Vega reopen or optimization claim.
+Review: `reviews/review-RE-C378-r1.md`; archives:
+`reviews/archive/RE-C378/`.
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin
 2230 retained. The ordinary 13508 rejection and separate paid2 capital

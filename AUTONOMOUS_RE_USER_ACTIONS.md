@@ -2,17 +2,14 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C378 r1/G2/N3 — производственное графическое продолжение Commander8390:**
-C377 закрыт PARTIAL на3/10: starts/reports2336–2338 сохранены; отдельные обычные
-терминальные дети проиграли7634→10433 и7635→7648 с эффектом532 1→2 при812=995
-и сохранением выбранного состояния. Packaged writer binding, полный аудит
-посторонних скаляров, reopen и graphical/native parity не доказаны. C378
-использует принятую границу schema25 и отдельные window-free production Tk дети
-с реальными виджетами и mocked mainloop: fresh resume и held Load, обе ветки,
-точные эффекты, полное сохранение состояния и отсутствие повторного эффекта.
-Исправляется только достигнутый дефект. Не требуются OS pointer/foreground/
-capture, новый schema, graphical Save writer, native parity, C374 retarget,
-C373 rollback, P55/C362/Vega или optimization claim. Цикл закрывается не позднее2341.
+**RE-C378 r2/G2/N2 — производственное графическое продолжение Commander8390:**
+r1 заменён, не закрыт: starts/reports2339–2341 сохранены как partial (3/10).
+Orca не проверяла объявленный window-free маршрут с mocked mainloop. R2 напрямую
+запускает реальные Tk дети через production `input_play.main`: fresh и held Load,
+обе ветки7634/7635, точные packaged records, полное сохранение состояния,
+отказы unoffered/duplicate Open и отсутствие повторного эффекта. Foreground,
+pointer, screenshot и live-desktop preflight запрещены. Исправляется только
+достигнутый дефект. Цикл пересматривается и закрывается не позднее2343.
 Помощь пользователя не требуется.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
