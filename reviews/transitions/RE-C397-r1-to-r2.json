@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C397-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C397",
+  "next_cycle": "RE-C397",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2412,
+  "baseline_iteration": 2411,
+  "next_iteration": 2413,
+  "review_by_iteration": 2415,
+  "preserved_iterations": [2412],
+  "review_path": "reviews/review-RE-C397-r1.md",
+  "review_sha256": "b483c3723e3d7883016be6456aab9742362fa756380d77670e81a0050c707525",
+  "disposition_path": "reviews/archive/RE-C397/revision-r1-to-r2.json",
+  "disposition_sha256": "06cb6176f747ba3ed38846824fcda7c09060cc4b19a07be821f63b79f6afa318",
+  "pre_revision_path": "reviews/transitions/RE-C397-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "63a7fa33dba40f2d9f0f1d8620abecf4242941fe0bdcac54c3d9a2a4cb30adb1",
+  "next_plan_sha256": "3e98c5a27bad999df8a8b4263f33ef482e54368e14faec03cb5b34507b354256",
+  "global_plan_sha256": "effac044a2b62663db5c553059a1e9493f2a310d89e512320517c909b6bbf613",
+  "user_actions_sha256": "426cda5f1a97acbda5e4dd56f47e807784e74484879c0c9174a0c1765770c974",
+  "reports_sha256": "1d4882e9cfe50d6418b7a206eba0ba4926971b1d24fbef2f81f3f6c5e71486d0",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C397/task-plan-r1.md",
+      "sha256": "ea374f4b4adeface63162b49f087dd77bb5f1b9a4b366aef4a451b39162dcc4d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C397/iteration-reports-r1.md",
+      "sha256": "a7b19a1af673e28745a5828f466e61ec268ea230dc33ed7f6aeee3e6472a98a0"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C397/revision-r1-to-r2.json",
+      "sha256": "06cb6176f747ba3ed38846824fcda7c09060cc4b19a07be821f63b79f6afa318"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "a5ecfbe4c3b28d8683c934b5322ac3f534d07d4d84ebedfe5b050458c427a907",
+  "reporter_required": false,
+  "reports_reset": false,
+  "parent_required": "Independently verify the actual re-strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C397-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then revise with the same receipt. Do not activate a closed-cycle transition, reset REPORTS or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2413.",
+  "recommended_state_alignment": "Keep Iteration: 2412, mode, STOP, ownership, role mappings, canonical start/report2412 and searchable STATE history. Record RE-C397 r1 reviewed and r2/G2/N3 active at1/10: exact TDSC row and retained Client/Server evidence pinned, but exact T38 activation, provider+0x08 dispatch, named L3_2 landing and controlled-Player join remain unproved; no product change or consumer acceptance. Sole Current NEXT: RE-C397 r2/G2/N3 — next2413, review by2415: close exact T38 map-completion/provider+0x08/FUN_14035368/named-entry/controlled-Player landing with adjacent and fallback controls; implement only the supported admission/interaction mapping; then prove p344/page16871/reply2803 through the production widget with exact refusal/preservation/retry (PORT_ONLY unless native execution is actually observed)."
+}
