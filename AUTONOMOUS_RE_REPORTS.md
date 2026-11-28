@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C387","revision":2,"review_baseline":2380,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C387","revision":3,"review_baseline":2382,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C387 r2/G2/N2 — no-focus production P756→P551 retarget and P551 continuation.
-Baseline2377; review baseline2380; next2381; review by2382; cycle3/10.
-RE-C387 r1 is superseded, not closed: canonical partial starts/reports2378–2380
-remain preserved verbatim in `reviews/archive/RE-C387/iteration-reports-r1.md`.
-No reporter or report reset. Default verifies/applies the r1→r2 revision receipt.
+RE-C387 r3/G2/N2 — complete zero-call API and full-boundary preservation proof.
+Baseline2377; review baseline2382; next2383; review by2384; cycle5/10.
+RE-C387 r2 is superseded, not closed: canonical partial starts/reports2378–2382
+remain preserved here and in `reviews/archive/RE-C387/iteration-reports-r2.md`.
+No reporter or report reset. Default verifies/applies the r2→r3 revision receipt.
 RE-C386 final r2 is CLOSED PARTIAL at2/10; canonical starts/reports2376–2377
 are preserved verbatim in `reviews/archive/RE-C386/iteration-reports-r2.md`.
 One C386 reporter is required after verified transition/activation and before
@@ -43,4 +43,10 @@ RE-C387 r2 repaired the reached no-focus defect: both production root.focus_forc
 
 <!-- re-report {"iteration": 2382, "iteration_id": "Iteration2382", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "e87bce78fd0a9c538d3357056a13c2e65489bc61cc621cd99be6887d28586e6d"} -->
 RE-C387 r2 regression: the existing gated C334 Tk positive control passed in 11.961s after the opt-in focus guard. No product defect reached. N2 budget complete at 5/10; review requested. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2383, "iteration_id": "Iteration2383", "cycle_id": "RE-C387", "started_utc": "2026-11-28T13:57:04.784590+00:00"} -->
+
+<!-- re-report {"iteration": 2383, "iteration_id": "Iteration2383", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "5eda849ca2c45f9f832c64020d697539bee45a6a1c466fe4e03984d4c883c3ef"} -->
+RE-C387 r3 added zero-call sentinels for Tk focus/lift/tkraise and four Win32 foreground APIs, asserted none fired, and captured declared full snapshots after retry, around stale replay and after close. Manifest adds child argv, action labels and pre/post digests for test, product and fixture provenance. One behavioral test OK in 50.353s. PORT_ONLY.
 <!-- /re-report -->

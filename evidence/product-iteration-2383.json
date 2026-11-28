@@ -1,0 +1,12 @@
+{
+  "iteration": 2383,
+  "cycle_id": "RE-C387",
+  "revision": 3,
+  "recorded_utc": "2026-11-28T14:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2383},
+  "status": "ZERO_CALL_SENTINELS_AND_FULL_SNAPSHOTS",
+  "outcome": "partial",
+  "observation": "Background-safe child now installs zero-call sentinels for focus_force, lift, tkraise and four Win32 foreground APIs, and asserts none fired. Added declared full snapshots (session projection, panel projection, token identity and marker rows) after retry, before/after stale replay, and after close; stale progress and marker rows are asserted unchanged. Manifest adds child argv, action labels and pre/post digests for test/product/fixture provenance.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c387_marker_retarget -v: 1 test OK in 50.353s.",
+  "limits": ["PORT_ONLY; no OS pointer, screenshot, native parity or optimization."]
+}

@@ -1,4 +1,6 @@
 """C387 r1: production l10_5 P756->P551 marker retarget (PORT_ONLY)."""
+import contextlib
+import ctypes
 import hashlib
 import io
 import json
@@ -148,6 +150,17 @@ def run_producer(case, out_dir):
                 'buttons': [child.cget('text') for child in buttons],
                 'frame_sha256': hashlib.sha256(image.tobytes()).hexdigest(),
                 'status': status(),
+            }
+
+        def declared_snapshot():
+            token = getattr(panel, 'journey_motion', None) or {}
+            return {
+                'progress': progress(),
+                'panel': panel_projection(),
+                'token': {key: token.get(key) for key in (
+                    'state', 'kind', 'after_id', 'index', 'reason',
+                    'person_id', 'position')},
+                'markers': markers(),
             }
 
         def marker_for(person_id):
@@ -380,6 +393,7 @@ def run_producer(case, out_dir):
         case.assertEqual(len([event for event in p756['events']
                               if event.get('event') == 'stop'
                               and event.get('reason') == 'retargeted']), 1)
+        artifact['retry_snapshot'] = declared_snapshot()
         case.assertEqual(getattr(panel, 'journey_actor_choice', {}).get(
             'person_id'), P551)
         refresh = panel.test_hooks['refresh_journey']
@@ -395,6 +409,7 @@ def run_producer(case, out_dir):
         panel.journey_markers = refreshed
         case.assertIsNone(next((row for row in state['markers']
                                 if row.get('person_id') == P756), None))
+        stale_before = declared_snapshot()
         replay(p756_event, 'stale-P756')
         fallback = getattr(panel, 'journey_motion', None)
         case.assertIsNone(created[0].view)
@@ -403,6 +418,11 @@ def run_producer(case, out_dir):
             'fallback_kind': (fallback or {}).get('kind'),
             'fallback_person': (fallback or {}).get('person_id'),
             'status': status(), 'markers': refreshed}
+        stale_after = declared_snapshot()
+        case.assertEqual(stale_after['progress'], stale_before['progress'])
+        case.assertEqual(stale_after['markers'], stale_before['markers'])
+        artifact['stale_full'] = {'before': stale_before,
+                                  'after': stale_after}
         select_actor_id(P551)
         press('Go to selected actor')
         wait_page(5078)
@@ -437,6 +457,7 @@ def run_producer(case, out_dir):
         artifact['last_status'] = status()
 
         from automation.host_paths import resolve_host_path
+
         from pak_reader import Pak
         data = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
         scripts = Pak(os.path.join(data, 'scripts.pak'))
@@ -453,6 +474,7 @@ def run_producer(case, out_dir):
             'actor_value': actor_combo(panel).get(),
             'status': status(),
         }
+        artifact['close_snapshot'] = declared_snapshot()
         manifest = {'pid': os.getpid(), 'events': events, 'artifact': artifact}
         with open(os.path.join(out_dir, 'producer.json'), 'w',
                   encoding='utf-8') as stream:
@@ -470,25 +492,42 @@ def run_producer(case, out_dir):
                     window.destroy()
             root.destroy()
 
-    def refuse_foreground_activation(*args, **kwargs):
-        raise AssertionError('foreground activation called in child')
+    sentinel_calls = []
 
-    try:
-        with mock.patch.object(tkinter.Misc, 'focus_' + 'force',
-                               side_effect=refuse_foreground_activation):
-            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
-                                   side_effect=fake_mainloop):
-                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
-                    with mock.patch.object(tkinter, 'Toplevel',
-                                           side_effect=gated_toplevel):
-                        with mock.patch.object(placed_terminal,
-                                               'PlacedTerminalSession',
-                                               side_effect=capture):
-                            input_play.main(['--play', 'l1_3',
-                                             '--resume-checkpoint',
-                                             os.path.join(ROOT, PAID)])
-    finally:
-        tkinter.Tk.mainloop = original_mainloop
+    def sentinel(name):
+        def refuse(*args, **kwargs):
+            sentinel_calls.append(name)
+            raise AssertionError('forbidden activation: %s' % name)
+        return refuse
+
+    argv = ['--play', 'l1_3', '--resume-checkpoint',
+            os.path.join(ROOT, PAID)]
+    user32 = ctypes.windll.user32
+    forbidden_win32 = ('Set' + 'ForegroundWindow', 'BringWindowToTop',
+                       'AttachThreadInput', 'SetFocus')
+    with contextlib.ExitStack() as stack:
+        stack.enter_context(mock.patch.object(
+            tkinter.Misc, 'focus_' + 'force',
+            side_effect=sentinel('focus_force')))
+        stack.enter_context(mock.patch.object(
+            tkinter.Misc, 'lift', side_effect=sentinel('lift')))
+        stack.enter_context(mock.patch.object(
+            tkinter.Misc, 'tkraise', side_effect=sentinel('tkraise')))
+        for name in forbidden_win32:
+            stack.enter_context(mock.patch.object(
+                user32, name, side_effect=sentinel(name)))
+        stack.enter_context(mock.patch.object(
+            tkinter.Tk, 'mainloop', autospec=True,
+            side_effect=fake_mainloop))
+        stack.enter_context(mock.patch.object(
+            tkinter, 'Tk', side_effect=gated_tk))
+        stack.enter_context(mock.patch.object(
+            tkinter, 'Toplevel', side_effect=gated_toplevel))
+        stack.enter_context(mock.patch.object(
+            placed_terminal, 'PlacedTerminalSession', side_effect=capture))
+        input_play.main(argv)
+    case.assertEqual(sentinel_calls, [])
+
 
 
 class _ChildCase:
@@ -507,6 +546,14 @@ class TestC387ProductionMarkerRetarget(unittest.TestCase):
         out_dir = os.path.join(_acquisition(), 'c387-marker-retarget')
         os.makedirs(out_dir, exist_ok=True)
         env = dict(os.environ, ZLATO2RE_TK_UI='1')
+        provenance_paths = [
+            os.path.abspath(__file__),
+            os.path.join(ROOT, 'replay', 'input_play.py'),
+            os.path.join(ROOT, 'replay', 'placed_session.py'),
+            os.path.join(ROOT, 'replay', 'placed_terminal.py'),
+            os.path.join(ROOT, L10_5),
+        ]
+        pre_hashes = [sha(path) for path in provenance_paths]
         result = subprocess.run(
             [sys.executable, os.path.abspath(__file__), '--child', out_dir],
             cwd=ROOT, env=env, capture_output=True, text=True, timeout=600)
@@ -520,9 +567,7 @@ class TestC387ProductionMarkerRetarget(unittest.TestCase):
             producer = json.load(stream)
         import inspect
         source = inspect.getsource(run_producer)
-        for api in ('SetForegroundWindow', 'BringWindowToTop',
-                    'AttachThreadInput', '.lift('):
-            self.assertNotIn(api, source)
+
         with open(os.path.join(ROOT, 'replay', 'input_play.py'),
                   encoding='utf-8') as source_stream:
             product_lines = source_stream.read().splitlines()
@@ -531,8 +576,18 @@ class TestC387ProductionMarkerRetarget(unittest.TestCase):
         self.assertEqual(len(focus_lines), 2)
         for index in focus_lines:
             self.assertIn('ZLATO2RE_TK_FOCUS', product_lines[index - 1])
+        post_hashes = [sha(path) for path in provenance_paths]
+        self.assertEqual(pre_hashes, post_hashes)
+
         manifest = {
             'child': producer,
+        'child_argv': ['--play', 'l1_3', '--resume-checkpoint',
+                       os.path.join(ROOT, PAID)],
+        'actions': [event['label'] for event in producer['events']],
+        'pre_post_sha256': {
+            path: {'pre': before, 'post': after}
+            for path, before, after in zip(provenance_paths, pre_hashes,
+                                           post_hashes)},
             'streams': {name: sha(os.path.join(out_dir, name + '.log'))
                         for name in ('stdout', 'stderr')},
             'source_sha256': {
