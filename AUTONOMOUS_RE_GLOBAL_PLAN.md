@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2298 — C370 r2 graphical interval
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2300 — C370 r2 interval review
 
 ## Authority and read path
 
@@ -208,16 +208,27 @@ acceptance landed. Start2298 was anchor-only despite the r1 boundary; the held
 test directly asserts XY/path/committed/requests/closed view, not Restart, full
 owner/ledger or file bytes. PORT_ONLY; optimization UNMEASURED.
 
-**Active: C370 r2/G5/N3**, baseline2294/review baseline2298; starts2295–2298
-preserved (4/10), first2299, review by2301. Wire schema25 through production
-Journey argv/launcher, visible Save and held Load in one change, then drive the
-real Tk consumer from pinned paid2 input through the earned close, visible Save,
-moved invalid-Load preservation and same-button valid retry, held restore and a
-distinct fresh graphical resume. Require complete declared state/path/file
-preservation and one 7644→7645 continuation with no owner/ledger/request drift.
-Mocked-mainloop tests are support only. No native/captured parity, installed
-quest/Diary, commerce, generic persistence, Vega or optimization claim. Review:
-`reviews/review-RE-C370-r1.md`. No reporter; cycle remains open.
+C370 r2/G5/N3 is superseded, not closed: starts/reports2299–2300 remain
+partial and preserved (cycle6/10). Schema25 Save/held-Load branches were added
+to production Journey, and the retained terminal codec/ordinary/held tests
+still pass as recorded. Static review found the fresh l1_3 launcher enables
+walking twice and constructs `(210,125)` while the fresh loader requires
+`(14,142)`; direct `--play l10_1 --resume-checkpoint` still calls base
+`PlacedSession.resume`, which has no schema25 branch. No graphical dispatch
+test or real-Tk earned run observed those paths. No native/captured parity,
+complete graphical refusal-state/file proof or optimization claim.
+
+**Active: C370 r3/G5/N2**, baseline2294/review baseline2300; starts2295–2300
+preserved (6/10), first2301, review by2302. Repair the l1_3 launcher, direct
+l10_1 argv and held Load as real production consumers; prove their Tk callback
+dispatch window-free; then drive the pinned paid2 route through visible
+post-7651 Save, moved invalid held Load/same-button retry and a distinct fresh
+graphical reader. Require complete declared state/path/file preservation,
+empty Tk callback exceptions, visible frames and one 7644→7645 consumption per
+reader with no owner/ledger/request drift. Mocked-mainloop tests support only.
+No native/captured parity, installed quest/Diary, commerce, generic persistence,
+Vega or optimization claim. Review: `reviews/review-RE-C370-r2.md`. No reporter;
+cycle remains open.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin

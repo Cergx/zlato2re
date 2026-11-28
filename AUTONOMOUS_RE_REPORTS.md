@@ -1,11 +1,11 @@
-<!-- re-reports {"cycle_id":"RE-C370","revision":2,"review_baseline":2298,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C370","revision":3,"review_baseline":2300,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C370 r2/G5/N3 — Production graphical persistence of the earned Commander close.
-Cycle baseline 2294; starts/reports 2295–2298 preserved (4/10); next 2299; review by 2301.
+RE-C370 r3/G5/N2 — Repair graphical admission and prove earned real-Tk Save/Load.
+Cycle baseline 2294; starts/reports 2295–2300 preserved (6/10); next 2301; review by 2302.
 Closed C369 reports: `reviews/archive/RE-C369/iteration-reports.md`.
-Superseded C370 r1 plan/reports: `reviews/archive/RE-C370/`; no reset and no reporter.
+Superseded C370 r1/r2 plans and reports: `reviews/archive/RE-C370/`; no reset and no reporter.
 
 <!-- re-start {"iteration": 2295, "iteration_id": "Iteration2295", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:18:51.659806+00:00"} -->
 
