@@ -46,3 +46,9 @@ RE-C380 final interval located the schema26 anchor, earned both closed post-8390
 <!-- re-report {"iteration": 2352, "iteration_id": "Iteration2352", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "5869e73e863fbb53f3cbfe498a6025c35e4fe9a674b799ec3df8e00af963ae63"} -->
 RE-C380 r3 validated PlacedSession.dismiss() on both post-8390 branches: pages close without answering and last_reply 7634/7635 is preserved. schema25 Save then refuses the exact pre-branch owner guard (532=1 vs current 2), confirming schema26 is required. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2353, "iteration_id": "Iteration2353", "cycle_id": "RE-C380", "started_utc": "2026-11-28T08:09:29.513013+00:00"} -->
+
+<!-- re-report {"iteration": 2353, "iteration_id": "Iteration2353", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "deb76934fa3d81ebea544db95e53c4dc13c59338aa6380c877ed3ac22f954233"} -->
+RE-C380 r3 located schema25 encode/decode anchors in replay/placed_checkpoint.py at :3980 and :4030, including identity, Restart, fingerprint, session, committed, owner and request validators. No schema26 profile or codec was implemented and no fresh/held resume was proven. PORT_ONLY.
+<!-- /re-report -->

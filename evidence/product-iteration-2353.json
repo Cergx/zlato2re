@@ -1,0 +1,11 @@
+{
+  "iteration": 2353,
+  "cycle_id": "RE-C380",
+  "revision": 3,
+  "recorded_utc": "2026-11-28T08:14:00Z",
+  "state_integrity": {"recorded_at_iteration": 2353},
+  "status": "SCHEMA26_CODEC_ANCHOR_ONLY",
+  "outcome": "partial",
+  "observation": "Located schema25 encode/decode anchors in replay/placed_checkpoint.py at :3980 and :4030; both validate identity, origin/walker Restart, evaluation/resource fingerprints, session, committed, owner, script owners and ordered requests. No schema26 profile or codec was implemented, and no fresh/held resume was proven.",
+  "limits": ["PORT_ONLY; schema26 implementation pending."]
+}
