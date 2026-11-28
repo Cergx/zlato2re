@@ -10,3 +10,9 @@ C375 review/closure: `reviews/review-RE-C375.md`,
 `reviews/archive/RE-C375/closure.json`.
 One C375 reporter is required after verified C376 activation and must be
 acknowledged before2332.
+
+<!-- re-start {"iteration": 2332, "iteration_id": "Iteration2332", "cycle_id": "RE-C376", "started_utc": "2026-11-28T06:03:11.972558+00:00"} -->
+
+<!-- re-report {"iteration": 2332, "iteration_id": "Iteration2332", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "f3620c6c7e2e7c32dae0271cecd92fdafd384ef5f408d287480c92294841a55d"} -->
+RE-C376 r1 reused the already-located production Tk expectations for Commander replies [7645,7646]. No distinct window-free real-widget child consumed reply 7646 through fresh-resume or held Load journey, and no full state retention/duplicate-open proof was produced. PORT_ONLY.
+<!-- /re-report -->

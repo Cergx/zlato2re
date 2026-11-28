@@ -1,0 +1,11 @@
+{
+  "iteration": 2332,
+  "cycle_id": "RE-C376",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T06:07:00Z",
+  "state_integrity": {"recorded_at_iteration": 2332},
+  "status": "TK_7646_ANCHOR_RESEARCH_ONLY",
+  "outcome": "partial",
+  "observation": "Reused the already-located production Tk expectations for Commander view [7645,7646] (tests/test_tk_journey_panel.py:5308,6165,6426,6577,6815,7467). No distinct window-free real-widget child consumed 7646 through fresh-resume or held Load journey, and no full state retention/duplicate-open proof was produced.",
+  "limits": ["PORT_ONLY; no consumer proof or optimization measurement."]
+}
