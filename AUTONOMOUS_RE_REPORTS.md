@@ -66,3 +66,11 @@ RE-C371 r4 added --play-native-save: the pinned 2005 fixture is projected into a
 
 No earned native Save/Load round trip, graphical proof or native parity. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2314, "iteration_id": "Iteration2314", "cycle_id": "RE-C371", "started_utc": "2026-11-28T03:00:46.671462+00:00"} -->
+
+<!-- re-report {"iteration": 2314, "iteration_id": "Iteration2314", "cycle_id": "RE-C371", "outcome": "partial", "body_sha256": "14a0988f7bdbbe4e0154cd40a956548f3b9eea0f6eb91439a4ce1d5d8718ae90"} -->
+RE-C371 r4 reaches the ten-start ceiling. A distinct window-free CLI process publishes a bounded closed-initial L1_3 session from the pinned native fixture, plays the authored repeat with reply 0x321A, preserves item 1019 count 1, and leaves the fixture byte-identical. 51 affected tests OK in 53.280s.
+
+No earned native Save/Load round trip, graphical proof, or native parity. PORT_ONLY; honest close requested.
+<!-- /re-report -->

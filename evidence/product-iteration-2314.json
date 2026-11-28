@@ -1,0 +1,14 @@
+{
+  "iteration": 2314,
+  "cycle_id": "RE-C371",
+  "revision": 4,
+  "recorded_utc": "2026-11-28T03:08:00Z",
+  "state_integrity": {"recorded_at_iteration": 2314},
+  "status": "FINAL_START_COMPLETE_DISTINCT_PROCESS_REPEAT",
+  "outcome": "partial",
+  "implementation": {
+    "test": "Distinct window-free CLI process publishes the bounded native-fixture L1_3 closed-initial session, opens the authored repeat page with reply 0x321A, preserves item 1019 count 1, reports no refusal, and leaves the pinned fixture byte-identical.",
+    "verification": "tests.test_native_l1_3_admission + tests.test_kotar_terminal_checkpoint: 51 tests OK in 53.280s."
+  },
+  "limits": ["PORT_ONLY partial native session; no earned native Save/Load round trip, graphical proof or native parity. All ten starts consumed; honest close requested."]
+}

@@ -66,5 +66,27 @@ class TestNativeL13Admission(unittest.TestCase):
         self.assertEqual(retry, state)
 
 
+    def test_distinct_process_plays_authored_repeat_without_wallet_drift(self):
+        import subprocess
+
+        with open(FIXTURE, 'rb') as handle:
+            before = handle.read()
+        result = subprocess.run(
+            [sys.executable, '-m', 'replay.kotar_terminal',
+             '--play-native-save', FIXTURE],
+            cwd=ROOT,
+            input='inspect\nrepeat\ninspect\nquit\n',
+            capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        output = result.stdout
+        self.assertNotIn('Refused:', output)
+        self.assertIn('published as PORT_ONLY partial session', output)
+        self.assertIn('Restored settled phase: closed_initial.', output)
+        self.assertIn('reply 0x321A', output)
+        self.assertIn('Item reference 1019 count: 1', output)
+        with open(FIXTURE, 'rb') as handle:
+            self.assertEqual(handle.read(), before)
+
+
 if __name__ == '__main__':
     unittest.main()

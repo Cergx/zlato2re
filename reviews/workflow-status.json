@@ -99,5 +99,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C371",
+    "reason": "C371 final start at 10/10: distinct window-free repeat from bounded native fixture proven; no earned native Save/Load or parity. Honest close requested.",
+    "agent_id": null
+  }
 }
