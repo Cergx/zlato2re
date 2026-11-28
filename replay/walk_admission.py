@@ -149,6 +149,87 @@ def producer_rows(levels_pak, scripts_pak):
     return out
 
 
+
+L32_TARGET = 'L3_2.P344_Marvian_Podstrekatel'
+L32_ENTRY = 'L3_2_e_L3_1'
+L32_ENTRY_TRIPLE = (24, 154, 7)
+
+
+def _search_path(player, goal):
+    """One bounded ordinary path to `goal`, or an explicit refusal record."""
+    from scene_render import Player
+    start = (player.x, player.y)
+    if player.blocked(*start):
+        return {'status': 'BLOCKED_START', 'steps': None,
+                'visited': 0, 'limit': False, 'path': []}
+    if goal(*start):
+        return {'status': 'PACKAGED', 'steps': 0, 'visited': 1,
+                'limit': False, 'path': [start]}
+    parent = {start: None}
+    queue = deque([start])
+    end = None
+    limit = False
+    while queue:
+        x, y = queue.popleft()
+        for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+            nxt = (x + dx * Player.STEP, y + dy * Player.STEP)
+            if nxt in parent:
+                continue
+            if len(parent) >= SEARCH_LIMIT:
+                limit = True
+                break
+            if player.blocked(*nxt):
+                continue
+            parent[nxt] = (x, y)
+            if goal(*nxt):
+                end = nxt
+                break
+            queue.append(nxt)
+        if end is not None or limit:
+            break
+    if end is None:
+        return {'status': 'LIMIT' if limit else 'UNREACHABLE',
+                'steps': None, 'visited': len(parent), 'limit': limit,
+                'path': []}
+    path = []
+    node = end
+    while node is not None:
+        path.append(node)
+        node = parent[node]
+    path.reverse()
+    return {'status': 'PACKAGED', 'steps': len(path) - 1,
+            'visited': len(parent), 'limit': False, 'path': path}
+
+
+def l32_target_path(levels_pak, target=L32_TARGET):
+    """Bounded ordinary path from the installed T38 entry to one named person.
+
+    No seed, anchor, teleport, footprint or entry substitution is permitted.
+    The returned path consists of Player STEP positions under the current
+    footprint, and every refusal keeps its visited/limit provenance.
+    """
+    from scene_render import PERSON_UNIT, Player, load_scene
+    from sef_text import level_inhabitants
+    from travel import entry_point
+
+    rows = level_inhabitants(levels_pak, 'l3_2')
+    matches = [row for row in rows if row[0] == target]
+    if len(matches) != 1:
+        return {'status': 'UNKNOWN_TARGET', 'target': target,
+                'matches': len(matches), 'path': []}
+    entry = entry_point(levels_pak, 'l3_2', L32_ENTRY)
+    if (entry is None or (entry.name, entry.x, entry.y, entry.direction)
+            != (L32_ENTRY, *L32_ENTRY_TRIPLE)):
+        return {'status': 'WRONG_ENTRY', 'path': []}
+    scene = load_scene(levels_pak, 'l3_2', levels_pak)
+    player = Player(scene, entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
+                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+    result = _search_path(player, _goal(rows, target))
+    result.update({'target': target, 'position': list(matches[0][1]),
+                   'entry': list(L32_ENTRY_TRIPLE),
+                   'start': [player.x, player.y]})
+    return result
+
 def format_table(rows):
     lines = ['context\tlevel\tspeaker\torigin\tverdict\tentry\tsource\tscript\txy\tsteps']
     for row in rows:
