@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C385",
+  "active_cycle": "RE-C386",
   "last_transition": {
-    "id": "RE-C384-to-RE-C385",
-    "receipt": "reviews/transitions/RE-C384-to-RE-C385.json"
+    "id": "RE-C385-to-RE-C386",
+    "receipt": "reviews/transitions/RE-C385-to-RE-C386.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -16,14 +16,14 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C384",
-    "revision": 6,
-    "review_path": "reviews/review-RE-C384-r6.md",
-    "receipt": "reviews/transitions/RE-C384-to-RE-C385.json",
-    "disposition": "reviews/archive/RE-C384/closure.json",
+    "cycle_id": "RE-C385",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C385-r1.md",
+    "receipt": "reviews/transitions/RE-C385-to-RE-C386.json",
+    "disposition": "reviews/archive/RE-C385/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261128T113656Z-69e4dde3",
+    "agent_id": "20261128T120926Z-0768cb5b",
     "decision": "close_partial",
     "authorized": {
       "revision": 6,
@@ -41,7 +41,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C385",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C385-to-RE-C386.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C384",
@@ -96,10 +103,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C385",
-    "reason": "RE-C385 r1 achieved production widget acceptance early; no further defect reached. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }

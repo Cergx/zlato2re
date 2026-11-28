@@ -1,3 +1,124 @@
+# 2026-11-28 — RE-C385 final r1 CLOSED PARTIAL; RE-C386 r1 selected
+
+Cycle baseline2373; final review baseline2373. Both canonical partial
+starts/reports2374–2375 are preserved (early final interval2/3; cycle2/10).
+No failed, interrupted or unfinished start remains. The eight unused ceiling
+starts do not transfer. This is a genuine cycle close: one C385 reporter is
+required after successor activation and acknowledgement.
+
+Schema26 is wired through production Journey detection, direct viewer/port-only
+l10_1 startup, visible Save, held Load, panel, launcher and CLI. A gated
+background-safe child invoked actual production widgets with mocked mainloop:
+visible Save wrote 4333 bytes, held wrong-branch Load refused, the valid document
+retried through the same control, passive Commander reopen reached7644 without
+another sword/debit/request/progression effect, and a distinct fresh argv reader
+restored the saved bytes. Reached defects in fresh-target profile detection,
+direct viewer seed, allow_tk and hidden actor invocation were repaired.
+
+Mechanical reading confirms saved/refused/restored/fresh session snapshots are
+exactly equal over the same 19 emitted keys. Hero812×995+532×2, sole P543 MON5,
+ordered P251 requests and committed scalars are retained. Current input_play,
+test, valid and saved bytes match the manifest. Recorded checks: gated widget
+test OK9.467s, five focused tests OK48.476s, py_compile passed.
+
+Declared acceptance remains incomplete. The test snapshots only
+`PlacedTerminalSession.print_inspect`; it does not capture panel selector
+values/current selections, choices, markers, ground goal, visible controls,
+path-entry text or the session's adopted checkpoint path. The manifest has no
+stdout/stderr paths/hashes or packaged-resource pins and hashes only input_play
+and the test, omitting placed_session/placed_terminal/placed_checkpoint. The
+review narrows "complete snapshot preservation" to the emitted session snapshot;
+canonical evidence, reports and finish bodies remain unchanged.
+
+No further schema26 product defect was reached. The plan's third start is
+defect-only, so no same-tail revision is authorized. C385 nevertheless proves
+the background-safe mocked-mainloop widget route; earlier foreground-Orca
+refusals did not exercise it. Reuse this gate, not C351's focus-first driver.
+
+RE-C386 r1/G5/N2 (baseline/review baseline2375,next2376,review by2377) uses that
+working seam with C383 schema27 and C351 palace controls. Earn both audiences
+and the12873 close through actual widgets, take the cave edge, visibly Save,
+prove held invalid Load preservation and same-control valid retry, then use a
+distinct fresh graphical reader. Both readers reach Commander7649; playing7651
+changes only Colonel2→1 with owner/ledger/requests/party/Diary retained. Declare
+exact session/panel key sets and retain complete snapshots, streams and pre/post
+product/test/resource/document hashes. Repair only reached defects.
+
+Acceptance remains PORT_ONLY. No OS pointer, foreground/capture, screenshot,
+native/captured parity, open-page/generalized save, second schema26 branch,
+Vega/Konal, installed quest/Diary, commerce or optimization. User assistance is
+not required. G5 and the whole project remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C385-r1.md`; closure:
+`reviews/archive/RE-C385/closure.json`; final archives:
+`reviews/archive/RE-C385/task-plan-r1.md`,
+`reviews/archive/RE-C385/iteration-reports-r1.md`. Reporter inputs:
+`reviews/archive/RE-C385/reporter-inputs.json`. Default verifies
+`reviews/transitions/RE-C385-to-RE-C386.json`, aligns STATE, activates, then
+dispatches and acknowledges one C385 reporter before begin2376.
+
+
+# 2026-11-28 — RE-C384 final r6 CLOSED PARTIAL; RE-C385 r1 selected
+
+Cycle baseline2365; final review baseline2373. All eight canonical partial
+starts/reports2366–2373 are preserved (final interval2373,1/1; cycle8/10).
+No failed, interrupted or unfinished start remains. The two unused ceiling
+starts do not transfer. This is a genuine cycle close: one C384 reporter is
+required after successor activation and acknowledgement.
+
+Schema26 codec, ordinary paid2 Save, held/fresh happy-path resume, passive
+Commander no-regrant reopen, held expected-branch binding and four ordinary
+refusal artifacts remain accepted PORT_ONLY. The r6 tracked test contains one
+four-mutant matrix; retained child PID2628 issued all four mutant loads and a
+valid retry, with four named diagnostics and ten complete snapshots. Matching
+before/after digests exist for all five documents. Current test, checkpoint,
+terminal, paid2 and stream bytes match the manifest; mechanical reading confirms
+all eight refusal rows equal and the named walker/target/retired-header restore.
+Recorded focused result: five tests OK48.925s.
+
+The declared r6 acceptance is nevertheless incomplete. The test equality loop
+at `tests/test_post_8390_checkpoint.py:369-370` omits index4, so the tracked
+regression does not assert the fourth pre-refusal row or its pair even though
+the retained artifact is equal. Lines371-376 copy `expected` from observed row0
+instead of deriving it from the valid document and closed-load contract; the
+key-set comparison is observed-to-observed rather than a declared emitted-key
+set. Lines398-409 retain one post-run source hash map, not the required
+pre-launch test/checkpoint/terminal hashes. Evidence2373's
+`FOUR_REFUSAL_MATRIX_PROVEN` wording is narrowed by the final review; canonical
+evidence, reports and finish bodies remain unchanged.
+
+R6 was the final authorized proof-tail repair and requires honest PARTIAL
+closure if acceptance remains incomplete. No further same-tail revision is
+authorized. HEAD `79be640bb848c7934ea7e756902d2078dd328ec3`; assignment-reported
+validator failures0 over2702 files. Canonical stripped-text finish-body SHA
+`651a2baf2235bc6fa4e5dcb61b3fdab744ebb86c93d91e368a1dcb127d677be1`; raw file
+SHA `98f91518da2e76ae61bd4cbfd5e9c6c633ca67be934c5389238df0918ef80eec`.
+This review ran no tests, builds, game, debugger, input or capture. Optimization
+is UNMEASURED.
+
+RE-C385 r1/G5/N3 (baseline/review baseline2373,next2374,review by2376) addresses
+a concrete missing caller: `replay/input_play.py` has no `POST_8390_PROFILE`
+branch. Wire accepted schema26 Save/Load into direct viewer, Journey resume,
+launcher, panel and CLI paths. Then invoke actual production Tk widgets with
+mocked mainloop for one earned7634 visible Save, held wrong-branch refusal and
+same-control valid retry, distinct fresh argv resume and passive Commander7644
+no-regrant. Repair only reached defects; do not manufacture start2376.
+
+Acceptance remains production-widget graphical consumption PORT_ONLY. No OS
+pointer, foreground/capture, screenshot/visual proof, native parity, open-page
+or generalized save, second graphical branch acquisition, new route,
+P55/C362/Vega reopening, installed quest/Diary, commerce or optimization. User
+assistance is not required. G5 and the whole project remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C384-r6.md`; closure:
+`reviews/archive/RE-C384/closure.json`; final archives:
+`reviews/archive/RE-C384/task-plan-r6.md`,
+`reviews/archive/RE-C384/iteration-reports-r6.md`. Reporter inputs:
+`reviews/archive/RE-C384/reporter-inputs.json`. Default verifies
+`reviews/transitions/RE-C384-to-RE-C385.json`, aligns STATE, activates, then
+dispatches and acknowledges one C384 reporter before begin2374.
+
+
 # 2026-11-28 — RE-C384 r5 superseded; r6/N1 proof/source consistency repair
 
 Cycle baseline2365; review baseline2372. All seven canonical partial
