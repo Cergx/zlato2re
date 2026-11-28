@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C376-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C376",
+  "next_cycle": "RE-C376",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2333,
+  "review_by_iteration": 2335,
+  "next_iteration": 2334,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2331,
+  "iteration_range": [2332, 2333],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "final_interval": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [2332, 2333],
+  "review_path": "reviews/review-RE-C376-r1.md",
+  "review_sha256": "e243e4ea55473332c3a916cf031093a3274f5825e5460d5d64a2371affd74914",
+  "next_plan_sha256": "fdb269691c488d467b2b4121d1b564b3203aa610792245d471ad08a34cafafff",
+  "global_plan_sha256": "e51acd6d962bff2a740fda14dca5d50cb9feb3c248bc7d5cbd6f603aa5e10fb8",
+  "user_actions_sha256": "3b73fd401a0c2aee92a2f0ff3b06cd190606a724192edc71a9b5d49f259676c4",
+  "reports_sha256": "dd9dac9ba4d3ad0a3fa19133021f4f8f19e79e131d54dac79787efba32644ee7",
+  "disposition_path": "reviews/archive/RE-C376/revision1-closure.json",
+  "disposition_sha256": "fe424bb3d35853f10900bdffdb47d670a2838b05939d69b363c519fb7f3c68c7",
+  "recovery_path": "reviews/transitions/RE-C376-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "f8abbe849365b4305f8cd042fba20ac4a01d973b35a99a5ef69d54f51e2071bd",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C376/task-plan-r1.md",
+      "sha256": "31f9a70d7d01496ce7e1df9d4d00215c564c3f7acf5f0136e15df4f448135c60"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C376/iteration-reports-r1.md",
+      "sha256": "0507d7cdc6e11adf7473788dbeabac5e5e1bc50368afe6ca97577e24dbdf4d64"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C376/revision1-closure.json",
+      "sha256": "fe424bb3d35853f10900bdffdb47d670a2838b05939d69b363c519fb7f3c68c7"
+    }
+  ],
+  "parent_required": "Independently verify the actual strategist bridge receipt and bind its run ID. Run verify-revision with this receipt, align factual STATE/NEXT without rewriting owner files, then revise. Do not activate, reset REPORTS or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2334; review and genuinely close by 2335.",
+  "recommended_state_alignment": "Keep Iteration: 2333, mode, STOP, ownership, role mappings, both C376 starts/reports and searchable STATE history. Record RE-C376 r1 interval complete and r2 revise_approach: only existing Tk [7645,7646] expectations and the schema25 skill were re-read; no production child consumed 7646 and no graphical state-retention proof exists. Starts/reports 2332-2333 remain partial (2/10), review baseline 2333, N2 final interval. Sole Current NEXT: RE-C376 r2/G5/N2 FINAL — next 2334, review and close by 2335: run the fresh-resume production Tk child through Commander 7646, then the held-Load child; bind observed 8390 and prove complete state retention plus duplicate-open refusal, repairing only a reached defect (PORT_ONLY). No reporter or REPORTS reset before genuine closure."
+}

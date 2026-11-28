@@ -2,17 +2,19 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C376 r1/G5/N2 — production Tk consumer для Commander7646:**
-C375 закрыт PARTIAL на4/10: distinct ordinary producer/reader children доиграли
-7646→8390 `[7634,7635]`, сохранили walker/committed/requests и отказали в
-повторном open. Packaged branch сверх наблюдённого результата, graphical и
-native parity не доказаны. 2332 запускает свежий production Tk reader через
-`--resume-checkpoint`; 2333 — тот же branch через реальную кнопку `Load journey`
-в отдельном window-free child. Оба пути используют реальные Tk widgets с
-mocked mainloop, требуют точного сохранения owner/ledger/requests/progress и
-отказа duplicate open без дрейфа. Новый schema, graphical Save writer,
-OS-pointer/visual/native parity, C374 retarget, C373 rollback, P55/C362/Vega и
-optimization claim не требуются. Помощь пользователя не требуется.
+**RE-C376 r2/G5/N2 FINAL — production Tk consumer для Commander7646:**
+C376 r1 заменён тем же циклом, не закрыт: starts/reports2332–2333 сохранены
+как partial (2/10). Они только перечитали Tk `[7645,7646]` expectations и
+schema25 skill; production child не запускался. Review baseline2333; N2
+разрешает только2334–2335. Сначала2334 запускает fresh-resume child через
+production `input_play.main` и реальные Tk controls;2335 — отдельный child
+через реальную кнопку `Load journey`. Оба должны вызвать7646→8390
+`[7634,7635]`, связать packaged branch и доказать полное сохранение
+owner/ledger/requests/progress и отказ duplicate open. Исправляется только
+достигнутый дефект. Новый schema, graphical Save writer, OS-pointer/visual,
+native parity, C374 retarget, C373 rollback, P55/C362/Vega и optimization claim
+не требуются. Цикл закрывается не позднее2335; переименование в C377 запрещено.
+Помощь пользователя не требуется.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 
