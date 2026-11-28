@@ -31,17 +31,21 @@
       "review_budget": 4,
       "review_baseline": 2294,
       "cycle_hard_max": 10,
-      "starts_preserved": [2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2293, 2294]
+      "starts_preserved": [
+        2285,
+        2286,
+        2287,
+        2288,
+        2289,
+        2290,
+        2291,
+        2292,
+        2293,
+        2294
+      ]
     }
   },
-  "reporting": {
-    "status": "pending",
-    "cycle_id": "RE-C369",
-    "kind": "cycle_result",
-    "agent_id": null,
-    "input_receipt": "reviews/transitions/RE-C369-to-RE-C370.json",
-    "recorded_utc_required": true
-  },
+  "reporting": null,
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C362",
