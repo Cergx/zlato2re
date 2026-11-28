@@ -1,81 +1,94 @@
-<!-- re-plan {"cycle_id":"RE-C391","revision":1,"status":"active","type":"Execute P252's emitted post-close reply13113 and consume its first authored consequence","global_milestone":"G4","baseline_iteration":2398,"review_baseline":2398,"N":3,"latest_review":"reviews/review-RE-C390-r2.md"} -->
-# RE-C391 r1 — Execute P252's post-close reply13113 and consume its first consequence
+<!-- re-plan {"cycle_id":"RE-C400","revision":2,"status":"active","type":"Production p344 re-entry consumes committed dialogue state","global_milestone":"G2","baseline_iteration":2418,"review_baseline":2420,"N":2,"latest_review":"reviews/review-RE-C400-r1.md"} -->
+# RE-C400 r2 — Production p344 re-entry with atomic refusal and same-action recovery
 
 ## Outcome and accounting
 
-RE-C390 final r2 is CLOSED PARTIAL at3/10. All canonical partial starts/reports
-2396–2398 remain preserved verbatim in
-`reviews/archive/RE-C390/iteration-reports-r2.md`; the final plan, closure and
-review are `reviews/archive/RE-C390/task-plan-r2.md`,
-`reviews/archive/RE-C390/closure.json` and `reviews/review-RE-C390-r2.md`.
-The seven unused C390 ceiling starts do not transfer.
+Baseline2418; review baseline2420; next2421; review by2422 (N=2).
+Both canonical partial starts/reports2419–2420 remain live (cycle2/10,
+r1 interval2/3). No failed, interrupted or unfinished starts. R1 and its
+pre-revision REPORTS are preserved verbatim under `reviews/archive/RE-C400/`.
+This is an approach revision, not a cycle close or a reporter input.
 
-Keep baseline/review baseline2398. **N3: starts2399–2401 maximum; review by2401.**
-Cycle accounting starts0/10. Default verifies
-`reviews/transitions/RE-C390-to-RE-C391.json`, aligns STATE, activates, then
-dispatches and acknowledges one C390 reporter. Recheck STOP/owner/workflow
-gates before `python tools/re_workflow.py begin --iteration 2399`.
+Same outcome: after the exact T38 load and ordinary p344 interaction,
+reply2803 commits only `podstrekatel_povtor=3.0`; ordinary re-entry consumes
+that value in the exact authored reply context and publishes the p344
+close carrying the evaluator write `4.0`. Today that bounded success route
+works through production callbacks; `4.0` is not committed and `item=1.0`
+is not an inventory delta. A missing required input still clears a published
+page. The wrapper's static action list and split tests are not acceptance.
 
-## One integrated outcome
+Default verifies the actual specialist and
+`reviews/transitions/RE-C400-r1-to-r2.json`, aligns STATE/NEXT and applies
+`revise`. Recheck STOP/owner/workflow/reporting before begin2421. No `activate`,
+REPORTS reset or reporter for this revision.
 
-C389's ordinary paid2 route reaches P252. After reply14530 closes and after
-reply12933 closes, both reopen page14532 with sole emitted reply13113. C390
-found no supported ordinary producer for the stage40/pass chain. Execute this
-different, already-emitted branch rather than reopen the unavailable pass
-producer or repair C390's census artifact.
+## Dependent work and checkpoints
 
-1. **2399 — bind and execute13113.** Parse the exact P252 member and graph for
-   page14532→reply13113→first successor, including page/reply/scalar/item/funds/
-   person guards and minimum state. Pin member SHA
-   `bfad9ce061d32537a9f2728acfaed96e5c685a4f1e131abf1c8d31c1d0afe934` and
-   positive-control nodes. Reuse C389's paid2 palace route in a distinct
-   ordinary child; reach14532 through play and select13113. No forced page or
-   seeded scalar/item/funds/pass. Implement only a reached unsupported
-   evaluator arm whose exact source semantics are bound.
-2. **2400 — consume the first authored consequence.** Follow only the first
-   emitted successor/action into a source-predicted page, scalar, request, item
-   or travel consequence. Retain complete before/after declared state, child
-   PID/argv/commands/stdout/stderr, source/resource hashes and a pre-choice
-   invalid-offer refusal. If13113 is a close/no-op or reaches an unsupported
-   prerequisite, close partial at that exact predicate; do not chain replies
-   merely to manufacture progress.
-3. **2401 — reached defect only or final acceptance.** Repair only a defect
-   reached by the ordinary consumer and rerun directly affected tests.
-   Otherwise review early; do not manufacture a third start.
+1. **2421 — close the product refusal boundary.** Stage the current-area
+   read, p344/Player selection and evaluation before replacing the published
+   view or committed state. Bind the exact T38 entry `L3_2_e_L3_1 (24,154,7)`,
+   actual current Player position and p344 `(110,85)` to the selected package
+   actor, configured slot3 `BT_INFO` L3_1 source and its text/session inputs.
+   Validate the committed `3.0` and `LastPhrase=16871`, `LastAnswer=2803`,
+   `item=1.0` against that context before evaluation. Do not mistake cached
+   generic approach hints for live session input or require the Player to stand
+   at the arrival cell. Preserve an already published page on a required-input
+   fault; restore just the failed read and retry the same ordinary action.
+   Preserve the unmodified-input control and RL_5 isolation.
+2. **2422 — verify the repaired route in one continuous production viewer.**
+   Use a distinct, gated mocked-mainloop OS child. Invoke the real exact T38
+   load and Run widget or its bound Return/R action, and actual P/digit control
+   handlers for open, 2803 selection and re-open. Observe live `Player.step`,
+   p344/page16871, the `3.0` commit and re-open close with `4.0` in evaluator
+   output and committed state still `3.0`. Drive every named refusal below
+   through the control that consumes that input and verify same-action retry.
+   Attach actual events/snapshots to the current run; do not layer a fresh
+   launcher over the three split tests or write to the old C398 run.
 
 ## Observable acceptance
 
-- Exact packaged graph and controls bind14532→13113 and its first successor;
-  no raw-byte zero-hit or withdrawn tag48-only producer matcher is reused.
-- A distinct ordinary `--walk --resume-checkpoint` paid2 child reaches14532
-  through authored play and executes13113. Actual PID/argv, complete commands,
-  both streams and pre/post source/resource hashes are retained.
-- The first consequence matches the bound graph: exact page/reply/scalar/
-  request/item/travel delta, with no seeded page/state and no unrelated delta.
-  One invalid offer on14532 refuses before branch selection and preserves the
-  complete declared state.
-- Complete before/after snapshots retain identity/checkpoint, walker/origin/
-  step, page/replies/last_reply, Hero owner, sole P543 ledger, ordered requests,
-  committed map, script owners, party and Diary. C389's14530/12933 controls and
-  C388's pre-pass P253 behavior remain unchanged.
-- Focused tests fail on a wrong successor, absent consequence, invalid-offer
-  acceptance or unrelated mutation; directly affected P252/palace/dialogue
-  callers pass. No aggregate suite is required.
+- Entry, current Player, path, target, opening page, selected reply, exact
+  commit and re-entry close form one observed sequence in the same viewer.
+  The configured unmodified control still produces page16871/reply2803;
+  the authored reply context without committed `3.0` yields close write `3.0`.
+  No authored graph, synthetic page, route, save, position or seed override
+  in the positive arm; no persisted `4.0` or inventory grant.
+- Independently fault scene, named entry, actual current Player position
+  (blocked/unreachable at the relevant action), target, configured seed, text,
+  session identity and missing required input. Prove each reached its named
+  refusal, not an earlier sibling check. Restore exactly the injected fault;
+  retry the same control. For missing input, the preimage must include a
+  non-null published page and its replies; retain that page on refusal.
+  Join exact declared pre/refusal/retry and arrival snapshots for live scene,
+  Player/position, target, published view, committed/context fields and
+  unrelated owner/party/script/quest/Diary populations. Only diagnostics
+  may change on refusal. RL_5 remains isolated.
+- Retain parent→child identity, actual argv and streams, observed events and
+  paired pre/post hashes of the executing product/test code and actual input
+  paths: configured slot3 and relevant `levels.pak`, `scripts.pak`, `sdb.pak`
+  members/resources. Bind those bytes to the read paths, not a substitute
+  slot copy. Gate before root/Toplevel and each pump/wait; no foreground
+  activation or physical pointer. Mocked-mainloop remains PORT_ONLY.
 
-## Necessary reuse and boundaries
+## Reuse, review and boundaries
 
-Reuse `tests/test_c389_pass_producer.py`, `tests/test_c390_pass_admission.py`,
-`tests/test_c388_p253_successor.py`, `tests/test_palace_walk.py`, the packaged
-resolver/evaluator, ordinary walker and pinned paid2 checkpoint. Preserve the
-reached400000-anchor repair and exact palace edge. Protected roots remain
-immutable; no native runtime is required.
+Reuse C395/C396 installed Player and current-area source, C398 path/fault
+controls, C399 real bindings and close commit, and C400's exact re-entry
+guard. Work in the existing `replay/input_play.py`, `replay/dialogue_entry.py`,
+`replay/placed_dialogue.py` and movement path; reuse/repair the focused
+`test_c395_destination_context`, `test_c396_l3_2_producer`,
+`test_c398_fault_provenance`, `test_c399_control_boundaries` and
+`test_c400_os_child_acceptance` observation seams as needed. No second driver,
+helper-only proof, whole suite or standalone provenance-only milestone.
 
-No C390 proof-tail revision, stage40/pass seeding, forced page, native launch,
-new save schema, generalized travel, detached consumer, P55/Vega/Konal,
-installed quest/Diary, commerce or speculative optimization. User assistance is
-not required. Immediate safety stop remains authoritative. Early review is
-allowed for achieved acceptance, a decisive source refutation/no-op, materially
-invalidated scope, necessary protected-file change or repeated equivalent
-failures with no useful in-plan alternative.
+Close COMPLETED only on source-bound ordinary consumption and full acceptance.
+Review at N or early only on achieved outcome, materially invalidated route,
+necessary protected-file change or repeated equivalent failures with no useful
+in-plan alternative. No quota starts. Immediate safety stops apply.
 
-Latest review: `reviews/review-RE-C390-r2.md`. G4 remains PARTIAL.
+No native launch/debugger/UAC wait, native/captured/graphical parity, new
+schema, generalized travel, P55/Vega/Konal, quest/Diary installation, commerce,
+combat, protected-root mutation or speculative optimization. Native T38
+provider `+0x08` and controlled Client Player join stay parked. No user action
+required. Latest review: `reviews/review-RE-C400-r1.md`. G2/G4 remain PARTIAL;
+`project_complete:false`; optimization UNMEASURED.
