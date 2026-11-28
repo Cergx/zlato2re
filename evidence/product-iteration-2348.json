@@ -1,0 +1,11 @@
+{
+  "iteration": 2348,
+  "cycle_id": "RE-C380",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T07:50:00Z",
+  "state_integrity": {"recorded_at_iteration": 2348},
+  "status": "POST_8390_STATES_EARNED_IN_PROCESS",
+  "outcome": "partial",
+  "observation": "Re-read updated schema25 codec skill, then earned both closed post-8390 states in-process from the paid2 boundary: reply7634 reaches page10433 and reply7635 reaches page7648; both retain walker (2454,1186), committed L06=41/L12=1/L13=1, and _checkpoint_profile(require_owner=True) still reports commander_close. No schema26 codec or Save/fresh/held resume was added.",
+  "limits": ["PORT_ONLY; schema26 and no-regrant proof pending."]
+}
