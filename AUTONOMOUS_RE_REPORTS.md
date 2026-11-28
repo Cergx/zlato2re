@@ -24,3 +24,9 @@ RE-C382 r1 added an ordinary-terminal test: live P251 page 13510 offered [13508,
 <!-- re-report {"iteration": 2361, "iteration_id": "Iteration2361", "cycle_id": "RE-C382", "outcome": "partial", "body_sha256": "ee7d4e93f1ba91dae9925e0dec8dbd03dd82c4ad648e4832a77814619f94636f"} -->
 RE-C382 r1 parsed the exact P251 CScript member and bound LastAnswer==12873 to D_CLOSE_DIALOG(0), matching the ordinary child's closed_without_page. D_SAY13503 and D_PLAY_SOUND served as positive controls. Child argv, stream hashes and node dump retained; focused test OK in 0.013s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2362, "iteration_id": "Iteration2362", "cycle_id": "RE-C382", "started_utc": "2026-11-28T09:14:16.720181+00:00"} -->
+
+<!-- re-report {"iteration": 2362, "iteration_id": "Iteration2362", "cycle_id": "RE-C382", "outcome": "partial", "body_sha256": "714e6471033815d1d6c20b98388b27f161a456529f6f31a15bf18a4cdca1f675"} -->
+RE-C382 r1 at N3: reply12873 executed from earned paid2 in an ordinary child, source-bound to D_CLOSE_DIALOG(0), with L11=2, ordered requests, owner, walker, party and Diary preserved; parsed node path and child hashes retained. Focused tests (commander close + palace walk) 29 OK in 168.257s. First authored consequence is a no-op close, so cycle is partial. PORT_ONLY.
+<!-- /re-report -->

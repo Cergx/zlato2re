@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C382",
+    "reason": "RE-C382 r1 N3 complete: reply12873 source-bound no-op close with preserved state; focused 29 tests OK. Decision requested.",
+    "agent_id": null
+  }
 }

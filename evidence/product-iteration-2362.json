@@ -1,0 +1,12 @@
+{
+  "iteration": 2362,
+  "cycle_id": "RE-C382",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T09:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2362},
+  "status": "FOCUSED_ACCEPTANCE_OK",
+  "outcome": "partial",
+  "observation": "Focused tests tests.test_commander_close_checkpoint and tests.test_palace_walk: 29 tests OK in 168.257s. Cycle consequence remains the source-predicted D_CLOSE_DIALOG(0) no-op; no page/scalar/item mutation followed reply12873. Complete declared snapshots, stdout/stderr and source node hashes retained under runs/iteration2361-c382/.",
+  "verification": "python -m unittest tests.test_commander_close_checkpoint tests.test_palace_walk: Ran 29 tests, OK.",
+  "limits": ["C382 closes partial; first consequence is a no-op close, no graphical/native parity."]
+}
