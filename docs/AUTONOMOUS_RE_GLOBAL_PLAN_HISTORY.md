@@ -1,3 +1,180 @@
+# 2026-11-28 — RE-C371 final r4 CLOSED PARTIAL; RE-C372 selected
+
+Cycle baseline 2304; review baseline 2312. All ten canonical partial
+starts/reports 2305–2314 count (final interval 2313–2314, 2/2; cycle 10/10).
+No failed, interrupted or unfinished start. No extension, r5, renamed C371
+continuation or accounting reset is permitted.
+
+The valid pinned 2005 fixture now publishes a bounded closed-initial L1_3
+terminal session. A distinct window-free process opens the authored repeat,
+selects reply0x321A, reaches closed_repeat, retains item1019 count1 and leaves
+the fixture byte-identical. Parent-recorded evidence2314 reports 51 affected
+tests OK in 53.280s and validator failures0 over2643 files. This is accepted
+only as bounded PORT_ONLY behavior.
+
+Static review found remaining r4 gaps: variable presence plus Kotar_povtor=1
+does not enforce exact GetWeapon/HelpIvlis/MainQuest values; native_partial has
+no checkpoint save/load/restart guard; --play-native-save is not argparse-
+exclusive with --resume-checkpoint; and the omission tuple does not name LIFE,
+world level or saved-item flags/stack-limit uncertainty. The retained child
+test does not exercise those operation refusals. No earned native Save/reload,
+native process/frame, graphical proof, native parity or optimization exists.
+
+C371's ten starts fragmented across provenance/gate work, validation semantics
+and final consumer integration. Do not rename these same unresolved edges to
+escape the ceiling. Native round-trip acquisition remains unmet.
+
+C372 r1/G5/N3 (baseline/review baseline2314, first2315, review by2317) selects
+the remaining independently supported C370 consumer outcome, not more
+schema25 research: earn and visibly Save through ordinary unloaded production
+Tk play, prove moved invalid held Load preservation and same-button retry,
+then play Commander7644→7645 through a distinct fresh graphical reader via
+both production entry forms. C370's immediate-continuation rejection was
+contextual; C371 has now genuinely closed its distinct native-fixture outcome.
+C372 does not reopen C371 or reset C370 accounting. Reuse C351's real-Tk
+acquisition pattern and C370's terminal fixtures. No new schema/codec/source
+research, native GoldenLand run, native parity, installed quest/Diary,
+commerce, generic persistence, Vega or optimization claim. A Tk input-gate
+refusal sends no input and is not visual acceptance. User assistance is not
+required.
+
+Review: `reviews/review-RE-C371.md`; closure:
+`reviews/archive/RE-C371/closure.json`; transition:
+`reviews/transitions/RE-C371-to-RE-C372.json`. One C371 reporter is due after
+verified activation and must be acknowledged before2315.
+
+# 2026-11-28 — RE-C371 r3 interval review; final r4 authorized, cycle open
+
+Cycle baseline 2304; review baseline 2312. All eight canonical partial
+starts/reports 2305–2312 are preserved (interval 2311–2312 is 2/2; cycle
+8/10). No failed, interrupted or unfinished start. The next N2 interval
+permits only 2313–2314 and reaches the 10-start ceiling.
+
+R3 corrected native L1_3 phase semantics: `Kotar_povtor=1.0` is
+`closed_initial`, `L1_Svetlograd_s1_MainQuest` is required, and repeat support
+is reported separately. The explicit `--native-save` CLI path still validates
+and returns without constructing a session. Parent-recorded results are 50
+affected tests OK in 51.276 s and validator failures 0 over 2641 files. No
+playable native-fixture session, earned native Save/reload, graphical proof,
+native parity or optimization measurement was added.
+
+Reviewer finding: the retained-repeat evaluator already requires the four
+declared graph values, one reference1019 and the sole authored reply; that
+reply calculates `Kotar_povtor=2.0` without item commands or wallet mutation.
+No technical blocker to the bounded ordinary consumer is demonstrated. R3's
+operational defect was stopping at validation instead of publishing the
+declared session.
+
+R4 revises the order, not the outcome. Start2313 must publish the complete
+closed-initial native-fixture session atomically, enforce exact prerequisite
+values, project only saved wallet kind/reference/signed amount through the
+existing resource path, keep unsupported metadata explicitly unavailable and
+refuse calculated checkpoint save/load plus fresh restart. Start2314 must run
+a distinct foreground-free process through inspect, retained repeat and the
+sole reply to `closed_repeat`, proving no wallet drift, duplicate grant or
+checkpoint write and byte-identical inputs. Named invalid-document refusals,
+valid retry and directly affected calculated-path regressions remain required.
+
+Native Save/reload remains unmet and separate. No native runtime, Tk/desktop
+input or foreground re-probe is authorized. Fixture integration cannot
+establish native parity. No whole-world restore, new checkpoint schema,
+native-derived checkpoint save, installed quest/Diary, commerce, generic
+persistence, Commander-close native parity, Vega or optimization claim. Review
+and close honestly no later than2314 at 10/10, then select a successor. User
+assistance is not required. Review: `reviews/review-RE-C371-r3.md`; revision
+closure: `reviews/archive/RE-C371/revision3-closure.json`; recovery:
+`reviews/transitions/RE-C371-r3-to-r4.pre-revision.json`; ready receipt:
+`reviews/transitions/RE-C371-r3-to-r4.json`. No cycle close, REPORTS reset,
+activation or reporter.
+
+# 2026-11-28 — RE-C371 r2 interval review; r3 authorized, cycle open
+
+Cycle baseline 2304; review baseline 2310. All six canonical partial
+starts/reports 2305–2310 are preserved (interval 2309–2310 is 2/2; cycle
+6/10). No failed, interrupted or unfinished start. The next N2 interval
+permits 2311–2312 and leaves two ceiling starts.
+
+R2 added explicit validation-only `--native-save` handling to the ordinary
+L1_3 terminal. It validates BT_SCRN/L1_3, three declared variables, wallet
+and `Kotar_povtor == 1.0`, prints omissions, and returns without constructing
+a session. Named truncation, provenance and missing-variable refusals plus a
+valid retry are covered. Parent-recorded focused results: 55 tests OK in
+52.736 s at 2309 and 50 OK in 52.831 s at 2310. No playable native-fixture
+session, earned native Save/reload, graphical proof, native parity or
+optimization measurement was added.
+
+Reviewer correction: `Kotar_povtor=1.0` is `closed_initial` in the checkpoint
+and repeat consumers; `closed_repeat` requires 2.0. The current validator's
+phase label is wrong. `_calculated_retained_kotar_repeat` also requires
+`L1_Svetlograd_s1_MainQuest == 1.0`, absent from the declared tuple. Saved
+wallet decoding proves kind/reference/signed amount only; flags, stack limit,
+world level, RNG and item extras are not restored and must not be filled with
+zero or unrelated fresh values.
+
+R3 keeps the same outcome and extends the budget. Start2311 must publish a
+real closed-initial native-fixture session with corrected prerequisites and
+an explicit wallet projection, prepared atomically before publication.
+Start2312 must run a distinct foreground-free process through inspect,
+retained repeat and the sole authored reply, reaching `closed_repeat` with
+`Kotar_povtor=2.0`, no wallet drift, duplicate grant or checkpoint write.
+Malformed/foreign/truncated/provenance/missing-or-wrong-variable/unresolved-
+wallet refusals and valid retry remain required. No-native-save calculated
+startup/checkpoint behavior stays unchanged.
+
+Native Save/reload remains unmet and separate. No native runtime, Tk/desktop
+input or foreground re-probe is authorized in r3. Fixture integration cannot
+establish native parity or satisfy the original native round-trip criterion.
+No whole-world restore, new checkpoint schema, native-derived checkpoint
+save, installed quest/Diary, commerce, Commander-close native parity,
+generic persistence, Vega or optimization claim. User assistance is not
+required. Review: `reviews/review-RE-C371-r2.md`; revision closure:
+`reviews/archive/RE-C371/revision2-closure.json`; recovery:
+`reviews/transitions/RE-C371-r2-to-r3.pre-revision.json`; ready receipt:
+`reviews/transitions/RE-C371-r2-to-r3.json`. No cycle close, REPORTS reset,
+activation or reporter.
+
+# 2026-11-28 — RE-C371 r1 interval review; r2 authorized, cycle open
+
+Cycle baseline 2304; review baseline 2308. All four canonical partial
+starts/reports 2305–2308 are preserved (interval 4/4; cycle 4/10). No failed,
+interrupted or unfinished start. The 2306/2307 report prose labels r2/r3 are
+not additional plan revisions.
+
+R1 reconciled disposable slot0 and pinned post-close fixture provenance,
+accepted both weekday-zero native headers, and decoded pinned 2005 as L1_3,
+current LIFE 21, wallet 812x1000 plus 1019x1, and 878 named variables. Six
+save-capture tests passed in 0.423 s as recorded. The operator-away idle gate
+passed at 1050.56 s, but foreground Orca caused a fail-closed refusal before
+input. No native process, capture, earned Save/reload or port integration was
+added.
+
+The operational defect was serial dependency: provenance, a desktop gate,
+fixture decode and integration consumed four starts, and the foreground
+refusal left zero executable consumer behavior. This is not yet a repeated
+runtime failure or a user-only blocker. The existing ordinary Kotar terminal
+is window-free, and the pinned fixture is independently usable.
+
+C371 r2/G5/N2 (baseline 2304, review baseline 2308, next 2309, review by
+2310) keeps the same native-contract plus bounded-integration outcome and
+reverses the order. Add explicit native-save startup to the ordinary l1_3
+terminal; admit only source-required variables and wallet through existing
+semantics; derive the post-close/repeat phase or refuse it; prove a distinct
+foreground-free consumer and invalid-input retry while calculated startup
+remains unchanged. LIFE/hero fields without an existing consumer remain
+named omissions. Native Save/reload remains unmet and may be attempted at
+most once inside 2310 only when a fresh gate already permits it. A refusal
+delivers no input and cannot become a standalone gate-only start. Fixture
+integration alone cannot close the cycle completed or establish parity.
+
+No native whole-world restore, new checkpoint schema, Commander-close native
+parity, installed quest/Diary, commerce, generic persistence, Vega or
+optimization claim. User assistance is not required. Review:
+`reviews/review-RE-C371-r1.md`; revision closure:
+`reviews/archive/RE-C371/revision1-closure.json`; recovery:
+`reviews/transitions/RE-C371-r1-to-r2.pre-revision.json`; ready receipt:
+`reviews/transitions/RE-C371-r1-to-r2.json`. No cycle close, REPORTS reset,
+activation or reporter.
+
 # 2026-11-28 — RE-C370 final r4 CLOSED PARTIAL; RE-C371 selected
 
 Cycle baseline 2294; review baseline 2302. All ten canonical partial

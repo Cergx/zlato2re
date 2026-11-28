@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C371-to-RE-C372",
+  "closed_cycle": "RE-C371",
+  "next_cycle": "RE-C372",
+  "closed_cycle_outcome": "partial",
+  "next_revision": 1,
+  "next_global_milestone": "G5",
+  "next_review_budget": 3,
+  "baseline_iteration": 2314,
+  "review_baseline": 2314,
+  "next_iteration": 2315,
+  "review_by_iteration": 2317,
+  "closed_cycle_iteration_range": [2305, 2314],
+  "closed_cycle_counted_iterations": 10,
+  "closed_cycle_hard_max": 10,
+  "review_path": "reviews/review-RE-C371.md",
+  "review_sha256": "5f226acc7939159c0bb4669f88088cb73f6ed80abc28155bd7b27bd65c085f11",
+  "next_plan_sha256": "2f1007256d7fc4606737555b17227575a328857fbc33117615d97c5d9b8ca720",
+  "global_plan_sha256": "e9deb94af9b941ff9075dab3fbe4684cb8d3b3d796bf3d94b2b1b6d01ef36174",
+  "user_actions_sha256": "e7274e56fc6e728ab3fa6e6650e56cfeaa90cec1209f385e433d8415751d8ec8",
+  "reports_sha256": "b959b8e4cabdddfec43bdf2093395582f4ca94281450c35d818cb7f57e197d8b",
+  "closure_path": "reviews/archive/RE-C371/closure.json",
+  "closure_sha256": "f39bcfec6f6fb8e560304bf535bbce5f1e3fef4e2ba0f62933ea35ea26c1b3de",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C371/task-plan-r4.md",
+      "sha256": "84aac6a86fe7c1876ba8133f59ada54a08e35c270ee5860e3c0b2cebc18d7da2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C371/iteration-reports.md",
+      "sha256": "f0344ea56498c7eb4b0535dca4ffbccca6df8debe84801c8f124f593a2105f7c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C371/closure.json",
+      "sha256": "f39bcfec6f6fb8e560304bf535bbce5f1e3fef4e2ba0f62933ea35ea26c1b3de"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "72643453750f96f40612f4b4fe185334c023bfe436f22ab2e81b16c29659a5bc",
+  "reporter_input_path": "reviews/archive/RE-C371/reporter-inputs.json",
+  "reporter_input_sha256": "c5c9492352020badc432bf7ce4690581604f77f1ac4bab7fc21b3e1d3755a4cc",
+  "recovery_path": "reviews/transitions/RE-C371-to-RE-C372.pre-transition.json",
+  "recovery_sha256": "0568462b4735a6375a3bd3730ae299b03ad80360be48815cdf941aa69b20c3c1",
+  "report_reset": true,
+  "reporter_required": true,
+  "parent_required": "Verify actual strategist bridge execution and bind its run ID. Verify transition, align STATE, activate, then verify and acknowledge one C371 reporter using a fresh parent-clock recorded_utc before begin 2315. Recheck STOP/owner/workflow gates.",
+  "recommended_state_alignment": "Keep Iteration: 2314, mode, STOP, ownership, role mappings, all ten starts/reports and searchable STATE history. Record RE-C371 final r4 CLOSED PARTIAL at 10/10: valid bounded native-fixture session and distinct-process authored repeat accepted PORT_ONLY; exact wrong-value admission, native operation refusals, argument mutual exclusion, complete omission disclosure, earned native Save/reload, graphical proof, native parity and optimization remain unmet. Sole Current NEXT: RE-C372 r1/G5/N3 — next 2315, review by 2317: earn and visibly Save schema25 through production Tk, prove moved invalid held Load preservation/same-button retry, then play Commander7644→7645 through a distinct fresh graphical reader; PORT_ONLY."
+}
