@@ -1,0 +1,11 @@
+{
+  "iteration": 2310,
+  "cycle_id": "RE-C371",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T02:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2310},
+  "status": "INTERVAL_COMPLETE_VALIDATION_ONLY",
+  "outcome": "partial",
+  "summary": "Starts 2309-2310 added explicit --native-save validation of the pinned 2005 L1_3 post-close fixture and deterministic refusals for truncated bytes, provenance mismatch and missing required variable, with a valid retry; no session published. Native round trip remains unmet after foreground refusal. 50 affected tests OK in 52.831s. PORT_ONLY; review at N.",
+  "limits": ["No playable native session, earned Save/Load, graphical/native parity or optimization claim."]
+}

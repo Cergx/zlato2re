@@ -95,5 +95,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C371",
+    "reason": "C371 r2 N interval: validation-only native admission with named refusals and retry; no playable session or earned native round trip. Decision requested.",
+    "agent_id": null
+  }
 }

@@ -38,3 +38,9 @@ RE-C371 r2 added an explicit --native-save validation-only path to the ordinary 
 
 Playable native startup and an earned native round trip remain unmet. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2310, "iteration_id": "Iteration2310", "cycle_id": "RE-C371", "started_utc": "2026-11-28T02:00:15.252972+00:00"} -->
+
+<!-- re-report {"iteration": 2310, "iteration_id": "Iteration2310", "cycle_id": "RE-C371", "outcome": "partial", "body_sha256": "1cec4a48f86705d81de16bf8e9fd74ca886acdc412f7cc5678f178000f8fb390"} -->
+RE-C371 r2 closes its N interval. The ordinary L1_3 terminal now has an explicit validation-only --native-save path for the pinned post-close fixture, with named refusals for truncated bytes, provenance mismatch, and a missing required variable, followed by a valid retry. No session is published; the earned native Save/Load round trip remains blocked on a valid game foreground. 50 affected tests OK in 52.831s. PORT_ONLY.
+<!-- /re-report -->
