@@ -1,0 +1,11 @@
+{
+  "iteration": 2426,
+  "cycle_id": "RE-C401",
+  "recorded_utc": "2026-11-28T22:38:00Z",
+  "state_integrity": {"recorded_at_iteration": 2426},
+  "status": "C401_PRE_ADOPTION_STAGING",
+  "outcome": "partial",
+  "observation": "Destination persons/inventory, eligibility, approach seed and dialogue text are now read and validated inside the pre-mutation try block before scene assignment. Adoption publishes only the staged values; a read error therefore refuses before any scene/Player/view mutation. Existing refused-read/same-widget retry and movable L3_1 Player route still passes.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK17.107s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK23.542s.",
+  "limits": ["PORT_ONLY active-point action.", "Open-page guard lacks a direct enabled-widget invocation test.", "Native parity parked."]
+}

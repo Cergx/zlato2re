@@ -4616,6 +4616,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 destination = load_destination_scene(
                     levels_pak, travel_edge, scripts_pak=scripts_pak,
                     persons_pak=persons_pak)
+            staged_seed = staged_text = None
+            staged_eligible = False
+            staged_person_count = staged_inventory = None
+            if handoff is not None:
+                from interaction import dialogue_for_level
+                staged_person_count = len(destination.persons)
+                staged_inventory = [
+                    person for person in destination.persons
+                    if person.get('scr_inv')]
+                staged_eligible = _port_only_eligible(
+                    destination.name.casefold(), scripts_pak)
+                if staged_eligible:
+                    staged_seed = _approachable(destination)
+                    staged_text = (() if staged_seed is None else
+                                   dialogue_for_level(
+                                       scripts_pak,
+                                       destination.name.casefold()))
+                else:
+                    staged_text = ()
         except (ValueError, KeyError, OSError) as exc:
             state['travel_status'] = (
                 'PORT_ONLY refusal: exact travel handoff rejected before mutation '
@@ -4630,19 +4649,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # L3_1 uses the one source-backed exact edge and publishes a supported
         # non-null actor at L3_2_e_L3_1. Other edges remain resource-only.
         player = handoff['player'] if handoff is not None else None
-        sef_inventory_records = [
-            person for person in scene.persons if person.get('scr_inv')
-        ]
+        sef_inventory_records = (
+            staged_inventory if handoff is not None else
+            [person for person in scene.persons if person.get('scr_inv')])
         if handoff is not None:
-            from interaction import dialogue_for_level
-            if _port_only_eligible(scene.name.casefold(), scripts_pak):
-                port_only_seed = _approachable(scene)
-                port_only_text = (() if port_only_seed is None else
-                                  dialogue_for_level(scripts_pak,
-                                                     scene.name.casefold()))
-            else:
-                port_only_seed = None
-                port_only_text = ()
+            port_only_seed = staged_seed
+            port_only_text = staged_text
             state['installed_port_context'] = {
                 'scene': scene.name, 'entry': handoff['entry'],
                 'actor_position': list(handoff['actor_position']),
@@ -4650,7 +4662,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         {'x': port_only_seed['x'],
                          'y': port_only_seed['y']},
                 'dialogue_lines': len(port_only_text),
-                'person_count': len(scene.persons),
+                'person_count': staged_person_count,
             }
             if PORT_INSTALL_OBSERVER is not None:
                 PORT_INSTALL_OBSERVER(state, scene, player, {
