@@ -50,3 +50,11 @@ Real-Tk earned sequence and visual acceptance are still pending. PORT_ONLY.
 <!-- re-report {"iteration": 2300, "iteration_id": "Iteration2300", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "444c49d9c1ce553b82dda3cc3787f2cfa7eb372fd24473c770b8d88b4b689d96"} -->
 RE-C370 r2 closes its N interval. Schema25 is wired through the production graphical entry points and all retained codec/ordinary/held tests pass (5 tests OK in 29.389s). No real-Tk earned-sequence run was attempted without fresh operator-away gate evidence. PORT_ONLY; review at N.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2301, "iteration_id": "Iteration2301", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:44:21.341297+00:00"} -->
+
+<!-- re-report {"iteration": 2301, "iteration_id": "Iteration2301", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "a1504a53e039fe7283b5719d347fa91710ca7ea441eff67c929e146d66a144a1"} -->
+RE-C370 r3 repaired the reviewer's graphical defects: the l10_1 Journey launcher constructs target (14,142) for a commander-close resume without a second walk_enable, and direct --play l10_1 --resume-checkpoint routes schema25 documents to walk_load_commander_close_position. py_compile OK; 5 focused tests OK in 29.198s.
+
+Real-Tk earned acceptance still needs the desktop gate. PORT_ONLY.
+<!-- /re-report -->

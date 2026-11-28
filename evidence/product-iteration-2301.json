@@ -1,0 +1,14 @@
+{
+  "iteration": 2301,
+  "cycle_id": "RE-C370",
+  "revision": 3,
+  "recorded_utc": "2026-11-28T00:52:00Z",
+  "state_integrity": {"recorded_at_iteration": 2301},
+  "status": "IMPLEMENTED_GRAPHICAL_REPAIR",
+  "outcome": "partial",
+  "implementation": {
+    "product": "Repaired the two reviewer defects: the l10_1 Journey launcher now constructs target (14,142) for a commander-close resume and no longer calls walk_enable twice; the direct --play l10_1 --resume-checkpoint path now routes schema25 documents to walk_load_commander_close_position instead of base resume.",
+    "tests": "py_compile OK; codec/ordinary/held tests plus closest C368 CLI consumer: 5 tests OK in 29.198s."
+  },
+  "limits": ["PORT_ONLY static/proxy proof; real-Tk earned sequence, visual acceptance and desktop input remain unproven."]
+}

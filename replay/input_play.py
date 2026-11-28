@@ -744,7 +744,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             scripts_pak=scripts_pak, sdb_pak=sdb_pak)
         placed_session.checkpoint_path = checkpoint_path
         if resume_checkpoint_path is not None:
-            placed_session.resume(resume_checkpoint_path)
+            from placed_checkpoint import (COMMANDER_CLOSE_PROFILE,
+                                           document_profile, read_payload)
+            payload = (resume_checkpoint_payload
+                       if resume_checkpoint_payload is not None
+                       else read_payload(resume_checkpoint_path))
+            if document_profile(payload) == COMMANDER_CLOSE_PROFILE:
+                placed_session.walk_enable()
+                placed_session.walk_load_commander_close_position(
+                    resume_checkpoint_path, payload=payload, startup=True)
+            else:
+                placed_session.resume(resume_checkpoint_path)
 
     travel_edge = None
     if scene.name.casefold() in ('l1_3', 'l3_1') and levels_pak is not None:
@@ -7933,8 +7943,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                 target=(210, 125),
                                                 allow_tk=True)
             elif context == 'l10_1':
+                target = (14, 142) if commander_close_resume else (210, 125)
                 session = PlacedTerminalSession(level='l10_1',
-                                                target=(210, 125),
+                                                target=target,
                                                 allow_tk=True)
             elif context == 'l2_2_1':
                 session = PlacedTerminalSession(level='l2_2_1',
@@ -8040,7 +8051,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         session.walk_load_returned_journey_position(
                             journey_resume_path, payload=payload)
                     elif profile == COMMANDER_CLOSE_PROFILE:
-                        session.walk_enable()
                         session.walk_load_commander_close_position(
                             journey_resume_path, payload=payload, startup=True)
                     else:
