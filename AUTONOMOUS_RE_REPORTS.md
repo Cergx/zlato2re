@@ -14,3 +14,11 @@ RE-C370 r1 bound the missing schema25 source provenance: the actual packaged P25
 
 Production graphical wiring, deterministic refusal/retry and source-mismatch refusal remain pending. PORT_ONLY terminal.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2296, "iteration_id": "Iteration2296", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:23:49.196751+00:00"} -->
+
+<!-- re-report {"iteration": 2296, "iteration_id": "Iteration2296", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "ecbb0bf9aaabbf80d4bef86bef65eac5022bef23ddc5edab94807c39cfce5cc6"} -->
+RE-C370 r2 extended the schema25 codec test with a mismatched resource fingerprint derived from actual writer bytes. Decode now refuses that document alongside reordered P251 requests and a mismatched Restart. Ordinary Save/fresh resume/7644→7645 and the closest C368 CLI consumer remain intact: 4 focused tests OK in 24.585s.
+
+Production graphical Save/Load and deterministic held refusal/retry remain pending. PORT_ONLY terminal.
+<!-- /re-report -->

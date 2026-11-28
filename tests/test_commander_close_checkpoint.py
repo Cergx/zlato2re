@@ -101,6 +101,18 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
             pc.decode_commander_close_checkpoint(
                 bad_origin, identity, blobs, session.session_values(),
                 session.owner_evaluation_digest(), items, sdb)
+        clean = json.loads(pc.encode_commander_close_checkpoint(
+            identity, session.committed, session.hero_owner, walker,
+            session.journey_walk_origin(), session.quest_requests, blobs,
+            session.session_values(), session.owner_evaluation_digest(),
+            items, sdb, session.script_owners))
+        clean['resource_sha256'] = '0' * 64
+        bad_source = json.dumps(clean, sort_keys=True,
+                                ensure_ascii=False).encode('utf-8')
+        with self.assertRaises(pc.PlacedCheckpointError):
+            pc.decode_commander_close_checkpoint(
+                bad_source, identity, blobs, session.session_values(),
+                session.owner_evaluation_digest(), items, sdb)
 
 
     def test_ordinary_save_fresh_resume_and_next_reply(self):

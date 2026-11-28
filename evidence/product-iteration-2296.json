@@ -1,0 +1,14 @@
+{
+  "iteration": 2296,
+  "cycle_id": "RE-C370",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T00:32:00Z",
+  "state_integrity": {"recorded_at_iteration": 2296},
+  "status": "IMPLEMENTED_SOURCE_MISMATCH_REFUSAL",
+  "outcome": "partial",
+  "implementation": {
+    "test": "Codec test now mutates the written resource_sha256 from actual writer bytes and requires decode refusal, alongside reordered P251 requests and mismatched Restart. Ordinary Save/fresh resume/7644→7645 and closest C368 CLI consumer remain intact.",
+    "verification": "4 focused tests OK in 24.585s."
+  },
+  "limits": ["PORT_ONLY codec proof; production graphical Save/Load and deterministic held refusal/retry not yet implemented."]
+}
