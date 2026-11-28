@@ -2,18 +2,18 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C381 закрыт PARTIAL на5/10; RE-C382 r1/G4/N3 выбран:**
-Оба post-8390 reward-потока остаются принятыми в ordinary terminal:532=2,
-packaged name/weight/provenance, отказ открытой страницы, dismiss и пассивный
-reopen. Доказан один branch7634 inventory printer-fault с identical retry.
-Четыре catalog-reader случая, packaged description, полные state/artifact joins
-и graphical/native parity остаются отсутствующими; этот proof-хвост не
-переименовывается в новый цикл.
+**RE-C382 закрыт PARTIAL на3/10; RE-C383 r1/G5/N3 выбран:**
+Ordinary child из earned paid2 доиграл P251 reply12873: page13510 закрылась
+без следующей страницы, delivery retired, last_reply12873. Точный packaged
+member связывает LastAnswer==12873 с D_CLOSE_DIALOG(0); положительные контроли
+D_SAY13503/D_PLAY_SOUND подтверждены. Walker, L06/L11/L12/L13, Hero, P543 ledger,
+requests, script owners, party и Diary сохранены. Нового product behavior нет.
 
-RE-C382 играет ещё не выполненный P251 reply12873 из earned paid2 и доводит
-его до первого source-backed последствия через ordinary terminal. Schema26,
-Save/Load, production Tk, Vega/Konal travel, quest install, commerce и native
-parity остаются отложенными.
+RE-C383 сохраняет закрытое post-12873 состояние palace→cave в одном новом
+точном профиле, восстанавливает held/fresh и продолжает через production
+Journey к Commander без duplicate progression. Schema23 и parked C380 schema26
+не меняются. Native/captured parity, Vega/Konal, amulet/quest install, commerce
+и optimization остаются отложенными.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 

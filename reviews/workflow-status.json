@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C382",
+  "active_cycle": "RE-C383",
   "last_transition": {
-    "id": "RE-C381-to-RE-C382",
-    "receipt": "reviews/transitions/RE-C381-to-RE-C382.json"
+    "id": "RE-C382-to-RE-C383",
+    "receipt": "reviews/transitions/RE-C382-to-RE-C383.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -16,14 +16,14 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C381",
-    "revision": 3,
-    "review_path": "reviews/review-RE-C381-r3.md",
-    "receipt": "reviews/transitions/RE-C381-to-RE-C382.json",
-    "disposition": "reviews/archive/RE-C381/closure.json",
+    "cycle_id": "RE-C382",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C382-r1.md",
+    "receipt": "reviews/transitions/RE-C382-to-RE-C383.json",
+    "disposition": "reviews/archive/RE-C382/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261128T085500Z-24702100",
+    "agent_id": "20261128T091755Z-8806ea6d",
     "decision": "close_partial",
     "authorized": {
       "revision": 3,
@@ -38,7 +38,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C382",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C382-to-RE-C383.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C381",
@@ -93,10 +100,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C382",
-    "reason": "RE-C382 r1 N3 complete: reply12873 source-bound no-op close with preserved state; focused 29 tests OK. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }
