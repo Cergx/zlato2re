@@ -16,3 +16,9 @@ acknowledged before2344. C379 has no started iteration yet.
 <!-- re-report {"iteration": 2344, "iteration_id": "Iteration2344", "cycle_id": "RE-C379", "outcome": "partial", "body_sha256": "0f6a7ec699569b0565bf76da3cfdb96ee4a3f572d7b6f3287787b8b19f769a43"} -->
 RE-C379 r1 attempted raw scripts.pak binding for keys 7634/7635 and found zero hits; a positive control on a known packaged file also missed known keys, proving the raw-byte method invalid rather than demonstrating absence. No packaged branch binding was established. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2345, "iteration_id": "Iteration2345", "cycle_id": "RE-C379", "started_utc": "2026-11-28T07:12:09.428466+00:00"} -->
+
+<!-- re-report {"iteration": 2345, "iteration_id": "Iteration2345", "cycle_id": "RE-C379", "outcome": "partial", "body_sha256": "a9696a50f673e11ff5b7cf00d9449ffb2a7a6bef3741a49851feb49e289d3ae3"} -->
+RE-C379 r2 bound both Commander 8390 continuation keys through parsed CScript nodes with positive controls for known keys. Keys 7634 and 7635 occur in exactly two packaged members with pinned SHA256s; per-branch graph/writer binding and passive close/reopen proof remain pending. PORT_ONLY.
+<!-- /re-report -->

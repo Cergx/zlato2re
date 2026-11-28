@@ -1,0 +1,11 @@
+{
+  "iteration": 2345,
+  "cycle_id": "RE-C379",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T07:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2345},
+  "status": "PACKAGED_BRANCH_BINDING_VIA_CS_READER",
+  "outcome": "partial",
+  "observation": "Using replay.cs_reader.read_cs over scripts.pak .cs entries and scanning tag24 numeric nodes gave positive controls for known keys 7644/7645/7646/7651 and hits for both 8390 continuations 7634 and 7635 in exactly two packaged members: scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs SHA256 84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8 and scripts\\dialogs\\multic\\l10.p540_turbernian_commander.d540.age.cs SHA256 893072dc5ff86b885baf5a997d4b5f11cf62697ebb532708f007f7d3ebc97bf0.",
+  "limits": ["PORT_ONLY binding of key presence; per-branch D_Say/D_Answer graph and item-grant writer not yet bound."]
+}
