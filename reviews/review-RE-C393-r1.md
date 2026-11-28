@@ -1,0 +1,34 @@
+# RE-C393 r1 review — CLOSE PARTIAL; select RE-C394 native-backed T38 differential
+
+**Decision: `close_partial`.** RE-C393 final r1 closes at2/10 with canonical partial starts/reports2402–2403 preserved. `acceptance_met:false`, `gameplay_target_met:true`; G4 and `project_complete:false`. Select RE-C394 r1/G4/N3, baseline/review baseline2403, next2404, review by2406. One C393 reporter is required after verified successor activation and before C394 RE continuation.
+
+## Actual behavior and retained proof
+
+- `replay/travel.py:316-357` adds `exact_t38_handoff` for only `('l3_1','tg_exit_l3_2.scr','l3_2','L3_2_e_L3_1')`. It resolves the unique transition resource/TDSC join, requires asset38 and trigger SHA `1f8f2af1...`, chooses a strict-interior active mask point, loads `l3_2`, requires entry `(24,154,7)`, constructs the supported `Player` at the existing `PERSON_UNIT` conversion and refuses a blocked placement. Staging occurs before caller mutation.
+- `replay/input_play.py:4525-4622` calls that helper only from `l3_1`; `ValueError`/`KeyError` return before scene/player assignment. A valid retry installs the returned scene and non-null player, then disables the travel button. Other edges remain resource-only with `player=None`.
+- The production Tk test invokes the real button under a mocked mainloop. It observes one stale-trigger refusal label, then the same button's accepted `L3_2_e_L3_1 (24,154)`, direction7 label. The recorded focused command covers14 tests and passed6.325s. No native launch, debugger, foreground change, physical pointer or capture occurred.
+- Static C392 coverage still pins the full TDSC row `(5,38,2343,490,17,L3_1_T38_transfer)`. The new helper's runtime stale check is narrower: asset index, unique resource/origin geometry and trigger hash; it does not compare every TDSC word. This is sufficient for the bounded source identity used here, not a general stale-row contract.
+
+## Why acceptance remains partial
+
+The retained viewer verifier checks visible labels, not the production closure's `scene`, `player`, or unrelated session populations. Removing the player assignment would not fail that test. The finish report says a non-null Player was retained, and the source wiring supports it, but direct intended-consumer actor-state and preservation evidence is absent. The visible title also remains `[PORT_ONLY ENTRY RECORD; NO ACTOR]`, and the status still says player actor creation/repositioning is not simulated; both are stale after this change.
+
+Two provenance gaps remain: the canonical report markers carry body hashes `036259cf...` and `c47c558d...`, while the current finish-body files hash `6460c30e...` and `939c06c6...`; and no run manifest retains the button-state observations. The archives preserve the report markers verbatim and record the current file hashes separately. Do not rewrite the canonical reports to hide this mismatch.
+
+Native T38 receiver identity, mouse hit-test, activation, L3_2 arrival and native actor landing remain unobserved. This cycle added bounded PORT_ONLY behavior, not native/captured/graphical parity, generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce, equipment/combat or whole-game completion. Optimization is UNMEASURED. Assignment context: HEAD `aaddb0cbaf`; evidence validator0 failures over2732 files. This review ran no test, build, game, debugger, input or capture.
+
+## RE-C394 executable outcome — one native-backed T38 transition and honest port differential
+
+Use C393's now-wired consumer as the comparison target; do not open another generic travel or proof-only tail.
+
+1. **2404 — corrected native preflight and receiver binding.** Replace C392's invalid pre-launch foreground requirement with ordered gates: STOP/owner/away/idle first, owned disposable slot3 launch second, then owned image/window/foreground/screenshot and read-only receiver identity. Retain a positive control that proves the owned target and capture path before any transition input. Reuse configured slot3, `automation.goldenctl`/lifecycle and evidence915/917/2400/2401. A refused gate records the exact predicate and zero effects; it is not native-route absence.
+2. **2405 — one native T38 handoff.** From the authenticated L3_1 frame, use only a source/calibration-derived mapping for an active strict-interior T38 point; no guessed screen coordinates. Observe the live receiver/hit-test, `WD_LoadArea` handoff, L3_2 arrival and native actor state/landing. Retain PID/argv, pre/post screenshots, sampled state, source/resource hashes and verified cleanup. If mapping or receiver semantics are unavailable, stop at the first missing predicate and close partial; do not blind-click.
+3. **2406 — port differential and focused consumer acceptance.** Compare the native result with C393's exact edge. Repair only evidence-supported differences; directly assert the production viewer's non-null player, exact entry, preserved unrelated session populations and one refusal/retry. Correct the stale `NO ACTOR` title/status so the visible surface distinguishes the supported port Player from unexecuted native actor creation. Run only directly affected T38/travel/viewer checks. Close completed only for one native transition plus the accepted exact-edge port differential; otherwise close partial at the first missing native predicate or unsupported consumer.
+
+No new save schema, generalized travel, native parity beyond this edge, P55/Vega/Konal, quest/Diary installation, commerce, equipment/combat or speculative optimization. User assistance is not required. Immediate safety stop remains authoritative. Early review is allowed for achieved acceptance, decisive source refutation, materially invalidated scope, necessary protected-file change or repeated equivalent failures with no useful in-plan alternative.
+
+## Default handoff and reporting
+
+Keep `Iteration: 2403`, mode, STOP, ownership, role mappings, canonical starts/reports2402–2403 and searchable STATE history. Record **RE-C393 final r1 CLOSED PARTIAL at2/10 (PORT_ONLY)**: exact-edge helper and production scene/player wiring landed; the real Tk button demonstrated stale refusal and valid L3_2/entry retry; direct viewer actor/session preservation proof and accurate visible actor status remain incomplete; native T38 parity is unobserved.
+
+Verify `reviews/transitions/RE-C393-to-RE-C394.json`, align factual STATE/NEXT, then `activate`. Dispatch and acknowledge one C393 reporter using `reviews/archive/RE-C393/reporter-inputs.json` and a fresh parent-clock `recorded_utc` before beginning2404. Sole NEXT after verified transition and acknowledged reporting: **RE-C394 r1/G4/N3 — next2404, review by2406: correct the native preflight order, observe one authenticated L3_1 T38→L3_2 handoff/actor landing, then accept the exact-edge port differential with direct player/session assertions and honest visible status (PORT_ONLY until native evidence is obtained).**

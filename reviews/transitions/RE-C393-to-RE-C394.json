@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C393-to-RE-C394",
+  "closed_cycle": "RE-C393",
+  "next_cycle": "RE-C394",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "next_revision": 1,
+  "next_global_milestone": "G4",
+  "next_review_budget": 3,
+  "baseline_iteration": 2403,
+  "review_baseline": 2403,
+  "next_iteration": 2404,
+  "review_by_iteration": 2406,
+  "closed_cycle_iteration_range": [2402, 2403],
+  "closed_cycle_counted_iterations": 2,
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 8,
+  "review_path": "reviews/review-RE-C393-r1.md",
+  "review_sha256": "a40f87220fc57d5ebd3fff7b903a225670259a404c2a2d47f74a74b772e7abd3",
+  "next_plan_sha256": "720fb994e2f5022bd39a4a934e0e2f0c7c858402c3f2d6f7b96aed11c7fdca65",
+  "global_plan_sha256": "b6e1ddbc0df3e168d0636f4ceca242448cb43f33e8ac7d40dc3d1e273ceb18f9",
+  "user_actions_sha256": "c489a2a1b23d075943fb4f4fcaec080851e9bc9fec2ecfdc83a09cd02606cdbc",
+  "reports_sha256": "1841dbe83a1dc7f1420545992b667a48cd2e3ec3722877647c974418d963ad01",
+  "closure_path": "reviews/archive/RE-C393/closure.json",
+  "closure_sha256": "4630186e3e9c34cccbff87ea9b7ae2b599e66e8534259f9f5d1a7b09677053c1",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C393/task-plan-r1.md",
+      "sha256": "c7208cc8f9dca5aec34a5309a6fd4c19b99a0168142b5f434f0675139a8207be"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C393/iteration-reports-r1.md",
+      "sha256": "505ff5798cf3462b56969de38ed4bc378fd2d08d88d76a645dfd805995c7a248"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C393/closure.json",
+      "sha256": "4630186e3e9c34cccbff87ea9b7ae2b599e66e8534259f9f5d1a7b09677053c1"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "5bc2bc877539db0b5e6e9aa41c8416bb96ef7efe1ee9d4fadb1ea04d9b142ef4",
+  "reporter_input_path": "reviews/archive/RE-C393/reporter-inputs.json",
+  "reporter_input_sha256": "cfd93871608ef34c122e200fb17b7c669b5fef27611003f40287da068d57a2c0",
+  "report_reset": true,
+  "reporter_required": true,
+  "parent_required": "Independently verify the actual re-strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C393-to-RE-C394.json, align factual STATE/NEXT without rewriting owner edits, then activate with the same receipt. Dispatch and acknowledge one RE-C393 re-results-reporter using reviews/archive/RE-C393/reporter-inputs.json and a fresh parent-clock recorded_utc before begin2404. Recheck live STOP/owner/workflow gates.",
+  "recommended_state_alignment": "Keep Iteration: 2403, mode, STOP, ownership, role mappings, canonical starts/reports2402–2403 and searchable STATE history. Record RE-C393 final r1 CLOSED PARTIAL at2/10 (PORT_ONLY): exact-edge helper and production scene/player wiring landed; the real Tk button demonstrated stale refusal and valid L3_2/entry retry; direct viewer actor/session preservation proof and accurate visible actor status remain incomplete; native T38 parity is unobserved. Sole Current NEXT after verified transition and acknowledged C393 reporting: RE-C394 r1/G4/N3 — next2404, review by2406: correct native preflight ordering, authenticate owned slot3 L3_1, observe one source-mapped T38→L3_2 handoff/native actor landing, then directly accept the exact-edge port player/session differential and honest visible status."
+}
