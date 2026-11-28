@@ -1,3 +1,40 @@
+# 2026-11-28 — RE-C369 final r4 CLOSED PARTIAL; RE-C370 selected
+
+Cycle baseline 2284; review baseline 2293. All ten canonical partial
+starts/reports 2285–2294 count (final interval 2294 only, 1/1; cycle 10/10).
+The late 2292 begin remains disclosed and counted once. No failed,
+interrupted or unfinished start. Early report-body r2/r3 labels are not
+additional plan revisions.
+
+Ordinary paid2 `--walk` earns P251, traverses the palace–cave–road–capital
+route and closes Commander 7651. Schema25 Save records the exact capital
+entry `L10_1_e_L10_5 (14,142,6)`, walker `(2454,1186)`, Restart
+`(2400,1125)`, paid owner/ledger and ordered requests. A distinct argv
+reader restores the boundary, opens 7644 and consumes 7645 with only
+Colonel1→2. R4 adds the shared Restart join on encode/decode and retains
+reordered-request/mismatched-origin refusals. Four focused tests OK in
+24.985 s as recorded, not a reviewer run or benchmark.
+
+The source map still omits the P251 request producer and exact return-script
+bytes. Held refusal/retry remains a manual probe after the flaky retained
+test was removed. Production `input_play`/Journey has no schema25 Save/Load
+or resume branch. No graphical, native or captured parity; G5 remains
+PARTIAL. The ten-start fragmentation and flaky held probe are the measured
+operational finding; optimization is UNMEASURED.
+
+C370 r1/G5/N4 (baseline/review baseline 2294, first 2295, review by 2298)
+targets a distinct production graphical consumer outcome: complete shared
+P251/return-source provenance and one-payload admission, visible Journey
+Save, held/fresh graphical restore, deterministic invalid-document
+refusal/valid retry, and one 7644→7645 continuation without state drift.
+No native parity claim, installed quest/Diary, commerce, generic persistence,
+Vega or new user prerequisite.
+
+Review: `reviews/review-RE-C369.md`; closure:
+`reviews/archive/RE-C369/closure.json`; transition:
+`reviews/transitions/RE-C369-to-RE-C370.json`. One C369 reporter is due
+after verified activation.
+
 # 2026-11-28 — RE-C369 r3 interval review; final r4 authorized, cycle open
 
 Cycle baseline 2284; review baseline 2293. Nine canonical partial starts and
