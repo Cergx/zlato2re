@@ -1,0 +1,11 @@
+{
+  "iteration": 2329,
+  "cycle_id": "RE-C375",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T05:44:00Z",
+  "state_integrity": {"recorded_at_iteration": 2329},
+  "status": "FINAL_INTERVAL_COMPLETE_CONSUMER_PROOF_ABSENT",
+  "outcome": "partial",
+  "summary": "Starts 2328-2329 located existing Tk expectations for Commander replies [7645,7646] and re-read the updated bridge-recovery skill (agent_start remains a valid recovery marker, matching the applied harness repair). No distinct ordinary walking-terminal producer/reader child played reply 7646 and no state-retention proof was produced. PORT_ONLY; review requested at 2/10.",
+  "limits": ["No graphical acceptance, native parity or optimization measurement."]
+}

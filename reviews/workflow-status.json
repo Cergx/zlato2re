@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C375",
+    "reason": "C375 final interval: only reply-7646 expectation research; no producer/reader child proof. Decision requested.",
+    "agent_id": null
+  }
 }

@@ -12,3 +12,9 @@ C374 closure/review: `reviews/archive/RE-C374/closure.json`, `reviews/review-RE-
 <!-- re-report {"iteration": 2328, "iteration_id": "Iteration2328", "cycle_id": "RE-C375", "outcome": "partial", "body_sha256": "26b0374dc41933691eb8b6096738732459757faf1039c9f85fd0bb7333301f02"} -->
 RE-C375 r1 located existing Tk expectations that Commander view offers replies [7645,7646]. No distinct ordinary walking-terminal producer/reader child played 7646 and no state retention proof was produced. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2329, "iteration_id": "Iteration2329", "cycle_id": "RE-C375", "started_utc": "2026-11-28T05:39:12.132046+00:00"} -->
+
+<!-- re-report {"iteration": 2329, "iteration_id": "Iteration2329", "cycle_id": "RE-C375", "outcome": "partial", "body_sha256": "5532d5b936992403c22113d14b9a26c67daa764a45050cf4244d8544cff6f630"} -->
+RE-C375 final interval located existing Tk expectations that Commander offers replies [7645,7646] and re-read the updated bridge-recovery skill; no distinct producer/reader child played 7646 and no state-retention proof was produced. PORT_ONLY.
+<!-- /re-report -->
