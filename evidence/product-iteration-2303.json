@@ -1,0 +1,14 @@
+{
+  "iteration": 2303,
+  "cycle_id": "RE-C370",
+  "revision": 4,
+  "recorded_utc": "2026-11-28T00:58:00Z",
+  "state_integrity": {"recorded_at_iteration": 2303},
+  "status": "IMPLEMENTED_DIRECT_ARGV_REPAIR",
+  "outcome": "partial",
+  "implementation": {
+    "product": "Direct viewer --play l10_1 --resume-checkpoint now builds PlacedTerminalSession at (14,142) for schema25 before enabling walk mode and loading the commander-close document; non-schema25 resumes keep base PlacedSession at (210,125).",
+    "tests": "py_compile OK; codec/ordinary/held tests plus closest C368 CLI consumer: 5 tests OK in 29.104s."
+  },
+  "limits": ["PORT_ONLY static/proxy proof; real-Tk earned acceptance and desktop input remain gated."]
+}

@@ -64,3 +64,11 @@ Real-Tk earned acceptance still needs the desktop gate. PORT_ONLY.
 <!-- re-report {"iteration": 2302, "iteration_id": "Iteration2302", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "567d68b1202d3d560b23d90cf339852dc3acc6edf970d9e1e7825590d40c5f63"} -->
 RE-C370 r3 closes its N interval. The graphical fresh/argv defects identified by review are repaired: target (14,142), single walk_enable, and schema25 direct resume routed to the commander loader. py_compile OK; 5 focused tests OK in 29.198s. Real-Tk earned acceptance remains gated and unproven. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2303, "iteration_id": "Iteration2303", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:55:11.843975+00:00"} -->
+
+<!-- re-report {"iteration": 2303, "iteration_id": "Iteration2303", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "f3ca3c6140ec935d9bef59ec96291ae11bbc0855087a91fd22416ac9897f8fba"} -->
+RE-C370 r4 repaired direct viewer --play l10_1 --resume-checkpoint: schema25 now constructs a PlacedTerminalSession at (14,142), enables walk mode and loads the commander-close document; non-schema25 resumes keep the base session at (210,125). py_compile OK; 5 focused tests OK in 29.104s.
+
+Real-Tk earned acceptance remains gated and unproven. PORT_ONLY.
+<!-- /re-report -->

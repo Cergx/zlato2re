@@ -739,21 +739,31 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if sdb_pak is None:
             sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
         checkpoint_path = _project_output_dir(checkpoint_path)
-        placed_session = PlacedSession(
-            level='l10_1', target=(210, 125), levels_pak=levels_pak,
-            scripts_pak=scripts_pak, sdb_pak=sdb_pak)
-        placed_session.checkpoint_path = checkpoint_path
+        payload = None
+        commander_close_resume = False
         if resume_checkpoint_path is not None:
             from placed_checkpoint import (COMMANDER_CLOSE_PROFILE,
                                            document_profile, read_payload)
             payload = (resume_checkpoint_payload
                        if resume_checkpoint_payload is not None
                        else read_payload(resume_checkpoint_path))
-            if document_profile(payload) == COMMANDER_CLOSE_PROFILE:
-                placed_session.walk_enable()
-                placed_session.walk_load_commander_close_position(
-                    resume_checkpoint_path, payload=payload, startup=True)
-            else:
+            commander_close_resume = (
+                document_profile(payload) == COMMANDER_CLOSE_PROFILE)
+        if commander_close_resume:
+            from placed_terminal import PlacedTerminalSession
+            placed_session = PlacedTerminalSession(
+                level='l10_1', target=(14, 142), levels_pak=levels_pak,
+                scripts_pak=scripts_pak, sdb_pak=sdb_pak)
+            placed_session.checkpoint_path = checkpoint_path
+            placed_session.walk_enable()
+            placed_session.walk_load_commander_close_position(
+                resume_checkpoint_path, payload=payload, startup=True)
+        else:
+            placed_session = PlacedSession(
+                level='l10_1', target=(210, 125), levels_pak=levels_pak,
+                scripts_pak=scripts_pak, sdb_pak=sdb_pak)
+            placed_session.checkpoint_path = checkpoint_path
+            if resume_checkpoint_path is not None:
                 placed_session.resume(resume_checkpoint_path)
 
     travel_edge = None
