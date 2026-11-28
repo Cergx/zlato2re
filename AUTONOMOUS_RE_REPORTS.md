@@ -23,3 +23,9 @@ RE-C387 r1 exercised the production l10_5 P756->P551 moving-actor marker retarge
 <!-- re-report {"iteration": 2379, "iteration_id": "Iteration2379", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "fe07631247db408c6d0c507421c3f01e7703df95244b8e28b24a37bc0d13ab5c"} -->
 RE-C387 r2 bound the live journey panel dict through test hooks, removed the P756 marker row, and replayed the captured stale P756 event. The production callback refused with a named ground-endpoint diagnostic; no P756 actor token or page was published. Real P551 selector and reply controls reached page5078 [808], then 5077 [568] and closed with only L13_female1_povtor 0->1. Two tests OK in 37.962s. PORT_ONLY; no product defect reached.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2380, "iteration_id": "Iteration2380", "cycle_id": "RE-C387", "started_utc": "2026-11-28T13:26:36.897576+00:00"} -->
+
+<!-- re-report {"iteration": 2380, "iteration_id": "Iteration2380", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "26e52b346fe8db6bb863533fd772246d89426885a1ad1c12a4721837d4675018"} -->
+RE-C387 r3 added packaged dialogue digests, final panel path/selector projection and three product source digests to the C387 child manifest. Two idle-gate refusals were recorded before a clean gate run passed: two tests OK in 37.814s. No product code changed; no defect reached. N3 interval complete, review required. PORT_ONLY.
+<!-- /re-report -->

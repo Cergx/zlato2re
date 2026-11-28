@@ -1,0 +1,11 @@
+{
+  "iteration": 2380,
+  "cycle_id": "RE-C387",
+  "recorded_utc": "2026-11-28T13:42:00Z",
+  "state_integrity": {"recorded_at_iteration": 2380},
+  "status": "MANIFEST_PROVENANCE_COMPLETE",
+  "outcome": "partial",
+  "observation": "Extended the C387 child manifest with packaged P756/P551 dialogue member digests from parsed scripts.pak entries, final panel path/actor selector projection, and input_play/placed_session/placed_terminal source digests. Two gate refusals were recorded because operator activity reset idle; a later idle-gated run passed unchanged. Core retarget/fault/stale/reply assertions unchanged.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c387_marker_retarget -v: 2 tests OK in 37.814s after idle gate. Validator failures 0.",
+  "limits": ["PORT_ONLY; no OS pointer, screenshot, native parity or optimization. Idle gate refusals are not acceptance."]
+}

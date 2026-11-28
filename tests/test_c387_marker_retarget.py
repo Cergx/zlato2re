@@ -396,6 +396,23 @@ def run_producer(case, out_dir):
         artifact['after_reply'] = after
         artifact['last_status'] = status()
 
+        from automation.host_paths import resolve_host_path
+        from pak_reader import Pak
+        data = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        scripts = Pak(os.path.join(data, 'scripts.pak'))
+        packaged = {}
+        for needle in ('l13_female1.age.cs', 'l10_male1.age.cs'):
+            member = next(entry for entry in scripts.entries
+                          if needle in entry.name.lower())
+            packaged[member.name] = hashlib.sha256(
+                scripts.read(member.name)).hexdigest()
+        artifact['packaged_sha256'] = packaged
+        artifact['panel'] = {
+            'path_text': entries()[0].get(),
+            'actor_values': [str(value) for value in actor_combo(panel)['values']],
+            'actor_value': actor_combo(panel).get(),
+            'status': status(),
+        }
         manifest = {'pid': os.getpid(), 'events': events, 'artifact': artifact}
         with open(os.path.join(out_dir, 'producer.json'), 'w',
                   encoding='utf-8') as stream:
@@ -462,8 +479,12 @@ class TestC387ProductionMarkerRetarget(unittest.TestCase):
                         for name in ('stdout', 'stderr')},
             'source_sha256': {
                 'test': sha(os.path.abspath(__file__)),
-                'input_play': sha(os.path.join(ROOT, 'replay',
-                                               'input_play.py')),
+                'input_play': sha(os.path.join(
+                    ROOT, 'replay', 'input_play.py')),
+                'placed_session': sha(os.path.join(
+                    ROOT, 'replay', 'placed_session.py')),
+                'placed_terminal': sha(os.path.join(
+                    ROOT, 'replay', 'placed_terminal.py')),
                 'fixture': sha(os.path.join(ROOT, L10_5)),
             },
         }
