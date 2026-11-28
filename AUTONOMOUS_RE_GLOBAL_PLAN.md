@@ -1,22 +1,29 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2375 — C386 r1 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2376 — C386 r2 selected
 
-**Current revision: RE-C386 r1/G5/N2 (baseline/review baseline2375, next2376, review by2377; C385 reporter pending).**
-C385 final r1 is CLOSED PARTIAL at2/10; both canonical partial
-starts/reports2374–2375 remain preserved. Schema26 is wired through production
-Journey and actual background-safe widgets completed visible Save, held
-wrong-branch refusal, valid retry, fresh argv resume and passive Commander7644
-no-regrant reopen PORT_ONLY. Retained session snapshots are exact, but panel
-selections/controls/adopted path and stream/product/resource provenance remain
-unproved; `reviews/review-RE-C385-r1.md` narrows the completion claim. No further
-schema26 defect was reached, so do not reopen that proof tail.
-C383 final r1 remains CLOSED PARTIAL at3/10 with schema27 ordinary Save,
-held/fresh resume and static Journey wiring; no graphical earned acceptance.
-C386 uses C385's working widget seam, C383's schema27 and C351's palace controls
-to earn both audiences through production widgets and prove held invalid
-refusal/valid retry plus fresh graphical Commander continuation.
-C380 remains CLOSED PARTIAL at8/10; its starts do not transfer. No native parity,
-Tk/desktop device input, open-page Save, Vega/Konal, commerce or optimization claim.
-G2/G3/G4/G5 remain PARTIAL.
+**Current revision: RE-C386 r2/G5/N1 (baseline2375, review baseline2376, next2377, review by2377; cycle1/10).**
+C386 r1 is superseded, not closed; canonical partial start/report2376 remains
+preserved. At the retained run's source scope, production Journey widgets
+earned both P251 audiences and reply12873 close, took the cave edge, made a
+legal step and visibly saved 3242-byte schema27. Retained rows show altered-L11
+refusal, same-control valid retry, held Commander7651 with only Colonel2→1,
+and fresh Commander7649 before choice, all PORT_ONLY.
+
+The declared r1 acceptance is not met: the harness used foreground-activation
+APIs rather than the required background-safe gate; current tracked test bytes
+do not match the manifest; the current held7651 event is absent from the
+manifest; second-Step/panel/path preservation, distinct OS children, streams
+and complete source/document/resource provenance are not retained. No schema27
+product defect was reached. R2/N1 is the final same-tail repair: true
+fail-closed background-safe distinct children, complete changed-state and
+document-derived restoration proof, and a source-joined manifest.
+
+C385 final r1 remains CLOSED PARTIAL at2/10; schema26 production wiring and
+actual-widget Save/refusal/retry/fresh-resume/no-regrant behavior remain
+accepted PORT_ONLY, with its panel/path/provenance limits unchanged. C383 final
+r1 remains CLOSED PARTIAL at3/10; its schema27 ordinary codec/resume behavior
+is reused, not reopened. C380 remains CLOSED PARTIAL at8/10; its starts do not
+transfer. No native parity, Tk/desktop device input, open-page Save,
+Vega/Konal, commerce or optimization claim. G2/G3/G4/G5 remain PARTIAL.
 
 
 ## Authority and read path

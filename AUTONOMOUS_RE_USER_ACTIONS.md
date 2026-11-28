@@ -1,21 +1,27 @@
 # Действия пользователя
 Сейчас помощь пользователя не требуется.
 
-**RE-C385 final r1 CLOSED PARTIAL, 2/10; RE-C386 r1/G5/N2 выбран:**
-Schema26 подключён к production Journey. Реальные background-safe Tk-widgets
-с mocked mainloop выполнили visible Save, held wrong-branch refusal/valid retry,
-distinct fresh resume и пассивное открытие Commander7644 без повторного эффекта
-PORT_ONLY. Закрытие PARTIAL: сохранены полные session snapshots, но не доказаны
-panel selections/controls/adopted path; manifest не содержит streams и hashes
-placed-session/terminal/checkpoint/resources. Ещё одна ревизия этого proof tail
-не авторизована.
+**RE-C386 r1 superseded; r2/G5/N1 выбран:**
+PORT_ONLY production Journey widgets заработали обе аудитории P251, закрыли
+reply12873, взяли cave edge, сделали legal Step и сохранили schema27 3242B.
+Retained rows показывают altered-L11 refusal, valid retry, held7651 только с
+Colonel2→1 и fresh7649 до выбора. Продуктового дефекта schema27 не достигнуто.
 
-RE-C386 использует работающий widget seam C385, schema27 C383 и palace controls
-C351: заработать обе аудитории через production widgets, Save, held invalid
-refusal/valid retry и fresh graphical Commander7649→7651 без повторного эффекта.
-Native/visual parity, OS input, open-page Save, Vega/Konal, commerce и
-optimization не входят в объём. Репортер C385 требуется после активации;
-следующая RE-работа начинается только после его подтверждения.
+Приёмка r1 не завершена: harness принудительно выводил окно на передний план
+вместо background-safe gate; hash текущего теста не совпадает с manifest;
+held7651 event отсутствует в manifest; второй Step перед invalid Load, полный
+panel/path snapshot, distinct OS children, streams и source/resource pins не
+сохранены. Канонические report/evidence/finish bytes не меняются.
+
+R2/N1 — последняя авторизованная починка этого proof tail: start2377,
+review by2377. Повторить consumer через настоящий fail-closed background-safe
+child route, сохранить полные changed-state/panel/path/file pairs и
+document-derived restore equality, затем сверить final test hash с manifest.
+При неполной приёмке следующий review закрывает C386 PARTIAL без r3.
+
+Native/visual parity, OS pointer, open-page Save, Vega/Konal, commerce и
+optimization не входят в объём. Репортер и reset REPORTS для in-cycle revision
+не требуются.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 

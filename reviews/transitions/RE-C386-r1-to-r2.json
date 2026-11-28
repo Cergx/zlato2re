@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C386-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "cycle_id": "RE-C386",
+  "next_cycle": "RE-C386",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "baseline_iteration": 2375,
+  "review_baseline": 2376,
+  "next_iteration": 2377,
+  "review_by_iteration": 2377,
+  "preserved_iterations": [2376],
+  "cycle_counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "cycle_remaining_ceiling_starts": 9,
+  "acceptance_met": false,
+  "gameplay_target_met": true,
+  "reporter_required": false,
+  "report_reset": false,
+  "review_path": "reviews/review-RE-C386-r1.md",
+  "review_sha256": "1397efde933f69e8d36fcf73ab35559bee7b29ae0c9c8197e05f5818202d734e",
+  "disposition_path": "reviews/archive/RE-C386/revision-r1-to-r2.json",
+  "disposition_sha256": "25fc6bb778aaf2e48518ab7069447dc470ccd676bf25beb901b527cbd7bd8e6a",
+  "next_plan_sha256": "7b1a8c3c53485595afead9526c2ea69a8a3884884de7e52e9ce33fa85cbad4f1",
+  "global_plan_sha256": "e20290604bf99cc93e4dc6c9e6fb482909928b8aa6cf826643f32a9430f02560",
+  "user_actions_sha256": "f913c7bf07250437da30656067a0c08be4ff30457f7db2d2d5e5bd1c02167f13",
+  "reports_sha256": "0545ead7d0bfbf802300bd1a0b3b99f7d0c7b35475b6ecb1fc405f89d7eafbaf",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C386/task-plan-r1.md",
+      "sha256": "31aa790cf8e87837127a8797f62d8513aff55cb858966469c87c6c74a913e6c9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C386/iteration-reports-r1.md",
+      "sha256": "adeeefb23d0d34a4e61e1f83c7ad19133763b996042fce27ae1a3b8a6fcf465b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C386/revision-r1-to-r2.json",
+      "sha256": "25fc6bb778aaf2e48518ab7069447dc470ccd676bf25beb901b527cbd7bd8e6a"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "fb79bdd30aa8a457acdd10a04df6522128899f28647d905833b9fa52c2f2c37e",
+  "parent_required": "Independently verify the actual strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C386-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then run python tools/re_workflow.py revise --receipt reviews/transitions/RE-C386-r1-to-r2.json. Do not run closed-cycle activate/verify-transition, reset reports or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2377.",
+  "recommended_state_alignment": "Keep Iteration: 2376, mode, STOP, ownership, role mappings, canonical partial start/report2376 and searchable STATE history. Record RE-C386 r1 superseded, cycle open at 1/10; r2/G5/N1 review baseline2376, next2377, review by2377. Retained schema27 widget Save/refusal/retry/held7651/fresh7649 behavior is PORT_ONLY at the retained run's source scope, but background-safe, current-source/manifest, second-Step, complete panel/path, distinct-child and provenance acceptance remain unproved. Preserve canonical report/evidence/finish bytes and narrow their wording through reviews/review-RE-C386-r1.md. Sole Current NEXT after verified revision: RE-C386 r2/G5/N1 — next2377, review by2377: rerun the earned schema27 production-widget consumer through a true fail-closed background-safe child route with complete changed-state/panel/path/file preservation and source/stream/resource provenance (PORT_ONLY)."
+}

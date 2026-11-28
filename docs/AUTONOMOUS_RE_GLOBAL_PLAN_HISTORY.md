@@ -1,3 +1,71 @@
+# 2026-11-28 — RE-C386 r1 review; r2/N1 same-cycle repair selected
+
+Cycle baseline2375; r1 review baseline2375. Canonical partial start/report2376
+is preserved (r1 interval1/2; cycle1/10). Review baseline becomes2376. R2/N1
+authorizes only start2377, review by2377. This is an in-cycle approach revision,
+not a cycle close: no reporter, REPORTS reset, activation or cycle rename.
+
+At the retained run's source scope, PID6684 invoked production Journey widgets
+with mocked mainloop. It resumed pinned paid2, played both P251 audiences and
+reply12873 close, took `tg_exit_L21_2.scr`, made a legal step and visibly saved
+3242-byte schema27 SHA `57395aa828bd6d0662812cb5eb9f323b60bf88b2eacf5d2039458329060b7535`.
+Retained rows show Hero812×995+532×1, sole P543 MON5, ordered P251 requests,
+L06=41/L11=2/L12=2/L13=1, altered-L11 refusal, same-control valid retry, held
+Commander7651 with only Colonel2→1, and a fresh invocation at Commander7649
+[7650,7651] before choice. Recorded gated test OK60.259s; optimization
+UNMEASURED. These behaviors remain PORT_ONLY.
+
+Declared acceptance is incomplete. The C386 gate at
+`tests/test_c386_schema27_journey.py:75-88` calls lift/focus_force/
+AttachThreadInput/BringWindowToTop/SetForegroundWindow/SetFocus before the
+probe; imported helpers also force focus. This is not the background-safe
+method required by the plan and is the C351 focus-first driver that C385 said
+not to reuse. Operator-away authorization does not change the evidence label.
+
+The manifest pins test SHA
+`ad4c46d177502e4852479f42d00f56b8c5213cbc854ed437d8720ef9c9d56985`; current
+tracked test SHA is
+`d4651f0e3818340dc3a3d3515062ac9246119fe61efc991a14dd895071b53876` at HEAD
+`c116831c61a70b7406d43c166ff8d217c840933c`. The current test appends held7651,
+but the manifest has only saved/refused/retried/fresh-page7649. The recorded OK
+cannot be attributed to current test bytes.
+
+The test also omits the planned second Step before invalid Load, snapshots only
+the emitted session plus direct-child combobox display values, and does not
+retain choices/markers/ground goal/visible controls/path-entry/adopted path.
+The manifest records one PID and no argv/action log/streams, only test/input_play
+hashes, no invalid or post-retry document digest, no placed-session/terminal/
+checkpoint/resource pins and no held pre-reply7649 row. Both viewer invocations
+share PID6684; they are fresh argv invocations, not distinct OS children.
+
+No schema27 product defect was reached. Canonical report, evidence and finish
+body remain verbatim; `reviews/review-RE-C386-r1.md` narrows background-safe and
+exact session/panel/document preservation wording.
+
+RE-C386 r2/G5/N1 keeps the same outcome and all accounting. Start2377 replaces
+the focus-first harness with fail-closed background-safe distinct OS children,
+repeats the earned schema27 route, performs a second Step before invalid Load,
+asserts complete declared session+panel+path/file preservation and an explicit
+document-derived restored row, retains held pre/post7651 and fresh pre-choice
+7649, and records complete source/document/resource/stream provenance. Rerun
+only `tests/test_c386_schema27_journey.py` once after the final edit. Product
+code changes only for a reached concrete defect.
+
+R2 is the final authorized proof-tail repair. If acceptance remains incomplete,
+the next review closes RE-C386 PARTIAL without another same-tail revision. No
+OS pointer, foreground/capture, screenshot/visual proof, native/game/debugger
+launch, open-page/generalized save, new route, schema26 reopen, Vega/Konal,
+installed quest/Diary, commerce or optimization. User assistance is not
+required. G5 and the whole project remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C386-r1.md`; archives:
+`reviews/archive/RE-C386/task-plan-r1.md`,
+`reviews/archive/RE-C386/iteration-reports-r1.md`,
+`reviews/archive/RE-C386/revision-r1-to-r2.json`. Default verifies
+`reviews/transitions/RE-C386-r1-to-r2.json`, aligns STATE/NEXT, then applies
+`revise`; no closed-cycle activation or reporter.
+
+
 # 2026-11-28 — RE-C385 final r1 CLOSED PARTIAL; RE-C386 r1 selected
 
 Cycle baseline2373; final review baseline2373. Both canonical partial
