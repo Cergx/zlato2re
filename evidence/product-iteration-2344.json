@@ -1,0 +1,11 @@
+{
+  "iteration": 2344,
+  "cycle_id": "RE-C379",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T07:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2344},
+  "status": "PACKAGED_BINDING_RAW_SEARCH_INCONCLUSIVE",
+  "outcome": "partial",
+  "observation": "Searched all scripts.pak entries for raw little-endian or ASCII 7634/7635: zero hits. A positive control on the known packaged l10_2_1.p251_king.d251.age.cs also had no raw hits for known keys 7651/7644/7645, proving raw byte search is the wrong binding method rather than proving absence. No packaged binding for either 8390 branch was established.",
+  "limits": ["PORT_ONLY; needs CScript-level parsed phrase-key binding via the existing evaluator."]
+}
