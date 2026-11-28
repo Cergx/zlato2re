@@ -4534,6 +4534,48 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             refresh()
         return moved
 
+    def walk_to_l32_target():
+        """Move the installed Player along the bounded p344 ordinary path.
+
+        The producer starts from the exact installed entry and never changes
+        seed, footprint or scene. A wrong installation or unavailable path
+        refuses before any player, page or committed-state mutation.
+        """
+        context = state.get('installed_port_context')
+        if (player is None or scene.name.casefold() != 'l3_2'
+                or context is None
+                or context.get('scene', '').casefold() != 'l3_2'
+                or context.get('entry') != {
+                    'name': 'L3_2_e_L3_1', 'x': 24, 'y': 154,
+                    'direction': 7}):
+            set_port_status('PORT_ONLY refusal: no exact installed L3_2 '
+                            'target-admission context')
+            refresh()
+            return False
+        from walk_admission import l32_target_path
+        result = l32_target_path(levels_pak)
+        if result['status'] != 'PACKAGED':
+            set_port_status('PORT_ONLY refusal: p344 path %s '
+                            '(visited=%s, limit=%s)'
+                            % (result['status'], result.get('visited'),
+                               result.get('limit')))
+            refresh()
+            return False
+        for x, y in result['path']:
+            player.x, player.y = x, y
+            update_port_proximity()
+        state['l32_target_path'] = {
+            'status': result['status'], 'steps': result['steps'],
+            'visited': result['visited'], 'limit': result['limit'],
+            'start': list(result['start']),
+            'end': list(result['path'][-1])}
+        set_port_status('PORT_ONLY: followed %d ordinary steps to the pinned '
+                        'L3.2 target from the installed entry.'
+                        % result['steps'])
+        refresh()
+        return True
+
+
     def run_port_only_scene_switch():
         nonlocal scene, player, viewport_size, sef_inventory_records
         nonlocal static_hud_layer, port_only_seed, port_only_text
@@ -4595,7 +4637,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 PORT_INSTALL_OBSERVER(state, scene, player, {
                     'step': step_port_player, 'pan': pan_viewport,
                     'approach': run_port_only_approach,
-                    'placed': open_placed_here, 'viewport': viewport})
+                    'placed': open_placed_here, 'viewport': viewport,
+                    'walk_target': walk_to_l32_target,
+                    'reply': choose_placed_reply_by_number})
         state['scene_changed'] = True
         hide_kotar_dismiss_control()
         state['current_person_owner'] = None

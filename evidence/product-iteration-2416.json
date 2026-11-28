@@ -1,0 +1,11 @@
+{
+  "iteration": 2416,
+  "cycle_id": "RE-C398",
+  "recorded_utc": "2026-11-28T20:02:00Z",
+  "state_integrity": {"recorded_at_iteration": 2416},
+  "status": "PORT_P344_PAGE_REPLY_FAULT_ACCEPTANCE",
+  "outcome": "partial",
+  "observation": "Background-safe mocked-mainloop child walked the installed Player 127 ordinary steps to p344, published page16871, executed reply2803 to a placed_close with podstrekatel_povtor=3.0. Stale-scene walk and injected missing-input open refused before declared state mutation; same-action retries succeeded. Manifest retains PID/argv/actions/snapshots and product/test/resource hashes.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c398_fault_provenance -v: 1 test OK7.325s.",
+  "limits": ["PORT_ONLY; native T38 admission/provider/Player gap remains parked."]
+}

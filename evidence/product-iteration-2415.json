@@ -1,0 +1,11 @@
+{
+  "iteration": 2415,
+  "cycle_id": "RE-C398",
+  "recorded_utc": "2026-11-28T19:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2415},
+  "status": "PRODUCTION_P344_PAGE_REPLY_OBSERVED",
+  "outcome": "partial",
+  "observation": "Wired walk_to_l32_target into the production install callback with exact scene/entry guard; same installed Player followed the 127-step bounded path to p344. Real mocked-mainloop viewer published page16871 with reply2803 and the reply closed with authored state write (podstrekatel_povtor,3.0). C395 movement/pan and stale guards preserved.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context -v: 1 test OK8.474s.",
+  "limits": ["PORT_ONLY; stale/missing-input fault provenance and exact declared snapshots remain for the final start."]
+}

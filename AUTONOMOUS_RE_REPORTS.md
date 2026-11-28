@@ -31,3 +31,15 @@ C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
 <!-- re-report {"iteration": 2414, "iteration_id": "Iteration2414", "cycle_id": "RE-C398", "outcome": "partial", "body_sha256": "82c3abe4475373eceda44f17f01cf2f24dc0ba5df4affcf3d82014592d69cef4"} -->
 RE-C398 r1 produced a bounded ordinary 127-step path from the exact installed T38 entry Player to named p344 under the current footprint, with visited/limit provenance and blocked/unknown-target controls. No anchor, seed, teleport or footprint change. 3 tests OK1.276s. PORT_ONLY; production wiring remains.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2415, "iteration_id": "Iteration2415", "cycle_id": "RE-C398", "started_utc": "2026-11-28T19:47:39.776928+00:00"} -->
+
+<!-- re-report {"iteration": 2415, "iteration_id": "Iteration2415", "cycle_id": "RE-C398", "outcome": "partial", "body_sha256": "1670aa9aacb1ce7ed4f4f780cfd64565df0eeb19158c9347380f1a189bf53976"} -->
+RE-C398 r2 wired the bounded p344 path into the production viewer's installed Player with exact scene/entry guard. Real widget published page16871, executed reply2803 and closed with authored write podstrekatel_povtor=3.0. 1 test OK8.474s. PORT_ONLY; fault/provenance arm remains.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2416, "iteration_id": "Iteration2416", "cycle_id": "RE-C398", "started_utc": "2026-11-28T19:50:15.093443+00:00"} -->
+
+<!-- re-report {"iteration": 2416, "iteration_id": "Iteration2416", "cycle_id": "RE-C398", "outcome": "partial", "body_sha256": "cd54ab930399749d6c7de0e1cb756fb47e734ea5721e59ce0fe7f6c4b3714e11"} -->
+RE-C398 r3 observed production p344 page16871 and reply2803 close with podstrekatel_povtor=3.0 after a 127-step ordinary walk from the installed T38 entry. Stale-scene and missing-input faults refused before declared mutation; same-action retries succeeded. Provenance manifest retained. 1 test OK7.325s. PORT_ONLY; native gap parked.
+<!-- /re-report -->

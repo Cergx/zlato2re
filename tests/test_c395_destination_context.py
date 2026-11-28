@@ -68,6 +68,19 @@ class TestC395DestinationContext(unittest.TestCase):
             controls['placed']()
             case.assertIsNone(controls['state']['placed_view'])
             case.assertNotIn('RL_5', str(controls['state']['placed_error']))
+            case.assertTrue(controls['walk_target']())
+            case.assertEqual(controls['state']['l32_target_path']['steps'], 127)
+            controls['placed']()
+            view = controls['state']['placed_view']
+            case.assertIsNotNone(view)
+            case.assertEqual(view['person_id'], 'L3_2.P344_Marvian_Podstrekatel')
+            case.assertEqual(view['phrase_key'], 16871)
+            case.assertEqual(view['reply_keys'], [2803])
+            case.assertTrue(controls['reply'](1))
+            closed = controls['state']['placed_view']
+            case.assertEqual(closed['kind'], 'placed_close')
+            case.assertEqual(closed['state_writes'],
+                             (('podstrekatel_povtor', 3.0),))
             root.destroy()
 
         original = tkinter.Tk.mainloop
