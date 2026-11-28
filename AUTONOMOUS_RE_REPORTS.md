@@ -1,13 +1,15 @@
-<!-- re-reports {"cycle_id":"RE-C389","revision":4,"review_baseline":2392,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C389","revision":5,"review_baseline":2394,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C389 r4/G4/N3 — play P252's authored stage-40 reply, earn the pass and consume it at the palace guard.
-Baseline2388; review baseline2392; next2393; review by2395; cycle4/10.
-RE-C389 r1/r2/r3 are superseded, not closed; partial starts/reports2389–2392
-are preserved verbatim in `reviews/archive/RE-C389/iteration-reports-r1.md`,
-`iteration-reports-r2.md` and `iteration-reports-r3.md`.
-R3's producer-absence conclusion is withdrawn by `reviews/review-RE-C389-r3.md`; its canonical report remains unchanged.
+RE-C389 r5/G4/N2 — finish P252's emitted branch census, earn the pass and consume it at the palace guard.
+Baseline2388; review baseline2394; next2395; review by2396; cycle6/10.
+RE-C389 r1/r2/r3/r4 are superseded, not closed; partial starts/reports2389–2394
+are preserved verbatim in `reviews/archive/RE-C389/iteration-reports-r1.md`
+through `iteration-reports-r4.md`.
+R3's producer-absence conclusion remains withdrawn. R4 played reply12933 only;
+emitted reply14530 remains unplayed, so no pass or P253 pass-aware consequence
+is claimed. No C389 reporter or REPORTS reset is authorized.
 RE-C388 final r1 is CLOSED COMPLETED at3/10; canonical partial starts/reports
 2386–2388 are preserved in `reviews/archive/RE-C388/iteration-reports-r1.md` and
 its reporter is acknowledged. No C389 reporter or REPORTS reset is authorized.
@@ -53,3 +55,5 @@ RE-C389 r4 played the live P252 emitted replies from the ordinary paid2 child: p
 <!-- re-report {"iteration": 2394, "iteration_id": "Iteration2394", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "4078854ea84221174588d7a3980050e68867cd1d2d55d1bd223a4c63c6b6af12"} -->
 RE-C389 r4 final start bound the P252 LastAnswer14522/14524 chain to D_SAY14512 and the GetAmulet40/pass writes. The ordinary paid2 emitted path did not reach that chain; it closed Sekretarsha_povtor=1 and reopened page14532. No pass seeded or earned. Review requested. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2395, "iteration_id": "Iteration2395", "cycle_id": "RE-C389", "started_utc": "2026-11-28T16:17:18.021436+00:00"} -->
