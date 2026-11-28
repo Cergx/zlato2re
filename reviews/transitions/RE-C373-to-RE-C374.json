@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C373-to-RE-C374",
+  "closed_cycle": "RE-C373",
+  "next_cycle": "RE-C374",
+  "closed_cycle_outcome": "partial",
+  "next_revision": 1,
+  "next_global_milestone": "G2",
+  "next_review_budget": 3,
+  "baseline_iteration": 2324,
+  "review_baseline": 2324,
+  "next_iteration": 2325,
+  "review_by_iteration": 2327,
+  "closed_cycle_iteration_range": [2320, 2324],
+  "closed_cycle_counted_iterations": 5,
+  "closed_cycle_hard_max": 10,
+  "review_path": "reviews/review-RE-C373.md",
+  "review_sha256": "f655a4e97cc5f0619e43abe131af83e74b6bd87906c9c36732ced11ff39cc4e7",
+  "next_plan_sha256": "73ad184d3b9778ca983306743de94af4aad459e28501ba44dcff2d2e2f1b5e34",
+  "global_plan_sha256": "0c3572a3686fc8c70f1406ab8a426dea16ddbabc0206dccdc9a12b9cfc3d61db",
+  "user_actions_sha256": "a45a83233f81aea447a440c38086758d6b1f53d790c4c123214fe9eeacfa2f0a",
+  "reports_sha256": "442a31634596f9c120f130a7dfc8ac66d930f488a0c1ce93eb940e085beec262",
+  "closure_path": "reviews/archive/RE-C373/closure.json",
+  "closure_sha256": "4b896f2c551855d5bb5605e7c3268ee476089231669445dd26c0e001bdea0886",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C373/task-plan-r2.md",
+      "sha256": "657d45bff2b9a5a983ead9936e3ec3994fe06d6811d101642bbd7d78484636bb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C373/iteration-reports-r2.md",
+      "sha256": "f48784e656689218c5e4f8948af93daa41360ea9904a190a5a2d91b5985202d9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C373/closure.json",
+      "sha256": "4b896f2c551855d5bb5605e7c3268ee476089231669445dd26c0e001bdea0886"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "22043a20455dc8a54b11980548f4cbe0c931d0dfdd1f6a87c6a9e469992dcfdb",
+  "reporter_input_path": "reviews/archive/RE-C373/reporter-inputs.json",
+  "reporter_input_sha256": "2cdf5665178773ad0bc5972001f2f7abe3a0695c20dbe0bc87a88821722bf93c",
+  "recovery_path": "reviews/transitions/RE-C373-to-RE-C374.pre-transition.json",
+  "recovery_sha256": "19f73cf4964c7588c2afa0b975437f67bb3a868f997594cb9d5cf324ef610c53",
+  "report_reset": true,
+  "reporter_required": true,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result and bind its run ID. Run verify-transition with this receipt, align factual STATE/NEXT without rewriting owner files, then activate. Dispatch and acknowledge one C373 reporter using reviews/archive/RE-C373/reporter-inputs.json and a fresh parent-clock recorded_utc before begin 2325. Recheck STOP/owner/workflow gates.",
+  "recommended_state_alignment": "Keep Iteration: 2324, mode, STOP, ownership, role mappings, all five C373 starts/reports and searchable STATE history. Record RE-C373 final r2 CLOSED PARTIAL at 5/10: panel/session rollback was expanded, but complete preservation and production button/refusal/retry/continuation remain unproven; shallow snapshots and destroyed choice-frame restoration remain source-backed risks. Sole Current NEXT after verified transition and acknowledged C373 reporting: RE-C374 r1/G2/N3 — next 2325, review by 2327: exercise the actual production moving-actor marker callback in a distinct window-free Tk child, prove A→B retarget with one-shot B registration refusal/same-event retry and stale-A rejection, then play P5515077/568 with exact progress retention (PORT_ONLY)."
+}

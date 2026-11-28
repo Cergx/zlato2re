@@ -78,11 +78,13 @@ def analyze_execution(agent, role, command, definition_path, definition_name,
         and isinstance(message.get("provider"), str) and message["provider"].strip()
         and isinstance(message.get("model"), str) and message["model"].strip()
     ]
-    # A provider error that the runtime retried and then recovered does not make the
-    # run bad: the retry supersedes every event before its last auto_retry_start.
+    # A provider error that the runtime restarted and then recovered does not
+    # make the run bad: the restart supersedes every event before its last
+    # auto_retry_start or agent_start.
     retry_starts = [
         index for index, event in enumerate(events)
-        if isinstance(event, dict) and event.get("type") == "auto_retry_start"
+        if isinstance(event, dict)
+        and event.get("type") in {"auto_retry_start", "agent_start"}
     ]
     scan_from = retry_starts[-1] + 1 if retry_starts else 0
     bad_outcome = False

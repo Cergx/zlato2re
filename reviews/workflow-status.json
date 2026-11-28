@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C373",
+  "active_cycle": "RE-C374",
   "last_transition": {
-    "id": "RE-C373-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C373-r1-to-r2.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C373-to-RE-C374",
+    "receipt": "reviews/transitions/RE-C373-to-RE-C374.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -19,14 +17,14 @@
   ],
   "last_review": {
     "cycle_id": "RE-C373",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C373-r1.md",
-    "receipt": "reviews/transitions/RE-C373-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C373/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C373.md",
+    "receipt": "reviews/transitions/RE-C373-to-RE-C374.json",
+    "disposition": "reviews/archive/RE-C373/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261128T043132Z-209c1f11",
-    "decision": "revise_approach",
+    "agent_id": "20261128T044325Z-c9598a43",
+    "decision": "close_partial",
     "authorized": {
       "revision": 2,
       "review_budget": 2,
@@ -39,7 +37,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C373",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C373-to-RE-C374.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C372",
@@ -94,10 +99,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C373",
-    "reason": "C373 final interval: full preservation added but no production button retry proof. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }
