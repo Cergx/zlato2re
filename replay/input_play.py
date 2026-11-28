@@ -2937,7 +2937,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         root.update()
         # Re-entrant updates can destroy the root. Resize-only refreshes also
         # avoid stealing focus from the window manager's live size operation.
-        if request_focus and root_alive():
+        # Focus is opt-in: background-safe consumers must never steal it.
+        if request_focus and os.environ.get('ZLATO2RE_TK_FOCUS') == '1' and root_alive():
             root.focus_force()
         try:
             refresh_scene_overview()
@@ -8770,7 +8771,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         viewport_controls, text='Quit viewer', command=quit_viewer).pack(
             side='right')
 
-    root.focus_force()
+    if os.environ.get('ZLATO2RE_TK_FOCUS') == '1':
+        root.focus_force()
     output_dir = _project_output_dir(out_dir)
     os.makedirs(output_dir, exist_ok=True)
     _overlay_static_hud(

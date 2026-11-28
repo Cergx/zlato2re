@@ -32,3 +32,9 @@ RE-C387 r2 bound the live journey panel dict through test hooks, removed the P75
 <!-- re-report {"iteration": 2380, "iteration_id": "Iteration2380", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "26e52b346fe8db6bb863533fd772246d89426885a1ad1c12a4721837d4675018"} -->
 RE-C387 r3 added packaged dialogue digests, final panel path/selector projection and three product source digests to the C387 child manifest. Two idle-gate refusals were recorded before a clean gate run passed: two tests OK in 37.814s. No product code changed; no defect reached. N3 interval complete, review required. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2381, "iteration_id": "Iteration2381", "cycle_id": "RE-C387", "started_utc": "2026-11-28T13:42:38.658872+00:00"} -->
+
+<!-- re-report {"iteration": 2381, "iteration_id": "Iteration2381", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "4c15bc9501fd8556f49d0ee67dc7e217ce5a22affaa881f34d1d93c27b065acf"} -->
+RE-C387 r2 repaired the reached no-focus defect: both production root.focus_force() sites now require explicit ZLATO2RE_TK_FOCUS=1, and the child refuses any focus_force call at runtime and binds both guarded sites statically. Added gated update_idletasks and a full panel projection assertion across the scheduling fault, excluding only the expected refusal status. Replaced the no-op child TestCase with a plain wrapper so one behavioral test is counted honestly. One test OK in 37.911s. PORT_ONLY.
+<!-- /re-report -->

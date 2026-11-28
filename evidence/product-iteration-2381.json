@@ -1,0 +1,12 @@
+{
+  "iteration": 2381,
+  "cycle_id": "RE-C387",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T13:50:00Z",
+  "state_integrity": {"recorded_at_iteration": 2381},
+  "status": "NO_FOCUS_BOUNDARY_AND_FULL_PRESERVATION",
+  "outcome": "partial",
+  "observation": "Removed default focus theft: both root.focus_force() sites in replay/input_play.py now require ZLATO2RE_TK_FOCUS=1; harness patches tkinter.Misc focus_force to refuse any call and statically binds both guarded sites. Added gated update_idletasks/update and a panel projection (path text, combobox values/current/value, visible button labels, frame SHA) asserted unchanged across the scheduling fault except the expected refusal status. Replaced discoverable no-op child TestCase with a plain assertion wrapper; one behavioral test is now counted honestly.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c387_marker_retarget -v: 1 test OK in 37.911s.",
+  "limits": ["PORT_ONLY; no OS pointer, screenshot, native parity or optimization."]
+}

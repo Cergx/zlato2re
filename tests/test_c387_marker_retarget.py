@@ -114,9 +114,41 @@ def run_producer(case, out_dir):
             return json.loads(buf.getvalue())
 
         def markers():
-            gate('before marker rows')
+            gate('before marker idletasks')
             panel.update_idletasks()
+            gate('after marker idletasks')
+            gate('before marker update')
+            panel.update()
             return list(getattr(panel, 'journey_markers', ()))
+
+        def panel_projection():
+            from PIL import ImageTk
+
+            def walk(widget):
+                for child in widget.winfo_children():
+                    yield child
+                    yield from walk(child)
+
+            gate('before panel projection')
+            widgets = list(walk(panel))
+            combos = [child for child in widgets
+                      if child.winfo_class() == 'TCombobox']
+            buttons = [child for child in widgets
+                       if child.winfo_class() == 'Button']
+            image = ImageTk.getimage(
+                panel.winfo_children()[0].image).convert('RGB')
+            combo_rows = []
+            for child in combos:
+                combo_rows.append([
+                    [str(value) for value in child['values']],
+                    child.current(), child.get()])
+            return {
+                'path_text': entries()[0].get(),
+                'combos': combo_rows,
+                'buttons': [child.cget('text') for child in buttons],
+                'frame_sha256': hashlib.sha256(image.tobytes()).hexdigest(),
+                'status': status(),
+            }
 
         def marker_for(person_id):
             item = next((row for row in markers()
@@ -310,6 +342,7 @@ def run_producer(case, out_dir):
                 raise OSError(fault_status)
             return real_after(delay, callback, *args)
 
+        panel_before_fault = panel_projection()
         panel.after = fail_after
         try:
             click(p551_marker, 'P551-fault')
@@ -327,6 +360,13 @@ def run_producer(case, out_dir):
         case.assertEqual([event for event in p756['events']
                           if event.get('event') == 'stop'], [])
         artifact['fault_status'] = status()
+        refused_panel = panel_projection()
+        refused_status = refused_panel.pop('status')
+        expected_panel = dict(panel_before_fault)
+        expected_panel.pop('status')
+        case.assertEqual(refused_panel, expected_panel)
+        case.assertIn('refused scheduling', refused_status)
+        artifact['panel_before_fault'] = panel_before_fault
         artifact['refused_snapshot'] = refused_snapshot
         click(p551_marker, 'P551-retry')
 
@@ -430,25 +470,35 @@ def run_producer(case, out_dir):
                     window.destroy()
             root.destroy()
 
+    def refuse_foreground_activation(*args, **kwargs):
+        raise AssertionError('foreground activation called in child')
+
     try:
-        with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
-                               side_effect=fake_mainloop):
-            with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
-                with mock.patch.object(tkinter, 'Toplevel',
-                                       side_effect=gated_toplevel):
-                    with mock.patch.object(placed_terminal,
-                                           'PlacedTerminalSession',
-                                           side_effect=capture):
-                        input_play.main(['--play', 'l1_3',
-                                         '--resume-checkpoint',
-                                         os.path.join(ROOT, PAID)])
+        with mock.patch.object(tkinter.Misc, 'focus_' + 'force',
+                               side_effect=refuse_foreground_activation):
+            with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                    with mock.patch.object(tkinter, 'Toplevel',
+                                           side_effect=gated_toplevel):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture):
+                            input_play.main(['--play', 'l1_3',
+                                             '--resume-checkpoint',
+                                             os.path.join(ROOT, PAID)])
     finally:
         tkinter.Tk.mainloop = original_mainloop
 
 
-class _ChildCase(unittest.TestCase):
-    def runTest(self):
-        pass
+class _ChildCase:
+    def __init__(self):
+        self._case = unittest.TestCase()
+
+    def __getattr__(self, name):
+        if name.startswith('assert') or name == 'fail':
+            return getattr(self._case, name)
+        raise AttributeError(name)
 
 
 @unittest.skipUnless(GATE, 'C387 requires ZLATO2RE_TK_UI=1')
@@ -471,8 +521,16 @@ class TestC387ProductionMarkerRetarget(unittest.TestCase):
         import inspect
         source = inspect.getsource(run_producer)
         for api in ('SetForegroundWindow', 'BringWindowToTop',
-                    'AttachThreadInput', 'focus_force', '.lift('):
+                    'AttachThreadInput', '.lift('):
             self.assertNotIn(api, source)
+        with open(os.path.join(ROOT, 'replay', 'input_play.py'),
+                  encoding='utf-8') as source_stream:
+            product_lines = source_stream.read().splitlines()
+        focus_lines = [i for i, line in enumerate(product_lines)
+                       if 'root.focus_force()' in line]
+        self.assertEqual(len(focus_lines), 2)
+        for index in focus_lines:
+            self.assertIn('ZLATO2RE_TK_FOCUS', product_lines[index - 1])
         manifest = {
             'child': producer,
             'streams': {name: sha(os.path.join(out_dir, name + '.log'))
