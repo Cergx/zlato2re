@@ -2,15 +2,18 @@
 
 Сейчас помощь пользователя не требуется.
 
-**C371 закрыт PARTIAL на 10/10; C372 r1/G5/N3 — production graphical schema25:**
-2315 должен заработать post-7651 boundary обычной незагруженной production Tk
-игрой и видимо сохранить существующий schema25; 2316 — после перемещения
-отказать неверному held Load с полным сохранением state/path/bytes и повторить
-той же кнопкой; 2317 — отдельный свежий graphical reader через оба production
-entry forms и Commander7644→7645. Native Save/reload, graphical/native parity
-и optimization остаются незакрытыми. Новый schema, исследование C371 admission
-или native GoldenLand запуск не требуются. Отказ foreground/input gate не
-разрешает ввод и не считается visual proof. Помощь пользователя не требуется.
+**C372 r1/G5/N3 — интервал PARTIAL; C372 r2/G5/N2 FINAL:**
+2315–2317 только проверили foreground Orca и нашли production callback anchors;
+реального Tk ввода, capture, earned Save, moved held refusal/retry или свежего
+graphical reader нет. Все три partial start/report сохранены (3/10).
+2318 должен через реальные Tk widgets в отдельном window-free child проверить
+оба production fresh entry forms и Save journey; 2319 — moved invalid held Load
+с полным сохранением state/path/bytes, той же кнопкой valid retry и один
+Commander7644→7645. Новый foreground probe не планируется. Mocked mainloop и
+widget invoke не считаются pointer/visual proof; native Save/reload,
+graphical/native parity и optimization остаются незакрытыми. Новый schema,
+исследование C371 admission или native GoldenLand запуск не требуются.
+Помощь пользователя не требуется.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 

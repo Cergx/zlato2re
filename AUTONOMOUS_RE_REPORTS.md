@@ -1,10 +1,10 @@
-<!-- re-reports {"cycle_id":"RE-C372","revision":1,"review_baseline":2314,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C372","revision":2,"review_baseline":2317,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C372 r1/G5/N3 — Production graphical schema25 acceptance.
-Cycle baseline 2314; no starts yet; next 2315; review by 2317.
-Closed C371 final plan/reports: `reviews/archive/RE-C371/task-plan-r4.md` and `reviews/archive/RE-C371/iteration-reports.md`.
+RE-C372 r2/G5/N2 — Production schema25 window-free callback integration.
+Cycle baseline 2314; starts2315–2317 preserved (3/10); next2318; review/close by2319.
+C372 r1 plan/reports: `reviews/archive/RE-C372/task-plan-r1.md` and `reviews/archive/RE-C372/iteration-reports-r1.md`.
 C371 closure/review: `reviews/archive/RE-C371/closure.json`, `reviews/review-RE-C371.md`.
 
 <!-- re-start {"iteration": 2315, "iteration_id": "Iteration2315", "cycle_id": "RE-C372", "started_utc": "2026-11-28T03:16:17.011396+00:00"} -->
