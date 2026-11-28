@@ -1,3 +1,52 @@
+# 2026-11-28 — RE-C390 final r2 CLOSED PARTIAL; RE-C391 r1/G4/N3 selected
+
+Cycle baseline2395; final review baseline2397. All three canonical partial
+starts/reports2396–2398 are preserved (final interval2398,1/3; cycle3/10).
+No failed, interrupted or unfinished start remains. C390 is genuinely closed;
+one reporter is required after verified successor activation and before
+RE-C391 begins. Its seven unused ceiling starts do not transfer.
+
+R1 bound the local P252 LastAnswer14512 nodes794/823, GetAmulet40 comparators
+809/838, stage40 parents808/837 and pass writers813/842, with P25141/P56942
+positive controls. R2 added exact literal sets14512/14522/14524 and a
+six-LastAnswer-guard count covering2749/12857. No ordinary paid2 producer was
+found. The alternative native probe observed foreground Orca pid8880 after
+idle731.0s and performed no launch, foregrounding, pointer or input.
+
+Evidence2398's census-complete wording is narrowed: the retained manifest is
+byte-identical to R1's local-graph manifest and does not serialize the full
+predecessor graph, exact six guard identities or minimum-state fields. The
+code-level assertions remain valid within that scope. No stage40/pass was
+seeded or earned and no P253 pass-aware consequence was observed. C389 R3's
+withdrawn tag48-only producer-absence claim is not reused.
+
+Recorded focused regression is one test OK0.021s. No product code changed in
+r2. Assignment-reported context: HEAD3d1c28c3e1; validator failures0 over2727
+files. This review ran no test, build, game, debugger, input or capture. All
+behavior is PORT_ONLY; optimization UNMEASURED. No native/captured/graphical
+parity, physical pointer, screenshot, generalized travel/save, installed
+quest/Diary, P55/Vega/Konal, commerce or whole-game completion is claimed.
+
+Select RE-C391 r1/G4/N3, baseline/review baseline2398, next2399, review by2401.
+C389 observed page14532 with sole emitted reply13113 after both initial P252
+branches. Bind that exact packaged graph, reach it through ordinary paid2
+play, select13113 without forced page or seeded state, and consume the first
+source-predicted consequence with complete before/after state and child
+provenance. If the branch is a no-op or lacks a supported consumer, close
+partial at that exact predicate. No C390 proof-tail revision, pass seeding,
+native launch, new save schema, generalized travel, P55/Vega/Konal,
+quest/Diary installation, commerce or speculative optimization. User
+assistance is not required.
+
+Review:`reviews/review-RE-C390-r2.md`; closure:
+`reviews/archive/RE-C390/closure.json`; final archives:
+`reviews/archive/RE-C390/task-plan-r2.md`,
+`reviews/archive/RE-C390/iteration-reports-r2.md`. Default verifies
+`reviews/transitions/RE-C390-to-RE-C391.json`, aligns STATE and activates the
+successor, then dispatches and acknowledges one C390 reporter using
+`reviews/archive/RE-C390/reporter-inputs.json` before begin2399.
+
+
 # 2026-11-28 — RE-C390 r1 reviewed; r2/N3 packaged producer census
 
 RE-C390 stays open at cycle2/10. Canonical partial starts/reports2396–2397
