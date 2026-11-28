@@ -4534,13 +4534,29 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'save_scene_window', 'spell_window',
                 'saved_owner_items_window')):
             return
-        from travel import load_destination_scene
-        destination = load_destination_scene(
-            levels_pak, travel_edge, scripts_pak=scripts_pak,
-            persons_pak=persons_pak)
+        from travel import exact_t38_handoff, load_destination_scene
+        handoff = None
+        try:
+            if scene.name.casefold() == 'l3_1':
+                handoff = exact_t38_handoff(
+                    levels_pak, travel_edge, scripts_pak=scripts_pak,
+                    persons_pak=persons_pak)
+                destination = handoff['scene']
+            else:
+                destination = load_destination_scene(
+                    levels_pak, travel_edge, scripts_pak=scripts_pak,
+                    persons_pak=persons_pak)
+        except (ValueError, KeyError) as exc:
+            state['travel_status'] = (
+                'PORT_ONLY refusal: exact T38 handoff rejected before mutation '
+                '(%s).' % exc)
+            viewport_status_label.configure(text=state['travel_status'])
+            refresh()
+            return
         scene = destination
-        # No player or actor state is carried across this resource-only switch.
-        player = None
+        # L3_1 uses the one source-backed exact edge and publishes a supported
+        # non-null actor at L3_2_e_L3_1. Other edges remain resource-only.
+        player = handoff['player'] if handoff is not None else None
         sef_inventory_records = [
             person for person in scene.persons if person.get('scr_inv')
         ]

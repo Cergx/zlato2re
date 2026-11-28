@@ -10,6 +10,7 @@ position/facing input, but no Server occupancy adjustment, client actor spawn,
 pixel projection, or actor persistence is simulated.
 """
 import os
+import hashlib
 import re
 from collections import defaultdict
 from typing import NamedTuple
@@ -305,6 +306,55 @@ def native_trigger_domain(levels_pak, source_level, script_name):
             'representative_point': list(active[0]),
             'point_space': 'client-map-pixel',
             'boundary': 'strict rectangle interior AND mask index != fill index'}
+
+
+EXACT_T38_EDGE = ('l3_1', 'tg_exit_l3_2.scr', 'l3_2', 'L3_2_e_L3_1')
+EXACT_T38_TRIGGER_SHA = (
+    '1f8f2af1e29313b5e41ab0993b7c9ba499d0fc9e0a876f1dcab5aa997a9ab235')
+
+
+def exact_t38_handoff(levels_pak, edge, scripts_pak=None, persons_pak=None):
+    """Validate and stage the one source-backed PORT_ONLY L3_1 -> L3_2 edge.
+
+    No scene, actor or session state is mutated by this function. Callers must
+    install the returned scene/player only after every predicate succeeds.
+    Native mouse/player activation and landing parity are NOT claimed.
+    """
+    if not isinstance(edge, LevelExit):
+        raise TypeError('edge must come from the parsed LoadArea graph')
+    actual = (edge.source_level.casefold(), edge.script_name.casefold(),
+              edge.target_level.casefold(), edge.entry)
+    if actual != EXACT_T38_EDGE:
+        raise ValueError('unsupported edge: %r' % (actual,))
+    domain = native_trigger_domain(levels_pak, 'l3_1', 'tg_exit_L3_2.scr')
+    if (domain['asset_index'] != 38
+            or domain['active_pixels'] <= 0
+            or hashlib.sha256(levels_pak.read(domain['resource'])).hexdigest()
+            != EXACT_T38_TRIGGER_SHA):
+        raise ValueError('stale T38 trigger domain')
+    point = tuple(domain['representative_point'])
+    if (point not in domain['active_points']
+            or not (domain['rectangle'][0] < point[0]
+                    < domain['rectangle'][0] + domain['rectangle'][2])
+            or not (domain['rectangle'][1] < point[1]
+                    < domain['rectangle'][1] + domain['rectangle'][3])):
+        raise ValueError('source point is not a strict-interior active pixel')
+    scene = load_destination_scene(
+        levels_pak, edge, scripts_pak=scripts_pak, persons_pak=persons_pak)
+    entry = scene.entry_point
+    if (entry is None or entry.name != 'L3_2_e_L3_1'
+            or (entry.x, entry.y, entry.direction) != (24, 154, 7)):
+        raise ValueError('destination entry is unavailable or unexpected')
+    from scene_render import PERSON_UNIT, Player
+    player = Player(scene, entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
+                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+    if player.blocked(player.x, player.y):
+        raise ValueError('destination entry is blocked for the supported actor')
+    return {'scene': scene, 'player': player, 'domain': domain,
+            'source_point': list(point), 'entry': {
+                'name': entry.name, 'x': entry.x, 'y': entry.y,
+                'direction': entry.direction},
+            'actor_position': [player.x, player.y]}
 
 
 def active_trigger_anchors(levels_pak, source_level, script_name, point,

@@ -1,0 +1,11 @@
+{
+  "iteration": 2402,
+  "cycle_id": "RE-C393",
+  "recorded_utc": "2026-11-28T17:58:00Z",
+  "state_integrity": {"recorded_at_iteration": 2402},
+  "status": "EXACT_T38_EDGE_CONSUMER_WIRED",
+  "outcome": "partial",
+  "observation": "Added replay.travel.exact_t38_handoff validating exact (l3_1,tg_exit_L3_2.scr,l3_2,L3_2_e_L3_1), TDSC (5,38,2343,490,17), trigger SHA 1f8f2af1..., strict-interior active source point, destination entry (24,154,7) and non-blocked supported Player before mutation. Wired only that edge into replay.input_play.py scene switch, retaining player instead of None; wrong edge, stale trigger, unknown trigger and blocked entry refuse before mutation.",
+  "verification": "python -m py_compile replay/travel.py replay/input_play.py; 3 focused exact-edge tests OK2.071s.",
+  "limits": ["PORT_ONLY; no native activation or landing parity."]
+}
