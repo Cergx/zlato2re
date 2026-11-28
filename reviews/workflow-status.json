@@ -96,5 +96,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C386",
+    "reason": "RE-C386 r1 achieved schema27 production widget outcome early; no further defect reached. Decision requested.",
+    "agent_id": null
+  }
 }

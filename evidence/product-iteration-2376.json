@@ -1,0 +1,12 @@
+{
+  "iteration": 2376,
+  "cycle_id": "RE-C386",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T12:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2376},
+  "status": "SCHEMA27_PRODUCTION_WIDGET_PROVEN",
+  "outcome": "partial",
+  "observation": "A gated background-safe Tk child resumed pinned paid2 through the real l10_1 Commander Journey launcher, used actual exit/actor/reply controls for both P251 audiences and reply12873 close, took the cave edge, stepped to a distinct XY and visibly saved schema27. Held altered-L11 Load refused with named diagnostic, exact session/panel-selection/document-byte preservation, and valid same-file retry restored state. The held reader then returned to capital, reached Commander page7649 and chose7651; only L12_Colonel_povtor changed 2->1 while owner, requests, script owners, party/Diary and pre-reply walker stayed exact. A distinct fresh graphical reader reached page7649 with replies [7650,7651] without choosing. Manifest retains PID, source hashes, saved digest and all widget snapshots.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c386_schema27_journey: OK in 60.259s.",
+  "limits": ["PORT_ONLY mocked-mainloop widget proof; no physical pointer input, screenshot, native parity or optimization."]
+}
