@@ -2,13 +2,12 @@
 
 Сейчас помощь пользователя не требуется.
 
-**C370 r4/G5/N2 — финальная графическая проверка schema25:** исправить
-прямой l10_1 argv на walking-потребитель со свежим `(14,142)`, проверить
-production Tk без рабочего стола, затем при свежем foreground-гейте реальными
-pointer-действиями earn post-7651, видимый Save, отказ held Load без изменения
-полного состояния/пути/файлов, повторная загрузка и оба fresh reader с одним
-reply 7644→7645 без изменения владельца, ledger и запросов. Закрыть цикл
-не позднее 2304: completed только при полном acceptance, иначе partial (PORT_ONLY).
+**C371 r1/G5/N4 — native Save/Load и ограниченный port reader:** использовать
+существующий slot0/native load route, записать один Save в свободный слот
+disposable runtime только при свежем foreground-гейте, перезагрузить его в
+отдельном native процессе и декодировать лишь доказанные поля для обычного
+l1_3 потребителя. Отказ гейта не разрешает ввод; background-работа продолжается.
+Полный native world restore и parity Commander close не заявляются.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 

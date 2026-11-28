@@ -1,3 +1,47 @@
+# 2026-11-28 — RE-C370 final r4 CLOSED PARTIAL; RE-C371 selected
+
+Cycle baseline 2294; review baseline 2302. All ten canonical partial
+starts/reports 2295–2304 count (final interval 2303–2304, 2/2; cycle 10/10).
+No failed, interrupted or unfinished start. Early report-body revision labels
+do not create extra plan revisions.
+
+Schema25 is usable in the ordinary calculated terminal at the earned post-7651
+capital boundary. It binds the P251 producer and exact return-script bytes,
+refuses reordered requests/mismatched Restart/changed resources, and preserves
+the paid owner, sole P543 ledger and ordered P251 pair through Commander
+7644→7645. A retained same-child test refuses a reordered document and retries
+the original; it does not move first or assert complete graphical preservation.
+
+Production Journey Save/held Load, the l1_3 launcher and direct l10_1 argv now
+contain schema25 branches. Direct argv constructs `PlacedTerminalSession` at
+fresh `(14,142)`, enables walking once and invokes the commander-close loader.
+Five focused tests OK in 29.104 s at 2303 is the recorded result, not a reviewer
+run or benchmark. No production callback regression, earned real-Tk writer,
+visible Save, moved invalid held Load/same-button retry, distinct fresh
+graphical reader, visual proof, native/captured parity or optimization was
+observed. PORT_ONLY; G5 remains PARTIAL.
+
+The ten-start fragmentation again exposed consumer sequencing as the
+operational bottleneck: graphical dispatch branches shipped without their
+planned window-free callback check. More schema25 research or a renamed
+graphical-acceptance continuation is rejected.
+
+C371 r1/G5/N4 (baseline/review baseline 2304, first 2305, review by 2308)
+selects a distinct native-contract outcome: prove one native L1_3 Save/Load
+round trip in the disposable runtime from the existing slot0 load route, bind
+the writer/reload path, decode only the fields needed by the ordinary l1_3
+consumer and integrate a bounded reader. Configured native saves contain no
+L10_1 slot; Commander-close native parity is not inferred. UI writes require a
+fresh operator-away/foreground/idle gate; refusal means no input and continued
+background work. No full native world restore, new checkpoint schema, installed
+quest/Diary, commerce, generic persistence, Vega or optimization claim. User
+assistance is not required.
+
+Review: `reviews/review-RE-C370.md`; closure:
+`reviews/archive/RE-C370/closure.json`; transition:
+`reviews/transitions/RE-C370-to-RE-C371.json`. One C370 reporter is due after
+verified activation.
+
 # 2026-11-28 — RE-C369 final r4 CLOSED PARTIAL; RE-C370 selected
 
 Cycle baseline 2284; review baseline 2293. All ten canonical partial

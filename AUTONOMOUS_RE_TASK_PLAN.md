@@ -1,111 +1,81 @@
-<!-- re-plan {"cycle_id":"RE-C370","revision":4,"status":"active","type":"Final schema25 graphical admission repair and earned real-Tk Save/Load acceptance","global_milestone":"G5","baseline_iteration":2294,"review_baseline":2302,"N":2,"latest_review":"reviews/review-RE-C370-r3.md"} -->
-# RE-C370 r4 — Final production graphical persistence acceptance
+<!-- re-plan {"cycle_id":"RE-C371","revision":1,"status":"active","type":"Native L1_3 Save/Load round-trip contract and bounded port startup reader","global_milestone":"G5","baseline_iteration":2304,"review_baseline":2304,"N":4,"latest_review":"reviews/review-RE-C370.md"} -->
+# RE-C371 r1 — Native L1_3 Save/Load contract and bounded port reader
 
 ## Outcome and accounting
 
-Keep RE-C370 open and complete the same earned post-7651 consumer outcome.
-Schema25 provenance, codec refusals and ordinary terminal continuation already
-exist. The remaining result is one production graphical Journey that visibly
-Saves the earned closed boundary, refuses an invalid held Load without changing
-the moved live consumer, retries the valid document, and resumes the same bytes
-through both fresh graphical entry forms. Commander 7644→7645 is consumed once
-per reader without changing the paid owner, sole P543 ledger or ordered P251
-request pair.
+Prove one native L1_3 Save/Load round trip in the disposable runtime, then
+expose only the proven saved fields through the existing ordinary l1_3 port
+consumer. This is a native-contract acquisition and bounded integration outcome,
+not a continuation of C370's exhausted schema25 graphical acceptance.
 
-Cycle baseline 2294; starts/reports 2295–2302 remain preserved as eight partial
-outcomes (8/10). Review baseline 2302; **N2, starts 2303–2304 maximum**. This is
-the final interval under the hard cycle ceiling: review and genuinely close at
-2304 whether acceptance is complete or partial. N is a ceiling, not a quota;
-combine dependent repair and acceptance whenever ready. This is an in-cycle
-`revise_approach`, not a close: no REPORTS reset, activation or reporter.
-Default verifies and applies the r3→r4 revision receipt, aligns STATE, and
-passes live STOP/owner/workflow gates before
-`python tools/re_workflow.py begin --iteration 2303`.
+Cycle baseline 2304; review baseline 2304; **N4, starts 2305–2308 maximum**.
+Review at N or earlier only for achieved outcome, materially invalidated route,
+necessary protected-file change, repeated equivalent failures without a useful
+in-plan alternative, or an immediate safety stop. Default passes live
+STOP/owner/workflow gates before `python tools/re_workflow.py begin --iteration
+2305`.
 
 ## One integrated outcome
 
-1. **Repair the remaining real production admission defect.** The l1_3 earned
-   launcher now selects fresh target `(14,142)` and enables walking once; retain
-   that behavior. Direct `--play l10_1 --resume-checkpoint` still constructs base
-   `PlacedSession` at `(210,125)` and calls `walk_enable`/
-   `walk_load_commander_close_position`, which are defined on
-   `PlacedTerminalSession`, not the base class. Use the existing walking-capable
-   production consumer and the loader's explicit fresh-capital contract
-   `(14,142)`/no-entry for `COMMANDER_CLOSE_PROFILE`; do not add a generic
-   fallback or another codec. Preserve ordinary non-schema25 l10_1 behavior,
-   origin `(210,125)` and Restart `(2400,1125)`. Read the selected payload once,
-   validate before installation and preserve existing rollback/panel refresh.
-2. **Observe the production branches before desktop work.** Add a deterministic
-   regression that invokes the actual `input_play.main`/Journey widget callbacks
-   with Tk present but no foreground or injected input. Cover visible schema25
-   Save, held invalid/valid Load, the l1_3 fresh launcher and direct l10_1 argv
-   restore. Assert the installed boundary before open, exact profile/bytes,
-   named diagnostics and empty Tk callback exceptions. A mocked mainloop or
-   direct session call is support only, not graphical acceptance.
-3. **Drive the actual intended graphical consumer.** Under the standing
-   authorization and a fresh automated operator-away/foreground/idle gate, use
-   real Tk controls and real pointer input from the pinned paid2 Journey through
-   P251, the walking return and Commander 7651. Reuse the C351/C368 route and
-   C361 pointer/gate patterns. Invoke visible Save at the closed boundary and
-   read the written schema25 bytes. Move, invoke held Load on a reordered
-   document, then retry the original with the same button. Launch distinct
-   fresh graphical readers through both the l1_3 launcher and direct l10_1 argv
-   against those same bytes. Capture the exact closed boundary before open and
-   after reply 7645 in all readers. Require one reply consumption per reader,
-   only Colonel1→2, no second debit or grant, unchanged ordered requests and
-   byte-identical paid2 input.
+1. **Bind the existing native load/write route.** Reuse the proven slot0 native
+   load run, current save reader/browser, disposable lifecycle and foreground
+   gates. Reconcile the exact slot0 bytes, BT_SCRN/BT_PNAME identity and the
+   stable L1_3 frame before selecting a free disposable save slot. Bind the
+   visible save-menu selection to the actual writer and reload path; do not
+   infer a file write from a menu transition.
+2. **Earn and reload one native save.** Under a fresh operator-away/foreground/
+   idle gate, save the stable L1_3 state to a free disposable slot, verify the
+   file hash/size change and source integrity, then load it in a distinct native
+   process and capture the restored scene. If the gate refuses, deliver no
+   input and continue the background reader/writer work; record the runtime
+   criterion unmet rather than substituting a port Save.
+3. **Decode the declared saved-state subset.** From the earned file and native
+   before/after observations, bind only scene identity, player/hero fields,
+   dialogue/quest state and other values actually needed by the ordinary l1_3
+   consumer. Use known-positive controls and writer/reader joins. Unknown bytes
+   remain opaque; no guessed offsets, full-world claim or generic save decoder.
+4. **Integrate the proven subset.** Add a bounded native-slot reader to the
+   existing ordinary l1_3 consumer, preserving current behavior when no native
+   slot is selected. Refuse ambiguous/foreign/truncated input before install.
+   Verify the earned fixture through that consumer and retain a focused
+   regression for accepted and refused documents.
 
 ## Observable acceptance
 
-- Visible production Journey Save writes schema25/profile
-  `calculated-placed-commander-close-request-walk-v1` at `l10_1`
-  `L10_1_e_L10_5 (14,142,6)`, walker `(2454,1186)`, Restart `(2400,1125)`,
-  step 12. It binds the actual P251 producer and every exact return-script copy,
-  `L06=41`, Colonel1/female1=1, Hero `532×1 + 812×995`, sole P543
-  `MON_1_0_1=5` and the ordered P251 enable/complete pair.
-- Both fresh argv forms and the held graphical reader install that exact
-  boundary before explicit open. Each consumes 7645 with only Colonel1→2 and
-  retains the paid owner/ledger/request pair. Open-page Save/Load refusal
-  creates or replaces no target and preserves the live page/path.
-- The reordered ordinary held Load preserves an explicitly declared alias-free
-  map covering geometry, entry/origin, `walk_start`/Restart, full Hero owner and
-  P543 ledger, committed map, ordered requests, view/closed view/publication/
-  delivery/presentation, resumed/adopted path, invocation identity, panel path,
-  selectors, markers/image, goals and active motion. Assert the named
-  diagnostic, no success/handoff, unchanged live map, unchanged
-  negative/original file bytes and immediate identical valid retry. The real
-  graphical held negative proves the same consumer-visible atomicity.
-- Acceptance artifacts pin production/harness hashes, paid2 input hash, writer
-  bytes, reader process identities, before/after state projections and visible
-  status/frame evidence. Tk callback exceptions are captured and asserted empty;
-  skipped foreground gates are reported as skips, never passes.
-- Focused tests cover schema25 graphical dispatch, Save/Load rollback and the
-  changed consumer behavior; existing schema22/23/24 checks remain green. No
-  aggregate suite is required by this plan.
+- Native evidence pins disposable source hashes, the unchanged authoritative
+  baseline, selected slot, before/after save bytes, visible menu/frame identity
+  and process identities. A new save is proven by changed bytes plus a distinct
+  successful native reload, not by UI text alone.
+- The decoded subset is explicitly enumerated and independently checked
+  against the native writer/reader and before/after runtime state. Unsupported
+  world, actor, RNG or inventory fields remain named omissions.
+- The ordinary l1_3 port consumer reads the earned native slot into only the
+  proven fields, reports its PORT_ONLY/partial-native boundary, and preserves
+  state on invalid input. Existing calculated checkpoint profiles remain
+  unchanged.
+- Focused tests cover the native fixture reader, declared field joins and
+  invalid-slot refusal, plus the directly affected l1_3 consumer. No aggregate
+  suite is required.
 
-## Dependent work and review gates
+## Dependent work and checkpoints
 
-- **2303:** repair direct argv and land the window-free production Tk dispatch
-  regression. Run the focused checks. If the fresh operator-away gate is
-  available, the real-pointer acceptance may proceed in the same start; do not
-  manufacture a separate fixture-only milestone. A gate skip remains partial
-  and authorizes no alternate input route.
-- **2304:** complete the real ordinary graphical writer, moved invalid held
-  Load/same-button retry and both distinct fresh readers, or repair only a
-  reached consumer defect exposed by that run. No new source census,
-  anchor-location, codec-only or report-only start.
-- Review earlier only if the full outcome is achieved, the route is materially
-  invalidated, a protected-file change becomes necessary, equivalent failures
-  exhaust useful in-plan alternatives, or an immediate safety stop occurs.
-  At 2304 the cycle reaches 10/10 and must close honestly; no r5, extension or
-  renamed continuation is permitted.
+- **2305:** reconcile slot0/native load evidence, bind save-menu writer and
+  reload path, and identify the free disposable slot. Background-safe unless a
+  fresh runtime gate passes.
+- **2306:** earn and independently reload the native save, or record the gate
+  refusal and finish the static writer/reader binding without input.
+- **2307:** decode the exact declared subset with positive controls and native
+  before/after joins; stop before unsupported fields.
+- **2308:** implement and verify the bounded ordinary l1_3 reader, or repair a
+  reached consumer defect. Review and close honestly at the interval boundary.
 
 ## Boundaries
 
-Calculated production graphical/terminal consumers only. No native/captured
-admission, native save parity, installed quest/Diary, commerce, generic
-persistence, Vega or optimization claim. No protected-input writes or new user
-prerequisite. Native parity remains a separate evidence-acquisition question
-and must not be inferred from port success.
+Disposable native runtime and existing calculated l1_3 consumer only. No
+authoritative/legacy writes, native whole-world restore, new checkpoint schema,
+Commander-close native parity, installed quest/Diary, commerce, generic save
+support, Vega or optimization claim. Native parity is not inferred from port
+success. User assistance is not required; a desktop-gate refusal does not block
+the background work.
 
-Latest review: `reviews/review-RE-C370-r3.md`.
+Latest review: `reviews/review-RE-C370.md`.
