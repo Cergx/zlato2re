@@ -1,0 +1,11 @@
+{
+  "iteration": 2325,
+  "cycle_id": "RE-C374",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T05:18:00Z",
+  "state_integrity": {"recorded_at_iteration": 2325},
+  "status": "CALLBACK_ANCHOR_RESEARCH_ONLY",
+  "outcome": "partial",
+  "observation": "Located production journey_marker_click at replay/input_play.py:7597. Moving actor-to-actor retarget is gated at :7640-7651; actor rows/choice restoration is at :7699-7720; the image label binds this callback at :8276. No distinct window-free Tk child, A→B retarget, B registration refusal/same-event retry, stale-A rejection or P551 5077/568 proof was produced.",
+  "limits": ["PORT_ONLY; no consumer proof or optimization measurement."]
+}
