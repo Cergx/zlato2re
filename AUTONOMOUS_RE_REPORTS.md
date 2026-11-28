@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C401","revision":5,"review_baseline":2426,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C401","revision":6,"review_baseline":2427,"N":1} -->
 
 # Active autonomous RE iteration reports
 
@@ -63,4 +63,15 @@ RE-C401 r4 start 2426: staged destination context before adoption.
 - Adoption uses only staged values; read failure refuses before scene/view/Player mutation.
 - Tests: c395 1 OK17.107s; OS child 1 OK23.542s.
 - Remaining: direct open-page widget proof. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2427, "iteration_id": "Iteration2427", "cycle_id": "RE-C401", "started_utc": "2026-11-28T22:44:46.501866+00:00"} -->
+
+<!-- re-report {"iteration": 2427, "iteration_id": "Iteration2427", "cycle_id": "RE-C401", "outcome": "partial", "body_sha256": "67e359087a8c5560a592748907180e1332ac431303d5b995e2bfdea3b7c915ca"} -->
+RE-C401 r5 start 2427: proved both remaining refusals.
+
+- Enabled Return on open p344 refuses before exit reads; page/choices/Player/3.0 preserved.
+- Staged destination-context OSError refuses pre-mutation; actual l3_1.lvl read fault does too.
+- Same widget retry reaches movable L3_1 (194,64,3) with 3.0.
+- Tests: c395 1 OK14.652s; OS child 1 OK25.378s; validator 0. PORT_ONLY.
 <!-- /re-report -->
