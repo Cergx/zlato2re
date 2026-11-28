@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C383",
+  "active_cycle": "RE-C384",
   "last_transition": {
-    "id": "RE-C382-to-RE-C383",
-    "receipt": "reviews/transitions/RE-C382-to-RE-C383.json"
+    "id": "RE-C383-to-RE-C384",
+    "receipt": "reviews/transitions/RE-C383-to-RE-C384.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -16,14 +16,14 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C382",
+    "cycle_id": "RE-C383",
     "revision": 1,
-    "review_path": "reviews/review-RE-C382-r1.md",
-    "receipt": "reviews/transitions/RE-C382-to-RE-C383.json",
-    "disposition": "reviews/archive/RE-C382/closure.json",
+    "review_path": "reviews/review-RE-C383-r1.md",
+    "receipt": "reviews/transitions/RE-C383-to-RE-C384.json",
+    "disposition": "reviews/archive/RE-C383/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261128T091755Z-8806ea6d",
+    "agent_id": "20261128T095920Z-906ba6e7",
     "decision": "close_partial",
     "authorized": {
       "revision": 3,
@@ -38,7 +38,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C383",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C383-to-RE-C384.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C382",
@@ -93,10 +100,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C383",
-    "reason": "RE-C383 r1 N3 complete: schema27 ordinary proof; graphical static only due foreground gate; 32 tests OK. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }

@@ -1,3 +1,618 @@
+# 2026-11-28 — RE-C383 final r1 CLOSED PARTIAL; RE-C384 selected
+
+Cycle baseline/review baseline2362; final review baseline2365. All three
+canonical partial starts/reports2363–2365 are preserved (final interval3/3;
+cycle3/10). No failed, interrupted or unfinished start remains. The seven
+unused ceiling starts do not transfer.
+
+Schema27 binds the exact closed post-12873 palace-cave state
+`L21_2_e_L10_2_1` at `(3906,2914)`, with L06=41/L11=2/L12=2/L13=1, Hero
+812×995+532×1, sole P543 `MON_1_0_1=5`, ordered P251 requests and packaged
+session/evaluation/resource pins. The codec round-trips byte-stably and
+schema23 still refuses the state. An ordinary paid2 child wrote a 3242-byte
+document; held and distinct fresh readers restored it and played Commander
+7649→7651 with only Colonel2→1. Altered-L11, reordered-request, wrong-owner and
+wrong-entry mutations refused while the valid document stayed byte-identical.
+
+Production Journey resume detection, Save, held Load, panel startup, viewer
+CLI tuples and a dedicated launcher button contain schema27 branches.
+`py_compile` passed and the recorded affected run passed32 tests in191.451s.
+The declared C365-style background-safe production-widget child was not
+invoked. Real Tk was refused by foreground Orca before input; that gate does
+not exercise the window-free mocked-mainloop route. No graphical earned Save,
+held/fresh graphical resume or visible Commander continuation exists.
+
+The three starts coherently delivered the codec, ordinary consumer and static
+wiring. Graphical acceptance is unmet and no reached product defect exists,
+so a defect-only extension would manufacture work. C372–C378 and C383 show a
+repeated child-execution/foreground-gate failure; park production graphical
+acceptance until a concrete invocation defect is reached. C383 closes partial.
+Optimization is UNMEASURED; no native/captured parity, open-page Save,
+generalized save, Vega/Konal, amulet/quest installation or commerce.
+
+RE-C384 r1/G5/N3 (baseline/review baseline2365,next2366,review by2368) selects
+ordinary post-8390 persistence. C380 remains CLOSED PARTIAL at8/10 with all
+2347–2354 starts archived and reported; it is not revised or renamed. C381
+proved both reward branches, non-answering dismiss, inventory532=2 and passive
+Commander reopen; C383 landed the adjacent schema27 codec and ordinary
+held/fresh pattern. Add exact schema26 for branch identity7634/7635 and earned
+Hero532=2, then prove both ordinary Save producers, held/fresh readers,
+passive Commander reopen and no duplicate sword/payment/request/progression.
+Require wrong-branch, altered-owner, reordered-request and wrong-origin
+refusals with complete declared state/file preservation and valid retry.
+Start2368 is reached-defect-only; otherwise review early.
+
+Acceptance is ordinary-terminal PORT_ONLY only. No production Tk/graphical
+writer, OS pointer, foreground/capture, native parity, open-page Save,
+generalized world save, P55/C362/Vega reopening, installed quest/Diary,
+commerce or optimization claim. User assistance is not required.
+
+Review:`reviews/review-RE-C383-r1.md`; final archives:
+`reviews/archive/RE-C383/task-plan-r1.md`,
+`reviews/archive/RE-C383/iteration-reports-r1.md`,
+`reviews/archive/RE-C383/closure.json`. One C383 reporter is required after
+successor activation using `reviews/archive/RE-C383/reporter-inputs.json`.
+G5 and the whole project remain PARTIAL/incomplete.
+
+
+# 2026-11-28 — RE-C382 final r1 CLOSED PARTIAL; RE-C383 selected
+
+Cycle baseline2359; final review baseline2362. All three canonical partial
+starts/reports2360–2362 are preserved (final interval2360–2362,3/3; cycle3/10).
+No failed, interrupted or unfinished start remains. The seven unused ceiling
+starts do not transfer.
+
+An ordinary `--walk --resume-checkpoint` child consumed pinned paid2, reached
+P251 page13510 with offers `[13508,12873]`, and selected emitted reply12873.
+The exact member `scripts\dialogs\scen1\l10_2_1.p251_king.d251.age.cs` SHA
+`5bda4574c61fc7f2bb12da25588951b62c69fc3655db574bff9327383885eeba` binds
+LastAnswer==12873 nodes657–665 to `D_CLOSE_DIALOG(0)`; D_SAY13503 and
+D_PLAY_SOUND `King\nu_tak_chto.ogg` are positive controls. The child published
+`closed_without_page`, retired shared delivery generation14, cleared
+person/page/replies and retained last_reply12873.
+
+Full retained inspections preserve walker `(1746,1084)`, L06=41/L11=2/L12=2/
+L13=1, Hero812×995+532×1, sole P543 `MON_1_0_1=5`, ordered
+StageEnable(`never`,`never_8`)/StageComplete(`never`,`never_7`), script owners,
+null party and empty Diary. No page, item, scalar or request mutation follows
+the no-op close. Focused commander-close plus palace tests passed29 in168.257s;
+optimization UNMEASURED. No production code change, graphical/native/captured
+parity, Save/Load profile, installed quest/Diary, Vega/Konal, amulet or commerce.
+
+The three starts coherently executed, source-bound and verified the branch.
+No reached defect justifies an extension. C382 closes partial under its
+explicit no-op rule; C381's proof tail remains parked.
+
+RE-C383 r1/G5/N3 (baseline/review baseline2362,next2363,review by2365) selects
+a concrete persistence boundary: schema23's exact `PALACE_CAVE_COMMITTED`
+accepts only pre-L11 state and rejects the newly earned L11=2 map. Add one exact
+schema27 closed post-12873 palace-cave profile, keep schema23 and C380's parked
+schema26 unchanged, then prove ordinary held/fresh Save/Load and a production
+Journey continuation through Commander7649/7651 without duplicate progression.
+Use C382's branch, C342 paid2, C344–C349 travel, C351 widgets and C365's
+window-free child pattern. No live-page serialization, generalized save,
+native/captured parity, physical pointer/foreground/capture, Vega/Konal,
+amulet/quest installation, commerce or optimization claim.
+
+Review:`reviews/review-RE-C382-r1.md`; final archives:
+`reviews/archive/RE-C382/task-plan-r1.md`,
+`reviews/archive/RE-C382/iteration-reports-r1.md`,
+`reviews/archive/RE-C382/closure.json`. One C382 reporter is required after
+successor activation using `reviews/archive/RE-C382/reporter-inputs.json`.
+G4/G5 and the whole project remain PARTIAL/incomplete. User assistance is not
+required.
+
+
+# 2026-11-28 — RE-C381 final r3 CLOSED PARTIAL; RE-C382 selected
+
+Cycle baseline2354; final review baseline2359. All five canonical partial
+starts/reports2355–2359 are preserved (final interval2359,1/1; cycle5/10).
+No failed, interrupted or unfinished start remains. Both post-8390 branches
+remain accepted ordinary-terminal PORT_ONLY behavior: inventory/item532=2,
+packaged technical name/name/weight/provenance, open-page routing refusal,
+dismiss and passive Commander reopen to7644 with selected state retained.
+
+Start2359 adds one branch7634 `inventory` printer-level one-shot fault: the
+named refusal preserves the asserted walker/last_reply/committed/request/Hero
+item/view snapshot, and identical retry reports532=2. It does not patch the
+packaged catalog reader or prove all four branch-by-reader cases. Packaged
+description, child PID/argv/output/source artifacts, complete state/byte joins,
+duplicate-open/post-branch refusal joins, dismiss no-page/no-delta and complete
+reopen/progression comparisons remain absent. No schema26, Save/Load,
+production Tk, graphical writer, native parity or optimization was added.
+
+Five starts fragmented into consumer visibility, diagnostics, metadata and one
+in-process fault rather than the declared four-case/artifact outcome. Another
+C381 start or a renamed proof-only successor would repeat that failure mode.
+The five unused ceiling starts do not transfer. C381 closes partial; its useful
+ordinary reward-consumer behavior remains accepted.
+
+RE-C382 r1/G4/N3 (baseline/review baseline2359,next2360,review by2362) selects
+a different playable branch on the working ordinary-terminal route. The earned
+P251 page13510 already offers `[13508,12873]`;13508 is exercised, while no
+retained evidence executes12873. Start2360 binds the exact P251 graph and plays
+12873 in a distinct ordinary child, implementing only a reached source-proved
+evaluator arm if needed. Start2361 consumes its first authored consequence and
+retains complete state/artifact joins. Start2362 is reserved for a reached
+defect and focused acceptance; otherwise review early. A hint/no-op or new
+unbound prerequisite closes honestly partial rather than inventing Konal/Vega.
+
+Acceptance is ordinary-terminal PORT_ONLY only. C381's proof tail, packaged
+per-branch writer proof, true pre-choice refusal, schema26/Save/Load, production
+Tk/graphical writer, native/captured parity, Vega/Konal admission/travel,
+reagent/amulet/quest installation, commerce, equipment/combat and optimization
+remain outside this cycle. G3/G4/G5 and the whole project remain PARTIAL/
+incomplete. User assistance is not required.
+
+Review: `reviews/review-RE-C381-r3.md`; final archives:
+`reviews/archive/RE-C381/task-plan-r3.md`,
+`reviews/archive/RE-C381/iteration-reports-r3.md`,
+`reviews/archive/RE-C381/closure.json`. One C381 reporter is required after
+successor activation using `reviews/archive/RE-C381/reporter-inputs.json`.
+
+
+# 2026-11-28 — RE-C381 r1 interval complete; r2 revise_approach
+
+Cycle baseline2354; review baseline2357. All three canonical partial
+starts/reports2355–2357 remain preserved (final interval3/3; cycle3/10).
+No failed, interrupted or unfinished start remains. Start2355 added a distinct
+ordinary-child test: both post-8390 branches visibly reported inventory/item
+reference532 amount2, refused open-page routing, dismissed without answering
+and passively reopened Commander to7644 with final532=2, committed overrides
+and ordered P251 requests retained. Start2356 located named inventory/item
+source-read handlers only. Start2357 repeated the reached boundary; no fault
+injection, same-command retry or post-fault state join was produced.
+
+The current test does not assert packaged sword technical name/name/description,
+the complete owner/ledger/walker/progression join, duplicate-open and
+post-branch invalid-choice preservation, or retained child PID/argv/output/
+source hashes. Existing `test_inventory_catalog_fault_is_named_and_preserves_owner`
+and atomic `print_inventory`/`print_item_detail` assembly provide the reusable
+one-shot fault seam. No schema26, Save/Load, production Tk, graphical writer,
+native parity or optimization measurement was added.
+
+RE-C381 r2/G3/N1 keeps the same cycle and baseline, takes review baseline2357
+and permits only start2358. It completes both branches' ordinary consumer
+acceptance: packaged text, exact declared-state/artifact joins, open-page/
+duplicate-open/post-branch refusals, dismiss→reopen without duplicate effect,
+and one-shot inventory/detail source refusal with exact restoration and
+identical same-command retry in the same post-8390 receiver. Distinct ordinary
+children remain mandatory; no production-only fault hook is authorized.
+Production Tk, live open-page persistence, graphical Save, packaged per-branch
+writer proof, complete unrelated-world audit, native/captured parity, installed
+quest/Diary, commerce, Vega, equipment/combat and optimization remain parked.
+G3 and the whole project remain PARTIAL/incomplete. User assistance is not
+required.
+
+Review: `reviews/review-RE-C381-r1.md`; revision archives:
+`reviews/archive/RE-C381/task-plan-r1.md`,
+`reviews/archive/RE-C381/iteration-reports-r1.md`,
+`reviews/archive/RE-C381/revision1-closure.json`. No reporter, REPORTS reset or
+closed-cycle activation.
+
+
+# 2026-11-28 — RE-C380 final r3 CLOSED PARTIAL; RE-C381 selected
+
+Cycle baseline2346; final review baseline2354. All eight canonical partial
+starts/reports2347–2354 are preserved (final interval2352–2354,3/3; cycle8/10).
+No failed, interrupted or unfinished start remains. Start2352 validated
+non-answering dismissal on both post-8390 branches and reproduced schema25's
+exact pre-branch owner guard532=1 against the earned532=2 state. Start2353
+located schema25 encode/decode validators;2354 repeated the earned states,
+dismiss boundary, Save blocker and anchors. No schema26 codec, ordinary Save,
+fresh/held resume, no-regrant proof or product behavior was added.
+
+C377's ordinary-terminal7634→10433 and7635→7648 effects remain accepted
+PORT_ONLY behavior. Its `choose 9` check is post-branch only. C380's two unused
+ceiling starts do not transfer. Three revisions and eight starts did not
+implement the declared consumer; only two starts remained for codec, two Save
+producers, fresh/held readers, refusals and no-regrant proof. The cycle closes
+partial rather than weakening acceptance or renaming schema26.
+
+RE-C381 r1/G3/N3 (baseline/review baseline2354,next2355,review/close by2357)
+selects a distinct integrated ordinary-terminal outcome: make both second-sword
+grants visible through the existing `inventory` and `item 0 532` consumers,
+prove passive dismiss→reopen without duplicate effect, and prove exact
+one-shot source-refusal retry. It does not reopen schema26, Save/Load,
+production Tk, native parity, packaged per-branch writer proof, complete
+unrelated-world audit, installed quest/Diary, commerce, Vega or optimization.
+G2/G3/G5 and the whole project remain PARTIAL/incomplete. User assistance is
+not required.
+
+Review: `reviews/review-RE-C380-r3.md`; final archives:
+`reviews/archive/RE-C380/task-plan-r3.md`,
+`reviews/archive/RE-C380/iteration-reports-r3.md`,
+`reviews/archive/RE-C380/closure.json`. One C380 reporter is required after
+successor activation.
+
+
+# 2026-11-28 — RE-C380 r2 interval complete; r3 revise_approach
+
+Cycle baseline2346; final review baseline2351. All five canonical partial
+starts/reports2347–2351 remain preserved (final interval2350–2351,2/2; cycle
+5/10). No failed, interrupted or unfinished start remains. Start2347 located
+the schema26 insertion anchor only. Starts2348–2349 repeated in-process earning
+of both post-8390 branches:7634→10433 and7635→7648, walker(2454,1186), committed
+L06=41/L12=1/L13=1, Hero812=995 and reference532=2. Start2350 reproduced the
+schema25 open-page Save blocker; offered next replies left pages7640/7641 open.
+Start2351 confirmed it. No schema26 codec, ordinary Save, fresh/held resume,
+no-regrant proof or product behavior was added.
+
+C377's existing ordinary-terminal branch effects remain accepted PORT_ONLY.
+Its `choose 9` check is post-branch only. R2's claim that schema26 must carry a
+live open page is superseded: `PlacedSession.dismiss` retires the page without
+answering and preserves committed state, owner items, requests and `last_reply`.
+The same outcome stays in C380; closing and reopening it would rename the
+unmet edge.
+
+C380 r3/G5/N3 keeps baseline2346, takes review baseline2351 and permits starts
+2352–2354. Start2352 implements one strict dismissed-boundary schema26 profile,
+earns both ordinary Saves in distinct producer children and retains complete
+pre-branch/post-branch/post-dismiss evidence plus dismiss→reopen controls.
+Start2353 proves distinct fresh/held ordinary resume, exact pre-open state,
+no regrant/debit/request/progression and same-receiver refusal/retry with
+state/path/byte preservation. Start2354 is reserved for a concrete reached
+defect; otherwise review early on achieved scope. Production Tk, live open-page
+persistence, graphical Save, packaged per-branch writer proof, complete
+unrelated-world audit, native/captured parity and optimization remain parked.
+G2/G5 and the whole project remain PARTIAL/incomplete. User assistance is not
+required.
+
+Review: `reviews/review-RE-C380-r2.md`; revision archives:
+`reviews/archive/RE-C380/`. No reporter or cycle close.
+
+
+# 2026-11-28 — RE-C380 r1 interval complete; r2 revise_approach
+
+Cycle baseline2346; final review baseline2349. All three canonical partial
+starts/reports2347–2349 remain preserved (final interval3/3; cycle3/10). No
+failed, interrupted or unfinished start remains. Start2347 located the schema26
+insertion anchor only. Starts2348–2349 repeated in-process earning of both
+closed post-8390 states:7634→10433 and7635→7648, walker(2454,1186), committed
+L06=41/L12=1/L13=1, Hero812=995 and reference532=2. No new distinct ordinary
+closed-Save/fresh/held artifact, schema26 codec, writer, reader or no-regrant
+proof was retained. No product behavior changed.
+
+C377's existing ordinary-terminal branch effects remain accepted PORT_ONLY.
+Its `choose 9` check is post-branch only. Schema25 still requires the pre-branch
+paid pair532=1 and cannot carry the earned532=2 state. R1 fragmented three starts
+without implementing the declared consumer, so the same outcome stays in C380;
+closing and reopening it as a successor would rename the unmet edge.
+
+C380 r2/G5/N2 keeps baseline2346, takes review baseline2349 and permits starts
+2350–2351. Start2350 implements one strict schema26 profile and earns both
+ordinary closed Saves with retained child/source/output/state evidence and
+codec negatives. Start2351 proves distinct fresh/held ordinary resume, exact
+pre-open state, close→reopen parity, no regrant/debit/request/progression and
+same-child refusal/retry with state/path/byte preservation. Production Tk,
+graphical Save, packaged per-branch writer proof, complete unrelated-world
+audit, native/captured parity and optimization remain parked. G2/G5 and the
+whole project remain PARTIAL/incomplete. User assistance is not required.
+
+Review: `reviews/review-RE-C380-r1.md`; revision archives:
+`reviews/archive/RE-C380/`. No reporter or cycle close.
+
+
+# 2026-11-28 — RE-C379 final r1 CLOSED PARTIAL; RE-C380 selected
+
+Cycle baseline2343; final review baseline2346. All three canonical partial
+starts/reports2344–2346 are preserved (final interval3/3; cycle3/10). No failed,
+interrupted or unfinished start remains. Start2344's raw packaged-key zero was
+invalidated by its failed positive control. Start2345 used parsed CScript tag24
+nodes with positive controls and bound7634/7635 to two exact Commander members:
+l10_1 SHA256 `84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8`
+and multic SHA256 `893072dc5ff86b885baf5a997d4b5f11cf62697ebb532708f007f7d3ebc97bf0`.
+Start2346 added no graph/writer join, complete state/refusal/reopen proof or
+ordinary-child execution. No product change occurred.
+
+C377's ordinary-terminal7634→10433 and7635→7648 results remain accepted
+PORT_ONLY behavior. Its `choose 9` check runs after branch selection and proves
+only a post-branch invalid-choice refusal, not a pre-choice unoffered alternative.
+Per-branch packaged writer binding, complete unrelated-state audit, passive
+close/reopen and duplicate-effect proof remain open. C379 closes partial; its
+seven unused ceiling starts do not transfer. G2/G5 and the whole project remain
+PARTIAL/incomplete. Optimization UNMEASURED.
+
+C380 r1/G5/N3 (baseline/review baseline2346,next2347,review/close by2349)
+selects a new playable capability on the working ordinary-terminal route: earn
+both observed closed post-8390 branch states, add one bounded schema26 Save/
+fresh/held profile with strict branch/owner/ledger/request/walker/origin/session/
+resource pins, and prove no regrant or unexpected progression through distinct
+children. Start2349 is reserved for a reached defect or final acceptance. No
+production Tk, OS pointer, screenshot/visual, packaged per-branch writer proof,
+complete unrelated-world audit, native/captured parity, graphical Save writer,
+installed quest/Diary, commerce, Vega or optimization claim. User assistance is
+not required.
+
+Review: `reviews/review-RE-C379-r1.md`; closure:
+`reviews/archive/RE-C379/closure.json`; transition:
+`reviews/transitions/RE-C379-to-RE-C380.json`. One C379 reporter is due after
+verified activation and must be acknowledged before2347.
+
+
+# 2026-11-28 — RE-C378 final r2 CLOSED PARTIAL; RE-C379 selected
+
+Cycle baseline2338; final review baseline2343. All five canonical partial
+starts/reports2339–2343 are preserved (final interval2342–2343,2/2; cycle5/10).
+No failed, interrupted or unfinished start remains. C378 r1 measured Orca or
+re-read the schema25 skill without invoking the declared window-free Commander
+child. R2 recorded one gated real-Tk C334 positive control, 1 test OK in12.862s
+under21510.6s idle, but no distinct production Tk fresh/held child consumed
+either8390 continuation. No packaged binding, complete unrelated-state audit,
+graphical retention/refusal/reopen or native parity was produced.
+
+C377's ordinary-terminal7634→10433 and7635→7648 results remain accepted
+PORT_ONLY behavior, bounded to the selected fields actually asserted. C378
+closes partial; its five unused ceiling starts do not transfer. G2/G5 and the
+whole project remain PARTIAL/incomplete. Optimization UNMEASURED.
+
+C379 r1/G2/N3 (baseline/review baseline2343,next2344,review/close by2346)
+uses the demonstrated ordinary-terminal route to bind both8390 branches to
+exact packaged records, compare complete state, prove unoffered refusal and
+passive close/reopen without duplicate effect, and encode source-predicted
+deltas in the focused C377 regression. Start2346 is reserved for a reached
+defect; otherwise review early. Production Tk is parked after C372–C378's
+repeated gate/setup failures. No production Tk, OS pointer, screenshot/visual,
+native/captured parity, new schema, graphical Save writer, post-branch
+persistence, C374 retarget, C373 rollback rework, P55/C362/Vega reopen or
+optimization claim. User assistance is not required.
+
+Review: `reviews/review-RE-C378-r2.md`; closure:
+`reviews/archive/RE-C378/closure.json`; transition:
+`reviews/transitions/RE-C378-to-RE-C379.json`. One C378 reporter is due after
+verified activation and must be acknowledged before2344.
+
+
+# 2026-11-28 — RE-C377 final r1 CLOSED PARTIAL; RE-C378 selected
+
+Cycle baseline/review baseline2335; final review baseline2338. All three
+canonical partial starts/reports2336–2338 are preserved (final interval3/3;
+cycle3/10). No failed, interrupted or unfinished start. C377 added a focused
+observing regression, not a required product repair. Distinct ordinary-terminal
+children played Commander8390 continuations7634→10433 and7635→7648 after
+7646→8390, each granting `SWR_1_02_` reference532 1→2 while reference812 stayed
+995. Walker, committed overrides, ordered P251 requests, script owners, party
+and Diary rows were retained; unoffered reply9 was refused.
+
+Packaged writer binding, complete unrelated-scalar/publication comparison,
+post-continuation close/reopen without duplicate effect, production graphical
+consumption, native parity and optimization remain unproven. C377 closes
+partial; its seven unused ceiling starts do not transfer. G2/G5 and the whole
+project remain PARTIAL/incomplete.
+
+C378 r1/G2/N3 (baseline/review baseline2338,next2339,review/close by2341)
+integrates both accepted ordinary continuations into production graphical fresh
+and held consumers. Use distinct window-free OS children with real Tk widgets,
+mocked mainloop and C365's child pattern; C376's unrelated foreground gate is
+not a valid substitute. Bind7634/7635 to exact packaged records, invoke actual
+production controls, require full owner/ledger/request/scalar/walker/publication
+retention plus unoffered/duplicate-open refusals and close/reopen without a
+second effect. Repair only a reached defect. No OS pointer, foreground,
+screenshot/visual, native/captured parity, new schema, graphical Save writer,
+C374 retarget, C373 rollback rework, P55/C362/Vega reopen or optimization claim.
+User assistance is not required.
+
+Review: `reviews/review-RE-C377.md`; closure:
+`reviews/archive/RE-C377/closure.json`; transition:
+`reviews/transitions/RE-C377-to-RE-C378.json`. One C377 reporter is due after
+verified activation and must be acknowledged before2339.
+
+
+# 2026-11-28 — RE-C376 final r2 CLOSED PARTIAL; RE-C377 selected
+
+Cycle baseline2331; final review baseline2333. All four canonical partial
+starts/reports2332–2335 are preserved (final interval2334–2335,2/2; cycle4/10).
+No failed, interrupted or unfinished start. R1 reused existing Tk `[7645,7646]`
+expectations and the schema25 skill. R2 did not invoke the declared window-free
+fresh-resume or held-Load real-widget children; both starts recorded foreground
+Orca. No graphical state-retention, duplicate-open refusal or production Tk
+consumption was observed. C375's ordinary-terminal7646→8390 child remains
+accepted, but is not a complete owner/ledger/unrelated-scalar audit.
+
+The declared C365-style child excludes foreground/pointer proof, so the Orca
+refusal did not exercise that route. C372–C376 repeated child-execution and
+gate-sequencing failures; another Tk cycle is not selected. C376 closes partial;
+its six unused ceiling starts do not transfer. Optimization UNMEASURED; G2/G5
+and the whole project remain PARTIAL/incomplete.
+
+C377 r1/G2/N3 (baseline/review baseline2335,next2336,review/close by2338)
+selects a distinct foreground-free playable outcome: bind and play both offered
+Commander8390 continuations7634/7635 after reply7646 through distinct ordinary
+terminal children restored from the earned schema25 boundary. Require exact
+packaged page/close/effect records, complete owner/ledger/request/scalar/walker/
+publication comparisons, an unoffered-reply refusal and no duplicate re-entry
+progression. Repair only a reached defect. No Tk/desktop, native/captured parity,
+new checkpoint schema, graphical Save writer, C374 retarget, C373 rollback rework,
+P55/C362/Vega reopen or optimization claim. User assistance is not required.
+
+Review: `reviews/review-RE-C376.md`; closure:
+`reviews/archive/RE-C376/closure.json`; transition:
+`reviews/transitions/RE-C376-to-RE-C377.json`. One C376 reporter is due after
+verified activation and must be acknowledged before2336.
+
+
+# 2026-11-28 — RE-C375 final r2 CLOSED PARTIAL; RE-C376 selected
+
+Cycle baseline2327; r2 review baseline2329. All four canonical partial
+starts/reports2328–2331 are preserved (final interval2330–2331,2/2; cycle4/10).
+No failed, interrupted or unfinished start. R1 located existing `[7645,7646]`
+expectations only. R2 added and passed a distinct ordinary producer/reader
+child through Commander7646→8390 `[7634,7635]`, retaining walker `(2454,1186)`,
+`COMMANDER_COMMITTED` and ordered P251 requests, with duplicate open refused.
+The focused test is1 OK in7.589s as recorded.
+
+Packaged-branch binding beyond the observed result, production graphical
+consumption and native parity remain unproven. The result is ordinary-terminal
+PORT_ONLY evidence, not a full owner/ledger/unrelated-scalar audit, real-pointer,
+visual, native/captured or parity proof. C375 closes partial; its six unused
+ceiling starts do not transfer. Optimization UNMEASURED; G2/G5 and the whole
+project remain PARTIAL/incomplete.
+
+C376 r1/G5/N2 (baseline/review baseline2331,next2332,review/close by2333)
+selects a different intended consumer: production Tk fresh-resume and actual
+held-Load button paths from the earned schema25 boundary. Use C365's
+window-free real-widget child pattern. Distinct children must invoke7646,
+reach8390 `[7634,7635]`, bind the packaged branch to that observation and
+preserve full owner/ledger/request/progress state plus duplicate-open refusal.
+Repair only a reached defect. No detached evaluator, cloned panel, new schema,
+graphical Save writer, OS-pointer/visual/native parity, C374 retarget, C373
+rollback rework, P55/C362/Vega reopen or optimization claim. User assistance is
+not required.
+
+Review: `reviews/review-RE-C375.md`; closure:
+`reviews/archive/RE-C375/closure.json`; transition:
+`reviews/transitions/RE-C375-to-RE-C376.json`. One C375 reporter is due after
+verified activation and must be acknowledged before2332.
+
+
+# 2026-11-28 — RE-C374 final r1 CLOSED PARTIAL; RE-C375 selected
+
+Cycle baseline/review baseline2324. All three canonical partial
+starts/reports2325–2327 are preserved (final interval2325–2327,3/3; cycle3/10).
+No failed, interrupted or unfinished start. C374 added no executable port
+behavior or intended-consumer observation. It statically verified
+`journey_marker_click`, the moving actor-to-different-actor gate, actor-choice
+restoration and the image-label binding. No distinct window-free Tk child,
+source-backed reached A/B pair, A→B retarget, B registration refusal/same-event
+retry, stale-A rejection or P5515077/568 continuation was produced.
+
+The three starts repeated callback/gate/binding discovery despite the plan's
+child-first requirement. This repeats C372/C373's execution-sequencing failure.
+The bottleneck is not another source census, schema, foreground probe or
+renamed retarget cycle. C374 closes partial; its seven unused ceiling starts do
+not transfer. Existing accepted PORT_ONLY behavior is unchanged. Optimization
+UNMEASURED; G2/G5 and the whole project remain PARTIAL/incomplete.
+
+C375 r1/G2/N2 (baseline/review baseline2327,next2328,review by2329) selects a
+different playable branch through the ordinary walking terminal. The earned
+post-7651 Commander boundary reopens page7644 with replies7645/7646; 7645 is
+accepted, while evidence2220 explicitly leaves7646 unexecuted. Bind7646's exact
+packaged result, consume it in a distinct ordinary CLI child, retain the paid
+owner/ledger/ordered requests and unrelated progress, and prove reopen without
+duplicate progression. No Tk/desktop, native/captured parity, new schema,
+P55/C362/Vega reopen or optimization claim. User assistance is not required.
+
+Review: `reviews/review-RE-C374.md`; closure:
+`reviews/archive/RE-C374/closure.json`; transition:
+`reviews/transitions/RE-C374-to-RE-C375.json`. One C374 reporter is due after
+verified activation and must be acknowledged before2328.
+
+
+# 2026-11-28 — RE-C373 final r2 CLOSED PARTIAL; RE-C374 selected
+
+Cycle baseline2319; review baseline2322. All five canonical partial
+starts/reports2320–2324 are preserved (final interval2323–2324,2/2; cycle5/10).
+No failed, interrupted or unfinished start. C373 added post-install
+panel-publication rollback and expanded `journey_load` refusal preservation,
+but no production Load button, injected publication refusal, complete
+alias-free model/panel/file comparison, same-button retry or authored
+continuation was observed. Current snapshots are shallow references, and
+`prepare_journey_panel` still destroys the old choice frame before later
+callbacks without snapshotting choices or owned child views; the outer
+rollback does not rebuild that frame. This is a source-backed risk, not an
+observed runtime failure. Existing accepted schema24 behavior is unchanged.
+
+R1 spent2321–2322 restating requirements and running the broad Tk file. R2
+explicitly required the retained C365 child first, yet2323–2324 again expanded
+static snapshot lists without invoking it. Five starts produced no intended-
+consumer observation. The bottleneck is execution sequencing, not another
+schema, foreground probe, source census or renamed rollback cycle. C373 closes
+partial; its five unused ceiling starts do not transfer.
+
+Evidence2324 records FINAL_INTERVAL_COMPLETE_CONSUMER_PROOF_ABSENT. The
+assignment reports HEAD0353692a52, validator0 over2653 files and canonical
+finish-body SHA
+29f1cc2d9794d594c14fd3f55ab3e3d8a01e066b8c451355cd4553880408da0e;
+the retained finish file SHA is
+d22428d202533725eec89f35e269e1ca4163b1985a801a2d7b6282a657eb3637.
+Optimization UNMEASURED; G5 and the whole project remain PARTIAL/incomplete.
+
+C374 r1/G2/N3 (baseline/review baseline2324,next2325,review by2327) selects a
+distinct playable outcome: complete C366's implemented moving-actor marker
+retarget through the actual production Tk callback. C365's real-widget,
+mocked-mainloop child is the materially different safe route. Deliver Tk
+events to the actual image-label callback for reached A/B plans, observe A→B
+retarget, inject one one-shot B registration refusal, restore the exact binding
+and retry the same event. Require stale-A rejection and P5515077/568 with
+`L13_female1_povtor=1.0`, retained `L12=1`, owner532×1+812×1000 and ordered
+requests. No OS pointer, screenshot, native/captured parity, new schema,
+P55/C362 reopen or optimization claim. User assistance is not required.
+
+Review: `reviews/review-RE-C373.md`; closure:
+`reviews/archive/RE-C373/closure.json`; transition:
+`reviews/transitions/RE-C373-to-RE-C374.json`. One C373 reporter is due after
+verified activation and must be acknowledged before2325.
+
+
+# 2026-11-28 — RE-C372 final r2 CLOSED PARTIAL; RE-C373 selected
+
+Cycle baseline2314; review baseline2317. All five canonical partial
+starts/reports2315–2319 are preserved (final interval2318–2319,2/2; cycle5/10).
+No failed, interrupted or unfinished start. C372 added no product behavior or
+production callback acceptance. Foreground remained Orca; no Tk widget run,
+visible schema25 Save, moved invalid held Load preservation/same-button retry
+or distinct fresh graphical continuation occurred. Callback anchors and the
+existing fake-mainloop child pattern were located only. Evidence2319 records
+FINAL_INTERVAL_COMPLETE_GATE_BLOCKED; the assignment reports validator0 over
+2648 files and finish-body SHA
+65a7eee435f08d42d4784f1e279fff2ad7a5634c35ec81fdb3d9710f2fc2f022.
+
+R2 repeated r1's gate/anchor work despite explicitly requiring a window-free
+production child. The operational bottleneck was execution discipline, not
+missing schema25 research. Do not rename or extend C372 for the same missing
+desktop/callback proof.
+
+C373 r1/G5/N3 (baseline/review baseline2319,next2320,review by2322) selects a
+distinct source-inspected product-safety repair. `journey_load` installs a
+validated document before `prepare_journey_panel`; a reached panel-publication
+refusal restores only listed session keys and can leave partial/stale frame,
+choices, selectors, markers or child views. Use C365's real-widget child and an
+existing earned schema23/schema24 fixture to reproduce the mismatch, repair the
+complete transaction boundary, then prove exact model/panel/file preservation,
+same-button valid retry and one authored continuation. No new schema, native
+runtime, foreground probe, pointer/visual/native parity, C371 reopen or
+optimization claim. User assistance is not required.
+
+Review: `reviews/review-RE-C372.md`; closure:
+`reviews/archive/RE-C372/closure.json`; transition:
+`reviews/transitions/RE-C372-to-RE-C373.json`. One C372 reporter is due after
+verified activation and must be acknowledged before2320.
+
+
+# 2026-11-28 — RE-C372 r1 interval review; final r2 authorized, cycle open
+
+Cycle baseline2314; review baseline2317. All three canonical partial
+starts/reports2315–2317 are preserved (interval3/3; cycle3/10). No failed,
+interrupted or unfinished start. The next N2 interval permits only2318–2319
+and must close honestly at2319; no cycle closure, report reset or reporter is
+authorized by this revision.
+
+R1 produced no product behavior or production callback regression. Foreground
+remained Orca; no Tk widget run, pointer input, screenshot, earned visible
+Save, moved held refusal/retry or distinct fresh graphical continuation was
+observed. Production schema25 anchors are `journey_save` at input_play.py:7747,
+`journey_load` at:7822 and `open_journey_panel` at:7945. Evidence2317 records
+INTERVAL_COMPLETE_GATE_BLOCKED; the assignment records validator failures0 over
+2646 files and finish-body SHA
+37f5d550ad7635c3ee4af89e7a0e8b1b9ab631f17213a55912d06dd3c3080f4e.
+
+R2 changes order rather than claiming graphical acceptance. Use the retained
+C361/C365 fresh-child production-widget pattern: real Tk root/panel, deterministic
+mainloop and visible control invocation without desktop input. Start2318 must
+exercise both production fresh entry forms and Save from an ordinary-terminal-
+earned schema25 boundary. Start2319 must move, refuse an invalid held Load with
+the complete declared state/path/file join, retry the valid file through the
+same button and play one Commander7644→7645 continuation. Repair only reached
+callback defects. No further foreground probe, codec/source research, native
+runtime, new schema, C371 reopen or optimization claim. Mocked-mainloop/widget
+proof is not real-pointer or visual acceptance; the original graphical criterion
+remains unmet and C372 closes partial at2319 if it is still unmet. User
+assistance is not required.
+
+Review: `reviews/review-RE-C372-r1.md`; revision closure:
+`reviews/archive/RE-C372/revision1-closure.json`; recovery:
+`reviews/transitions/RE-C372-r1-to-r2.pre-revision.json`.
+
 # 2026-11-28 — RE-C371 final r4 CLOSED PARTIAL; RE-C372 selected
 
 Cycle baseline 2304; review baseline 2312. All ten canonical partial
