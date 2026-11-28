@@ -10,3 +10,9 @@ C380 review/closure: `reviews/review-RE-C380-r3.md`,
 `reviews/archive/RE-C380/closure.json`.
 Default verifies/activates `reviews/transitions/RE-C380-to-RE-C381.json`, aligns
 STATE and completes C380 reporting before begin2355.
+
+<!-- re-start {"iteration": 2355, "iteration_id": "Iteration2355", "cycle_id": "RE-C381", "started_utc": "2026-11-28T08:20:41.582683+00:00"} -->
+
+<!-- re-report {"iteration": 2355, "iteration_id": "Iteration2355", "cycle_id": "RE-C381", "outcome": "partial", "body_sha256": "594659a600513cce505704d5bba1188a1c16b81453db4dfa7b1ec88875e7d9a0"} -->
+RE-C381 r1 added a distinct-child ordinary-terminal test: both post-8390 branches visibly reported inventory/item 532=2, page-open routing/opening was refused, dismiss closed the page, and passive Commander reopen reached 7644 without a duplicate grant. Focused test OK 10.363s. PORT_ONLY.
+<!-- /re-report -->

@@ -335,5 +335,63 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
                      for item in refused_rows[-1]['current_owner']['items']],
                     [(812, 995), (532, 2)])
 
+    def test_c381_ordinary_inventory_reward_and_passive_reopen(self):
+        import subprocess
+        import tempfile
+
+        output_dir = os.path.join(ROOT, 'runs', 'iteration2355-c381')
+        os.makedirs(output_dir, exist_ok=True)
+        target = os.path.join(tempfile.mkdtemp(dir=output_dir),
+                              'earned.journey')
+        producer = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', PAID_PATH],
+            cwd=ROOT,
+            input='\n'.join(COMMANDS + ['save ' + target, 'quit']) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(producer.returncode, 0, producer.stderr)
+        for choice, reply, page in ((1, 7634, 10433), (2, 7635, 7648)):
+            with self.subTest(reply=reply):
+                prefix = ('go L10.P540_Turbernian_Commander\nopen\n'
+                          'choose 2\nchoose %d\n' % choice)
+                open_page = subprocess.run(
+                    [sys.executable, '-m', 'replay.placed_terminal',
+                     '--walk', '--resume-checkpoint', target],
+                    cwd=ROOT,
+                    input=prefix + 'inventory\nitem 0 532\n'
+                          'go L10.P540_Turbernian_Commander\n'
+                          'open\ndismiss\n'
+                          'go L10.P540_Turbernian_Commander\nopen\n'
+                          'inspect\nquit\n',
+                    capture_output=True, text=True, timeout=300)
+                self.assertEqual(open_page.returncode, 0, open_page.stderr)
+                self.assertIn('Page %d (L10.P540_Turbernian_Commander)' % page,
+                              open_page.stdout)
+                self.assertIn('reference=532 amount=2', open_page.stdout)
+                self.assertIn('Item: kind=0 reference=532 amount=2',
+                              open_page.stdout)
+                self.assertIn(
+                    'Refused: cannot route while a page is open; '
+                    'dismiss it first; state unchanged.',
+                    open_page.stdout)
+                self.assertIn('Dismissed; the page is closed.',
+                              open_page.stdout)
+                self.assertEqual(open_page.stdout.count(
+                    'Page 7644 (L10.P540_Turbernian_Commander)'), 2)
+                rows = [json.loads(line[line.index('{"identity"'):])
+                        for line in open_page.stdout.splitlines()
+                        if '{"identity"' in line]
+                final = rows[-1]
+                self.assertEqual(final['page'], 7644)
+                self.assertEqual(final['last_reply'], reply)
+                self.assertEqual(
+                    [(item['item_reference'], item['amount'])
+                     for item in final['current_owner']['items']],
+                    [(812, 995), (532, 2)])
+                self.assertEqual(final['committed_overrides'],
+                                 dict(pc.COMMANDER_COMMITTED))
+                self.assertEqual(final['quest_requests'],
+                                 list(pc.PALACE_CAVE_REQUESTS))
+
 if __name__ == '__main__':
     unittest.main()
