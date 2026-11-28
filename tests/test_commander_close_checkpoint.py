@@ -370,6 +370,13 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
                 self.assertIn('reference=532 amount=2', open_page.stdout)
                 self.assertIn('Item: kind=0 reference=532 amount=2',
                               open_page.stdout)
+                self.assertIn('technical=SWR_1_02_1 '
+                              'packaged_name=Качественный стальной меч',
+                              open_page.stdout)
+                self.assertIn('packaged_weight: 20 native units (2 kg) '
+                              'per unit, 2 units carried', open_page.stdout)
+                self.assertIn('provenance: items\\data\\532.itm',
+                              open_page.stdout)
                 self.assertIn(
                     'Refused: cannot route while a page is open; '
                     'dismiss it first; state unchanged.',

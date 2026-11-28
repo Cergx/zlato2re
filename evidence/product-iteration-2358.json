@@ -1,0 +1,11 @@
+{
+  "iteration": 2358,
+  "cycle_id": "RE-C381",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T08:42:00Z",
+  "state_integrity": {"recorded_at_iteration": 2358},
+  "status": "PACKAGED_SWORD_TEXT_ASSERTED_SOURCE_RETRY_ABSENT",
+  "outcome": "partial",
+  "observation": "Extended the distinct-child C381 test with exact packaged sword text assertions: technical=SWR_1_02_1 packaged_name=Качественный стальной меч, packaged_weight 20 native units (2 kg) per unit with 2 units carried, and provenance items\\data\\532.itm. Focused test OK in 10.311s. No one-shot source fault, same-command retry or post-fault state join was added.",
+  "limits": ["PORT_ONLY; source-refusal retry pending."]
+}
