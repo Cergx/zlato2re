@@ -22,3 +22,9 @@ C383 final r1 remains CLOSED PARTIAL at3/10; reporter acknowledged.
 C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
 
 
+
+<!-- re-start {"iteration": 2399, "iteration_id": "Iteration2399", "cycle_id": "RE-C391", "started_utc": "2026-11-28T17:07:53.961548+00:00"} -->
+
+<!-- re-report {"iteration": 2399, "iteration_id": "Iteration2399", "cycle_id": "RE-C391", "outcome": "partial", "body_sha256": "b2108fe4899e98523883fb0521cf4c5d8ea3130714146268d4290fdef19f26bd"} -->
+RE-C391 r1 bound the exact P252 14532→13113 graph and executed 13113 in a distinct ordinary paid2 CLI child. Wrong ordinal99 refused with full state preservation; 13113 closed without a page and caused no state delta beyond person_id retirement. One test OK in 4.931s. Standard requires partial closure for a no-op consequence; review requested. PORT_ONLY.
+<!-- /re-report -->
