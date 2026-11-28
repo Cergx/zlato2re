@@ -1,0 +1,11 @@
+{
+  "iteration": 2386,
+  "cycle_id": "RE-C388",
+  "recorded_utc": "2026-11-28T14:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2386},
+  "status": "P253_16082_SUCCESSOR_EXECUTED",
+  "outcome": "partial",
+  "observation": "Bound packaged scen1 P253 member nodes for 16079/16080/16082/16085/16087 and the king_guard_povtor write-one node. Distinct ordinary --walk --resume-checkpoint CLI children reached page16082 via legal palace travel and emitted 16080, then executed 16087 as a close that committed king_guard_povtor 0->1. A wrong ordinal 99 was refused with full state preservation. Identity person_id retirement on close is an explicit allowed delta; walker, owner, ledger, requests, party and Diary were equal.",
+  "verification": "python -m unittest tests.test_c388_p253_successor -v: 1 test OK in 7.313s.",
+  "limits": ["PORT_ONLY ordinary terminal; no native/game parity, GUI, optimization or 16085 branch execution."]
+}
