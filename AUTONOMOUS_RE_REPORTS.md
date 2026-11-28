@@ -1,15 +1,16 @@
-<!-- re-reports {"cycle_id":"RE-C381","revision":1,"review_baseline":2354,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C381","revision":2,"review_baseline":2357,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C381 r1/G3/N3 — post-8390 reward visibility and passive Commander reopen.
-Baseline2354; review baseline2354; next2355; review by2357.
-RE-C380 final r3 is CLOSED PARTIAL at8/10; all starts/reports2347–2354 are
-preserved in `reviews/archive/RE-C380/iteration-reports-r3.md`.
-C380 review/closure: `reviews/review-RE-C380-r3.md`,
-`reviews/archive/RE-C380/closure.json`.
-Default verifies/activates `reviews/transitions/RE-C380-to-RE-C381.json`, aligns
-STATE and completes C380 reporting before begin2355.
+RE-C381 r2/G3/N1 — complete post-8390 ordinary inventory/item acceptance.
+Baseline2354; review baseline2357; next2358; review by2358.
+RE-C381 r1 is superseded, not closed: all partial starts/reports2355–2357
+remain preserved (3/10) in `reviews/archive/RE-C381/iteration-reports-r1.md`.
+R1 review/disposition: `reviews/review-RE-C381-r1.md`,
+`reviews/archive/RE-C381/revision1-closure.json`.
+Same cycle; no reporter, REPORTS reset or closed-cycle activation.
+RE-C380 final r3 remains CLOSED PARTIAL at8/10; its canonical starts/reports
+2347–2354 remain in `reviews/archive/RE-C380/iteration-reports-r3.md`.
 
 <!-- re-start {"iteration": 2355, "iteration_id": "Iteration2355", "cycle_id": "RE-C381", "started_utc": "2026-11-28T08:20:41.582683+00:00"} -->
 

@@ -2,13 +2,13 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C381 r1/G3/N3 — видимая награда и пассивное повторное открытие Commander:**
-C380 закрыт PARTIAL на8/10: dismiss и блокеры schema25 подтверждены, но schema26,
-ordinary Save, fresh/held resume и отсутствие повторного grant не реализованы.
-C381 не переименовывает этот долг. Через обычный terminal он показывает обе
-post-8390 награды532=2 в `inventory`/`item 0 532`, проверяет пассивный
-dismiss→reopen без повторного эффекта и точный retry после отказа источника.
-Production Tk, Save/Load и native parity остаются отложенными.
+**RE-C381 r2/G3/N1 — завершение обычной проверки inventory/item:**
+C381 остаётся открытым на3/10; starts/reports2355–2357 сохранены как partial.
+Обычные terminal children уже показали обе post-8390 награды532=2, отказ при
+открытой странице, dismiss и пассивное reopen без повторного grant в проверенных
+полях. Start2358 должен добавить точные packaged name/description, полные
+declared-state/artifact joins и one-shot source refusal с тем же retry для обеих
+веток. Schema26, Save/Load, production Tk и native parity остаются отложенными.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 

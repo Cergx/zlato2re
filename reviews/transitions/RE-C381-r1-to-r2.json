@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C381-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C381",
+  "next_cycle": "RE-C381",
+  "decision": "revise_approach",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "review_budget": 1,
+  "baseline_iteration": 2354,
+  "review_baseline": 2357,
+  "next_iteration": 2358,
+  "review_by_iteration": 2358,
+  "preserved_iterations": [2355, 2356, 2357],
+  "review_path": "reviews/review-RE-C381-r1.md",
+  "review_sha256": "0b4117c068b92aaead75fc4f47174754b286a38d20e9bbd32e0482ac5961992e",
+  "disposition_path": "reviews/archive/RE-C381/revision1-closure.json",
+  "disposition_sha256": "290d66edbf5246b69d4d664c5aef09e46cda244eefeec2d331d2e8a8392b0845",
+  "next_plan_sha256": "8f8acd950c5235200713e48b6f3a92a630dcf33983199158dd860cc34262f124",
+  "global_plan_sha256": "55b7ae95a153ee6bb364b43c8430d66bf5e445f71b365da47e5fc9c70222b84c",
+  "user_actions_sha256": "093f3c0e3388643962bf2d4459b6065cc240844c43c11c8e9d80539aa0acdc3d",
+  "reports_sha256": "333d12e0f198a252443fa54029e6f2b1f6df8214fb0f20f56eeccdf4673688a0",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C381/task-plan-r1.md",
+      "sha256": "16204945ab9908b2436f1c77c124983f6d2f5a8f940f52df1f636d3c83a258a2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C381/iteration-reports-r1.md",
+      "sha256": "0131617b780a188e4ea4ea925d8e870aba0b77bd98adc11115de123204299a13"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C381/revision1-closure.json",
+      "sha256": "290d66edbf5246b69d4d664c5aef09e46cda244eefeec2d331d2e8a8392b0845"
+    }
+  ],
+  "reporter_required": false,
+  "report_reset": false,
+  "parent_required": "Independently verify the actual re-strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C381-r1-to-r2.json, align factual STATE/NEXT, then revise with the same receipt. Do not run closed-cycle verify-transition/activate, reset REPORTS or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2358.",
+  "recommended_state_alignment": "Keep Iteration: 2357, mode, STOP, ownership, role mappings, all three C381 starts/reports and searchable STATE history. Record RE-C381 r1 superseded by r2; cycle remains open at 3/10: ordinary post-8390 inventory/item visibility and bounded passive reopen passed; complete declared-state/artifact joins and source-refusal retry remain absent. Sole Current NEXT after verified revision: RE-C381 r2/G3/N1 — next 2358, review by 2358: complete both branches' ordinary inventory/item acceptance with packaged text, exact dismiss/reopen state and one-shot source refusal/same-command retry; schema26, Tk and native parity remain parked (PORT_ONLY)."
+}
