@@ -1,21 +1,20 @@
 # Действия пользователя
 Сейчас помощь пользователя не требуется.
 
-**RE-C384 r6/G5/N1, цикл открыт, 7/10; r5 заменён ревизией:**
-Schema26, обычный paid2 Save, fresh/held happy-path resume, пассивное открытие
-Commander без повторной награды и held expected-branch guard остаются
-доказанными PORT_ONLY. Отдельный wrong-branch refusal/retry и три mutant pairs
-в child2372 сохранены. Заявленная r5 полная four-refusal матрица отсутствует в
-отслеживаемом тесте и artefactах: child содержит только три mutant loads,
-тест сравнивает неполный restored projection, а manifest не содержит hashes
-двух product-файлов. Start2373 исправляет только этот proof/source разрыв;
-product code меняется лишь при достигнутом дефекте.
+**RE-C384 final r6 CLOSED PARTIAL, 8/10; RE-C385 r1/G5/N3 выбран:**
+Schema26, обычный paid2 Save, held/fresh resume, пассивное открытие Commander
+без повторной награды и четыре ordinary refusal artefact сохранены PORT_ONLY.
+Закрытие PARTIAL вызвано proof/source разрывом: tracked test не проверяет row4,
+expected restored row скопирован из наблюдаемого row0, а не выведен из valid
+document с объявленным key set; pre-launch source hashes отсутствуют. Ещё одна
+ревизия этого proof tail не авторизована.
 
-R6 — последний авторизованный ремонт этого proof tail. Если приёмка останется
-неполной, следующий review закроет RE-C384 честно как PARTIAL, без ещё одной
-одноцелевой ревизии. Tk/desktop, native parity, open-page Save, Vega/Konal,
-commerce и optimization остаются отложенными. Сейчас помощь пользователя не
-требуется.
+RE-C385 подключает существующий schema26 к production Journey и проверяет один
+bounded earned7634 consumer: visible Save, held wrong-branch refusal/valid retry,
+distinct fresh resume и Commander7644 без повторного эффекта через реальные
+Tk-widgets с mocked mainloop. Native/visual parity, OS input, open-page Save,
+Vega/Konal, commerce и optimization не входят в объём. Репортер C384 требуется
+после активации; следующая RE-работа начинается только после его подтверждения.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 

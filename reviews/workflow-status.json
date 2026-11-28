@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C384",
+  "active_cycle": "RE-C385",
   "last_transition": {
-    "id": "RE-C384-r5-to-r6",
-    "receipt": "reviews/transitions/RE-C384-r5-to-r6.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C384-to-RE-C385",
+    "receipt": "reviews/transitions/RE-C384-to-RE-C385.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -19,14 +17,14 @@
   ],
   "last_review": {
     "cycle_id": "RE-C384",
-    "revision": 5,
-    "review_path": "reviews/review-RE-C384-r5.md",
-    "receipt": "reviews/transitions/RE-C384-r5-to-r6.json",
-    "disposition": "reviews/archive/RE-C384/revision-r5-to-r6.json",
+    "revision": 6,
+    "review_path": "reviews/review-RE-C384-r6.md",
+    "receipt": "reviews/transitions/RE-C384-to-RE-C385.json",
+    "disposition": "reviews/archive/RE-C384/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261128T112136Z-71e92827",
-    "decision": "revise_approach",
+    "agent_id": "20261128T113656Z-69e4dde3",
+    "decision": "close_partial",
     "authorized": {
       "revision": 6,
       "review_budget": 1,
@@ -43,7 +41,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C384",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C384-to-RE-C385.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C383",
@@ -98,10 +103,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C384",
-    "reason": "RE-C384 r6 final start complete: four-refusal matrix, ten snapshots, exact restored row and all digests; 5 tests OK. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }

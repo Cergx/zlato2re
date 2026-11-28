@@ -1,101 +1,94 @@
-<!-- re-plan {"cycle_id":"RE-C384","revision":6,"status":"active","type":"Closed post-8390 reward-branch checkpoint ordinary acceptance repair","global_milestone":"G5","baseline_iteration":2365,"review_baseline":2372,"N":1,"latest_review":"reviews/review-RE-C384-r5.md"} -->
-# RE-C384 r6 — Land and prove the four-refusal ordinary acceptance matrix
+<!-- re-plan {"cycle_id":"RE-C385","revision":1,"status":"active","type":"Schema26 production Journey Save/Load and bounded graphical consumer","global_milestone":"G5","baseline_iteration":2373,"review_baseline":2373,"N":3,"latest_review":"reviews/review-RE-C384-r6.md"} -->
+# RE-C385 r1 — Consume schema26 through production Journey without regrant
 
 ## Outcome and accounting
 
-RE-C384 r5 is superseded, not closed. Its verbatim final plan and all seven
-canonical partial starts/reports2366–2372 are preserved at
-`reviews/archive/RE-C384/task-plan-r5.md` and
-`reviews/archive/RE-C384/iteration-reports-r5.md`; the revision disposition is
-`reviews/archive/RE-C384/revision-r5-to-r6.json`.
+RE-C384 final r6 is CLOSED PARTIAL at8/10. All eight canonical partial
+starts/reports2366–2373 remain preserved verbatim in
+`reviews/archive/RE-C384/iteration-reports-r6.md`; final plan, reports, closure
+and review are `reviews/archive/RE-C384/task-plan-r6.md`,
+`reviews/archive/RE-C384/iteration-reports-r6.md`,
+`reviews/archive/RE-C384/closure.json` and `reviews/review-RE-C384-r6.md`.
 
-Schema26 codec, ordinary paid2 Save, fresh/held happy-path restore, passive
-Commander no-regrant reopen and held expected-branch binding remain accepted
-PORT_ONLY behavior. Ordinary wrong-branch refusal/retry is separately retained;
-the2372 child retains altered-owner, reordered-request and wrong-origin pairs.
-The r5 completion claim is not present in the tracked test or retained child:
-the test SHA equals the manifest's sole test-source hash and still contains the
-r4 three-mutant matrix. Keep baseline2365, take review baseline2372 and authorize
-**N1: start2373 only, review by2373**. All seven prior starts remain partial and
-count (cycle7/10). No reporter, closure or reset.
+Schema26 codec, ordinary paid2 Save, held/fresh happy-path resume, passive
+Commander no-regrant reopen, held expected-branch binding and four ordinary
+refusal artifacts remain accepted PORT_ONLY. C384's tracked test still omits
+refusal row4 from its equality loop, derives the expected restored shape from
+observed row0 rather than the valid document over a declared key set, and
+retains only post-run source hashes. R6 was the final proof-tail repair; do not
+reopen that same tail here.
 
-Default verifies `reviews/transitions/RE-C384-r5-to-r6.json`, aligns STATE,
-applies `revise`, rechecks STOP/owner/workflow gates, then begins2373.
+Keep baseline/review baseline2373. **N3: starts2374–2376 maximum.** Default
+verifies `reviews/transitions/RE-C384-to-RE-C385.json`, aligns STATE, activates,
+then dispatches and acknowledges one C384 reporter. Recheck STOP/owner/workflow
+gates before `python tools/re_workflow.py begin --iteration 2374`.
 
 ## One integrated outcome
 
-**2373 — land and prove the declared ordinary four-refusal matrix.** Replace
-the r4 three-mutant matrix test in `tests/test_post_8390_checkpoint.py`; do not
-stack another partial matrix beside it. Reuse the accepted codec, branch guard,
-paid2 route, ordinary `walk`/`load`/`inspect`, fresh readers and passive reopen.
+`replay/input_play.py` has no `POST_8390_PROFILE` branch. Close one bounded
+source→caller→intended-consumer path for earned branch7634. Both schema26
+branches remain accepted without requiring two graphical acquisitions.
 
-Generate wrong-branch, altered-owner, reordered-request and wrong-origin
-documents from the pinned valid7634 document under `runs/iteration2373-c384/`.
-Read the valid document and all four mutants before launch and afterward;
-retain explicit matching before/after digests for all five files.
-
-In one ordinary paid2 child, issue `inspect → load mutant → inspect` for each
-mutant, then `walk 1 0 → inspect → load valid → inspect`. Retain exactly ten
-complete snapshots: four pre/post pairs, the changed walker and the restored
-walker. Assert exact structural equality of every pair and across all eight
-pre/refusal rows, including identity, checkpoint identity, branch/last_reply,
-page/replies, walker, committed map, owner, requests, script owners, party,
-Diary and every publication/delivery/retired-header field. Keep all four named
-diagnostics.
-
-Build an explicit expected restored row from the valid document and the
-closed-load contract. Assert exact emitted-key-set equality and full-row
-equality across identity/checkpoint identity, target `[14,142]`,
-branch/last_reply7634, resumed, walker/origin/step, page/replies, committed map,
-owner, requests, script owners, party/result, Diary, publication/closed kind,
-delivery and retired header. Separately assert the document origin and the
-named walker shift `(2454,1186)→(2466,1186)→(2454,1186)`. A five-, eleven- or
-twelve-field projection is not restored-row acceptance.
-
-Retain before/after hashes for `tests/test_post_8390_checkpoint.py`,
-`replay/placed_checkpoint.py` and `replay/placed_terminal.py`, plus the
-paid2/P251/Commander resource pins. Retain one manifest with actual child PID,
-argv, exact commands, stdout/stderr paths and hashes, every document digest and
-all ten snapshots. Change product code only if this proof reaches a concrete
-producer/consumer defect; otherwise this is harness/evidence completion. Rerun
-only `tests/test_post_8390_checkpoint.py` once after the final edit, then
-reconcile source, stdout, manifest and evidence before claiming completion.
+1. **2374 — wire the accepted schema26 reader/writer into production Journey.**
+   Add profile detection and fresh l10_1 startup to the direct viewer and
+   Journey resume paths; route visible Save and held Load explicitly; cover the
+   launcher, panel startup and viewer CLI entry points. Reuse
+   `PlacedTerminalSession.walk_save_post_8390_position`,
+   `walk_load_post_8390_position` and `decode_post_8390_checkpoint`. Keep every
+   other profile and the ordinary terminal behavior unchanged. Run the focused
+   post-8390 test and directly affected Journey/checkpoint tests.
+2. **2375 — invoke actual production widgets in a distinct background-safe
+   child.** Reuse the C365 mocked-mainloop child pattern, not a cloned panel or
+   seeded model. Resume the pinned earned7634 bytes; invoke visible Save; issue
+   a held wrong-branch Load and assert complete panel/session/path/file
+   preservation; retry the valid file through the same Load control; then use a
+   distinct fresh argv reader. Passively reopen Commander7644 and prove no
+   second sword, debit, request or progression. Retain child PID, argv, exact
+   widget actions, streams, source/document hashes and complete
+   before/refusal/retry/restored snapshots.
+3. **2376 — reached defect only, otherwise review early.** Repair only a defect
+   reached by the production child and rerun directly affected tests. Do not
+   manufacture a third start, broaden the save framework or wait for desktop
+   access.
 
 ## Observable acceptance
 
-- All four mutated documents are issued through ordinary `load` in one paid2
-  child; every refusal has its own immediate complete pre/post pair, all eight
-  pre/refusal rows are exactly equal, all four named diagnostics appear and all
-  five files retain matching before/after digests.
-- The unchanged valid document succeeds once from the changed live walker.
-  Ten complete snapshots and the named target/walker shifts are retained.
-- The restored row equals an explicit document-derived expected row over the
-  exact emitted key set; omitted identity, reply, publication, delivery or
-  retired-header fields cannot pass unnoticed.
-- The manifest identifies the actual child, commands, streams, product/test/
-  resource sources and all documents/snapshots. The focused post-8390 checkpoint
-  test passes after the final edit. Evidence remains PORT_ONLY; no graphical or
-  native parity is implied.
+- Production Journey recognizes schema26 at every supported resume entry point,
+  constructs the fresh capital session at `[14,142]`, and uses the accepted
+  post-8390 Save/Load functions rather than a generic fallback. Existing
+  schema25/27 and unrelated Journey profiles retain their focused behavior.
+- A distinct child invokes real production Tk widgets with mocked mainloop. It
+  consumes the earned7634 document, visibly writes schema26, refuses a held
+  wrong-branch document without changing the complete declared session, panel
+  selections/controls, adopted path or file bytes, and accepts the valid file
+  through the same Load control.
+- A distinct fresh argv reader restores the same saved bytes. The consumed
+  state retains Hero812×995+532×2, sole P543 MON5, ordered P251 requests,
+  committed map, script owners, party/Diary, walker/origin and closed branch.
+  Passive Commander reopen reaches7644 without another grant, debit, request or
+  progression delta.
+- The manifest identifies the actual children, commands/widget actions,
+  streams, product/test/resource sources, all document digests and complete
+  snapshots. Evidence remains PORT_ONLY; production-widget consumption is not
+  native parity or screenshot/visual proof.
 
 ## Necessary reuse and boundaries
 
-Reuse `tests/test_post_8390_checkpoint.py`, ordinary `walk`/`load`/`inspect`,
+Reuse `tests/test_post_8390_checkpoint.py`,
+`replay/placed_terminal.py:walk_save_post_8390_position`,
 `replay/placed_terminal.py:walk_load_post_8390_position`,
-`replay/placed_checkpoint.py:decode_post_8390_checkpoint`, the pinned paid2
-route and r1–r5 retained child logs/manifests. Do not rebuild accepted behavior
-unless this proof reaches a defect.
+`replay/placed_checkpoint.py:decode_post_8390_checkpoint`, the pinned paid2 and
+earned7634 artifacts, `tests/c365_panel_roundtrip_child.py` and the focused
+Journey tests. Source anchors include `replay/input_play.py` direct l10_1
+startup, Journey resume detection, `journey_save`, `journey_load`,
+`open_journey_panel` and the resume launcher.
 
-No production Tk/graphical writer, OS input, screenshot/visual proof,
-native/game/debugger launch, new route planner, generic checkpoint framework,
-open-page Save, generalized save, P55/C362/Vega reopening, installed
-quest/Diary, commerce or optimization work. User assistance is not required.
-Early review only for achieved outcome, materially invalidated scope,
-protected-file change, repeated equivalent failures without a useful
+No OS pointer, foreground/capture, screenshot/visual proof, native/game/debugger
+launch, open-page Save, generalized save, new route planner, generic checkpoint
+framework, second graphical branch acquisition, P55/C362/Vega reopening,
+installed quest/Diary, commerce or optimization work. User assistance is not
+required. Early review only for achieved outcome, materially invalidated
+scope, protected-file change, repeated equivalent failures without a useful
 in-plan alternative, or immediate safety stop.
 
-R6 is the final authorized repair of this proof tail. If its declared
-acceptance remains incomplete, the next review must close RE-C384 honestly as
-PARTIAL rather than create another same-tail revision. The three unused ceiling
-starts do not transfer to a renamed cycle.
-
-G5 remains PARTIAL. Latest review: `reviews/review-RE-C384-r5.md`.
+G5 remains PARTIAL. Latest review: `reviews/review-RE-C384-r6.md`.
