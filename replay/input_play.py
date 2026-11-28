@@ -791,6 +791,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         route_by_source = {
             'l1_3': ('tg_exit_l1_2.scr', 'l1_2'),
             'l3_1': ('tg_exit_l3_2.scr', 'l3_2'),
+            'l3_2': ('tg_exit_l3_1.scr', 'l3_1'),
         }
         route = route_by_source.get(scene.name.casefold())
         if route is not None:
@@ -801,7 +802,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 and edge.target_level.casefold() == target_level)
             if len(candidates) == 1:
                 candidate = candidates[0]
-                target_key = ('levels\\lvl\\' + target_level + '.lvl')
+                target_key = ('levels\\lvl\\' + target_level.casefold()
+                              + '.lvl')
                 if (target_key in levels_pak.by_name
                         and destination_entry_point(levels_pak, candidate) is not None):
                     travel_edge = candidate
@@ -4579,6 +4581,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def run_port_only_scene_switch():
         nonlocal scene, player, viewport_size, sef_inventory_records
         nonlocal static_hud_layer, port_only_seed, port_only_text
+        nonlocal travel_edge, travel_button
         if (travel_edge is None or state['scene_changed'] or state['done']
                 or state['walking'] or state['inventory_visible']
                 or not presentation.closed):
@@ -4588,11 +4591,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'save_scene_window', 'spell_window',
                 'saved_owner_items_window')):
             return
-        from travel import exact_t38_handoff, load_destination_scene
+        from travel import (exact_l32_l31_handoff, exact_t38_handoff,
+                            load_destination_scene)
         handoff = None
         try:
             if scene.name.casefold() == 'l3_1':
                 handoff = exact_t38_handoff(
+                    levels_pak, travel_edge, scripts_pak=scripts_pak,
+                    persons_pak=persons_pak)
+                destination = handoff['scene']
+            elif scene.name.casefold() == 'l3_2':
+                handoff = exact_l32_l31_handoff(
                     levels_pak, travel_edge, scripts_pak=scripts_pak,
                     persons_pak=persons_pak)
                 destination = handoff['scene']
@@ -4706,6 +4715,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         travel_button.configure(
             text='Destination scene and entry record resolved',
             state='disabled')
+        if destination.name.casefold() == 'l3_2':
+            from travel import exits_from, load_exits
+            loadarea_edges, _globalmap = load_exits(levels_pak)
+            candidates = tuple(
+                edge for edge in exits_from('l3_2', loadarea_edges)
+                if edge.script_name.casefold() == 'tg_exit_l3_1.scr'
+                and edge.target_level.casefold() == 'l3_1'
+                and edge.entry == 'L3_1_e_L3_2')
+            if len(candidates) == 1:
+                travel_edge = candidates[0]
+                state['scene_changed'] = False
+                travel_button.configure(
+                    text=('PORT_ONLY: return to %s via %s'
+                          % (travel_edge.target_level,
+                             travel_edge.script_name)),
+                    state='normal')
         refresh()
 
 

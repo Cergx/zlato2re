@@ -104,6 +104,19 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual(reopened['state_writes'],
                              (('podstrekatel_povtor', 4.0),))
             case.assertIsNone(controls['state']['placed_error'])
+            buttons[0].invoke()
+            root.update()
+            case.assertEqual(observed[-1][1].casefold(), 'l3_1')
+            case.assertIsNotNone(controls['player'])
+            case.assertEqual(controls['state']['installed_port_context'][
+                'entry'], {'name': 'L3_1_e_L3_2', 'x': 194, 'y': 64,
+                           'direction': 3})
+            destination = controls['player']
+            before_step = (destination.x, destination.y)
+            case.assertTrue(controls['step'](1, 0))
+            case.assertNotEqual((destination.x, destination.y), before_step)
+            case.assertEqual(controls['state']['committed_overrides'][
+                'podstrekatel_povtor'], 3.0)
             root.destroy()
 
         original = tkinter.Tk.mainloop
@@ -117,7 +130,7 @@ class TestC395DestinationContext(unittest.TestCase):
             tkinter.Tk.mainloop = original
 
         case.assertIn('l3_2', approached)
-        case.assertEqual(len(observed), 1)
+        case.assertEqual(len(observed), 2)
         context, scene_name, player = observed[0]
         case.assertEqual(scene_name.casefold(), 'l3_2')
         case.assertEqual(context['scene'].casefold(), 'l3_2')

@@ -1,0 +1,17 @@
+{
+  "iteration": 2422,
+  "cycle_id": "RE-C401",
+  "recorded_utc": "2026-11-28T22:13:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 2422
+  },
+  "status": "L3_2_PACKAGED_RETURN_EXIT",
+  "outcome": "partial",
+  "observation": "Bound exact packaged L3_2 exit: LevelExit(l3_2,tg_exit_L3_1.scr,L3_1,L3_1_e_L3_2), local script, TDSC trigger_19 rectangle[-2,1379,336,262] with 28644 active pixels and interior representative point, destination levels/lvl/l3_1.lvl, points_entrance L3_1_e_L3_2 (194,64,3). New exact_l32_l31_handoff validates these predicates, creates the supported Player at cell-center (2334,580), refuses a blocked entry, and stages scene/player before publication. Production adoption from l3_1->l3_2 re-enables the same travel control for the return edge; the test invokes that control, observes destination L3_1, entry (194,64,3), a non-null Player, a valid step, and retained committed podstrekatel_povtor=3.0.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK13.218s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK23.193s.",
+  "limits": [
+    "PORT_ONLY active-point action; no native walk-to-trigger, hit-testing or occupancy parity.",
+    "No destination fault/refusal-and-same-control-retry proof yet.",
+    "Committed 4.0 is never applied; native T38 gaps parked."
+  ]
+}

@@ -357,6 +357,46 @@ def exact_t38_handoff(levels_pak, edge, scripts_pak=None, persons_pak=None):
             'actor_position': [player.x, player.y]}
 
 
+EXACT_L32_L31_EDGE = (
+    'l3_2', 'tg_exit_l3_1.scr', 'l3_1', 'L3_1_e_L3_2')
+
+
+def exact_l32_l31_handoff(levels_pak, edge, scripts_pak=None,
+                          persons_pak=None):
+    """Validate/stage the packaged L3_2 -> L3_1 exit without mutation."""
+    if not isinstance(edge, LevelExit):
+        raise TypeError('edge must come from the parsed LoadArea graph')
+    actual = (edge.source_level.casefold(), edge.script_name.casefold(),
+              edge.target_level.casefold(), edge.entry)
+    if actual != EXACT_L32_L31_EDGE:
+        raise ValueError('unsupported edge: %r' % (actual,))
+    domain = native_trigger_domain(levels_pak, 'l3_2', 'tg_exit_L3_1.scr')
+    if domain['asset_index'] != 19 or domain['active_pixels'] <= 0:
+        raise ValueError('stale L3_2 exit trigger domain')
+    point = tuple(domain['representative_point'])
+    rect = domain['rectangle']
+    if (point not in domain['active_points']
+            or not (rect[0] < point[0] < rect[0] + rect[2])
+            or not (rect[1] < point[1] < rect[1] + rect[3])):
+        raise ValueError('source point is not a strict-interior active pixel')
+    scene = load_destination_scene(
+        levels_pak, edge, scripts_pak=scripts_pak, persons_pak=persons_pak)
+    entry = scene.entry_point
+    if (entry is None or entry.name != 'L3_1_e_L3_2'
+            or (entry.x, entry.y, entry.direction) != (194, 64, 3)):
+        raise ValueError('destination entry is unavailable or unexpected')
+    from scene_render import PERSON_UNIT, Player
+    player = Player(scene, entry.x * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
+                    entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+    if player.blocked(player.x, player.y):
+        raise ValueError('destination entry is blocked for the supported actor')
+    return {'scene': scene, 'player': player, 'domain': domain,
+            'source_point': list(point), 'entry': {
+                'name': entry.name, 'x': entry.x, 'y': entry.y,
+                'direction': entry.direction},
+            'actor_position': [player.x, player.y]}
+
+
 def active_trigger_anchors(levels_pak, source_level, script_name, point,
                           origin, step, width, height, radius=40):
     """Player-lattice anchors that are also active strict-interior mask pixels.
