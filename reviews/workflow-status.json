@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C374",
+    "reason": "C374 final interval: only static marker callback research; no window-free child retarget proof. Decision requested.",
+    "agent_id": null
+  }
 }

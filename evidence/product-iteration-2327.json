@@ -1,0 +1,11 @@
+{
+  "iteration": 2327,
+  "cycle_id": "RE-C374",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T05:22:00Z",
+  "state_integrity": {"recorded_at_iteration": 2327},
+  "status": "FINAL_INTERVAL_COMPLETE_CONSUMER_PROOF_ABSENT",
+  "outcome": "partial",
+  "summary": "Starts 2325-2327 located and statically verified the production journey_marker_click retarget gate and image_label binding. Updated bridge-recovery skill confirms agent_start is a valid recovery marker, matching the harness repair already applied. No distinct window-free Tk child, A→B retarget, B registration refusal/retry, stale-A rejection or P551 5077/568 proof. PORT_ONLY; review requested at 3/10.",
+  "limits": ["No graphical acceptance, native parity or optimization measurement."]
+}
