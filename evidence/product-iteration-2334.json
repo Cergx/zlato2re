@@ -1,0 +1,11 @@
+{
+  "iteration": 2334,
+  "cycle_id": "RE-C376",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T06:16:00Z",
+  "state_integrity": {"recorded_at_iteration": 2334},
+  "status": "FRESH_RESUME_TK_CHILD_GATE_REFUSED",
+  "outcome": "partial",
+  "observation": "Foreground measured as 'Orca' hwnd 1115264 pid 9880, not a disposable GoldenLand/Tk target. No real-widget Tk child, input, screenshot, fresh-resume 7646 consumption or held-Load proof was produced.",
+  "limits": ["PORT_ONLY; no graphical acceptance, native parity or optimization measurement."]
+}

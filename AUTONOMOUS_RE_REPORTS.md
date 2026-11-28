@@ -22,3 +22,9 @@ RE-C376 r1 reused the already-located production Tk expectations for Commander r
 <!-- re-report {"iteration": 2333, "iteration_id": "Iteration2333", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "01f0ab8d84169486e36eda858fa91529d12fd593e9f3fd3c2c05ab9d89e3f9ce"} -->
 RE-C376 final interval reused Tk [7645,7646] expectation anchors and re-read the updated schema25 codec skill; reply 7646 leaves committed overrides unchanged and terminal distinct-child proof is not graphical acceptance. No distinct window-free real-widget child consumed 7646 through fresh-resume or held Load journey. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2334, "iteration_id": "Iteration2334", "cycle_id": "RE-C376", "started_utc": "2026-11-28T06:13:22.884379+00:00"} -->
+
+<!-- re-report {"iteration": 2334, "iteration_id": "Iteration2334", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "23dc943f8a3669a45242c98dac5ce6055f6ec7aa0d30c68b03cffc031593d983"} -->
+RE-C376 r2 fresh-resume Tk child was not run: foreground measured 'Orca' hwnd 1115264 pid 9880, not a disposable game/Tk target. No real-widget child, input, screenshot, 7646 consumption or held-Load proof. PORT_ONLY.
+<!-- /re-report -->
