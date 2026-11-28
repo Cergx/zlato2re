@@ -91,5 +91,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C376",
+    "reason": "C376 final interval: Tk 7646 expectation research only; no window-free real-widget proof. Decision requested.",
+    "agent_id": null
+  }
 }

@@ -16,3 +16,9 @@ acknowledged before2332.
 <!-- re-report {"iteration": 2332, "iteration_id": "Iteration2332", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "f3620c6c7e2e7c32dae0271cecd92fdafd384ef5f408d287480c92294841a55d"} -->
 RE-C376 r1 reused the already-located production Tk expectations for Commander replies [7645,7646]. No distinct window-free real-widget child consumed reply 7646 through fresh-resume or held Load journey, and no full state retention/duplicate-open proof was produced. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2333, "iteration_id": "Iteration2333", "cycle_id": "RE-C376", "started_utc": "2026-11-28T06:04:11.098870+00:00"} -->
+
+<!-- re-report {"iteration": 2333, "iteration_id": "Iteration2333", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "01f0ab8d84169486e36eda858fa91529d12fd593e9f3fd3c2c05ab9d89e3f9ce"} -->
+RE-C376 final interval reused Tk [7645,7646] expectation anchors and re-read the updated schema25 codec skill; reply 7646 leaves committed overrides unchanged and terminal distinct-child proof is not graphical acceptance. No distinct window-free real-widget child consumed 7646 through fresh-resume or held Load journey. PORT_ONLY.
+<!-- /re-report -->

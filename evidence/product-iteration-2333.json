@@ -1,0 +1,11 @@
+{
+  "iteration": 2333,
+  "cycle_id": "RE-C376",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T06:08:00Z",
+  "state_integrity": {"recorded_at_iteration": 2333},
+  "status": "FINAL_INTERVAL_COMPLETE_TK_7646_UNPROVEN",
+  "outcome": "partial",
+  "summary": "Starts 2332-2333 reused Tk [7645,7646] expectation anchors and re-read the updated schema25 skill, which confirms 7646 leaves committed overrides unchanged and that terminal distinct-child proof is not graphical acceptance. No distinct window-free real-widget child consumed 7646 through fresh-resume or held Load journey. PORT_ONLY; review requested at 2/10.",
+  "limits": ["No graphical acceptance, native parity or optimization measurement."]
+}
