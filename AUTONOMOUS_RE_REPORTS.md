@@ -24,3 +24,9 @@ C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
 <!-- re-report {"iteration": 2396, "iteration_id": "Iteration2396", "cycle_id": "RE-C390", "outcome": "partial", "body_sha256": "88b9644002f20e0bbef8eb9245f1901fec399922c4c48a0b847f12c635306aa2"} -->
 RE-C390 r1 bound the exact P252 stage-40 admission graph with all-node scalar matcher and P251/P569 positive controls: LastAnswer14512 at nodes794/823 chains through GetAmulet40 at809/838 to pass writers813/842. No state seeded or pass earned. One test OK in 0.022s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2397, "iteration_id": "Iteration2397", "cycle_id": "RE-C390", "started_utc": "2026-11-28T16:38:14.127064+00:00"} -->
+
+<!-- re-report {"iteration": 2397, "iteration_id": "Iteration2397", "cycle_id": "RE-C390", "outcome": "partial", "body_sha256": "ab0478cbf3ca78e9fae71762bfcb5ee9724a3fb9a6bd378b9464f15c89974239"} -->
+RE-C390 r2 found no supported ordinary state emitting LastAnswer14512/GetAmulet40. The alternative native route was gated: foreground Orca pid8880 despite idle731.0s; no launch, foregrounding, pointer or input occurred. No state seeded or pass earned. Early review requested per plan. PORT_ONLY.
+<!-- /re-report -->

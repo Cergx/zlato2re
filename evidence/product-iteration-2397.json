@@ -1,0 +1,12 @@
+{
+  "iteration": 2397,
+  "cycle_id": "RE-C390",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T16:44:00Z",
+  "state_integrity": {"recorded_at_iteration": 2397},
+  "status": "NATIVE_PRODUCER_GATED_NO_PASS",
+  "outcome": "partial",
+  "observation": "The exact graph requires LastAnswer14512 and GetAmulet40; ordinary paid2 offers never emit14512/14522/14524 and its committed state has no GetAmulet40. The only alternative producer method is the automated native route, but the desktop gate observed idle731.0s with foreground 'Orca' pid8880, so no native launch, foregrounding, pointer or input was attempted. No state seeded, no pass earned. Early review requested per plan.",
+  "verification": "Read-only Win32 gate probe: idle 731.0s, foreground Orca pid 8880; no effects. Static graph from evidence2396 remains the bound predicate.",
+  "limits": ["PORT_ONLY; native observation not attempted under gate. No stage40/pass producer reproduced."]
+}
