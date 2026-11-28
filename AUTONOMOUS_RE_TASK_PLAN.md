@@ -1,103 +1,89 @@
-<!-- re-plan {"cycle_id":"RE-C375","revision":2,"status":"active","type":"Ordinary producer/reader execution of Commander reply 7646","global_milestone":"G2","baseline_iteration":2327,"review_baseline":2329,"N":2,"latest_review":"reviews/review-RE-C375-r1.md"} -->
-# RE-C375 r2 — Commander reply 7646 through actual ordinary children
+<!-- re-plan {"cycle_id":"RE-C376","revision":1,"status":"active","type":"Production Tk consumer for Commander reply 7646 from schema25","global_milestone":"G5","baseline_iteration":2331,"review_baseline":2331,"N":2,"latest_review":"reviews/review-RE-C375.md"} -->
+# RE-C376 r1 — Commander reply 7646 through production Tk consumers
 
 ## Outcome and accounting
 
-Complete the same Commander alternate-decision outcome through the existing
-ordinary walking terminal. Page7644 offers7645/7646; C337/C369/C370 consume
-7645, while evidence2220 explicitly leaves7646 unexecuted. R2 changes execution
-order, not the target: actual producer/reader children come first and packaged
-branch binding is attached to their observed result in the same start.
+C375 closes PARTIAL at4/10. Its distinct ordinary producer/reader children
+played Commander7646→8390 `[7634,7635]`, retained walker/committed/request state
+and refused duplicate reopen. Packaged-branch binding beyond that observation,
+production graphical consumption and native parity remain unproven.
 
-C375 r1 is superseded, not closed. Its two canonical starts/reports2328–2329
-remain `partial` and count (2/10). Cycle baseline stays2327; r2 review baseline
-is2329; **N2, starts2330–2331 maximum**. This is the final bounded interval:
-review and genuinely close at2331 whether acceptance is complete or partial.
-N is a ceiling, not a quota. No report reset, activation or reporter is allowed.
-Default verifies/applies `reviews/transitions/RE-C375-r1-to-r2.json`, aligns
-STATE, passes live STOP/owner/workflow gates, then runs
-`python tools/re_workflow.py begin --iteration 2330`.
+C376 changes the intended consumer, not the target: exercise the same branch
+through production `input_play` Tk controls from the earned schema25 boundary.
+Baseline/review baseline2331; **N2, starts2332–2333 maximum**. Review and genuinely
+close at2333 whether acceptance is complete or partial. N is a ceiling, not a
+quota. All C375 starts/reports remain archived and count only to C375.
+
+Default verifies/applies `reviews/transitions/RE-C375-to-RE-C376.json`, aligns
+STATE, activates C376, dispatches and acknowledges the one required C375
+reporter, rechecks STOP/owner/workflow gates, then runs
+`python tools/re_workflow.py begin --iteration 2332`.
 
 ## One integrated outcome
 
-1. **Run the ordinary producer first.** Reuse the C368 command route and the
-   existing producer-child pattern in `tests/test_commander_close_checkpoint.py`.
-   Pin paid2 input
+1. **2332 — fresh production graphical reader.** Reuse the C375 ordinary
+   producer and pinned paid2 input
    `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey`
-   at SHA `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`.
-   In one CLI child, earn P251's ordered request pair, close Commander7651,
-   inspect and write the existing schema25 boundary through ordinary `save`.
-   No direct codec call, injected owner/coordinates or hand-built session.
-2. **Run a distinct ordinary reader and bind the reached branch.** In a second
-   CLI child, restore those exact bytes and inspect before opening. Approach and
-   open Commander through ordinary commands; require page7644 with offered
-   `[7645,7646]`, then consume offered7646 once with ordinary `choose 2` through
-   `PlacedTerminalSession.run`. Retain the actual page/close/effects or first
-   unsupported arm, then bind that observed execution to the packaged dialogue
-   branch in the same start. A source-only, fixture-only or detached evaluator
-   finish is forbidden.
-3. **Repair only a reached defect and prove re-entry.** If7646 reaches an
-   unsupported evaluator or consumer arm, implement the smallest source-backed
-   repair and rerun the same producer/reader children. Record the exact authored
-   result, reopen Commander through ordinary commands and verify the resulting
-   state without a second grant, debit, request or unrelated progression delta.
+   SHA `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`.
+   Earn and save schema25 through ordinary commands. In a distinct OS child,
+   invoke production `input_play.main` with real Tk widgets, deterministic
+   mocked mainloop and `--resume-checkpoint` in the l10_1 context. Use the actual
+   `Open / nearest speaker` control and the offered7646 button. Retain PID, argv,
+   command/control sequence, input/output hashes and the source-backed packaged
+   branch joined to observed8390 in the same start.
+2. **2333 — held production Load consumer.** In a distinct window-free child,
+   start an ordinary l10_1 production Journey, put the earned schema25 path in
+   the real path entry and invoke the actual `Load journey` button. Open
+   Commander and invoke7646 through the production reply control. If2332 reaches
+   a defect, repair only that source-backed defect and rerun both entry paths.
+   Reconcile focused regressions/evidence, then review and genuinely close.
+   A detached evaluator, cloned panel, direct codec call or hand-built session
+   is not acceptance.
 
 ## Observable acceptance
 
-- Retain distinct producer/reader PIDs, argv, command streams, output hashes,
-  pinned paid2/schema25 bytes and the source-backed7646 branch record joined to
-  the observed child result.
-- The producer reaches closed post-7651 state with `L06=41`, Colonel1,
-  female1=1, Hero `532×1 + 812×995`, sole P543 `MON_1_0_1=5` and the ordered
-  P251 enable/complete pair. The reader restores that exact boundary before
-  open; page7644 offers `[7645,7646]` and ordinary choice2 consumes7646 once.
-- Full before/after/after-reopen inspections cover Hero owner, P543 ledger,
-  ordered requests, `L06`, female1, Colonel, every unrelated scalar,
-  walker/entry/origin, page/publication and last reply. Fields remain equal
-  unless the bound branch explicitly changes them; every changed field is
-  enumerated and source-backed. Reopen shows the exact post-branch state and
-  no duplicate effect.
-- A reached unsupported arm is retained as the concrete defect before repair.
-  The repaired run repeats the same ordinary children and proves the authored
-  result plus reopen/no duplicate progression.
-- Focused directly affected checks cover the Commander checkpoint producer,
-  ordinary placed-terminal reply consumer and palace/walk caller. The broad
-  Tk file, aggregate suite, native runtime and desktop are not acceptance.
-- This is calculated PORT_ONLY ordinary-terminal evidence. It is not Tk,
-  OS-pointer, screenshot/visual, native/captured admission or parity proof.
-
-## Dependent work and checkpoints
-
-- **2330:** run the distinct ordinary producer and reader through `choose 2`;
-  retain the actual7646 result or first reached unsupported arm and bind the
-  packaged branch to that execution. Do not end at expectations, source anchors
-  or a detached call.
-- **2331:** repair only a defect reached by that route, rerun the same children,
-  prove reopen/no duplicate progression, reconcile focused regressions/evidence,
-  then review and genuinely close. If2330 meets all acceptance, review may occur
-  early. No new schema, source census, generic VM expansion or renamed
-  continuation.
+- Retain distinct producer/graphical-child PIDs and argv, the pinned paid2 and
+  earned schema25 bytes/hashes, actual production control invocations, and the
+  packaged branch record joined to the observed8390 result.
+- Both production paths restore `(2454,1186)` before open, reach page7644 with
+  `[7645,7646]`, invoke7646 once and reach page8390 with `[7634,7635]` and
+  `last_reply=7646`.
+- Full before/after/after-refusal inspections preserve Hero `532×1 + 812×995`,
+  sole P543 `MON_1_0_1=5`, the ordered P251 enable/complete pair,
+  `COMMANDER_COMMITTED`, walker/entry/origin, every unrelated scalar,
+  publication and requests. No grant, debit, request or unrelated progression
+  delta is allowed.
+- A duplicate `Open / nearest speaker` while8390 is open is refused with exact
+  state preservation. The held Load path leaves the source bytes/path unchanged
+  and reaches the same post-branch state without a second effect.
+- Focused directly affected checks cover the C375 checkpoint child, production
+  schema25 terminal/load paths, the new Tk consumer and palace/walk caller. The
+  broad Tk file, aggregate suite, desktop and native runtime are not acceptance.
+- This is production-widget PORT_ONLY evidence only: real Tk widgets with a
+  mocked mainloop, no OS pointer, foreground, screenshot/visual, native/captured
+  admission or parity claim.
 
 ## Necessary reuse and boundaries
 
-Reuse `tests/test_palace_walk.py`, `tests/test_commander_close_checkpoint.py`,
+Reuse `tests/c365_panel_roundtrip_child.py`'s window-free real-widget child
+pattern, `tests/test_commander_close_checkpoint.py`'s ordinary producer,
+`replay/input_play.py`'s production fresh/held schema25 branches,
 `replay/placed_terminal.py`, `replay/placed_checkpoint.py` schema25 and the
-existing paid2/C368 inputs. Do not reopen C374's Tk marker retarget, C373's
-Journey Load transaction, C371 native-fixture admission, C362 Journal/child-text
-work or C352/C363/C364 P55 research.
+existing paid2/C368 inputs. Do not reopen C374's marker retarget, C373's complete
+Load rollback, C371 native-fixture admission, C362 Journal/child text or
+C352/C363/C364 P55 research.
 
-No Tk/desktop, native GoldenLand launch/debugger, native save parity, OS pointer
-input, screenshot/visual claim, new checkpoint schema, installed quest/Diary,
-commerce, Vega, whole-world restore or optimization claim. Protected roots stay
-immutable. Default may repair local harness issues within this outcome without
-review. Early review only for achieved outcome, materially invalidated
-route/scope, necessary protected-file change, repeated equivalent failures
-without a useful in-plan alternative, or immediate safety stop. User assistance
-is not required.
+No new checkpoint schema, graphical Save writer claim, Tk/desktop pointer,
+screenshot/visual proof, native GoldenLand launch/debugger, native save parity,
+installed quest/Diary, commerce, Vega, whole-world restore, generic VM expansion
+or optimization claim. Protected roots stay immutable. Default may repair local
+harness issues within this outcome without review. Early review only for achieved
+outcome, materially invalidated route/scope, necessary protected-file change,
+repeated equivalent failures without a useful in-plan alternative, or immediate
+safety stop. User assistance is not required.
 
-At2331, close `completed` only if the source-bound7646 branch, distinct ordinary
-producer/reader execution, exact authored result, full state retention and
-no-duplicate reopen are all observed; otherwise close `partial` with the exact
-reached behavior. G2 remains PARTIAL.
+At2333, close `completed` only if both production entry paths, source-bound8390,
+full state retention and duplicate-open refusal are observed; otherwise close
+`partial` with the exact reached behavior. G5 remains PARTIAL.
 
-Latest review: `reviews/review-RE-C375-r1.md`.
+Latest review: `reviews/review-RE-C375.md`.
