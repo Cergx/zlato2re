@@ -1,0 +1,11 @@
+{
+  "iteration": 2388,
+  "cycle_id": "RE-C388",
+  "recorded_utc": "2026-11-28T14:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2388},
+  "status": "FOCUSED_PALACE_DIALOGUE_REGRESSION_PASS",
+  "outcome": "partial",
+  "observation": "No reached product defect; no product code changed. Focused regression covered both P253 successor tests and the existing palace forward-dialogue-reverse consumer. All three passed. P253 16087 grants only king_guard_povtor; 16085 no-state close retained all other state.",
+  "verification": "python -m unittest tests.test_c388_p253_successor tests.test_palace_walk.TestPalaceWalk.test_palace_forward_dialogue_reverse -v: 3 tests OK in 16.190s.",
+  "limits": ["PORT_ONLY; N3 interval complete, review due."]
+}

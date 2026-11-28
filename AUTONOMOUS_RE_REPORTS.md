@@ -24,3 +24,9 @@ RE-C388 r1 bound the P253 packaged scen1 dialogue and executed page16082's emitt
 <!-- re-report {"iteration": 2387, "iteration_id": "Iteration2387", "cycle_id": "RE-C388", "outcome": "partial", "body_sha256": "dd22cc2d01979954c52350831387a3af4c0871ff176948df3415ed24254b8f01"} -->
 RE-C388 r2 consumed the second emitted P253 page16082 successor: 16085 reached page16091 [1012], and 1012 closed without a page. No committed, owner, ledger, request, party or Diary delta; only the closing identity person_id retirement. Both successor paths now have ordinary CLI child proof. Two tests OK in 10.935s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2388, "iteration_id": "Iteration2388", "cycle_id": "RE-C388", "started_utc": "2026-11-28T14:47:53.062601+00:00"} -->
+
+<!-- re-report {"iteration": 2388, "iteration_id": "Iteration2388", "cycle_id": "RE-C388", "outcome": "partial", "body_sha256": "95cededd8199c6a33362b1e7b76c047a56c69df508c53e72c36b2ac840bfe4ac"} -->
+RE-C388 r3 regression: both P253 ordinary CLI successor tests and the existing palace forward-dialogue-reverse consumer passed together (3 tests, 16.190s). No product defect reached; review requested. PORT_ONLY.
+<!-- /re-report -->
