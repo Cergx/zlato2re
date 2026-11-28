@@ -1,0 +1,11 @@
+{
+  "iteration": 2413,
+  "cycle_id": "RE-C397",
+  "recorded_utc": "2026-11-28T19:37:00Z",
+  "state_integrity": {"recorded_at_iteration": 2413},
+  "status": "PROVIDER_ACTOR_GATE_UNPROVEN",
+  "outcome": "partial",
+  "observation": "Pinned packaged L3_2_e_L3_1 entry (24,154,7) and four additional native evidence hashes (845/846/861/962). Retained chain: WD_LoadArea stages entry key at Server +0x5f58; FUN_14035368 reads the same key and is vtable +0x08 at 0x14092EA8; provider global 0x0046D830. Evidence962 explicitly says transition/finalizer analysis does not directly show the +0x08 method call. No raw-byte proof of map-completion provider +0x08 invocation or controlled Client Player join; first missing predicate persists.",
+  "verification": "python -m unittest tests.test_c397_native_admission -v: 1 test OK0.134s.",
+  "limits": ["PORT_ONLY; no exact native actor handoff, so no production p344 page/reply claim."]
+}

@@ -14,16 +14,21 @@ from automation.host_paths import resolve_host_path  # noqa: E402
 from lvl_reader import load_level  # noqa: E402
 from pak_reader import Pak  # noqa: E402
 from tdsc_reader import read_tdsc  # noqa: E402
+from travel import entry_point
 
 EVIDENCE = {
     'evidence/native-client-tdsc-consumers-20260916.json':
         'e4574694945d7ca912fd1893a5067d87df5e9da2921443aa324b527e7b5e97f0',
-    'evidence/product-iteration-784.json':
-        '7fd52324e03ccdc280aefb90cd43fcbc0caa2e8d1f5dfb9b2814c699c5c6d3af',
-    'evidence/product-iteration-1932.json':
-        'e73ddc688bf5d4701bf746ce40525323ec6a463426eb5e35baff9717bd991d2b',
-}
+    'evidence/product-iteration-845.json':
+        'd06bb7bcc3f5c2b29496d455069cfb71498b4dace3a462f1a23692220478b150',
+    'evidence/product-iteration-846.json':
+        'b89e905c0fb90377086fa6bbe352bbbf47e8775d62ded875f4b2955e96cfef4d',
+    'evidence/product-iteration-861.json':
+        'bf12b79a670de01468dc00a79284a980fbf49dac9a0ad1320336e528a78477fa',
+    'evidence/product-iteration-962.json':
+        '4035431b5954644352dce569a1bace9f1e47ef4a4fded4612dbbb22a6e832f31',
 
+}
 
 def sha(path):
     with open(os.path.join(ROOT, path), 'rb') as stream:
@@ -63,7 +68,14 @@ class TestC397NativeAdmission(unittest.TestCase):
         self.assertIn('map %s', json.dumps(dispatch))
         gap = load_json('evidence/product-iteration-1932.json')
         self.assertIn('unproven', json.dumps(gap))
-
+        provider = load_json('evidence/product-iteration-962.json')
+        self.assertIn('0x0046D830', json.dumps(provider))
+        self.assertIn('FUN_14035368', json.dumps(provider))
+        self.assertIn('does not directly show this method call',
+                      json.dumps(provider))
+        entry = entry_point(levels, 'l3_2', 'L3_2_e_L3_1')
+        self.assertEqual((entry.name, entry.x, entry.y, entry.direction),
+                         ('L3_2_e_L3_1', 24, 154, 7))
         # The first missing link is retained explicitly: no evidence joins this
         # trigger's Client receiver to L3_2 player landing/entry adjustment.
         self.assertEqual(receiver['limits'][-1],
