@@ -1,0 +1,12 @@
+{
+  "iteration": 2337,
+  "cycle_id": "RE-C377",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T06:39:00Z",
+  "state_integrity": {"recorded_at_iteration": 2337},
+  "status": "COMMANDER_8390_FULL_STATE_AUDIT",
+  "outcome": "partial",
+  "observation": "Extended the distinct-child 8390 continuation test with exact owner-item effects and full-state audit. Both 7634 and 7635 grant one SWR_1_02_ (reference 532, 1->2) while MON_1_0_1 stays 995; script_owners, party, party_result, calculated_diary and diary rows are unchanged. Unoffered reply 9 preserves the same owner items and all prior state.",
+  "verification": "python -m unittest tests.test_commander_close_checkpoint.TestCommanderCloseCheckpoint.test_c377_ordinary_8390_continuations_and_unoffered_refusal -v: 1 test OK in 13.784s.",
+  "limits": ["PORT_ONLY observed effect; packaged script writer binding, graphical/native parity and optimization remain unproven."]
+}

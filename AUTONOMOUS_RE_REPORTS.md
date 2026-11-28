@@ -16,3 +16,9 @@ acknowledged before2336.
 <!-- re-report {"iteration": 2336, "iteration_id": "Iteration2336", "cycle_id": "RE-C377", "outcome": "partial", "body_sha256": "1a7eea1abe2d610216cb03f9f09253c1e1c5cf1237dc0a2717e742c4fc802e91"} -->
 RE-C377 r1 added a distinct-child ordinary-terminal test playing Commander 8390 continuations 7634→10433 and 7635→7648 from earned schema25 bytes, with exact walker/committed/request retention and refused unoffered reply. Focused test OK in 13.848s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2337, "iteration_id": "Iteration2337", "cycle_id": "RE-C377", "started_utc": "2026-11-28T06:30:45.442751+00:00"} -->
+
+<!-- re-report {"iteration": 2337, "iteration_id": "Iteration2337", "cycle_id": "RE-C377", "outcome": "partial", "body_sha256": "ce7b571d618395c2638b4bf0d727df8d58cb1d828ec9467306a6869b7e2798ce"} -->
+RE-C377 r2 extended the distinct-child 8390 continuation test with exact owner effects: both 7634 and 7635 grant SWR_1_02_ (532) 1->2 while MON_1_0_1 stays 995; script owners, party and diary state unchanged; unoffered reply refusal preserves all state. Focused test OK 13.784s. PORT_ONLY.
+<!-- /re-report -->

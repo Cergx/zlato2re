@@ -302,6 +302,13 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
                                  list(pc.PALACE_CAVE_REQUESTS))
                 self.assertEqual((final['walker']['x'], final['walker']['y']),
                                  (2454, 1186))
+                self.assertEqual(
+                    [(item['item_reference'], item['amount'])
+                     for item in final['current_owner']['items']],
+                    [(812, 995), (532, 2)])
+                for key in ('script_owners', 'party', 'party_result',
+                            'calculated_diary', 'calculated_diary_rows'):
+                    self.assertEqual(final[key], rows[0][key])
 
                 refused = subprocess.run(
                     [sys.executable, '-m', 'replay.placed_terminal',
@@ -322,6 +329,11 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
                 self.assertEqual(refused_rows[-1]['quest_requests'],
                                  list(pc.PALACE_CAVE_REQUESTS))
 
+
+                self.assertEqual(
+                    [(item['item_reference'], item['amount'])
+                     for item in refused_rows[-1]['current_owner']['items']],
+                    [(812, 995), (532, 2)])
 
 if __name__ == '__main__':
     unittest.main()
