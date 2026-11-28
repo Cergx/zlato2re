@@ -35,3 +35,9 @@ RE-C396 r1 bound one source-backed current-area L3_2 producer from configured sl
 <!-- re-report {"iteration": 2410, "iteration_id": "Iteration2410", "cycle_id": "RE-C396", "outcome": "partial", "body_sha256": "eb259739550ea549013bf3a0b2015b785df789f91b43dad66dd4293a0e017078"} -->
 RE-C396 r2 parameterized placed-dialogue open/reply by validated current-area input bundle: exact T38 L3_2 installation admits slot3 inputs, RL_5 keeps its own path, all other contexts refuse before mutation. Stale L3_1 seed/text was not consumed. Widget regression tests passed individually. PORT_ONLY; authored page/reply acceptance remains.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2411, "iteration_id": "Iteration2411", "cycle_id": "RE-C396", "started_utc": "2026-11-28T19:00:29.941586+00:00"} -->
+
+<!-- re-report {"iteration": 2411, "iteration_id": "Iteration2411", "cycle_id": "RE-C396", "outcome": "partial", "body_sha256": "9d65f0af8a901f063e211519c78cbe288ca7547caf0ee7e2db49080757626fbb"} -->
+RE-C396 r3: source-pinned L3_2 producer and current-area caller retained, but production widget did not reach p344 within interaction radius, so authored page16871/reply2803 was not published in the real consumer. No state was synthesized or borrowed from RL_5. Focused widget tests OK individually; close PARTIAL at that predicate. PORT_ONLY.
+<!-- /re-report -->

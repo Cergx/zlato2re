@@ -1,0 +1,11 @@
+{
+  "iteration": 2411,
+  "cycle_id": "RE-C396",
+  "recorded_utc": "2026-11-28T19:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2411},
+  "status": "AUTHORED_PAGE_REPLY_UNOBSERVED_IN_PRODUCTION_WIDGET",
+  "outcome": "partial",
+  "observation": "Current-area dialogue caller is installed and refuses RL_5 borrowing, but no production-widget path reached the pinned p344 within the six-cell interaction radius. Attempted packaged outside-to-placement approach reached a different seed and blocked-walk stepping did not reach p344. No authored page16871/reply2803 was published by the real widget; producer remains source-bound only. Stale/missing-input exact-equality provenance also remains incomplete.",
+  "verification": "python -m py_compile replay/input_play.py; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context and tests.test_c393_viewer_handoff separately: 1 OK4.918s and 1 OK3.084s; tests.test_c396_l3_2_producer 1 OK1.259s.",
+  "limits": ["PORT_ONLY; close PARTIAL at authored page/reply predicate."]
+}
