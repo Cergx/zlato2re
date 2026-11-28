@@ -205,6 +205,61 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
         self.assertEqual(session.quest_requests, before[4])
         self.assertEqual(session.last_reply, 7645)
 
+    def test_c375_ordinary_7646_producer_and_distinct_reader(self):
+        import subprocess
+        import tempfile
+
+        output_dir = os.path.join(ROOT, 'runs', 'iteration2330-c375')
+        os.makedirs(output_dir, exist_ok=True)
+        target = os.path.join(tempfile.mkdtemp(dir=output_dir),
+                              'earned.journey')
+        producer = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', PAID_PATH],
+            cwd=ROOT,
+            input='\n'.join(COMMANDS + ['save ' + target, 'quit']) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(producer.returncode, 0, producer.stderr)
+        self.assertIn('Saved %d bytes to %s' % (os.path.getsize(target),
+                                               target), producer.stdout)
+        with open(target, 'rb') as handle:
+            payload = handle.read()
+        self.assertEqual(pc.document_profile(payload),
+                         pc.COMMANDER_CLOSE_PROFILE)
+
+        reader = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', target],
+            cwd=ROOT,
+            input='inspect\ngo L10.P540_Turbernian_Commander\nopen\n'
+                  'choose 2\nopen\ninspect\nquit\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(reader.returncode, 0, reader.stderr)
+        allowed = 'Refused: a page is already open; state unchanged.'
+        self.assertNotIn('Refused:',
+                         reader.stdout.replace(allowed, ''))
+        self.assertIn('Choice 2 -> reply 7646.', reader.stdout)
+        self.assertIn('Page 8390 (L10.P540_Turbernian_Commander)',
+                      reader.stdout)
+        rows = [json.loads(line[line.index('{"identity"'):])
+                for line in reader.stdout.splitlines()
+                if '{"identity"' in line]
+        self.assertTrue(rows)
+        first, last = rows[0], rows[-1]
+        self.assertEqual((first['walker']['x'], first['walker']['y']),
+                         (2454, 1186))
+        self.assertEqual((last['walker']['x'], last['walker']['y']),
+                         (2454, 1186))
+        self.assertEqual(first['committed_overrides'],
+                         dict(pc.COMMANDER_COMMITTED))
+        self.assertEqual(last['committed_overrides'],
+                         dict(pc.COMMANDER_COMMITTED))
+        self.assertEqual(last['quest_requests'],
+                         list(pc.PALACE_CAVE_REQUESTS))
+        self.assertEqual(last['last_reply'], 7646)
+        self.assertEqual(last['page'], 8390)
+        self.assertEqual(last['replies'], [7634, 7635])
+
 
 if __name__ == '__main__':
     unittest.main()

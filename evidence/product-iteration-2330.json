@@ -1,0 +1,12 @@
+{
+  "iteration": 2330,
+  "cycle_id": "RE-C375",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T05:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2330},
+  "status": "COMMANDER_7646_DISTINCT_CHILD_PROOF",
+  "outcome": "partial",
+  "observation": "Added tests.test_commander_close_checkpoint.TestCommanderCloseCheckpoint.test_c375_ordinary_7646_producer_and_distinct_reader. An ordinary walking-terminal producer earned and saved schema25; a distinct ordinary reader chose reply 7646 at page 7644, observed page 8390 with replies [7634,7635], retained walker (2454,1186), committed overrides L06=41/L12=1/L13=1, and ordered P251 requests. Reopening while page 8390 was open was refused with exact state preservation; no duplicate progression.",
+  "verification": "python -m unittest tests.test_commander_close_checkpoint.TestCommanderCloseCheckpoint.test_c375_ordinary_7646_producer_and_distinct_reader -v: 1 test OK in 7.589s.",
+  "limits": ["PORT_ONLY terminal child proof; no native/graphical parity or optimization measurement."]
+}

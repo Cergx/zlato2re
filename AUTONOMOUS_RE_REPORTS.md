@@ -20,3 +20,9 @@ RE-C375 r1 located existing Tk expectations that Commander view offers replies [
 <!-- re-report {"iteration": 2329, "iteration_id": "Iteration2329", "cycle_id": "RE-C375", "outcome": "partial", "body_sha256": "5532d5b936992403c22113d14b9a26c67daa764a45050cf4244d8544cff6f630"} -->
 RE-C375 final interval located existing Tk expectations that Commander offers replies [7645,7646] and re-read the updated bridge-recovery skill; no distinct producer/reader child played 7646 and no state-retention proof was produced. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2330, "iteration_id": "Iteration2330", "cycle_id": "RE-C375", "started_utc": "2026-11-28T05:49:33.045375+00:00"} -->
+
+<!-- re-report {"iteration": 2330, "iteration_id": "Iteration2330", "cycle_id": "RE-C375", "outcome": "partial", "body_sha256": "5e4b71ec4ac4ac2bdf87a0943a8d122e0ef43308f20868c071c8f4225de2ee40"} -->
+RE-C375 r2 added a distinct-child ordinary walking-terminal test: producer earned schema25, reader chose Commander reply 7646, reached page 8390 with replies [7634,7635], preserved walker/committed/request state, and refused duplicate reopen while the page was open. Focused test OK in 7.589s. PORT_ONLY.
+<!-- /re-report -->
