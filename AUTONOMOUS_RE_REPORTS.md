@@ -18,3 +18,9 @@ C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
 <!-- re-report {"iteration": 2386, "iteration_id": "Iteration2386", "cycle_id": "RE-C388", "outcome": "partial", "body_sha256": "0cd4ddecbfe7d31a5448ae7da62a25e569744e05a127b3fabceae8a474ebc0d9"} -->
 RE-C388 r1 bound the P253 packaged scen1 dialogue and executed page16082's emitted successor 16087 through distinct ordinary --walk --resume-checkpoint paid2 CLI children. It closed the conversation with the source-predicted king_guard_povtor 0->1 and no unrelated state change; a wrong ordinal refusal preserved state. One test OK in 7.313s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2387, "iteration_id": "Iteration2387", "cycle_id": "RE-C388", "started_utc": "2026-11-28T14:45:28.737552+00:00"} -->
+
+<!-- re-report {"iteration": 2387, "iteration_id": "Iteration2387", "cycle_id": "RE-C388", "outcome": "partial", "body_sha256": "dd22cc2d01979954c52350831387a3af4c0871ff176948df3415ed24254b8f01"} -->
+RE-C388 r2 consumed the second emitted P253 page16082 successor: 16085 reached page16091 [1012], and 1012 closed without a page. No committed, owner, ledger, request, party or Diary delta; only the closing identity person_id retirement. Both successor paths now have ordinary CLI child proof. Two tests OK in 10.935s. PORT_ONLY.
+<!-- /re-report -->

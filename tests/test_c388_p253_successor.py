@@ -146,6 +146,51 @@ class TestC388P253Successor(unittest.TestCase):
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
 
+    def test_c388_16085_page16091_and_1012_close(self):
+        out_dir = os.path.join(_acquisition(), 'c388-p253')
+        os.makedirs(out_dir, exist_ok=True)
+        data = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        scripts = Pak(os.path.join(data, 'scripts.pak'))
+        nodes = read_cs(scripts.read(MEMBER))['nodes']
+        values = [node.f64 for node in nodes if node.f64 is not None]
+        for needle in (16085.0, 16091.0, 1012.0):
+            self.assertIn(needle, values)
+
+        commands = PRELUDE + ['choose 1', 'inspect', 'choose 1',
+                              'inspect', 'quit']
+        child = run_child(out_dir, '16091-consequence', commands)
+        self.assertEqual(child['returncode'], 0, child['stderr'])
+        self.assertIn('Choice 1 -> reply 16085.', child['stdout'])
+        self.assertIn('Page 16091 (L10_2_1.P253_Kings_Guard1)',
+                      child['stdout'])
+        self.assertIn('Replies: 1012', child['stdout'])
+        self.assertIn('Choice 1 -> reply 1012.', child['stdout'])
+        self.assertIn('Closed without a page (closed_without_page); '
+                      'the shared delivery is retired.', child['stdout'])
+        pair = states(child['stdout'])
+        self.assertEqual(len(pair), 2)
+        before, after = pair
+        self.assertEqual(after['committed_overrides'],
+                         before['committed_overrides'])
+        for key in ('checkpoint_identity', 'walker', 'current_owner',
+                    'quest_requests', 'script_owners', 'party',
+                    'party_result', 'calculated_diary',
+                    'calculated_diary_rows'):
+            self.assertEqual(after[key], before[key], key)
+        expected_identity = dict(before['identity'])
+        expected_identity['person_id'] = None
+        self.assertEqual(after['identity'], expected_identity)
+        manifest = {'pid': child['pid'], 'commands': commands,
+                    'stdout_sha256': hashlib.sha256(
+                        child['stdout'].encode('utf-8')).hexdigest(),
+                    'stderr_sha256': hashlib.sha256(
+                        child['stderr'].encode('utf-8')).hexdigest(),
+                    'states': {'before': before, 'after': after},
+                    'packaged_nodes': len(nodes)}
+        with open(os.path.join(out_dir, '16091-consequence.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
 
 def _acquisition():
     from tests.test_tk_journey_panel import _acquisition as acquire

@@ -1,0 +1,11 @@
+{
+  "iteration": 2387,
+  "cycle_id": "RE-C388",
+  "recorded_utc": "2026-11-28T14:52:00Z",
+  "state_integrity": {"recorded_at_iteration": 2387},
+  "status": "FIRST_AUTHORED_CONSEQUENCE_CONSUMED",
+  "outcome": "partial",
+  "observation": "Second emitted 16082 successor 16085 was executed through a distinct ordinary CLI child: it reached page16091 [1012], and reply1012 closed without a page. No committed, owner, ledger, request, party or Diary delta; only the identity person_id retired on close. Packaged nodes for 16085/16091/1012 are bound with positive controls.",
+  "verification": "python -m unittest tests.test_c388_p253_successor -v: 2 tests OK in 10.935s.",
+  "limits": ["PORT_ONLY; 16085 is a no-state authored close, not a grant. No native/GUI parity or optimization."]
+}
