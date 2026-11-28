@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C392",
+  "active_cycle": "RE-C393",
   "last_transition": {
-    "id": "RE-C392-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C392-r1-to-r2.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C392-to-RE-C393",
+    "receipt": "reviews/transitions/RE-C392-to-RE-C393.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -19,16 +17,23 @@
   ],
   "last_review": {
     "cycle_id": "RE-C392",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C392-r1.md",
-    "receipt": "reviews/transitions/RE-C392-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C392/revision-r1-to-r2.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C392-r2.md",
+    "receipt": "reviews/transitions/RE-C392-to-RE-C393.json",
+    "disposition": "reviews/archive/RE-C392/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261128T173255Z-24e61bf6",
-    "decision": "revise_approach"
+    "agent_id": "20261128T174114Z-af7b19ad",
+    "decision": "close_partial"
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C392",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C392-to-RE-C393.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C385",
