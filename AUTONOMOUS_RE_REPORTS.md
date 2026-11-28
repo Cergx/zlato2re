@@ -74,3 +74,11 @@ RE-C369 r3 closes the N interval. A manual ordinary CLI probe confirmed that a r
 
 PORT_ONLY terminal; review at N.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2294, "iteration_id": "Iteration2294", "cycle_id": "RE-C369", "started_utc": "2026-11-28T00:09:46.952051+00:00"} -->
+
+<!-- re-report {"iteration": 2294, "iteration_id": "Iteration2294", "cycle_id": "RE-C369", "outcome": "partial", "body_sha256": "0d0d9c9c812a8f49ba2611997d69f8a1f691f30e3301132c54ea35f4719b68ee"} -->
+RE-C369 r4 added a shared Restart join to schema25: encode and decode both require origin.start and walker.start to equal (2400,1125). Reordered P251 requests and a mismatched origin start are refused on decode; the ordinary earned Save/fresh resume/7644→7645 continuation remains intact. Four focused tests OK in 24.985s.
+
+Full P251/return-script source fingerprint expansion and a deterministic held refusal/retry regression remain unimplemented. PORT_ONLY terminal; final review at 10/10.
+<!-- /re-report -->

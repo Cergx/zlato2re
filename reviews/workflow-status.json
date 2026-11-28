@@ -100,5 +100,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C369",
+    "reason": "C369 final start 2294 complete at 10/10: schema25 Restart join and refusal checks verified; remaining source-fingerprint and deterministic held regression gaps. Review and close requested.",
+    "agent_id": null
+  }
 }

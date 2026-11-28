@@ -1,0 +1,14 @@
+{
+  "iteration": 2294,
+  "cycle_id": "RE-C369",
+  "revision": 4,
+  "recorded_utc": "2026-11-29T00:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2294},
+  "status": "IMPLEMENTED_RESTART_JOIN",
+  "outcome": "partial",
+  "implementation": {
+    "product": "Schema25 encode/decode now require origin.start and walker.start to equal the earned Restart (2400,1125) in addition to the exact off-lattice walker and ordered P251 requests. Mismatched origin start and reordered requests are both refused on decode. The ordinary earned Save/fresh resume/7644→7645 continuation remains intact.",
+    "tests": "Codec refusal test extended for mismatched Restart; with the closest C368 CLI consumer, 4 tests OK in 24.985s."
+  },
+  "limits": ["PORT_ONLY; full P251/return-script source fingerprint expansion and deterministic held refusal/retry regression not retained. No native parity or optimization claim. Final review at 10/10."]
+}

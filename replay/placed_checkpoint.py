@@ -3986,6 +3986,12 @@ def encode_commander_close_checkpoint(
         raise PlacedCheckpointError('committed overrides must be an object')
     block, request_block, script_owners = commander_close_state(
         committed, owner, script_owners, requests)
+    origin_block = _commander_close_origin_block(origin)
+    walker_block = _commander_close_walker_block(walker)
+    if (origin_block.get('start') != COMMANDER_CLOSE_WALKER['start']
+            or walker_block['start'] != COMMANDER_CLOSE_WALKER['start']):
+        raise PlacedCheckpointError(
+            'commander close origin and walker must share the earned Restart')
     document = {
         'schema': COMMANDER_CLOSE_SCHEMA,
         'profile': COMMANDER_CLOSE_PROFILE,
@@ -4037,7 +4043,12 @@ def decode_commander_close_checkpoint(
     if document['identity'] != _commander_close_identity_block(expected_identity):
         raise PlacedCheckpointError(
             'commander close identity does not match the earned capital entry')
-    _commander_close_origin_block(document['origin'])
+    origin = _commander_close_origin_block(document['origin'])
+    walker = _commander_close_walker_block(document['walker'])
+    if (origin.get('start') != COMMANDER_CLOSE_WALKER['start']
+            or walker['start'] != COMMANDER_CLOSE_WALKER['start']):
+        raise PlacedCheckpointError(
+            'commander close origin and walker must share the earned Restart')
     if document['evaluation_sha256'] != _digest(evaluation_digest):
         raise PlacedCheckpointError(
             'commander close evaluation snapshot does not match packaged grants')
