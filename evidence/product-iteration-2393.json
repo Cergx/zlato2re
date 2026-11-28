@@ -1,0 +1,12 @@
+{
+  "iteration": 2393,
+  "cycle_id": "RE-C389",
+  "revision": 4,
+  "recorded_utc": "2026-11-28T15:58:00Z",
+  "state_integrity": {"recorded_at_iteration": 2393},
+  "status": "P252_EMITTED_REPLAYS_PLAYED_NO_PASS",
+  "outcome": "partial",
+  "observation": "Ordinary paid2 CLI child reached P252, emitted page14529 [14530,12933], selected live reply12933 which committed Sekretarsha_povtor=1 and closed; reopening emitted page14532 [13113]. No QST_1_0_78 pass appeared. Earlier reviewer corrected the stage40 writer census: P252 tag50 nodes808/837 write40.0 on LastAnswer14512 branches before pass writers. That branch was not emitted by the live paid2 path; no state was seeded.",
+  "verification": "python -m unittest tests.test_c389_pass_producer -v: 1 test OK in 4.066s.",
+  "limits": ["PORT_ONLY; pass branch still unearned; first missing predicate is an emitted path to LastAnswer14512/stage40."]
+}

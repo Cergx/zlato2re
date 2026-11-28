@@ -43,3 +43,7 @@ RE-C389 r3 found no packaged CScript writer for GetAmulet stage40; the only ordi
 <!-- /re-report -->
 
 <!-- re-start {"iteration": 2393, "iteration_id": "Iteration2393", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:49:25.267835+00:00"} -->
+
+<!-- re-report {"iteration": 2393, "iteration_id": "Iteration2393", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "2bcd410bc962cf179f3a7718451091003b0a20d7891f9d19e39ffe4963cd7a82"} -->
+RE-C389 r4 played the live P252 emitted replies from the ordinary paid2 child: page14529 [14530,12933], reply12933 committed Sekretarsha_povtor=1, reopen emitted page14532 [13113]. No pass appeared and no state was seeded. One test OK in 4.066s. PORT_ONLY.
+<!-- /re-report -->

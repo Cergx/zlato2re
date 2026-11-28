@@ -60,7 +60,8 @@ class TestC389PassProducer(unittest.TestCase):
         commands = ['go L10_2_1.P252_Canceler',
                     'travel l10_2 tg_exit_L10_2.scr',
                     'exit-select tg_exit_L10_2_1.scr 426 472',
-                    'go L10_2_1.P252_Canceler', 'open', 'quit']
+                    'go L10_2_1.P252_Canceler', 'open', 'choose 2', 'open',
+                    'inspect', 'quit']
         run = subprocess.run(
             [sys.executable, '-m', 'replay.placed_terminal', '--walk',
              '--resume-checkpoint', os.path.join(ROOT, PAID)],
@@ -75,6 +76,11 @@ class TestC389PassProducer(unittest.TestCase):
                       run.stdout)
         self.assertIn('Page 14529 (L10_2_1.P252_Canceler)', run.stdout)
         self.assertIn('Replies: 14530, 12933', run.stdout)
+        self.assertIn('Closed the conversation; committed '
+                      'Sekretarsha_povtor=1.', run.stdout)
+        self.assertIn('Page 14532 (L10_2_1.P252_Canceler)', run.stdout)
+        self.assertIn('Replies: 13113', run.stdout)
+        self.assertNotIn('QST_1_0_78', run.stdout)
         out_dir = os.path.join(_acquisition(), 'c389-pass-producer')
         os.makedirs(out_dir, exist_ok=True)
         for label, text in (('stdout', run.stdout), ('stderr', run.stderr)):
