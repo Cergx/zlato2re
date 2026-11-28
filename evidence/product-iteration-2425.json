@@ -1,0 +1,17 @@
+{
+  "iteration": 2425,
+  "cycle_id": "RE-C401",
+  "recorded_utc": "2026-11-28T22:30:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 2425
+  },
+  "status": "C401_TRAVEL_CLOSED_DIALOGUE_GUARD",
+  "outcome": "partial",
+  "observation": "run_port_only_scene_switch now refuses before any mutation when placed_view is a non-close page, naming that the current placed dialogue must be closed. The existing C401 production route still passes through page/refusal/retry/reply/re-entry and exit adoption after close. Destination context reads after scene assignment and a direct same-widget open-page test remain incomplete.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK14.393s.",
+  "limits": [
+    "Open-page guard is source-level and not yet exercised by an enabled widget.",
+    "Destination context staging before scene assignment remains incomplete.",
+    "PORT_ONLY; native parity parked."
+  ]
+}

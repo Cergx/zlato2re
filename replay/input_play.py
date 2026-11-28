@@ -4586,6 +4586,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 or state['walking'] or state['inventory_visible']
                 or not presentation.closed):
             return
+        placed = state.get('placed_view')
+        if placed is not None and placed.get('kind') != 'placed_close':
+            state['travel_status'] = (
+                'PORT_ONLY refusal: close the current placed dialogue before travel')
+            viewport_status_label.configure(text=state['travel_status'])
+            refresh()
+            return
         if any(state[name] is not None for name in (
                 'global_map_window', 'trade_window', 'save_window',
                 'save_scene_window', 'spell_window',
