@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C401-to-RE-C402",
+  "closed_cycle": "RE-C401",
+  "next_cycle": "RE-C402",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 6,
+  "next_revision": 1,
+  "next_global_milestone": "G4",
+  "next_review_budget": 3,
+  "baseline_iteration": 2428,
+  "review_baseline": 2428,
+  "next_iteration": 2429,
+  "review_by_iteration": 2431,
+  "closed_cycle_iteration_range": [
+    2422,
+    2428
+  ],
+  "closed_cycle_counted_iterations": 7,
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 3,
+  "review_path": "reviews/review-RE-C401-r6.md",
+  "review_sha256": "e08346f83e3b7a9a52a45dc27a983f59f9e402321d2e93bde1168ff34c859d12",
+  "next_plan_sha256": "113dfb4f3a788fb259dc6a8fc3ff1431de23641b1fc232acc5147fe0c36393ec",
+  "global_plan_sha256": "da18b57612eb3f6823ff24ef71f48f9ce63a7688e953065687054b48f4a1ba21",
+  "user_actions_sha256": "67229171d343f9f9b08ed41ab4201028c52aa01ac3e3a8d0adefa046b73d32d5",
+  "reports_sha256": "f592c0c341fa91621bc9a44a09cedfb74c98939f1a57fe40088a51f9aaba5910",
+  "closure_path": "reviews/archive/RE-C401/closure.json",
+  "closure_sha256": "6fea2d1cf04afec81ab9ddcb62bd6042fb2350b2c9e420967cbdb194d83246ce",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C401/task-plan-r6.md",
+      "sha256": "d9b3bc536890c7280e7128bff61737a856b4f2bf00961db3b4b120b42ef76839"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C401/iteration-reports.md",
+      "sha256": "071f47ab408aff1ba71ec157a5127a5d36b611e5120a710cd909563d33f24ecc"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C401/closure.json",
+      "sha256": "6fea2d1cf04afec81ab9ddcb62bd6042fb2350b2c9e420967cbdb194d83246ce"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "1fd7dc6678583acc02c6923c45d17a9561203e477b779ac9e8c1952e1fe9755b",
+  "reporter_input_path": "reviews/archive/RE-C401/reporter-inputs.json",
+  "reporter_input_sha256": "3f1198e24c89ed9d71c146b641f15eb811f1c57b6cf059f70fcbc40782b4dae3",
+  "report_reset": true,
+  "reporter_required": true,
+  "parent_required": "Verify the actual re-strategist bridge receipt/result and bind its run ID. Verify this transition, align factual STATE/NEXT and activate. Dispatch, verify and acknowledge one RE-C401 reporter with fresh parent-clock recorded_utc before begin2429. Recheck STOP/owner/workflow gates.",
+  "recommended_state_alignment": "Keep Iteration: 2428, mode, STOP/owner/roles and searchable history. Record RE-C401 final r6 CLOSED PARTIAL at7/10: startup-armed exact Return reaches a movable L3_1 Player at (194,64,3) with committed 3.0; evaluated 4.0 is not committed. The packaged context fault, action/read digest trace and live refusal boundaries are not verified. Sole Current NEXT after reporting: RE-C402 r1/G4/N3 — next2429, review by2431: bind the exact L3_1→L3_3 route and play it from the returned L3_1 viewer with retained 3.0 and a movable L3_3 Player (PORT_ONLY)."
+}
