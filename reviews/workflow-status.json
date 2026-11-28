@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C373",
+    "reason": "C373 final interval: full preservation added but no production button retry proof. Decision requested.",
+    "agent_id": null
+  }
 }

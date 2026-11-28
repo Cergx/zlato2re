@@ -30,3 +30,9 @@ RE-C373 r1 final interval: snapshot/restore rollback added around post-install J
 <!-- re-report {"iteration": 2323, "iteration_id": "Iteration2323", "cycle_id": "RE-C373", "outcome": "partial", "body_sha256": "d2baea0676c08bba91c60b483bc3e8a6e6acfa0b956eed71b960b42f2f9b4deb"} -->
 RE-C373 r2 expanded journey_load refusal preservation: panel marker state, actor/exit rows and choices, audio state, reply-frame widget, window marker metadata and label image are restored alongside the existing session attributes and ground goal. py_compile passed; no production Load journey button, same-button retry or authored continuation was exercised. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2324, "iteration_id": "Iteration2324", "cycle_id": "RE-C373", "started_utc": "2026-11-28T04:42:32.828722+00:00"} -->
+
+<!-- re-report {"iteration": 2324, "iteration_id": "Iteration2324", "cycle_id": "RE-C373", "outcome": "partial", "body_sha256": "29f1cc2d9794d594c14fd3f55ab3e3d8a01e066b8c451355cd4553880408da0e"} -->
+RE-C373 r2 final interval: production Load refusal now preserves full panel/session state and prepare_journey_panel rolls back failed post-install publication. py_compile passed, but no production Load journey button, same-button retry or distinct window-free child proof exists. PORT_ONLY; review requested.
+<!-- /re-report -->
