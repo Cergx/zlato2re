@@ -4943,9 +4943,32 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
             refresh()
             return
+        state_overrides = None
+        if area == 'l3_2':
+            committed = state.get('committed_overrides') or {}
+            reentry = state.get('l32_reentry_context')
+            if committed or reentry is not None:
+                if (set(committed) != {'podstrekatel_povtor'}
+                        or committed.get('podstrekatel_povtor') != 3.0
+                        or not isinstance(reentry, dict)
+                        or set(reentry) != {'LastPhrase', 'LastAnswer', 'item'}
+                        or reentry.get('LastPhrase') != 16871.0
+                        or reentry.get('LastAnswer') != 2803.0
+                        or reentry.get('item') != 1.0):
+                    state['placed_view'] = None
+                    state['placed_error'] = (
+                        'invalid L3_2 committed re-entry context')
+                    set_port_status('PORT_ONLY refusal: %s'
+                                    % state['placed_error'])
+                    refresh()
+                    return
+                state_overrides = dict(reentry)
+                state_overrides.update(committed)
         try:
             rows, counts = configured_area_save_inputs(area_key)
-            session_inputs = configured_session_inputs(area_key)
+            session_inputs = dict(configured_session_inputs(area_key))
+            if state_overrides is not None:
+                session_inputs['state_overrides'] = state_overrides
             view = placed_view_at_player_pixels(
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x, player.y), rows, counts,
@@ -4962,6 +4985,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             set_port_status(
                 'placed dialogue: nobody is placed within reach of (%d, %d)'
                 % (player.x // PERSON_UNIT[0], player.y // PERSON_UNIT[1]))
+            refresh()
+            return
+        if view.get('kind') == 'placed_close':
+            writes = dict(view.get('state_writes') or ())
+            if (view.get('person_id') != 'L3_2.P344_Marvian_Podstrekatel'
+                    or writes != {'podstrekatel_povtor': 4.0}):
+                state['placed_view'] = None
+                state['placed_error'] = 'unexpected L3_2 re-entry close result'
+                set_port_status('PORT_ONLY refusal: %s'
+                                % state['placed_error'])
+                refresh()
+                return
+            state['placed_view'] = view
+            state['placed_error'] = None
+            notes = effect_status_notes(view)
+            set_port_status(placed_reply_status(view, notes, ''))
             refresh()
             return
         state['placed_view'] = view
@@ -5040,9 +5079,28 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
                 refresh()
                 return True
+            try:
+                context = {name: float(reentry[name]) for name in
+                           ('LastPhrase', 'LastAnswer', 'item')}
+            except (KeyError, TypeError, ValueError):
+                state['placed_view'] = None
+                state['placed_error'] = 'invalid L3_2 authored re-entry context'
+                set_port_status('PORT_ONLY refusal: %s'
+                                % state['placed_error'])
+                refresh()
+                return True
+            if context != {'LastPhrase': 16871.0, 'LastAnswer': 2803.0,
+                           'item': 1.0}:
+                state['placed_view'] = None
+                state['placed_error'] = 'unexpected L3_2 authored re-entry context'
+                set_port_status('PORT_ONLY refusal: %s'
+                                % state['placed_error'])
+                refresh()
+                return True
             committed = dict(state.setdefault('committed_overrides', {}))
             committed.update(expected)
             state['committed_overrides'] = committed
+            state['l32_reentry_context'] = context
 
         if next_view is None:
             state['placed_view'] = None

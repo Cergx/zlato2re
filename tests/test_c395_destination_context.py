@@ -83,6 +83,14 @@ class TestC395DestinationContext(unittest.TestCase):
                              (('podstrekatel_povtor', 3.0),))
             case.assertEqual(controls['state']['committed_overrides'][
                 'podstrekatel_povtor'], 3.0)
+            controls['placed']()
+            reopened = controls['state']['placed_view']
+            case.assertEqual(reopened['kind'], 'placed_close')
+            case.assertEqual(reopened['person_id'],
+                             'L3_2.P344_Marvian_Podstrekatel')
+            case.assertEqual(reopened['state_writes'],
+                             (('podstrekatel_povtor', 4.0),))
+            case.assertIsNone(controls['state']['placed_error'])
             root.destroy()
 
         original = tkinter.Tk.mainloop
