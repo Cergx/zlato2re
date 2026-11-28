@@ -1,9 +1,10 @@
-<!-- re-reports {"cycle_id":"RE-C371","revision":2,"review_baseline":2308,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C371","revision":3,"review_baseline":2310,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C371 r2/G5/N2 — Window-free native L1_3 consumer integration.
-Cycle baseline 2304; starts/reports 2305–2308 preserved (4/10); next 2309; review by 2310.
+RE-C371 r3/G5/N2 — Playable native-fixture L1_3 consumer integration.
+Cycle baseline 2304; starts/reports 2305–2310 preserved (6/10); next 2311; review by 2312.
+Superseded C371 r2 plan/reports: `reviews/archive/RE-C371/task-plan-r2.md` and `reviews/archive/RE-C371/iteration-reports-r2.md`; no reset and no reporter.
 Superseded C371 r1 plan/reports: `reviews/archive/RE-C371/`; no reset and no reporter.
 Closed C370 reports: `reviews/archive/RE-C370/iteration-reports.md`.
 

@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2308 — C371 r1 reviewed; r2 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2310 — C371 r2 reviewed; r3 selected
 
 ## Authority and read path
 
@@ -239,17 +239,26 @@ subset were decoded; the foreground gate refused before input, and no native
 round trip or ordinary-consumer integration landed. Review:
 `reviews/review-RE-C371-r1.md`.
 
-**Active: C371 r2/G5/N2**, baseline2304/review baseline2308; starts2309–2310
-maximum. First integrate an explicit native L1_3 save startup into the
-ordinary window-free terminal from the pinned fixture, admit only the
-source-required variables/wallet, and prove the source-backed post-close or
-repeat consumer plus refusals. No selection preserves calculated startup.
-The native Save/reload criterion remains unmet and separate: bundle at most
-one attempt only when a fresh operator-away/foreground/idle gate already
-permits it; refusal means zero input, not a gate-only start. No full native
-world restore, new checkpoint schema, Commander-close native parity,
-installed quest/Diary, commerce, generic persistence, Vega or optimization
-claim. Review by2310; user assistance is not required.
+C371 r2/G5/N2 is superseded, not closed: starts/reports2309–2310 remain
+partial (cycle6/10). Explicit validation-only `--native-save` admission and
+named refusals/retry landed, but no session was published. The validator's
+`Kotar_povtor=1` phase label is wrong: checkpoint/repeat semantics require
+`closed_initial` at1 and `closed_repeat` at2. The repeat's MainQuest
+prerequisite and native-wallet metadata projection remain unbound. No native
+round trip, playable native-fixture consumer or parity. Review:
+`reviews/review-RE-C371-r2.md`.
+
+**Active: C371 r3/G5/N2**, baseline2304/review baseline2310; starts2311–2312
+maximum. Publish a real native-fixture L1_3 closed-initial session in the
+ordinary window-free terminal, correct the phase/required-variable mapping,
+and use an explicit wallet projection without fabricated RNG/world/item
+metadata. Prove the authored retained repeat in a distinct process with no
+wallet drift or checkpoint write. No-native-save calculated behavior remains
+unchanged. Native Save/reload remains a separate unmet criterion; no native
+runtime or desktop re-probe is authorized in r3. No full native world restore,
+new checkpoint schema, native-derived checkpoint save, Commander-close native
+parity, installed quest/Diary, commerce, generic persistence, Vega or
+optimization claim. Review by2312; user assistance is not required.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin
