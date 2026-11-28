@@ -1,0 +1,11 @@
+{
+  "iteration": 2351,
+  "cycle_id": "RE-C380",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T08:03:00Z",
+  "state_integrity": {"recorded_at_iteration": 2351},
+  "status": "FINAL_INTERVAL_COMPLETE_BLOCKER_REPRODUCED",
+  "outcome": "partial",
+  "summary": "Starts 2347-2351 located the schema26 anchor, earned both closed post-8390 states, and reproduced the schema25 Save blocker caused by the open page. No schema26 codec, Save/fresh/held resume or no-regrant proof. PORT_ONLY; review requested at 5/10.",
+  "limits": ["No graphical acceptance, native parity or optimization measurement."]
+}

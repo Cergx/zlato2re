@@ -33,3 +33,9 @@ RE-C380 final interval located the schema26 insertion anchor and earned both clo
 <!-- re-report {"iteration": 2350, "iteration_id": "Iteration2350", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "2732f3ad857a6bb3e9e89c8d7684457577a9da760fbcfcbc7ad6e0a2e48997e5"} -->
 RE-C380 r2 reproduced the schema25 Save blocker: after either post-8390 branch, walk_save_commander_close_position refuses because a page is open; offered next replies leave pages 7640/7641 open. Schema26 must carry the open-page closed branch state. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2351, "iteration_id": "Iteration2351", "cycle_id": "RE-C380", "started_utc": "2026-11-28T07:59:48.135100+00:00"} -->
+
+<!-- re-report {"iteration": 2351, "iteration_id": "Iteration2351", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "f0aede34e3902e553517d875927127e7a769b451b72c276e5784a3dee1fada23"} -->
+RE-C380 final interval located the schema26 anchor, earned both closed post-8390 states and reproduced the schema25 open-page Save blocker. No schema26 codec, Save/fresh/held resume or no-regrant proof. PORT_ONLY.
+<!-- /re-report -->

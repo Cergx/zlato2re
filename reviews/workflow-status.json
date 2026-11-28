@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C380",
+    "reason": "C380 final interval: blocker reproduced but schema26 unimplemented. Decision requested.",
+    "agent_id": null
+  }
 }
