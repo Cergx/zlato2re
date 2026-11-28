@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C373",
+    "reason": "C373 final interval: rollback added but consumer proof absent; Tk test harness errors. Decision requested.",
+    "agent_id": null
+  }
 }

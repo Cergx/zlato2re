@@ -18,3 +18,9 @@ RE-C373 r1 added rollback around post-install Journey panel publication in repla
 <!-- re-report {"iteration": 2321, "iteration_id": "Iteration2321", "cycle_id": "RE-C373", "outcome": "partial", "body_sha256": "96ef4976161e072cfc57370ef04dabdaad49da089e56f43aa6f957d58f39d4fb"} -->
 RE-C373 r2 re-read the updated schema25 checkpoint skill. Its held-refusal/retry recipe requires an in-process receiver with named diagnostics; static wiring and py_compile are explicitly insufficient. The new panel rollback was reviewed but no callback-refusal injection, preservation assertion, same-button retry or window-free child proof was produced. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2322, "iteration_id": "Iteration2322", "cycle_id": "RE-C373", "started_utc": "2026-11-28T04:30:44.474849+00:00"} -->
+
+<!-- re-report {"iteration": 2322, "iteration_id": "Iteration2322", "cycle_id": "RE-C373", "outcome": "partial", "body_sha256": "9fd035f3ea804759475f6385a88f035a8f794bbbe5e0f5fa27f06752028c94f2"} -->
+RE-C373 r1 final interval: snapshot/restore rollback added around post-install Journey panel publication and statically reviewed. No injected callback refusal, preservation assertion, same-button retry or distinct window-free child proof; existing Tk tests report 8 harness errors and 53 skips. PORT_ONLY; review requested.
+<!-- /re-report -->
