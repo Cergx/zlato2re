@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C401","revision":4,"review_baseline":2425,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C401","revision":5,"review_baseline":2426,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -52,4 +52,15 @@ RE-C401 r3 start 2425: added open-dialogue travel guard.
 - Existing page/refusal/retry/reply/re-entry/exit route still passes.
 - Test: c395 1 OK14.393s.
 - Still missing: destination context staging before scene assignment; direct same-widget open-page proof. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2426, "iteration_id": "Iteration2426", "cycle_id": "RE-C401", "started_utc": "2026-11-28T22:33:52.206596+00:00"} -->
+
+<!-- re-report {"iteration": 2426, "iteration_id": "Iteration2426", "cycle_id": "RE-C401", "outcome": "partial", "body_sha256": "99797b4434238f7f2ac6722cd3d6ed64b01de78019e2bd38e475cce2d648325c"} -->
+RE-C401 r4 start 2426: staged destination context before adoption.
+
+- Persons/inventory/eligibility/seed/text read inside pre-mutation try.
+- Adoption uses only staged values; read failure refuses before scene/view/Player mutation.
+- Tests: c395 1 OK17.107s; OS child 1 OK23.542s.
+- Remaining: direct open-page widget proof. PORT_ONLY.
 <!-- /re-report -->
