@@ -2,16 +2,16 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C374 r1/G2/N3 — CLOSED PARTIAL, 3/10; RE-C375 r1/G2/N2:**
-2325–2327 только статически подтвердили production marker callback, moving-actor
-gate, actor-choice restoration и image-label binding. Window-free child, A→B
-retarget, B registration refusal/тот же event retry, stale-A rejection и
-P5515077/568 не доказаны; все три partial start/report сохранены.
-C375 играет другую authored ветку Commander: page7644 reply7646 через обычный
-walking terminal из earned post-7651 schema25 boundary, с точным source-bound
-результатом и reopen без дублирования прогресса. Tk/desktop, native/captured
-parity, новый schema, P55/C362/Vega reopen или optimization claim не требуются.
-После активации нужен один C374 reporter. Помощь пользователя не требуется.
+**RE-C375 r2/G2/N2 — тот же открытый цикл, 2/10 сохранено:**
+2328–2329 только нашли существующие ожидания `[7645,7646]`; отдельные
+ordinary walking-terminal producer/reader children не играли7646, доказательства
+сохранения состояния нет. R2 меняет порядок, а не цель: 2330 сначала запускает
+существующие ordinary producer и distinct reader через `choose 2`, привязывает
+packaged branch к фактическому результату; 2331 исправляет только достигнутый
+дефект, повторяет тех же детей и доказывает reopen без дублирования прогресса.
+Review/close по2331; REPORTS не сбрасываются, reporter не нужен. Tk/desktop,
+native/captured parity, новый schema, P55/C362/Vega reopen и optimization claim
+не требуются. Помощь пользователя не требуется.
 
 **RE-C372 r2/G5/N2 — CLOSED PARTIAL, 5/10; RE-C373 r1/G5/N3:**
 2315–2319 сохранили foreground Orca и нашли только production callback anchors
