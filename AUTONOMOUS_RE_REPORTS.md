@@ -30,3 +30,11 @@ RE-C371 r3 decoded the pinned 2005 post-close fixture through the existing save_
 <!-- re-report {"iteration": 2308, "iteration_id": "Iteration2308", "cycle_id": "RE-C371", "outcome": "partial", "body_sha256": "cdac0fefb857180163b68a628496ceb5126aac21a0f0ea10c7f541dc759dc13c"} -->
 RE-C371 r1 closes its N interval. Native provenance and a pinned fixture's declared field subset are decoded; the operator-away idle gate passed but the foreground was Orca, so no native input or Save/Load run occurred. No port integration, native parity or graphical proof. PORT_ONLY; review at N.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2309, "iteration_id": "Iteration2309", "cycle_id": "RE-C371", "started_utc": "2026-11-28T01:40:22.059008+00:00"} -->
+
+<!-- re-report {"iteration": 2309, "iteration_id": "Iteration2309", "cycle_id": "RE-C371", "outcome": "partial", "body_sha256": "7b24142d6d4c6f51dc0b2259104f659a949ab5368648d46f4935836da016dd96"} -->
+RE-C371 r2 added an explicit --native-save validation-only path to the ordinary L1_3 terminal. It validates BT_SCRN, L1_3 area, three declared graph variables, post-close repeat phase and saved wallet from the pinned 2005 fixture, prints named omissions, and publishes no session. CLI proof and 55 affected tests OK in 52.736s.
+
+Playable native startup and an earned native round trip remain unmet. PORT_ONLY.
+<!-- /re-report -->

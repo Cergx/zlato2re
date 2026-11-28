@@ -1,0 +1,14 @@
+{
+  "iteration": 2309,
+  "cycle_id": "RE-C371",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T01:50:00Z",
+  "state_integrity": {"recorded_at_iteration": 2309},
+  "status": "IMPLEMENTED_VALIDATION_ONLY_NATIVE_ADMISSION",
+  "outcome": "partial",
+  "implementation": {
+    "product": "Added replay/kotar_terminal.py::read_native_l1_3_state and explicit --native-save. It validates BT_SCRN, casefolded L1_3 area, declared l1_3 graph variables, post-close repeat phase and saved wallet; unlisted fields are named omissions. No session is published and native parity is not claimed. No-native invocation preserves calculated startup.",
+    "tests": "CLI on pinned 2005 fixture reports SHA 297f9fd8…d784, phase closed_repeat, declared vars and wallet, with omissions. tests.test_kotar_terminal_checkpoint + tests.test_save_capture_source: 55 tests OK in 52.736s."
+  },
+  "limits": ["Validation-only path; no playable native session, no earned round trip, no graphical/native parity."]
+}

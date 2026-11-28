@@ -41,6 +41,55 @@ _LEVEL = 'l1_3'
 _DEFAULT_CHECKPOINT_PATH = os.path.join(
     _REPO, 'runs', 'port-checkpoints', 'kotar-l1_3-v1.json')
 
+_NATIVE_L1_3_VARIABLES = (
+    'L1_Svetlograd_n1_GetWeapon',
+    'Kotar_povtor',
+    'L23_IvlisHome_HelpIvlis',
+)
+
+
+def read_native_l1_3_state(path, expected_sha256=None):
+    """Validate only the reader-proven L1_3 fields; publish no session."""
+    import hashlib
+    import save_reader
+
+    with open(_project_output_dir(path), 'rb') as handle:
+        raw = handle.read()
+    digest = hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None and digest != expected_sha256:
+        raise ValueError('native save SHA256 does not match the provenance record')
+    header = save_reader.load_header(raw)
+    magic, world = save_reader.load_world(raw)
+    if magic != b'BT_SCRN' or not world:
+        raise ValueError('native save lacks the BT_SCRN world container')
+    if save_reader.load_info_area_key(world).casefold() != 'l1_3':
+        raise ValueError('native save is not the supported L1_3 area')
+    _count, rows = save_reader.load_vars(world)
+    declared = dict((name, (value, raw_value))
+                    for name, value, raw_value in rows)
+    missing = [name for name in _NATIVE_L1_3_VARIABLES
+               if name not in declared]
+    if missing:
+        raise ValueError('native save lacks required variable(s): %s'
+                         % ', '.join(missing))
+    life = save_reader.load_hero_root_state(world).current_life
+    wallet = save_reader.load_hero_wallet(world)
+    phase = 'closed_repeat' if declared['Kotar_povtor'][0] == 1.0 else None
+    if phase is None:
+        raise ValueError('native save phase is not the supported post-close repeat')
+    return {
+        'sha256': digest,
+        'header': header,
+        'area_key': 'l1_3',
+        'script_state': dict((name, declared[name][0])
+                             for name in _NATIVE_L1_3_VARIABLES),
+        'life': life,
+        'wallet': wallet,
+        'phase': phase,
+        'omitted': ('actor position', 'clock', 'dialogue page', 'RNG',
+                    'world state', 'all unlisted saved variables'),
+    }
+
 
 def _tick_ms():
     return int(time.monotonic() * 1000) & 0xffffffff
@@ -824,7 +873,23 @@ def main(argv=None):
     parser.add_argument(
         '--resume-checkpoint',
         help='resume a validated settled PORT_ONLY Kotar checkpoint')
+    parser.add_argument(
+        '--native-save',
+        help='validate a pinned native L1_3 save without publishing a session')
     args = parser.parse_args(argv)
+    if args.native_save is not None:
+        try:
+            state = read_native_l1_3_state(args.native_save)
+        except (OSError, ValueError, KeyError) as error:
+            print('Kotar terminal refused native save: %s' % error,
+                  file=sys.stderr)
+            return 2
+        print('Native L1_3 save admitted as validation-only (PORT_ONLY): '
+              'sha256=%s phase=%s vars=%s wallet=%s; omitted=%s; no session '
+              'published and no native parity claimed.'
+              % (state['sha256'], state['phase'], state['script_state'],
+                 state['wallet'], ', '.join(state['omitted'])))
+        return 0
     checkpoint_path = args.checkpoint_path
     if checkpoint_path is None:
         checkpoint_path = args.resume_checkpoint or _DEFAULT_CHECKPOINT_PATH
