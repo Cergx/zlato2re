@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C402-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C402",
+  "next_cycle": "RE-C402",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2430,
+  "baseline_iteration": 2428,
+  "next_iteration": 2431,
+  "review_by_iteration": 2431,
+  "preserved_iterations": [
+    2429,
+    2430
+  ],
+  "review_path": "reviews/review-RE-C402-r2.md",
+  "review_sha256": "8a060aa5ba639869c96ce216f2509bc4ec6a3ff07411d67bdb0a37fa56f9b9e8",
+  "disposition_path": "reviews/archive/RE-C402/revision-r2-to-r3.json",
+  "disposition_sha256": "b9f11aaadf70a5eef63cbaf014eec3dc4981291b441ee07f8ec43b2fe2247bf1",
+  "pre_revision_path": "reviews/transitions/RE-C402-r2-to-r3.pre-revision.json",
+  "pre_revision_sha256": "899f6c0a77319f03bd681bfa25e873a9e3d490b0cebd0ae2c91adefd8740facd",
+  "next_plan_sha256": "b358dd8f8bb2c3781f38f74c852a270aab6235c7de5f599e4b077e3747241a51",
+  "global_plan_sha256": "f7a86718632ab203a3de0b7ce08c51672afd61c8ed3c19eaebcd608bbcdf4d2f",
+  "user_actions_sha256": "cd42ee9f4ffbe3a4e9576974e530e5f9cd8e58b55a91f79f4fd11c8ef5758a7d",
+  "reports_sha256": "446542bb9d8ba52861e9c0f0ade7516f8d0c1c491b69b9176283b2de97189db4",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C402/task-plan-r2.md",
+      "sha256": "e3daaaf387033450367d9188deec10aff8c2c037071225fd27b7344f99632de9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C402/iteration-reports-r2.md",
+      "sha256": "1a3441a498f85b95ac17694bf2fefee0d4002a99e5eecc02d701e6ca969ee495"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C402/revision-r2-to-r3.json",
+      "sha256": "b9f11aaadf70a5eef63cbaf014eec3dc4981291b441ee07f8ec43b2fe2247bf1"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "24850a58ddf2278d0323764b5aa9381e0e2aff80f4de63fcc383918eb227cd90",
+  "reporter_required": false,
+  "reports_reset": false,
+  "parent_required": "Independently verify the specialist bridge receipt and result and bind the run ID. Align STATE/NEXT and apply revise, not activate. No reporter. Recheck STOP, ownership and workflow gates before begin2431.",
+  "recommended_state_alignment": "Keep Iteration: 2430, mode, STOP/owner/roles, searchable STATE and both immutable partial finishes. Sole Current NEXT: RE-C402 r3/G4/N1 (2/10; next and review2431): exact L3_3 passage and same-widget retry work PORT_ONLY; isolate the mandatory entry-SEF read and join actual consumed bytes, live refusal preservation and rendered retry to that widget."
+}
