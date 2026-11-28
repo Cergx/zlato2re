@@ -1,0 +1,11 @@
+{
+  "iteration": 2352,
+  "cycle_id": "RE-C380",
+  "revision": 3,
+  "recorded_utc": "2026-11-28T08:12:00Z",
+  "state_integrity": {"recorded_at_iteration": 2352},
+  "status": "DISMISS_BOUNDARY_VALIDATED_SCHEMA25_OWNER_GUARD",
+  "outcome": "partial",
+  "observation": "PlacedSession.dismiss() at replay/placed_session.py:2866 closes either post-8390 branch page without answering and preserves last_reply 7634/7635. After dismissal walk_save_commander_close_position refuses with 'paid Hero owner is not exactly 812=995 and 532=1', confirming schema25's pre-branch owner guard blocks the post-branch state 812=995/532=2. No schema26 codec was added.",
+  "limits": ["PORT_ONLY; schema26 needed for 532=2 post-branch state."]
+}

@@ -40,3 +40,9 @@ RE-C380 r2 reproduced the schema25 Save blocker: after either post-8390 branch, 
 <!-- re-report {"iteration": 2351, "iteration_id": "Iteration2351", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "f0aede34e3902e553517d875927127e7a769b451b72c276e5784a3dee1fada23"} -->
 RE-C380 final interval located the schema26 anchor, earned both closed post-8390 states and reproduced the schema25 open-page Save blocker. No schema26 codec, Save/fresh/held resume or no-regrant proof. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2352, "iteration_id": "Iteration2352", "cycle_id": "RE-C380", "started_utc": "2026-11-28T08:07:50.428251+00:00"} -->
+
+<!-- re-report {"iteration": 2352, "iteration_id": "Iteration2352", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "5869e73e863fbb53f3cbfe498a6025c35e4fe9a674b799ec3df8e00af963ae63"} -->
+RE-C380 r3 validated PlacedSession.dismiss() on both post-8390 branches: pages close without answering and last_reply 7634/7635 is preserved. schema25 Save then refuses the exact pre-branch owner guard (532=1 vs current 2), confirming schema26 is required. PORT_ONLY.
+<!-- /re-report -->
