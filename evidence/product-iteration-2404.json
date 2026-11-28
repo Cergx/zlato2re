@@ -1,0 +1,11 @@
+{
+  "iteration": 2404,
+  "cycle_id": "RE-C394",
+  "recorded_utc": "2026-11-28T18:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2404},
+  "status": "PREFLIGHT_ORDERED_CAPTURE_REFUSAL",
+  "outcome": "partial",
+  "observation": "Corrected gate order: control/STOP/owner, operator idle and slot3 SHA checked before launch; foreground intentionally not consulted pre-launch. No capture_verified Procmon manifest exists, so owned launch, foregrounding, pointer and input were withheld with zero process effect. Removed invalid pre-launch foreground refusal from C392 static receiver test.",
+  "verification": "python -m unittest tests.test_c394_native_preflight tests.test_c392_t38_receiver -v: 2 tests OK6.318s.",
+  "limits": ["PORT_ONLY; native receiver identity and T38 handoff remain unobserved."]
+}
