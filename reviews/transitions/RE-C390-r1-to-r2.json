@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C390-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C390",
+  "next_cycle": "RE-C390",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2397,
+  "baseline_iteration": 2395,
+  "next_iteration": 2398,
+  "review_by_iteration": 2400,
+  "preserved_iterations": [2396, 2397],
+  "review_path": "reviews/review-RE-C390-r1.md",
+  "review_sha256": "75f39dd302382352d2a22b15eac9fb9d5a03cc6bc1e77343c3e93776d9182074",
+  "disposition_path": "reviews/archive/RE-C390/revision-r1-to-r2.json",
+  "disposition_sha256": "ebc48c5f35ba5aa26221fe7339e81a2ee9e71846fc7f88077b99b82cfb71c432",
+  "next_plan_sha256": "dfb2c9f1af2d7ca0cfa2d0f2aeaec9a37614172cd05dd38efd6737205191d72f",
+  "global_plan_sha256": "59b8c293c92fab590494f60d048d44091c3775db7d96fe134ff1687e0e3f7631",
+  "user_actions_sha256": "0cbe7d77964ae70d037e17a19e2c10865ef0ebae756caa941db9f5d3762ecc25",
+  "reports_sha256": "9843179a4035c8cb12bcee54a45b7add62cb49edc88a77d37e2d5b33538e94fa",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C390/task-plan-r1.md",
+      "sha256": "2a72a001666fb7b810b28e905afe32f53437dbda1c8969a85015a50214c283df"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C390/iteration-reports-r1.md",
+      "sha256": "5c8db6e86bbd852c07eb72db9bac42867b51c94fa941faacf1bcd013bf250d59"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C390/revision-r1-to-r2.json",
+      "sha256": "ebc48c5f35ba5aa26221fe7339e81a2ee9e71846fc7f88077b99b82cfb71c432"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "c6239ceb230c84416c73b7180c0c6d7bc74c2139551281e3bc370dfbeb5d02ae",
+  "reporter_required": false,
+  "reports_reset": false,
+  "parent_required": "Independently verify the actual re-strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C390-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then revise with the same receipt. Do not activate a closed-cycle transition, reset REPORTS or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2398.",
+  "recommended_state_alignment": "Keep Iteration: 2397, mode, STOP, ownership, role mappings, both C390 starts/reports and searchable STATE history. Record RE-C390 r1 reviewed and r2/N3 active at cycle2/10: the local LastAnswer14512/GetAmulet40/pass-writer chain and positive controls are retained; no acquired ordinary state emits14512 and the native probe refused with zero effects; the complete packaged predecessor/minimum-state census remains missing. Sole Current NEXT: RE-C390 r2/G4/N3 — next2398, review by2400: complete the exact packaged predecessor/minimum-state census for14522/14524/14512; execute only a source-bound ordinary producer without seeding, earn stage40/pass once and consume the first pass-aware P253 consequence; close partial at the first unsupported predicate (PORT_ONLY)."
+}

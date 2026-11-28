@@ -1,3 +1,35 @@
+# 2026-11-28 — RE-C390 r1 reviewed; r2/N3 packaged producer census
+
+RE-C390 stays open at cycle2/10. Canonical partial starts/reports2396–2397
+remain preserved; r1 is superseded, not closed. Baseline2395, review
+baseline2397, N3 authorizes2398–2400 with review by2400. No reporter, report
+reset, closure or cycle rename.
+
+R1 bound the local P252 LastAnswer14512 nodes794/823, GetAmulet40 comparators
+809/838, stage40 parents808/837 and pass writers813/842, with P25141/P56942
+positive controls. Its test does not enumerate every packaged predecessor or
+minimum state. R2 found no acquired ordinary paid2 state emitting14512/14522/
+14524 or GetAmulet40. The native probe observed idle731.0s with foreground
+Orca pid8880 and performed no launch, foregrounding, pointer or input. No pass
+was seeded or earned; C388's pre-pass P253 behavior remains the control.
+
+The review revises the acquisition method: complete a finite packaged graph
+census of every predecessor/writer and guard into14522/14524/14512; execute
+only a source-bound ordinary route without seeding; earn exactly one stage40
+and one pass writer; then consume the first pass-aware P253 consequence. A
+native launch requires a separately bound supported route to the exact state.
+Close partial at the first unsupported predicate. No new save schema,
+generalized travel, P55/Vega/Konal, quest/Diary installation, commerce or
+optimization. All observed behavior is PORT_ONLY; optimization UNMEASURED.
+
+Review:`reviews/review-RE-C390-r1.md`; r1 archives:
+`reviews/archive/RE-C390/task-plan-r1.md`,
+`reviews/archive/RE-C390/iteration-reports-r1.md`; revision closure:
+`reviews/archive/RE-C390/revision-r1-to-r2.json`. Default verifies
+`reviews/transitions/RE-C390-r1-to-r2.json`, aligns STATE/NEXT and applies
+`revise`; no reporter or report reset.
+
+
 # 2026-11-28 — RE-C389 final r5 CLOSED PARTIAL; RE-C390 r1/G4/N3 selected
 
 Cycle baseline2388; final review baseline2394. All seven canonical partial
