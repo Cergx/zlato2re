@@ -96,5 +96,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C384",
+    "reason": "RE-C384 r4 N1 complete: full-row refusal joins, real walker restore and complete manifest; 5 tests OK. Decision requested.",
+    "agent_id": null
+  }
 }

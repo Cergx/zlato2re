@@ -42,3 +42,9 @@ RE-C384 r2 bound held ordinary Load's expected branch to the live earned branch;
 <!-- re-report {"iteration": 2370, "iteration_id": "Iteration2370", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "91d1ac49c40ff837fc4908c0c0d7581869acd28ba824b3f3f3dece71570dc57d"} -->
 RE-C384 r3 completed the ordinary consumer joins: altered-owner, reordered-request and wrong-origin documents refused through ordinary load with pre/post full-state and file-byte preservation; changed-live Commander state was restored by the valid same-branch document. Child argv/commands/stdout/stderr and document hashes retained. Five tests OK in 48.356s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2371, "iteration_id": "Iteration2371", "cycle_id": "RE-C384", "started_utc": "2026-11-28T11:00:11.388549+00:00"} -->
+
+<!-- re-report {"iteration": 2371, "iteration_id": "Iteration2371", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "48c6dda46afa386d42aa26d5f9770b98c81c14ecc6bdba0e8a42efa1b03539f5"} -->
+RE-C384 r4 completed the narrowed consumer joins: full inspect-row equality across the three mutant refusals, pre/post mutant digests, a real walk 1 0 changing the live walker to (2466,1186), and valid same-branch Load restoring (2454,1186). Manifest retains child PID, argv, streams, source hashes and all six snapshots. Five tests OK in 48.065s. PORT_ONLY.
+<!-- /re-report -->

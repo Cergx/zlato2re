@@ -1,0 +1,12 @@
+{
+  "iteration": 2371,
+  "cycle_id": "RE-C384",
+  "revision": 4,
+  "recorded_utc": "2026-11-28T11:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2371},
+  "status": "FULL_CONSUMER_JOINS_PROVEN",
+  "outcome": "partial",
+  "observation": "R4 repaired the ordinary consumer proof: full inspect rows after the three mutant refusals are byte-identical to each other, and declared walker/committed/owner/requests/page/entry/owners/party/diary rows join before refusals and after valid restore. A real ordinary walk 1 0 moved the live walker from (2454,1186) to (2466,1186), and the valid same-branch Load restored (2454,1186). Mutant digests were captured before and after the child and matched; manifest now retains child PID, argv, stream paths/hashes, paid2/P251/commander source hashes and all six complete snapshots.",
+  "verification": "python -m unittest tests.test_post_8390_checkpoint: 5 tests OK in 48.065s.",
+  "limits": ["PORT_ONLY; no graphical/native parity."]
+}
