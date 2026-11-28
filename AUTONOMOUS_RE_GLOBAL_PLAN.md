@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2294 — C369 closed; C370 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2298 — C370 r2 graphical interval
 
 ## Authority and read path
 
@@ -199,16 +199,25 @@ and exact return script; held refusal/retry is manual, production Journey has
 no schema25 branch, and native parity is unobserved. PORT_ONLY; G5 remains
 PARTIAL. Review: `reviews/review-RE-C369.md`.
 
-**Active: C370 r1/G5/N4**, baseline/review baseline 2294; first 2295,
-review by 2298. Complete the same earned state as a production graphical
-consumer outcome: bind actual P251/return-script bytes in one shared source
-map, validate one payload through Save/held Load/argv resume, wire Journey
-Save/Load, and retain deterministic invalid-document refusal/valid retry.
-Require visible Save from the ordinary paid2 route plus held/fresh graphical
-restore and one 7644→7645 continuation without owner/ledger/request drift.
-No native/captured parity, installed quest/Diary, commerce, generic
-persistence, Vega or optimization claim. Review:
-`reviews/review-RE-C369.md`. One C369 reporter is due after activation.
+C370 r1/G5/N4 is superseded, not closed: starts/reports2295–2298 remain
+partial (4/10). Schema25 now binds the actual P251 member and every exact
+road-to-capital exit-script copy, refuses reordered requests, mismatched Restart
+and changed resource fingerprints, and supports ordinary terminal Save plus
+fresh/held 7644→7645 continuation. No production graphical wiring or real-Tk
+acceptance landed. Start2298 was anchor-only despite the r1 boundary; the held
+test directly asserts XY/path/committed/requests/closed view, not Restart, full
+owner/ledger or file bytes. PORT_ONLY; optimization UNMEASURED.
+
+**Active: C370 r2/G5/N3**, baseline2294/review baseline2298; starts2295–2298
+preserved (4/10), first2299, review by2301. Wire schema25 through production
+Journey argv/launcher, visible Save and held Load in one change, then drive the
+real Tk consumer from pinned paid2 input through the earned close, visible Save,
+moved invalid-Load preservation and same-button valid retry, held restore and a
+distinct fresh graphical resume. Require complete declared state/path/file
+preservation and one 7644→7645 continuation with no owner/ledger/request drift.
+Mocked-mainloop tests are support only. No native/captured parity, installed
+quest/Diary, commerce, generic persistence, Vega or optimization claim. Review:
+`reviews/review-RE-C370-r1.md`. No reporter; cycle remains open.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin
