@@ -22,3 +22,9 @@ RE-C379 r1 attempted raw scripts.pak binding for keys 7634/7635 and found zero h
 <!-- re-report {"iteration": 2345, "iteration_id": "Iteration2345", "cycle_id": "RE-C379", "outcome": "partial", "body_sha256": "a9696a50f673e11ff5b7cf00d9449ffb2a7a6bef3741a49851feb49e289d3ae3"} -->
 RE-C379 r2 bound both Commander 8390 continuation keys through parsed CScript nodes with positive controls for known keys. Keys 7634 and 7635 occur in exactly two packaged members with pinned SHA256s; per-branch graph/writer binding and passive close/reopen proof remain pending. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2346, "iteration_id": "Iteration2346", "cycle_id": "RE-C379", "started_utc": "2026-11-28T07:14:28.451559+00:00"} -->
+
+<!-- re-report {"iteration": 2346, "iteration_id": "Iteration2346", "cycle_id": "RE-C379", "outcome": "partial", "body_sha256": "6ba6eaef7950ce3a68e45eb59a9d552ca92c499d3ef64b071561a9649be2793d"} -->
+RE-C379 final interval rejected raw packaged-key search via a failed positive control, then bound keys 7634/7635 to two exact packaged Commander CScript members through parsed nodes with positive controls. Per-branch graph/writer binding, passive close/reopen and duplicate-effect proof remain unproven. PORT_ONLY.
+<!-- /re-report -->

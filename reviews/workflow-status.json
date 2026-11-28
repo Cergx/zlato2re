@@ -46,7 +46,6 @@
     "input_receipt": "reviews/transitions/RE-C378-to-RE-C379.json",
     "recorded_utc": "2026-11-28T07:08:01Z",
     "result_file": "runs/opencode-migration/20261128T070815Z-ee487abe-result.md",
-
     "previous": {
       "status": "acknowledged",
       "cycle_id": "RE-C180",
@@ -93,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C379",
+    "reason": "C379 final interval: packaged key binding pinned but per-branch writer and close/reopen unproven. Decision requested.",
+    "agent_id": null
+  }
 }

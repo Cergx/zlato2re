@@ -1,0 +1,11 @@
+{
+  "iteration": 2346,
+  "cycle_id": "RE-C379",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T07:18:00Z",
+  "state_integrity": {"recorded_at_iteration": 2346},
+  "status": "FINAL_INTERVAL_COMPLETE_BINDING_ONLY",
+  "outcome": "partial",
+  "summary": "Starts 2344-2346 rejected raw packaged-key search via a failed positive control, then bound both 8390 continuation keys to two exact packaged Commander CScript members through parsed nodes with positive controls. Per-branch graph/writer binding, complete passive close/reopen and duplicate-effect proof remain unproven. PORT_ONLY; review requested at 3/10.",
+  "limits": ["No graphical acceptance, native parity or optimization measurement."]
+}
