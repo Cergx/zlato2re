@@ -22,3 +22,9 @@ RE-C378 r1 foreground measured 'Orca' hwnd1115264 pid9880; no production Tk fres
 <!-- re-report {"iteration": 2340, "iteration_id": "Iteration2340", "cycle_id": "RE-C378", "outcome": "partial", "body_sha256": "07d29622071982e3b0e4199a5e16fb27656b9082bff132d0678d5a76fb3de9ef"} -->
 RE-C378 r2 re-read the updated schema25 codec skill: terminal distinct-child 7646/8390 proofs are PORT_ONLY and real production Tk children are required for graphical acceptance. No such child consumed both continuations; packaged binding, graphical retention and duplicate-open refusal remain unproven. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2341, "iteration_id": "Iteration2341", "cycle_id": "RE-C378", "started_utc": "2026-11-28T06:42:42.862337+00:00"} -->
+
+<!-- re-report {"iteration": 2341, "iteration_id": "Iteration2341", "cycle_id": "RE-C378", "outcome": "partial", "body_sha256": "87b32ba80ca5421cd03fe4a0c5a721768c9c5fce32e1860e374213153dc55f54"} -->
+RE-C378 final interval: Orca foreground blocked production Tk fresh/held children; updated schema25 skill confirms terminal 7646/8390 proofs are not graphical acceptance. No packaged binding, graphical retention or duplicate-open proof. PORT_ONLY.
+<!-- /re-report -->

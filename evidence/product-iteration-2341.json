@@ -1,0 +1,11 @@
+{
+  "iteration": 2341,
+  "cycle_id": "RE-C378",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T06:48:00Z",
+  "state_integrity": {"recorded_at_iteration": 2341},
+  "status": "FINAL_INTERVAL_COMPLETE_GRAPHICAL_GATE_BLOCKED",
+  "outcome": "partial",
+  "summary": "Starts 2339-2341 confirmed Orca foreground and re-read the updated schema25 skill; no production Tk fresh/held child consumed both 8390 continuations. Packaged binding, graphical retention and duplicate-open refusal remain unproven. PORT_ONLY; review requested at 3/10.",
+  "limits": ["No graphical acceptance, native parity or optimization measurement."]
+}

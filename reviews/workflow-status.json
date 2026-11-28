@@ -91,5 +91,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C378",
+    "reason": "C378 final interval: Orca gate blocked production Tk 8390 continuation proof. Decision requested.",
+    "agent_id": null
+  }
 }
