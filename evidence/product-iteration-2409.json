@@ -1,0 +1,11 @@
+{
+  "iteration": 2409,
+  "cycle_id": "RE-C396",
+  "recorded_utc": "2026-11-28T18:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2409},
+  "status": "L32_CURRENT_AREA_INPUT_PRODUCER_BOUND",
+  "outcome": "partial",
+  "observation": "Bound current-area L3_2 placed-dialogue producer: configured slot3 (BT_INFO L3_1) supplies 919 variable rows and 79 item counts, no configured L3_2 save exists to borrow; placed person L3_2.P344_Marvian_Podstrekatel at (110,85), dialogue member eae7ae76..., initial page16871 with reply2803 and exact packaged text. Evaluated view authorizes state write (item,1.0). No RL_5 inputs used.",
+  "verification": "python -m unittest tests.test_c396_l3_2_producer -v: 1 test OK1.259s.",
+  "limits": ["PORT_ONLY; production caller and widget reply not yet wired."]
+}

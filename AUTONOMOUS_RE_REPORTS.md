@@ -1,16 +1,17 @@
-<!-- re-reports {"cycle_id":"RE-C395","revision":2,"review_baseline":2407,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C396","revision":1,"review_baseline":2408,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C395 r2/G2/N1 — final post-T38 L3_2 destination control acceptance.
-Baseline2406; review baseline2407; next2408; review by2408; cycle1/10.
-RE-C394 final r2 is CLOSED PARTIAL at3/10; canonical starts/reports2404–2406
-are preserved in `reviews/archive/RE-C394/iteration-reports-r2.md`.
+RE-C396 r1/G2/N3 — current-area L3_2 placed-dialogue integration.
+Baseline2408; review baseline2408; next2409; review by2411; cycle0/10.
+RE-C395 final r2 is CLOSED PARTIAL at2/10; canonical starts/reports2407–2408
+are preserved in `reviews/archive/RE-C395/iteration-reports-r2.md`.
 The final plan, closure, review and reporter inputs are
-`reviews/archive/RE-C394/task-plan-r2.md`,
-`reviews/archive/RE-C394/closure.json`, `reviews/review-RE-C394-r2.md` and
-`reviews/archive/RE-C394/reporter-inputs.json`.
-One C394 reporter is required after verified successor activation and before2407.
+`reviews/archive/RE-C395/task-plan-r2.md`,
+`reviews/archive/RE-C395/closure.json`, `reviews/review-RE-C395-r2.md` and
+`reviews/archive/RE-C395/reporter-inputs.json`.
+One C395 reporter is required after verified successor activation and before2409.
+RE-C394 final r2 remains CLOSED PARTIAL at3/10; reporter acknowledged.
 RE-C393 final r1 remains CLOSED PARTIAL at2/10; reporter acknowledged.
 RE-C392 final r2 remains CLOSED PARTIAL at2/10; reporter acknowledged.
 RE-C391 final r1 remains CLOSED PARTIAL at1/10; reporter acknowledged.
@@ -23,14 +24,8 @@ RE-C385 final r1 remains CLOSED PARTIAL at2/10; reporter acknowledged.
 C383 final r1 remains CLOSED PARTIAL at3/10; reporter acknowledged.
 C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
 
-<!-- re-start {"iteration": 2407, "iteration_id": "Iteration2407", "cycle_id": "RE-C395", "started_utc": "2026-11-28T18:25:46.235274+00:00"} -->
+<!-- re-start {"iteration": 2409, "iteration_id": "Iteration2409", "cycle_id": "RE-C396", "started_utc": "2026-11-28T18:49:59.113132+00:00"} -->
 
-<!-- re-report {"iteration": 2407, "iteration_id": "Iteration2407", "cycle_id": "RE-C395", "outcome": "partial", "body_sha256": "20cdad5fee5c6bfce2d05bb663a9cec2d86d110f2a4b88f884df32bfbd6bc552"} -->
-RE-C395 r1 rebound stale port context to installed L3_2 packaged state and added a production install observer. Gated real-callback test observed destination scene, exact entry, non-null Player, actor position and preserved population. Approach now refuses before mutation when no current-area context exists. 14 tests OK8.844s. PORT_ONLY; movement/pan consumer proof unfinished.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 2408, "iteration_id": "Iteration2408", "cycle_id": "RE-C395", "started_utc": "2026-11-28T18:35:33.446675+00:00"} -->
-
-<!-- re-report {"iteration": 2408, "iteration_id": "Iteration2408", "cycle_id": "RE-C395", "outcome": "partial", "body_sha256": "67ced2b4fd68e81914865cbd37e82437f6378ae065a1dcf0b0b466955dd16df1"} -->
-RE-C395 r2 production widget consumer stepped the installed Player, panned without moving it, and refused RL_5-pinned placed dialogue before mutation. Installed context rebind, stale T38 refusal and same-button retry retained. 14 focused tests OK10.154s. PORT_ONLY; native parity parked.
+<!-- re-report {"iteration": 2409, "iteration_id": "Iteration2409", "cycle_id": "RE-C396", "outcome": "partial", "body_sha256": "45a8b0262c87b5572d3c5b035b48493d2518fdd2d18848b5027a2585b3fca39c"} -->
+RE-C396 r1 bound one source-backed current-area L3_2 producer from configured slot3: p344 at (110,85), member eae7ae76..., page16871 reply2803 and exact text. No L3_2 save exists and no RL_5 input was used. 1 test OK1.259s. PORT_ONLY; production caller remains.
 <!-- /re-report -->
