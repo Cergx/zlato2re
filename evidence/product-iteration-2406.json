@@ -1,0 +1,11 @@
+{
+  "iteration": 2406,
+  "cycle_id": "RE-C394",
+  "recorded_utc": "2026-11-28T18:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2406},
+  "status": "PORT_CONSUMER_DIRECT_ACCEPTANCE_NATIVE_PENDING",
+  "outcome": "partial",
+  "observation": "Production viewer test now directly captures the staged handoff result: non-null Player bound to its destination scene, exact entry (24,154,7), actor position from PERSON_UNIT, nonempty preserved scene populations, no NO ACTOR title, and supported-player status. Stale trigger refused before capture; same-button retry accepted once. Native T38 handoff remains unobserved, so no native differential was possible.",
+  "verification": "python -m py_compile replay/input_play.py replay/travel.py; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c393_exact_edge tests.test_c393_viewer_handoff tests.test_c392_t38_receiver tests.test_c394_native_preflight tests.test_travel: 15 tests OK6.546s.",
+  "limits": ["PORT_ONLY; native parity blocked on user-only UAC confirmation."]
+}

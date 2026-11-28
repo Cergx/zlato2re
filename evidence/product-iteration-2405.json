@@ -1,0 +1,11 @@
+{
+  "iteration": 2405,
+  "cycle_id": "RE-C394",
+  "recorded_utc": "2026-11-28T18:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2405},
+  "status": "FRESH_CAPTURE_UAC_PREREQUISITE",
+  "outcome": "partial",
+  "observation": "Replaced invalid historical manifest scan with fresh monitored_run.prepare(): new run awaits trusted-tool UAC confirmation, has run-local PML and helper, and no owned game process was launched. Native receiver identity, mapped input, hit-test, WD_LoadArea handoff, L3_2 arrival and actor landing remain unobserved. UAC confirmation is user-only; no bypass attempted.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c394_native_preflight tests.test_c393_exact_edge tests.test_c393_viewer_handoff: 5 tests OK4.597s.",
+  "limits": ["PORT_ONLY; native T38 parity blocked on user-only trusted-tool UAC."]
+}

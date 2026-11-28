@@ -4575,11 +4575,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['travel_status'] = (
                 'PORT_ONLY: loaded packaged destination %s from %s; entry %s '
                 'resolves to Server spawn input cell (%d,%d), direction enum '
-                '%d. Native occupancy adjustment, player actor creation or '
-                'repositioning, pixel projection, and persistence are not '
-                'simulated.'
+                '%d. %s Native occupancy adjustment, player actor creation or '
+                'repositioning by the game, pixel projection, and persistence '
+                'are not simulated.'
                 % (scene.name, travel_edge.script_name, point.name,
-                   point.x, point.y, point.direction))
+                   point.x, point.y, point.direction,
+                   'A supported non-null port Player is published at the '
+                   'packaged entry; native actor identity is UNKNOWN.'
+                   if handoff is not None else
+                   'No port Player is published for this resource-only switch.'))
         state['dialogue_index'] = None
         state['dialogue_page_kind'] = None
         state['dialogue_page'] = None
@@ -4614,8 +4618,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         viewport['offset'] = (max_x // 2, max_y // 2)
         viewport_status_label.configure(text=state['travel_status'])
         root.title(
-            'zlato2re port viewer — %s [PORT_ONLY ENTRY RECORD; NO ACTOR]'
-            % scene.name)
+            'zlato2re port viewer — %s [%s]'
+            % (scene.name,
+               'PORT_ONLY SUPPORTED PLAYER; NATIVE ACTOR UNKNOWN'
+               if handoff is not None else
+               'PORT_ONLY ENTRY RECORD; NO ACTOR'))
         travel_button.configure(
             text='Destination scene and entry record resolved',
             state='disabled')

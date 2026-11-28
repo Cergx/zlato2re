@@ -45,23 +45,22 @@ class TestC394Preflight(unittest.TestCase):
             slot_sha = hashlib.sha256(stream.read()).hexdigest()
         self.assertEqual(slot_sha, SLOT3_SHA)
 
-        # Foreground is deliberately NOT consulted before launch. The next
-        # predicate is an independently verified, project-local Procmon capture
-        # proof; without it the owned launch and all later input are withheld.
-        prepared = []
-        runs = os.path.join(ROOT, 'runs')
-        for name in os.listdir(runs):
-            manifest = os.path.join(runs, name, 'manifest.json')
-            if not os.path.isfile(manifest):
-                continue
-            try:
-                with open(manifest, encoding='utf-8') as stream:
-                    data = json.load(stream)
-            except (ValueError, OSError):
-                continue
-            if data.get('status') == 'capture_verified':
-                prepared.append(name)
-        self.assertEqual(prepared, [])
+        # Foreground is deliberately NOT consulted before launch. Prepare a
+        # fresh run and require THAT run's own capture proof. prepare() only
+        # writes helpers; the trusted-tool UAC confirmation is user-only.
+        from automation import monitored_run
+        run_id = monitored_run.prepare()
+        run_dir = os.path.join(ROOT, 'runs', run_id)
+        with open(os.path.join(run_dir, 'manifest.json'),
+                  encoding='utf-8') as stream:
+            fresh = json.load(stream)
+        self.assertEqual(fresh['run_id'], run_id)
+        self.assertEqual(fresh['status'], 'awaiting_procmon_uac')
+        self.assertEqual(fresh['procmon']['expected_pml'],
+                         os.path.join(run_dir, 'procmon', 'capture.pml'))
+        self.assertEqual(fresh['cleanup'], 'not_started')
+        self.assertTrue(os.path.isfile(os.path.join(
+            run_dir, 'procmon', 'start-procmon-elevated.cmd')))
         after = game_processes()
         self.assertEqual(after, before)
 
@@ -70,12 +69,15 @@ class TestC394Preflight(unittest.TestCase):
         with open(os.path.join(out_dir, 'preflight.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump({'idle_seconds': idle, 'control': state,
-                       'slot3_sha256': slot_sha,
+                       'slot3_sha256': slot_sha, 'run_id': run_id,
+                       'fresh_manifest_status': fresh['status'],
+                       'expected_pml': fresh['procmon']['expected_pml'],
                        'gate_order': ['control', 'idle', 'slot3',
-                                      'owned_launch', 'owned_target',
-                                      'capture_proof', 'input'],
-                       'refusal': 'no capture_verified Procmon manifest; '
-                                  'owned launch, foreground and input withheld',
+                                      'fresh_prepare', 'capture_uac',
+                                      'owned_launch', 'owned_target', 'input'],
+                       'refusal': 'fresh run awaits trusted-tool UAC '
+                                  'confirmation; no capture proof, so owned '
+                                  'launch, foreground and input withheld',
                        'game_processes_before': before,
                        'game_processes_after': after}, stream,
                       ensure_ascii=False, indent=2)
