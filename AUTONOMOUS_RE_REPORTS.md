@@ -1,13 +1,13 @@
-<!-- re-reports {"cycle_id":"RE-C381","revision":2,"review_baseline":2357,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C381","revision":3,"review_baseline":2358,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C381 r2/G3/N1 — complete post-8390 ordinary inventory/item acceptance.
-Baseline2354; review baseline2357; next2358; review by2358.
-RE-C381 r1 is superseded, not closed: all partial starts/reports2355–2357
-remain preserved (3/10) in `reviews/archive/RE-C381/iteration-reports-r1.md`.
-R1 review/disposition: `reviews/review-RE-C381-r1.md`,
-`reviews/archive/RE-C381/revision1-closure.json`.
+RE-C381 r3/G3/N1 — finish post-8390 source refusal/retry and state joins.
+Baseline2354; review baseline2358; next2359; review by2359.
+RE-C381 r2 is superseded, not closed: all partial starts/reports2355–2358
+remain preserved (4/10) in `reviews/archive/RE-C381/iteration-reports-r2.md`.
+R2 review/disposition: `reviews/review-RE-C381-r2.md`,
+`reviews/archive/RE-C381/revision2-closure.json`.
 Same cycle; no reporter, REPORTS reset or closed-cycle activation.
 RE-C380 final r3 remains CLOSED PARTIAL at8/10; its canonical starts/reports
 2347–2354 remain in `reviews/archive/RE-C380/iteration-reports-r3.md`.
