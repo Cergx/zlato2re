@@ -12,3 +12,9 @@ C382 review/closure: `reviews/review-RE-C382-r1.md`,
 successor activation.
 RE-C381 final r3 remains CLOSED PARTIAL at5/10; its canonical starts/reports
 2355–2359 remain in `reviews/archive/RE-C381/iteration-reports-r3.md`.
+
+<!-- re-start {"iteration": 2363, "iteration_id": "Iteration2363", "cycle_id": "RE-C383", "started_utc": "2026-11-28T09:42:29.789078+00:00"} -->
+
+<!-- re-report {"iteration": 2363, "iteration_id": "Iteration2363", "cycle_id": "RE-C383", "outcome": "partial", "body_sha256": "14ea0018d4eb69294af9e1a9452d5026e82ec719b08a11e9901dd94d8e5198d0"} -->
+RE-C383 r1 added schema27 post-audience palace-cave codec from an earned paid2 in-process state: exact cave entry, XY (3906,2914), L06=41/L11=2/L12=2/L13=1, paid owner, P543 ledger and ordered requests. Byte-stable round trip and schema23 refusal proven; focused test OK in 4.360s. PORT_ONLY.
+<!-- /re-report -->

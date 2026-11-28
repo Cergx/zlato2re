@@ -1,0 +1,12 @@
+{
+  "iteration": 2363,
+  "cycle_id": "RE-C383",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T09:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2363},
+  "status": "SCHEMA27_CODEC_PROVEN",
+  "outcome": "partial",
+  "observation": "Added schema27 calculated-placed-palace-cave-post-audience-v1 codec in replay/placed_checkpoint.py with exact cave identity L21_2_e_L10_2_1, walked XY (3906,2914), committed L06=41/L11=2/L12=2/L13=1, paid owner, sole P543 ledger and ordered P251 requests. tests.test_post_audience_checkpoint earns the state from paid2 through the ordinary session, proves byte-stable encode/decode, read identity and schema23 refusal for the L11=2 state.",
+  "verification": "python -m unittest tests.test_post_audience_checkpoint -v: 1 test OK in 4.360s.",
+  "limits": ["PORT_ONLY codec only; ordinary Save/Load wiring and production Journey consumer remain next."]
+}

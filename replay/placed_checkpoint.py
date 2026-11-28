@@ -4221,3 +4221,129 @@ def save_debt_repaid_checkpoint(path, identity, committed, owner, script_owners,
         identity, committed, owner, script_owners, requests, resource_blobs,
         session_values, evaluation_digest, items_pak, sdb_pak)
     return _atomic_write(path, payload)
+
+
+# The closed palace-cave state after the second P251 audience and reply 12873.
+# Schema23 rejects L11_Turbern_King_povtor=2; schema25 binds the earlier
+# Colonel1 Commander boundary. Neither can carry this state.
+POST_AUDIENCE_SCHEMA = 27
+POST_AUDIENCE_PROFILE = 'calculated-placed-palace-cave-post-audience-v1'
+POST_AUDIENCE_COMMITTED = {
+    'L06_MarvCapital_s1_GetAmulet': 41.0,
+    'L11_Turbern_King_povtor': 2.0,
+    'L12_Colonel_povtor': 2.0,
+    'L13_female1_povtor': 1.0,
+}
+
+
+def _post_audience_committed_block(committed):
+    block = _owner_committed_block(committed)
+    if block != POST_AUDIENCE_COMMITTED:
+        raise PlacedCheckpointError(
+            'post-audience committed state is not the exact closed P251 '
+            'palace progress')
+    return block
+
+
+def _post_audience_state(committed, owner, ledger, requests):
+    block = _post_audience_committed_block(committed)
+    rows = _palace_cave_requests_block(requests)
+    _paid_l10_pair(owner, ledger)
+    return block, rows, dict(ledger or {})
+
+
+def encode_post_audience_checkpoint(identity, committed, owner, walker,
+                                    origin, requests, resource_blobs,
+                                    session_values, evaluation_digest,
+                                    items_pak, sdb_pak, script_owners=None):
+    script_owners = _script_owners_block(script_owners or {}, sdb_pak)
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('committed overrides must be an object')
+    committed_block, request_block, script_owners = _post_audience_state(
+        committed, owner, script_owners, requests)
+    document = {
+        'schema': POST_AUDIENCE_SCHEMA,
+        'profile': POST_AUDIENCE_PROFILE,
+        'boundary': 'closed',
+        'identity': _palace_cave_identity_block(identity),
+        'origin': _palace_cave_origin_block(origin),
+        'committed': committed_block,
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': script_owners,
+        'requests': request_block,
+        'walker': _palace_cave_walker_block(walker),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def _post_audience_document(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'walker'), 'checkpoint')
+    if (document['schema'] != POST_AUDIENCE_SCHEMA
+            or document['profile'] != POST_AUDIENCE_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a post-audience palace cave document')
+    return document
+
+
+def read_post_audience_identity(payload):
+    document = _post_audience_document(payload)
+    return {'identity': _palace_cave_identity_block(document['identity']),
+            'origin': _palace_cave_origin_block(document['origin']),
+            'walker': _palace_cave_walker_block(document['walker'])}
+
+
+def decode_post_audience_checkpoint(payload, expected_identity,
+                                    resource_blobs, expected_session,
+                                    evaluation_digest, items_pak, sdb_pak):
+    document = _post_audience_document(payload)
+    if document['identity'] != _palace_cave_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'post-audience identity does not match the authored cave edge')
+    _palace_cave_origin_block(document['origin'])
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'post-audience evaluation snapshot does not match packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'post-audience resource identity does not match configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'post-audience session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'post-audience session %r does not match this session' % key)
+    committed = _post_audience_committed_block(document['committed'])
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    script_owners = _decode_script_owners_block(
+        document['script_owners'], sdb_pak)
+    committed, requests, script_owners = _post_audience_state(
+        committed, owner, script_owners, document['requests'])
+    walker = _palace_cave_walker_block(document['walker'])
+    origin = _palace_cave_origin_block(document['origin'])
+    return committed, owner, script_owners, requests, walker, origin
+
+
+def save_post_audience_checkpoint(path, identity, committed, owner, walker,
+                                  origin, requests, resource_blobs,
+                                  session_values, evaluation_digest,
+                                  items_pak, sdb_pak, script_owners=None):
+    path = resolve_path(path)
+    payload = encode_post_audience_checkpoint(
+        identity, committed, owner, walker, origin, requests, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak,
+        script_owners=script_owners)
+    return _atomic_write(path, payload)
