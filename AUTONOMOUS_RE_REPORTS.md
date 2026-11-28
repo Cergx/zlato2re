@@ -6,3 +6,9 @@ RE-C373 r1/G5/N3 — Production Journey Load transaction and panel rollback.
 Cycle baseline 2319; no starts yet; next 2320; review by 2322.
 C372 final plan/reports: `reviews/archive/RE-C372/task-plan-r2.md` and `reviews/archive/RE-C372/iteration-reports.md`.
 C372 closure/review: `reviews/archive/RE-C372/closure.json`, `reviews/review-RE-C372.md`.
+
+<!-- re-start {"iteration": 2320, "iteration_id": "Iteration2320", "cycle_id": "RE-C373", "started_utc": "2026-11-28T04:26:55.326496+00:00"} -->
+
+<!-- re-report {"iteration": 2320, "iteration_id": "Iteration2320", "cycle_id": "RE-C373", "outcome": "partial", "body_sha256": "f2237b8e96b82470a8c6ff850239018cc24660e93b9ee96c1367a21b7a55115e"} -->
+RE-C373 r1 added rollback around post-install Journey panel publication in replay/input_play.py::prepare_journey_panel: snapshots markers, selectors, label, status and audio state, restores them on callback refusal, and defers reply-frame publication until callbacks succeed. py_compile passed; tests.test_tk_journey_panel ran 63 tests with 8 pre-existing harness errors (Toplevel.test_hooks) and 53 skips, so no rollback assertion or same-button retry was proven. PORT_ONLY.
+<!-- /re-report -->

@@ -1,0 +1,12 @@
+{
+  "iteration": 2320,
+  "cycle_id": "RE-C373",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T04:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2320},
+  "status": "PANEL_ROLLBACK_IMPLEMENTED_UNVERIFIED",
+  "outcome": "partial",
+  "change": "replay/input_play.py::prepare_journey_panel now snapshots published markers, selector state, label image, status and audio state before post-install callbacks; on any exception it restores the pre-publication state and destroys the new reply frame. Reply-frame publication is deferred until callbacks succeed.",
+  "verification": "python -m py_compile replay/input_play.py passed; tests.test_tk_journey_panel ran 63 tests in 61.929s with 8 errors and 53 skipped. Observed error is test harness 'Toplevel object has no attribute test_hooks', not a direct rollback assertion; no same-button retry or continuation proven.",
+  "limits": ["PORT_ONLY; no real-Tk or window-free child acceptance yet."]
+}

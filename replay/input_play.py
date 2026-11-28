@@ -5433,39 +5433,92 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         except Exception:
             new_choices.destroy()
             raise
-        # Publish the navigation metadata and selectors only after the frame
-        # photo and reply widgets were prepared from the same row sets.
-        panel['marker_level'] = session.level
-        panel['markers'] = markers
-        panel['window'].journey_markers = markers
-        panel['window'].journey_marker_level = session.level
-        panel['window'].journey_image_size = (frame.width, frame.height)
-        if panel.get('actor_selector') is not None:
-            refresh_actor_selector(rows=rows)
-        if panel.get('exit_selector') is not None:
-            refresh_exit_selector(rows=exit_rows)
-        panel['label'].configure(image=photo)
-        panel['label'].image = photo
-        panel['status'].configure(text=status)
-        update_journey_journal()
-        old_choices = panel['choices']
-        new_choices.pack(fill='x')
-        old_choices.destroy()
-        panel['choices'] = new_choices
-        # Dispatch only after the page and its reply controls are published.
-        note = ''
-        if view is None:
-            panel['audio_view'] = None
-        elif (panel.get('audio_view') is not view
-              and os.environ.get('ZLATO2RE_JOURNEY_AUDIO', '1') == '1'):
-            panel['audio_view'] = view
-            note = play_view_audio(view, audio_backend)
-            if note:
-                panel['status'].configure(text=status + note)
-        panel['audio_note'] = note
-        update_journey_inventory()
-        update_journey_party()
-        sync_journey_trade_preview()
+        # Post-install callbacks can refuse after the frame is rendered.
+        # Capture every published field before mutation so a refusal leaves
+        # the pre-existing panel, selectors and model state intact.
+        snapshot = {
+            'marker_level': panel.get('marker_level'),
+            'markers': panel.get('markers'),
+            'window_markers': getattr(panel['window'], 'journey_markers', None),
+            'window_marker_level': getattr(
+                panel['window'], 'journey_marker_level', None),
+            'window_image_size': getattr(
+                panel['window'], 'journey_image_size', None),
+            'actor_rows': panel.get('actor_rows'),
+            'actor_error': panel.get('actor_error'),
+            'actor_choice': panel.get('actor_choice'),
+            'exit_rows': panel.get('exit_rows'),
+            'exit_error': panel.get('exit_error'),
+            'exit_choice': panel.get('exit_choice'),
+            'audio_view': panel.get('audio_view'),
+            'audio_note': panel.get('audio_note'),
+            'label_image': getattr(panel['label'], 'image', None),
+            'status_text': panel['status'].cget('text'),
+        }
+        for key in ('actor_selector', 'exit_selector'):
+            combo = panel.get(key)
+            if combo is not None:
+                snapshot[key + '_values'] = combo.cget('values')
+                snapshot[key + '_current'] = combo.get()
+
+        def restore_panel_state():
+            panel['marker_level'] = snapshot['marker_level']
+            panel['markers'] = snapshot['markers']
+            panel['window'].journey_markers = snapshot['window_markers']
+            panel['window'].journey_marker_level = (
+                snapshot['window_marker_level'])
+            panel['window'].journey_image_size = (
+                snapshot['window_image_size'])
+            for key in ('actor_rows', 'actor_error', 'actor_choice',
+                        'exit_rows', 'exit_error', 'exit_choice',
+                        'audio_view', 'audio_note'):
+                panel[key] = snapshot[key]
+            for key in ('actor_selector', 'exit_selector'):
+                combo = panel.get(key)
+                if combo is not None:
+                    combo.configure(values=snapshot[key + '_values'])
+                    combo.set(snapshot[key + '_current'])
+            panel['label'].configure(image=snapshot['label_image'])
+            panel['label'].image = snapshot['label_image']
+            panel['status'].configure(text=snapshot['status_text'])
+
+        try:
+            panel['marker_level'] = session.level
+            panel['markers'] = markers
+            panel['window'].journey_markers = markers
+            panel['window'].journey_marker_level = session.level
+            panel['window'].journey_image_size = (frame.width, frame.height)
+            if panel.get('actor_selector') is not None:
+                refresh_actor_selector(rows=rows)
+            if panel.get('exit_selector') is not None:
+                refresh_exit_selector(rows=exit_rows)
+            panel['label'].configure(image=photo)
+            panel['label'].image = photo
+            panel['status'].configure(text=status)
+            update_journey_journal()
+            old_choices = panel['choices']
+            new_choices.pack(fill='x')
+            old_choices.destroy()
+            # Dispatch only after the page and its reply controls are published.
+            note = ''
+            if view is None:
+                panel['audio_view'] = None
+            elif (panel.get('audio_view') is not view
+                  and os.environ.get('ZLATO2RE_JOURNEY_AUDIO', '1') == '1'):
+                panel['audio_view'] = view
+                note = play_view_audio(view, audio_backend)
+                if note:
+                    panel['status'].configure(text=status + note)
+            panel['audio_note'] = note
+            panel['choices'] = new_choices
+            update_journey_inventory()
+            update_journey_party()
+            sync_journey_trade_preview()
+        except Exception:
+            restore_panel_state()
+            if new_choices.winfo_exists():
+                new_choices.destroy()
+            raise
 
     def render_journey_panel():
         try:
