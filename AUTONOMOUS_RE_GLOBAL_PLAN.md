@@ -1,6 +1,9 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-29 — Iteration2421 — C401 playable L3_2 egress
+# Autonomous RE global plan — Last reconciled: 2026-11-29 — Iteration2423 — C401 exact L3_2 return
 
-**Selected: RE-C401 r1/G4/N3 (baseline/review baseline2421, next2422, review by2424; new cycle0/10).**
+**Selected: RE-C401 r2/G4/N1 (baseline2421, review baseline2423, next2424, review by2424; cycle2/10).**
+R1 is superseded, not closed. Both partial starts/reports2422–2423 are
+preserved. No report reset or reporter.
+
 RE-C400 final r2 is CLOSED PARTIAL at3/10, PORT_ONLY. Its three canonical
 partial starts/reports2419–2421, final plan, closure and reporter inputs are in
 `reviews/archive/RE-C400/`; decision: `reviews/review-RE-C400-r2.md`.
@@ -17,16 +20,18 @@ same viewer. The OS child retains callback test results and partial hash
 pairs, not the full independent fault matrix, continuous event/state joins
 or configured slot3/scripts/SDB read-path provenance. No native or graphical parity.
 
-C401 targets one source-proven outgoing edge after p344, with an exact
-destination entry, movable Player and retained `3.0`. Prefer a proven return
-to L3_1; no guessed inverse, generic travel, native launch, new schema or
-another p344 proof cycle. First bind the packaged L3_2 producer and named entry;
-then verify the new production exit control, refused read and same-control retry.
+C401 now exposes the exact packaged L3_2 return to L3_1 in the same viewer
+after p344. The invoked button installs a movable port Player at
+`L3_1_e_L3_2 (194,64,3)` and retains earned `3.0`. A whole-helper rejection
+and same-button retry work, but this is not a reached packaged read fault.
+The old p344 `placed_view` can still render over L3_1. R2 fixes exact return
+admission/presentation and proves one reached member read refusal with
+declared state/view preservation and same-widget retry; no full C400 matrix.
 
-Default verifies the specialist and `reviews/transitions/RE-C400-to-RE-C401.json`,
-aligns STATE/NEXT, activates and verifies/acknowledges one C400 reporter before
-begin2422. No user action; optimization UNMEASURED. G2/G3/G4/G5/G6 remain
-PARTIAL; `project_complete:false`.
+Default verifies the specialist and `reviews/transitions/RE-C401-r1-to-r2.json`,
+aligns STATE/NEXT and applies `revise` before begin2424. No user action;
+optimization UNMEASURED. G2/G3/G4/G5/G6 remain PARTIAL; `project_complete:false`.
+Review: `reviews/review-RE-C401-r1.md`.
 
 Previous cycles remain parked: C397 final r2 CLOSED PARTIAL at2/10;
 C396 final r1 CLOSED PARTIAL at3/10; C395 final r2 CLOSED PARTIAL at2/10;
@@ -52,10 +57,10 @@ This compact file owns current whole-project strategy, milestone status and comp
 | System | Port status | Native status | Exact blocker/unknown | Next falsifiable step | Evidence |
 | --- | --- | --- | --- | --- | --- |
 | Natural start / world admission | Calculated l1_3 journey panel PORT_ONLY; C305 supports fresh same-launcher re-entry after close or a first-compose refusal, without old marker hits leaking into the new panel | Native fresh Kotar page appears after accept | C290: guarded core call source-bound; native execution and comparable automatic consumer unobserved. Historical admitted Start unavailable in the calculated journey | Preserve C305's fresh explicit re-entry; no automatic opening or proof-only replay | evidence2124–2127/2172–2173; C290/C305 closes |
-| Movement / occupancy | Player footprint and scheduled ground, actor and exit approaches PORT_ONLY. C395 installs the T38 Player; C398 supplies target BFS; C399 routes Run/Return/R through live `Player.step` with blocked recheck/rollback to p344 | Fresh spawn and automatic Kotar opening observed; native occupancy/landing and movement-to-interaction unbound | C400 verifies continuous callbacks, not the bound keys/widget and full fault matrix. Native T38 receiver/hit-test/load/arrival/actor landing, provider +0x08 and controlled-Player join remain unobserved | C401 needs a movable Player at the exact destination of one authored L3_2 exit | evidence2123/2131–2133/2191/2204–2207/2276–2278/2325–2359/2378–2421; C326–C328/C366/C374/C375–C381/C386/C387/C392–C400 reviews |
+| Movement / occupancy | Player footprint and scheduled ground, actor and exit approaches PORT_ONLY. C395 installs the T38 Player; C398 supplies target BFS; C399 routes Run/Return/R through live `Player.step` with blocked recheck/rollback to p344; C401 return button installs a movable L3_1 Player at the exact named entry | Fresh spawn and automatic Kotar opening observed; native occupancy/landing and movement-to-interaction unbound | C400 verifies continuous callbacks, not the bound keys/widget and full fault matrix. Native T38 receiver/hit-test/load/arrival/actor landing, provider +0x08 and controlled-Player join remain unobserved | C401 r2 verifies the same Player on refusal, then destination Player movement after same-widget retry | evidence2123/2131–2133/2191/2204–2207/2276–2278/2325–2359/2378–2423; C326–C328/C366/C374/C375–C381/C386/C387/C392–C401 reviews |
 | Dialogue / effects | C293/C294/C296/C306–C308/C325/C332/C343–C347/C388 finite dialogue/effects PORT_ONLY. C396 binds exact-T38 p344; C399 reply2803 commits `podstrekatel_povtor=3.0`; C400 re-open publishes a close carrying `4.0` without committing it and retains the open page on one named input read failure | Native farewell close/C241/C243 framing retained; native actor admission and general page parity unproved | Other refusal sites can still clear the page. Full control, fault and state/read-path proof unaccepted. `item=1.0` is not inventory. No pass/audience; P252 parked | Carry only earned `3.0` across the C401 exit; no C400 matrix repeat | evidence2083/2085/2176/2203/2211–2212/2224–2232/2386–2421; C268/C269/C308/C325/C332/C343–C347/C388–C391/C395–C400 reviews |
 | Inventory / equipment | Restored Hero995/sword1/recipient5 plus actual loaded532 detail PORT_ONLY; C301 adds a persistent live carried-item view; C304 recovers the same window and owner after a reached packaged name-reader refusal, with exact listing/total and selectable detail; C381 final r3 CLOSED PARTIAL at5/10 shows both post-8390 rewards through ordinary inventory/item consumers and one branch7634 printer-fault/retry | Earlier1019 tooltip-content match only; no native equip contract | C301 cutover remains partial. C304 does not infer separate weight-source or native coverage. C381 does not assert packaged description, all four catalog-reader faults, complete state/artifact joins or graphical/native acceptance | Park C381's proof tail; C382 is a distinct P251 branch. No equipment/use/combat/commerce claim | evidence2109–2110/2164–2165/2171/2336–2359; C301/C304/C377/C380/C381 reviews |
-| Travel | Exact l1/l10 handoffs and finite travel/recovery/persistence PORT_ONLY; C393/C394 exact T38 helper/wiring, C395 installed L3_2 movement/pan and C399/C400 production p344 path | Envelope AUTHORIZED; native trigger/landing predicate unknown | Current T38 viewer disables its one-shot travel control after entering L3_2; no playable egress. C330 base `.lvl` missing; native T38 provider and controlled-Client join and Vega/Konal selected-name-to-load remain unbound | C401 binds and implements one exact packaged L3_2 outgoing edge without native launch or UAC wait | evidence1139/1911/2168–2170/2178–2185/2207–2217/2221–2238/2247–2254/2386–2421/915/917; C161/C194/C250/C286/C295/C328–C351/C356–C361/C389–C400 reviews |
+| Travel | Exact l1/l10 handoffs and finite travel/recovery/persistence PORT_ONLY; C395 installs the T38 Player, C399/C400 reach p344, C401 installs the exact L3_1 return with retained `3.0` | Envelope AUTHORIZED; native trigger/landing predicate unknown | C401 hasn't verified a reached packaged read refusal and still renders the source placed close after return. C330 base `.lvl` missing; native T38 provider and controlled-Client join and Vega/Konal selected-name-to-load remain unbound | C401 r2 retires the source presentation and proves one real read refusal/same-control retry | evidence1139/1911/2168–2170/2178–2185/2207–2217/2221–2238/2247–2254/2386–2423/915/917; C161/C194/C250/C286/C295/C328–C351/C356–C361/C389–C401 reviews |
 | Combat | None | Envelope AUTHORIZED | No grounded action/target/consumer | Deferred; companion policy readout is not AI/combat | LOOP spine |
 | Loot / trade | Bounded P543 scripted payment PORT_ONLY. P55 reply4293 opens the person-bound 417-row resource preview, not owned stock; C302 recovers its observed range refusal and dismissal | Server dual mode1 generation, generic Client projection and indexed registration `0x120C6130` bound statically, not joined to P55. C352/C363/C364 CLOSED PARTIAL; selector0x0e subtype1 carries `MON_1_0_1` only | Park until new evidence ties the exact P55 entry to the Server producer, named stock/personal roles and one actual generated quantity. No code or further generic scan across the open source gate | evidence1821/1832–1833/2240–2241/2263–2269; reviews C352/C363/C364 |
 | Quests / ending | Guardian root482/child483/date/rows retained through reverse travel; C299 displays the installed diary during movement and updates after the real Kotar farewell PORT_ONLY. C345's P251 amulet branch carries the ordered StageEnable/StageComplete requests and reopens after `L06=41`; C355 observes an empty installed Diary at 9015 and 13503. C361 earns the debt request pair; C362 CLOSED PARTIAL adds no installed row | Pinned native root482/child483/pending0; C355 binds stage writers/drain statically. C362 binds both resolvers, key220/key221/city key0, projected fields, root selector, ordered child copy/count, root-only city refresh and `+0x8C=gv_is_multiplayer` | Child localized-row text selection and actual native P551 invocation remain UNBOUND. No debt registration, journal row or schema24 v2 was installed | Defer the debt child-text route; no ninth probe or synthetic row. C365 is travel continuation only and does not promote C362 | evidence2077/2161/2163/2224–2228/2246/2254–2262; C265/C299/C300/C343–C347/C355/C361/C362 reviews |
