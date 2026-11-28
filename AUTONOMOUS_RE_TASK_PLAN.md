@@ -1,81 +1,103 @@
-<!-- re-plan {"cycle_id":"RE-C371","revision":1,"status":"active","type":"Native L1_3 Save/Load round-trip contract and bounded port startup reader","global_milestone":"G5","baseline_iteration":2304,"review_baseline":2304,"N":4,"latest_review":"reviews/review-RE-C370.md"} -->
-# RE-C371 r1 — Native L1_3 Save/Load contract and bounded port reader
+<!-- re-plan {"cycle_id":"RE-C371","revision":2,"status":"active","type":"Window-free native L1_3 fixture admission and ordinary consumer integration with gated native round-trip evidence","global_milestone":"G5","baseline_iteration":2304,"review_baseline":2308,"N":2,"latest_review":"reviews/review-RE-C371-r1.md"} -->
+# RE-C371 r2 — Window-free native L1_3 consumer integration
 
 ## Outcome and accounting
 
-Prove one native L1_3 Save/Load round trip in the disposable runtime, then
-expose only the proven saved fields through the existing ordinary l1_3 port
-consumer. This is a native-contract acquisition and bounded integration outcome,
-not a continuation of C370's exhausted schema25 graphical acceptance.
+Keep RE-C371 open and deliver executable native-save admission through the
+existing ordinary l1_3 terminal before depending on another desktop run. The
+pinned 2005 post-close fixture is sufficient input for a bounded PORT_ONLY
+consumer; it is not evidence of a native Save/reload pair. Native round-trip
+acquisition remains a separate unmet criterion and must not be inferred from
+port success.
 
-Cycle baseline 2304; review baseline 2304; **N4, starts 2305–2308 maximum**.
-Review at N or earlier only for achieved outcome, materially invalidated route,
-necessary protected-file change, repeated equivalent failures without a useful
-in-plan alternative, or an immediate safety stop. Default passes live
+Cycle baseline 2304; starts/reports 2305–2308 remain preserved as four partial
+starts (4/10). Review baseline 2308; **N2, starts 2309–2310 maximum**. At the
+next review the cycle will count 6/10 starts, leaving four ceiling starts. No
+cycle close, REPORTS reset, activation or reporter is authorized by this
+revision. Default verifies/applies the revision, aligns STATE, and passes live
 STOP/owner/workflow gates before `python tools/re_workflow.py begin --iteration
-2305`.
+2309`.
 
 ## One integrated outcome
 
-1. **Bind the existing native load/write route.** Reuse the proven slot0 native
-   load run, current save reader/browser, disposable lifecycle and foreground
-   gates. Reconcile the exact slot0 bytes, BT_SCRN/BT_PNAME identity and the
-   stable L1_3 frame before selecting a free disposable save slot. Bind the
-   visible save-menu selection to the actual writer and reload path; do not
-   infer a file write from a menu transition.
-2. **Earn and reload one native save.** Under a fresh operator-away/foreground/
-   idle gate, save the stable L1_3 state to a free disposable slot, verify the
-   file hash/size change and source integrity, then load it in a distinct native
-   process and capture the restored scene. If the gate refuses, deliver no
-   input and continue the background reader/writer work; record the runtime
-   criterion unmet rather than substituting a port Save.
-3. **Decode the declared saved-state subset.** From the earned file and native
-   before/after observations, bind only scene identity, player/hero fields,
-   dialogue/quest state and other values actually needed by the ordinary l1_3
-   consumer. Use known-positive controls and writer/reader joins. Unknown bytes
-   remain opaque; no guessed offsets, full-world claim or generic save decoder.
-4. **Integrate the proven subset.** Add a bounded native-slot reader to the
-   existing ordinary l1_3 consumer, preserving current behavior when no native
-   slot is selected. Refuse ambiguous/foreign/truncated input before install.
-   Verify the earned fixture through that consumer and retain a focused
-   regression for accepted and refused documents.
+1. **Declared native-save admission.** Reuse `save_reader`, the guarded
+   `save_browser.configured_save_slots(save_dir=...)` route and existing item
+   resolvers. Add one explicit project-local native-save path to the ordinary
+   `replay/kotar_terminal.py` consumer; no selection preserves current
+   calculated startup. Validate header/version, BT_SCRN, unique BT_INFO L1_3,
+   the declared required variables and wallet before constructing or
+   publishing a session. Pin the 2005 fixture hash in its acceptance record;
+   do not hardcode that hash as the identity of future legitimate native saves.
+2. **Source-backed field mapping.** Enumerate the l1_3 graph variables the
+   consumer actually reads and admit only that declared subset. Map saved
+   wallet references through the existing technical-name/owner path. Decode
+   and report current LIFE and other reader-proven fields as omissions unless
+   an existing consumer field supports them; do not invent life, actor,
+   position, RNG or world state. Do not install all 878 variables by default.
+3. **Honest phase admission.** Derive the fixture's post-close/repeat phase
+   from its saved values and packaged dialogue source. If the phase is absent
+   or ambiguous, refuse playable admission before publication; never open a
+   fresh initial page as a substitute for unsupported native state. An accepted
+   native startup must visibly report its PORT_ONLY/partial-native boundary
+   and named unsupported fields.
+4. **Actual ordinary-consumer proof.** Run a distinct foreground-free process
+   from the pinned fixture through the supported closed/repeat boundary and
+   one source-backed continuation or re-entry. Join the saved wallet and
+   declared variables to the installed consumer state, preserve the fixture
+   bytes, and retain deterministic foreign-area, truncated/corrupt and
+   missing-required-field refusals with a valid retry. Existing calculated
+   startup/checkpoint profiles remain unchanged.
+5. **Native runtime evidence only when already gated.** At most one fresh
+   Save/reload attempt may be bundled into 2310 after the consumer work. Use
+   the existing slot0 load route and a free disposable slot; prove changed
+   bytes plus a distinct native reload and restored frame. If the live
+   foreground/idle gate refuses, deliver zero input and record the native
+   criterion unmet. Do not spend a standalone start re-probing the desktop.
 
 ## Observable acceptance
 
-- Native evidence pins disposable source hashes, the unchanged authoritative
-  baseline, selected slot, before/after save bytes, visible menu/frame identity
-  and process identities. A new save is proven by changed bytes plus a distinct
-  successful native reload, not by UI text alone.
-- The decoded subset is explicitly enumerated and independently checked
-  against the native writer/reader and before/after runtime state. Unsupported
-  world, actor, RNG or inventory fields remain named omissions.
-- The ordinary l1_3 port consumer reads the earned native slot into only the
-  proven fields, reports its PORT_ONLY/partial-native boundary, and preserves
-  state on invalid input. Existing calculated checkpoint profiles remain
-  unchanged.
-- Focused tests cover the native fixture reader, declared field joins and
-  invalid-slot refusal, plus the directly affected l1_3 consumer. No aggregate
-  suite is required.
+- No-native-save invocation preserves existing calculated fresh startup and
+  checkpoint behavior. The new path is explicit and refuses malformed,
+  foreign-area or incomplete input before any session is published.
+- The pinned 2005 fixture is admitted only as L1_3 with its provenance/hash
+  recorded. The consumer installs the enumerated script subset and saved
+  wallet through existing semantics; unsupported fields are printed/stored as
+  omissions, not silently restored.
+- A distinct ordinary terminal process reaches the source-backed post-close
+  or repeat boundary and performs one supported continuation/re-entry without
+  duplicate grant or wallet drift. The native fixture and configured inputs
+  remain byte-identical.
+- Focused deterministic tests cover the new admission, declared field joins,
+  phase ambiguity and invalid-document refusals, plus the directly affected
+  ordinary terminal and existing calculated startup/checkpoint paths. No
+  aggregate suite is required.
+- Native Save/reload is accepted only with changed disposable save bytes,
+  source-integrity pins and a distinct successful native process/frame. If
+  absent, the review must keep `acceptance_met:false`; fixture integration
+  alone cannot close this cycle completed or establish native parity.
 
 ## Dependent work and checkpoints
 
-- **2305:** reconcile slot0/native load evidence, bind save-menu writer and
-  reload path, and identify the free disposable slot. Background-safe unless a
-  fresh runtime gate passes.
-- **2306:** earn and independently reload the native save, or record the gate
-  refusal and finish the static writer/reader binding without input.
-- **2307:** decode the exact declared subset with positive controls and native
-  before/after joins; stop before unsupported fields.
-- **2308:** implement and verify the bounded ordinary l1_3 reader, or repair a
-  reached consumer defect. Review and close honestly at the interval boundary.
+- **2309:** land executable native-save startup in the ordinary terminal,
+  declare the consumed field/phase mapping, and run focused admission/refusal
+  plus unchanged calculated-path checks. Parser-only or fixture-only work is
+  not a completed start.
+- **2310:** run the actual distinct-process native-fixture consumer and
+  directly affected regressions; repair any reached consumer defect. Bundle
+  one native Save/reload attempt only if a fresh gate already permits it.
+  Review by 2310 and close honestly if the native criterion remains unmet.
 
-## Boundaries
+## Boundaries and review gates
 
-Disposable native runtime and existing calculated l1_3 consumer only. No
-authoritative/legacy writes, native whole-world restore, new checkpoint schema,
-Commander-close native parity, installed quest/Diary, commerce, generic save
-support, Vega or optimization claim. Native parity is not inferred from port
-success. User assistance is not required; a desktop-gate refusal does not block
-the background work.
+Window-free ordinary l1_3 consumer and disposable native runtime only. No
+authoritative/legacy writes, Tk/desktop input for the integration, native
+whole-world restore, new checkpoint schema, Commander-close native parity,
+installed quest/Diary, commerce, generic persistence, Vega or optimization
+claim. No source-only, anchor-only, report-only or gate-only start is
+authorized. Default may repair local harness issues and follow dependencies
+within this outcome without review. Early review is only for achieved outcome,
+materially invalidated route/scope, necessary protected-file change, repeated
+equivalent failures with no useful in-plan alternative, or an immediate safety
+stop. User assistance is not required.
 
-Latest review: `reviews/review-RE-C370.md`.
+Latest review: `reviews/review-RE-C371-r1.md`.

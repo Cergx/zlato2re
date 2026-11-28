@@ -1,11 +1,11 @@
-<!-- re-reports {"cycle_id":"RE-C371","revision":1,"review_baseline":2304,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C371","revision":2,"review_baseline":2308,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C371 r1/G5/N4 — Native L1_3 Save/Load contract and bounded port reader.
-Cycle baseline 2304; next 2305; review by 2308.
+RE-C371 r2/G5/N2 — Window-free native L1_3 consumer integration.
+Cycle baseline 2304; starts/reports 2305–2308 preserved (4/10); next 2309; review by 2310.
+Superseded C371 r1 plan/reports: `reviews/archive/RE-C371/`; no reset and no reporter.
 Closed C370 reports: `reviews/archive/RE-C370/iteration-reports.md`.
-No starts recorded for RE-C371 yet.
 
 <!-- re-start {"iteration": 2305, "iteration_id": "Iteration2305", "cycle_id": "RE-C371", "started_utc": "2026-11-28T01:14:39.786003+00:00"} -->
 

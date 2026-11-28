@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2304 — C370 closed partial; C371 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2308 — C371 r1 reviewed; r2 selected
 
 ## Authority and read path
 
@@ -233,16 +233,23 @@ distinct fresh graphical reader, visual proof, native/captured parity or
 optimization was observed. PORT_ONLY; G5 remains PARTIAL. Review:
 `reviews/review-RE-C370.md`.
 
-**Active: C371 r1/G5/N4**, baseline/review baseline2304; starts2305–2308
-maximum. Prove one native L1_3 Save/Load round trip in the disposable runtime
-from the existing slot0 load route, bind the actual writer/reload path, decode
-only the fields needed by the ordinary l1_3 consumer, and integrate a bounded
-reader with explicit unsupported omissions. Configured native saves contain no
-L10_1 slot, so this does not establish Commander-close native parity. A fresh
-operator-away/foreground/idle gate is required for UI writes; refusal means no
-input and continued background reader/writer work. No full native world restore,
-new checkpoint schema, installed quest/Diary, commerce, generic persistence,
-Vega or optimization claim. Review by2308; user assistance is not required.
+C371 r1/G5/N4 is superseded, not closed: starts/reports2305–2308 remain
+partial (4/10). Native provenance and the pinned 2005 fixture's declared
+subset were decoded; the foreground gate refused before input, and no native
+round trip or ordinary-consumer integration landed. Review:
+`reviews/review-RE-C371-r1.md`.
+
+**Active: C371 r2/G5/N2**, baseline2304/review baseline2308; starts2309–2310
+maximum. First integrate an explicit native L1_3 save startup into the
+ordinary window-free terminal from the pinned fixture, admit only the
+source-required variables/wallet, and prove the source-backed post-close or
+repeat consumer plus refusals. No selection preserves calculated startup.
+The native Save/reload criterion remains unmet and separate: bundle at most
+one attempt only when a fresh operator-away/foreground/idle gate already
+permits it; refusal means zero input, not a gate-only start. No full native
+world restore, new checkpoint schema, Commander-close native parity,
+installed quest/Diary, commerce, generic persistence, Vega or optimization
+claim. Review by2310; user assistance is not required.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin
