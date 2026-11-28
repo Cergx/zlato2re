@@ -1,0 +1,11 @@
+{
+  "iteration": 2306,
+  "cycle_id": "RE-C371",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T01:22:00Z",
+  "state_integrity": {"recorded_at_iteration": 2306},
+  "status": "RESEARCH_ONLY_FOREGROUND_REFUSAL",
+  "outcome": "partial",
+  "observation": "Operator-away idle gate measured 1050.56s and passed the 120s threshold. Foreground gate refuses: current foreground window is 'Orca' (hwnd 1115264, pid 9880), not a disposable GoldenLand target. No native process launched, no input sent, no capture taken. Native L1_3 Save/Load remains unearned.",
+  "limits": ["PORT_ONLY; no native round trip, port integration or desktop input."]
+}
