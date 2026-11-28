@@ -48,3 +48,9 @@ RE-C384 r3 completed the ordinary consumer joins: altered-owner, reordered-reque
 <!-- re-report {"iteration": 2371, "iteration_id": "Iteration2371", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "48c6dda46afa386d42aa26d5f9770b98c81c14ecc6bdba0e8a42efa1b03539f5"} -->
 RE-C384 r4 completed the narrowed consumer joins: full inspect-row equality across the three mutant refusals, pre/post mutant digests, a real walk 1 0 changing the live walker to (2466,1186), and valid same-branch Load restoring (2454,1186). Manifest retains child PID, argv, streams, source hashes and all six snapshots. Five tests OK in 48.065s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2372, "iteration_id": "Iteration2372", "cycle_id": "RE-C384", "started_utc": "2026-11-28T11:17:48.285936+00:00"} -->
+
+<!-- re-report {"iteration": 2372, "iteration_id": "Iteration2372", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "c12eaac8352944a99e861ffa164fbb4a94359cc3584bb942e1f1c6e5ce95e72b"} -->
+RE-C384 r5 completed all four ordinary refusal-pair assertions with fresh pre-load inspect rows and full-row equality. Valid same-branch restore after walk 1 0 is asserted on the complete declared state with the named target shift. Manifest records post-run valid and product-test source digests, pre/post mutant digests, PID, streams and all nine snapshots. Five tests OK in 48.528s. PORT_ONLY.
+<!-- /re-report -->

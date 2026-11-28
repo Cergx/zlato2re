@@ -1,0 +1,12 @@
+{
+  "iteration": 2372,
+  "cycle_id": "RE-C384",
+  "revision": 5,
+  "recorded_utc": "2026-11-28T11:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2372},
+  "status": "ALL_REFUSAL_PAIRS_JOINED",
+  "outcome": "partial",
+  "observation": "All four ordinary refusals now have fresh pre-load inspect rows and full-row equality across each pre/post pair, including wrong-branch. Valid same-branch restore after a real walk 1 0 is asserted on declared walker/committed/owner/requests/page/entry/owners/party/diary with named target shift [210,125]->[14,142]. Manifest adds post-run valid digest, product-test source digest, restored-row assertion block and all nine snapshots. Mutant pre/post digests matched.",
+  "verification": "python -m unittest tests.test_post_8390_checkpoint: 5 tests OK in 48.528s.",
+  "limits": ["PORT_ONLY; no graphical/native parity."]
+}

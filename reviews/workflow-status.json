@@ -97,5 +97,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C384",
+    "reason": "RE-C384 r5 N1 complete: all four refusal-pair assertions and artifact digests joined; 5 tests OK. Decision requested.",
+    "agent_id": null
+  }
 }

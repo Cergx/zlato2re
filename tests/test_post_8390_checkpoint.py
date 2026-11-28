@@ -234,7 +234,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
         with open(other, 'rb') as stream:
             other_hash = hashlib.sha256(stream.read()).hexdigest()
         commands = ROUTE + [
-            'choose 1', 'dismiss', 'load ' + other, 'inspect',
+            'choose 1', 'dismiss', 'inspect', 'load ' + other, 'inspect',
             'load ' + valid, 'inspect', 'quit']
         run = subprocess.run(
             [sys.executable, '-m', 'replay.placed_terminal', '--walk',
@@ -254,7 +254,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
         rows = [json_module.loads(line[line.index('{"identity"'):])
                 for line in run.stdout.splitlines()
                 if '{"identity"' in line]
-        self.assertEqual(len(rows), 2)
+        self.assertEqual(len(rows), 3)
 
         def declared(row):
             return {
@@ -266,11 +266,17 @@ class TestPost8390Checkpoint(unittest.TestCase):
                 'page': row['page'],
             }
 
-        self.assertEqual(declared(rows[0]), declared(rows[1]))
-        self.assertEqual(declared(rows[0])['walker'], (2454, 1186))
-        self.assertEqual(declared(rows[0])['committed'], pc.COMMANDER_COMMITTED)
-        self.assertEqual(declared(rows[0])['owner'], [(812, 995), (532, 2)])
-        self.assertEqual(declared(rows[0])['page'], None)
+        self.assertEqual(rows[0], rows[1])
+        self.assertEqual(declared(rows[0]), declared(rows[2]))
+        self.assertEqual(rows[0]['walker']['x'], 2454)
+        self.assertEqual(rows[0]['walker']['y'], 1186)
+        self.assertEqual(rows[0]['committed_overrides'],
+                         pc.COMMANDER_COMMITTED)
+        self.assertEqual(
+            [(item['item_reference'], item['amount'])
+             for item in rows[0]['current_owner']['items']],
+            [(812, 995), (532, 2)])
+        self.assertIsNone(rows[0]['page'])
         with open(valid, 'rb') as stream:
             self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
                              valid_hash)
@@ -287,7 +293,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
         import os
         import subprocess
 
-        out_dir = os.path.join(ROOT, 'runs', 'iteration2371-c384')
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2372-c384')
         os.makedirs(out_dir, exist_ok=True)
         valid = os.path.join(ROOT, 'runs', 'iteration2367-c384',
                              'branch7634.journey')
@@ -319,7 +325,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
 
         commands = ROUTE + ['choose 1', 'dismiss', 'inspect']
         for label in ('altered_owner', 'reordered_requests', 'wrong_origin'):
-            commands.extend(['load ' + mutations[label], 'inspect'])
+            commands.extend(['inspect', 'load ' + mutations[label], 'inspect'])
         commands.extend(['walk 1 0', 'inspect', 'load ' + valid, 'inspect',
                          'quit'])
         from types import SimpleNamespace
@@ -343,7 +349,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
                 for line in run.stdout.splitlines()
                 if '{"identity"' in line]
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertEqual(len(rows), 6)
+        self.assertEqual(len(rows), 9)
 
         manifest = {
             'argv': [sys.executable, '-m', 'replay.placed_terminal',
@@ -365,9 +371,19 @@ class TestPost8390Checkpoint(unittest.TestCase):
                              'e23b877353c01ca402c8',
             },
             'valid_sha256': valid_sha,
+            'valid_post_run_sha256': file_sha(valid),
+            'product_test_source_sha256': file_sha(
+                os.path.abspath(__file__)),
             'mutants_pre_run': pre_digests,
             'mutants_post_run': {label: file_sha(path)
                                  for label, path in mutations.items()},
+            'restored_row_assertions': {
+                'walker': [rows[0]['walker']['x'], rows[0]['walker']['y']],
+                'committed': rows[0]['committed_overrides'],
+                'owner': rows[0]['current_owner'],
+                'requests': rows[0]['quest_requests'],
+                'page': rows[0]['page'],
+            },
             'snapshots': rows,
         }
         with open(os.path.join(out_dir, 'ordinary-mutations-manifest.json'),
@@ -382,8 +398,10 @@ class TestPost8390Checkpoint(unittest.TestCase):
                 'Refused: post-8390 checkpoint refused: post-8390 origin and '
                 'walker must share the earned Restart'):
             self.assertIn(needle, run.stdout)
+        self.assertEqual(rows[0], rows[1])
         self.assertEqual(rows[1], rows[2])
-        self.assertEqual(rows[2], rows[3])
+        self.assertEqual(rows[3], rows[4])
+        self.assertEqual(rows[5], rows[6])
 
         def declared(row):
             return tuple(row.get(key) for key in (
@@ -392,13 +410,16 @@ class TestPost8390Checkpoint(unittest.TestCase):
                 'party', 'party_result', 'calculated_diary',
                 'calculated_diary_rows'))
 
-        for index in (0, 2, 3, 5):
-            self.assertEqual(declared(rows[index]), declared(rows[1]))
+        self.assertEqual(declared(rows[8]), declared(rows[0]))
+        self.assertEqual(rows[0]['identity']['target'], [210, 125])
+        self.assertEqual(rows[8]['identity']['target'], [14, 142])
         self.assertEqual((rows[0]['walker']['x'], rows[0]['walker']['y']),
                          (2454, 1186))
-        self.assertEqual((rows[4]['walker']['x'], rows[4]['walker']['y']),
+        self.assertEqual((rows[7]['walker']['x'], rows[7]['walker']['y']),
                          (2466, 1186))
-        self.assertEqual(file_sha(valid), valid_sha)
+        self.assertEqual((rows[8]['walker']['x'], rows[8]['walker']['y']),
+                         (2454, 1186))
+        self.assertEqual(manifest['valid_post_run_sha256'], valid_sha)
         self.assertEqual(manifest['mutants_post_run'], pre_digests)
 
 
