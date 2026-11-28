@@ -2,17 +2,16 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C373 r2/G5/N2 — CLOSED PARTIAL, 5/10; RE-C374 r1/G2/N3:**
-2320–2324 добавили panel/session rollback, но production Load button, инъекция
-post-install отказа, полное alias-free сравнение model/panel/file, retry той
-же кнопкой и authored continuation в отдельном child не доказаны. Shallow
-snapshots и восстановление уничтоженного choice frame остаются риском.
-C374 использует существующий C365 real-widget child и настоящий Tk marker
-callback: A→B retarget, one-shot B registration refusal/тот же event retry,
-затем P5515077/568 с точным сохранением прогресса. OS pointer, screenshot,
-native/captured parity, новый schema, P55/C362 reopen или optimization claim
-не требуются. После активации нужен один C373 reporter. Помощь пользователя
-не требуется.
+**RE-C374 r1/G2/N3 — CLOSED PARTIAL, 3/10; RE-C375 r1/G2/N2:**
+2325–2327 только статически подтвердили production marker callback, moving-actor
+gate, actor-choice restoration и image-label binding. Window-free child, A→B
+retarget, B registration refusal/тот же event retry, stale-A rejection и
+P5515077/568 не доказаны; все три partial start/report сохранены.
+C375 играет другую authored ветку Commander: page7644 reply7646 через обычный
+walking terminal из earned post-7651 schema25 boundary, с точным source-bound
+результатом и reopen без дублирования прогресса. Tk/desktop, native/captured
+parity, новый schema, P55/C362/Vega reopen или optimization claim не требуются.
+После активации нужен один C374 reporter. Помощь пользователя не требуется.
 
 **RE-C372 r2/G5/N2 — CLOSED PARTIAL, 5/10; RE-C373 r1/G5/N3:**
 2315–2319 сохранили foreground Orca и нашли только production callback anchors
