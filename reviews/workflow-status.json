@@ -91,5 +91,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C377",
+    "reason": "C377 final interval: ordinary-terminal 8390 continuation proof passed; packaged writer/graphical parity unproven. Decision requested.",
+    "agent_id": null
+  }
 }
