@@ -23,3 +23,7 @@ RE-C389 r1 bound P252's authored QST_1_0_78 pass writer and its item resources, 
 <!-- /re-report -->
 
 <!-- re-start {"iteration": 2390, "iteration_id": "Iteration2390", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:13:33.386581+00:00"} -->
+
+<!-- re-report {"iteration": 2390, "iteration_id": "Iteration2390", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "ac4370a683f86523017b10d227d49758e52647e56c223411861de8aaf2b6020e"} -->
+RE-C389 r2 repaired the reached route-search defect by raising the bounded BFS limit to 400000; ordinary paid2 movement now reaches P252 in 309 steps and emits page14529 [14530,12933]. A before-palace negative control still refuses P252. Four focused tests OK in 23.618s. No pass earned yet. PORT_ONLY.
+<!-- /re-report -->

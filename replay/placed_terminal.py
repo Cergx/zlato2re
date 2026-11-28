@@ -3473,7 +3473,7 @@ class PlacedTerminalSession(PlacedSession):
                     nxt = (x + dx * Player.STEP, y + dy * Player.STEP)
                     if nxt in parent:
                         continue
-                    if len(parent) >= 65536:
+                    if len(parent) >= 400000:
                         limit = True
                         break
                     if self.walker.blocked(*nxt):
@@ -3488,7 +3488,7 @@ class PlacedTerminalSession(PlacedSession):
             if end is None:
                 if limit:
                     raise PlacedSessionRefused(
-                        'route search reached the 65536-anchor limit; not proven impossible')
+                        'route search reached the 400000-anchor limit; not proven impossible')
                 raise PlacedSessionRefused(
                     'no cardinal route to %s under the current footprint' % label)
         steps = []
@@ -3551,7 +3551,7 @@ class PlacedTerminalSession(PlacedSession):
                 nxt = (x + dx * Player.STEP, y + dy * Player.STEP)
                 if nxt in parent:
                     continue
-                if len(parent) >= 65536:
+                if len(parent) >= 400000:
                     limit = True
                     stop = True
                     break
@@ -3570,7 +3570,7 @@ class PlacedTerminalSession(PlacedSession):
         if not reached:
             if limit:
                 raise PlacedSessionRefused(
-                    'route search reached the 65536-anchor limit; not proven impossible')
+                    'route search reached the 400000-anchor limit; not proven impossible')
             raise PlacedSessionRefused(
                 'no cardinal route to %s under the current footprint' % label)
         best_rank, end_x, end_y = min(reached)

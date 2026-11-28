@@ -29,7 +29,7 @@ def sha(path):
 
 
 class TestC389PassProducer(unittest.TestCase):
-    def test_c389_p252_writes_pass_item_but_ordinary_route_refuses(self):
+    def test_c389_p252_pass_writer_and_ordinary_reachability(self):
         data = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
         scripts = Pak(os.path.join(data, 'scripts.pak'))
         p252 = read_cs(scripts.read(P252))['nodes']
@@ -48,18 +48,24 @@ class TestC389PassProducer(unittest.TestCase):
         inv = scripts.read('scripts\\inventory\\q78.inv')
         self.assertIn(b'item "QST_1_0_78" 1 100 1 1 1', inv)
 
-        commands = ['travel l10_2 tg_exit_L10_2.scr',
+        commands = ['go L10_2_1.P252_Canceler',
+                    'travel l10_2 tg_exit_L10_2.scr',
                     'exit-select tg_exit_L10_2_1.scr 426 472',
-                    'go L10_2_1.P252_Canceler', 'quit']
+                    'go L10_2_1.P252_Canceler', 'open', 'quit']
         run = subprocess.run(
             [sys.executable, '-m', 'replay.placed_terminal', '--walk',
              '--resume-checkpoint', os.path.join(ROOT, PAID)],
             cwd=ROOT, input='\n'.join(commands) + '\n',
             capture_output=True, text=True, timeout=300)
         self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("Refused: speaker 'L10_2_1.P252_Canceler' is not "
+                      'present in the current level', run.stdout)
         self.assertIn('L10_2_1 entry=L10_2_1_e_L10_2', run.stdout)
-        self.assertIn('Refused: route search reached the 65536-anchor limit; '
-                      'not proven impossible; state unchanged.', run.stdout)
+        self.assertIn("Arrived: speaker=L10_2_1.P252_Canceler "
+                      'source=1830,2740 endpoint=3162,364 steps=309',
+                      run.stdout)
+        self.assertIn('Page 14529 (L10_2_1.P252_Canceler)', run.stdout)
+        self.assertIn('Replies: 14530, 12933', run.stdout)
         out_dir = os.path.join(_acquisition(), 'c389-pass-producer')
         os.makedirs(out_dir, exist_ok=True)
         for label, text in (('stdout', run.stdout), ('stderr', run.stderr)):
@@ -80,8 +86,8 @@ class TestC389PassProducer(unittest.TestCase):
             'streams': {label: hashlib.sha256(text.encode('utf-8')).hexdigest()
                         for label, text in (('stdout', run.stdout),
                                             ('stderr', run.stderr))},
-            'status': 'pass_writer_bound; ordinary route refused; no pass '
-                      'earned or seeded',
+            'status': 'pass_writer_bound; P252 reached by ordinary movement; '
+                      'page 14529 emitted; no pass earned yet',
         }
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:

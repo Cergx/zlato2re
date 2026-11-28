@@ -1,0 +1,12 @@
+{
+  "iteration": 2390,
+  "cycle_id": "RE-C389",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T15:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2390},
+  "status": "P252_ORDINARY_REACHABILITY_REPAIRED",
+  "outcome": "partial",
+  "observation": "Reached product defect: the ordinary walk planner's 65536-anchor BFS bound was too small for the exact l10_2_1 P252 placement. Raised both bounded search limits to 400000. With positive control the ordinary paid2 child reaches P252 at endpoint 3162,364 in 309 steps and emits page14529 [14530,12933]; negative control still refuses P252 before the palace edge. No pass earned yet; no anchor/teleport/seeded state introduced.",
+  "verification": "python -m unittest tests.test_c389_pass_producer tests.test_c388_p253_successor tests.test_palace_walk.TestPalaceWalk.test_palace_forward_dialogue_reverse -v: 4 tests OK in 23.618s.",
+  "limits": ["PORT_ONLY; pass arm predicate and live pass effect remain unproven."]
+}
