@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C379",
+  "active_cycle": "RE-C380",
   "last_transition": {
-    "id": "RE-C378-to-RE-C379",
-    "receipt": "reviews/transitions/RE-C378-to-RE-C379.json"
+    "id": "RE-C379-to-RE-C380",
+    "receipt": "reviews/transitions/RE-C379-to-RE-C380.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -16,14 +16,14 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C378",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C378-r2.md",
-    "receipt": "reviews/transitions/RE-C378-to-RE-C379.json",
-    "disposition": "reviews/archive/RE-C378/closure.json",
+    "cycle_id": "RE-C379",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C379.md",
+    "receipt": "reviews/transitions/RE-C379-to-RE-C380.json",
+    "disposition": "reviews/archive/RE-C379/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261128T070224Z-b49f4def",
+    "agent_id": "20261128T071614Z-18e8b0da",
     "decision": "close_partial",
     "authorized": {
       "revision": 2,
@@ -37,7 +37,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C379",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C379-to-RE-C380.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C378",
@@ -92,10 +99,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C379",
-    "reason": "C379 final interval: packaged key binding pinned but per-branch writer and close/reopen unproven. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }

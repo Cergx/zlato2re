@@ -2,12 +2,13 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C379 r1/G2/N3 — обычное терминальное продолжение Commander8390:**
-C378 закрыт partial (5/10): gated real-Tk control прошёл, но production Tk дети
-не потребили ветки7634/7635. C379 использует уже работающий ordinary-terminal
-маршрут: точные packaged records, обе ветки, полное сравнение состояния,
-unoffered refusal и пассивный close/reopen без повторного эффекта. Starts
-2344–2346; production Tk и desktop отложены. Помощь пользователя не требуется.
+**RE-C380 r1/G5/N3 — сохранение и обычное возобновление post-8390:**
+C379 закрыт partial (3/10): parsed CScript привязал ключи7634/7635 к двум
+точным packaged members, но per-branch writer, полный state/reopen и настоящий
+pre-choice refusal остаются открытыми. C380 использует работающий
+ordinary-terminal маршрут: оба закрытых post-8390 состояния, schema26 Save/
+fresh/held resume без повторного grant. Starts2347–2349; production Tk и desktop
+отложены. Помощь пользователя не требуется.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 
