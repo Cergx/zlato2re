@@ -1,0 +1,11 @@
+{
+  "iteration": 2335,
+  "cycle_id": "RE-C376",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T06:18:00Z",
+  "state_integrity": {"recorded_at_iteration": 2335},
+  "status": "FINAL_INTERVAL_COMPLETE_GATE_BLOCKED",
+  "outcome": "partial",
+  "summary": "Starts 2332-2335 reused Tk 7646 expectations and re-read the schema25 skill; fresh-resume and held-Load real-widget children were not run because the foreground remained Orca. No graphical state retention or duplicate-open proof. PORT_ONLY; review requested at 4/10.",
+  "limits": ["No graphical acceptance, native parity or optimization measurement."]
+}

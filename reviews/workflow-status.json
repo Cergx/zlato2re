@@ -93,5 +93,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C376",
+    "reason": "C376 final interval: Orca gate blocked real-widget 7646 children; no graphical proof. Decision requested.",
+    "agent_id": null
+  }
 }

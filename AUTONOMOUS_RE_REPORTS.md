@@ -28,3 +28,9 @@ RE-C376 final interval reused Tk [7645,7646] expectation anchors and re-read the
 <!-- re-report {"iteration": 2334, "iteration_id": "Iteration2334", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "23dc943f8a3669a45242c98dac5ce6055f6ec7aa0d30c68b03cffc031593d983"} -->
 RE-C376 r2 fresh-resume Tk child was not run: foreground measured 'Orca' hwnd 1115264 pid 9880, not a disposable game/Tk target. No real-widget child, input, screenshot, 7646 consumption or held-Load proof. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2335, "iteration_id": "Iteration2335", "cycle_id": "RE-C376", "started_utc": "2026-11-28T06:14:30.668357+00:00"} -->
+
+<!-- re-report {"iteration": 2335, "iteration_id": "Iteration2335", "cycle_id": "RE-C376", "outcome": "partial", "body_sha256": "e110128341f5439b1a99f35c64fb017b5a05aa29ce5cd7b0758da577f5a96b8f"} -->
+RE-C376 final interval: Tk 7646 expectations and schema25 skill were reviewed, but foreground Orca blocked real-widget fresh-resume and held-Load children. No graphical state retention or duplicate-open proof. PORT_ONLY.
+<!-- /re-report -->
