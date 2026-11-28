@@ -24,3 +24,9 @@ RE-C372 r2 located the production Tk callback anchors for schema25: journey_save
 <!-- re-report {"iteration": 2317, "iteration_id": "Iteration2317", "cycle_id": "RE-C372", "outcome": "partial", "body_sha256": "37f5d550ad7635c3ee4af89e7a0e8b1b9ab631f17213a55912d06dd3c3080f4e"} -->
 RE-C372 r1 closes its N interval. The desktop foreground remained Orca, so no real Tk input or capture occurred; production callbacks were located but no visible schema25 Save, moved invalid held Load preservation/same-button retry, or distinct fresh graphical continuation was produced. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2318, "iteration_id": "Iteration2318", "cycle_id": "RE-C372", "started_utc": "2026-11-28T03:38:25.609378+00:00"} -->
+
+<!-- re-report {"iteration": 2318, "iteration_id": "Iteration2318", "cycle_id": "RE-C372", "outcome": "partial", "body_sha256": "a32b564851652b2d82eb4aa616662d9ba4bae45a88b436be847b5993a592032e"} -->
+RE-C372 r2 located the existing window-free Tk child harness pattern: patch tkinter.Tk.mainloop with a fake driver, gate Tk/Toplevel, capture PlacedTerminalSession, and call input_play.main with --play/--resume-checkpoint. No schema25 callback test was added; visible Save, moved held refusal/retry and fresh graphical reader remain unproven. PORT_ONLY.
+<!-- /re-report -->
