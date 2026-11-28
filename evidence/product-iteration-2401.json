@@ -1,0 +1,11 @@
+{
+  "iteration": 2401,
+  "cycle_id": "RE-C392",
+  "recorded_utc": "2026-11-28T17:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2401},
+  "status": "NATIVE_HANDOFF_UNOBSERVED_GATE_REFUSED",
+  "outcome": "partial",
+  "observation": "Rechecked workflow decision execute, owner pid7936 active, no STOP file, operator idle 3866s. Slot3 base/work SHA b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4 (510851 bytes). Foreground window remains non-game pid8880; no authenticated owned GoldenLand target was available for the post-launch target gate, so no slot3 launch, foreground change, pointer movement, input or capture was attempted. Native receiver identity, T38 activation and L3_2 arrival remain unobserved.",
+  "verification": "Gate probe only; no native effects.",
+  "limits": ["PORT_ONLY; native handoff predicate blocks COMPLETED closure."]
+}
