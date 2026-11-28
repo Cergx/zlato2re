@@ -1,0 +1,12 @@
+{
+  "iteration": 2364,
+  "cycle_id": "RE-C383",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T10:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2364},
+  "status": "ORDINARY_SAVE_RESUME_PROVEN",
+  "outcome": "partial",
+  "observation": "Wired schema27 profile through PlacedSession._checkpoint_profile and PlacedTerminalSession save/load/startup dispatch. An ordinary paid2 child earned the post-12873 state, walked to (3906,2914) and saved a 3242-byte schema27 document. Distinct fresh child resumed and played Commander 7649 -> 7651, changing only Colonel 2->1 while L11=2, ordered requests and owner 812=995/532=1 remained exact. Held load restored the walked XY from a different live state. Four document mutations (altered L11, reordered requests, wrong owner, wrong entry) refused and the valid document remained byte-identical.",
+  "verification": "python -m unittest tests.test_post_audience_checkpoint -v: 3 tests OK in 21.380s.",
+  "limits": ["PORT_ONLY; production graphical Journey consumer remains next. No native parity."]
+}

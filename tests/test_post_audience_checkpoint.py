@@ -92,5 +92,112 @@ class TestPostAudienceCheckpoint(unittest.TestCase):
         self.assertEqual(got_origin, origin)
 
 
+    def test_c383_ordinary_save_held_and_fresh_resume_continuation(self):
+        import hashlib
+        import json as json_module
+        import subprocess
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2364-c383')
+        os.makedirs(out_dir, exist_ok=True)
+        saved = os.path.join(out_dir, 'ordinary.journey')
+
+        def run(checkpoint, commands):
+            return subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+                 '--resume-checkpoint', checkpoint],
+                cwd=ROOT, input='\n'.join(commands) + '\n',
+                capture_output=True, text=True, timeout=300)
+
+        producer = run(PAID_PATH, ROUTE + ['save ' + saved, 'quit'])
+        self.assertEqual(producer.returncode, 0, producer.stderr)
+        self.assertNotIn('Refused:', producer.stdout)
+        with open(saved, 'rb') as stream:
+            payload = stream.read()
+        document = json_module.loads(payload)
+        self.assertEqual(document['profile'], pc.POST_AUDIENCE_PROFILE)
+        self.assertEqual((document['walker']['x'], document['walker']['y']),
+                         (3906, 2914))
+        saved_hash = hashlib.sha256(payload).hexdigest()
+
+        continuation = [
+            'inspect', 'exit-go tg_exit_L10_5.scr',
+            'exit-select tg_exit_L10_1.scr 1138 1179',
+            'go L10.P540_Turbernian_Commander', 'open', 'choose 2',
+            'inspect', 'quit',
+        ]
+        fresh = run(saved, continuation)
+        self.assertEqual(fresh.returncode, 0, fresh.stderr)
+        self.assertNotIn('Refused:', fresh.stdout)
+        self.assertIn('Page 7649 (L10.P540_Turbernian_Commander)', fresh.stdout)
+        self.assertIn('Choice 2 -> reply 7651.', fresh.stdout)
+        self.assertIn('committed L12_Colonel_povtor=1.', fresh.stdout)
+        fresh_rows = [json_module.loads(line[line.index('{"identity"'):])
+                      for line in fresh.stdout.splitlines()
+                      if '{"identity"' in line]
+        final = fresh_rows[-1]
+        self.assertEqual(final['committed_overrides'],
+                         {**pc.POST_AUDIENCE_COMMITTED,
+                          'L12_Colonel_povtor': 1.0})
+        self.assertEqual(final['quest_requests'],
+                         list(pc.PALACE_CAVE_REQUESTS))
+        self.assertEqual(
+            [(item['item_reference'], item['amount'])
+             for item in final['current_owner']['items']],
+            [(812, 995), (532, 1)])
+
+        held = run(PAID_PATH, ROUTE[:-1] + [
+            'walk 0 -1', 'load ' + saved, 'inspect', 'quit'])
+        self.assertEqual(held.returncode, 0, held.stderr)
+        self.assertNotIn('Refused:', held.stdout)
+        held_rows = [json_module.loads(line[line.index('{"identity"'):])
+                     for line in held.stdout.splitlines()
+                     if '{"identity"' in line]
+        restored = held_rows[-1]
+        self.assertEqual((restored['walker']['x'], restored['walker']['y']),
+                         (3906, 2914))
+        self.assertEqual(restored['committed_overrides'],
+                         pc.POST_AUDIENCE_COMMITTED)
+        self.assertEqual(restored['quest_requests'],
+                         list(pc.PALACE_CAVE_REQUESTS))
+        with open(saved, 'rb') as stream:
+            self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                             saved_hash)
+
+    def test_c383_document_mutations_refuse_and_preserve_valid_document(self):
+        import copy
+        import json as json_module
+
+        session = self._earned()
+        identity, _, walker, items, sdb, blobs = self._args(session)
+        payload = pc.encode_post_audience_checkpoint(
+            identity, session.committed, session.hero_owner, walker,
+            session.journey_walk_origin(), session.quest_requests, blobs,
+            session.session_values(), session.owner_evaluation_digest(),
+            items, sdb, script_owners=session.script_owners)
+        original = json_module.loads(payload)
+
+        def refuse(label, change):
+            bad = copy.deepcopy(original)
+            change(bad)
+            with self.assertRaises(pc.PlacedCheckpointError, msg=label):
+                pc.decode_post_audience_checkpoint(
+                    json_module.dumps(bad, sort_keys=True,
+                                      ensure_ascii=False).encode('utf-8'),
+                    identity, blobs, session.session_values(),
+                    session.owner_evaluation_digest(), items, sdb)
+
+        refuse('altered L11', lambda doc: doc['committed'].update(
+            {'L11_Turbern_King_povtor': 1.0}))
+        refuse('reordered requests', lambda doc: doc['requests'].reverse())
+        refuse('wrong owner', lambda doc: next(
+            row for row in doc['owner']['items']
+            if row['item_reference'] == 812).update({'amount': 994}))
+        refuse('wrong entry', lambda doc: doc['identity']['entry_point'].update(
+            {'name': 'L21_2_e_L10_2'}))
+        self.assertEqual(pc.decode_post_audience_checkpoint(
+            payload, identity, blobs, session.session_values(),
+            session.owner_evaluation_digest(), items, sdb)[0],
+            pc.POST_AUDIENCE_COMMITTED)
+
 if __name__ == '__main__':
     unittest.main()
