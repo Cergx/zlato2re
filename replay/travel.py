@@ -390,11 +390,17 @@ def exact_l32_l31_handoff(levels_pak, edge, scripts_pak=None,
                     entry.y * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
     if player.blocked(player.x, player.y):
         raise ValueError('destination entry is blocked for the supported actor')
+    level_key = 'levels\\lvl\\l3_1.lvl'
+    reads = {
+        domain['resource']: hashlib.sha256(
+            levels_pak.read(domain['resource'])).hexdigest(),
+        level_key: hashlib.sha256(levels_pak.read(level_key)).hexdigest(),
+    }
     return {'scene': scene, 'player': player, 'domain': domain,
             'source_point': list(point), 'entry': {
                 'name': entry.name, 'x': entry.x, 'y': entry.y,
                 'direction': entry.direction},
-            'actor_position': [player.x, player.y]}
+            'actor_position': [player.x, player.y], 'reads': reads}
 
 
 def active_trigger_anchors(levels_pak, source_level, script_name, point,

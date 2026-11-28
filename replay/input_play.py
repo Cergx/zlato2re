@@ -784,10 +784,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 placed_session.resume(resume_checkpoint_path)
 
     travel_edge = None
+    l32_return_edge = None
     if scene.name.casefold() in ('l1_3', 'l3_1') and levels_pak is not None:
         from travel import (
             destination_entry_point, exits_from, load_exits)
         loadarea_edges, _globalmap_edges = load_exits(levels_pak)
+        returns = tuple(
+            edge for edge in exits_from('l3_2', loadarea_edges)
+            if edge.script_name.casefold() == 'tg_exit_l3_1.scr'
+            and edge.target_level.casefold() == 'l3_1'
+            and edge.entry == 'L3_1_e_L3_2')
+        if len(returns) == 1:
+            l32_return_edge = returns[0]
         route_by_source = {
             'l1_3': ('tg_exit_l1_2.scr', 'l1_2'),
             'l3_1': ('tg_exit_l3_2.scr', 'l3_2'),
@@ -4654,6 +4662,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             staged_inventory if handoff is not None else
             [person for person in scene.persons if person.get('scr_inv')])
         if handoff is not None:
+            state['travel_reads'] = dict(handoff.get('reads') or {})
             port_only_seed = staged_seed
             port_only_text = staged_text
             state['installed_port_context'] = {
@@ -4738,22 +4747,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         travel_button.configure(
             text='Destination scene and entry record resolved',
             state='disabled')
-        if destination.name.casefold() == 'l3_2':
-            from travel import exits_from, load_exits
-            loadarea_edges, _globalmap = load_exits(levels_pak)
-            candidates = tuple(
-                edge for edge in exits_from('l3_2', loadarea_edges)
-                if edge.script_name.casefold() == 'tg_exit_l3_1.scr'
-                and edge.target_level.casefold() == 'l3_1'
-                and edge.entry == 'L3_1_e_L3_2')
-            if len(candidates) == 1:
-                travel_edge = candidates[0]
-                state['scene_changed'] = False
-                travel_button.configure(
-                    text=('PORT_ONLY: return to %s via %s'
-                          % (travel_edge.target_level,
-                             travel_edge.script_name)),
-                    state='normal')
+        if destination.name.casefold() == 'l3_2' and l32_return_edge is not None:
+            travel_edge = l32_return_edge
+            state['scene_changed'] = False
+            travel_button.configure(
+                text=('PORT_ONLY: return to %s via %s'
+                      % (travel_edge.target_level,
+                         travel_edge.script_name)),
+                state='normal')
         refresh()
 
 

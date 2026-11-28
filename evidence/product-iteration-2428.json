@@ -1,0 +1,11 @@
+{
+  "iteration": 2428,
+  "cycle_id": "RE-C401",
+  "recorded_utc": "2026-11-28T22:59:00Z",
+  "state_integrity": {"recorded_at_iteration": 2428},
+  "status": "C401_STARTUP_ARMED_RETURN_WITH_READ_DIGESTS",
+  "outcome": "partial",
+  "observation": "The L3_2 return edge is now selected once from the startup exit graph and reused on adoption, so T38 no longer rescans exits. exact_l32_l31_handoff records SHA-256 for the exact TDSC trigger resource and levels/lvl/l3_1.lvl; production publishes those keys/digests as state.travel_reads. Existing open-page/staged/actual-read refusals, same-widget retry, movable L3_1 Player and committed 3.0 still pass.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK15.534s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK24.826s.",
+  "limits": ["PORT_ONLY.", "Read record covers trigger resource and destination lvl, not every transitive Pak read.", "Native parity parked."]
+}

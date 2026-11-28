@@ -166,6 +166,10 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertNotEqual((destination.x, destination.y), before_step)
             case.assertEqual(controls['state']['committed_overrides'][
                 'podstrekatel_povtor'], 3.0)
+            reads = controls['state']['travel_reads']
+            case.assertIn('levels\\lvl\\l3_1.lvl', reads)
+            case.assertEqual(len(reads['levels\\lvl\\l3_1.lvl']), 64)
+            case.assertTrue(any('trigger_19.csx' in key for key in reads))
             root.destroy()
 
         original = tkinter.Tk.mainloop
