@@ -95,5 +95,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C370",
+    "reason": "C370 r2 N interval: graphical schema25 wiring installed and tests pass; real-Tk acceptance not attempted under desktop gate. Decision requested.",
+    "agent_id": null
+  }
 }

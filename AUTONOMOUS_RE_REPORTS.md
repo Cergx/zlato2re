@@ -44,3 +44,9 @@ RE-C370 r2 admitted schema25 through the production graphical entry points: l1_3
 
 Real-Tk earned sequence and visual acceptance are still pending. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2300, "iteration_id": "Iteration2300", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:38:11.842461+00:00"} -->
+
+<!-- re-report {"iteration": 2300, "iteration_id": "Iteration2300", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "444c49d9c1ce553b82dda3cc3787f2cfa7eb372fd24473c770b8d88b4b689d96"} -->
+RE-C370 r2 closes its N interval. Schema25 is wired through the production graphical entry points and all retained codec/ordinary/held tests pass (5 tests OK in 29.389s). No real-Tk earned-sequence run was attempted without fresh operator-away gate evidence. PORT_ONLY; review at N.
+<!-- /re-report -->

@@ -1,0 +1,11 @@
+{
+  "iteration": 2300,
+  "cycle_id": "RE-C370",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T00:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2300},
+  "status": "RESEARCH_ONLY_NO_REAL_TK_GATE",
+  "outcome": "partial",
+  "observation": "After wiring schema25 into replay/input_play.py, no real-Tk earned-sequence run was attempted: no fresh operator-away idle/foreground authorization evidence was available in this start, and dynamic desktop input must fail closed. No product change. The retained in-process and CLI proofs remain the PORT_ONLY baseline.",
+  "limits": ["No graphical acceptance, native parity, desktop input or optimization claim. Review at N."]
+}
