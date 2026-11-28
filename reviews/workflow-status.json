@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C376",
+  "active_cycle": "RE-C377",
   "last_transition": {
-    "id": "RE-C376-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C376-r1-to-r2.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C376-to-RE-C377",
+    "receipt": "reviews/transitions/RE-C376-to-RE-C377.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -19,14 +17,14 @@
   ],
   "last_review": {
     "cycle_id": "RE-C376",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C376-r1.md",
-    "receipt": "reviews/transitions/RE-C376-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C376/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C376.md",
+    "receipt": "reviews/transitions/RE-C376-to-RE-C377.json",
+    "disposition": "reviews/archive/RE-C376/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261128T060512Z-edf3abaa",
-    "decision": "revise_approach",
+    "agent_id": "20261128T061529Z-3b9a8a48",
+    "decision": "close_partial",
     "authorized": {
       "revision": 2,
       "review_budget": 2,
@@ -38,7 +36,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C376",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C376-to-RE-C377.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C375",
@@ -93,10 +98,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C376",
-    "reason": "C376 final interval: Orca gate blocked real-widget 7646 children; no graphical proof. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }
