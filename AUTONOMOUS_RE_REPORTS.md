@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C373","revision":1,"review_baseline":2319,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C373","revision":2,"review_baseline":2322,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C373 r1/G5/N3 — Production Journey Load transaction and panel rollback.
-Cycle baseline 2319; no starts yet; next 2320; review by 2322.
+RE-C373 r2/G5/N2 — Production Journey Load transaction and panel rollback; r1 superseded, cycle open.
+Cycle baseline 2319; starts/reports 2320–2322 preserved (3/10); next 2323; review/close by 2324.
 C372 final plan/reports: `reviews/archive/RE-C372/task-plan-r2.md` and `reviews/archive/RE-C372/iteration-reports.md`.
 C372 closure/review: `reviews/archive/RE-C372/closure.json`, `reviews/review-RE-C372.md`.
 

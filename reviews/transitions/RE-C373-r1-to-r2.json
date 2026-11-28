@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C373-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C373",
+  "next_cycle": "RE-C373",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2322,
+  "review_by_iteration": 2324,
+  "next_iteration": 2323,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2319,
+  "iteration_range": [2320, 2322],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "final_interval": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [2320, 2321, 2322],
+  "review_path": "reviews/review-RE-C373-r1.md",
+  "review_sha256": "44f5617ab53248f373e4970471a31dce88fd397299413719a0435522558ae04f",
+  "next_plan_sha256": "657d45bff2b9a5a983ead9936e3ec3994fe06d6811d101642bbd7d78484636bb",
+  "global_plan_sha256": "1d8e0510238d0bab73285e80d7f59ec5735db43c5876d872c4f1df1581f24dc0",
+  "user_actions_sha256": "f5e5332657af3f6555eab88f468d8ee9bce5336db10d9f85d76f49942bd683ba",
+  "reports_sha256": "8a601cb18cde7b60735e0ef1f3bb6bd1072831568d95c2e90c28b5ae6b3e82c6",
+  "disposition_path": "reviews/archive/RE-C373/revision1-closure.json",
+  "disposition_sha256": "651f5ff3c523676b4bcde6199f6a2450a5dfde94c597e05ff6e4c1eb12450ff7",
+  "recovery_path": "reviews/transitions/RE-C373-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "a00ca5c3ce34ded7bbb550db896023d922c99c6c0d49a1a54a57f77dbbdb7113",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C373/task-plan-r1.md",
+      "sha256": "c3d988261477df295e0d01dd7b48439694580d3bd6590c1a063026a2060f2846"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C373/iteration-reports-r1.md",
+      "sha256": "2aae10863bbe50e76b6d6a08536e3ec1e024dae20729a70d594f80b206f47718"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C373/revision1-closure.json",
+      "sha256": "651f5ff3c523676b4bcde6199f6a2450a5dfde94c597e05ff6e4c1eb12450ff7"
+    }
+  ],
+  "parent_required": "Independently verify the actual strategist bridge receipt and bind its run ID. Run verify-revision, align factual STATE/NEXT without rewriting owner files, then revise. Do not activate, reset REPORTS or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2323; review and genuinely close by 2324.",
+  "recommended_state_alignment": "Keep Iteration: 2322, mode, STOP, ownership, role mappings, all three C373 starts/reports and searchable STATE history. Record RE-C373 r1 interval complete and r2 revise_approach: panel rollback was added but is statically incomplete and has no consumer proof; starts/reports 2320-2322 remain partial (3/10). Sole Current NEXT: RE-C373 r2/G5/N2 FINAL — next 2323, review and close by 2324: drive the actual production Journey Load button in the retained distinct-child Tk route, reproduce a reached post-install publication mismatch on unchanged r1, repair complete model/panel/file preservation, then prove identical same-button retry and one authored continuation; close completed only on full acceptance, otherwise partial (PORT_ONLY)."
+}

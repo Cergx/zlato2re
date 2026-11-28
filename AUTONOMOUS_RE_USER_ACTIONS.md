@@ -2,6 +2,16 @@
 
 Сейчас помощь пользователя не требуется.
 
+**RE-C373 r2/G5/N2 FINAL — цикл остаётся открытым, 3/10 сохранено:**
+2320–2322 добавили panel rollback, но инъекция post-install отказа, полное
+сравнение model/panel/file, retry той же кнопкой и authored continuation в
+отдельном child не доказаны; Broad Tk файл дал 8 harness errors и 53 skips.
+R2 использует существующий C365 child с реальными Tk widgets и заработанный
+C361 schema24: сначала RED на неизменённом r1, затем полная transaction repair
+и retry/continuation. Новый foreground probe, schema25 research, C371 reopen,
+native GoldenLand запуск, новый schema, pointer/visual/native parity или
+optimization claim не требуются. Помощь пользователя не требуется.
+
 **RE-C372 r2/G5/N2 — CLOSED PARTIAL, 5/10; RE-C373 r1/G5/N3:**
 2315–2319 сохранили foreground Orca и нашли только production callback anchors
 и существующий fake-mainloop child pattern. Реального Tk widget run, visible

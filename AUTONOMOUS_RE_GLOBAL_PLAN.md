@@ -1,4 +1,15 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2319 — C372 CLOSED PARTIAL; C373 Load transaction repair
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2322 — C373 r2 final Load consumer proof
+
+**Current revision: RE-C373 r2/G5/N2 FINAL (`revise_approach`).** Cycle baseline
+2319 and starts/reports2320–2322 remain preserved as partial (3/10); review
+baseline2322, next2323, review/close by2324. R1 added panel rollback but no
+consumer exercised it, and static inspection found omitted session geometry/
+mode/farewell fields plus unpublished choice/child-view preservation. R2 uses
+the retained C365 distinct-child real-widget route and earned C361 schema24
+document: unchanged-r1 post-install publication RED, complete transaction
+repair, identical same-button valid retry and one authored continuation. No
+REPORTS reset, activation or reporter now. G5 remains PARTIAL; user assistance
+is not required.
 
 ## Authority and read path
 
@@ -253,18 +264,15 @@ fake-mainloop child pattern were located only. C370's schema25 terminal
 behavior and production wiring remain accepted PORT_ONLY. Review:
 `reviews/review-RE-C372.md`.
 
-**Active: C373 r1/G5/N3**, baseline/review baseline2319; next2320; review
-by2322. Repair the source-inspected production Journey Load transaction:
-after a validated document installs, a reached `prepare_journey_panel` refusal
-can leave restored model state behind partially published or stale panel
-state. Use the C365 distinct-child real-widget pattern and an existing earned
-schema23/schema24 fixture. 2320 reproduces the old-boundary mismatch; 2321
-repairs complete session/panel rollback; 2322 proves complete model/panel/file
-preservation, identical same-button valid retry and one authored continuation.
-No foreground probe, schema25 research, C371 reopen, new schema, native runtime,
-pointer/visual/native parity, installed quest/Diary, commerce, generic
-persistence, Vega or optimization claim. G5 remains PARTIAL. User assistance
-is not required.
+**Superseded: C373 r1/G5/N3**, baseline/review baseline2319; starts/reports
+2320–2322 all remain partial (3/10). R1 added snapshot/restore around
+post-install panel publication, but no injected refusal, preservation
+assertion, same-button retry, authored continuation or distinct child proof
+was produced. Static review found incomplete session/choice/child-view
+preservation. Its final plan/reports are archived verbatim at
+`reviews/archive/RE-C373/task-plan-r1.md` and
+`reviews/archive/RE-C373/iteration-reports-r1.md`; the cycle remains open as
+r2. No native/captured parity or optimization claim.
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin
 2230 retained. The ordinary 13508 rejection and separate paid2 capital
