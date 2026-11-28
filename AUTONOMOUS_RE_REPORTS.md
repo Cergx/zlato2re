@@ -1,12 +1,13 @@
-<!-- re-reports {"cycle_id":"RE-C389","revision":3,"review_baseline":2391,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C389","revision":4,"review_baseline":2392,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C389 r3/G4/N3 — recover GetAmulet stage40, earn P252's pass and consume it at the palace guard.
-Baseline2388; review baseline2391; next2392; review by2394; cycle3/10.
-RE-C389 r1 and r2 are superseded, not closed; partial starts/reports2389–2391
-are preserved verbatim in `reviews/archive/RE-C389/iteration-reports-r1.md`
-and `reviews/archive/RE-C389/iteration-reports-r2.md`.
+RE-C389 r4/G4/N3 — play P252's authored stage-40 reply, earn the pass and consume it at the palace guard.
+Baseline2388; review baseline2392; next2393; review by2395; cycle4/10.
+RE-C389 r1/r2/r3 are superseded, not closed; partial starts/reports2389–2392
+are preserved verbatim in `reviews/archive/RE-C389/iteration-reports-r1.md`,
+`iteration-reports-r2.md` and `iteration-reports-r3.md`.
+R3's producer-absence conclusion is withdrawn by `reviews/review-RE-C389-r3.md`; its canonical report remains unchanged.
 RE-C388 final r1 is CLOSED COMPLETED at3/10; canonical partial starts/reports
 2386–2388 are preserved in `reviews/archive/RE-C388/iteration-reports-r1.md` and
 its reporter is acknowledged. No C389 reporter or REPORTS reset is authorized.
@@ -40,3 +41,5 @@ RE-C389 r2 final start bound both P252 tag50 pass-arm guards to GetAmulet==40 an
 <!-- re-report {"iteration": 2392, "iteration_id": "Iteration2392", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "a25a707a22ab352eaeb8b608e29aa11fd38de8cc0b532e3263f18c8b6a6a4529"} -->
 RE-C389 r3 found no packaged CScript writer for GetAmulet stage40; the only ordinary authored write is stage41 via P251 reply13497, with a stage40 prerequisite previously found unreachable. No retained journal carries stage40. No pass was seeded or earned. Honest partial close requested. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2393, "iteration_id": "Iteration2393", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:49:25.267835+00:00"} -->
