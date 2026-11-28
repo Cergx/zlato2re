@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C389-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C389",
+  "next_cycle": "RE-C389",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2391,
+  "review_by_iteration": 2394,
+  "next_iteration": 2392,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 2388,
+  "iteration_range": [2389, 2391],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [2389, 2390, 2391],
+  "review_path": "reviews/review-RE-C389-r2.md",
+  "review_sha256": "1f713f144e910a1b4fdb91ae91d34a2929bb3fd3869805fa39292bf9affa7592",
+  "disposition_path": "reviews/archive/RE-C389/revision2-closure.json",
+  "disposition_sha256": "5b3cc429df2b3bf40ec88524bf985c04577d334413ce60e2d22442ae472a0d9c",
+  "recovery_path": "reviews/transitions/RE-C389-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "3b01c96694068c1c14e3e83d7cacfe778b0564538f053e86b0cdd4548d87d66e",
+  "next_plan_sha256": "28d2d2127f9a39f7b4853c1b4cecad427acd15f61d20f4a14673bab6f59dcf66",
+  "global_plan_sha256": "38ecc34f9279669ff7e0bb88a7e71b1d15e8216c314691d897e05b384ed70e90",
+  "user_actions_sha256": "f9d88e44195a73820f5863c7e6353633fe5ed16310e34fbf506983329f4fe389",
+  "reports_sha256": "b45b6e33affda81c94daacd462ddd3fc6ed34cb04fd78893aeda479ef79e7bf6",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C389/task-plan-r2.md",
+      "sha256": "9d0cc432a8589eb21dd4ea1a90a6f3091bd35edd8bb662ce1777be6bf626a6d0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C389/iteration-reports-r2.md",
+      "sha256": "4ef08d7d7d08613deaacc705e0a2f304436eacba452fb8eb551cd20aec51258b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C389/revision2-closure.json",
+      "sha256": "5b3cc429df2b3bf40ec88524bf985c04577d334413ce60e2d22442ae472a0d9c"
+    }
+  ],
+  "iteration2391_evidence_path": "evidence/product-iteration-2391.json",
+  "iteration2391_evidence_sha256": "2427c6fdff177cbe850c0e4153a5a4cd72d0eadb6c2f0d54b3350f5c47d01941",
+  "parent_required": "Independently verify the actual re-strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C389-r2-to-r3.json, align factual STATE/NEXT without rewriting owner edits, then revise with the same receipt. No activate, REPORTS reset or reporter. Recheck live STOP/owner/workflow gates before begin2392.",
+  "recommended_state_alignment": "Keep Iteration: 2391, mode, STOP, ownership, roles, all three partial starts/reports2389–2391 and all searchable STATE history/lessons. Record RE-C389 r2 superseded, not closed: the400000-anchor repair makes P252 ordinarily reachable, but its pass arm requires GetAmulet40 and no ordinary stage40 producer/pass was established. Sole Current NEXT after verified revision and normal gates: RE-C389 r3/G4/N3 — next2392, review by2394: bind an ordinary producer of GetAmulet stage40, earn P252's pass without seeding, and consume the first pass-aware P253 consequence with exact retention (PORT_ONLY). No closed-cycle reporter."
+}

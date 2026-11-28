@@ -1,11 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C389","revision":2,"review_baseline":2389,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C389","revision":3,"review_baseline":2391,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C389 r2/G4/N3 — earn P252's pass and consume it at the palace guard.
-Baseline2388; review baseline2389; next2390; review by2392; cycle1/10.
-RE-C389 r1 is superseded, not closed; partial start/report2389 is preserved
-verbatim in `reviews/archive/RE-C389/iteration-reports-r1.md`.
+RE-C389 r3/G4/N3 — recover GetAmulet stage40, earn P252's pass and consume it at the palace guard.
+Baseline2388; review baseline2391; next2392; review by2394; cycle3/10.
+RE-C389 r1 and r2 are superseded, not closed; partial starts/reports2389–2391
+are preserved verbatim in `reviews/archive/RE-C389/iteration-reports-r1.md`
+and `reviews/archive/RE-C389/iteration-reports-r2.md`.
 RE-C388 final r1 is CLOSED COMPLETED at3/10; canonical partial starts/reports
 2386–2388 are preserved in `reviews/archive/RE-C388/iteration-reports-r1.md` and
 its reporter is acknowledged. No C389 reporter or REPORTS reset is authorized.
@@ -33,3 +34,5 @@ RE-C389 r2 repaired the reached route-search defect by raising the bounded BFS l
 <!-- re-report {"iteration": 2391, "iteration_id": "Iteration2391", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "73d4c88df4abed33ae230da715a2d269f1eac41802b2787b7c5edff224120154"} -->
 RE-C389 r2 final start bound both P252 tag50 pass-arm guards to GetAmulet==40 and the tag48 QST_1_0_78 write-one nodes. The ordinary paid2 state and all retained journals have no stage40; no pass was earned or seeded. One test OK in 3.793s. N interval complete; review requested. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2392, "iteration_id": "Iteration2392", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:33:19.599267+00:00"} -->
