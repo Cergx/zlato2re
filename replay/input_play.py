@@ -33,6 +33,10 @@ separate and synthetic.
 Other modes use H/J/K/L for view-only pan; ordinary fitted `l1_3` reserves an
 unmodified `j`/`J` keysym for the guarded Journal action.
 """
+
+# Narrow shared seam for real-callback acceptance tests. The production scene
+# switch publishes the same installed state the verifier observes.
+PORT_INSTALL_OBSERVER = None
 import io
 import os
 import sys
@@ -4524,7 +4528,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         refresh()
     def run_port_only_scene_switch():
         nonlocal scene, player, viewport_size, sef_inventory_records
-        nonlocal static_hud_layer
+        nonlocal static_hud_layer, port_only_seed, port_only_text
         if (travel_edge is None or state['scene_changed'] or state['done']
                 or state['walking'] or state['inventory_visible']
                 or not presentation.closed):
@@ -4560,6 +4564,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         sef_inventory_records = [
             person for person in scene.persons if person.get('scr_inv')
         ]
+        if handoff is not None:
+            from interaction import dialogue_for_level
+            if _port_only_eligible(scene.name.casefold(), scripts_pak):
+                port_only_seed = _approachable(scene)
+                port_only_text = (() if port_only_seed is None else
+                                  dialogue_for_level(scripts_pak,
+                                                     scene.name.casefold()))
+            else:
+                port_only_seed = None
+                port_only_text = ()
+            state['installed_port_context'] = {
+                'scene': scene.name, 'entry': handoff['entry'],
+                'actor_position': list(handoff['actor_position']),
+                'seed': None if port_only_seed is None else
+                        {'x': port_only_seed['x'],
+                         'y': port_only_seed['y']},
+                'dialogue_lines': len(port_only_text),
+                'person_count': len(scene.persons),
+            }
+            if PORT_INSTALL_OBSERVER is not None:
+                PORT_INSTALL_OBSERVER(state, scene, player)
         state['scene_changed'] = True
         hide_kotar_dismiss_control()
         state['current_person_owner'] = None
@@ -4635,6 +4660,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if placed_session is not None:
             set_port_status('Use ordinary arrow steps; commander admission uses '
                             'the current player position, not the placement replay.')
+            return
+        if port_only_seed is None:
+            set_port_status(
+                'PORT_ONLY refusal: current %s area has no supported approach '
+                'context; stale placement input was cleared before mutation.'
+                % scene.name)
+            refresh()
             return
         path, hit = walk_from_outside_reach(scene, port_only_seed)
         if not path or hit is None:
