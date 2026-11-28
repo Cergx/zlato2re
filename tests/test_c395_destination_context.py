@@ -18,6 +18,7 @@ class TestC395DestinationContext(unittest.TestCase):
         import tkinter
         import dialogue_entry
         import input_play
+        import pak_reader
 
         case = self
         observed = []
@@ -108,11 +109,18 @@ class TestC395DestinationContext(unittest.TestCase):
             held_position = (held_player.x, held_player.y)
             held_committed = dict(controls['state']['committed_overrides'])
             seen = len(observed)
-            with mock.patch('travel.exact_l32_l31_handoff',
-                            side_effect=ValueError('injected return refusal')):
+            original_read = pak_reader.Pak.read
+
+            def failing_read(pak, key, *args, **kwargs):
+                if str(key).casefold().endswith('l3_1.lvl'):
+                    raise OSError('injected packaged destination read refusal')
+                return original_read(pak, key, *args, **kwargs)
+
+            with mock.patch.object(pak_reader.Pak, 'read', autospec=True,
+                                   side_effect=failing_read):
                 buttons[0].invoke()
                 root.update()
-            case.assertIn('injected return refusal',
+            case.assertIn('injected packaged destination read refusal',
                           controls['state']['travel_status'])
             case.assertEqual(len(observed), seen)
             case.assertIs(controls['player'], held_player)
@@ -122,6 +130,8 @@ class TestC395DestinationContext(unittest.TestCase):
             buttons[0].invoke()
             root.update()
             case.assertEqual(observed[-1][1].casefold(), 'l3_1')
+            case.assertIsNone(controls['state']['placed_view'])
+            case.assertIsNone(controls['state']['l32_reentry_context'])
             case.assertIsNotNone(controls['player'])
             case.assertEqual(controls['state']['installed_port_context'][
                 'entry'], {'name': 'L3_1_e_L3_2', 'x': 194, 'y': 64,

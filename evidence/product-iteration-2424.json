@@ -1,0 +1,17 @@
+{
+  "iteration": 2424,
+  "cycle_id": "RE-C401",
+  "recorded_utc": "2026-11-28T22:21:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 2424
+  },
+  "status": "L3_2_EXIT_PACKAGED_READ_REFUSAL",
+  "outcome": "partial",
+  "observation": "Scene adoption now clears stale placed_view/placed_error/l32_reentry_context while retaining committed podstrekatel_povtor=3.0. The test injected OSError only for the actual levels\\lvl\\l3_1.lvl Pak.read during the enabled return action. The named diagnosis appeared before mutation; current scene, Player object/position, observer count and committed overrides were unchanged. Restoring the real read and invoking the same widget adopted L3_1 entry (194,64,3), published a non-null movable Player, cleared the stale p344 view/context and retained 3.0.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK14.361s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK23.641s.",
+  "limits": [
+    "PORT_ONLY active-point action; no native trigger/hit-test/occupancy parity.",
+    "The fault is a controlled OSError at the exact destination Pak read, not live corruption.",
+    "Native T38 gaps remain parked."
+  ]
+}

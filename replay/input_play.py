@@ -4609,14 +4609,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 destination = load_destination_scene(
                     levels_pak, travel_edge, scripts_pak=scripts_pak,
                     persons_pak=persons_pak)
-        except (ValueError, KeyError) as exc:
+        except (ValueError, KeyError, OSError) as exc:
             state['travel_status'] = (
-                'PORT_ONLY refusal: exact T38 handoff rejected before mutation '
+                'PORT_ONLY refusal: exact travel handoff rejected before mutation '
                 '(%s).' % exc)
             viewport_status_label.configure(text=state['travel_status'])
             refresh()
             return
         scene = destination
+        state['placed_view'] = None
+        state['placed_error'] = None
+        state['l32_reentry_context'] = None
         # L3_1 uses the one source-backed exact edge and publishes a supported
         # non-null actor at L3_2_e_L3_1. Other edges remain resource-only.
         player = handoff['player'] if handoff is not None else None
