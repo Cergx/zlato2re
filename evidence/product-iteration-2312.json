@@ -1,0 +1,11 @@
+{
+  "iteration": 2312,
+  "cycle_id": "RE-C371",
+  "revision": 3,
+  "recorded_utc": "2026-11-28T02:38:00Z",
+  "state_integrity": {"recorded_at_iteration": 2312},
+  "status": "INTERVAL_COMPLETE_PHASE_CORRECTION",
+  "outcome": "partial",
+  "summary": "Starts 2311-2312 corrected native L1_3 phase semantics: Kotar_povtor=1.0 is closed_initial; L1_Svetlograd_s1_MainQuest is required and repeat support is reported separately. Validation-only path still publishes no session; playable native-fixture startup and earned Save/Load remain unmet. 50 affected tests OK in 51.276s. PORT_ONLY; review at N.",
+  "limits": ["No playable native session, native round trip, graphical proof or optimization claim."]
+}

@@ -51,3 +51,9 @@ RE-C371 r2 closes its N interval. The ordinary L1_3 terminal now has an explicit
 <!-- re-report {"iteration": 2311, "iteration_id": "Iteration2311", "cycle_id": "RE-C371", "outcome": "partial", "body_sha256": "ff5ec8d9f25f89d9221581a570b53ac1244252b184cd62b435bc5c7f917b1fa2"} -->
 RE-C371 r3 corrected the native L1_3 phase semantics: Kotar_povtor=1.0 now reports closed_initial, L1_Svetlograd_s1_MainQuest is required, and repeat_supported is reported separately rather than equated with the initial-close flag. Validation-only; no session published. 50 affected tests OK in 51.276s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2312, "iteration_id": "Iteration2312", "cycle_id": "RE-C371", "started_utc": "2026-11-28T02:33:47.263549+00:00"} -->
+
+<!-- re-report {"iteration": 2312, "iteration_id": "Iteration2312", "cycle_id": "RE-C371", "outcome": "partial", "body_sha256": "d00de0fcff642d3445d6f59ef6be4b1da3f4e4d2a54964aa29df85d4ab2ce530"} -->
+RE-C371 r3 closes its N interval. Native L1_3 phase semantics are corrected to closed_initial with required MainQuest and separately reported repeat support; the explicit validation-only terminal path retains named refusals and a valid retry. No playable native session or earned Save/Load exists; 50 affected tests OK in 51.276s. PORT_ONLY.
+<!-- /re-report -->

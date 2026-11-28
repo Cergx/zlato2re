@@ -97,5 +97,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C371",
+    "reason": "C371 r3 N interval: native phase semantics corrected; validation-only admission with refusals retained; playable native session and round trip unmet. Decision requested.",
+    "agent_id": null
+  }
 }
