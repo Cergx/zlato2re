@@ -1,0 +1,11 @@
+{
+  "iteration": 2429,
+  "cycle_id": "RE-C402",
+  "recorded_utc": "2026-11-28T23:18:00Z",
+  "state_integrity": {"recorded_at_iteration": 2429},
+  "status": "C402_L3_1_TO_L3_3_PASSAGE",
+  "outcome": "partial",
+  "observation": "Bound exact LevelExit(l3_1,tg_exit_L3_3.scr,L3_3,L3_3_e_L3_1), TDSC asset33 with 25772 active pixels, destination L3_3_e_L3_1 (157,38,5), nonblocked cell-center Player, and SHA-256 reads of trigger resource plus l3_3.lvl. After the C401 return to L3_1, the same enabled travel widget is re-armed with this startup-cached edge; production test observed L3_3, exact entry, movable Player step, retained committed 3.0 and travel_reads l3_3.lvl.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK17.754s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK27.951s.",
+  "limits": ["PORT_ONLY active-point action.", "C402 refusal/retry and independent review remain.", "Native parity parked."]
+}

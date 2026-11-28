@@ -170,6 +170,20 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertIn('levels\\lvl\\l3_1.lvl', reads)
             case.assertEqual(len(reads['levels\\lvl\\l3_1.lvl']), 64)
             case.assertTrue(any('trigger_19.csx' in key for key in reads))
+            buttons[0].invoke()
+            root.update()
+            case.assertEqual(observed[-1][1].casefold(), 'l3_3')
+            case.assertEqual(controls['state']['installed_port_context'][
+                'entry'], {'name': 'L3_3_e_L3_1', 'x': 157, 'y': 38,
+                           'direction': 5})
+            l33 = controls['player']
+            before_l33 = (l33.x, l33.y)
+            case.assertTrue(controls['step'](1, 0))
+            case.assertNotEqual((l33.x, l33.y), before_l33)
+            case.assertEqual(controls['state']['committed_overrides'][
+                'podstrekatel_povtor'], 3.0)
+            case.assertIn('levels\\lvl\\l3_3.lvl',
+                          controls['state']['travel_reads'])
             root.destroy()
 
         original = tkinter.Tk.mainloop
@@ -183,7 +197,7 @@ class TestC395DestinationContext(unittest.TestCase):
             tkinter.Tk.mainloop = original
 
         case.assertIn('l3_2', approached)
-        case.assertEqual(len(observed), 2)
+        case.assertEqual(len(observed), 3)
         context, scene_name, player = observed[0]
         case.assertEqual(scene_name.casefold(), 'l3_2')
         case.assertEqual(context['scene'].casefold(), 'l3_2')
