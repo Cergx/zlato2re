@@ -400,5 +400,40 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
                 self.assertEqual(final['quest_requests'],
                                  list(pc.PALACE_CAVE_REQUESTS))
 
+    def test_c381_inventory_source_fault_preserves_branch_and_retries(self):
+        from unittest import mock
+
+        session = self._earned()
+        session.run(io.StringIO(
+            'go L10.P540_Turbernian_Commander\nopen\nchoose 2\n'
+            'choose 1\ndismiss\n'), io.StringIO())
+
+        def snapshot():
+            return (
+                (session.walker.x, session.walker.y),
+                session.last_reply,
+                dict(session.committed),
+                list(session.quest_requests),
+                [(item.item_reference, item.amount)
+                 for item in session.hero_owner.current_owner.items],
+                session.view,
+            )
+
+        before = snapshot()
+        refused = io.StringIO()
+        with mock.patch.object(
+                PlacedTerminalSession, 'print_inventory',
+                side_effect=OSError('injected inventory source failure')):
+            session.run(io.StringIO('inventory\n'), refused)
+        self.assertIn('Refused: inventory source read failed:',
+                      refused.getvalue())
+        self.assertEqual(snapshot(), before)
+
+        retried = io.StringIO()
+        session.run(io.StringIO('inventory\n'), retried)
+        self.assertNotIn('Refused:', retried.getvalue())
+        self.assertIn('reference=532 amount=2', retried.getvalue())
+        self.assertEqual(snapshot(), before)
+
 if __name__ == '__main__':
     unittest.main()

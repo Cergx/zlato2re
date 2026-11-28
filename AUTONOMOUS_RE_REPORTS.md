@@ -35,3 +35,9 @@ RE-C381 final interval proved visible post-8390 inventory rewards and passive Co
 <!-- re-report {"iteration": 2358, "iteration_id": "Iteration2358", "cycle_id": "RE-C381", "outcome": "partial", "body_sha256": "c085203aa74be4212dd69117e4bee5c6401d535b0e4d07648728fa7ec62593cd"} -->
 RE-C381 r2 extended the distinct-child test with exact packaged sword text, weight and provenance assertions; focused test OK in 10.311s. No one-shot source fault, same-command retry or post-fault state join. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2359, "iteration_id": "Iteration2359", "cycle_id": "RE-C381", "started_utc": "2026-11-28T08:51:59.439005+00:00"} -->
+
+<!-- re-report {"iteration": 2359, "iteration_id": "Iteration2359", "cycle_id": "RE-C381", "outcome": "partial", "body_sha256": "002543a6f6cf7d5537f59ed954f9dda84bd1da93e4efe817889fbac51bdc9681"} -->
+RE-C381 r3 added an in-process one-shot inventory source fault test: named refusal, complete branch state preservation, and identical-command retry succeeding with reference 532 amount 2. Focused test OK in 6.136s. PORT_ONLY.
+<!-- /re-report -->
