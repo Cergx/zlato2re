@@ -1,0 +1,14 @@
+{
+  "iteration": 2313,
+  "cycle_id": "RE-C371",
+  "revision": 4,
+  "recorded_utc": "2026-11-28T02:58:00Z",
+  "state_integrity": {"recorded_at_iteration": 2313},
+  "status": "IMPLEMENTED_PLAYABLE_NATIVE_SESSION",
+  "outcome": "partial",
+  "implementation": {
+    "product": "Added --play-native-save to replay/kotar_terminal.py: validates the pinned fixture, resolves wallet item kind/flags/stack from packaged .itm templates, publishes a closed-initial session with only declared script variables, and names omitted native fields. Existing --native-save validation-only and fresh/checkpoint behavior unchanged.",
+    "tests": "CLI on pinned 2005 fixture shows source-backed repeat page with reply 0x321A and item 1019 count 1; tests.test_native_l1_3_admission + tests.test_kotar_terminal_checkpoint: 50 tests OK in 52.956s."
+  },
+  "limits": ["PORT_ONLY partial native session; no earned native Save/Load round trip, graphical proof or native parity."]
+}

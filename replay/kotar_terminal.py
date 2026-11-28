@@ -35,6 +35,8 @@ from inventory import bind_fresh_hero_current_owner, initialize_fresh_hero_inven
 from kotar_session import (
     drain_calculated_quest_registrations, prepare_calculated_kotar_close)
 from pak_reader import Pak
+from inventory import (CurrentInventory, CurrentItem,
+                       parse_tag4_item_record)
 from quest_registration import DiaryRegistrations, QuestCatalog, QuestRegistrations
 
 _LEVEL = 'l1_3'
@@ -192,6 +194,48 @@ class KotarTerminalSession:
             'presentation_cached_id': presentation.cached_id,
             'presentation_mirror_id': presentation.mirror_id,
         }
+
+    def _native_candidate(self, state):
+        """Project only reader-proven wallet fields into a closed-initial session."""
+        if state['phase'] != 'closed_initial':
+            raise ValueError('native save is not the supported closed-initial phase')
+        rows = []
+        for saved in state['wallet'].items:
+            template = parse_tag4_item_record(
+                self.items.read(r'items\data\%d.itm' % saved.item_reference))
+            if template['template_id'] != saved.item_reference:
+                raise ValueError('native wallet item has no matching packaged template')
+            kind, flags, limit = template['unresolved_header']
+            if kind != saved.kind or limit < 1:
+                raise ValueError('native wallet item template disagrees with the save')
+            amount = saved.amount
+            while amount:
+                chunk = min(amount, limit)
+                rows.append(CurrentItem(kind, saved.item_reference, chunk,
+                                        flags, limit))
+                amount -= chunk
+        owner = bind_fresh_hero_current_owner(
+            CurrentInventory(tuple(rows), 0, 0))
+        delivery = DialogueDelivery(0, False)
+        return KotarSessionCheckpoint(
+            scene='l1_3', admission_phase='closed_initial',
+            current_person_owner=owner,
+            script_state=dict(state['script_state']),
+            quests=QuestRegistrations(), diary=DiaryRegistrations(),
+            clock=GameClock.fresh(tick_ms=_tick_ms()),
+            delivery=delivery, presentation_cached_id=0,
+            presentation_mirror_id=0)
+
+    def start_native(self, state, stream):
+        """Publish a bounded native-fixture session; unsupported fields stay omitted."""
+        candidate = self._native_candidate(state)
+        self._apply_checkpoint(candidate)
+        self.admission = 'native_partial'
+        print('Native L1_3 save published as PORT_ONLY partial session: sha256=%s; '
+              'phase=%s; omitted=%s.'
+              % (state['sha256'], state['phase'], ', '.join(state['omitted'])),
+              file=stream)
+        return True
 
     def _restart(self, stream):
         if self.page is not None or self.phase not in (
@@ -879,6 +923,9 @@ def main(argv=None):
     parser.add_argument(
         '--native-save',
         help='validate a pinned native L1_3 save without publishing a session')
+    parser.add_argument(
+        '--play-native-save',
+        help='publish a bounded closed-initial session from a pinned native L1_3 save')
     args = parser.parse_args(argv)
     if args.native_save is not None:
         try:
@@ -893,6 +940,16 @@ def main(argv=None):
               % (state['sha256'], state['phase'], state['script_state'],
                  state['wallet'], ', '.join(state['omitted'])))
         return 0
+    if args.play_native_save is not None:
+        try:
+            state = read_native_l1_3_state(args.play_native_save)
+            session = KotarTerminalSession()
+            session.start_native(state, sys.stdout)
+        except (OSError, ValueError, KeyError) as error:
+            print('Kotar terminal refused native play: %s' % error,
+                  file=sys.stderr)
+            return 2
+        return session.run()
     checkpoint_path = args.checkpoint_path
     if checkpoint_path is None:
         checkpoint_path = args.resume_checkpoint or _DEFAULT_CHECKPOINT_PATH

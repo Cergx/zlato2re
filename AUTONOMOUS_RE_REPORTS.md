@@ -58,3 +58,11 @@ RE-C371 r3 corrected the native L1_3 phase semantics: Kotar_povtor=1.0 now repor
 <!-- re-report {"iteration": 2312, "iteration_id": "Iteration2312", "cycle_id": "RE-C371", "outcome": "partial", "body_sha256": "d00de0fcff642d3445d6f59ef6be4b1da3f4e4d2a54964aa29df85d4ab2ce530"} -->
 RE-C371 r3 closes its N interval. Native L1_3 phase semantics are corrected to closed_initial with required MainQuest and separately reported repeat support; the explicit validation-only terminal path retains named refusals and a valid retry. No playable native session or earned Save/Load exists; 50 affected tests OK in 51.276s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2313, "iteration_id": "Iteration2313", "cycle_id": "RE-C371", "started_utc": "2026-11-28T02:49:54.492860+00:00"} -->
+
+<!-- re-report {"iteration": 2313, "iteration_id": "Iteration2313", "cycle_id": "RE-C371", "outcome": "partial", "body_sha256": "914aef6aa86c01546ca6997c33007cafaaf87eb65d5245405def84b9fa4b816c"} -->
+RE-C371 r4 added --play-native-save: the pinned 2005 fixture is projected into a bounded closed-initial ordinary L1_3 session using packaged wallet templates and only declared variables; omitted native fields are named. The authored repeat opens a source-backed page with reply 0x321A and item 1019 count 1. 50 affected tests OK in 52.956s.
+
+No earned native Save/Load round trip, graphical proof or native parity. PORT_ONLY.
+<!-- /re-report -->
