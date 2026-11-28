@@ -1,0 +1,11 @@
+{
+  "iteration": 2356,
+  "cycle_id": "RE-C381",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T08:27:00Z",
+  "state_integrity": {"recorded_at_iteration": 2356},
+  "status": "SOURCE_REFUSAL_ANCHOR_RESEARCH_ONLY",
+  "outcome": "partial",
+  "observation": "Located named source-read refusal diagnostics in replay/placed_terminal.py (:3952 restart, :3977 exit, :3991 travel, :4008 speaker, :4031 owners, :4038 atlas, :4045 inventory, :4069 item detail). No fault injection, same-command retry or post-8390 state-preservation join was produced.",
+  "limits": ["PORT_ONLY; exact source-refusal retry pending."]
+}
