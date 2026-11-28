@@ -1,9 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C387","revision":1,"review_baseline":2377,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C387","revision":2,"review_baseline":2380,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C387 r1/G2/N3 — production P756→P551 moving-actor marker retarget.
-Baseline2377; review baseline2377; next2378; review by2380; cycle0/10.
+RE-C387 r2/G2/N2 — no-focus production P756→P551 retarget and P551 continuation.
+Baseline2377; review baseline2380; next2381; review by2382; cycle3/10.
+RE-C387 r1 is superseded, not closed: canonical partial starts/reports2378–2380
+remain preserved verbatim in `reviews/archive/RE-C387/iteration-reports-r1.md`.
+No reporter or report reset. Default verifies/applies the r1→r2 revision receipt.
 RE-C386 final r2 is CLOSED PARTIAL at2/10; canonical starts/reports2376–2377
 are preserved verbatim in `reviews/archive/RE-C386/iteration-reports-r2.md`.
 One C386 reporter is required after verified transition/activation and before

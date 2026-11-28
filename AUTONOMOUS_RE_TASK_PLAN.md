@@ -1,59 +1,58 @@
-<!-- re-plan {"cycle_id":"RE-C387","revision":1,"status":"active","type":"Production moving actor-to-actor marker retarget and P551 continuation","global_milestone":"G2","baseline_iteration":2377,"review_baseline":2377,"N":3,"latest_review":"reviews/review-RE-C386-r2.md"} -->
-# RE-C387 r1 — Exercise the production P756→P551 moving-actor marker retarget
+<!-- re-plan {"cycle_id":"RE-C387","revision":2,"status":"active","type":"Background-safe production moving actor-to-actor marker retarget and P551 continuation","global_milestone":"G2","baseline_iteration":2377,"review_baseline":2380,"N":2,"latest_review":"reviews/review-RE-C387-r1.md"} -->
+# RE-C387 r2 — Prove the no-focus production P756→P551 consumer
 
 ## Outcome and accounting
 
-RE-C386 final r2 is CLOSED PARTIAL at2/10. Its starts/reports2376–2377 and
-eight unused ceiling starts do not transfer. The schema27 production-widget
-behavior is accepted PORT_ONLY; its remaining root/pump/panel/expectation/
-provenance proof tail is parked without r3.
+RE-C387 r1 is superseded, not closed. Canonical partial starts/reports2378–2380
+remain preserved verbatim in
+`reviews/archive/RE-C387/iteration-reports-r1.md`; superseded plan, reports,
+revision closure and review are `reviews/archive/RE-C387/task-plan-r1.md`,
+`reviews/archive/RE-C387/iteration-reports-r1.md`,
+`reviews/archive/RE-C387/revision-r1-to-r2.json` and
+`reviews/review-RE-C387-r1.md`.
 
-Keep baseline/review baseline2377. **N3: starts2378–2380; review by2380.**
-Cycle accounting starts0/10. Default verifies
-`reviews/transitions/RE-C386-to-RE-C387.json`, aligns STATE, activates, then
-waits for acknowledged C386 reporting before begin2378. Recheck STOP/owner/
-workflow gates.
+Keep baseline2377. **Review baseline2380; N2: starts2381–2382; review by2382.**
+Cycle accounting stays3/10. No reporter, report reset, closure or cycle rename.
+Default verifies `reviews/transitions/RE-C387-r1-to-r2.json`, aligns STATE,
+then applies `revise`; recheck STOP/owner/workflow gates before begin2381.
 
 ## One integrated outcome
 
-Exercise C366's already-implemented moving actor-to-different-actor gate in
-the actual production Tk marker callback. Use C386's distinct OS-child mocked-
-mainloop route, C331/C332's earned l10_5 path and C326's generated marker-event
-pattern. Do not clone the callback, seed a model that bypasses movement or
-substitute a static/source-only check for the intended consumer.
+Retain r1's observed production P756→P551 retarget, reached scheduling
+refusal/same-event retry, controlled stale-P756 rejection and P5515077/568
+continuation. Repair the reached viewer focus defect, then rerun that exact
+consumer with a fail-closed zero-focus contract and complete preservation.
+Do not clone the callback, seed a model that bypasses movement or substitute a
+static/source-only check for the intended consumer.
 
-1. **2378 — bind and play the exact retarget.** Resolve the current l10_5 P756
-   and P551 marker rows from production `speaker_rows`/marker state. Gate before
-   root/Toplevel creation, every generated marker event and every pump/wait.
-   Earn or restore l10_5 through real controls, start P756 motion, then generate
-   the current P551 `<Button-1>` at its rendered marker center. Retain old/new
-   token identity/state/index/events, actor choice/selector, walker/origin,
-   frame digest and full session/panel projection.
-2. **2379 — prove reached refusal and same-event retry.** Inject a one-shot
-   failure into P551's actual motion scheduling boundary. Require the named
-   diagnostic, P756 token still MOVING with the same identity/after handle,
-   unchanged choice/selector/XY/frame/session/panel state and no publication.
-   Restore the callable and replay the unchanged P551 marker event. Require
-   exactly one replacement, P756 STOPPED/retargeted and a new P551 token.
-3. **2380 — reject stale A and consume P551.** After marker refresh, replay the
-   old P756 event and require no P756 actor token or dialogue publication;
-   record any generic ground fallback rather than counting it as actor
-   acceptance. Use a fresh current P551 marker to reach page5077 `[568]`, invoke
-   the real reply control and require only `L13_female1_povtor` 0→1 with owner,
-   ledger, ordered requests, script owners, party and Diary retained.
-4. Repair only a reached production defect. Run only the directly affected
-   C387/Tk/Journey test file after the final edit; retain the focused result.
+1. **2381 — production no-focus route and refusal proof.** Add an explicit
+   background-safe/no-focus mode to the viewer/calculated-Journey path; keep
+   attended focus behavior outside that mode. Suppress the unconditional
+   `refresh()` focus call at `replay/input_play.py:2941` and root call at8773 in
+   the declared route. Instrument root/Toplevel focus, lift, state and
+   foreground APIs with zero-call sentinels. Gate root creation, every marker
+   or widget event, every `update`, `update_idletasks` and wait. Remove the
+   no-op `_ChildCase` from discovered test counts or select the behavioral test
+   explicitly. Run only directly affected viewer/Journey tests.
+2. **2382 — exact C387 consumer rerun.** Reuse the unchanged current P756/P551
+   marker events and one-shot P551 `panel.after(1200)` refusal. Declare and
+   compare the full session/panel/path/token/frame key set before fault, at
+   refusal, after unchanged-event retry, after stale rejection and after reply
+   closure. Retain child PID/argv, exact actions, stdout/stderr paths and
+   hashes, pre/post source/resource hashes and the actual final manifest path.
+   Repair only a retarget defect reached by this corrected consumer; otherwise
+   review early.
 
 ## Observable acceptance
 
-- A distinct background-safe OS child invokes the real production
-  `journey_marker_click` closure through the rendered label event. Root,
-  Toplevel, each event and every pump/wait pass the fail-closed gate; no lift,
-  focus_force, AttachThreadInput, BringWindowToTop, SetForegroundWindow or
-  SetFocus call is used.
-- The exact current P756 and P551 rows, marker boxes and packaged dialogue
-  resources are pinned. P756 is MOVING before retarget; P551 becomes the sole
-  active actor route and P756 is retired exactly once.
+- A distinct OS child invokes the real production `journey_marker_click`
+  closure through rendered label events in explicit no-focus mode. Root,
+  Toplevel, every event and every pump/wait pass the fail-closed gate. Focus,
+  lift, state and foreground API sentinels record zero calls; no physical
+  pointer or capture is used.
+- Exact current P756/P551 rows, marker boxes, packaged dialogue resources and
+  l10_5 fixture are pinned. P756 is MOVING before retarget; P551 becomes the
+  sole active actor route and P756 is retired exactly once.
 - The reached P551 scheduling refusal preserves the declared full key set:
   identity/checkpoint identity, walker/origin/step, committed map, owner,
   requests, script owners, party/Diary, publication/closed/delivery, adopted
@@ -61,21 +60,22 @@ substitute a static/source-only check for the intended consumer.
   state/index/events, ground goal, visible controls, path text and frame digest.
   The unchanged valid event then succeeds once through the same callback.
 - A stale P756 event cannot publish a P756 route/page. A fresh current P551
-  event reaches5077 and reply568 closes with only `L13_female1_povtor` 0→1;
-  no duplicate grant/debit/request/ledger/party/Diary effect occurs.
-- One manifest retains child PID/argv, exact generated events and injected
-  fault/restoration, stdout/stderr paths and hashes, all state/token/panel
-  snapshots, document/resource digests and pre/post hashes for the final test,
-  `input_play.py`, `placed_session.py`, `placed_terminal.py`, relevant Journey
-  helpers and l10_5/P756/P551 resources. Evidence is PORT_ONLY.
+  event reaches5078, consumes808→5077 and reply568, and changes only
+  `L13_female1_povtor` 0→1 with owner, ledger, ordered requests, script owners,
+  party and Diary retained.
+- One manifest retains the complete snapshots/events/fault/restoration,
+  argv/actions/streams, document/resource digests and pre/post hashes for the
+  final test, `input_play.py`, `placed_session.py`, `placed_terminal.py`, the
+  fixture and relevant Journey helpers. The current test hash equals the
+  manifest pin. Report one behavioral test honestly; helper discovery is not
+  a second test. Evidence remains PORT_ONLY.
 
 ## Necessary reuse and boundaries
 
-Reuse `tests/test_c386_schema27_journey.py:run_viewer` only after adding the
-missing root/every-pump gate, `tests/test_tk_journey_panel.py` C326 marker-event
-helpers and C331/C332 l10_5 controls, plus C366's production callback at
-`replay/input_play.py:7620–7743`. Use the existing earned paid2/l10_5 fixtures;
-do not create a new route planner or save schema.
+Reuse `tests/test_c387_marker_retarget.py`, C386's production paid2 route,
+C331/C332's earned l10_5 controls, C326's marker-event helpers and C366's
+production callback at `replay/input_play.py:7620–7743`. Reuse the existing
+earned paid2/l10_5 fixtures; do not create a new route planner or save schema.
 
 No OS pointer, foreground/capture, screenshot/visual proof, native/game/debugger
 launch, native/captured parity, open-page/generalized save, C386 r3, P55/Vega/
@@ -84,4 +84,4 @@ Immediate safety stop remains authoritative. Early review is allowed only for
 achieved outcome, material route/scope invalidation, necessary protected-file
 change or repeated equivalent failures with no useful in-plan alternative.
 
-Latest review: `reviews/review-RE-C386-r2.md`. G2 remains PARTIAL.
+Latest review: `reviews/review-RE-C387-r1.md`. G2 remains PARTIAL.

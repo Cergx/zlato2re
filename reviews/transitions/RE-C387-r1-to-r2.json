@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C387-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C387",
+  "next_cycle": "RE-C387",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2380,
+  "baseline_iteration": 2377,
+  "next_iteration": 2381,
+  "review_by_iteration": 2382,
+  "preserved_iterations": [2378, 2379, 2380],
+  "review_path": "reviews/review-RE-C387-r1.md",
+  "review_sha256": "88566fb2b9dae5e5f52167a3a655a5fa887e27170f2545997ef43c4ea971ffa6",
+  "disposition_path": "reviews/archive/RE-C387/revision-r1-to-r2.json",
+  "disposition_sha256": "01e088de84f56c92850267a1c89175562170b544c7bfee4b731cd4cc04fb5d54",
+  "next_plan_sha256": "e5ea495389dc32f3a8022e3a45a0e36459334a115e2d1dfc3573cbce70f79a72",
+  "global_plan_sha256": "899ee89e969205462c4f2a951ca6e680f9aa367ff0554504cbfb24a65ea87e8e",
+  "user_actions_sha256": "cae41e681a44e21b6ddb1718bb2dbabcb7c0b0f0f765e8b7a535787984ddef40",
+  "reports_sha256": "da9633fdae5ab5376510b689d91f6ae2ae9d6704dc7b0d87ca377032dc36bf8a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C387/task-plan-r1.md",
+      "sha256": "f0c8ad20a77ce301f332d98bea1b884e0cfa36dbf5d2e89a3f3f1b3ecf18a657"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C387/iteration-reports-r1.md",
+      "sha256": "09fe5c5108cfa677d77e74ac11890cce9a110af15597d7d8b9a8d4f21704191b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C387/revision-r1-to-r2.json",
+      "sha256": "01e088de84f56c92850267a1c89175562170b544c7bfee4b731cd4cc04fb5d54"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "fadfde098669b2e4fa0efa7e2f8f84b783f6978db4d52851fb5d45d4a61a00d9",
+  "reporter_required": false,
+  "reports_reset": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C387-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then revise with the same receipt. Do not activate a closed-cycle transition, reset REPORTS or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2381.",
+  "recommended_state_alignment": "Keep Iteration: 2380, mode, STOP, ownership, role mappings, all three C387 starts/reports and searchable STATE history. Record RE-C387 r1 reviewed and r2/N2 active at cycle3/10: production P756->P551 retarget/fault/retry/stale/reply behavior is observed PORT_ONLY, but the run invoked root.focus_force, full refusal/panel/path/token/frame preservation is unasserted, the honest behavioral count is one, and evidence2380 points to the superseded manifest. Sole Current NEXT: RE-C387 r2/G2/N2 — next 2381, review by 2382: repair and prove the production no-focus boundary, then rerun the exact P756->P551 fault/retry/stale/reply consumer with full preservation and honest counts (PORT_ONLY)."
+}
