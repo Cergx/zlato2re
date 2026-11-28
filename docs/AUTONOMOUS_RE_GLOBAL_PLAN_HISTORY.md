@@ -1,3 +1,54 @@
+# 2026-11-28 — RE-C384 r5 superseded; r6/N1 proof/source consistency repair
+
+Cycle baseline2365; review baseline2372. All seven canonical partial
+starts/reports2366–2372 are preserved (final interval2372,1/1; cycle7/10).
+No failed, interrupted or unfinished start remains. The three unused ceiling
+starts do not transfer. This is a same-cycle revision, not a close: no reporter,
+report reset or cycle rename.
+
+Schema26 ordinary paid2 Save, fresh/held happy-path resume, passive Commander
+no-regrant reopen and held expected-branch binding remain accepted PORT_ONLY.
+Separate wrong-branch refusal/retry and the2372 three-mutant child remain
+accepted. The canonical2372 report/evidence/finish body claim all four refusal
+pairs and complete restored-state assertions, but the tracked test and retained
+artifacts do not contain that work. The test SHA
+`a149edc9ce3af31ce7eeffce1a80ab7114e20c32c948367d025084d8a3d6d9ff` equals the
+manifest's sole product/test source hash and still contains the r4 matrix.
+
+The2372 manifest has three mutant loads plus one valid retry, exactly three
+refusal diagnostics and nine snapshots. The test creates only altered-owner,
+reordered-request and wrong-origin mutants; its restored comparison projects
+eleven fields, including non-emitted `entry_point`, and omits identity,
+checkpoint identity, resumed, replies, last_reply, publication/closed kind,
+delivery and retired header. The manifest omits hashes for
+`replay/placed_checkpoint.py` and `replay/placed_terminal.py`. The baseline
+retired header is non-null while the restored row is null; r6 must assert the
+document-derived closed-load expectation rather than leave the field unchecked.
+Canonical report/evidence/finish-body bytes are preserved and narrowed by
+`reviews/review-RE-C384-r5.md`.
+
+RE-C384 r6/G5/N1 (baseline2365, review baseline2372,next2373,review by2373)
+replaces the r4 matrix with one four-mutant ordinary child, ten complete
+snapshots, exact pair/all-refusal row equality, a complete document-derived
+restored row over the exact emitted key set, matching before/after document and
+product/test source hashes, and the complete child/command/stream/resource
+manifest. Rerun only the post-8390 checkpoint test after the final edit. R6 is
+the final proof-tail repair; unmet acceptance requires honest PARTIAL closure,
+not another same-tail revision. No reporter or reset occurs now.
+
+No production Tk/graphical writer, OS pointer, foreground/capture, native
+parity, open-page/generalized save, new route planner, P55/C362/Vega reopening,
+installed quest/Diary, commerce or optimization is authorized. Optimization
+is UNMEASURED. User assistance is not required. G5 and the whole project remain
+PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C384-r5.md`; r5 archives:
+`reviews/archive/RE-C384/task-plan-r5.md`,
+`reviews/archive/RE-C384/iteration-reports-r5.md`,
+`reviews/archive/RE-C384/revision-r5-to-r6.json`. Default verifies
+`reviews/transitions/RE-C384-r5-to-r6.json`, aligns STATE, then applies `revise`.
+
+
 # 2026-11-28 — RE-C384 r4 superseded; r5/N1 refusal-pair acceptance repair
 
 Cycle baseline2365; review baseline2371. All six canonical partial

@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C384","revision":5,"review_baseline":2371,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C384","revision":6,"review_baseline":2372,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C384 r5/G5/N1 — complete per-refusal full-row assertions and source artifacts.
-Baseline2365; review baseline2371; next2372; review by2372. Starts/reports2366–2371 preserved.
+RE-C384 r6/G5/N1 — land and prove the four-refusal ordinary acceptance matrix.
+Baseline2365; review baseline2372; next2373; review by2373. Starts/reports2366–2372 preserved.
 RE-C383 final r1 is CLOSED PARTIAL at3/10; all three canonical partial
 starts/reports2363–2365 remain preserved in
 `reviews/archive/RE-C383/iteration-reports-r1.md`.

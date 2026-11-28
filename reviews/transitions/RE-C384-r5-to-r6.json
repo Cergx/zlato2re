@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C384-r5-to-r6",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "cycle_id": "RE-C384",
+  "next_cycle": "RE-C384",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "baseline_iteration": 2365,
+  "review_baseline": 2372,
+  "next_iteration": 2373,
+  "review_by_iteration": 2373,
+  "preserved_iterations": [2366, 2367, 2368, 2369, 2370, 2371, 2372],
+  "cycle_counted_iterations": 7,
+  "cycle_hard_max": 10,
+  "cycle_remaining_ceiling_starts": 3,
+  "acceptance_met": false,
+  "reporter_required": false,
+  "report_reset": false,
+  "review_path": "reviews/review-RE-C384-r5.md",
+  "review_sha256": "e065f91f898fa84166c50877ab9c0fc2c88cc34fe0d9f03956df32f0f735d649",
+  "disposition_path": "reviews/archive/RE-C384/revision-r5-to-r6.json",
+  "disposition_sha256": "dd8fc82a6c1bec4fc0ed9bdbdb7ee17e45eef0f76c1294e86907a3fac5cc1c98",
+  "next_plan_sha256": "968fe04a2ed43445672892d6a59788d85f1cd293a190a0405f553fa2e9b339d6",
+  "global_plan_sha256": "a42ff8b83c28ff565d75bc813fa265334dd02334df9430a14a1c454fe5315c6b",
+  "user_actions_sha256": "c1a25591b43f3e38630d0ec52e9ce2fc94db1da65e2d921362b69035da853c57",
+  "reports_sha256": "63cce406f2a368a0570847441274ff535e311ae747506c76651455a44be2e849",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C384/task-plan-r5.md",
+      "sha256": "a651cad184e0064534fcf54866f6b805e5a998ad435650e892106d0d9ab9333a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C384/iteration-reports-r5.md",
+      "sha256": "6bfa94c27cb1e4bcda1729535d59e027db40a89757fa0356cdebe6469952073f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C384/revision-r5-to-r6.json",
+      "sha256": "dd8fc82a6c1bec4fc0ed9bdbdb7ee17e45eef0f76c1294e86907a3fac5cc1c98"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "ea9563674e6dfc5051d0f021cba52019ad674caf918580e7b4ef012a650c5189",
+  "parent_required": "Independently verify the actual strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C384-r5-to-r6.json, align factual STATE/NEXT without rewriting owner edits, then run python tools/re_workflow.py revise --receipt reviews/transitions/RE-C384-r5-to-r6.json. Do not run closed-cycle activate/verify-transition, reset reports or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2373.",
+  "recommended_state_alignment": "Keep Iteration: 2372, mode, STOP, ownership, role mappings, all seven C384 starts/reports and searchable STATE history. Record RE-C384 r5 superseded, cycle open at 7/10. Schema26 ordinary Save/fresh/held/no-regrant, held expected-branch binding, separate wrong-branch refusal/retry and the2372 three-mutant child remain PORT_ONLY. Narrow r5's four-refusal/full-restore completion wording through reviews/review-RE-C384-r5.md: the tracked test still contains the r4 three-mutant matrix, the retained child has three mutant loads and three refusal diagnostics, the restored projection omits identity/reply/publication/delivery/retired-header fields, and two product-source hashes are absent. Preserve canonical report/evidence/finish-body bytes. Sole NEXT: RE-C384 r6/G5/N1 — next2373, review by2373: replace the r4 matrix with one four-mutant ordinary child, ten full snapshots, exact all-refusal row equality, complete document-derived restored-row/key-set equality and all document/product/test hashes; focused post-8390 test only; PORT_ONLY. R6 is the final proof-tail repair; unmet acceptance requires honest PARTIAL closure, not another same-tail revision. No reporter or reset now; G5 and project_complete remain false."
+}
