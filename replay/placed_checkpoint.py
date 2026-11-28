@@ -4347,3 +4347,149 @@ def save_post_audience_checkpoint(path, identity, committed, owner, walker,
         session_values, evaluation_digest, items_pak, sdb_pak,
         script_owners=script_owners)
     return _atomic_write(path, payload)
+
+
+# Closed Commander reward branches after reply 7646 at page 8390.  Schema25
+# freezes owner 532=1 and has no branch field, so neither earned sword branch
+# can be persisted by it without inventing a second grant.
+POST_8390_SCHEMA = 26
+POST_8390_PROFILE = 'calculated-placed-commander-post-8390-reward-v1'
+POST_8390_BRANCHES = (7634, 7635)
+POST_8390_OWNER_ROWS = ((812, 995), (532, 2))
+
+
+def _post_8390_branch(branch):
+    if (not isinstance(branch, int) or isinstance(branch, bool)
+            or branch not in POST_8390_BRANCHES):
+        raise PlacedCheckpointError(
+            'post-8390 branch is not the earned 7634 or 7635 reward')
+    return branch
+
+
+def post_8390_state(committed, owner, ledger, requests):
+    block = commander_close_committed_block(committed)
+    rows = sorted((item.item_reference, item.amount)
+                  for item in owner.current_owner.items)
+    if rows != sorted(POST_8390_OWNER_ROWS):
+        raise PlacedCheckpointError(
+            'post-8390 Hero owner is not exactly 812=995 and 532=2')
+    if set(ledger) != {PAID_L10_RECIPIENT}:
+        raise PlacedCheckpointError('post-8390 ledger has unsupported persons')
+    recipient = ledger.get(PAID_L10_RECIPIENT) or {}
+    if (set(recipient) != {PAID_L10_ITEM}
+            or int(recipient.get(PAID_L10_ITEM)) != 5):
+        raise PlacedCheckpointError(
+            'post-8390 P543 recipient is not MON_1_0_1=5')
+    return block, _palace_cave_requests_block(requests), dict(ledger)
+
+
+def _post_8390_document(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'branch', 'identity',
+                     'origin', 'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'walker'), 'checkpoint')
+    if (document['schema'] != POST_8390_SCHEMA
+            or document['profile'] != POST_8390_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a closed post-8390 reward document')
+    _post_8390_branch(document['branch'])
+    return document
+
+
+def encode_post_8390_checkpoint(identity, branch, committed, owner, walker,
+                                origin, requests, resource_blobs,
+                                session_values, evaluation_digest, items_pak,
+                                sdb_pak, script_owners=None):
+    script_owners = _script_owners_block(script_owners or {}, sdb_pak)
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('committed overrides must be an object')
+    block, request_block, script_owners = post_8390_state(
+        committed, owner, script_owners, requests)
+    origin_block = _commander_close_origin_block(origin)
+    walker_block = _commander_close_walker_block(walker)
+    if (origin_block.get('start') != COMMANDER_CLOSE_WALKER['start']
+            or walker_block['start'] != COMMANDER_CLOSE_WALKER['start']):
+        raise PlacedCheckpointError(
+            'post-8390 origin and walker must share the earned Restart')
+    document = {
+        'schema': POST_8390_SCHEMA,
+        'profile': POST_8390_PROFILE,
+        'boundary': 'closed',
+        'branch': _post_8390_branch(branch),
+        'identity': _commander_close_identity_block(identity),
+        'origin': origin_block,
+        'committed': block,
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': script_owners,
+        'requests': request_block,
+        'walker': walker_block,
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_post_8390_identity(payload):
+    document = _post_8390_document(payload)
+    return {
+        'branch': document['branch'],
+        'identity': _commander_close_identity_block(document['identity']),
+        'origin': _commander_close_origin_block(document['origin']),
+        'walker': _commander_close_walker_block(document['walker']),
+    }
+
+
+def decode_post_8390_checkpoint(payload, expected_identity, resource_blobs,
+                                expected_session, evaluation_digest,
+                                items_pak, sdb_pak):
+    document = _post_8390_document(payload)
+    if document['identity'] != _commander_close_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'post-8390 identity does not match the earned capital entry')
+    origin = _commander_close_origin_block(document['origin'])
+    walker = _commander_close_walker_block(document['walker'])
+    if (origin.get('start') != COMMANDER_CLOSE_WALKER['start']
+            or walker['start'] != COMMANDER_CLOSE_WALKER['start']):
+        raise PlacedCheckpointError(
+            'post-8390 origin and walker must share the earned Restart')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'post-8390 evaluation snapshot does not match packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'post-8390 resource identity does not match configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'post-8390 session %r does not match' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'post-8390 session %r does not match' % key)
+    committed = commander_close_committed_block(document['committed'])
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    script_owners = _decode_script_owners_block(
+        document['script_owners'], sdb_pak)
+    committed, requests, script_owners = post_8390_state(
+        committed, owner, script_owners, document['requests'])
+    return (document['branch'], committed, owner, script_owners, requests,
+            walker, origin)
+
+
+def save_post_8390_checkpoint(path, identity, branch, committed, owner,
+                              walker, origin, requests, resource_blobs,
+                              session_values, evaluation_digest, items_pak,
+                              sdb_pak, script_owners=None):
+    path = resolve_path(path)
+    payload = encode_post_8390_checkpoint(
+        identity, branch, committed, owner, walker, origin, requests,
+        resource_blobs, session_values, evaluation_digest, items_pak, sdb_pak,
+        script_owners=script_owners)
+    return _atomic_write(path, payload)

@@ -1881,6 +1881,20 @@ class PlacedTerminalSession(PlacedSession):
                 'the road-to-capital exit script is not packaged')
         return blobs
 
+    def commander_reward_resource_blobs(self, identity):
+        """Schema26 sources: schema25 pins plus both packaged P540 graphs."""
+        blobs = self.commander_close_resource_blobs(identity)
+        for member in (
+                'scripts\\dialogs\\l10_1\\'
+                'l10.p540_turbernian_commander.d540.age.cs',
+                'scripts\\dialogs\\multic\\'
+                'l10.p540_turbernian_commander.d540.age.cs'):
+            if member not in self.scripts.by_name:
+                raise PlacedSessionRefused(
+                    'the earned Commander reward dialogue is not packaged')
+            blobs[member] = self.scripts.read(member)
+        return blobs
+
     def walk_save_paid_l10_position(self, target):
         """Save the earned closed l10_2 paid pair with the l10_1 Restart origin."""
         if not getattr(self, 'walk_mode', False):

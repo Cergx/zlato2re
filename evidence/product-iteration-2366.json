@@ -1,0 +1,12 @@
+{
+  "iteration": 2366,
+  "cycle_id": "RE-C384",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T10:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2366},
+  "status": "SCHEMA26_CODEC_PROVEN",
+  "outcome": "partial",
+  "observation": "Added schema26 calculated-placed-commander-post-8390-reward-v1 codec with exact branch 7634/7635, capital identity/walker/origin from schema25, committed L06=41/L12=1/L13=1, owner 812=995 + 532=2, P543 MON=5 and ordered P251 requests. Both branches were earned through ordinary terminal offers and dismiss; byte-stable round trip and schema25's exact paid-owner refusal proven. Packaged P540 dialogue copies pinned via commander_reward_resource_blobs.",
+  "verification": "python -m unittest tests.test_post_8390_checkpoint -v: 1 test OK in 10.901s.",
+  "limits": ["PORT_ONLY codec only; ordinary Save/held/fresh no-regrant continuation is next."]
+}
