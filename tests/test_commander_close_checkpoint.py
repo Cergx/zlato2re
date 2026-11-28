@@ -260,6 +260,68 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
         self.assertEqual(last['page'], 8390)
         self.assertEqual(last['replies'], [7634, 7635])
 
+    def test_c377_ordinary_8390_continuations_and_unoffered_refusal(self):
+        import subprocess
+        import tempfile
+
+        output_dir = os.path.join(ROOT, 'runs', 'iteration2336-c377')
+        os.makedirs(output_dir, exist_ok=True)
+        target = os.path.join(tempfile.mkdtemp(dir=output_dir),
+                              'earned.journey')
+        producer = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', PAID_PATH],
+            cwd=ROOT,
+            input='\n'.join(COMMANDS + ['save ' + target, 'quit']) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(producer.returncode, 0, producer.stderr)
+        self.assertIn('Saved %d bytes to %s' % (os.path.getsize(target),
+                                               target), producer.stdout)
+        for choice, reply, page in ((1, 7634, 10433), (2, 7635, 7648)):
+            with self.subTest(reply=reply):
+                prefix = ('go L10.P540_Turbernian_Commander\nopen\n'
+                          'choose 2\nchoose %d\n' % choice)
+                reader = subprocess.run(
+                    [sys.executable, '-m', 'replay.placed_terminal',
+                     '--walk', '--resume-checkpoint', target],
+                    cwd=ROOT, input=prefix + 'inspect\nquit\n',
+                    capture_output=True, text=True, timeout=300)
+                self.assertEqual(reader.returncode, 0, reader.stderr)
+                self.assertNotIn('Refused:', reader.stdout)
+                self.assertIn('Choice %d -> reply %d.' % (choice, reply),
+                              reader.stdout)
+                rows = [json.loads(line[line.index('{"identity"'):])
+                        for line in reader.stdout.splitlines()
+                        if '{"identity"' in line]
+                final = rows[-1]
+                self.assertEqual(final['page'], page)
+                self.assertEqual(final['last_reply'], reply)
+                self.assertEqual(final['committed_overrides'],
+                                 dict(pc.COMMANDER_COMMITTED))
+                self.assertEqual(final['quest_requests'],
+                                 list(pc.PALACE_CAVE_REQUESTS))
+                self.assertEqual((final['walker']['x'], final['walker']['y']),
+                                 (2454, 1186))
+
+                refused = subprocess.run(
+                    [sys.executable, '-m', 'replay.placed_terminal',
+                     '--walk', '--resume-checkpoint', target],
+                    cwd=ROOT, input=prefix + 'choose 9\ninspect\nquit\n',
+                    capture_output=True, text=True, timeout=300)
+                self.assertEqual(refused.returncode, 0, refused.stderr)
+                self.assertIn('choose 9 is outside the current page',
+                              refused.stdout)
+                refused_rows = [
+                    json.loads(line[line.index('{"identity"'):])
+                    for line in refused.stdout.splitlines()
+                    if '{"identity"' in line]
+                self.assertEqual(refused_rows[-1]['page'], page)
+                self.assertEqual(refused_rows[-1]['last_reply'], reply)
+                self.assertEqual(refused_rows[-1]['committed_overrides'],
+                                 dict(pc.COMMANDER_COMMITTED))
+                self.assertEqual(refused_rows[-1]['quest_requests'],
+                                 list(pc.PALACE_CAVE_REQUESTS))
+
 
 if __name__ == '__main__':
     unittest.main()

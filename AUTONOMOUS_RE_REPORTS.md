@@ -10,3 +10,9 @@ C376 review/closure: `reviews/review-RE-C376.md`,
 `reviews/archive/RE-C376/closure.json`.
 One C376 reporter is required after verified C377 activation and must be
 acknowledged before2336.
+
+<!-- re-start {"iteration": 2336, "iteration_id": "Iteration2336", "cycle_id": "RE-C377", "started_utc": "2026-11-28T06:28:53.421903+00:00"} -->
+
+<!-- re-report {"iteration": 2336, "iteration_id": "Iteration2336", "cycle_id": "RE-C377", "outcome": "partial", "body_sha256": "1a7eea1abe2d610216cb03f9f09253c1e1c5cf1237dc0a2717e742c4fc802e91"} -->
+RE-C377 r1 added a distinct-child ordinary-terminal test playing Commander 8390 continuations 7634→10433 and 7635→7648 from earned schema25 bytes, with exact walker/committed/request retention and refused unoffered reply. Focused test OK in 13.848s. PORT_ONLY.
+<!-- /re-report -->

@@ -1,0 +1,12 @@
+{
+  "iteration": 2336,
+  "cycle_id": "RE-C377",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T06:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2336},
+  "status": "COMMANDER_8390_CONTINUATIONS_DISTINCT_CHILD_PROOF",
+  "outcome": "partial",
+  "observation": "Added tests.test_commander_close_checkpoint.TestCommanderCloseCheckpoint.test_c377_ordinary_8390_continuations_and_unoffered_refusal. From earned schema25 bytes, distinct ordinary walking-terminal children played reply 7646 then 7634 -> page10433 and 7635 -> page7648; walker (2454,1186), committed overrides L06=41/L12=1/L13=1 and ordered P251 requests were retained. Unoffered reply 9 was refused with exact state unchanged.",
+  "verification": "python -m unittest tests.test_commander_close_checkpoint.TestCommanderCloseCheckpoint.test_c377_ordinary_8390_continuations_and_unoffered_refusal -v: 1 test OK in 13.848s.",
+  "limits": ["PORT_ONLY terminal child proof; packaged branch semantics beyond observed pages, graphical/native parity and optimization remain unproven."]
+}
