@@ -1,0 +1,11 @@
+{
+  "iteration": 2400,
+  "cycle_id": "RE-C392",
+  "recorded_utc": "2026-11-28T17:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2400},
+  "status": "T38_DOMAIN_BOUND_NATIVE_GATE_REFUSED",
+  "outcome": "partial",
+  "observation": "Exact tg_exit_L3_2.scr to L3_1_T38_transfer join bound to TDSC tuple (5,38,2343,490,17,L3_1_T38_transfer), trigger_38.csx SHA 1f8f2af1... and client receiver offsets +0x0C/+0x1C/+0x34 with geometry 0x120391F0/activation 0x12039244 from evidence915/917. Operator-away idle exceeded 120s, but no native target window was foreground; slot3 launch, foreground, pointer move and input were withheld.",
+  "verification": "python -m unittest tests.test_c392_t38_receiver -v: 1 test OK in 0.491s.",
+  "limits": ["PORT_ONLY; no live Client object identity or native handoff obtained."]
+}
