@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C384-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "cycle_id": "RE-C384",
+  "next_cycle": "RE-C384",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "baseline_iteration": 2365,
+  "review_baseline": 2370,
+  "next_iteration": 2371,
+  "review_by_iteration": 2371,
+  "preserved_iterations": [2366, 2367, 2368, 2369, 2370],
+  "cycle_counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "cycle_remaining_ceiling_starts": 5,
+  "acceptance_met": false,
+  "reporter_required": false,
+  "report_reset": false,
+  "review_path": "reviews/review-RE-C384-r3.md",
+  "review_sha256": "1cda7e13ec70c31e1ff4608907b1c41a422c9810c2080654e59d3e70747190d3",
+  "disposition_path": "reviews/archive/RE-C384/revision-r3-to-r4.json",
+  "disposition_sha256": "5ace8af9dc3c88dba037bc3fdabc17af0edef9cee23f8aa73b2ee266d9fb9acc",
+  "next_plan_sha256": "3de94b8b0bcd0d7e84bf81bdecafa118632e80cb75ff18c119b0d3112ec14d6f",
+  "global_plan_sha256": "bae2c75aa2a34c30f140905d43f7d8317635b17892e0ed9e012f97e48cff2721",
+  "user_actions_sha256": "5d02e368890b487094c89568de96a4e249c25ba902733ecb35651c401555ff35",
+  "reports_sha256": "8f1b40c6c9f14c712d53a86e5bb2eb623de62cdf8560475b6f71886dfba9dda5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C384/task-plan-r3.md",
+      "sha256": "c4341eb3905c6974abf10577c3ad86cd38dade3a94113eb72156629bef7d6932"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C384/iteration-reports-r3.md",
+      "sha256": "525a3700c74aaea0c48050c7274d9d64a9d83af1e912633afd2175408a9e9c7f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C384/revision-r3-to-r4.json",
+      "sha256": "5ace8af9dc3c88dba037bc3fdabc17af0edef9cee23f8aa73b2ee266d9fb9acc"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "c8cb27520c77e915add5eb433ea15a23751d84ffca70dc0c49f01d7dbdc6cfcf",
+  "parent_required": "Independently verify the actual strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C384-r3-to-r4.json, align factual STATE/NEXT without rewriting owner edits, then run python tools/re_workflow.py revise --receipt reviews/transitions/RE-C384-r3-to-r4.json. Do not run closed-cycle activate/verify-transition, reset reports or dispatch a reporter. Recheck live STOP/owner/workflow gates before begin 2371.",
+  "recommended_state_alignment": "Keep Iteration: 2370, mode, STOP, ownership, role mappings, all five C384 starts/reports and searchable STATE history. Record RE-C384 r3 superseded, cycle open at 5/10; schema26 ordinary Save/fresh/held/no-regrant, held expected-branch wrong-branch refusal/retry, and ordinary altered-owner/reordered-request/wrong-origin refusals are PORT_ONLY. R3 restored the changed Commander scalar through the valid same-branch document, but complete refusal-row equality, pre-run mutant digests, changed-live-walker restore and the full child/source manifest remain unproved. Preserve the canonical r3 report/finish body and narrow their full-state/file/manifest wording through the review/evidence authority rather than rewriting immutable reports. Sole Current NEXT after verified revision: RE-C384 r4/G5/N1 — next 2371, review by 2371: repair full-row refusal equality, pre/post file digests, changed-live-walker restore and complete child/source manifest (PORT_ONLY)."
+}

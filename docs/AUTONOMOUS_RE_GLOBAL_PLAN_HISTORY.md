@@ -1,3 +1,52 @@
+# 2026-11-28 — RE-C384 r3 superseded; r4/N1 ordinary acceptance repair
+
+Cycle baseline2365; review baseline2370. All five canonical partial
+starts/reports2366–2370 are preserved (final interval2370,1/1; cycle5/10).
+No failed, interrupted or unfinished start remains. The five unused ceiling
+starts do not transfer. This is a same-cycle revision, not a close: no reporter,
+report reset or cycle rename.
+
+Schema26 ordinary paid2 Save, both fresh readers, held happy-path restore,
+passive Commander no-regrant reopen and held expected-branch binding remain
+accepted PORT_ONLY. R3 added ordinary altered-owner, reordered-request and
+wrong-origin refusals in one paid2 child. Its retained stdout has six complete
+inspect rows; the valid same-branch Load restored branch7634, owner, ledger,
+requests, walker and `L12_Colonel_povtor=1` after reply7645 changed the live
+scalar to2. Five focused tests passed in48.356s as recorded.
+
+The declared r3 acceptance is not complete. The test compares only walker,
+committed, owner, requests and page after refusal rather than the entire row.
+Mutant digests are computed only after the child and compared with themselves;
+no pre-run digest proves byte preservation. The command sequence changes a
+Commander scalar but never issues `walk`; its `go` arrival reports zero steps,
+so the live walker never differs from saved `(2454,1186)`. The retained manifest
+omits PID, stream paths, source hashes and complete snapshots. Raw refusal rows
+appear equal, but unasserted fields and self-computed post-run digests do not
+meet the plan. Evidence/report wording is preserved and narrowed by
+`reviews/review-RE-C384-r3.md`.
+
+RE-C384 r4/G5/N1 (baseline2365, review baseline2370,next2371,review by2371)
+repairs only those harness/evidence defects: full parsed-row equality for all
+four ordinary refusals, pre/post valid and mutant digests, one state-gated
+ordinary walk to a different live coordinate before valid same-branch Load,
+document-derived restored-field assertions, and a complete child/command/
+stream/source/document/snapshot manifest. Product code changes require a
+concrete reached defect. Reuse the accepted codec, route and readers; rerun
+only the post-8390 checkpoint test after the final edit.
+
+No production Tk/graphical writer, OS pointer, foreground/capture, native
+parity, open-page/generalized save, new route planner, P55/C362/Vega reopening,
+installed quest/Diary, commerce or optimization is authorized. Optimization
+is UNMEASURED. User assistance is not required. G5 and the whole project remain
+PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C384-r3.md`; r3 archives:
+`reviews/archive/RE-C384/task-plan-r3.md`,
+`reviews/archive/RE-C384/iteration-reports-r3.md`,
+`reviews/archive/RE-C384/revision-r3-to-r4.json`. Default verifies
+`reviews/transitions/RE-C384-r3-to-r4.json`, aligns STATE, then applies `revise`.
+
+
 # 2026-11-28 — RE-C383 final r1 CLOSED PARTIAL; RE-C384 selected
 
 Cycle baseline/review baseline2362; final review baseline2365. All three
