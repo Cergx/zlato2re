@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C381",
+    "reason": "C381 r2 N1 interval complete: packaged sword proof added but source-refusal retry absent. Decision requested.",
+    "agent_id": null
+  }
 }
