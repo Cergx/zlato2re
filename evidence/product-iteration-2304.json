@@ -1,0 +1,11 @@
+{
+  "iteration": 2304,
+  "cycle_id": "RE-C370",
+  "revision": 4,
+  "recorded_utc": "2026-11-28T01:02:00Z",
+  "state_integrity": {"recorded_at_iteration": 2304},
+  "status": "FINAL_START_CEILING_REACHED",
+  "outcome": "partial",
+  "summary": "All ten starts 2295-2304 are consumed. Schema25 is admitted through ordinary terminal and graphical Journey wiring, has complete packaged provenance, refusals for reordered requests/mismatched Restart/changed resources, deterministic held-child refusal/retry, direct viewer argv repair, and 7644->7645 continuation; 5 focused tests OK in 29.104s at 2303. Real-Tk earned acceptance, visual proof, native parity and optimization measurement remain absent under the desktop gate. PORT_ONLY; honest close requested at 10/10.",
+  "limits": ["No graphical earned acceptance, native/captured parity or whole-game completion."]
+}

@@ -72,3 +72,9 @@ RE-C370 r4 repaired direct viewer --play l10_1 --resume-checkpoint: schema25 now
 
 Real-Tk earned acceptance remains gated and unproven. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2304, "iteration_id": "Iteration2304", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:58:22.654998+00:00"} -->
+
+<!-- re-report {"iteration": 2304, "iteration_id": "Iteration2304", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "f5918bf162e8ffbeb9f2a39c5f3d89c86cc8fd5a797ced828957c59df2f37a3d"} -->
+RE-C370 r4 reaches the 10-start ceiling. Schema25 is accepted PORT_ONLY through ordinary terminal and production graphical wiring, with complete packaged provenance, named refusals, deterministic held-child retry and Commander 7644→7645 continuation; 5 focused tests OK in 29.104s at 2303. Real-Tk earned acceptance, visual proof, native parity and optimization measurement remain absent. Honest close requested.
+<!-- /re-report -->

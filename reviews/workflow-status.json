@@ -99,5 +99,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C370",
+    "reason": "C370 final start at 10/10: PORT_ONLY schema25 terminal/graphical wiring, provenance, refusals and held retry accepted; real-Tk earned acceptance gated. Honest close requested.",
+    "agent_id": null
+  }
 }
