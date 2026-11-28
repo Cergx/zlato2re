@@ -1,0 +1,11 @@
+{
+  "iteration": 2342,
+  "cycle_id": "RE-C378",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T07:03:00Z",
+  "state_integrity": {"recorded_at_iteration": 2342},
+  "status": "TK_HARNESS_POSITIVE_CONTROL_PASSED",
+  "outcome": "partial",
+  "observation": "Operator idle measured 21510.6s. Ran gated real-Tk positive control tests.test_tk_journey_panel.TestTkJourneyPanel.test_zzzzzzzz_c334_l21_2_round_trip with ZLATO2RE_TK_UI=1: 1 test OK in 12.862s. No distinct production Tk fresh/held child consumed both Commander 8390 continuations; packaged binding, graphical retention and no duplicate re-entry remain unproven.",
+  "limits": ["PORT_ONLY; terminal 7646/8390 proofs remain accepted but graphical continuation unproven."]
+}
