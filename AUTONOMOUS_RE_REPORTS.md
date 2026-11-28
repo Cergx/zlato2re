@@ -36,3 +36,11 @@ Production graphical Journey Save/Load and native parity remain pending. PORT_ON
 <!-- re-report {"iteration": 2298, "iteration_id": "Iteration2298", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "19456e88b96df7a16015797e0aadc6387a9d91e38e09129e0259ea151cc7f359"} -->
 RE-C370 r1 closes the N interval. Schema25 now binds complete packaged provenance, refuses reordered requests, mismatched Restart and changed resource fingerprints, and has a deterministic held-child refusal/retry proof with same-child Commander 7644→7645 continuation. Five focused tests OK in 29.453s. Production graphical Save/Load anchors in replay/input_play.py are located but not wired. PORT_ONLY terminal; review at N.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2299, "iteration_id": "Iteration2299", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:33:14.830052+00:00"} -->
+
+<!-- re-report {"iteration": 2299, "iteration_id": "Iteration2299", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "1b00e96e35715ab968422a19d1644bb0a19da98f050ae1c4582530d09c1f0b0c"} -->
+RE-C370 r2 admitted schema25 through the production graphical entry points: l1_3 resume detection and launcher, Journey Save, held/argv Journey Load, l10_1 resume applicability/startup, and viewer CLI resume profile membership. py_compile OK; codec, ordinary and held tests plus the closest C368 CLI consumer: 5 tests OK in 29.389s.
+
+Real-Tk earned sequence and visual acceptance are still pending. PORT_ONLY.
+<!-- /re-report -->
