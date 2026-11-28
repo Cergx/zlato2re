@@ -1,0 +1,11 @@
+{
+  "iteration": 2340,
+  "cycle_id": "RE-C378",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T06:46:00Z",
+  "state_integrity": {"recorded_at_iteration": 2340},
+  "status": "GRAPHICAL_ROUTE_SKILL_REVIEW_ONLY",
+  "outcome": "partial",
+  "observation": "Re-read updated schema25 codec skill. It explicitly classifies terminal distinct-child 7646/8390 proofs as PORT_ONLY and requires real production Tk children for graphical acceptance. No window-free production Tk child consumed both continuations in this start; packaged binding, graphical retention and duplicate-open refusal remain unproven.",
+  "limits": ["PORT_ONLY; no graphical acceptance, native parity or optimization measurement."]
+}
