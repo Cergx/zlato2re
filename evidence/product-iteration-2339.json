@@ -1,0 +1,11 @@
+{
+  "iteration": 2339,
+  "cycle_id": "RE-C378",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T06:44:00Z",
+  "state_integrity": {"recorded_at_iteration": 2339},
+  "status": "PRODUCTION_TK_8390_GATE_REFUSED",
+  "outcome": "partial",
+  "observation": "Foreground measured 'Orca' hwnd1115264 pid9880. No production Tk fresh/held child consumed Commander 8390 continuations; no packaged binding, graphical retention or duplicate-open proof was produced.",
+  "limits": ["PORT_ONLY; no graphical acceptance, native parity or optimization measurement."]
+}
