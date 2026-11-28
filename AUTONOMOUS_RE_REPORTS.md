@@ -30,3 +30,9 @@ RE-C372 r1 closes its N interval. The desktop foreground remained Orca, so no re
 <!-- re-report {"iteration": 2318, "iteration_id": "Iteration2318", "cycle_id": "RE-C372", "outcome": "partial", "body_sha256": "a32b564851652b2d82eb4aa616662d9ba4bae45a88b436be847b5993a592032e"} -->
 RE-C372 r2 located the existing window-free Tk child harness pattern: patch tkinter.Tk.mainloop with a fake driver, gate Tk/Toplevel, capture PlacedTerminalSession, and call input_play.main with --play/--resume-checkpoint. No schema25 callback test was added; visible Save, moved held refusal/retry and fresh graphical reader remain unproven. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2319, "iteration_id": "Iteration2319", "cycle_id": "RE-C372", "started_utc": "2026-11-28T03:45:36.765267+00:00"} -->
+
+<!-- re-report {"iteration": 2319, "iteration_id": "Iteration2319", "cycle_id": "RE-C372", "outcome": "partial", "body_sha256": "65a7eee435f08d42d4784f1e279fff2ad7a5634c35ec81fdb3d9710f2fc2f022"} -->
+RE-C372 r2 final interval closes with the foreground gate still refusing real-Tk work. Callback anchors and the fake-mainloop child harness pattern were located; no visible schema25 Save, moved invalid held Load preservation/same-button retry, or distinct fresh graphical continuation was produced. PORT_ONLY; honest close requested.
+<!-- /re-report -->

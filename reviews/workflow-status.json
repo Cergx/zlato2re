@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C372",
+    "reason": "C372 final interval: real-Tk acceptance blocked by foreground; only callback anchors/harness pattern located. Honest close requested.",
+    "agent_id": null
+  }
 }
