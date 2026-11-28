@@ -1,3 +1,54 @@
+# 2026-11-28 — RE-C388 final r1 CLOSED COMPLETED; RE-C389 r1/G4/N3 selected
+
+Cycle baseline2385; final review baseline2385. All three canonical partial
+starts/reports2386–2388 are preserved (final interval2386–2388,3/3; cycle3/10).
+No failed, interrupted or unfinished start remains. C388 is genuinely closed;
+one reporter is required after verified successor activation and before
+RE-C389 begins.
+
+Distinct ordinary `--walk --resume-checkpoint` paid2 children used the exact
+palace/mask route, reached P25316079, selected emitted16080 and observed16082
+with replies16085/16087. Child17512 selected16087 and committed only
+`king_guard_povtor`0→1 plus identity person_id retirement. Child17968's wrong
+ordinal99 preserved the complete parsed state. Child20656 selected16085,
+reached16091[1012] and1012 closed without a page or state delta. Page16091
+names Grimhild as pass issuer; no pass or audience was obtained.
+
+Final run:`runs/c255-acq-20261128T144753Z-14532-400300/c388-p253/`.
+Manifest SHA `372fe3c0cdd7e0dc0f8dcf9d7359180c7da877c6ce1f0672ce9183ef1151613c`
+retains PIDs, CLI argv/commands, stream hashes, packaged member SHA
+`fdcac08198b67a117dacc04fe5c26c1bc3566909b0b34f2e376e8f587b2668ea`, 387 nodes
+and four equal source/fixture pre/post pairs. Consequence JSON SHA
+`678dc6397bb2b47d11f17ddb0c0035b8ccda1023d2e4fafe2d25ea1b0ab5e49c`
+retains complete declared before/after state. Current test SHA
+`71aa2447273fac6e6fbb7120c7dbe94e0ef720896481d261683db7c936503965`
+matches the manifest pin.
+
+Recorded focused regression is both P253 tests plus the existing palace
+forward-dialogue-reverse test, 3 tests OK16.190s. No product code changed and
+no defect was reached. The review ran no test, build, game, debugger, input or
+capture. All behavior is PORT_ONLY; optimization UNMEASURED. No pass/audience,
+native/captured/graphical parity, physical pointer, screenshot, generalized
+travel/save, installed quest/Diary, P55/Vega/Konal, commerce or whole-game
+completion is claimed. G4 remains PARTIAL.
+
+Select RE-C389 r1/G4/N3, baseline/review baseline2388, next2389, review by2391.
+Use C356/C361's exact paid SEF route to D551/Grimhild to bind and earn the
+source-authored pass, then carry it to P253 and consume the first pass-aware
+guard/audience consequence. Keep C388's pre-pass behavior as control; no seeded
+pass/page, new save schema, generalized travel or detached consumer. Reserve
+2391 for a reached defect, otherwise review early. User assistance is not
+required.
+
+Review:`reviews/review-RE-C388-r1.md`; closure:
+`reviews/archive/RE-C388/closure.json`; final archives:
+`reviews/archive/RE-C388/task-plan-r1.md`,
+`reviews/archive/RE-C388/iteration-reports-r1.md`. Default verifies
+`reviews/transitions/RE-C388-to-RE-C389.json`, aligns STATE and activates the
+successor, then dispatches and acknowledges one C388 reporter using
+`reviews/archive/RE-C388/reporter-inputs.json` before begin2389.
+
+
 # 2026-11-28 — RE-C387 final r4 CLOSED PARTIAL; RE-C388 r1/G4/N3 selected
 
 Cycle baseline2377; final review baseline2384. All eight canonical partial
