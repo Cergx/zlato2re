@@ -11,3 +11,9 @@ begin2378. The eight unused C386 ceiling starts do not transfer.
 RE-C385 final r1 remains CLOSED PARTIAL at2/10; reporter acknowledged.
 C383 final r1 remains CLOSED PARTIAL at3/10; reporter acknowledged.
 C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
+
+<!-- re-start {"iteration": 2378, "iteration_id": "Iteration2378", "cycle_id": "RE-C387", "started_utc": "2026-11-28T13:01:14.232618+00:00"} -->
+
+<!-- re-report {"iteration": 2378, "iteration_id": "Iteration2378", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "b286051690b9da41833eddb45c8efb315230588957c2dec1206bc952774d3c3c"} -->
+RE-C387 r1 exercised the production l10_5 P756->P551 moving-actor marker retarget through a distinct fail-closed background-safe OS child. Real marker events moved the walker, started P756, injected a one-shot P551 scheduling refusal, replayed the unchanged event successfully, refused a stale P756 event, and consumed reply 808 then 568 with only L13_female1_povtor 0->1. Two tests OK in 37.976s. Manifest retains events, fault, snapshots and source/fixture hashes. PORT_ONLY; no product defect reached.
+<!-- /re-report -->

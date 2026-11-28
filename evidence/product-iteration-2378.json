@@ -1,0 +1,11 @@
+{
+  "iteration": 2378,
+  "cycle_id": "RE-C387",
+  "recorded_utc": "2026-11-28T13:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2378},
+  "status": "PRODUCTION_MARKER_RETARGET_PROOF",
+  "outcome": "partial",
+  "observation": "Distinct fail-closed background-safe child opened the production l10_1 commander Journey, loaded the pinned l10_5 checkpoint, moved the walker to a distant ground cell through a real marker event, started P756 actor motion, and retargeted with a current P551 marker. One-shot panel.after(1200) refusal preserved P756 MOVING/token identity and full projection; same unchanged marker event succeeded with P756 STOPPED/retargeted exactly once and P551 active. Replay of the old P756 event was refused with 'dismiss the open page first' without changing page5078, state or token. Real reply controls consumed 808 then 568, leaving only L13_female1_povtor 0->1 with owner, ledger, requests, script owners, party and Diary retained. No foreground-activation APIs in run_producer.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c387_marker_retarget -v: 2 tests OK in 37.976s. Manifest runs/c255-acq-20261128T132043Z-16652-709500/c387-marker-retarget/manifest.json.",
+  "limits": ["PORT_ONLY mocked-mainloop child proof; no OS pointer, screenshot, native parity or optimization."]
+}
