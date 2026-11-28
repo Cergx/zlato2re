@@ -24,3 +24,9 @@ RE-C371 r2 measured the desktop gates. The operator-away idle gate passed at 105
 <!-- re-report {"iteration": 2307, "iteration_id": "Iteration2307", "cycle_id": "RE-C371", "outcome": "partial", "body_sha256": "6350b7f917f679fec9b3c0d4cf080d2ccf7dfb845d277630e46543e29080ba01"} -->
 RE-C371 r3 decoded the pinned 2005 post-close fixture through the existing save_reader: header 2026-11-15 02:05:25, area L1_3, hero life 21, wallet 812x1000 and 1019x1, 878 named vars. These are reader-proven fields from a pinned fixture, not an earned round trip; no ordinary-consumer integration. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2308, "iteration_id": "Iteration2308", "cycle_id": "RE-C371", "started_utc": "2026-11-28T01:24:57.973330+00:00"} -->
+
+<!-- re-report {"iteration": 2308, "iteration_id": "Iteration2308", "cycle_id": "RE-C371", "outcome": "partial", "body_sha256": "cdac0fefb857180163b68a628496ceb5126aac21a0f0ea10c7f541dc759dc13c"} -->
+RE-C371 r1 closes its N interval. Native provenance and a pinned fixture's declared field subset are decoded; the operator-away idle gate passed but the foreground was Orca, so no native input or Save/Load run occurred. No port integration, native parity or graphical proof. PORT_ONLY; review at N.
+<!-- /re-report -->

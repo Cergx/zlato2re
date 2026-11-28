@@ -1,0 +1,11 @@
+{
+  "iteration": 2308,
+  "cycle_id": "RE-C371",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T01:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2308},
+  "status": "INTERVAL_COMPLETE_NATIVE_ROUND_TRIP_BLOCKED",
+  "outcome": "partial",
+  "summary": "Starts 2305-2307 reconciled native-save provenance (6 reader tests OK), measured idle gate passed at 1050.56s but foreground 'Orca' refused input, and decoded a pinned post-close fixture's declared subset (L1_3, life21, wallet 812x1000/1019x1, 878 vars). No earned L1_3 native Save/Load, no port integration, no native parity. PORT_ONLY; review at N.",
+  "limits": ["No native round trip, graphical proof, desktop input or optimization measurement."]
+}

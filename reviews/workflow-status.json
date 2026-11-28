@@ -100,5 +100,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C371",
+    "reason": "C371 N interval: provenance and declared native subset decoded; foreground gate refused native run, no port integration. Decision requested.",
+    "agent_id": null
+  }
 }
