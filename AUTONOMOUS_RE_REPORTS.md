@@ -22,3 +22,11 @@ RE-C370 r2 extended the schema25 codec test with a mismatched resource fingerpri
 
 Production graphical Save/Load and deterministic held refusal/retry remain pending. PORT_ONLY terminal.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2297, "iteration_id": "Iteration2297", "cycle_id": "RE-C370", "started_utc": "2026-11-28T00:25:45.070979+00:00"} -->
+
+<!-- re-report {"iteration": 2297, "iteration_id": "Iteration2297", "cycle_id": "RE-C370", "outcome": "partial", "body_sha256": "d4bdbcbb98c00f010057572fb862ce143f37f6fb75313efc3bd1124532d1b356"} -->
+RE-C370 r3 added a deterministic in-process held-child proof: a reordered schema25 document staged from actual writer bytes is refused with the named request diagnostic while geometry, Restart, closed page, paid state, requests and adopted path remain unchanged; the same child then loads the original and consumes 7644→7645 with only Colonel 1→2. With the closest C368 CLI consumer, 5 tests OK in 29.453s.
+
+Production graphical Journey Save/Load and native parity remain pending. PORT_ONLY terminal.
+<!-- /re-report -->

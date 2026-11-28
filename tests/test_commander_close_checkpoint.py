@@ -166,5 +166,45 @@ class TestCommanderCloseCheckpoint(unittest.TestCase):
 
 
 
+    def test_held_refusal_and_same_child_retry(self):
+        import tempfile
+
+        output_dir = os.path.join(ROOT, 'runs', 'iteration2297-c370')
+        os.makedirs(output_dir, exist_ok=True)
+        target = os.path.join(tempfile.mkdtemp(dir=output_dir), 'earned.journey')
+        bad_path = os.path.join(os.path.dirname(target), 'reordered.journey')
+        session = self._earned()
+        size = session.walk_save_commander_close_position(target)
+        self.assertEqual(size, os.path.getsize(target))
+        with open(target, encoding='utf-8') as handle:
+            document = json.loads(handle.read())
+        document['requests'].reverse()
+        with open(bad_path, 'w', encoding='utf-8') as handle:
+            json.dump(document, handle, sort_keys=True, ensure_ascii=False)
+
+        before = (session.walker.x, session.walker.y, session.checkpoint_path,
+                  dict(session.committed),
+                  [dict(row) for row in session.quest_requests])
+        out = io.StringIO()
+        session.run(io.StringIO('load %s\ninspect\n' % bad_path), out)
+        self.assertIn('requests are not the exact ordered P251 pair',
+                      out.getvalue())
+        self.assertEqual((session.walker.x, session.walker.y,
+                          session.checkpoint_path, session.committed,
+                          session.quest_requests), before)
+        self.assertIsNone(session.view)
+
+        out = io.StringIO()
+        session.run(io.StringIO(
+            'load %s\ngo L10.P540_Turbernian_Commander\nopen\nchoose 1\n'
+            % target), out)
+        self.assertNotIn('Refused:', out.getvalue())
+        self.assertEqual((session.walker.x, session.walker.y), (2454, 1186))
+        self.assertEqual(session.committed, dict(
+            pc.COMMANDER_COMMITTED, L12_Colonel_povtor=2.0))
+        self.assertEqual(session.quest_requests, before[4])
+        self.assertEqual(session.last_reply, 7645)
+
+
 if __name__ == '__main__':
     unittest.main()

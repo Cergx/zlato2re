@@ -1,0 +1,14 @@
+{
+  "iteration": 2297,
+  "cycle_id": "RE-C370",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T00:36:00Z",
+  "state_integrity": {"recorded_at_iteration": 2297},
+  "status": "IMPLEMENTED_DETERMINISTIC_HELD_RETRY",
+  "outcome": "partial",
+  "implementation": {
+    "test": "In-process held-child test writes the earned schema25 document, stages a reordered copy from those bytes, refuses it with the named request diagnostic while geometry/Restart/closed page/owner/ledger/requests/path are unchanged, then loads the original on the same child and consumes 7644→7645 with only Colonel 1→2.",
+    "verification": "With the closest C368 CLI consumer: 5 tests OK in 29.453s."
+  },
+  "limits": ["PORT_ONLY terminal; production graphical Journey Save/Load and native parity pending."]
+}
