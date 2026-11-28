@@ -22,3 +22,9 @@ RE-C381 r1 added a distinct-child ordinary-terminal test: both post-8390 branche
 <!-- re-report {"iteration": 2356, "iteration_id": "Iteration2356", "cycle_id": "RE-C381", "outcome": "partial", "body_sha256": "94a96f8fbc3a9ca00b413791230368ee27c1998b6c71aa4730221649a058f849"} -->
 RE-C381 r2 located named source-read refusal diagnostics in replay/placed_terminal.py (:3952-:4069). No fault injection, same-command retry or post-8390 state-preservation join was produced. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2357, "iteration_id": "Iteration2357", "cycle_id": "RE-C381", "started_utc": "2026-11-28T08:25:17.267240+00:00"} -->
+
+<!-- re-report {"iteration": 2357, "iteration_id": "Iteration2357", "cycle_id": "RE-C381", "outcome": "partial", "body_sha256": "e6abb134bdb22c4948703d1d2ad94bc3fa60cdd86a0d5aa21e29c3a75fb91e57"} -->
+RE-C381 final interval proved visible post-8390 inventory rewards and passive Commander reopen without duplicate grant in distinct ordinary children, and located named source-read refusal diagnostics. No fault injection, same-command retry or post-fault state join. PORT_ONLY.
+<!-- /re-report -->

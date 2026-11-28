@@ -1,0 +1,11 @@
+{
+  "iteration": 2357,
+  "cycle_id": "RE-C381",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T08:29:00Z",
+  "state_integrity": {"recorded_at_iteration": 2357},
+  "status": "FINAL_INTERVAL_COMPLETE_SOURCE_RETRY_ABSENT",
+  "outcome": "partial",
+  "summary": "Starts 2355-2357 proved visible post-8390 inventory rewards, page-open refusals, dismiss and passive reopen without duplicate grant via distinct ordinary children, and located named source-read refusal diagnostics. No fault injection, same-command retry or post-fault state join was produced. PORT_ONLY; review requested at 3/10.",
+  "limits": ["No graphical acceptance, native parity or optimization measurement."]
+}

@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C381",
+    "reason": "C381 final interval: inventory/reopen proof passed, source-refusal retry absent. Decision requested.",
+    "agent_id": null
+  }
 }
