@@ -2,12 +2,12 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C380 r1/G5/N3 — сохранение и обычное возобновление post-8390:**
-C379 закрыт partial (3/10): parsed CScript привязал ключи7634/7635 к двум
-точным packaged members, но per-branch writer, полный state/reopen и настоящий
-pre-choice refusal остаются открытыми. C380 использует работающий
-ordinary-terminal маршрут: оба закрытых post-8390 состояния, schema26 Save/
-fresh/held resume без повторного grant. Starts2347–2349; production Tk и desktop
+**RE-C380 r2/G5/N2 — сохранение и обычное возобновление post-8390:**
+C380 r1 не закрыт: starts2347–2349 сохранены как partial (3/10). Оба закрытых
+post-8390 состояния получены in-process, но schema26, ordinary Save, fresh/held
+resume и доказательство отсутствия повторного grant ещё отсутствуют. R2
+объединяет реализацию schema26 и earning обычных closed Save в2350, затем
+distinct fresh/held acceptance и точные refusals в2351. Production Tk и desktop
 отложены. Помощь пользователя не требуется.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).

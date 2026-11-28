@@ -1,15 +1,14 @@
-<!-- re-reports {"cycle_id":"RE-C380","revision":1,"review_baseline":2346,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C380","revision":2,"review_baseline":2349,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C380 r1/G5/N3 — post-8390 closed Commander schema26 ordinary Save and resume.
-Baseline/review baseline2346; next2347; review and honest close by2349.
-RE-C379 final r1 CLOSED PARTIAL at3/10; all starts/reports2344–2346 are preserved
-in `reviews/archive/RE-C379/iteration-reports-r1.md`.
-C379 review/closure: `reviews/review-RE-C379-r1.md`,
-`reviews/archive/RE-C379/closure.json`.
-One C379 reporter is due after verified transition activation and must be
-acknowledged before2347. C380 has no started iteration yet.
+RE-C380 r2/G5/N2 — post-8390 closed Commander schema26 ordinary Save and resume.
+Baseline2346; review baseline2349; next2350; review by2351.
+RE-C380 r1 is superseded, not closed: all partial starts/reports2347–2349 remain
+preserved (3/10) in `reviews/archive/RE-C380/iteration-reports-r1.md`.
+R1 review/disposition: `reviews/review-RE-C380-r1.md`,
+`reviews/archive/RE-C380/revision1-closure.json`.
+Same cycle; no reporter, REPORTS reset or closed-cycle activation.
 
 <!-- re-start {"iteration": 2347, "iteration_id": "Iteration2347", "cycle_id": "RE-C380", "started_utc": "2026-11-28T07:42:34.353236+00:00"} -->
 

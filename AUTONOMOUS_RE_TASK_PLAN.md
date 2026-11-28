@@ -1,73 +1,72 @@
-<!-- re-plan {"cycle_id":"RE-C380","revision":1,"status":"active","type":"Post-8390 closed Commander schema26 ordinary Save and fresh/held resume without regrant","global_milestone":"G5","baseline_iteration":2346,"review_baseline":2346,"N":3,"latest_review":"reviews/review-RE-C379-r1.md"} -->
-# RE-C380 r1 — Post-8390 closed Commander Save and ordinary resume
+<!-- re-plan {"cycle_id":"RE-C380","revision":2,"status":"active","type":"Post-8390 closed Commander schema26 ordinary Save and fresh/held resume without regrant","global_milestone":"G5","baseline_iteration":2346,"review_baseline":2349,"N":2,"latest_review":"reviews/review-RE-C380-r1.md"} -->
+# RE-C380 r2 — Post-8390 closed Commander Save and ordinary resume
 
 ## Outcome and accounting
 
-RE-C379 final r1 is CLOSED PARTIAL at3/10. All three canonical partial
-starts/reports2344–2346 are preserved in
-`reviews/archive/RE-C379/iteration-reports-r1.md`. Raw packaged-key search was
-invalidated by its positive control; parsed CScript key presence is pinned to
-two exact Commander members. Per-branch graph/writer, complete state/reopen,
-true pre-choice refusal and duplicate-effect proof remain open. C379 added no
-product behavior.
+RE-C380 r1 is superseded, not closed. All three canonical partial
+starts/reports2347–2349 remain preserved in
+`reviews/archive/RE-C380/iteration-reports-r1.md`; the verbatim plan is
+`reviews/archive/RE-C380/task-plan-r1.md` and the revision disposition is
+`reviews/archive/RE-C380/revision1-closure.json`. R1 located the schema26
+insertion anchor and repeated in-process earning of both closed post-8390
+states, but added no schema26 codec, ordinary Save, fresh/held resume or
+no-regrant proof. No product behavior changed.
 
 C377's ordinary-terminal branches remain accepted PORT_ONLY behavior:7634→10433
 and7635→7648 after7646→8390, each changing reference532 from1→2 while812 stayed
 995. Its `choose 9` check is post-branch, not pre-choice unoffered proof.
-Schema25 is the pre-branch boundary and requires532=1; the observed closed
-post-branch532=2 state cannot currently be saved.
+Schema25 remains the pre-branch boundary and requires532=1; the earned closed
+post-branch532=2 states need one separate bounded profile.
 
-Keep cycle baseline/review baseline2346. **N3, starts2347–2349 maximum.**
-Review and honestly close by2349 whether acceptance is complete or partial.
-Default verifies/activates `reviews/transitions/RE-C379-to-RE-C380.json`, aligns
-STATE, waits for acknowledged C379 reporting, rechecks STOP/owner/workflow
-gates, then runs `python tools/re_workflow.py begin --iteration 2347`.
+Keep cycle baseline2346. **Review baseline2349; N2, starts2350–2351 maximum.**
+Default verifies `reviews/transitions/RE-C380-r1-to-r2.json`, aligns STATE and
+runs `python tools/re_workflow.py revise --receipt <path>`. Do not activate,
+reset REPORTS or dispatch a reporter. Recheck STOP/owner/workflow gates, then
+run `python tools/re_workflow.py begin --iteration 2350`.
 
 ## One integrated outcome
 
-1. **2347 — earn both closed post-branch states and expose the Save gap.** Reuse
-   `tests/test_commander_close_checkpoint.py`'s C375/C377 producer and pinned
-   paid2 input
+1. **2350 — implement schema26 and earn ordinary closed Saves.** Reuse the
+   pinned paid2 input
    `runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey`
-   SHA `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`.
-   In two distinct ordinary terminal children restored from the same earned
-   schema25 bytes, reach7644 `[7645,7646]`, invoke7646 once and consume one
-   branch per child. Dismiss/close the resulting page, capture complete
-   pre/post/closed snapshots, then attempt ordinary Save and retain the reached
-   532=2 refusal. Record PIDs/argv, command/output/source hashes and a
-   close→reopen control for each branch. Define schema26 only from these measured
-   closed states; a hand-built fixture or source-only finish is not acceptance.
-2. **2348 — implement one versioned post-8390 closed profile.** Add strict
-   schema26 encode/decode in `replay/placed_checkpoint.py`, the closed-boundary
-   writer in `replay/placed_terminal.py`, and fresh/held ordinary reader dispatch.
-   Bind the selected branch reply/page, exact Hero rows812=995 and532=2, sole
-   P543 `MON_1_0_1=5`, ordered P251 enable/complete requests,
+   SHA `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`
+   and the C375/C377 ordinary producer. Add strict schema26 encode/decode in
+   `replay/placed_checkpoint.py` beside schema25 without changing schema25
+   admission. Bind the measured branch reply/page, exact Hero rows812=995 and
+   532=2, sole P543 `MON_1_0_1=5`, ordered P251 enable/complete requests,
    `COMMANDER_COMMITTED`, walker `(2454,1186)`, entry/origin/Restart, closed
    boundary, session/evaluation/resource identities and source path semantics.
-   Refuse open-page or mismatched Save/Load without changing live state, target
-   path or bytes. Update directly affected codec/terminal/caller assertions; do
-   not broaden the VM or alter schema25 admission.
-3. **2349 — intended-consumer acceptance and focused reverification.** For each
-   branch, use distinct ordinary producer, fresh-reader and held-reader children.
-   Save schema26 at the earned closed boundary, restore exact persisted state,
-   reopen Commander and compare with that producer's close→reopen control. Prove
-   no second532 grant and no unexpected debit/request/progression. Wrong branch,
-   owner, request order, identity, Restart or resource documents and open-page
-   Save/Load must refuse with exact preservation. Repair only a reached defect,
-   rerun affected consumers, then review and close by2349. Otherwise review early
-   on achieved scope; do not manufacture a third start.
+   Wire the ordinary terminal writer only at the measured closed post-8390
+   state. Open-page or mismatched Save must refuse before live state, selected
+   path or existing bytes change. Use distinct ordinary producer children for
+   both branches; retain PID/argv, command/output/source hashes, complete
+   pre/post/closed snapshots, schema26 bytes and a close→reopen control for
+   each. Add codec-negative assertions in the same start. A hand-built fixture,
+   source-only finish or repeated state-earning probe is not acceptance.
+2. **2351 — intended-consumer acceptance and focused reverification.** For each
+   branch, use distinct fresh-reader and held-reader ordinary children. Before
+   any page opens, compare exact persisted owner/ledger/requests/committed/
+   walker/entry/origin/Restart/branch identity. Reopen Commander and compare
+   with that producer's close→reopen control. Prove no second532 grant, debit,
+   request or progression. Wrong branch, owner rows, request order, identity,
+   Restart, changed resource documents and open-page Save/Load must refuse with
+   exact live-state, selected-path and existing-byte preservation; valid retry
+   in the same child succeeds exactly once. Update directly affected assertions
+   and run the codec/terminal/caller checks, including existing schema25
+   fresh/held branches and the palace/walk caller. Review and close honestly at
+   2351; do not manufacture a third start.
 
 ## Observable acceptance
 
-- Both branches have real ordinary-terminal child results with distinct PID/argv,
-  the same pinned earned schema25 input, actual command stream, output hash and
-  complete pre/post/closed snapshots. Branch7634 reaches10433; branch7635 reaches
-  7648; each closes with Hero812=995/532=2.
+- Both branches have distinct ordinary producer children with the same pinned
+  earned schema25 input, actual command stream, PID/argv, output/source hashes
+  and complete pre/post/closed snapshots. Branch7634 reaches10433; branch7635
+  reaches7648; each closes with Hero812=995/532=2.
 - Each producer writes a bounded schema26 document whose branch tag matches the
-  observed reply/page. The document preserves sole P543 `MON_1_0_1=5`, ordered
-  P251 requests, `COMMANDER_COMMITTED`, walker/entry/origin/Restart, session,
+  measured reply/page. It preserves sole P543 `MON_1_0_1=5`, ordered P251
+  requests, `COMMANDER_COMMITTED`, walker/entry/origin/Restart, session,
   evaluation/resource hashes and closed boundary. Open-page Save is refused.
-- Distinct fresh and held readers restore the exact persisted owner, ledger,
+- Distinct fresh and held readers restore exact persisted owner, ledger,
   requests, committed map, walker, entry/origin and branch identity before any
   page opens. Reopening Commander matches the earned producer's close→reopen
   control and causes no second grant or unexpected state delta.
@@ -101,8 +100,8 @@ route/scope, necessary protected-file change, repeated equivalent failures
 without a useful in-plan alternative, or immediate safety stop. User assistance
 is not required.
 
-At2349, close `completed` only if both branches have schema26 ordinary
+At2351, close `completed` only if both branches have schema26 ordinary
 Save/fresh/held acceptance with exact persisted state and no regrant; otherwise
 close `partial` with the exact reached behavior. G2/G5 remain PARTIAL.
 
-Latest review: `reviews/review-RE-C379-r1.md`.
+Latest review: `reviews/review-RE-C380-r1.md`.
