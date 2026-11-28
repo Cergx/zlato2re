@@ -2,16 +2,17 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C377 r1/G2/N3 — продолжение Commander8390 через обычный терминал:**
-C376 закрыт PARTIAL на4/10: starts/reports2332–2335 сохранены; production Tk
-child не запускался из-за foreground Orca, графических retention/duplicate-open
-доказательств нет. C377 использует принятую terminal-границу schema25: сначала
-связать точные packaged-ветки7634/7635, затем проиграть каждую в отдельном
-обычном дочернем процессе после7646→8390. Требуются точные эффекты, полное
-сохранение owner/ledger/requests/progress и отсутствие повторного эффекта при
-reopen. Исправляется только достигнутый дефект. Tk/desktop, новый schema,
-graphical Save writer, native parity, C374 retarget, C373 rollback, P55/C362/Vega
-и optimization claim не требуются. Цикл закрывается не позднее2338.
+**RE-C378 r1/G2/N3 — производственное графическое продолжение Commander8390:**
+C377 закрыт PARTIAL на3/10: starts/reports2336–2338 сохранены; отдельные обычные
+терминальные дети проиграли7634→10433 и7635→7648 с эффектом532 1→2 при812=995
+и сохранением выбранного состояния. Packaged writer binding, полный аудит
+посторонних скаляров, reopen и graphical/native parity не доказаны. C378
+использует принятую границу schema25 и отдельные window-free production Tk дети
+с реальными виджетами и mocked mainloop: fresh resume и held Load, обе ветки,
+точные эффекты, полное сохранение состояния и отсутствие повторного эффекта.
+Исправляется только достигнутый дефект. Не требуются OS pointer/foreground/
+capture, новый schema, graphical Save writer, native parity, C374 retarget,
+C373 rollback, P55/C362/Vega или optimization claim. Цикл закрывается не позднее2341.
 Помощь пользователя не требуется.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).

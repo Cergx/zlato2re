@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C377",
+  "active_cycle": "RE-C378",
   "last_transition": {
-    "id": "RE-C376-to-RE-C377",
-    "receipt": "reviews/transitions/RE-C376-to-RE-C377.json"
+    "id": "RE-C377-to-RE-C378",
+    "receipt": "reviews/transitions/RE-C377-to-RE-C378.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -16,14 +16,14 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C376",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C376.md",
-    "receipt": "reviews/transitions/RE-C376-to-RE-C377.json",
-    "disposition": "reviews/archive/RE-C376/closure.json",
+    "cycle_id": "RE-C377",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C377.md",
+    "receipt": "reviews/transitions/RE-C377-to-RE-C378.json",
+    "disposition": "reviews/archive/RE-C377/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261128T061529Z-3b9a8a48",
+    "agent_id": "20261128T063439Z-5fdc0ba5",
     "decision": "close_partial",
     "authorized": {
       "revision": 2,
@@ -36,7 +36,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C377",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C377-to-RE-C378.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C376",
@@ -91,10 +98,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C377",
-    "reason": "C377 final interval: ordinary-terminal 8390 continuation proof passed; packaged writer/graphical parity unproven. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }
