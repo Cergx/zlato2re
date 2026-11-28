@@ -24830,5 +24830,233 @@ class TestJourneyExitPlanner(unittest.TestCase):
                 failing, [(0, 48)], 'exit:test')
 
 
+    @unittest.skipUnless(GATE, 'real-Tk schema26 consumer requires ZLATO2RE_TK_UI=1')
+    def test_c385_schema26_production_widget_consumer(self):
+        import hashlib
+        import json
+        import os
+        from unittest import mock
+        import tkinter
+        import input_play
+        import placed_terminal
+        import placed_checkpoint
+
+        out_dir = os.path.join(_acquisition(), 'c385-schema26-widget')
+        os.makedirs(out_dir, exist_ok=True)
+        valid = os.path.join(ROOT, 'runs', 'iteration2367-c384',
+                             'branch7634.journey')
+        wrong = os.path.join(ROOT, 'runs', 'iteration2373-c384',
+                             'wrong_branch.journey')
+        saved = os.path.join(out_dir, 'widget-saved.journey')
+        for path in (valid, wrong):
+            self.assertTrue(os.path.isfile(path), path)
+
+        def sha(path):
+            with open(path, 'rb') as stream:
+                return hashlib.sha256(stream.read()).hexdigest()
+
+        original_hashes = {label: sha(path)
+                           for label, path in (('valid', valid),
+                                               ('wrong', wrong))}
+        events = []
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in child.cget('text').lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if (child.winfo_class() == 'Button'
+                        and child.cget('text') == text):
+                    return child
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def run_viewer(argv, actions):
+            created = []
+            real_session = placed_terminal.PlacedTerminalSession
+
+            def capture(*args, **kwargs):
+                session = real_session(*args, **kwargs)
+                created.append(session)
+                return session
+
+            def snapshot():
+                buf = io.StringIO()
+                created[0].print_inspect(buf)
+                return json.loads(buf.getvalue())
+
+            original_mainloop = tkinter.Tk.mainloop
+            record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+            gated_tk = _make_gated_tk(
+                self, lambda label: _probe_gate(self, label), record,
+                tkinter.Tk)
+            real_toplevel = tkinter.Toplevel
+
+            def gated_toplevel(*args, **kwargs):
+                _probe_gate(self, 'before schema26 Toplevel')
+                return real_toplevel(*args, **kwargs)
+
+            def fake_mainloop(root, *args, **kwargs):
+                root.update()
+                actions(root, created, snapshot)
+                for window in list(root.winfo_children()):
+                    if window.winfo_class() == 'Toplevel':
+                        window.destroy()
+                root.destroy()
+
+            try:
+                with mock.patch.object(tkinter.Tk, 'mainloop',
+                                       autospec=True, side_effect=fake_mainloop):
+                    with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                        with mock.patch.object(tkinter, 'Toplevel',
+                                               side_effect=gated_toplevel):
+                            with mock.patch.object(
+                                    placed_terminal, 'PlacedTerminalSession',
+                                    side_effect=capture):
+                                input_play.main(argv)
+            finally:
+                tkinter.Tk.mainloop = original_mainloop
+            return created, snapshot
+
+        def first_actions(root, created, snapshot):
+            _probe_gate(self, 'before schema26 launcher')
+            launcher = find_text(root, 'Open earned post-8390 reward journey')
+            self.assertIsNotNone(launcher)
+            launcher.invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+
+            def gate(label):
+                _probe_gate(self, label)
+                panel.lift()
+                panel.focus_force()
+                root.update()
+                panel.update()
+
+            def act(text):
+                gate('before %s' % text)
+                button = find_button(panel, text)
+                self.assertIsNotNone(button, text)
+                self.assertTrue(button.winfo_viewable(), text)
+                button.invoke()
+                panel.update()
+
+            def set_path(path):
+                gate('before schema26 path')
+                entry = find_entries(panel)[0]
+                entry.delete(0, 'end')
+                entry.insert(0, path)
+
+            before = snapshot()
+            self.assertEqual(before['last_reply'], 7634)
+            self.assertEqual(
+                [(row['item_reference'], row['amount'])
+                 for row in before['current_owner']['items']],
+                [(812, 995), (532, 2)])
+            set_path(saved)
+            act('Save journey')
+            saved_state = snapshot()
+            self.assertIn('Journey saved', _journey_status(panel))
+            events.append(('saved', saved_state, _journey_status(panel)))
+            self.assertTrue(os.path.isfile(saved))
+            self.assertEqual(placed_checkpoint.document_profile(
+                placed_checkpoint.read_payload(saved)),
+                placed_checkpoint.POST_8390_PROFILE)
+
+            set_path(wrong)
+            act('Load journey')
+            refused = snapshot()
+            self.assertIn('post-8390 branch', _journey_status(panel))
+            self.assertEqual(refused, saved_state)
+            self.assertEqual(sha(wrong), original_hashes['wrong'])
+            events.append(('refused', refused, _journey_status(panel)))
+
+            set_path(saved)
+            act('Load journey')
+            restored = snapshot()
+            self.assertIn('Journey loaded from', _journey_status(panel))
+            self.assertEqual(restored, saved_state)
+            events.append(('restored', restored, _journey_status(panel)))
+
+            _choose_actor(panel, 'L10.P540_Turbernian_Commander')
+            gate('before Go to selected actor')
+            find_button(panel, 'Go to selected actor').invoke()
+            panel.update()
+            deadline = __import__('time').monotonic() + 30.0
+            while __import__('time').monotonic() < deadline:
+                panel.update()
+                if created[0].view is not None:
+                    break
+                __import__('time').sleep(0.02)
+            self.assertIsNotNone(created[0].view)
+            self.assertEqual(created[0].view['phrase_key'], 7644)
+            self.assertEqual(snapshot()['current_owner'],
+                             saved_state['current_owner'])
+            self.assertEqual(snapshot()['committed_overrides'],
+                             saved_state['committed_overrides'])
+            events.append(('reopened', snapshot(), _journey_status(panel)))
+            panel.destroy()
+
+        created, snapshot = run_viewer(
+            ['--play', 'l1_3', '--resume-checkpoint', valid], first_actions)
+
+        saved_before_fresh = sha(saved)
+        def fresh_actions(root, created, snapshot):
+            state = snapshot()
+            events.append(('fresh', state, root.title()))
+
+        fresh_created, fresh_snapshot = run_viewer(
+            ['--play', 'l10_1', '--resume-checkpoint', saved], fresh_actions)
+        fresh_state = fresh_snapshot()
+        self.assertEqual(fresh_state['last_reply'], 7634)
+        self.assertEqual(
+            [(row['item_reference'], row['amount'])
+             for row in fresh_state['current_owner']['items']],
+            [(812, 995), (532, 2)])
+        self.assertEqual(fresh_state['quest_requests'],
+                         list(placed_checkpoint.PALACE_CAVE_REQUESTS))
+        self.assertEqual(sha(valid), original_hashes['valid'])
+        self.assertEqual(sha(saved), saved_before_fresh)
+
+        manifest = {
+            'pid': os.getpid(),
+            'argv_first': ['--play', 'l1_3', '--resume-checkpoint', valid],
+            'argv_fresh': ['--play', 'l10_1', '--resume-checkpoint', saved],
+            'source_sha256': {
+                'input_play': sha(os.path.join(
+                    ROOT, 'replay', 'input_play.py')),
+                'test': sha(os.path.abspath(__file__)),
+            },
+            'documents': dict(original_hashes, saved=sha(saved)),
+            'widget_events': [
+                {'name': name, 'snapshot': state, 'status': status}
+                for name, state, status in events],
+        }
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
 if __name__ == '__main__':
     unittest.main()

@@ -96,5 +96,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C385",
+    "reason": "RE-C385 r1 achieved production widget acceptance early; no further defect reached. Decision requested.",
+    "agent_id": null
+  }
 }

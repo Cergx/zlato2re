@@ -1,0 +1,12 @@
+{
+  "iteration": 2375,
+  "cycle_id": "RE-C385",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T12:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2375},
+  "status": "PRODUCTION_WIDGET_CONSUMER_PROVEN",
+  "outcome": "partial",
+  "observation": "A gated background-safe Tk child invoked actual production Journey widgets: launcher 'Open earned post-8390 reward journey', visible Save wrote schema26, held wrong-branch Load refused with exact session snapshot preservation, valid same-branch Load restored through the same Load control, passive Commander reopen reached page7644 with owner/committed unchanged, and a distinct fresh argv reader restored the same saved bytes. Idle gate passed with foreground Orca; mocked mainloop, no physical pointer input or screenshot. Reached defects repaired: profile detection accepts fresh (14,142) target, direct viewer seeds port-only mode for schema26, allow_tk enabled, and hidden actor action invoked without visibility assertion. Manifest under runs/c255-acq-20261128T120652Z-4892-251900/c385-schema26-widget/manifest.json records PID, argv, source/document hashes and all widget snapshots.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_tk_journey_panel.TestJourneyExitPlanner.test_c385_schema26_production_widget_consumer -v: OK in 9.467s; python -m py_compile replay/input_play.py replay/placed_session.py passed; python -m unittest tests.test_post_8390_checkpoint: 5 tests OK in 48.476s.",
+  "limits": ["PORT_ONLY mocked-mainloop widget proof; no physical pointer input, screenshot, native parity or optimization."]
+}

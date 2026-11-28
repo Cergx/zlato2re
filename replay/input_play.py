@@ -757,7 +757,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             from placed_terminal import PlacedTerminalSession
             placed_session = PlacedTerminalSession(
                 level='l10_1', target=(14, 142), levels_pak=levels_pak,
-                scripts_pak=scripts_pak, sdb_pak=sdb_pak)
+                scripts_pak=scripts_pak, sdb_pak=sdb_pak, allow_tk=True)
             placed_session.checkpoint_path = checkpoint_path
             placed_session.walk_enable()
             placed_session.walk_load_post_8390_position(
@@ -766,7 +766,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             from placed_terminal import PlacedTerminalSession
             placed_session = PlacedTerminalSession(
                 level='l10_1', target=(14, 142), levels_pak=levels_pak,
-                scripts_pak=scripts_pak, sdb_pak=sdb_pak)
+                scripts_pak=scripts_pak, sdb_pak=sdb_pak, allow_tk=True)
             placed_session.checkpoint_path = checkpoint_path
             placed_session.walk_enable()
             placed_session.walk_load_commander_close_position(
@@ -11059,6 +11059,7 @@ def main(argv=None):
 
     resume_journey = False
     journey_payload = None
+    direct_port_profile = None
     if args.resume_checkpoint is not None:
         try:
             from placed_checkpoint import (FAREWELL_WALK_PROFILE,
@@ -11086,6 +11087,7 @@ def main(argv=None):
                 L10_5_WALK_PROFILE, L21_2_WALK_PROFILE, PAID_L10_PROFILE,
                 DEBT_REPAID_PROFILE, RETURNED_COMMANDER_PROFILE,
                 WALKER_COMPANION_PROFILE, COMMANDER_CLOSE_PROFILE)
+            direct_port_profile = document_profile(journey_payload)
         except Exception:
             resume_journey = False
             journey_payload = None
@@ -11106,6 +11108,10 @@ def main(argv=None):
         seed = None if resume_journey else (
             _approachable(scene)
             if _port_only_eligible(level, scripts) else None)
+        if (resume_journey and level.casefold() == 'l10_1'
+                and direct_port_profile in (
+                    POST_8390_PROFILE, COMMANDER_CLOSE_PROFILE)):
+            seed = {'x': 0, 'y': 0}
         if seed is not None and level.casefold() == 'l10_1':
             from dialogue_entry import placed_person_entry
             from scene_render import PERSON_UNIT

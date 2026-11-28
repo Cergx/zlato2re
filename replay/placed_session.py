@@ -1156,7 +1156,7 @@ class PlacedSession:
                 return 'palace_cave'
             close_entry = placed_checkpoint.COMMANDER_CLOSE_ENTRY
             if (self.level.casefold() == 'l10_1'
-                    and tuple(self.target) == (210, 125)
+                    and tuple(self.target) in ((210, 125), (14, 142))
                     and self.entry_point.get('name') == close_entry['name']
                     and self.entry_point.get('x') == close_entry['x']
                     and self.entry_point.get('y') == close_entry['y']
