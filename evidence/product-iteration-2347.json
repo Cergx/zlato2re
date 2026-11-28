@@ -1,0 +1,11 @@
+{
+  "iteration": 2347,
+  "cycle_id": "RE-C380",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T07:46:00Z",
+  "state_integrity": {"recorded_at_iteration": 2347},
+  "status": "SCHEMA26_ANCHOR_RESEARCH_ONLY",
+  "outcome": "partial",
+  "observation": "Located the existing profile constant block in replay/placed_checkpoint.py; COMMANDER_CLOSE_PROFILE at :3905 is the latest bounded schema25 example and no schema26 profile exists yet. No post-8390 branch state was earned and no Save/fresh/held resume was implemented.",
+  "limits": ["PORT_ONLY; no schema26 codec or consumer proof."]
+}
