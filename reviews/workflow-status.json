@@ -95,5 +95,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C384",
+    "reason": "RE-C384 r3 N1 complete: ordinary mutation joins and changed-live restore proven; 5 tests OK. Decision requested.",
+    "agent_id": null
+  }
 }

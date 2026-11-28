@@ -36,3 +36,9 @@ RE-C384 r1 at N3: schema26 codec and ordinary Save/held+fresh resume for both cl
 <!-- re-report {"iteration": 2369, "iteration_id": "Iteration2369", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "a30391182a5f9fd7c59650a7bbe818808656477c4de91cd4bf47123c6d2c03c0"} -->
 RE-C384 r2 bound held ordinary Load's expected branch to the live earned branch; fresh startup still accepts the stored branch. Wrong-branch Load refused with complete declared state and file preservation, and the same-child valid retry succeeded. Retained child stdout/stderr and pinned checkpoint hashes; four tests OK in 42.597s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2370, "iteration_id": "Iteration2370", "cycle_id": "RE-C384", "started_utc": "2026-11-28T10:44:26.725877+00:00"} -->
+
+<!-- re-report {"iteration": 2370, "iteration_id": "Iteration2370", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "91d1ac49c40ff837fc4908c0c0d7581869acd28ba824b3f3f3dece71570dc57d"} -->
+RE-C384 r3 completed the ordinary consumer joins: altered-owner, reordered-request and wrong-origin documents refused through ordinary load with pre/post full-state and file-byte preservation; changed-live Commander state was restored by the valid same-branch document. Child argv/commands/stdout/stderr and document hashes retained. Five tests OK in 48.356s. PORT_ONLY.
+<!-- /re-report -->

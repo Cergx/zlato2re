@@ -279,5 +279,111 @@ class TestPost8390Checkpoint(unittest.TestCase):
                              other_hash)
 
 
+    def test_c384_r3_ordinary_mutation_refusals_and_changed_live_restore(self):
+        import copy
+        import hashlib
+        import json as json_module
+        import os
+        import subprocess
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2370-c384')
+        os.makedirs(out_dir, exist_ok=True)
+        valid = os.path.join(ROOT, 'runs', 'iteration2367-c384',
+                             'branch7634.journey')
+        with open(valid, 'rb') as stream:
+            valid_bytes = stream.read()
+        original = json_module.loads(valid_bytes)
+        mutations = {}
+        for label in ('altered_owner', 'reordered_requests', 'wrong_origin'):
+            bad = copy.deepcopy(original)
+            if label == 'altered_owner':
+                next(row for row in bad['owner']['items']
+                     if row['item_reference'] == 532)['amount'] = 3
+            elif label == 'reordered_requests':
+                bad['requests'].reverse()
+            else:
+                bad['origin']['start'] = [2400, 1137]
+            path = os.path.join(out_dir, label + '.journey')
+            with open(path, 'wb') as stream:
+                stream.write(json_module.dumps(
+                    bad, sort_keys=True, ensure_ascii=False).encode('utf-8'))
+            mutations[label] = path
+
+        commands = ROUTE + ['choose 1', 'dismiss', 'inspect']
+        for label in ('altered_owner', 'reordered_requests', 'wrong_origin'):
+            commands.extend(['load ' + mutations[label], 'inspect'])
+        commands.extend(['go L10.P540_Turbernian_Commander', 'open',
+                         'choose 1', 'dismiss', 'inspect',
+                         'load ' + valid, 'inspect', 'quit'])
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', PAID_PATH],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        stdout_path = os.path.join(out_dir, 'ordinary-mutations.stdout.log')
+        stderr_path = os.path.join(out_dir, 'ordinary-mutations.stderr.log')
+        with open(stdout_path, 'w', encoding='utf-8', newline='') as stream:
+            stream.write(run.stdout)
+        with open(stderr_path, 'w', encoding='utf-8', newline='') as stream:
+            stream.write(run.stderr)
+
+        def file_sha(path):
+            with open(path, 'rb') as stream:
+                return hashlib.sha256(stream.read()).hexdigest()
+
+        manifest = {
+            'argv': [sys.executable, '-m', 'replay.placed_terminal',
+                     '--walk', '--resume-checkpoint', PAID_PATH],
+            'commands': commands,
+            'returncode': run.returncode,
+            'valid_sha256': hashlib.sha256(valid_bytes).hexdigest(),
+            'mutants': {label: file_sha(path)
+                        for label, path in mutations.items()},
+            'stdout_sha256': hashlib.sha256(
+                run.stdout.encode('utf-8')).hexdigest(),
+            'stderr_sha256': hashlib.sha256(
+                run.stderr.encode('utf-8')).hexdigest(),
+        }
+        with open(os.path.join(out_dir, 'ordinary-mutations-manifest.json'),
+                  'w', encoding='utf-8') as stream:
+            json_module.dump(manifest, stream, ensure_ascii=False, indent=2)
+
+        self.assertEqual(run.returncode, 0, run.stderr)
+        for needle in (
+                'Refused: post-8390 checkpoint refused: post-8390 Hero owner '
+                'is not exactly 812=995 and 532=2',
+                'Refused: post-8390 checkpoint refused: palace cave requests '
+                'are not the exact ordered P251 pair',
+                'Refused: post-8390 checkpoint refused: post-8390 origin and '
+                'walker must share the earned Restart'):
+            self.assertIn(needle, run.stdout)
+        rows = [json_module.loads(line[line.index('{"identity"'):])
+                for line in run.stdout.splitlines()
+                if '{"identity"' in line]
+        self.assertEqual(len(rows), 6)
+
+        def declared(row):
+            return {
+                'walker': (row['walker']['x'], row['walker']['y']),
+                'committed': row['committed_overrides'],
+                'owner': [(item['item_reference'], item['amount'])
+                          for item in row['current_owner']['items']],
+                'requests': row['quest_requests'],
+                'page': row['page'],
+            }
+
+        before = declared(rows[0])
+        self.assertEqual(before['walker'], (2454, 1186))
+        for index in (1, 2, 3, 5):
+            self.assertEqual(declared(rows[index]), before)
+        self.assertNotEqual(declared(rows[4])['committed'], before['committed'])
+        with open(valid, 'rb') as stream:
+            self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                             manifest['valid_sha256'])
+        for label, path in mutations.items():
+            with open(path, 'rb') as stream:
+                self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                                 manifest['mutants'][label])
+
 if __name__ == '__main__':
     unittest.main()

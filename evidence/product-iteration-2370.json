@@ -1,0 +1,12 @@
+{
+  "iteration": 2370,
+  "cycle_id": "RE-C384",
+  "revision": 3,
+  "recorded_utc": "2026-11-28T10:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2370},
+  "status": "ORDINARY_MUTATION_JOINS_PROVEN",
+  "outcome": "partial",
+  "observation": "One ordinary paid2 child earned branch7634, captured a pre-refusal identity row, attempted altered-owner, reordered-request and wrong-origin documents through ordinary load, captured a post-refusal row after each, then changed live committed state through Commander reply7645 and restored the valid same-branch document. All four named refusals occurred; declared walker/committed/owner/requests/page matched the pre-refusal snapshot after each refusal and after restore, while the changed-live row differed in committed. Mutant and valid file hashes were unchanged. Child argv/commands/stdout/stderr and document hashes retained under runs/iteration2370-c384/ordinary-mutations-manifest.json.",
+  "verification": "python -m unittest tests.test_post_8390_checkpoint: 5 tests OK in 48.356s.",
+  "limits": ["PORT_ONLY; no graphical/native parity."]
+}
