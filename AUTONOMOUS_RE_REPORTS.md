@@ -1,11 +1,11 @@
-<!-- re-reports {"cycle_id":"RE-C369","revision":3,"review_baseline":2290,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C369","revision":4,"review_baseline":2293,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C369 r3/G5/N3 — Wire ordinary walking Save and resume for the earned request-bearing Commander close.
-Cycle baseline 2284; review baseline 2290; first 2291; review by 2293, before 2294.
+RE-C369 r4/G5/N1 — Bind and verify the earned request-bearing Commander checkpoint.
+Cycle baseline 2284; review baseline 2293; only start 2294, then review and close at 10/10.
 Closed C368 reports: `reviews/archive/RE-C368/iteration-reports.md`.
-Starts/reports 2285–2290 are preserved verbatim: 2285–2287 are r1, despite their embedded r2/r3 labels; 2288–2290 are r2.
+Starts/reports 2285–2293 preserved verbatim: r1 2285–2287 despite embedded labels, r2 2288–2290, r3 2291–2293.
 
 <!-- re-start {"iteration": 2285, "iteration_id": "Iteration2285", "cycle_id": "RE-C369", "started_utc": "2026-11-27T23:06:49.325858+00:00"} -->
 

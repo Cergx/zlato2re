@@ -1,3 +1,24 @@
+# 2026-11-28 — RE-C369 r3 interval review; final r4 authorized, cycle open
+
+Cycle baseline 2284; review baseline 2293. Nine canonical partial starts and
+reports 2285–2293 preserved (r1/r2/r3 three each; interval 3/3; cycle 9/10).
+The late 2292 begin remains disclosed and counted. No incomplete starts.
+
+R3 landed ordinary 2333-byte schema25 walking Save and held and independent
+resume at the exact post-7651 capital boundary. The next authored Commander
+7644/7645 changes Colonel1→2 with the ordered P251 pair intact. Reordered-pair
+refusal and valid same-child retry were observed manually, not retained as a
+deterministic regression. Four focused tests OK in 23.897 s as recorded.
+
+`revise_approach` retains C369/G5 and all accounting; r4/N1 authorizes only
+2294. The shared source pins still omit P251 and the return script; the
+Restart coordinates are not validated jointly and the selected payload is
+reread. Repair those joins and verify actual held/fresh readers; close at
+10/10. Calculated PORT_ONLY; no native/captured or graphical parity,
+installed quest or measured optimization. G5 remains PARTIAL. Review:
+`reviews/review-RE-C369-r3.md`; receipt `reviews/transitions/RE-C369-r3-to-r4.json`.
+No cycle close or reporter for this revision.
+
 # 2026-11-28 — RE-C369 r2 interval review; r3 authorized, cycle open
 
 Cycle baseline 2284; review baseline 2290. Canonical partial starts/reports

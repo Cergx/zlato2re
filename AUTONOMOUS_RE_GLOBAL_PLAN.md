@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2290 — C369 revised in place
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2293 — C369 final interval
 
 ## Authority and read path
 
@@ -187,17 +187,18 @@ refusal and pre-return preservation pairs are unproved. Four focused
 tests OK in 20.844 s as recorded, not a benchmark. PORT_ONLY; G4 remains
 PARTIAL. No native/captured parity or new desktop work.
 
-**Active: C369 r3/G5/N3**, cycle baseline 2284, review baseline 2290,
-first 2291, review by 2293. Six canonical partial starts/reports 2285–2290
-remain counted (6/10: three r1, three r2). The earned paid2 walking route
-closes Commander 7651 PORT_ONLY. R2's schema25 codec admits exact capital XY
-`(2454,1186)`, paid owner/ledger and ordered P251 requests; it round-trips
-the in-process earned state and rejects the reversed pair. It has no ordinary
-Save/Load or argv resume. Wire all three, bind the live P251 source and
-Restart/entry, then prove same-child refusal and retry, distinct process
-restore, and the next authored reply on both. Keep old profiles unchanged.
-G5 stays PARTIAL; no native/captured parity, quest install, commerce or Vega.
-Latest review: `reviews/review-RE-C369-r2.md`. No cycle close or reporter.
+**Active: C369 r4/G5/N1**, cycle baseline 2284, review baseline 2293,
+only start 2294; then close at 10/10. Nine canonical partial starts/reports
+2285–2293 count, including the disclosed late 2292 begin. R3 ordinary walking
+Save writes schema25 and held/independent readers continue Commander
+7644/7645 PORT_ONLY; held reordered-pair refusal/retry is manual only.
+The schema25 document does not bind the P251 dialogue or exact return exit
+script, and accepts a Restart origin that disagrees with the walker origin.
+Bind actual source bytes and the authored Restart in writer/readers, use the
+admitted payload, and retain held refusal/retry and both authored continuations.
+G5 remains PARTIAL; no wider save profile, native/captured or graphical claim,
+quest install or optimization. Review: `reviews/review-RE-C369-r3.md`.
+No cycle close or reporter for this revision.
 
 
 C347 CLOSED PARTIAL final r6: six partial starts 2228–2233, late begin
