@@ -1,0 +1,17 @@
+{
+  "iteration": 2423,
+  "cycle_id": "RE-C401",
+  "recorded_utc": "2026-11-28T22:16:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 2423
+  },
+  "status": "L3_2_EXIT_REFUSAL_RETRY",
+  "outcome": "partial",
+  "observation": "In the same production route, after p344 commit 3.0 and ordinary re-entry close 4.0, the enabled L3_2 return action was invoked once with travel.exact_l32_l31_handoff raising ValueError('injected return refusal'). The named diagnosis appeared, no observer/adoption occurred, the current Player object and position were unchanged, and committed_overrides remained exactly podstrekatel_povtor=3.0. Restoring the read and invoking the same button then adopted L3_1 entry L3_1_e_L3_2 (194,64,3), published the non-null Player and allowed a valid step.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK13.571s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK23.508s.",
+  "limits": [
+    "PORT_ONLY active-point action; no native hit-testing/occupancy parity.",
+    "Fault is injected at the exact handoff read, not a live filesystem corruption.",
+    "Native T38 gaps remain parked."
+  ]
+}

@@ -104,6 +104,21 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual(reopened['state_writes'],
                              (('podstrekatel_povtor', 4.0),))
             case.assertIsNone(controls['state']['placed_error'])
+            held_player = controls['player']
+            held_position = (held_player.x, held_player.y)
+            held_committed = dict(controls['state']['committed_overrides'])
+            seen = len(observed)
+            with mock.patch('travel.exact_l32_l31_handoff',
+                            side_effect=ValueError('injected return refusal')):
+                buttons[0].invoke()
+                root.update()
+            case.assertIn('injected return refusal',
+                          controls['state']['travel_status'])
+            case.assertEqual(len(observed), seen)
+            case.assertIs(controls['player'], held_player)
+            case.assertEqual((held_player.x, held_player.y), held_position)
+            case.assertEqual(controls['state']['committed_overrides'],
+                             held_committed)
             buttons[0].invoke()
             root.update()
             case.assertEqual(observed[-1][1].casefold(), 'l3_1')
