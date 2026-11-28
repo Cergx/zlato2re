@@ -27,3 +27,9 @@ RE-C389 r1 bound P252's authored QST_1_0_78 pass writer and its item resources, 
 <!-- re-report {"iteration": 2390, "iteration_id": "Iteration2390", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "ac4370a683f86523017b10d227d49758e52647e56c223411861de8aaf2b6020e"} -->
 RE-C389 r2 repaired the reached route-search defect by raising the bounded BFS limit to 400000; ordinary paid2 movement now reaches P252 in 309 steps and emits page14529 [14530,12933]. A before-palace negative control still refuses P252. Four focused tests OK in 23.618s. No pass earned yet. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2391, "iteration_id": "Iteration2391", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:24:05.937988+00:00"} -->
+
+<!-- re-report {"iteration": 2391, "iteration_id": "Iteration2391", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "73d4c88df4abed33ae230da715a2d269f1eac41802b2787b7c5edff224120154"} -->
+RE-C389 r2 final start bound both P252 tag50 pass-arm guards to GetAmulet==40 and the tag48 QST_1_0_78 write-one nodes. The ordinary paid2 state and all retained journals have no stage40; no pass was earned or seeded. One test OK in 3.793s. N interval complete; review requested. PORT_ONLY.
+<!-- /re-report -->

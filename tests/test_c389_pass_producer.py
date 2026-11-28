@@ -39,6 +39,15 @@ class TestC389PassProducer(unittest.TestCase):
                    any(p252[index].s == b'QST_1_0_78'
                        for index in node.dwords)]
         self.assertTrue(writers)
+        def target(value):
+            return value[1] if isinstance(value, tuple) else value
+
+        guards = [node for node in p252
+                  if node.tag == 50 and 16 in node.dword and 20 in node.dword
+                  and p252[target(node.dword[16])].s ==
+                  b'L06_MarvCapital_s1_GetAmulet'
+                  and p252[target(node.dword[20])].f64 == 40.0]
+        self.assertEqual(len(guards), 2)
         self.assertFalse(any(node.s and (b'QST_1_0_78' in node.s or
                                          b'propusk' in node.s.lower())
                              for node in d551))

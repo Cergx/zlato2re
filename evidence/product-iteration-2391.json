@@ -1,0 +1,12 @@
+{
+  "iteration": 2391,
+  "cycle_id": "RE-C389",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T15:32:00Z",
+  "state_integrity": {"recorded_at_iteration": 2391},
+  "status": "PASS_ARM_PREDICATE_BOUND_NOT_EARNED",
+  "outcome": "partial",
+  "observation": "Bound both P252 tag50 pass-arm guards to L06_MarvCapital_s1_GetAmulet==40.0 leading to the tag48 QST_1_0_78 write-one nodes. The ordinary paid2 state has no L06 override; a scan of retained journals found only 41.0 values, never 40.0. No ordinary emitted offer grants the pass, and no pass was seeded; P252 still emits page14529 [14530,12933]. First missing predicate is an authored ordinary producer of GetAmulet stage 40.",
+  "verification": "python -m unittest tests.test_c389_pass_producer -v: 1 test OK in 3.793s.",
+  "limits": ["PORT_ONLY; no earned pass, no P253 pass-aware consequence claimed."]
+}
