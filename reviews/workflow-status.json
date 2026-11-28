@@ -96,5 +96,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C380",
+    "reason": "C380 final interval: dismiss/blocker proven but schema26 absent. Decision requested.",
+    "agent_id": null
+  }
 }

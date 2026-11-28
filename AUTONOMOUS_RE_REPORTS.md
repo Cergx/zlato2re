@@ -52,3 +52,9 @@ RE-C380 r3 validated PlacedSession.dismiss() on both post-8390 branches: pages c
 <!-- re-report {"iteration": 2353, "iteration_id": "Iteration2353", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "deb76934fa3d81ebea544db95e53c4dc13c59338aa6380c877ed3ac22f954233"} -->
 RE-C380 r3 located schema25 encode/decode anchors in replay/placed_checkpoint.py at :3980 and :4030, including identity, Restart, fingerprint, session, committed, owner and request validators. No schema26 profile or codec was implemented and no fresh/held resume was proven. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2354, "iteration_id": "Iteration2354", "cycle_id": "RE-C380", "started_utc": "2026-11-28T08:10:49.596232+00:00"} -->
+
+<!-- re-report {"iteration": 2354, "iteration_id": "Iteration2354", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "25e426fdc389f6649267cc9ee686a4d31d2a1dc89ad18032592f7087df36e77d"} -->
+RE-C380 final interval earned both closed post-8390 states, validated the dismiss boundary, reproduced the schema25 exact-owner Save blocker and located codec anchors. No schema26 codec, ordinary Save, fresh/held resume or no-regrant proof. PORT_ONLY.
+<!-- /re-report -->
