@@ -342,8 +342,29 @@ def run_producer(case, out_dir):
                               and event.get('reason') == 'retargeted']), 1)
         case.assertEqual(getattr(panel, 'journey_actor_choice', {}).get(
             'person_id'), P551)
-        artifact['p756_after'] = dict(p756)
-        artifact['p551_after'] = dict(p551)
+        refresh = panel.test_hooks['refresh_journey']
+        state = next(obj for cell in (getattr(refresh, '__closure__', ()) or ())
+                     for obj in [cell.cell_contents]
+                     if isinstance(obj, dict) and 'markers' in obj)
+        case.assertTrue(state['markers'])
+        refreshed = [row for row in state['markers']
+                     if row.get('person_id') != P756]
+        case.assertNotEqual(len(refreshed), len(state['markers']))
+        gate('before marker refresh')
+        state['markers'] = refreshed
+        panel.journey_markers = refreshed
+        case.assertIsNone(next((row for row in state['markers']
+                                if row.get('person_id') == P756), None))
+        replay(p756_event, 'stale-P756')
+        fallback = getattr(panel, 'journey_motion', None)
+        case.assertIsNone(created[0].view)
+        case.assertNotEqual((fallback or {}).get('person_id'), P756)
+        artifact['stale'] = {
+            'fallback_kind': (fallback or {}).get('kind'),
+            'fallback_person': (fallback or {}).get('person_id'),
+            'status': status(), 'markers': refreshed}
+        select_actor_id(P551)
+        press('Go to selected actor')
         wait_page(5078)
         artifact['p551_page'] = 5078
 
@@ -357,16 +378,6 @@ def run_producer(case, out_dir):
             button.invoke()
             pump(panel, 'after reply %s' % key)
 
-        case.assertIsNotNone(marker_for(P756))
-        page_before_stale = progress()
-        token_before_stale = getattr(panel, 'journey_motion', None)
-        replay(p756_event, 'stale-P756')
-        case.assertIn('dismiss the open page first', status())
-        case.assertEqual(created[0].view['phrase_key'], 5078)
-        case.assertEqual(progress(), page_before_stale)
-        case.assertIs(getattr(panel, 'journey_motion', None),
-                      token_before_stale)
-        artifact['stale'] = {'page': 5078, 'status': status()}
         artifact['page_5078_offers'] = list(created[0].view['selectable_keys'])
         pick(808)
         if created[0].view is not None:

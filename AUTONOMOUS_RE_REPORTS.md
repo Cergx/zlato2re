@@ -17,3 +17,9 @@ C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
 <!-- re-report {"iteration": 2378, "iteration_id": "Iteration2378", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "b286051690b9da41833eddb45c8efb315230588957c2dec1206bc952774d3c3c"} -->
 RE-C387 r1 exercised the production l10_5 P756->P551 moving-actor marker retarget through a distinct fail-closed background-safe OS child. Real marker events moved the walker, started P756, injected a one-shot P551 scheduling refusal, replayed the unchanged event successfully, refused a stale P756 event, and consumed reply 808 then 568 with only L13_female1_povtor 0->1. Two tests OK in 37.976s. Manifest retains events, fault, snapshots and source/fixture hashes. PORT_ONLY; no product defect reached.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2379, "iteration_id": "Iteration2379", "cycle_id": "RE-C387", "started_utc": "2026-11-28T13:22:23.519514+00:00"} -->
+
+<!-- re-report {"iteration": 2379, "iteration_id": "Iteration2379", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "fe07631247db408c6d0c507421c3f01e7703df95244b8e28b24a37bc0d13ab5c"} -->
+RE-C387 r2 bound the live journey panel dict through test hooks, removed the P756 marker row, and replayed the captured stale P756 event. The production callback refused with a named ground-endpoint diagnostic; no P756 actor token or page was published. Real P551 selector and reply controls reached page5078 [808], then 5077 [568] and closed with only L13_female1_povtor 0->1. Two tests OK in 37.962s. PORT_ONLY; no product defect reached.
+<!-- /re-report -->

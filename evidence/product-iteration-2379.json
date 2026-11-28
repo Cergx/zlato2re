@@ -1,0 +1,11 @@
+{
+  "iteration": 2379,
+  "cycle_id": "RE-C387",
+  "recorded_utc": "2026-11-28T13:34:00Z",
+  "state_integrity": {"recorded_at_iteration": 2379},
+  "status": "MARKER_REFRESH_STALE_REJECTION_PROOF",
+  "outcome": "partial",
+  "observation": "Strengthened r1 stale test: accessed the live journey panel dict through the test-hooks refresh closure, removed the P756 row from state['markers'] and panel.journey_markers, then replayed the captured old P756 marker event. The callback refused the stale cell with 'no lattice endpoint in the clicked cell', published no P756 actor token or page; the prior P551 token remained active. Re-selected P551 through the real selector and reached page5078 [808], then consumed 808→5077 [568]→closed. Only L13_female1_povtor changed 0→1; owner, requests, script owners, party and Diary retained.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c387_marker_retarget -v: 2 tests OK in 37.962s. Manifest runs/c255-acq-20261128T132458Z-9144-302500/c387-marker-retarget/manifest.json.",
+  "limits": ["PORT_ONLY mocked-mainloop proof; stale fallback was a named ground-endpoint refusal, not a P756 actor route; no OS pointer, screenshot or native parity."]
+}
