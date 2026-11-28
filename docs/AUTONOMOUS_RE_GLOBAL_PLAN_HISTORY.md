@@ -1,3 +1,315 @@
+# 2026-11-28 — RE-C387 final r4 CLOSED PARTIAL; RE-C388 r1/G4/N3 selected
+
+Cycle baseline2377; final review baseline2384. All eight canonical partial
+starts/reports2378–2385 are preserved (final interval2385,1/1; cycle8/10).
+No failed, interrupted or unfinished start remains. The two unused ceiling
+starts do not transfer. C387 is genuinely closed; one reporter is required
+after verified successor activation and before RE-C388 begins.
+
+The final manifest at
+`runs/c255-acq-20261128T141918Z-18008-308900/c387-marker-retarget/manifest.json`,
+SHA `f5c5e074fb00419784af17e877a12065a62cc485f12fa378494df6d98bb856a7`,
+records child PID9356. Producer SHA is
+`fd4b641476306050a314460b8edc69ddc91a0a1cd66b7f8541328dca21b47eda`.
+Current test SHA `2916e1774f45461aea9625f3ddbe3660fadf17ce5fe656e9cc18ceb812c96803`
+matches its pin. Six source/paid2/l10_5 pre/post pairs are equal.
+
+The production callback still starts P756, retargets to current P551, reaches
+the one-shot scheduling refusal, accepts the unchanged P551 event, stops P756
+once with reason=retargeted, rejects controlled stale P756 without a P756
+token/page and consumes808→5077→568. Only `L13_female1_povtor` changes0→1 in
+the checked owner/request/script/party/Diary projections. Seven activation
+sentinels retain an empty call list; root/Toplevel/event/pump gates remain.
+The test asserts `panel.after` is the real callable again.
+
+R4 adds fail-closed value/key-set comparisons at fault, retry, stale and close,
+but acceptance remains incomplete. `declared_snapshot()` still projects only
+seven token keys and omits full events/goal/choices/action ledger. Parent and
+child retain the hardcoded gameplay argv, not the actual `--child` invocation.
+The action list contains only distant-ground/P551-fault/P551-retry/stale-P756,
+omitting Load, actor selections, Go and replies. Packaged dialogue hashes are
+post-run only; `pre_post_sha256` omits packaged resources. The empty sentinel
+call list is not seven explicit counts, and restoration is a string rather
+than a retained callable-identity object. R4 ran only C387; the earlier2384
+C334 integration pass remains historical. Evidence2385 and its finish body
+are preserved verbatim and narrowed by `reviews/review-RE-C387-r4.md`.
+
+Recorded verification is one C387 behavioral test OK37.824s. This review ran
+no test, build, game, debugger, input or capture. All behavior is PORT_ONLY;
+optimization is UNMEASURED. No product defect was reached. R4 was the final
+authorized C387 start, so the proof tail is parked with no r5 loop.
+
+Select RE-C388 r1/G4/N3, baseline/review baseline2385, next2386, review by2388.
+C343 reached P253 page16082 and dismissed it without executing a successor.
+Bind the exact packaged P253 graph, play the emitted16082 successor through
+the ordinary paid2 walking CLI, then consume its first source-authored
+consequence with complete state retention. Reserve2388 for a reached defect;
+otherwise review early. This is a distinct playable branch, not a renamed
+C387 proof tail. No physical pointer, screenshot, native/captured parity,
+open-page/generalized save, P55/Vega/Konal, installed quest/Diary, commerce or
+optimization. User assistance is not required. G2/G4 and the whole project
+remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C387-r4.md`; closure:
+`reviews/archive/RE-C387/closure.json`; final archives:
+`reviews/archive/RE-C387/task-plan-r4.md`,
+`reviews/archive/RE-C387/iteration-reports-r4.md`. Default verifies
+`reviews/transitions/RE-C387-to-RE-C388.json`, aligns STATE and activates the
+successor, then dispatches and acknowledges one C387 reporter using
+`reviews/archive/RE-C387/reporter-inputs.json` before begin2386.
+
+
+# 2026-11-28 — RE-C387 r3 review; r4/N1 assertion-method revision selected
+
+Cycle baseline2377, r3 review baseline2384. All seven canonical partial
+starts/reports2378–2384 are preserved (r3 interval2383–2384, 2/2; cycle7/10).
+R4/N1 authorizes start2385, review by2385, with early review on achieved
+acceptance. This is an in-cycle approach revision, not a cycle close: no
+reporter, REPORTS reset, activation or rename. The three unused ceiling starts
+do not transfer to another cycle.
+
+The final C387 manifest at
+`runs/c255-acq-20261128T140333Z-13460-236300/c387-marker-retarget/manifest.json`,
+SHA `d9d0b889050eecbf1db42e1d51b934ec2834f0b551e2bd9bef3489469a0c4c68`,
+records child PID14412. Current test, input_play, placed_session,
+placed_terminal and l10_5 fixture hashes equal its pins; their five pre/post
+pairs are equal. The production callback still starts P756, retargets to
+current P551, reaches the one-shot scheduling refusal, accepts the unchanged
+P551 event, stops P756 once with reason=retargeted, rejects controlled stale
+P756 without a P756 token/page and consumes808→5077→568. Only
+`L13_female1_povtor` changes0→1 in the checked owner/request/script/party/Diary
+projections.
+
+R3's child sentinels for Tk focus_force/lift/tkraise and Win32
+SetForegroundWindow/BringWindowToTop/AttachThreadInput/SetFocus pass with zero
+calls. Recorded verification is one C387 behavioral test in50.353s and the
+C387+C334 integration pair in49.738s. These are PORT_ONLY observations, not
+native, physical-pointer or screenshot proof. Optimization is UNMEASURED.
+Start2384 was an integration regression despite r3's conditional-defect
+authorization; no product defect was reached.
+
+Declared r3 acceptance remains incomplete. Retry/close snapshots are only
+serialized; stale compares only progress/markers; the scheduling-fault
+comparison covers eight session fields plus panel state and retained P756
+identity, not one full declared snapshot. The snapshot omits full motion-token
+events/goal and does not join every declared panel/choice/action boundary.
+The manifest's four action labels omit Load, actor selections, Go and replies;
+child_argv is hardcoded gameplay argv rather than the actual `--child`
+invocation. Pre/post hashes cover five source/fixture files but omit paid2 and
+packaged resources; packaged hashes are post-run only. Stream paths, final
+manifest path, sentinel counts and explicit fault restoration are absent.
+
+R4 therefore revises only the verification method on the unchanged consumer:
+declare one canonical full snapshot/key schema; compare it with named allowed
+deltas at fault/retry/stale/close; record actual argv, every widget action,
+zero-call counts, restoration, stream paths, paid2/packaged pre/post hashes
+and final manifest path; rerun C387 plus C334. If start2385 still misses this
+same acceptance tail, close C387 PARTIAL and park it rather than authorize an
+r5 proof-tail loop. No physical pointer, screenshot, native/captured parity,
+new save schema, P55/Vega/Diary installation, commerce or optimization. User
+assistance is not required. G2 and the whole project remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C387-r3.md`; revision closure:
+`reviews/archive/RE-C387/revision-r3-to-r4.json`; final r3 archives:
+`reviews/archive/RE-C387/task-plan-r3.md`,
+`reviews/archive/RE-C387/iteration-reports-r3.md`. Default verifies
+`reviews/transitions/RE-C387-r3-to-r4.json`, aligns STATE and applies `revise`
+before begin2385. No reporter is required.
+
+
+# 2026-11-28 — RE-C387 r2 review; r3/N2 proof-tail extension selected
+
+Cycle baseline2377; r2 review baseline2382. All five canonical partial
+starts/reports2378–2382 are preserved (r2 interval2381–2382, 2/2; cycle5/10).
+R3/N2 authorizes starts2383–2384, review by2384, with early review on achieved
+acceptance. This is an in-cycle budget extension, not a cycle close: no
+reporter, REPORTS reset, activation or rename. The five unused ceiling starts
+do not transfer to another cycle.
+
+The final C387 manifest at
+`runs/c255-acq-20261128T134745Z-21064-623300/c387-marker-retarget/manifest.json`,
+SHA `a82d666581995905c3d4614b45d6b1165934b95191c006193ed821494181347d`,
+records child PID16452. Current test, input_play, placed_session,
+placed_terminal and l10_5 fixture hashes match its pins. The production
+callback still moves through a real ground marker, starts P756, retargets to
+P551, reaches the one-shot `panel.after(1200)` refusal, accepts the unchanged
+event, stops P756 once with `reason=retargeted`, rejects controlled stale P756
+without a P756 token/page and consumes808→5077→568. Only
+`L13_female1_povtor` changes0→1 in the checked projections.
+
+R2 repaired both production `root.focus_force()` sites with explicit
+`ZLATO2RE_TK_FOCUS=1`; the child refuses any focus_force call and the parent
+binds both guarded sites. `update_idletasks` is adjacent to the gate. The
+fault-time panel projection compares path text, combobox values/current/value,
+visible button labels and frame SHA, excluding only the expected refusal
+status. The no-op child TestCase is now a plain assertion wrapper. Recorded
+C387 verification is one behavioral test in37.911s; the gated C334 Tk positive
+control passed in11.961s. These are PORT_ONLY observations, not native,
+physical-pointer or screenshot proof. Optimization is UNMEASURED.
+
+Declared r2 acceptance remains incomplete. Runtime refusal covers focus_force
+only; root/Toplevel lift, state and foreground APIs have no zero-call
+sentinels. `_probe_gate` checks operator idle/control state, not API-call
+counts. The full declared session/panel/path/token/frame key set is compared
+only at the scheduling fault, not after unchanged-event retry, stale rejection
+and reply closure. The manifest retains PID, labeled events and post-run
+hashes, but no child argv, exact action record or pre/post hash pair. Matching
+current hashes prove final bytes, not pre-run equality.
+
+No retarget defect was reached. R3 therefore extends the same consumer and
+method: add zero-call focus/lift/state/foreground sentinels, a declared full
+snapshot with explicit allowed deltas at fault/retry/stale/close, and
+argv/action/pre-post provenance; rerun the unchanged P756→P551 consumer. Start
+2384 is conditional on a reached defect/regression; otherwise review early.
+No physical pointer, screenshot, native/captured parity, new save schema,
+P55/Vega/Diary installation, commerce or optimization. User assistance is not
+required. G2 and the whole project remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C387-r2.md`; revision closure:
+`reviews/archive/RE-C387/revision-r2-to-r3.json`; final r2 archives:
+`reviews/archive/RE-C387/task-plan-r2.md`,
+`reviews/archive/RE-C387/iteration-reports-r2.md`. Default verifies
+`reviews/transitions/RE-C387-r2-to-r3.json`, aligns STATE and applies `revise`
+before begin2383. No reporter is required.
+
+
+
+# 2026-11-28 — RE-C387 r1 review; r2/N2 no-focus consumer revision selected
+
+Cycle baseline2377; r1 review baseline2380. All three canonical partial
+starts/reports2378–2380 are preserved (r1 interval3/3; cycle3/10). R2/N2
+authorizes starts2381–2382, review by2382. This is an in-cycle approach
+revision, not a cycle close: no reporter, REPORTS reset, activation or rename.
+The seven unused ceiling starts do not transfer to another cycle.
+
+The final r3 manifest at
+`runs/c255-acq-20261128T133235Z-15516-656200/c387-marker-retarget/manifest.json`
+records child PID5348. Current test, input_play, placed_session,
+placed_terminal and l10_5 fixture hashes match its pins. The production
+callback moved through a real ground marker, started P756, retargeted to
+current P551, reached the one-shot `panel.after(1200)` refusal, preserved the
+P756 token and checked session fields, and accepted the unchanged P551 event.
+P756 stopped once with `reason=retargeted`; P551 became active. After controlled
+removal of the P756 marker row, the old event produced the named ground-endpoint
+refusal with no P756 token/page. Real reply controls consumed808→5077→568;
+only `L13_female1_povtor` changed0→1 in the checked projections. Recorded
+verification is37.814s; optimization UNMEASURED. These behaviors are observed
+PORT_ONLY, not native/pointer/screenshot proof.
+
+Declared acceptance remains incomplete. `replay/input_play.py:8773` calls
+`root.focus_force()` unconditionally and `refresh()` calls it again at2941 by
+default. C387's custom `gated_tk` does not wrap or refuse `focus_force`; its
+source scan covers only `run_producer`. The exercised code path therefore
+invokes a forbidden focus API. Actual focus change is unobserved, but the
+safety-contract defect is reached and blocks another child until repaired.
+
+The refusal comparison covers seven session fields, P756 identity/state and
+absence of a stop event. It omits the declared identity/checkpoint,
+walker/origin/step, publication/closed/delivery, adopted path,
+marker/choice/selector/control state, ground goal, frame digest, timer/after
+identity and full event list. The final panel projection is recorded only
+after reply. Root/Toplevel and explicit `panel.update()` calls are gated, but
+`markers()` calls `panel.update_idletasks()` without an adjacent gate and no
+zero-call focus/lift sentinel exists.
+
+`_ChildCase(unittest.TestCase).runTest` is a no-op counted by normal module
+discovery. The honest result is one behavioral test, not two independent
+tests. Evidence2380 names the r2 manifest at132458Z; the authoritative r3
+manifest is133235Z, SHA
+`4c233f6a3006d61ff3cfaf9a70fbb23bf8bbaba3c8e669815fb20aba23f2206c`.
+Canonical reports, evidence and finish bodies remain unchanged;
+`reviews/review-RE-C387-r1.md` records these corrections. No P756→P551
+retarget defect was observed.
+
+R2 first adds an explicit background-safe/no-focus viewer/calculated-Journey
+mode, preserves attended focus outside it, suppresses the2941/8773 calls in
+the declared route, and proves zero focus/lift/state/foreground calls with
+sentinels plus adjacent gates for every event, update, update_idletasks and
+wait. It removes the no-op test from discovered counts or selects the real
+test explicitly. Start2382 then reruns the unchanged P756/P551 consumer with
+the full declared session/panel/path/token/frame key set at every boundary,
+argv/actions/streams and pre/post source/resource pins. Repair only a reached
+retarget defect; otherwise review early. No physical pointer, screenshot,
+native/captured parity, new save schema, P55/Vega/Diary installation, commerce
+or optimization. User assistance is not required. G2 and the whole project
+remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C387-r1.md`; revision closure:
+`reviews/archive/RE-C387/revision-r1-to-r2.json`; final r1 archives:
+`reviews/archive/RE-C387/task-plan-r1.md`,
+`reviews/archive/RE-C387/iteration-reports-r1.md`. Default verifies
+`reviews/transitions/RE-C387-r1-to-r2.json`, aligns STATE and applies `revise`
+before begin2381. No reporter is required.
+
+
+
+# 2026-11-28 — RE-C386 final r2 CLOSED PARTIAL; RE-C387 r1 selected
+
+Cycle baseline2375; final review baseline2376. Both canonical partial
+starts/reports2376–2377 are preserved (final interval2377,1/1; cycle2/10).
+No failed, interrupted or unfinished start remains. The eight unused ceiling
+starts do not transfer. This is a genuine cycle close: one C386 reporter is
+required after successor activation and acknowledgement.
+
+R2 replaced r1's focus-first harness with distinct fail-closed background-safe
+OS children. Producer PID16212 invoked production Journey widgets with mocked
+mainloop, resumed pinned paid2, earned both P251 audiences and reply12873 close,
+took `tg_exit_L21_2.scr`, stepped twice and visibly saved 3242-byte schema27 SHA
+`57395aa828bd6d0662812cb5eb9f323b60bf88b2eacf5d2039458329060b7535`.
+The altered-L11 document SHA
+`e78b22d4941b4c062f6c013f8e73a3cd43a33417a08d1dfe7e18bd2576e9b5d2`
+received the named refusal. The emitted `print_inspect` row, two direct-child
+combobox values and both document hashes were equal. The same Load control
+accepted the unchanged valid document and restored its walker plus checked
+owner/request/script/party/Diary fields.
+
+The held reader reached Commander7649 and consumed7651 with only
+`L12_Colonel_povtor` 2→1. Distinct fresh PID3824 reached7649 `[7650,7651]`
+before choice. Hero812×995+532×1, sole P543 MON5, ordered P251 requests, script
+owners, party and Diary were retained in the checked projections. Current test,
+input_play, terminal, checkpoint, paid2, valid and invalid hashes match the
+manifest. Recorded verification: two tests OK61.645s; optimization UNMEASURED.
+These behaviors are accepted PORT_ONLY.
+
+Declared acceptance remains incomplete. `run_viewer` patches Toplevel and
+mainloop, but `input_play.main` creates `tkinter.Tk()` directly at line1191;
+wait loops gate only before the loop, not every `panel.update()`. The snapshot
+is `PlacedTerminalSession.print_inspect` plus two direct-child TCombobox values;
+it omits adopted checkpoint path, selector/current-choice detail, choices,
+markers, ground goal, visible controls and path-entry text. Valid retry compares
+walker X/Y to the document but other fields to the observed held row, not a
+declared document-derived emitted-key expectation. The held pre-reply7649 row
+is computed but not retained. The manifest has PIDs, streams, events and five
+source/input hashes, but no argv, exact widget-action log, placed_session hash or
+P251/Commander/packaged-resource pins.
+
+No schema27 product defect was reached. Canonical report, evidence and finish
+bytes remain unchanged; `reviews/review-RE-C386-r2.md` narrows complete
+preservation/all-snapshots wording. R2 was the final authorized proof-tail
+repair, so no r3 is permitted.
+
+RE-C387 r1/G2/N3 (baseline/review baseline2377,next2378,review by2380) uses the
+working mocked-mainloop child pattern for a different intended consumer. Bind
+the exact l10_5 P756→P551 rows, start P756 motion and retarget through the real
+production marker callback. Inject one reached P551 scheduling refusal, require
+full token/selection/XY/frame/session preservation and same-event retry, reject
+a stale P756 event, then play P5515077/568 with only
+`L13_female1_povtor` 0→1 and no duplicate owner/ledger/request/party/Diary
+effect. Gate root/Toplevel/event/every pump; retain argv/actions/streams and
+source/resource pins. No physical pointer, screenshot/visual proof,
+native/captured parity, new save schema, P55/Vega/Diary installation, commerce
+or optimization. User assistance is not required. G2/G5 and the whole project
+remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C386-r2.md`; closure:
+`reviews/archive/RE-C386/closure.json`; final archives:
+`reviews/archive/RE-C386/task-plan-r2.md`,
+`reviews/archive/RE-C386/iteration-reports-r2.md`. Reporter inputs:
+`reviews/archive/RE-C386/reporter-inputs.json`. Default verifies
+`reviews/transitions/RE-C386-to-RE-C387.json`, aligns STATE, activates, then
+dispatches and acknowledges one C386 reporter before begin2378.
+
+
 # 2026-11-28 — RE-C386 r1 review; r2/N1 same-cycle repair selected
 
 Cycle baseline2375; r1 review baseline2375. Canonical partial start/report2376
