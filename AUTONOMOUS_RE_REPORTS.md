@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C401","revision":3,"review_baseline":2424,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C401","revision":4,"review_baseline":2425,"N":1} -->
 
 # Active autonomous RE iteration reports
 
@@ -41,4 +41,15 @@ RE-C401 r2 start 2424: repaired the reviewer's two defects.
 - Injected OSError at the actual levels\lvl\l3_1.lvl Pak.read produced a named pre-mutation refusal.
 - Scene, Player object/position, observer count and committed state stayed unchanged; same widget retry adopted L3_1 (194,64,3) with movable Player.
 - Tests: c395 1 OK14.361s; OS child 1 OK23.641s; validator 0. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2425, "iteration_id": "Iteration2425", "cycle_id": "RE-C401", "started_utc": "2026-11-28T22:26:24.717944+00:00"} -->
+
+<!-- re-report {"iteration": 2425, "iteration_id": "Iteration2425", "cycle_id": "RE-C401", "outcome": "partial", "body_sha256": "950063f0c2c120e4194df56eb03e339ef18e6d49fdb585cd1eb478c10da83739"} -->
+RE-C401 r3 start 2425: added open-dialogue travel guard.
+
+- run_port_only_scene_switch refuses before mutation if placed_view is a non-close page.
+- Existing page/refusal/retry/reply/re-entry/exit route still passes.
+- Test: c395 1 OK14.393s.
+- Still missing: destination context staging before scene assignment; direct same-widget open-page proof. PORT_ONLY.
 <!-- /re-report -->

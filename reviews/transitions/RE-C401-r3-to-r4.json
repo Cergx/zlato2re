@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C401-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C401",
+  "next_cycle": "RE-C401",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 2425,
+  "baseline_iteration": 2421,
+  "next_iteration": 2426,
+  "review_by_iteration": 2426,
+  "preserved_iterations": [
+    2422,
+    2423,
+    2424,
+    2425
+  ],
+  "review_path": "reviews/review-RE-C401-r3.md",
+  "review_sha256": "344d5d193d46bfc1f56e7755e82da03e55355ac7406ba2e7b56f5992d79d9406",
+  "disposition_path": "reviews/archive/RE-C401/revision-r3-to-r4.json",
+  "disposition_sha256": "4c8dd7ead86bd4cc709a6926df2a97de78793eed04b78d38e2535c1e092ccabb",
+  "pre_revision_path": "reviews/transitions/RE-C401-r3-to-r4.pre-revision.json",
+  "pre_revision_sha256": "75ecbf03c0902fd56a35f9b13021e4c5daa355d8180109b76bb8bd9d1ee1c012",
+  "next_plan_sha256": "123a9901350f4266962fd93388b55d74d1cd03f808b17447d9f0170beded1ee3",
+  "global_plan_sha256": "b56be80b112e0fe8df3fd377bedc875c89f2d37be1bd3c0326131024513b7512",
+  "user_actions_sha256": "cc62d61e1a55e39747324fc9563b211d7d89aecc9f51bbbf515e7f6be7eebb0f",
+  "reports_sha256": "5b641c780ae7043ff95ffce4b1b895c67a805e454ffd39533f2acf7782f9e04b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C401/task-plan-r3.md",
+      "sha256": "c2226277bbeabcbec3eb3835c78fdf62e6328b5551da0f4a4837df2831117a77"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C401/iteration-reports-r3.md",
+      "sha256": "4293d91c45884a24c7310d46c3745e8592a8a1f938cba508231a84f6edc5db40"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C401/revision-r3-to-r4.json",
+      "sha256": "4c8dd7ead86bd4cc709a6926df2a97de78793eed04b78d38e2535c1e092ccabb"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "b54029645acbbf44082d8f7c6f0e92a7bf3876a596f67dcf38d4acdd6a37215c",
+  "reporter_required": false,
+  "reports_reset": false,
+  "parent_required": "Independently verify the bridge receipt and result and bind its run ID. Use verify-revision and revise, not activate. No reporter. Recheck STOP, owner and workflow gates before begin2426.",
+  "recommended_state_alignment": "Keep Iteration: 2425, mode, STOP/owner/roles and searchable history. Record the source-only active-page guard, and the earlier observed closed-page .lvl refusal/retry with movable L3_1 and retained 3.0. Sole Current NEXT: RE-C401 r4/G4/N1 (4/10), next/review2426 — stage exact L3_2 return context before adoption and prove open-page refusal, reached context-read refusal and same-widget retry to movable L3_1 with committed 3.0 (PORT_ONLY)."
+}
