@@ -1,0 +1,11 @@
+{
+  "iteration": 2302,
+  "cycle_id": "RE-C370",
+  "revision": 3,
+  "recorded_utc": "2026-11-28T00:50:00Z",
+  "state_integrity": {"recorded_at_iteration": 2302},
+  "status": "INTERVAL_COMPLETE_DISPATCH_REPAIR",
+  "outcome": "partial",
+  "summary": "Starts 2301-2302 repaired the two reviewer-identified graphical defects: fresh Journey target (14,142) with a single walk_enable, and direct --play l10_1 --resume-checkpoint routing of schema25 to walk_load_commander_close_position. py_compile OK and 5 focused tests OK in 29.198s. No real-Tk earned sequence or visual acceptance under the desktop gate; PORT_ONLY.",
+  "limits": ["No native parity, graphical proof, desktop input or optimization claim. Review at N."]
+}

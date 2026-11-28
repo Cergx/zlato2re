@@ -97,5 +97,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C370",
+    "reason": "C370 r3 N interval: graphical fresh/argv defects repaired and tests pass; real-Tk earned acceptance still gated. Decision requested.",
+    "agent_id": null
+  }
 }
