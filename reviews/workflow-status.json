@@ -26,14 +26,7 @@
     "agent_id": "20261128T174114Z-af7b19ad",
     "decision": "close_partial"
   },
-  "reporting": {
-    "status": "pending",
-    "cycle_id": "RE-C392",
-    "kind": "cycle_result",
-    "agent_id": null,
-    "input_receipt": "reviews/transitions/RE-C392-to-RE-C393.json",
-    "recorded_utc_required": true
-  },
+  "reporting": null,
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C385",
