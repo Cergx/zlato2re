@@ -1,0 +1,11 @@
+{
+  "iteration": 2307,
+  "cycle_id": "RE-C371",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T01:26:00Z",
+  "state_integrity": {"recorded_at_iteration": 2307},
+  "status": "RESEARCH_ONLY_DECLARED_SUBSET",
+  "outcome": "partial",
+  "observation": "Using the existing save_reader on the pinned 2005 post-close fixture: header 2026-11-15 02:05:25, row_tag Quick save; area_key L1_3; BT_SCRN magic; hero root current_life=21; wallet items (kind18 ref812 amount1000) and (kind25 ref1019 amount1); 878 named vars including voevoda_povtor=0.0. These are reader-proven fields from a pinned native fixture, not from an earned L1_3 round trip; no port consumer changes.",
+  "limits": ["PORT_ONLY static decode; no earned native save, no integration, no native parity."]
+}
