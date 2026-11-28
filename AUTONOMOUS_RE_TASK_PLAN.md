@@ -1,119 +1,87 @@
-<!-- re-plan {"cycle_id":"RE-C386","revision":2,"status":"active","type":"Schema27 earned production Journey Save/Load and bounded graphical consumer","global_milestone":"G5","baseline_iteration":2375,"review_baseline":2376,"N":1,"latest_review":"reviews/review-RE-C386-r1.md"} -->
-# RE-C386 r2 — Prove schema27 widgets through a true background-safe consumer
+<!-- re-plan {"cycle_id":"RE-C387","revision":1,"status":"active","type":"Production moving actor-to-actor marker retarget and P551 continuation","global_milestone":"G2","baseline_iteration":2377,"review_baseline":2377,"N":3,"latest_review":"reviews/review-RE-C386-r2.md"} -->
+# RE-C387 r1 — Exercise the production P756→P551 moving-actor marker retarget
 
 ## Outcome and accounting
 
-RE-C386 r1 is superseded, not closed. Canonical partial start/report2376
-remains preserved verbatim in
-`reviews/archive/RE-C386/iteration-reports-r1.md`; superseded plan, reports,
-revision closure and review are `reviews/archive/RE-C386/task-plan-r1.md`,
-`reviews/archive/RE-C386/iteration-reports-r1.md`,
-`reviews/archive/RE-C386/revision-r1-to-r2.json` and
-`reviews/review-RE-C386-r1.md`.
+RE-C386 final r2 is CLOSED PARTIAL at2/10. Its starts/reports2376–2377 and
+eight unused ceiling starts do not transfer. The schema27 production-widget
+behavior is accepted PORT_ONLY; its remaining root/pump/panel/expectation/
+provenance proof tail is parked without r3.
 
-At the retained run's source scope, actual production Journey widgets earned
-both P251 audiences and the12873 close, took the cave edge, made a legal step
-and visibly wrote 3242-byte schema27. The retained rows show altered-L11
-refusal, same-control valid retry, held Commander7651 with only Colonel2→1,
-and a fresh invocation at Commander7649 `[7650,7651]` before choice. These
-behaviors remain PORT_ONLY.
-
-The r1 acceptance is not met. Its gate calls foreground-activation APIs; the
-current tracked test hash differs from the manifest and the current held7651
-event is absent from the manifest. The planned second Step before invalid
-Load, complete panel/path preservation, distinct OS children, streams and full
-source/document/resource provenance are not retained. No schema27 product
-defect was reached.
-
-Keep baseline2375. **Review baseline2376; N1: start2377 only, review by2377.**
-Cycle accounting stays1/10. No reporter, report reset, closure or cycle rename.
-Default verifies `reviews/transitions/RE-C386-r1-to-r2.json`, aligns STATE,
-then applies `revise`; recheck STOP/owner/workflow gates before begin2377.
+Keep baseline/review baseline2377. **N3: starts2378–2380; review by2380.**
+Cycle accounting starts0/10. Default verifies
+`reviews/transitions/RE-C386-to-RE-C387.json`, aligns STATE, activates, then
+waits for acknowledged C386 reporting before begin2378. Recheck STOP/owner/
+workflow gates.
 
 ## One integrated outcome
 
-Re-run the already-earned schema27 source→production-widget→held/fresh consumer
-through the declared fail-closed background-safe method and retain a complete,
-source-joined proof. Reuse the accepted schema27 codec/route and production
-controls; do not clone the panel, seed a model that bypasses dialogue, broaden
-the save framework or reopen schema26.
+Exercise C366's already-implemented moving actor-to-different-actor gate in
+the actual production Tk marker callback. Use C386's distinct OS-child mocked-
+mainloop route, C331/C332's earned l10_5 path and C326's generated marker-event
+pattern. Do not clone the callback, seed a model that bypasses movement or
+substitute a static/source-only check for the intended consumer.
 
-1. **2377 — replace the r1 focus-first harness with a true background-safe
-   child route.** Gate before root/Toplevel creation, every path/selector edit,
-   widget invocation and pump/wait. Do not call lift, focus_force,
-   AttachThreadInput, BringWindowToTop, SetForegroundWindow or SetFocus. Use
-   distinct OS child processes for the producer and fresh reader. A gate
-   refusal is recorded without input and is not acceptance.
-2. In the producer child, resume pinned paid2 through the real l10_1 Commander
-   launcher. Use actual exit/actor/reply controls through both P251 audiences,
-   reply12873 close, `tg_exit_L21_2.scr` and a legal Step. Invoke visible Save
-   and require schema27 with the earned identity, walker/origin, committed map,
-   owner, ledger, ordered requests, script owners, party/Diary and closed
-   branch. Step again to a different XY before the altered-L11 Load.
-3. Invoke the real Load control. Require the named refusal before publication
-   with exact declared session, panel, adopted-path and all document-byte
-   preservation. Retry the unchanged valid document through the same control
-   and require exact restoration to an explicit document-derived expected row
-   over a declared emitted-key set.
-4. In the distinct fresh reader, restore the same saved bytes through argv and
-   the production post-audience launcher. Both readers reach Commander7649
-   `[7650,7651]`; the held reader chooses7651. Prove only
-   `L12_Colonel_povtor` changes2→1, with no duplicate payment, sword, request,
-   ledger, party or Diary effect. Retain the fresh pre-choice state.
-5. Rerun only `tests/test_c386_schema27_journey.py` once after the final edit.
-   Change product code only if the corrected consumer reaches a concrete
-   defect; otherwise this is harness/evidence completion.
+1. **2378 — bind and play the exact retarget.** Resolve the current l10_5 P756
+   and P551 marker rows from production `speaker_rows`/marker state. Gate before
+   root/Toplevel creation, every generated marker event and every pump/wait.
+   Earn or restore l10_5 through real controls, start P756 motion, then generate
+   the current P551 `<Button-1>` at its rendered marker center. Retain old/new
+   token identity/state/index/events, actor choice/selector, walker/origin,
+   frame digest and full session/panel projection.
+2. **2379 — prove reached refusal and same-event retry.** Inject a one-shot
+   failure into P551's actual motion scheduling boundary. Require the named
+   diagnostic, P756 token still MOVING with the same identity/after handle,
+   unchanged choice/selector/XY/frame/session/panel state and no publication.
+   Restore the callable and replay the unchanged P551 marker event. Require
+   exactly one replacement, P756 STOPPED/retargeted and a new P551 token.
+3. **2380 — reject stale A and consume P551.** After marker refresh, replay the
+   old P756 event and require no P756 actor token or dialogue publication;
+   record any generic ground fallback rather than counting it as actor
+   acceptance. Use a fresh current P551 marker to reach page5077 `[568]`, invoke
+   the real reply control and require only `L13_female1_povtor` 0→1 with owner,
+   ledger, ordered requests, script owners, party and Diary retained.
+4. Repair only a reached production defect. Run only the directly affected
+   C387/Tk/Journey test file after the final edit; retain the focused result.
 
 ## Observable acceptance
 
-- The producer and fresh reader are distinct OS child PIDs. Every root,
-  Toplevel, path/selector edit, widget action and pump/wait passes the
-  fail-closed background-safe gate; no foreground-activation API is called.
-- The producer earns both audiences and the12873 close through actual
-  production controls, takes the exact cave edge, makes a legal Step and
-  visibly writes schema27. No live page, delivery id or unsupported field is
-  serialized.
-- A second Step changes the live walker before invalid Load. The complete
-  declared session+panel+path key set is equal before load, after refusal and
-  after valid retry: identity/checkpoint identity, walker/origin/step,
-  committed map, owner, requests, script owners, party/Diary,
-  publication/closed/delivery state, adopted checkpoint path, selector
-  values/current selections, choices, markers, ground goal, visible controls
-  and path-entry text. The named refusal is retained; every input/output
-  document has matching before/after bytes.
-- The unchanged valid document succeeds once through the same Load control.
-  The restored row equals an explicit valid-document/closed-load expectation,
-  not an observed-row copy.
-- The fresh reader restores the same bytes. Held and fresh readers reach
-  Commander7649; playing7651 changes only Colonel2→1 and preserves Hero
-  `812×995+532×1`, sole P543 MON5, ordered P251 requests, script owners, party
-  and Diary. No duplicate grant/debit/request occurs.
-- One manifest retains child PIDs, argv, exact widget actions, stdout/stderr
-  paths and hashes, all document digests, complete snapshots including held
-  pre/post7651 and fresh pre-choice7649, and pre/post hashes for the final
-  test/harness, `replay/input_play.py`, `replay/placed_session.py`,
-  `replay/placed_terminal.py`, `replay/placed_checkpoint.py`, paid2/P251/
-  Commander and packaged resources. The final current test hash equals the
-  manifest hash. Evidence remains PORT_ONLY; widget invocation is not native
-  parity or screenshot/visual proof.
+- A distinct background-safe OS child invokes the real production
+  `journey_marker_click` closure through the rendered label event. Root,
+  Toplevel, each event and every pump/wait pass the fail-closed gate; no lift,
+  focus_force, AttachThreadInput, BringWindowToTop, SetForegroundWindow or
+  SetFocus call is used.
+- The exact current P756 and P551 rows, marker boxes and packaged dialogue
+  resources are pinned. P756 is MOVING before retarget; P551 becomes the sole
+  active actor route and P756 is retired exactly once.
+- The reached P551 scheduling refusal preserves the declared full key set:
+  identity/checkpoint identity, walker/origin/step, committed map, owner,
+  requests, script owners, party/Diary, publication/closed/delivery, adopted
+  path, marker rows, actor/exit choices and selectors, motion token/after/id/
+  state/index/events, ground goal, visible controls, path text and frame digest.
+  The unchanged valid event then succeeds once through the same callback.
+- A stale P756 event cannot publish a P756 route/page. A fresh current P551
+  event reaches5077 and reply568 closes with only `L13_female1_povtor` 0→1;
+  no duplicate grant/debit/request/ledger/party/Diary effect occurs.
+- One manifest retains child PID/argv, exact generated events and injected
+  fault/restoration, stdout/stderr paths and hashes, all state/token/panel
+  snapshots, document/resource digests and pre/post hashes for the final test,
+  `input_play.py`, `placed_session.py`, `placed_terminal.py`, relevant Journey
+  helpers and l10_5/P756/P551 resources. Evidence is PORT_ONLY.
 
 ## Necessary reuse and boundaries
 
-Reuse `tests/test_post_audience_checkpoint.py` and its exact `ROUTE`,
-`tests/c365_panel_roundtrip_child.py` child pattern, the pinned paid2 document,
-`replay/placed_terminal.py:walk_save_post_audience_position`,
-`walk_load_post_audience_position`, and
-`replay/placed_checkpoint.py:decode_post_audience_checkpoint`. Source anchors
-include `replay/input_play.py` Journey resume detection, `journey_save`,
-`journey_load`, `open_journey_panel`, post-audience launcher and viewer CLI.
+Reuse `tests/test_c386_schema27_journey.py:run_viewer` only after adding the
+missing root/every-pump gate, `tests/test_tk_journey_panel.py` C326 marker-event
+helpers and C331/C332 l10_5 controls, plus C366's production callback at
+`replay/input_play.py:7620–7743`. Use the existing earned paid2/l10_5 fixtures;
+do not create a new route planner or save schema.
 
 No OS pointer, foreground/capture, screenshot/visual proof, native/game/debugger
-launch, open-page Save, generalized world save, generic checkpoint framework,
-second schema26 branch acquisition, new route planner, P55/C362/Vega reopening,
-installed quest/Diary, commerce or optimization work. User assistance is not
-required. Immediate safety stop remains authoritative.
+launch, native/captured parity, open-page/generalized save, C386 r3, P55/Vega/
+Diary installation, commerce or optimization. User assistance is not required.
+Immediate safety stop remains authoritative. Early review is allowed only for
+achieved outcome, material route/scope invalidation, necessary protected-file
+change or repeated equivalent failures with no useful in-plan alternative.
 
-R2 is the final authorized repair of this proof tail. If acceptance remains
-incomplete, the next review must close RE-C386 honestly as PARTIAL rather than
-create another same-tail revision. G5 remains PARTIAL.
-Latest review: `reviews/review-RE-C386-r1.md`.
+Latest review: `reviews/review-RE-C386-r2.md`. G2 remains PARTIAL.

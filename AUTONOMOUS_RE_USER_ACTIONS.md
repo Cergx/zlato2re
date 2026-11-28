@@ -1,27 +1,20 @@
 # Действия пользователя
 Сейчас помощь пользователя не требуется.
 
-**RE-C386 r1 superseded; r2/G5/N1 выбран:**
-PORT_ONLY production Journey widgets заработали обе аудитории P251, закрыли
-reply12873, взяли cave edge, сделали legal Step и сохранили schema27 3242B.
-Retained rows показывают altered-L11 refusal, valid retry, held7651 только с
-Colonel2→1 и fresh7649 до выбора. Продуктового дефекта schema27 не достигнуто.
+**RE-C386 final r2 CLOSED PARTIAL at2/10; RE-C387 r1/G2/N3 выбран:**
+Distinct background-safe OS children подтвердили production Journey schema27
+Save, altered-L11 refusal, valid retry, held7651 только с Colonel2→1 и fresh7649.
+Приёмка осталась PARTIAL: root/every-pump gate, полный panel/path snapshot,
+document-derived restored row, held pre-reply7649 и argv/action/resource pins
+не завершены. C386 закрыт без r3; канонические report/evidence/finish bytes
+не меняются.
 
-Приёмка r1 не завершена: harness принудительно выводил окно на передний план
-вместо background-safe gate; hash текущего теста не совпадает с manifest;
-held7651 event отсутствует в manifest; второй Step перед invalid Load, полный
-panel/path snapshot, distinct OS children, streams и source/resource pins не
-сохранены. Канонические report/evidence/finish bytes не меняются.
-
-R2/N1 — последняя авторизованная починка этого proof tail: start2377,
-review by2377. Повторить consumer через настоящий fail-closed background-safe
-child route, сохранить полные changed-state/panel/path/file pairs и
-document-derived restore equality, затем сверить final test hash с manifest.
-При неполной приёмке следующий review закрывает C386 PARTIAL без r3.
-
-Native/visual parity, OS pointer, open-page Save, Vega/Konal, commerce и
-optimization не входят в объём. Репортер и reset REPORTS для in-cycle revision
-не требуются.
+RE-C387: baseline/review baseline2377, starts2378–2380, review by2380.
+Через production Tk marker callback проверить l10_5 P756→P551 retarget,
+reached scheduling refusal/same-event retry, stale-P756 rejection и
+P5515077/568 с единственным delta L13_female1_povtor 0→1. PORT_ONLY;
+без physical pointer, screenshot/native parity, нового save schema,
+P55/Vega/Diary installation, commerce или optimization.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 
