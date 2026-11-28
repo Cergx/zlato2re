@@ -1,61 +1,48 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2394 — C389 r4 superseded; emitted14530 remains unplayed
+# Autonomous RE global plan — Last reconciled: 2026-11-28 — Iteration2395 — C389 closed partial; C390 stage-40 admission selected
 
-**Current revision: RE-C389 r5/G4/N2 (baseline2388, review baseline2394, next2395, review by2396; cycle6/10).**
-RE-C388 final r1 is CLOSED COMPLETED at3/10. Canonical partial starts/reports
-2386–2388 are preserved in `reviews/archive/RE-C388/iteration-reports-r1.md`;
-the final plan, closure and review are `reviews/archive/RE-C388/task-plan-r1.md`,
-`reviews/archive/RE-C388/closure.json` and `reviews/review-RE-C388-r1.md`.
-No C388 proof-tail revision is authorized.
+**Current revision: RE-C390 r1/G4/N3 (baseline2395, review baseline2395, next2396, review by2398; cycle0/10).**
+RE-C389 final r5 is CLOSED PARTIAL at7/10. All canonical partial starts/reports
+2389–2395 are preserved in `reviews/archive/RE-C389/iteration-reports-r5.md`;
+the final plan, closure and review are `reviews/archive/RE-C389/task-plan-r5.md`,
+`reviews/archive/RE-C389/closure.json` and `reviews/review-RE-C389-r5.md`.
+No C389 proof-tail revision is authorized; its three unused ceiling starts do
+not transfer. One C389 reporter is required after verified successor activation.
 
-The final C388 run is
-`runs/c255-acq-20261128T144753Z-14532-400300/c388-p253/`.
-Manifest SHA `372fe3c0cdd7e0dc0f8dcf9d7359180c7da877c6ce1f0672ce9183ef1151613c`
-retains child PIDs/argv/commands/stream hashes, packaged member SHA, 387 nodes
-and four equal source/fixture pre/post pairs. The consequence JSON SHA
-`678dc6397bb2b47d11f17ddb0c0035b8ccda1023d2e4fafe2d25ea1b0ab5e49c`
-retains complete declared before/after state.
+RE-C388 final r1 remains CLOSED COMPLETED at3/10. Both emitted P25316082
+successors execute through ordinary paid2 children. Reply16087 commits only
+`king_guard_povtor`0→1;16085→16091→1012 closes without a page or
+committed/owner/ledger/request/party/Diary delta. Three focused tests OK16.190s.
+No pass or audience was obtained; all behavior is PORT_ONLY.
 
-Both emitted P25316082 successors execute through ordinary paid2 children.
-16087 commits only `king_guard_povtor`0→1;16085→16091→1012 closes without a
-page or committed/owner/ledger/request/party/Diary delta. Wrong99 preserves
-state. Three focused tests OK16.190s; no product code changed or defect reached.
+RE-C389 r1/r2/r3/r4 are superseded, not closed. R1 bound P252's
+`QST_1_0_78` writer/item resources and found no D551 pass reference. R2 raised
+both terminal cardinal BFS bounds65536→400000; ordinary paid2 movement reaches
+P252 in309 steps and emits14529 [14530,12933]. R2's final start bound both
+pass-arm guards to `L06_MarvCapital_s1_GetAmulet==40.0`. R3's producer-absence
+claim remains withdrawn: its tag48-only matcher did not census scalar writes.
+P252 nodes808/837 write40.0 on `LastAnswer==14512` branches immediately before
+pass writers813/842; P25141/P56942 are positive controls.
 
-C388 acceptance is complete, but no pass or audience was obtained:
-`hero_has_propusk_to_king` remains0.0 and16091 only names Grimhild as issuer.
-All behavior is PORT_ONLY; optimization UNMEASURED.
+R4 played reply12933 only. R5 played both initial emitted offers in distinct
+ordinary paid2 CLI subprocesses:14530 reached14531 [12852] then closed;
+12933 closed committing `Sekretarsha_povtor=1`. Both reopenings emitted
+14532 [13113]. Neither emitted14512/14522/14524 or `QST_1_0_78`. No pass was
+seeded or earned and no P253 pass-aware consequence was observed. One test
+OK15.064s. The second branch's stdout is hash-only and its PID is not published;
+complete second-branch text/state is not claimed.
 
-RE-C389 r1/r2/r3/r4 are superseded, not closed; partial starts/reports2389–2394
-remain counted and are preserved under `reviews/archive/RE-C389/`. R1 bound
-P252's packaged `QST_1_0_78` writer and item resources, found no D551 pass
-reference and hit the65536-anchor route limit. R2 raised both terminal cardinal
-BFS bounds to400000; ordinary paid2 movement now reaches P252 in309 steps and
-emits page14529 [14530,12933], with the before-palace negative control retained.
-Four focused tests OK23.618s. R2's final start bound both pass-arm guards to
-`L06_MarvCapital_s1_GetAmulet==40.0`; paid2 has no L06 override and retained
-journals carry41, never40. One predicate test OK3.793s.
-
-R3's producer-absence conclusion is withdrawn by `reviews/review-RE-C389-r3.md`.
-Its tag48-only matcher cannot census scalar assignments. Independent review
-parsed all555 packaged `.cs` members with zero parse errors and found190 scalar
-writes to `L06_MarvCapital_s1_GetAmulet`, including P252 nodes808/837=40.0 on
-`LastAnswer==14512` branches immediately before pass writers813/842. P251
-node841=41.0 and P569 node275=42.0 are positive controls.
-
-R4 played only emitted reply12933: it committed `Sekretarsha_povtor=1` and
-reopened page14532 [13113]. It bound14522/14524 → `D_SAY`14512 → stage40/pass,
-but emitted reply14530 remains unplayed. The categorical ordinary-path negative
-is premature; no pass was seeded or earned and no P253 pass-aware consequence
-was observed.
-
-RE-C389 r5 keeps the integrated producer→consumer outcome. Review baseline2394;
-N2 reserves2395–2396, review by2396. Play emitted14530 and only subsequent live
-choices. If14512 is reached, earn40/pass without seeding and consume the first
-pass-aware P253 consequence with exact retention. If both initial branches end
-without14512, close partial at that exact predicate without manufacturing a
-second start. No new save schema, generalized travel, native/captured/graphical
-parity, P55/Vega/Konal, quest/Diary installation, commerce or optimization.
-User assistance is not required. All behavior remains PORT_ONLY; optimization
-UNMEASURED.
+RE-C390 keeps the integrated producer→consumer outcome with a distinct
+admission method. Review baseline2395; N3 reserves2396–2398, review by2398.
+Bind every packaged predecessor and minimum state for14522/14524/14512. If a
+supported ordinary route exists, execute it; otherwise use only an existing
+supported native acquisition route under live runtime gates and reproduce the
+observed admission in the port. Earn exactly one stage40 writer and one pass
+writer without seeding, then consume the first pass-aware P253 consequence
+with exact retention. Close partial at the first unsupported producer predicate.
+No new save schema, generalized travel, native/captured/graphical parity claim,
+P55/Vega/Konal, quest/Diary installation, commerce or optimization.
+User assistance is not required. Port behavior remains PORT_ONLY; native
+observations are separately labelled; optimization UNMEASURED.
 
 Previous cycles remain parked: C387 final r4 CLOSED PARTIAL at8/10;
 C386 final r2 at2/10; C385 final r1 at2/10; C383 final r1 at3/10;
@@ -76,9 +63,9 @@ This compact file owns current whole-project strategy, milestone status and comp
 | --- | --- | --- | --- | --- | --- |
 | Natural start / world admission | Calculated l1_3 journey panel PORT_ONLY; C305 supports fresh same-launcher re-entry after close or a first-compose refusal, without old marker hits leaking into the new panel | Native fresh Kotar page appears after accept | C290: guarded core call source-bound; native execution and comparable automatic consumer unobserved. Historical admitted Start unavailable in the calculated journey | Preserve C305's fresh explicit re-entry; no automatic opening or proof-only replay | evidence2124–2127/2172–2173; C290/C305 closes |
 | Movement / occupancy | Player footprint and scheduled ground, actor and exit approach PORT_ONLY; C291 scoped retirement; C292 measured Go median1.7390→1.5195s; C294/C298/C309/C313/C316/C317 recovery; C326–C328 marker/ground behavior; C366 narrow actor→actor gate landed. C387 final r4 observed the production P756→P551 retarget/fault/retry/stale/reply path and seven empty activation-sentinel call lists | Fresh spawn and automatic Kotar opening observed; 2123 player stationary | Native occupancy/landing and movement-to-interaction unbound. C387's represented boundary comparisons pass, but full token/choice/action keys, actual child argv, complete actions, packaged pre/post pairs and explicit sentinel counts remain absent; r4 omitted C334. C381's complete owner/ledger/walker/progression and artifact joins remain absent; C378 produced no Commander graphical child | Park C387's proof tail; no r5. Preserve the accepted retarget behavior. C388 is a distinct G4 P253 branch, not a C387 rename or promotion | evidence2123/2131–2133/2191/2204–2207/2276–2278/2325–2359/2378–2385; C326–C328/C366/C374/C375–C381/C386/C387 reviews |
-| Dialogue / effects | C293/C294 reply/first-page recovery, C296/C306/C307/C308 close/recovery, C325 live Party, C332 P551 effect, C343–C347 P251/P253 branches and C388 both P25316082 successors are PORT_ONLY. C388's16087 writes only `king_guard_povtor`0→1;16085→16091→1012 is an authored no-state close. C389 r4 played reply12933 and bound the P252 reply14512 stage40/pass chain; emitted14530 remains unplayed | Native farewell close/C241/C243 framing retained; native actor admission and general page parity unproved | No pass or king-audience admission: `hero_has_propusk_to_king` remains0.0. P252 contains stage40/pass writers, but only one of the two initial emitted replies has been played and no pass-aware P253 consequence is observed. C325/C332/C343–C347 desktop/native joins remain incomplete; no earned Konal play | RE-C389 r5 plays emitted14530, earns40/pass without seeding only if14512 is reached, then consumes the first pass-aware P253 consequence; otherwise closes partial at the exact missing predicate. Preserve C388's pre-pass control | evidence2083/2085/2176/2203/2211–2212/2224–2232/2386–2394; C268/C269/C308/C325/C332/C343–C347/C388–C389 reviews |
+| Dialogue / effects | C293/C294 reply/first-page recovery, C296/C306/C307/C308 close/recovery, C325 live Party, C332 P551 effect, C343–C347 P251/P253 branches and C388 both P25316082 successors are PORT_ONLY. C389 final r5 CLOSED PARTIAL played both initial P252 offers without reaching14512/stage40/pass | Native farewell close/C241/C243 framing retained; native actor admission and general page parity unproved | No pass or king-audience admission: `hero_has_propusk_to_king` remains0.0. P252 stage40/pass writers are source-bound on `LastAnswer==14512`, but neither initial emitted branch reaches them and no pass-aware P253 consequence is observed | RE-C390 binds the exact inbound14512 graph and minimum state, acquires one supported emitted14512 state, reproduces it without seeding and consumes the earned pass at P253; preserve C388's pre-pass control | evidence2083/2085/2176/2203/2211–2212/2224–2232/2386–2395; C268/C269/C308/C325/C332/C343–C347/C388–C389 reviews |
 | Inventory / equipment | Restored Hero995/sword1/recipient5 plus actual loaded532 detail PORT_ONLY; C301 adds a persistent live carried-item view; C304 recovers the same window and owner after a reached packaged name-reader refusal, with exact listing/total and selectable detail; C381 final r3 CLOSED PARTIAL at5/10 shows both post-8390 rewards through ordinary inventory/item consumers and one branch7634 printer-fault/retry | Earlier1019 tooltip-content match only; no native equip contract | C301 cutover remains partial. C304 does not infer separate weight-source or native coverage. C381 does not assert packaged description, all four catalog-reader faults, complete state/artifact joins or graphical/native acceptance | Park C381's proof tail; C382 is a distinct P251 branch. No equipment/use/combat/commerce claim | evidence2109–2110/2164–2165/2171/2336–2359; C301/C304/C377/C380/C381 reviews |
-| Travel | Exact l1/l10 handoffs and C295/C303/C310–C315/C328–C336/C340/C342–C351 finite travel/recovery/persistence are PORT_ONLY. C343/C347 supply the ordinary palace round trip; C356/C361 supply the exact nonwalking `l10_2↔l10_1_4` D551/P552 debt route; C389 r2 reaches P252 through the exact palace edge after the400000-anchor repair | Envelope AUTHORIZED; native trigger/landing predicate unknown | C330 base `.lvl` missing; several desktop/refusal byte joins remain incomplete. The P252 route works and its stage40/pass writers are source-bound, but emitted14530 and the live14512 path remain unplayed. Capital `RS_GlobalMap()` is not a `WD_LoadArea` exit; Vega/Konal selected-name-to-load remains unbound | RE-C389 r5 finishes the two emitted P252 branches and returns to P253 only with an ordinarily earned pass; the reached BFS repair does not promote generalized travel. Vega/Konal stays deferred unless the exact graph requires a bounded existing edge | evidence1139/1911/2168–2170/2178–2185/2207–2217/2221–2238/2247–2254/2386–2394; C161/C194/C250/C286/C295/C303/C310–C315/C328–C336/C340–C351/C356–C361/C389 reviews |
+| Travel | Exact l1/l10 handoffs and C295/C303/C310–C315/C328–C336/C340/C342–C351 finite travel/recovery/persistence are PORT_ONLY. C343/C347 supply the ordinary palace round trip; C356/C361 supply the exact nonwalking `l10_2↔l10_1_4` D551/P552 debt route; C389 r2 reaches P252 through the exact palace edge after the400000-anchor repair | Envelope AUTHORIZED; native trigger/landing predicate unknown | C330 base `.lvl` missing; several desktop/refusal byte joins remain incomplete. P252 is reachable and both initial offers close without14512/pass; the stage40 admission producer is the first missing predicate. Capital `RS_GlobalMap()` is not a `WD_LoadArea` exit; Vega/Konal selected-name-to-load remains unbound | RE-C390 changes the producer/admission method: exact inbound graph, one supported ordinary or native-observed14512 state, port reproduction, then the existing authored P253 route. The reached BFS repair does not promote generalized travel; Vega/Konal stays deferred | evidence1139/1911/2168–2170/2178–2185/2207–2217/2221–2238/2247–2254/2386–2395; C161/C194/C250/C286/C295/C303/C310–C315/C328–C336/C340–C351/C356–C361/C389 reviews |
 | Combat | None | Envelope AUTHORIZED | No grounded action/target/consumer | Deferred; companion policy readout is not AI/combat | LOOP spine |
 | Loot / trade | Bounded P543 scripted payment PORT_ONLY. P55 reply4293 opens the person-bound 417-row resource preview, not owned stock; C302 recovers its observed range refusal and dismissal | Server dual mode1 generation, generic Client projection and indexed registration `0x120C6130` bound statically, not joined to P55. C352/C363/C364 CLOSED PARTIAL; selector0x0e subtype1 carries `MON_1_0_1` only | Park until new evidence ties the exact P55 entry to the Server producer, named stock/personal roles and one actual generated quantity. No code or further generic scan across the open source gate | evidence1821/1832–1833/2240–2241/2263–2269; reviews C352/C363/C364 |
 | Quests / ending | Guardian root482/child483/date/rows retained through reverse travel; C299 displays the installed diary during movement and updates after the real Kotar farewell PORT_ONLY. C345's P251 amulet branch carries the ordered StageEnable/StageComplete requests and reopens after `L06=41`; C355 observes an empty installed Diary at 9015 and 13503. C361 earns the debt request pair; C362 CLOSED PARTIAL adds no installed row | Pinned native root482/child483/pending0; C355 binds stage writers/drain statically. C362 binds both resolvers, key220/key221/city key0, projected fields, root selector, ordered child copy/count, root-only city refresh and `+0x8C=gv_is_multiplayer` | Child localized-row text selection and actual native P551 invocation remain UNBOUND. No debt registration, journal row or schema24 v2 was installed | Defer the debt child-text route; no ninth probe or synthetic row. C365 is travel continuation only and does not promote C362 | evidence2077/2161/2163/2224–2228/2246/2254–2262; C265/C299/C300/C343–C347/C355/C361/C362 reviews |
@@ -107,9 +94,25 @@ Deliver a finished runnable behavioral reimplementation of GoldenLand2, playable
 | G1 | Dialogue closes/reopens with owner/world/journal continuity | PARTIAL | Kotar owner/Journal/repeat and C163 atomic close accepted; C175 roster/C176 orders/C181 inactive diagnostics accepted. C184 bounded companion checkpoint now accepts current/noncurrent orders, retired stale result, distinct resumed authored continuation and joined recovery PORT_ONLY. C235 farewell close commits Hero bracelet + MainQuest + 2 road requests on the native-bound close. C236 PARTIAL: post-close re-entry bound as trade-panel route (retained gen4, D_Say empty, viewed panel; port NoDialoguePage pin); three-point attempt bound unmet (1-of-3/2-of-3, third point cut). C237 PARTIAL: panel non-repeatable in three probed runs (gen4 silent, exact counts1/1/2, criterion2 ABSENT met). C238 PARTIAL: in-dialogue F5 refuted (2008 triple baseline-equal); pre/mid saves contamination; no valid pre-close state; deltas and timing-mismatch withdrawn. C240 COMPLETED: menu save closed (opening ESC no menu, gameplay ESC control, BASELINE_EQUAL, no product). C293 accepted finite reply-frame recovery and held priest play PORT_ONLY. No native AI; panel chase closed; native owner/quest persistence open. C178 has relative writers, no carried scalar product; C171/C162 remain partial. C308 PARTIAL: zero-step Go reunion rollback, retry and offered close supported; candidate/refused-widget observation incomplete. C325 CLOSED PARTIAL: live graphical Party, packaged round trip, reset and lifetime supported; passive removal/Go join incomplete. |
 | G2 | Natural start/movement/actor interaction feeds dialogue/effects | PARTIAL | Accepted PORT_ONLY: C155/C159/C160/C161/C167/C174; C207/C210/C216 bounded walking/companion routes; C227 native fresh arrival; C228 center rule; C230 native Kotar opening; C232–C235 native reply/close joins with port consequences; C293/C294/C298/C307/C308/C325/C332/C336–C339/C342–C346 finite movement/dialogue. C366/C374 CLOSED PARTIAL: narrow gate and static callback binding only. C387 final r4 CLOSED PARTIAL at8/10: production P756→P551 retarget, reached scheduling refusal/same-event retry, stale rejection and P5515077/568 with only L13 0→1 are accepted; seven sentinels have no calls and panel.after is restored, but the full declared snapshot/provenance and r4 C334 rerun remain unmet. C375/C377/C381 supply ordinary Commander reward consumers; C386 supplies a production-widget child pattern, not actor-retarget safety acceptance. Native navigation/AI/occupancy/general parity remain open. |
 | G3 | Owned item actions, combat and loot/trade | PARTIAL | Commander7629 earns532×1; C165/C209 debit1000→995/agent5 PORT_ONLY. C168/C169 equipment/requirements BLOCKED. C177/C182/C183 resource preview/paging/detail PORT_ONLY, not stock/commerce. C259 detail gaps frozen. C266 PARTIAL: graphical payment/prep recovery and detached pair through Dismiss; fresh commander reply unconsumed. C301 PARTIAL: live inventory, legacy controls remain. C302 PARTIAL: P55 opens a separate resource window; paging refusal and dismissal repaired in shared refresh instead of post-close Step. C304 CLOSED COMPLETED: same restored owner recovers Inventory after reached name-reader refusal. C352/C363 CLOSED PARTIAL; money-only selector0x0e is not a purchase. C364 CLOSED PARTIAL at3/10: indexed registration is generic; P55 role and generated quantity unbound. C381 final r3 CLOSED PARTIAL at5/10: ordinary post-8390 inventory/item visibility, packaged text/weight/provenance, passive reopen and one printer-fault/retry pass; packaged description, four catalog faults and full state/artifact acceptance remain open. No native equipment/use/combat/commerce. |
-| G4 | Travel/quests connect playable areas through ending | PARTIAL | Accepted PORT_ONLY finite handoffs/recovery include C161/C185/C247/C249/C250/C252/C279/C287/C295/C311/C343–C361 and C382. C356–C361 connect paid P543, exact nonwalking D551/P552 debt acquisition and schema24 graphical Save/resume. C388 CLOSED COMPLETED at3/10 executes both P25316082 successors without pass/audience. C389 r1/r2/r3/r4 are superseded with partial starts2389–2394 preserved (6/10): P252 is ordinarily reachable and contains tag50 stage40/pass writers on reply14512 branches; r4 played12933 only, while emitted14530 and the pass remain unplayed. C389 r5 targets the remaining live branch, ordinary pass acquisition and first P253 consequence. C248 source walking, C253 chain, native world and connected ending remain unmet; no pass/audience yet |
+| G4 | Travel/quests connect playable areas through ending | PARTIAL | Accepted PORT_ONLY finite handoffs/recovery include C161/C185/C247/C249/C250/C252/C279/C287/C295/C311/C343–C361 and C382. C356–C361 connect paid P543, exact nonwalking D551/P552 debt acquisition and schema24 graphical Save/resume. C388 CLOSED COMPLETED at3/10 executes both P25316082 successors without pass/audience. C389 final r5 CLOSED PARTIAL at7/10 preserves starts2389–2395: P252 is ordinarily reachable;14530→14531→close and12933→close both reopen14532 without14512/stage40/pass. C390 targets the exact stage-40 admission graph, one supported producer and the first P253 consequence. C248 source walking, C253 chain, native world and connected ending remain unmet; no pass/audience yet |
 | G5 | Save/load resumes integrated progression | PARTIAL | C244–C246/C251/C255 finite persistence; C278/C281/C283/C285 moving/paid Save; C296 schema19; C318–C324 moving/snapshot Load; C333 schema20; C335/C341 schema21; C337–C339/C342 schema22; C340 schema16; C349–C351 schema23; C354 paid schema5; C359–C361 schema24 CLI/graphical acquisition/resume; C369/C370 schema25 post-7651 terminal continuation, provenance/refusals and production wiring; C371 bounded native-fixture L1_3 session. C372/C373/C374 CLOSED PARTIAL add no accepted graphical callback/transaction proof. C375 CLOSED PARTIAL adds ordinary7646→8390 child proof, not graphical acceptance. C376 CLOSED PARTIAL at4/10 adds no production Tk child. C377 CLOSED PARTIAL at3/10 adds ordinary8390 continuation/effect proof only. C378 CLOSED PARTIAL at5/10 adds a gated C334 Tk control, not a Commander production child. C379 CLOSED PARTIAL at3/10 adds parsed packaged key-presence binding only. C380 final r3 CLOSED PARTIAL at8/10 adds no schema26 or Save/fresh/held/no-regrant proof. C381 final r3 CLOSED PARTIAL at5/10 adds no Save/Load. C382 CLOSED PARTIAL at3/10 adds no Save/Load. C383 final r1 CLOSED PARTIAL at3/10 adds schema27 ordinary Save/held/fresh resume and static Journey wiring, not graphical acceptance. C384 final r6 CLOSED PARTIAL at8/10 adds schema26 ordinary Save/fresh/held/no-regrant and four refusal artifacts; row4 assertion, document-derived declared restored shape and pre-launch source hashes remain incomplete. C385 final r1 CLOSED PARTIAL at2/10 adds schema26 production wiring and actual-widget Save/refusal/retry/fresh/no-regrant; panel/path preservation and stream/product/resource provenance remain incomplete. C386 final r2 CLOSED PARTIAL at2/10 adds schema27 production-widget Save, altered-L11 refusal, valid retry, held7651 and fresh7649; root/every-pump gating, complete panel/path preservation, document-derived emitted-row equality, held pre-reply snapshot and full provenance remain open. Earned real-Tk schema27 acceptance, native round trip and native parity remain open. |
 | G6 | Whole-game fidelity and usable presentation | PARTIAL | C257 readability/effects accepted PORT_ONLY; C254 CLOSED PARTIAL at10/10. C299 CLOSED COMPLETED at2161: persistent live Journey Journal. C300 CLOSED PARTIAL at2163: authored opening/successor voice with work/game stream progress, post-publication dispatch and visible start failures; no request-count/refusal/full-cleanup proof. No native/captured or whole-game parity. |
+
+C389 final r5 CLOSED PARTIAL: all seven canonical partial starts/reports
+2389–2395 count (final interval2395,1/2; cycle7/10). The reached BFS repair and
+both initial emitted-offer results are retained. No stage40/pass/P253
+consequence, native/captured/graphical parity or optimization was obtained.
+Review:`reviews/review-RE-C389-r5.md`; closure:
+`reviews/archive/RE-C389/closure.json`.
+
+C390 r1/G4/N3 is active after verified transition and C389 reporting:
+baseline/review baseline2395, next2396, review by2398. Bind the exact inbound
+graph and minimum state for14522/14524/14512; acquire one supported ordinary
+or native-observed emitted14512 state; reproduce it in the port without seeded
+state; execute exactly one stage40 and one pass writer; then consume the first
+pass-aware P253 consequence with complete retention. No C389 proof-tail
+revision, new save schema, generalized travel, P55/Vega/Konal, quest/Diary
+installation, commerce or speculative optimization. G4 remains PARTIAL.
 
 G4 includes C345's ordinary P251 amulet request and reopen 13503, and C346's
 offered 13504 rejection, 13507 close and reopen 13510, all PORT_ONLY.

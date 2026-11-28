@@ -1,3 +1,60 @@
+# 2026-11-28 — RE-C389 final r5 CLOSED PARTIAL; RE-C390 r1/G4/N3 selected
+
+Cycle baseline2388; final review baseline2394. All seven canonical partial
+starts/reports2389–2395 are preserved (final interval2395,1/2; cycle7/10).
+No failed, interrupted or unfinished start remains. C389 is genuinely closed;
+one reporter is required after verified successor activation and before
+RE-C390 begins. Its three unused ceiling starts do not transfer.
+
+C389 r2 repaired ordinary P252 reachability with the reached65536→400000
+cardinal-search bound. R5 played both initial page14529 offers in distinct
+ordinary paid2 CLI subprocesses:14530 reached14531[12852] then closed;
+12933 closed committing `Sekretarsha_povtor=1`. Both reopenings emitted
+14532[13113]. Neither emitted14512/14522/14524 or `QST_1_0_78`.
+
+P252 tag50 nodes808/837 write `L06_MarvCapital_s1_GetAmulet`40.0 on
+`LastAnswer==14512` branches immediately before pass writers813/842. R3's
+producer-absence conclusion remains withdrawn because its tag48-only matcher
+did not census scalar assignments. D551/Grimhild has no authored pass reference.
+No stage40/pass was seeded or earned and no P253 pass-aware consequence was
+observed. The post-close13113 reply was observed as emitted, not played.
+
+Final run:`runs/c255-acq-20261128T161935Z-8240-163700/c389-pass-producer/`.
+Manifest SHA `c7b5b69cab449a39b919c06321fe881d17f1744347c60062d5b1cc8c5118f676`
+pins both command lists, checkpoint/resource hashes, writer nodes813/842 and
+stream hashes. Stdout SHA `6a1ccd86edc4ddc889ee0f8ddb19489c9a768c5b22eeecfa39079525f782dbcb`
+retains the first child's argv/PID13360 and route/page/inspect state. The second
+child's stdout is hash-only (`f16f0e89f961374ac5e652ed63873eac59c5919ffd83b2fbd784b458c0dcbd49`)
+and its PID is not published; complete second-branch text/state is not claimed.
+Current test SHA `c4662c350075cb9351001f75993e090b624284516c4511fbc939a3257139e24e`.
+Recorded focused regression:1 test OK15.064s. No product code changed in r5.
+
+The review ran no test, build, game, debugger, input or capture. All observed
+behavior is PORT_ONLY; optimization UNMEASURED. No pass/audience,
+native/captured/graphical parity, physical pointer, screenshot, generalized
+travel/save, installed quest/Diary, P55/Vega/Konal, commerce or whole-game
+completion is claimed. G4 remains PARTIAL.
+
+Select RE-C390 r1/G4/N3, baseline/review baseline2395, next2396, review by2398.
+Use a distinct admission method: bind every packaged predecessor and minimum
+state for14522/14524/14512; acquire one supported ordinary or native-observed
+state that emits14512; reproduce it in the port without seeded state; execute
+exactly one stage40 and one pass writer; then consume the first pass-aware P253
+consequence with complete retention. If no supported producer route exists,
+close partial at that exact predicate. No C389 proof-tail revision, new save
+schema, generalized travel, detached consumer, P55/Vega/Konal, quest/Diary
+installation, commerce or speculative optimization. User assistance is not
+required.
+
+Review:`reviews/review-RE-C389-r5.md`; closure:
+`reviews/archive/RE-C389/closure.json`; final archives:
+`reviews/archive/RE-C389/task-plan-r5.md`,
+`reviews/archive/RE-C389/iteration-reports-r5.md`. Default verifies
+`reviews/transitions/RE-C389-to-RE-C390.json`, aligns STATE and activates the
+successor, then dispatches and acknowledges one C389 reporter using
+`reviews/archive/RE-C389/reporter-inputs.json` before begin2396.
+
+
 # 2026-11-28 — RE-C388 final r1 CLOSED COMPLETED; RE-C389 r1/G4/N3 selected
 
 Cycle baseline2385; final review baseline2385. All three canonical partial
