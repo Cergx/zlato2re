@@ -2,18 +2,21 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C381 r3/G3/N1 — завершение ordinary inventory/item acceptance:**
-C381 остаётся открытым на4/10; starts/reports2355–2358 сохранены как partial.
-Обычные terminal children уже показали обе post-8390 награды532=2, packaged
-technical name/name/weight/provenance, отказ при открытой странице, dismiss и
-пассивный reopen без повторного grant в выбранных полях. Start2359 должен
-сначала доказать четыре one-shot source fault/identical retry случаи, затем
-сохранить PID/argv/command/output/source artifacts и точные declared-state
-joins для отказов/dismiss/reopen. Schema26, Save/Load, production Tk и native
+**RE-C381 закрыт PARTIAL на5/10; RE-C382 r1/G4/N3 выбран:**
+Оба post-8390 reward-потока остаются принятыми в ordinary terminal:532=2,
+packaged name/weight/provenance, отказ открытой страницы, dismiss и пассивный
+reopen. Доказан один branch7634 inventory printer-fault с identical retry.
+Четыре catalog-reader случая, packaged description, полные state/artifact joins
+и graphical/native parity остаются отсутствующими; этот proof-хвост не
+переименовывается в новый цикл.
+
+RE-C382 играет ещё не выполненный P251 reply12873 из earned paid2 и доводит
+его до первого source-backed последствия через ordinary terminal. Schema26,
+Save/Load, production Tk, Vega/Konal travel, quest install, commerce и native
 parity остаются отложенными.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 
 - STOP/mode/ownership/роли неизменны; STOP снимает только оператор.
-- **UA-C023-ATTACH — отложено, необязательно.** PID не разрешает ввод.
-- **UA-OMO-VERSION — выполнено.** OmO4.14.1 сохранена.
+- **UA-C023-ATTACH — отложено, необязательно.**
+- **UA-OMO-VERSION — выполнено.**
