@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C401","revision":2,"review_baseline":2423,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C401","revision":3,"review_baseline":2424,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -30,4 +30,15 @@ RE-C401 start 2423: reached exit refusal and same-control retry.
 - No adoption, Player object/position unchanged, committed 3.0 unchanged.
 - Restored read; same button adopted L3_1 entry (194,64,3), non-null Player, valid step.
 - Tests: c395 1 OK13.571s; OS child 1 OK23.508s. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2424, "iteration_id": "Iteration2424", "cycle_id": "RE-C401", "started_utc": "2026-11-28T22:17:11.672788+00:00"} -->
+
+<!-- re-report {"iteration": 2424, "iteration_id": "Iteration2424", "cycle_id": "RE-C401", "outcome": "partial", "body_sha256": "750f89f6acd594d17b8c1e0efbd79688d8350a341d81534b1059f439893c82f4"} -->
+RE-C401 r2 start 2424: repaired the reviewer's two defects.
+
+- Adoption now clears stale placed_view/error/l32_reentry_context; committed 3.0 remains.
+- Injected OSError at the actual levels\lvl\l3_1.lvl Pak.read produced a named pre-mutation refusal.
+- Scene, Player object/position, observer count and committed state stayed unchanged; same widget retry adopted L3_1 (194,64,3) with movable Player.
+- Tests: c395 1 OK14.361s; OS child 1 OK23.641s; validator 0. PORT_ONLY.
 <!-- /re-report -->
