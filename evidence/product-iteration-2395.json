@@ -1,0 +1,12 @@
+{
+  "iteration": 2395,
+  "cycle_id": "RE-C389",
+  "revision": 5,
+  "recorded_utc": "2026-11-28T16:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2395},
+  "status": "ALL_P252_EMITTED_OFFERS_PLAYED_NO_PASS",
+  "outcome": "partial",
+  "observation": "Played both emitted offers on P252 page14529 in distinct ordinary paid2 CLI children: reply14530 reached14531 [12852] then closed; reply12933 directly closed committing Sekretarsha_povtor=1. Both reopenings emit14532 [13113], never14512/14522/14524, and no QST_1_0_78 pass appears. Stage40/pass writers remain source-bound but unearned; no state seeded.",
+  "verification": "python -m unittest tests.test_c389_pass_producer -v: 1 test OK in 15.064s.",
+  "limits": ["PORT_ONLY; exact missing predicate is an emitted live route to LastAnswer14522/14512. No pass or P253 audience consequence."]
+}

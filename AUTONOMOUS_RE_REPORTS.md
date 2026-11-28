@@ -57,3 +57,7 @@ RE-C389 r4 final start bound the P252 LastAnswer14522/14524 chain to D_SAY14512 
 <!-- /re-report -->
 
 <!-- re-start {"iteration": 2395, "iteration_id": "Iteration2395", "cycle_id": "RE-C389", "started_utc": "2026-11-28T16:17:18.021436+00:00"} -->
+
+<!-- re-report {"iteration": 2395, "iteration_id": "Iteration2395", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "82257ee6d2be90974f8b66db5a7ddf2dfb2abe404ab8bf600ca1204b0aab8369"} -->
+RE-C389 r5 played both emitted P252 offers in distinct ordinary paid2 CLI children. Reply14530 reached14531 [12852] and closed; reply12933 closed committing Sekretarsha_povtor=1. Both reopenings emit14532 [13113]; no pass or P253 consequence, no seeded state. One test OK in 15.064s. Review requested. PORT_ONLY.
+<!-- /re-report -->

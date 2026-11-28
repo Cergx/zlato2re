@@ -87,8 +87,26 @@ class TestC389PassProducer(unittest.TestCase):
             with open(os.path.join(out_dir, label + '.log'), 'w',
                       encoding='utf-8', newline='') as stream:
                 stream.write(text)
+        branch_commands = ['travel l10_2 tg_exit_L10_2.scr',
+                           'exit-select tg_exit_L10_2_1.scr 426 472',
+                           'go L10_2_1.P252_Canceler', 'open', 'choose 1',
+                           'choose 1', 'open', 'quit']
+        branch = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', os.path.join(ROOT, PAID)],
+            cwd=ROOT, input='\n'.join(branch_commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        self.assertEqual(branch.returncode, 0, branch.stderr)
+        self.assertIn('Page 14531 (L10_2_1.P252_Canceler)', branch.stdout)
+        self.assertIn('Closed without a page (closed_without_page); '
+                      'the shared delivery is retired.', branch.stdout)
+        self.assertIn('Page 14532 (L10_2_1.P252_Canceler)', branch.stdout)
+        self.assertNotIn('QST_1_0_78', branch.stdout)
         manifest = {
             'commands': commands,
+            'branch_commands': branch_commands,
+            'branch_stdout_sha256': hashlib.sha256(
+                branch.stdout.encode('utf-8')).hexdigest(),
             'packaged': {
                 P252: hashlib.sha256(scripts.read(P252)).hexdigest(),
                 D551: hashlib.sha256(scripts.read(D551)).hexdigest(),
