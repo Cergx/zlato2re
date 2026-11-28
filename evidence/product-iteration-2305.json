@@ -1,0 +1,11 @@
+{
+  "iteration": 2305,
+  "cycle_id": "RE-C371",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T01:18:00Z",
+  "state_integrity": {"recorded_at_iteration": 2305},
+  "status": "RESEARCH_ONLY_NATIVE_BASELINE",
+  "outcome": "partial",
+  "observation": "Reconciled the existing native-save provenance baseline: disposable slot0 baseline SHA 6c838fdb…d3438 unchanged; pinned post-close fixtures 2005 SHA 297f9fd8…d784 and 2006 SHA 6254d1d5…a6b, weekday-zero headers accepted through configured_save_slots capture_point='post-close'. tests.test_save_capture_source: 6 tests OK in 0.423s. No native process launched and no desktop input sent; a fresh operator-away/foreground/idle gate is required before an earned native Save/Load round trip.",
+  "limits": ["No new native save, no L1_3 round trip, no port integration; PORT_ONLY research."]
+}
