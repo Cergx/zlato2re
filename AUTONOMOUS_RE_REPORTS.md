@@ -12,3 +12,9 @@ C372 closure/review: `reviews/archive/RE-C372/closure.json`, `reviews/review-RE-
 <!-- re-report {"iteration": 2320, "iteration_id": "Iteration2320", "cycle_id": "RE-C373", "outcome": "partial", "body_sha256": "f2237b8e96b82470a8c6ff850239018cc24660e93b9ee96c1367a21b7a55115e"} -->
 RE-C373 r1 added rollback around post-install Journey panel publication in replay/input_play.py::prepare_journey_panel: snapshots markers, selectors, label, status and audio state, restores them on callback refusal, and defers reply-frame publication until callbacks succeed. py_compile passed; tests.test_tk_journey_panel ran 63 tests with 8 pre-existing harness errors (Toplevel.test_hooks) and 53 skips, so no rollback assertion or same-button retry was proven. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2321, "iteration_id": "Iteration2321", "cycle_id": "RE-C373", "started_utc": "2026-11-28T04:29:48.203742+00:00"} -->
+
+<!-- re-report {"iteration": 2321, "iteration_id": "Iteration2321", "cycle_id": "RE-C373", "outcome": "partial", "body_sha256": "96ef4976161e072cfc57370ef04dabdaad49da089e56f43aa6f957d58f39d4fb"} -->
+RE-C373 r2 re-read the updated schema25 checkpoint skill. Its held-refusal/retry recipe requires an in-process receiver with named diagnostics; static wiring and py_compile are explicitly insufficient. The new panel rollback was reviewed but no callback-refusal injection, preservation assertion, same-button retry or window-free child proof was produced. PORT_ONLY.
+<!-- /re-report -->

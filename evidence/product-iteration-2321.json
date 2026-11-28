@@ -1,0 +1,11 @@
+{
+  "iteration": 2321,
+  "cycle_id": "RE-C373",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T04:34:00Z",
+  "state_integrity": {"recorded_at_iteration": 2321},
+  "status": "ROLLBACK_STATIC_REVIEW_ONLY",
+  "outcome": "partial",
+  "observation": "Re-read updated zlato2re-commander-close-checkpoint-codec skill; its deterministic held-refusal/retry recipe uses an in-process session receiver and named diagnostics, while static wiring/py_compile is explicitly not graphical acceptance. The newly added prepare_journey_panel rollback was reviewed against that boundary: no injected post-install callback refusal, no model/panel/file preservation assertion, no same-button retry, and no distinct window-free child were produced in this start.",
+  "limits": ["PORT_ONLY; no consumer proof or optimization measurement."]
+}
