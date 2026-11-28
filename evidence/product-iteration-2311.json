@@ -1,0 +1,14 @@
+{
+  "iteration": 2311,
+  "cycle_id": "RE-C371",
+  "revision": 3,
+  "recorded_utc": "2026-11-28T02:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2311},
+  "status": "IMPLEMENTED_PHASE_CORRECTION",
+  "outcome": "partial",
+  "implementation": {
+    "product": "Corrected read_native_l1_3_state: Kotar_povtor=1.0 now reports closed_initial (not repeat); L1_Svetlograd_s1_MainQuest is a required declared variable and repeat_supported is reported separately. Validation still publishes no session.",
+    "tests": "tests.test_native_l1_3_admission + tests.test_kotar_terminal_checkpoint: 50 tests OK in 51.276s."
+  },
+  "limits": ["Playable native-fixture session and authored repeat continuation still unimplemented; native round trip unmet. PORT_ONLY."]
+}

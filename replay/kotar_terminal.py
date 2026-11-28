@@ -45,6 +45,7 @@ _NATIVE_L1_3_VARIABLES = (
     'L1_Svetlograd_n1_GetWeapon',
     'Kotar_povtor',
     'L23_IvlisHome_HelpIvlis',
+    'L1_Svetlograd_s1_MainQuest',
 )
 
 
@@ -74,9 +75,10 @@ def read_native_l1_3_state(path, expected_sha256=None):
                          % ', '.join(missing))
     life = save_reader.load_hero_root_state(world).current_life
     wallet = save_reader.load_hero_wallet(world)
-    phase = 'closed_repeat' if declared['Kotar_povtor'][0] == 1.0 else None
-    if phase is None:
-        raise ValueError('native save phase is not the supported post-close repeat')
+    if declared['Kotar_povtor'][0] != 1.0:
+        raise ValueError('native save lacks the supported Kotar closed-initial phase')
+    phase = 'closed_initial'
+    repeat_supported = declared['L1_Svetlograd_s1_MainQuest'][0] == 1.0
     return {
         'sha256': digest,
         'header': header,
@@ -86,6 +88,7 @@ def read_native_l1_3_state(path, expected_sha256=None):
         'life': life,
         'wallet': wallet,
         'phase': phase,
+        'repeat_supported': repeat_supported,
         'omitted': ('actor position', 'clock', 'dialogue page', 'RNG',
                     'world state', 'all unlisted saved variables'),
     }

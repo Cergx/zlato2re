@@ -36,7 +36,8 @@ class TestNativeL13Admission(unittest.TestCase):
         state = read_native_l1_3_state(FIXTURE, expected_sha256=DIGEST)
         self.assertEqual(state['sha256'], DIGEST)
         self.assertEqual(state['area_key'], 'l1_3')
-        self.assertEqual(state['phase'], 'closed_repeat')
+        self.assertEqual(state['phase'], 'closed_initial')
+        self.assertTrue(state['repeat_supported'])
         self.assertEqual(state['script_state']['Kotar_povtor'], 1.0)
         self.assertEqual([item.amount for item in state['wallet'].items],
                          [1000, 1])
