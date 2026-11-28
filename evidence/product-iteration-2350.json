@@ -1,0 +1,11 @@
+{
+  "iteration": 2350,
+  "cycle_id": "RE-C380",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T08:02:00Z",
+  "state_integrity": {"recorded_at_iteration": 2350},
+  "status": "CLOSED_STATE_SAVE_BLOCKER_REPRODUCED",
+  "outcome": "partial",
+  "observation": "After earning either post-8390 branch (7634->10433, 7635->7648), walk_save_commander_close_position refuses with 'cannot save while a page is open; dismiss it first'. Following the offered next replies (7637/7638) leaves pages 7640/7641 open, so schema25 cannot capture the closed branch state through ordinary Save. No schema26 codec was added.",
+  "limits": ["PORT_ONLY; schema26 needed to carry open-page closed branch state."]
+}

@@ -27,3 +27,9 @@ RE-C380 r2 re-read the updated schema25 skill and earned both closed post-8390 s
 <!-- re-report {"iteration": 2349, "iteration_id": "Iteration2349", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "4e1d0154cc359ba66e8036c02c7c1c28b20ace8ea4d64b2dfaac936da68d16e2"} -->
 RE-C380 final interval located the schema26 insertion anchor and earned both closed post-8390 states in-process with profile, walker, committed and page evidence. No schema26 codec, Save, fresh or held resume and no no-regrant proof. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2350, "iteration_id": "Iteration2350", "cycle_id": "RE-C380", "started_utc": "2026-11-28T07:57:57.530465+00:00"} -->
+
+<!-- re-report {"iteration": 2350, "iteration_id": "Iteration2350", "cycle_id": "RE-C380", "outcome": "partial", "body_sha256": "2732f3ad857a6bb3e9e89c8d7684457577a9da760fbcfcbc7ad6e0a2e48997e5"} -->
+RE-C380 r2 reproduced the schema25 Save blocker: after either post-8390 branch, walk_save_commander_close_position refuses because a page is open; offered next replies leave pages 7640/7641 open. Schema26 must carry the open-page closed branch state. PORT_ONLY.
+<!-- /re-report -->
