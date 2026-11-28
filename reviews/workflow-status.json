@@ -100,5 +100,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C370",
+    "reason": "C370 N=4 interval: complete schema25 provenance/refusals and deterministic held retry proven; graphical Save/Load not wired. Decision requested.",
+    "agent_id": null
+  }
 }
