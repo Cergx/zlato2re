@@ -1,0 +1,12 @@
+{
+  "iteration": 2394,
+  "cycle_id": "RE-C389",
+  "revision": 4,
+  "recorded_utc": "2026-11-28T16:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2394},
+  "status": "P252_PASS_BRANCH_UNEMITTED",
+  "outcome": "partial",
+  "observation": "Parsed the P252 branch to page14512: LastAnswer14522 and14524 tag50 chain leads to D_SAY14512, after which tag50 nodes808/837 bind GetAmulet40 and QST_1_0_78 writes. The ordinary paid2 emitted path reached14529 [14530,12933], closed with Sekretarsha_povtor=1, reopened14532 [13113], and never emitted14522/14524/14512. No state was seeded; no pass or P253 pass-aware consequence claimed.",
+  "verification": "Packaged CScript node parse with controls; previously verified focused test tests.test_c389_pass_producer 1 test OK4.066s.",
+  "limits": ["PORT_ONLY; first missing predicate is the ordinary emitted route to LastAnswer14522/14512."]
+}

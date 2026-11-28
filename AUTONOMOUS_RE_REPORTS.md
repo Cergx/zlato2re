@@ -47,3 +47,9 @@ RE-C389 r3 found no packaged CScript writer for GetAmulet stage40; the only ordi
 <!-- re-report {"iteration": 2393, "iteration_id": "Iteration2393", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "2bcd410bc962cf179f3a7718451091003b0a20d7891f9d19e39ffe4963cd7a82"} -->
 RE-C389 r4 played the live P252 emitted replies from the ordinary paid2 child: page14529 [14530,12933], reply12933 committed Sekretarsha_povtor=1, reopen emitted page14532 [13113]. No pass appeared and no state was seeded. One test OK in 4.066s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2394, "iteration_id": "Iteration2394", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:55:02.455996+00:00"} -->
+
+<!-- re-report {"iteration": 2394, "iteration_id": "Iteration2394", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "4078854ea84221174588d7a3980050e68867cd1d2d55d1bd223a4c63c6b6af12"} -->
+RE-C389 r4 final start bound the P252 LastAnswer14522/14524 chain to D_SAY14512 and the GetAmulet40/pass writes. The ordinary paid2 emitted path did not reach that chain; it closed Sekretarsha_povtor=1 and reopened page14532. No pass seeded or earned. Review requested. PORT_ONLY.
+<!-- /re-report -->
