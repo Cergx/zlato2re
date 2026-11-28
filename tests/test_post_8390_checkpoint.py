@@ -162,7 +162,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
                                  (2454, 1186))
 
         held = run(PAID_PATH, ROUTE + [
-            'choose 1', 'dismiss', 'load ' + paths[7635], 'inspect', 'quit'])
+            'choose 1', 'dismiss', 'load ' + paths[7634], 'inspect', 'quit'])
         self.assertEqual(held.returncode, 0, held.stderr)
         self.assertNotIn('Refused:', held.stdout)
         held_rows = [json_module.loads(line[line.index('{"identity"'):])
@@ -175,9 +175,12 @@ class TestPost8390Checkpoint(unittest.TestCase):
             [(812, 995), (532, 2)])
         self.assertEqual(restored['committed_overrides'],
                          pc.COMMANDER_COMMITTED)
-        for branch in pc.POST_8390_BRANCHES:
+        for branch, expected in (
+                (7634, 'f7b9e3f26875fd2f561037e813a33f6b0ba71e98f75791aefa0f35e914720e37'),
+                (7635, '0bc40dedbd4dc7348fe4b1281fc3031c791cd7e955dc1261d51a49660baa3f94')):
             with open(paths[branch], 'rb') as stream:
-                self.assertTrue(hashlib.sha256(stream.read()).hexdigest())
+                self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                                 expected)
 
     def test_c384_document_mutations_refuse_and_valid_document_survives(self):
         import copy
@@ -212,6 +215,69 @@ class TestPost8390Checkpoint(unittest.TestCase):
         self.assertEqual(pc.decode_post_8390_checkpoint(
             payload, 7634, identity, blobs, session.session_values(),
             session.owner_evaluation_digest(), items, sdb)[0], 7634)
+
+
+    def test_c384_r2_held_wrong_branch_refusal_and_valid_retry(self):
+        import hashlib
+        import json as json_module
+        import os
+        import subprocess
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2369-c384')
+        os.makedirs(out_dir, exist_ok=True)
+        valid = os.path.join(ROOT, 'runs', 'iteration2367-c384',
+                             'branch7634.journey')
+        other = os.path.join(ROOT, 'runs', 'iteration2367-c384',
+                             'branch7635.journey')
+        with open(valid, 'rb') as stream:
+            valid_hash = hashlib.sha256(stream.read()).hexdigest()
+        with open(other, 'rb') as stream:
+            other_hash = hashlib.sha256(stream.read()).hexdigest()
+        commands = ROUTE + [
+            'choose 1', 'dismiss', 'load ' + other, 'inspect',
+            'load ' + valid, 'inspect', 'quit']
+        run = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+             '--resume-checkpoint', PAID_PATH],
+            cwd=ROOT, input='\n'.join(commands) + '\n',
+            capture_output=True, text=True, timeout=300)
+        with open(os.path.join(out_dir, 'held-wrong-branch.stdout.log'), 'w',
+                  encoding='utf-8', newline='') as stream:
+            stream.write(run.stdout)
+        with open(os.path.join(out_dir, 'held-wrong-branch.stderr.log'), 'w',
+                  encoding='utf-8', newline='') as stream:
+            stream.write(run.stderr)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn(
+            'Refused: post-8390 checkpoint refused: post-8390 branch is not '
+            'the expected earned reward', run.stdout)
+        rows = [json_module.loads(line[line.index('{"identity"'):])
+                for line in run.stdout.splitlines()
+                if '{"identity"' in line]
+        self.assertEqual(len(rows), 2)
+
+        def declared(row):
+            return {
+                'walker': (row['walker']['x'], row['walker']['y']),
+                'committed': row['committed_overrides'],
+                'owner': [(item['item_reference'], item['amount'])
+                          for item in row['current_owner']['items']],
+                'requests': row['quest_requests'],
+                'page': row['page'],
+            }
+
+        self.assertEqual(declared(rows[0]), declared(rows[1]))
+        self.assertEqual(declared(rows[0])['walker'], (2454, 1186))
+        self.assertEqual(declared(rows[0])['committed'], pc.COMMANDER_COMMITTED)
+        self.assertEqual(declared(rows[0])['owner'], [(812, 995), (532, 2)])
+        self.assertEqual(declared(rows[0])['page'], None)
+        with open(valid, 'rb') as stream:
+            self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                             valid_hash)
+        with open(other, 'rb') as stream:
+            self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                             other_hash)
+
 
 if __name__ == '__main__':
     unittest.main()

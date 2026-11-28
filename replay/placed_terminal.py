@@ -2855,10 +2855,14 @@ class PlacedTerminalSession(PlacedSession):
                 'boundary nor a fresh capital launch')
         items, sdb = self._owner_paks()
         blobs = self.commander_reward_resource_blobs(identity)
+        expected_branch = (
+            self.last_reply if at_capital
+            and self.last_reply in placed_checkpoint.POST_8390_BRANCHES
+            else stored['branch'])
         try:
             (branch, committed, owner, script_owners, requests, walker,
              stored_origin) = placed_checkpoint.decode_post_8390_checkpoint(
-                payload, stored['branch'], identity, blobs,
+                payload, expected_branch, identity, blobs,
                 self.session_values(), self.owner_evaluation_digest(),
                 items, sdb)
         except placed_checkpoint.PlacedCheckpointError as exc:

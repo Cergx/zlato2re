@@ -94,5 +94,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C384",
+    "reason": "RE-C384 r2 N1 complete: held expected-branch consumer defect repaired and ordinary refusal/retry proven. Decision requested.",
+    "agent_id": null
+  }
 }

@@ -30,3 +30,9 @@ RE-C384 r1 wired schema26 into ordinary Save/Load/startup. Both post-8390 branch
 <!-- re-report {"iteration": 2368, "iteration_id": "Iteration2368", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "4e63a88a22acbbb33d655286b73cc521715288fd993f0da7e868f18ad9574254"} -->
 RE-C384 r1 at N3: schema26 codec and ordinary Save/held+fresh resume for both closed post-8390 branches, no-regrant passive reopen, and four mutation refusals proven PORT_ONLY. Expected-branch guard repaired a reached defect. Affected tests (post-8390, commander close, post-audience) 16 OK in 124.319s. Review due.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2369, "iteration_id": "Iteration2369", "cycle_id": "RE-C384", "started_utc": "2026-11-28T10:32:46.809165+00:00"} -->
+
+<!-- re-report {"iteration": 2369, "iteration_id": "Iteration2369", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "a30391182a5f9fd7c59650a7bbe818808656477c4de91cd4bf47123c6d2c03c0"} -->
+RE-C384 r2 bound held ordinary Load's expected branch to the live earned branch; fresh startup still accepts the stored branch. Wrong-branch Load refused with complete declared state and file preservation, and the same-child valid retry succeeded. Retained child stdout/stderr and pinned checkpoint hashes; four tests OK in 42.597s. PORT_ONLY.
+<!-- /re-report -->

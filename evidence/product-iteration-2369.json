@@ -1,0 +1,12 @@
+{
+  "iteration": 2369,
+  "cycle_id": "RE-C384",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T10:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2369},
+  "status": "HELD_EXPECTED_BRANCH_PROVEN",
+  "outcome": "partial",
+  "observation": "Held ordinary Load now binds expected_branch to the live earned branch (last_reply 7634/7635) while fresh startup accepts the stored branch. An ordinary child earned branch7634, attempted to load branch7635, received 'post-8390 branch is not the expected earned reward', preserved declared walker/committed/owner/requests/page state, then loaded valid branch7634 successfully. Both checkpoint files stayed byte-identical with pinned hashes f7b9e3f2... and 0bc40ded...; retained stdout SHA 1a1b08bf4a835337e69a604296e963f0630c77f806cb8a485676ffa4b12844d0, stderr SHA e3b0c442... (empty). Replaced the tautological hash assertion with pinned digests.",
+  "verification": "python -m unittest tests.test_post_8390_checkpoint: 4 tests OK in 42.597s.",
+  "limits": ["PORT_ONLY; graphical/native parity remains out of scope."]
+}
