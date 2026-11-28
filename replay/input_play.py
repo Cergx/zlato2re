@@ -4943,6 +4943,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
             refresh()
             return
+        previous_view = state.get('placed_view')
         state_overrides = None
         if area == 'l3_2':
             committed = state.get('committed_overrides') or {}
@@ -4975,7 +4976,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 level_person_names(levels_pak),
                 session_inputs=session_inputs)
         except (DialogueEntryError, KeyError) as exc:
-            state['placed_view'] = None
+            state['placed_view'] = previous_view
             state['placed_error'] = str(exc)
             set_port_status('placed dialogue: %s' % exc)
             refresh()

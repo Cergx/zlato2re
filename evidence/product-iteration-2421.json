@@ -1,0 +1,17 @@
+{
+  "iteration": 2421,
+  "cycle_id": "RE-C400",
+  "recorded_utc": "2026-11-28T21:58:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 2421
+  },
+  "status": "C400_PAGE_PRESERVING_CONTINUOUS_CHILD",
+  "outcome": "partial",
+  "observation": "open_placed_here now retains the previously published placed view when configured current-area inputs raise DialogueEntryError; only the error/status changes. The same production mainloop route now performs approach, page16871, injected missing-input refusal with the page object preserved, same-action valid retry, reply2803 commit 3.0, and ordinary re-entry close 3.0->4.0. A distinct background-safe OS child reran the route and retains PID/argv/actions/streams and paired hashes.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK11.912s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK21.995s.",
+  "limits": [
+    "PORT_ONLY mocked-mainloop acceptance; no native launch, focus or pointer parity.",
+    "The continuous route is one production mainloop, but the OS child also runs independent fault modules for boundary coverage.",
+    "Native T38 provider and controlled-Client Player join remain parked."
+  ]
+}

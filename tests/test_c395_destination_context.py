@@ -16,6 +16,7 @@ class TestC395DestinationContext(unittest.TestCase):
     @unittest.skipUnless(GATE, 'requires ZLATO2RE_TK_UI=1')
     def test_c395_installed_context_observes_destination_scene(self):
         import tkinter
+        import dialogue_entry
         import input_play
 
         case = self
@@ -76,6 +77,18 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual(view['person_id'], 'L3_2.P344_Marvian_Podstrekatel')
             case.assertEqual(view['phrase_key'], 16871)
             case.assertEqual(view['reply_keys'], [2803])
+            published = controls['state']['placed_view']
+            with mock.patch.object(
+                    dialogue_entry, 'configured_area_save_inputs',
+                    side_effect=dialogue_entry.DialogueEntryError(
+                        'injected missing input after page')):
+                controls['placed']()
+            case.assertIs(controls['state']['placed_view'], published)
+            case.assertIn('injected missing input after page',
+                          controls['state']['placed_error'])
+            controls['placed']()
+            case.assertEqual(controls['state']['placed_view']['phrase_key'],
+                             16871)
             case.assertTrue(controls['reply'](1))
             closed = controls['state']['placed_view']
             case.assertEqual(closed['kind'], 'placed_close')

@@ -93,6 +93,15 @@ class TestC398FaultProvenance(unittest.TestCase):
             view = controls['state']['placed_view']
             case.assertEqual(view['phrase_key'], 16871)
             events.append(('valid_page_retry', snap()))
+            page_before = snap()
+            with mock.patch.object(dialogue_entry, 'configured_area_save_inputs',
+                                   side_effect=dialogue_entry.DialogueEntryError(
+                                       'injected missing input after page')):
+                controls['placed']()
+            case.assertEqual(snap(), page_before)
+            case.assertIn('injected missing input after page',
+                          controls['state']['placed_error'])
+            events.append(('published_page_preserved_on_refusal', snap()))
             case.assertTrue(controls['reply'](1))
             case.assertEqual(controls['state']['placed_view']['kind'],
                              'placed_close')

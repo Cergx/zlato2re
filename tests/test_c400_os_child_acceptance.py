@@ -57,7 +57,9 @@ class TestC400OSChild(unittest.TestCase):
                                    'commit_podstrekatel_3',
                                    'ordinary_reentry_close_3_to_4',
                                    'stale_scene_refusal',
-                                   'missing_input_refusal', 'valid_retries'],
+                                   'missing_input_refusal',
+                                   'page_preserved_on_missing_input',
+                                   'valid_retries'],
                        'stdout': stdout, 'stderr': stderr,
                        'hashes_before': before, 'hashes_after': after,
                        'claim': 'PORT_ONLY mocked-mainloop OS child; '
