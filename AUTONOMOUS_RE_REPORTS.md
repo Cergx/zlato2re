@@ -1,9 +1,9 @@
-<!-- re-reports {"cycle_id":"RE-C384","revision":4,"review_baseline":2370,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C384","revision":5,"review_baseline":2371,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C384 r4/G5/N1 — repair complete ordinary preservation assertions and artifacts.
-Baseline2365; review baseline2370; next2371; review by2371. Starts/reports2366–2370 preserved.
+RE-C384 r5/G5/N1 — complete per-refusal full-row assertions and source artifacts.
+Baseline2365; review baseline2371; next2372; review by2372. Starts/reports2366–2371 preserved.
 RE-C383 final r1 is CLOSED PARTIAL at3/10; all three canonical partial
 starts/reports2363–2365 remain preserved in
 `reviews/archive/RE-C383/iteration-reports-r1.md`.

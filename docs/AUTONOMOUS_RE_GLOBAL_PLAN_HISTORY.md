@@ -1,3 +1,50 @@
+# 2026-11-28 — RE-C384 r4 superseded; r5/N1 refusal-pair acceptance repair
+
+Cycle baseline2365; review baseline2371. All six canonical partial
+starts/reports2366–2371 are preserved (final interval2371,1/1; cycle6/10).
+No failed, interrupted or unfinished start remains. The four unused ceiling
+starts do not transfer. This is a same-cycle revision, not a close: no reporter,
+report reset or cycle rename.
+
+Schema26 ordinary paid2 Save, fresh/held happy-path resume, passive Commander
+no-regrant reopen, held expected-branch binding and four ordinary mutation
+refusals remain accepted PORT_ONLY. Mechanical comparison of the retained2371
+manifest shows complete rows0–3 equal. A real `walk 1 0` moves the live walker
+from `(2454,1186)` to `(2466,1186)`; valid same-branch Load restores
+`(2454,1186)`. Five focused tests passed in48.065s as recorded.
+
+The declared r4 acceptance is still incomplete. The test asserts full equality
+only among refusal rows1–3, not complete pre-refusal row0 versus row1, and its
+baseline/restored join projects twelve fields. The separate wrong-branch ordinary
+test still projects five fields. The r4 command list lacks a fresh `inspect`
+immediately before every `load`. Its manifest has pre/post mutant digests but
+only one valid digest, and `source_sha256` contains paid2/P251/Commander resource
+pins rather than product/test code hashes. Raw rows are equal, but unasserted
+per-refusal pairs and omitted artifact fields do not meet the plan. Canonical
+report/evidence/finish-body bytes are preserved and narrowed by
+`reviews/review-RE-C384-r4.md`.
+
+RE-C384 r5/G5/N1 (baseline2365, review baseline2371,next2372,review by2372)
+issues all four mutants in one ordinary child with immediate complete pre/post
+rows, retains before/after valid and mutant digests plus product/test/resource
+source hashes, and compares the complete restored row with an explicit
+document-derived projection. Product code changes require a concrete reached
+defect. Reuse the accepted codec, route and readers; rerun only the post-8390
+checkpoint test after the final edit.
+
+No production Tk/graphical writer, OS pointer, foreground/capture, native
+parity, open-page/generalized save, new route planner, P55/C362/Vega reopening,
+installed quest/Diary, commerce or optimization is authorized. Optimization
+is UNMEASURED. User assistance is not required. G5 and the whole project remain
+PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C384-r4.md`; r4 archives:
+`reviews/archive/RE-C384/task-plan-r4.md`,
+`reviews/archive/RE-C384/iteration-reports-r4.md`,
+`reviews/archive/RE-C384/revision-r4-to-r5.json`. Default verifies
+`reviews/transitions/RE-C384-r4-to-r5.json`, aligns STATE, then applies `revise`.
+
+
 # 2026-11-28 — RE-C384 r3 superseded; r4/N1 ordinary acceptance repair
 
 Cycle baseline2365; review baseline2370. All five canonical partial

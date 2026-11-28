@@ -1,15 +1,16 @@
 # Действия пользователя
 Сейчас помощь пользователя не требуется.
 
-**RE-C384 r4/G5/N1, цикл открыт, 5/10; r3 заменён ревизией:**
+**RE-C384 r5/G5/N1, цикл открыт, 6/10; r4 заменён ревизией:**
 Schema26, обычный paid2 Save, fresh/held happy-path resume, пассивное открытие
-Commander без повторной награды, held expected-branch guard и четыре обычных
-mutation refusals доказаны PORT_ONLY. R3 восстановил изменённый Commander scalar
-через valid same-branch Load, но его приём остался неполным: сравнение после
-refusal покрывает только пять полей, у mutants нет digest до запуска, live walker
-не менялся, а manifest не содержит PID, stream paths, source hashes и полных
-snapshots. Start2371 исправляет только эти harness/evidence дефекты; product code
-меняется лишь при достигнутом дефекте.
+Commander без повторной награды и четыре обычных mutation refusals доказаны
+PORT_ONLY. В сохранённых строках2371 pre/refusal rows0–3 полностью равны,
+реальный walk меняет `(2454,1186)` на `(2466,1186)`, а valid same-branch Load
+восстанавливает `(2454,1186)`. Приём r4 всё ещё неполон: тест не asserts полное
+равенство row0→row1, отдельный wrong-branch тест сравнивает пять полей, перед
+каждым `load` нет свежего `inspect`, а manifest не содержит post-run valid
+digest и hashes product/test кода. Start2372 исправляет только эти точные
+assertion/artifact дефекты; product code меняется лишь при достигнутом дефекте.
 
 Tk/desktop, native parity, open-page Save, Vega/Konal, commerce и optimization
 остаются отложенными. Сейчас помощь пользователя не требуется.
