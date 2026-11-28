@@ -12,3 +12,9 @@ C373 closure/review: `reviews/archive/RE-C373/closure.json`, `reviews/review-RE-
 <!-- re-report {"iteration": 2325, "iteration_id": "Iteration2325", "cycle_id": "RE-C374", "outcome": "partial", "body_sha256": "43ca0745be05bcf0e81bb0cffd9fe45e07d94a7e676ddfeb5330052ce5a215aa"} -->
 RE-C374 r1 located the production journey_marker_click callback and its moving-actor retarget gate and actor-choice restoration path. No distinct window-free Tk child, A→B retarget, B registration refusal/retry, stale-A rejection or P551 5077/568 proof was produced. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2326, "iteration_id": "Iteration2326", "cycle_id": "RE-C374", "started_utc": "2026-11-28T05:16:02.306803+00:00"} -->
+
+<!-- re-report {"iteration": 2326, "iteration_id": "Iteration2326", "cycle_id": "RE-C374", "outcome": "partial", "body_sha256": "9607878cf0f939698d126e04d6865248da9d8c6d05458c8611c0612ca462ea9b"} -->
+RE-C374 r2 confirmed journey_panel['image_label'] is bound to the same image label at input_play.py:8279 and reset at :8317; the moving-actor retarget gate requires a different actor at :7640. No distinct window-free Tk child or A→B/B-retry/stale-A/P551 proof was produced. PORT_ONLY.
+<!-- /re-report -->

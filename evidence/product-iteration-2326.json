@@ -1,0 +1,11 @@
+{
+  "iteration": 2326,
+  "cycle_id": "RE-C374",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T05:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2326},
+  "status": "CALLBACK_BINDING_RESEARCH_ONLY",
+  "outcome": "partial",
+  "observation": "Confirmed journey_panel['image_label'] is populated with the same label widget at input_play.py:8279 and reset to None at :8317; marker click reads it at :7529 and :7608. The moving-actor retarget gate at :7640 requires kind actor and a different person_id or position. No distinct window-free Tk child or A→B/B-retry/stale-A/P551 proof was produced.",
+  "limits": ["PORT_ONLY; no consumer proof or optimization measurement."]
+}
