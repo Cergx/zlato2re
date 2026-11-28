@@ -24,3 +24,9 @@ RE-C373 r2 re-read the updated schema25 checkpoint skill. Its held-refusal/retry
 <!-- re-report {"iteration": 2322, "iteration_id": "Iteration2322", "cycle_id": "RE-C373", "outcome": "partial", "body_sha256": "9fd035f3ea804759475f6385a88f035a8f794bbbe5e0f5fa27f06752028c94f2"} -->
 RE-C373 r1 final interval: snapshot/restore rollback added around post-install Journey panel publication and statically reviewed. No injected callback refusal, preservation assertion, same-button retry or distinct window-free child proof; existing Tk tests report 8 harness errors and 53 skips. PORT_ONLY; review requested.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2323, "iteration_id": "Iteration2323", "cycle_id": "RE-C373", "started_utc": "2026-11-28T04:40:52.960203+00:00"} -->
+
+<!-- re-report {"iteration": 2323, "iteration_id": "Iteration2323", "cycle_id": "RE-C373", "outcome": "partial", "body_sha256": "d2baea0676c08bba91c60b483bc3e8a6e6acfa0b956eed71b960b42f2f9b4deb"} -->
+RE-C373 r2 expanded journey_load refusal preservation: panel marker state, actor/exit rows and choices, audio state, reply-frame widget, window marker metadata and label image are restored alongside the existing session attributes and ground goal. py_compile passed; no production Load journey button, same-button retry or authored continuation was exercised. PORT_ONLY.
+<!-- /re-report -->

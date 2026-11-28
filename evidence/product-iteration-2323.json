@@ -1,0 +1,12 @@
+{
+  "iteration": 2323,
+  "cycle_id": "RE-C373",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T04:46:00Z",
+  "state_integrity": {"recorded_at_iteration": 2323},
+  "status": "LOAD_PANEL_PRESERVATION_EXPANDED",
+  "outcome": "partial",
+  "change": "replay/input_play.py::journey_load now snapshots panel marker state, actor/exit rows and choices, audio state, reply-frame widget, window marker metadata and label image before a checkpoint load; the refusal path restores these alongside the existing session-attribute and ground-goal restoration.",
+  "verification": "python -m py_compile replay/input_play.py passed. No production Load journey button, same-button retry, or authored continuation was exercised.",
+  "limits": ["PORT_ONLY static code change; consumer proof still absent."]
+}

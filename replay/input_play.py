@@ -7908,6 +7908,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         before_goal = journey_panel.get('ground_goal')
         before_window_goal = getattr(journey_panel.get('window'),
                                      'ground_goal', None)
+        panel_keys = ('marker_level', 'markers', 'actor_rows', 'actor_error',
+                      'actor_choice', 'exit_rows', 'exit_error',
+                      'exit_choice', 'audio_view', 'audio_note', 'choices')
+        before_panel = {key: journey_panel.get(key) for key in panel_keys}
+        before_window_markers = getattr(
+            journey_panel.get('window'), 'journey_markers', None)
+        before_window_marker_level = getattr(
+            journey_panel.get('window'), 'journey_marker_level', None)
+        before_window_image_size = getattr(
+            journey_panel.get('window'), 'journey_image_size', None)
+        before_label_image = getattr(journey_panel['label'], 'image', None)
+        for key in ('actor_selector', 'exit_selector'):
+            combo = journey_panel.get(key)
+            if combo is not None:
+                before_panel[key + '_values'] = combo.cget('values')
+                before_panel[key + '_current'] = combo.get()
         try:
             from placed_checkpoint import (FAREWELL_WALK_PROFILE,
                                            GUARDIAN_WALK_PROFILE,
@@ -7987,6 +8003,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         delattr(session, key)
                 else:
                     setattr(session, key, value)
+            journey_panel['window'].journey_markers = before_window_markers
+            journey_panel['window'].journey_marker_level = (
+                before_window_marker_level)
+            journey_panel['window'].journey_image_size = (
+                before_window_image_size)
+            for key in panel_keys:
+                journey_panel[key] = before_panel[key]
+            for key in ('actor_selector', 'exit_selector'):
+                combo = journey_panel.get(key)
+                if combo is not None:
+                    combo.configure(values=before_panel[key + '_values'])
+                    combo.set(before_panel[key + '_current'])
+            journey_panel['label'].configure(image=before_label_image)
+            journey_panel['label'].image = before_label_image
             journey_panel['status'].configure(
                 text='Journey load refused: %s' % exc)
             return
