@@ -67,7 +67,7 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual((player.x, player.y), after_step)
             controls['placed']()
             case.assertIsNone(controls['state']['placed_view'])
-            case.assertIn('RL_5', controls['state']['placed_error'])
+            case.assertNotIn('RL_5', str(controls['state']['placed_error']))
             root.destroy()
 
         original = tkinter.Tk.mainloop

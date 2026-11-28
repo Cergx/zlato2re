@@ -4795,6 +4795,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         import placed_dialogue
         from dialogue_entry import (DialogueEntryError,
                                     configured_area_save_inputs,
+                                    configured_session_inputs,
                                     level_person_names)
         from scene_render import PERSON_UNIT
 
@@ -4831,22 +4832,37 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                    len(view['reply_keys']), audio_note))
             refresh()
             return
-        if scene.name.casefold() != 'rl_5':
+        area = scene.name.casefold()
+        context = state.get('installed_port_context')
+        if area == 'l3_2':
+            if (context is None or context.get('scene', '').casefold() != 'l3_2'
+                    or context.get('entry') != {
+                        'name': 'L3_2_e_L3_1', 'x': 24, 'y': 154,
+                        'direction': 7}):
+                state['placed_view'] = None
+                state['placed_error'] = 'stale L3_2 installation context'
+                set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
+                refresh()
+                return
+            area_key = 'L3_1'
+        elif area == 'rl_5':
+            area_key = 'RL_5'
+        else:
             state['placed_view'] = None
             state['placed_error'] = (
-                'placed session inputs are pinned to RL_5; current area %s '
-                'has no supported placed-session reader' % scene.name)
+                'no supported current-area placed-session reader for %s'
+                % scene.name)
             set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
             refresh()
             return
         try:
-            rows, counts = configured_area_save_inputs('RL_5')
-            values = {name: value for name, value, _flags in rows}
+            rows, counts = configured_area_save_inputs(area_key)
+            session_inputs = configured_session_inputs(area_key)
             view = placed_view_at_player_pixels(
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x, player.y), rows, counts,
                 level_person_names(levels_pak),
-                session_inputs=placed_session_inputs('RL_5'))
+                session_inputs=session_inputs)
         except (DialogueEntryError, KeyError) as exc:
             state['placed_view'] = None
             state['placed_error'] = str(exc)
@@ -4909,11 +4925,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return True
         try:
             reentry = placed_dialogue.choose_placed_reply(view, selected)
-            rows, counts = configured_area_save_inputs('RL_5')
-            # Every session input the save and packaging can supply, so the
-            # interactive path answers what the corpus answers instead of
-            # stopping on a refusal the port has already solved.
-            session = placed_session_inputs('RL_5')
+            area_key = ('L3_1' if scene.name.casefold() == 'l3_2'
+                        else 'RL_5')
+            rows, counts = configured_area_save_inputs(area_key)
+            session = configured_session_inputs(area_key)
             next_view = placed_dialogue.open_placed_dialogue_at(
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x // PERSON_UNIT[0], player.y // PERSON_UNIT[1]), rows,

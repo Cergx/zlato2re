@@ -29,3 +29,9 @@ C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
 <!-- re-report {"iteration": 2409, "iteration_id": "Iteration2409", "cycle_id": "RE-C396", "outcome": "partial", "body_sha256": "45a8b0262c87b5572d3c5b035b48493d2518fdd2d18848b5027a2585b3fca39c"} -->
 RE-C396 r1 bound one source-backed current-area L3_2 producer from configured slot3: p344 at (110,85), member eae7ae76..., page16871 reply2803 and exact text. No L3_2 save exists and no RL_5 input was used. 1 test OK1.259s. PORT_ONLY; production caller remains.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2410, "iteration_id": "Iteration2410", "cycle_id": "RE-C396", "started_utc": "2026-11-28T18:56:04.707301+00:00"} -->
+
+<!-- re-report {"iteration": 2410, "iteration_id": "Iteration2410", "cycle_id": "RE-C396", "outcome": "partial", "body_sha256": "eb259739550ea549013bf3a0b2015b785df789f91b43dad66dd4293a0e017078"} -->
+RE-C396 r2 parameterized placed-dialogue open/reply by validated current-area input bundle: exact T38 L3_2 installation admits slot3 inputs, RL_5 keeps its own path, all other contexts refuse before mutation. Stale L3_1 seed/text was not consumed. Widget regression tests passed individually. PORT_ONLY; authored page/reply acceptance remains.
+<!-- /re-report -->
