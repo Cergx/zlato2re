@@ -38,3 +38,9 @@ RE-C387 r3 added packaged dialogue digests, final panel path/selector projection
 <!-- re-report {"iteration": 2381, "iteration_id": "Iteration2381", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "4c15bc9501fd8556f49d0ee67dc7e217ce5a22affaa881f34d1d93c27b065acf"} -->
 RE-C387 r2 repaired the reached no-focus defect: both production root.focus_force() sites now require explicit ZLATO2RE_TK_FOCUS=1, and the child refuses any focus_force call at runtime and binds both guarded sites statically. Added gated update_idletasks and a full panel projection assertion across the scheduling fault, excluding only the expected refusal status. Replaced the no-op child TestCase with a plain wrapper so one behavioral test is counted honestly. One test OK in 37.911s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2382, "iteration_id": "Iteration2382", "cycle_id": "RE-C387", "started_utc": "2026-11-28T13:49:50.500875+00:00"} -->
+
+<!-- re-report {"iteration": 2382, "iteration_id": "Iteration2382", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "e87bce78fd0a9c538d3357056a13c2e65489bc61cc621cd99be6887d28586e6d"} -->
+RE-C387 r2 regression: the existing gated C334 Tk positive control passed in 11.961s after the opt-in focus guard. No product defect reached. N2 budget complete at 5/10; review requested. PORT_ONLY.
+<!-- /re-report -->

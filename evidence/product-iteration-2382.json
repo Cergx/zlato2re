@@ -1,0 +1,12 @@
+{
+  "iteration": 2382,
+  "cycle_id": "RE-C387",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T13:52:00Z",
+  "state_integrity": {"recorded_at_iteration": 2382},
+  "status": "FOCUS_GUARD_REGRESSION_PASS",
+  "outcome": "partial",
+  "observation": "Ran the existing gated Tk positive control after the opt-in focus guard: tests.test_tk_journey_panel.TestTkJourneyPanel.test_zzzzzzzz_c334_l21_2_round_trip passed in 11.961s. No new defect reached from the focus change; C387 no-focus/full-preservation proof remains PORT_ONLY.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_tk_journey_panel.TestTkJourneyPanel.test_zzzzzzzz_c334_l21_2_round_trip: 1 test OK in 11.961s.",
+  "limits": ["PORT_ONLY; no OS pointer, screenshot, native parity or optimization."]
+}
