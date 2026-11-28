@@ -36,3 +36,7 @@ RE-C389 r2 final start bound both P252 tag50 pass-arm guards to GetAmulet==40 an
 <!-- /re-report -->
 
 <!-- re-start {"iteration": 2392, "iteration_id": "Iteration2392", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:33:19.599267+00:00"} -->
+
+<!-- re-report {"iteration": 2392, "iteration_id": "Iteration2392", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "a25a707a22ab352eaeb8b608e29aa11fd38de8cc0b532e3263f18c8b6a6a4529"} -->
+RE-C389 r3 found no packaged CScript writer for GetAmulet stage40; the only ordinary authored write is stage41 via P251 reply13497, with a stage40 prerequisite previously found unreachable. No retained journal carries stage40. No pass was seeded or earned. Honest partial close requested. PORT_ONLY.
+<!-- /re-report -->

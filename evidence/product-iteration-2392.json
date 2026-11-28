@@ -1,0 +1,12 @@
+{
+  "iteration": 2392,
+  "cycle_id": "RE-C389",
+  "revision": 3,
+  "recorded_utc": "2026-11-28T15:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2392},
+  "status": "STAGE40_PRODUCER_ABSENT",
+  "outcome": "partial",
+  "observation": "Searched all packaged CScript tag48 writers for L06_MarvCapital_s1_GetAmulet and found none; the only ordinary authored write is P251 reply13497 -> stage41.0 (evidence2226) with RS_StageEnable(never,never_8) and RS_StageComplete(never,never_7), whose prerequisite child55 was previously found not enabled and located in unreachable l11_2/l11_1_1. No retained journal contains stage40.0. P252's pass arm requires stage40.0; therefore no ordinary producer can be exercised without seeding, which is prohibited. No pass earned or P253 pass-aware consequence claimed.",
+  "verification": "Parsed all scripts.pak CS members with positive control P252 guards; source/repo cross-check of stage41 writer and C355 prerequisite finding. No product change in this start.",
+  "limits": ["PORT_ONLY; first missing predicate is an ordinary stage40 producer. No pass seeded."]
+}
