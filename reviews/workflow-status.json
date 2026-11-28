@@ -41,22 +41,15 @@
       ]
     }
   },
-  "reporting": {
-    "status": "pending",
-    "cycle_id": "RE-C384",
-    "kind": "cycle_result",
-    "agent_id": null,
-    "input_receipt": "reviews/transitions/RE-C384-to-RE-C385.json",
-    "recorded_utc_required": true
-  },
+  "reporting": null,
   "last_reporting": {
     "status": "acknowledged",
-    "cycle_id": "RE-C383",
+    "cycle_id": "RE-C384",
     "kind": "cycle_result",
-    "agent_id": "20261128T100848Z-d526b2d4",
-    "input_receipt": "reviews/transitions/RE-C383-to-RE-C384.json",
-    "recorded_utc": "2026-11-28T10:08:35Z",
-    "result_file": "runs/opencode-migration/20261128T100848Z-d526b2d4-result.md",
+    "agent_id": "20261128T115349Z-33c87efd",
+    "input_receipt": "reviews/transitions/RE-C384-to-RE-C385.json",
+    "recorded_utc": "2026-11-28T11:53:31Z",
+    "result_file": "runs/opencode-migration/20261128T115349Z-33c87efd-result.md",
     "previous": {
       "status": "acknowledged",
       "cycle_id": "RE-C180",
