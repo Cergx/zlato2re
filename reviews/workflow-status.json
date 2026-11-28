@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C380",
+    "reason": "C380 final interval: post-8390 states earned but schema26/resume unimplemented. Decision requested.",
+    "agent_id": null
+  }
 }
