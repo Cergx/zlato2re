@@ -2,14 +2,13 @@
 
 Сейчас помощь пользователя не требуется.
 
-**RE-C380 r3/G5/N3 — сохранение и обычное возобновление post-8390:**
-C380 r1/r2 не закрыты: starts2347–2351 сохранены как partial (5/10). Schema26,
-ordinary Save, fresh/held resume и отсутствие повторного grant ещё не доказаны.
-R2 воспроизвёл отказ schema25 при открытой странице. R3 использует существующий
-`dismiss` без ответа: сохраняет earned branch state с `last_reply`, затем
-реализует schema26 и обычные Save в2352; distinct fresh/held acceptance и точные
-refusals — в2353. 2354 резервирован для конкретного дефекта. Production Tk и
-desktop отложены. Помощь пользователя не требуется.
+**RE-C381 r1/G3/N3 — видимая награда и пассивное повторное открытие Commander:**
+C380 закрыт PARTIAL на8/10: dismiss и блокеры schema25 подтверждены, но schema26,
+ordinary Save, fresh/held resume и отсутствие повторного grant не реализованы.
+C381 не переименовывает этот долг. Через обычный terminal он показывает обе
+post-8390 награды532=2 в `inventory`/`item 0 532`, проверяет пассивный
+dismiss→reopen без повторного эффекта и точный retry после отказа источника.
+Production Tk, Save/Load и native parity остаются отложенными.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 

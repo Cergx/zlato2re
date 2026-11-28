@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C380-to-RE-C381",
+  "closed_cycle": "RE-C380",
+  "next_cycle": "RE-C381",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 3,
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_review_budget": 3,
+  "baseline_iteration": 2354,
+  "review_baseline": 2354,
+  "next_iteration": 2355,
+  "review_by_iteration": 2357,
+  "closed_cycle_iteration_range": [2347, 2354],
+  "closed_cycle_counted_iterations": 8,
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 2,
+  "review_path": "reviews/review-RE-C380-r3.md",
+  "review_sha256": "70fbad50e08f118e39eb72eee3b301a8e2b3a34b357d836095250c4f0693032f",
+  "next_plan_sha256": "16204945ab9908b2436f1c77c124983f6d2f5a8f940f52df1f636d3c83a258a2",
+  "global_plan_sha256": "5a9dd9608ee3b2bf9415c498974fd71afdb84cc996a73ef090871fbcc27fae24",
+  "user_actions_sha256": "01308b9bd421a1e8054547856940558308e72d6a8221699b5cd50fca69a32d81",
+  "reports_sha256": "d32a1f264ad9f15bf1818c2a8a2ea08d3e22c77d4e17ad6b2eeaf92b1135f302",
+  "closure_path": "reviews/archive/RE-C380/closure.json",
+  "closure_sha256": "fa1eabc682bfa9f96d00a1117304c3fd2be7f67912981eb29bdeb47890182dec",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C380/task-plan-r3.md",
+      "sha256": "7e5bf0074006e86f3aabacb5924f0f74e025749dd5aab2123025efeb279938e4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C380/iteration-reports-r3.md",
+      "sha256": "f81b19db38a9828510e9c518637517210023a9a3363bb095fda05c36a06e7960"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C380/closure.json",
+      "sha256": "fa1eabc682bfa9f96d00a1117304c3fd2be7f67912981eb29bdeb47890182dec"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "9afa800c3adb8b5958533ec9b8a69c6e7fec22436a2d1ce6c33b3d3041282ac0",
+  "reporter_input_path": "reviews/archive/RE-C380/reporter-inputs.json",
+  "reporter_input_sha256": "f0264c2a7a5d4ed7d13fcf6fcddc219d307da505d1456b8ef875376d68f1cc87",
+  "report_reset": true,
+  "reporter_required": true,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result and bind its run ID. Run verify-transition with this receipt, align factual STATE/NEXT, then activate. Dispatch and acknowledge one C380 reporter using reviews/archive/RE-C380/reporter-inputs.json and a fresh parent-clock recorded_utc before begin 2355. Recheck live STOP/owner/workflow gates.",
+  "recommended_state_alignment": "Keep Iteration: 2354, mode, STOP, ownership, role mappings, all eight C380 starts/reports and searchable STATE history. Record RE-C380 final r3 CLOSED PARTIAL at 8/10: non-answering dismiss and schema25 open-page/exact-owner Save blockers validated; codec anchors located; schema26, ordinary Save, fresh/held resume and no-regrant proof absent. C377's ordinary 7634→10433 and 7635→7648 effects remain accepted PORT_ONLY. Sole Current NEXT after verified transition and acknowledged C380 reporting: RE-C381 r1/G3/N3 — next 2355, review by 2357: make both post-8390 sword grants visible through ordinary inventory/item consumers, prove passive Commander dismiss→reopen without duplicate effect and exact one-shot source-refusal retry; schema26 remains parked (PORT_ONLY)."
+}
