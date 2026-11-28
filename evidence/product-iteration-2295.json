@@ -1,0 +1,14 @@
+{
+  "iteration": 2295,
+  "cycle_id": "RE-C370",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T00:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2295},
+  "status": "IMPLEMENTED_SOURCE_FINGERPRINTS",
+  "outcome": "partial",
+  "implementation": {
+    "product": "Added PlacedTerminalSession.commander_close_resource_blobs: the paid scenes/members plus the actual packaged P251 dialogue member and every exact tg_exit_l10_1.scr copy from the levels pak. Schema25 Save and held/fresh Load use it; schema22/23/24 fingerprints unchanged. Byte size is no longer pinned to r3's 2333.",
+    "tests": "Codec, ordinary Save/fresh-resume/7644→7645 and closest C368 CLI consumer: 4 tests OK in 23.773s."
+  },
+  "limits": ["PORT_ONLY terminal; graphical consumer wiring, deterministic held refusal/retry and source-mismatch refusal test pending."]
+}

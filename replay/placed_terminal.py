@@ -1864,6 +1864,23 @@ class PlacedTerminalSession(PlacedSession):
                 record['dialogue_member'])
         return blobs
 
+    def commander_close_resource_blobs(self, identity):
+        """Schema25's paid sources plus the earned P251 and return-script copies."""
+        blobs = self.paid_l10_resource_blobs(identity)
+        p251 = 'scripts\\dialogs\\scen1\\l10_2_1.p251_king.d251.age.cs'
+        if p251 not in self.scripts.by_name:
+            raise PlacedSessionRefused(
+                'the earned P251 dialogue member is not packaged')
+        blobs[p251] = self.scripts.read(p251)
+        for member in self.levels.by_name:
+            if member.rsplit('\\', 1)[-1].casefold() == 'tg_exit_l10_1.scr':
+                blobs[member] = self.levels.read(member)
+        if not any(key.rsplit('\\', 1)[-1].casefold()
+                   == 'tg_exit_l10_1.scr' for key in blobs):
+            raise PlacedSessionRefused(
+                'the road-to-capital exit script is not packaged')
+        return blobs
+
     def walk_save_paid_l10_position(self, target):
         """Save the earned closed l10_2 paid pair with the l10_1 Restart origin."""
         if not getattr(self, 'walk_mode', False):
@@ -2512,7 +2529,7 @@ class PlacedTerminalSession(PlacedSession):
         walker = {'level': 'l10_1', 'target': [14, 142],
                   'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12}
         items, sdb = self._owner_paks()
-        blobs = self.paid_l10_resource_blobs(identity)
+        blobs = self.commander_close_resource_blobs(identity)
         return placed_checkpoint.save_commander_close_checkpoint(
             target, identity, self.committed, self.hero_owner, walker,
             origin, self.quest_requests, blobs, self.session_values(),
@@ -2548,7 +2565,7 @@ class PlacedTerminalSession(PlacedSession):
                 'the commander close checkpoint matches neither the reached '
                 'capital boundary nor a fresh capital launch')
         items, sdb = self._owner_paks()
-        blobs = self.paid_l10_resource_blobs(identity)
+        blobs = self.commander_close_resource_blobs(identity)
         try:
             committed, owner, script_owners, requests, walker, stored_origin = (
                 placed_checkpoint.decode_commander_close_checkpoint(
