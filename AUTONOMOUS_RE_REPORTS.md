@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C387","revision":3,"review_baseline":2382,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C387","revision":4,"review_baseline":2384,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C387 r3/G2/N2 — complete zero-call API and full-boundary preservation proof.
-Baseline2377; review baseline2382; next2383; review by2384; cycle5/10.
-RE-C387 r2 is superseded, not closed: canonical partial starts/reports2378–2382
-remain preserved here and in `reviews/archive/RE-C387/iteration-reports-r2.md`.
-No reporter or report reset. Default verifies/applies the r2→r3 revision receipt.
+RE-C387 r4/G2/N1 — assert full-boundary preservation and complete provenance.
+Baseline2377; review baseline2384; next2385; review by2385; cycle7/10.
+RE-C387 r3 is superseded, not closed: canonical partial starts/reports2378–2384
+remain preserved here and in `reviews/archive/RE-C387/iteration-reports-r3.md`.
+No reporter or report reset. Default verifies/applies the r3→r4 revision receipt.
 RE-C386 final r2 is CLOSED PARTIAL at2/10; canonical starts/reports2376–2377
 are preserved verbatim in `reviews/archive/RE-C386/iteration-reports-r2.md`.
 One C386 reporter is required after verified transition/activation and before
@@ -55,4 +55,10 @@ RE-C387 r3 added zero-call sentinels for Tk focus/lift/tkraise and four Win32 fo
 
 <!-- re-report {"iteration": 2384, "iteration_id": "Iteration2384", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "32f868d7882c58ddc7b9ef25dcaf9f9da641c581960f96baa7096b1f8a9269de"} -->
 RE-C387 r3 integration regression: the C387 production marker consumer and gated C334 Tk positive control passed together after sentinel/full-snapshot edits. Two tests OK in 49.738s. No product defect reached; review requested. PORT_ONLY.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2385, "iteration_id": "Iteration2385", "cycle_id": "RE-C387", "started_utc": "2026-11-28T14:11:31.942043+00:00"} -->
+
+<!-- re-report {"iteration": 2385, "iteration_id": "Iteration2385", "cycle_id": "RE-C387", "outcome": "partial", "body_sha256": "5ad5740e32d88231526bb80d87f088421873023ab9c9cfee987501462a610607"} -->
+RE-C387 r4 replaced recorded-only snapshots with full declared boundary assertions at fault, retry, stale and close, each with explicit named allowed deltas; unexpected value or key-set changes fail. Panel.after restoration, zero-call sentinels, child argv, complete action labels, paid2/packaged pre/post hashes, stream/producer/manifest paths and sentinel counts are retained. One test OK in 37.824s. Final review requested; no r5. PORT_ONLY.
 <!-- /re-report -->

@@ -162,6 +162,37 @@ def run_producer(case, out_dir):
                     'person_id', 'position')},
                 'markers': markers(),
             }
+        def flat(value, prefix=''):
+            result = {}
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    result.update(flat(item, '%s.%s' % (prefix, key)
+                                       if prefix else str(key)))
+            elif isinstance(value, list):
+                for index, item in enumerate(value):
+                    result.update(flat(item, '%s[%d]' % (prefix, index)))
+            else:
+                result[prefix] = value
+            return result
+
+        def assert_delta(before, after, allowed, label):
+            left, right = flat(before), flat(after)
+            key_changes = set(left) ^ set(right)
+            unexpected_keys = {key for key in key_changes
+                               if not any(key == item or key.startswith(item)
+                                          for item in allowed)}
+            case.assertEqual(unexpected_keys, set(),
+                             '%s unexpected keys: %s' % (
+                                 label, sorted(unexpected_keys)))
+            changed = {key for key in set(left) & set(right)
+                       if left[key] != right[key]}
+            unexpected = {key for key in changed
+                          if not any(key == item or key.startswith(item)
+                                     for item in allowed)}
+            case.assertEqual(unexpected, set(),
+                             '%s unexpected: %s' % (label, sorted(unexpected)))
+            case.assertTrue(changed or key_changes, label + ' had no delta')
+
 
         def marker_for(person_id):
             item = next((row for row in markers()
@@ -355,32 +386,24 @@ def run_producer(case, out_dir):
                 raise OSError(fault_status)
             return real_after(delay, callback, *args)
 
-        panel_before_fault = panel_projection()
+        fault_before = declared_snapshot()
         panel.after = fail_after
         try:
             click(p551_marker, 'P551-fault')
         finally:
             panel.after = real_after
+        case.assertIs(panel.after, real_after)
         case.assertIsNotNone(fault_status, status())
         case.assertIn('refused scheduling', status())
         case.assertIs(panel.journey_motion, p756)
         case.assertEqual(p756['state'], 'MOVING')
-        refused_snapshot = progress()
-        for key in ('current_owner', 'committed_overrides', 'quest_requests',
-                    'script_owners', 'party', 'party_result',
-                    'calculated_diary', 'calculated_diary_rows'):
-            case.assertEqual(refused_snapshot[key], before[key], key)
+        fault_after = declared_snapshot()
+        assert_delta(fault_before, fault_after, ('panel.status',), 'fault')
         case.assertEqual([event for event in p756['events']
                           if event.get('event') == 'stop'], [])
         artifact['fault_status'] = status()
-        refused_panel = panel_projection()
-        refused_status = refused_panel.pop('status')
-        expected_panel = dict(panel_before_fault)
-        expected_panel.pop('status')
-        case.assertEqual(refused_panel, expected_panel)
-        case.assertIn('refused scheduling', refused_status)
-        artifact['panel_before_fault'] = panel_before_fault
-        artifact['refused_snapshot'] = refused_snapshot
+        artifact['fault_full'] = {'before': fault_before,
+                                  'after': fault_after}
         click(p551_marker, 'P551-retry')
 
         p551 = wait_token(
@@ -393,7 +416,12 @@ def run_producer(case, out_dir):
         case.assertEqual(len([event for event in p756['events']
                               if event.get('event') == 'stop'
                               and event.get('reason') == 'retargeted']), 1)
-        artifact['retry_snapshot'] = declared_snapshot()
+        retry_snapshot = declared_snapshot()
+        assert_delta(fault_after, retry_snapshot,
+                     ('token.', 'progress.', 'panel.status',
+                      'panel.frame_sha256', 'panel.combos[1][1]',
+                      'panel.combos[1][2]'), 'retry')
+        artifact['retry_snapshot'] = retry_snapshot
         case.assertEqual(getattr(panel, 'journey_actor_choice', {}).get(
             'person_id'), P551)
         refresh = panel.test_hooks['refresh_journey']
@@ -419,8 +447,8 @@ def run_producer(case, out_dir):
             'fallback_person': (fallback or {}).get('person_id'),
             'status': status(), 'markers': refreshed}
         stale_after = declared_snapshot()
-        case.assertEqual(stale_after['progress'], stale_before['progress'])
-        case.assertEqual(stale_after['markers'], stale_before['markers'])
+        assert_delta(stale_before, stale_after,
+                     ('panel.status', 'token.'), 'stale')
         artifact['stale_full'] = {'before': stale_before,
                                   'after': stale_after}
         select_actor_id(P551)
@@ -437,6 +465,7 @@ def run_producer(case, out_dir):
             gate('before reply %s' % key)
             button.invoke()
             pump(panel, 'after reply %s' % key)
+        close_before = declared_snapshot()
 
         artifact['page_5078_offers'] = list(created[0].view['selectable_keys'])
         pick(808)
@@ -448,6 +477,18 @@ def run_producer(case, out_dir):
         expected = dict(before['committed_overrides'])
         expected['L13_female1_povtor'] = 1.0
         case.assertEqual(after['committed_overrides'], expected)
+        close_after = declared_snapshot()
+        assert_delta(close_before, close_after,
+                     ('progress.view', 'progress.last_reply',
+                      'progress.closed_view', 'progress.replies',
+                      'progress.published', 'progress.page',
+                      'progress.closed_kind', 'progress.retired_header',
+                      'progress.delivery.', 'progress.identity.person_id',
+                      'progress.committed_overrides.L13_female1_povtor',
+                      'panel.buttons', 'panel.status',
+                      'panel.frame_sha256'), 'close')
+        artifact['close_full'] = {'before': close_before,
+                                  'after': close_after}
         for key in ('current_owner', 'quest_requests', 'script_owners',
                     'party', 'party_result', 'calculated_diary',
                     'calculated_diary_rows'):
@@ -475,7 +516,9 @@ def run_producer(case, out_dir):
             'status': status(),
         }
         artifact['close_snapshot'] = declared_snapshot()
-        manifest = {'pid': os.getpid(), 'events': events, 'artifact': artifact}
+        manifest = {'pid': os.getpid(), 'argv': argv, 'events': events,
+                    'artifact': artifact, 'sentinel_calls': sentinel_calls,
+                    'restoration': {'panel.after': 'real_after'}}
         with open(os.path.join(out_dir, 'producer.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2,
@@ -552,6 +595,7 @@ class TestC387ProductionMarkerRetarget(unittest.TestCase):
             os.path.join(ROOT, 'replay', 'placed_session.py'),
             os.path.join(ROOT, 'replay', 'placed_terminal.py'),
             os.path.join(ROOT, L10_5),
+            os.path.join(ROOT, PAID),
         ]
         pre_hashes = [sha(path) for path in provenance_paths]
         result = subprocess.run(
@@ -588,6 +632,11 @@ class TestC387ProductionMarkerRetarget(unittest.TestCase):
             path: {'pre': before, 'post': after}
             for path, before, after in zip(provenance_paths, pre_hashes,
                                            post_hashes)},
+        'sentinel_calls': producer['sentinel_calls'],
+        'stream_paths': {name: os.path.join(out_dir, name + '.log')
+                         for name in ('stdout', 'stderr')},
+        'producer_path': os.path.join(out_dir, 'producer.json'),
+        'manifest_path': os.path.join(out_dir, 'manifest.json'),
             'streams': {name: sha(os.path.join(out_dir, name + '.log'))
                         for name in ('stdout', 'stderr')},
             'source_sha256': {

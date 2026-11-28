@@ -1,0 +1,12 @@
+{
+  "iteration": 2385,
+  "cycle_id": "RE-C387",
+  "revision": 4,
+  "recorded_utc": "2026-11-28T14:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2385},
+  "status": "FULL_NAMED_DELTA_BOUNDARIES_AND_PROVENANCE",
+  "outcome": "partial",
+  "observation": "Fault, retry, stale and close boundaries now assert full declared session/panel/token/marker snapshots with explicit named allowed deltas; any other changed or added/removed field fails. Fault restoration asserts panel.after is the real callable again. Manifest retains child argv, complete action labels, paid2 and packaged fixture pre/post hashes, sentinel call list, stream/producer/manifest paths and explicit restoration record.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c387_marker_retarget -v: 1 test OK in 37.824s.",
+  "limits": ["PORT_ONLY; no OS pointer, screenshot, native parity or optimization. If acceptance remains unmet, C387 closes PARTIAL without r5."]
+}
