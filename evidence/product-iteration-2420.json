@@ -1,0 +1,17 @@
+{
+  "iteration": 2420,
+  "cycle_id": "RE-C400",
+  "recorded_utc": "2026-11-28T21:44:30Z",
+  "state_integrity": {
+    "recorded_at_iteration": 2420
+  },
+  "status": "C400_OS_CHILD_REENTRY_ACCEPTANCE",
+  "outcome": "partial",
+  "observation": "A distinct background-safe OS child reran the production exact-T38 child: real Run/Return/R movement, page16871, reply2803 commit 3.0, then ordinary re-open displayed the authored close with podstrekatel_povtor 3.0->4.0. Stale-scene and missing-input refusals plus valid retries passed in the same child. Manifest retains child PID/argv/actions/stdout/stderr and pre/post product/test/resource SHA-256.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK19.745s; manifest runs/iteration2420-c400/manifest.json.",
+  "limits": [
+    "PORT_ONLY mocked-mainloop acceptance; no native launch, focus or pointer parity.",
+    "The authored re-entry close is displayed without mutating committed_overrides beyond the validated 3.0.",
+    "Native T38 provider and controlled-Client Player join remain parked."
+  ]
+}
