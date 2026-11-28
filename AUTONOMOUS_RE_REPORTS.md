@@ -18,3 +18,9 @@ RE-C385 final r1 remains CLOSED PARTIAL at2/10; reporter acknowledged.
 C383 final r1 remains CLOSED PARTIAL at3/10; reporter acknowledged.
 C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
 
+
+<!-- re-start {"iteration": 2396, "iteration_id": "Iteration2396", "cycle_id": "RE-C390", "started_utc": "2026-11-28T16:33:34.109667+00:00"} -->
+
+<!-- re-report {"iteration": 2396, "iteration_id": "Iteration2396", "cycle_id": "RE-C390", "outcome": "partial", "body_sha256": "88b9644002f20e0bbef8eb9245f1901fec399922c4c48a0b847f12c635306aa2"} -->
+RE-C390 r1 bound the exact P252 stage-40 admission graph with all-node scalar matcher and P251/P569 positive controls: LastAnswer14512 at nodes794/823 chains through GetAmulet40 at809/838 to pass writers813/842. No state seeded or pass earned. One test OK in 0.022s. PORT_ONLY.
+<!-- /re-report -->

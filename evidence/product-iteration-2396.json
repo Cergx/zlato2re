@@ -1,0 +1,11 @@
+{
+  "iteration": 2396,
+  "cycle_id": "RE-C390",
+  "recorded_utc": "2026-11-28T16:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2396},
+  "status": "STAGE40_ADMISSION_GRAPH_BOUND",
+  "outcome": "partial",
+  "observation": "All-node scalar matcher with P251 GetAmulet=41 and P569 GetAmulet=42 positive controls binds P252 GetAmulet=40 at nodes809/838. Exact inbound LastAnswer14512 nodes are794/823; their tag50 chains 808→811→813 and 837→840→842 reach the QST_1_0_78 write-one pass writers. No page, scalar, item or pass was seeded or earned; this start binds only the graph.",
+  "verification": "python -m unittest tests.test_c390_pass_admission -v: 1 test OK in 0.022s.",
+  "limits": ["PORT_ONLY static control; no emitted14512 state or pass earned yet."]
+}
