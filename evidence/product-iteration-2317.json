@@ -1,0 +1,11 @@
+{
+  "iteration": 2317,
+  "cycle_id": "RE-C372",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T03:26:00Z",
+  "state_integrity": {"recorded_at_iteration": 2317},
+  "status": "INTERVAL_COMPLETE_GATE_BLOCKED",
+  "outcome": "partial",
+  "summary": "Starts 2315-2316 checked the desktop gate (foreground Orca, not a game target) and located production Tk callbacks for schema25. No real-Tk input, screenshot, earned visible Save, moved invalid held Load preservation/same-button retry, or distinct fresh graphical continuation was produced. PORT_ONLY; review at N.",
+  "limits": ["No graphical acceptance, native parity or optimization measurement."]
+}

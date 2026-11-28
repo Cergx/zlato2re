@@ -100,5 +100,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C372",
+    "reason": "C372 N interval: foreground gate blocked real-Tk acceptance; callbacks located only. Decision requested.",
+    "agent_id": null
+  }
 }
