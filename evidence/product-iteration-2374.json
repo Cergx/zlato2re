@@ -1,0 +1,12 @@
+{
+  "iteration": 2374,
+  "cycle_id": "RE-C385",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T12:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2374},
+  "status": "SCHEMA26_JOURNEY_WIRED",
+  "outcome": "partial",
+  "observation": "Added POST_8390_PROFILE to production Journey detection, direct viewer/port-only l10_1 startup at (14,142), visible Save, held Load, panel resume, launcher button and viewer CLI resume tuple. Reused accepted walk_save_post_8390_position and walk_load_post_8390_position; all other profiles unchanged. py_compile passed; focused post-8390 tests 5 OK in 49.217s.",
+  "verification": "python -m py_compile replay/input_play.py and python -m unittest tests.test_post_8390_checkpoint: 5 tests OK.",
+  "limits": ["PORT_ONLY static wiring; production widget consumer is next, no native/graphical proof."]
+}

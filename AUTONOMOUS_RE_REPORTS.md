@@ -14,3 +14,9 @@ C383 final r1 remains CLOSED PARTIAL at3/10; its starts/reports2363–2365 remai
 in `reviews/archive/RE-C383/iteration-reports-r1.md`; reporter acknowledged.
 C380 final r3 remains CLOSED PARTIAL at8/10; its starts/reports2347–2354 remain
 in `reviews/archive/RE-C380/iteration-reports-r3.md`.
+
+<!-- re-start {"iteration": 2374, "iteration_id": "Iteration2374", "cycle_id": "RE-C385", "started_utc": "2026-11-28T11:56:02.475128+00:00"} -->
+
+<!-- re-report {"iteration": 2374, "iteration_id": "Iteration2374", "cycle_id": "RE-C385", "outcome": "partial", "body_sha256": "45015244f44d0290d14c39046d9e64636404161c11f23d98a416833855cf14d4"} -->
+RE-C385 r1 wired schema26 POST_8390_PROFILE through production Journey detection, direct viewer/port-only l10_1 startup, visible Save, held Load, panel resume, launcher and viewer CLI entry points, reusing accepted post-8390 save/load functions. py_compile passed; five focused tests OK in 49.217s. PORT_ONLY static wiring; production widget consumer next.
+<!-- /re-report -->
