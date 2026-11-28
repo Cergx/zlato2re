@@ -2,8 +2,8 @@
   "schema": 1,
   "active_cycle": "RE-C371",
   "last_transition": {
-    "id": "RE-C371-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C371-r2-to-r3.json",
+    "id": "RE-C371-r3-to-r4",
+    "receipt": "reviews/transitions/RE-C371-r3-to-r4.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
@@ -19,18 +19,18 @@
   ],
   "last_review": {
     "cycle_id": "RE-C371",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C371-r2.md",
-    "receipt": "reviews/transitions/RE-C371-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C371/revision2-closure.json",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C371-r3.md",
+    "receipt": "reviews/transitions/RE-C371-r3-to-r4.json",
+    "disposition": "reviews/archive/RE-C371/revision3-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261128T022009Z-5c940f3e",
-    "decision": "extend_budget",
+    "agent_id": "20261128T023518Z-02ce9159",
+    "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
+      "revision": 4,
       "review_budget": 2,
-      "review_baseline": 2310,
+      "review_baseline": 2312,
       "cycle_hard_max": 10,
       "starts_preserved": [
         2305,
@@ -38,7 +38,9 @@
         2307,
         2308,
         2309,
-        2310
+        2310,
+        2311,
+        2312
       ]
     }
   },
@@ -97,10 +99,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C371",
-    "reason": "C371 r3 N interval: native phase semantics corrected; validation-only admission with refusals retained; playable native session and round trip unmet. Decision requested.",
-    "agent_id": null
-  }
+  "review": null
 }

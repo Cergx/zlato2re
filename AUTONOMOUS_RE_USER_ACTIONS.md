@@ -2,14 +2,15 @@
 
 Сейчас помощь пользователя не требуется.
 
-**C371 r3/G5/N2 — playable native-fixture L1_3 consumer:** явно открыть
-native save в обычном l1_3 terminal, исправить фазу `closed_initial` и
-проверить все переменные повторного диалога, включая MainQuest. Восстановить
-только объявленную wallet-проекцию без выдуманных RNG/world/item metadata;
-неизвестные поля блокируют неподдерживаемые операции. Отдельный процесс
-должен открыть authored repeat и сыграть его без изменения wallet или записи
-checkpoint. Native Save/reload остаётся незакрытым; desktop re-probe в r3
-запрещён. Полный native world restore и parity не заявляются.
+**C371 r4/G5/N2 — финальный playable native-fixture L1_3 consumer:** 2313
+должен опубликовать usable closed-initial session с точными четырьмя
+prerequisite-значениями и явной wallet-проекцией; 2314 — отдельный
+foreground-free process через inspect, authored repeat и единственный reply
+без wallet drift, duplicate grant или checkpoint write. Неизвестные поля
+остаются unavailable; save/load/restart native session отказывают с named
+reason. Native Save/reload остаётся незакрытым; desktop re-probe запрещён.
+Не позднее 2314 цикл честно закрывается и выбирается successor; помощь
+пользователя не требуется.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 
