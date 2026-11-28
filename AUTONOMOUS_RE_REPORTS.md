@@ -14,3 +14,9 @@ RE-C385 final r1 remains CLOSED PARTIAL at2/10; reporter acknowledged.
 C383 final r1 remains CLOSED PARTIAL at3/10; reporter acknowledged.
 C384 final r6 remains CLOSED PARTIAL at8/10; reporter acknowledged.
 
+
+<!-- re-start {"iteration": 2389, "iteration_id": "Iteration2389", "cycle_id": "RE-C389", "started_utc": "2026-11-28T15:01:31.394688+00:00"} -->
+
+<!-- re-report {"iteration": 2389, "iteration_id": "Iteration2389", "cycle_id": "RE-C389", "outcome": "partial", "body_sha256": "ca2ee9909c56b808356fd1c3c0cf530c299025d5bf5b385edf514f249f6a97d9"} -->
+RE-C389 r1 bound P252's authored QST_1_0_78 pass writer and its item resources, confirmed D551 has no pass writer, and observed the ordinary paid2 palace child refuse P252 movement at the 65536-anchor search limit. No pass was earned or seeded. One test OK in 3.913s. PORT_ONLY.
+<!-- /re-report -->

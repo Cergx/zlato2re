@@ -1,0 +1,11 @@
+{
+  "iteration": 2389,
+  "cycle_id": "RE-C389",
+  "recorded_utc": "2026-11-28T15:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2389},
+  "status": "PASS_WRITER_BOUND_ROUTE_MISSING",
+  "outcome": "partial",
+  "observation": "Parsed P252 packaged member's tag48 write-one node binds QST_1_0_78 to Hero; item1041.itm and q78.inv confirm the pass item. D551/Grimhild member has no pass variable or item reference, contradicting the page16091 narrative as an authored producer. In the ordinary paid2 --walk child, the exact palace edge reaches l10_2_1 but 'go L10_2_1.P252_Canceler' refuses with the 65536-anchor route-search limit and unchanged state. No pass was earned, forced or seeded.",
+  "verification": "python -m unittest tests.test_c389_pass_producer -v: 1 test OK in 3.913s.",
+  "limits": ["PORT_ONLY; first missing predicate is ordinary reachability to the source-bound P252 pass issuer. No audience consequence claimed."]
+}
