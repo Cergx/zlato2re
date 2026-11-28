@@ -98,5 +98,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C384",
+    "reason": "RE-C384 r6 final start complete: four-refusal matrix, ten snapshots, exact restored row and all digests; 5 tests OK. Decision requested.",
+    "agent_id": null
+  }
 }

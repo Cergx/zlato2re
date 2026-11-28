@@ -286,14 +286,15 @@ class TestPost8390Checkpoint(unittest.TestCase):
 
 
 
-    def test_c384_r4_ordinary_mutation_full_row_and_walker_restore(self):
+
+    def test_c384_r6_four_ordinary_refusals_and_complete_restore_row(self):
         import copy
         import hashlib
         import json as json_module
         import os
         import subprocess
 
-        out_dir = os.path.join(ROOT, 'runs', 'iteration2372-c384')
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2373-c384')
         os.makedirs(out_dir, exist_ok=True)
         valid = os.path.join(ROOT, 'runs', 'iteration2367-c384',
                              'branch7634.journey')
@@ -302,13 +303,15 @@ class TestPost8390Checkpoint(unittest.TestCase):
             with open(path, 'rb') as stream:
                 return hashlib.sha256(stream.read()).hexdigest()
 
-        valid_sha = file_sha(valid)
         with open(valid, 'rb') as stream:
             original = json_module.loads(stream.read())
         mutations = {}
-        for label in ('altered_owner', 'reordered_requests', 'wrong_origin'):
+        for label in ('wrong_branch', 'altered_owner', 'reordered_requests',
+                      'wrong_origin'):
             bad = copy.deepcopy(original)
-            if label == 'altered_owner':
+            if label == 'wrong_branch':
+                bad['branch'] = 7635
+            elif label == 'altered_owner':
                 next(row for row in bad['owner']['items']
                      if row['item_reference'] == 532)['amount'] = 3
             elif label == 'reordered_requests':
@@ -320,16 +323,18 @@ class TestPost8390Checkpoint(unittest.TestCase):
                 stream.write(json_module.dumps(
                     bad, sort_keys=True, ensure_ascii=False).encode('utf-8'))
             mutations[label] = path
-        pre_digests = {label: file_sha(path)
-                       for label, path in mutations.items()}
+        documents = dict(mutations, valid=valid)
+        before_digests = {label: file_sha(path)
+                          for label, path in documents.items()}
 
-        commands = ROUTE + ['choose 1', 'dismiss', 'inspect']
-        for label in ('altered_owner', 'reordered_requests', 'wrong_origin'):
+        from types import SimpleNamespace
+
+        commands = ROUTE + ['choose 1', 'dismiss']
+        for label in ('wrong_branch', 'altered_owner', 'reordered_requests',
+                      'wrong_origin'):
             commands.extend(['inspect', 'load ' + mutations[label], 'inspect'])
         commands.extend(['walk 1 0', 'inspect', 'load ' + valid, 'inspect',
                          'quit'])
-        from types import SimpleNamespace
-
         process = subprocess.Popen(
             [sys.executable, '-m', 'replay.placed_terminal', '--walk',
              '--resume-checkpoint', PAID_PATH],
@@ -339,8 +344,8 @@ class TestPost8390Checkpoint(unittest.TestCase):
             input='\n'.join(commands) + '\n', timeout=300)
         run = SimpleNamespace(pid=process.pid, returncode=process.returncode,
                               stdout=stdout, stderr=stderr)
-        stdout_path = os.path.join(out_dir, 'ordinary-mutations.stdout.log')
-        stderr_path = os.path.join(out_dir, 'ordinary-mutations.stderr.log')
+        stdout_path = os.path.join(out_dir, 'four-refusals.stdout.log')
+        stderr_path = os.path.join(out_dir, 'four-refusals.stderr.log')
         with open(stdout_path, 'w', encoding='utf-8', newline='') as stream:
             stream.write(run.stdout)
         with open(stderr_path, 'w', encoding='utf-8', newline='') as stream:
@@ -349,11 +354,38 @@ class TestPost8390Checkpoint(unittest.TestCase):
                 for line in run.stdout.splitlines()
                 if '{"identity"' in line]
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertEqual(len(rows), 9)
+        self.assertEqual(len(rows), 10)
+        for needle in (
+                'Refused: post-8390 checkpoint refused: post-8390 branch is '
+                'not the expected earned reward',
+                'Refused: post-8390 checkpoint refused: post-8390 Hero owner '
+                'is not exactly 812=995 and 532=2',
+                'Refused: post-8390 checkpoint refused: palace cave requests '
+                'are not the exact ordered P251 pair',
+                'Refused: post-8390 checkpoint refused: post-8390 origin and '
+                'walker must share the earned Restart'):
+            self.assertIn(needle, run.stdout)
+
+        for index in (1, 2, 3, 5, 6, 7):
+            self.assertEqual(rows[index], rows[0])
+        expected = copy.deepcopy(rows[0])
+        expected['identity']['target'] = [14, 142]
+        expected['checkpoint_identity']['target'] = [14, 142]
+        expected['retired_header'] = None
+        self.assertEqual(set(rows[9]), set(expected))
+        self.assertEqual(rows[9], expected)
+        self.assertEqual((rows[8]['walker']['x'], rows[8]['walker']['y']),
+                         (2466, 1186))
+        self.assertEqual((rows[9]['walker']['x'], rows[9]['walker']['y']),
+                         (2454, 1186))
+        self.assertEqual(rows[9]['last_reply'], 7634)
+        after_digests = {label: file_sha(path)
+                         for label, path in documents.items()}
+        self.assertEqual(after_digests, before_digests)
 
         manifest = {
-            'argv': [sys.executable, '-m', 'replay.placed_terminal',
-                     '--walk', '--resume-checkpoint', PAID_PATH],
+            'argv': [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+                     '--resume-checkpoint', PAID_PATH],
             'pid': run.pid,
             'commands': commands,
             'returncode': run.returncode,
@@ -364,65 +396,28 @@ class TestPost8390Checkpoint(unittest.TestCase):
             'stderr_sha256': hashlib.sha256(
                 run.stderr.encode('utf-8')).hexdigest(),
             'source_sha256': {
+                'test': file_sha(os.path.abspath(__file__)),
+                'checkpoint': file_sha(os.path.join(
+                    ROOT, 'replay', 'placed_checkpoint.py')),
+                'terminal': file_sha(os.path.join(
+                    ROOT, 'replay', 'placed_terminal.py')),
                 'paid2': file_sha(os.path.join(ROOT, PAID_PATH)),
                 'p251': '5bda4574c61fc7f2bb12da25588951b62c69fc3655db574'
                         'bff9327383885eeba',
                 'commander': '84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6'
                              'e23b877353c01ca402c8',
             },
-            'valid_sha256': valid_sha,
-            'valid_post_run_sha256': file_sha(valid),
-            'product_test_source_sha256': file_sha(
-                os.path.abspath(__file__)),
-            'mutants_pre_run': pre_digests,
-            'mutants_post_run': {label: file_sha(path)
-                                 for label, path in mutations.items()},
-            'restored_row_assertions': {
-                'walker': [rows[0]['walker']['x'], rows[0]['walker']['y']],
-                'committed': rows[0]['committed_overrides'],
-                'owner': rows[0]['current_owner'],
-                'requests': rows[0]['quest_requests'],
-                'page': rows[0]['page'],
-            },
+            'documents_before': before_digests,
+            'documents_after': after_digests,
+            'expected_restored_row': expected,
             'snapshots': rows,
         }
-        with open(os.path.join(out_dir, 'ordinary-mutations-manifest.json'),
-                  'w', encoding='utf-8') as stream:
+        with open(os.path.join(out_dir, 'four-refusals-manifest.json'), 'w',
+                  encoding='utf-8') as stream:
             json_module.dump(manifest, stream, ensure_ascii=False, indent=2)
-
-        for needle in (
-                'Refused: post-8390 checkpoint refused: post-8390 Hero owner '
-                'is not exactly 812=995 and 532=2',
-                'Refused: post-8390 checkpoint refused: palace cave requests '
-                'are not the exact ordered P251 pair',
-                'Refused: post-8390 checkpoint refused: post-8390 origin and '
-                'walker must share the earned Restart'):
-            self.assertIn(needle, run.stdout)
-        self.assertEqual(rows[0], rows[1])
-        self.assertEqual(rows[1], rows[2])
-        self.assertEqual(rows[3], rows[4])
-        self.assertEqual(rows[5], rows[6])
-
-        def declared(row):
-            return tuple(row.get(key) for key in (
-                'walker', 'committed_overrides', 'current_owner',
-                'quest_requests', 'page', 'entry_point', 'script_owners',
-                'party', 'party_result', 'calculated_diary',
-                'calculated_diary_rows'))
-
-        self.assertEqual(declared(rows[8]), declared(rows[0]))
-        self.assertEqual(rows[0]['identity']['target'], [210, 125])
-        self.assertEqual(rows[8]['identity']['target'], [14, 142])
-        self.assertEqual((rows[0]['walker']['x'], rows[0]['walker']['y']),
-                         (2454, 1186))
-        self.assertEqual((rows[7]['walker']['x'], rows[7]['walker']['y']),
-                         (2466, 1186))
-        self.assertEqual((rows[8]['walker']['x'], rows[8]['walker']['y']),
-                         (2454, 1186))
-        self.assertEqual(manifest['valid_post_run_sha256'], valid_sha)
-        self.assertEqual(manifest['mutants_post_run'], pre_digests)
 
 
 if __name__ == '__main__':
     unittest.main()
+
 

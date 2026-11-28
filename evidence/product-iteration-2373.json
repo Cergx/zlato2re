@@ -1,0 +1,12 @@
+{
+  "iteration": 2373,
+  "cycle_id": "RE-C384",
+  "revision": 6,
+  "recorded_utc": "2026-11-28T11:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2373},
+  "status": "FOUR_REFUSAL_MATRIX_PROVEN",
+  "outcome": "partial",
+  "observation": "Landed a single four-mutant ordinary matrix in tests/test_post_8390_checkpoint.py: wrong-branch, altered-owner, reordered-request and wrong-origin. One paid2 child earned live branch7634, issued inspect/load/inspect for each mutant and walk 1 0/inspect/load valid/inspect. All four named refusals occurred; eight refusal-pair snapshots are exactly equal; ten full snapshots retained. The restored row equals an explicit expected row built from the pre-refusal row with target [210,125]->[14,142] and retired_header cleared, with exact emitted-key-set equality. Before/after digests for all five documents and hashes for test/checkpoint/terminal/paid2/P251/commander sources retained in the manifest.",
+  "verification": "python -m unittest tests.test_post_8390_checkpoint: 5 tests OK in 48.925s.",
+  "limits": ["PORT_ONLY; no graphical/native parity."]
+}

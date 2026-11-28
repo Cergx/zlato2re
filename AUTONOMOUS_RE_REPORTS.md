@@ -54,3 +54,9 @@ RE-C384 r4 completed the narrowed consumer joins: full inspect-row equality acro
 <!-- re-report {"iteration": 2372, "iteration_id": "Iteration2372", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "c12eaac8352944a99e861ffa164fbb4a94359cc3584bb942e1f1c6e5ce95e72b"} -->
 RE-C384 r5 completed all four ordinary refusal-pair assertions with fresh pre-load inspect rows and full-row equality. Valid same-branch restore after walk 1 0 is asserted on the complete declared state with the named target shift. Manifest records post-run valid and product-test source digests, pre/post mutant digests, PID, streams and all nine snapshots. Five tests OK in 48.528s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2373, "iteration_id": "Iteration2373", "cycle_id": "RE-C384", "started_utc": "2026-11-28T11:31:16.916077+00:00"} -->
+
+<!-- re-report {"iteration": 2373, "iteration_id": "Iteration2373", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "651a2baf2235bc6fa4e5dcb61b3fdab744ebb86c93d91e368a1dcb127d677be1"} -->
+RE-C384 r6 landed one four-mutant ordinary matrix: wrong-branch, altered-owner, reordered-request and wrong-origin. Four exact refusal pairs and ten full snapshots retained; restored row equals the explicit expected row with exact key sets and the named target/retired-header changes. All document before/after and source digests recorded. Five tests OK in 48.925s. PORT_ONLY.
+<!-- /re-report -->
