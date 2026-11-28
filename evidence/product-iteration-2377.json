@@ -1,0 +1,12 @@
+{
+  "iteration": 2377,
+  "cycle_id": "RE-C386",
+  "revision": 2,
+  "recorded_utc": "2026-11-28T12:50:00Z",
+  "state_integrity": {"recorded_at_iteration": 2377},
+  "status": "BACKGROUND_SAFE_DISTINCT_CHILD_PROOF",
+  "outcome": "partial",
+  "observation": "Replaced r1 focus-first harness with fail-closed background-safe distinct OS children. Producer child earned schema27 through real widgets, stepped twice, visibly saved; altered-L11 Load refused with exact session/panel-selector/document-byte preservation; valid retry restored document-derived walker/state. Held reader reached Commander7649 and chose7651 with only Colonel2->1; fresh child PID differed and reached7649 without choosing. Gate calls only _probe_gate; no lift/focus_force/AttachThreadInput/BringWindowToTop/SetForegroundWindow/SetFocus in panel_tools. Manifest retains child PIDs, argv, stdout/stderr paths and hashes, source hashes and all events/snapshots.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c386_schema27_journey -v: 2 tests OK in 61.645s.",
+  "limits": ["PORT_ONLY mocked-mainloop child proof; no physical pointer input, screenshot, native parity or optimization."]
+}

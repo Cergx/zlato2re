@@ -91,5 +91,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C386",
+    "reason": "RE-C386 r2 N1 complete: distinct fail-closed background-safe children and full schema27 consumer proof; 2 tests OK. Decision requested.",
+    "agent_id": null
+  }
 }
