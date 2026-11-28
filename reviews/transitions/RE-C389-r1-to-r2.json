@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C389-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C389",
+  "next_cycle": "RE-C389",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2389,
+  "review_by_iteration": 2392,
+  "next_iteration": 2390,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 2388,
+  "iteration_range": [2389, 2389],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [2389],
+  "review_path": "reviews/review-RE-C389-r1.md",
+  "review_sha256": "908db608b6f2357688d239a377c726799663d2c2ac163d33536147cee85de78b",
+  "disposition_path": "reviews/archive/RE-C389/revision1-closure.json",
+  "disposition_sha256": "3714d165f6ec7d720c156b8427ddfc0d683a0b0a8ba7c5569af39a20670c44f6",
+  "recovery_path": "reviews/transitions/RE-C389-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "b8d69c64a0f4478ea0569b1adc617c0ab611a41e61f7d2c55e4b6240f0610350",
+  "next_plan_sha256": "9d0cc432a8589eb21dd4ea1a90a6f3091bd35edd8bb662ce1777be6bf626a6d0",
+  "global_plan_sha256": "70234aec913af4e7b246a15b0b2aea0e9cfd3924df071b578b889a385a4a847e",
+  "user_actions_sha256": "ab8b07b04574205c6092b034a0a71d6d2af466a7a80e63f7236558330d819080",
+  "reports_sha256": "c71e1097d3719672957ecf489cd7e54edfe8739a113110c5762df50fae579ce2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C389/task-plan-r1.md",
+      "sha256": "eacc78532ba22a310541b2f138f91aa0e94060a11c99f172a37039cf8c9a1d54"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C389/iteration-reports-r1.md",
+      "sha256": "9bd068bb8f69c791c228fbe3db4ea470c7f12f6dcb93e230369bf2ba05df1104"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C389/revision1-closure.json",
+      "sha256": "3714d165f6ec7d720c156b8427ddfc0d683a0b0a8ba7c5569af39a20670c44f6"
+    }
+  ],
+  "iteration2389_evidence_path": "evidence/product-iteration-2389.json",
+  "iteration2389_evidence_sha256": "509d1e2254991626d6522af1086a9212f5fd4114f9ee513cf2c8bae85ba5f411",
+  "parent_required": "Independently verify the actual re-strategist bridge receipt/result and bind its run ID. Run python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C389-r1-to-r2.json, align factual STATE/NEXT without rewriting owner edits, then revise with the same receipt. No activate, REPORTS reset or reporter. Recheck live STOP/owner/workflow gates before begin2390.",
+  "recommended_state_alignment": "Keep Iteration: 2389, mode, STOP, ownership, role mappings, partial start/report2389 and all searchable STATE history/lessons. Record RE-C389 r1 superseded, not closed: P252 is the source-bound QST_1_0_78 writer, D551 has no pass reference, and the ordinary paid2 P252 route hit the65536-anchor limit with no pass earned/seeded. Sole Current NEXT after verified revision and normal gates: RE-C389 r2/G4/N3 — next2390, review by2392: bind P252's exact pass arm and establish source-valid ordinary reachability from the paid palace arrival, earn the pass, then consume it at P253 with exact state retention (PORT_ONLY). No closed-cycle reporter."
+}

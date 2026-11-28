@@ -1,18 +1,21 @@
 # Действия пользователя
 Сейчас помощь пользователя не требуется.
 
-**RE-C388 закрыт COMPLETED; выбран RE-C389 r1/G4/N3:**
-C388 сыграл оба emitted successor страницы P25316082 в обычных paid2 CLI
-детях:16087 записал только `king_guard_povtor`0→1;16085→16091→1012 закрылся
-без state delta. Wrong ordinal99 сохранил состояние; три focused теста
-OK16.190s. Всё PORT_ONLY, product code не менялся.
+**RE-C389 r1 superseded; выбран RE-C389 r2/G4/N3:**
+C388 закрыт COMPLETED: оба emitted successor страницы P25316082 сыграны в обычных
+paid2 CLI детях; pass/audience не получен. В C389 r1 точный packaged writer
+`QST_1_0_78` найден у P252, а D551/Грисхильдур не содержит pass reference.
+Обычный paid2 ребенок дошёл до `l10_2_1`, но первый маршрут к P252 достиг лимита
+65536 anchors без доказательства невозможности; pass не заработан и не seeded.
+Один focused тест OK3.913s. Всё PORT_ONLY, product code не менялся.
 
-RE-C389: baseline/review baseline2388, next2389, review by2391, cycle0/10.
-Заработать source-authored пропуск у D551/Грисхильдур через существующий
-точный SEF-маршрут, затем донести его до P253 и увидеть первый pass-aware
-guard/audience consequence. Без seeded pass/page, нового save schema,
-generic travel, P55/Vega/Konal, quest/Diary installation, commerce,
-physical pointer, screenshot или native parity.
+RE-C389 r2: baseline2388, review baseline2389, next2390, review by2392,
+cycle1/10. Связать exact P252 placement/pass arm, установить source-valid
+обычную достижимость от paid palace arrival, заработать pass и потребить его
+у P253 с точным state retention. Без forced page, seeded pass, manual anchor,
+нового save schema, generic travel, P55/Vega/Konal, quest/Diary installation,
+commerce, physical pointer, screenshot или native parity. Цикл не закрыт;
+reporter и REPORTS reset не требуются.
 
 Результаты предыдущих циклов: [AUTONOMOUS_RE_RESULTS_RU.md](AUTONOMOUS_RE_RESULTS_RU.md).
 
