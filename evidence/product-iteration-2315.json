@@ -1,0 +1,11 @@
+{
+  "iteration": 2315,
+  "cycle_id": "RE-C372",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T03:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2315},
+  "status": "RESEARCH_ONLY_FOREGROUND_REFUSAL",
+  "outcome": "partial",
+  "observation": "Production Tk acceptance cannot start: foreground window is 'Orca' (hwnd 1115264, pid 9880), not a disposable GoldenLand target. No native process launched, no input sent, no screenshot captured. The existing schema25 wiring and focused terminal tests remain the PORT_ONLY baseline; no visible Save/Load or real-Tk continuation recorded.",
+  "limits": ["No graphical acceptance, native parity or optimization claim. PORT_ONLY."]
+}
