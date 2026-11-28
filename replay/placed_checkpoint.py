@@ -4443,10 +4443,13 @@ def read_post_8390_identity(payload):
     }
 
 
-def decode_post_8390_checkpoint(payload, expected_identity, resource_blobs,
-                                expected_session, evaluation_digest,
-                                items_pak, sdb_pak):
+def decode_post_8390_checkpoint(payload, expected_branch, expected_identity,
+                                resource_blobs, expected_session,
+                                evaluation_digest, items_pak, sdb_pak):
     document = _post_8390_document(payload)
+    if document['branch'] != _post_8390_branch(expected_branch):
+        raise PlacedCheckpointError(
+            'post-8390 branch is not the expected earned reward')
     if document['identity'] != _commander_close_identity_block(expected_identity):
         raise PlacedCheckpointError(
             'post-8390 identity does not match the earned capital entry')

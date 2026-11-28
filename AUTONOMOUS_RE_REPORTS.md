@@ -18,3 +18,9 @@ remain in `reviews/archive/RE-C380/iteration-reports-r3.md`.
 <!-- re-report {"iteration": 2366, "iteration_id": "Iteration2366", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "ac5b4ca5e5a581adcadf2c3b437c4667cefe3af9ddbaccd98f4ff213e48b92dc"} -->
 RE-C384 r1 added schema26 closed post-8390 codec covering both earned branches 7634/7635 with owner 812=995 + 532=2, exact capital identity/walker/origin, committed map and ordered requests. Byte-stable round trip, packaged P540 pins and schema25's paid-owner refusal proven. Focused test OK in 10.901s. PORT_ONLY.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2367, "iteration_id": "Iteration2367", "cycle_id": "RE-C384", "started_utc": "2026-11-28T10:16:03.055389+00:00"} -->
+
+<!-- re-report {"iteration": 2367, "iteration_id": "Iteration2367", "cycle_id": "RE-C384", "outcome": "partial", "body_sha256": "f2aaf61d6d0bf42c551f1f5ae4acae149b5c899a01de67cd16130c0d3596ba15"} -->
+RE-C384 r1 wired schema26 into ordinary Save/Load/startup. Both post-8390 branches earned from paid2, dismissed and saved; held/fresh resume preserved owner 532=2, committed map, requests and walker; passive Commander reopen added no duplicate grant. Expected-branch guard added after wrong-branch mutation test exposed a missing check. Three tests OK in 36.744s. PORT_ONLY.
+<!-- /re-report -->

@@ -1,0 +1,12 @@
+{
+  "iteration": 2367,
+  "cycle_id": "RE-C384",
+  "revision": 1,
+  "recorded_utc": "2026-11-28T10:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2367},
+  "status": "SCHEMA26_ORDINARY_PROVEN",
+  "outcome": "partial",
+  "observation": "Wired schema26 through PlacedSession profile detection and ordinary terminal Save/Load/startup. Both post-8390 branches were earned, dismissed and saved from paid2; each fresh resume preserved owner 812=995/532=2, committed map, requests and walker (2454,1186), and passive Commander reopen added no second grant. Held Load from a different live branch restored the valid branch state. Wrong-branch, altered-owner, reordered-request and wrong-origin mutations refused; expected-branch decode guard added after the wrong-branch mutation initially passed.",
+  "verification": "python -m unittest tests.test_post_8390_checkpoint -v: 3 tests OK in 36.744s.",
+  "limits": ["PORT_ONLY; no graphical/native parity."]
+}

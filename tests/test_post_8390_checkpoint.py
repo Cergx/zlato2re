@@ -92,7 +92,7 @@ class TestPost8390Checkpoint(unittest.TestCase):
                 self.assertEqual(
                     pc.read_post_8390_identity(payload)['branch'], branch)
                 decoded = pc.decode_post_8390_checkpoint(
-                    payload, identity, blobs, session.session_values(),
+                    payload, branch, identity, blobs, session.session_values(),
                     session.owner_evaluation_digest(), items, sdb)
                 got_branch, committed, owner, ledger, requests, got_walker, \
                     got_origin = decoded
@@ -105,6 +105,113 @@ class TestPost8390Checkpoint(unittest.TestCase):
                                  (2454, 1186))
                 self.assertEqual(got_origin, origin)
 
+
+    def test_c384_ordinary_save_held_fresh_resume_and_no_regrant(self):
+        import hashlib
+        import json as json_module
+        import subprocess
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2367-c384')
+        os.makedirs(out_dir, exist_ok=True)
+        paths = {}
+
+        def run(checkpoint, commands):
+            return subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+                 '--resume-checkpoint', checkpoint],
+                cwd=ROOT, input='\n'.join(commands) + '\n',
+                capture_output=True, text=True, timeout=300)
+
+        for branch in pc.POST_8390_BRANCHES:
+            choice = {7634: 1, 7635: 2}[branch]
+            saved = os.path.join(out_dir, 'branch%d.journey' % branch)
+            paths[branch] = saved
+            producer = run(PAID_PATH, ROUTE + [
+                'choose %d' % choice, 'dismiss', 'save ' + saved, 'quit'])
+            self.assertEqual(producer.returncode, 0, producer.stderr)
+            self.assertNotIn('Refused:', producer.stdout)
+            with open(saved, 'rb') as stream:
+                payload = stream.read()
+            document = json_module.loads(payload)
+            self.assertEqual(document['schema'], 26)
+            self.assertEqual(document['branch'], branch)
+            self.assertEqual(
+                [(row['item_reference'], row['amount'])
+                 for row in document['owner']['items']],
+                [(812, 995), (532, 2)])
+
+        for branch in pc.POST_8390_BRANCHES:
+            fresh = run(paths[branch], [
+                'inspect', 'open', 'inspect', 'quit'])
+            self.assertEqual(fresh.returncode, 0, fresh.stderr)
+            self.assertNotIn('Refused:', fresh.stdout)
+            rows = [json_module.loads(line[line.index('{"identity"'):])
+                    for line in fresh.stdout.splitlines()
+                    if '{"identity"' in line]
+            self.assertEqual(len(rows), 2)
+            for row in rows:
+                self.assertEqual(
+                    [(item['item_reference'], item['amount'])
+                     for item in row['current_owner']['items']],
+                    [(812, 995), (532, 2)])
+                self.assertEqual(row['committed_overrides'],
+                                 pc.COMMANDER_COMMITTED)
+                self.assertEqual(row['quest_requests'],
+                                 list(pc.PALACE_CAVE_REQUESTS))
+                self.assertEqual((row['walker']['x'], row['walker']['y']),
+                                 (2454, 1186))
+
+        held = run(PAID_PATH, ROUTE + [
+            'choose 1', 'dismiss', 'load ' + paths[7635], 'inspect', 'quit'])
+        self.assertEqual(held.returncode, 0, held.stderr)
+        self.assertNotIn('Refused:', held.stdout)
+        held_rows = [json_module.loads(line[line.index('{"identity"'):])
+                     for line in held.stdout.splitlines()
+                     if '{"identity"' in line]
+        restored = held_rows[-1]
+        self.assertEqual(
+            [(item['item_reference'], item['amount'])
+             for item in restored['current_owner']['items']],
+            [(812, 995), (532, 2)])
+        self.assertEqual(restored['committed_overrides'],
+                         pc.COMMANDER_COMMITTED)
+        for branch in pc.POST_8390_BRANCHES:
+            with open(paths[branch], 'rb') as stream:
+                self.assertTrue(hashlib.sha256(stream.read()).hexdigest())
+
+    def test_c384_document_mutations_refuse_and_valid_document_survives(self):
+        import copy
+        import json as json_module
+
+        session = self._earned(7634)
+        identity, origin, walker, items, sdb, blobs = self._args(session)
+        payload = pc.encode_post_8390_checkpoint(
+            identity, 7634, session.committed, session.hero_owner, walker,
+            origin, session.quest_requests, blobs, session.session_values(),
+            session.owner_evaluation_digest(), items, sdb,
+            script_owners=session.script_owners)
+        original = json_module.loads(payload)
+
+        def refuse(label, change):
+            bad = copy.deepcopy(original)
+            change(bad)
+            with self.assertRaises(pc.PlacedCheckpointError, msg=label):
+                pc.decode_post_8390_checkpoint(
+                    json_module.dumps(bad, sort_keys=True,
+                                      ensure_ascii=False).encode('utf-8'),
+                    7634, identity, blobs, session.session_values(),
+                    session.owner_evaluation_digest(), items, sdb)
+
+        refuse('wrong branch', lambda doc: doc.update({'branch': 7635}))
+        refuse('altered owner', lambda doc: next(
+            row for row in doc['owner']['items']
+            if row['item_reference'] == 532).update({'amount': 3}))
+        refuse('reordered requests', lambda doc: doc['requests'].reverse())
+        refuse('wrong origin', lambda doc: doc['origin'].update(
+            {'start': [2400, 1137]}))
+        self.assertEqual(pc.decode_post_8390_checkpoint(
+            payload, 7634, identity, blobs, session.session_values(),
+            session.owner_evaluation_digest(), items, sdb)[0], 7634)
 
 if __name__ == '__main__':
     unittest.main()

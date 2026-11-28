@@ -1175,6 +1175,16 @@ class PlacedSession:
                                       or not self.hero_owner.current_owner.items):
                     raise PlacedSessionRefused(
                         'no earned calculated Hero owner is available to save')
+                rows = sorted((item.item_reference, item.amount)
+                              for item in self.hero_owner.current_owner.items)
+                if (self.last_reply in placed_checkpoint.POST_8390_BRANCHES
+                        and rows == sorted(
+                            placed_checkpoint.POST_8390_OWNER_ROWS)):
+                    return 'post_8390'
+                if require_owner and (self.hero_owner is None
+                                      or not self.hero_owner.current_owner.items):
+                    raise PlacedSessionRefused(
+                        'no earned calculated Hero owner is available to save')
                 return 'commander_close'
             entry = self.entry_point or {}
             debt_entry = placed_checkpoint.DEBT_REPAID_ENTRY
