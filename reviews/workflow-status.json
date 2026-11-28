@@ -95,5 +95,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C381",
+    "reason": "C381 r3 N1 interval complete: one-shot inventory refusal/retry proven. Decision requested.",
+    "agent_id": null
+  }
 }
