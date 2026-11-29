@@ -1,0 +1,11 @@
+{
+  "iteration": 2459,
+  "cycle_id": "RE-C415",
+  "recorded_utc": "2026-11-29T05:02:00Z",
+  "state_integrity": {"recorded_at_iteration": 2459},
+  "status": "C415_GATED_TK_CONSUMER",
+  "outcome": "partial",
+  "observation": "Production Journey now exposes the exact L3_3 P333 launcher and routes Save/Load through schema28 in gated real-Tk widgets. A background-safe mocked-mainloop child saved schema28 from the earned closed state, loaded it through the same Journey control with state preservation, and a second argv child restored page-free at (2010,1318) through the same widget. Fresh runs/iteration2459-c415/manifest.json joins events, snapshots, statuses and document hashes.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c415_tk_schema28_w: 1 OK13.159s.",
+  "limits": ["PORT_ONLY mocked mainloop; no physical pointer/focus/native parity.", "Deliberate reopen/reply and no-duplicate proof still unproven.", "Review decision pending."]
+}

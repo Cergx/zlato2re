@@ -745,9 +745,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         checkpoint_path = _project_output_dir(checkpoint_path)
         payload = None
         post_8390_resume = False
+        l33_p333_resume = False
         commander_close_resume = False
         if resume_checkpoint_path is not None:
             from placed_checkpoint import (COMMANDER_CLOSE_PROFILE,
+                                           L33_P333_PROFILE,
                                            POST_8390_PROFILE,
                                            document_profile, read_payload)
             payload = (resume_checkpoint_payload
@@ -757,6 +759,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 document_profile(payload) == COMMANDER_CLOSE_PROFILE)
             post_8390_resume = (
                 document_profile(payload) == POST_8390_PROFILE)
+            l33_p333_resume = (
+                document_profile(payload) == L33_P333_PROFILE)
         if post_8390_resume:
             from placed_terminal import PlacedTerminalSession
             placed_session = PlacedTerminalSession(
@@ -774,6 +778,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             placed_session.checkpoint_path = checkpoint_path
             placed_session.walk_enable()
             placed_session.walk_load_commander_close_position(
+                resume_checkpoint_path, payload=payload, startup=True)
+        elif l33_p333_resume:
+            from placed_terminal import PlacedTerminalSession
+            placed_session = PlacedTerminalSession(
+                level='l3_3', target=(173, 152), area_key='L3_1',
+                levels_pak=levels_pak, scripts_pak=scripts_pak,
+                sdb_pak=sdb_pak, allow_tk=True)
+            placed_session.checkpoint_path = checkpoint_path
+            placed_session.walk_load_l33_p333_position(
                 resume_checkpoint_path, payload=payload, startup=True)
         else:
             placed_session = PlacedSession(
@@ -8326,6 +8339,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   and session.entry_point is not None
                   and session.entry_point.get('name') == 'L21_2_e_L10_5'):
                 size = session.walk_save_l21_2_position(path)
+            elif (session.level.casefold() == 'l3_3'
+                  and session.entry_point is not None
+                  and session.entry_point.get('name') == 'L3_3_e_L3_1'
+                  and session._checkpoint_profile() == 'l33_p333'):
+                size = session.walk_save_l33_p333_position(path)
             else:
                 size = session.walk_save_journey_position(path)
         except Exception as exc:
@@ -8527,6 +8545,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             elif context == 'l10_2':
                 session = PlacedTerminalSession(level='l10_2',
                                                 target=(247, 129),
+                                                allow_tk=True)
+            elif context == 'l3_3':
+                session = PlacedTerminalSession(level='l3_3',
+                                                target=(173, 152),
+                                                area_key='L3_1',
                                                 allow_tk=True)
             else:
                 session = PlacedTerminalSession(level='l1_3', target=(284, 68),
@@ -8965,6 +8988,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 details_parent if display_fit_mode else root,
                 text='Open earned post-8390 reward journey (PORT_ONLY)',
                 command=lambda: open_journey_panel('l10_1')).pack()
+        if l33_p333_resume:
+            tkinter.Button(
+                details_parent if display_fit_mode else root,
+                text='Open earned L3_3 P333 journey (PORT_ONLY)',
+                command=lambda: open_journey_panel('l3_3')).pack()
     if scene.name.casefold() == 'l10_2':
         tkinter.Button(
             details_parent if display_fit_mode else root,

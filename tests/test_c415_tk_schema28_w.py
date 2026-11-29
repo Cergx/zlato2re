@@ -1,0 +1,180 @@
+"""C415: gated production Journey widget consumer for schema28 (PORT_ONLY)."""
+import hashlib
+import io
+import json
+import os
+import sys
+import unittest
+from unittest import mock
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for path in (ROOT, os.path.join(ROOT, 'replay'), os.path.join(ROOT, 'tests')):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+from test_tk_journey_panel import GATE, _journey_status, _make_gated_tk, _probe_gate
+
+CHECKPOINT = os.path.join(ROOT, 'runs', 'iteration2456-c414', 'closed.json')
+
+
+@unittest.skipUnless(GATE, 'real-Tk schema28 consumer requires ZLATO2RE_TK_UI=1')
+class TestC415TkSchema28(unittest.TestCase):
+    def test_journey_save_load_and_fresh_widget_reader(self):
+        import tkinter
+        import input_play
+        import placed_checkpoint
+        import placed_terminal
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2459-c415')
+        os.makedirs(out_dir, exist_ok=True)
+        saved = os.path.join(out_dir, 'widget-saved.journey')
+        for path in (CHECKPOINT, saved):
+            if os.path.exists(path):
+                os.remove(path) if path == saved else None
+        with open(CHECKPOINT, 'rb') as stream:
+            source = stream.read()
+        source_sha = hashlib.sha256(source).hexdigest()
+
+        events = []
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in str(child.cget('text')).lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_button(widget, text):
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Button' and child.cget('text') == text:
+                    return child
+                found = find_button(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def find_entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(find_entries(child))
+            return found
+
+        def run_viewer(argv, actions):
+            created = []
+            real_session = placed_terminal.PlacedTerminalSession
+
+            def capture(*args, **kwargs):
+                session = real_session(*args, **kwargs)
+                created.append(session)
+                return session
+
+            def snapshot():
+                buf = io.StringIO()
+                created[0].print_inspect(buf)
+                return json.loads(buf.getvalue())
+
+            original_mainloop = tkinter.Tk.mainloop
+            gated_tk = _make_gated_tk(
+                self, lambda label: _probe_gate(self, label),
+                {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0},
+                tkinter.Tk)
+
+            def fake_mainloop(root, *args, **kwargs):
+                root.update()
+                actions(root, created, snapshot)
+                for window in list(root.winfo_children()):
+                    if window.winfo_class() == 'Toplevel':
+                        window.destroy()
+                root.destroy()
+
+            try:
+                with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
+                                       side_effect=fake_mainloop):
+                    with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                        with mock.patch.object(placed_terminal,
+                                               'PlacedTerminalSession',
+                                               side_effect=capture):
+                            input_play.main(argv)
+            finally:
+                tkinter.Tk.mainloop = original_mainloop
+            return created, snapshot
+
+
+        def actions(root, created, snapshot):
+            _probe_gate(self, 'before schema28 launcher')
+            launcher = find_button(
+                root, 'Open earned L3_3 P333 journey (PORT_ONLY)')
+            self.assertIsNotNone(launcher)
+            launcher.invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(tops), 1, str(
+                [child.cget('text') for child in root.winfo_children()
+                 if child.winfo_class() == 'Label']))
+            panel = tops[0]
+            before = snapshot()
+            self.assertEqual(before['page'], None)
+            entry = find_entries(panel)[0]
+            entry.delete(0, 'end')
+            entry.insert(0, saved)
+            find_button(panel, 'Save journey').invoke()
+            panel.update()
+            self.assertIn('Journey saved', _journey_status(panel))
+            self.assertEqual(placed_checkpoint.document_profile(
+                placed_checkpoint.read_payload(saved)),
+                placed_checkpoint.L33_P333_PROFILE)
+            events.append(('saved', snapshot(), _journey_status(panel)))
+            entry.delete(0, 'end')
+            entry.insert(0, saved)
+            find_button(panel, 'Load journey').invoke()
+            panel.update()
+            self.assertIn('Journey loaded from', _journey_status(panel))
+            self.assertEqual(snapshot(), events[-1][1])
+            events.append(('loaded', snapshot(), _journey_status(panel)))
+            panel.destroy()
+
+        created, snapshot = run_viewer(
+            ['--play', 'l1_3', '--resume-checkpoint', CHECKPOINT], actions)
+
+        def fresh_actions(root, created, snapshot):
+            launcher = find_button(
+                root, 'Open earned L3_3 P333 journey (PORT_ONLY)')
+            self.assertIsNotNone(launcher)
+            launcher.invoke()
+            root.update()
+            state = snapshot()
+            self.assertEqual(state['page'], None)
+            self.assertEqual(state['walker']['x'], 2010)
+            self.assertEqual(state['walker']['y'], 1318)
+            events.append(('fresh', state, root.title()))
+
+        run_viewer(['--play', 'l1_3', '--resume-checkpoint', saved],
+                   fresh_actions)
+        with open(CHECKPOINT, 'rb') as stream:
+            self.assertEqual(stream.read(), source)
+        with open(saved, 'rb') as stream:
+            saved_sha = hashlib.sha256(stream.read()).hexdigest()
+        manifest = {
+            'pid': os.getpid(), 'source_sha256': source_sha,
+            'saved_sha256': saved_sha,
+            'argv': [['--play', 'l1_3', '--resume-checkpoint', CHECKPOINT],
+                     ['--play', 'l1_3', '--resume-checkpoint', saved]],
+            'events': [{'name': name, 'snapshot': state, 'status': status}
+                       for name, state, status in events],
+            'claim': 'PORT_ONLY gated Tk schema28 Save/Load/fresh reader',
+        }
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
+
+if __name__ == '__main__':
+    unittest.main()
