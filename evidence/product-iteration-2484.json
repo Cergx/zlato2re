@@ -1,0 +1,11 @@
+{
+  "iteration": 2484,
+  "cycle_id": "RE-C424",
+  "recorded_utc": "2026-11-29T08:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2484},
+  "status": "C424_SESSION_BACKED_STAGED_PUBLICATION",
+  "outcome": "partial",
+  "observation": "Session-backed ordinary branch now stages owner/count/result/view/status after the real handler and fault check, publishing only after preparation succeeds; refusal restores session/state/status snapshot. c395 and c415 green.",
+  "verification": "py_compile passed; c395 1 OK32.077s; c415 1 OK23.539s.",
+  "limits": ["PORT_ONLY; exact independent ordinary observer still pending.", "Review decision pending."]
+}

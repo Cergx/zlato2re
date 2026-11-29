@@ -5233,10 +5233,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                 if status_label is not None else None)
                 next_view = commit_placed_reply(
                     reply_session, selected, journey=journey_owned)
-                state['current_person_owner'] = reply_session.hero_owner
-                state['placed_reply_calls'] = (
-                    state.get('placed_reply_calls', 0) + 1)
-                state['placed_reply_result'] = next_view
+                staged = {
+                    'current_person_owner': reply_session.hero_owner,
+                    'placed_reply_calls': (
+                        state.get('placed_reply_calls', 0) + 1),
+                    'placed_reply_result': next_view,
+                }
                 import os
                 if os.environ.pop(
                         'ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT',
@@ -5252,25 +5254,30 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     if prior_status is not None:
                         set_port_status(prior_status)
                     return True
+                closed_view = getattr(reply_session, 'closed_view', None) or {}
+                relations = list((next_view or {}).get('tribe_relations')
+                                 or closed_view.get('tribe_relations') or ())
+                if reply_session.view is None:
+                    staged['placed_view'] = None
+                    staged['status'] = (
+                        'placed dialogue: the reply closed the conversation')
+                else:
+                    staged['placed_view'] = reply_session.view
+                    staged['placed_error'] = None
+                    audio_note = play_view_audio(next_view)
+                    staged['status'] = (
+                        'PORT_ONLY placed dialogue: page %d, %d replies%s'
+                        % (next_view['phrase_key'],
+                           len(next_view['reply_keys']), audio_note))
             except Exception as exc:
                 state['placed_error'] = str(exc)
                 set_port_status('placed dialogue: %s' % exc)
                 refresh()
                 return True
-            closed_view = getattr(reply_session, 'closed_view', None) or {}
-            relations = list((next_view or {}).get('tribe_relations')
-                             or closed_view.get('tribe_relations') or ())
-            if reply_session.view is None:
-                state['placed_view'] = None
-                set_port_status('placed dialogue: the reply closed the conversation')
-            else:
-                state['placed_view'] = reply_session.view
-                state['placed_error'] = None
-                audio_note = play_view_audio(next_view)
-                set_port_status(
-                    'PORT_ONLY placed dialogue: page %d, %d replies%s'
-                    % (next_view['phrase_key'], len(next_view['reply_keys']),
-                       audio_note))
+            for key, value in staged.items():
+                if key != 'status':
+                    state[key] = value
+            set_port_status(staged['status'])
             refresh()
             return True
         prior_status = (status_label.cget('text')
