@@ -1,0 +1,11 @@
+{
+  "iteration": 2522,
+  "cycle_id": "RE-C436",
+  "recorded_utc": "2026-11-29T15:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2522},
+  "status": "C436_FRESH_JOINED_ARTIFACT",
+  "outcome": "partial",
+  "observation": "Fresh C436-specific joined artifact recorded parent/child PIDs, argv, return code, streams, required keys and current source/test hashes without overwriting C431/C433 manifests. Harness 1 OK63.947s.",
+  "verification": "ZLATO2RE_C431_OUT=runs/iteration2522-c436 python -m unittest tests.test_c431_joined_artifact: 1 OK63.947s.",
+  "limits": ["PORT_ONLY; native parity and full nested Toplevel capture still absent."]
+}
