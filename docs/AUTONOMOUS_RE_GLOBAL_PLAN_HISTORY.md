@@ -1,3 +1,40 @@
+# 2026-11-29 — RE-C405 r1 acceptance PARTIAL; revise same cycle to r2/G2/N2
+
+All three canonical partial starts/reports2437–2439 count (3/10);
+baseline2436, r1 review baseline2436, final interval3/3. No failed,
+interrupted or unfinished starts. The cycle remains open; seven unused
+ceiling starts remain. This is not a close, REPORTS reset or reporter event.
+
+R1 caches decoded L3_1 rows/counts/session inputs across P333 replies,
+invokes the bound approach button and digit handlers, reaches
+page1283→544→4648/reply4649 with one tribe relation, and retains declared
+owner/ledger/request/Diary/item continuity plus both committed `3.0` values.
+Title/exit status and destroyed-root checks pass in the recorded focused
+caller. The first unmet predicate is one source-byte snapshot: rows/counts
+and session inputs still come from separate save reads, and the cache hashes
+decoded repr rather than retaining stable save identity and payload SHA-256.
+
+P333 opens/reopens still call the observer's `placed` callback directly, not
+the production P-key path; the claimed Open button is absent in this mode.
+The forced failure returns False from mocked step and restores the whole
+route start, not the immediate pre-step position under a post-mutation
+blocked-predicate failure. The test still writes the C404 manifest; no fresh
+per-step/snapshot/action/fault/retry/onward/callback artifact exists. Clean
+test completion does not independently establish a zero Tk callback census.
+Recorded C395 checks: 1 OK27.770s/30.199s/29.679s; not rerun in review.
+PORT_ONLY; no native/captured/graphical parity. Optimization UNMEASURED.
+
+R2 keeps the earned prefix and binds one configured L3_1 payload, then drives
+P333 through bound approach/P/digit events with exact per-step blocked
+evidence, immediate pre-step rollback/retry and a fresh complete consumer/
+lifecycle artifact. Baseline2436; review baseline2439; N2; next2440;
+review by2441. No new pathfinder, teleport, native arm or C400/C401/C402
+proof tail. Review:`reviews/review-RE-C405-r1.md`; revision disposition:
+`reviews/archive/RE-C405/revision-r1-to-r2.json`. Default verifies and applies
+`reviews/transitions/RE-C405-r1-to-r2.json` with verify-revision/revise, not
+activate. No reporter. G2/G4 remain PARTIAL; `project_complete:false`.
+
+
 # 2026-11-29 — RE-C404 final r1 CLOSED PARTIAL; select RE-C405 r1/G2/N3
 
 Both canonical partial starts/reports2435–2436 count (2/10);

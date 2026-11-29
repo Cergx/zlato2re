@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C405-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C405",
+  "next_cycle": "RE-C405",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2439,
+  "baseline_iteration": 2436,
+  "next_iteration": 2440,
+  "review_by_iteration": 2441,
+  "preserved_iterations": [2437, 2438, 2439],
+  "review_path": "reviews/review-RE-C405-r1.md",
+  "review_sha256": "8d37443e8624a01f44c381463fa6479a89fa38e897d188bc0c86748e180ea952",
+  "disposition_path": "reviews/archive/RE-C405/revision-r1-to-r2.json",
+  "disposition_sha256": "c43ddc032eff737cf5217bf14ab11cc7291add6a545cb9c68b344d026106b008",
+  "pre_revision_path": "reviews/transitions/RE-C405-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "3f31df5689b1d6e8c68f874bb2bcd52acb44ebd0b549b9a629c70caf6a9dace4",
+  "next_plan_sha256": "77f54c2d69e0dfc87a734947e2d04fa0cc0cb120d079f889004b2f6f9c3cbf29",
+  "global_plan_sha256": "757ebf5eaaf778041e9db4bc42e4440f8dd0c726105ddc385fa8fbc5c787b59e",
+  "user_actions_sha256": "2a4880b171003f53e15d8710f95b51aadc2e032861e555e1ad9c5a8ad595187b",
+  "reports_sha256": "9ae4e4cf916aed349e287d88165e57ddc39338e9fb502ec31388cc632895a45b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C405/task-plan-r1.md",
+      "sha256": "0c45e213bf7aedcacb2ed06cbaa9506568f438817853916fcfc5547ac4890807"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C405/iteration-reports-r1.md",
+      "sha256": "831bfbfa41f63940c29508510f9e24a71764d2fe45a0f919daf1a2275f9f141d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C405/revision-r1-to-r2.json",
+      "sha256": "c43ddc032eff737cf5217bf14ab11cc7291add6a545cb9c68b344d026106b008"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "dff1228e1a71d494c78a362cb4bcf6b32185627dc591756e4afeb7fc0b4ef949",
+  "reporter_required": false,
+  "reports_reset": false,
+  "parent_required": "Independently verify the specialist bridge receipt and result and bind the run ID. Align STATE/NEXT and apply verify-revision then revise, not verify-transition/activate. No reporter. Preserve starts/reports2437–2439 and all immutable partial finish bodies. Recheck STOP, ownership and workflow gates before begin2440.",
+  "recommended_state_alignment": "Keep Iteration: 2439, mode, STOP/owner/roles, searchable STATE and all three immutable partial finish bodies. Record RE-C405 r1 acceptance PARTIAL at3/10 and the verified r1-to-r2 method revision; no cycle close or reporter. Sole Current NEXT: RE-C405 r2/G2/N2 (3/10; next2440, review by2441): bind one source-byte L3_1 snapshot and complete P333 acceptance through bound P/digit controls, immediate pre-step blocked rollback/retry and a fresh full consumer/lifecycle artifact. PORT_ONLY."
+}
