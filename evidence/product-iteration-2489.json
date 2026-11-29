@@ -1,0 +1,11 @@
+{
+  "iteration": 2489,
+  "cycle_id": "RE-C426",
+  "recorded_utc": "2026-11-29T09:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2489},
+  "status": "C426_SESSION_ROUTE_INCOMPATIBLE_REVERTED",
+  "outcome": "partial",
+  "observation": "Adding committed overrides to the retained L3_3 session fixed the reopen offer but left the ordinary chain with only two wrapped handler calls and left the preparation fault unconsumed, so it was not a compatible unified route. Reverted; c395 restored 1 OK32.295s.",
+  "verification": "py_compile passed; c395 1 OK32.295s after revert.",
+  "limits": ["PORT_ONLY; session-backed route unification unmet.", "Review decision pending."]
+}
