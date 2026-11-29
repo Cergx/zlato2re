@@ -5270,9 +5270,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         % (next_view['phrase_key'],
                            len(next_view['reply_keys']), audio_note))
             except Exception as exc:
+                if 'prior_session' in locals():
+                    reply_session.__dict__.clear()
+                    reply_session.__dict__.update(prior_session)
+                    for key, value in prior_state.items():
+                        state[key] = value
                 state['placed_error'] = str(exc)
                 set_port_status('placed dialogue: %s' % exc)
                 refresh()
+                if 'prior_status' in locals() and prior_status is not None:
+                    set_port_status(prior_status)
                 return True
             for key, value in staged.items():
                 if key != 'status':
