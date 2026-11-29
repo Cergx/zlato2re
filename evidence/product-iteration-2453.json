@@ -1,0 +1,11 @@
+{
+  "iteration": 2453,
+  "cycle_id": "RE-C413",
+  "recorded_utc": "2026-11-29T03:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2453},
+  "status": "C413_ORDINARY_WALK_L33_P333",
+  "outcome": "partial",
+  "observation": "Ordinary --walk terminal now admits only the exact l3_1/tg_exit_L3_3.scr -> l3_3/L3_3_e_L3_1(157,38,5) edge, refuses a wrong script before mutation, then walks 91 ordinary steps to P333 from the packaged entry. Real child opened page4648 twice, chose reply4649, closed with one set-tribes-relation and retained source identity; close effect now printed by the ordinary consumer. Fresh runs/iteration2453-c413/manifest.json joins argv/PID/streams/hashes.",
+  "verification": "python -m unittest tests.test_c413_ordinary_walk_p333: 1 OK2.843s.",
+  "limits": ["PORT_ONLY; page1283 first-open branch not observed because configured source has the close already committed.", "Review decision pending."]
+}

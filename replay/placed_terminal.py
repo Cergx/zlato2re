@@ -94,6 +94,7 @@ WALK_EDGE_DESTINATIONS = {
     ('l21_2', 'tg_exit_L10_5.scr', 'l10_5'),
     ('l10_2', 'tg_exit_L10_2_1.scr', 'l10_2_1'),
     ('l10_2_1', 'tg_exit_L21_2.scr', 'l21_2'),
+    ('l3_1', 'tg_exit_L3_3.scr', 'l3_3'),
 }
 
 
@@ -318,8 +319,12 @@ class PlacedTerminalSession(PlacedSession):
             writes = ', '.join('%s=%g' % (name, value)
                                for name, value in
                                (result.get('state_writes') or ()))
-            print('Closed the conversation%s.'
-                  % (('; committed ' + writes) if writes else ''),
+            relations = result.get('tribe_relations') or []
+            effect = ('; tribe effects ' + json.dumps(
+                relations, sort_keys=True, ensure_ascii=False)
+                if relations else '')
+            print('Closed the conversation%s%s.'
+                  % ((('; committed ' + writes) if writes else ''), effect),
                   file=stream)
             if self.trade_preview is not None:
                 # The close is already applied; a preview failure is reported
@@ -1232,7 +1237,8 @@ class PlacedTerminalSession(PlacedSession):
     # -- loop --------------------------------------------------------------
     # -- opt-in PORT_ONLY walking mode ------------------------------------
     COMMANDER = (210, 125)
-    WALK_ANCHORS = {'l10_1': (210, 125), 'l2_2_1': (110, 63)}
+    WALK_ANCHORS = {'l10_1': (210, 125), 'l2_2_1': (110, 63),
+                    'l3_1': (194, 64)}
 
     def walk_enable(self):
         """Attach one bounded debug mover at the declared outside-reach start.
@@ -3958,11 +3964,8 @@ class PlacedTerminalSession(PlacedSession):
                 'walk travel needs the exact packaged script token')
         if not walk_target_supported(self.level, script_name, target):
             raise PlacedSessionRefused(
-                'walk mode supports only l10_1/l10_2/l2_1/l2_2_1/l1_1/l1_2/l1_3 '
-                'and the admitted l10_1 tg_exit_L10_5.scr, l10_5/l21_2, '
-                'l10_2 tg_exit_L10_2_1.scr and l10_2_1 tg_exit_L21_2.scr '
-                'edges, not %s'
-                % target)
+                'walk mode supports only exact admitted edges, including '
+                'l3_1 tg_exit_L3_3.scr -> l3_3, not %s' % target)
         from scene_render import Player, PERSON_UNIT
         from travel import destination_entry_point, load_destination_scene
         edge = self._travel_edge(target, script_name)
