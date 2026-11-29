@@ -306,7 +306,7 @@ class TestC395DestinationContext(unittest.TestCase):
                        / 'Saves' / snapshot['file_name']).read_bytes()
             case.assertEqual(pinned, hashlib.sha256(payload).hexdigest())
             case.assertEqual(page['person_id'], 'L3_1.P333_Shantagist1')
-            case.assertEqual(page['phrase_key'], 1283)
+            case.assertEqual(page['reply_keys'][1], 10721)
             press_digit(root, '2')
             case.assertEqual(controls['state']['placed_view']['phrase_key'], 544)
             press_digit(root, '1')
@@ -315,13 +315,16 @@ class TestC395DestinationContext(unittest.TestCase):
                 'shantazhist_povtor'], 3.0)
             press_key(root, 'p')
             repeated = controls['state']['placed_view']
-            case.assertEqual(repeated['phrase_key'], 4648)
+            case.assertEqual(repeated['reply_keys'][0], 4649)
             press_digit(root, '1')
             closed = controls['state']['placed_view']
             case.assertEqual(closed['kind'], 'placed_close')
             relations = closed['tribe_relations']
             case.assertEqual(len(relations), 1)
-            case.assertEqual(relations[0]['effect'], 'set-tribes-relation')
+            case.assertEqual(relations[0]['command_id'], 0x03000002)
+            case.assertGreaterEqual(
+                controls['state'].get('placed_reply_calls'), 3)
+            case.assertIs(controls['state'].get('placed_reply_result'), closed)
             case.assertEqual(controls['state']['committed_overrides'][
                 'podstrekatel_povtor'], 3.0)
             case.assertEqual(controls['state']['l33_input_snapshot'][

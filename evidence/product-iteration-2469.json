@@ -1,0 +1,11 @@
+{
+  "iteration": 2469,
+  "cycle_id": "RE-C419",
+  "recorded_utc": "2026-11-29T06:36:00Z",
+  "state_integrity": {"recorded_at_iteration": 2469},
+  "status": "C419_ORDINARY_SOURCE_KEY_BINDING",
+  "outcome": "partial",
+  "observation": "Ordinary C395 consumer now binds emitted source keys (1283 reply10721, 4648 reply4649), asserts three recorded reply calls with the exact returned close as placed_reply_result, and one 0x03000002/set-tribes-relation record. Test 1 OK29.760s.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK29.760s.",
+  "limits": ["PORT_ONLY; CLI consumer and joined triple-consumer acceptance pending.", "Review decision pending."]
+}
