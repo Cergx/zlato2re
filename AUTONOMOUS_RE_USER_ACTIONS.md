@@ -27,12 +27,22 @@ stdout по одной tribe relation на каждом close; проверка2
 blocked/Restart controls, emitted-ordinal/close parsing, shared trigger-domain
 validation и полного provenance.
 
-RE-C414 r1/G5/N3 (baseline/review baseline2454; следующий запуск2455,
-review к2457) добавляет schema28 для закрытого L3_3/P333 состояния: обычный
-Save, held/fresh page-free restore в точном walker XY, Restart в исходном
-origin и один намеренный reply4649 без автоматического effect или duplicate
-progression. Существующие schemas не меняются; owner не выдумывается.
-Proof tails C407/C411/C412/C413 и native parity отложены.
+RE-C414 final r1 закрыт PARTIAL (PORT_ONLY): запуски2455–2456 сохранены (2/10).
+Schema28 строго сохраняет закрытый L3_3/P333 identity, walker/origin,
+committed map и пустые owner/script/request populations. Обычный Save записал
+2008 байт; два startup-resume child восстановились page-free в `(2010,1318)`
+с неизменными байтами, свежий child намеренно открыл4648/выбрал4649 с одной
+tribe relation. Проверки: 1 OK0.029s и 1 OK8.491s. Не завершено: held
+in-session Load отклонён общим commander gate до schema28 dispatch; Restart,
+malformed/wrong-document preservation/retry, точное no-duplicate state proof
+и полный provenance отсутствуют.
+
+RE-C415 r1/G5/N3 (baseline/review baseline2456; следующий запуск2457,
+review к2459) добавляет production Journey Save/Load/resume для schema28:
+сначала исправить reached held-load/origin prerequisite, затем подключить
+production Tk consumer и проверить реальные held/fresh page-free restore
+и один намеренный4649 без duplicate publication. Broad proof tail C414 и
+native parity отложены.
 
 Запуск оригинала и действия в пользовательском интерфейсе не требуются.
 STOP может снять только оператор.

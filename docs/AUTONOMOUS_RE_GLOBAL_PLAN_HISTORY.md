@@ -1,3 +1,71 @@
+# 2026-11-29 — RE-C414 final r1 CLOSED PARTIAL; select RE-C415 r1/G5/N3
+
+Canonical partial starts/reports2455–2456 count (2/10); baseline/review
+baseline2454, final interval2/3. No failed, interrupted or unfinished starts
+remain. The cycle is closed; eight unused ceiling starts do not transfer.
+This genuine close creates one RE-C414 reporter requirement after C415
+activation.
+
+Schema28 adds a strict calculated closed L3_3/P333 profile: exact
+`l3_3/(173,152)/L3_1/seed12345` identity and
+`L3_3_e_L3_1(157,38,5)`, walker `(2010,1318)` from `(1890,346)`, original
+`l3_1/(194,64)` origin `(2208,576)`, committed
+`result=0.0/shantazhist_povtor=3.0`, empty owner/script/request populations,
+session/evaluation/resource pins, atomic write and strict document keys.
+The ordinary producer walks 91 steps, plays page1283→544→close and writes
+2008-byte schema28. Two distinct startup-resume children restore page-free
+at the exact walker with unchanged checkpoint bytes; the fresh child opens
+4648 and chooses emitted ordinal1/reply4649. Its retained stdout contains
+one `set-tribes-relation` record. Recorded checks, not rerun: 2455
+1 OK0.029s; 2456 1 OK8.491s. Assignment records commits `2c11771cda` and
+`cc84c3382a`. PORT_ONLY only; no native/captured/graphical parity or input.
+
+The first unmet predicate is held in-session Load. The consumer starts a
+resumed child and sends `inspect/load/inspect`, but
+`placed_terminal.py:4222–4229` omits `L33_P333_PROFILE` from the pre-dispatch
+allowlist and calls `walk_require_commander`. The retained held stream says
+`Refused: load requires the l10_1 commander within reach; nearest is
+L3_1.P333_Shantagist1; state unchanged.` and contains zero `Resumed committed`
+records. The test does not assert Load success or change live state first;
+its page/entry substring checks pass on the unchanged startup state. Thus
+only two startup resumes are proven, not held Load.
+
+Restart is not exercised. Malformed/wrong identity/entry/source/owner/
+position documents, complete live-state/file preservation and valid retry
+are absent. The test does not parse emitted `Choices`, assert exact effect
+cardinality or compare post-reply declared state; one retained relation for
+one reply is not a no-duplicate progression proof. The manifest omits return
+codes, stderr, held/fresh argv, structured state pairs, stream/resource hashes
+and product/test hashes. Evidence2455/2456 and both immutable finish bodies
+stay unchanged; the review narrows their held/fresh and no-duplicate wording.
+`present_identity.area_key=RL_5` is an existing presentation constant;
+restored `checkpoint_identity.area_key=L3_1` is exact.
+
+C414 produced useful new persistence behavior in two starts. Close at that
+behavior and park its broader refusal/provenance matrix; do not rename the
+matrix as another fixture-only cycle. Optimization UNMEASURED; no user action.
+
+RE-C415 r1/G5/N3 adds distinct production-consumer behavior. 2457 repairs
+the reached held-load dispatch/origin prerequisite and proves altered-state
+held Load plus page-free original-origin Restart. 2458 wires L3_3 schema28
+into production Journey resume classification, startup restore, visible
+Save/Load and default path. 2459 verifies actual Tk Save, held Load and a
+distinct fresh graphical resume page-free at exact XY, followed by one
+deliberate4648→4649 continuation with parsed effect cardinality and declared
+state equality. No native/captured parity, OS pointer, generalized save,
+persistent tribe state, new route, commerce/combat or optimization claim.
+
+Review:`reviews/review-RE-C414-r1.md`; final plan/reports/closure:
+`reviews/archive/RE-C414/task-plan-r1.md`,
+`reviews/archive/RE-C414/iteration-reports-r1.md`,
+`reviews/archive/RE-C414/closure.json`. Default verifies and applies
+`reviews/transitions/RE-C414-to-RE-C415.json` with `verify-transition` then
+`activate`, aligns STATE/NEXT, and dispatches/acknowledges one C414 reporter
+from `reviews/archive/RE-C414/reporter-inputs.json` before begin2457.
+Review baseline2456; N3; next2457; review by2459. G5 remains PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C413 final r2 CLOSED PARTIAL; select RE-C414 r1/G5/N3
 
 Canonical partial starts/reports2453–2454 count (2/10); baseline2452,
