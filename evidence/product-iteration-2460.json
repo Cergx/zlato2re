@@ -1,0 +1,11 @@
+{
+  "iteration": 2460,
+  "cycle_id": "RE-C416",
+  "recorded_utc": "2026-11-29T05:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2460},
+  "status": "C416_MUTATED_TK_LOAD_OS_CHILD",
+  "outcome": "partial",
+  "observation": "Production Tk widget consumer now steps away from (2010,1318) using Step right, Loads saved schema28 through the same Journey control and restores the exact saved session snapshot. A missing-path Load refuses with panel/path/state preservation; valid retry succeeds. A distinct OS child with different PID reads the same document at exact P333 context and restores page-free. Manifest retains widget events, streams, argv/PIDs and document hashes.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c415_tk_schema28_w: 1 OK16.457s.",
+  "limits": ["PORT_ONLY mocked mainloop; no physical pointer/native parity.", "Deliberate graphical 4648→4649 continuation and no-duplicate proof pending.", "Review decision pending."]
+}

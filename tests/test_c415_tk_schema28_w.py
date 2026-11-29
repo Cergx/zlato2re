@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import unittest
+import re
 from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -131,13 +132,29 @@ class TestC415TkSchema28(unittest.TestCase):
             self.assertEqual(placed_checkpoint.document_profile(
                 placed_checkpoint.read_payload(saved)),
                 placed_checkpoint.L33_P333_PROFILE)
-            events.append(('saved', snapshot(), _journey_status(panel)))
+            saved_state = snapshot()
+            events.append(('saved', saved_state, _journey_status(panel)))
+            find_button(panel, 'Step right').invoke()
+            panel.update()
+            mutated = snapshot()
+            self.assertNotEqual(mutated['walker']['x'],
+                                saved_state['walker']['x'])
+            events.append(('mutated', mutated, _journey_status(panel)))
+            wrong_path = os.path.join(out_dir, 'missing.journey')
+            entry.delete(0, 'end')
+            entry.insert(0, wrong_path)
+            find_button(panel, 'Load journey').invoke()
+            panel.update()
+            self.assertIn('refused', _journey_status(panel).lower())
+            self.assertEqual(entry.get(), wrong_path)
+            self.assertEqual(snapshot(), mutated)
+            events.append(('wrong_path', snapshot(), _journey_status(panel)))
             entry.delete(0, 'end')
             entry.insert(0, saved)
             find_button(panel, 'Load journey').invoke()
             panel.update()
             self.assertIn('Journey loaded from', _journey_status(panel))
-            self.assertEqual(snapshot(), events[-1][1])
+            self.assertEqual(snapshot(), saved_state)
             events.append(('loaded', snapshot(), _journey_status(panel)))
             panel.destroy()
 
@@ -158,6 +175,24 @@ class TestC415TkSchema28(unittest.TestCase):
 
         run_viewer(['--play', 'l1_3', '--resume-checkpoint', saved],
                    fresh_actions)
+        import subprocess
+        import sys
+        os_child = subprocess.run(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--level', 'l3_3', '--x', '173', '--y', '152',
+             '--area-key', 'L3_1', '--walk',
+             '--resume-checkpoint', saved],
+            cwd=ROOT, text=True, input='inspect\nquit\n',
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+        self.assertEqual(os_child.returncode, 0, os_child.stderr)
+        self.assertNotIn('Refused', os_child.stdout)
+        self.assertIn('"page": null', os_child.stdout)
+        self.assertIn('x=2010 y=1318', os_child.stdout)
+        os_pid = int(re.search(r'pid=(\d+)', os_child.stdout).group(1))
+        self.assertNotEqual(os_pid, os.getpid())
+        events.append(('os_child', {'pid': os_pid,
+                                    'returncode': os_child.returncode},
+                       os_child.stdout))
         with open(CHECKPOINT, 'rb') as stream:
             self.assertEqual(stream.read(), source)
         with open(saved, 'rb') as stream:
