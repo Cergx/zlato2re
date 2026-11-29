@@ -1,5 +1,8 @@
 """C409: real no-area RL_5 terminal lifecycle and one-read identity."""
+import hashlib
+import json
 import os
+import re
 import subprocess
 import sys
 import unittest
@@ -20,11 +23,20 @@ class TestC409TerminalAcceptance(unittest.TestCase):
         env = dict(os.environ, ZLATO2RE_TEST_SOURCE_FAULT='missing',
                    ZLATO2RE_SOURCE_READ_LOG=log)
         refused = subprocess.run(
-            ARGV, cwd=ROOT, env=env, text=True, input='quit\n',
+            ARGV, cwd=ROOT, env=env, text=True, input=LIFECYCLE,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
         self.assertNotEqual(refused.returncode, 0)
         self.assertNotIn('Page ', refused.stdout)
         self.assertFalse(os.path.exists(log))
+
+        ambiguous = subprocess.run(
+            ARGV, cwd=ROOT,
+            env=dict(env, ZLATO2RE_TEST_SOURCE_FAULT='ambiguous'),
+            text=True, input=LIFECYCLE, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, timeout=60)
+        self.assertNotEqual(ambiguous.returncode, 0)
+        self.assertNotIn('Page ', ambiguous.stdout)
+        self.assertIn('injected ambiguous configured source', ambiguous.stderr)
 
         clean = dict(os.environ, ZLATO2RE_SOURCE_READ_LOG=log)
         clean.pop('ZLATO2RE_TEST_SOURCE_FAULT', None)
@@ -48,6 +60,26 @@ class TestC409TerminalAcceptance(unittest.TestCase):
         with open(os.path.join(out_dir, 'stderr.txt'), 'w',
                   encoding='utf-8') as stream:
             stream.write(accepted.stderr)
+
+        hashes = {}
+        for name in ('replay/dialogue_entry.py', 'replay/placed_terminal.py',
+                     __file__.replace(ROOT + os.sep, '')):
+            with open(os.path.join(ROOT, name), 'rb') as stream:
+                hashes[name] = hashlib.sha256(stream.read()).hexdigest()
+        pid = re.search(r'pid=(\d+)', accepted.stdout)
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({'argv': ARGV, 'command': LIFECYCLE,
+                       'accepted_pid': int(pid.group(1)) if pid else None,
+                       'refused_stdout': refused.stdout,
+                       'refused_stderr': refused.stderr,
+                       'ambiguous_stderr': ambiguous.stderr,
+                       'source_reads': lines,
+                       'accepted_stdout': accepted.stdout,
+                       'accepted_stderr': accepted.stderr,
+                       'hashes': hashes,
+                       'claim': 'PORT_ONLY same-command refusal/retry'},
+                      stream, ensure_ascii=False, indent=2)
 
 
 if __name__ == '__main__':

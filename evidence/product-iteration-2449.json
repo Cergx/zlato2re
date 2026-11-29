@@ -1,0 +1,11 @@
+{
+  "iteration": 2449,
+  "cycle_id": "RE-C410",
+  "recorded_utc": "2026-11-29T03:06:00Z",
+  "state_integrity": {"recorded_at_iteration": 2449},
+  "status": "C410_EXACT_SAME_COMMAND_RETRY",
+  "outcome": "partial",
+  "observation": "The refused and accepted terminal children now receive the identical lifecycle stdin. Missing and ambiguous guarded source faults both refuse before any page with clear stderr; the same lifecycle with restored source admits exactly one payload read, reaches P284 page12841→12843, close commits L93_Navy_Final=1/last_reply 13192, and ordinary reopen publishes page12841. Manifest joins argv, exact command, accepted PID, both refusal streams, single source SHA-256, accepted streams and hashes.",
+  "verification": "python -m unittest tests.test_c409_terminal_acceptance: 1 OK2.140s.",
+  "limits": ["PORT_ONLY; no native/graphical parity.", "Review decision pending."]
+}
