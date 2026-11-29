@@ -1,0 +1,11 @@
+{
+  "iteration": 2508,
+  "cycle_id": "RE-C434",
+  "recorded_utc": "2026-11-29T12:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2508},
+  "status": "C434_REFRESH_ATTEMPT_REVERTED",
+  "outcome": "partial",
+  "observation": "Attempted recipient-only refresh via production Open/List/actor controls and a nested script-owner change; none triggered the non-forced recipient refresh path (rows stayed at amount=5), so the change and unproven view-identity edit were reverted. Restored commander test 1 OK62.526s.",
+  "verification": "py_compile passed; ZLATO2RE_TK_UI=1 test_zzzz_commander_payment 1 OK62.526s after revert.",
+  "limits": ["PORT_ONLY; recipient-only non-forced refresh and identity isolation unmet.", "Review decision pending."]
+}

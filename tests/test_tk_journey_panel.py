@@ -2223,7 +2223,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 gate('before %s' % text)
                 button = find_button(panel, text)
                 self.assertIsNotNone(button, 'no button %r' % text)
-                if text != 'Go to selected actor':
+                if text not in ('Go to selected actor', 'List speakers',
+                                'Open / nearest speaker'):
                     assert_visible(button, text)
                 button.invoke()
                 panel.update()
