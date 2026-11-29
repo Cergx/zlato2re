@@ -1,0 +1,11 @@
+{
+  "iteration": 2542,
+  "cycle_id": "RE-C440",
+  "recorded_utc": "2026-11-29T18:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2542},
+  "status": "C440_NATIVE_PROVENANCE_BLOCKER",
+  "outcome": "partial",
+  "observation": "Configured RL_5 slot1.sav resolved and hashed (a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c). No GoldenLand.exe process is running; the safe native capture procedure is attach-only and forbids agent launch. Therefore the exact configured-save INTELLIGENCE query and 0x05000001 provider+28 provenance could not be acquired. Static producer route was already exhausted in C009/C012/C013; no captured value was used as a production seed.",
+  "verification": "tasklist query returned no GoldenLand.exe; resolve_host_config and SHA256 of configured slot1.sav recorded.",
+  "limits": ["PORT_ONLY; native provenance, transfer integration and weapon grant remain unproven."]
+}
