@@ -1,72 +1,71 @@
-<!-- re-plan {"cycle_id":"RE-C405","revision":2,"status":"active","type":"one-source P333 snapshot and bound-control consumer acceptance","global_milestone":"G2","baseline_iteration":2436,"review_baseline":2439,"N":2,"latest_review":"reviews/review-RE-C405-r1.md"} -->
-# RE-C405 r2 — Bind one source payload and finish the P333 consumer
+<!-- re-plan {"cycle_id":"RE-C406","revision":1,"status":"active","type":"ordinary PlacedSession configured-source snapshot admission","global_milestone":"G2","baseline_iteration":2441,"review_baseline":2441,"N":3,"latest_review":"reviews/review-RE-C405-r2.md"} -->
+# RE-C406 r1 — Admit one configured source through ordinary placed dialogue
 
 ## Outcome and accounting
 
-C405 baseline2436; review baseline2439; next2440, review by2441 (N=2,
-hard maximum10 unique starts). Preserve starts/reports2437–2439 and all
-three immutable partial finish bodies (3/10). R1 spent3/3 but acceptance is
-PARTIAL; this is a same-cycle method revision, not a close or budget reset.
-Seven unused ceiling starts remain. No reporter is created.
+C406 baseline/review baseline2441; next2442, review by2444 (N=3, hard
+maximum10 unique starts). No C406 starts yet. RE-C405 final r2 is CLOSED
+PARTIAL at5/10; its starts/reports2437–2441 and five unused ceiling starts do
+not transfer. Verify the C405 transition, activate C406 and acknowledge its
+one reporter before begin2442, subject to STOP/ownership/workflow gates.
 
-R1 retains a decoded L3_1 snapshot across replies, invokes the bound approach
-button/digit handlers, reaches page1283→544→4648/reply4649 with one tribe
-relation, and asserts declared continuity plus title/status/root destruction.
-It does not bind one source payload, use the production P/open path, prove
-immediate pre-step rollback, or retain the required fresh consumer artifact.
-Finish that bounded outcome; do not repeat C402 provenance or the C400 matrix.
+Ordinary `PlacedSession` still calls `configured_area_save_inputs` and
+`placed_session_inputs` separately; the latter calls
+`configured_session_inputs`, so construction resolves and reads the same
+configured save twice (`replay/placed_session.py:129–131,85–94`). C405 added a
+one-read producer only for the L3_3 P333 special path. Generalize that producer
+to ordinary configured placed sessions and prove the actual foreground-free
+terminal consumer. Do not revive the C405 P333 rollback/control/artifact tail.
 
 ## Dependent work
 
-1. Add one focused configured-session snapshot producer for L3_1. Resolve the
-   unique configured save once, read its bytes once, and derive rows, counts
-   and session inputs from that same payload. Retain stable save identity,
-   payload SHA-256 and the derived snapshot identity with the placed view.
-   Reuse it for P333 open, every re-open and every reply. Missing/ambiguous
-   input must refuse before page/effect/committed-state mutation; a selector
-   or source change after the first accepted open must not alter continuation.
-2. In the same earned mocked-mainloop Tk viewer, drive the accepted P333 chain
-   through bound approach button/Return events, the production P-key open path
-   and the bound digit press/release handlers. Observers may record but must
-   not assign coordinates, install scenes or call approach/open/reply for this
-   chain. Record the exact live Player identity/start and every accepted
-   one-lattice delta with the current scene's blocked predicate. Force one
-   mid-path post-mutation blocked failure; restore the immediate pre-step
-   position, publish refusal, preserve page/committed state, restore the
-   predicate and retry the same bound control from the retained position.
-3. Write a fresh run-local artifact, never overwrite the C404 manifest. Join
-   save/payload/snapshot identities at page1283,544,4648 and reply4649;
-   action ids; Player/start/end/steps/visited/limit; per-step deltas and
-   blocked results; fault/retry; pages/replies; close/effect/state deltas;
-   declared owner/ledger/request/Diary/item continuity; root/title/status;
-   retired onward action; callback-exception census; destroyed-root teardown;
-   and current product/test/resource hashes. Capture Tk callback exceptions
-   explicitly. Run only the focused production caller and directly affected
-   movement/dialogue tests; no full suite or native run.
+1. Extend `configured_source_snapshot` to ordinary area keys and explicit
+   session values (`day_night`, `days_from_beginning`, `random_seed`) without
+   a second save read. Resolve the unique configured save once, read its bytes
+   once, derive rows/counts/session from that payload, and retain stable save
+   identity, payload SHA-256 and a derived snapshot SHA-256. Missing or
+   ambiguous selection must raise the existing fail-closed admission error.
+   Preserve C405's L3_1 behavior and add focused read-count/identity tests.
+2. Make ordinary `PlacedSession` admit that snapshot once and retain its
+   identity plus rows/counts/session for `open`, `choose`, re-open and any
+   existing same-session target/sibling transition. Remove the separate
+   configured rows/session reads from this constructor path. Admission failure
+   must occur before page/effect/committed/owner/request publication. A
+   selector or source change after admission must not alter continuation.
+   Keep this session-local; do not expand checkpoint schemas.
+3. Drive the real `python -m replay.placed_terminal` ordinary consumer through
+   one supported packaged person: open, choose an offered reply, dismiss or
+   close, and re-open. Exercise missing and ambiguous configured-source
+   admission before publication, restore the source and retry the same command,
+   then change the source after admission and prove the accepted continuation
+   is unchanged. Retain a fresh run-local artifact joining resolution/read
+   counts, save/payload/derived identities, page/reply keys, actual committed,
+   Hero-owner, script-owner, request, party/policy and calculated Diary fields
+   where present, refusal/retry evidence, argv/PID and product/test/resource
+   hashes. Run only the focused producer, PlacedSession/terminal and directly
+   affected dialogue tests; no full suite, native run or Tk launch.
 
 ## Observable acceptance
 
-- One configured L3_1 payload supplies all P333 inputs. Stable save identity,
-  source payload SHA-256 and derived identity are retained and equal through
-  every open/reply. RL_5 substitution, missing/ambiguous admission and
-  post-open source changes cannot mutate the accepted continuation.
-- Bound approach/P/digit events alone publish page1283, reply10721→544, the
-  close committing `shantazhist_povtor=3.0`, then page4648/reply4649 with
-  exactly one `set-tribes-relation`. `podstrekatel_povtor=3.0` and declared
-  continuity fields remain; evaluated `4.0` is not committed.
-- Every accepted movement step changes the same installed Player by one
-  lattice STEP under the live blocked predicate. The injected blocked step
-  restores its immediate pre-step position and leaves page/committed state
-  unchanged; same-control retry reaches P333 without coordinate assignment.
-- The fresh artifact proves root/title/status identify L3_3/P333, the old
-  onward action is retired, callback errors are zero and teardown destroys
-  the root. Evidence and immutable finish bodies agree with the final hashes.
+- One configured save resolution and one payload read supply all ordinary
+  PlacedSession inputs. Save identity, payload SHA-256 and derived identity
+  remain equal at open, reply and re-open; no second configured read occurs.
+- Missing/ambiguous admission publishes no page, effect, committed value,
+  owner/script-owner/request/party/policy/Diary mutation and exits nonzero
+  with a clear refusal. Restoring a unique source and retrying the same
+  terminal command succeeds.
+- After accepted open, a selector/source change cannot alter the admitted
+  continuation; reply and re-open retain the original identity and expected
+  packaged page/reply behavior.
+- The terminal artifact joins actual existing state fields and explicitly
+  distinguishes absent/`None` from source-backed empty values. It contains no
+  vacuous `.get`-only continuity claim and agrees with final source hashes.
 
-Review by2441 or earlier only for achieved outcome, material route/scope
+Review by2444 or earlier only for achieved outcome, material route/scope
 invalidation, necessary protected-file change, repeated equivalent failure
 without an in-plan alternative, or immediate safety stop. PORT_ONLY only:
 no physical Win32 input, native launch/UAC, native/captured/graphical parity,
-new general pathfinder, guessed trigger, teleport, schema expansion, quests,
-commerce or combat. Native T38/provider and C400/C401/C402 proof tails stay
+new general pathfinder, guessed trigger, teleport, checkpoint/schema expansion,
+quests, commerce or combat. C405 P333 and C400/C401/C402 proof tails stay
 parked. No user action; optimization UNMEASURED. G2/G4 PARTIAL;
 `project_complete:false`.

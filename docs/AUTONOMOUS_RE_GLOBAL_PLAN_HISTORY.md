@@ -1,3 +1,51 @@
+# 2026-11-29 — RE-C405 final r2 CLOSED PARTIAL; select RE-C406 r1/G2/N3
+
+All five canonical partial starts/reports2437–2441 count (5/10);
+baseline2436, r1 review baseline2436/N3, r2 review baseline2439/N2,
+final interval2440–2441 (2/2). No failed, interrupted or unfinished starts.
+The cycle is closed; five unused ceiling starts do not transfer. This is a
+genuine close and creates one C405 reporter requirement after C406 activation.
+
+R2 added `dialogue_entry.configured_source_snapshot`: one unique configured
+L3_1 save resolution and one payload read produce rows, counts, session inputs,
+file name and payload SHA-256. Production L3_3 first open caches the object and
+every reply reuses it. The earned mocked-mainloop Tk caller uses the bound
+approach control, initial bound P key and bound digit events to reach page1283,
+reply10721→544, commit `shantazhist_povtor=3.0`, reopen page4648 and consume
+reply4649 with one recorded `set-tribes-relation`; p344
+`podstrekatel_povtor=3.0` remains. Title/status and destroyed-root checks pass,
+and `runs/iteration2441-c405/manifest.json` is fresh. Recorded C395 checks:
+1 OK29.989s/29.826s; not rerun in review. PORT_ONLY only.
+
+The first unmet predicate is a post-mutation blocked step restoring its
+immediate pre-step position. Production still restores the whole route start
+(`replay/input_play.py:4851–4859`). The test returns `False` before calling the
+real step on the first path step, so no mutation occurs and first-step
+pre-position equals route start; the live blocked predicate is short-circuited.
+Finish2441/evidence2441 overstate immediate rollback. P333 re-open also calls
+`controls['placed']()` directly rather than bound P. The six continuity keys
+are absent from state and `.get` serializes each as `"null"`, so the equality
+assertion is vacuous. Missing/ambiguous admission, RL_5 substitution,
+post-open source change, per-page identity, live Player/per-step data,
+onward-action retirement, callback census, destroyed-root record and resource
+hashes are not retained. Only the single C395 caller result is recorded.
+
+C406 is distinct: ordinary `PlacedSession` still resolves/reads configured
+rows/counts and session inputs separately (`replay/placed_session.py:129–131`).
+Generalize the C405 producer to ordinary area/session inputs, admit one
+payload per session, retain save/payload/derived identity, refuse missing or
+ambiguous input before publication, keep the admitted snapshot stable across
+open/reply/re-open, and verify through the real foreground-free placed
+terminal with actual existing state fields. The C405 P333 movement/control/
+artifact tail remains parked. No native/graphical parity, schema expansion,
+general VM or physical input. Baseline/review baseline2441; N3; next2442;
+review by2444. Review:`reviews/review-RE-C405-r2.md`; closure:
+`reviews/archive/RE-C405/closure.json`. Default verifies and activates
+`reviews/transitions/RE-C405-to-RE-C406.json`, then verifies and acknowledges
+one C405 reporter before begin2442. G2/G4 remain PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C405 r1 acceptance PARTIAL; revise same cycle to r2/G2/N2
 
 All three canonical partial starts/reports2437–2439 count (3/10);
