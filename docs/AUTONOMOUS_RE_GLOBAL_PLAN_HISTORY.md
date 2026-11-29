@@ -1,3 +1,43 @@
+# 2026-11-29 — RE-C406 final r1 CLOSED PARTIAL; select RE-C407 r1/G2/N3
+
+Both canonical partial starts/reports2442–2443 count (2/10);
+baseline/review baseline2441, final interval2/3. No failed, interrupted or
+unfinished starts. The cycle is closed; eight unused ceiling starts do not
+transfer. This genuine close creates one C406 reporter requirement after
+C407 activation.
+
+C406 added opt-in `source_snapshot` admission to ordinary `PlacedSession`,
+retained identity/file name, refused an incomplete injected snapshot, and
+wired `--configured-source-snapshot` through the real foreground-free placed
+terminal. The focused session and subprocess consumer reach P333 page1283,
+reply10721/page544, close committing `shantazhist_povtor=3.0`, re-open4648
+and reply4649 with one tribe relation. Recorded checks, not rerun:
+1 OK1.494s and 1 OK1.435s; commits `c14d21e8ee`, `bc19c00cb3`. PORT_ONLY.
+
+The first unmet predicate is default one-read admission: without an injected
+snapshot, `PlacedSession` still calls `configured_area_save_inputs` and
+`placed_session_inputs` separately. The producer hardcodes session values
+and has no derived snapshot SHA-256; rows/counts/session are not deeply
+isolated; restart and sibling checkpoint preparation do not reuse the admitted
+snapshot. Missing/ambiguous admission, restore/retry, post-open source-change
+isolation and the required joined terminal artifact are absent. The retained
+terminal stdout contains an unrelated open-page refusal and is not the clean
+accepted sequence described by evidence2443.
+
+C407 is distinct production work: generalize the producer, make one immutable
+snapshot the default constructor/terminal input, propagate it through
+same-context lifecycle preparation, retire the opt-in flag after caller
+migration, and prove fail-closed retry/source isolation through the real
+terminal with a non-vacuous artifact. No native/graphical parity, schema
+expansion, general VM, physical input or C405 P333 proof-tail revival.
+Baseline/review baseline2443; N3; next2444; review by2446.
+Review:`reviews/review-RE-C406-r1.md`; closure:
+`reviews/archive/RE-C406/closure.json`. Default verifies and activates
+`reviews/transitions/RE-C406-to-RE-C407.json`, then verifies and acknowledges
+one C406 reporter before begin2444. G2/G4 remain PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C405 final r2 CLOSED PARTIAL; select RE-C406 r1/G2/N3
 
 All five canonical partial starts/reports2437–2441 count (5/10);
