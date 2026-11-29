@@ -26,6 +26,7 @@ class TestC415TkSchema28(unittest.TestCase):
         import input_play
         import placed_checkpoint
         import placed_terminal
+        import placed_session
 
         out_dir = os.environ.get('ZLATO2RE_C421_OUT') or os.path.join(
             ROOT, 'runs', 'iteration2465-c417')
@@ -39,6 +40,14 @@ class TestC415TkSchema28(unittest.TestCase):
         source_sha = hashlib.sha256(source).hexdigest()
 
         events = []
+        choose_calls = []
+        captured_close = []
+        real_choose = placed_session.PlacedSession.choose
+
+        def counted_choose(session_self, *args, **kwargs):
+            result = real_choose(session_self, *args, **kwargs)
+            choose_calls.append((args, result))
+            return result
 
         def find_text(widget, text):
             for child in widget.winfo_children():
@@ -109,7 +118,10 @@ class TestC415TkSchema28(unittest.TestCase):
                         with mock.patch.object(placed_terminal,
                                                'PlacedTerminalSession',
                                                side_effect=capture):
-                            input_play.main(argv)
+                            with mock.patch.object(
+                                    placed_session.PlacedSession, 'choose',
+                                    autospec=True, side_effect=counted_choose):
+                                input_play.main(argv)
             finally:
                 tkinter.Tk.mainloop = original_mainloop
             return created, snapshot
@@ -217,6 +229,7 @@ class TestC415TkSchema28(unittest.TestCase):
             self.assertEqual(relation[0]['effect'], 'set-tribes-relation')
             self.assertIn('1 set-tribes-relation effect(s)',
                           _journey_status(panel))
+            captured_close.append(created[0].closed_view)
             _choose_actor(panel, 'L3_1.P333_Shantagist1')
             find_button(panel, 'Go to selected actor').invoke()
             panel.update()
@@ -238,6 +251,9 @@ class TestC415TkSchema28(unittest.TestCase):
 
         created, snapshot = run_viewer(
             ['--play', 'l1_3', '--resume-checkpoint', CHECKPOINT], actions)
+        self.assertEqual(len(choose_calls), 2)
+        self.assertEqual(choose_calls[1][0], (4649,))
+        self.assertEqual(choose_calls[1][1], captured_close[0])
 
         def fresh_actions(root, created, snapshot):
             launcher = find_button(

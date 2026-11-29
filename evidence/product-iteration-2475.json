@@ -1,0 +1,11 @@
+{
+  "iteration": 2475,
+  "cycle_id": "RE-C421",
+  "recorded_utc": "2026-11-29T07:18:00Z",
+  "state_integrity": {"recorded_at_iteration": 2475},
+  "status": "C421_JOURNEY_HANDLER_CARDINALITY",
+  "outcome": "partial",
+  "observation": "Journey consumer wraps PlacedSession.choose at the production boundary and independently observes exactly two calls (one refused frame preparation, one successful retry), with the second call keyed to 4649 and its exact returned close retained. No-reply reopen adds no further call. Test 1 OK23.551s.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c415_tk_schema28_w: 1 OK23.551s.",
+  "limits": ["PORT_ONLY; ordinary rollback and byte pairs still pending.", "Review decision pending."]
+}
