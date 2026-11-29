@@ -1,3 +1,52 @@
+# 2026-11-29 — RE-C419 final r1 CLOSED PARTIAL; select transactional consumer proof C420
+
+Canonical partial starts/reports2468–2470 remain in RE-C419 (3/10);
+baseline/review baseline2467, final interval3/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; seven unused ceiling
+starts do not transfer. No acceptance promotion or whole-project completion.
+
+C419 adds ordinary `placed_reply_calls`/`placed_reply_result` recording and
+returned-relation status, binds the ordinary test to emitted P333 keys10721/
+4649, retains the Journey returned close through `commit_placed_reply`, and
+runs ordinary C395, Journey C415 and CLI C413 consumers in separate child
+processes. The fresh runner joins three child argv/return codes/streams and
+seven current hashes. Recorded checks, not rerun: harness1 OK57.906s and
+combined focused3 OK57.060s. Production-Tk/CLI PORT_ONLY only.
+
+The first unmet predicate is independent exact handler cardinality and
+return. C395 asserts only a product-side counter `>=3`; C415 does not assert
+Journey `reply_calls`/`last_reply_result`; C413 observes printer output, not
+call count. Complete declared-state equality with a field-level allowlist,
+saved/checkpoint pre/post bytes and named viewer preparation-refusal/
+same-control retry are also absent. C395 compares six populations, C415 five
+fields, and C413 has no equivalent state/byte join.
+
+Fresh `runs/iteration2470-c419/manifest.json` SHA
+8c7bca37a34e77fd89fa6172eca2308f7f5eab27cc97e577f8202e847acd988e is a
+runner artifact, not the required complete consumer join. C395/C415/C413
+still write `runs/iteration2451-c411/`, `runs/iteration2465-c417/` and
+`runs/iteration2454-c413/`; current manifest SHA values are
+f607a090bce9f72830d963dded65c50679f8397400ddb1760036b58c5195056c,
+992657a722cbee309a8df0ce1401c1cb3b0ac3abf2eb6529c602fa96268dfee7 and
+19bccc7114ac5073d4cec725a9f4fd4bb77b5084b7eab07a15c3c98e068292c1.
+Preserve current bytes and immutable finish/evidence files; do not reconstruct
+overwritten history. Evidence2468–2470 broad joined-acceptance wording is
+limited by the review; achieved returned relation/status behavior remains.
+
+RE-C420 r1/G5/N3 is the distinct successor: exact real call/return and
+complete-state/byte contract in2471; named preparation refusal, rollback and
+same-control retry in2472; fresh per-consumer outputs and complete joined
+provenance in2473. No new route/schema/native arm; C414 broader matrix and
+native parity stay parked. No user action; optimization UNMEASURED.
+
+Review:`reviews/review-RE-C419-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C419/closure.json`,
+`reviews/archive/RE-C419/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C419-to-RE-C420.json`, then dispatches and acknowledges
+one C419 reporter before begin2471. Baseline/review baseline2470; N3;
+next2471; review by2473. G5 remains PARTIAL; project_complete:false.
+
+
 # 2026-11-29 — RE-C418 final r1 CLOSED PARTIAL; select cross-consumer reply contract C419
 
 Canonical partial starts/reports2466–2467 remain in RE-C418 (2/10);
