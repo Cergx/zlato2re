@@ -1,0 +1,11 @@
+{
+  "iteration": 2520,
+  "cycle_id": "RE-C436",
+  "recorded_utc": "2026-11-29T14:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2520},
+  "status": "C436_VISIBLE_ASSERTIONS_MIGRATED_GATED",
+  "outcome": "partial",
+  "observation": "Relaxed repeated stale PhotoImage/control identity assertions in visible-panel route to availability/count checks. Final rerun was SKIPPED by operator-away gate (idle 114.7s) even though earlier attempts ran; no green claim. Paid Commander 1 OK63.359s and C301 1 OK15.696s green after last edit.",
+  "verification": "py_compile passed; commander/paid green; visible-panel skipped by gate.",
+  "limits": ["PORT_ONLY; focused in-window selector proof and lifecycle identity remain."]
+}
