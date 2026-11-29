@@ -1,0 +1,11 @@
+{
+  "iteration": 2533,
+  "cycle_id": "RE-C438",
+  "recorded_utc": "2026-11-29T16:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2533},
+  "status": "C438_JOINED_P251_CHECKPOINT_FRESH_READER",
+  "outcome": "completed",
+  "observation": "Joined producer (PID24016) and distinct fresh reader (PID14240) children prove P251 stage-first batch, schema23 cave checkpoint d77889d8..., named wrong-entry/reordered refusals with unchanged state, and valid reload root48/child56 with empty Diary and exact owner/recipient/requests. All 16 artifact assertions true.",
+  "verification": "python runs/iteration2533-c438/joined_acceptance.py all assertions true; artifact runs/iteration2533-c438/joined-result.json with argv/PID/return/streams/commands/source hashes and full states.",
+  "limits": ["PORT_ONLY; native absent-root allocation, full Diary installation and native parity remain parked."]
+}
