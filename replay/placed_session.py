@@ -126,8 +126,7 @@ class PlacedSession:
             self.text_blobs[member] = _sdb.read(member)
         except Exception:                          # noqa: BLE001
             self.text_blobs = {}
-        if (source_snapshot is None and area_key == 'L3_1'
-                and str(level).casefold() == 'l3_3'):
+        if source_snapshot is None:
             from dialogue_entry import configured_source_snapshot
             from dialogue_entry import DialogueEntryError
             try:
@@ -140,11 +139,13 @@ class PlacedSession:
             if any(key not in source_snapshot for key in required):
                 raise PlacedSessionRefused(
                     'incomplete configured source snapshot')
-            self.rows = source_snapshot['rows']
-            self.counts = source_snapshot['counts']
-            self.session = dict(source_snapshot['session'])
+            import copy
+            self.rows = copy.deepcopy(source_snapshot['rows'])
+            self.counts = copy.deepcopy(source_snapshot['counts'])
+            self.session = copy.deepcopy(source_snapshot['session'])
             self.source_snapshot = {
                 'identity': source_snapshot['identity'],
+                'derived_identity': source_snapshot.get('derived_identity'),
                 'file_name': source_snapshot['file_name']}
         else:
             self.rows, self.counts = configured_area_save_inputs(area_key)

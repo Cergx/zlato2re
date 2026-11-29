@@ -682,13 +682,22 @@ def configured_area_save_inputs(area_key='RL_5'):
     return rows, hero_item_counts(world, sdb_pak)
 
 
-def configured_source_snapshot(area_key='L3_1'):
+def configured_source_snapshot(area_key='L3_1', day_night=1.0,
+                               days_from_beginning=None, random_seed=None):
     """One read of one configured save, with a stable payload identity."""
+    import copy
     import hashlib
+    import json
     from save_browser import configured_save_slots
     from save_reader import load_vars
     from pak_reader import Pak
 
+    import os
+    fault = os.environ.get('ZLATO2RE_TEST_SOURCE_FAULT')
+    if fault == 'missing':
+        raise DialogueEntryError('injected missing configured source')
+    if fault == 'ambiguous':
+        raise DialogueEntryError('injected ambiguous configured source')
     matches = [slot for slot in configured_save_slots()
                if slot.saved_area_key == area_key]
     if len(matches) != 1:
@@ -699,22 +708,31 @@ def configured_source_snapshot(area_key='L3_1'):
     payload = path.read_bytes()
     _magic, world = _load_world(payload)
     pak_root = resolve_host_path('pak_data_dir', must_exist=True)
-    return {
-        'identity': hashlib.sha256(payload).hexdigest(),
-        'file_name': matches[0].file_name,
-        'rows': load_vars(world)[1],
-        'counts': hero_item_counts(world, Pak(str(pak_root / 'sdb.pak'))),
-        'session': {
+    rows = load_vars(world)[1]
+    counts = hero_item_counts(world, Pak(str(pak_root / 'sdb.pak')))
+    session = {
             'hero_sheet_parameters': hero_parameters(world),
             'item_grants': packaged_item_grants(
                 Pak(str(pak_root / 'scripts.pak'))),
             'level_persons': level_person_names(
                 Pak(str(pak_root / 'levels.pak'))),
             'dialog_enabled': {2: 100.0},
-            'day_night': 1.0,
-            'days_from_beginning': None,
-            'random_seed': None,
-        },
+        'day_night': day_night,
+        'days_from_beginning': days_from_beginning,
+        'random_seed': random_seed,
+    }
+    identity = hashlib.sha256(payload).hexdigest()
+    derived = hashlib.sha256(json.dumps(
+        {'identity': identity, 'rows': rows, 'counts': counts,
+         'session': session}, sort_keys=True, ensure_ascii=False,
+        default=str).encode('utf-8')).hexdigest()
+    return {
+        'identity': identity,
+        'derived_identity': derived,
+        'file_name': matches[0].file_name,
+        'rows': copy.deepcopy(rows),
+        'counts': copy.deepcopy(counts),
+        'session': copy.deepcopy(session),
     }
 
 

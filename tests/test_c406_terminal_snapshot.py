@@ -14,7 +14,7 @@ class TestC406TerminalSnapshot(unittest.TestCase):
         proc = subprocess.run(
             [sys.executable, '-m', 'replay.placed_terminal',
              '--level', 'l3_3', '--x', '173', '--y', '152',
-             '--area-key', 'L3_1', '--configured-source-snapshot'],
+             '--area-key', 'L3_1'],
             cwd=ROOT, input=commands, text=True,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
         self.assertEqual(proc.returncode, 0, proc.stderr)

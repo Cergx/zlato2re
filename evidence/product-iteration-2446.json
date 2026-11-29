@@ -1,0 +1,11 @@
+{
+  "iteration": 2446,
+  "cycle_id": "RE-C408",
+  "recorded_utc": "2026-11-29T02:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2446},
+  "status": "C408_DEFAULT_RL5_SNAPSHOT_ADMISSION",
+  "outcome": "partial",
+  "observation": "configured_source_snapshot now supplies explicit day_night/days/random_seed, deep copies and canonical derived SHA-256. Ordinary PlacedSession uses one immutable configured snapshot by default for every area; terminal retired --configured-source-snapshot, catches named PlacedSessionRefused at the process boundary, and no-area RL_5 terminal admits one source. Project-local guarded fault env produces missing/ambiguous refusals before any page, and the same no-area command retries successfully.",
+  "verification": "python -m unittest tests.test_c406_terminal_snapshot tests.test_c407_default_snapshot tests.test_c408_terminal_source_fault: 4 OK~6s.",
+  "limits": ["Fresh structured artifact and deeper source-change-after-admission subprocess proof remain.", "PORT_ONLY; native parity parked."]
+}

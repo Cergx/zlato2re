@@ -4672,8 +4672,6 @@ def main(argv=None):
                         help='optional project-local scripts.pak for fault injection')
     parser.add_argument('--resume-checkpoint', default=None,
                         help='consume this checkpoint before publishing any page')
-    parser.add_argument('--configured-source-snapshot', action='store_true',
-                        help='admit one configured save payload snapshot')
     parser.add_argument('--walk', action='store_true',
                         help='opt-in PORT_ONLY walking/proximity mode')
     args = parser.parse_args(argv)
@@ -4739,17 +4737,13 @@ def main(argv=None):
             level = adopted['level']
             x, y = adopted['target']
     try:
-        source_snapshot = None
-        if args.configured_source_snapshot:
-            from dialogue_entry import configured_source_snapshot
-            source_snapshot = configured_source_snapshot(area_key)
         session = PlacedTerminalSession(
             level, (x, y), area_key=area_key,
             sdb_pak=None if args.sdb_pak is None else _ReloadingPak(args.sdb_pak),
-            scripts_pak=None if args.scripts_pak is None else _ReloadingPak(args.scripts_pak),
-            source_snapshot=source_snapshot)
+            scripts_pak=None if args.scripts_pak is None else _ReloadingPak(args.scripts_pak))
         session.checkpoint_path = args.checkpoint_path
-    except (OSError, ValueError, KeyError, DialogueEntryError) as exc:
+    except (OSError, ValueError, KeyError, DialogueEntryError,
+            PlacedSessionRefused) as exc:
         print('Placed terminal refused: %s' % exc, file=sys.stderr)
         return 2
     resumed_walk = False
