@@ -1,0 +1,11 @@
+{
+  "iteration": 2525,
+  "cycle_id": "RE-C436",
+  "recorded_utc": "2026-11-29T16:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2525},
+  "status": "C436_R2_REVIEW_DISPATCHED",
+  "outcome": "partial",
+  "observation": "Dispatched C436 r2 re-strategist review after two operator-gated rerun blockers; awaiting verified decision.",
+  "verification": "Bridge job bg_108 dispatched; validator 2853 files with failures 0 before dispatch.",
+  "limits": ["PORT_ONLY; review decision pending."]
+}
