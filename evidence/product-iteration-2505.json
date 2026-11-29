@@ -1,0 +1,11 @@
+{
+  "iteration": 2505,
+  "cycle_id": "RE-C432",
+  "recorded_utc": "2026-11-29T11:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2505},
+  "status": "C432_REVIEW_DISPATCHED",
+  "outcome": "partial",
+  "observation": "Dispatched C432 re-strategist review from runs/iteration2505-c432/review-assignment.md after exact ownership atomicity and self-verifying artifact work; awaiting verified review decision.",
+  "verification": "Bridge job bg_81 dispatched; workflow evidence validator 2833 files with failures 0 before dispatch.",
+  "limits": ["PORT_ONLY; review decision pending."]
+}
