@@ -5,6 +5,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'replay'))
 sys.path.insert(0, ROOT)
+from kotar_session import drain_calculated_quest_registrations
 from host_data import pak_data_dir
 from pak_reader import Pak
 from game_clock import GameClock
@@ -54,14 +55,47 @@ class QuestRegistrationTests(unittest.TestCase):
                 empty.enqueue((self.commands[0], command), self.catalog, self.clock)
             self.assertEqual((empty.notification_count, empty.roots), (0, ()))
 
-    def test_child_without_root_and_existing_root_export_are_explicit_limits(self):
+    def test_child_without_root_allocates_at_fill_and_existing_export_refuses(self):
+        queued = QuestRegistrations().enqueue(self.commands[1:], self.catalog, self.clock)
+        self.assertEqual((queued.notification_count, queued.roots), (1, ()))
+        state, notes = queued.consume()
+        root, = state.roots
+        self.assertEqual((root.key, root.children, root.completed_children), (482, (483,), ()))
+        self.assertEqual(decode_descriptor(notes[0].descriptor), (482, 483, 0, 1, 0))
+        self.assertIsNone(notes[0].date_words)
         with self.assertRaises(UnsupportedQuestRegistration):
-            QuestRegistrations().enqueue(self.commands[1:], self.catalog, self.clock)
-        state, _ = QuestRegistrations().enqueue(self.commands, self.catalog, self.clock).consume()
+            DiaryRegistrations().receive(notes)  # Child-first delivery stays unsupported.
         with self.assertRaises(UnsupportedQuestRegistration):
             state.enqueue(self.commands[:1], self.catalog, self.clock)
         repeated, _ = state.enqueue(self.commands[1:], self.catalog, self.clock).consume()
         self.assertEqual(repeated.roots, state.roots)
+
+    def test_p251_stage_first_batch_registers_root48_child56_with_empty_diary(self):
+        batch = ({'command_id': 0x07000001, 'reference': 'never',
+                  'stage_reference': 'never_8'},
+                 {'command_id': 0x07000003, 'reference': 'never',
+                  'stage_reference': 'never_7'})
+        queued = QuestRegistrations().enqueue(batch, self.catalog, self.clock)
+        self.assertEqual(queued.notification_count, 2)
+        state, _diary, _notes = drain_calculated_quest_registrations(queued, DiaryRegistrations())
+        root, = state.roots
+        self.assertEqual((root.key, root.children, root.completed_children,
+                          root.value_word, root.flag_word),
+                         (48, (56,), (), 0, 0))
+        self.assertEqual(DiaryRegistrations().storyline_rows(self.catalog), ())
+
+    def test_reordered_missing_child_completion_is_ignored_without_mutation(self):
+        batch = ({'command_id': 0x07000003, 'reference': 'never',
+                  'stage_reference': 'never_7'},
+                 {'command_id': 0x07000001, 'reference': 'never',
+                  'stage_reference': 'never_8'})
+        state, _diary, _notes = drain_calculated_quest_registrations(
+            QuestRegistrations().enqueue(batch, self.catalog, self.clock),
+            DiaryRegistrations())
+        root, = state.roots
+        self.assertEqual((root.key, root.children, root.completed_children),
+                         (48, (56,), ()))
+        self.assertEqual(DiaryRegistrations().storyline_rows(self.catalog), ())
 
     def test_receiver_boolean_flags_and_root_sentinel_not_signed_copy(self):
         decoded = decode_descriptor(project_descriptor(17, -1, 9, 0xffffffff, 254))

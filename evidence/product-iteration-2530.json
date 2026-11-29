@@ -1,0 +1,11 @@
+{
+  "iteration": 2530,
+  "cycle_id": "RE-C438",
+  "recorded_utc": "2026-11-29T16:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2530},
+  "status": "C438_BOUNDED_STAGE_FIRST_CONSUMER",
+  "outcome": "partial",
+  "observation": "Calculated registration now admits RS_StageComplete(0x07000003), allocates an absent root from a zero-status child record at fill, ignores missing-child status1, and separates unadmitted child headers from Client Diary delivery. P251 batch yields root48/child56 with no completed child and empty Diary; inspect exposes registration and Diary separately. Stale walk refusal assertion migrated.",
+  "verification": "python -m unittest tests.test_quest_registration tests.test_cscript_dialogue_subset tests.test_palace_walk: 88 tests OK127.084s after last edit; py_compile all changed modules.",
+  "limits": ["PORT_ONLY; ordinary intended-consumer child acceptance and joined artifact in 2531."]
+}

@@ -802,10 +802,9 @@ class TestPalaceWalk(unittest.TestCase):
                 'Closed the conversation; committed '
                 'L11_Turbern_King_povtor=1.',
                 'Page 13503 (L10_2_1.P251_King)',
-                'Refused: walk mode supports only l10_1/l10_2/l2_1/l2_2_1/'
-                'l1_1/l1_2/l1_3 and the admitted l10_1 tg_exit_L10_5.scr, '
-                'l10_5/l21_2, l10_2 tg_exit_L10_2_1.scr and l10_2_1 '
-                'tg_exit_L21_2.scr edges, not l14_1'):
+                'Refused: walk mode supports only exact admitted edges, '
+                'including l3_1 tg_exit_L3_3.scr -> l3_3, not l14_1; '
+                'state unchanged.'):
             self.assertIn(line, output)
 
         inspected = []

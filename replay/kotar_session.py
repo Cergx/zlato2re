@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from dialogue_delivery import DialogueDelivery
 from game_clock import GameClock
-from quest_registration import DiaryRegistrations, QuestCatalog, QuestRegistrations
+from quest_registration import DiaryRegistrations, QuestCatalog, QuestRegistrations, decode_descriptor
 
 
 @dataclass(frozen=True)
@@ -58,7 +58,17 @@ def drain_calculated_quest_registrations(quests, diary):
     if not count:
         return quests, diary, ()
     next_quests, notifications = quests.consume()
-    if len(notifications) != count:
-        raise ValueError('calculated Kotar quest fill differs from its count query')
-    next_diary = diary.receive(notifications)
+    if len(notifications) > count:
+        raise ValueError('calculated Kotar quest fill exceeds its count query')
+    # A stage-first batch allocates Server registration state from a child
+    # record. Child headers for a root the Client never admitted are not
+    admitted = []
+    known_roots = {root.key for root in diary.roots}
+    for note in notifications:
+        key = decode_descriptor(note.descriptor)[0]
+        if note.date_words is None and key not in known_roots:
+            continue
+        admitted.append(note)
+        known_roots.add(key)
+    next_diary = diary.receive(admitted)
     return next_quests, next_diary, notifications

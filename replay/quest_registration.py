@@ -14,6 +14,7 @@ from game_clock import journal_date
 STORYLINE_ENABLE = 0x07000004
 STAGE_ENABLE = 0x07000001
 QUEST_COMPLETE = 0x07000000
+STAGE_COMPLETE = 0x07000003
 
 
 class UnsupportedQuestRegistration(ValueError):
@@ -118,26 +119,30 @@ class QuestRegistrations:
         admitted = {root.key: root for root in self.roots}
         for command in commands:
             kind = command.get('command_id')
-            if kind not in (STORYLINE_ENABLE, STAGE_ENABLE, QUEST_COMPLETE):
+            if kind not in (STORYLINE_ENABLE, STAGE_ENABLE, QUEST_COMPLETE, STAGE_COMPLETE):
                 raise UnsupportedQuestRegistration('unsupported quest command')
             key = catalog.resolve(command.get('reference'))
-            if kind == QUEST_COMPLETE:
-                if key not in admitted:
-                    raise UnsupportedQuestRegistration('completion requires an admitted root')
-                root = admitted[key]
-                preceding = tuple(r for r in self.pending + tuple(requests) if r.key == key)
-                if any(r.child_key == -1 for r in preceding):
-                    raise UnsupportedQuestRegistration('completion with a pending root is unsupported')
-                children = tuple(QuestRequest(key, child, 1, 0xffffffff, root.date_words)
-                                 for child in root.children
-                                 if child not in root.completed_children)
-                requests.extend(children)
-                # Native second pass copies the same-root pending snapshot,
-                # including earlier enables, changing only their status to1.
-                snapshot = tuple(r for r in self.pending + tuple(requests) if r.key == key)
-                requests.extend(replace(r, value_word=1) for r in snapshot)
-                requests.append(QuestRequest(
-                    key, -1, 1, root.flag_word, root.date_words, date_words))
+            if kind in (QUEST_COMPLETE, STAGE_COMPLETE):
+                if kind == QUEST_COMPLETE:
+                    if key not in admitted:
+                        raise UnsupportedQuestRegistration('completion requires an admitted root')
+                    root = admitted[key]
+                    preceding = tuple(r for r in self.pending + tuple(requests) if r.key == key)
+                    if any(r.child_key == -1 for r in preceding):
+                        raise UnsupportedQuestRegistration('completion with a pending root is unsupported')
+                    children = tuple(QuestRequest(key, child, 1, 0xffffffff, root.date_words)
+                                     for child in root.children
+                                     if child not in root.completed_children)
+                    requests.extend(children)
+                    # Native second pass copies the same-root pending snapshot,
+                    # including earlier enables, changing only their status to1.
+                    snapshot = tuple(r for r in self.pending + tuple(requests) if r.key == key)
+                    requests.extend(replace(r, value_word=1) for r in snapshot)
+                    requests.append(QuestRequest(
+                        key, -1, 1, root.flag_word, root.date_words, date_words))
+                else:
+                    child = catalog.resolve(command.get('stage_reference'))
+                    requests.append(QuestRequest(key, child, 1, 0xffffffff, date_words))
             elif kind == STORYLINE_ENABLE:
                 # Existing-root enable export leaves an opaque selector in the
                 # native output. Do not guess it from the stored root ordinal.
@@ -148,7 +153,9 @@ class QuestRegistrations:
             else:
                 child = catalog.resolve(command.get('stage_reference'))
                 if key not in known:
-                    raise UnsupportedQuestRegistration('stage requires an admitted or queued root')
+                    if len(known) >= 256:
+                        raise UnsupportedQuestRegistration('fixed native root capacity exceeded')
+                    known.add(key)
                 requests.append(QuestRequest(key, child, 0, 0xffffffff, date_words))
         return replace(self, pending=self.pending + tuple(requests))
 
@@ -169,15 +176,29 @@ class QuestRegistrations:
                     roots[request.key] = replace(roots[request.key], selector=selector)
                 else:
                     selector = 0xff - len(roots)
-                    roots[request.key] = RegisteredQuest(
+                    root = RegisteredQuest(
                         request.key, request.value_word, request.flag_word, selector,
                         request.date_words)
+                    roots[request.key] = root
             else:
-                selector = 0  # PORT_ONLY neutral child selector; native template extras are opaque.
-                root = roots[request.key]
+                # PORT_ONLY neutral child selector; native template extras are opaque.
+                selector = 0
+                root = roots.get(request.key)
+                if root is None:
+                    # Source-bound stage enable allocates an absent root from
+                    # the child record at drain time. Completion with no root
+                    # remains a no-op.
+                    if request.value_word:
+                        continue
+                    if len(roots) >= 256:
+                        raise UnsupportedQuestRegistration('fixed native root capacity exceeded')
+                    root = RegisteredQuest(
+                        request.key, 0, 0, 0xff - len(roots),
+                        request.date_words)
+                    roots[request.key] = root
                 if request.value_word:
                     if request.child_key not in root.children:
-                        raise UnsupportedQuestRegistration('completion child is absent')
+                        continue  # Native missing-child status1 is ignored.
                     if request.child_key not in root.completed_children:
                         roots[request.key] = replace(
                             root, completed_children=root.completed_children + (request.child_key,))
