@@ -1,0 +1,11 @@
+{
+  "iteration": 2470,
+  "cycle_id": "RE-C419",
+  "recorded_utc": "2026-11-29T06:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2470},
+  "status": "C419_JOINED_CONSUMER_ACCEPTANCE",
+  "outcome": "partial",
+  "observation": "Joined acceptance ran ordinary C395, gated Journey C415 and CLI C413 reply consumers in separate child processes; all three passed. Fresh runs/iteration2470-c419/manifest.json joins each case argv/return code/stdout/stderr and seven product/test hashes.",
+  "verification": "python -m unittest tests.test_c419_joined_consumers: 1 OK57.906s; combined focused run 3 OK57.060s.",
+  "limits": ["PORT_ONLY; no physical pointer/native parity.", "Review decision pending."]
+}
