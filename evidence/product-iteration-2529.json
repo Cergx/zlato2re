@@ -1,0 +1,11 @@
+{
+  "iteration": 2529,
+  "cycle_id": "RE-C438",
+  "recorded_utc": "2026-11-29T15:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2529},
+  "status": "C438_NATIVE_STAGE_FIRST_CONTRACT_PINNED",
+  "outcome": "partial",
+  "observation": "Pinned catalog keys never/never_7/never_8 = 48/55/56 and the C794 unchanged-byte drain cases: missing nonzero ignored, missing zero appends, ordered enable-then-complete drains two and ends with appended child status1. Child-only notifications imply no root date or Diary row. Unknown-root allocation remains separate.",
+  "verification": "native-oracle.json SHA256 a1dedc69... and catalog resolution via configured pak_data_dir; artifact runs/iteration2529-c438/native-stage-first-contract.json.",
+  "limits": ["PORT_ONLY emulator fixture, no live native execution or calculated consumer change."]
+}
