@@ -1,0 +1,11 @@
+{
+  "iteration": 2540,
+  "cycle_id": "RE-C439",
+  "recorded_utc": "2026-11-29T18:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2540},
+  "status": "C439_STRICT_TYPED_WIDGET_JOINS",
+  "outcome": "completed",
+  "observation": "Strict typed joins over retained child14060: raw stream bytes/digests, source hashes, exact widget-event order saved/refused/restored/reopened/fresh with full snapshots/statuses, c385 document digests and C438 schema23 checkpoint join all verified after write. Focus/lift and ImageGrab PNGs disclosed; no foreground-free or capture-free claim.",
+  "verification": "python runs/iteration2540-c439/strict_artifact.py all joins true; artifact runs/iteration2540-c439/strict-artifact.json.",
+  "limits": ["PORT_ONLY mocked mainloop; no physical pointer, unforced-focus or native/captured parity."]
+}
