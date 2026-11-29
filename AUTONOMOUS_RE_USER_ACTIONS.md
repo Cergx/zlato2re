@@ -1,19 +1,19 @@
 # Действия пользователя
 Сейчас помощь пользователя не требуется.
 
-RE-C410 final r1 закрыт PARTIAL: один запуск2449 сохранён (1/10).
-Отказанные missing/ambiguous и принятый реальный no-area RL_5 terminal
-получили одинаковый lifecycle stdin; восстановленный запуск выполнил
-P284 page12841→12843, close с `L93_Navy_Final=1`/`last_reply=13192` и
-повторное открытие12841. Не завершено: configured-resolution count,
-save/file/payload/derived identity joins, post-admission source isolation и
-полный structured terminal artifact. Этот proof tail parked.
+RE-C411 final r2 закрыт PARTIAL (PORT_ONLY): запуски2450–2451 сохранены (2/10).
+Настоящий второй шаг вызвал живой `blocked` predicate; откат вернул независимо
+записанную pre-step позицию, тот же bound control повторил подход, а bound
+P/digit controls прошли page1283→544→4648→4649 с одной tribe relation. Свежий
+manifest сохранён; проверка 1 OK30.341s. Не завершено: снимок состояния отсутствует
+непосредственно перед fault и после rollback; все шесть continuity-ключей отсутствуют;
+полные effect/override/page/callback/onward-action joins не записаны.
 
-RE-C411 r1/G2/N3 выбирает играбельный P333 tail: настоящее мутационное
-mid-path blocked-step refusal с откатом к непосредственному pre-step
-состоянию и тем же retry; затем реальные bound approach/P/digit controls
-через page1283→544→4648→4649 с одной tribe relation и свежим consumer
-artifact. C407 L3_3 lifecycle tail остаётся parked. PORT_ONLY.
+RE-C412 r1/G2/N3 (baseline/review baseline2451; следующий запуск2452, review
+к2454) завершает один bounded ordinary no-area RL_5 source-consumer outcome:
+одно configured-save resolution и чтение payload, стабильные save/file/payload/
+derived identity и post-admission source-change isolation с свежим real-terminal
+artifact. C407 restart/sibling deep-isolation и C411 proof-artifact tails parked.
 
 Запуск оригинала и действия в пользовательском интерфейсе не требуются.
 STOP может снять только оператор.

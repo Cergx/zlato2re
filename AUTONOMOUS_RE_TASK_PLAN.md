@@ -1,59 +1,67 @@
-<!-- re-plan {"cycle_id":"RE-C411","revision":1,"status":"active","type":"P333 blocked-step rollback and bound-control continuation","global_milestone":"G2","baseline_iteration":2449,"review_baseline":2449,"N":3,"latest_review":"reviews/review-RE-C410-r1.md"} -->
-# RE-C411 r1 — Atomic P333 approach rollback/retry through bound controls
+<!-- re-plan {"cycle_id":"RE-C412","revision":1,"status":"active","type":"ordinary RL_5 configured-source identity and post-admission isolation","global_milestone":"G2","baseline_iteration":2451,"review_baseline":2451,"N":3,"latest_review":"reviews/review-RE-C411-r2.md"} -->
+# RE-C412 r1 — Prove ordinary RL_5 source identity and post-admission isolation
 
 ## Outcome and accounting
 
-C411 baseline/review baseline2449; next2450, review by2452 (N=3, hard
-maximum10 unique starts). No C411 starts yet. RE-C410 final r1 is CLOSED
-PARTIAL at1/10; its start/report2449 and nine unused ceiling starts do not
-transfer. Verify the C410 transition, activate C411 and acknowledge its one
-reporter before begin2450, subject to STOP/ownership/workflow gates.
+C412 baseline/review baseline2451; next2452, review by2454 (N=3, hard
+maximum10 unique starts). No C412 starts yet. RE-C411 final r2 is CLOSED
+PARTIAL at2/10; its starts/reports2450–2451 and eight unused ceiling starts
+do not transfer. Verify the C411 transition, activate C412 and acknowledge its
+one reporter before begin2452, subject to specialist-receipt, STOP, ownership
+and workflow gates.
 
-C410's exact same-argv/same-stdin missing/ambiguous refusal and restored P284
-lifecycle are retained. Its resolution/identity/source-isolation/artifact tail
-is parked; do not create another source-fixture cycle. Select the bounded C405
-P333 movement/control tail as a distinct playable outcome. Reuse the existing
-pinned L3_1 snapshot and production route; repair only defects exposed there.
+Preserve C408/C409/C410's default immutable configured snapshot, exact
+missing/ambiguous refusal and same-command retry, and C411's live P333
+rollback/control behavior. Complete one bounded ordinary no-area RL_5 terminal
+source-consumer outcome rather than another fixture-only or P333 artifact cycle.
 
 ## Dependent work
 
-1. Replace the current pre-step `failing_step` control with a guarded
-   project-local mid-path fault that performs a real supported Player step,
-   then forces the live blocked predicate. Capture the exact immediate
-   pre-step position and declared preserved state. Restore that position and
-   route progress atomically, not the whole route start, and retry the same
-   approach command without duplicate movement or publication.
-2. In the earned production Tk caller under mocked mainloop, invoke the actual
-   bound approach control and production P/digit handlers. Observe one live
-   Player, exact start, one-lattice step deltas, the non-vacuous blocked
-   rollback/retry, handoff, P333 page1283→544, close/reopen4648 and reply4649.
-   Assert the expected committed values and exactly one tribe relation while
-   preserving declared owner/ledger/request/Diary/item fields.
-3. Retain one fresh production-consumer artifact joining pre-step, mutated
-   fault, rollback and retry positions; observed path/page/reply keys; the
-   retained source identity; actual existing state fields versus absent/`None`;
-   root/title/status, onward-action retirement, callback-exception census,
-   destroyed-root teardown and final product/test hashes. Run only the focused
-   C395 caller and directly affected movement/dialogue checks.
+1. At the existing `configured_source_snapshot` selection boundary, record one
+   `configured_save_slots()` resolution, the selected stable save identity and
+   file name, one payload read/SHA-256, and the canonical derived snapshot
+   SHA-256. Expose the admission identity through the existing `PlacedSession`
+   source snapshot and ordinary terminal without a second configured read.
+   Validate the complete identity tuple before page/effect publication; keep
+   authoritative and legacy roots read-only and use project-local fixtures for
+   focused producer tests.
+2. Extend the existing real `python -m replay.placed_terminal` acceptance caller
+   with a reversible post-admission source-change arm. After the accepted P284
+   page opens, substitute a project-local alternate selected source/injected
+   snapshot, prove the admitted rows/counts/session and save/file/payload/
+   derived identities do not change, restore the binding and retry the same
+   command. Reuse C410's missing/ambiguous exact-lifecycle refusal/retry result;
+   do not mutate authoritative saves or add a general source framework.
+3. Write a fresh `runs/iteration2452-c412/manifest.json` joining accepted and
+   refused argv/PIDs/return codes, one resolution/read count, selected save/file/
+   payload/derived identities at admission/open/reply/re-open, the source-change
+   before/after pair, actual present/absent committed/owner/script-owner/request/
+   party/policy/Diary fields, observed P284 page/reply/effect keys, streams and
+   final product/test/resource hashes. Derive offered actions from child output
+   where practicable; never label absent fields as preserved empty populations.
+   Run only the focused producer, PlacedSession/terminal and directly affected
+   dialogue checks.
 
 ## Observable acceptance
 
-- A mid-path fault demonstrably mutates the live Player before refusal;
-  rollback equals the immediate pre-step snapshot and preserves all declared
-  state. The identical retry succeeds without route-start reset, duplicate
-  steps, duplicate effect or page publication.
-- Bound production controls, not observer-supplied callbacks, drive the P333
-  route through reply4649 with `shantazhist_povtor=3.0`, retained
-  `podstrekatel_povtor=3.0` and exactly one `set-tribes-relation`.
-- The fresh artifact and focused checks join actual movement, dialogue, state,
-  UI lifecycle and teardown observations; absent fields are not treated as
-  preserved empty values.
+- Ordinary no-area RL_5 terminal construction performs one configured-save
+  resolution and one payload read. Save identity, file name, payload SHA-256
+  and derived snapshot SHA-256 remain equal through the accepted P284 lifecycle;
+  no second configured read occurs.
+- A selector/file/injected-snapshot change after accepted open cannot alter the
+  admitted continuation. The same command observes identical admitted state and
+  identity before/after the injected change, and the restored binding succeeds.
+- Missing/ambiguous admission remains fail-closed with no published page/effect
+  and retains C410's exact same-command restored retry.
+- The fresh real-terminal artifact joins actual child, state, identity, read,
+  lifecycle, stream and hash evidence. It explicitly distinguishes absent/`None`
+  from source-backed empty values and agrees with final source hashes.
 
 N=3 is a maximum, not a quota; review earlier on achieved outcome, material
 route/scope invalidation, necessary protected-file change, repeated equivalent
 failure without an in-plan alternative, or immediate safety stop. PORT_ONLY
 only: no physical Win32 input, native launch/UAC, native/captured/graphical
 parity, new general pathfinder, guessed trigger, teleport, checkpoint/schema
-expansion, quests, commerce or combat. C410 source acceptance and C407 L3_3
-lifecycle/deep-isolation tails stay parked. No user action; optimization
+expansion, quests, commerce or combat. C407 restart/sibling deep isolation and
+C411's proof-artifact tail stay parked. No user action; optimization
 UNMEASURED. G2/G4 PARTIAL; `project_complete:false`.

@@ -1,3 +1,107 @@
+# 2026-11-29 — RE-C411 final r2 CLOSED PARTIAL; select RE-C412 r1/G2/N3
+
+Canonical partial starts/reports2450–2451 count (2/10); baseline2449, r2
+review baseline2450, final interval2451 (1/2). No failed, interrupted or
+unfinished starts. The cycle is closed; eight unused ceiling starts do not
+transfer. The r1→r2 in-cycle revision remains preserved and is not a close.
+This genuine close creates one RE-C411 reporter requirement after C412 activation.
+
+C411 r1 landed immediate-pre-step L3_3 rollback and same-control retry. R2's
+earned mocked-mainloop Tk caller performs two real steps: the second moves
+(1914,346) to (1926,346), forces and consumes the live blocked predicate, and
+restores (1914,346), distinct from route start (1902,346) and the earlier walk
+position. The same bound approach button retries; bound P/digit handlers reach
+P333 page1283 to544, close/reopen4648 and reply4649 with
+`shantazhist_povtor=3.0`, retained `podstrekatel_povtor=3.0` and one
+`set-tribes-relation`. The fresh `runs/iteration2451-c411/manifest.json` pins
+`slot3.sav` payload SHA `b5aaab2d...`, rollback, retried walk, committed values,
+title/status and four matching product/test hashes. Recorded check, not rerun:
+C395 1 OK30.341s; assignment records commit `eb9ee9447a`. PORT_ONLY mocked
+mainloop only; no physical input or native/captured/graphical parity.
+
+The first unmet predicate is refusal-boundary state preservation.
+`held_continuity` is captured after the successful retry and compared after the
+dialogue, not immediately before fault and after rollback. All six declared
+keys are absent. The narrower live assertions establish `placed_view is None`
+and retained `podstrekatel_povtor=3.0`; the complete no-page/no-effect/
+no-override-change claim is withdrawn. The step trace omits blocked results;
+the manifest hardcodes action labels and omits effect-publication,
+callback-exception and onward-action joins. The destroyed-root check is not
+serialized. Evidence2451 and its immutable finish body remain unchanged; their
+continuity wording is authoritative only for the later comparison.
+
+R2 writes a fresh C411 run directory and does not rewrite C405. R1's prior
+overwrite remains disclosed: the observed bytes are archived, C405's original
+reporter-input bytes are unavailable, and acknowledged reporting is not
+repeated or reconstructed.
+
+Close at the earned live blocked/rollback/control milestone; do not open a
+C411 r3 artifact-only patch. RE-C412 r1/G2/N3 completes the bounded ordinary
+no-area RL_5 configured-source consumer outcome: one configured-save resolution
+and payload read, stable save/file/payload/derived identity through the accepted
+P284 lifecycle, and post-admission source-change isolation in the real terminal
+with a fresh joined child/state/resource artifact. Reuse C408/C409/C410 default
+immutable admission and exact missing/ambiguous refusal/retry. C407 restart/
+sibling deep isolation and C411's remaining proof-artifact tail stay parked.
+Baseline/review baseline2451; N3; next2452; review by2454.
+Review:`reviews/review-RE-C411-r2.md`; closure:
+`reviews/archive/RE-C411/closure.json`. Default verifies and applies
+`reviews/transitions/RE-C411-to-RE-C412.json` with `verify-transition` then
+`activate`, and dispatches/acknowledges one RE-C411 reporter before begin2452.
+No native/graphical parity, physical input, schema expansion or general VM.
+G2/G4 remain PARTIAL; `project_complete:false`.
+
+
+# 2026-11-29 — RE-C411 r1 acceptance PARTIAL; revise same cycle to r2/G2/N2
+
+One canonical partial start/report2450 counts (1/10); baseline2449, r1
+review baseline2449, final interval1/3. No failed, interrupted or unfinished
+starts. The cycle remains open; nine unused ceiling starts do not transfer.
+This in-cycle revision creates no reporter requirement.
+
+C411 r1 changes production L3_3 approach failure handling to restore the
+immediate pre-step position rather than the route start. The earned
+mocked-mainloop Tk caller performs one real step, returns `False` on the
+second call, observes restoration away from route start and the earlier walk
+position, retries the same bound approach button, and reaches P333
+page1283 to544, close/reopen4648 and reply4649. It records
+`shantazhist_povtor=3.0`, retained `podstrekatel_povtor=3.0` and one
+`set-tribes-relation`. Recorded check, not rerun: C395 1 OK29.742s; commit
+`6e0cbd26c9`. PORT_ONLY; no native/captured/graphical parity or physical input.
+
+The first unmet predicate is a post-mutation live blocked refusal: the second
+mocked step returns `False` before moving, so production short-circuits and
+never evaluates `Player.blocked` after mutation. Re-open still calls the
+observer's `placed` callback directly. The six continuity keys are absent and
+serialize as `"null"`, and their snapshot is taken after retry rather than
+before the fault. No directly affected movement/dialogue checks are recorded.
+
+The test still writes `runs/iteration2441-c405/manifest.json`, overwriting
+C405's retained artifact. Its `restored_position` is `before_walk`, while the
+live assertion requires restoration to differ from `before_walk`. C405's
+reporter-input SHA `8239a4cf...` no longer matches the current file
+`4132aa4f...`; the original bytes are unavailable. The observed overwritten
+bytes are preserved at
+`reviews/archive/RE-C411/iteration2441-c405-manifest-overwritten-by-2450.json`.
+Do not reconstruct history or redispatch acknowledged C405 reporting.
+Evidence2450 and its immutable finish body support only the narrower
+returned-false rollback result and remain unchanged.
+
+R2 keeps the earned product behavior and the same cycle. It forces a real
+second-step mutation followed by the live blocked predicate, records every
+step and the exact pre-step/restored/retry positions, uses bound P re-open,
+distinguishes actual present fields from absent/`None`, and writes a fresh
+`runs/iteration2451-c411/manifest.json` joining movement, dialogue, state,
+UI lifecycle, teardown and hashes. Run the focused C395 caller and directly
+affected movement/dialogue checks only. C410 source acceptance and C407 L3_3
+lifecycle tails remain parked. Review baseline2450; N2; next2451; review by2452.
+Review:`reviews/review-RE-C411-r1.md`; revision disposition:
+`reviews/archive/RE-C411/revision-r1-to-r2.json`. Default verifies and applies
+`reviews/transitions/RE-C411-r1-to-r2.json` with `verify-revision` then `revise`,
+not `verify-transition`/`activate`. No reporter. G2/G4 remain PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C410 final r1 CLOSED PARTIAL; select RE-C411 r1/G2/N3
 
 One canonical partial start/report2449 counts (1/10); baseline/review
