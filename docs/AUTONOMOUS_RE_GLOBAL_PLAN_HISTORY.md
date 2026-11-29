@@ -1,3 +1,45 @@
+# 2026-11-29 — RE-C407 final r1 CLOSED PARTIAL; select RE-C408 r1/G2/N3
+
+Both canonical partial starts/reports2444–2445 count (2/10);
+baseline/review baseline2443, final interval2/3. No failed, interrupted or
+unfinished starts. The cycle is closed; eight unused ceiling starts do not
+transfer. This genuine close creates one C407 reporter requirement after
+C408 activation.
+
+C407 made one configured snapshot the default for the narrowed L3_3/L3_1
+ordinary `PlacedSession` path, retained payload identity/file name and added
+named `PlacedSessionRefused` source failure. The focused chain reaches P333
+page1283, reply10721/page544, commits `shantazhist_povtor=3.0`, re-opens4648
+and consumes reply4649 with one tribe relation. The recorded terminal
+subprocess reaches the same chain without `--configured-source-snapshot`.
+Recorded checks, not rerun: 3 OK4.685s and 1 OK1.566s; commits
+`1df1a32cbf`, `cfee3a5d9b`. PORT_ONLY.
+
+The first unmet predicate is ordinary default one-read admission. The
+snapshot remains special-cased to L3_3/L3_1; the no-area terminal selects
+RL_5 and still calls the two configured readers. No read-count assertion
+exists. Explicit session values, a derived snapshot SHA-256, deep isolation,
+restart/sibling reuse, terminal missing/ambiguous retry/source-change
+controls and flag retirement remain incomplete. `main` does not catch the
+new `PlacedSessionRefused`. `runs/iteration2445-c407/manifest.json` is
+unittest-generated with hardcoded action labels, not a real terminal
+artifact, and omits the declared read/state/refusal/resource joins.
+
+C408 is distinct production work for the ordinary no-area RL_5 terminal:
+one immutable configured snapshot becomes its default input, the opt-in
+flag is retired after caller migration, and real subprocess evidence proves
+named missing/ambiguous refusal, same-command retry and post-admission
+source isolation with read counts and actual state populations. The C407
+L3_3 lifecycle/deep-isolation tail and C405 P333 movement/control/artifact
+tail remain parked. No native/graphical parity, schema expansion, general
+VM or physical input. Baseline/review baseline2445; N3; next2446;
+review by2448. Review:`reviews/review-RE-C407-r1.md`; closure:
+`reviews/archive/RE-C407/closure.json`. Default verifies and activates
+`reviews/transitions/RE-C407-to-RE-C408.json`, then verifies and
+acknowledges one C407 reporter before begin2446. G2/G4 remain PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C406 final r1 CLOSED PARTIAL; select RE-C407 r1/G2/N3
 
 Both canonical partial starts/reports2442–2443 count (2/10);

@@ -1,13 +1,14 @@
-<!-- re-reports {"cycle_id":"RE-C407","revision":1,"review_baseline":2443,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C408","revision":1,"review_baseline":2445,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C407 r1/G2/N3 — default immutable configured-source admission.
-Baseline/review baseline2443; next2444, review by2446. No C407 starts yet.
+RE-C408 r1/G2/N3 — default immutable RL_5 configured-source admission.
+Baseline/review baseline2445; next2446, review by2448. No C408 starts yet.
 
-RE-C406 final r1 CLOSED PARTIAL at2/10 (PORT_ONLY). Its canonical starts and
-reports2442–2443, final plan, closure and reporter inputs are in
-`reviews/archive/RE-C406/`. Verify and activate RE-C407, then complete one
-C406 reporter before begin2444. The eight unused C406 ceiling starts do not
-transfer; its opt-in snapshot milestone is retained, while default one-read
-admission and fail-closed/source-isolation acceptance remain open.
+RE-C407 final r1 CLOSED PARTIAL at2/10 (PORT_ONLY). Its canonical starts and
+reports2444–2445, final plan, closure and reporter inputs are in
+`reviews/archive/RE-C407/`. Verify and activate RE-C408, then complete one
+C407 reporter before begin2446. The eight unused C407 ceiling starts do not
+transfer. C407's narrowed L3_3/L3_1 default snapshot and named session refusal
+are retained; default RL_5 one-read admission and real terminal
+refusal/retry/source-isolation acceptance remain open.

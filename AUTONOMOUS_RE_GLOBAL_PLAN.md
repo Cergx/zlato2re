@@ -1,86 +1,80 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-29 — Iteration2443 — C406 close/C407 default source admission
+# Autonomous RE global plan — Last reconciled: 2026-11-29 — Iteration2445 — C407 close/C408 default RL_5 admission
 
-**Selected: RE-C407 r1/G2/N3 (baseline/review baseline2443; next2444, review by2446).**
-Make one generalized configured source snapshot the default immutable
-ordinary `PlacedSession`/terminal input, retain save/payload/derived identity
-through existing lifecycle preparation, refuse missing or ambiguous input
-before publication, and prove stable open/reply/re-open plus retry and
-source-change isolation through the real foreground-free placed terminal.
-The C405 P333 movement/control/artifact tail remains parked. No native/
-graphical parity, schema expansion, general VM or physical input.
+**Selected: RE-C408 r1/G2/N3 (baseline/review baseline2445; next2446, review by2448).**
+Make one generalized immutable configured source snapshot the default input
+of the ordinary no-area `python -m replay.placed_terminal` RL_5 consumer.
+Retire the opt-in flag after caller migration, refuse missing or ambiguous
+selection before publication, prove same-command retry and post-admission
+source isolation, and retain a real subprocess artifact with read counts,
+stable identities and actual state populations. The C407 L3_3 lifecycle/
+deep-isolation tail and C405 P333 movement/control/artifact tail remain
+parked. No native/graphical parity, schema expansion, general VM or physical
+input.
 
-RE-C406 final r1 is CLOSED PARTIAL at2/10, PORT_ONLY. Both canonical partial
-starts/reports2442–2443 are archived under `reviews/archive/RE-C406/`;
-review:`reviews/review-RE-C406-r1.md`. C406 added opt-in `source_snapshot`
-injection and `--configured-source-snapshot`; the focused session and real
-terminal consumer reach page1283, reply10721/page544, commit
+RE-C407 final r1 is CLOSED PARTIAL at2/10, PORT_ONLY. Both canonical partial
+starts/reports2444–2445 are archived under `reviews/archive/RE-C407/`;
+review:`reviews/review-RE-C407-r1.md`. C407 made one configured snapshot the
+default for the narrowed L3_3/L3_1 ordinary `PlacedSession` path, retained
+payload identity/file name, added named `PlacedSessionRefused` source failure,
+and reached P333 page1283, reply10721/page544, committed
 `shantazhist_povtor=3.0`, re-open4648 and reply4649 with one tribe relation.
-The first unmet predicate is default one-read admission: the ordinary
-constructor still performs two configured-save reads. Explicit session
-values, derived identity, deep snapshot isolation, lifecycle reuse,
-missing/ambiguous retry, source-change controls and the required joined
-artifact remain unaccepted. The retained terminal stdout includes an
-unrelated open-page refusal and is not the clean accepted sequence described
-by evidence2443.
+The recorded terminal subprocess reaches the same chain without the opt-in
+flag. The first unmet predicate is ordinary default one-read admission:
+the snapshot remains special-cased to L3_3/L3_1, while the no-area terminal
+selects RL_5 and still performs two configured reads. Explicit session
+values, derived snapshot SHA-256, deep isolation, lifecycle reuse, terminal
+missing/ambiguous retry/source-change controls and flag retirement remain
+unaccepted. `runs/iteration2445-c407/manifest.json` is unittest-generated
+with hardcoded action labels, not the required real terminal artifact.
 
-RE-C405 final r2 is CLOSED PARTIAL at5/10, PORT_ONLY. All five canonical
-partial starts/reports2437–2441 and immutable finish bodies are archived under
-`reviews/archive/RE-C405/`; review:`reviews/review-RE-C405-r2.md`.
-R2 added one configured L3_1 source-byte snapshot with file name/payload
-SHA-256, reused it for production P333 open/replies, drove the initial open
-through bound P and replies through bound digits, and retained a fresh
-mocked-mainloop manifest. The first unmet predicate is post-mutation blocked
-rollback: production still restores route start, while the first-step `False`
-injection cannot distinguish pre-step from route start. P333 re-open also uses
-a direct observer callback; continuity fields are absent and serialize as
-`"null"`; source-admission/source-change controls and required per-step/state/
-lifecycle/provenance joins remain unaccepted.
+RE-C406 final r1 is CLOSED PARTIAL at2/10, PORT_ONLY. Its canonical starts/
+reports2442–2443 are archived under `reviews/archive/RE-C406/`; review:
+`reviews/review-RE-C406-r1.md`. C406 added opt-in `source_snapshot` injection
+and `--configured-source-snapshot`; the focused session and real terminal
+consumer reach the P333 chain with one tribe relation. Default one-read
+admission and the required source-fault/artifact contract remained open.
 
-RE-C404 final r1 is CLOSED PARTIAL at2/10, PORT_ONLY. Its canonical partial
-starts/reports2435–2436, final plan, closure and reporter inputs are in
-`reviews/archive/RE-C404/`; review: `reviews/review-RE-C404-r1.md`.
-The L3_3 reply selects L3_1 and both committed `3.0` values remain; the earlier
-continuity wording does not establish absent owner/ledger/request/Diary state.
-Eight unused ceiling starts did not transfer.
+RE-C405 final r2 is CLOSED PARTIAL at5/10, PORT_ONLY. Its five canonical
+starts/reports2437–2441 are archived under `reviews/archive/RE-C405/`;
+review:`reviews/review-RE-C405-r2.md`. One configured L3_1 source-byte
+snapshot and bound initial P/digit route are retained. Post-mutation blocked
+rollback, bound re-open, non-vacuous continuity and full artifact joins
+remain parked.
 
-RE-C403 final r1 CLOSED PARTIAL at3/10 and RE-C402 final r3 CLOSED PARTIAL at3/10
-remain archived. Their native/provider, consumed-byte/live-frame and graphical
-proof tails stay parked; no unused starts transfer.
+RE-C404 final r1 is CLOSED PARTIAL at2/10, PORT_ONLY. The L3_3 reply selects
+L3_1 and both committed `3.0` values remain; the earlier continuity wording
+does not establish absent owner/ledger/request/Diary state.
 
-RE-C401 final r6 is CLOSED PARTIAL at7/10 (PORT_ONLY). Its canonical
-starts/reports2422–2428, final plan, closure and reporter inputs are in
-`reviews/archive/RE-C401/`; r1–r5 remain superseded. The exact Return reaches
-movable L3_1 at `L3_1_e_L3_2 (194,64,3)` with committed `3.0`; full
+RE-C403 final r1 CLOSED PARTIAL at3/10 and RE-C402 final r3 CLOSED PARTIAL
+at3/10 remain archived. Their native/provider, consumed-byte/live-frame and
+graphical proof tails stay parked; no unused starts transfer.
+
+RE-C401 final r6 is CLOSED PARTIAL at7/10 (PORT_ONLY). The exact Return
+reaches movable L3_1 at `L3_1_e_L3_2 (194,64,3)` with committed `3.0`; full
 action/read/live-refusal acceptance remains open.
 
-RE-C400 final r2 is CLOSED PARTIAL at3/10 (PORT_ONLY). Its three canonical
-partial starts/reports2419–2421, final plan, closure and reporter inputs are
-in `reviews/archive/RE-C400/`; decision: `reviews/review-RE-C400-r2.md`.
-R1 remains superseded, not a separate close. Seven unused ceiling starts did not transfer.
-
-Exact T38 `L3_2_e_L3_1 (24,154,7)` installs the supported L3_2 Player.
-Production callbacks reach p344/page16871; reply2803 commits
-`podstrekatel_povtor=3.0`; the authored re-open displays a close carrying `4.0`
-without committing it. `item=1.0` is not inventory.
+RE-C400 final r2 is CLOSED PARTIAL at3/10 (PORT_ONLY). Page-preserving
+open-read refusal/retry and callback re-entry are retained; the actual
+widget/key, named fault matrix and complete provenance are unaccepted.
 
 Default verifies the specialist receipt/result and
-`reviews/transitions/RE-C406-to-RE-C407.json`, aligns factual STATE/NEXT, then
-applies `verify-transition` and `activate`. Dispatch and acknowledge one C406
-reporter from `reviews/archive/RE-C406/reporter-inputs.json` before begin2444.
-Preserve starts/reports2442–2443; the eight unused C406 ceiling starts do not
-transfer. No user action; optimization UNMEASURED.
+`reviews/transitions/RE-C407-to-RE-C408.json`, aligns factual STATE/NEXT,
+then applies `verify-transition` and `activate`. Dispatch and acknowledge
+one C407 reporter from `reviews/archive/RE-C407/reporter-inputs.json`
+before begin2446. Preserve starts/reports2444–2445; the eight unused C407
+ceiling starts do not transfer. No user action; optimization UNMEASURED.
 G2/G3/G4/G5/G6 remain PARTIAL; `project_complete:false`.
-Review: `reviews/review-RE-C406-r1.md`.
+Review: `reviews/review-RE-C407-r1.md`.
 
 
 
 Previous cycles remain parked: C397 final r2 CLOSED PARTIAL at2/10;
 C396 final r1 CLOSED PARTIAL at3/10; C395 final r2 CLOSED PARTIAL at2/10;
-C394 final r2 CLOSED PARTIAL at3/10; C393 final r1 CLOSED PARTIAL at2/10;
-C392 final r2 CLOSED PARTIAL at2/10; C391 final r1 CLOSED PARTIAL at1/10;
+C394 final r2 CLOSED PARTIAL at3/10; C393 final r1 CLOSED PARTIAL at1/10;
+C392 final r2 CLOSED PARTIAL at3/10; C391 final r1 CLOSED PARTIAL at1/10;
 C390 final r2 CLOSED PARTIAL at3/10; C389 final r5 CLOSED PARTIAL at7/10;
 C388 final r1 CLOSED COMPLETED at3/10; C387 final r4 CLOSED PARTIAL at8/10;
-C386 final r2 CLOSED PARTIAL at2/10; C385 final r1 CLOSED PARTIAL at2/10;
+C386 final r2 CLOSED PARTIAL at2/10; C385 final r1 CLOSED PARTIAL at3/10;
 C383 final r1 CLOSED PARTIAL at3/10; C384 final r6 CLOSED PARTIAL at8/10.
 Their proof tails and unused ceiling starts do not transfer.
 

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C407-to-RE-C408",
+  "closed_cycle": "RE-C407",
+  "next_cycle": "RE-C408",
+  "review_path": "reviews/review-RE-C407-r1.md",
+  "review_sha256": "8ee808c70f1f0e9fae899f36131870786f0eaa548c70a54af83cd9688998bac1",
+  "next_plan_sha256": "2009da88c2500f6bebd506e85d93453be297836aa7b970191e1f521a1b3f67ce",
+  "global_plan_sha256": "35417ef42b26170349d79779d58f149d032a0562a057f853badaa0dafacdf44d",
+  "user_actions_sha256": "140d20dc01a937e014a2eb1287536d44cee1782f7fdc08e766b002ca9e684ed4",
+  "reports_sha256": "aefa3b07ad1c32d5fbbb8e61890377b5c993dc9eba1b4cdc82f11c1c66cd392e",
+  "closure_path": "reviews/archive/RE-C407/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C407/task-plan-r1.md",
+      "sha256": "09cfe0f9c1bb8986beec91f9bbea37d4ce5c6568eb40fda6ac8c09af67e033fd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C407/iteration-reports-r1.md",
+      "sha256": "b49a301cb100797eb5971db88917fc74c5734cad5dfc77755fdc681a8f976fad"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C407/closure.json",
+      "sha256": "4cc9406b66b1411b5a01e1e1d6758cdf955f1ede636b29ff211495e02084837b"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "efca2d45716ade511230da778822e11ca3c6547437159cbfe1c8d29e75ae14f2",
+  "reporter_inputs_path": "reviews/archive/RE-C407/reporter-inputs.json",
+  "reporter_inputs_sha256": "bb5259630aef7c4eea10ac3034289a008adfe82719dd0df5643cb909b265f72e",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the specialist bridge receipt/result and bind the run ID. Align STATE/NEXT, verify-transition, then activate. Dispatch and acknowledge one RE-C407 reporter using reviews/archive/RE-C407/reporter-inputs.json and a fresh parent-clock recorded_utc before begin2446. Preserve starts/reports2444–2445 and all immutable finish bodies; do not transfer the eight unused C407 ceiling starts or reopen the C407 L3_3 lifecycle tail or C405 P333 movement tail.",
+  "recommended_state_alignment": "Keep Iteration:2445, mode, STOP/owner/roles, searchable STATE and both immutable partial finish bodies. Record RE-C407 final r1 CLOSED PARTIAL at2/10, acceptance_met:false, project_complete:false; narrowed L3_3/L3_1 default snapshot retained, default RL_5 one-read and real terminal fault/artifact acceptance open. Sole Current NEXT after C407 reporting: RE-C408 r1/G2/N3 (baseline/review baseline2445; next2446, review by2448): make one immutable configured snapshot the default RL_5 placed-terminal input and prove fail-closed retry/source isolation through the real subprocess consumer. PORT_ONLY."
+}
