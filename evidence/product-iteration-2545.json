@@ -1,0 +1,11 @@
+{
+  "iteration": 2545,
+  "cycle_id": "RE-C441",
+  "recorded_utc": "2026-11-29T19:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2545},
+  "status": "C441_PAPER_GUARD_BOUND_ORDINARY_PRODUCER_UNBOUND",
+  "outcome": "partial",
+  "observation": "P382 page274 guard operands resolved to Hero QST_1_0_1 item count and L1_Svetlograd_n1_GetWeapon==2. Packaged Kotar member l1_3.p1_kotar.d1.age.cs contains seven Kotar->Hero QST_1_0_1 transfer calls, but ordinary CLI paths through Kotar granted only QST_1_0_51/MainQuest1 or refused after that state. No ordinary QST_1_0_1 producer was reached; no seed used.",
+  "verification": "Packaged node scan and ordinary placed_terminal Kotar path observations; evidence939/940 and scripts SHA recorded in local probe.",
+  "limits": ["PORT_ONLY; paper producer remains unbound; early review required by plan."]
+}
