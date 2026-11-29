@@ -1,0 +1,11 @@
+{
+  "iteration": 2445,
+  "cycle_id": "RE-C407",
+  "recorded_utc": "2026-11-29T02:36:00Z",
+  "state_integrity": {"recorded_at_iteration": 2445},
+  "status": "C407_JOINED_SNAPSHOT_ARTIFACT",
+  "outcome": "partial",
+  "observation": "Fresh runs/iteration2445-c407/manifest.json joins PID/argv, action ids, one-source identity b5aaab2d..., committed state, last_reply 4649 and product/test SHA-256. Ordinary PlacedSession default chain and named source-failure refusal still pass. STATE counter aligned to 2444 before beginning 2445.",
+  "verification": "python -m unittest tests.test_c407_default_snapshot: 1 OK1.566s.",
+  "limits": ["PORT_ONLY; native parity parked.", "Review decision pending."]
+}
