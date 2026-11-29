@@ -1,0 +1,11 @@
+{
+  "iteration": 2526,
+  "cycle_id": "RE-C436",
+  "recorded_utc": "2026-11-29T16:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2526},
+  "status": "C436_R3_GATED_RUN_REFUSED",
+  "outcome": "partial",
+  "observation": "Idle probe initially 942.8s, but consolidated gated run latched operator activity at 1.8-1.9s before Tk root/visible panel/C301 inventory; no product execution or green claim for those arms.",
+  "verification": "Consolidated unittest command failed 2 failures and 1 error from _probe_gate, not product assertions.",
+  "limits": ["PORT_ONLY; live Tk proof remains blocked by foreground operator activity."]
+}
