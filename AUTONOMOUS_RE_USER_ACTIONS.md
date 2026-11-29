@@ -9,11 +9,20 @@ manifest сохранён; проверка 1 OK30.341s. Не завершено
 непосредственно перед fault и после rollback; все шесть continuity-ключей отсутствуют;
 полные effect/override/page/callback/onward-action joins не записаны.
 
-RE-C412 r1/G2/N3 (baseline/review baseline2451; следующий запуск2452, review
-к2454) завершает один bounded ordinary no-area RL_5 source-consumer outcome:
-одно configured-save resolution и чтение payload, стабильные save/file/payload/
-derived identity и post-admission source-change isolation с свежим real-terminal
-artifact. C407 restart/sibling deep-isolation и C411 proof-artifact tails parked.
+RE-C412 final r1 закрыт PARTIAL (PORT_ONLY): запуск2452 сохранён (1/10).
+Одно configured-save resolution и одно чтение payload, стабильные save/file/
+payload/derived identity metadata и exact same-stdin missing/ambiguous refusal
+сохранены. Реальный RL_5 terminal прошёл page12841→12843/reply13192 close/reopen;
+проверка 1 OK2.107s. Не завершено: `source-change` выполняется после close и лишь
+меняет неиспользуемый environment flag; selected source/injected snapshot не
+заменяются, consumer re-read не происходит, rows/counts/session не сравниваются,
+а manifest не соединяет состояния, потоки и полные hashes.
+
+RE-C413 r1/G2/N3 (baseline/review baseline2452; следующий запуск2453, review
+к2455) соединяет существующие маршруты в одном ordinary `--walk` terminal:
+точный вход `L3_3_e_L3_1(157,38,5)`, обычная ходьба к P333, authored
+page1283→544→close/reopen4648/reply4649 с одной tribe relation и свежий
+consumer artifact. C407/C411/C412 proof tails parked.
 
 Запуск оригинала и действия в пользовательском интерфейсе не требуются.
 STOP может снять только оператор.

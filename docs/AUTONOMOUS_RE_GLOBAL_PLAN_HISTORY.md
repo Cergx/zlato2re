@@ -1,3 +1,46 @@
+# 2026-11-29 — RE-C412 final r1 CLOSED PARTIAL; select RE-C413 r1/G2/N3
+
+Canonical partial start/report2452 counts (early final interval1/3; cycle1/10).
+Baseline/review baseline2451. No failed, interrupted or unfinished starts.
+The cycle is closed; nine unused ceiling starts do not transfer. This genuine
+close creates one RE-C412 reporter requirement after C413 activation.
+
+C412 records one configured-save resolution and one payload read, stable
+save/file/payload/derived identity metadata through ordinary PlacedSession and
+terminal inspect, exact same-stdin missing/ambiguous refusal before any page,
+and the real RL_5 P284 page12841→12843/reply13192 close/reopen lifecycle.
+Recorded check, not rerun: C409 terminal acceptance 1 OK2.107s; assignment
+records commit `8f24216100`. PORT_ONLY only; no native/captured/graphical parity
+or new gameplay.
+
+The first unmet predicate is non-vacuous post-admission source isolation.
+`source-change` runs after P284 has closed and only sets
+`ZLATO2RE_TEST_SOURCE_FAULT=missing`; it changes no selected save/file/resolver/
+injected snapshot and no later command re-resolves configured source. The test
+compares identity metadata only, not admitted rows/counts/session. The manifest
+omits child return codes/PIDs, accepted stdout, structured state populations,
+source-change pairs, stream hashes and complete product/resource hashes. The
+finish/evidence post-open isolation and full-manifest wording is withdrawn;
+immutable reports and artifacts remain unchanged.
+
+C407–C412 repeatedly fragmented one source-consumer proof across six cycles.
+Close at the earned identity instrumentation rather than rename the remaining
+artifact tail. RE-C413 r1/G2/N3 selects a distinct playable consumer: exact
+`L3_3_e_L3_1(157,38,5)` ordinary terminal walk admission, bounded movement to
+P333, emitted page1283→544→close/reopen4648/reply4649 with exactly one
+`set-tribes-relation`, and a fresh joined child/movement/state/source artifact.
+Reuse C411's reached Tk route, C406's terminal dialogue and the existing
+cardinal planner. No new pathfinder, teleport, save schema, native/graphical
+parity, P55/Vega/Konal, quest installation, commerce or combat.
+
+Baseline/review baseline2452; N3; next2453; review by2455. Review:
+`reviews/review-RE-C412-r1.md`; closure:
+`reviews/archive/RE-C412/closure.json`. Default verifies and applies
+`reviews/transitions/RE-C412-to-RE-C413.json`, then dispatches and acknowledges
+one C412 reporter before begin2453. C407/C411/C412 proof tails remain parked.
+G2/G4 remain PARTIAL; `project_complete:false`.
+
+
 # 2026-11-29 — RE-C411 final r2 CLOSED PARTIAL; select RE-C412 r1/G2/N3
 
 Canonical partial starts/reports2450–2451 count (2/10); baseline2449, r2
