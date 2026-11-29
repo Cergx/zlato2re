@@ -1,3 +1,56 @@
+# 2026-11-29 — RE-C420 final r1 CLOSED PARTIAL; select production transaction acceptance C421
+
+Canonical partial starts/reports2471–2473 remain in RE-C420 (3/10);
+baseline/review baseline2470, final interval3/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; seven unused ceiling
+starts do not transfer. No acceptance promotion or whole-project completion.
+
+C420 adds an ordinary C395 wrapper around the real
+`placed_dialogue.choose_placed_reply` boundary with exactly three observed
+calls and a retained final close. Journey C415 injects a named
+frame-preparation failure after the real `session.choose`, retains the offer
+and status, and completes one4649 close with one relation on retry. CLI C413
+remains an independent OS child and prints the exact relation. Recorded
+checks, not rerun: harness1 OK58.881s; combined focused3 OK57.918s.
+Production-Tk/CLI PORT_ONLY only.
+
+The first unmet predicate is cross-consumer exact handler cardinality and
+return. C395 proves only ordinary count/final close; C415 neither wraps nor
+counts `session.choose` and does not assert restored
+`reply_calls`/`last_reply_result`; C413 observes output without a handler
+count. Complete declared-state field allowlists, command-bound
+saved/checkpoint byte pairs, ordinary preparation rollback, same-control
+identity and cross-consumer no-reply reopen are also absent.
+
+Fresh `runs/iteration2473-c420/manifest.json` SHA
+`c0d0de2f47037ec10d7989933350dde13b701d209763eefa4fa3986268dde180`
+joins three child argv/return codes/streams and four current hashes, not the
+required complete consumer/state/byte/handler/widget join. The runner copies
+stale ordinary `runs/iteration2441-c405/manifest.json` although C395 writes
+`runs/iteration2451-c411/`, and stale CLI
+`runs/iteration2453-c413/manifest.json` although C413 writes
+`runs/iteration2454-c413/`. Copied ordinary/CLI source and test hashes do not
+match current files; only the Journey copy is current. Preserve current bytes
+and immutable finish/evidence files; do not reconstruct overwritten history.
+
+RE-C421 r1/G5/N3 is the distinct successor: one production transaction
+observability contract, ordinary rollback and a self-verifying fresh
+ordinary/Journey/CLI artifact. Start2474 owns exact observers, complete
+declared state and command-bound bytes;2475 owns ordinary rollback, Journey
+result/count assertions, same-control identity and no-replay;2476 owns the
+self-verifying joined acceptance. No new route/schema/native arm; C414's
+broader matrix and native parity stay parked. No user action; optimization
+UNMEASURED.
+
+Review:`reviews/review-RE-C420-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C420/closure.json`,
+`reviews/archive/RE-C420/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C420-to-RE-C421.json`, then dispatches and acknowledges
+one C420 reporter before begin2474. Baseline/review baseline2473; N3;
+next2474; review by2476. G5 remains PARTIAL; project_complete:false.
+
+
+
 # 2026-11-29 — RE-C419 final r1 CLOSED PARTIAL; select transactional consumer proof C420
 
 Canonical partial starts/reports2468–2470 remain in RE-C419 (3/10);

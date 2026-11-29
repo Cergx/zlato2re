@@ -1,17 +1,18 @@
 # Действия пользователя
 Сейчас помощь пользователя не требуется.
 
-RE-C419 final r1 CLOSED PARTIAL at3/10 (PORT_ONLY): запуски2468–2470 сохранены.
-Ordinary, Journey и CLI теперь показывают returned relation/status; три
-отдельных child-потребителя проходят. Но точное число реальных handler calls
-и их returns не проверены независимо, полные state/byte allowlists и named
-preparation refusal/retry отсутствуют; тесты всё ещё перезаписывают выходы
-C411/C417/C413, а объединённый runner не соединяет их вложенные manifests.
+RE-C420 final r1 CLOSED PARTIAL at3/10 (PORT_ONLY): запуски2471–2473 сохранены.
+Ordinary получил независимый count трёх реальных handler calls и финальный
+close; Journey получил named frame-preparation refusal и успешный retry.
+Но полный cross-consumer count/return, declared-state/byte preservation,
+ordinary rollback и свежий self-verifying artifact не завершены. Runner
+копирует устаревшие ordinary C405 и CLI C413 manifests вместо текущих
+выходов C411/C413.
 
-RE-C420 r1/G5/N3 (следующий2471, review by2473): доказать exact call/result,
-полное сохранение state/bytes и same-control refusal/retry для ordinary,
-Journey и CLI, затем собрать свежий объединённый artifact. Broad proof tail
-C414 и native parity отложены. Оптимизация не измерялась.
+RE-C421 r1/G5/N3 (следующий2474, review by2476): завершить production
+transaction observability, ordinary rollback и self-verifying joined
+acceptance без нового dialogue fixture, route, save schema или native arm.
+Broad proof tail C414 и native parity отложены. Оптимизация не измерялась.
 
 Запуск оригинала и действия в пользовательском интерфейсе не требуются.
 STOP может снять только оператор.
