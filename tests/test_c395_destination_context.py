@@ -224,6 +224,7 @@ class TestC395DestinationContext(unittest.TestCase):
                 for key in continuity_keys}
             controls['placed']()
             page = controls['state']['placed_view']
+            pinned = controls['state']['l33_input_snapshot']['identity']
             case.assertEqual(page['person_id'], 'L3_1.P333_Shantagist1')
             case.assertEqual(page['phrase_key'], 1283)
             case.assertTrue(controls['reply'](2))
@@ -243,6 +244,8 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual(relations[0]['effect'], 'set-tribes-relation')
             case.assertEqual(controls['state']['committed_overrides'][
                 'podstrekatel_povtor'], 3.0)
+            case.assertEqual(controls['state']['l33_input_snapshot'][
+                'identity'], pinned)
             for key in continuity_keys:
                 case.assertEqual(json.dumps(controls['state'].get(key),
                                             sort_keys=True, ensure_ascii=False,

@@ -1,0 +1,11 @@
+{
+  "iteration": 2437,
+  "cycle_id": "RE-C405",
+  "recorded_utc": "2026-11-29T01:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2437},
+  "status": "C405_P333_INPUT_SNAPSHOT_PINNED",
+  "outcome": "partial",
+  "observation": "The first L3_3 P333 open captures one L3_1 rows/counts/session snapshot with a SHA-256 identity; open and every subsequent reply reuse that retained snapshot instead of re-resolving configured inputs. The production test asserts the same identity after page1283→544→4648 and reply4649. Existing continuity fields and both committed 3.0 values remain preserved.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK27.770s.",
+  "limits": ["Actual bound approach/P/digit controls, blocked-step fault/retry, root/status/teardown joins remain.", "PORT_ONLY; native parity parked."]
+}

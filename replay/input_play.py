@@ -4988,6 +4988,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         invented: a missing value raises and is reported in the status line.
         """
         import placed_dialogue
+        import hashlib
         from dialogue_entry import (DialogueEntryError,
                                     configured_area_save_inputs,
                                     configured_session_inputs,
@@ -5094,8 +5095,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 state_overrides = dict(reentry)
                 state_overrides.update(committed)
         try:
-            rows, counts = configured_area_save_inputs(area_key)
-            session_inputs = dict(configured_session_inputs(area_key))
+            if area == 'l3_3':
+                snapshot = state.get('l33_input_snapshot')
+                if snapshot is None:
+                    rows, counts = configured_area_save_inputs(area_key)
+                    session_inputs = dict(configured_session_inputs(area_key))
+                    identity = hashlib.sha256(repr(
+                        (rows, counts, session_inputs)).encode('utf-8', 'replace')
+                    ).hexdigest()
+                    state['l33_input_snapshot'] = {
+                        'identity': identity, 'rows': rows, 'counts': counts,
+                        'session': dict(session_inputs)}
+                else:
+                    rows = snapshot['rows']
+                    counts = snapshot['counts']
+                    session_inputs = dict(snapshot['session'])
+            else:
+                rows, counts = configured_area_save_inputs(area_key)
+                session_inputs = dict(configured_session_inputs(area_key))
             if state_overrides is not None:
                 session_inputs['state_overrides'] = state_overrides
             view = placed_view_at_player_pixels(
@@ -5183,8 +5200,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             reentry = placed_dialogue.choose_placed_reply(view, selected)
             area_key = ('L3_1' if scene.name.casefold() in ('l3_2', 'l3_3')
                         else 'RL_5')
-            rows, counts = configured_area_save_inputs(area_key)
-            session = configured_session_inputs(area_key)
+            if scene.name.casefold() == 'l3_3':
+                snapshot = state.get('l33_input_snapshot')
+                if snapshot is None:
+                    raise RuntimeError('missing pinned L3_3 input snapshot')
+                rows, counts = snapshot['rows'], snapshot['counts']
+                session = dict(snapshot['session'])
+            else:
+                rows, counts = configured_area_save_inputs(area_key)
+                session = configured_session_inputs(area_key)
             next_view = placed_dialogue.open_placed_dialogue_at(
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x // PERSON_UNIT[0], player.y // PERSON_UNIT[1]), rows,
