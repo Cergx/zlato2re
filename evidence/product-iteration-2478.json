@@ -1,0 +1,11 @@
+{
+  "iteration": 2478,
+  "cycle_id": "RE-C422",
+  "recorded_utc": "2026-11-29T07:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2478},
+  "status": "C422_ORDINARY_PREPARE_FAULT_RETRY",
+  "outcome": "partial",
+  "observation": "Added named ordinary frame-preparation fault seam after the real handler; c395 proves page preservation, unchanged pinned save bytes, env consumption and same-control retry with one close/relation. c415 and c413 remained green.",
+  "verification": "c395 1 OK30.923s; c415 1 OK23.670s; c413 1 OK4.727s.",
+  "limits": ["PORT_ONLY; full self-verifying joined provenance pending.", "Review decision pending."]
+}

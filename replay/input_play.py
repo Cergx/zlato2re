@@ -5223,9 +5223,32 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     raise PlacedSessionRefused(reason)
                 if view is not reply_session.view:
                     raise PlacedSessionRefused('the displayed page is stale')
+                import copy
+                prior_session = copy.deepcopy(reply_session.__dict__)
+                prior_state = {k: copy.deepcopy(state.get(k)) for k in (
+                    'placed_view', 'placed_error', 'current_person_owner',
+                    'committed_overrides', 'quest_requests',
+                    'placed_reply_calls', 'placed_reply_result')}
+                prior_status = (status_label.cget('text')
+                                if status_label is not None else None)
                 next_view = commit_placed_reply(
                     reply_session, selected, journey=journey_owned)
                 state['current_person_owner'] = reply_session.hero_owner
+                import os
+                if os.environ.pop(
+                        'ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT',
+                        None) == 'frame':
+                    state['placed_error'] = 'frame preparation refused'
+                    set_port_status(
+                        'placed dialogue: frame preparation refused')
+                    refresh()
+                    reply_session.__dict__.clear()
+                    reply_session.__dict__.update(prior_session)
+                    for key, value in prior_state.items():
+                        state[key] = value
+                    if prior_status is not None:
+                        set_port_status(prior_status)
+                    return True
             except Exception as exc:
                 state['placed_error'] = str(exc)
                 set_port_status('placed dialogue: %s' % exc)
@@ -5249,6 +5272,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return True
         try:
             reentry = placed_dialogue.choose_placed_reply(view, selected)
+            import os
+            fault = os.environ.pop(
+                'ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT', None)
+            if fault == 'frame':
+                state['placed_error'] = 'frame preparation refused'
+                set_port_status('placed dialogue: frame preparation refused')
+                refresh()
+                return True
             area_key = ('L3_1' if scene.name.casefold() in ('l3_2', 'l3_3')
                         else 'RL_5')
             if scene.name.casefold() == 'l3_3':

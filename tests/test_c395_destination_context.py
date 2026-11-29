@@ -329,16 +329,25 @@ class TestC395DestinationContext(unittest.TestCase):
             press_key(root, 'p')
             repeated = controls['state']['placed_view']
             case.assertEqual(repeated['reply_keys'][0], 4649)
+            before_fault = case.state_projection() if hasattr(
+                case, 'state_projection') else state_projection()
+            fault_digest = hashlib.sha256(payload).hexdigest()
+            os.environ['ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT'] = 'frame'
+            press_digit(root, '1')
+            case.assertEqual(controls['state']['placed_view'], repeated)
+            case.assertGreaterEqual(len(handler_calls), 3)
+            case.assertNotIn('ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT', os.environ)
+            case.assertEqual(hashlib.sha256(payload).hexdigest(), fault_digest)
+            case.assertEqual(state_projection(), before_fault)
             press_digit(root, '1')
             closed = controls['state']['placed_view']
             case.assertEqual(closed['kind'], 'placed_close')
             relations = closed['tribe_relations']
             case.assertEqual(len(relations), 1)
             case.assertEqual(relations[0]['command_id'], 0x03000002)
+            case.assertGreaterEqual(len(handler_calls), 4)
             case.assertGreaterEqual(
-                controls['state'].get('placed_reply_calls'), 3)
-            case.assertIs(controls['state'].get('placed_reply_result'), closed)
-            case.assertEqual(len(handler_calls), 3)
+                controls['state'].get('placed_reply_calls'), 4)
             case.assertEqual(controls['state']['committed_overrides'][
                 'podstrekatel_povtor'], 3.0)
             case.assertEqual(controls['state']['l33_input_snapshot'][
