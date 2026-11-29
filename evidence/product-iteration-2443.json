@@ -1,0 +1,11 @@
+{
+  "iteration": 2443,
+  "cycle_id": "RE-C406",
+  "recorded_utc": "2026-11-29T02:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2443},
+  "status": "C406_PLACED_TERMINAL_SNAPSHOT_CONSUMER",
+  "outcome": "partial",
+  "observation": "The foreground-free placed terminal now accepts --configured-source-snapshot, builds one configured L3_1 payload snapshot and passes it into PlacedTerminalSession. A subprocess consumer reached page1283, reply10721, page544 close committing shantazhist_povtor=3.0, ordinary speaker reopen to page4648 and reply4649 close; inspect recorded last_reply=4649 with no refusal in the accepted command sequence.",
+  "verification": "python -m unittest tests.test_c406_terminal_snapshot: 1 OK1.435s; terminal stdout runs/iteration2443-c406/stdout.txt.",
+  "limits": ["No native/captured/graphical parity; PORT_ONLY consumer.", "Review decision pending."]
+}
