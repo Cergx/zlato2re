@@ -1,0 +1,11 @@
+{
+  "iteration": 2464,
+  "cycle_id": "RE-C417",
+  "recorded_utc": "2026-11-29T05:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2464},
+  "status": "C417_RETURNED_RELATION_CONSUMER",
+  "outcome": "partial",
+  "observation": "Retired the duplicate generic reply control and test-only callback exposures. The single rendered Journey source reply button now consumes one returned P333 close result; the test asserts exactly one set-tribes-relation record from closed_view and a no-reply reopen that publishes no additional effect while declared populations stay equal. Gated widget test 1 OK22.853s.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c415_tk_schema28_w: 1 OK22.853s.",
+  "limits": ["PORT_ONLY mocked mainloop; visible status publication of relation not proven.", "Wrapper call count and complete state/provenance allowlist pending.", "Review decision pending."]
+}

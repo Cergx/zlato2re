@@ -192,6 +192,28 @@ class TestC415TkSchema28(unittest.TestCase):
                         'script_owners', 'quest_requests', 'party'):
                 self.assertEqual(continued[key], saved_state[key], key)
             events.append(('continued', continued, _journey_status(panel)))
+            relation = list(
+                (created[0].closed_view or {}).get('tribe_relations') or [])
+            self.assertEqual(len(relation), 1)
+            self.assertEqual(relation[0]['effect'], 'set-tribes-relation')
+            events.append(('relation', relation, _journey_status(panel)))
+            _choose_actor(panel, 'L3_1.P333_Shantagist1')
+            find_button(panel, 'Go to selected actor').invoke()
+            panel.update()
+            deadline = __import__('time').monotonic() + 30.0
+            while __import__('time').monotonic() < deadline:
+                panel.update()
+                if created[0].view is not None:
+                    break
+                __import__('time').sleep(0.02)
+            self.assertIsNotNone(created[0].view)
+            self.assertEqual(created[0].view['phrase_key'], 4648)
+            reopened = snapshot()
+            self.assertNotIn('set-tribes-relation', _journey_status(panel))
+            for key in ('committed_overrides', 'current_owner',
+                        'script_owners', 'quest_requests', 'party'):
+                self.assertEqual(reopened[key], saved_state[key], key)
+            events.append(('reopened', reopened, _journey_status(panel)))
             panel.destroy()
 
         created, snapshot = run_viewer(

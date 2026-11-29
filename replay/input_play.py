@@ -5206,6 +5206,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         reply_session = state.get('placed_session')
         if reply_session is None and journey_panel['window'] is not None:
             reply_session = journey_panel['session']
+        journey_owned = (journey_panel['window'] is not None
+                         and reply_session is journey_panel['session'])
         if reply_session is not None:
             try:
                 reason = placed_action_refusal()
@@ -5215,16 +5217,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     raise PlacedSessionRefused('the displayed page is stale')
                 next_view = reply_session.choose(selected)
                 state['current_person_owner'] = reply_session.hero_owner
+                if journey_owned:
+                    journey_panel['reply_calls'] = (
+                        journey_panel.get('reply_calls', 0) + 1)
+                    journey_panel['last_reply_result'] = next_view
             except Exception as exc:
                 state['placed_error'] = str(exc)
                 set_port_status('placed dialogue: %s' % exc)
                 refresh()
                 return True
-            if placed_session.view is None:
+            closed_view = getattr(reply_session, 'closed_view', None) or {}
+            relations = list((next_view or {}).get('tribe_relations')
+                             or closed_view.get('tribe_relations') or ())
+            if reply_session.view is None:
                 state['placed_view'] = None
                 set_port_status('placed dialogue: the reply closed the conversation')
             else:
-                state['placed_view'] = placed_session.view
+                state['placed_view'] = reply_session.view
                 state['placed_error'] = None
                 audio_note = play_view_audio(next_view)
                 set_port_status(
@@ -5232,6 +5241,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     % (next_view['phrase_key'], len(next_view['reply_keys']),
                        audio_note))
             refresh()
+            if journey_owned and relations:
+                status_widget = getattr(
+                    journey_panel['window'], 'journey_status', None)
+                if status_widget is not None:
+                    status_widget.configure(
+                        text='Journey reply consumed: %d set-tribes-relation '
+                             'effect(s)' % len(relations))
             return True
         try:
             reentry = placed_dialogue.choose_placed_reply(view, selected)
@@ -8741,9 +8757,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         motion_controls.pack(fill='x')
         choices = tkinter.Frame(window)
         choices.pack(fill='x')
-        tkinter.Button(choices, text='Choose reply 1 (PORT_ONLY)',
-                       command=lambda: choose_placed_reply_by_number(1)
-                       ).pack(side='left')
         tkinter.Entry(path_controls, textvariable=path_var, width=54).pack(side='left')
         tkinter.Button(path_controls, text='Save journey',
                        command=journey_save).pack(side='left')
@@ -8953,9 +8966,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.bind('<KeyRelease>', journey_key_release, add='+')
         window.bind('<FocusOut>', journey_focus_out, add='+')
         window.on_key = on_key
-        window.on_reply = dispatch_dialogue_choice
-        window.on_placed_reply = choose_placed_reply_by_number
-        window.reply_epoch = lambda: state['dialogue_callback_epoch']
         try:
             prepare_journey_panel()
         except Exception as exc:
