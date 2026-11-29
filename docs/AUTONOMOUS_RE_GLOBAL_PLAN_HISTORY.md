@@ -1,3 +1,31 @@
+# 2026-11-29 — RE-C403 final r1 CLOSED PARTIAL; select RE-C404 r1/G2/N2
+
+All three canonical partial starts/reports2432–2434 count (3/10);
+baseline/review baseline2431, final interval3/3. No failed, interrupted or
+unfinished starts. The seven unused ceiling starts do not transfer.
+
+The earned production L3_3 viewer under mocked mainloop walks to P333,
+opens page1283, chooses reply10721 to page544 and commits
+`shantazhist_povtor=3.0`; re-open page4648/reply4649 closes with exactly
+one recorded tribe relation while p344 `podstrekatel_povtor=3.0` remains.
+The first missing predicate is input continuity: open selects L3_1 but
+the L3_3 reply selects RL_5 rows/counts/session inputs. Observer callbacks
+were invoked directly; exact start/per-step/blocked-rollback, bound controls,
+declared owner/ledger/request joins, title/status, callback/teardown and a
+fresh acceptance artifact remain unaccepted. PORT_ONLY; no native world/save
+mutation or native/captured/graphical parity. Optimization UNMEASURED.
+
+C404 binds one L3_1 snapshot per P333 open/reply and drives the actual
+bound approach/P/digit controls with complete movement, refusal/retry,
+state and teardown joins. No new pathfinder, physical input, broad C400
+matrix or C402 prerequisite. Baseline/review baseline2434; next2435;
+review by2436. Review:`reviews/review-RE-C403-r1.md`; closure:
+`reviews/archive/RE-C403/closure.json`. Default verifies and activates
+`reviews/transitions/RE-C403-to-RE-C404.json`, then verifies and acknowledges
+one C403 reporter before begin2435. G2/G4 remain PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C402 final r3 CLOSED PARTIAL; select RE-C403 r1/G2/N3
 
 All three canonical partial starts/reports2429–2431 count (3/10);

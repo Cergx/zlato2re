@@ -1,11 +1,11 @@
-<!-- re-reports {"cycle_id":"RE-C403","revision":1,"review_baseline":2431,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C404","revision":1,"review_baseline":2434,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C403 r1/G2/N3 — walk from the actual L3_3 entry to P333 and play reply4649.
-Baseline/review baseline2431; next2432, review by2434. No starts yet.
+RE-C404 r1/G2/N2 — bind one L3_1 P333 input snapshot and drive actual controls.
+Baseline/review baseline2434; next2435, review by2436. No starts yet.
 
-RE-C402 final r3 CLOSED PARTIAL at3/10 (PORT_ONLY). Its canonical starts and
-reports2429–2431, final plan, closure and reporter inputs are in
-`reviews/archive/RE-C402/`. One C402 reporter is required after verified
-RE-C403 activation and before begin2432. No starts transfer.
+RE-C403 final r1 CLOSED PARTIAL at3/10 (PORT_ONLY). Its canonical starts and
+reports2432–2434, final plan, closure and reporter inputs are in
+`reviews/archive/RE-C403/`. One C403 reporter is required after verified
+RE-C404 activation and before begin2435. No starts transfer.
