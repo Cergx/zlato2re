@@ -14,6 +14,7 @@ D_QUEST_COMPLETE = 0x07000000
 D_PLAY_SOUND = 0x01000007
 D_CLOSE_DIALOG = 0x01000005
 RS_PERSON_ADD_ITEM = 0x05000004
+RS_PERSON_TRANSFER_ITEM = 0x05000001
 #: `RS_PassToTradePanel` (0x0700000D, handler 0x14041558) takes no arguments and
 #: only opens the trade window, so the port records the request as an effect and
 #: invents no trade state.
@@ -49,6 +50,7 @@ ITEM_MOVE_COMMANDS = (RS_PERSON_TRANSFER_ITEM, RS_PERSON_TRANSFER_ALL_ITEMS,
                       RS_PERSON_ADD_ITEM, RS_PERSON_REMOVE_ITEM)
 RS_STORYLINE_ENABLE = 0x07000004
 RS_STAGE_ENABLE = 0x07000001
+RS_QUEST_ENABLE = 0x07000002
 # `RS_StageComplete` (0x07000003, handler 0x140404B4): two string arguments.
 # The handler returns the constant at 0x140913D0 = 0.0 either way; on gate
 # success it resolves both ids through [0x14088E04] vtable +0x2C and, only when
@@ -126,7 +128,7 @@ RS_GET_RAND_MINMAX_I = 0x0700000A
 HANDLED_COMMANDS = frozenset((
     D_SAY, D_ANSWER, D_PLAY_SOUND, D_QUEST_COMPLETE, D_CLOSE_DIALOG,
     RS_ALLY_CMD, RS_ADD_TO_HERO_PARTY_NAME, RS_REMOVE_FROM_HERO_PARTY_NAME,
-    RS_PERSON_ADD_ITEM, RS_STORYLINE_ENABLE, RS_STAGE_ENABLE,
+    RS_PERSON_ADD_ITEM, RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, RS_QUEST_ENABLE,
     RS_SET_LOCATION_ACCESS, RS_PASS_TO_TRADE_PANEL,
     RS_SET_PERSON_PARAMETER_I, RS_SET_TRIBES_RELATION, RS_ADD_TIME,
 ))
@@ -619,6 +621,31 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     state_writes.append((name, value))
                     pc = true_next
                     continue
+                if command == RS_PERSON_TRANSFER_ITEM:
+                    arguments = _arguments(nodes, right, 4)
+                    destination = _string(arguments[0], 'transfer destination')
+                    source = _string(arguments[1], 'transfer source')
+                    reference = _string(arguments[2], 'transfer item')
+                    amount = _number(arguments[3], 'transfer amount')
+                    if (not math.isfinite(amount) or amount < 0
+                            or int(amount) != amount):
+                        raise UnsupportedDialogueScript(
+                            'person transfer amount is unsupported')
+                    # The authored call writes the recipient first; the later
+                    # P618 item-count query reads Hero, so the second argument
+                    # is the source of the conserved move.
+                    item_commands.append({
+                        'command_id': command,
+                        'person': destination,
+                        'source': source,
+                        'reference': reference,
+                        'amount': int(amount),
+                        'direction': 'in',
+                    })
+                    state[name] = float(amount)
+                    state_writes.append((name, float(amount)))
+                    pc = true_next
+                    continue
                 if command == RS_IS_PERSON_EXISTS_I:
                     arguments = _arguments(nodes, right, 2)
                     level_name = _string(arguments[0], 'level name')
@@ -773,8 +800,8 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                                           RS_SET_PERSON_PARAMETER_I,
                                           RS_SET_TRIBES_RELATION) else
                          2 if command == RS_ADD_TIME else
-                         2 if command in (RS_STAGE_ENABLE, RS_SET_LOCATION_ACCESS,
-                                          RS_ALLY_CMD) else 1)
+                         2 if command in (RS_STAGE_ENABLE, RS_QUEST_ENABLE,
+                                          RS_SET_LOCATION_ACCESS, RS_ALLY_CMD) else 1)
                 arguments_missing = False
                 try:
                     arguments = _arguments(nodes, right, count)
@@ -926,12 +953,12 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                         'reference': _string(arguments[1], 'RS_PersonAddItem item'),
                         'amount': amount,
                     })
-                elif command in (RS_STORYLINE_ENABLE, RS_STAGE_ENABLE):
+                elif command in (RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, RS_QUEST_ENABLE):
                     request = {
                         'command_id': command,
                         'reference': _string(arg, 'quest'),
                     }
-                    if command == RS_STAGE_ENABLE:
+                    if command in (RS_STAGE_ENABLE, RS_QUEST_ENABLE):
                         request['stage_reference'] = _string(arguments[1], 'stage')
                     deferred_commands.append(request)
                 elif command == RS_SET_LOCATION_ACCESS:

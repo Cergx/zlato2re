@@ -1,0 +1,11 @@
+{
+  "iteration": 2543,
+  "cycle_id": "RE-C440",
+  "recorded_utc": "2026-11-29T18:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2543},
+  "status": "C440_FRESH_CONTEXT_AND_CONSERVED_TRANSFER_SUPPORT",
+  "outcome": "partial",
+  "observation": "Added scoped source-backed fresh P382 initial context from configured Hero sheet and bound initial values, plus evaluator support for authored 0x05000001 Hero/P618 QST971 transfer with conserved non-Hero ledger debit/credit. Ordinary terminal now reaches page2033 -> 2037 -> 274 (Kotar-paper prerequisite), not the grant. 88 affected tests OK106.367s.",
+  "verification": "python -m unittest tests.test_cscript_dialogue_subset tests.test_quest_registration tests.test_palace_walk: 88 tests OK106.367s; ordinary CLI pages 2033/2037/274 observed.",
+  "limits": ["PORT_ONLY; full P382-to-P618 grant route still blocked by Kotar paper state and P618 local query; no native parity."]
+}

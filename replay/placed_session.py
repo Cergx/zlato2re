@@ -472,8 +472,24 @@ class PlacedSession:
                     'item effect reference %r is not packaged; no partial publication'
                     % reference)
             if person == 'Hero':
+                source = command.get('source')
+                if source and source != 'Hero':
+                    source_rows = ledger.get(source, {})
+                    available = source_rows.get(canonical, 0)
+                    if available < amount:
+                        raise PlacedSessionRefused(
+                            'authored item source %r has insufficient %s; no partial publication'
+                            % (source, canonical))
+                    remaining = available - amount
+                    if remaining > 0:
+                        source_rows[canonical] = remaining
+                    else:
+                        source_rows.pop(canonical, None)
+                        if not source_rows:
+                            ledger.pop(source, None)
                 hero_commands.append(dict(command, reference=canonical))
                 continue
+            source = command.get('source')
             rows = ledger.setdefault(person, {})
             moved = rows.get(canonical, 0) + (
                 amount if direction == 'in' else -amount)
@@ -481,9 +497,22 @@ class PlacedSession:
                 rows[canonical] = moved
             else:
                 rows.pop(canonical, None)
+            if source and source != person:
+                source_rows = ledger.get(source, {})
+                available = source_rows.get(canonical, 0)
+                if available < amount:
+                    raise PlacedSessionRefused(
+                        'authored item source %r has insufficient %s; no partial publication'
+                        % (source, canonical))
+                remaining = available - amount
+                if remaining > 0:
+                    source_rows[canonical] = remaining
+                else:
+                    source_rows.pop(canonical, None)
+                    if not source_rows:
+                        ledger.pop(source, None)
             if not rows:
                 ledger.pop(person, None)
-        owner = self.hero_owner
         if hero_commands:
             try:
                 owner = apply_person_item_moves(
@@ -568,6 +597,16 @@ class PlacedSession:
             # with the saved values the port opened the death monologue
             # (10443/13617) instead of the native morning page (16546/13649).
             live.update(kotar_initial_world_inputs(self.scripts))
+        if (not live and not self.resumed and self.view is None
+                and self.closed_view is None and self.last_reply is None
+                and self.level.casefold() == 'l1_3'
+                and self.target == (207, 44)):
+            # Native slot0 observation 945/946 and packaged graph 939 bind
+            # the first equipment-request opening. These are calculated
+            # initial context values, not a native fresh-save parity claim;
+            # INTELLIGENCE comes from the configured save's Hero sheet.
+            live.update({'LastPhrase': 0, 'LastAnswer': 0,
+                         'L1_Svetlograd_n1_GetWeapon': 0})
         if self.party is not None and 'HeroHasParty' not in live:
             # The native reads the roster count; the configured save value is
             # only the initial positive control, not the live authority.
