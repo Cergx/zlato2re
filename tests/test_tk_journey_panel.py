@@ -24975,6 +24975,34 @@ class TestJourneyExitPlanner(unittest.TestCase):
                 [(row['item_reference'], row['amount'])
                  for row in before['current_owner']['items']],
                 [(812, 995), (532, 2)])
+            def all_children(widget):
+                children = list(widget.winfo_children())
+                for child in list(children):
+                    children.extend(all_children(child))
+                return children
+
+            act('Inventory')
+            act('Recipient owners')
+            root.update()
+            ownership_windows = [
+                widget for widget in [root] + all_children(root)
+                if widget.winfo_class() == 'Toplevel'
+                and hasattr(widget, 'title')
+                and 'inventory' in str(widget.title()).casefold()]
+            self.assertEqual(len(ownership_windows), 1)
+            owner_bodies = []
+            for child in all_children(ownership_windows[0]):
+                if child.winfo_class() == 'Listbox':
+                    owner_bodies.append(tuple(child.get(0, 'end')))
+            joined = [line for body in owner_bodies for line in body]
+            self.assertTrue(any('Деньги' in line and 'x995' in line
+                                for line in joined), joined)
+            self.assertTrue(any('Качественный стальной меч' in line
+                                and 'x2' in line for line in joined), joined)
+            self.assertTrue(any('L10.P543_Anarchists_Agent' in line
+                                and 'reference=812 amount=5' in line
+                                for line in joined), joined)
+            root.update()
             set_path(saved)
             act('Save journey')
             saved_state = snapshot()

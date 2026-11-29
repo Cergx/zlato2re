@@ -1,0 +1,11 @@
+{
+  "iteration": 2495,
+  "cycle_id": "RE-C429",
+  "recorded_utc": "2026-11-29T09:50:00Z",
+  "state_integrity": {"recorded_at_iteration": 2495},
+  "status": "C429_PAID_OWNERSHIP_CONSUMER",
+  "outcome": "partial",
+  "observation": "Paid schema26 Journey widget now asserts the shared ownership window rows: Hero money x995, sword x2 and recipient L10.P543_Anarchists_Agent reference=812 amount=5. Destroying the child window left a stale Listbox reference; test now leaves teardown to the harness. Test 1 OK10.460s.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_tk_journey_panel.TestJourneyExitPlanner.test_c385_schema26_production_widget_consumer: 1 OK10.460s.",
+  "limits": ["PORT_ONLY; source refusal/retry and Load/Restart isolation still pending.", "Review decision pending."]
+}
