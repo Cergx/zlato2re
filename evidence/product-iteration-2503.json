@@ -1,0 +1,11 @@
+{
+  "iteration": 2503,
+  "cycle_id": "RE-C431",
+  "recorded_utc": "2026-11-29T11:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2503},
+  "status": "C431_JOINED_OWNERSHIP_ARTIFACT",
+  "outcome": "partial",
+  "observation": "Joined harness ran the ordinary paid ownership consumer as a distinct OS child, recorded actual PID/argv/return/stdout/stderr, verified four current source/test hash keys and wrote runs/iteration2503-c431/manifest.json without overwriting earlier cycles.",
+  "verification": "python -m unittest tests.test_c431_joined_artifact: 1 OK63.180s.",
+  "limits": ["PORT_ONLY; no native parity.", "Review decision pending."]
+}

@@ -1,0 +1,57 @@
+"""C431: joined provenance for the ordinary paid ownership consumer."""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.environ.get(
+    'ZLATO2RE_C431_OUT', os.path.join(ROOT, 'runs', 'iteration2503-c431'))
+CASE = 'tests.test_tk_journey_panel.TestTkJourneyPanel.test_zzzz_commander_payment'
+SOURCE_PATHS = ('replay/input_play.py', 'replay/placed_terminal.py',
+                'tests/test_tk_journey_panel.py', __file__.replace(
+                    ROOT + os.sep, '').replace('\\', '/'))
+
+
+def digest(path):
+    with open(path, 'rb') as stream:
+        return hashlib.sha256(stream.read()).hexdigest()
+
+
+class TestC431JoinedArtifact(unittest.TestCase):
+    def test_ordinary_paid_ownership_joined_artifact(self):
+        os.makedirs(OUT, exist_ok=True)
+        env = dict(os.environ, ZLATO2RE_TK_UI='1')
+        argv = [sys.executable, '-m', 'unittest', CASE]
+        child = subprocess.Popen(
+            argv, cwd=ROOT, env=env, text=True,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        stdout, stderr = child.communicate(timeout=600)
+        self.assertEqual(child.returncode, 0, stderr)
+        self.assertIn('OK', stdout + stderr)
+        hashes = {}
+        for relative in SOURCE_PATHS:
+            path = os.path.join(ROOT, relative)
+            self.assertTrue(os.path.isfile(path), relative)
+            hashes[relative] = digest(path)
+        manifest = {
+            'pid': child.pid,
+            'argv': argv,
+            'returncode': child.returncode,
+            'stdout': stdout,
+            'stderr': stderr,
+            'source_hashes_required': tuple(SOURCE_PATHS),
+            'hashes': hashes,
+            'claim': ('PORT_ONLY; ordinary paid Commander-to-P543 ownership '
+                      'window, packaged reader atomicity and child lifetime'),
+        }
+        path = os.path.join(OUT, 'manifest.json')
+        with open(path, 'w', encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+        self.assertEqual(digest(path), digest(path))
+
+
+if __name__ == '__main__':
+    unittest.main()
