@@ -1,0 +1,11 @@
+{
+  "iteration": 2524,
+  "cycle_id": "RE-C436",
+  "recorded_utc": "2026-11-29T15:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2524},
+  "status": "C436_RERUN_BLOCKED_BY_OPERATOR_ACTIVITY",
+  "outcome": "partial",
+  "observation": "Second attempt to run the failed-Load ownership preservation test was refused before Tk root creation by the operator-away gate (idle 44.3s). No product execution or green result; assertions remain unverified.",
+  "verification": "Gated commander run aborted in _probe_gate before product execution.",
+  "limits": ["PORT_ONLY; operator-away gate blocks further live Tk proof in this window."]
+}
