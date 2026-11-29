@@ -1,0 +1,11 @@
+{
+  "iteration": 2463,
+  "cycle_id": "RE-C416",
+  "recorded_utc": "2026-11-29T05:42:00Z",
+  "state_integrity": {"recorded_at_iteration": 2463},
+  "status": "C416_R3_RENDERED_REPLY_BUTTON",
+  "outcome": "partial",
+  "observation": "The production Journey panel emitted a real reply button labelled with the first source reply line; the gated consumer bound the emitted key 4649 to that rendered button and invoked it. The page closed with last_reply4649 while committed/owner/script/request/party state stayed equal to the restored saved snapshot. A fresh artifact is written under runs/iteration2462-c416 (overwritten by this run) and the test no longer uses a fallback session handler.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c415_tk_schema28_w: 1 OK20.277s.",
+  "limits": ["PORT_ONLY mocked mainloop; rendered button invoked in-process, no physical pointer.", "Exact relation record and no-effect reopen still unproven."]
+}

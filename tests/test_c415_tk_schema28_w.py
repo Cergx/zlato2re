@@ -176,9 +176,14 @@ class TestC415TkSchema28(unittest.TestCase):
             events.append(('opened', snapshot(), _journey_status(panel)))
             emitted = list(created[0].view['reply_keys'])
             self.assertEqual(emitted[0], 4649)
-            callback_result = panel.on_placed_reply(1)
-            if created[0].view is not None:
-                created[0].choose(4649)
+            reply_button = None
+            for widget in [panel] + _all_children(panel):
+                if (widget.winfo_class() == 'Button'
+                        and str(widget.cget('text')).startswith('1. ')):
+                    reply_button = widget
+                    break
+            self.assertIsNotNone(reply_button)
+            reply_button.invoke()
             panel.update()
             self.assertIsNone(created[0].view, 'status=' + _journey_status(panel))
             continued = snapshot()

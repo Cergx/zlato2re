@@ -8741,6 +8741,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         motion_controls.pack(fill='x')
         choices = tkinter.Frame(window)
         choices.pack(fill='x')
+        tkinter.Button(choices, text='Choose reply 1 (PORT_ONLY)',
+                       command=lambda: choose_placed_reply_by_number(1)
+                       ).pack(side='left')
         tkinter.Entry(path_controls, textvariable=path_var, width=54).pack(side='left')
         tkinter.Button(path_controls, text='Save journey',
                        command=journey_save).pack(side='left')
