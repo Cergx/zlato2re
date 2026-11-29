@@ -1,3 +1,122 @@
+# 2026-11-29 — RE-C413 final r2 CLOSED PARTIAL; select RE-C414 r1/G5/N3
+
+Canonical partial starts/reports2453–2454 count (2/10); baseline2452,
+r1 review baseline2452, r2 review baseline2453, final r2 interval2454 (1/2).
+No failed, interrupted or unfinished starts remain. The cycle is closed; eight
+unused ceiling starts do not transfer. This genuine close creates one RE-C413
+reporter requirement after C414 activation.
+
+R1 admitted the exact `l3_1/tg_exit_L3_3.scr -> l3_3` tuple and walked 91
+ordinary terminal steps to P333, but its no-area child used RL_5/slot1 and
+missed page1283→544 because the close was already committed. R2 requires
+`area_key=L3_1`, validates `L3_3_e_L3_1(157,38,5)`, stages/checks the
+destination scene/Player before install and refuses the recorded default
+RL_5 child. The explicit L3_1 child walks 91 steps to `(2010,1318)`, plays
+page1283→reply10721→544→reply10725 close with
+`shantazhist_povtor=3.0/result=0.0`, reopens4648 and chooses4649. Retained
+stdout contains one `set-tribes-relation` record on each close. Recorded
+checks, not rerun: 2453 1 OK2.843s; 2454 1 OK4.677s. The 2454 manifest's four
+product/test hashes match current files; assignment records commit
+`c2818a9e9d`. PORT_ONLY only; no native/captured/graphical parity or input.
+
+The first unmet predicate is the complete refusal/dialogue state join. The
+wrong-script and wrong-area commands have no pre/post `inspect` projections;
+the accepted child has only one inspect after the first close. Wrong-entry,
+ambiguous-source, blocked-footprint and Restart controls are absent. The test
+hardcodes reply ordinals and expected page/reply/effect values; manifest
+`observed` fields are literals rather than parsed child output. Its relation
+assertion is `count >= 2`, not exactly one on the final close, although the
+retained stdout independently supports one per close. The new admission
+checks duplicate part of `exact_l31_l33_handoff` but bypass its packaged
+trigger-domain/source-point validation. Resource/stream hashes, structured
+state pairs, walker start/end fields and a complete product hash set are
+absent. Evidence2453/2454 and both immutable finish bodies stay unchanged;
+the review narrows their complete-artifact wording.
+
+C407–C412 fragmented one source-consumer proof across six cycles, and C413
+r1→r2 spent another interval on the artifact tail. Close at the useful
+playable behavior and park the remaining proof tail. Do not rename it as a
+successor. Optimization UNMEASURED; no user action.
+
+RE-C414 r1/G5/N3 adds distinct persistence behavior. Current walker Save
+accepts only named commander/journey/companion/farewell contexts and no
+checkpoint profile covers L3_3/P333; schema28 is the next unused number.
+2455 adds a strict codec/writer for exact closed identity, incoming entry,
+original invocation/Restart origin, slot3 source identity, committed map,
+current-owner/ledger/request/party/Diary populations and walker/lattice.
+The recorded route is owner-free; never fabricate an owner. 2456 earns and
+saves through the real child, proves held and distinct fresh argv restore
+page-free at the exact XY with no automatic effect, checks Restart at the
+original origin, then deliberately reopens4648 and chooses the emitted4649
+ordinal once. Wrong identity/entry/source/owner/position documents must
+refuse with complete live-state/file preservation and valid retry. 2457 is
+reached-defect repair only; otherwise review early. No production Tk writer,
+open-page Save, generalized save, persistent tribe state, new route, native
+parity, commerce/combat or optimization claim.
+
+Review:`reviews/review-RE-C413-r2.md`; final plan/reports/closure:
+`reviews/archive/RE-C413/task-plan-r2.md`,
+`reviews/archive/RE-C413/iteration-reports-r2.md`,
+`reviews/archive/RE-C413/closure.json`. Default verifies and applies
+`reviews/transitions/RE-C413-to-RE-C414.json` with `verify-transition` then
+`activate`, aligns STATE/NEXT, and dispatches/acknowledges one C413 reporter
+from `reviews/archive/RE-C413/reporter-inputs.json` before begin2455.
+Review baseline2454; N3; next2455; review by2457. G2/G5 remain PARTIAL;
+`project_complete:false`.
+
+
+# 2026-11-29 — RE-C413 r1 acceptance PARTIAL; revise same cycle to r2/G2/N2
+
+One canonical partial start/report2453 counts (1/10); baseline2452, r1
+review baseline2452, final interval1/3. No failed, interrupted or unfinished
+starts. The cycle remains open; nine unused ceiling starts do not transfer.
+This in-cycle revision creates no reporter requirement and resets no reports.
+
+R1 adds the exact `l3_1/tg_exit_L3_3.scr -> l3_3` tuple to ordinary walk
+travel. The recorded real child refuses a wrong script before destination
+install, travels to `L3_3_e_L3_1(157,38,5)`, walks 91 ordinary steps to P333,
+opens page4648 twice and prints one tribe-relation record on each reply4649
+close. Recorded check, not rerun: C413 ordinary walk 1 OK2.843s; commit
+`905033340`. The manifest's four product/test hashes match current files.
+PORT_ONLY only; no native/captured/graphical parity or physical input.
+
+The first unmet predicate is exact incoming-context refusal. `walk_travel`
+checks the source/script/target tuple, a non-None entry and an unblocked
+footprint, but does not require `area_key == 'L3_1'` or validate the entry
+name/coordinates/direction before mutation. The existing strict
+`exact_l31_l33_handoff` validator is not called. The recorded argv omits
+`--area-key`, so the child uses RL_5/slot1 and is admitted despite the context
+mismatch. That save already has the close committed; page1283→544 and the
+authored `shantazhist_povtor=3.0` close are not executed.
+
+The test hardcodes `choose 1` and the manifest's structured observed keys.
+It does not derive ordinals from emitted pages or parse/count per-close effect
+records; stdout contains two relation records because reply4649 runs twice.
+The wrong-script retry is a different valid command, with no retained
+pre/post-refusal state equality. Blocked-entry and Restart checks are absent.
+The manifest has no structured dialogue state pairs, resource/stream hashes
+or complete product hash set. Evidence2453 and its immutable finish body stay
+unchanged; their broader exact-context/artifact wording is narrowed here.
+
+Keep the earned edge and 91-step route. R2 hardens the existing admission
+boundary to require L3_1 and the exact entry triple, then drives the real
+ordinary child with `--area-key L3_1` through emitted page1283→544 close,
+reopen4648/reply4649, `shantazhist_povtor=3.0` and one final tribe relation.
+Retain same-receiver wrong-script refusal/valid retry, wrong-area and
+blocked-entry pre-mutation refusals, page-free Restart at the declared fresh
+origin, complete present/absent state pairs and a fresh joined artifact.
+Reuse the strict handoff validator and bounded planner; no new pathfinder,
+teleport, save schema, generalized travel, native arm or source framework.
+
+Review baseline2453; N2; next2454; review by2455. Review:
+`reviews/review-RE-C413-r1.md`; disposition:
+`reviews/archive/RE-C413/revision-r1-to-r2.json`. Default verifies and applies
+`reviews/transitions/RE-C413-r1-to-r2.json` with `verify-revision` then `revise`.
+No `verify-transition`/`activate`, reporter or REPORTS reset. Native parity and
+C407/C411/C412 proof tails remain parked. G2/G4 remain PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C412 final r1 CLOSED PARTIAL; select RE-C413 r1/G2/N3
 
 Canonical partial start/report2452 counts (early final interval1/3; cycle1/10).

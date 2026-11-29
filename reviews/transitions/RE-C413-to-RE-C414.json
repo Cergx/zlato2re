@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C413-to-RE-C414",
+  "closed_cycle": "RE-C413",
+  "next_cycle": "RE-C414",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 2,
+  "next_revision": 1,
+  "next_global_milestone": "G5",
+  "next_review_budget": 3,
+  "baseline_iteration": 2454,
+  "review_baseline": 2454,
+  "next_iteration": 2455,
+  "review_by_iteration": 2457,
+  "closed_cycle_iteration_range": [2453, 2454],
+  "closed_cycle_counted_iterations": 2,
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 8,
+  "review_path": "reviews/review-RE-C413-r2.md",
+  "review_sha256": "9f246430c156e25735272804ff9d10e8797812610e6224a49aec8fbb8581b67c",
+  "next_plan_sha256": "86667e3b3aae6fd88b61b36139e82432199e36baa9f37bfaf94c1963e0ef135b",
+  "global_plan_sha256": "4f720343c8bbe05f4a3f2979cd9baa487663cf228b4d8b2f4b0456fbacb3998a",
+  "user_actions_sha256": "4709e1291c861048f28329477f9d721b5749d5579ddf82f0600bb1c363901af0",
+  "reports_sha256": "153766deb51f929553c55000310ea0e9a09c673650ed0320286163eea9dcecf1",
+  "closure_path": "reviews/archive/RE-C413/closure.json",
+  "closure_sha256": "02d39658fb987b09314e648a09a7f0a4b41241d10fe23ba826ec55bbc0a971c3",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C413/task-plan-r2.md",
+      "sha256": "a7858697c7eab7adfa1b110be48408786a185c044d8bb6cbf06d814d16d69e1d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C413/iteration-reports-r2.md",
+      "sha256": "73e2925511263cfde0fb625d08a4606a808dd3d3f08eee20973a6b9aa74110b6"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C413/closure.json",
+      "sha256": "02d39658fb987b09314e648a09a7f0a4b41241d10fe23ba826ec55bbc0a971c3"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "0b91450aab5129c3d190949389c2e9d651c5cb013f58d4fc2d50d340376ce4ac",
+  "reporter_inputs_path": "reviews/archive/RE-C413/reporter-inputs.json",
+  "reporter_inputs_sha256": "6e3365fcd8be7a9d896fe51a32db1cb57725039beed772e4303621ae091c67c8",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and resolve the pending review in workflow-status. Run python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C413-to-RE-C414.json, align factual STATE/NEXT without rewriting owner files, then activate with the same receipt. Dispatch and acknowledge one RE-C413 reporter using reviews/archive/RE-C413/reporter-inputs.json with a fresh parent-clock recorded_utc before begin2455. Preserve starts/reports2453-2454, both immutable finish bodies, the r1-to-r2 revision receipt and all C413 archives. Do not transfer the eight unused C413 ceiling starts. The strategist did not activate, dispatch reporting, edit STATE, edit workflow-status or edit RESULTS_RU.",
+  "recommended_state_alignment": "Keep Iteration:2454, mode, STOP/owner/roles, searchable STATE and both immutable finish bodies. Record RE-C413 final r2 CLOSED PARTIAL at2/10 (PORT_ONLY), acceptance_met:false and project_complete:false. Retain exact L3_1 context/entry gating, default RL_5 pre-install refusal, the ordinary 91-step P333 walk and page1283 to544 close/reopen4648/reply4649 with one tribe-relation record per close. First missing predicate: no complete refusal/dialogue before/after declared-state join; hardcoded observed fields, missing wrong-entry/ambiguous/blocked/Restart controls, bypassed shared trigger-domain validation and incomplete provenance prevent completion. After verified transition and acknowledged C413 reporting, sole Current NEXT: RE-C414 r1/G5/N3 (baseline/review baseline2454; next2455, review by2457): add exact schema28 closed L3_3/P333 persistence and prove ordinary held/fresh page-free restore plus deliberate no-duplicate continuation. PORT_ONLY."
+}

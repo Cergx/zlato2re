@@ -18,11 +18,21 @@ payload/derived identity metadata и exact same-stdin missing/ambiguous refusal
 заменяются, consumer re-read не происходит, rows/counts/session не сравниваются,
 а manifest не соединяет состояния, потоки и полные hashes.
 
-RE-C413 r1/G2/N3 (baseline/review baseline2452; следующий запуск2453, review
-к2455) соединяет существующие маршруты в одном ordinary `--walk` terminal:
-точный вход `L3_3_e_L3_1(157,38,5)`, обычная ходьба к P333, authored
-page1283→544→close/reopen4648/reply4649 с одной tribe relation и свежий
-consumer artifact. C407/C411/C412 proof tails parked.
+RE-C413 final r2 закрыт PARTIAL (PORT_ONLY): запуски2453–2454 сохранены (2/10).
+Точный `L3_1` context и entry `L3_3_e_L3_1(157,38,5)` теперь обязательны;
+default RL_5 child отклонён до установки, явный L3_1 child прошёл 91 обычный
+шаг к P333 и сыграл page1283→544→close/reopen4648→reply4649. В сохранённом
+stdout по одной tribe relation на каждом close; проверка2454: 1 OK4.677s.
+Не завершено: нет полных refusal/dialogue state pairs, wrong-entry/ambiguous/
+blocked/Restart controls, emitted-ordinal/close parsing, shared trigger-domain
+validation и полного provenance.
+
+RE-C414 r1/G5/N3 (baseline/review baseline2454; следующий запуск2455,
+review к2457) добавляет schema28 для закрытого L3_3/P333 состояния: обычный
+Save, held/fresh page-free restore в точном walker XY, Restart в исходном
+origin и один намеренный reply4649 без автоматического effect или duplicate
+progression. Существующие schemas не меняются; owner не выдумывается.
+Proof tails C407/C411/C412/C413 и native parity отложены.
 
 Запуск оригинала и действия в пользовательском интерфейсе не требуются.
 STOP может снять только оператор.
