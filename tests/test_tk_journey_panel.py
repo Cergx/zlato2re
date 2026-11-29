@@ -2441,6 +2441,13 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIsNone(restarted['current_owner'])
             self.assertEqual(created[0].script_owners, {})
             self.assertIn('Journey restarted at 2400,1125', status())
+            act('Recipient owners')
+            restarted_rows = ownership_rows()
+            self.assertFalse(any('L10.P543_Anarchists_Agent' in line
+                                 for line in restarted_rows), restarted_rows)
+            self.assertFalse(any('x995' in line
+                                 for line in restarted_rows), restarted_rows)
+            self.assertEqual(snapshot(), restarted)
             pre_load_state = snapshot()
             pre_load_photo = panel.winfo_children()[0].image
             pre_load_choices = [child.winfo_id() for child in choices()]

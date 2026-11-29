@@ -1,0 +1,11 @@
+{
+  "iteration": 2500,
+  "cycle_id": "RE-C430",
+  "recorded_utc": "2026-11-29T10:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2500},
+  "status": "C430_FINAL_IDENTITY_LIFETIME_ACCEPTANCE",
+  "outcome": "partial",
+  "observation": "Ordinary paid Journey Restart now verifies the shared ownership window has no stale P543 recipient or x995 Hero row and no session snapshot delta. Final commander consumer 1 OK60.635s.",
+  "verification": "ZLATO2RE_TK_UI=1 test_zzzz_commander_payment 1 OK60.635s.",
+  "limits": ["PORT_ONLY; native parity and separate child close/re-entry proof remain open.", "Review decision pending."]
+}
