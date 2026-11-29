@@ -5234,6 +5234,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 next_view = commit_placed_reply(
                     reply_session, selected, journey=journey_owned)
                 state['current_person_owner'] = reply_session.hero_owner
+                state['placed_reply_calls'] = (
+                    state.get('placed_reply_calls', 0) + 1)
+                state['placed_reply_result'] = next_view
                 import os
                 if os.environ.pop(
                         'ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT',

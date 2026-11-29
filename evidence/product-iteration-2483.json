@@ -1,0 +1,11 @@
+{
+  "iteration": 2483,
+  "cycle_id": "RE-C424",
+  "recorded_utc": "2026-11-29T08:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2483},
+  "status": "C424_SESSION_BACKED_RESULT_RETENTION",
+  "outcome": "partial",
+  "observation": "Session-backed ordinary reply branch now records placed_reply_calls and exact returned placed_reply_result, both covered by the existing refusal snapshot/restore. c395 and c415 green.",
+  "verification": "py_compile passed; c395 1 OK32.213s; c415 1 OK23.606s.",
+  "limits": ["PORT_ONLY; exact session-backed ordinary observer and no-replay still pending.", "Review decision pending."]
+}
