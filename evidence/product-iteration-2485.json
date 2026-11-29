@@ -1,0 +1,11 @@
+{
+  "iteration": 2485,
+  "cycle_id": "RE-C424",
+  "recorded_utc": "2026-11-29T08:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2485},
+  "status": "C424_INTENDED_CONSUMER_ACCEPTANCE",
+  "outcome": "partial",
+  "observation": "Fresh C424 joined acceptance ran ordinary, Journey and CLI consumers into runs/iteration2485-c424; nested source/test hashes and CLI choose log verified. Harness 1 OK61.579s.",
+  "verification": "ZLATO2RE_C423_OUT=runs/iteration2485-c424 python -m unittest tests.test_c422_selfverifying_acceptance: 1 OK61.579s.",
+  "limits": ["PORT_ONLY; no native parity.", "Review decision pending."]
+}
