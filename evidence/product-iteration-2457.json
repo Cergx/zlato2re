@@ -1,0 +1,11 @@
+{
+  "iteration": 2457,
+  "cycle_id": "RE-C415",
+  "recorded_utc": "2026-11-29T04:47:00Z",
+  "state_integrity": {"recorded_at_iteration": 2457},
+  "status": "C415_HELD_LOAD_REPAIR",
+  "outcome": "partial",
+  "observation": "In-session Load now reaches schema28 dispatch past the generic commander precheck. After a real live step to x=2022, a malformed committed-delta document refuses with schema28 committed delta mismatch and preserves position; the valid document restores x=2010, Restart returns page-free to x=2208/y=576 with unchanged checkpoint bytes. Fresh runs/iteration2457-c415/manifest.json joins PID, commands, streams and checkpoint SHA-256.",
+  "verification": "python -m unittest tests.test_c415_held_load_repair: 1 OK4.140s.",
+  "limits": ["PORT_ONLY; Journey/graphical consumer still pending.", "Review decision pending."]
+}

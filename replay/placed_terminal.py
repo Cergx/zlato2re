@@ -4224,7 +4224,8 @@ class PlacedTerminalSession(PlacedSession):
                                 placed_checkpoint.FAREWELL_WALK_PROFILE,
                                 placed_checkpoint.JOURNEY_WALK_PROFILE,
                                 placed_checkpoint.PALACE_CAVE_WALK_PROFILE,
-                                placed_checkpoint.POST_AUDIENCE_PROFILE)
+                                placed_checkpoint.POST_AUDIENCE_PROFILE,
+                                placed_checkpoint.L33_P333_PROFILE)
                                 and self.walk_companion_context() is None):
                             self.walk_require_commander('load')
                     profile = placed_checkpoint.document_profile(
