@@ -1,0 +1,11 @@
+{
+  "iteration": 2480,
+  "cycle_id": "RE-C423",
+  "recorded_utc": "2026-11-29T08:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2480},
+  "status": "C423_ORDINARY_REFUSAL_PRESERVATION",
+  "outcome": "partial",
+  "observation": "Ordinary fallback no longer clears placed_view on configured-source/preparation refusal; named fault raises after the real handler and the catch restores prior status after refresh. c395 proves page/save-byte preservation and same-control retry; c415 and c413 green.",
+  "verification": "c395 1 OK31.105s; c415 1 OK23.601s; c413 1 OK4.694s; py_compile passed.",
+  "limits": ["PORT_ONLY; full no-replay and joined provenance pending.", "Review decision pending."]
+}

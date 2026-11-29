@@ -5270,16 +5270,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        audio_note))
             refresh()
             return True
+        prior_status = (status_label.cget('text')
+                        if status_label is not None else None)
         try:
             reentry = placed_dialogue.choose_placed_reply(view, selected)
             import os
-            fault = os.environ.pop(
-                'ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT', None)
-            if fault == 'frame':
-                state['placed_error'] = 'frame preparation refused'
-                set_port_status('placed dialogue: frame preparation refused')
-                refresh()
-                return True
+            if os.environ.pop(
+                    'ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT', None) == 'frame':
+                raise RuntimeError('configured source preparation refused')
             area_key = ('L3_1' if scene.name.casefold() in ('l3_2', 'l3_3')
                         else 'RL_5')
             if scene.name.casefold() == 'l3_3':
@@ -5298,10 +5296,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 person_parameters={'REPUTATION': float({n: v for n, v, _f in rows}['slava'])},
                 item_counts=counts, state_overrides=reentry, **session)
         except Exception as exc:                       # noqa: BLE001
-            state['placed_view'] = None
             state['placed_error'] = str(exc)
             set_port_status('placed dialogue: %s' % exc)
             refresh()
+            if prior_status is not None:
+                set_port_status(prior_status)
             return True
         if (scene.name.casefold() == 'l3_2' and next_view is not None
                 and next_view.get('kind') == 'placed_close'
