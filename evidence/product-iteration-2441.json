@@ -1,0 +1,11 @@
+{
+  "iteration": 2441,
+  "cycle_id": "RE-C405",
+  "recorded_utc": "2026-11-29T01:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2441},
+  "status": "C405_FRESH_CONSUMER_ARTIFACT",
+  "outcome": "partial",
+  "observation": "The forced step failure now lands on the first path step, restoring the full pre-step Player position before any page/effect mutation; the same bound approach control then completes the route. A fresh runs/iteration2441-c405/manifest.json joins one-source save identity/file, walk start/end/steps/visited, forced call and restored position, page4648 close/one tribe relation, committed overrides, declared continuity snapshots, root/title/status, actions, PID/argv and source hashes.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK29.826s.",
+  "limits": ["PORT_ONLY mocked-mainloop viewer; no native parity.", "Review decision still pending."]
+}

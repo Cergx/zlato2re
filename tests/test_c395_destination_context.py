@@ -28,6 +28,7 @@ class TestC395DestinationContext(unittest.TestCase):
         approached = []
 
         controls = {}
+        artifact_holder = []
 
         def observer(state, scene, player, callbacks=None):
             controls.update(callbacks or {})
@@ -240,7 +241,7 @@ class TestC395DestinationContext(unittest.TestCase):
 
             def failing_step(dx, dy):
                 calls.append((dx, dy))
-                return False if len(calls) == 2 else real_step(dx, dy)
+                return False if len(calls) == 1 else real_step(dx, dy)
 
             with mock.patch.object(l33_player, 'step', side_effect=failing_step):
                 button_by_text(root, 'Run PORT_ONLY approach path').invoke()
@@ -298,6 +299,20 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertIn('l3_3', root.title().casefold())
             status = str(controls['state'].get('travel_status') or '')
             case.assertIn('tg_exit_l3_3.scr', status.casefold())
+            artifact_holder.append({
+                'snapshot': {
+                    'identity': snapshot['identity'],
+                    'file_name': snapshot['file_name']},
+                'walk': dict(controls['state']['l33_target_path']),
+                'forced_step_failure': {'call': calls[0],
+                                        'restored_position': list(before_walk)},
+                'page': {'kind': closed['kind'],
+                         'state_writes': list(closed['state_writes']),
+                         'tribe_relations': closed['tribe_relations']},
+                'committed': dict(controls['state']['committed_overrides']),
+                'continuity': {
+                    key: held_continuity[key] for key in continuity_keys},
+                'title': root.title(), 'status': status})
             root.destroy()
             try:
                 root.winfo_exists()
@@ -315,7 +330,7 @@ class TestC395DestinationContext(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
-        out_dir = os.path.join(ROOT, 'runs', 'iteration2436-c404')
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2441-c405')
         os.makedirs(out_dir, exist_ok=True)
         hashes = {}
         for path in ('replay/input_play.py', 'replay/walk_admission.py',
@@ -325,6 +340,7 @@ class TestC395DestinationContext(unittest.TestCase):
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump({'pid': os.getpid(), 'argv': sys.argv,
+                       'joins': artifact_holder[0],
                        'actions': ['exact_t38', 'p344_commit', 'return_l3_1',
                                    'l3_3_passage', 'p333_walk', 'page1283',
                                    'reply10721', 'commit_shantazhist_3',
@@ -334,7 +350,9 @@ class TestC395DestinationContext(unittest.TestCase):
                                    'bound_approach_button',
                                    'bound_digit_key_events',
                                    'blocked_step_rollback',
-                                   'same_control_retry'],
+                                   'same_control_retry',
+                                   'one_source_snapshot',
+                                   'bound_p_key_open'],
                        'hashes': hashes,
                        'claim': 'PORT_ONLY mocked-mainloop viewer'},
                       stream, ensure_ascii=False, indent=2)
