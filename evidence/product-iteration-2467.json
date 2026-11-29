@@ -1,0 +1,11 @@
+{
+  "iteration": 2467,
+  "cycle_id": "RE-C418",
+  "recorded_utc": "2026-11-29T06:18:00Z",
+  "state_integrity": {"recorded_at_iteration": 2467},
+  "status": "C418_DUAL_CONSUMER_ACCEPTANCE",
+  "outcome": "partial",
+  "observation": "Ordinary placed P333 consumer tests.test_c395_destination_context and gated Journey schema28 consumer tests.test_c415_tk_schema28_w both pass after the shared commit_placed_reply transaction. Fresh runs/iteration2467-c418/manifest.json joins both child argv/return codes/streams and six product/test hashes.",
+  "verification": "python -m unittest tests.test_c418_dual_consumer: 1 OK53.457s; combined focused run 2 OK52.092s.",
+  "limits": ["PORT_ONLY mocked mainloop; no physical pointer/native parity.", "Review decision pending."]
+}
