@@ -4990,6 +4990,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         invented: a missing value raises and is reported in the status line.
         """
         import placed_dialogue
+        import dialogue_entry
         import hashlib
         from dialogue_entry import (DialogueEntryError,
                                     configured_area_save_inputs,
@@ -5100,14 +5101,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if area == 'l3_3':
                 snapshot = state.get('l33_input_snapshot')
                 if snapshot is None:
-                    rows, counts = configured_area_save_inputs(area_key)
-                    session_inputs = dict(configured_session_inputs(area_key))
-                    identity = hashlib.sha256(repr(
-                        (rows, counts, session_inputs)).encode('utf-8', 'replace')
-                    ).hexdigest()
-                    state['l33_input_snapshot'] = {
-                        'identity': identity, 'rows': rows, 'counts': counts,
-                        'session': dict(session_inputs)}
+                    source = dialogue_entry.configured_source_snapshot(area_key)
+                    rows = source['rows']
+                    counts = source['counts']
+                    session_inputs = dict(source['session'])
+                    state['l33_input_snapshot'] = source
                 else:
                     rows = snapshot['rows']
                     counts = snapshot['counts']

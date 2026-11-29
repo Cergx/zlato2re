@@ -1,0 +1,11 @@
+{
+  "iteration": 2440,
+  "cycle_id": "RE-C405",
+  "recorded_utc": "2026-11-29T01:50:00Z",
+  "state_integrity": {"recorded_at_iteration": 2440},
+  "status": "C405_ONE_SOURCE_SNAPSHOT_AND_P_KEY",
+  "outcome": "partial",
+  "observation": "Added dialogue_entry.configured_source_snapshot, which reads one configured save payload once and returns rows, counts, session inputs, file_name and SHA-256 identity. The L3_3 P333 chain now captures that one-source snapshot at first open and reuses it for every reply. Production test asserts identity equals SHA-256 of slot3.sav bytes and opens P333 via the bound P-key handler rather than a direct placed callback.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK29.989s.",
+  "limits": ["Immediate pre-step rollback (rather than after two steps) and fresh complete consumer artifact remain.", "PORT_ONLY; native parity parked."]
+}

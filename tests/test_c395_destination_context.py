@@ -66,12 +66,15 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual(len(found), 1)
             return found[0]
 
-        def press_digit(root, digit):
-            event = types.SimpleNamespace(keysym=str(digit), state=0,
+        def press_key(root, key):
+            event = types.SimpleNamespace(keysym=str(key), state=0,
                                          widget=root)
             controls['on_key'](event)
             controls['on_key_release'](event)
             root.update()
+
+        def press_digit(root, digit):
+            press_key(root, digit)
 
         def fake_mainloop(root):
             root.update()
@@ -259,9 +262,14 @@ class TestC395DestinationContext(unittest.TestCase):
                 key: json.dumps(controls['state'].get(key), sort_keys=True,
                                 ensure_ascii=False, default=str)
                 for key in continuity_keys}
-            controls['placed']()
+            press_key(root, 'p')
             page = controls['state']['placed_view']
-            pinned = controls['state']['l33_input_snapshot']['identity']
+            snapshot = controls['state']['l33_input_snapshot']
+            pinned = snapshot['identity']
+            from automation.host_paths import resolve_host_path
+            payload = (resolve_host_path('authoritative_zlato2')
+                       / 'Saves' / snapshot['file_name']).read_bytes()
+            case.assertEqual(pinned, hashlib.sha256(payload).hexdigest())
             case.assertEqual(page['person_id'], 'L3_1.P333_Shantagist1')
             case.assertEqual(page['phrase_key'], 1283)
             press_digit(root, '2')

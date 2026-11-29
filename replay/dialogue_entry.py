@@ -682,6 +682,42 @@ def configured_area_save_inputs(area_key='RL_5'):
     return rows, hero_item_counts(world, sdb_pak)
 
 
+def configured_source_snapshot(area_key='L3_1'):
+    """One read of one configured save, with a stable payload identity."""
+    import hashlib
+    from save_browser import configured_save_slots
+    from save_reader import load_vars
+    from pak_reader import Pak
+
+    matches = [slot for slot in configured_save_slots()
+               if slot.saved_area_key == area_key]
+    if len(matches) != 1:
+        raise DialogueEntryError(
+            'expected one configured %s save, found %d' % (area_key, len(matches)))
+    path = (resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
+            / matches[0].file_name)
+    payload = path.read_bytes()
+    _magic, world = _load_world(payload)
+    pak_root = resolve_host_path('pak_data_dir', must_exist=True)
+    return {
+        'identity': hashlib.sha256(payload).hexdigest(),
+        'file_name': matches[0].file_name,
+        'rows': load_vars(world)[1],
+        'counts': hero_item_counts(world, Pak(str(pak_root / 'sdb.pak'))),
+        'session': {
+            'hero_sheet_parameters': hero_parameters(world),
+            'item_grants': packaged_item_grants(
+                Pak(str(pak_root / 'scripts.pak'))),
+            'level_persons': level_person_names(
+                Pak(str(pak_root / 'levels.pak'))),
+            'dialog_enabled': {2: 100.0},
+            'day_night': 1.0,
+            'days_from_beginning': None,
+            'random_seed': None,
+        },
+    }
+
+
 def configured_session_inputs(area_key='RL_5', day_night=1.0,
                              days_from_beginning=None, random_seed=None):
     """Every session input one configured save can supply, as call kwargs.
