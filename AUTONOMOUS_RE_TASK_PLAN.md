@@ -1,90 +1,82 @@
-<!-- re-plan {"cycle_id":"RE-C415","revision":1,"status":"active","type":"Production Journey schema28 closed L3_3 P333 Save Load and resume","global_milestone":"G5","baseline_iteration":2456,"review_baseline":2456,"N":3,"latest_review":"reviews/review-RE-C414-r1.md"} -->
-# RE-C415 r1 — Production Journey Save/Load/resume for the closed L3_3/P333 state
+<!-- re-plan {"cycle_id":"RE-C416","revision":1,"status":"active","type":"Production Tk schema28 altered-state Load fresh process and P333 continuation","global_milestone":"G5","baseline_iteration":2459,"review_baseline":2459,"N":2,"latest_review":"reviews/review-RE-C415-r1.md"} -->
+# RE-C416 r1 — Production Tk schema28 restore and deliberate P333 continuation
 
 ## Outcome and accounting
 
-RE-C414 final r1 is CLOSED PARTIAL at2/10 (PORT_ONLY). Canonical partial
-starts/reports2455–2456, final plan r1, closure and reporter inputs are under
-`reviews/archive/RE-C414/`; review:`reviews/review-RE-C414-r1.md`. The eight
-unused C414 ceiling starts do not transfer. Default verifies
-`reviews/transitions/RE-C414-to-RE-C415.json`, aligns STATE/NEXT, activates
-C415, then dispatches and acknowledges one C414 reporter before begin2457.
+RE-C415 final r1 is CLOSED PARTIAL at3/10 (PORT_ONLY). Canonical partial
+starts/reports2457–2459, final plan r1, closure and reporter inputs are under
+`reviews/archive/RE-C415/`; review:`reviews/review-RE-C415-r1.md`. The seven
+unused C415 ceiling starts do not transfer. Default verifies
+`reviews/transitions/RE-C415-to-RE-C416.json`, aligns STATE/NEXT, activates
+C416, then dispatches and acknowledges one C415 reporter before begin2460.
 
-C414 adds strict schema28 for the earned closed L3_3/P333 boundary. Ordinary
-Save writes 2008 bytes; two startup-resume children restore page-free at
-`(2010,1318)` with unchanged bytes, and a fresh child deliberately opens4648/
-chooses4649 with one retained tribe-relation record. Its required held
-in-session Load is refused by the generic commander precheck before schema28
-dispatch. Restart, malformed/wrong-document controls, exact no-duplicate state
-proof and complete provenance remain PARTIAL and are parked.
+C415 retains terminal altered-state schema28 Load/Restart/retry, production
+Journey classification/launcher/Save/same-state held Load and a second
+in-process argv page-free restore at `(2010,1318)`. It does not prove graphical
+Load after mutation, a distinct fresh OS process, deliberate graphical
+4648→4649 continuation, exact no-duplicate state, wrong-path retry or complete
+provenance. The reported “fresh argv child” is a second call in the same PID.
 
-C415 adds a distinct intended consumer: production Journey Save/Load/resume
-for this earned checkpoint. Baseline/review baseline2456; **N3: starts2457–
-2459 maximum**, hard maximum10 unique starts. No C415 start exists yet.
+C416 adds actual post-resume P333 interaction through the production Tk
+consumer. Baseline/review baseline2459; **N2: starts2460–2461 maximum**, hard
+maximum10 unique starts. No C416 start exists yet.
 
 ## One integrated outcome
 
-1. **2457 — terminal prerequisite repair.** Add `L33_P333_PROFILE` to the real
-   in-session Load dispatch and retain the stored original invocation/Restart
-   origin. Prove held Load after deliberate live-state change, page-free
-   restore at the exact saved walker and page-free Restart at the original
-   `l3_1/(194,64)` origin `(2208,576)` with unchanged document bytes. Add only
-   directly required malformed/wrong-document refusal plus valid-retry checks;
-   do not rebuild C414's full artifact matrix.
-2. **2458 — production Journey wiring.** Add the L3_3 profile/context to
-   `replay/input_play.py` resume classification, startup restore, visible
-   Journey Save/Load dispatch and default checkpoint path. Reuse C385/C386
-   actual-widget rollback/path/session patterns and schema28's staged decoder.
-   Preserve existing profiles and the owner-free route; do not generalize the
-   world-save model.
-3. **2459 — actual graphical consumer and continuation.** Through real Tk
-   controls, Save the earned closed L3_3/P333 state, mutate live state, held-Load,
-   then read the same bytes in a distinct fresh argv process. Both consumers
-   restore page-free at exact XY/origin with no automatic page/effect.
-   Deliberately open, parse emitted `Choices`, choose4649 once and prove one
-   relation record with no duplicate owner/request/progression mutation. Run
-   only focused checkpoint, terminal and directly affected Tk/dialogue checks.
+1. **2460 — altered-state held Load and distinct fresh reader.** Through real
+   background-safe Tk controls, step away from `(2010,1318)`, Load the saved
+   schema28 and compare the complete restored session snapshot with the saved
+   snapshot. Launch a separate OS child for the fresh argv reader and prove
+   page-free `(2010,1318)` restore from the same bytes. Exercise one wrong-path
+   refusal with visible panel/path/state preservation and valid retry. Retain
+   both PIDs, argv, return codes, streams and document hashes.
+2. **2461 — deliberate P333 continuation.** In the production Tk panel, open
+   the nearest speaker, parse the actual page/selectable reply keys, choose
+   the emitted4649 ordinal once through a Tk event and retain exactly one
+   relation-effect record. Compare declared committed/owner/request/party/
+   Diary/walker/origin state before and after; reopening without a reply must
+   publish no effect. Run only focused checkpoint, terminal and directly
+   affected Tk/dialogue checks.
 
 ## Observable acceptance
 
-- The ordinary terminal's held `load` reaches schema28 dispatch, succeeds once
-  after live-state mutation, and installs only after full validation. Restart
-  returns page-free to the stored original walk origin and leaves file bytes
-  unchanged. A directly required malformed/wrong document refuses before
-  publication with live-state/file preservation; the valid document retries
-  successfully once.
-- Production Journey can Save schema28 at the earned closed boundary and Load
-  it held. A distinct fresh production argv resumes the same bytes page-free.
-  Existing schemas/profiles and unrelated Journey contexts remain unchanged.
-- Restored `checkpoint_identity`, entry, walker `(2010,1318)`, original origin,
-  committed `result=0.0/shantazhist_povtor=3.0`, empty owner/script/request
-  populations, party/policy/Diary distinctions and source/session/evaluation/
-  resource pins match the saved document. No owner is fabricated.
-- Load/Restart publish no page, reply, close or tribe effect. One deliberate
-  4648→4649 continuation emits exactly one parsed relation record; no owner,
-  request or progression value changes except the authored close write.
-- Open-page Save/Load or wrong-path refusal preserves the visible panel/path/
-  state and permits valid retry. Retain actual widget actions plus argv/PID/
-  return codes/commands/streams, emitted page/reply/effect parsing, document
-  hashes and complete changed product/resource/test hashes in a fresh C415
-  artifact.
+- Production Tk Load after a real widget step restores the exact saved
+  `checkpoint_identity`, entry, walker `(2010,1318)`, original origin,
+  `result=0.0/shantazhist_povtor=3.0`, empty owner/script/request populations,
+  party/policy/Diary distinctions and source/session/evaluation/resource pins.
+  No owner is fabricated and no page/effect auto-publishes.
+- A distinct fresh OS child reads the same 2008-byte schema28 and restores
+  page-free at `(2010,1318)`. Its PID differs from the held writer/reader and
+  its argv, return code and streams are retained.
+- Wrong-path Load refuses before publication, preserves visible panel/path/
+  state and permits valid retry. Existing schemas/profiles and unrelated
+  Journey contexts remain unchanged.
+- The graphical consumer deliberately opens P333 page4648, parses its
+  selectable keys and chooses the emitted4649 ordinal exactly once. The
+  retained result contains exactly one relation-effect record. No owner,
+  request or progression value changes except the authored close write;
+  reopen-without-reply publishes no effect.
+- Retain actual widget/event actions, held/fresh argv/PID/return-code pairs,
+  commands/streams, emitted page/reply/effect parsing, document hashes and
+  complete changed product/resource/test hashes in a fresh C416 artifact.
 
 ## Necessary reuse and boundaries
 
-Reuse C413's earned 91-step route and slot3 snapshot; C414's schema28 codec and
-`walk_load_l33_p333_position`; `replay/placed_terminal.py` staged Save/Load and
-walker geometry; C385/C386 production Journey Save/Load/rollback/fresh-process
-patterns. Repair the reached dispatch defect at its shared boundary; do not
-add a second checkpoint convention.
+Reuse C415's production launcher, `walk_save_l33_p333_position`,
+`walk_load_l33_p333_position`, schema28 staged decoder and background-safe
+widget seam; C385/C386 fresh-process/rollback patterns; C413/C414's earned
+P333 page/reply/effect route. Repair only defects reached by these consumers.
+Do not add a second checkpoint convention or rebuild C414's broader matrix.
 
-Acceptance is ordinary-terminal plus production-Tk PORT_ONLY. No native/
-captured/graphical parity, OS pointer, foreground/capture, open-page Save,
-generalized world save, persistent tribe-state model, new route planner,
-P55/Vega/Konal, quest/Diary installation, commerce, combat or optimization
-claim. C414's broader refusal/provenance matrix and native parity stay parked.
-Default may repair local query/harness issues within this outcome without
-review. Early review only for achieved outcome, materially invalidated route/
-scope, necessary protected-file change, repeated equivalent failure without a
-useful in-plan alternative, or immediate safety stop. No user action;
-optimization UNMEASURED. G5 remains PARTIAL; `project_complete:false`.
-Latest review:`reviews/review-RE-C414-r1.md`.
+Acceptance is production-Tk PORT_ONLY with real widgets, programmatic events
+and mocked mainloop; the fresh reader must be a distinct OS child. No physical
+pointer/native/captured parity, open-page Save, generalized world save,
+persistent tribe-state model, new route planner, P55/Vega/Konal, quest/Diary
+installation, commerce, combat or optimization claim. Native parity and
+C414's broader refusal/provenance matrix stay parked. Default may repair
+local harness issues within this outcome without review. Early review only
+for achieved outcome, materially invalidated route/scope, necessary protected-
+file change, repeated equivalent failure without a useful in-plan alternative,
+or immediate safety stop. No user action; optimization UNMEASURED. G5 remains
+PARTIAL; `project_complete:false`.
+Latest review:`reviews/review-RE-C415-r1.md`.

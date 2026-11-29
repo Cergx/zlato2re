@@ -37,12 +37,20 @@ in-session Load отклонён общим commander gate до schema28 dispatc
 malformed/wrong-document preservation/retry, точное no-duplicate state proof
 и полный provenance отсутствуют.
 
-RE-C415 r1/G5/N3 (baseline/review baseline2456; следующий запуск2457,
-review к2459) добавляет production Journey Save/Load/resume для schema28:
-сначала исправить reached held-load/origin prerequisite, затем подключить
-production Tk consumer и проверить реальные held/fresh page-free restore
-и один намеренный4649 без duplicate publication. Broad proof tail C414 и
-native parity отложены.
+RE-C415 final r1 закрыт PARTIAL (PORT_ONLY): запуски2457–2459 сохранены (3/10).
+Terminal schema28 Load проходит общий gate, отклоняет неверный committed delta
+после реального шага, повторяет valid document и делает page-free Restart в
+`(2208,576)`. Production Journey подключает launcher/Save/Load; реальные Tk
+widgets под mocked mainloop записали 2008 байт schema28 и восстановили тот же
+session page-free в `(2010,1318)` вторым argv-вызовом того же PID. Проверки:
+1 OK4.140s, 2 OK13.014s и 1 OK13.159s. Не завершено: graphical Load после
+изменения live state, отдельный fresh OS process, намеренный graphical
+4648→4649, точное no-duplicate state proof, wrong-path retry и полный provenance.
+
+RE-C416 r1/G5/N2 (baseline/review baseline2459; следующий запуск2460,
+review к2461) доказывает altered-state production Tk Load, отдельный fresh
+process и намеренный P333 continuation без duplicate publication. Broad proof
+tail C414 и native parity отложены.
 
 Запуск оригинала и действия в пользовательском интерфейсе не требуются.
 STOP может снять только оператор.

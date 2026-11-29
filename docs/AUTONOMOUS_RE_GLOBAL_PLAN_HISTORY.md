@@ -1,3 +1,59 @@
+# 2026-11-29 — RE-C415 final r1 CLOSED PARTIAL; select RE-C416 r1/G5/N2
+
+Canonical partial starts/reports2457–2459 count (3/10); baseline/review
+baseline2456, final interval3/3. No failed, interrupted or unfinished starts
+remain. The cycle is closed; seven unused ceiling starts do not transfer.
+This genuine close creates one RE-C415 reporter requirement after C416
+activation.
+
+Schema28 held Load now reaches dispatch past the generic commander precheck.
+The recorded terminal child walks from x2010 to x2022, refuses an invalid
+committed-delta document, retries the valid document at x2010 and Restarts
+page-free at x2208/y576 with unchanged checkpoint bytes. Production Journey
+classifies/installs the exact L3_3 P333 profile, routes in-session Load and
+exposes the earned launcher. Real Tk widgets under mocked mainloop save a
+byte-identical 2008-byte schema28, reload the same unchanged session and
+restore page-free at (2010,1318) in a second in-process argv invocation.
+Recorded checks, not rerun: 2457 1 OK4.140s; 2458 py_compile plus 2 OK13.014s;
+2459 gated widget 1 OK13.159s. PORT_ONLY only; no physical pointer, native or
+captured parity.
+
+The first unmet predicate is production Tk held Load after deliberate
+live-state mutation. The widget test saves and immediately loads the same
+unchanged session, so its exact snapshot equality is only a same-state round
+trip. The reported fresh argv child is a second input_play.main call in the
+same unittest process; the manifest records one PID, not a distinct OS
+process. The Tk test never opens P333, parses Choices, selects4649 or compares
+post-reply state. Wrong-path refusal/retry and complete argv/PID/return/stream/
+product/resource provenance are absent. Evidence2457–2459 and all immutable
+finish bodies stay unchanged; the review narrows their fresh-child and broad
+consumer wording. No persistent tribe-state model is claimed.
+
+C415 coherently repaired the reached terminal gate, wired production Journey
+and exercised actual widget Save/Load in three starts. Close at that
+integration; do not rename its missing artifact matrix as another fixture-only
+cycle. Optimization UNMEASURED; no user action.
+
+RE-C416 r1/G5/N2 adds actual post-resume P333 interaction. 2460 proves
+altered-state production Tk Load, a distinct fresh OS-process reader and
+wrong-path refusal/valid retry with complete process/document provenance.
+2461 opens P333 through the production panel, parses actual selectable keys,
+chooses emitted4649 once through a Tk event and joins exactly one relation
+effect with declared state equality; reopen-without-reply publishes no effect.
+No physical pointer/native parity, generalized save, persistent tribe state,
+new route, commerce/combat or optimization claim.
+
+Review:`reviews/review-RE-C415-r1.md`; final plan/reports/closure:
+`reviews/archive/RE-C415/task-plan-r1.md`,
+`reviews/archive/RE-C415/iteration-reports-r1.md`,
+`reviews/archive/RE-C415/closure.json`. Default verifies and applies
+`reviews/transitions/RE-C415-to-RE-C416.json` with `verify-transition` then
+`activate`, aligns STATE/NEXT, and dispatches/acknowledges one C415 reporter
+from `reviews/archive/RE-C415/reporter-inputs.json` before begin2460.
+Review baseline2459; N2; next2460; review by2461. G5 remains PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C414 final r1 CLOSED PARTIAL; select RE-C415 r1/G5/N3
 
 Canonical partial starts/reports2455–2456 count (2/10); baseline/review
