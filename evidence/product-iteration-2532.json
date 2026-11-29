@@ -1,0 +1,11 @@
+{
+  "iteration": 2532,
+  "cycle_id": "RE-C438",
+  "recorded_utc": "2026-11-29T16:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2532},
+  "status": "C438_ABSENT_ROOT_NATIVE_FIXTURE_BLOCKED",
+  "outcome": "partial",
+  "observation": "Attempted unchanged-byte 0x1405A46C absent-root fixture. Original C794 harness cannot exercise that branch; synthetic allocator/vtable extension reached an unmapped low-address fetch (0x1000, EIP 0xf1a) and did not complete. No native absent-root result is claimed; no product change.",
+  "verification": "runs/iteration2532-c438/absent_root_native_fixture.py abort with UC_ERR_FETCH_UNMAPPED; C794 oracle remains valid only for existing-key cases.",
+  "limits": ["PORT_ONLY; native absent-root allocation unproven; repeated equivalent failures warrant review."]
+}
