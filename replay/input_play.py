@@ -6056,6 +6056,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             update_journey_inventory()
             update_journey_party()
             sync_journey_trade_preview()
+            update_journey_recipients()
         except Exception:
             restore_panel_state()
             if new_choices.winfo_exists():
@@ -6632,7 +6633,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         current = getattr(owner, 'current_owner', None)
         items = tuple((item.kind, item.item_reference, item.amount)
                       for item in (getattr(current, 'items', ()) or ()))
-        return (id(owner), id(current), items)
+        scripts = getattr(session, 'script_owners', None) or {}
+        script_rows = tuple(
+            (str(person), tuple(
+                (getattr(item, 'kind', None),
+                 getattr(item, 'item_reference', None),
+                 getattr(item, 'amount', None))
+                for item in (owned or ())))
+            for person, owned in sorted(scripts.items(),
+                                        key=lambda pair: str(pair[0])))
+        return (id(owner), id(current), items, script_rows)
 
     def close_journey_inventory():
         window = journey_panel.get('inventory_window')

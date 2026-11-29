@@ -1,0 +1,11 @@
+{
+  "iteration": 2493,
+  "cycle_id": "RE-C428",
+  "recorded_utc": "2026-11-29T09:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2493},
+  "status": "C428_COMPLETE_OWNERSHIP_REFRESH",
+  "outcome": "partial",
+  "observation": "journey_inventory_signature now includes script owners, and prepare_journey_panel refreshes the recipient section on every published frame. c415/c395/c413 green.",
+  "verification": "py_compile passed; c415 1 OK24.177s; c395 1 OK32.737s; c413 1 OK4.855s.",
+  "limits": ["PORT_ONLY; selectable detail and paid-route rows still pending.", "Review decision pending."]
+}
