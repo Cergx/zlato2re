@@ -1,0 +1,11 @@
+{
+  "iteration": 2539,
+  "cycle_id": "RE-C439",
+  "recorded_utc": "2026-11-29T17:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2539},
+  "status": "C439_FRESH_JOINED_TK_ARTIFACT",
+  "outcome": "completed",
+  "observation": "Fresh foreground-free OS child (PID14060, parent distinct) ran paid Commander, c385 schema26 and C301 production Tk consumers under mocked mainloop: 3 tests OK89.414s, no gate skip. Joined artifact retains raw stdout/stderr bytes, digests, ordered test argv, source hashes and widget-event manifest joins. All 7 assertions true.",
+  "verification": "python runs/iteration2539-c439/joined_tk_artifact.py 7/7 true; artifact runs/iteration2539-c439/joined-tk-result.json.",
+  "limits": ["PORT_ONLY; no physical pointer/focus/screenshot or native parity; no new product change."]
+}
