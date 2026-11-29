@@ -187,6 +187,33 @@ class TestC415TkSchema28(unittest.TestCase):
             self.assertIsNotNone(created[0].view)
             self.assertEqual(created[0].view['phrase_key'], 4648)
             events.append(('opened', snapshot(), _journey_status(panel)))
+            find_button(panel, 'Inventory').invoke()
+            root.update()
+            find_button(panel, 'Recipient owners').invoke()
+            root.update()
+            ownership_windows = [
+                widget for widget in [root] + _all_children(root)
+                if widget.winfo_class() == 'Toplevel'
+                and hasattr(widget, 'title')
+                and 'inventory' in str(widget.title()).casefold()]
+            self.assertEqual(len(ownership_windows), 1, [
+                (w.winfo_class(), str(w.title()))
+                for w in root.winfo_children()
+                if w.winfo_class() == 'Toplevel' and hasattr(w, 'title')])
+            lists = []
+            for child in ownership_windows[0].winfo_children():
+                for candidate in [child] + _all_children(child):
+                    if candidate.winfo_class() == 'Listbox':
+                        lists.append(candidate)
+            bodies = [list(entry.get(0, 'end')) for entry in lists]
+            joined_bodies = [line for body in bodies for line in body]
+            self.assertTrue(any('Inventory ' in line for line in joined_bodies))
+            self.assertTrue(any('Script owners:' in line
+                                for line in joined_bodies))
+            self.assertFalse(any('refused' in line.casefold()
+                                 for line in joined_bodies))
+            ownership_windows[0].destroy()
+            root.update()
             emitted = list(created[0].view['reply_keys'])
             self.assertEqual(emitted[0], 4649)
             reply_button = None

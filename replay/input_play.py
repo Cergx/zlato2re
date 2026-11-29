@@ -8911,7 +8911,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Button(actions, text='Party',
                        command=open_journey_party).pack(side='left')
         tkinter.Button(actions, text='Inventory',
-                       command=lambda: journey_text('inventory')).pack(side='left')
+                       command=open_journey_inventory).pack(side='left')
         tkinter.Button(actions, text='Recipient owners',
                        command=journey_owners).pack(side='left')
         tkinter.Button(actions, text='Trade preview',

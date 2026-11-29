@@ -1,0 +1,11 @@
+{
+  "iteration": 2492,
+  "cycle_id": "RE-C427",
+  "recorded_utc": "2026-11-29T09:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2492},
+  "status": "C427_SHARED_VIEW_CONSUMER",
+  "outcome": "partial",
+  "observation": "Journey Inventory control now opens the shared ownership window; gated test finds one Toplevel with both Hero inventory and recipient-owner sections and no refusal rows. c395 and c413 remain green. Paid-route 1000->995 ownership rows not asserted here.",
+  "verification": "c415 1 OK24.092s; c395 1 OK32.769s; c413 1 OK4.747s; py_compile passed.",
+  "limits": ["PORT_ONLY; paid-route ownership rows, source refusal/retry and lifecycle still pending.", "Review decision pending."]
+}
