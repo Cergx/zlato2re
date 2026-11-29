@@ -207,6 +207,12 @@ class TestC395DestinationContext(unittest.TestCase):
                 'podstrekatel_povtor'], 3.0)
             case.assertIn('levels\\lvl\\l3_3.lvl',
                           controls['state']['travel_reads'])
+            case.assertTrue(controls['approach']())
+            walked = controls['state']['l33_target_path']
+            case.assertEqual(walked['status'], 'PACKAGED')
+            case.assertGreater(walked['steps'], 0)
+            case.assertLessEqual(abs(walked['end'][0] // 12 - 173), 6)
+            case.assertLessEqual(abs(walked['end'][1] // 9 - 152), 6)
             root.destroy()
 
         original = tkinter.Tk.mainloop

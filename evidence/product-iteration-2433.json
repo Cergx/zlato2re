@@ -1,0 +1,11 @@
+{
+  "iteration": 2433,
+  "cycle_id": "RE-C403",
+  "recorded_utc": "2026-11-29T01:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2433},
+  "status": "C403_L3_3_P333_PRODUCTION_WALK",
+  "outcome": "partial",
+  "observation": "Added an L3_3 branch to run_port_only_approach using l33_target_path_from_current from the actual C402 entry Player; every step uses Player.step with blocked recheck and full rollback. Production test from the earned L3_3 viewer walked 90 ordinary steps to a cell within placed-dialogue reach of P333 (173,152). L3_3 placed-dialogue context accepts only the exact L3_3_e_L3_1 entry. Source probe bound initial P333 page1283 [10723,10721], the 10721->544->10725 branch committing shantazhist_povtor=3.0, and the repeated-state page4648 [4649,4650] whose 4649 close carries exactly one set-tribes-relation record. Production open/reply chain and committed write remain.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK21.371s.",
+  "limits": ["Production page/reply4649 and committed close write not yet exercised in the viewer.", "PORT_ONLY; no native parity."]
+}

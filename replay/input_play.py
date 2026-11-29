@@ -4830,6 +4830,42 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             refresh()
             return False
 
+        if (scene.name.casefold() == 'l3_3' and player is not None
+                and context is not None
+                and context.get('scene', '').casefold() == 'l3_3'
+                and context.get('entry') == {
+                    'name': 'L3_3_e_L3_1', 'x': 157, 'y': 38,
+                    'direction': 5}):
+            from walk_admission import l33_target_path_from_current
+            start = (player.x, player.y)
+            result = l33_target_path_from_current(levels_pak, start)
+            if result['status'] != 'PACKAGED':
+                set_port_status('PORT_ONLY refusal: p333 path %s from current '
+                                'position (visited=%s, limit=%s)'
+                                % (result['status'], result.get('visited'),
+                                   result.get('limit')))
+                refresh()
+                return False
+            for x, y in result['path'][1:]:
+                dx = (x > player.x) - (x < player.x)
+                dy = (y > player.y) - (y < player.y)
+                if not player.step(dx, dy) or player.blocked(player.x, player.y):
+                    player.x, player.y = start
+                    set_port_status('PORT_ONLY refusal: ordinary step blocked '
+                                    'on the pinned p333 path; position restored')
+                    refresh()
+                    return False
+                update_port_proximity()
+            state['l33_target_path'] = {
+                'status': result['status'], 'steps': result['steps'],
+                'visited': result['visited'], 'limit': result['limit'],
+                'start': list(result['start']), 'end': [player.x, player.y]}
+            set_port_status('PORT_ONLY: %d ordinary Player steps from the '
+                            'current position to the pinned L3.3 P333.'
+                            % result['steps'])
+            refresh()
+            return True
+
 
         if port_only_seed is None:
             set_port_status(
@@ -5000,6 +5036,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         'direction': 7}):
                 state['placed_view'] = None
                 state['placed_error'] = 'stale L3_2 installation context'
+                set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
+                refresh()
+                return
+            area_key = 'L3_1'
+        elif area == 'l3_3':
+            if (context is None or context.get('scene', '').casefold() != 'l3_3'
+                    or context.get('entry') != {
+                        'name': 'L3_3_e_L3_1', 'x': 157, 'y': 38,
+                        'direction': 7}):
+                state['placed_view'] = None
+                state['placed_error'] = 'stale L3_3 installation context'
                 set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
                 refresh()
                 return
