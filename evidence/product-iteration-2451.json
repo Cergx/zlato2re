@@ -1,0 +1,11 @@
+{
+  "iteration": 2451,
+  "cycle_id": "RE-C411",
+  "recorded_utc": "2026-11-29T03:22:00Z",
+  "state_integrity": {"recorded_at_iteration": 2451},
+  "status": "C411_R2_LIVE_BLOCKED_PREDICATE",
+  "outcome": "partial",
+  "observation": "Second injected fault call performs a real Player.step and forces the live blocked predicate at the mutated position. Rollback equals the independently traced second-call pre-position, not route start or earlier walk position; refusal publishes no page/effect/override change. Bound approach/P/digit controls retry to page1283→544→4648→4649 with one set-tribes-relation; present/absent continuity projections compared. Fresh runs/iteration2451-c411/manifest.json retained; earlier C405 directory untouched.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK30.341s.",
+  "limits": ["PORT_ONLY; native parity parked.", "Review decision pending.", "C405 manifest overwrite disclosed by reviewer; not reconstructed."]
+}

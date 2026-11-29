@@ -237,21 +237,39 @@ class TestC395DestinationContext(unittest.TestCase):
             l33_player = controls['player']
             before_walk = (l33_player.x, l33_player.y)
             real_step = l33_player.step
+            real_blocked = l33_player.blocked
             calls = []
+            trace = []
+            force_blocked = [False]
 
             def failing_step(dx, dy):
+                prior = (l33_player.x, l33_player.y)
                 calls.append((dx, dy))
-                if len(calls) == 1:
-                    return real_step(dx, dy)
+                moved = real_step(dx, dy)
+                post = (l33_player.x, l33_player.y)
                 if len(calls) == 2:
-                    return False
-                return real_step(dx, dy)
+                    force_blocked[0] = True
+                trace.append({'call': len(calls), 'before': list(prior),
+                              'after': list(post), 'moved': moved})
+                return moved
 
-            with mock.patch.object(l33_player, 'step', side_effect=failing_step):
+            def live_blocked(x, y):
+                if force_blocked[0]:
+                    force_blocked[0] = False
+                    return True
+                return real_blocked(x, y)
+
+            with mock.patch.object(l33_player, 'step', side_effect=failing_step), \
+                    mock.patch.object(l33_player, 'blocked', side_effect=live_blocked):
                 button_by_text(root, 'Run PORT_ONLY approach path').invoke()
             case.assertEqual(len(calls), 2)
+            case.assertTrue(trace[1]['moved'])
+            case.assertNotEqual(trace[1]['before'], trace[1]['after'])
+            case.assertFalse(force_blocked[0])
             case.assertNotIn('l33_target_path', controls['state'])
             rollback = controls['state']['l33_rollback']
+            case.assertEqual(tuple(rollback['restored']),
+                             tuple(trace[1]['before']))
             case.assertNotEqual(rollback['restored'], rollback['route_start'])
             case.assertNotEqual(tuple(rollback['restored']), before_walk)
             case.assertEqual(tuple(rollback['restored']),
@@ -270,10 +288,15 @@ class TestC395DestinationContext(unittest.TestCase):
             continuity_keys = ('current_owner', 'script_owners',
                                'quest_requests', 'calculated_diary',
                                'calculated_diary_rows', 'hero_item_counts')
-            held_continuity = {
-                key: json.dumps(controls['state'].get(key), sort_keys=True,
-                                ensure_ascii=False, default=str)
-                for key in continuity_keys}
+
+            def state_projection():
+                return {key: ('present', json.dumps(
+                    controls['state'][key], sort_keys=True,
+                    ensure_ascii=False, default=str))
+                    if controls['state'].get(key) is not None
+                    else ('absent', None) for key in continuity_keys}
+
+            held_continuity = state_projection()
             press_key(root, 'p')
             page = controls['state']['placed_view']
             snapshot = controls['state']['l33_input_snapshot']
@@ -290,7 +313,7 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual(controls['state']['placed_view']['kind'], 'placed_close')
             case.assertEqual(controls['state']['committed_overrides'][
                 'shantazhist_povtor'], 3.0)
-            controls['placed']()
+            press_key(root, 'p')
             repeated = controls['state']['placed_view']
             case.assertEqual(repeated['phrase_key'], 4648)
             press_digit(root, '1')
@@ -303,10 +326,7 @@ class TestC395DestinationContext(unittest.TestCase):
                 'podstrekatel_povtor'], 3.0)
             case.assertEqual(controls['state']['l33_input_snapshot'][
                 'identity'], pinned)
-            for key in continuity_keys:
-                case.assertEqual(json.dumps(controls['state'].get(key),
-                                            sort_keys=True, ensure_ascii=False,
-                                            default=str), held_continuity[key])
+            case.assertEqual(state_projection(), held_continuity)
             case.assertIn('l3_3', root.title().casefold())
             status = str(controls['state'].get('travel_status') or '')
             case.assertIn('tg_exit_l3_3.scr', status.casefold())
@@ -315,14 +335,15 @@ class TestC395DestinationContext(unittest.TestCase):
                     'identity': snapshot['identity'],
                     'file_name': snapshot['file_name']},
                 'walk': dict(controls['state']['l33_target_path']),
-                'forced_step_failure': {'call': calls[0],
-                                        'restored_position': list(before_walk)},
+                'forced_step_trace': trace,
+                'rollback': dict(rollback),
+                'continuity_before': held_continuity,
+                'continuity_after': state_projection(),
                 'page': {'kind': closed['kind'],
                          'state_writes': list(closed['state_writes']),
                          'tribe_relations': closed['tribe_relations']},
                 'committed': dict(controls['state']['committed_overrides']),
-                'continuity': {
-                    key: held_continuity[key] for key in continuity_keys},
+                'continuity_after': state_projection(),
                 'title': root.title(), 'status': status})
             root.destroy()
             try:
@@ -341,7 +362,7 @@ class TestC395DestinationContext(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
-        out_dir = os.path.join(ROOT, 'runs', 'iteration2441-c405')
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2451-c411')
         os.makedirs(out_dir, exist_ok=True)
         hashes = {}
         for path in ('replay/input_play.py', 'replay/walk_admission.py',
