@@ -698,8 +698,13 @@ def configured_source_snapshot(area_key='L3_1', day_night=1.0,
         raise DialogueEntryError('injected missing configured source')
     if fault == 'ambiguous':
         raise DialogueEntryError('injected ambiguous configured source')
-    matches = [slot for slot in configured_save_slots()
+    resolved = configured_save_slots()
+    matches = [slot for slot in resolved
                if slot.saved_area_key == area_key]
+    resolution_log = os.environ.get('ZLATO2RE_SOURCE_RESOLUTION_LOG')
+    if resolution_log:
+        with open(resolution_log, 'a', encoding='utf-8') as stream:
+            stream.write('%d\n' % len(resolved))
     if len(matches) != 1:
         raise DialogueEntryError(
             'expected one configured %s save, found %d' % (area_key, len(matches)))
@@ -725,14 +730,22 @@ def configured_source_snapshot(area_key='L3_1', day_night=1.0,
         'days_from_beginning': days_from_beginning,
         'random_seed': random_seed,
     }
+    save_identity = {
+        'number': matches[0].number, 'file_name': matches[0].file_name,
+        'area_key': matches[0].saved_area_key,
+        'user_name': matches[0].user_name, 'caption': matches[0].caption,
+        'row_tag': matches[0].row_tag, 'saved_time': matches[0].saved_time,
+        'resolution_count': len(resolved),
+    }
     identity = hashlib.sha256(payload).hexdigest()
     derived = hashlib.sha256(json.dumps(
-        {'identity': identity, 'rows': rows, 'counts': counts,
-         'session': session}, sort_keys=True, ensure_ascii=False,
-        default=str).encode('utf-8')).hexdigest()
+        {'save_identity': save_identity, 'identity': identity, 'rows': rows,
+         'counts': counts, 'session': session}, sort_keys=True,
+        ensure_ascii=False, default=str).encode('utf-8')).hexdigest()
     return {
         'identity': identity,
         'derived_identity': derived,
+        'save_identity': save_identity,
         'file_name': matches[0].file_name,
         'rows': copy.deepcopy(rows),
         'counts': copy.deepcopy(counts),

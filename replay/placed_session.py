@@ -144,9 +144,9 @@ class PlacedSession:
             self.counts = copy.deepcopy(source_snapshot['counts'])
             self.session = copy.deepcopy(source_snapshot['session'])
             self.source_snapshot = {
-                'identity': source_snapshot['identity'],
-                'derived_identity': source_snapshot.get('derived_identity'),
-                'file_name': source_snapshot['file_name']}
+                key: copy.deepcopy(source_snapshot[key])
+                for key in ('identity', 'derived_identity', 'save_identity',
+                            'file_name') if key in source_snapshot}
         else:
             self.rows, self.counts = configured_area_save_inputs(area_key)
             self.session = placed_session_inputs(area_key)

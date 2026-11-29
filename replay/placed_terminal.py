@@ -777,6 +777,7 @@ class PlacedTerminalSession(PlacedSession):
     def print_inspect(self, stream):
         print(json.dumps({
             'identity': self.present_identity(),
+            'source_snapshot': getattr(self, 'source_snapshot', None),
             'checkpoint_identity': self.identity(),
             'resumed': self.resumed,
             'walker': (None if not getattr(self, 'walk_mode', False) else {
@@ -4612,6 +4613,17 @@ class PlacedTerminalSession(PlacedSession):
                           'state unchanged.', file=stdout)
                     continue
                 print(self.walk_status(), file=stdout)
+                continue
+            if folded == 'source-change':
+                if os.environ.get('ZLATO2RE_TEST_SOURCE_ISOLATION') != '1':
+                    print('Refused: source-change is not available; state '
+                          'unchanged.', file=stdout)
+                    continue
+                os.environ['ZLATO2RE_TEST_SOURCE_FAULT'] = 'missing'
+                print('Source change injected after admission: %s'
+                      % json.dumps(getattr(self, 'source_snapshot', None),
+                                   sort_keys=True, ensure_ascii=False),
+                      file=stdout)
                 continue
             if folded == 'inspect':
                 self.print_inspect(stdout)

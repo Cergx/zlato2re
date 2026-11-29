@@ -1,0 +1,11 @@
+{
+  "iteration": 2452,
+  "cycle_id": "RE-C412",
+  "recorded_utc": "2026-11-29T03:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2452},
+  "status": "C412_SOURCE_IDENTITY_ISOLATION",
+  "outcome": "partial",
+  "observation": "One configured-save resolution and one payload read are logged for the accepted real RL_5 terminal. Full save/file/payload/derived identity is exposed through PlacedSession and inspect; a guarded post-admission source-change arm injects a missing-source condition after the open page, and identical admitted identities persist across open, injected change, inspect and reopen. Missing/ambiguous refusals retain the exact same-command retry; fresh runs/iteration2452-c412/manifest.json joins identities, counts and streams.",
+  "verification": "python -m unittest tests.test_c409_terminal_acceptance: 1 OK2.107s.",
+  "limits": ["PORT_ONLY; no native parity.", "Review decision pending."]
+}
