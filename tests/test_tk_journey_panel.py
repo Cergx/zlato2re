@@ -25051,6 +25051,25 @@ class TestJourneyExitPlanner(unittest.TestCase):
             restored = snapshot()
             self.assertIn('Journey loaded from', _journey_status(panel))
             self.assertEqual(restored, saved_state)
+            act('Inventory')
+            act('Recipient owners')
+            root.update()
+            loaded_windows = [
+                widget for widget in [root] + all_children(root)
+                if widget.winfo_class() == 'Toplevel'
+                and hasattr(widget, 'title')
+                and 'inventory' in str(widget.title()).casefold()]
+            self.assertEqual(len(loaded_windows), 1)
+            loaded_rows = []
+            for child in all_children(loaded_windows[0]):
+                if child.winfo_class() == 'Listbox':
+                    loaded_rows.extend(child.get(0, 'end'))
+            self.assertTrue(any('Деньги' in line and 'x995' in line
+                                for line in loaded_rows), loaded_rows)
+            self.assertTrue(any('L10.P543_Anarchists_Agent' in line
+                                and 'reference=812 amount=5' in line
+                                for line in loaded_rows), loaded_rows)
+            self.assertEqual(snapshot(), restored)
             events.append(('restored', restored, _journey_status(panel)))
 
             _choose_actor(panel, 'L10.P540_Turbernian_Commander')

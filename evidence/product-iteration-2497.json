@@ -1,0 +1,11 @@
+{
+  "iteration": 2497,
+  "cycle_id": "RE-C429",
+  "recorded_utc": "2026-11-29T10:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2497},
+  "status": "C429_HELD_LOAD_OWNERSHIP_ISOLATION",
+  "outcome": "partial",
+  "observation": "Paid Journey held Load now reuses the same ownership window and asserts exact Hero/recipient rows after restore with no session snapshot delta. Test 1 OK10.296s.",
+  "verification": "ZLATO2RE_TK_UI=1 c385 paid widget test 1 OK10.296s.",
+  "limits": ["PORT_ONLY; child close/re-entry lifetime still pending.", "Review decision pending."]
+}
