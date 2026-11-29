@@ -1,0 +1,11 @@
+{
+  "iteration": 2527,
+  "cycle_id": "RE-C436",
+  "recorded_utc": "2026-11-29T16:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2527},
+  "status": "C436_R3_STATIC_FINALIZATION",
+  "outcome": "partial",
+  "observation": "Static finalization: replay/input_play.py and tests/test_tk_journey_panel.py compile; evidence validator reports 2855 files and failures 0. No live Tk rerun claimed.",
+  "verification": "py_compile both modules; validate_evidence.py failures 0.",
+  "limits": ["PORT_ONLY; green visible-panel/failed-Load assertions still absent."]
+}
