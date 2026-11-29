@@ -1,0 +1,11 @@
+{
+  "iteration": 2432,
+  "cycle_id": "RE-C403",
+  "recorded_utc": "2026-11-29T00:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2432},
+  "status": "C403_L3_3_P333_PATH_PRODUCER",
+  "outcome": "partial",
+  "observation": "Added bounded l33_target_path_from_current reusing _search_path/_goal over the actual L3_3 packaged level data. From the exact C402 entry cell-center start (1890,346) to the unique P333 row L3_1.P333_Shantagist1 at (173,152), the producer returned PACKAGED with 91 steps, 10244 visited cells, no limit. Wrong/unknown target names are refused before search. Production walk/control wiring and reply4649 remain.",
+  "verification": "Direct producer probe from configured levels.pak: status PACKAGED, 91 steps, visited 10244, limit false.",
+  "limits": ["PORT_ONLY source-level path producer; no production viewer walk/reply yet.", "Native parity parked."]
+}

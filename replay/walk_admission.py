@@ -249,6 +249,27 @@ def l32_target_path_from_current(levels_pak, start_px, target=L32_TARGET):
                    'start': list(start)})
     return result
 
+L33_TARGET = 'L3_1.P333_Shantagist1'
+L33_ENTRY = 'L3_3_e_L3_1'
+L33_ENTRY_TRIPLE = (157, 38, 5)
+
+
+def l33_target_path_from_current(levels_pak, start_px, target=L33_TARGET):
+    from scene_render import Player, load_scene
+    from sef_text import level_inhabitants
+    rows = level_inhabitants(levels_pak, 'l3_3')
+    matches = [row for row in rows if row[0] == target]
+    if len(matches) != 1:
+        return {'status': 'UNKNOWN_TARGET', 'target': target,
+                'matches': len(matches), 'path': []}
+    start = (int(start_px[0]), int(start_px[1]))
+    player = Player(load_scene(levels_pak, 'l3_3', levels_pak), *start)
+    result = _search_path(player, _goal(rows, target))
+    result.update({'target': target, 'position': list(matches[0][1]),
+                   'start': list(start)})
+    return result
+
+
 def format_table(rows):
     lines = ['context\tlevel\tspeaker\torigin\tverdict\tentry\tsource\tscript\txy\tsteps']
     for row in rows:
