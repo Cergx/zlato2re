@@ -297,6 +297,19 @@ class TestC395DestinationContext(unittest.TestCase):
                     else ('absent', None) for key in continuity_keys}
 
             held_continuity = state_projection()
+            import placed_dialogue
+            real_choose = placed_dialogue.choose_placed_reply
+            handler_calls = []
+
+            def counted_choose(*args, **kwargs):
+                handler_calls.append((args, kwargs))
+                return real_choose(*args, **kwargs)
+
+            patcher = mock.patch.object(
+                placed_dialogue, 'choose_placed_reply',
+                side_effect=counted_choose)
+            patcher.start()
+            case.addCleanup(patcher.stop)
             press_key(root, 'p')
             page = controls['state']['placed_view']
             snapshot = controls['state']['l33_input_snapshot']
@@ -325,6 +338,7 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertGreaterEqual(
                 controls['state'].get('placed_reply_calls'), 3)
             case.assertIs(controls['state'].get('placed_reply_result'), closed)
+            case.assertEqual(len(handler_calls), 3)
             case.assertEqual(controls['state']['committed_overrides'][
                 'podstrekatel_povtor'], 3.0)
             case.assertEqual(controls['state']['l33_input_snapshot'][
