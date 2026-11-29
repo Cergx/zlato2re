@@ -1,26 +1,32 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-29 — Iteration2448 — C409 close/C410 source-admission acceptance
+# Autonomous RE global plan — Last reconciled: 2026-11-29 — Iteration2449 — C410 close/C411 P333 rollback-control integration
 
-**Selected: RE-C410 r1/G2/N3 (baseline/review baseline2448; next2449, review by2451).**
-Preserve C408/C409's default immutable configured snapshot for the ordinary
-no-area `python -m replay.placed_terminal` RL_5 consumer. Complete exact
-same-argv/same-stdin missing and ambiguous refusal/restore/retry, one configured
-resolution and one payload read, stable save/file/payload/derived identities,
-post-admission source isolation and a complete real-subprocess state/resource
-artifact. Repair only defects exposed on that route. The C407 L3_3 lifecycle/
-deep-isolation tail and C405 P333 movement/control/artifact tail remain parked.
-No native/graphical parity, schema expansion, general VM or physical input.
+**Selected: RE-C411 r1/G2/N3 (baseline/review baseline2449; next2450, review by2452).**
+Preserve C408/C409/C410's default immutable configured snapshot for the ordinary
+no-area `python -m replay.placed_terminal` RL_5 consumer and the existing pinned
+L3_1 P333 route. Repair the P333 approach failure path to restore the immediate
+pre-step Player state after a genuinely mutating mid-path blocked step, prove
+same-command retry, then drive the actual bound approach/P/digit controls through
+the authored close/reopen and retain one production-consumer artifact. The C410
+resolution/identity/source-isolation/artifact tail and C407 L3_3 lifecycle tail
+remain parked. No native/graphical parity, schema expansion, general VM or
+physical input.
+
+RE-C410 final r1 is CLOSED PARTIAL at1/10, PORT_ONLY. Its canonical start/report2449
+is archived under `reviews/archive/RE-C410/`; review:
+`reviews/review-RE-C410-r1.md`. Missing and ambiguous real terminal refusals and
+the restored accepted child now receive identical lifecycle stdin. The accepted
+child logs one payload SHA-256, reaches P284 page12841→12843, closes with
+`L93_Navy_Final=1`/`last_reply=13192`, and reopens12841. Acceptance remains partial:
+configured-resolution count, save/file/payload/derived identity joins,
+post-admission source isolation and the complete child/state/resource artifact
+are absent. The finish/evidence phrase “full manifest joined” is withdrawn.
 
 RE-C409 final r1 is CLOSED PARTIAL at1/10, PORT_ONLY. Its canonical start/report2448
 is archived under `reviews/archive/RE-C409/`; review:
-`reviews/review-RE-C409-r1.md`. The recorded real child refuses injected missing
-source, then executes P284 page12841→12843, closes with `L93_Navy_Final=1`,
-`result=0` and `last_reply=13192`, and re-opens12841. One payload SHA-256 log
-line is retained. Acceptance remains partial: the refused child receives `quit`
-while the accepted child receives a different lifecycle stdin. Ambiguous restored
-retry, configured-resolution count, stable identity sequence, post-open source
-isolation and the complete artifact are absent. The C407/C408/C409 acceptance
-split is now a fragmentation risk; C410 must finish the bounded proof rather
-than produce another fixture-only milestone.
+`reviews/review-RE-C409-r1.md`. C409 retained the real P284 lifecycle and one
+payload SHA log but did not prove exact same-command retry. C410 earned that
+retry predicate; the remaining source-acceptance tail is parked to avoid another
+fixture-only cycle.
 
 RE-C408 final r1 is CLOSED PARTIAL at2/10, PORT_ONLY. Both canonical partial
 starts/reports2446–2447 are archived under `reviews/archive/RE-C408/`; review:
@@ -59,9 +65,9 @@ admission and the required source-fault/artifact contract remained open.
 RE-C405 final r2 is CLOSED PARTIAL at5/10, PORT_ONLY. Its five canonical
 starts/reports2437–2441 are archived under `reviews/archive/RE-C405/`;
 review:`reviews/review-RE-C405-r2.md`. One configured L3_1 source-byte
-snapshot and bound initial P/digit route are retained. Post-mutation blocked
-rollback, bound re-open, non-vacuous continuity and full artifact joins
-remain parked.
+snapshot and bound initial P/digit route are retained. RE-C411 selects the
+previously parked P333 movement/control/artifact tail: non-vacuous mid-path
+rollback/retry, actual bound controls and one production-consumer artifact.
 
 RE-C404 final r1 is CLOSED PARTIAL at2/10, PORT_ONLY. The L3_3 reply selects
 L3_1 and both committed `3.0` values remain; the earlier continuity wording
@@ -80,13 +86,13 @@ open-read refusal/retry and callback re-entry are retained; the actual
 widget/key, named fault matrix and complete provenance are unaccepted.
 
 Default verifies the specialist receipt/result and
-`reviews/transitions/RE-C409-to-RE-C410.json`, aligns factual STATE/NEXT,
+`reviews/transitions/RE-C410-to-RE-C411.json`, aligns factual STATE/NEXT,
 then applies `verify-transition` and `activate`. Dispatch and acknowledge
-one C409 reporter from `reviews/archive/RE-C409/reporter-inputs.json`
-before begin2449. Preserve start/report2448; the nine unused C409 ceiling
+one C410 reporter from `reviews/archive/RE-C410/reporter-inputs.json`
+before begin2450. Preserve start/report2449; the nine unused C410 ceiling
 starts do not transfer. No user action; optimization UNMEASURED.
 G2/G3/G4/G5/G6 remain PARTIAL; `project_complete:false`.
-Review: `reviews/review-RE-C409-r1.md`.
+Review: `reviews/review-RE-C410-r1.md`.
 
 
 

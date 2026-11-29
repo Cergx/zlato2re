@@ -1,3 +1,42 @@
+# 2026-11-29 — RE-C410 final r1 CLOSED PARTIAL; select RE-C411 r1/G2/N3
+
+One canonical partial start/report2449 counts (1/10); baseline/review
+baseline2448, final interval1/3. No failed, interrupted or unfinished starts.
+The cycle is closed; nine unused ceiling starts do not transfer. This genuine
+close creates one C410 reporter requirement after C411 activation.
+
+C410 made the missing and ambiguous real no-area RL_5 terminal refusals and
+the restored accepted child use byte-identical lifecycle stdin. The accepted
+child logged one payload SHA-256 and executed P284 page12841 to12843,
+reply13192 close with `L93_Navy_Final=1`, `result=0` and `last_reply=13192`,
+then ordinary reopen12841. Recorded check, not rerun: 1 OK2.140s; assignment
+records commit `b63d1f571b`. PORT_ONLY; no new product gameplay or
+native/captured/graphical parity.
+
+The first unmet predicate is one configured-save resolution and a stable
+save/file/payload/derived identity sequence. The single SHA line logs only
+the payload read; the manifest omits file name, derived identity, resolution
+count and per-phase joins. The finish/evidence phrase “full manifest joined”
+is withdrawn. No real child changes selector/file/injected snapshot state
+after open. The test still hardcodes P284/page/reply keys, writes to the
+C408/C409 run directory, and the manifest omits refused PIDs, return codes,
+structured state populations and complete hashes. No product defect or
+measured optimization occurred.
+
+C411 selects the bounded P333 playable tail rather than another source-proof
+fixture cycle. Repair immediate pre-step rollback after a genuinely mutating
+mid-path blocked step, prove same-command retry, then invoke the actual bound
+approach/P/digit controls through page1283 to544 to4648 to4649 with one tribe
+relation and retain a fresh production-consumer movement/state/UI/teardown
+artifact. Reuse the pinned L3_1 snapshot. The C410 source-acceptance and C407
+L3_3 lifecycle tails remain parked. Baseline/review baseline2449; N3;
+next2450; review by2452. Review:`reviews/review-RE-C410-r1.md`; closure:
+`reviews/archive/RE-C410/closure.json`. Default verifies and activates
+`reviews/transitions/RE-C410-to-RE-C411.json`, then verifies and acknowledges
+one C410 reporter before begin2450. G2/G4 remain PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C409 final r1 CLOSED PARTIAL; select RE-C410 r1/G2/N3
 
 One canonical partial start/report2448 counts (1/10); baseline/review
