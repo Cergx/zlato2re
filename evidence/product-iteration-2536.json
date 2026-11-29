@@ -1,0 +1,11 @@
+{
+  "iteration": 2536,
+  "cycle_id": "RE-C438",
+  "recorded_utc": "2026-11-29T17:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2536},
+  "status": "C438_BYTE_EXACT_JOINED_ARTIFACT",
+  "outcome": "completed",
+  "observation": "Byte-exact stream files and digests, mechanical source/stream/checkpoint reread joins, command-derived inspect counts, complete ordered P251 marker sequence and exact full state at every producer boundary plus valid reload. All 13 assertions true; checkpoint SHA d77889d8...",
+  "verification": "python runs/iteration2536-c438/joined_acceptance.py 13/13 true; post-write joins re-verified for all stdout/stderr/source/checkpoint hashes and texts.",
+  "limits": ["PORT_ONLY; native absent-root allocation, full Diary installation and native parity parked."]
+}
