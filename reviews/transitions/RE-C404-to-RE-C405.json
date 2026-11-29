@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C404-to-RE-C405",
+  "closed_cycle": "RE-C404",
+  "next_cycle": "RE-C405",
+  "review_path": "reviews/review-RE-C404-r1.md",
+  "review_sha256": "4823bac917f0a54e866de949c6910c911969fbb656953ac7d07f69ff94fa232f",
+  "next_plan_sha256": "0c45e213bf7aedcacb2ed06cbaa9506568f438817853916fcfc5547ac4890807",
+  "global_plan_sha256": "c82086b77c2deca6e72e04d6e77869c1869d64b166d0d8774bde2248642c1853",
+  "user_actions_sha256": "50534b5544f15a57880e3670700f2bfd9f16aeebd6f4c6a88fb9034a01c0c5b5",
+  "reports_sha256": "883b969123ccf6e8490e9519b20c25591c88f818cd9f27f484702a1b63466447",
+  "closure_path": "reviews/archive/RE-C404/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C404/task-plan-r1.md",
+      "sha256": "6262f5c0f2786421f00adbc64b129a3730fb759ea60c4432783baf913c84fb7b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C404/iteration-reports-r1.md",
+      "sha256": "7144433064bdb19f7d9faaaa047c9e90edb819035b882ea6b74b07ffd20f9f6b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C404/closure.json",
+      "sha256": "e3b189d3bd41215a6757c68a71d362133eb67bbdb1f7672bbc77410b89b6a1ea"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "bc6656e0a04c25bbb46b0253f7796b52b0f62d79d2fbbe9db5e51ad6885082f3",
+  "reporter_inputs_path": "reviews/archive/RE-C404/reporter-inputs.json",
+  "reporter_inputs_sha256": "77436e4d11af8d9ecd7371ba34050bbb7e7a63e312301e0c010821de154ed043",
+  "reporter_required": true,
+  "reports_reset": true,
+  "parent_required": "Independently verify the specialist bridge receipt and result and bind the run ID. Align STATE/NEXT, verify-transition, then activate. Dispatch and acknowledge one RE-C404 reporter using reviews/archive/RE-C404/reporter-inputs.json and a fresh parent-clock recorded_utc before begin2437. Do not transfer starts or reopen C400/C401/C402 proof tails.",
+  "recommended_state_alignment": "Keep Iteration: 2436, mode, STOP/owner/roles, searchable STATE and both immutable partial finish bodies. Record RE-C404 final r1 CLOSED PARTIAL at2/10, acceptance_met:false, project_complete:false. Sole Current NEXT after C404 reporting: RE-C405 r1/G2/N3 (baseline/review baseline2436; next2437, review by2439): pin one L3_1 P333 input snapshot and drive actual bound approach/P/digit controls with per-step rollback/retry and complete state/UI/teardown joins. PORT_ONLY."
+}

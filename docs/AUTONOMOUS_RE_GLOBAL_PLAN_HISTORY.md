@@ -1,3 +1,31 @@
+# 2026-11-29 — RE-C404 final r1 CLOSED PARTIAL; select RE-C405 r1/G2/N3
+
+Both canonical partial starts/reports2435–2436 count (2/10);
+baseline/review baseline2434, final interval2/2. No failed, interrupted or
+unfinished starts. The eight unused ceiling starts do not transfer.
+
+The production L3_3 P333 reply now selects L3_1, matching open. The earned
+mocked-mainloop route retains declared owner/ledger/request/Diary/item fields
+across page1283/reply10721/page544 and page4648/reply4649, keeps both committed
+`3.0` overrides and records one tribe relation. A fresh PID/argv/action/source
+manifest was retained. The first missing predicate is exact snapshot reuse:
+open and reply still re-resolve configured inputs and retain no snapshot
+identity. Observer callbacks are called directly; actual bound controls,
+exact per-step/pre-step rollback/retry, title/status/onward/callback/teardown
+joins remain unaccepted. PORT_ONLY; no native/captured/graphical parity.
+Optimization UNMEASURED.
+
+C405 pins one L3_1 snapshot and drives the actual bound approach/P/digit
+controls with per-step blocked rollback/retry and a complete consumer
+artifact. No new pathfinder, physical input, broad C400 matrix or C402
+prerequisite. Baseline/review baseline2436; next2437; review by2439.
+Review:`reviews/review-RE-C404-r1.md`; closure:
+`reviews/archive/RE-C404/closure.json`. Default verifies and activates
+`reviews/transitions/RE-C404-to-RE-C405.json`, then verifies and acknowledges
+one C404 reporter before begin2437. G2/G4 remain PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C403 final r1 CLOSED PARTIAL; select RE-C404 r1/G2/N2
 
 All three canonical partial starts/reports2432–2434 count (3/10);
