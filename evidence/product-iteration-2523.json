@@ -1,0 +1,11 @@
+{
+  "iteration": 2523,
+  "cycle_id": "RE-C436",
+  "recorded_utc": "2026-11-29T15:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2523},
+  "status": "C436_FAILED_LOAD_ASSERTIONS_ADDED_GATED",
+  "outcome": "partial",
+  "observation": "Added ownership-window identity/rows/selector/detail/checkpoint preservation assertions around the real failed paid Load. Test could not run: operator activity latched at idle 88.6s before Tk root creation. No green claim.",
+  "verification": "py_compile passed; gated commander run aborted before product execution.",
+  "limits": ["PORT_ONLY; failed-Load preservation assertion unexecuted under gate."]
+}

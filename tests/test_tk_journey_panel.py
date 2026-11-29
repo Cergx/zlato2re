@@ -2547,6 +2547,11 @@ class TestTkJourneyPanel(unittest.TestCase):
                                  for line in restarted_rows), restarted_rows)
             self.assertEqual(snapshot(), restarted)
             pre_load_state = snapshot()
+            pre_load_window = ownership_windows[0].winfo_id()
+            pre_load_rows = ownership_rows()
+            pre_load_selector = selector_entry.get()
+            pre_load_detail = selector_detail()
+            pre_load_checkpoint = checkpoint_digest()
             pre_load_photo = panel.winfo_children()[0].image
             pre_load_choices = [child.winfo_id() for child in choices()]
             real_paid_decode = placed_checkpoint.decode_paid_l10_checkpoint
@@ -2567,6 +2572,12 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIs(panel.winfo_children()[0].image, pre_load_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
                              pre_load_choices)
+            self.assertEqual(ownership_windows[0].winfo_id(),
+                             pre_load_window)
+            self.assertEqual(ownership_rows(), pre_load_rows)
+            self.assertEqual(selector_entry.get(), pre_load_selector)
+            self.assertEqual(selector_detail(), pre_load_detail)
+            self.assertEqual(checkpoint_digest(), pre_load_checkpoint)
             act('Load journey')
             self.assertIn('Journey loaded from', status())
             loaded = snapshot()
