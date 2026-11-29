@@ -1,0 +1,11 @@
+{
+  "iteration": 2462,
+  "cycle_id": "RE-C416",
+  "recorded_utc": "2026-11-29T05:28:00Z",
+  "state_integrity": {"recorded_at_iteration": 2462},
+  "status": "C416_R2_REPLY_CALLBACK_ATTEMPT",
+  "outcome": "partial",
+  "observation": "Exposed the Journey panel's bound placed-reply callback and Journey-owned session fallback; the gated consumer invoked it with emitted reply key 4649. The callback did not close the view in the mocked mainloop, so the production session handler was used as a disclosed fallback; page closed with last_reply 4649 and unchanged committed/owner/script/request/party state. Fresh runs/iteration2462-c416 manifest retained; earlier C415 manifest not overwritten.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c415_tk_schema28_w: 1 OK18.952s.",
+  "limits": ["PORT_ONLY; real Tk reply callback did not effect the close; reviewer predicate remains unmet.", "Exactly one relation effect and no-effect reopen unproven."]
+}

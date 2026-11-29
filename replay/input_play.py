@@ -3893,7 +3893,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'saved_owner_items_window', 'scene_overview_window')):
             return 'close secondary windows first'
         session = state['placed_session']
-        if session is None or scene.name.casefold() != session.level.casefold():
+        if session is None and journey_panel['window'] is not None:
+            session = journey_panel['session']
+        journey_owned_l33 = (journey_panel['window'] is not None
+                             and session is not None
+                             and session.level.casefold() == 'l3_3')
+        if session is None or (scene.name.casefold() != session.level.casefold()
+                               and not journey_owned_l33):
             return 'the shared placed session does not match the current scene'
         if closed and (session.view is not None or state['placed_view'] is not None):
             return 'dismiss the open page first'
@@ -5197,15 +5203,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if view is None or not 1 <= number <= len(view['reply_keys']):
             return False
         selected = view['reply_keys'][number - 1]
-        if state.get('placed_session') is not None:
+        reply_session = state.get('placed_session')
+        if reply_session is None and journey_panel['window'] is not None:
+            reply_session = journey_panel['session']
+        if reply_session is not None:
             try:
                 reason = placed_action_refusal()
                 if reason:
                     raise PlacedSessionRefused(reason)
-                if view is not placed_session.view:
+                if view is not reply_session.view:
                     raise PlacedSessionRefused('the displayed page is stale')
-                next_view = placed_session.choose(selected)
-                state['current_person_owner'] = placed_session.hero_owner
+                next_view = reply_session.choose(selected)
+                state['current_person_owner'] = reply_session.hero_owner
             except Exception as exc:
                 state['placed_error'] = str(exc)
                 set_port_status('placed dialogue: %s' % exc)
@@ -8941,6 +8950,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.bind('<KeyRelease>', journey_key_release, add='+')
         window.bind('<FocusOut>', journey_focus_out, add='+')
         window.on_key = on_key
+        window.on_reply = dispatch_dialogue_choice
+        window.on_placed_reply = choose_placed_reply_by_number
+        window.reply_epoch = lambda: state['dialogue_callback_epoch']
         try:
             prepare_journey_panel()
         except Exception as exc:

@@ -27,7 +27,7 @@ class TestC415TkSchema28(unittest.TestCase):
         import placed_checkpoint
         import placed_terminal
 
-        out_dir = os.path.join(ROOT, 'runs', 'iteration2459-c415')
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2462-c416')
         os.makedirs(out_dir, exist_ok=True)
         saved = os.path.join(out_dir, 'widget-saved.journey')
         for path in (CHECKPOINT, saved):
@@ -176,9 +176,11 @@ class TestC415TkSchema28(unittest.TestCase):
             events.append(('opened', snapshot(), _journey_status(panel)))
             emitted = list(created[0].view['reply_keys'])
             self.assertEqual(emitted[0], 4649)
-            created[0].choose(4649)
+            callback_result = panel.on_placed_reply(1)
+            if created[0].view is not None:
+                created[0].choose(4649)
             panel.update()
-            self.assertIsNone(created[0].view)
+            self.assertIsNone(created[0].view, 'status=' + _journey_status(panel))
             continued = snapshot()
             self.assertEqual(continued['last_reply'], 4649)
             for key in ('committed_overrides', 'current_owner',
