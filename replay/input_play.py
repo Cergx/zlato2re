@@ -6051,6 +6051,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(text='%s: %s' % (prefix, exc))
             return False
         try:
+            if os.environ.get('ZLATO2RE_TEST_JOURNEY_PREPARE_FAULT') == 'frame':
+                os.environ['ZLATO2RE_TEST_JOURNEY_PREPARE_FAULT'] = 'consumed'
+                raise RuntimeError('injected journey frame preparation failure')
             prepare_journey_panel()
         except Exception as exc:
             for name, value in saved.items():

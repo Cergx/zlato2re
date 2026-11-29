@@ -183,7 +183,24 @@ class TestC415TkSchema28(unittest.TestCase):
                     reply_button = widget
                     break
             self.assertIsNotNone(reply_button)
+            before_fault = snapshot()
+            os.environ['ZLATO2RE_TEST_JOURNEY_PREPARE_FAULT'] = 'frame'
             reply_button.invoke()
+            panel.update()
+            self.assertIn('same offer is retained', _journey_status(panel))
+            self.assertEqual(snapshot(), before_fault)
+            self.assertIsNotNone(created[0].view)
+            events.append(('prepare_refused', snapshot(),
+                           _journey_status(panel)))
+            os.environ.pop('ZLATO2RE_TEST_JOURNEY_PREPARE_FAULT', None)
+            retry_button = None
+            for widget in [panel] + _all_children(panel):
+                if (widget.winfo_class() == 'Button'
+                        and str(widget.cget('text')).startswith('1. ')):
+                    retry_button = widget
+                    break
+            self.assertIsNotNone(retry_button)
+            retry_button.invoke()
             panel.update()
             self.assertIsNone(created[0].view, 'status=' + _journey_status(panel))
             continued = snapshot()

@@ -1,0 +1,11 @@
+{
+  "iteration": 2472,
+  "cycle_id": "RE-C420",
+  "recorded_utc": "2026-11-29T06:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2472},
+  "status": "C420_PREPARATION_REFUSAL_RETRY",
+  "outcome": "partial",
+  "observation": "Guarded ZLATO2RE_TEST_JOURNEY_PREPARE_FAULT=frame injects a named failure after the real Journey reply handler returns. The same rendered control preserves prior result/count/status/offer and complete snapshot, then the rebound same control succeeds once with last_reply4649 and one relation. Test 1 OK23.969s.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c415_tk_schema28_w: 1 OK23.969s.",
+  "limits": ["PORT_ONLY; ordinary-side injection and byte pairs pending.", "Review decision pending."]
+}
