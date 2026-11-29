@@ -1,0 +1,11 @@
+{
+  "iteration": 2488,
+  "cycle_id": "RE-C426",
+  "recorded_utc": "2026-11-29T08:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2488},
+  "status": "C426_SESSION_ADMISSION_ATTEMPT_REVERTED",
+  "outcome": "partial",
+  "observation": "Attempted to admit a retained PlacedSession on the fresh ordinary L3_3 route from the existing l33_input_snapshot. Real widget run changed the post-close reopen offer from 4649 to 10723, so the existing authored close assertions no longer held. The incompatible admission was reverted; c395 restored 1 OK32.095s. No session-backed unification claimed.",
+  "verification": "py_compile passed; c395 1 OK32.095s after revert.",
+  "limits": ["PORT_ONLY; session-backed route unification remains unmet.", "Review decision pending."]
+}
