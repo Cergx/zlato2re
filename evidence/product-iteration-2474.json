@@ -1,0 +1,11 @@
+{
+  "iteration": 2474,
+  "cycle_id": "RE-C421",
+  "recorded_utc": "2026-11-29T07:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2474},
+  "status": "C421_FRESH_OUTPUT_PARAMETERIZATION",
+  "outcome": "partial",
+  "observation": "Ordinary, Journey and CLI consumer tests now accept ZLATO2RE_C421_OUT and wrote fresh manifests into separate runs/iteration2474-c421/{c395,c415,c413} directories without overwriting older cycle artifacts. All three tests passed with cwd-relative env paths.",
+  "verification": "ZLATO2RE_TK_UI=1 with per-case ZLATO2RE_C421_OUT: c395 1 OK29.750s, c415 1 OK23.692s, c413 1 OK4.658s.",
+  "limits": ["PORT_ONLY; exact Journey/CLI handler observers and byte pairs pending.", "Review decision pending."]
+}

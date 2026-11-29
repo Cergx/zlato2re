@@ -23,7 +23,8 @@ WRONG_SOURCE = 'exact L3_1 -> L3_3 admission requires the L3_1 configured source
 
 class TestC413OrdinaryWalkP333(unittest.TestCase):
     def test_exact_edge_wrong_context_refusal_retry_and_close(self):
-        out_dir = os.path.join(ROOT, 'runs', 'iteration2454-c413')
+        out_dir = os.environ.get('ZLATO2RE_C421_OUT') or os.path.join(
+            ROOT, 'runs', 'iteration2454-c413')
         os.makedirs(out_dir, exist_ok=True)
         wrong_source = subprocess.run(
             WRONG_ARGV, cwd=ROOT, text=True,

@@ -379,7 +379,8 @@ class TestC395DestinationContext(unittest.TestCase):
         finally:
             tkinter.Tk.mainloop = original
 
-        out_dir = os.path.join(ROOT, 'runs', 'iteration2451-c411')
+        out_dir = os.environ.get('ZLATO2RE_C421_OUT') or os.path.join(
+            ROOT, 'runs', 'iteration2451-c411')
         os.makedirs(out_dir, exist_ok=True)
         hashes = {}
         for path in ('replay/input_play.py', 'replay/walk_admission.py',

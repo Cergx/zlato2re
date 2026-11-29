@@ -27,7 +27,8 @@ class TestC415TkSchema28(unittest.TestCase):
         import placed_checkpoint
         import placed_terminal
 
-        out_dir = os.path.join(ROOT, 'runs', 'iteration2465-c417')
+        out_dir = os.environ.get('ZLATO2RE_C421_OUT') or os.path.join(
+            ROOT, 'runs', 'iteration2465-c417')
         os.makedirs(out_dir, exist_ok=True)
         saved = os.path.join(out_dir, 'widget-saved.journey')
         for path in (CHECKPOINT, saved):
