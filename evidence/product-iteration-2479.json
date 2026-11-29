@@ -1,0 +1,11 @@
+{
+  "iteration": 2479,
+  "cycle_id": "RE-C422",
+  "recorded_utc": "2026-11-29T07:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2479},
+  "status": "C422_SELF_VERIFYING_JOINED_ACCEPTANCE",
+  "outcome": "partial",
+  "observation": "Self-verifying harness launched ordinary, Journey and CLI consumers into separate fresh C422 directories, verified nested manifest freshness and all source/test hashes against current files, and independently parsed CLI choose log keys 10721/10725/4649. Harness 1 OK60.195s.",
+  "verification": "python -m unittest tests.test_c422_selfverifying_acceptance: 1 OK60.195s.",
+  "limits": ["PORT_ONLY; no physical pointer/native parity.", "Review decision pending."]
+}

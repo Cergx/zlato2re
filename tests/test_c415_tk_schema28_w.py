@@ -28,7 +28,7 @@ class TestC415TkSchema28(unittest.TestCase):
         import placed_terminal
         import placed_session
 
-        out_dir = os.environ.get('ZLATO2RE_C421_OUT') or os.path.join(
+        out_dir = os.environ.get('ZLATO2RE_C422_OUT') or os.environ.get('ZLATO2RE_C421_OUT') or os.path.join(
             ROOT, 'runs', 'iteration2465-c417')
         os.makedirs(out_dir, exist_ok=True)
         saved = os.path.join(out_dir, 'widget-saved.journey')
