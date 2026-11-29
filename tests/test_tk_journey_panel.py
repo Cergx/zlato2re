@@ -2350,6 +2350,32 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertTrue(any('Качественный стальной меч' in line
                                 and 'x1' in line for line in owner_rows),
                             owner_rows)
+            real_print_owners = created[0].print_owners
+            reader_calls = []
+
+            def fail_packaged_reader(*args, **kwargs):
+                reader_calls.append(args)
+                if len(reader_calls) == 1:
+                    raise OSError('injected packaged owner reader failure')
+                return real_print_owners(*args, **kwargs)
+
+            before_reader_fault = snapshot()
+            before_reader_status = status()
+            with mock.patch.object(created[0], 'print_owners',
+                                   side_effect=fail_packaged_reader):
+                act('Recipient owners')
+            refused_rows = ownership_rows()
+            self.assertTrue(any('Recipient owners refused' in line
+                                for line in refused_rows), refused_rows)
+            self.assertFalse(any('L10.P543_Anarchists_Agent' in line
+                                 for line in refused_rows), refused_rows)
+            self.assertEqual(snapshot(), before_reader_fault)
+            self.assertEqual(status(), before_reader_status)
+            self.assertEqual(len(reader_calls), 1)
+            act('Recipient owners')
+            self.assertEqual(ownership_rows(), owner_rows)
+            self.assertEqual(len(reader_calls), 1)
+            self.assertEqual(snapshot(), before_reader_fault)
             shot('08-owners')
             act('Inventory')
             paid_text = _inventory_listing(panel)[0]

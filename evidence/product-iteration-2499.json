@@ -1,0 +1,11 @@
+{
+  "iteration": 2499,
+  "cycle_id": "RE-C430",
+  "recorded_utc": "2026-11-29T10:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2499},
+  "status": "C430_REAL_OWNER_READER_REFUSAL_RETRY",
+  "outcome": "partial",
+  "observation": "Ordinary paid caller now fails the real PlacedTerminalSession.print_owners reader once with OSError; the shared window shows a named whole-section refusal with no stale rows, snapshot/status unchanged, then the same control restores exact rows. Test 1 OK60.694s.",
+  "verification": "ZLATO2RE_TK_UI=1 test_zzzz_commander_payment 1 OK60.694s.",
+  "limits": ["PORT_ONLY; lifetime identity acceptance still pending.", "Review decision pending."]
+}
