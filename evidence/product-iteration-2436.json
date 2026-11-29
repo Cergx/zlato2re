@@ -1,0 +1,11 @@
+{
+  "iteration": 2436,
+  "cycle_id": "RE-C404",
+  "recorded_utc": "2026-11-29T01:18:00Z",
+  "state_integrity": {"recorded_at_iteration": 2436},
+  "status": "C404_P333_CONTINUITY_AND_ARTIFACT",
+  "outcome": "partial",
+  "observation": "The earned P333 production chain now joins declared owner/ledger/request/diary/item fields before open and after reply4649; all remained byte-identical while both committed overrides (podstrekatel 3.0, shantazhist 3.0) persisted. A fresh run manifest at runs/iteration2436-c404/manifest.json records PID/argv/actions and SHA-256 of product and test sources. Test c395 1 OK32.217s.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK32.217s.",
+  "limits": ["PORT_ONLY mocked-mainloop viewer; no native parity.", "Title/status and per-step blocked-rollback joins remain implicit in the single production test."]
+}

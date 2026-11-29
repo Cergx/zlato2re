@@ -1,4 +1,6 @@
 """C395: production callback installs destination-owned action context (PORT_ONLY)."""
+import hashlib
+import json
 import os
 import sys
 import unittest
@@ -213,6 +215,13 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertGreater(walked['steps'], 0)
             case.assertLessEqual(abs(walked['end'][0] // 12 - 173), 6)
             case.assertLessEqual(abs(walked['end'][1] // 9 - 152), 6)
+            continuity_keys = ('current_owner', 'script_owners',
+                               'quest_requests', 'calculated_diary',
+                               'calculated_diary_rows', 'hero_item_counts')
+            held_continuity = {
+                key: json.dumps(controls['state'].get(key), sort_keys=True,
+                                ensure_ascii=False, default=str)
+                for key in continuity_keys}
             controls['placed']()
             page = controls['state']['placed_view']
             case.assertEqual(page['person_id'], 'L3_1.P333_Shantagist1')
@@ -234,6 +243,10 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertEqual(relations[0]['effect'], 'set-tribes-relation')
             case.assertEqual(controls['state']['committed_overrides'][
                 'podstrekatel_povtor'], 3.0)
+            for key in continuity_keys:
+                case.assertEqual(json.dumps(controls['state'].get(key),
+                                            sort_keys=True, ensure_ascii=False,
+                                            default=str), held_continuity[key])
             root.destroy()
 
         original = tkinter.Tk.mainloop
@@ -245,6 +258,26 @@ class TestC395DestinationContext(unittest.TestCase):
                         input_play.main(['--play', 'l3_1'])
         finally:
             tkinter.Tk.mainloop = original
+
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2436-c404')
+        os.makedirs(out_dir, exist_ok=True)
+        hashes = {}
+        for path in ('replay/input_play.py', 'replay/walk_admission.py',
+                     'replay/travel.py', __file__.replace(ROOT + os.sep, '')):
+            with open(os.path.join(ROOT, path), 'rb') as stream:
+                hashes[path] = hashlib.sha256(stream.read()).hexdigest()
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({'pid': os.getpid(), 'argv': sys.argv,
+                       'actions': ['exact_t38', 'p344_commit', 'return_l3_1',
+                                   'l3_3_passage', 'p333_walk', 'page1283',
+                                   'reply10721', 'commit_shantazhist_3',
+                                   'page4648', 'reply4649',
+                                   'set_tribes_relation',
+                                   'continuity_joins'],
+                       'hashes': hashes,
+                       'claim': 'PORT_ONLY mocked-mainloop viewer'},
+                      stream, ensure_ascii=False, indent=2)
 
         case.assertIn('l3_2', approached)
         case.assertEqual(len(observed), 3)
