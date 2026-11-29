@@ -175,9 +175,10 @@ class TestC395DestinationContext(unittest.TestCase):
             seen_l31 = len(observed)
             real_read = pak_reader.Pak.read
 
+            exact_l33_sef = 'levels' + chr(92) + 'single' + chr(92) + 'l3_3' + chr(92) + 'l3_3.sef'
+
             def failing_l33_sef(pak, key, *args, **kwargs):
-                low = str(key).casefold()
-                if 'l3_3' in low and low.endswith('.sef'):
+                if str(key).casefold() == exact_l33_sef:
                     raise OSError('injected L3_3 entry SEF read refusal')
                 return real_read(pak, key, *args, **kwargs)
 

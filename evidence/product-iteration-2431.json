@@ -1,0 +1,11 @@
+{
+  "iteration": 2431,
+  "cycle_id": "RE-C402",
+  "recorded_utc": "2026-11-29T00:42:00Z",
+  "state_integrity": {"recorded_at_iteration": 2431},
+  "status": "C402_ISOLATED_ENTRY_SEF_REFUSAL",
+  "outcome": "partial",
+  "observation": "The archive fault is now scoped to the exact levels\\single\\l3_3\\l3_3.sef key used by destination_entry_point, so it cannot hit the .sef population read. The named OSError refuses before mutation while the live L3_1 scene, Player object/position, observer count and committed podstrekatel_povtor=3.0 remain unchanged. Same-widget retry reads the restored exact SEF and reaches L3_3_e_L3_1 (157,38,5) with a movable Player and retained 3.0. The prior travel_reads record already pins the consumed trigger-resource and destination-lvl SHA-256.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK20.587s; ZLATO2RE_TK_UI=1 python -m unittest tests.test_c400_os_child_acceptance: 1 OK30.182s.",
+  "limits": ["PORT_ONLY active-point action.", "No separate rendered-frame byte comparison beyond viewer state/observer assertions.", "Native parity parked."]
+}
