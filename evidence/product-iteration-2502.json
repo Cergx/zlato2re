@@ -1,0 +1,11 @@
+{
+  "iteration": 2502,
+  "cycle_id": "RE-C431",
+  "recorded_utc": "2026-11-29T11:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2502},
+  "status": "C431_OWNERSHIP_CHILD_LIFETIME",
+  "outcome": "partial",
+  "observation": "Ordinary paid Journey close destroys the single shared ownership Toplevel; the same launcher re-enters with exactly one fresh panel and no ownership child, selection or stale rows. Test 1 OK62.576s.",
+  "verification": "ZLATO2RE_TK_UI=1 test_zzzz_commander_payment 1 OK62.576s.",
+  "limits": ["PORT_ONLY; joined artifact pending.", "Review decision pending."]
+}

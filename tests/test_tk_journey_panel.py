@@ -2651,6 +2651,31 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn('page=7807',
                           child_result['restart_commander_status'])
             self.assertTrue(os.path.isfile(child_shot))
+            before_close_windows = [
+                widget for widget in [root] + all_children(root)
+                if widget.winfo_class() == 'Toplevel'
+                and hasattr(widget, 'title')
+                and 'inventory' in str(widget.title()).casefold()]
+            self.assertEqual(len(before_close_windows), 1)
+            panel.destroy()
+            root.update()
+            after_close_windows = [
+                widget for widget in [root] + all_children(root)
+                if widget.winfo_class() == 'Toplevel'
+                and hasattr(widget, 'title')
+                and 'inventory' in str(widget.title()).casefold()]
+            self.assertEqual(after_close_windows, [])
+            find_text(root, 'Open l10_1 commander payment journey').invoke()
+            root.update()
+            reentered = [w for w in root.winfo_children()
+                         if w.winfo_class() == 'Toplevel']
+            self.assertEqual(len(reentered), 1)
+            reentered_ownership = [
+                widget for widget in [root] + all_children(root)
+                if widget.winfo_class() == 'Toplevel'
+                and hasattr(widget, 'title')
+                and 'inventory' in str(widget.title()).casefold()]
+            self.assertEqual(reentered_ownership, [])
             panel.destroy()
             root.destroy()
 
