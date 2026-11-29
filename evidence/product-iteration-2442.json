@@ -1,0 +1,11 @@
+{
+  "iteration": 2442,
+  "cycle_id": "RE-C406",
+  "recorded_utc": "2026-11-29T02:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2442},
+  "status": "C406_PLASED_SESSION_SOURCE_SNAPSHOT",
+  "outcome": "partial",
+  "observation": "PlacedSession now accepts one configured source_snapshot, retains identity/file_name, and refuses an incomplete snapshot before use. Focused test drives ordinary PlacedSession through P333 page1283, reply10721, page544 close committing shantazhist_povtor=3.0, select_speaker reopen to page4648, reply4649 close with exactly one set-tribes-relation; snapshot identity remains unchanged throughout.",
+  "verification": "python -m unittest tests.test_c406_placed_session_snapshot: 1 OK1.494s.",
+  "limits": ["Placed-terminal production consumer not yet wired.", "PORT_ONLY; native parity parked."]
+}

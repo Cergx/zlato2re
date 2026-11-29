@@ -109,7 +109,7 @@ class PlacedSession:
     def __init__(self, level=DEFAULT_LEVEL, target=DEFAULT_TARGET,
                  area_key='RL_5', pak_dir=None, publish=None,
                  scripts_pak=None, levels_pak=None, sdb_pak=None,
-                 items_pak=None):
+                 items_pak=None, source_snapshot=None):
         data = pak_dir or pak_data_dir()
         self.level = level
         self.target = tuple(target)
@@ -126,9 +126,22 @@ class PlacedSession:
             self.text_blobs[member] = _sdb.read(member)
         except Exception:                          # noqa: BLE001
             self.text_blobs = {}
-        self.rows, self.counts = configured_area_save_inputs(area_key)
+        if source_snapshot is not None:
+            required = ('identity', 'file_name', 'rows', 'counts', 'session')
+            if any(key not in source_snapshot for key in required):
+                raise PlacedSessionRefused(
+                    'incomplete configured source snapshot')
+            self.rows = source_snapshot['rows']
+            self.counts = source_snapshot['counts']
+            self.session = dict(source_snapshot['session'])
+            self.source_snapshot = {
+                'identity': source_snapshot['identity'],
+                'file_name': source_snapshot['file_name']}
+        else:
+            self.rows, self.counts = configured_area_save_inputs(area_key)
+            self.session = placed_session_inputs(area_key)
+            self.source_snapshot = None
         self.area_key = area_key
-        self.session = placed_session_inputs(area_key)
         self.persons = level_person_names(self.levels)
         # The live companion roster is the level's source-backed admission, not
         # a configured save value: a level with no 'party\' person has no
