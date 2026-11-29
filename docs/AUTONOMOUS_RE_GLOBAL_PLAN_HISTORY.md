@@ -1,3 +1,44 @@
+# 2026-11-29 — RE-C409 final r1 CLOSED PARTIAL; select RE-C410 r1/G2/N3
+
+One canonical partial start/report2448 counts (1/10); baseline/review
+baseline2447, final interval1/2. No failed, interrupted or unfinished starts.
+The cycle is closed; nine unused ceiling starts do not transfer. This genuine
+close creates one C409 reporter requirement after C410 activation.
+
+C409 recorded a real no-area RL_5 terminal missing-source refusal and an
+accepted P284 lifecycle: page12841 offered12842, page12843 offered13192,
+close committed `L93_Navy_Final=1`, `result=0` and `last_reply=13192`, and
+ordinary speaker reopen published12841 again. One 64-character payload
+SHA-256 read-log line and accepted stdout/stderr were retained. Recorded
+check, not rerun: 1 OK1.736s; assignment records commit `83093d9539`.
+PORT_ONLY; no native/captured/graphical parity.
+
+The first unmet predicate is exact same-argv/same-stdin retry: the refused
+child receives `quit\n`, while the accepted child receives a different
+nine-command lifecycle string. The STATE NEXT exact-retry wording is withdrawn.
+The ambiguous arm has no restored retry. The bare SHA log does not count
+configured-save resolution or join file/payload/derived identities. No real
+child changes selector/file/injected snapshot state after open, and no fresh
+artifact joins both child PIDs/return codes/streams, read counts, source
+identities, actual state populations and resource hashes. The test hardcodes
+P284/page/reply keys. No product defect, native run, Tk launch, schema expansion
+or measured optimization occurred.
+
+C410 completes the remaining intended-consumer proof as one coherent outcome:
+exact missing/ambiguous same-command retry, one resolution/one payload read,
+stable identities across the accepted lifecycle, post-admission source
+isolation and a joined real-terminal artifact. Preserve C408/C409 production;
+repair only defects exposed on that route. The repeated C407/C408/C409 split
+is a fragmentation risk, so another fixture-only or initial-page cycle is not
+selected. Baseline/review baseline2448; N3; next2449; review by2451. Review:
+`reviews/review-RE-C409-r1.md`; closure:
+`reviews/archive/RE-C409/closure.json`. Default verifies and activates
+`reviews/transitions/RE-C409-to-RE-C410.json`, then verifies and acknowledges
+one C409 reporter before begin2449. C407 L3_3 lifecycle/deep-isolation and C405
+P333 movement/control/artifact tails remain parked. G2/G4 remain PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C408 final r1 CLOSED PARTIAL; select RE-C409 r1/G2/N2
 
 Both canonical partial starts/reports2446–2447 count (2/10);

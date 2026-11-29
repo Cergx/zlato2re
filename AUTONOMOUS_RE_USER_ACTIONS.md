@@ -1,19 +1,19 @@
 # Действия пользователя
 Сейчас помощь пользователя не требуется.
 
-RE-C408 final r1 закрыт PARTIAL: два запуска2446–2447 сохранены (2/10).
-Один immutable configured snapshot стал стандартом для обычного PlacedSession
-и no-area RL_5 terminal; opt-in флаг удалён, missing/ambiguous источник даёт
-named nonzero refusal. Приёмка не завершена: retry использует `inspect` вместо
-отказанного `quit`; нет accepted reply/close/re-open, read counts, identity
-joins, post-admission source-change и полного реального terminal артефакта.
+RE-C409 final r1 закрыт PARTIAL: один запуск2448 сохранён (1/10).
+Реальный no-area RL_5 terminal прошёл P284 page12841→12843, close с
+`L93_Navy_Final=1`/`last_reply=13192` и повторное открытие12841; сохранён
+один payload SHA-256. Точный retry не доказан: отказанному ребёнку отправлен
+`quit`, принятому — другая lifecycle-последовательность. Нет restored retry
+для ambiguous, resolution count, stable identity joins, source isolation и
+полного joined terminal artifact.
 
-RE-C409 r1/G2/N2 сохраняет production contract C408 и доказывает реальный
-no-area terminal: одинаковые argv/stdin при refusal/restore/retry, один offered
-reply с close/re-open, один configured resolution и payload read, стабильные
-save/file/payload/derived identities, source isolation и joined state/resource
-artifact. C407 L3_3 lifecycle tail и C405 P333 movement tail остаются parked.
-PORT_ONLY.
+RE-C410 r1/G2/N3 завершает эту приёмку: одинаковые argv/stdin для missing и
+ambiguous refusal/restore/retry, один resolution и payload read, стабильные
+save/file/payload/derived identities, post-admission source isolation и один
+реальный terminal artifact. C407 L3_3 lifecycle tail и C405 P333 movement tail
+остаются parked. PORT_ONLY.
 
 Запуск оригинала и действия в пользовательском интерфейсе не требуются.
 STOP может снять только оператор.
