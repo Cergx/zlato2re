@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C432",
+  "active_cycle": "RE-C433",
   "last_transition": {
-    "id": "RE-C431-to-RE-C432",
-    "receipt": "reviews/transitions/RE-C431-to-RE-C432.json"
+    "id": "RE-C432-to-RE-C433",
+    "receipt": "reviews/transitions/RE-C432-to-RE-C433.json"
   },
   "unconfirmed_review_dispatches": [
     {
