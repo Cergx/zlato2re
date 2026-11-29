@@ -1,0 +1,11 @@
+{
+  "iteration": 2534,
+  "cycle_id": "RE-C438",
+  "recorded_utc": "2026-11-29T17:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2534},
+  "status": "C438_COMPLETE_JOINED_ARTIFACT",
+  "outcome": "completed",
+  "observation": "Republished joined artifact with raw producer/reader stdout and stderr, parent/child PIDs, ordered page check, non-vacuous state-count and full-row predicates, complete 8-source hash set with declared key set, and exact reload emptiness. All 19 assertions true; checkpoint SHA d77889d8...",
+  "verification": "python runs/iteration2534-c438/joined_acceptance.py 19/19 assertions true; nested hash-key set and required child keys verified after write.",
+  "limits": ["PORT_ONLY; native absent-root allocation, full Diary installation and native parity parked."]
+}
