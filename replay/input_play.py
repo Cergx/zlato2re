@@ -872,6 +872,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                        PALACE_CAVE_WALK_PROFILE,
                                        POST_AUDIENCE_PROFILE,
                                        POST_8390_PROFILE,
+                                       L33_P333_PROFILE,
                                        COMMANDER_CLOSE_PROFILE,
                                        PAID_L10_PROFILE,
                                        RETURNED_COMMANDER_PROFILE,
@@ -891,6 +892,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 PALACE_CAVE_WALK_PROFILE,
                 POST_AUDIENCE_PROFILE,
                 POST_8390_PROFILE,
+                L33_P333_PROFILE,
                 PAID_L10_PROFILE, RETURNED_COMMANDER_PROFILE,
                 RETURNED_JOURNEY_PROFILE, WALKER_COMPANION_PROFILE,
                 COMMANDER_CLOSE_PROFILE):
@@ -904,6 +906,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 document_profile(payload) == POST_AUDIENCE_PROFILE)
             post_8390_resume = (
                 document_profile(payload) == POST_8390_PROFILE)
+            l33_p333_resume = (
+                document_profile(payload) == L33_P333_PROFILE)
 
 
     if (resume_checkpoint_path is not None
@@ -8393,6 +8397,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                            PALACE_CAVE_WALK_PROFILE,
                                            POST_AUDIENCE_PROFILE,
                                            POST_8390_PROFILE,
+                                           L33_P333_PROFILE,
                                            COMMANDER_CLOSE_PROFILE,
                                            PAID_L10_PROFILE,
                                            RETURNED_COMMANDER_PROFILE,
@@ -8444,6 +8449,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     path, payload=payload)
             elif profile == POST_AUDIENCE_PROFILE:
                 session.walk_load_post_audience_position(
+                    path, payload=payload)
+            elif profile == L33_P333_PROFILE:
+                session.walk_load_l33_p333_position(
                     path, payload=payload)
             else:
                 session.walk_load_journey_position(path, payload=payload)
@@ -8538,6 +8546,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                PALACE_CAVE_WALK_PROFILE,
                                                POST_AUDIENCE_PROFILE,
                                                POST_8390_PROFILE,
+                                               L33_P333_PROFILE,
                                                COMMANDER_CLOSE_PROFILE,
                                                PAID_L10_PROFILE,
                                                RETURNED_COMMANDER_PROFILE,
@@ -8565,6 +8574,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     resume_applies = context == 'l21_2'
                 elif profile == POST_8390_PROFILE:
                     resume_applies = context == 'l10_1'
+                elif profile == L33_P333_PROFILE:
+                    resume_applies = context == 'l3_3'
             if context == 'l10_2':
                 if journey_resume_path is not None:
                     if profile != DEBT_REPAID_PROFILE or not resume_applies:
@@ -8580,6 +8591,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 # Ordinary unloaded debt acquisition installs no mover and
                 # performs no resume/walk setup; every handoff is direct.
                 pass
+            elif context == 'l3_3':
+                if profile != L33_P333_PROFILE or not resume_applies:
+                    raise PlacedSessionRefused(
+                        'the closed L3_3 P333 journey requires its earned '
+                        'schema28 checkpoint')
+                session.walk_load_l33_p333_position(
+                    journey_resume_path, payload=payload, startup=True)
             elif context == 'l21_2':
                 if profile not in (PALACE_CAVE_WALK_PROFILE,
                                    POST_AUDIENCE_PROFILE) or not resume_applies:
@@ -11496,6 +11514,7 @@ def main(argv=None):
                                            PALACE_CAVE_WALK_PROFILE,
                                            POST_AUDIENCE_PROFILE,
                                            POST_8390_PROFILE,
+                                           L33_P333_PROFILE,
                                            COMMANDER_CLOSE_PROFILE,
                                            DEBT_REPAID_PROFILE,
                                            CAVE_RETURN_WALK_PROFILE,
@@ -11513,7 +11532,8 @@ def main(argv=None):
                 POST_8390_PROFILE, CAVE_RETURN_WALK_PROFILE,
                 L10_5_WALK_PROFILE, L21_2_WALK_PROFILE, PAID_L10_PROFILE,
                 DEBT_REPAID_PROFILE, RETURNED_COMMANDER_PROFILE,
-                WALKER_COMPANION_PROFILE, COMMANDER_CLOSE_PROFILE)
+                WALKER_COMPANION_PROFILE, COMMANDER_CLOSE_PROFILE,
+                L33_P333_PROFILE)
             direct_port_profile = document_profile(journey_payload)
         except Exception:
             resume_journey = False
