@@ -4141,6 +4141,12 @@ class PlacedTerminalSession(PlacedSession):
                             saved = {'path': str(target), 'bytes': size,
                                      'committed': dict(self.committed),
                                      'profile': placed_checkpoint.POST_AUDIENCE_PROFILE}
+                        elif profile == 'l33_p333':
+                            size = self.walk_save_l33_p333_position(target)
+                            self.checkpoint_path = str(target)
+                            saved = {'path': str(target), 'bytes': size,
+                                     'committed': dict(self.committed),
+                                     'profile': placed_checkpoint.L33_P333_PROFILE}
                         elif profile == 'palace_cave':
                             size = self.walk_save_palace_cave_position(target)
                             self.checkpoint_path = str(target)
@@ -4258,6 +4264,11 @@ class PlacedTerminalSession(PlacedSession):
                             raise PlacedSessionRefused(
                                 'the post-audience request profile requires --walk')
                         committed = self.walk_load_post_audience_position(path)
+                    elif profile == placed_checkpoint.L33_P333_PROFILE:
+                        if not getattr(self, 'walk_mode', False):
+                            raise PlacedSessionRefused(
+                                'the closed L3_3 P333 profile requires --walk')
+                        committed = self.walk_load_l33_p333_position(path)
                     elif profile == placed_checkpoint.POST_8390_PROFILE:
                         if not getattr(self, 'walk_mode', False):
                             raise PlacedSessionRefused(
@@ -4685,6 +4696,116 @@ class PlacedTerminalSession(PlacedSession):
             self._print_reply_result(result, stdout)
 
 
+    def walk_save_l33_p333_position(self, target):
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('schema28 save requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot save while a page is open; dismiss it first')
+        entry = self.entry_point or {}
+        if (self.level.casefold() != 'l3_3'
+                or tuple(self.target) != (173, 152)
+                or entry.get('name') != 'L3_3_e_L3_1'
+                or entry.get('x') != 157 or entry.get('y') != 38
+                or entry.get('direction') != 5
+                or entry.get('source_level', '').casefold() != 'l3_1'
+                or entry.get('script_name') != 'tg_exit_L3_3.scr'
+                or entry.get('target_level', '').casefold() != 'l3_3'):
+            raise PlacedSessionRefused(
+                'schema28 save requires the exact reached L3_3 P333 boundary')
+        if self.hero_owner or self.script_owners or self.quest_requests:
+            raise PlacedSessionRefused(
+                'schema28 refuses an owner/script/request population')
+        x, y = self.walker.x, self.walker.y
+        if (x, y) != (2010, 1318) or self.walker.blocked(x, y):
+            raise PlacedSessionRefused(
+                'schema28 save requires the exact reached P333 footprint')
+        identity = dict(self.identity())
+        identity.update({'level': 'l3_3', 'target': [173, 152],
+                         'area_key': 'L3_1', 'seed': 12345,
+                         'entry_point': dict(entry)})
+        origin = {'level': 'l3_1', 'target': [194, 64], 'area_key': 'L3_1',
+                  'seed': 12345, 'start': [2208, 576]}
+        items, sdb = self._owner_paks()
+        blobs = self.journey_walk_resource_blobs(identity)
+        return placed_checkpoint.save_l33_p333_checkpoint(
+            target, identity, self.committed, {}, placed_checkpoint.L33_P333_WALKER,
+            origin, [], blobs, self.session_values(),
+            self.owner_evaluation_digest(), items, sdb)
+
+    def walk_load_l33_p333_position(self, path, payload=None, startup=False):
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
+        if placed_checkpoint.document_profile(payload) != (
+                placed_checkpoint.L33_P333_PROFILE):
+            raise PlacedSessionRefused(
+                'checkpoint is not the closed L3_3 P333 profile')
+        stored = placed_checkpoint.read_l33_p333_identity(payload)
+        identity = dict(stored['identity'])
+        if not (self.level.casefold() == 'l3_3'
+                and tuple(self.target) == (173, 152)):
+            raise PlacedSessionRefused(
+                'schema28 load requires the exact L3_3 P333 context')
+        items, sdb = self._owner_paks()
+        blobs = self.journey_walk_resource_blobs(identity)
+        try:
+            committed, owner, script_owners, requests, walker, origin = (
+                placed_checkpoint.decode_l33_p333_checkpoint(
+                    payload, identity, blobs, self.session_values(),
+                    self.owner_evaluation_digest(), items, sdb))
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(
+                'schema28 checkpoint refused: %s' % exc) from exc
+        from scene_render import Player as _Player, load_scene
+        if startup:
+            scene = load_scene(self.levels, 'l3_3', self.levels,
+                               self.scripts, None)
+        else:
+            scene = self.walk_scene
+        prepared = _Player(scene, walker['x'], walker['y'])
+        if prepared.blocked(walker['x'], walker['y']):
+            raise PlacedSessionRefused(
+                'schema28 walker position is blocked or outside the frame')
+        origin_scene = getattr(self, 'walk_origin_scene', None)
+        if origin_scene is None:
+            origin_scene = load_scene(self.levels, 'l3_1', self.levels,
+                                      self.scripts, None)
+        self.level = 'l3_3'
+        self.target = [173, 152]
+        self.area_key = 'L3_1'
+        self.entry_point = dict(identity['entry_point'])
+        self.walk_mode = True
+        self.walk_scene = scene
+        self.walker = prepared
+        self.walk_origin_scene = origin_scene
+        self.walk_start = [int(value) for value in origin['start']]
+        self.hero_owner = None
+        self.committed = committed
+        self.script_owners = dict(script_owners)
+        self.quest_requests = [dict(request) for request in requests]
+        self.calculated_quests = None
+        self.calculated_diary = None
+        self.calculated_diary_rows = ()
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        from interaction import DialoguePresentation
+        from placed_session import DialogueDelivery
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        self.invocation_identity = {
+            'level': origin['level'], 'target': tuple(origin['target']),
+            'area_key': origin['area_key'], 'seed': origin['seed']}
+        self._journey_origin_start = tuple(origin['start'])
+        return committed
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description='Foreground-free PORT_ONLY placed-dialogue line consumer.')
@@ -4729,6 +4850,9 @@ def main(argv=None):
                     payload)['identity']
             elif profile == placed_checkpoint.POST_AUDIENCE_PROFILE:
                 stored = placed_checkpoint.read_post_audience_identity(
+                    payload)['identity']
+            elif profile == placed_checkpoint.L33_P333_PROFILE:
+                stored = placed_checkpoint.read_l33_p333_identity(
                     payload)['identity']
             elif profile == placed_checkpoint.POST_8390_PROFILE:
                 stored = placed_checkpoint.read_post_8390_identity(
@@ -4788,6 +4912,7 @@ def main(argv=None):
                                   placed_checkpoint.PALACE_CAVE_WALK_PROFILE,
                                   placed_checkpoint.POST_AUDIENCE_PROFILE,
                                   placed_checkpoint.POST_8390_PROFILE,
+                                  placed_checkpoint.L33_P333_PROFILE,
                                   placed_checkpoint.COMMANDER_CLOSE_PROFILE))
             if walker_profile:
                 if not args.walk:
@@ -4799,6 +4924,9 @@ def main(argv=None):
                         args.resume_checkpoint, startup=True)
                 elif profile == placed_checkpoint.POST_AUDIENCE_PROFILE:
                     session.walk_load_post_audience_position(
+                        args.resume_checkpoint, startup=True)
+                elif profile == placed_checkpoint.L33_P333_PROFILE:
+                    session.walk_load_l33_p333_position(
                         args.resume_checkpoint, startup=True)
                 elif profile == placed_checkpoint.POST_8390_PROFILE:
                     session.walk_load_post_8390_position(

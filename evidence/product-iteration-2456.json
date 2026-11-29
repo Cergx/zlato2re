@@ -1,0 +1,11 @@
+{
+  "iteration": 2456,
+  "cycle_id": "RE-C414",
+  "recorded_utc": "2026-11-29T04:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2456},
+  "status": "C414_REAL_CONSUMER",
+  "outcome": "partial",
+  "observation": "Ordinary --walk terminal now writes schema28 at the earned closed L3_3/P333 boundary and restores it in held and distinct fresh argv children. Both readers install page-free at the saved exact walker/entry with unchanged checkpoint bytes; deliberate open in the fresh reader published page4648 and reply4649 with one tribe relation. Manifest joins producer/held/fresh PIDs, commands, streams and checkpoint SHA-256.",
+  "verification": "python -m unittest tests.test_c414_l33_p333_consumer: 1 OK8.491s.",
+  "limits": ["PORT_ONLY; deliberate no-duplicate progression and malformed-document refusals not yet proven.", "Review decision pending."]
+}

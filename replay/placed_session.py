@@ -1076,6 +1076,12 @@ class PlacedSession:
 
     def _checkpoint_profile(self, require_owner=False):
         """Select one explicit profile; a mismatch refuses rather than guessing."""
+        if (self.level.casefold() == 'l3_3'
+                and tuple(self.target) == (173, 152)
+                and str(self.area_key).casefold() == 'l3_1'
+                and self.entry_point is not None
+                and self.entry_point.get('name') == 'L3_3_e_L3_1'):
+            return 'l33_p333'
         if (self.level == 'l1_3' and tuple(self.target) == (284, 68)
                 and self.area_key == 'RL_5'):
             if self.entry_point is not None:
