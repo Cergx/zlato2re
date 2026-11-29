@@ -1,3 +1,42 @@
+# 2026-11-29 — RE-C408 final r1 CLOSED PARTIAL; select RE-C409 r1/G2/N2
+
+Both canonical partial starts/reports2446–2447 count (2/10);
+baseline/review baseline2445, final interval2/3. No failed, interrupted or
+unfinished starts. The cycle is closed; eight unused ceiling starts do not
+transfer. This genuine close creates one C408 reporter requirement after
+C409 activation.
+
+C408 made one immutable configured snapshot the default for every ordinary
+`PlacedSession` area and the no-area RL_5 terminal. The producer now carries
+explicit session keys, deep copies, file name, payload SHA-256 and canonical
+derived SHA-256; the terminal retires `--configured-source-snapshot` and
+catches named `PlacedSessionRefused` admission failures. The recorded real
+no-area child reaches Guardian page10082 with replies10086/568; guarded
+missing/ambiguous faults exit nonzero without a page. Recorded checks, not
+rerun: 4 OK6.612s; commits `416f284623`, `d3a3b0eeba`. PORT_ONLY.
+
+The first unmet predicate is the accepted real-terminal lifecycle and
+one-read/stable-identity join. The clean retry sends `inspect\nquit\n`, not
+the refused `quit\n`; it does not choose an offered reply, close/dismiss or
+re-open. The manifest has no configured resolution/payload-read counts,
+identity sequence or post-reply/post-reopen populations. The ambiguous arm
+has no restored retry, and no real child changes source state after open.
+The unittest-written manifest contains real streams but hardcoded action
+labels and omits the declared state/resource joins.
+
+C409 is bounded intended-consumer acceptance: preserve C408 production and
+prove exact same-command refusal/retry, accepted reply/close/re-open,
+one-read counts, stable identities, post-admission source isolation and a
+complete real-terminal artifact. Repair only defects exposed on that route.
+No native/graphical parity, schema expansion, general VM, physical input or
+revival of the C407 L3_3/C405 P333 tails. Baseline/review baseline2447; N2;
+next2448; review by2449. Review:`reviews/review-RE-C408-r1.md`; closure:
+`reviews/archive/RE-C408/closure.json`. Default verifies and activates
+`reviews/transitions/RE-C408-to-RE-C409.json`, then verifies and
+acknowledges one C408 reporter before begin2448. G2/G4 remain PARTIAL;
+`project_complete:false`.
+
+
 # 2026-11-29 — RE-C407 final r1 CLOSED PARTIAL; select RE-C408 r1/G2/N3
 
 Both canonical partial starts/reports2444–2445 count (2/10);

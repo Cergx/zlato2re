@@ -1,15 +1,26 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-29 — Iteration2445 — C407 close/C408 default RL_5 admission
+# Autonomous RE global plan — Last reconciled: 2026-11-29 — Iteration2447 — C408 close/C409 terminal acceptance
 
-**Selected: RE-C408 r1/G2/N3 (baseline/review baseline2445; next2446, review by2448).**
-Make one generalized immutable configured source snapshot the default input
-of the ordinary no-area `python -m replay.placed_terminal` RL_5 consumer.
-Retire the opt-in flag after caller migration, refuse missing or ambiguous
-selection before publication, prove same-command retry and post-admission
-source isolation, and retain a real subprocess artifact with read counts,
-stable identities and actual state populations. The C407 L3_3 lifecycle/
-deep-isolation tail and C405 P333 movement/control/artifact tail remain
-parked. No native/graphical parity, schema expansion, general VM or physical
-input.
+**Selected: RE-C409 r1/G2/N2 (baseline/review baseline2447; next2448, review by2449).**
+Preserve C408's default immutable configured snapshot for the ordinary no-area
+`python -m replay.placed_terminal` RL_5 consumer. Prove exact same-argv/same-stdin
+missing and ambiguous refusal/restore/retry, accepted offered reply/close/re-open,
+one configured resolution and one payload read, stable save/file/payload/derived
+identities, post-admission source isolation and a complete real-subprocess
+state/resource artifact. Repair only defects exposed on that route. The C407
+L3_3 lifecycle/deep-isolation tail and C405 P333 movement/control/artifact tail
+remain parked. No native/graphical parity, schema expansion, general VM or
+physical input.
+
+RE-C408 final r1 is CLOSED PARTIAL at2/10, PORT_ONLY. Both canonical partial
+starts/reports2446–2447 are archived under `reviews/archive/RE-C408/`; review:
+`reviews/review-RE-C408-r1.md`. C408 made one immutable snapshot the default for
+every ordinary `PlacedSession` area and the no-area RL_5 terminal, added explicit
+session keys/deep copies/file/payload/derived identities, retired
+`--configured-source-snapshot`, and added named nonzero admission refusals. The
+recorded child reaches Guardian page10082/replies10086,568. Acceptance remains
+partial: the clean retry sends `inspect`, not the refused `quit`; accepted
+reply/close/re-open, read counts, identity joins, post-open source-change proof
+and the complete artifact are absent.
 
 RE-C407 final r1 is CLOSED PARTIAL at2/10, PORT_ONLY. Both canonical partial
 starts/reports2444–2445 are archived under `reviews/archive/RE-C407/`;
@@ -58,13 +69,13 @@ open-read refusal/retry and callback re-entry are retained; the actual
 widget/key, named fault matrix and complete provenance are unaccepted.
 
 Default verifies the specialist receipt/result and
-`reviews/transitions/RE-C407-to-RE-C408.json`, aligns factual STATE/NEXT,
+`reviews/transitions/RE-C408-to-RE-C409.json`, aligns factual STATE/NEXT,
 then applies `verify-transition` and `activate`. Dispatch and acknowledge
-one C407 reporter from `reviews/archive/RE-C407/reporter-inputs.json`
-before begin2446. Preserve starts/reports2444–2445; the eight unused C407
+one C408 reporter from `reviews/archive/RE-C408/reporter-inputs.json`
+before begin2448. Preserve starts/reports2446–2447; the eight unused C408
 ceiling starts do not transfer. No user action; optimization UNMEASURED.
 G2/G3/G4/G5/G6 remain PARTIAL; `project_complete:false`.
-Review: `reviews/review-RE-C407-r1.md`.
+Review: `reviews/review-RE-C408-r1.md`.
 
 
 
