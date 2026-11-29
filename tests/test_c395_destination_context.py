@@ -287,7 +287,15 @@ class TestC395DestinationContext(unittest.TestCase):
                 case.assertEqual(json.dumps(controls['state'].get(key),
                                             sort_keys=True, ensure_ascii=False,
                                             default=str), held_continuity[key])
+            case.assertIn('l3_3', root.title().casefold())
+            status = str(controls['state'].get('travel_status') or '')
+            case.assertIn('tg_exit_l3_3.scr', status.casefold())
             root.destroy()
+            try:
+                root.winfo_exists()
+                case.fail('root still alive after destroy')
+            except tkinter.TclError:
+                pass
 
         original = tkinter.Tk.mainloop
         try:

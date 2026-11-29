@@ -1,0 +1,11 @@
+{
+  "iteration": 2439,
+  "cycle_id": "RE-C405",
+  "recorded_utc": "2026-11-29T01:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2439},
+  "status": "C405_UI_AND_TEARDOWN_JOINS",
+  "outcome": "partial",
+  "observation": "Production test now asserts the root title identifies l3_3, travel status names tg_exit_L3_3.scr, and root.destroy leaves the Tk application destroyed (winfo_exists raises TclError). No callback exceptions occurred, so the test completed cleanly. Bound controls, pinned snapshot, blocked-step rollback/retry, reply4649 and continuity joins remain in the same run.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK29.679s.",
+  "limits": ["No executable full-suite run; focused production caller only.", "PORT_ONLY; no native parity."]
+}
