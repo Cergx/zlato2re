@@ -1,0 +1,11 @@
+{
+  "iteration": 2535,
+  "cycle_id": "RE-C438",
+  "recorded_utc": "2026-11-29T17:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2535},
+  "status": "C438_REOPEN_JOINED_ARTIFACT",
+  "outcome": "completed",
+  "observation": "Producer now reopens P251 to Page13503 before dismiss and cave save; ordered page check 9015 < 13499 < 13503. Joined artifact retains separate raw stdout/stderr files and digests, exact inspect counts 3/4, full registration and Diary state at every producer boundary, and the earlier fresh-reader refusals/reload. All 19 assertions true.",
+  "verification": "python runs/iteration2535-c438/joined_acceptance.py 19/19 true; stream digests re-verified after write; checkpoint SHA d77889d8...",
+  "limits": ["PORT_ONLY; native absent-root allocation, full Diary installation and native parity parked."]
+}
