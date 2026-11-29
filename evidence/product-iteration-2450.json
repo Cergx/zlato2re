@@ -1,0 +1,11 @@
+{
+  "iteration": 2450,
+  "cycle_id": "RE-C411",
+  "recorded_utc": "2026-11-29T03:17:00Z",
+  "state_integrity": {"recorded_at_iteration": 2450},
+  "status": "C411_MID_PATH_ROLLBACK",
+  "outcome": "partial",
+  "observation": "P333 production approach now performs real Player steps and, on a blocked step, restores only the immediate pre-step position with l33_rollback joining attempted_from/restored/last_good/route_start. The gated Tk caller performs one real supported step before the injected refusal, proves restored differs from route start and prior walk start, retries the same bound control, then reaches page1283→544, close/reopen4648 and reply4649 with committed shantazhist_povtor=3.0.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK29.742s.",
+  "limits": ["PORT_ONLY; native parity parked.", "Review decision pending."]
+}

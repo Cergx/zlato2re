@@ -241,12 +241,23 @@ class TestC395DestinationContext(unittest.TestCase):
 
             def failing_step(dx, dy):
                 calls.append((dx, dy))
-                return False if len(calls) == 1 else real_step(dx, dy)
+                if len(calls) == 1:
+                    return real_step(dx, dy)
+                if len(calls) == 2:
+                    return False
+                return real_step(dx, dy)
 
             with mock.patch.object(l33_player, 'step', side_effect=failing_step):
                 button_by_text(root, 'Run PORT_ONLY approach path').invoke()
+            case.assertEqual(len(calls), 2)
             case.assertNotIn('l33_target_path', controls['state'])
-            case.assertEqual((l33_player.x, l33_player.y), before_walk)
+            rollback = controls['state']['l33_rollback']
+            case.assertNotEqual(rollback['restored'], rollback['route_start'])
+            case.assertNotEqual(tuple(rollback['restored']), before_walk)
+            case.assertEqual(tuple(rollback['restored']),
+                             tuple(rollback['last_good']))
+            case.assertEqual((l33_player.x, l33_player.y),
+                             tuple(rollback['restored']))
             case.assertEqual(controls['state']['placed_view'], None)
             case.assertEqual(controls['state']['committed_overrides'][
                 'podstrekatel_povtor'], 3.0)

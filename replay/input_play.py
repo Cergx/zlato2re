@@ -4848,15 +4848,26 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                    result.get('limit')))
                 refresh()
                 return False
+            last_good = (player.x, player.y)
             for x, y in result['path'][1:]:
                 dx = (x > player.x) - (x < player.x)
                 dy = (y > player.y) - (y < player.y)
-                if not player.step(dx, dy) or player.blocked(player.x, player.y):
-                    player.x, player.y = start
+                attempted = (player.x, player.y)
+                stepped = player.step(dx, dy)
+                if not stepped or player.blocked(player.x, player.y):
+                    player.x, player.y = attempted
+                    state['l33_rollback'] = {
+                        'attempted_from': list(attempted),
+                        'restored': list(attempted),
+                        'last_good': list(last_good),
+                        'route_start': list(result['start']),
+                    }
                     set_port_status('PORT_ONLY refusal: ordinary step blocked '
-                                    'on the pinned p333 path; position restored')
+                                    'on the pinned p333 path; immediate pre-step '
+                                    'position restored')
                     refresh()
                     return False
+                last_good = (player.x, player.y)
                 update_port_proximity()
             state['l33_target_path'] = {
                 'status': result['status'], 'steps': result['steps'],
