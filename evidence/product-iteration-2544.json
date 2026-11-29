@@ -1,0 +1,11 @@
+{
+  "iteration": 2544,
+  "cycle_id": "RE-C440",
+  "recorded_utc": "2026-11-29T19:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2544},
+  "status": "C440_CONSUMER_REACHES_KOTAR_PAPER_PREREQUISITE",
+  "outcome": "partial",
+  "observation": "Distinct ordinary children reached source-backed P382 page2033 -> 2037 -> 274; wrong-choice control closes at 2033. Artifact retains raw bytes, hashes and exact states. No QST971 transfer, P618 grant, close/re-entry or bow/arrows was reached; those predicates remain unproven.",
+  "verification": "python runs/iteration2544-c440/consumer_acceptance.py 8/8 true; artifact runs/iteration2544-c440/consumer-result.json; earlier 88 affected tests OK106.367s after last product edit.",
+  "limits": ["PORT_ONLY; full authored weapon acquisition blocked at Kotar-paper prerequisite."]
+}
