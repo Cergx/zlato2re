@@ -2372,15 +2372,32 @@ class TestTkJourneyPanel(unittest.TestCase):
                             all_children(ownership_windows[0])
                             if child.winfo_class() == 'Text']
             recipient_detail = recipient_list.get(recipient_index)
-            self.assertTrue(any(recipient_detail in text
-                                for text in detail_texts), detail_texts)
+            references = placed_terminal.technical_item_references(
+                sdb.read(r'sdb\items\tech_names.sdb'))
+            item_reference = references['MON_1_0_1']
+            packaged_name = placed_terminal.packaged_item_name(
+                sdb, item_reference)
+            packaged_description = placed_terminal.packaged_item_description(
+                sdb, item_reference)
+            expected_line = (
+                '  person=L10.P543_Anarchists_Agent item=MON_1_0_1 '
+                'reference=%d amount=%g packaged_name=%s '
+                'packaged_description=%s (calculated executed move; PORT_ONLY)'
+                % (item_reference, 5.0, packaged_name, packaged_description))
+            self.assertEqual(recipient_detail, expected_line)
+            self.assertEqual([text.strip() for text in detail_texts],
+                             [expected_line.strip()])
             total_texts = [str(child.cget('text')) for child in
                            all_children(ownership_windows[0])
                            if child.winfo_class() == 'Label'
                            and 'Carried total' in str(child.cget('text'))]
-            self.assertTrue(any(
-                str(created[0]._carried_total_with_contributions()[0]) in text
-                for text in total_texts), total_texts)
+            total, _contributions = (
+                created[0]._carried_total_with_contributions())
+            expected_total = (
+                'Carried total: %d native units (%g kg) from %d owned row(s)'
+                % (total, total / 10.0,
+                   len(created[0]._inventory_rows())))
+            self.assertEqual(total_texts, [expected_total])
             real_description = placed_terminal.packaged_item_description
             description_calls = []
 
