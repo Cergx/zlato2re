@@ -1,3 +1,56 @@
+# 2026-11-29 — RE-C417 final r1 CLOSED PARTIAL; select shared reply-result transaction C418
+
+Canonical partial starts/reports2464–2465 remain in RE-C417 (2/10);
+baseline/review baseline2463, final interval2/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; the one unused ceiling
+start does not transfer. No acceptance promotion or whole-project completion.
+
+C417 retires the duplicate generic Journey reply control and
+window.on_placed_reply exposure. Rendered reply buttons and Journey ordinal
+input call choose_journey_reply. The real rendered button closes P333 page4648
+with last_reply4649, and a no-reply actor reopen returns page4648. Recorded
+gated widget check, not rerun: 1 OK22.885s; commits 649fe3d2c6 and 3d34dd7244.
+Production-Tk PORT_ONLY only.
+
+Fresh runs/iteration2465-c417/manifest.json SHA
+2c402a4f9e383d48ed541d145fa18d147f4a102d2826314575e4d7cdf92505fa records
+ten events, viewer PID20192, distinct OS child PID14208, actual child return
+code0/streams, argv, source/saved SHA
+a542002569916e6dfc3c6240bc88bddc9387e62777b8ff7f22a6f5c899efb220 and four
+current source hashes. Its relation event carries command_id 0x03000002 and
+set-tribes-relation. Independent complete print_inspect comparison finds only
+authored open/close metadata changes, but the test asserts only five
+populations and no pre/post saved-byte equality.
+
+The first missing predicate is the actual returned-result consumer.
+choose_journey_reply discards session.choose's return. The new reply_calls,
+last_reply_result and Journey reply consumed status are wired only into
+choose_placed_reply_by_number, which the rendered button does not call. The
+test reads closed_view afterward, asserts only the effect name, and does not
+wrap/count the real handler or assert visible relation status. Evidence2464 and
+evidence2465's Journey returned-result wording is withdrawn; the observed
+closed_view relation remains. The generic '1. ' button-prefix selection and
+hardcoded viewer return code0 are additional provenance limits.
+
+RE-C418 r1/G5/N2 is a broader source/caller repair, not a renamed P333 artifact
+tail: ordinary placed dialogue and production Journey will share one real
+returned-result transaction, including one call, retained return, exact effect
+publication after successful frame preparation, non-closing continuation and
+rollback. Start2466 implements the shared transaction; start2467 verifies
+C395's ordinary 1283→544/4649 consumer and C415/C417's restored schema28
+Journey close/reopen consumer with complete state/byte/no-replay evidence.
+Each iteration uses its own run directory. No new route/schema/native arm;
+C414's broader matrix and native parity stay parked.
+
+Review:reviews/review-RE-C417-r1.md; closure and reporter inputs:
+reviews/archive/RE-C417/closure.json,
+reviews/archive/RE-C417/reporter-inputs.json. Default verifies and activates
+reviews/transitions/RE-C417-to-RE-C418.json, then dispatches and acknowledges
+one C417 reporter before begin2466. Baseline/review baseline2465; N2;
+next2466; review by2467. G5 remains PARTIAL; project_complete:false.
+
+
+
 # 2026-11-29 — RE-C416 final r3 CLOSED PARTIAL; select returned-relation consumer C417
 
 Canonical partial starts/reports2460–2463 remain in RE-C416 (4/10);

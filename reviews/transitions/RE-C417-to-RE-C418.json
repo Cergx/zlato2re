@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C417-to-RE-C418",
+  "closed_cycle": "RE-C417",
+  "next_cycle": "RE-C418",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "next_revision": 1,
+  "next_global_milestone": "G5",
+  "next_review_budget": 2,
+  "baseline_iteration": 2465,
+  "review_baseline": 2465,
+  "next_iteration": 2466,
+  "review_by_iteration": 2467,
+  "closed_cycle_iteration_range": [2464, 2465],
+  "closed_cycle_counted_iterations": 2,
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 8,
+  "review_path": "reviews/review-RE-C417-r1.md",
+  "review_sha256": "99174694cdb8bd41eb0e65f3f05b642e6886ac2c6dc94cc1b1ff12a5bfcc3c95",
+  "next_plan_sha256": "d368993eeb36dfbba4c28324c150bc86535662c9f89f55530a23d4f51c5c34c5",
+  "global_plan_sha256": "1b0c2c6358e3abff9a93f98059eb48a1859355573e0ddb95a566c5252bd01ee7",
+  "user_actions_sha256": "27652fb14d2afe509267813c82b719dc87e2b322d8d83fd10ac7475be405955c",
+  "reports_sha256": "59034d65a5e05226e4709a269ac8d2d27d3e858635feb3bdc7fdab69b6842d76",
+  "closure_path": "reviews/archive/RE-C417/closure.json",
+  "closure_sha256": "f63194a1950266b23c202e27702c8511b4f3816a95cbdc9f274c74533c16b09b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C417/task-plan-r1.md",
+      "sha256": "6c9899742b920e44e49f6afc841edab35f50d45f7f0f375ef85002bda594f3c6"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C417/iteration-reports-r1.md",
+      "sha256": "63c380c4b23ed932451de82ba954cc45971d43023b6a5d57403419bd6c6278a1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C417/closure.json",
+      "sha256": "f63194a1950266b23c202e27702c8511b4f3816a95cbdc9f274c74533c16b09b"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "461c55cc04b9b03cf0b159d5d098136310da56112c1781bd6b74605e94994677",
+  "reporter_inputs_path": "reviews/archive/RE-C417/reporter-inputs.json",
+  "reporter_inputs_sha256": "9555c052be4afe16656a438c3319159d560dfebe66152a6a35ef9e8ec389fad0",
+  "recovery_path": "reviews/transitions/RE-C417-to-RE-C418.pre-transition.json",
+  "recovery_sha256": "2d87138e0f1c1dd717800ec8819c95f3f6ca3eb8f6b05ee1c124c8ba3b4cddbd",
+  "reporter_required": true,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify the actual strategist bridge receipt/result, exact @slow role invocation, definition identity, successful execution, actual usage and non-empty result; bind its run ID and resolve the pending review in workflow-status. Run python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C417-to-RE-C418.json, align factual STATE/NEXT without rewriting owner files, then activate with the same receipt. Dispatch and acknowledge one RE-C417 reporter using reviews/archive/RE-C417/reporter-inputs.json with a fresh parent-clock recorded_utc before begin2466. Preserve starts/reports2464-2465, immutable finish bodies and the fresh C417 manifest. Do not transfer the one unused C417 ceiling start.",
+  "recommended_state_alignment": "Keep Iteration:2465, mode, STOP/owner/roles, searchable STATE and all immutable finish bodies. Record RE-C417 final r1 CLOSED PARTIAL at2/10 (PORT_ONLY), acceptance_met:false and project_complete:false. Retire-duplicate-control and rendered P333 close/reopen are observed; the actual choose_journey_reply path discards the returned result and does not publish relation status. The new count/result/status branch is in choose_placed_reply_by_number, not the rendered button path. Exact handler count/command-id assertion, visible relation status, complete declared-state allowlist and saved-byte pre/post equality remain unmet; evidence2464/2465 returned-result Journey wording is withdrawn while closed_view relation remains observed. After verified transition and acknowledged C417 reporting, sole Current NEXT: RE-C418 r1/G5/N2 — next2466, review by2467: unify ordinary placed and Journey returned-result reply transactions, then verify both real consumers with exact effect/status/state/no-replay. PORT_ONLY."
+}

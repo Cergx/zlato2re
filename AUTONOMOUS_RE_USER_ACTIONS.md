@@ -1,17 +1,20 @@
 # Действия пользователя
 Сейчас помощь пользователя не требуется.
 
-RE-C416 final r3 CLOSED PARTIAL at4/10 (PORT_ONLY): запуски2460–2463 сохранены.
-R3 нажал реальную Journey reply-кнопку и закрыл page4648 с last_reply4649,
-но returned relation, handler count, no-effect reopen, полное состояние и
-свежий provenance не завершены. R3 перезаписал r2 manifest вместо требуемого
-iteration2463 artifact и оставил второй generic reply-control/callback.
+RE-C417 final r1 CLOSED PARTIAL at2/10 (PORT_ONLY): запуски2464–2465 сохранены.
+Дублирующий Journey reply-control/callback удалён; реальная кнопка закрывает
+page4648 с last_reply4649 и reopen без reply возвращает page4648. Свежий
+manifest фиксирует relation и отдельный OS child. Но фактический
+`choose_journey_reply` теряет returned result и не показывает relation status;
+handler count, точный command-id, полный state/byte verifier не завершены.
+Формулировка evidence2464/2465 о Journey returned-result consumer отозвана;
+наблюдённый `closed_view` relation сохранён.
 
-RE-C417 r1/G5/N3 (следующий2464, review by2466): убрать дублирующую
-маршрутизацию reply, сохранить и показать один returned P333 relation effect
-в production Journey, проверить полное состояние и reopen без reply в свежем
-артефакте. Broad proof tail C414 и native parity отложены. Сейчас помощь
-пользователя не требуется.
+RE-C418 r1/G5/N2 (следующий2466, review by2467): объединить ordinary placed и
+Journey reply-пути одной returned-result транзакцией и проверить оба реальных
+потребителя: continuation, точный effect/status, полное состояние, bytes и
+reopen без повторного эффекта. Broad proof tail C414 и native parity отложены.
+Сейчас помощь пользователя не требуется.
 
 Запуск оригинала и действия в пользовательском интерфейсе не требуются.
 STOP может снять только оператор.
