@@ -1,0 +1,11 @@
+{
+  "iteration": 2507,
+  "cycle_id": "RE-C433",
+  "recorded_utc": "2026-11-29T12:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2507},
+  "status": "C433_FRESH_JOINED_ARTIFACT",
+  "outcome": "partial",
+  "observation": "Fresh C433-specific output recorded parent/child PIDs, argv, return code, streams, required keys and current source/test hashes without touching C431/C432 manifests. Harness 1 OK62.840s.",
+  "verification": "ZLATO2RE_C431_OUT=runs/iteration2507-c433 python -m unittest tests.test_c431_joined_artifact: 1 OK62.840s.",
+  "limits": ["PORT_ONLY; native parity and separate identity isolation not claimed.", "Review decision pending."]
+}

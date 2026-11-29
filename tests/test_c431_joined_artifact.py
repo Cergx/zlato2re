@@ -36,13 +36,18 @@ class TestC431JoinedArtifact(unittest.TestCase):
             source_path = os.path.join(ROOT, relative)
             self.assertTrue(os.path.isfile(source_path), relative)
             hashes[relative] = digest(source_path)
+        required_keys = ('parent_pid', 'pid', 'argv', 'returncode',
+                         'stdout', 'stderr', 'source_hashes_required',
+                         'hashes')
         manifest = {
+            'parent_pid': os.getpid(),
             'pid': child.pid,
             'argv': argv,
             'returncode': child.returncode,
             'stdout': stdout,
             'stderr': stderr,
             'source_hashes_required': list(SOURCE_PATHS),
+            'required_keys': list(required_keys),
             'hashes': hashes,
             'claim': ('PORT_ONLY; ordinary paid Commander-to-P543 ownership '
                       'window, packaged reader atomicity and child lifetime'),
@@ -52,6 +57,8 @@ class TestC431JoinedArtifact(unittest.TestCase):
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
         with open(manifest_path, encoding='utf-8') as stream:
             written = json.load(stream)
+        for key in required_keys:
+            self.assertIn(key, written, key)
         self.assertEqual(set(written['source_hashes_required']),
                          set(SOURCE_PATHS))
         self.assertEqual(
