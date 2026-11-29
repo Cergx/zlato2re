@@ -6771,6 +6771,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if not force and signature == journey_panel.get('recipient_signature'):
             return
         recipient.delete(0, 'end')
+        detail = journey_panel.get('inventory_detail')
+        if detail is not None:
+            detail.configure(state='normal')
+            detail.delete('1.0', 'end')
+            detail.configure(state='disabled')
         journey_panel['recipient_rows'] = ()
         journey_panel['recipient_signature'] = signature
         journey_panel['recipient_error'] = False

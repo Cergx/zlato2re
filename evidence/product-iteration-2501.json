@@ -1,0 +1,11 @@
+{
+  "iteration": 2501,
+  "cycle_id": "RE-C431",
+  "recorded_utc": "2026-11-29T10:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2501},
+  "status": "C431_PACKAGED_READER_ATOMICITY",
+  "outcome": "partial",
+  "observation": "Ordinary paid ownership consumer now selects the P543 recipient row, asserts its exact packaged detail and carried total, and fails the actual packaged_item_description reader once. Refusal is whole-section with no stale rows/detail and unchanged status/snapshot; same control retry calls the real reader and restores exact rows. Test 1 OK60.367s.",
+  "verification": "py_compile passed; ZLATO2RE_TK_UI=1 test_zzzz_commander_payment 1 OK60.367s.",
+  "limits": ["PORT_ONLY; identity/lifetime and joined artifact pending.", "Review decision pending."]
+}

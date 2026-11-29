@@ -2350,32 +2350,64 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertTrue(any('Качественный стальной меч' in line
                                 and 'x1' in line for line in owner_rows),
                             owner_rows)
-            real_print_owners = created[0].print_owners
-            reader_calls = []
+            ownership_windows = [
+                widget for widget in [root] + all_children(root)
+                if widget.winfo_class() == 'Toplevel'
+                and hasattr(widget, 'title')
+                and 'inventory' in str(widget.title()).casefold()]
+            self.assertEqual(len(ownership_windows), 1)
+            listboxes = [child for child in all_children(ownership_windows[0])
+                         if child.winfo_class() == 'Listbox']
+            recipient_list = next(
+                entry for entry in listboxes
+                if any('L10.P543_Anarchists_Agent' in line
+                       for line in entry.get(0, 'end')))
+            recipient_index = next(
+                index for index, line in enumerate(recipient_list.get(0, 'end'))
+                if 'L10.P543_Anarchists_Agent' in line)
+            recipient_list.selection_set(recipient_index)
+            recipient_list.event_generate('<<ListboxSelect>>')
+            root.update()
+            detail_texts = [child.get('1.0', 'end') for child in
+                            all_children(ownership_windows[0])
+                            if child.winfo_class() == 'Text']
+            recipient_detail = recipient_list.get(recipient_index)
+            self.assertTrue(any(recipient_detail in text
+                                for text in detail_texts), detail_texts)
+            total_texts = [str(child.cget('text')) for child in
+                           all_children(ownership_windows[0])
+                           if child.winfo_class() == 'Label'
+                           and 'Carried total' in str(child.cget('text'))]
+            self.assertTrue(any(
+                str(created[0]._carried_total_with_contributions()[0]) in text
+                for text in total_texts), total_texts)
+            real_description = placed_terminal.packaged_item_description
+            description_calls = []
 
             def fail_packaged_reader(*args, **kwargs):
-                reader_calls.append(args)
-                if len(reader_calls) == 1:
+                description_calls.append(args)
+                if len(description_calls) == 1:
                     raise OSError('injected packaged owner reader failure')
-                return real_print_owners(*args, **kwargs)
+                return real_description(*args, **kwargs)
 
             before_reader_fault = snapshot()
             before_reader_status = status()
-            with mock.patch.object(created[0], 'print_owners',
+            with mock.patch.object(placed_terminal,
+                                   'packaged_item_description',
                                    side_effect=fail_packaged_reader):
                 act('Recipient owners')
-            refused_rows = ownership_rows()
-            self.assertTrue(any('Recipient owners refused' in line
-                                for line in refused_rows), refused_rows)
-            self.assertFalse(any('L10.P543_Anarchists_Agent' in line
-                                 for line in refused_rows), refused_rows)
-            self.assertEqual(snapshot(), before_reader_fault)
-            self.assertEqual(status(), before_reader_status)
-            self.assertEqual(len(reader_calls), 1)
-            act('Recipient owners')
-            self.assertEqual(ownership_rows(), owner_rows)
-            self.assertEqual(len(reader_calls), 1)
-            self.assertEqual(snapshot(), before_reader_fault)
+                refused_rows = ownership_rows()
+                self.assertTrue(any('Recipient owners refused' in line
+                                    for line in refused_rows), refused_rows)
+                self.assertFalse(any('L10.P543_Anarchists_Agent' in line
+                                     for line in refused_rows), refused_rows)
+                self.assertEqual(len(description_calls), 1)
+                self.assertEqual(snapshot(), before_reader_fault)
+                self.assertEqual(status(), before_reader_status)
+                act('Recipient owners')
+                self.assertEqual(ownership_rows(), owner_rows)
+                self.assertEqual(len(description_calls), 2)
+                self.assertEqual(snapshot(), before_reader_fault)
             shot('08-owners')
             act('Inventory')
             paid_text = _inventory_listing(panel)[0]
