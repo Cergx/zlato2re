@@ -1,3 +1,149 @@
+# 2026-11-29 — RE-C416 final r3 CLOSED PARTIAL; select returned-relation consumer C417
+
+Canonical partial starts/reports2460–2463 remain in RE-C416 (4/10);
+baseline2459, r3 review baseline2462, final interval1/2. No failed, interrupted
+or unfinished start remains. The cycle closes PARTIAL; six unused ceiling
+starts do not transfer. No acceptance promotion or whole-project completion.
+
+R3 retains production-Tk schema28 Save, deliberate x2010→2022 mutation, held
+Load, missing-path refusal/valid retry and a distinct OS-process page-free
+reader at (2010,1318). It replaces the direct callback/session fallback with
+the first rendered Journey source reply button. P333 page4648 closes with
+last_reply4649 and committed/current-owner/script-owner/request/party state
+unchanged. Recorded check, not rerun: gated widget 1 OK20.277s; commit
+6dac22cdea9c269981953ff3471fc09e0baaaee9. PORT_ONLY only.
+
+The first unmet predicate is exactly one returned/parsed tribe-relation
+record from the real Journey choose call. The test retains no wrapper
+count/return, executes no reopen-without-reply and compares only five
+populations rather than complete declared state. The required fresh
+runs/iteration2463-c416/manifest.json is absent; the test overwrites
+runs/iteration2462-c416/manifest.json. Its current SHA is
+5c934da6a645711f182e1b6aca82828f87b900d006904a1165efb9879358777a, not r2's
+archived expected c5ea55d0… bytes. Preserve the current r3 artifact and the
+separate C415 original-loss disclosure; do not reconstruct unavailable bytes.
+
+R3 also adds a generic Choose reply 1 control bound to
+choose_placed_reply_by_number and leaves window.on_placed_reply exposed. That
+fallback chooses through reply_session but reads placed_session afterward.
+It is not accepted as single-convention Journey continuation. No physical
+pointer, native/captured parity, persistent tribe-state model, new save schema
+or measured optimization was added.
+
+RE-C417 r1/G5/N3 adds distinct product behavior: retire duplicate Journey
+reply routing, retain and visibly publish the one returned P333 relation,
+then prove complete-state/no-effect reopen through the real production Tk
+consumer. Start2464 implements the single convention/result consumer; 2465
+owns exact relation, complete-state, reopen and fresh provenance acceptance;
+2466 is reached-defect only, otherwise early review. Each iteration uses its
+own run directory. No new route/schema/native arm; C414's broader matrix and
+native parity stay parked.
+
+Review:reviews/review-RE-C416-r3.md; closure and reporter inputs:
+reviews/archive/RE-C416/closure.json,
+reviews/archive/RE-C416/reporter-inputs.json. Default verifies and activates
+reviews/transitions/RE-C416-to-RE-C417.json, then dispatches and acknowledges
+one C416 reporter before begin2464. Baseline/review baseline2463; N3;
+next2464; review by2466. G5 remains PARTIAL; project_complete:false.
+
+
+
+
+# 2026-11-29 — RE-C416 r2 acceptance PARTIAL; revise same cycle to r3/G5/N2
+
+Canonical partial starts/reports2460–2462 remain in RE-C416 (3/10);
+baseline2459, r2 review baseline2461, final interval1/1. No failed, interrupted
+or unfinished start remains. The cycle stays open; seven unused ceiling starts
+do not transfer to a new cycle. No close, activation, REPORTS reset or reporter.
+
+R2 retains production-Tk schema28 Save, deliberate x2010→2022 mutation, held
+Load, missing-path refusal/valid retry and a distinct OS-process page-free
+reader at (2010,1318). The fresh runs/iteration2462-c416/manifest.json records
+parent PID17332, child PID21288 and return code0. P333 page4648 opens with
+emitted replies [4649,4650]. The test directly calls panel.on_placed_reply(1),
+not the rendered Journey reply button; the attempt does not close the view.
+A disclosed direct created[0].choose(4649) fallback closes it and sets
+last_reply4649 while five declared populations remain equal. Recorded check,
+not rerun: gated widget 1 OK18.952s. PORT_ONLY only.
+
+The first unmet predicate remains the actual production Journey Tk reply
+event. Existing buttons in prepare_journey_panel bind choose_journey_reply;
+R2's on_placed_reply attribute is not their command. Exactly one returned or
+parsed tribe-relation record, reopen-without-reply, complete declared-state
+joins and complete widget/process/stream/product/resource provenance remain
+absent. The callback's post-choose branch also reads placed_session instead of
+the Journey-owned reply_session; it is not accepted as graphical proof.
+
+R2 stopped overwriting C415's directory. Its manifest SHA is
+c5ea55d0a5619eb88102d6846bf6dec4596b80867f510a62ca4151c08b621813. C415's
+original manifest remains unavailable; preserve the existing observed-byte
+archive and stale reporter-input disclosure without reconstructing history.
+
+RE-C416 r3/G5/N2 keeps the same consumer outcome. Start2463 invokes the actual
+Journey button bound to emitted4649, wraps the real Journey session choose,
+retains one parsed relation effect, compares complete declared state, proves
+no-effect reopen and writes runs/iteration2463-c416/manifest.json. Start2464 is
+reserved for a real-path defect or remaining acceptance predicate; review early
+on achieved outcome. No new gameplay/schema/route, native arm or optimization.
+
+Review:reviews/review-RE-C416-r2.md; r2 plan/reports/revision disposition:
+reviews/archive/RE-C416/task-plan-r2.md,
+reviews/archive/RE-C416/iteration-reports-r2.md,
+reviews/archive/RE-C416/revision-r2-to-r3.json. Default verifies and applies
+reviews/transitions/RE-C416-r2-to-r3.json with verify-revision then revise.
+Review baseline2462; N2; next2463; review by2464. G5 remains PARTIAL;
+project_complete:false.
+
+
+
+
+# 2026-11-29 — RE-C416 r1 acceptance PARTIAL; revise same cycle to r2/G5/N1
+
+Canonical partial starts/reports2460–2461 remain in RE-C416 (2/10);
+baseline2459, r1 review baseline2459, final interval2/2. No failed, interrupted
+or unfinished start remains. The cycle stays open; eight unused ceiling starts
+do not transfer to a new cycle. No close, activation, REPORTS reset or reporter.
+
+R1 proves production-Tk schema28 Save, deliberate x2010→2022 mutation, held
+Load, missing-path refusal/valid retry and a distinct OS-process page-free
+reader at (2010,1318). The retained manifest records parent PID7012, child
+PID6860 and return code0. P333 page4648 opens with emitted replies
+[4649,4650]; the test directly calls the production session handler for4649,
+closes the page and sets last_reply4649 while five declared populations remain
+equal. Recorded checks, not rerun: 2460 1 OK16.457s; 2461 1 OK18.945s.
+PORT_ONLY only; no physical pointer, native or captured parity.
+
+The first unmet predicate is the real Journey Tk reply callback: direct
+session.choose is not a widget event. Exactly one returned tribe-relation
+record, reopen-without-reply no-effect behavior, complete declared-state joins
+and complete process/stream/product/resource provenance are absent. Evidence
+and immutable finish bodies stay unchanged; review narrows their implications.
+
+The C416 test reused C415's output directory and overwrote
+runs/iteration2459-c415/manifest.json. C415's reporter input pins SHA
+07f2c7bc042e8fd90dd9914276a6ae4d819b0c452b888ea7b25387d5e9894827; the
+observed current SHA is
+0b88453d94a25d72002087c23714077659801d4310ebd941e136879a688783a1. Original
+bytes are unavailable. Preserve the observed copy at
+reviews/archive/RE-C416/iteration2459-c415-manifest-overwritten-by-2461.json;
+do not reconstruct history or redispatch acknowledged C415 reporting.
+
+RE-C416 r2/G5/N1 keeps the same consumer outcome. Start2462 must select emitted
+4649 through the actual Journey reply widget, retain one production handler
+call and one parsed relation result, compare complete declared state, prove
+no-effect reopen and write a fresh runs/iteration2462-c416/manifest.json.
+No new gameplay/schema/route, native arm or optimization claim.
+
+Review:reviews/review-RE-C416-r1.md; r1 plan/reports/revision disposition:
+reviews/archive/RE-C416/task-plan-r1.md,
+reviews/archive/RE-C416/iteration-reports-r1.md,
+reviews/archive/RE-C416/revision-r1-to-r2.json. Default verifies and applies
+reviews/transitions/RE-C416-r1-to-r2.json with verify-revision then revise.
+Review baseline2461; N1; next2462; review by2462. G5 remains PARTIAL;
+project_complete:false.
+
+
+
 # 2026-11-29 — RE-C415 final r1 CLOSED PARTIAL; select RE-C416 r1/G5/N2
 
 Canonical partial starts/reports2457–2459 count (3/10); baseline/review
