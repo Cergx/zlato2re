@@ -5193,6 +5193,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                len(view['reply_keys']), audio_note))
         refresh()
 
+    def commit_placed_reply(session, key, journey=False):
+        """One real session.choose call; retain its return for both consumers."""
+        result = session.choose(key)
+        if journey:
+            journey_panel['reply_calls'] = (
+                journey_panel.get('reply_calls', 0) + 1)
+            journey_panel['last_reply_result'] = result
+        return result
     def choose_placed_reply_by_number(number):
         import placed_dialogue
         from dialogue_entry import (configured_area_save_inputs,
@@ -5215,12 +5223,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     raise PlacedSessionRefused(reason)
                 if view is not reply_session.view:
                     raise PlacedSessionRefused('the displayed page is stale')
-                next_view = reply_session.choose(selected)
+                next_view = commit_placed_reply(
+                    reply_session, selected, journey=journey_owned)
                 state['current_person_owner'] = reply_session.hero_owner
-                if journey_owned:
-                    journey_panel['reply_calls'] = (
-                        journey_panel.get('reply_calls', 0) + 1)
-                    journey_panel['last_reply_result'] = next_view
             except Exception as exc:
                 state['placed_error'] = str(exc)
                 set_port_status('placed dialogue: %s' % exc)
@@ -5241,13 +5246,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     % (next_view['phrase_key'], len(next_view['reply_keys']),
                        audio_note))
             refresh()
-            if journey_owned and relations:
-                status_widget = getattr(
-                    journey_panel['window'], 'journey_status', None)
-                if status_widget is not None:
-                    status_widget.configure(
-                        text='Journey reply consumed: %d set-tribes-relation '
-                             'effect(s)' % len(relations))
             return True
         try:
             reentry = placed_dialogue.choose_placed_reply(view, selected)
@@ -6039,8 +6037,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return False
         saved = {name: getattr(session, name)
                  for name in journey_reply_fields}
+        prior_calls = journey_panel.get('reply_calls', 0)
+        prior_result = journey_panel.get('last_reply_result')
         try:
-            session.choose(key)
+            reply_result = commit_placed_reply(session, key, journey=True)
         except Exception as exc:
             journey_panel['status'].configure(text='%s: %s' % (prefix, exc))
             return False
@@ -6049,6 +6049,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         except Exception as exc:
             for name, value in saved.items():
                 setattr(session, name, value)
+            journey_panel['reply_calls'] = prior_calls
+            journey_panel['last_reply_result'] = prior_result
             try:
                 prepare_journey_panel()
             except Exception:
@@ -6056,6 +6058,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(
                 text='%s: %s; the same offer is retained' % (prefix, exc))
             return False
+        relations = list((reply_result or {}).get('tribe_relations')
+                         or (getattr(session, 'closed_view', None) or {})
+                         .get('tribe_relations') or ())
+        if relations:
+            journey_panel['status'].configure(
+                text='Journey reply consumed: %d set-tribes-relation effect(s)'
+                % len(relations))
         return True
 
     def journey_open_or_choose():

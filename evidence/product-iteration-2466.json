@@ -1,0 +1,11 @@
+{
+  "iteration": 2466,
+  "cycle_id": "RE-C418",
+  "recorded_utc": "2026-11-29T06:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2466},
+  "status": "C418_SHARED_REPLY_TRANSACTION",
+  "outcome": "partial",
+  "observation": "Added one commit_placed_reply transaction used by both ordinary placed replies and Journey replies. It invokes session.choose once, retains the returned close and counts Journey calls; Journey publishes the parsed relation count only after successful next-frame preparation and restores count/result on preparation refusal. Parallel Journey-status branch removed. Gated Journey test asserts command_id 0x03000002, effect set-tribes-relation and visible relation status; 1 OK22.452s.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c415_tk_schema28_w: 1 OK22.452s.",
+  "limits": ["PORT_ONLY; ordinary placed consumer dual-route acceptance pending.", "Review decision pending."]
+}

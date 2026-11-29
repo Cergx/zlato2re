@@ -195,8 +195,10 @@ class TestC415TkSchema28(unittest.TestCase):
             relation = list(
                 (created[0].closed_view or {}).get('tribe_relations') or [])
             self.assertEqual(len(relation), 1)
+            self.assertEqual(relation[0]['command_id'], 0x03000002)
             self.assertEqual(relation[0]['effect'], 'set-tribes-relation')
-            events.append(('relation', relation, _journey_status(panel)))
+            self.assertIn('1 set-tribes-relation effect(s)',
+                          _journey_status(panel))
             _choose_actor(panel, 'L3_1.P333_Shantagist1')
             find_button(panel, 'Go to selected actor').invoke()
             panel.update()
