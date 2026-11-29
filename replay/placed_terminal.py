@@ -3973,6 +3973,19 @@ class PlacedTerminalSession(PlacedSession):
         if entry is None:
             raise PlacedSessionRefused(
                 'destination entry %s is unavailable' % edge.entry)
+        exact_l33 = (self.level.casefold() == 'l3_1'
+                     and script_name == 'tg_exit_L3_3.scr'
+                     and target == 'l3_3')
+        if exact_l33 and str(self.area_key).casefold() != 'l3_1':
+            raise PlacedSessionRefused(
+                'exact L3_1 -> L3_3 admission requires the L3_1 configured '
+                'source, not %s; state unchanged' % self.area_key)
+        if exact_l33 and (entry.name != 'L3_3_e_L3_1'
+                          or (entry.x, entry.y, entry.direction)
+                          != (157, 38, 5)):
+            raise PlacedSessionRefused(
+                'unexpected L3_3 entry %s; state unchanged'
+                % (entry.name,))
         scene = load_destination_scene(
             self.levels, edge, scripts_pak=self.scripts, persons_pak=None)
         player = Player(scene,

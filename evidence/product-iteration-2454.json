@@ -1,0 +1,11 @@
+{
+  "iteration": 2454,
+  "cycle_id": "RE-C413",
+  "recorded_utc": "2026-11-29T04:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2454},
+  "status": "C413_R2_EXACT_SOURCE_LIFECYCLE",
+  "outcome": "partial",
+  "observation": "Exact L3_1->L3_3 walk admission now requires the L3_1 configured source and validates entry L3_3_e_L3_1(157,38,5); a default RL_5 child refuses before destination install. Real L3_1 child walked 91 steps to P333 and played authored page1283 -> reply10721 -> page544 -> reply10725 close -> reopen4648 -> reply4649 with two set-tribes-relation publications and source slot3 identity b5aaab2d... . Fresh runs/iteration2454-c413/manifest.json joins both children, refusals, commands, streams and hashes.",
+  "verification": "python -m unittest tests.test_c413_ordinary_walk_p333: 1 OK4.677s.",
+  "limits": ["PORT_ONLY; native parity parked.", "Review decision pending."]
+}
