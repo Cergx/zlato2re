@@ -1,0 +1,11 @@
+{
+  "iteration": 2498,
+  "cycle_id": "RE-C430",
+  "recorded_utc": "2026-11-29T10:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2498},
+  "status": "C430_ORDINARY_PAID_OWNERSHIP_CALLEE",
+  "outcome": "partial",
+  "observation": "Ordinary Commander7629->P5437741 gated Tk test now opens the shared ownership window and asserts Hero money x995, sword x1 and recipient P543 amount=5; stale status-based recipient and restart assertions migrated to window/new status. Fixed unbound l33_p333_resume reached by this caller. Test 1 OK60.342s.",
+  "verification": "py_compile passed; ZLATO2RE_TK_UI=1 test_zzzz_commander_payment 1 OK60.342s.",
+  "limits": ["PORT_ONLY; real packaged reader fault and lifetime acceptance pending.", "Review decision pending."]
+}

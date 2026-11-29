@@ -872,6 +872,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     palace_cave_resume = False
     commander_close_resume = False
     post_audience_resume = False
+    l33_p333_resume = False
     post_8390_resume = False
     if (resume_checkpoint_path is not None
             and scene.name.casefold() == 'l1_3' and dialogue_pages

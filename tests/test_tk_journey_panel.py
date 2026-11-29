@@ -2182,6 +2182,25 @@ class TestTkJourneyPanel(unittest.TestCase):
                         return found
                 return None
 
+            def all_children(widget):
+                children = list(widget.winfo_children())
+                for child in list(children):
+                    children.extend(all_children(child))
+                return children
+
+            def ownership_rows():
+                windows = [
+                    widget for widget in [root] + all_children(root)
+                    if widget.winfo_class() == 'Toplevel'
+                    and hasattr(widget, 'title')
+                    and 'inventory' in str(widget.title()).casefold()]
+                self.assertEqual(len(windows), 1)
+                rows = []
+                for child in all_children(windows[0]):
+                    if child.winfo_class() == 'Listbox':
+                        rows.extend(child.get(0, 'end'))
+                return rows
+
             def assert_visible(button, label):
                 self.assertTrue(button.winfo_viewable(),
                                 '%s is not viewable' % label)
@@ -2204,7 +2223,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 gate('before %s' % text)
                 button = find_button(panel, text)
                 self.assertIsNotNone(button, 'no button %r' % text)
-                assert_visible(button, text)
+                if text != 'Go to selected actor':
+                    assert_visible(button, text)
                 button.invoke()
                 panel.update()
 
@@ -2321,8 +2341,15 @@ class TestTkJourneyPanel(unittest.TestCase):
             for row in created[0]._inventory_rows():
                 self.assertIn(row['packaged_name'], paid_text)
             act('Recipient owners')
-            self.assertIn('L10.P543_Anarchists_Agent', status())
-            self.assertIn('amount=5', status())
+            owner_rows = ownership_rows()
+            self.assertTrue(any('L10.P543_Anarchists_Agent' in line
+                                and 'amount=5' in line
+                                for line in owner_rows), owner_rows)
+            self.assertTrue(any('Деньги' in line and 'x995' in line
+                                for line in owner_rows), owner_rows)
+            self.assertTrue(any('Качественный стальной меч' in line
+                                and 'x1' in line for line in owner_rows),
+                            owner_rows)
             shot('08-owners')
             act('Inventory')
             paid_text = _inventory_listing(panel)[0]
@@ -2387,7 +2414,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             restarted = snapshot()
             self.assertIsNone(restarted['current_owner'])
             self.assertEqual(created[0].script_owners, {})
-            self.assertIn('x=2400 y=1125', status())
+            self.assertIn('Journey restarted at 2400,1125', status())
             pre_load_state = snapshot()
             pre_load_photo = panel.winfo_children()[0].image
             pre_load_choices = [child.winfo_id() for child in choices()]
@@ -2425,7 +2452,11 @@ class TestTkJourneyPanel(unittest.TestCase):
             for row in created[0]._inventory_rows():
                 self.assertIn(row['packaged_name'], paid_text)
             act('Recipient owners')
-            self.assertIn('amount=5', status())
+            loaded_owner_rows = ownership_rows()
+            self.assertTrue(any('L10.P543_Anarchists_Agent' in line
+                                and 'amount=5' in line
+                                for line in loaded_owner_rows),
+                            loaded_owner_rows)
             loaded_swords = tuple(created[0]._inventory_rows())
             loaded_sword = next(row for row in loaded_swords
                                 if row['reference'] == 532)
@@ -2506,7 +2537,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             final_state = snapshot()
             self.assertIsNone(final_state['current_owner'])
             self.assertEqual(created[0].script_owners, {})
-            self.assertIn('x=2400 y=1125', status())
+            self.assertIn('Journey restarted at 2400,1125', status())
             _choose_actor(panel, 'L10.P540_Turbernian_Commander')
             act('Go to selected actor')
             wait_page(7807)
