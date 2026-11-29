@@ -9367,14 +9367,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     inventory_button = tkinter.Button(
         details_parent, text='Show inventory preview (PORT_ONLY)',
         command=toggle_inventory)
-    if calculated_journey_available:
-        inventory_button.configure(
-            text='Inventory is in the calculated journey panel',
-            state='disabled')
-    if dialogue_pages:
-        pack_content(inventory_button)
-    else:
-        inventory_button.pack()
+    if not calculated_journey_available:
+        if dialogue_pages:
+            pack_content(inventory_button)
+        else:
+            inventory_button.pack()
     quest_button = None
     if current_quests is not None and not calculated_journey_available:
         quest_button = tkinter.Button(

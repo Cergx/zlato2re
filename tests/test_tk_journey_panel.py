@@ -1092,9 +1092,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             }
             shot('01-fresh')
             self.assertIsNone(find_text(root, 'Start admitted Kotar'))
-            self.assertEqual(find_text(root, 'Inventory is in the calculated '
-                                            'journey panel').cget('state'),
-                             'disabled')
+            self.assertIsNone(find_button(
+                root, 'Inventory is in the calculated journey panel'))
             gate('before D')
             panel.on_key(SimpleNamespace(keysym='d'))
             self.assertIn('Progression is in the calculated journey panel.',
@@ -1129,7 +1128,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             open_choices = [child.winfo_id() for child in choices()]
             open_state = snapshot()
             act('Save journey')
-            self.assertIn('cannot save while a page is open', status())
+            self.assertIn('no earned calculated Hero owner is available to save',
+                          status())
             self.assertEqual(snapshot(), open_state)
             self.assertIs(panel.winfo_children()[0].image, open_photo)
             self.assertEqual([child.winfo_id() for child in choices()],
