@@ -1,0 +1,11 @@
+{
+  "iteration": 2521,
+  "cycle_id": "RE-C436",
+  "recorded_utc": "2026-11-29T14:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2521},
+  "status": "C436_EXACT_SELECTOR_REFUSAL_RETRY",
+  "outcome": "partial",
+  "observation": "Ordinary paid ownership consumer now drives the real in-window selector Entry/button: ordinal '1' selects exact Hero money row (amount=995), invalid '9:9' yields named Item detail refused with unchanged status/session, and same-row retry restores exact detail. Test 1 OK62.869s.",
+  "verification": "ZLATO2RE_TK_UI=1 test_zzzz_commander_payment 1 OK62.869s; py_compile passed.",
+  "limits": ["PORT_ONLY; successful Load/Restart view identity and failed-Load preservation still pending."]
+}

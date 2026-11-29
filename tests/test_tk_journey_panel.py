@@ -2396,6 +2396,40 @@ class TestTkJourneyPanel(unittest.TestCase):
             real_description = placed_terminal.packaged_item_description
             description_calls = []
 
+            selector_entry = next(
+                child for child in all_children(ownership_windows[0])
+                if child.winfo_class() == 'Entry')
+            inspect_selector = next(
+                child for child in all_children(ownership_windows[0])
+                if child.winfo_class() == 'Button'
+                and str(child.cget('text')) == 'Inspect exact selector')
+            selector_status = status()
+            selector_state = snapshot()
+
+            def selector_detail():
+                return next(child.get('1.0', 'end-1c') for child in
+                            all_children(ownership_windows[0])
+                            if child.winfo_class() == 'Text')
+
+            selector_entry.delete(0, 'end')
+            selector_entry.insert(0, '1')
+            inspect_selector.invoke()
+            root.update()
+            exact_detail = selector_detail()
+            self.assertIn('Деньги', exact_detail)
+            self.assertIn('amount=995', exact_detail)
+            selector_entry.delete(0, 'end')
+            selector_entry.insert(0, '9:9')
+            inspect_selector.invoke()
+            root.update()
+            self.assertIn('Item detail refused:', selector_detail())
+            self.assertEqual(status(), selector_status)
+            self.assertEqual(snapshot(), selector_state)
+            selector_entry.delete(0, 'end')
+            selector_entry.insert(0, '1')
+            inspect_selector.invoke()
+            root.update()
+            self.assertEqual(selector_detail(), exact_detail)
             def fail_packaged_reader(*args, **kwargs):
                 description_calls.append(args)
                 if len(description_calls) == 1:
