@@ -1,0 +1,11 @@
+{
+  "iteration": 2510,
+  "cycle_id": "RE-C435",
+  "recorded_utc": "2026-11-29T12:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2510},
+  "status": "C435_IN_WINDOW_EXACT_SELECTOR",
+  "outcome": "partial",
+  "observation": "Shared Journey ownership Toplevel now has its own exact selector Entry and Inspect exact selector control; journey_item_detail reads that in-window selector and close clears it. Main-panel controls still retained; full cutover not yet done. Commander test 1 OK63.289s; paid schema26 1 OK10.122s.",
+  "verification": "py_compile passed; commander 1 OK63.289s; paid schema26 1 OK10.122s.",
+  "limits": ["PORT_ONLY; main-panel controls/preview twin not retired and callers not migrated.", "Review decision pending."]
+}

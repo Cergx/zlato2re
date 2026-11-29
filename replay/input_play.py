@@ -6652,6 +6652,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['inventory_detail'] = None
         journey_panel['inventory_signature'] = None
         journey_panel['inventory_rows'] = ()
+        journey_panel['inventory_selector_var'] = None
         journey_panel['inventory_selection'] = None
         journey_panel['inventory_error'] = False
         journey_panel['recipient_list'] = None
@@ -6831,6 +6832,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         scroll.pack(side='right', fill='y')
         total_label = tkinter.Label(window, anchor='w', justify='left')
         total_label.pack(fill='x', padx=10)
+        selector_var = tkinter.StringVar(window)
+        tkinter.Entry(window, textvariable=selector_var, width=18).pack(
+            anchor='w', padx=10)
+        tkinter.Button(window, text='Inspect exact selector',
+                       command=journey_item_detail).pack(anchor='w', padx=10,
+                                                         pady=(0, 8))
         recipient_frame = tkinter.Frame(window)
         recipient_frame.pack(fill='both', expand=True, padx=10, pady=(0, 8))
         recipient = tkinter.Listbox(recipient_frame, width=76, height=8,
@@ -6853,6 +6860,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['inventory_detail'] = detail
         journey_panel['inventory_total'] = total_label
         journey_panel['inventory_signature'] = None
+        journey_panel['inventory_selector_var'] = selector_var
         journey_panel['inventory_rows'] = ()
         journey_panel['recipient_list'] = recipient
         journey_panel['recipient_rows'] = ()
@@ -7156,8 +7164,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def journey_item_detail():
         """Select an exact owned row in the view; never write item text to status."""
         open_journey_inventory()
-        wanted = (journey_panel.get('item_var').get().strip()
-                  if journey_panel.get('item_var') is not None else '')
+        wanted = (journey_panel.get('inventory_selector_var').get().strip()
+                  if journey_panel.get('inventory_selector_var') is not None
+                  else '')
         rows = tuple(journey_panel.get('inventory_rows') or ())
         try:
             if not wanted:
