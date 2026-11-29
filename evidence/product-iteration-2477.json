@@ -1,0 +1,11 @@
+{
+  "iteration": 2477,
+  "cycle_id": "RE-C422",
+  "recorded_utc": "2026-11-29T07:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2477},
+  "status": "C422_CLI_CHOOSE_OBSERVER",
+  "outcome": "partial",
+  "observation": "PlacedSession.choose now delegates to _choose_impl and, under guarded ZLATO2RE_CHOOSE_LOG, records each real key, exact repr and SHA-256 of the returned record. CLI child emitted exactly three calls 10721/10725/4649; last return carries set-tribes-relation. Other two consumers stayed green.",
+  "verification": "CLI 1 OK4.657s; ordinary 1 OK29.885s; Journey 1 OK23.696s.",
+  "limits": ["PORT_ONLY; complete state allowlists and byte pairs pending.", "Review decision pending."]
+}

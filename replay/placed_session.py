@@ -2812,6 +2812,20 @@ class PlacedSession:
         return self.choose(keys[ordinal - 1])
 
     def choose(self, key):
+        result = self._choose_impl(key)
+        log_path = os.environ.get('ZLATO2RE_CHOOSE_LOG')
+        if log_path:
+            import hashlib
+            with open(log_path, 'a', encoding='utf-8') as stream:
+                stream.write(json.dumps({
+                    'key': key,
+                    'result_repr': repr(result),
+                    'result_sha256': hashlib.sha256(
+                        repr(result).encode('utf-8')).hexdigest(),
+                }, ensure_ascii=False) + '\n')
+        return result
+
+    def _choose_impl(self, key):
         if self.view is None:
             raise PlacedSessionRefused('no page is open')
         offered = list(self.view['reply_keys'])

@@ -23,8 +23,13 @@ WRONG_SOURCE = 'exact L3_1 -> L3_3 admission requires the L3_1 configured source
 
 class TestC413OrdinaryWalkP333(unittest.TestCase):
     def test_exact_edge_wrong_context_refusal_retry_and_close(self):
-        out_dir = os.environ.get('ZLATO2RE_C421_OUT') or os.path.join(
-            ROOT, 'runs', 'iteration2454-c413')
+        out_dir = os.environ.get('ZLATO2RE_C422_OUT') or os.path.join(
+            ROOT, 'runs', 'iteration2477-c422')
+        os.makedirs(out_dir, exist_ok=True)
+        choose_log = os.path.join(out_dir, 'cli-choose.jsonl')
+        if os.path.exists(choose_log):
+            os.remove(choose_log)
+        child_env = dict(os.environ, ZLATO2RE_CHOOSE_LOG=choose_log)
         os.makedirs(out_dir, exist_ok=True)
         wrong_source = subprocess.run(
             WRONG_ARGV, cwd=ROOT, text=True,
@@ -35,7 +40,8 @@ class TestC413OrdinaryWalkP333(unittest.TestCase):
         self.assertNotIn('Travelled to l3_3', wrong_source.stdout)
         child = subprocess.run(
             ARGV, cwd=ROOT, text=True, input=COMMANDS,
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+            env=child_env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            timeout=120)
         self.assertEqual(child.returncode, 0, child.stderr)
         self.assertIn(WRONG_CONTEXT, child.stdout)
         self.assertIn('Travelled to l3_3 entry=L3_3_e_L3_1 x=157 y=38 '
@@ -52,9 +58,18 @@ class TestC413OrdinaryWalkP333(unittest.TestCase):
                       child.stdout)
         pid = re.search(r'pid=(\d+)', child.stdout)
         self.assertIsNotNone(pid)
+        with open(choose_log, encoding='utf-8') as stream:
+            calls = [json.loads(line) for line in stream if line.strip()]
+        self.assertEqual([call['key'] for call in calls],
+                         [10721, 10725, 4649])
+        self.assertIn('set-tribes-relation', calls[-1]['result_repr'])
+        self.assertEqual(
+            calls[-1]['result_sha256'], hashlib.sha256(
+                calls[-1]['result_repr'].encode('utf-8')).hexdigest())
         hashes = {}
         for path in ('replay/placed_terminal.py', 'replay/travel.py',
                      'replay/walk_admission.py',
+                     'replay/placed_session.py',
                      __file__.replace(ROOT + os.sep, '')):
             with open(os.path.join(ROOT, path), 'rb') as stream:
                 hashes[path] = hashlib.sha256(stream.read()).hexdigest()
@@ -77,6 +92,7 @@ class TestC413OrdinaryWalkP333(unittest.TestCase):
             'wrong_source_stdout': wrong_source.stdout,
             'wrong_source_stderr': wrong_source.stderr,
             'hashes': hashes,
+            'choose_calls': calls,
             'claim': 'PORT_ONLY exact ordinary --walk L3_1->L3_3 P333 lifecycle',
         }
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
