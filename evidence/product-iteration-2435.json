@@ -1,0 +1,11 @@
+{
+  "iteration": 2435,
+  "cycle_id": "RE-C404",
+  "recorded_utc": "2026-11-29T01:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2435},
+  "status": "C404_P333_REPLY_INPUT_ALIGNED",
+  "outcome": "partial",
+  "observation": "The production reply callback now selects L3_1 configured save/session inputs for l3_3 as well as l3_2, instead of falling through to RL_5. The earned L3_3 P333 chain (page1283, reply10721, page544 close committing shantazhist_povtor=3.0, re-open page4648, reply4649 close with one set-tribes-relation) still passes with podstrekatel_povtor=3.0 retained.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK32.293s.",
+  "limits": ["Explicit owner/ledger/request continuity joins, bound controls and fresh artifact still absent.", "PORT_ONLY; native parity parked."]
+}

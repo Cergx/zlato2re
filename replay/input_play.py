@@ -5181,7 +5181,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return True
         try:
             reentry = placed_dialogue.choose_placed_reply(view, selected)
-            area_key = ('L3_1' if scene.name.casefold() == 'l3_2'
+            area_key = ('L3_1' if scene.name.casefold() in ('l3_2', 'l3_3')
                         else 'RL_5')
             rows, counts = configured_area_save_inputs(area_key)
             session = configured_session_inputs(area_key)
