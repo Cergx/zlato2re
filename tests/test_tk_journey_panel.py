@@ -1093,7 +1093,7 @@ class TestTkJourneyPanel(unittest.TestCase):
             shot('01-fresh')
             self.assertIsNone(find_text(root, 'Start admitted Kotar'))
             self.assertEqual(find_text(root, 'Inventory is in the calculated '
-                                             'journey panel').cget('state'),
+                                            'journey panel').cget('state'),
                              'disabled')
             gate('before D')
             panel.on_key(SimpleNamespace(keysym='d'))
@@ -1931,11 +1931,10 @@ class TestTkJourneyPanel(unittest.TestCase):
                                             restarted_step['walker']['y']),
                           restarted_map)
             shot('09b-map-restarted-step')
-            act('List items')
+            act('Inventory')
             observed['stale_items'], stale_total = _inventory_listing(panel)
             self.assertIn('Inventory unavailable', observed['stale_items'])
             self.assertIn('unavailable', stale_total)
-            act('Item detail')
             observed['stale_item'] = _inventory_parts(panel)[1].get(
                 '1.0', 'end-1c')
             self.assertNotIn('reference=1019', observed['stale_item'])
@@ -13956,9 +13955,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertIn(rows[0]['packaged_name'], detail)
             selected_detail = detail
             status_before_readouts = status()
-            act('List items')
+            act('Inventory')
             self.assertEqual(status(), status_before_readouts)
-            act('Item detail')
             self.assertEqual(status(), status_before_readouts)
             self.assertEqual(_inventory_parts(panel)[1].get('1.0', 'end-1c'),
                              selected_detail)

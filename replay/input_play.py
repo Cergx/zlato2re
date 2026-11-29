@@ -8942,11 +8942,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=lambda: journey_step(0, 1)).pack(side='left')
         tkinter.Button(exit_controls, text='Local map',
                        command=journey_local_map).pack(side='left')
-        tkinter.Entry(exit_controls, textvariable=item_var, width=12).pack(side='left')
-        tkinter.Button(exit_controls, text='List items',
-                       command=journey_list_items).pack(side='left')
-        tkinter.Button(exit_controls, text='Item detail',
-                       command=journey_item_detail).pack(side='left')
+
         from tkinter import ttk
         actor_selector = ttk.Combobox(controls, textvariable=speaker_var,
                                       state='readonly', width=52)

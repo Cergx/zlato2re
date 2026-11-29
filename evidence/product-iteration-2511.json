@@ -1,0 +1,11 @@
+{
+  "iteration": 2511,
+  "cycle_id": "RE-C435",
+  "recorded_utc": "2026-11-29T13:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2511},
+  "status": "C435_MAIN_PANEL_CONTROLS_RETIRED_PARTIAL",
+  "outcome": "partial",
+  "observation": "Retired main-panel item entry/List items/Item detail controls and migrated two graphical callers to Inventory plus in-window rows. Preview twin removal was reverted because a migrated visible-panel test hit a separate stale save-refusal assertion; that test remains red on pre-existing status text. Commander 1 OK62.568s; paid schema26 1 OK10.047s; C301 needs missing C301_SCHEMA16_DOC env.",
+  "verification": "py_compile passed; commander and paid schema26 green.",
+  "limits": ["PORT_ONLY; full single-surface cutover incomplete", "visible-panel test stale save assertion and C301 env prerequisite unresolved."]
+}
