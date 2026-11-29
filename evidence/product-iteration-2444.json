@@ -1,0 +1,11 @@
+{
+  "iteration": 2444,
+  "cycle_id": "RE-C407",
+  "recorded_utc": "2026-11-29T02:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2444},
+  "status": "C407_DEFAULT_IMMUTABLE_SNAPSHOT",
+  "outcome": "partial",
+  "observation": "Ordinary PlacedSession with L3_3/L3_1 now builds one configured source snapshot by default; a failed source read raises a named PlacedSessionRefused before use. Source isolation test patches configured_area_save_inputs/session_inputs to raise after construction and the P333 open/reply/reopen chain still succeeds with unchanged identity. Placed terminal reaches the same chain without --configured-source-snapshot, recording last_reply 4649.",
+  "verification": "python -m unittest tests.test_c406_terminal_snapshot tests.test_c407_default_snapshot: 3 OK4.685s.",
+  "limits": ["Not yet a whole corpus default; narrowed to L3_3/L3_1 contract.", "Review decision pending; PORT_ONLY."]
+}

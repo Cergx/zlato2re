@@ -126,6 +126,15 @@ class PlacedSession:
             self.text_blobs[member] = _sdb.read(member)
         except Exception:                          # noqa: BLE001
             self.text_blobs = {}
+        if (source_snapshot is None and area_key == 'L3_1'
+                and str(level).casefold() == 'l3_3'):
+            from dialogue_entry import configured_source_snapshot
+            from dialogue_entry import DialogueEntryError
+            try:
+                source_snapshot = configured_source_snapshot(area_key)
+            except (DialogueEntryError, OSError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'configured source snapshot unavailable: %s' % exc) from exc
         if source_snapshot is not None:
             required = ('identity', 'file_name', 'rows', 'counts', 'session')
             if any(key not in source_snapshot for key in required):
