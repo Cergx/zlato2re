@@ -5336,6 +5336,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             # dropping them. The trade request is answered by the existing
             # `trade.scr` preview; item and party changes are listed as recorded.
             notes = effect_status_notes(next_view)
+            state['placed_reply_calls'] = state.get('placed_reply_calls', 0) + 1
+            state['placed_reply_result'] = next_view
+            relations = list(next_view.get('tribe_relations') or ())
+            if relations:
+                notes.append('Placed reply consumed: %d set-tribes-relation '
+                             'effect(s)' % len(relations))
             # The mutation half stays here: the naming half lives in
             # `effect_status_notes`, which the routing test checks field by field.
             if next_view.get('item_commands'):
