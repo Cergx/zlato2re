@@ -1,3 +1,63 @@
+# 2026-11-29 — RE-C418 final r1 CLOSED PARTIAL; select cross-consumer reply contract C419
+
+Canonical partial starts/reports2466–2467 remain in RE-C418 (2/10);
+baseline/review baseline2465, final interval2/2. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; eight unused ceiling
+starts do not transfer. No acceptance promotion or whole-project completion.
+
+C418 adds commit_placed_reply for session-backed replies and routes the real
+production Journey callback through it. Journey retains the returned close,
+increments reply_calls, prepares the next panel, and restores the session
+snapshot plus count/result on preparation failure. The retained gated test
+closes P333 page4648 with last_reply4649, asserts one command_id
+0x03000002/set-tribes-relation record and visible relation status, and a
+no-reply actor reopen returns page4648 without that status. Recorded checks,
+not rerun: combined focused 2 OK52.092s; dual harness 1 OK53.457s.
+Production-Tk PORT_ONLY only.
+
+The first unmet predicate is the actual ordinary C395 consumer. It starts
+without placed_session, so choose_placed_reply_by_number takes the stateless
+placed_dialogue.choose_placed_reply/open_placed_dialogue_at branch and never
+calls commit_placed_reply. The helper increments counts only for journey=True.
+The ordinary route still plays 1283→544 and4649 close/reopen, but has no
+wrapped handler count/retained return, exact command-id/status assertion,
+complete declared-state allowlist or saved/checkpoint byte equality. Journey
+also compares only five populations and selects its button by generic
+'1. ' prefix; viewer return code0 remains hardcoded.
+
+Fresh runs/iteration2467-c418/manifest.json SHA
+87e4876a2f9ac59e5a81500605fd3fc2fc0f5e9972e8323a3142b4eb7190cd04 joins
+two child argv/return codes/streams and six current source/test hashes. It is
+not the required consumer/state/process/widget join. Reused child tests still
+write runs/iteration2451-c411/manifest.json and
+runs/iteration2465-c417/manifest.json, overwriting earlier-cycle artifacts.
+Current SHA-256 values are
+872b61f988eb152f309aec4f7337fa2ca9b424158396629d9945bce74aaa4c4b and
+1f2d4c5c45240c8f08cdf1dbf1c32df74be3c3446cddfeef44649e08369fb262.
+Preserve current bytes and immutable finish/evidence files; do not reconstruct
+historical manifest bytes. Evidence2466/2467 broad shared-path/dual-acceptance
+wording is limited by this review; the achieved Journey repair remains valid.
+
+RE-C419 r1/G5/N3 is broader production integration, not a fixture-only P333
+tail: bind stateless ordinary, session/Journey and CLI raw/ordinal consumers
+to one returned-result contract while preserving authored effect application
+and the CLI's independent exact result printer. Start2468 binds every caller;
+2469 integrates and observes the ordinary consumer; 2470 owns complete
+state/byte/no-replay and fresh joined acceptance. Every consumer gets a fresh
+C419 output path. No new route/schema/native arm; C414's broader matrix and
+native parity stay parked.
+
+Review:reviews/review-RE-C418-r1.md; closure and reporter inputs:
+reviews/archive/RE-C418/closure.json,
+reviews/archive/RE-C418/reporter-inputs.json. Default verifies and activates
+reviews/transitions/RE-C418-to-RE-C419.json, then dispatches and acknowledges
+one C418 reporter before begin2468. Baseline/review baseline2467; N3;
+next2468; review by2470. G5 remains PARTIAL; project_complete:false.
+
+
+
+
+
 # 2026-11-29 — RE-C417 final r1 CLOSED PARTIAL; select shared reply-result transaction C418
 
 Canonical partial starts/reports2464–2465 remain in RE-C417 (2/10);
