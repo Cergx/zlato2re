@@ -1,0 +1,11 @@
+{
+  "iteration": 2541,
+  "cycle_id": "RE-C440",
+  "recorded_utc": "2026-11-29T18:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2541},
+  "status": "C440_ROUTE_AND_FIRST_BLOCKER_BOUND",
+  "outcome": "partial",
+  "observation": "Packaged P382 is placed only in packaged l1_3 at (207,44), not l1_2; ordinary terminal admits P382 page170 and reply184, but the equipment-request path is state-gated. Fresh evaluator refuses absent person parameter source for INTELLIGENCE (0x04000000); native 0x05000001 contract is Hero -> P618 QST_1_0_1=971 amount1 with partial-exhaustion semantics and unclosed provider effects. Artifact runs/iteration2541-c440/route-bind.json.",
+  "verification": "python runs/iteration2541-c440/bind_route.py: page170 true, l1_3=1 placement, l1_2=0, P382 evaluator named refusal recorded.",
+  "limits": ["PORT_ONLY; no product change, no transfer implemented, no native/captured parity."]
+}
