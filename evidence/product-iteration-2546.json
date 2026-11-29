@@ -1,0 +1,11 @@
+{
+  "iteration": 2546,
+  "cycle_id": "RE-C441",
+  "recorded_utc": "2026-11-29T19:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2546},
+  "status": "C441_KOTAR_WRITER_CANDIDATES_BOUND_ORDINARY_PATH_UNBOUND",
+  "outcome": "partial",
+  "observation": "Bound seven exact Kotar->Hero QST_1_0_1 0x05000001 call sites and their predecessor guard chain on LastPhrase 16546/13600/13612/10443. Ordinary CLI paths from the configured Kotar placement yielded page16546->12711 and either QST_1_0_51 farewell or a refusal after MainQuest1; none reached a QST_1_0_1 transfer. No paper seeded; no product change.",
+  "verification": "packaged node scan of l1_3.p1_kotar.d1.age.cs and ordinary placed_terminal probes; saved checkpoint runs/iteration2546-c441/kotar-after-farewell.journey.",
+  "limits": ["PORT_ONLY; exact ordinary displayed producer path remains unbound."]
+}
