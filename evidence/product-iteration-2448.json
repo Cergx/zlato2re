@@ -1,0 +1,11 @@
+{
+  "iteration": 2448,
+  "cycle_id": "RE-C409",
+  "recorded_utc": "2026-11-29T02:58:00Z",
+  "state_integrity": {"recorded_at_iteration": 2448},
+  "status": "C409_REAL_TERMINAL_LIFECYCLE",
+  "outcome": "partial",
+  "observation": "Real no-area RL_5 terminal refused the same quit command on injected missing source before any page; the identical command with restored source admitted one configured payload (source-read log exactly one SHA-256 line), reached Guardian P284 page12841→12843, close committed L93_Navy_Final=1 and last_reply 13192, then ordinary speaker reopen published page12841 again. stdout/stderr retained under runs/iteration2448-c409.",
+  "verification": "python -m unittest tests.test_c409_terminal_acceptance: 1 OK1.736s.",
+  "limits": ["PORT_ONLY; native parity parked.", "Review decision pending."]
+}

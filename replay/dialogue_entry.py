@@ -706,6 +706,10 @@ def configured_source_snapshot(area_key='L3_1', day_night=1.0,
     path = (resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
             / matches[0].file_name)
     payload = path.read_bytes()
+    log = os.environ.get('ZLATO2RE_SOURCE_READ_LOG')
+    if log:
+        with open(log, 'a', encoding='utf-8') as stream:
+            stream.write(hashlib.sha256(payload).hexdigest() + '\n')
     _magic, world = _load_world(payload)
     pak_root = resolve_host_path('pak_data_dir', must_exist=True)
     rows = load_vars(world)[1]
