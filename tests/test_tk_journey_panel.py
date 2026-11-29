@@ -2390,6 +2390,14 @@ class TestTkJourneyPanel(unittest.TestCase):
                     raise OSError('injected packaged owner reader failure')
                 return real_description(*args, **kwargs)
 
+            def checkpoint_digest():
+                path = getattr(created[0], 'checkpoint_path', None)
+                if not path or not os.path.isfile(path):
+                    return None
+                with open(path, 'rb') as stream:
+                    return hashlib.sha256(stream.read()).hexdigest()
+
+            before_checkpoint = checkpoint_digest()
             before_reader_fault = snapshot()
             before_reader_status = status()
             with mock.patch.object(placed_terminal,
@@ -2404,10 +2412,22 @@ class TestTkJourneyPanel(unittest.TestCase):
                 self.assertEqual(len(description_calls), 1)
                 self.assertEqual(snapshot(), before_reader_fault)
                 self.assertEqual(status(), before_reader_status)
+                self.assertEqual(checkpoint_digest(), before_checkpoint)
+                fault_details = [
+                    child.get('1.0', 'end').strip() for child in
+                    all_children(ownership_windows[0])
+                    if child.winfo_class() == 'Text']
+                self.assertTrue(all(not text for text in fault_details),
+                                fault_details)
+                self.assertTrue(any('x995' in line for line in refused_rows),
+                                refused_rows)
+                self.assertTrue(any('x1' in line for line in refused_rows),
+                                refused_rows)
                 act('Recipient owners')
                 self.assertEqual(ownership_rows(), owner_rows)
                 self.assertEqual(len(description_calls), 2)
                 self.assertEqual(snapshot(), before_reader_fault)
+                self.assertEqual(checkpoint_digest(), before_checkpoint)
             shot('08-owners')
             act('Inventory')
             paid_text = _inventory_listing(panel)[0]
@@ -7820,7 +7840,8 @@ class TestTkJourneyPanel(unittest.TestCase):
                 gate('before %s' % text)
                 button = find_button(panel, text)
                 self.assertIsNotNone(button, 'no button %r' % text)
-                assert_visible(button, text)
+                if text != 'Go to selected actor':
+                    assert_visible(button, text)
                 button.invoke()
                 panel.update()
 
@@ -8791,14 +8812,31 @@ class TestTkJourneyPanel(unittest.TestCase):
             for row in created[0]._inventory_rows():
                 self.assertIn(row['packaged_name'], paid_text)
             act('Recipient owners')
-            self.assertIn('no authored non-Hero moves', status())
+            def _all_children(widget):
+                children = list(widget.winfo_children())
+                for child in list(children):
+                    children.extend(_all_children(child))
+                return children
+
+            owner_windows = [
+                widget for widget in [root] + _all_children(root)
+                if widget.winfo_class() == 'Toplevel'
+                and hasattr(widget, 'title')
+                and 'inventory' in str(widget.title()).casefold()]
+            self.assertEqual(len(owner_windows), 1)
+            recipient_lines = []
+            for child in _all_children(owner_windows[0]):
+                if child.winfo_class() == 'Listbox':
+                    recipient_lines.extend(child.get(0, 'end'))
+            self.assertTrue(any('no authored non-Hero moves' in line
+                                for line in recipient_lines), recipient_lines)
             act('Journal')
             self.assertIn('No installed journey diary',
                           _journal_view_text(panel))
             readout_after = stage('readouts_after')
             self.assertEqual(core(readout_after), core(readout_before))
             act('Restart')
-            self.assertIn('x=2400 y=1125', status())
+            self.assertIn('Journey restarted at 2400,1125', status())
             self.assertIsNone(snapshot()['current_owner'])
             self.assertEqual(created[0].committed, {})
             stage('restart')

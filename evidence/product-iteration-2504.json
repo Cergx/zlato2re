@@ -1,0 +1,11 @@
+{
+  "iteration": 2504,
+  "cycle_id": "RE-C432",
+  "recorded_utc": "2026-11-29T11:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2504},
+  "status": "C432_EXACT_OWNERSHIP_ATOMICITY_ARTIFACT",
+  "outcome": "partial",
+  "observation": "Ordinary paid ownership proof now asserts checkpoint digest and cleared shared detail under real packaged-reader refusal while preserving Hero rows; stale recipient/restart status assertions migrated; joined harness repaired and now self-verifies required hash keys after write. Commander test 1 OK63.126s; artifact harness 1 OK63.003s.",
+  "verification": "ZLATO2RE_TK_UI=1 commander payment 1 OK63.126s; python -m unittest tests.test_c431_joined_artifact 1 OK63.003s; py_compile passed.",
+  "limits": ["PORT_ONLY; recipient-only refresh and distinct Load/Restart identity isolation not separately proven.", "Review decision pending."]
+}

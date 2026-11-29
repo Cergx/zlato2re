@@ -11,8 +11,8 @@ OUT = os.environ.get(
     'ZLATO2RE_C431_OUT', os.path.join(ROOT, 'runs', 'iteration2503-c431'))
 CASE = 'tests.test_tk_journey_panel.TestTkJourneyPanel.test_zzzz_commander_payment'
 SOURCE_PATHS = ('replay/input_play.py', 'replay/placed_terminal.py',
-                'tests/test_tk_journey_panel.py', __file__.replace(
-                    ROOT + os.sep, '').replace('\\', '/'))
+                'tests/test_tk_journey_panel.py',
+                'tests/test_c431_joined_artifact.py')
 
 
 def digest(path):
@@ -33,24 +33,31 @@ class TestC431JoinedArtifact(unittest.TestCase):
         self.assertIn('OK', stdout + stderr)
         hashes = {}
         for relative in SOURCE_PATHS:
-            path = os.path.join(ROOT, relative)
-            self.assertTrue(os.path.isfile(path), relative)
-            hashes[relative] = digest(path)
+            source_path = os.path.join(ROOT, relative)
+            self.assertTrue(os.path.isfile(source_path), relative)
+            hashes[relative] = digest(source_path)
         manifest = {
             'pid': child.pid,
             'argv': argv,
             'returncode': child.returncode,
             'stdout': stdout,
             'stderr': stderr,
-            'source_hashes_required': tuple(SOURCE_PATHS),
+            'source_hashes_required': list(SOURCE_PATHS),
             'hashes': hashes,
             'claim': ('PORT_ONLY; ordinary paid Commander-to-P543 ownership '
                       'window, packaged reader atomicity and child lifetime'),
         }
-        path = os.path.join(OUT, 'manifest.json')
-        with open(path, 'w', encoding='utf-8') as stream:
+        manifest_path = os.path.join(OUT, 'manifest.json')
+        with open(manifest_path, 'w', encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
-        self.assertEqual(digest(path), digest(path))
+        with open(manifest_path, encoding='utf-8') as stream:
+            written = json.load(stream)
+        self.assertEqual(set(written['source_hashes_required']),
+                         set(SOURCE_PATHS))
+        self.assertEqual(
+            written['hashes'],
+            {relative: digest(os.path.join(ROOT, relative))
+             for relative in SOURCE_PATHS})
 
 
 if __name__ == '__main__':
