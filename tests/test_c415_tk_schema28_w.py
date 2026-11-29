@@ -13,7 +13,8 @@ for path in (ROOT, os.path.join(ROOT, 'replay'), os.path.join(ROOT, 'tests')):
     if path not in sys.path:
         sys.path.insert(0, path)
 
-from test_tk_journey_panel import GATE, _journey_status, _make_gated_tk, _probe_gate
+from test_tk_journey_panel import (GATE, _choose_actor, _journey_status,
+                                  _make_gated_tk, _probe_gate)
 
 CHECKPOINT = os.path.join(ROOT, 'runs', 'iteration2456-c414', 'closed.json')
 
@@ -66,6 +67,11 @@ class TestC415TkSchema28(unittest.TestCase):
                     found.append(child)
                 found.extend(find_entries(child))
             return found
+        def _all_children(widget):
+            children = list(widget.winfo_children())
+            for child in list(children):
+                children.extend(_all_children(child))
+            return children
 
         def run_viewer(argv, actions):
             created = []
@@ -156,6 +162,29 @@ class TestC415TkSchema28(unittest.TestCase):
             self.assertIn('Journey loaded from', _journey_status(panel))
             self.assertEqual(snapshot(), saved_state)
             events.append(('loaded', snapshot(), _journey_status(panel)))
+            _choose_actor(panel, 'L3_1.P333_Shantagist1')
+            find_button(panel, 'Go to selected actor').invoke()
+            panel.update()
+            deadline = __import__('time').monotonic() + 30.0
+            while __import__('time').monotonic() < deadline:
+                panel.update()
+                if created[0].view is not None:
+                    break
+                __import__('time').sleep(0.02)
+            self.assertIsNotNone(created[0].view)
+            self.assertEqual(created[0].view['phrase_key'], 4648)
+            events.append(('opened', snapshot(), _journey_status(panel)))
+            emitted = list(created[0].view['reply_keys'])
+            self.assertEqual(emitted[0], 4649)
+            created[0].choose(4649)
+            panel.update()
+            self.assertIsNone(created[0].view)
+            continued = snapshot()
+            self.assertEqual(continued['last_reply'], 4649)
+            for key in ('committed_overrides', 'current_owner',
+                        'script_owners', 'quest_requests', 'party'):
+                self.assertEqual(continued[key], saved_state[key], key)
+            events.append(('continued', continued, _journey_status(panel)))
             panel.destroy()
 
         created, snapshot = run_viewer(

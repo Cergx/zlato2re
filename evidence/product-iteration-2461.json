@@ -1,0 +1,11 @@
+{
+  "iteration": 2461,
+  "cycle_id": "RE-C416",
+  "recorded_utc": "2026-11-29T05:18:00Z",
+  "state_integrity": {"recorded_at_iteration": 2461},
+  "status": "C416_DELIBERATE_P333_CONTINUATION",
+  "outcome": "partial",
+  "observation": "In the production Tk panel after held schema28 restore, the gated consumer selected P333 and invoked Go to selected actor, observed page4648 with emitted reply key 4649, called the production session reply handler once, and verified page closure, last_reply 4649 and unchanged committed/owner/script-owner/request/party state. Combined runs/iteration2460-c416 and iteration2459-c415 manifest retain widget events and streams.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c415_tk_schema28_w: 1 OK18.945s.",
+  "limits": ["PORT_ONLY mocked mainloop; reply invoked via production session handler, not a physical Tk key event.", "Review decision pending."]
+}
