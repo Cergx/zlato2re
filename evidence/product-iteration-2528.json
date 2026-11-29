@@ -1,0 +1,11 @@
+{
+  "iteration": 2528,
+  "cycle_id": "RE-C437",
+  "recorded_utc": "2026-11-29T15:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2528},
+  "status": "C437_NEVER7_PRODUCER_CLOSURE_BOUND",
+  "outcome": "partial",
+  "observation": "Packaged exit closure from ordinary l10_1 paid2 route contains 23 levels and no l11_*; 16 edges target l11_* but all sources are inside the l11 cluster. Authored StageEnable(never,never_7) producers l11_2.p242 and l11_1_1.p247 are outside it. First unsupported edge recorded; quest consumer positive control 11 tests OK.",
+  "verification": "travel.load_exits BFS and census in runs/iteration2528-c437/never7-producer-closure.json; tests.test_quest_registration 11 tests OK.",
+  "limits": ["PORT_ONLY; no supported ordinary route to the authored prerequisite yet."]
+}
