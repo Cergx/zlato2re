@@ -1,0 +1,11 @@
+{
+  "iteration": 2490,
+  "cycle_id": "RE-C426",
+  "recorded_utc": "2026-11-29T09:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2490},
+  "status": "C426_FINAL_ACCEPTANCE_UNIFICATION_UNMET",
+  "outcome": "partial",
+  "observation": "Fresh joined acceptance after two reverted session-route attempts kept existing ordinary/Journey/CLI consumers green (1 OK61.706s). Session-backed P333 unification was not achieved.",
+  "verification": "ZLATO2RE_C423_OUT=runs/iteration2490-c426 python -m unittest tests.test_c422_selfverifying_acceptance: 1 OK61.706s.",
+  "limits": ["PORT_ONLY; no native parity.", "Session-backed unification unmet; review decision pending."]
+}
