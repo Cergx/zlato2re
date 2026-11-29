@@ -1,0 +1,11 @@
+{
+  "iteration": 2496,
+  "cycle_id": "RE-C429",
+  "recorded_utc": "2026-11-29T09:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2496},
+  "status": "C429_RECIPIENT_READER_REFUSAL_RETRY",
+  "outcome": "partial",
+  "observation": "Guarded recipient owner source-read failure now leaves a named refusal in the recipient list while journey status, complete session snapshot and checkpoint bytes stay equal; the same control retry republishes the exact complete rows. Paid test 1 OK10.097s.",
+  "verification": "py_compile passed; ZLATO2RE_TK_UI=1 c385 paid widget test 1 OK10.097s.",
+  "limits": ["PORT_ONLY; Load/Restart isolation and child lifetime still pending.", "Review decision pending."]
+}

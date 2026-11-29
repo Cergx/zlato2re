@@ -25003,6 +25003,31 @@ class TestJourneyExitPlanner(unittest.TestCase):
                                 and 'reference=812 amount=5' in line
                                 for line in joined), joined)
             root.update()
+            before_read_fault = snapshot()
+            before_fault_status = _journey_status(panel)
+            before_fault_file = sha(valid)
+            os.environ['ZLATO2RE_TEST_RECIPIENT_READ_FAULT'] = 'missing'
+            act('Recipient owners')
+            root.update()
+            refused_bodies = []
+            for child in all_children(ownership_windows[0]):
+                if child.winfo_class() == 'Listbox':
+                    refused_bodies.append(tuple(child.get(0, 'end')))
+            self.assertTrue(any('Recipient owners refused' in line
+                                for body in refused_bodies for line in body))
+            self.assertNotIn('ZLATO2RE_TEST_RECIPIENT_READ_FAULT', os.environ)
+            self.assertEqual(snapshot(), before_read_fault)
+            self.assertEqual(_journey_status(panel), before_fault_status)
+            self.assertEqual(sha(valid), before_fault_file)
+            act('Recipient owners')
+            root.update()
+            retried_bodies = []
+            for child in all_children(ownership_windows[0]):
+                if child.winfo_class() == 'Listbox':
+                    retried_bodies.append(tuple(child.get(0, 'end')))
+            retried = [line for body in retried_bodies for line in body]
+            self.assertEqual(retried, joined)
+            self.assertEqual(snapshot(), before_read_fault)
             set_path(saved)
             act('Save journey')
             saved_state = snapshot()

@@ -6781,6 +6781,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         out = io.StringIO()
         try:
+            if os.environ.pop('ZLATO2RE_TEST_RECIPIENT_READ_FAULT',
+                              None) == 'missing':
+                raise OSError('injected recipient owner source failure')
             session.print_owners(out)
         except Exception as exc:                      # noqa: BLE001
             recipient.insert('end', 'Recipient owners refused: %s' % exc)
