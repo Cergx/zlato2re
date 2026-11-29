@@ -1,0 +1,11 @@
+{
+  "iteration": 2438,
+  "cycle_id": "RE-C405",
+  "recorded_utc": "2026-11-29T01:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2438},
+  "status": "C405_BOUND_CONTROLS_AND_BLOCKED_RETRY",
+  "outcome": "partial",
+  "observation": "The production test now invokes the real bound Run PORT_ONLY approach and Open nearby person buttons and drives digit replies through the bound on_key/on_dialogue_key_release handlers with valid event state/widget. A forced second-step failure restored the full pre-walk Player position, left no published page and retained committed 3.0; invoking the same bound approach button again completed the walk to P333. The pinned L3_1 snapshot identity and reply4649 relation close still pass.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK30.199s.",
+  "limits": ["Title/status and destroyed-root callback joins not separately asserted.", "PORT_ONLY mocked mainloop; no native parity."]
+}

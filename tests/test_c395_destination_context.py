@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import sys
+import types
 import unittest
 from unittest import mock
 
@@ -52,6 +53,26 @@ class TestC395DestinationContext(unittest.TestCase):
             walk(root)
             return found
 
+        def button_by_text(root, text):
+            found = []
+
+            def walk(widget):
+                if (isinstance(widget, tkinter.Button)
+                        and text in str(widget.cget('text'))):
+                    found.append(widget)
+                for child in widget.winfo_children():
+                    walk(child)
+            walk(root)
+            case.assertEqual(len(found), 1)
+            return found[0]
+
+        def press_digit(root, digit):
+            event = types.SimpleNamespace(keysym=str(digit), state=0,
+                                         widget=root)
+            controls['on_key'](event)
+            controls['on_key_release'](event)
+            root.update()
+
         def fake_mainloop(root):
             root.update()
             buttons = collect_button(root)
@@ -72,7 +93,7 @@ class TestC395DestinationContext(unittest.TestCase):
             controls['placed']()
             case.assertIsNone(controls['state']['placed_view'])
             case.assertNotIn('RL_5', str(controls['state']['placed_error']))
-            case.assertTrue(controls['approach']())
+            button_by_text(root, 'Run PORT_ONLY approach path').invoke()
             case.assertGreater(controls['state']['l32_target_path']['steps'], 0)
             controls['placed']()
             view = controls['state']['placed_view']
@@ -104,7 +125,7 @@ class TestC395DestinationContext(unittest.TestCase):
             controls['placed']()
             case.assertEqual(controls['state']['placed_view']['phrase_key'],
                              16871)
-            case.assertTrue(controls['reply'](1))
+            press_digit(root, '1')
             closed = controls['state']['placed_view']
             case.assertEqual(closed['kind'], 'placed_close')
             case.assertEqual(closed['state_writes'],
@@ -209,7 +230,23 @@ class TestC395DestinationContext(unittest.TestCase):
                 'podstrekatel_povtor'], 3.0)
             case.assertIn('levels\\lvl\\l3_3.lvl',
                           controls['state']['travel_reads'])
-            case.assertTrue(controls['approach']())
+            l33_player = controls['player']
+            before_walk = (l33_player.x, l33_player.y)
+            real_step = l33_player.step
+            calls = []
+
+            def failing_step(dx, dy):
+                calls.append((dx, dy))
+                return False if len(calls) == 2 else real_step(dx, dy)
+
+            with mock.patch.object(l33_player, 'step', side_effect=failing_step):
+                button_by_text(root, 'Run PORT_ONLY approach path').invoke()
+            case.assertNotIn('l33_target_path', controls['state'])
+            case.assertEqual((l33_player.x, l33_player.y), before_walk)
+            case.assertEqual(controls['state']['placed_view'], None)
+            case.assertEqual(controls['state']['committed_overrides'][
+                'podstrekatel_povtor'], 3.0)
+            button_by_text(root, 'Run PORT_ONLY approach path').invoke()
             walked = controls['state']['l33_target_path']
             case.assertEqual(walked['status'], 'PACKAGED')
             case.assertGreater(walked['steps'], 0)
@@ -227,16 +264,16 @@ class TestC395DestinationContext(unittest.TestCase):
             pinned = controls['state']['l33_input_snapshot']['identity']
             case.assertEqual(page['person_id'], 'L3_1.P333_Shantagist1')
             case.assertEqual(page['phrase_key'], 1283)
-            case.assertTrue(controls['reply'](2))
+            press_digit(root, '2')
             case.assertEqual(controls['state']['placed_view']['phrase_key'], 544)
-            case.assertTrue(controls['reply'](1))
+            press_digit(root, '1')
             case.assertEqual(controls['state']['placed_view']['kind'], 'placed_close')
             case.assertEqual(controls['state']['committed_overrides'][
                 'shantazhist_povtor'], 3.0)
             controls['placed']()
             repeated = controls['state']['placed_view']
             case.assertEqual(repeated['phrase_key'], 4648)
-            case.assertTrue(controls['reply'](1))
+            press_digit(root, '1')
             closed = controls['state']['placed_view']
             case.assertEqual(closed['kind'], 'placed_close')
             relations = closed['tribe_relations']
@@ -277,7 +314,11 @@ class TestC395DestinationContext(unittest.TestCase):
                                    'reply10721', 'commit_shantazhist_3',
                                    'page4648', 'reply4649',
                                    'set_tribes_relation',
-                                   'continuity_joins'],
+                                   'continuity_joins',
+                                   'bound_approach_button',
+                                   'bound_digit_key_events',
+                                   'blocked_step_rollback',
+                                   'same_control_retry'],
                        'hashes': hashes,
                        'claim': 'PORT_ONLY mocked-mainloop viewer'},
                       stream, ensure_ascii=False, indent=2)

@@ -4692,7 +4692,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     'approach': run_port_only_approach,
                     'placed': open_placed_here, 'viewport': viewport,
                     'walk_target': walk_to_l32_target,
-                    'reply': choose_placed_reply_by_number})
+                    'reply': choose_placed_reply_by_number,
+                    'on_key': on_key,
+                    'on_key_release': on_dialogue_key_release})
         state['scene_changed'] = True
         hide_kotar_dismiss_control()
         state['current_person_owner'] = None
