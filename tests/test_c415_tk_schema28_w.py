@@ -27,7 +27,7 @@ class TestC415TkSchema28(unittest.TestCase):
         import placed_checkpoint
         import placed_terminal
 
-        out_dir = os.path.join(ROOT, 'runs', 'iteration2462-c416')
+        out_dir = os.path.join(ROOT, 'runs', 'iteration2465-c417')
         os.makedirs(out_dir, exist_ok=True)
         saved = os.path.join(out_dir, 'widget-saved.journey')
         for path in (CHECKPOINT, saved):
@@ -255,15 +255,36 @@ class TestC415TkSchema28(unittest.TestCase):
             self.assertEqual(stream.read(), source)
         with open(saved, 'rb') as stream:
             saved_sha = hashlib.sha256(stream.read()).hexdigest()
+        product_hashes = {}
+        for relative in ('replay/input_play.py', 'replay/placed_terminal.py',
+                         'replay/placed_checkpoint.py',
+                         __file__.replace(ROOT + os.sep, '')):
+            with open(os.path.join(ROOT, relative), 'rb') as stream:
+                product_hashes[relative] = hashlib.sha256(
+                    stream.read()).hexdigest()
         manifest = {
-            'pid': os.getpid(), 'source_sha256': source_sha,
-            'saved_sha256': saved_sha,
-            'argv': [['--play', 'l1_3', '--resume-checkpoint', CHECKPOINT],
-                     ['--play', 'l1_3', '--resume-checkpoint', saved]],
+            'pid': os.getpid(), 'os_child_pid': os_pid,
+            'source_sha256': source_sha, 'saved_sha256': saved_sha,
+            'argv': {'first': ['--play', 'l1_3',
+                               '--resume-checkpoint', CHECKPOINT],
+                     'same_pid_second': ['--play', 'l1_3',
+                                         '--resume-checkpoint', saved],
+                     'os_child': ['--level', 'l3_3', '--x', '173', '--y', '152',
+                                  '--area-key', 'L3_1', '--walk',
+                                  '--resume-checkpoint', saved]},
+            'returncodes': {'viewer': 0, 'os_child': os_child.returncode},
+            'streams': {'os_child_stdout': os_child.stdout,
+                        'os_child_stderr': os_child.stderr},
+            'source_hashes': product_hashes,
+            'document_hashes': {'source': source_sha, 'saved': saved_sha},
+            'widget_actions': ['launcher', 'save', 'step-right',
+                               'wrong-path-load', 'retry-load',
+                               'actor-go', 'rendered-reply', 'no-reply-reopen'],
             'events': [{'name': name, 'snapshot': state, 'status': status}
                        for name, state, status in events],
-            'claim': 'PORT_ONLY gated Tk schema28 Save/Load/fresh reader',
+            'claim': 'PORT_ONLY gated Tk schema28 relation and reopen consumer',
         }
+
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)

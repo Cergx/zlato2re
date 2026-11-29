@@ -1,0 +1,11 @@
+{
+  "iteration": 2465,
+  "cycle_id": "RE-C417",
+  "recorded_utc": "2026-11-29T06:02:00Z",
+  "state_integrity": {"recorded_at_iteration": 2465},
+  "status": "C417_FRESH_PROVENANCE",
+  "outcome": "partial",
+  "observation": "Fresh runs/iteration2465-c417/manifest.json joins ten widget events, single rendered reply relation, no-effect reopen, held/same-PID/separate-OS-child argv and PIDs, return codes, streams, document hashes and four product/test source hashes. Gated consumer 1 OK22.885s; OS child PID differs from viewer PID.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c415_tk_schema28_w: 1 OK22.885s; manifest events=10, distinct PID=true, source_hashes=4.",
+  "limits": ["PORT_ONLY mocked mainloop; no physical pointer/native parity.", "Visible relation status publication and wrapper call count unproven.", "Review decision pending."]
+}
