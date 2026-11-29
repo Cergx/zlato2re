@@ -6657,12 +6657,29 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['recipient_rows'] = ()
         journey_panel['recipient_signature'] = None
         journey_panel['recipient_error'] = False
+        journey_panel['recipient_selection'] = None
         if window is not None:
             try:
                 window.destroy()
             except tkinter.TclError:
                 pass
 
+    def recipient_select(_event=None):
+        recipient = journey_panel.get('recipient_list')
+        detail = journey_panel.get('inventory_detail')
+        rows = tuple(journey_panel.get('recipient_rows') or ())
+        if recipient is None or detail is None or not rows:
+            return
+        selection = recipient.curselection()
+        if not selection or selection[0] >= len(rows):
+            journey_panel['recipient_selection'] = None
+            return
+        text = str(rows[selection[0]])
+        journey_panel['recipient_selection'] = text
+        detail.configure(state='normal')
+        detail.delete('1.0', 'end')
+        detail.insert('1.0', text)
+        detail.configure(state='disabled')
     def inventory_select(_event=None):
         listing = journey_panel.get('inventory_list')
         detail = journey_panel.get('inventory_detail')
@@ -6756,6 +6773,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['recipient_rows'] = ()
         journey_panel['recipient_signature'] = signature
         journey_panel['recipient_error'] = False
+        journey_panel['recipient_selection'] = None
         session = journey_panel['session']
         if session is None:
             recipient.insert('end', 'Recipient owners unavailable: no journey session.')
@@ -6809,6 +6827,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         recipient = tkinter.Listbox(recipient_frame, width=76, height=8,
                                     exportselection=False)
         recipient.pack(side='left', fill='both', expand=True)
+        recipient.bind('<<ListboxSelect>>', recipient_select)
         tkinter.Label(window, text='Recipient owners (same session)',
                       anchor='w').pack(fill='x', padx=10)
         detail_frame = tkinter.Frame(window)
@@ -6830,6 +6849,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['recipient_rows'] = ()
         journey_panel['recipient_signature'] = None
         journey_panel['recipient_error'] = False
+        journey_panel['recipient_selection'] = None
         journey_panel['inventory_selection'] = None
         listing.bind('<<ListboxSelect>>', inventory_select)
         tkinter.Button(window, text='Inspect selected row',

@@ -1,0 +1,11 @@
+{
+  "iteration": 2494,
+  "cycle_id": "RE-C428",
+  "recorded_utc": "2026-11-29T09:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2494},
+  "status": "C428_SELECTABLE_RECIPIENT_DETAIL",
+  "outcome": "partial",
+  "observation": "Recipient rows are selectable in the shared Journey ownership window and publish the selected row into the shared detail pane; gated test asserts this. c415 1 OK24.082s.",
+  "verification": "py_compile passed; c415 1 OK24.082s.",
+  "limits": ["PORT_ONLY; paid-route ownership rows, source refusal/retry and lifecycle still pending.", "Review decision pending."]
+}

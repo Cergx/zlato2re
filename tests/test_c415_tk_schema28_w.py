@@ -212,6 +212,18 @@ class TestC415TkSchema28(unittest.TestCase):
                                 for line in joined_bodies))
             self.assertFalse(any('refused' in line.casefold()
                                  for line in joined_bodies))
+            recipient_list = next(
+                entry for entry in lists
+                if any('Script owners:' in line
+                       for line in entry.get(0, 'end')))
+            recipient_list.selection_set(0)
+            recipient_list.event_generate('<<ListboxSelect>>')
+            root.update()
+            detail_texts = [
+                child.get('1.0', 'end') for child in _all_children(
+                    ownership_windows[0]) if child.winfo_class() == 'Text']
+            self.assertTrue(any(
+                str(recipient_list.get(0)) in text for text in detail_texts))
             ownership_windows[0].destroy()
             root.update()
             emitted = list(created[0].view['reply_keys'])
