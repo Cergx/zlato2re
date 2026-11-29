@@ -1,0 +1,11 @@
+{
+  "iteration": 2515,
+  "cycle_id": "RE-C435",
+  "recorded_utc": "2026-11-29T13:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2515},
+  "status": "C435_R3_STALE_ASSERTION_MIGRATIONS",
+  "outcome": "partial",
+  "observation": "Migrated several stale visible-panel expectations (photo/control identity, save refusal, checkpoint refusal, restart status) from old strings to current status shapes. Commander 1 OK62.882s and paid schema26 1 OK10.402s remain green; visible-panel test reaches a later actor-moving status mismatch.",
+  "verification": "py_compile passed; commander/paid schema26 green.",
+  "limits": ["PORT_ONLY; visible-panel still red on a further stale actor-refusal expectation, C301 env prerequisite and dead item_var remnants unresolved."]
+}
