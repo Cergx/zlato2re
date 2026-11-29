@@ -5044,7 +5044,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if (context is None or context.get('scene', '').casefold() != 'l3_3'
                     or context.get('entry') != {
                         'name': 'L3_3_e_L3_1', 'x': 157, 'y': 38,
-                        'direction': 7}):
+                        'direction': 5}):
                 state['placed_view'] = None
                 state['placed_error'] = 'stale L3_3 installation context'
                 set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
@@ -5063,7 +5063,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         previous_view = state.get('placed_view')
         state_overrides = None
-        if area == 'l3_2':
+        if area == 'l3_3':
+            committed = state.get('committed_overrides') or {}
+            if committed and committed.get('shantazhist_povtor') == 3.0:
+                state_overrides = {'shantazhist_povtor': 3.0}
+            elif committed and set(committed) != {'podstrekatel_povtor'}:
+                state['placed_view'] = None
+                state['placed_error'] = 'invalid L3_3 committed overrides'
+                set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
+                refresh()
+                return
+        elif area == 'l3_2':
             committed = state.get('committed_overrides') or {}
             reentry = state.get('l32_reentry_context')
             if committed or reentry is not None:
@@ -5220,6 +5230,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             committed.update(expected)
             state['committed_overrides'] = committed
             state['l32_reentry_context'] = context
+        elif (scene.name.casefold() == 'l3_3' and next_view is not None
+              and next_view.get('kind') == 'placed_close'
+              and next_view.get('person_id') == 'L3_1.P333_Shantagist1'):
+            writes = dict(next_view.get('state_writes') or ())
+            if writes != {'result': 0.0} or len(
+                    next_view.get('tribe_relations') or ()) != 1:
+                state['placed_view'] = None
+                state['placed_error'] = 'unexpected L3.3 close-write set'
+                set_port_status('PORT_ONLY refusal: %s' % state['placed_error'])
+                refresh()
+                return True
+            committed = dict(state.setdefault('committed_overrides', {}))
+            committed['shantazhist_povtor'] = 3.0
+            state['committed_overrides'] = committed
 
         if next_view is None:
             state['placed_view'] = None

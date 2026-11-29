@@ -213,6 +213,27 @@ class TestC395DestinationContext(unittest.TestCase):
             case.assertGreater(walked['steps'], 0)
             case.assertLessEqual(abs(walked['end'][0] // 12 - 173), 6)
             case.assertLessEqual(abs(walked['end'][1] // 9 - 152), 6)
+            controls['placed']()
+            page = controls['state']['placed_view']
+            case.assertEqual(page['person_id'], 'L3_1.P333_Shantagist1')
+            case.assertEqual(page['phrase_key'], 1283)
+            case.assertTrue(controls['reply'](2))
+            case.assertEqual(controls['state']['placed_view']['phrase_key'], 544)
+            case.assertTrue(controls['reply'](1))
+            case.assertEqual(controls['state']['placed_view']['kind'], 'placed_close')
+            case.assertEqual(controls['state']['committed_overrides'][
+                'shantazhist_povtor'], 3.0)
+            controls['placed']()
+            repeated = controls['state']['placed_view']
+            case.assertEqual(repeated['phrase_key'], 4648)
+            case.assertTrue(controls['reply'](1))
+            closed = controls['state']['placed_view']
+            case.assertEqual(closed['kind'], 'placed_close')
+            relations = closed['tribe_relations']
+            case.assertEqual(len(relations), 1)
+            case.assertEqual(relations[0]['effect'], 'set-tribes-relation')
+            case.assertEqual(controls['state']['committed_overrides'][
+                'podstrekatel_povtor'], 3.0)
             root.destroy()
 
         original = tkinter.Tk.mainloop

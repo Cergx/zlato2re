@@ -1,0 +1,11 @@
+{
+  "iteration": 2434,
+  "cycle_id": "RE-C403",
+  "recorded_utc": "2026-11-29T01:02:00Z",
+  "state_integrity": {"recorded_at_iteration": 2434},
+  "status": "C403_P333_PAGE_REPLY4649",
+  "outcome": "partial",
+  "observation": "Production L3_3 viewer opened the unique P333 page1283 from the walked Player, chose reply10721 to page544, whose close committed shantazhist_povtor=3.0. Ordinary re-open then published page4648 and reply4649 produced a placed_close with exactly one set-tribes-relation record and state_writes result=0.0. Committed podstrekatel_povtor=3.0 remained. Fixed the exact L3_3 context direction to 5 and the P333 close-write expectation to result=0.0 plus one relation.",
+  "verification": "ZLATO2RE_TK_UI=1 python -m unittest tests.test_c395_destination_context: 1 OK33.036s.",
+  "limits": ["PORT_ONLY recorded relation effect; no native world/save mutation.", "Focused production test only; no full suite.", "Native parity parked."]
+}
