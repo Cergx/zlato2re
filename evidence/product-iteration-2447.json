@@ -1,0 +1,11 @@
+{
+  "iteration": 2447,
+  "cycle_id": "RE-C408",
+  "recorded_utc": "2026-11-29T02:48:00Z",
+  "state_integrity": {"recorded_at_iteration": 2447},
+  "status": "C408_SUBPROCESS_ARTIFACT",
+  "outcome": "partial",
+  "observation": "Fresh runs/iteration2447-c408/manifest.json joins no-area terminal argv, retry child PID, missing/ambiguous refusal messages, retry stdout/stderr and product/test hashes. Focused terminal/session/source-fault tests 4 OK6.612s. The source-change-after-admission lifecycle remains covered only by the in-process C407 isolation test, not this subprocess artifact.",
+  "verification": "python -m unittest tests.test_c406_terminal_snapshot tests.test_c407_default_snapshot tests.test_c408_terminal_source_fault: 4 OK6.612s.",
+  "limits": ["PORT_ONLY; native parity parked.", "Review decision pending."]
+}
