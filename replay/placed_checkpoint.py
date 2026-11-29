@@ -4496,3 +4496,164 @@ def save_post_8390_checkpoint(path, identity, branch, committed, owner,
         resource_blobs, session_values, evaluation_digest, items_pak, sdb_pak,
         script_owners=script_owners)
     return _atomic_write(path, payload)
+L33_P333_SCHEMA = 28
+L33_P333_PROFILE = 'calculated-placed-closed-l3-3-p333-v1'
+L33_P333_COMMITTED = {'shantazhist_povtor': 3.0, 'result': 0.0}
+L33_P333_WALKER = {
+    'level': 'l3_3', 'target': [173, 152], 'start': [1890, 346],
+    'x': 2010, 'y': 1318, 'step': 12,
+}
+
+
+def _l33_p333_identity_block(identity):
+    block = _journey_identity_block(identity)
+    entry = dict(block['entry_point'])
+    if (entry.get('target_level', '').casefold() != 'l3_3'
+            or entry.get('source_level', '').casefold() != 'l3_1'
+            or entry.get('script_name') != 'tg_exit_L3_3.scr'
+            or entry.get('name') != 'L3_3_e_L3_1'
+            or entry.get('x') != 157 or entry.get('y') != 38
+            or entry.get('direction') != 5
+            or str(block.get('area_key', '')).casefold() != 'l3_1'
+            or block.get('level', '').casefold() != 'l3_3'
+            or block.get('target') != [173, 152]
+            or _u32(block.get('seed'), 'seed') != 12345):
+        raise PlacedCheckpointError(
+            'schema28 identity is not the exact earned L3_3 P333 admission')
+    entry['target_level'] = 'L3_3'
+    block['entry_point'] = entry
+    return block
+
+
+def _l33_p333_walker_block(walker):
+    if not isinstance(walker, dict):
+        raise PlacedCheckpointError('schema28 walker must be an object')
+    _keys(walker, ('level', 'target', 'start', 'x', 'y', 'step'), 'walker')
+    if (str(walker['level']).casefold() != 'l3_3'
+            or list(walker['target']) != [173, 152]
+            or list(walker['start']) != L33_P333_WALKER['start']
+            or _u32(walker['x'], 'walker x') != L33_P333_WALKER['x']
+            or _u32(walker['y'], 'walker y') != L33_P333_WALKER['y']
+            or _u32(walker['step'], 'walker step') != 12):
+        raise PlacedCheckpointError(
+            'schema28 walker is not the reached P333 footprint')
+    return dict(L33_P333_WALKER)
+
+
+def _l33_p333_origin_block(origin):
+    if not isinstance(origin, dict):
+        raise PlacedCheckpointError('schema28 origin must be an object')
+    _keys(origin, ('level', 'target', 'area_key', 'seed', 'start'), 'origin')
+    block = _owner_identity_block({key: origin[key] for key in
+                                   ('level', 'target', 'area_key', 'seed')})
+    if (block['level'].casefold() != 'l3_1'
+            or block['target'] != [194, 64]
+            or str(block['area_key']).casefold() != 'l3_1'
+            or _u32(block['seed'], 'origin seed') != 12345
+            or list(origin['start']) != [2208, 576]):
+        raise PlacedCheckpointError(
+            'schema28 origin is not the exact L3_1 packaged walk origin')
+    return {'level': block['level'], 'target': block['target'],
+            'area_key': block['area_key'], 'seed': block['seed'],
+            'start': [2208, 576]}
+
+
+def _l33_p333_state(committed, owner, script_owners, requests):
+    block = _owner_committed_block(committed)
+    if block != L33_P333_COMMITTED:
+        raise PlacedCheckpointError(
+            'schema28 committed state must be the exact closed P333 delta')
+    if owner or script_owners or requests:
+        raise PlacedCheckpointError(
+            'schema28 refuses fabricated populations on the owner-free route')
+    return block, [], {}
+
+
+def encode_l33_p333_checkpoint(identity, committed, owner, walker, origin,
+                               requests, resource_blobs, session_values,
+                               evaluation_digest, items_pak, sdb_pak,
+                               script_owners=None):
+    committed_block, request_block, script_owners = _l33_p333_state(
+        committed, owner, script_owners or {}, requests)
+    document = {
+        'schema': L33_P333_SCHEMA,
+        'profile': L33_P333_PROFILE,
+        'boundary': 'closed',
+        'identity': _l33_p333_identity_block(identity),
+        'origin': _l33_p333_origin_block(origin),
+        'committed': committed_block,
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': {},
+        'script_owners': _script_owners_block(script_owners, sdb_pak),
+        'requests': request_block,
+        'walker': _l33_p333_walker_block(walker),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def _l33_p333_document(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'walker'), 'checkpoint')
+    if (document['schema'] != L33_P333_SCHEMA
+            or document['profile'] != L33_P333_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a closed L3_3 P333 document')
+    return document
+
+
+def read_l33_p333_identity(payload):
+    document = _l33_p333_document(payload)
+    return {'identity': _l33_p333_identity_block(document['identity']),
+            'origin': _l33_p333_origin_block(document['origin']),
+            'walker': _l33_p333_walker_block(document['walker'])}
+
+
+def decode_l33_p333_checkpoint(payload, expected_identity, resource_blobs,
+                               expected_session, evaluation_digest, items_pak,
+                               sdb_pak):
+    document = _l33_p333_document(payload)
+    if document['identity'] != _l33_p333_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'schema28 identity does not match the earned L3_3 P333 admission')
+    if (document['evaluation_sha256'] != _digest(evaluation_digest)
+            or document['resource_sha256']
+            != resource_fingerprints(resource_blobs)):
+        raise PlacedCheckpointError(
+            'schema28 evaluation or resource identity does not match sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError('schema28 session %r mismatch' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError('schema28 session %r mismatch' % key)
+    committed = _owner_committed_block(document['committed'])
+    if committed != L33_P333_COMMITTED:
+        raise PlacedCheckpointError('schema28 committed delta mismatch')
+    if document['owner'] or document['script_owners'] or document['requests']:
+        raise PlacedCheckpointError(
+            'schema28 owner/script/request populations must be empty')
+    return (committed, {}, {}, [],
+            _l33_p333_walker_block(document['walker']),
+            _l33_p333_origin_block(document['origin']))
+
+
+def save_l33_p333_checkpoint(path, identity, committed, owner, walker, origin,
+                             requests, resource_blobs, session_values,
+                             evaluation_digest, items_pak, sdb_pak,
+                             script_owners=None):
+    path = resolve_path(path)
+    payload = encode_l33_p333_checkpoint(
+        identity, committed, owner, walker, origin, requests, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak,
+        script_owners=script_owners)
+    return _atomic_write(path, payload)
