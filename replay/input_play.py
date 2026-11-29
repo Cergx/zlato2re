@@ -6419,18 +6419,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_take_exit_choice(journey_panel.get('exit_choice'))
 
     def journey_owners():
-        session = journey_panel['session']
-        if session is None:
-            return
-        out = io.StringIO()
-        try:
-            session.print_owners(out)
-        except Exception as exc:
-            journey_panel['status'].configure(
-                text='Journey owners refused: %s' % exc)
-            return
-        journey_panel['status'].configure(
-            text='Journey recipient owners (PORT_ONLY):\n%s' % out.getvalue())
+        open_journey_inventory()
+        update_journey_recipients(force=True)
 
     def journey_dismiss():
         session = journey_panel['session']
@@ -6653,6 +6643,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['inventory_rows'] = ()
         journey_panel['inventory_selection'] = None
         journey_panel['inventory_error'] = False
+        journey_panel['recipient_list'] = None
+        journey_panel['recipient_rows'] = ()
+        journey_panel['recipient_signature'] = None
+        journey_panel['recipient_error'] = False
         if window is not None:
             try:
                 window.destroy()
@@ -6741,6 +6735,36 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Carried total: %d native units (%g kg) from %d owned row(s)'
             % (total, total / 10.0, len(rows)))
 
+    def update_journey_recipients(force=False):
+        recipient = journey_panel.get('recipient_list')
+        if recipient is None:
+            return
+        signature = journey_inventory_signature()
+        if not force and signature == journey_panel.get('recipient_signature'):
+            return
+        recipient.delete(0, 'end')
+        journey_panel['recipient_rows'] = ()
+        journey_panel['recipient_signature'] = signature
+        journey_panel['recipient_error'] = False
+        session = journey_panel['session']
+        if session is None:
+            recipient.insert('end', 'Recipient owners unavailable: no journey session.')
+            journey_panel['recipient_error'] = True
+            return
+        out = io.StringIO()
+        try:
+            session.print_owners(out)
+        except Exception as exc:                      # noqa: BLE001
+            recipient.insert('end', 'Recipient owners refused: %s' % exc)
+            journey_panel['recipient_error'] = True
+            return
+        body = out.getvalue()
+        lines = tuple(line for line in body.splitlines() if line.strip())
+        journey_panel['recipient_rows'] = lines
+        for line in lines:
+            recipient.insert('end', line)
+        if not lines:
+            recipient.insert('end', '(no recipient owner rows)')
     def open_journey_inventory():
         if journey_panel['session'] is None:
             return
@@ -6770,6 +6794,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         scroll.pack(side='right', fill='y')
         total_label = tkinter.Label(window, anchor='w', justify='left')
         total_label.pack(fill='x', padx=10)
+        recipient_frame = tkinter.Frame(window)
+        recipient_frame.pack(fill='both', expand=True, padx=10, pady=(0, 8))
+        recipient = tkinter.Listbox(recipient_frame, width=76, height=8,
+                                    exportselection=False)
+        recipient.pack(side='left', fill='both', expand=True)
+        tkinter.Label(window, text='Recipient owners (same session)',
+                      anchor='w').pack(fill='x', padx=10)
         detail_frame = tkinter.Frame(window)
         detail_frame.pack(fill='both', expand=True, padx=10, pady=(0, 8))
         detail = tkinter.Text(detail_frame, width=76, height=12, wrap='word',
@@ -6785,6 +6816,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['inventory_total'] = total_label
         journey_panel['inventory_signature'] = None
         journey_panel['inventory_rows'] = ()
+        journey_panel['recipient_list'] = recipient
+        journey_panel['recipient_rows'] = ()
+        journey_panel['recipient_signature'] = None
+        journey_panel['recipient_error'] = False
         journey_panel['inventory_selection'] = None
         listing.bind('<<ListboxSelect>>', inventory_select)
         tkinter.Button(window, text='Inspect selected row',
@@ -6793,6 +6828,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=close_journey_inventory).pack(pady=(0, 8))
         window.protocol('WM_DELETE_WINDOW', close_journey_inventory)
         update_journey_inventory(force=True)
+        update_journey_recipients(force=True)
 
     def close_journey_trade_preview(dismissed=False):
         window = journey_panel.get('trade_window')

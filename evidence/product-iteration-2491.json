@@ -1,0 +1,11 @@
+{
+  "iteration": 2491,
+  "cycle_id": "RE-C427",
+  "recorded_utc": "2026-11-29T09:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2491},
+  "status": "C427_SHARED_OWNERSHIP_VIEW",
+  "outcome": "partial",
+  "observation": "Recipient owners now open and refresh inside the existing Journey inventory Toplevel; both sections are prepared from the current session and recipient refusal stays in its own list without overwriting journey status. Close clears recipient references.",
+  "verification": "py_compile passed; c415 1 OK23.700s; c395 1 OK33.282s.",
+  "limits": ["PORT_ONLY; paid-route same-view consumer proof pending.", "Review decision pending."]
+}
