@@ -1,0 +1,11 @@
+{
+  "iteration": 2519,
+  "cycle_id": "RE-C435",
+  "recorded_utc": "2026-11-29T14:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2519},
+  "status": "C435_R5_FINAL_GATED_STOP",
+  "outcome": "partial",
+  "observation": "Corrected visible-panel actor-moving, photo/control identity and step-refusal expectations. Final rerun was SKIPPED by the operator-away idle gate (idle 53.2s), so no green acceptance is claimed. Paid/Commander/C301 results are from prior runs after the last product edit. Hard ceiling 10/10 reached; no further substantive start.",
+  "verification": "py_compile passed; visible-panel rerun skipped by idle gate; prior commander/paid/C301 results retained.",
+  "limits": ["PORT_ONLY; visible-panel rerun not observed at final edit, focused selector proof absent.", "Reviewer must close partial at hard ceiling."]
+}

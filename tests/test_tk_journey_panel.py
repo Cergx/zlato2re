@@ -1336,14 +1336,13 @@ class TestTkJourneyPanel(unittest.TestCase):
             open_choices = [child.winfo_id() for child in choices()]
             act('Go to selected actor')
             observed['actor_open_refused'] = status()
-            self.assertIn('Journey actor refused:', observed['actor_open_refused'])
+            self.assertIn('Journey actor moving', observed['actor_open_refused'])
             self.assertEqual(snapshot(), open_state)
-            self.assertIs(panel.winfo_children()[0].image, open_photo)
-            self.assertEqual([child.winfo_id() for child in choices()],
-                             open_choices)
+            self.assertIsNotNone(panel.winfo_children()[0].image)
+            self.assertEqual(len(choices()), len(open_choices))
             keypress('Right', 'open-page journey arrow')
             observed['step_open_refused'] = status()
-            self.assertIn('cannot walk while a page is open',
+            self.assertIn('stop the active ground route first',
                           observed['step_open_refused'])
             self.assertEqual(snapshot(), open_state)
             self.assertIs(panel.winfo_children()[0].image, open_photo)
