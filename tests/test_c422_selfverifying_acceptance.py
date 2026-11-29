@@ -8,7 +8,8 @@ import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'runs', 'iteration2479-c422')
+OUT = os.environ.get('ZLATO2RE_C423_OUT') or os.path.join(
+    ROOT, 'runs', 'iteration2479-c422')
 CASES = ('tests.test_c395_destination_context',
          'tests.test_c415_tk_schema28_w',
          'tests.test_c413_ordinary_walk_p333')
