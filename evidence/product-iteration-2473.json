@@ -1,0 +1,11 @@
+{
+  "iteration": 2473,
+  "cycle_id": "RE-C420",
+  "recorded_utc": "2026-11-29T06:58:00Z",
+  "state_integrity": {"recorded_at_iteration": 2473},
+  "status": "C420_FRESH_JOINED_ACCEPTANCE",
+  "outcome": "partial",
+  "observation": "Ordinary, Journey and CLI consumer tests all pass; their current nested manifests were copied into a fresh runs/iteration2473-c420 directory with per-copy SHA-256. Joined manifest records three child argv/return codes/streams and four product/test hashes. No earlier artifact was deleted or reconstructed.",
+  "verification": "python -m unittest tests.test_c420_joined_acceptance: 1 OK58.881s; combined focused run 3 OK57.918s.",
+  "limits": ["PORT_ONLY; no physical pointer/native parity.", "Review decision pending."]
+}
