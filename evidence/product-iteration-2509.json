@@ -1,0 +1,11 @@
+{
+  "iteration": 2509,
+  "cycle_id": "RE-C434",
+  "recorded_utc": "2026-11-29T12:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2509},
+  "status": "C434_REVIEW_DISPATCHED",
+  "outcome": "partial",
+  "observation": "Dispatched C434 re-strategist review after reverted non-forced recipient refresh attempt; awaiting verified review decision.",
+  "verification": "Bridge job bg_89 dispatched; validator 2837 files with failures 0 before dispatch.",
+  "limits": ["PORT_ONLY; review decision pending."]
+}
