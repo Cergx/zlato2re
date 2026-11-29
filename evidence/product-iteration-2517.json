@@ -1,0 +1,11 @@
+{
+  "iteration": 2517,
+  "cycle_id": "RE-C435",
+  "recorded_utc": "2026-11-29T14:15:00Z",
+  "state_integrity": {"recorded_at_iteration": 2517},
+  "status": "C435_R4_C301_AND_DEAD_CODE",
+  "outcome": "partial",
+  "observation": "C301 post-cutover consumer passed with pinned C285 schema16 fixture af8bf549... (1 OK15.609s). Dead journey_list_items, item_var creation and panel key removed; no references remain. Visible-panel actor-refusal and selector duplicate/invalid proof still open.",
+  "verification": "C301_SCHEMA16_DOC=<pinned fixture> ZLATO2RE_TK_UI=1 c301 test 1 OK15.609s; py_compile passed.",
+  "limits": ["PORT_ONLY; visible-panel stale expectation and focused selector proof remain."]
+}

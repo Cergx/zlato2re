@@ -7158,8 +7158,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         listing.selection_set(index)
         inventory_select()
 
-    def journey_list_items():
-        open_journey_inventory()
 
     def journey_item_detail():
         """Select an exact owned row in the view; never write item text to status."""
@@ -8864,7 +8862,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 _REPO, 'runs', 'port-checkpoints', 'journey-l1_2-v1.json')
         path_var = tkinter.StringVar(window, value=journey_default_path)
         exit_var = tkinter.StringVar(window)
-        item_var = tkinter.StringVar(window)
+
         label = tkinter.Label(window)
         label.pack()
         status_frame = tkinter.Frame(window)
@@ -8973,7 +8971,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                               'status': status,
                               'choices': choices, 'speaker_var': speaker_var,
                               'path_var': path_var, 'exit_var': exit_var,
-                              'item_var': item_var, 'last_exit': None,
+
                               'actor_selector': actor_selector,
                               'audio_view': None, 'audio_note': '',
                               'actor_rows': [], 'actor_choice': None,
