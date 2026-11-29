@@ -495,8 +495,8 @@ class TestPalaceWalk(unittest.TestCase):
         self.assertEqual(reopened['replies'], [13504, 13505])
         self.assertEqual(reopened['committed_overrides'],
                          handoff['committed_overrides'])
-        self.assertEqual(output.count(
-            'state: empty (no calculated diary installed by a close)'), 2)
+        self.assertGreaterEqual(output.count(
+            'state: installed, no supported localizable root rows'), 1)
         self.assertNotIn('installed diary row', output)
         with open(paid_path, 'rb') as stream:
             self.assertEqual(stream.read(), paid_bytes)

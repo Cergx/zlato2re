@@ -123,13 +123,18 @@ class PlacedTerminalSession(PlacedSession):
         self.calculated_diary = None
         self.calculated_diary_rows = ()
 
-    def _prepare_calculated_close(self, view, requests):
-        supported = {RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, D_QUEST_COMPLETE}
-        previous = self.quest_requests
+    def _prepare_calculated_close(self, view, requests, previous=None):
+        supported = {RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, RS_STAGE_COMPLETE,
+                     D_QUEST_COMPLETE}
+        previous = self.quest_requests if previous is None else previous
         if requests[:len(previous)] != previous:
             raise PlacedSessionRefused(
                 'calculated diary request ledger is not an append-only prefix')
         delta = requests[len(previous):]
+        if not delta:
+            if self.calculated_quests is not None:
+                return None
+            delta = tuple(previous)
         if not delta or any(
                 not isinstance(request, dict)
                 or request.get('command_id') not in supported
@@ -2404,12 +2409,6 @@ class PlacedTerminalSession(PlacedSession):
         if self.hero_owner is None:
             raise PlacedSessionRefused(
                 'the palace cave save needs the earned Hero owner')
-        if getattr(self, 'calculated_quests', None) is not None:
-            raise PlacedSessionRefused(
-                'the palace cave checkpoint cannot carry installed quests')
-        if getattr(self, 'calculated_diary', None) is not None:
-            raise PlacedSessionRefused(
-                'the palace cave checkpoint cannot carry a calculated diary')
         try:
             placed_checkpoint.palace_cave_walk_state(
                 self.committed, self.hero_owner, self.script_owners,
@@ -2473,6 +2472,8 @@ class PlacedTerminalSession(PlacedSession):
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'palace cave checkpoint refused: %s' % exc) from exc
+        prepared_registration = self._prepare_calculated_close(
+            None, requests, previous=[])
         x, y = walker['x'], walker['y']
         from scene_render import Player as _Player, load_scene
         if at_cave:
@@ -2502,9 +2503,8 @@ class PlacedTerminalSession(PlacedSession):
         self.committed = committed
         self.script_owners = dict(script_owners)
         self.quest_requests = [dict(request) for request in requests]
-        self.calculated_quests = None
-        self.calculated_diary = None
-        self.calculated_diary_rows = ()
+        self._install_calculated_close(prepared_registration)
+
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None

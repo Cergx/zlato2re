@@ -2734,10 +2734,12 @@ class PlacedSession:
             raise PlacedSessionRefused('a page is already open')
         candidate = self._evaluate(dict(self.committed))
         if candidate is None:
+            calculated = self._prepare_calculated_close(None, self.quest_requests)
             closed = {'kind': 'closed_without_page'}
             self._retire()
             self.closed_view = closed
             self.trade_preview = None
+            self._install_calculated_close(calculated)
             return closed
         party, party_result = self._apply_party(candidate)
         policy_state, policy_result = self._apply_policy(candidate)
@@ -2836,12 +2838,14 @@ class PlacedSession:
         reentry = placed_dialogue.choose_placed_reply(self.view, key)
         candidate = self._evaluate(reentry)
         if candidate is None:
+            calculated = self._prepare_calculated_close(None, self.quest_requests)
             closed = {'kind': 'closed_without_page'}
             self._retire()
             self.view = None
             self.closed_view = closed
             self.trade_preview = None
             self.last_reply = key
+            self._install_calculated_close(calculated)
             return closed
         party, party_result = self._apply_party(candidate)
         policy_state, policy_result = self._apply_policy(candidate)

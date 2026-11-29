@@ -1,0 +1,11 @@
+{
+  "iteration": 2531,
+  "cycle_id": "RE-C438",
+  "recorded_utc": "2026-11-29T16:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2531},
+  "status": "C438_ORDINARY_STAGE_FIRST_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Ordinary placed-terminal child reaches P251 9015/close13499/reopen13503; calculated Server registration root48/child56, completed_children empty, Client Diary installed with no localizable rows, ordered requests remain 2, one root per inspect. Cave checkpoint save/load derives the same registration from stored requests without schema change. 88 affected tests OK106.050s; focused acceptance assertions all true.",
+  "verification": "python -m unittest tests.test_quest_registration tests.test_cscript_dialogue_subset tests.test_palace_walk 88 OK106.050s; python runs/iteration2531-c438/ordinary_acceptance.py all assertions true; result runs/iteration2531-c438/result.json.",
+  "limits": ["PORT_ONLY; no native parity, full child55/Diary installation, l11 route, optimization measurement."]
+}
