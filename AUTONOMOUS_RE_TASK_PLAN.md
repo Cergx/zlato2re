@@ -1,69 +1,65 @@
-<!-- re-plan {"cycle_id":"RE-C402","revision":3,"status":"active","type":"Playable onward passage from returned L3_1 to L3_3","global_milestone":"G4","baseline_iteration":2428,"review_baseline":2430,"N":1,"latest_review":"reviews/review-RE-C402-r2.md"} -->
-# RE-C402 r3 — Isolate the mandatory L3_3 entry read and verify the same-widget recovery
+<!-- re-plan {"cycle_id":"RE-C403","revision":1,"status":"active","type":"Playable L3_3 movement-to-dialogue integration","global_milestone":"G2","baseline_iteration":2431,"review_baseline":2431,"N":3,"latest_review":"reviews/review-RE-C402-r3.md"} -->
+# RE-C403 r1 — Walk from the actual L3_3 entry to P333 and play reply4649
 
 ## Outcome and accounting
 
-Cycle baseline2428; review baseline2430; next and review2431 (N=1,
-hard maximum10 unique starts). Preserve both canonical partial starts/reports
-2429–2430 (2/10); no failed, interrupted or unfinished starts. Same outcome
-and original review deadline. Verify the specialist and apply the revision
-before begin2431, subject to STOP/ownership/workflow gates. No reset or reporter.
+C403 baseline/review baseline2431; next2432, review by2434 (N=3, hard
+maximum10 unique starts). No C403 starts yet. C402 is CLOSED PARTIAL at3/10;
+its starts2429–2431 and unmet proof tail do not transfer. Verify the C402
+transition, activate C403 and acknowledge its one reporter before begin2432,
+subject to STOP/ownership/workflow gates.
 
-From the same viewer that earns p344's `podstrekatel_povtor=3.0` and
-returns to `L3_1_e_L3_2 (194,64,3)`, use the enabled, labelled onward control
-to reach `L3_3_e_L3_1 (157,38,5)` with a distinct movable Player. No restart
-or chosen starting coordinates. That callback route and coarse refusal/retry
-already work; the first gap is isolating the required entry read from the
-same SEF's earlier population read and binding both attempts to actual bytes.
+From the production viewer's actual `L3_3_e_L3_1 (157,38,5)` Player, use
+ordinary movement to reach the already pinned `l3_1.p333_shantagist1`
+placement at `(173,152)`, open its authored placed page and choose reply4649.
+The same viewer must retain earned `podstrekatel_povtor=3.0` and publish
+exactly one recorded tribe-relation close. This integrates the reached
+destination into play; it does not reopen C402's provenance acceptance.
 
-## One dependent start
+## Dependent work
 
-1. Reuse `exact_l31_l33_handoff`, evidence2429/2430 and the C395 production
-   widget test's earned prefix; do not replay the C400 fault matrix. Bind
-   the same live widget and the exact edge `l3_1 / tg_exit_L3_3.scr / l3_3 /
-   L3_3_e_L3_1`. Record action-scoped reads at the existing boundary with
-   archive identity, full member, consumer and outcome. Hash bytes returned
-   to the real consumers, never perform a second `Pak.read` for provenance.
-2. Inject one `OSError` only on the configured archive's
-   `levels\single\l3_3\l3_3.sef` attempt by `travel.entry_point`, after the
-   trigger, destination `.lvl`, lightmap and earlier population reads. Let
-   the earlier read of the same member return normally. Make the fault
-   message neutral so it cannot satisfy the product's edge/member diagnostic.
-   Use passive observations of the live scene/Player, not cached install
-   arguments. Fix only reached gaps in the onward admission/read/publication
-   boundary; do not generalize the travel dispatcher.
-3. Restore only that read and invoke the same widget. Retain a fresh C402
-   artifact of refusal/retry events, state/frame pairs and returned-byte
-   digests. Verify only the changed travel and its focused production caller;
-   do not rerun the C400 OS-child wrapper or overwrite its fixed run path.
+1. Reuse `walk_admission._search_path/_goal`, the C402 installed context and
+   the C147 P333 anchor. Add only the bounded L3_3 entry-to-person producer
+   needed by this route. Refuse wrong level/entry, blocked start, unknown or
+   duplicate person, unreachable goal and search limit; retain path, start,
+   target, visited and limit. Do not add a general pathfinder or substitute
+   a hand-picked start.
+2. Wire one production walk/admission control from the current installed
+   Player. Execute the returned path through ordinary `Player.step` with a
+   blocked recheck and rollback on failure; never assign coordinates or
+   teleport. Update proximity from the live Player and open the placed page
+   through the existing production placement path. Fix only reached gaps.
+3. Verify the intended consumer in the same earned Tk viewer under mocked
+   mainloop: C402 onward passage, full ordinary walk, P333 page/reply4649,
+   close/effect readout, retained state and clean teardown. Run only the
+   changed movement/placement tests and this focused production caller;
+   retain a fresh C403 artifact with action, path, page, reply and state
+   joins. Do not rerun the C400 matrix or C402 proof tail as a prerequisite.
 
-## Observable acceptance (unchanged from r2)
+## Observable acceptance
 
-- The same viewer earns committed `3.0`, returns to L3_1 and offers the
-  labelled enabled action only in the supported live returned scene/entry/
-  Player and dialogue context. A Player that has taken a legal step away
-  from the entry is still admissible. Observers never drive travel, install
-  a Player or set coordinates. Join each actual widget invocation to the
-  full `trigger_33.csx`, `l3_3.lvl`, `layer.jpg` and entry-reader `l3_3.sef`
-  reads and the resolved named entry; distinguish the earlier population
-  consumer from the failed entry attempt.
-- On the one scoped failure, the product names the actual edge and member.
-  Compare immediate live scene/entry, Player identity/position, published
-  view/frame and committed state. Allow only the refusal diagnostic; the
-  same widget remains enabled. On retry, record the actual restored read
-  returning bytes and exactly one adoption. A whole-helper exception,
-  hard-coded action label, broad SEF matcher or duplicate-read hash cannot
-  satisfy this test.
-- The installed frame, title and status show L3_3 and identify the exact
-  `L3_3_e_L3_1 (157,38,5)` arrival; sample the viewer's own publication,
-  not a desktop screenshot. The distinct L3_3 Player takes one legal
-  ordinary movement step, the old action context is retired and only
-  earned `3.0` survives; evaluated `4.0` is never committed.
+- The path starts at the exact live C402 entry Player, uses the current
+  scene's `Player.blocked` predicate and consists only of legal STEP moves.
+  Each accepted step changes the same Player by one lattice step; a forced
+  blocked step refuses and restores the pre-step position. The endpoint is
+  within the existing placed-dialogue reach of the unique P333 row at
+  `(173,152)`. Observers never set Player coordinates or install a scene.
+- The production control opens `L3_3.P333_Shantagist1` from that live
+  proximity, publishes its packaged initial page including reply4649, and
+  the ordinary reply callback returns a `placed_close` carrying exactly one
+  `set-tribes-relation` record. No hard-coded page, direct evaluator call or
+  synthetic reply bypass satisfies acceptance.
+- The same root/title/status identify L3_3 and the placed interaction; the
+  old onward action is retired. Committed `3.0`, owner/ledger/request state
+  and Player identity remain continuous; evaluated `4.0` is not committed.
+  Teardown destroys the root with zero callback errors. The relation is a
+  recorded PORT_ONLY effect, not a native world/save mutation.
 
-At2431 review the retained predicate outcomes. No early review for an
-intermediate result; documented early-review reasons and immediate safety
-stops still apply. PORT_ONLY explicit passage; no physical input, native
-launch/UAC, native/captured/graphical parity, general travel, guessed trigger
-activation, schema, quests, commerce or combat. Park the native T38 provider
-`+0x08`, controlled Client Player and the C400/C401 proof tails. No user
-action or measured optimization. G2/G4 PARTIAL; `project_complete:false`.
+Review at2434 or earlier only for achieved outcome, material route/scope
+invalidations, necessary protected-file change, repeated equivalent failure
+without an in-plan alternative, or immediate safety stop. PORT_ONLY only:
+no physical input, native launch/UAC, native/captured/graphical parity,
+general travel/pathfinding, guessed trigger activation, schema expansion,
+quests, commerce or combat. Native T38/provider and C400/C401/C402 proof
+tails stay parked. No user action; optimization UNMEASURED. G2/G4 PARTIAL;
+`project_complete:false`.

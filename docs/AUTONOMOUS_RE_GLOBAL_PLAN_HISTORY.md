@@ -1,3 +1,977 @@
+# 2026-11-29 — RE-C402 final r3 CLOSED PARTIAL; select RE-C403 r1/G2/N3
+
+All three canonical partial starts/reports2429–2431 count (3/10);
+baseline2428, final review baseline2430, final interval2431 (1/1).
+R1/r2 remain superseded, not separate closes. No failed, interrupted or
+unfinished starts. The seven unused ceiling starts do not transfer.
+
+The same production widget under mocked mainloop returns to L3_1, refuses
+on the exact `levels\single\l3_3\l3_3.sef` key and retries to a distinct
+movable Player at `L3_3_e_L3_1 (157,38,5)`, retaining committed `3.0` rather
+than evaluated `4.0`. The fault is key-wide, not entry-consumer-only: the
+earlier population read is also intercepted. `travel_reads` remains two
+success-only extra rereads; cached controls and exception text do not join
+actual consumed bytes to a live refusal frame or product-originated
+edge/member diagnostic. No native/captured/graphical parity; optimization
+UNMEASURED, no user action, G2/G4 PARTIAL, `project_complete:false`.
+
+C403 integrates the reached destination rather than repeating that proof
+tail. From the actual L3_3 entry Player, reuse the existing bounded
+walkability search to reach P333 at `(173,152)`, open its authored placed
+page and consume reply4649 as exactly one recorded tribe-relation close.
+No teleport, chosen start, new general pathfinder or native claim.
+Baseline/review baseline2431; next2432, review by2434.
+Review:`reviews/review-RE-C402-r3.md`; closure:
+`reviews/archive/RE-C402/closure.json`. Default verifies and activates
+`reviews/transitions/RE-C402-to-RE-C403.json`, then verifies and acknowledges
+one C402 reporter before begin2432.
+
+# 2026-11-29 — RE-C402 r2 superseded; same cycle continues as r3/G4/N1
+
+Preserve both partial starts/reports2429–2430 (2/10; r2 interval 1/2).
+Baseline2428, review baseline2430, next/review2431, original deadline.
+No failed, interrupted or unfinished starts; no close, reset or reporter.
+
+The same widget refuses on a broad L3_3 SEF fault, preserves the last
+observed Player/position and committed `3.0`, and retries to a movable
+`L3_3_e_L3_1 (157,38,5)`. The fault also matches the earlier population
+read; no action-scoped returned-byte trace, live scene/frame pair or
+product-originated edge/member diagnostic establishes unchanged acceptance.
+R3 isolates the mandatory entry read and binds the actual consumer reads
+to live preservation and rendered retry. PORT_ONLY; native parity parked,
+no user action, optimization UNMEASURED. G2/G4 PARTIAL; `project_complete:false`.
+
+Review: `reviews/review-RE-C402-r2.md`; disposition:
+`reviews/archive/RE-C402/revision-r2-to-r3.json`. Default verifies and applies
+`reviews/transitions/RE-C402-r2-to-r3.json` using `verify-revision` and `revise`.
+
+# 2026-11-29 — RE-C402 r1 superseded; same cycle continues as r2/G4/N2
+
+Preserve partial start/report2429 (1/10; r1 interval1/3). Baseline2428,
+review baseline2429, next2430, review by2431 (unchanged). No failed,
+interrupted or unfinished starts; no cycle close, report reset or reporter.
+
+The same production travel button rearms after Return and installs a movable
+L3_3 Player at `L3_3_e_L3_1 (157,38,5)`, retaining committed `3.0`. TDSC
+asset33 is bound. The success-only reread hashes are not the bytes observed
+on the actual action. No reached required read refusal/live preservation or
+same-widget retry has been demonstrated on this new edge. R2 targets the
+named entry SEF read in the same viewer, with live state/frame pairs and
+one adoption after restoring the read. PORT_ONLY; no native parity or user
+action; optimization UNMEASURED. G4 PARTIAL; `project_complete:false`.
+
+Review: `reviews/review-RE-C402-r1.md`; disposition:
+`reviews/archive/RE-C402/revision-r1-to-r2.json`. Default verifies and applies
+`reviews/transitions/RE-C402-r1-to-r2.json` using `verify-revision` and `revise`.
+
+# 2026-11-29 — RE-C401 final r6 CLOSED PARTIAL; select RE-C402 r1/G4/N3
+
+All seven canonical partial starts/reports2422–2428 count (7/10);
+baseline2421, final review baseline2427, final interval2428 (1/1).
+R1–r5 were superseded, not closed. No failed, interrupted or unfinished
+starts. The three unused ceiling starts do not transfer.
+
+T38 arms Return from the startup graph without rescanning exits after
+adoption. The exact trigger_19 Return refuses on open p344 and on a staged
+in-memory exception and separate early `.lvl` fault. Same-widget retry
+installs the movable L3_1 Player at `L3_1_e_L3_2 (194,64,3)`, retires the
+placed/re-entry view and retains committed `3.0`, not evaluated `4.0`.
+The first unmet predicate is the emitted action/packaged-read join with
+scoped digest pairs. Success-only reread digests do not prove open-page
+read abstention, a reached packaged context fault or full live preservation.
+No native/captured/graphical parity; optimization UNMEASURED, no user action,
+G2/G4 PARTIAL, `project_complete:false`.
+
+C402 starts from the returned L3_1 receiver and connects one different
+destination: source-proven `tg_exit_L3_3.scr` and `L3_3_e_L3_1 (157,38,5)`,
+with a supported Player and retained `3.0`. Baseline/review baseline2428;
+next2429, review by2431. C401 proof tail and native T38 join stay parked.
+Review: `reviews/review-RE-C401-r6.md`; closure:
+`reviews/archive/RE-C401/closure.json`. Default verifies and activates
+`reviews/transitions/RE-C401-to-RE-C402.json`, then verifies and acknowledges
+one C401 reporter before begin2429.
+
+# 2026-11-29 — RE-C401 r5 superseded, same cycle continues as r6/G4/N1
+
+Baseline2421; review baseline2427, next/review2428. Preserve six canonical
+partial starts/reports2422–2427 (6/10; r5 interval2427, 1/2). No failed,
+interrupted or unfinished starts. No cycle close, report reset or reporter.
+
+The enabled Return emits a close-first diagnostic on p344/page16871/[2803].
+After the authored close/re-open, both a staged `_approachable` OSError and
+a `.lvl` OSError refuse; the same widget retries to movable L3_1 at
+`L3_1_e_L3_2 (194,64,3)` with earned `3.0`, not evaluated `4.0`. The
+intermediate helper exception is not a packaged context fault and the cached
+install observer is not a live preservation sample. The first unmet
+predicate is the emitted action/packaged-read join with scoped digest pairs.
+
+R6 targets the post-adoption exit rescan and verifies the exact Return with
+live state/frame, open-page read abstention, named packaged context fault and
+same-widget retry in one focused production route. PORT_ONLY; no C400 matrix,
+native/captured/graphical parity or user action; optimization UNMEASURED;
+G2/G4 PARTIAL, `project_complete:false`. Review: `reviews/review-RE-C401-r5.md`.
+Default applies `verify-revision` then `revise` with
+`reviews/transitions/RE-C401-r5-to-r6.json`.
+
+# 2026-11-29 — RE-C401 r4 superseded, same cycle continues as r5/G4/N2
+
+Baseline2421; review baseline2426, next2427, review by2428. Preserve all
+five canonical partial starts/reports2422–2426 (5/10; r4 interval2426, 1/1).
+No failed, interrupted or unfinished starts. No cycle close, report reset or
+reporter.
+
+R4 stages destination persons/inventory/eligibility/seed/text before scene,
+Player and view assignment in the exact travel callback. The retained early
+`.lvl` refusal/same-widget retry still installs a movable L3_1 Player at
+`L3_1_e_L3_2 (194,64,3)` with committed `3.0`, not evaluated `4.0`. The early
+fault does not demonstrate refusal at the new context-read boundary. First
+missing predicate: the enabled Return widget refuses on open p344 before any
+exit read and preserves the live scene/Player/page/choices.
+
+R5 reuses the startup exit graph rather than rescanning after T38 adoption.
+Prove the active-page refusal, the reached destination-context refusal after
+authored close, and same-widget retry in one connected production viewer.
+No C400 matrix rerun, native/captured/graphical parity or user action;
+optimization UNMEASURED; G2/G4 PARTIAL, `project_complete:false`.
+Review: `reviews/review-RE-C401-r4.md`. Default uses `verify-revision` then
+`revise` with `reviews/transitions/RE-C401-r4-to-r5.json`.
+
+# 2026-11-29 — RE-C401 r3 superseded, same cycle continues as r4/G4/N1
+
+Baseline2421; review baseline2425, next/review2426. Preserve four canonical
+partial starts/reports2422–2425 (cycle4/10); the r3 interval used 2425 (1/2).
+No failed, interrupted or unfinished starts. The 2426 checkpoint is unchanged.
+No cycle closure, report reset or reporter.
+
+The exact return installs a movable L3_1 Player at `L3_1_e_L3_2 (194,64,3)`,
+retires the closed p344 view and retains committed `3.0`, not evaluated `4.0`.
+R3 adds a source-level guard for a non-close `placed_view` before exit reads.
+The focused test still presses Return only after close and faults a `.lvl`
+read inside the already staged scene load. First missing product predicate:
+required destination-context reads finish before scene/Player/view adoption.
+Direct same-widget open-page refusal and live preservation remain unproven.
+
+R4 reuses the startup graph, stages destination context, and tests both
+refusals and the same-widget retry in one connected port viewer route.
+No C400 matrix repeat, native/captured parity or user action; optimization
+UNMEASURED; G2/G4 PARTIAL, `project_complete:false`.
+Review: `reviews/review-RE-C401-r3.md`. Default uses `verify-revision`
+then `revise` with `reviews/transitions/RE-C401-r3-to-r4.json`.
+
+# 2026-11-29 — RE-C401 r2 superseded, same cycle continues as r3/G4/N2
+
+Baseline2421; r3 review baseline2424, next2425, review by2426. Canonical
+partial starts/reports2422–2424 preserved (3/10), no failed, interrupted or
+unfinished starts. The r2 interval used 2424 (1/1). No cycle close,
+report reset or reporter.
+
+R2 retires the closed p344 view/context on exact L3_2→L3_1 adoption. A
+reached destination `.lvl` read OSError preserves observed Player identity,
+position and committed overrides. Same-widget retry installs a movable
+Player at `L3_1_e_L3_2 (194,64,3)` and retains `3.0`, not `4.0`. The
+active placed page does not guard Return, and required context reads
+still follow scene assignment. Test success is not full live state/view
+preservation or packaged read provenance.
+
+R3 targets this exact edge's active-page gate and staged destination inputs,
+with a same-widget refusal/retry in one observed route. PORT_ONLY. Native
+T38 provider and controlled Player stay parked. No optimization or user
+action; G2/G4 PARTIAL, `project_complete:false`.
+Review: `reviews/review-RE-C401-r2.md`. Default uses `verify-revision`
+then `revise` with `reviews/transitions/RE-C401-r2-to-r3.json`.
+
+# 2026-11-29 — RE-C401 r1 superseded, same cycle continues as r2/G4/N1
+
+Baseline2421; r2 review baseline2423, next and review by2424. Preserve both
+canonical partial starts/reports2422–2423 (cycle2/10); no failed, interrupted
+or unfinished work. No cycle close, report reset or reporter.
+
+The exact packaged `l3_2/tg_exit_L3_1.scr` edge joins trigger_19 to
+`L3_1_e_L3_2 (194,64,3)`. The production return widget installs the supported
+movable Player and retains committed `3.0`; `4.0` is uncommitted. The retry
+passes after replacing the whole handoff with a `ValueError`, not after a
+reached packaged read failure. The old p344 `placed_view` survives adoption
+and can still render on the destination. The child has test output and
+partial hashes, not emitted action/snapshot or read-path provenance.
+
+R2 finishes the same exact egress: retire source presentation and retain the
+existing guards; fail one named packaged read inside the real handoff and
+prove preserved state/view and same-widget retry with destination movement.
+No C400 matrix repeat, native/captured/graphical parity, optimization or user
+action. G2/G4 remain PARTIAL; `project_complete:false`.
+
+Review: `reviews/review-RE-C401-r1.md`. Default verifies and applies
+`reviews/transitions/RE-C401-r1-to-r2.json` via `verify-revision` and `revise`.
+
+# 2026-11-29 — RE-C400 final r2 CLOSED PARTIAL; RE-C401 r1/G4/N3 selected
+
+Baseline2418; final review baseline2420, final interval2421 (1/2), cycle3/10.
+All three canonical starts/reports2419–2421 are partial; no failed, interrupted
+or unfinished start. R1 remains superseded, not separately closed. Final r2 and
+active reports are archived verbatim. Seven unused ceiling starts do not transfer.
+
+Exact T38 Load installs the L3_2 Player. One production callback sequence
+approaches p344, publishes page16871/[2803], retains that page on a reached
+configured-input read failure and retries the same open. Reply2803 commits
+`podstrekatel_povtor=3.0`; the authored re-open displays the close carrying
+`4.0` without committing it. `item=1.0` is not inventory. The retained child
+ran five tests in21.106s; reported wrapper 1 OK21.995s and C395 1 OK11.912s.
+
+First missing predicate: actual Run/Return/R, P and digit controls in the same
+viewer. The test invokes Load, then calls the production closures from its
+observer. The C400 manifest has literal action names and sparse resource
+hashes; separate C398 snapshots do not supply a continuous re-entry stream.
+Independent wrong entry/position/target/seed/text/session refusals and
+complete state/read-path joins are unaccepted. Native T38 provider +0x08
+and controlled-Client Player stay parked; no native, captured or graphical
+parity, no persisted 4.0, no optimization measurement. G2/G4 remain PARTIAL.
+
+Successor RE-C401 r1/G4/N3 (baseline/review baseline2421, next2422, review
+by2424) adds one authored outgoing transition from live L3_2 after p344.
+Bind the actual packaged resource and named destination entry before wiring;
+prefer a proven L3_1 return, not a guessed inverse. Publish a movable
+destination Player while preserving earned 3.0, and verify a reached
+refusal/same-control retry. PORT_ONLY; no generalized travel or user action.
+
+Review:`reviews/review-RE-C400-r2.md`; closure and reporter inputs:
+`reviews/archive/RE-C400/`. Default verifies the actual specialist and
+`reviews/transitions/RE-C400-to-RE-C401.json`, aligns STATE/NEXT and activates,
+then verifies and acknowledges one C400 reporter before begin2422.
+
+# 2026-11-29 — RE-C400 r1 superseded, same cycle continues as r2/G2/N2
+
+Baseline2418; review baseline2420; both canonical partial starts/reports
+2419–2420 preserved (r1 interval2/3; cycle2/10). No failed, interrupted or
+unfinished start; no cycle closure, REPORTS reset or reporter.
+
+PORT_ONLY: exact T38 load and production callbacks reach p344/page16871,
+reply2803 commits only `podstrekatel_povtor=3.0`, and ordinary re-open consumes
+the value and authored reply context to publish a close with evaluator write
+`4.0`. The write `4.0` is not committed; `item=1.0` is evaluator metadata.
+The retained child runs split tests, does not drive the Run/P/reply bindings
+and lacks a continuous action/snapshot stream. Missing input clears the
+published view; the fault test injects before publication and excludes
+`placed_view` from the comparison.
+
+R2 targets view-preserving refusal and live-input binding, then one continuous
+gated production-child acceptance run. Next2421; review by2422. Native T38
+provider and controlled Client Player stay parked. No user action or
+optimization claim; G2 PARTIAL, `project_complete:false`.
+
+Review: `reviews/review-RE-C400-r1.md`; verbatim r1 archives and revision
+disposition under `reviews/archive/RE-C400/`. Default verifies specialist and
+`reviews/transitions/RE-C400-r1-to-r2.json`, aligns STATE/NEXT and applies
+`revise`, not `activate`.
+
+# 2026-11-29 — RE-C399 final r1 CLOSED PARTIAL; RE-C400 r1/G2/N3 selected
+
+Cycle baseline2416; final review baseline2418. Canonical partial starts/reports
+2417–2418 are preserved (final interval2/2; cycle2/10). No failed, interrupted
+or unfinished start remains; eight unused ceiling starts do not transfer.
+The final active plan was r1. The second finish body retains its r2 label;
+it is not a plan revision.
+
+PORT_ONLY: the real Run/Return/R action joins exact T38 installed
+`L3_2_e_L3_1 (24,154,7)` to p344 `(110,85)` via current-Player planning and
+ordinary `Player.step` with blocked rechecks/rollback. Page16871 and reply2803
+commit exact `podstrekatel_povtor=3.0` before close publication. Initial
+`item=1.0` is evaluator metadata, not inventory. Ordinary p344 re-open still
+rebuilds from slot3 without consuming the committed value.
+
+The background-safe distinct child retained PID23184, argv, streams and
+pre/post product/test/pack hashes. Its actions are declared, not an event
+stream, and the final manifest lacks continuous before/refusal/retry/arrival
+snapshots. Stale-scene and missing-input faults were exercised; wrong entry,
+current position at the widget, target, seed, text and session identity were
+not. A published page surviving missing-input refusal is unproven. Supplied
+results: boundary tests 3 OK1.223s, distinct-child test 1 OK17.965s; neither
+was rerun. Gameplay target met; full acceptance not met.
+
+RE-C400 r1/G2/N3: baseline/review baseline2418, next2419, target review by2420
+per completion assignment. The immutable review describes a three-start
+schedule; the same acceptance is targeted in two dependent steps, with
+mandatory review at N if no early-review condition fires. Bind the exact
+post-write p344 result against real slot3 controls or decisively refute it;
+wire validated area/actor overrides into ordinary open/reply; then verify the
+continuous intended-consumer path with complete named refusal/retry and child
+provenance. Native T38 provider invocation, controlled-Client join and
+native/captured/graphical parity remain parked. No user action required;
+optimization UNMEASURED; G2/G4 and the project remain incomplete.
+
+Review: `reviews/review-RE-C399-r1.md` (unchanged). Verbatim final plan/report
+and closure: `reviews/archive/RE-C399/task-plan-r1.md`,
+`reviews/archive/RE-C399/iteration-reports.md` and
+`reviews/archive/RE-C399/closure.json`. The earlier LF report copy remains
+unchanged. Default independently verifies the completion specialist bridge and
+`reviews/transitions/RE-C399-to-RE-C400.json`, aligns STATE/NEXT and activates
+RE-C400, then dispatches/verifies/acknowledges one C399 reporter using
+`reviews/archive/RE-C399/reporter-inputs.json` before begin2419.
+
+
+# 2026-11-29 — RE-C398 final r1 CLOSED PARTIAL; RE-C399 r1/G2/N2 selected
+
+Cycle baseline2413; final review baseline2416. Canonical partial starts/reports
+2414–2416 are preserved (final interval2414–2416,3/3; cycle3/10). No failed,
+interrupted or unfinished start remains. C398 is genuinely closed; one reporter
+is required after verified successor activation and before RE-C399 begins. Its
+seven unused ceiling starts do not transfer.
+
+R1 added `replay.walk_admission.l32_target_path`, a bounded footprint BFS from
+exact `L3_2_e_L3_1 (24,154,7)` to named p344 `(110,85)`. Supplied evidence records
+127 steps and15436 visited. Unknown-target and blocked-start controls exist; the
+blocked-goal test blocks all positions and the adjacent-target control uses a
+synthetic suffix, so neither named boundary is independently proven.
+
+R2/R3 added `walk_to_l32_target` inside the production viewer closure and exposed
+it only through `PORT_INSTALL_OBSERVER`. The real Run button and Return/R path
+still call `run_port_only_approach`, the older nearest-placement heuristic. The
+callback assigns every path coordinate including `path[0]` without checking the
+current Player or calling `Player.step`; C395's prior ordinary step is reset.
+This is coordinate replay, not ordinary current-Player movement.
+
+The callback publishes p344/page16871 and selects reply2803. Its `placed_close`
+records `podstrekatel_povtor=3.0`, but the non-`PlacedSession` handler does not
+commit `state_writes` to current-area state; `committed_overrides` remains null.
+Initial `item=1.0` is evaluator metadata, not a Hero inventory delta. Canonical
+report wording about an ordinary walk/executed effect is retained verbatim but
+not promoted to committed behavior.
+
+Final faults cover stale-scene walk refusal and missing area-input open refusal.
+Wrong target/seed/text/session identity, stale-walk same-action retry and
+published-page missing-input preservation are absent. The final manifest retains
+PID/argv/actions/snapshots and one hash set, but no stdout/stderr streams, explicit
+distinct-child relationship or pre/post source/test/resource pairs. Recorded
+focused results:3 tests OK1.276s,1 test OK8.474s and1 test OK7.325s; reviewer did
+not rerun them. PORT_ONLY only.
+
+Select RE-C399 r1/G2/N2, baseline/review baseline2416, next2417, review by2418.
+Reuse C398's BFS, C395's installed Player and C396's current-area reader. Bind the
+target-aware action to the real production control, plan from the actual current
+Player, move with `Player.step` and blocked rechecks, atomically commit exact
+`podstrekatel_povtor=3.0`, then prove full refusal/retry and distinct-child
+stream/pre-post provenance acceptance. No teleport, hand-picked anchor, synthetic
+seed/save/page or native-cell-to-pixel guess.
+
+No native launch/debugger/UAC wait, new save schema, generalized travel, second
+dialogue driver, native parity claim, P55/Vega/Konal, quest/Diary installation,
+commerce, combat, protected-root change or optimization. Native T38 provider
+`+0x08` invocation and controlled-Client identity remain parked. User help is not
+required. Optimization is UNMEASURED. G2/G4 and the whole project remain
+PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C398-r1.md`; closure:
+`reviews/archive/RE-C398/closure.json`; immutable final archives:
+`reviews/archive/RE-C398/task-plan-r1.md` and
+`reviews/archive/RE-C398/iteration-reports-r1.md`. Default verifies
+`reviews/transitions/RE-C398-to-RE-C399.json`, aligns STATE/NEXT and activates
+RE-C399, then dispatches and acknowledges one C398 reporter before begin2417.
+
+
+
+# 2026-11-29 — RE-C397 final r2 CLOSED PARTIAL; RE-C398 r1/G2/N3 selected
+
+Cycle baseline2411; final review baseline2413. Canonical partial starts/reports
+2412–2413 are preserved (final interval2413,1/3; cycle2/10). No failed,
+interrupted or unfinished start remains. C397 is genuinely closed; one reporter
+is required after verified successor activation and before RE-C398 begins. Its
+eight unused ceiling starts do not transfer.
+
+R1 pinned the exact l3_1 TDSC row and retained Client/Server evidence. R2 added
+the exact packaged `L3_2_e_L3_1 (24,154,7)` entry and hashes for products845/846/
+861/962. The retained native chain establishes entry-key staging at Server
+`+0x5f58`, keyed `points_entrance` lookup, provider vtable `+0x08 →
+FUN_14035368`, and provider global `0x0046D830`. Actual map-completion provider
+`+0x08` invocation and the controlled Client Player create/reposition join remain
+unproven. Product962 explicitly retains that gap and refutes only the nearby
+`[0x00454810]` candidate. R2 added no raw-byte/runtime proof, product behavior,
+production p344 page/reply or native execution.
+
+The current C397 test still uses all nonmatching rows as its adjacent control
+and generic substring assertions; it does not exercise the named callback/landing
+predicate. The supplied result is1 test OK0.134s; the reviewer did not rerun it.
+PORT_ONLY only.
+
+C392–C397 repeatedly fragmented exact-edge wiring, installation, input binding,
+native admission and consumer proof. The native gate is unproven, not decisively
+refuted, but another adjacent static-tail iteration has low expected value. Park
+the provider/Player join rather than rename the cycle or transfer unused starts.
+
+Select RE-C398 r1/G2/N3, baseline/review baseline2413, next2414, review by2416.
+C395 retains the installed L3_2 Player/movement/pan and C396 retains the
+source-backed p344 `(110,85)` producer/current-area caller for page16871,
+reply2803 and evaluated `item=1.0`. The production widget still does not reach
+p344: `_approachable` chooses the first straight helper candidate and
+`walk_from_outside_reach` stops at the nearest placement, not the named target.
+
+C398 first produces a bounded target-aware ordinary path from the exact installed
+entry to p344 using the existing Player footprint and `replay/walk_admission.py`
+BFS pattern, with blocked/adjacent controls and explicit unreachable/limit
+results. It then wires that path into the same production Player and observes
+page16871/reply2803/item=1.0 in a distinct background-safe mocked-mainloop child.
+Stale/wrong scene, target/seed/text/session and missing inputs must refuse before
+mutation with exact declared preservation and valid retry. Retain snapshots,
+process/action/stream provenance and pre/post source/resource hashes.
+
+No teleport, hand-picked anchor, synthetic seed/save/page, native-cell-to-pixel
+guess, native launch/debugger/UAC wait, new save schema, generalized travel,
+second dialogue driver, native parity claim, P55/Vega/Konal, quest/Diary
+installation, commerce, combat, protected-root change or optimization. If no
+legal path exists, record the first absent predicate and review early. User help
+is not required. Optimization is UNMEASURED. G2/G4 and the whole project remain
+PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C397-r2.md`; closure:
+`reviews/archive/RE-C397/closure.json`; immutable final archives:
+`reviews/archive/RE-C397/task-plan-r2.md` and
+`reviews/archive/RE-C397/iteration-reports-r2.md`. Default verifies
+`reviews/transitions/RE-C397-to-RE-C398.json`, aligns STATE/NEXT and activates
+RE-C398, then dispatches and acknowledges one C397 reporter before begin2414.
+
+
+
+# 2026-11-29 — RE-C397 r1 reviewed; RE-C397 r2/G2/N3 closes exact T38 actor handoff
+
+Cycle remains open. Baseline2411; review baseline2412. Canonical partial start/
+report2412 is preserved (cycle1/10); r2 authorizes up to starts2413–2415 with
+review by2415. No failed, interrupted or unfinished start remains. The nine
+unused ceiling starts do not transfer. This is not a cycle close: no reporter,
+REPORTS reset or new cycle ID.
+
+R1 pins the exact l3_1 TDSC row `(5,38,2343,490,17,"L3_1_T38_transfer")` at
+parser ordinal29 and hashes the retained Client TDSC-consumer, Server WD_LoadArea
+and corrected C211 landing evidence. Its adjacent control is all nonmatching rows,
+not an immediate neighbor/resource/receiver control. The test's generic
+`unproven` substring assertion does not exercise the named actor-landing gap.
+No product code, native execution or production-widget acceptance was added.
+
+Retained evidence already establishes `FUN_1403ff1c` entry-key staging at Server
+object+0x5f58, provider map-target forwarding to `FUN_140312c0`, the keyed
+`points_entrance` lookup and provider vtable+0x08 `FUN_14035368`. The unresolved
+predicate is actual map-completion dispatch through `[0x0046D830]` provider+0x08,
+the exact `L3_2_e_L3_1` record/adjustment and the controlled Client Player join.
+Product962 refutes the nearby `0x004159F9` candidate because its receiver is
+`[0x00454810]`; missing direct callers do not prove non-invocation. Product1932's
+scratch-storage, diagonal-argument, branch-polarity and descriptor-provenance
+corrections remain binding.
+
+R2 first closes that exact actor gate with immediate adjacent and named-record
+miss/fallback controls plus current-binary/raw-byte/Ghidra identity. Only a closed
+contract may authorize the minimal admission/interaction mapping. The final
+consumer start moves the same installed Player to p344, publishes page16871,
+executes reply2803 and proves stale/wrong/missing-input pre-mutation refusal,
+exact preservation and valid retry through a background-safe production-widget
+child. No synthetic teleport, seed, save, page or native-cell-to-pixel guess.
+
+Targeted static native analysis is authorized. Dynamic confirmation remains
+optional under the standing envelope and actual trusted-tool UAC confirmation;
+never wait for or bypass UAC. No new save schema, generalized travel, native
+parity, P55/Vega/Konal, quest/Diary installation, commerce, combat, protected-root
+change or optimization. User help is not required. Optimization is UNMEASURED.
+G2/G4 and the whole project remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C397-r1.md`; immutable r1 plan/reports:
+`reviews/archive/RE-C397/task-plan-r1.md` and
+`reviews/archive/RE-C397/iteration-reports-r1.md`; revision disposition:
+`reviews/archive/RE-C397/revision-r1-to-r2.json`. Default verifies
+`reviews/transitions/RE-C397-r1-to-r2.json`, aligns STATE/NEXT and applies
+`revise`; never `activate`, reset REPORTS or dispatch a reporter for this revision.
+
+
+
+# 2026-11-29 — RE-C396 final r1 CLOSED PARTIAL; RE-C397 r1/G2/N3 selected
+
+Cycle baseline2408; final review baseline2411. Canonical partial starts/reports
+2409–2411 are preserved (final interval2409–2411,3/3; cycle3/10). No failed,
+interrupted or unfinished start remains. C396 is genuinely closed; one reporter
+is required after verified successor activation and before RE-C397 begins. Its
+seven unused ceiling starts do not transfer.
+
+R1 bound configured slot3/BT_INFO L3_1 inputs to the packaged current-area L3_2
+producer: p344 `L3_2.P344_Marvian_Podstrekatel` at (110,85), dialogue member
+SHA `eae7ae7621b2...`, initial page16871, reply2803 and evaluated `item=1.0`.
+There is no configured L3_2 save and no RL_5 input was borrowed. R2 wired
+`open_placed_here` and the reply handler to that bundle only for the exact
+installed T38 `L3_2_e_L3_1 (24,154,7)` context; RL_5 keeps its own path and other
+areas refuse. R3 retained the caller but the production widget did not reach
+p344 within the six-cell interaction radius. The outside-to-placement approach
+reached a different seed and blocked stepping did not reach p344. No authored
+page/reply/effect was published by the real consumer.
+
+Recorded focused checks were producer1 OK1.259s and widget/handoff tests
+individually OK; the reviewer did not rerun them. Stale/missing-input exact
+pre/post snapshots, complete PID/argv/actions/streams and pre/post source/
+resource provenance remain incomplete. Native T38 receiver, hit-test,
+`WD_LoadArea`, arrival and actor landing remain unobserved. PORT_ONLY only.
+
+C392–C396 repeatedly fragmented exact-edge wiring, installation, input binding
+and consumer proof. Another generic placement-helper or snapshot-only tail is
+not selected. C397 binds the native destination-admission/actor contract first,
+then implements only the supported port mapping and completes one actual
+current-area production interaction.
+
+Select RE-C397 r1/G2/N3, baseline/review baseline2411, next2412, review by2414:
+targeted static binding of the exact T38 receiver/hit-test/load and destination
+actor/entry-adjustment consumer; minimal source-supported port admission and
+p344 interaction mapping; then a distinct background-safe production-widget
+child that moves the installed Player to p344, publishes page16871 and executes
+reply2803. Stale/wrong scene, seed/text/session and missing inputs must refuse
+before mutation with exact declared preservation and same-action valid retry.
+Retain snapshots, process/action/stream provenance and pre/post source/resource
+hashes. Never synthesize a teleport, seed, save or page.
+
+Targeted native static analysis is authorized. Dynamic native confirmation is
+optional under the standing operator envelope and an actually confirmed
+trusted-tool UAC prompt; never wait for or bypass UAC, and do not make it a
+prerequisite for static/port work. No new save schema, generalized travel,
+native parity claim, P55/Vega/Konal, quest/Diary installation, commerce, combat,
+protected-root change or optimization. User help is not required. Optimization
+is UNMEASURED. G2/G4 and the whole project remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C396-r1.md`; closure:
+`reviews/archive/RE-C396/closure.json`; immutable final archives:
+`reviews/archive/RE-C396/task-plan-r1.md` and
+`reviews/archive/RE-C396/iteration-reports.md`. Default verifies
+`reviews/transitions/RE-C396-to-RE-C397.json`, aligns STATE/NEXT and activates
+RE-C397, then dispatches and acknowledges one C396 reporter before begin2412.
+
+
+
+# 2026-11-28 — RE-C395 final r2 CLOSED PARTIAL; RE-C396 r1/G2/N3 selected
+
+Cycle baseline2406; final review baseline2408. Canonical partial starts/reports
+2407–2408 are preserved (final interval2408,1/1; cycle2/10). No failed,
+interrupted or unfinished start remains. C395 is genuinely closed; one reporter
+is required after verified successor activation and before RE-C396 begins. Its
+eight unused ceiling starts do not transfer.
+
+R1 is superseded, not separately closed. It installed exact T38 L3_2
+scene/Player/current approach context and added direct install observation.
+R2 directly observed the production callback publish scene/Player/entry/
+callbacks/viewport; the mocked-mainloop consumer stepped the installed Player,
+panned the viewport without moving it, and refused RL_5-pinned placed dialogue
+before mutation. Stale T38 trigger refusal and same-button valid retry remain.
+The recorded affected result is14 tests OK10.154s. PORT_ONLY only.
+
+Acceptance remains partial. The required stale L3_1 seed/text/session-input
+injection with exact pre/post equality was not exercised. The retained evidence
+does not contain the r2 plan's declared before/refusal/retry/arrival key sets,
+PID/argv/actions/streams or pre/post product/test/resource hash manifest.
+`person_count > 0` is not exact unrelated-population preservation. No actual
+L3_2 placed page was opened, and native receiver/hit-test/`WD_LoadArea`/arrival/
+actor landing remain unobserved.
+
+Canonical report body hashes for2407/2408 are20cdad5f.../67ced2b4...; current
+finish-body files hash7368045f.../ff1af885.... Canonical markers remain
+verbatim; the closure records current file hashes separately.
+
+Select RE-C396 r1/G2/N3, next2409, review by2411. Bind one source-backed
+current-area L3_2 person/dialogue/session-input producer, parameterize the
+existing placed-session caller without RL_5 bleed, and drive the installed
+Player through production movement/approach to one authored page/reply. Retain
+stale and missing-input pre-mutation refusal, exact preservation, valid retry,
+declared snapshots, process/action/stream provenance and pre/post source/resource
+hashes. If no supported L3_2 producer exists, record the refutation and request
+early review; never invent a save or borrow RL_5 state.
+
+No native game/DXWnd/Procmon launch, UAC wait, foreground activation, physical
+pointer, new save schema, generalized travel, native parity, P55/Vega/Konal,
+quest/Diary installation, commerce, combat or optimization is authorized. User
+help is not required. A future native T38 attempt remains separate and needs
+explicit operator confirmation of any actual trusted-tool UAC prompt.
+Optimization is UNMEASURED. G2/G4 and the whole project remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C395-r2.md`; closure:
+`reviews/archive/RE-C395/closure.json`; immutable final archives:
+`reviews/archive/RE-C395/task-plan-r2.md` and
+`reviews/archive/RE-C395/iteration-reports-r2.md`. Default verifies
+`reviews/transitions/RE-C395-to-RE-C396.json`, aligns STATE/NEXT and activates
+RE-C396, then dispatches and acknowledges one C395 reporter before begin2409.
+
+
+
+# 2026-11-28 — RE-C395 r1 reviewed; r2/G2/N1 final consumer acceptance
+
+Cycle baseline2406; review baseline2407. Canonical partial start/report2407 is
+preserved (cycle1/10). No failed, interrupted or unfinished start remains.
+RE-C395 stays open; r1 is superseded, not closed, and creates no reporter.
+
+R1 validates the exact T38 helper before mutation, installs its destination
+L3_2 scene/Player, resolves current-area heuristic approach seed/text or clears
+both, and publishes the installed state through `PORT_INSTALL_OBSERVER`.
+`run_port_only_approach` refuses before movement when no current context exists.
+The real-callback test observed L3_2, entry(24,154,7), non-null Player and actor
+coordinates; the recorded affected result is14 tests OK8.844s. PORT_ONLY only.
+
+The retained population assertion is `person_count > 0`, not exact pre/post
+population equality. Actor coordinates derive from the same handoff. No test
+yet drives ordinary movement/pan on the installed Player or a stale current-area
+gesture through the production widget. C393's stale-trigger refusal and helper
+return checks remain useful but do not replace those consumer observations.
+
+`open_placed_here` still reads `configured_area_save_inputs('RL_5')` and
+`placed_session_inputs('RL_5')` after L3_2 installation. R2 must bind that path
+to supported L3_2 inputs or refuse before session-input read, page publication,
+teleport or state delta. The remaining work is therefore not verifier-only.
+
+Select RE-C395 r2/G2/N1, next2408, review by2408. In one distinct background-safe
+mocked-mainloop child, invoke the real T38 button, retain stale refusal/same-button
+retry, directly observe installed scene/Player/entry, exercise ordinary movement
+and pan on that Player/current viewport, and drive destination approach/dialogue
+with current-area context or explicit no-mutation refusal. Inject stale L3_1
+seed/text/session input and prove no cross-area teleport/page/state delta. Retain
+declared snapshots, PID/argv/actions/streams and pre/post source/resource hashes.
+Close COMPLETED only for that installed consumer result; otherwise close PARTIAL
+at the first missing source predicate without manufacturing a third start.
+
+No native game/DXWnd/Procmon launch, UAC wait, foreground activation, physical
+pointer, new save schema, generalized travel, native parity, P55/Vega/Konal,
+quest/Diary installation, commerce, combat or optimization is authorized. User
+help is not required. Optimization is UNMEASURED. G2/G4 and the whole project
+remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C395-r1.md`; revision disposition:
+`reviews/archive/RE-C395/revision-r1-to-r2.json`; immutable r1 archives:
+`reviews/archive/RE-C395/task-plan-r1.md` and
+`reviews/archive/RE-C395/iteration-reports-r1.md`. Default verifies
+`reviews/transitions/RE-C395-r1-to-r2.json`, aligns STATE/NEXT and applies
+`revise`; no activate, REPORTS reset or reporter.
+
+
+
+# 2026-11-28 — RE-C394 final r2 CLOSED PARTIAL; RE-C395 r1/G2/N2 selected
+
+Cycle baseline2403; final review baseline2406. All three canonical partial
+starts/reports2404–2406 are preserved (final interval2405–2406,2/2; cycle3/10).
+No failed, interrupted or unfinished start remains. C394 is genuinely closed;
+one reporter is required after verified successor activation and before RE-C395
+begins. Its seven unused ceiling starts do not transfer.
+
+R1 is superseded, not separately closed. It corrected control/idle/slot3 ordering
+but introduced an invalid global historical `capture_verified` absence assertion.
+R2 replaced that with a fresh `automation.monitored_run.prepare()` manifest,
+run-local PML path and helper. The fresh run stopped at the actual trusted-tool
+UAC prerequisite before game launch, foreground or input. UAC was not bypassed.
+This is a user-only native prerequisite, not evidence that the T38 route is absent.
+
+Native receiver identity, mapped T38 hit-test, `WD_LoadArea`, L3_2 arrival and
+native actor landing remain unobserved. No native/port differential was possible.
+
+The exact PORT_ONLY helper still validates only
+`l3_1/tg_exit_L3_2.scr → l3_2/L3_2_e_L3_1`, asset38, trigger SHA1f8f2af1...,
+entry(24,154,7), strict-interior source point and non-blocked supported Player.
+`replay/input_play.py` assigns the returned scene/player only on success and now
+titles the supported Player honestly. The recorded affected result is15 tests
+OK6.546s.
+
+Acceptance remains partial. `tests/test_c393_viewer_handoff.py` captures the
+helper return and checks that object, not the production closure's `scene` or
+`player`; removing the production assignments would not fail it. Nonempty
+`scene.persons` is not an unrelated-population preservation comparison.
+Evidence2406 and the canonical report overstate direct production-consumer
+acceptance; both remain verbatim and are narrowed by the final review.
+
+Canonical report body hashes for2405/2406 are0bf7fb2b.../417c5ef5...; current
+finish-body files hasha1c2504a.../1d269874.... The archive preserves canonical
+markers and records current file hashes separately. C392/C394 spent separate
+starts on pre-launch ordering; R2 correctly collapsed setup into the native
+attempt. C393/C394 repeated helper-result-versus-production-closure verification.
+No further gate-only/blind native start or helper-only consumer acceptance is
+authorized. Optimization is UNMEASURED.
+
+Select RE-C395 r1/G2/N2, baseline/review baseline2406, next2407, review by2408.
+The installed T38 Player still has source-level L3_1 `port_only_seed`/text and
+generic RL_5 session inputs around destination actions. Bind L3_2 movement/pan
+and approach/dialogue context to the installed Player/current area, or refuse
+before mutation. In a distinct background-safe mocked-mainloop child, observe
+the real production scene/Player, exact entry, ordinary movement/pan,
+stale-context no-cross-area refusal and valid same-action retry. Retain complete
+declared snapshots and source/resource/process provenance. Close COMPLETED only
+for that intended-consumer result; otherwise close PARTIAL at the first missing
+source predicate without manufacturing a third start.
+
+No native game/DXWnd/Procmon launch, UAC wait, foreground activation, physical
+pointer, new save schema, generalized travel, native parity, P55/Vega/Konal,
+quest/Diary installation, commerce, combat or optimization is authorized. C395
+requires no user action. A future native T38 attempt still requires explicit
+operator confirmation of any actual trusted-tool UAC prompt. G2/G4 and the whole
+project remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C394-r2.md`; closure:
+`reviews/archive/RE-C394/closure.json`; immutable final archives:
+`reviews/archive/RE-C394/task-plan-r2.md` and
+`reviews/archive/RE-C394/iteration-reports-r2.md`. Default verifies
+`reviews/transitions/RE-C394-to-RE-C395.json`, aligns factual STATE/NEXT and
+applies `activate`, then dispatches and acknowledges one C394 reporter before
+begin2407.
+
+
+
+# 2026-11-28 — RE-C394 r1 reviewed; r2/N2 current-run capture
+
+Cycle baseline2403; review baseline2404. Canonical partial start/report2404 is
+preserved (cycle1/10). RE-C394 stays open; no failed, interrupted or unfinished
+start remains. R1 is superseded, not closed, and creates no reporter.
+
+R1 checks STOP/owner, operator-away idle and exact slot3 SHA before launch and
+correctly defers foreground until an owned target exists. The retained preflight
+records idle6021.297s, active OMP owner, no STOP, slot3 SHA b5aaab2d... and empty
+game-process inventories before/after. The recorded focused result is2 tests
+OK6.318s. No native launch, foreground change, pointer or input occurred.
+
+R1 then scans all direct-child runs for any historical `status:capture_verified`
+and asserts that list is empty. This is self-refuting. The supported
+`automation.monitored_run.continue_run` path creates `capture_verified` on the
+current fresh run after its active approved Procmon/PML preflight and before game
+launch; `automation.lifecycle.run` requires that same current-run manifest. A
+prior/global manifest is neither necessary nor sufficient. No direct-child run
+currently has that status, which is expected before a fresh monitored run and is
+not evidence that capture is unsafe or unavailable.
+
+Native receiver identity, T38 hit-test, WD_LoadArea, L3_2 arrival and native actor
+landing remain unobserved. C393's exact-edge helper and production scene/player
+wiring remain PORT_ONLY. Its viewer test observes labels rather than production
+player/session populations, and the visible NO ACTOR status remains stale.
+
+Select RE-C394 r2/G4/N2, next2405, review by2406. In2405 combine fresh current-run
+capture proof, owned slot3 launch, post-launch screenshot/content positive controls
+and one source/calibration-mapped native T38 attempt. Do not spend another start
+on gate setup alone. In2406 independently assert the production port Player,
+exact entry (24,154,7), unrelated-session preservation and refusal/retry, and
+correct visible actor status. Close COMPLETED only for native handoff plus accepted
+port differential; otherwise retain the port result and close PARTIAL at the first
+missing native predicate. No guessed coordinates, generalized travel/save,
+P55/Vega/Konal, quest/Diary installation, commerce or optimization. User help is
+not required unless an actual trusted-tool UAC prompt appears.
+
+Review:`reviews/review-RE-C394-r1.md`; revision disposition:
+`reviews/archive/RE-C394/revision-r1-to-r2.json`; immutable r1 archives:
+`reviews/archive/RE-C394/task-plan-r1.md` and
+`reviews/archive/RE-C394/iteration-reports-r1.md`. Default verifies
+`reviews/transitions/RE-C394-r1-to-r2.json`, aligns STATE/NEXT and applies
+`revise`; no activate, REPORTS reset or reporter.
+
+
+
+# 2026-11-28 — RE-C393 final r1 CLOSED PARTIAL; RE-C394 r1/G4/N3 selected
+
+Cycle baseline/review baseline2401. Both canonical partial starts/reports
+2402–2403 are preserved (final interval2402–2403,2/2; cycle2/10). No failed,
+interrupted or unfinished start remains. C393 is genuinely closed; one reporter
+is required after verified successor activation and before RE-C394 begins. Its
+eight unused ceiling starts do not transfer.
+
+R1 added `replay.travel.exact_t38_handoff` for only
+`l3_1/tg_exit_L3_2.scr/l3_2/L3_2_e_L3_1`. It validates the exact edge, unique
+T38 resource/asset38/trigger SHA1f8f2af1..., strict-interior active point,
+destination entry (24,154,7) and non-blocked supported Player before caller
+mutation. `replay/input_play.py:4525-4622` installs the returned scene/player
+only after success; other edges remain resource-only with `player=None`.
+
+R2's production Tk test invokes the real button under a mocked mainloop. It
+observes a stale-trigger refusal label and then the same button's accepted
+`L3_2_e_L3_1 (24,154)`, direction7 label. The recorded focused command covers
+14 tests and passed6.325s. No native launch, debugger, foreground change,
+physical pointer or capture occurred.
+
+Acceptance remains partial: the viewer verifier checks labels, not the
+production closure's scene/player or unrelated session populations. Removing
+the player assignment would not fail it. The finish report says a non-null
+Player was retained and the source wiring supports it, but direct consumer
+actor-state and preservation evidence is absent. The visible title remains
+`[PORT_ONLY ENTRY RECORD; NO ACTOR]`, and the status still says player actor
+creation/repositioning is not simulated; both are stale after this change.
+
+The helper's runtime stale check is narrower than the full TDSC row: it checks
+asset index, unique resource/origin geometry and trigger hash, while the static
+C392 test pins `(5,38,2343,490,17,L3_1_T38_transfer)`. Canonical report body
+hashes `036259cf...` and `c47c558d...` do not match current finish-body files
+`6460c30e...` and `939c06c6...`; the archive preserves the report markers
+verbatim and records current file hashes separately. No run manifest retains
+the button-state observations.
+
+Evidence2402 SHA dedfc672..., evidence2403 SHA0b762bfb..., exact-edge test
+SHA989a0b10..., viewer test SHA275af93d..., travel reader SHA7013d325... and
+viewer caller SHAeffe6f89... were inspected. Assignment context: HEAD
+aaddb0cbaf; validator failures0 over2732 files. This review ran no test, build,
+game, debugger, input or capture. All added behavior is PORT_ONLY; optimization
+UNMEASURED. No native/captured/graphical parity, physical pointer, screenshot,
+generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce,
+equipment/combat or whole-game completion is claimed.
+
+Select RE-C394 r1/G4/N3, baseline/review baseline2403, next2404, review by2406.
+Correct the native preflight order, authenticate owned disposable slot3 L3_1,
+observe one source/calibration-mapped T38 hit-test and WD_LoadArea handoff with
+L3_2 arrival/native actor landing, then compare C393's exact-edge port consumer.
+Directly assert the production player/session state and correct the stale
+visible actor status. If mapping or receiver semantics are unavailable, stop at
+the first missing predicate and close partial; never blind-click. No guessed
+screen coordinates, new save schema, generalized travel, native parity beyond
+this edge, P55/Vega/Konal, quest/Diary installation, commerce or optimization.
+User assistance is not required.
+
+Review:`reviews/review-RE-C393-r1.md`; closure:
+`reviews/archive/RE-C393/closure.json`; final archives:
+`reviews/archive/RE-C393/task-plan-r1.md`,
+`reviews/archive/RE-C393/iteration-reports-r1.md`. Default verifies
+`reviews/transitions/RE-C393-to-RE-C394.json`, aligns STATE and activates the
+successor, then dispatches and acknowledges one C393 reporter using
+`reviews/archive/RE-C393/reporter-inputs.json` before begin2404.
+
+
+
+# 2026-11-28 — RE-C392 final r2 CLOSED PARTIAL; RE-C393 r1/G4/N2 selected
+
+Cycle baseline2399; final review baseline2400. Both canonical partial
+starts/reports2400–2401 are preserved (final interval2401,1/2; cycle2/10).
+No failed, interrupted or unfinished start remains. C392 is genuinely closed;
+one reporter is required after verified successor activation and before
+RE-C393 begins. Its eight unused ceiling starts do not transfer.
+
+R1 pinned the exact packaged join tg_exit_L3_2.scr →
+L3_1_T38_transfer → TDSC (5,38,2343,490,17), rectangle [2343,490,88,88],
+4159 active strict-interior pixels and trigger_38.csx SHA1f8f2af1.... The
+static Client bridge remains retained prior evidence, not a live object.
+Production replay/input_play.py:4525-4543 still performs only a resource-level
+l3_2 scene switch and sets player=None; tests/test_travel.py observes the
+destination scene/entry/lightmap, not an actor handoff.
+
+R2/2401 rechecked owner pid7936, no STOP, operator idle3866s and slot3
+base/work SHA b5aaab2d.... No owned in-tree GoldenLand target was foreground,
+so no launch, foreground change, pointer movement, input or capture occurred.
+Live receiver identity, T38 activation, L3_2 arrival and actor landing remain
+unobserved. The port arm did not start.
+
+The r2 gate-order correction was not implemented. Evidence2401 and
+tests/test_c392_t38_receiver.py:56-63 still require an owned target to be
+foreground before launch, although target identity/foreground are post-launch
+predicates. This repeated local harness defect is not native-route absence and
+does not require user assistance. R1 recorded one focused test OK0.491s; r2 was
+a gate probe only. Evidence2400 SHA23b2a019..., evidence2401 SHA0042d8c1...,
+finish2400 SHA1ab41d05..., finish2401 SHA7a627706..., receiver test
+SHA c84fd054... and viewer caller SHA9e68efe5... were inspected. Assignment
+context: HEAD921f18021b; validator failures0 over2730 files. This review ran
+no test, build, game, debugger, input or capture. No product code or gameplay
+was added. All retained behavior is PORT_ONLY/static; optimization UNMEASURED.
+No native/captured/graphical parity, physical pointer, screenshot,
+actor-retaining port transition, generalized travel/save, installed quest/Diary,
+P55/Vega/Konal, commerce, equipment/combat or whole-game completion is claimed.
+
+Select RE-C393 r1/G4/N2, baseline/review baseline2401, next2402, review by2403.
+Integrate and verify only the exact PORT_ONLY
+l3_1/tg_exit_L3_2.scr/l3_2/L3_2_e_L3_1 consumer. Use a deterministic active
+point from the packaged trigger mask, resolve L3_2_e_L3_1 (24,154,7), publish
+a non-null supported Player through the existing port entry conversion and
+preserve unrelated session state. Wrong edge, unknown trigger, stale target
+and unavailable/blocked entry must refuse before mutation; observe one
+same-receiver valid retry through the real viewer caller. Native T38 parity
+remains parked; no native launch/input/capture, guessed screen mapping,
+generalized travel, new save schema, P55/Vega/Konal, quest/Diary installation,
+commerce or optimization. User assistance is not required.
+
+Review:`reviews/review-RE-C392-r2.md`; closure:
+`reviews/archive/RE-C392/closure.json`; final archives:
+`reviews/archive/RE-C392/task-plan-r2.md`,
+`reviews/archive/RE-C392/iteration-reports-r2.md`. Default verifies
+`reviews/transitions/RE-C392-to-RE-C393.json`, aligns STATE and activates the
+successor, then dispatches and acknowledges one C392 reporter using
+`reviews/archive/RE-C392/reporter-inputs.json` before begin2402.
+
+
+# 2026-11-28 — RE-C392 r1 reviewed; r2/N2 native-plus-port
+
+RE-C392 stays open at cycle1/10. Canonical partial start/report2400 remains
+preserved; baseline2399, review baseline2400, next2401, review by2402. R1 is
+superseded, not closed. No reporter, REPORTS reset, closure or cycle rename.
+
+R1 verified the exact packaged join tg_exit_L3_2.scr →
+L3_1_T38_transfer → TDSC (5,38,2343,490,17), rectangle [2343,490,88,88],
+4159 active strict-interior pixels and trigger_38.csx SHA1f8f2af1.... The
+existing port control still performs only a resource-level l3_2 scene switch
+and sets player=None. No actor retention or native handoff exists.
+
+The static Client bridge remains retained prior evidence. The current test
+does not decode/assert its service slots or geometry/activation consumers;
+CLIENT_SHA names the evidence JSON hash, not the Client binary. Evidence2400's
+receiver wording is narrowed accordingly. The native probe recorded idle
+3949.219s and foreground pid8880, with no launch, foregrounding, pointer or
+input. Its nonzero-HWND/PID predicate does not establish target image identity.
+This is a zero-effect local gate-order defect, not native-route absence.
+
+Recorded focused result: one test OK0.491s. Evidence2400 SHA23b2a019..., finish
+body SHA1ab41d05..., test SHAc84fd054..., receiver manifest SHA695fc16f...
+and prior Client evidence SHAe4574694... were inspected. Assignment context:
+HEAD25860c1f08; validator failures0 over2729 files. This review ran no test,
+build, game, debugger, input or capture. All current behavior is PORT_ONLY;
+optimization UNMEASURED. No native/captured/graphical parity, physical pointer,
+screenshot, generalized travel/save, installed quest/Diary, P55/Vega/Konal,
+commerce or whole-game completion is claimed.
+
+Select RE-C392 r2/G4/N2 with the same native-plus-port acceptance. Start2401
+corrects the native sequence: away/idle/STOP/owner gates, owned slot3 launch,
+target image/foreground/screenshot gates, read-only receiver identity and one
+state-gated gesture. A refusal records the exact predicate and does not block
+the background port arm. Start2402 integrates only the exact source-backed
+l3_1/tg_exit_L3_2.scr/l3_2/L3_2_e_L3_1 tuple with explicit PORT_ONLY active-point
+semantics, actor retention and wrong/unknown/stale refusals. Close COMPLETED
+only if both native arrival and port acceptance are observed; otherwise close
+PARTIAL at the native predicate. No guessed screen mapping, generalized travel,
+new save schema, P55/Vega/Konal, quest/Diary installation, commerce or
+optimization. User assistance is not required.
+
+Review:`reviews/review-RE-C392-r1.md`; superseded plan/reports:
+`reviews/archive/RE-C392/task-plan-r1.md`,
+`reviews/archive/RE-C392/iteration-reports-r1.md`. Default verifies
+`reviews/transitions/RE-C392-r1-to-r2.json`, aligns STATE/NEXT and applies
+`revise`; no closed-cycle activation or reporter.
+
+
+# 2026-11-28 — RE-C391 final r1 CLOSED PARTIAL; RE-C392 r1/G4/N3 selected
+
+Cycle baseline/review baseline2398. The single canonical partial start/report
+2399 is preserved (final interval2399,1/3; cycle1/10). No failed, interrupted or
+unfinished start remains. C391 is genuinely closed; one reporter is required
+after verified successor activation and before RE-C392 begins. Its nine unused
+ceiling starts do not transfer.
+
+R1 pinned P252 member SHA bfad9ce0... and literal nodes14532 [208,1140] /
+13113 [230,1148]. A distinct ordinary paid2 child PID9112 reached14532 through
+authored play, refused wrong ordinal99 with parsed state equality, then executed
+13113. The reply closed without a page and changed no committed, owner, ledger,
+request, script-owner, party or Diary population. Normal close metadata and
+person identity retired. Final manifest SHA27c2f09c... retains actual gameplay
+argv, commands, three inspections and stream hashes; paid2 SHA81e689c3... remained
+unchanged. One focused test OK4.931s; no product code changed.
+
+Evidence2399's exact-graph wording is narrowed: the retained test does not
+serialize the successor edge or pre/post product-source/resource hash pairs.
+The member/literal pins and ordinary execution remain valid within that scope.
+The plan explicitly required partial closure for a no-op consequence; another
+start would manufacture work. Assignment-reported context: HEADd048b2fbbb;
+validator failures0 over2728 files. This review ran no test, build, game,
+debugger, input or capture. All behavior is PORT_ONLY; optimization UNMEASURED.
+No pass/audience, native/captured/graphical parity, physical pointer, screenshot,
+generalized travel/save, installed quest/Diary, P55/Vega/Konal, commerce,
+equipment/combat or whole-game completion is claimed.
+
+Select RE-C392 r1/G4/N3, baseline/review baseline2399, next2400, review by2402.
+Configured slot3 is a supported L3_1 native fixture. The exact packaged edge
+tg_exit_L3_2.scr joins uniquely to L3_1_T38_transfer, TDSC ordinal29/36 and
+trigger_38.csx SHA1f8f2af1...; the port currently has only a resource-level
+scene switch. Bind the live receiver/hit-test and WD_LoadArea handoff, execute
+one gated native transition with exact L3_2_e_L3_1 (24,154,7) and actor state,
+then consume only that proven edge in the existing consumer. No guessed screen
+mapping, generalized travel, new save schema, P55/Vega/Konal, quest/Diary
+installation, commerce or optimization. User assistance is not required.
+
+Review:`reviews/review-RE-C391-r1.md`; closure:
+`reviews/archive/RE-C391/closure.json`; final archives:
+`reviews/archive/RE-C391/task-plan-r1.md`,
+`reviews/archive/RE-C391/iteration-reports-r1.md`. Default verifies
+`reviews/transitions/RE-C391-to-RE-C392.json`, aligns STATE and activates the
+successor, then dispatches and acknowledges one C391 reporter using
+`reviews/archive/RE-C391/reporter-inputs.json` before begin2400.
+
+
 # 2026-11-28 — RE-C390 final r2 CLOSED PARTIAL; RE-C391 r1/G4/N3 selected
 
 Cycle baseline2395; final review baseline2397. All three canonical partial
