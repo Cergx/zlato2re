@@ -354,6 +354,16 @@ class TestC395DestinationContext(unittest.TestCase):
                 'identity'], pinned)
             case.assertEqual(state_projection(), held_continuity)
             case.assertIn('l3_3', root.title().casefold())
+            calls_after_close = list(handler_calls)
+            result_after_close = controls['state'].get('placed_reply_result')
+            state_after_close = state_projection()
+            press_key(root, 'p')
+            case.assertEqual(len(handler_calls), len(calls_after_close))
+            case.assertIs(controls['state'].get('placed_reply_result'),
+                          result_after_close)
+            case.assertEqual(state_projection(), state_after_close)
+            case.assertEqual(
+                controls['state']['placed_view']['reply_keys'][0], 4649)
             status = str(controls['state'].get('travel_status') or '')
             case.assertIn('tg_exit_l3_3.scr', status.casefold())
             artifact_holder.append({
