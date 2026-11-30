@@ -1,0 +1,11 @@
+{
+  "iteration": 2574,
+  "cycle_id": "RE-C451",
+  "recorded_utc": "2026-11-30T15:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2574},
+  "status": "C451_JOINED_INVENTORY_LIFECYCLE_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Joined inventory consumer and held lifecycle child with distinct fresh inventory child: exact schema26 restored page-free; one ownership Toplevel with money995/sword532x2/P543 MON5; selector refusal/retry; altered-branch Load preserved view/state/files and valid retry restored same Toplevel; fresh child repeated exact rows/detail with zero choose calls and unchanged document bytes. Focused method OK11.055s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C451_OUT=runs/iteration2574-c451 unittest focused method 1 OK11.055s; artifact runs/iteration2574-c451/manifest.json.",
+  "limits": ["PORT_ONLY mocked mainloop; no physical pointer/screenshot/native parity or whole-game completion."]
+}
