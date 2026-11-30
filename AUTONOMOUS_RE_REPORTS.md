@@ -17,3 +17,5 @@ runner copies stale ordinary C405 and CLI C413 manifests.
 Default verifies `reviews/transitions/RE-C420-to-RE-C421.json`, aligns
 STATE/NEXT, activates RE-C421, then dispatches and acknowledges one RE-C420
 reporter before begin2474.
+
+<!-- re-start {"iteration": 2597, "iteration_id": "Iteration2597", "cycle_id": "RE-C459", "started_utc": "2026-11-30T16:55:00.000000+00:00"} -->

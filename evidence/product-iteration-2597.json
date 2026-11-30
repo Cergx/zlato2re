@@ -1,0 +1,75 @@
+{
+  "iteration": 2597,
+  "cycle_id": "RE-C459",
+  "revision": 4,
+  "state_integrity": {
+    "recorded_at_iteration": 2597
+  },
+  "recorded_utc": "2026-11-30T18:25:00Z",
+  "outcome": "partial",
+  "observation": "Fail-closed physical driver: required session pin and operator-away idle120s before Tk; no SetForegroundWindow; owned-window handoffs are gated (root before panel lift, panel before inventory lift, inventory before panel return). Negative gate probe delivered 0 input and incremented refused1; the admitted run delivered 172 effects. Held Inventory survived through bad Load, valid Load and Save As (no close action). Entry readbacks exactly bad/valid/save paths. Save 4398 bytes SHA c1c67b...066e. CLI and fresh graphical readers accepted identical bytes (handler.calls=0, no-regrant). Wrong session pin refused before Tk.",
+  "artifacts": {
+    "runs/iteration2597-c459/physical.json": "e0f5954f8baf853c06f01016d9ef9bc54fc667a2f0025a02bd42c754e9a7321f",
+    "runs/iteration2597-c459/physical-saved.journey": "c1c67b5225a6867d7d97b07082d362bbe1cce90c56bc0b99dca853e4e52c066e",
+    "runs/iteration2597-c459/restored.png": "60591e6a0cd533fed4436a499301e68a51c5215c0a48cc8f75899a6520280194",
+    "runs/iteration2597-c459/refused.png": "525e0ee9368eb296533ec8e52232751ceacc2cebbddb77496e51569fdd73c035",
+    "runs/iteration2597-c459/retried.png": "ac45571d840f4ebeea2f8ee8e73a00f023707f06cd17ca19d6c259a20e2c05a2",
+    "runs/iteration2597-c459/saved.png": "de832b6f75d79ca7f64684e65af84449600381bbadfa332a289ba1657770a50f",
+    "runs/iteration2597-c459/cli-reader.out": "395fceb807831ee80f1e9091f3b74377ad66c3c83ae4c49f0458755fb90e20a3",
+    "runs/iteration2597-c459/cli-reader.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2597-c459/fresh/reward-fresh.json": "80588955e212bd909b9a08f35170e5780aeecc900045ba2a7e347e1ade0ef8e9",
+    "runs/iteration2597-c459/fresh/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2597-c459/fresh/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2597-c459/fresh/earned-schema26.journey": "c1c67b5225a6867d7d97b07082d362bbe1cce90c56bc0b99dca853e4e52c066e",
+    "runs/iteration2597-c459/wrong-pin.stderr": "433429b4b6b87e5419724095a37e7c78d1e2d81d23922dac5e39f6a311349569"
+  },
+  "physical": {
+    "result": "admitted",
+    "effects": {
+      "delivered": 172,
+      "refused": 1
+    },
+    "events": [
+      "effect-negative",
+      "restored",
+      "inventory",
+      "typed-bad",
+      "refused",
+      "typed-valid",
+      "retried",
+      "choices",
+      "typed-save",
+      "saved"
+    ],
+    "typed_bad": "runs/iteration2592-c458/branch7634/bad-terminal.journey",
+    "typed_valid": "runs/iteration2592-c458/branch7634/saved-as-terminal.journey",
+    "typed_save": "runs/iteration2597-c459/physical-saved.journey",
+    "refused_status": "Journey load refused: post-8390 terminal boundary does not match its reward branch",
+    "retried_status": "Journey loaded from runs/iteration2592-c458/branch7634/saved-as-terminal.journey",
+    "saved_status": "Journey saved 4398 bytes to runs/iteration2597-c459/physical-saved.journey"
+  },
+  "fresh_graphical": {
+    "handler_calls": 0,
+    "events": [
+      "restored",
+      "inventory",
+      "no-regrant"
+    ],
+    "saved_sha256": "c1c67b5225a6867d7d97b07082d362bbe1cce90c56bc0b99dca853e4e52c066e"
+  },
+  "cli": {
+    "exit": 0,
+    "startup_admission": true,
+    "post_8390_checkpoint_info_refused": true
+  },
+  "session_pin_refusal": {
+    "expected": "wrong-session",
+    "refused_before_tk": true,
+    "stderr_sha256": "433429b4b6b87e5419724095a37e7c78d1e2d81d23922dac5e39f6a311349569"
+  },
+  "limits": [
+    "Physical Commander7644 reopen/no-regrant not performed.",
+    "CLI proves startup admission only; checkpoint-info intentionally refuses post_8390.",
+    "Fresh graphical reader is the existing background-safe mocked-mainloop consumer over identical bytes."
+  ]
+}

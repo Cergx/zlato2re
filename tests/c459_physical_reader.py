@@ -29,16 +29,32 @@ user32 = ctypes.WinDLL('user32', use_last_error=True)
 kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
 kernel32.GetTickCount.restype = W.DWORD
 
-STATE = {'baseline': 0, 'events': [], 'shots': [], 'actions': []}
+STATE = {'baseline': 0, 'events': [], 'shots': [], 'actions': [],
+         'effects': {'delivered': 0, 'refused': 0}}
 
 
 def gate(hwnd, what):
-    require_foreground(int(hwnd), os.getpid(), what=what, user32=user32)
-    require_no_new_input(STATE['baseline'], what=what, user32=user32)
+    try:
+        require_foreground(int(hwnd), os.getpid(), what=what, user32=user32)
+        require_no_new_input(STATE['baseline'], what=what, user32=user32)
+    except Exception:
+        STATE['effects']['refused'] += 1
+        raise
+    return True
+
+
+def require_operator_away(minimum_ms=120000, what='physical run preflight'):
+    tick = last_input_tick(user32=user32)
+    idle = (int(kernel32.GetTickCount()) - int(tick)) & 0xFFFFFFFF
+    if idle < minimum_ms:
+        raise RuntimeError('%s: operator activity latched (idle %.1fs)'
+                           % (what, idle / 1000.0))
+    return idle
 
 
 def mark_input():
     STATE['baseline'] = last_input_tick(user32=user32)
+    STATE['effects']['delivered'] += 1
 
 
 def hwnd_of(widget):
@@ -141,19 +157,32 @@ def snapshot(session, panel, out_dir, label, document, bad):
 def main():
     document, bad, out_dir, output = sys.argv[1:5]
     os.makedirs(out_dir, exist_ok=True)
-    require_control_ready(read_control_state(ROOT), environment='OMP')
+    expected_session = os.environ.get('ZLATO2RE_EXPECT_SESSION')
+    if not expected_session:
+        raise RuntimeError('ZLATO2RE_EXPECT_SESSION is required')
+    require_control_ready(read_control_state(ROOT), environment='OMP',
+                          session=expected_session)
     STATE['baseline'] = last_input_tick(user32=user32)
-    time.sleep(2)
-    require_no_new_input(STATE['baseline'], what='physical run start',
-                         user32=user32)
+    require_operator_away(what='physical run preflight')
 
     def fake_mainloop(root, *args, **kwargs):
         def drive():
             try:
+                before = dict(STATE['effects'])
+                try:
+                    gate(0, 'negative effect probe')
+                except Exception:
+                    pass
+                if STATE['effects']['delivered'] != before['delivered']:
+                    raise RuntimeError('refused effect delivered input')
+                STATE['events'].append({
+                    'label': 'effect-negative',
+                    'delivered': STATE['effects']['delivered'],
+                    'refused': STATE['effects']['refused']})
                 launcher = find_text(root, 'Open earned post-8390 reward journey')
                 if launcher is None:
                     raise RuntimeError('earned post-8390 launcher not found')
-                user32.SetForegroundWindow(hwnd_of(root))
+                gate(hwnd_of(root), 'root foreground before launcher')
                 pointer_click(launcher, 'launcher')
                 root.update()
                 tops = [w for w in root.winfo_children()
@@ -161,6 +190,7 @@ def main():
                 if len(tops) != 1:
                     raise RuntimeError('expected one Journey Toplevel')
                 panel = tops[0]
+                gate(hwnd_of(root), 'root foreground before panel handoff')
                 panel.lift()
                 panel.focus_force()
                 root.update()
@@ -172,6 +202,11 @@ def main():
                 root.update()
                 child = [w for w in widgets_all(root)
                          if w.winfo_class() == 'Toplevel' and w is not panel][0]
+                gate(hwnd_of(panel), 'panel foreground before inventory handoff')
+                child.lift()
+                child.focus_force()
+                root.update()
+                gate(hwnd_of(child), 'inventory child foreground')
                 listing = [w for w in widgets_all(child)
                            if w.winfo_class() == 'Listbox'][0]
                 rows = list(listing.get(0, 'end'))
@@ -179,12 +214,12 @@ def main():
                             '2. Качественный стальной меч  x2']:
                     raise RuntimeError('unexpected inventory rows: %r' % rows)
                 STATE['events'].append({'label': 'inventory', 'rows': rows})
-                child.lift()
-                child.focus_force()
+                panel.lift()
+                panel.focus_force()
                 root.update()
-                gate(hwnd_of(child), 'inventory child foreground')
-                pointer_click(find_text(child, 'Close inventory'), 'close inventory')
-                root.update()
+                gate(hwnd_of(panel), 'panel foreground with held inventory')
+                if not child.winfo_exists():
+                    raise RuntimeError('held inventory child disappeared')
 
                 entry = [w for w in widgets_all(panel)
                          if w.winfo_class() == 'Entry'
@@ -201,6 +236,8 @@ def main():
                 snapshot(session, panel, out_dir, 'refused', document, bad)
 
                 type_path(entry, document, 'valid path')
+                STATE['events'].append({'label': 'typed-valid',
+                                        'entry': entry.get()})
                 pointer_click(find_text(panel, 'Load journey'), 'valid load')
                 root.update()
                 if 'Journey loaded from' not in panel.journey_status.cget('text'):
@@ -213,11 +250,17 @@ def main():
                               if w.winfo_class() == 'Button']})
 
                 type_path(entry, output, 'save path')
+                STATE['events'].append({'label': 'typed-save',
+                                        'entry': entry.get()})
                 pointer_click(find_text(panel, 'Save journey'), 'visible save')
                 root.update()
                 if 'Journey saved' not in panel.journey_status.cget('text'):
                     raise RuntimeError('visible Save As refused')
                 snapshot(session, panel, out_dir, 'saved', document, bad)
+                if STATE['effects']['delivered'] <= 0:
+                    raise RuntimeError('admitted without delivered effects')
+                if not child.winfo_exists():
+                    raise RuntimeError('held inventory was lost after save')
                 STATE['result'] = 'admitted'
             except Exception as exc:
                 STATE['result'] = 'refused: %s' % exc
@@ -246,7 +289,7 @@ def main():
               'argv': sys.argv, 'cwd': os.getcwd(),
               'result': STATE.get('result', 'unfinished'),
               'events': STATE['events'], 'actions': STATE['actions'],
-              'shots': STATE['shots']}
+              'shots': STATE['shots'], 'effects': STATE['effects']}
     with open(os.path.join(out_dir, 'physical.json'), 'w',
               encoding='utf-8') as stream:
         json.dump(result, stream, ensure_ascii=False, indent=2)
