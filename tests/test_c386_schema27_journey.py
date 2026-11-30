@@ -1508,6 +1508,104 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
 
     @unittest.skipUnless(GATE, 'C455 requires ZLATO2RE_TK_UI=1')
+    def test_c455_independent_graphical_and_cli_readers(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C455_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2583-c455')))
+        os.makedirs(out_dir, exist_ok=True)
+        jobs = []
+        for label, writer_dir, fresh_mode, fresh_file in (
+                ('branch7634', 'runs/iteration2582-c455/branch7634',
+                 'reward-fresh', 'earned-schema26.journey'),
+                ('branch7635', 'runs/iteration2582-c455/branch7635',
+                 'branch7635-fresh', 'earned-schema26-branch7635.journey')):
+            saved = os.path.join(ROOT, writer_dir, 'saved-as-schema26.journey')
+            child_dir = os.path.join(out_dir, label)
+            os.makedirs(child_dir, exist_ok=True)
+            shutil.copyfile(saved, os.path.join(child_dir, fresh_file))
+            env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                       ZLATO2RE_JOURNEY_AUDIO='0')
+            graphical = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', fresh_mode, child_dir], cwd=ROOT, env=env,
+                capture_output=True, timeout=600)
+            with open(os.path.join(child_dir, 'graphical.stdout.log'),
+                      'wb') as s:
+                s.write(graphical.stdout)
+            with open(os.path.join(child_dir, 'graphical.stderr.log'),
+                      'wb') as s:
+                s.write(graphical.stderr)
+            self.assertEqual(graphical.returncode, 0,
+                             graphical.stderr[-2000:].decode('utf-8', 'replace'))
+            fresh_name = ('reward-fresh.json' if fresh_mode == 'reward-fresh'
+                          else 'branch7635-fresh.json')
+            with open(os.path.join(child_dir, fresh_name),
+                      encoding='utf-8') as stream:
+                fresh = json.load(stream)
+            self.assertEqual(fresh['handler']['calls'], 0)
+            self.assertIn('no-regrant',
+                          [name for name, *_ in fresh['events']])
+            cli = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+                 '--resume-checkpoint', saved], cwd=ROOT,
+                input='inspect\nopen\ninspect\nquit\n',
+                capture_output=True, text=True, timeout=300)
+            self.assertEqual(cli.returncode, 0, cli.stderr)
+            self.assertNotIn('Refused:', cli.stdout)
+            rows = [json.loads(line[line.index('{"identity"'):])
+                    for line in cli.stdout.splitlines()
+                    if '{"identity"' in line]
+            self.assertEqual(len(rows), 2)
+            for row in rows:
+                self.assertEqual(sorted((item['item_reference'],
+                                         item['amount'])
+                                        for item in row['current_owner']['items']),
+                                 [(532, 2), (812, 995)])
+                with open(saved, 'rb') as stream:
+                    written = json.load(stream)
+                self.assertEqual(row['committed_overrides'],
+                                 written['committed'])
+                self.assertEqual(row['quest_requests'], written['requests'])
+                self.assertEqual((row['walker']['x'], row['walker']['y']),
+                                 (written['walker']['x'],
+                                  written['walker']['y']))
+            before_sha = sha(saved)
+            wrong = os.path.join(ROOT, (
+                'runs/iteration2578-c453/earned-schema26-branch7635.journey'
+                if label == 'branch7634' else
+                'runs/iteration2571-c450/earned-schema26.journey'))
+            held = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+                 '--resume-checkpoint', saved], cwd=ROOT,
+                input='\n'.join(['inspect', 'load ' + wrong, 'inspect',
+                                 'load ' + saved, 'inspect', 'quit']) + '\n',
+                capture_output=True, text=True, timeout=300)
+            self.assertEqual(held.returncode, 0, held.stderr)
+            self.assertIn('post-8390 branch', held.stdout)
+            held_rows = [json.loads(line[line.index('{"identity"'):])
+                         for line in held.stdout.splitlines()
+                         if '{"identity"' in line]
+            self.assertEqual(len(held_rows), 3)
+            self.assertEqual(held_rows[1]['current_owner'],
+                             held_rows[0]['current_owner'])
+            self.assertEqual(held_rows[2]['current_owner'],
+                             held_rows[0]['current_owner'])
+            self.assertEqual(sha(saved), before_sha)
+            jobs.append({'label': label,
+                         'saved_sha256': sha(saved),
+                         'graphical_pid': fresh['pid'],
+                         'graphical_events': [name for name, *_ in
+                                              fresh['events']],
+                         'cli_rows': len(rows),
+                         'cli_stdout_sha256': hashlib.sha256(
+                             cli.stdout.encode('utf-8')).hexdigest()})
+        self.assertNotEqual(jobs[0]['saved_sha256'], jobs[1]['saved_sha256'])
+        manifest = {'pid': os.getpid(), 'jobs': jobs}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
+    @unittest.skipUnless(GATE, 'C455 requires ZLATO2RE_TK_UI=1')
     def test_c455_visible_save_as_after_restart_both_branches(self):
         out_dir = os.path.abspath(os.environ.get(
             'ZLATO2RE_C455_OUT',

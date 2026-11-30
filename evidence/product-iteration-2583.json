@@ -1,0 +1,11 @@
+{
+  "iteration": 2583,
+  "cycle_id": "RE-C455",
+  "recorded_utc": "2026-11-30T23:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2583},
+  "status": "C455_JOINED_INDEPENDENT_READERS_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Newly saved strict schema26 documents for both branches were consumed by distinct graphical children (zero choose, no-regrant) and independent CLI children: exact owner, committed map, ordered requests and walker from the written documents; wrong-document Load refused in the same CLI child with unchanged owner and document bytes, valid retry restored. Focused OK20.753s; C455+C454 2 OK55.100s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C455_OUT=runs/iteration2583-c455 unittest focused 1 OK20.753s; shared 2 OK55.100s; validate_evidence failures:0.",
+  "limits": ["Deterministic Save As bytes equal inputs; no native/captured parity or whole-game completion."]
+}
