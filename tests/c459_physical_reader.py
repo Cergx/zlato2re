@@ -1,0 +1,211 @@
+"""C459: real gated Win32 pointer/key input for the post-terminal Tk consumer."""
+import ctypes
+import ctypes.wintypes as W
+import hashlib
+import json
+import os
+import sys
+import time
+import tkinter
+
+from PIL import ImageGrab
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for path in (ROOT, os.path.join(ROOT, 'replay')):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+from automation.control_state import read_control_state, require_control_ready
+from automation.host_paths import resolve_host_path
+from automation.input_gate import (last_input_tick, require_foreground,
+                                   require_no_new_input)
+import input_play
+
+user32 = ctypes.WinDLL('user32', use_last_error=True)
+kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
+kernel32.GetTickCount.restype = W.DWORD
+
+STATE = {'baseline': 0, 'events': [], 'shots': [], 'actions': []}
+
+
+def gate(hwnd, what):
+    require_foreground(int(hwnd), os.getpid(), what=what, user32=user32)
+    require_no_new_input(STATE['baseline'], what=what, user32=user32)
+
+
+def mark_input():
+    STATE['baseline'] = last_input_tick(user32=user32)
+
+
+def hwnd_of(widget):
+    return user32.GetAncestor(int(widget.winfo_id()), 2)
+
+
+def find_text(widget, text):
+    for child in widget.winfo_children():
+        try:
+            if text in child.cget('text'):
+                return child
+        except (tkinter.TclError, TypeError):
+            pass
+        found = find_text(child, text)
+        if found is not None:
+            return found
+    return None
+
+
+def pointer_click(widget, what):
+    widget.update_idletasks()
+    widget.update()
+    x = widget.winfo_rootx() + widget.winfo_width() // 2
+    y = widget.winfo_rooty() + widget.winfo_height() // 2
+    hit = widget.winfo_containing(x, y)
+    if hit is None or not (str(hit) == str(widget)
+                           or str(hit).startswith(str(widget) + '.')):
+        raise RuntimeError('%s: widget-centred point resolves to %r' % (what, hit))
+    hwnd = hwnd_of(widget)
+    gate(hwnd, what)
+    user32.SetCursorPos(x, y)
+    user32.mouse_event(0x0002, 0, 0, 0, 0)
+    user32.mouse_event(0x0004, 0, 0, 0, 0)
+    mark_input()
+    STATE['actions'].append(['pointer', what, [x, y]])
+
+
+def type_path(widget, text, what):
+    widget.update()
+    pointer_click(widget, what + ' focus')
+    hwnd = hwnd_of(widget)
+    for char in text:
+        gate(hwnd, what)
+        vk = user32.VkKeyScanW(ord(char))
+        code = vk & 0xFF
+        shift = bool((vk >> 8) & 1)
+        if shift:
+            user32.keybd_event(0x10, 0, 0, 0)
+        user32.keybd_event(code, 0, 0, 0)
+        user32.keybd_event(code, 0, 2, 0)
+        if shift:
+            user32.keybd_event(0x10, 0, 2, 0)
+        mark_input()
+    STATE['actions'].append(['type', what, text])
+
+
+def sha(path):
+    with open(path, 'rb') as stream:
+        return hashlib.sha256(stream.read()).hexdigest()
+
+
+def snapshot(session, panel, out_dir, label, document, bad):
+    import io
+    buf = io.StringIO()
+    session.print_inspect(buf)
+    shot = os.path.join(out_dir, label + '.png')
+    gate(hwnd_of(panel), 'screenshot ' + label)
+    ImageGrab.grab(bbox=(panel.winfo_rootx(), panel.winfo_rooty(),
+                         panel.winfo_rootx() + panel.winfo_width(),
+                         panel.winfo_rooty() + panel.winfo_height())).save(shot)
+    entry = [w.get() for w in panel.winfo_children()
+             if w.winfo_class() == 'Entry']
+    STATE['events'].append({
+        'label': label, 'session': json.loads(buf.getvalue()),
+        'status': panel.journey_status.cget('text'), 'entries': entry,
+        'png_sha256': sha(shot), 'document_sha256': sha(document),
+        'bad_sha256': sha(bad)})
+    STATE['shots'].append(label)
+
+
+def main():
+    document, bad, out_dir, output = sys.argv[1:5]
+    os.makedirs(out_dir, exist_ok=True)
+    require_control_ready(read_control_state(ROOT), environment='OMP')
+    STATE['baseline'] = last_input_tick(user32=user32)
+    time.sleep(2)
+    require_no_new_input(STATE['baseline'], what='physical run start',
+                         user32=user32)
+
+    def fake_mainloop(root, *args, **kwargs):
+        def drive():
+            try:
+                launcher = find_text(root, 'Open earned post-8390 reward journey')
+                if launcher is None:
+                    raise RuntimeError('earned post-8390 launcher not found')
+                user32.SetForegroundWindow(hwnd_of(root))
+                pointer_click(launcher, 'launcher')
+                root.update()
+                tops = [w for w in root.winfo_children()
+                        if w.winfo_class() == 'Toplevel']
+                if len(tops) != 1:
+                    raise RuntimeError('expected one Journey Toplevel')
+                panel = tops[0]
+                panel.lift()
+                panel.focus_force()
+                root.update()
+                gate(hwnd_of(panel), 'panel foreground')
+                session = panel.test_hooks['session']
+                snapshot(session, panel, out_dir, 'restored', document, bad)
+
+                pointer_click(find_text(panel, 'Inventory'), 'inventory')
+                root.update()
+                child = [w for w in panel.winfo_children()
+                         if w.winfo_class() == 'Toplevel'][0]
+                listing = [w for w in child.winfo_children()
+                           if w.winfo_class() == 'Listbox'][0]
+                rows = list(listing.get(0, 'end'))
+                if rows != ['1. Деньги  x995',
+                            '2. Качественный стальной меч  x2']:
+                    raise RuntimeError('unexpected inventory rows: %r' % rows)
+                STATE['events'].append({'label': 'inventory', 'rows': rows})
+
+                entry = [w for w in panel.winfo_children()
+                         if w.winfo_class() == 'Entry'][0]
+                type_path(entry, bad, 'bad path')
+                pointer_click(find_text(panel, 'Load journey'), 'bad load')
+                root.update()
+                if 'terminal boundary does not match' not in \
+                        panel.journey_status.cget('text'):
+                    raise RuntimeError('bad terminal Load was not refused')
+                snapshot(session, panel, out_dir, 'refused', document, bad)
+
+                type_path(entry, document, 'valid path')
+                pointer_click(find_text(panel, 'Load journey'), 'valid load')
+                root.update()
+                if 'Journey loaded from' not in panel.journey_status.cget('text'):
+                    raise RuntimeError('valid terminal Load did not restore')
+                snapshot(session, panel, out_dir, 'retried', document, bad)
+
+                type_path(entry, output, 'save path')
+                pointer_click(find_text(panel, 'Save journey'), 'visible save')
+                root.update()
+                if 'Journey saved' not in panel.journey_status.cget('text'):
+                    raise RuntimeError('visible Save As refused')
+                snapshot(session, panel, out_dir, 'saved', document, bad)
+                STATE['result'] = 'admitted'
+            except Exception as exc:
+                STATE['result'] = 'refused: %s' % exc
+            finally:
+                for window in list(root.winfo_children()):
+                    if window.winfo_class() == 'Toplevel':
+                        window.destroy()
+                root.destroy()
+        root.after(200, drive)
+
+    original = tkinter.Tk.mainloop
+    try:
+        tkinter.Tk.mainloop = fake_mainloop
+        input_play.main(['--play', 'l1_3', '--resume-checkpoint', document])
+    finally:
+        tkinter.Tk.mainloop = original
+    result = {'pid': os.getpid(), 'parent_pid': os.getppid(),
+              'argv': sys.argv, 'cwd': os.getcwd(),
+              'result': STATE.get('result', 'unfinished'),
+              'events': STATE['events'], 'actions': STATE['actions'],
+              'shots': STATE['shots']}
+    with open(os.path.join(out_dir, 'physical.json'), 'w',
+              encoding='utf-8') as stream:
+        json.dump(result, stream, ensure_ascii=False, indent=2)
+    print(json.dumps({'result': result['result']}))
+
+
+if __name__ == '__main__':
+    main()
