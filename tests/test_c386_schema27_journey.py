@@ -946,6 +946,16 @@ def post_readmit_child(case, out_dir):
         case.assertEqual(list(listing.get(0, 'end')), before['rows'])
         case.assertEqual(sha(saved26), held['sha'])
         events.append(('retried', {'rows': list(listing.get(0, 'end'))}))
+        tools['press']('Close inventory')
+        tools['press']('Inventory')
+        tops = [w for w in widgets(panel) if w.winfo_class() == 'Toplevel'
+                and w is not panel]
+        case.assertEqual(len(tops), 1)
+        case.assertNotEqual(id(tops[0]), before['window_id'])
+        reopened = [w for w in widgets(tops[0])
+                    if w.winfo_class() == 'Listbox'][0]
+        case.assertEqual(list(reopened.get(0, 'end')), before['rows'])
+        events.append(('reopened', {'rows': list(reopened.get(0, 'end'))}))
 
     run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved26],
                actions)
@@ -1473,6 +1483,81 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
 
     @unittest.skipUnless(GATE, 'C454 requires ZLATO2RE_TK_UI=1')
+    def test_c454_both_branches_post_restart_fresh_continuity(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C454_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2581-c454')))
+        os.makedirs(out_dir, exist_ok=True)
+        env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                   ZLATO2RE_JOURNEY_AUDIO='0')
+        jobs = []
+        for label, valid_name, wrong_name, fresh_mode, fresh_event in (
+                ('branch7634',
+                 'runs/iteration2571-c450/earned-schema26.journey',
+                 'runs/iteration2578-c453/earned-schema26-branch7635.journey',
+                 'reward-fresh', 'no-regrant'),
+                ('branch7635',
+                 'runs/iteration2578-c453/earned-schema26-branch7635.journey',
+                 'runs/iteration2571-c450/earned-schema26.journey',
+                 'branch7635-fresh', 'no-regrant')):
+            child_dir = os.path.join(out_dir, label)
+            os.makedirs(child_dir, exist_ok=True)
+            shutil.copyfile(os.path.join(ROOT, valid_name),
+                            os.path.join(child_dir,
+                                         'earned-schema26.journey'))
+            shutil.copyfile(os.path.join(ROOT, valid_name),
+                            os.path.join(
+                                child_dir,
+                                'earned-schema26-branch7635.journey'))
+            shutil.copyfile(os.path.join(ROOT, wrong_name),
+                            os.path.join(child_dir,
+                                         'altered-branch-schema26.journey'))
+            result = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', 'post-readmit', child_dir], cwd=ROOT, env=env,
+                capture_output=True, timeout=600)
+            self.assertEqual(result.returncode, 0,
+                             result.stderr[-2000:].decode('utf-8', 'replace'))
+            with open(os.path.join(child_dir, 'post-readmit.json'),
+                      encoding='utf-8') as stream:
+                child = json.load(stream)
+            self.assertEqual([name for name, *_ in child['events']],
+                             ['before', 'loaded', 'refused', 'retried',
+                              'reopened'])
+            fresh = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', fresh_mode, child_dir], cwd=ROOT, env=env,
+                capture_output=True, timeout=600)
+            self.assertEqual(fresh.returncode, 0,
+                             fresh.stderr[-2000:].decode('utf-8', 'replace'))
+            fresh_name = ('reward-fresh.json' if fresh_mode == 'reward-fresh'
+                          else 'branch7635-fresh.json')
+            with open(os.path.join(child_dir, fresh_name),
+                      encoding='utf-8') as stream:
+                fresh_child = json.load(stream)
+            self.assertNotEqual(fresh_child['pid'], child['pid'])
+            self.assertEqual(fresh_child['handler']['calls'], 0)
+            self.assertIn(fresh_event, [name for name, *_ in
+                                        fresh_child['events']])
+            jobs.append({'label': label, 'pid': child['pid'],
+                         'fresh_pid': fresh_child['pid'],
+                         'document_sha256': sha(os.path.join(
+                             child_dir, 'earned-schema26.journey')),
+                         'events': child['events'],
+                         'fresh_events': [name for name, *_ in
+                                          fresh_child['events']]})
+        self.assertNotEqual(jobs[0]['document_sha256'],
+                            jobs[1]['document_sha256'])
+        manifest = {'pid': os.getpid(), 'jobs': jobs,
+                    'source_hashes': {
+                        'input_play': sha(os.path.join(
+                            ROOT, 'replay', 'input_play.py')),
+                        'test': sha(os.path.abspath(__file__))}}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
+    @unittest.skipUnless(GATE, 'C454 requires ZLATO2RE_TK_UI=1')
     def test_c454_post_readmit_same_toplevel_load(self):
         out_dir = os.path.abspath(os.environ.get(
             'ZLATO2RE_C454_OUT',
@@ -1503,7 +1588,8 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             child = json.load(stream)
         self.assertNotEqual(child['pid'], os.getpid())
         self.assertEqual([name for name, *_ in child['events']],
-                         ['before', 'loaded', 'refused', 'retried'])
+                         ['before', 'loaded', 'refused', 'retried',
+                          'reopened'])
         manifest = {'pid': os.getpid(), 'child_pid': child['pid'],
                     'argv': child['argv'], 'cwd': child['cwd'],
                     'returncode': result.returncode,

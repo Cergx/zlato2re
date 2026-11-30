@@ -1,0 +1,11 @@
+{
+  "iteration": 2581,
+  "cycle_id": "RE-C454",
+  "recorded_utc": "2026-11-30T22:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2581},
+  "status": "C454_JOINED_POST_RESTART_BOTH_BRANCH_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Both schema26 branches restored through the same inventory Toplevel after Restart using the strict in-panel capital re-admission; wrong-branch refusals were atomic, same-control retries exact, Close/reopen produced one fresh Toplevel with exact rows, and distinct fresh children restored page-free with zero choose calls and no regrant. C454 methods 2 OK44.561s; shared C450+C453 2 OK28.773s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C454_OUT=runs/iteration2581-c454 unittest C454 2 OK44.561s; shared 2 OK28.773s; validate_evidence failures:0.",
+  "limits": ["Close/reopen creates a new Toplevel; same-identity predicate applies to Restart/Load only. No native/captured parity or whole-game completion."]
+}
