@@ -1,0 +1,11 @@
+{
+  "iteration": 2555,
+  "cycle_id": "RE-C445",
+  "recorded_utc": "2026-11-30T01:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2555},
+  "status": "C445_P251_GRAPHICAL_CONTINUATION_BOUND",
+  "outcome": "completed",
+  "observation": "Bound held paid2 provider SHA81e689c3... to the ordinary 21-page P251 sequence through reopened13510; exact CLI aftermath test OK4.259s; Tk Open / nearest speaker maps to journey_open_or_choose. No product change; graphical playback and Save/reader remain2556/2557. PORT_ONLY.",
+  "verification": "python runs/iteration2555-c445/bind_continuation.py; artifact runs/iteration2555-c445/continuation-binding.json.",
+  "limits": ["PORT_ONLY; no graphical child, no schema23 Save, no CLI resume yet."]
+}
