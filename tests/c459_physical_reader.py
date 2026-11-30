@@ -16,6 +16,10 @@ for path in (ROOT, os.path.join(ROOT, 'replay')):
         sys.path.insert(0, path)
 
 from automation.control_state import read_control_state, require_control_ready
+try:
+    ctypes.windll.shcore.SetProcessDpiAwareness(1)
+except Exception:
+    pass
 from automation.host_paths import resolve_host_path
 from automation.input_gate import (last_input_tick, require_foreground,
                                    require_no_new_input)
@@ -39,6 +43,13 @@ def mark_input():
 
 def hwnd_of(widget):
     return user32.GetAncestor(int(widget.winfo_id()), 2)
+
+
+def widgets_all(widget):
+    result = [widget]
+    for child in widget.winfo_children():
+        result.extend(widgets_all(child))
+    return result
 
 
 def find_text(widget, text):
@@ -147,18 +158,25 @@ def main():
 
                 pointer_click(find_text(panel, 'Inventory'), 'inventory')
                 root.update()
-                child = [w for w in panel.winfo_children()
-                         if w.winfo_class() == 'Toplevel'][0]
-                listing = [w for w in child.winfo_children()
+                child = [w for w in widgets_all(root)
+                         if w.winfo_class() == 'Toplevel' and w is not panel][0]
+                listing = [w for w in widgets_all(child)
                            if w.winfo_class() == 'Listbox'][0]
                 rows = list(listing.get(0, 'end'))
                 if rows != ['1. Деньги  x995',
                             '2. Качественный стальной меч  x2']:
                     raise RuntimeError('unexpected inventory rows: %r' % rows)
                 STATE['events'].append({'label': 'inventory', 'rows': rows})
+                child.lift()
+                child.focus_force()
+                root.update()
+                gate(hwnd_of(child), 'inventory child foreground')
+                pointer_click(find_text(child, 'Close inventory'), 'close inventory')
+                root.update()
 
-                entry = [w for w in panel.winfo_children()
-                         if w.winfo_class() == 'Entry'][0]
+                entry = [w for w in widgets_all(panel)
+                         if w.winfo_class() == 'Entry'
+                         and '.journey' in w.get()][0]
                 type_path(entry, bad, 'bad path')
                 pointer_click(find_text(panel, 'Load journey'), 'bad load')
                 root.update()
@@ -188,14 +206,22 @@ def main():
                     if window.winfo_class() == 'Toplevel':
                         window.destroy()
                 root.destroy()
-        root.after(200, drive)
+        drive()
 
     original = tkinter.Tk.mainloop
+    real_play = input_play.play
+
+    def traced_play(*args, **kwargs):
+        return real_play(*args, **kwargs)
+
+    original_misc = tkinter.Misc.mainloop
     try:
-        tkinter.Tk.mainloop = fake_mainloop
+        input_play.play = traced_play
+        tkinter.Misc.mainloop = fake_mainloop
         input_play.main(['--play', 'l1_3', '--resume-checkpoint', document])
     finally:
         tkinter.Tk.mainloop = original
+        tkinter.Misc.mainloop = original_misc
     result = {'pid': os.getpid(), 'parent_pid': os.getppid(),
               'argv': sys.argv, 'cwd': os.getcwd(),
               'result': STATE.get('result', 'unfinished'),

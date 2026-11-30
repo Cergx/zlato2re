@@ -1,0 +1,11 @@
+{
+  "iteration": 2595,
+  "cycle_id": "RE-C459",
+  "recorded_utc": "2026-11-30T23:59:00Z",
+  "state_integrity": {"recorded_at_iteration": 2595},
+  "status": "C459_R2_PHYSICAL_PARTIAL",
+  "outcome": "partial",
+  "observation": "Repaired the patched-mainloop callback so real gated Win32 pointer actions reached the viewer: launcher and Inventory clicked, rows observed, inventory closed. Keyboard path entry did not receive focus (focus stayed on the Toplevel), so the wrong/valid Load and Save As pointer phases were not accepted; no physical-consumer verdict is claimed. Gate 2 OK, C458 harness OK55.423s, evidence failures0.",
+  "verification": "python -m unittest tests.test_c459_real_input_gate 2 OK; ZLATO2RE_C458_OUT=runs/iteration2595-c459 unittest C458 harness 1 OK55.423s; validate_evidence failures:0.",
+  "limits": ["Physical keyboard focus into the checkpoint Entry remains unresolved; no full physical Load/Save acceptance."]
+}
