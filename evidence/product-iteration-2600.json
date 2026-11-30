@@ -1,0 +1,62 @@
+{
+  "iteration": 2600,
+  "cycle_id": "RE-C460",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2600
+  },
+  "recorded_utc": "2026-11-30T18:40:00Z",
+  "outcome": "partial",
+  "observation": "Real-mainloop production attempt after packing the speaker controls frame. Physical pointer selected the mapped actor combobox (geometry 166,651,335,21), Down/Enter selected exactly L10.P540_Turbernian_Commander, Go opened page 7644 with replies [7645,7646] at unchanged walker xy 2454,1186, and visible Dismiss returned page-free. choose_calls=0; effects delivered19 refused0; input SHA c1c67b...066e. Restored and dismissed sessions are equal for current_owner (812x995,532x2), committed L06=41/L11=2/L12=1/L13=1, ordered requests, and sole P543 MON_0_1=5; last_reply=7637; page None.",
+  "artifacts": {
+    "runs/iteration2600-c460/physical.json": "6c306c9b768705646228d2ca8e06d21f9e759f932e0871842f8c7ce2f4194d7d",
+    "runs/iteration2600-c460/restored.png": "60591e6a0cd533fed4436a499301e68a51c5215c0a48cc8f75899a6520280194",
+    "runs/iteration2600-c460/commander.png": "4d8d7ca560289580de35f0d8303ab38d0a55e9426a86b91c3803129ca2f72a15",
+    "runs/iteration2600-c460/dismissed.png": "efd37c8fcbb85d0f964da51ed8a8d8b9d64328132986210c07c5b7813e817ab1",
+    "replay/input_play.py": "cc87ffc8bab4fe2c5fc76982a247505681af8b4f3d23a42b5f47db8ae9a7541d",
+    "tests/c460_real_physical.py": "f6f40a73bef0c9b3637cec66a2ef1a642c6516c4c031e8f9b1821fe50dcd788e"
+  },
+  "physical": {
+    "result": "admitted",
+    "effects": {
+      "delivered": 19,
+      "refused": 0
+    },
+    "choose_calls": 0,
+    "events": [
+      "restored",
+      "actor-selected",
+      "commander-7644",
+      "commander",
+      "dismissed",
+      "dismissed"
+    ],
+    "shots": [
+      "restored",
+      "commander",
+      "dismissed"
+    ],
+    "actor_geometry": [
+      166,
+      651,
+      335,
+      21
+    ],
+    "page": 7644,
+    "replies": [
+      7645,
+      7646
+    ]
+  },
+  "state_equal": {
+    "current_owner": true,
+    "committed_overrides": true,
+    "quest_requests": true,
+    "script_owners": true,
+    "walker": true
+  },
+  "limits": [
+    "Existing broad tk_journey_panel suite timed out earlier and was not used as a green claim.",
+    "Walking-mode debt-control absence and all Load/movement guard combinations not exhaustively re-run in 2600."
+  ]
+}
