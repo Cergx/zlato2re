@@ -1,0 +1,26 @@
+{
+  "iteration": 2613,
+  "cycle_id": "RE-C468",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2613
+  },
+  "recorded_utc": "2026-12-01T03:05:00Z",
+  "outcome": "partial",
+  "observation": "Six materially equivalent joined runs captured/armed exact P344 context (LastPhrase16871, LastAnswer2803, item1.0) and podstrekatel=3.0, but the Journey Open path still evaluated the initial page16871 and committed 3.0; no page-free 4.0 repeat was produced. The UI open branch and session override were not jointly reached despite direct context/armed evidence. Experiments were reverted; no C468 product change retained.",
+  "artifacts": {
+    "replay/input_play.py": "8b0de44a9a660f1cdfe22a165305c7e2610baf9dc5604a8671aec1c141f42931",
+    "tests/test_c464_t38_roundtrip.py": "c0edaecf77eff99fe29e678d129090f4a0e4a0192701abe38fc81436aa94c8ff"
+  },
+  "tests": {
+    "c464_repaired": "1 OK76.728s",
+    "c467_repaired": "1 OK27.610s"
+  },
+  "repairs": [
+    "Removed dangling duplicated conditional heads from the committed C467 input_play.py adjacent-branch edit.",
+    "Removed stale schema28-refusal assertions left beside the schema30 composed assertions in the committed C464 test."
+  ],
+  "limits": [
+    "No P344 4.0 commit. Initial offer still opens at repeat. PORT_ONLY; no physical/native parity."
+  ]
+}
