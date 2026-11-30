@@ -1,0 +1,24 @@
+{
+  "iteration": 2606,
+  "cycle_id": "RE-C463",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2606
+  },
+  "recorded_utc": "2026-12-01T00:05:00Z",
+  "outcome": "completed",
+  "observation": "Distinct OS child (PID differs from parent) resumed the newly earned schema28 bytes through the schema28 launcher: page-free l3_3 at walker (2010,1318). It deliberately opened page4648 with selectable keys [4649,4650], invoked rendered key4649 once, closed page-free with last_reply4649, one set-tribes-relation record, unchanged document SHA a5420025..., and committed exactly result=0.0/shantazhist_povtor=3.0. Test 1 OK8.478s. Combined with 2605: Take refusal, fresh P333 close save, open-page save refusal, held Load after legal step restored saved XY.",
+  "artifacts": {
+    "tests/c463_fresh_child.py": "6106d344b37b0a45b0057eb0183c62f7484c0bbd436a44525f7f25f34195963d",
+    "tests/test_c463_fresh_child.py": "26bfe538232306f1bb2797b02264d9bab43fa9496fd73c7b589cf3f3c7044aac",
+    "runs/iteration2606-c463/fresh-child.json": "356db0fa5746d961a2e7cb70591c77a8e7e648239806a9d8bcb3fd4b09b75c94",
+    "runs/iteration2605-c463/earned.journey": "a542002569916e6dfc3c6240bc88bddc9387e62777b8ff7f22a6f5c899efb220"
+  },
+  "tests": {
+    "c463_fresh_child": "1 OK8.478s",
+    "c463_earn_save_held_load": "1 OK39.670s"
+  },
+  "limits": [
+    "PORT_ONLY gated widgets; no physical/native parity; optimization unmeasured; whole project incomplete."
+  ]
+}
