@@ -28,6 +28,8 @@ Iteration: 2603
 - Current NEXT: **RE-C462 r1/G4/N3: fresh L3_1 session and exact exit row confirmed; production Journey panel stayed empty and was reverted; next 2604 diagnose panel preparation, review by 2605. PORT_ONLY.**
 Iteration: 2604
 - Current NEXT: **RE-C462 r1/G4/N3: exact L3_1→L3_3 arrival fault/retry and authored P333 close accepted; review due. PORT_ONLY.**
+Iteration: 2605
+- Current NEXT: **RE-C463 r1/G5/N3: Take bypass closed; fresh P333 close earned schema28 (2010,1318); open-page Save refused; Save and held Load restore; next 2606 fresh OS child 4648/4649 continuation, review by 2607. PORT_ONLY.**
 - Closure record: **RE-C363 CLOSED PARTIAL at 4/10**, transition `e90e7555a55a0002f75773b47c6ecffc1cdb709ed7d71ae496c70e363c8c17ce` verified/activated; verified reporter `20261127T094330Z-dacffc57` acknowledged at parent clock `2026-11-27T09:43:03Z`. 0x1404CAE8 removes and 0x1404CD28 adds; selector-0x0e subtype1 transfers MON_1_0_1 only, not an item purchase. C363 G3 remains PARTIAL.
 - Revision record: verified r3→r4 receipt `eb4cc9eff7a1bb...`; review baseline2265, starts2263–2265 preserved (3/10), N2 final purchase interval.
 - Iteration record: **RE-C363 r3 research-only partial.** 0x1404CD28 rejects zero quantity and routes through 0x1404DBEC; 0x1404CAE8 direction remains unbound. No product change.
