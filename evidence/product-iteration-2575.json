@@ -1,0 +1,11 @@
+{
+  "iteration": 2575,
+  "cycle_id": "RE-C452",
+  "recorded_utc": "2026-11-30T16:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2575},
+  "status": "C452_INVENTORY_RESTART_NO_STALE_EARNED_STATE",
+  "outcome": "completed",
+  "observation": "Gated child resumed exact schema26, opened one inventory Toplevel with sword detail and earned rows, invoked real Restart: same Toplevel identity retained while rows/detail/total/recipients switched to explicit no-owner/unavailable state with no stale earned rows or changed document bytes. Focused method OK6.448s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C452_OUT=runs/iteration2575-c452 unittest focused method 1 OK6.448s; artifact runs/iteration2575-c452/manifest.json.",
+  "limits": ["PORT_ONLY; valid Load/refusal/fresh continuity remain2576."]
+}

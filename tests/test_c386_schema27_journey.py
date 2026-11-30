@@ -858,6 +858,82 @@ def inventory_fresh_child(case, out_dir):
                   stream, ensure_ascii=False, indent=2)
 
 
+def inventory_restart_child(case, out_dir):
+    saved26 = os.path.join(out_dir, 'earned-schema26.journey')
+    events = []
+    action_log = []
+
+    def actions(root, created):
+        tools = panel_tools(case, root, root, created)
+        launchers = [w for w in widgets(root) if w.winfo_class() == 'Button'
+                     and 'post-8390' in w.cget('text')]
+        case.assertEqual(len(launchers), 1)
+        tools['gate']('before restart-inventory launcher')
+        launchers[0].invoke()
+        panel = [w for w in root.winfo_children()
+                 if w.winfo_class() == 'Toplevel'][0]
+        tools = panel_tools(case, root, panel, created)
+        record_actions(tools, action_log)
+        before_sha = sha(saved26)
+        tools['press']('Inventory')
+        tops = [w for w in widgets(panel) if w.winfo_class() == 'Toplevel'
+                and w is not panel]
+        case.assertEqual(len(tops), 1)
+        window = tops[0]
+        listing = [w for w in widgets(window)
+                   if w.winfo_class() == 'Listbox'][0]
+        recipient = [w for w in widgets(window)
+                     if w.winfo_class() == 'Listbox'][1]
+        detail = [w for w in widgets(window)
+                  if w.winfo_class() == 'Text'][0]
+        selector = [w for w in widgets(window)
+                    if w.winfo_class() == 'Entry'][0]
+        selector.insert(0, '2')
+        tools['press']('Inspect exact selector')
+        earned = {'window_id': id(window),
+                  'rows': list(listing.get(0, 'end')),
+                  'recipients': list(recipient.get(0, 'end')),
+                  'detail': detail.get('1.0', 'end'),
+                  'total': [w.cget('text') for w in widgets(window)
+                            if w.winfo_class() == 'Label'
+                            and 'Carried total' in w.cget('text')],
+                  'selector': selector.get(),
+                  'session': tools['snapshot']()}
+        case.assertTrue(any('x995' in row for row in earned['rows']))
+        case.assertTrue(any('x2' in row for row in earned['rows']))
+        events.append(('earned', earned))
+        tools['press']('Restart')
+        restarted = {'window_id': id(window),
+                     'rows': list(listing.get(0, 'end')),
+                     'recipients': list(recipient.get(0, 'end')),
+                     'detail': detail.get('1.0', 'end'),
+                     'total': [w.cget('text') for w in widgets(window)
+                               if w.winfo_class() == 'Label'
+                               and 'Carried total' in w.cget('text')],
+                     'selector': selector.get(),
+                     'session': tools['snapshot']()}
+        case.assertEqual(restarted['window_id'], earned['window_id'])
+        case.assertTrue(any('unavailable' in row.lower()
+                            for row in restarted['rows']))
+        case.assertFalse(any('x995' in row for row in restarted['rows']))
+        case.assertFalse(any('x2' in row for row in restarted['rows']))
+        case.assertFalse(any('MON_1_0_1' in row for row in restarted['recipients']))
+        case.assertEqual(restarted['detail'].strip(), '')
+        case.assertEqual(restarted['total'], ['Carried total unavailable'])
+        case.assertEqual(sha(saved26), before_sha)
+        events.append(('restarted', restarted))
+
+    run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved26],
+               actions)
+    with open(os.path.join(out_dir, 'inventory-restart.json'), 'w',
+              encoding='utf-8') as stream:
+        json.dump({'pid': os.getpid(), 'parent_pid': os.getppid(),
+                   'argv': sys.argv, 'cwd': os.getcwd(),
+                   'events': events, 'actions': action_log,
+                   'saved26_sha256': sha(saved26)},
+                  stream, ensure_ascii=False, indent=2)
+
+
 class _ChildCase(unittest.TestCase):
     def runTest(self):
         pass
@@ -1075,6 +1151,56 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
 
+    @unittest.skipUnless(GATE, 'C452 requires ZLATO2RE_TK_UI=1')
+    def test_c452_inventory_restart_lifecycle(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C452_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2575-c452')))
+        os.makedirs(out_dir, exist_ok=True)
+        source = 'runs/iteration2571-c450/earned-schema26.journey'
+        shutil.copyfile(os.path.join(ROOT, source),
+                        os.path.join(out_dir, 'earned-schema26.journey'))
+        self.assertEqual(sha(os.path.join(ROOT, source)),
+                         'b1a6eff711f62a5eeb5346a71b4cb57189c78713d106f109ca65ca6800e00d24')
+        env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                   ZLATO2RE_JOURNEY_AUDIO='0')
+        result = subprocess.run(
+            [sys.executable, os.path.abspath(__file__),
+             '--child', 'inventory-restart', out_dir], cwd=ROOT, env=env,
+            capture_output=True, timeout=600)
+        with open(os.path.join(out_dir, 'inventory-restart.stdout.log'),
+                  'wb') as s:
+            s.write(result.stdout)
+        with open(os.path.join(out_dir, 'inventory-restart.stderr.log'),
+                  'wb') as s:
+            s.write(result.stderr)
+        self.assertEqual(result.returncode, 0, result.stderr[-2000:].decode(
+            'utf-8', 'replace'))
+        with open(os.path.join(out_dir, 'inventory-restart.json'),
+                  encoding='utf-8') as stream:
+            child = json.load(stream)
+        self.assertNotEqual(child['pid'], os.getpid())
+        self.assertEqual([name for name, *_ in child['events']],
+                         ['earned', 'restarted'])
+        manifest = {
+            'pid': os.getpid(), 'child_pid': child['pid'],
+            'argv': [sys.executable, os.path.abspath(__file__),
+                     '--child', 'inventory-restart', out_dir],
+            'cwd': ROOT, 'returncode': result.returncode,
+            'document_sha256': sha(os.path.join(
+                out_dir, 'earned-schema26.journey')),
+            'streams': {'stdout_sha256': sha(os.path.join(
+                out_dir, 'inventory-restart.stdout.log')),
+                        'stderr_sha256': sha(os.path.join(
+                            out_dir, 'inventory-restart.stderr.log'))},
+            'source_hashes': {'test': sha(os.path.abspath(__file__)),
+                              'input_play': sha(os.path.join(
+                                  ROOT, 'replay', 'input_play.py'))},
+            'child': child}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
     @unittest.skipUnless(GATE, 'C451 requires ZLATO2RE_TK_UI=1')
     def test_c451_earned_schema26_inventory_consumer(self):
         out_dir = os.path.abspath(os.environ.get(
@@ -1257,6 +1383,8 @@ if __name__ == '__main__':
             inventory_child(case, out_dir)
         elif mode == 'inventory-fresh':
             inventory_fresh_child(case, out_dir)
+        elif mode == 'inventory-restart':
+            inventory_restart_child(case, out_dir)
         else:
             raise SystemExit('unknown child mode')
     else:
