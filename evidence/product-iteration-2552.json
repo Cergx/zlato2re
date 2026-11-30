@@ -1,0 +1,11 @@
+{
+  "iteration": 2552,
+  "cycle_id": "RE-C443",
+  "recorded_utc": "2026-11-30T01:05:00Z",
+  "state_integrity": {"recorded_at_iteration": 2552},
+  "status": "C443_KOTAR_CALL_GRAPH_BOUND_NO_ORDINARY_TRANSFER_PATH",
+  "outcome": "partial",
+  "observation": "Bound seven Kotar call-result transfers with amount=1 and predecessor guards LastPhrase 16546/13600/13612/10443, resource SHA41537755.... BFS of ordinary displayed choices from fresh Kotar context explored seven distinct page paths and reached no QST_1_0_1 item command. No source availability, live transfer or P382 page274 consumer proof. PORT_ONLY; early review required by plan.",
+  "verification": "python runs/iteration2552-c443/bind_producer.py; artifact runs/iteration2552-c443/producer-graph.json.",
+  "limits": ["PORT_ONLY; no paper seeded, no manual dialogue state, no native parity."]
+}
