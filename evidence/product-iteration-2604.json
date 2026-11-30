@@ -1,0 +1,24 @@
+{
+  "iteration": 2604,
+  "cycle_id": "RE-C462",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2604
+  },
+  "recorded_utc": "2026-11-30T19:45:00Z",
+  "outcome": "completed",
+  "observation": "Fresh L3_1 production Journey accepted the exact tg_exit_L3_3.scr route. Arrival mask-reader fault stopped at reached l3_1 (3036,1572) with source retained; restoring the same reader and retrying the same Approach installed L3_3_e_L3_1 (157,38,5) with walker (1890,346). In the same panel, P333 selection/Go produced pages 1283->544->close via authored replies 10721 then 10725, with committed shantazhist_povtor=3.0 and result=0.0; before state was empty (no invented owner/request/ledger). Test 1 OK37.508s; C462+C460+C461 four-test regression 4 OK47.555s. Product guard: static_hud_layer.size guarded for non-l1_3 panels.",
+  "artifacts": {
+    "replay/input_play.py": "2e1f13ecaee51468671f20cdea484ccc4bbce0c3f73b790673efec555f033b6a",
+    "tests/test_c462_l31_route.py": "b58e985fc03994fbaac7d28b5c3b20ca25ee73096b44dd8f1b95d99dfd5f27e9",
+    "runs/iteration2604-c462/test.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2604-c462/test.err": "1c3e0a287e16dc31da2f91b4b656885b3811cea696390125806b97cb3fc830f4"
+  },
+  "tests": {
+    "c462_route": "1 OK37.508s",
+    "c462_c460_c461": "4 OK47.555s"
+  },
+  "limits": [
+    "PORT_ONLY gated production widgets; no physical input, native/captured parity or optimization claim."
+  ]
+}
