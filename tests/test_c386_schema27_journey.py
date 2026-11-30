@@ -956,6 +956,94 @@ def branch7635_child(case, out_dir):
                   stream, ensure_ascii=False, indent=2)
 
 
+def branch7635_fresh_child(case, out_dir):
+    saved26 = os.path.join(out_dir, 'earned-schema26-branch7635.journey')
+    events = []
+    action_log = []
+    handler = {'calls': 0, 'keys': []}
+    real_choose = placed_session.PlacedSession.choose
+
+    def counted(self, key, *args, **kwargs):
+        returned = real_choose(self, key, *args, **kwargs)
+        handler['calls'] += 1
+        handler['keys'].append(key)
+        return returned
+
+    def actions(root, created):
+        tools = panel_tools(case, root, root, created)
+        launchers = [w for w in widgets(root) if w.winfo_class() == 'Button'
+                     and 'post-8390' in w.cget('text')]
+        case.assertEqual(len(launchers), 1)
+        tools['gate']('before C453 fresh reader')
+        launchers[0].invoke()
+        tops = [w for w in root.winfo_children()
+                if w.winfo_class() == 'Toplevel']
+        case.assertEqual(len(tops), 1)
+        panel = tops[0]
+        tools = panel_tools(case, root, panel, created)
+        record_actions(tools, action_log)
+        initial = tools['snapshot']()
+        case.assertIsNone(initial['page'])
+        events.append(('restored', initial, ui_state(panel)))
+        tools['press']('Inventory')
+        children = [w for w in widgets(panel) if w.winfo_class() == 'Toplevel'
+                    and w is not panel]
+        case.assertEqual(len(children), 1)
+        window = children[0]
+        listing = [w for w in widgets(window)
+                   if w.winfo_class() == 'Listbox'][0]
+        recipient = [w for w in widgets(window)
+                     if w.winfo_class() == 'Listbox'][1]
+        detail = [w for w in widgets(window)
+                  if w.winfo_class() == 'Text'][0]
+        selector = [w for w in widgets(window)
+                    if w.winfo_class() == 'Entry'][0]
+        rows = list(listing.get(0, 'end'))
+        recipients = list(recipient.get(0, 'end'))
+        case.assertEqual(rows, ['1. Деньги  x995',
+                                '2. Качественный стальной меч  x2'])
+        case.assertTrue(any('MON_1_0_1' in row and 'amount=5' in row
+                            for row in recipients))
+        selector.insert(0, '2')
+        tools['press']('Inspect exact selector')
+        text = detail.get('1.0', 'end')
+        case.assertIn('amount=2', text)
+        case.assertIn('packaged_name: Качественный стальной меч', text)
+        total = [w.cget('text') for w in widgets(window)
+                 if w.winfo_class() == 'Label'
+                 and 'Carried total' in w.cget('text')]
+        case.assertEqual(total, ['Carried total: 40 native units (4 kg) '
+                                 'from 2 owned row(s)'])
+        events.append(('inventory', {'rows': rows, 'recipients': recipients,
+                                     'detail': text, 'total': total},
+                       ui_state(panel)))
+        tools['press']('Close inventory')
+        tools['select_actor']('L10.P540_Turbernian_Commander')
+        tools['press']('Go to selected actor')
+        tools['press']('Open / nearest speaker')
+        tools['wait_page'](7644)
+        after = tools['snapshot']()
+        case.assertEqual(sorted((row['item_reference'], row['amount'])
+                                for row in after['current_owner']['items']),
+                         [(532, 2), (812, 995)])
+        case.assertEqual(after['committed_overrides'],
+                         initial['committed_overrides'])
+        case.assertEqual(after['quest_requests'], initial['quest_requests'])
+        case.assertEqual(after['script_owners'], initial['script_owners'])
+        events.append(('no-regrant', after, ui_state(panel)))
+
+    with mock.patch.object(placed_session.PlacedSession, 'choose', counted):
+        run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved26],
+                   actions)
+    with open(os.path.join(out_dir, 'branch7635-fresh.json'), 'w',
+              encoding='utf-8') as stream:
+        json.dump({'pid': os.getpid(), 'parent_pid': os.getppid(),
+                   'argv': sys.argv, 'cwd': os.getcwd(), 'events': events,
+                   'actions': action_log, 'handler': handler,
+                   'saved26_sha256': sha(saved26)},
+                  stream, ensure_ascii=False, indent=2)
+
+
 def inventory_restart_child(case, out_dir):
     saved26 = os.path.join(out_dir, 'earned-schema26.journey')
     invalid26 = os.path.join(out_dir, 'altered-branch-schema26.journey')
@@ -1319,8 +1407,38 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
         self.assertEqual([name for name, *_ in child['events']],
                          ['page7644', 'page8390', 'page7648', 'dismissed',
                           'saved', 'refused', 'retried'])
+        fresh = subprocess.run(
+            [sys.executable, os.path.abspath(__file__),
+             '--child', 'branch7635-fresh', out_dir], cwd=ROOT, env=env,
+            capture_output=True, timeout=600)
+        with open(os.path.join(out_dir, 'branch7635-fresh.stdout.log'),
+                  'wb') as s:
+            s.write(fresh.stdout)
+        with open(os.path.join(out_dir, 'branch7635-fresh.stderr.log'),
+                  'wb') as s:
+            s.write(fresh.stderr)
+        self.assertEqual(fresh.returncode, 0, fresh.stderr[-2000:].decode(
+            'utf-8', 'replace'))
+        with open(os.path.join(out_dir, 'branch7635-fresh.json'),
+                  encoding='utf-8') as stream:
+            fresh_child = json.load(stream)
+        self.assertNotEqual(fresh_child['pid'], child['pid'])
+        self.assertEqual(fresh_child['handler'], {'calls': 0, 'keys': []})
+        self.assertEqual([name for name, *_ in fresh_child['events']],
+                         ['restored', 'inventory', 'no-regrant'])
+        fresh_inventory = next(item for name, item, *_ in
+                               fresh_child['events'] if name == 'inventory')
+        self.assertEqual(fresh_inventory['rows'],
+                         ['1. Деньги  x995',
+                          '2. Качественный стальной меч  x2'])
+        self.assertEqual(fresh_inventory['total'],
+                         ['Carried total: 40 native units (4 kg) '
+                          'from 2 owned row(s)'])
+        self.assertEqual(fresh_child['saved26_sha256'],
+                         '2d7b3466af69e970ffe7b003d8c04b5ce3ea0ab2ed3281db1ab8ade2a415191e')
         manifest = {
             'pid': os.getpid(), 'child_pid': child['pid'],
+            'fresh_child_pid': fresh_child['pid'],
             'argv': [sys.executable, os.path.abspath(__file__),
                      '--child', 'branch7635', out_dir],
             'cwd': ROOT, 'returncode': result.returncode,
@@ -1333,9 +1451,13 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             'streams': {'stdout_sha256': sha(os.path.join(
                 out_dir, 'branch7635.stdout.log')),
                         'stderr_sha256': sha(os.path.join(
-                            out_dir, 'branch7635.stderr.log'))},
+                            out_dir, 'branch7635.stderr.log')),
+                        'fresh_stdout_sha256': sha(os.path.join(
+                            out_dir, 'branch7635-fresh.stdout.log')),
+                        'fresh_stderr_sha256': sha(os.path.join(
+                            out_dir, 'branch7635-fresh.stderr.log'))},
             'source_hashes': {'test': sha(os.path.abspath(__file__))},
-            'child': child}
+            'fresh_child': fresh_child}
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
@@ -1614,6 +1736,8 @@ if __name__ == '__main__':
             inventory_restart_child(case, out_dir)
         elif mode == 'branch7635':
             branch7635_child(case, out_dir)
+        elif mode == 'branch7635-fresh':
+            branch7635_fresh_child(case, out_dir)
         else:
             raise SystemExit('unknown child mode')
     else:

@@ -1,0 +1,11 @@
+{
+  "iteration": 2578,
+  "cycle_id": "RE-C453",
+  "recorded_utc": "2026-11-30T19:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2578},
+  "status": "C453_JOINED_BRANCH7635_PRODUCTION_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Joined branch7635 producer and distinct fresh graphical reader: rendered reward path, exact saved document SHA 2d7b3466af69e970ffe7b003d8c04b5ce3ea0ab2ed3281db1ab8ade2a415191e, atomic wrong-branch7634 refusal/retry, fresh page-free restore with zero choose calls, exact inventory rows/recipients/detail/total and no-regrant Commander7644 reopen. Focused OK14.236s; C450+C451 2 OK25.497s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C453_OUT=runs/iteration2578-c453 unittest focused 1 OK14.236s; shared checks 2 OK25.497s; validate_evidence failures:0.",
+  "limits": ["Mocked mainloop only; no physical pointer/screenshot/native parity or whole-game completion."]
+}
