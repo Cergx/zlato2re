@@ -12,6 +12,8 @@ Iteration: 2595
 - Current NEXT: **RE-C459 r2/G5/N1 (1/1): pointer phases reached; keyboard entry focus unresolved; review next. PORT_ONLY.**
 Iteration: 2596
 - Current NEXT: **RE-C459 r3/G5/N2 (1/2): physical bad/valid Load and Save As accepted; CLI/fresh readers match; Commander7644 physical reopen unproven; review next. PORT_ONLY.**
+Iteration: 2597
+- Current NEXT: **RE-C459 r4/G5/N2 (1/2): fail-closed physical gate and held-Inventory Load/Save accepted; Commander7644 physical reopen unproven; review next. PORT_ONLY.**
 - Closure record: **RE-C363 CLOSED PARTIAL at 4/10**, transition `e90e7555a55a0002f75773b47c6ecffc1cdb709ed7d71ae496c70e363c8c17ce` verified/activated; verified reporter `20261127T094330Z-dacffc57` acknowledged at parent clock `2026-11-27T09:43:03Z`. 0x1404CAE8 removes and 0x1404CD28 adds; selector-0x0e subtype1 transfers MON_1_0_1 only, not an item purchase. C363 G3 remains PARTIAL.
 - Revision record: verified r3→r4 receipt `eb4cc9eff7a1bb...`; review baseline2265, starts2263–2265 preserved (3/10), N2 final purchase interval.
 - Iteration record: **RE-C363 r3 research-only partial.** 0x1404CD28 rejects zero quantity and routes through 0x1404DBEC; 0x1404CAE8 direction remains unbound. No product change.
