@@ -23,6 +23,7 @@ import placed_checkpoint  # noqa: E402
 import placed_terminal  # noqa: E402
 import placed_session  # noqa: E402
 import tkinter  # noqa: E402
+from host_data import pak_data_dir  # noqa: E402
 
 PAID = ('runs/c255-acq-20261121T000948Z-13404-338000/'
         'c342-shots/c342-paid2.journey')
@@ -641,6 +642,36 @@ def reward_fresh_child(case, out_dir):
         initial = tools['snapshot']()
         case.assertIsNone(initial['page'])
         events.append(('restored', initial, ui_state(panel)))
+        if os.environ.get('ZLATO2RE_C459_FRESH_INVENTORY') == '1':
+            tools['press']('Inventory')
+            children = [w for w in widgets(panel)
+                        if w.winfo_class() == 'Toplevel' and w is not panel]
+            case.assertEqual(len(children), 1)
+            listing = [w for w in widgets(children[0])
+                       if w.winfo_class() == 'Listbox'][0]
+            recipient = [w for w in widgets(children[0])
+                         if w.winfo_class() == 'Listbox'][1]
+            detail = [w for w in widgets(children[0])
+                      if w.winfo_class() == 'Text'][0]
+            selector = [w for w in widgets(children[0])
+                        if w.winfo_class() == 'Entry'][0]
+            rows = list(listing.get(0, 'end'))
+            recipients = list(recipient.get(0, 'end'))
+            case.assertEqual(rows, ['1. Деньги  x995',
+                                    '2. Качественный стальной меч  x2'])
+            case.assertTrue(any('MON_1_0_1' in row and 'amount=5' in row
+                                for row in recipients))
+            selector.insert(0, '2')
+            tools['press']('Inspect exact selector')
+            text = detail.get('1.0', 'end')
+            case.assertIn('amount=2', text)
+            case.assertIn('packaged_name: Качественный стальной меч', text)
+            capture = {'rows': rows, 'recipients': recipients, 'detail': text,
+                       'total': [w.cget('text') for w in widgets(children[0])
+                                 if w.winfo_class() == 'Label'
+                                 and 'Carried total' in w.cget('text')]}
+            events.append(('inventory', capture, ui_state(panel)))
+            tools['press']('Close inventory')
         tools['select_actor']('L10.P540_Turbernian_Commander')
         tools['press']('Go to selected actor')
         tools['press']('Open / nearest speaker')
@@ -958,7 +989,24 @@ def repeat_choice_child(case, out_dir):
             case.assertEqual(list(listing.get(0, 'end')),
                              ['1. Деньги  x995',
                               '2. Качественный стальной меч  x2'])
-            held = tools['snapshot']()
+            recipient = [w for w in widgets(children[0])
+                         if w.winfo_class() == 'Listbox'][1]
+            detail = [w for w in widgets(children[0])
+                      if w.winfo_class() == 'Text'][0]
+            selector = [w for w in widgets(children[0])
+                        if w.winfo_class() == 'Entry'][0]
+            total = [w.cget('text') for w in widgets(children[0])
+                     if w.winfo_class() == 'Label'
+                     and 'Carried total' in w.cget('text')]
+            held_view = {'window_id': id(children[0]),
+                         'rows': list(listing.get(0, 'end')),
+                         'recipients': list(recipient.get(0, 'end')),
+                         'detail': detail.get('1.0', 'end'),
+                         'total': total, 'selector': selector.get(),
+                         'path': ui_state(panel)['entries'],
+                         'session': tools['snapshot']()}
+            events.append(('held-view', held_view))
+            held = held_view['session']
             bad = dict(payload, terminal_reply=(
                 7637 if payload['terminal_reply'] == 4526 else 4526))
             with open(bad_doc, 'wb') as stream:
@@ -967,6 +1015,7 @@ def repeat_choice_child(case, out_dir):
             valid_sha = sha(terminal_doc)
             bad_sha = sha(bad_doc)
             tools['set_path'](bad_doc)
+            held_view['path'] = ui_state(panel)['entries']
             tools['press']('Load journey')
             case.assertIn('terminal boundary does not match',
                           tools['status']())
@@ -974,6 +1023,15 @@ def repeat_choice_child(case, out_dir):
             case.assertEqual(list(listing.get(0, 'end')),
                              ['1. Деньги  x995',
                               '2. Качественный стальной меч  x2'])
+            case.assertEqual(list(recipient.get(0, 'end')),
+                             held_view['recipients'])
+            case.assertEqual(detail.get('1.0', 'end'), held_view['detail'])
+            case.assertEqual([w.cget('text') for w in widgets(children[0])
+                              if w.winfo_class() == 'Label'
+                              and 'Carried total' in w.cget('text')],
+                             held_view['total'])
+            case.assertEqual(selector.get(), held_view['selector'])
+            case.assertEqual(ui_state(panel)['entries'], held_view['path'])
             case.assertEqual(sha(terminal_doc), valid_sha)
             case.assertEqual(sha(bad_doc), bad_sha)
             events.append(('terminal-refused', held))
@@ -1705,7 +1763,8 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             env = dict(os.environ, ZLATO2RE_TK_UI='1',
                        ZLATO2RE_JOURNEY_AUDIO='0',
                        ZLATO2RE_C457_TERMINAL='1',
-                       ZLATO2RE_C458_TERMINAL='1')
+                       ZLATO2RE_C458_TERMINAL='1',
+                       ZLATO2RE_C459_FRESH_INVENTORY='1')
             held = subprocess.run(
                 [sys.executable, os.path.abspath(__file__),
                  '--child', 'repeat-choice', child_dir], cwd=ROOT, env=env,
@@ -1750,12 +1809,17 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             cli = subprocess.run(
                 [sys.executable, '-m', 'replay.placed_terminal', '--walk',
                  '--resume-checkpoint', terminal_doc], cwd=ROOT,
-                input='inspect\nopen\ninspect\nquit\n',
-                capture_output=True, text=True, timeout=300)
-            self.assertEqual(cli.returncode, 0, cli.stderr)
-            self.assertNotIn('Refused:', cli.stdout)
+                input=b'inspect\nopen\ninspect\nquit\n',
+                capture_output=True, timeout=300)
+            self.assertEqual(cli.returncode, 0, cli.stderr[-2000:])
+            with open(os.path.join(reader_dir, 'cli.stdout.log'), 'wb') as out:
+                out.write(cli.stdout)
+            with open(os.path.join(reader_dir, 'cli.stderr.log'), 'wb') as out:
+                out.write(cli.stderr)
+            cli_text = cli.stdout.decode('utf-8', 'replace')
+            self.assertNotIn('Refused:', cli_text)
             rows = [json.loads(line[line.index('{"identity"'):])
-                    for line in cli.stdout.splitlines()
+                    for line in cli_text.splitlines()
                     if '{"identity"' in line]
             self.assertEqual(len(rows), 2)
             for row in rows:
@@ -1787,14 +1851,26 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                                  child_dir, 'held.stderr.log')),
                              'fresh_stdout': sha(os.path.join(
                                  reader_dir, 'graphical.stdout.log')),
-                             'fresh_stderr': sha(os.path.join(
-                                 reader_dir, 'graphical.stderr.log'))}})
+                             'cli_stdout': sha(os.path.join(
+                                 reader_dir, 'cli.stdout.log')),
+                             'cli_stderr': sha(os.path.join(
+                                 reader_dir, 'cli.stderr.log'))}})
         self.assertEqual(jobs[0]['terminal_reply'], 7637)
         self.assertEqual(jobs[1]['terminal_reply'], 4526)
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
-            json.dump({'pid': os.getpid(), 'jobs': jobs}, stream,
-                      ensure_ascii=False, indent=2)
+            json.dump({'pid': os.getpid(), 'jobs': jobs,
+                       'prelaunch_hashes': {
+                           name: sha(os.path.join(ROOT, 'replay', name))
+                           for name in ('placed_checkpoint.py',
+                                        'placed_terminal.py',
+                                        'placed_session.py',
+                                        'input_play.py')},
+                       'resource_hashes': {
+                           name: sha(os.path.join(pak_data_dir(), name))
+                           for name in ('scripts.pak', 'levels.pak',
+                                        'items.pak', 'sdb.pak')}},
+                      stream, ensure_ascii=False, indent=2)
 
     @unittest.skipUnless(GATE, 'C457 requires ZLATO2RE_TK_UI=1')
     def test_c457_terminal_successor_continuation(self):

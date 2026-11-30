@@ -1,0 +1,11 @@
+{
+  "iteration": 2593,
+  "cycle_id": "RE-C459",
+  "recorded_utc": "2026-11-30T23:59:00Z",
+  "state_integrity": {"recorded_at_iteration": 2593},
+  "status": "C459_BOUNDED_HARNESS_AND_SHARED_GATE",
+  "outcome": "completed",
+  "observation": "Extended the retained C458 harness: full held terminal view (Toplevel id, rows, recipients, detail, total, selector, attempted path, session), branch7634 fresh inventory/detail/total, CLI stdout/stderr as bytes, and prelaunch source/packaged-resource hashes in one manifest. Added a shared-gate pointer driver with zero-delivery foreground/owner refusal and terminal-latch controls; focused 2 OK0.000s, enhanced C458 harness OK37.197s. PORT_ONLY.",
+  "verification": "python -m unittest tests.test_c459_real_input_gate 2 OK; ZLATO2RE_C458_OUT=runs/iteration2593-c459 unittest C458 harness 1 OK37.197s.",
+  "limits": ["No physical pointer-driven production-Tk run yet; r2594 must use the shared gate under the operator-away envelope."]
+}
