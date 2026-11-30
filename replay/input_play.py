@@ -6438,13 +6438,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
         choice = journey_panel.get('exit_choice')
         session = journey_panel.get('session')
-        if (session is not None
-                and not journey_panel.get('nonwalking_debt')
-                and session.level.casefold() == 'l3_1'
-                and isinstance(choice, dict)
-                and choice.get('script') in ('tg_exit_L3_3.scr',
-                                             'tg_exit_L3_2.scr')
-                and choice.get('target') in ('L3_3', 'L3_2')):
+        bypass = False
+        if session is not None and isinstance(choice, dict):
+            level = session.level.casefold()
+            script = choice.get('script')
+            target = choice.get('target')
+            bypass = (
+                (level == 'l3_1'
+                 and script in ('tg_exit_L3_3.scr', 'tg_exit_L3_2.scr')
+                 and target in ('L3_3', 'L3_2'))
+                or (level == 'l3_2'
+                    and script == 'tg_exit_L3_1.scr'
+                    and target == 'L3_1'))
+        if (not journey_panel.get('nonwalking_debt') and bypass):
             journey_panel['status'].configure(
                 text='Journey exit refused: use Approach selected exit to '
                 'reach the live mask')
