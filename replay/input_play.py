@@ -8388,6 +8388,65 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_panel['status'].configure(text='Journey speakers refused: %s'
                                               % exc)
 
+    def journey_readmit_post_8390():
+        """Re-enter the earned capital boundary in the existing panel.
+
+        This uses the same fresh capital launch and strict post-8390 reader as
+        startup; it does not manufacture provenance or relax the guard. The
+        shared Toplevel and Entry/Load controls remain in place.
+        """
+        panel = journey_panel
+        if not post_8390_resume or panel.get('window') is None:
+            panel['status'].configure(
+                text='Journey re-admission refused: no earned post-8390 panel')
+            return
+        session = panel.get('session')
+        if session is None:
+            panel['status'].configure(
+                text='Journey re-admission refused: no active session')
+            return
+        if session.view is not None:
+            panel['status'].configure(
+                text='Journey re-admission refused: dismiss the open page first')
+            return
+        path_var = panel.get('path_var')
+        path = path_var.get() if path_var is not None else journey_resume_path
+        if not path:
+            panel['status'].configure(
+                text='Journey re-admission refused: no checkpoint path')
+            return
+        try:
+            from placed_checkpoint import POST_8390_PROFILE
+            from placed_checkpoint import document_profile, read_payload
+            payload = read_payload(path)
+            if document_profile(payload) != POST_8390_PROFILE:
+                raise ValueError('checkpoint is not the closed post-8390 '
+                                 'reward profile')
+        except Exception as exc:
+            panel['status'].configure(
+                text='Journey re-admission refused: %s' % exc)
+            return
+        try:
+            from placed_terminal import PlacedTerminalSession
+            fresh = PlacedTerminalSession(level='l10_1', target=(14, 142),
+                                          allow_tk=True)
+            fresh.walk_enable()
+            fresh.walk_load_post_8390_position(path, payload=payload,
+                                               startup=True)
+        except Exception as exc:
+            panel['status'].configure(
+                text='Journey re-admission refused: %s' % exc)
+            return
+        panel['session'] = fresh
+        panel['inventory_signature'] = None
+        panel['inventory_selection'] = None
+        prepare_journey_panel()
+        update_journey_inventory(force=True)
+        update_journey_recipients(force=True)
+        panel['status'].configure(
+            text='Journey re-admitted at the earned capital boundary; '
+                 'use Load to restore the selected checkpoint')
+
     def journey_restart():
         if _walker_action_refused('restart'):
             return
@@ -8997,6 +9056,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_dismiss).pack(side='left')
         tkinter.Button(actions, text='Restart',
                        command=journey_restart).pack(side='left')
+        if post_8390_resume:
+            tkinter.Button(actions, text='Re-admit post-8390 capital',
+                           command=journey_readmit_post_8390).pack(side='left')
         label.bind('<Button-1>', journey_marker_click)
         label.bind('<Button-3>', journey_marker_select)
         journey_panel.update({'window': window, 'session': session,

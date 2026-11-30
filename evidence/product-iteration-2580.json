@@ -1,0 +1,11 @@
+{
+  "iteration": 2580,
+  "cycle_id": "RE-C454",
+  "recorded_utc": "2026-11-30T21:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2580},
+  "status": "C454_SAME_TOPLEVEL_RE_ADMISSION_REPAIR",
+  "outcome": "completed",
+  "observation": "Added a gated in-panel Re-admit post-8390 capital control that reuses the strict fresh capital launch and post-8390 reader in the existing Toplevel. After Restart, valid schema26 Load restored exact rows/recipients/total/session in the same inventory Toplevel; wrong-branch Load refused atomically; same-control retry succeeded. Focused OK10.415s; C452+C453 2 OK25.953s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C454_OUT=runs/iteration2580-c454 unittest focused 1 OK10.415s; shared 2 OK25.953s; validate_evidence failures:0.",
+  "limits": ["branch7635 post-Restart Load and fresh continuity remain2581."]
+}
