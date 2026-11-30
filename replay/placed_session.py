@@ -440,10 +440,27 @@ class PlacedSession:
         if any((candidate or {}).get(key) for key in unsupported):
             raise PlacedSessionRefused(
                 'mixed item and unsupported effect families; no partial publication')
+        # A resumed post-8390 document already carries the Commander reward.
+        # Replaying that authored reply is a supported continuation, not a
+        # second grant: suppress only an additive Hero item effect that the
+        # current owner already holds at least the authored amount of.
+        post_reward = (
+            getattr(self, 'resumed', False)
+            and self.last_reply in placed_checkpoint.POST_8390_BRANCHES
+            and float(self.committed.get('L11_Turbern_King_povtor', 0)) == 2.0)
+        hero_counts = {}
+        if post_reward and self.hero_owner is not None:
+            for item in self.hero_owner.current_owner.items:
+                hero_counts[item.item_reference] = (
+                    hero_counts.get(item.item_reference, 0) + item.amount)
+        owner = self.hero_owner
         hero_commands = []
         ledger = {person: dict(rows) for person, rows in self.script_owners.items()}
         try:
             names = self._technical_items()
+            _items, sdb = self._owner_paks()
+            technical_by_name = technical_item_references(
+                sdb.read(r'sdb\items\tech_names.sdb'))
         except (OSError, KeyError, ValueError) as exc:
             raise PlacedSessionRefused(
                 'item owner preparation refused: %s' % exc) from exc
@@ -473,6 +490,11 @@ class PlacedSession:
                 raise PlacedSessionRefused(
                     'item effect reference %r is not packaged; no partial publication'
                     % reference)
+            if (post_reward and person == 'Hero' and direction == 'in'
+                    and not command.get('source')
+                    and hero_counts.get(technical_by_name.get(canonical), 0)
+                    >= amount):
+                continue
             if person == 'Hero':
                 source = command.get('source')
                 if source and source != 'Hero':

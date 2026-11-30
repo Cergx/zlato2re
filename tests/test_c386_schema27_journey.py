@@ -858,6 +858,82 @@ def inventory_fresh_child(case, out_dir):
                   stream, ensure_ascii=False, indent=2)
 
 
+def repeat_choice_child(case, out_dir):
+    saved26 = os.path.join(out_dir, 'earned-schema26.journey')
+    events = []
+    action_log = []
+    handler = {'calls': 0, 'keys': []}
+    real_choose = placed_session.PlacedSession.choose
+
+    def counted(self, key, *args, **kwargs):
+        returned = real_choose(self, key, *args, **kwargs)
+        handler['calls'] += 1
+        handler['keys'].append(key)
+        return returned
+
+    def actions(root, created):
+        tools = panel_tools(case, root, root, created)
+        launchers = [w for w in widgets(root) if w.winfo_class() == 'Button'
+                     and 'post-8390' in w.cget('text')]
+        case.assertEqual(len(launchers), 1)
+        tools['gate']('before C456 repeat launcher')
+        launchers[0].invoke()
+        panel = [w for w in root.winfo_children()
+                 if w.winfo_class() == 'Toplevel'][0]
+        tools = panel_tools(case, root, panel, created)
+        record_actions(tools, action_log)
+        initial = tools['snapshot']()
+        case.assertIsNone(initial['page'])
+        events.append(('restored', initial, ui_state(panel)))
+        tools['select_actor']('L10.P540_Turbernian_Commander')
+        tools['press']('Go to selected actor')
+        tools['press']('Open / nearest speaker')
+        tools['wait_page'](7644)
+        case.assertEqual(list(created[0].view['selectable_keys']),
+                         [7645, 7646])
+        opening = tools['snapshot']()
+        tools['choose'](7646)
+        tools['wait_page'](8390)
+        after7646 = tools['snapshot']()
+        case.assertEqual(sorted((row['item_reference'], row['amount'])
+                                for row in after7646['current_owner']['items']),
+                         [(532, 2), (812, 995)])
+        case.assertEqual(after7646['committed_overrides'],
+                         opening['committed_overrides'])
+        case.assertEqual(after7646['quest_requests'],
+                         opening['quest_requests'])
+        case.assertEqual(after7646['script_owners'],
+                         opening['script_owners'])
+        events.append(('page8390', after7646, ui_state(panel)))
+        with open(saved26, 'rb') as stream:
+            branch = json.load(stream)['branch']
+        tools['choose'](branch)
+        tools['wait_page'](10433 if branch == 7634 else 7648)
+        chosen = tools['snapshot']()
+        case.assertEqual(sorted((row['item_reference'], row['amount'])
+                                for row in chosen['current_owner']['items']),
+                         [(532, 2), (812, 995)])
+        case.assertEqual(chosen['quest_requests'],
+                         opening['quest_requests'])
+        events.append(('continued', chosen, ui_state(panel)))
+        tools['press']('Dismiss')
+        tools['wait_page'](None)
+        closed = tools['snapshot']()
+        case.assertEqual(closed['last_reply'], branch)
+        events.append(('dismissed', closed, ui_state(panel)))
+
+    with mock.patch.object(placed_session.PlacedSession, 'choose', counted):
+        run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved26],
+                   actions)
+    with open(os.path.join(out_dir, 'repeat-choice.json'), 'w',
+              encoding='utf-8') as stream:
+        json.dump({'pid': os.getpid(), 'parent_pid': os.getppid(),
+                   'argv': sys.argv, 'cwd': os.getcwd(), 'events': events,
+                   'actions': action_log, 'handler': handler,
+                   'saved26_sha256': sha(saved26)},
+                  stream, ensure_ascii=False, indent=2)
+
+
 def post_readmit_child(case, out_dir):
     saved26 = os.path.join(out_dir, 'earned-schema26.journey')
     wrong26 = os.path.join(out_dir, 'altered-branch-schema26.journey')
@@ -1503,6 +1579,63 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                 '7645': sorted(allowed_7645)},
             'owner_fields': list(owner_fields),
             'declared_keys': list(declared)}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
+    @unittest.skipUnless(GATE, 'C456 requires ZLATO2RE_TK_UI=1')
+    def test_c456_fresh_repeat_choice_conservation(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C456_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2584-c456')))
+        os.makedirs(out_dir, exist_ok=True)
+        jobs = []
+        for label, writer_dir in (
+                ('branch7634', 'runs/iteration2582-c455/branch7634'),
+                ('branch7635', 'runs/iteration2582-c455/branch7635')):
+            child_dir = os.path.join(out_dir, label)
+            os.makedirs(child_dir, exist_ok=True)
+            saved = os.path.join(ROOT, writer_dir,
+                                 'saved-as-schema26.journey')
+            shutil.copyfile(saved, os.path.join(child_dir,
+                                                'earned-schema26.journey'))
+            env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                       ZLATO2RE_JOURNEY_AUDIO='0')
+            result = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', 'repeat-choice', child_dir], cwd=ROOT, env=env,
+                capture_output=True, timeout=600)
+            with open(os.path.join(child_dir, 'stdout.log'), 'wb') as s:
+                s.write(result.stdout)
+            with open(os.path.join(child_dir, 'stderr.log'), 'wb') as s:
+                s.write(result.stderr)
+            self.assertEqual(result.returncode, 0,
+                             result.stderr[-2000:].decode('utf-8', 'replace'))
+            with open(os.path.join(child_dir, 'repeat-choice.json'),
+                      encoding='utf-8') as stream:
+                child = json.load(stream)
+            self.assertEqual([name for name, *_ in child['events']],
+                             ['restored', 'page8390', 'continued',
+                              'dismissed'])
+            self.assertEqual(child['handler']['keys'], [7646, 7634 if
+                                                        label == 'branch7634'
+                                                        else 7635])
+            self.assertEqual(sha(os.path.join(
+                child_dir, 'earned-schema26.journey')), sha(saved))
+            jobs.append({'label': label, 'pid': child['pid'],
+                         'argv': child['argv'], 'cwd': child['cwd'],
+                         'handler': child['handler'],
+                         'input_sha256': sha(saved),
+                         'stdout_sha256': sha(os.path.join(
+                             child_dir, 'stdout.log')),
+                         'stderr_sha256': sha(os.path.join(
+                             child_dir, 'stderr.log')),
+                         'events': [name for name, *_ in child['events']]})
+        manifest = {'pid': os.getpid(), 'jobs': jobs,
+                    'source_hashes': {
+                        'input_play': sha(os.path.join(
+                            ROOT, 'replay', 'input_play.py')),
+                        'test': sha(os.path.abspath(__file__))}}
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
@@ -2227,6 +2360,8 @@ if __name__ == '__main__':
             branch7635_fresh_child(case, out_dir)
         elif mode == 'post-readmit':
             post_readmit_child(case, out_dir)
+        elif mode == 'repeat-choice':
+            repeat_choice_child(case, out_dir)
         else:
             raise SystemExit('unknown child mode')
     else:

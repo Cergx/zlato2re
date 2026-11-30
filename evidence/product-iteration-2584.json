@@ -1,0 +1,11 @@
+{
+  "iteration": 2584,
+  "cycle_id": "RE-C456",
+  "recorded_utc": "2026-11-30T23:50:00Z",
+  "state_integrity": {"recorded_at_iteration": 2584},
+  "status": "C456_REPEAT_CHOICE_NO_DUPLICATE_REWARD",
+  "outcome": "completed",
+  "observation": "Fresh resume of both schema26 branches reached Commander7644, chose7646 once and8390, then the matching saved branch; a source-bound post-reward guard in _owners_after_item_commands suppressed the already-owned additive Hero sword grant while preserving normal first-time grants. Exact conservation of sword532=2, money995, committed map, requests and MON5 ledger. Focused OK14.486s; C455+C454 2 OK53.826s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C456_OUT=runs/iteration2584-c456 unittest focused 1 OK14.486s; shared 2 OK53.826s; validate_evidence failures:0.",
+  "limits": ["Second-generation Save As and independent readers remain2585."]
+}
