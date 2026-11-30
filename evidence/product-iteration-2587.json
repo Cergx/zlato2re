@@ -1,0 +1,11 @@
+{
+  "iteration": 2587,
+  "cycle_id": "RE-C457",
+  "recorded_utc": "2026-11-30T23:59:00Z",
+  "state_integrity": {"recorded_at_iteration": 2587},
+  "status": "C457_EXACT_REWARD_GUARD_NARROWED",
+  "outcome": "completed",
+  "observation": "Narrowed _owners_after_item_commands suppression to the exact bound tuple on page8390 in the Commander dialogue member: command_id 83886084, Hero, SWR_1_02_1, amount1, in, no source, cardinality one, only in the earned resumed/L11=2 context. Unrelated item and unrelated amount grants now survive; exact reward remains suppressed. Focused 2 OK7.595s; C456+C455 2 OK36.145s. PORT_ONLY.",
+  "verification": "python -m unittest tests.test_c457_reward_guard 2 OK7.595s; shared TK/CLI 2 OK36.145s; validate_evidence failures:0.",
+  "limits": ["Terminal successor chains and full Tk/CLI continuation remain2588."]
+}

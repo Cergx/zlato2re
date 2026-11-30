@@ -6,6 +6,9 @@ import os
 import sys
 import unittest
 import unittest.mock
+CANDIDATE = {'phrase_key': 8390, 'dialogue_member':
+             'scripts\\dialogs\\l10_1\\'
+             'l10.p540_turbernian_commander.d540.age.cs'}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for path in (ROOT, os.path.join(ROOT, 'replay'), os.path.join(ROOT, 'tests')):
@@ -67,21 +70,21 @@ class TestC457RewardGuard(unittest.TestCase):
         session = self._resumed()
         before = _owner_rows(session.hero_owner)
         exact = session._owners_after_item_commands(
-            {'item_commands': EXPECTED})[0]
+            {'item_commands': EXPECTED, **CANDIDATE})[0]
         self.assertEqual(_owner_rows(exact), before)
 
         mon = technical_item_references(session.sdb.read(
             r'sdb\items\tech_names.sdb'))['MON_1_0_1']
         unrelated = dict(EXPECTED[0], reference='MON_1_0_1')
         after = session._owners_after_item_commands(
-            {'item_commands': (unrelated,)})[0]
+            {'item_commands': (unrelated,), **CANDIDATE})[0]
         self.assertEqual(_owner_rows(after), sorted(
             [(ref, amount + (1 if ref == mon else 0))
              for ref, amount in before]))
 
         larger = dict(EXPECTED[0], amount=2.0)
         after_amount = session._owners_after_item_commands(
-            {'item_commands': (larger,)})[0]
+            {'item_commands': (larger,), **CANDIDATE})[0]
         self.assertEqual(_owner_rows(after_amount), sorted(
             [(ref, amount + (2 if ref == 532 else 0))
              for ref, amount in before]))

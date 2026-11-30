@@ -441,13 +441,28 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'mixed item and unsupported effect families; no partial publication')
         # A resumed post-8390 document already carries the Commander reward.
-        # Replaying that authored reply is a supported continuation, not a
-        # second grant: suppress only an additive Hero item effect that the
-        # current owner already holds at least the authored amount of.
+        # Replaying reply 7646 is a supported continuation, not a second grant.
+        # Bind the exact authored reward command emitted on page 8390 so an
+        # unrelated additive Hero item effect is never suppressed.
         post_reward = (
             getattr(self, 'resumed', False)
             and self.last_reply in placed_checkpoint.POST_8390_BRANCHES
-            and float(self.committed.get('L11_Turbern_King_povtor', 0)) == 2.0)
+            and float(self.committed.get('L11_Turbern_King_povtor', 0)) == 2.0
+            and candidate.get('phrase_key') == 8390
+            and candidate.get('dialogue_member') == (
+                'scripts\\dialogs\\l10_1\\'
+                'l10.p540_turbernian_commander.d540.age.cs')
+            and len(commands) == 1)
+        reward_command = commands[0] if post_reward else None
+        if reward_command is not None and not (
+                isinstance(reward_command, dict)
+                and reward_command.get('command_id') == 83886084
+                and reward_command.get('person') == 'Hero'
+                and reward_command.get('reference') == 'SWR_1_02_1'
+                and reward_command.get('amount') == 1.0
+                and reward_command.get('direction') == 'in'
+                and not reward_command.get('source')):
+            post_reward = False
         hero_counts = {}
         if post_reward and self.hero_owner is not None:
             for item in self.hero_owner.current_owner.items:
