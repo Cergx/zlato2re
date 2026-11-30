@@ -30,15 +30,26 @@ kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
 kernel32.GetTickCount.restype = W.DWORD
 
 STATE = {'baseline': 0, 'events': [], 'shots': [], 'actions': [],
-         'effects': {'delivered': 0, 'refused': 0}}
+         'effects': {'delivered': 0, 'refused': 0}, 'latched': False,
+         'session': None}
+
+
+def control_gate(what):
+    require_control_ready(read_control_state(ROOT), environment='OMP',
+                          session=STATE['session'])
+    return True
 
 
 def gate(hwnd, what):
+    if STATE['latched']:
+        raise RuntimeError('%s: terminal latch is set' % what)
     try:
+        control_gate(what)
         require_foreground(int(hwnd), os.getpid(), what=what, user32=user32)
         require_no_new_input(STATE['baseline'], what=what, user32=user32)
     except Exception:
         STATE['effects']['refused'] += 1
+        STATE['latched'] = True
         raise
     return True
 
@@ -53,6 +64,8 @@ def require_operator_away(minimum_ms=120000, what='physical run preflight'):
 
 
 def mark_input():
+    if STATE['latched']:
+        raise RuntimeError('terminal latch is set: refusing delivery')
     STATE['baseline'] = last_input_tick(user32=user32)
     STATE['effects']['delivered'] += 1
 
@@ -79,6 +92,26 @@ def find_text(widget, text):
         if found is not None:
             return found
     return None
+
+
+def find_exact(widget, text):
+    for child in widget.winfo_children():
+        try:
+            if child.cget('text') == text:
+                return child
+        except (tkinter.TclError, TypeError):
+            pass
+        found = find_exact(child, text)
+        if found is not None:
+            return found
+    return None
+
+
+def press_key(hwnd, code, what):
+    gate(hwnd, what)
+    user32.keybd_event(code, 0, 0, 0)
+    user32.keybd_event(code, 0, 2, 0)
+    mark_input()
 
 
 def pointer_click(widget, what):
@@ -160,25 +193,28 @@ def main():
     expected_session = os.environ.get('ZLATO2RE_EXPECT_SESSION')
     if not expected_session:
         raise RuntimeError('ZLATO2RE_EXPECT_SESSION is required')
-    require_control_ready(read_control_state(ROOT), environment='OMP',
-                          session=expected_session)
+    STATE['session'] = expected_session
+    control_gate('physical run preflight')
     STATE['baseline'] = last_input_tick(user32=user32)
     require_operator_away(what='physical run preflight')
+    if os.environ.get('ZLATO2RE_C459_MODE') == 'probe':
+        try:
+            gate(0, 'negative effect probe')
+        except Exception as exc:
+            probe = {'result': 'refused-as-expected', 'error': str(exc),
+                     'effects': STATE['effects'], 'latched': STATE['latched']}
+        else:
+            probe = {'result': 'unexpected-admission',
+                     'effects': STATE['effects'], 'latched': STATE['latched']}
+        with open(os.path.join(out_dir, 'probe.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(probe, stream, ensure_ascii=False, indent=2)
+        print(json.dumps(probe))
+        return
 
     def fake_mainloop(root, *args, **kwargs):
         def drive():
             try:
-                before = dict(STATE['effects'])
-                try:
-                    gate(0, 'negative effect probe')
-                except Exception:
-                    pass
-                if STATE['effects']['delivered'] != before['delivered']:
-                    raise RuntimeError('refused effect delivered input')
-                STATE['events'].append({
-                    'label': 'effect-negative',
-                    'delivered': STATE['effects']['delivered'],
-                    'refused': STATE['effects']['refused']})
                 launcher = find_text(root, 'Open earned post-8390 reward journey')
                 if launcher is None:
                     raise RuntimeError('earned post-8390 launcher not found')
@@ -214,6 +250,7 @@ def main():
                             '2. Качественный стальной меч  x2']:
                     raise RuntimeError('unexpected inventory rows: %r' % rows)
                 STATE['events'].append({'label': 'inventory', 'rows': rows})
+                control_gate('before panel return from held inventory')
                 panel.lift()
                 panel.focus_force()
                 root.update()
@@ -243,6 +280,56 @@ def main():
                 if 'Journey loaded from' not in panel.journey_status.cget('text'):
                     raise RuntimeError('valid terminal Load did not restore')
                 snapshot(session, panel, out_dir, 'retried', document, bad)
+                try:
+                    combo = [w for w in widgets_all(panel)
+                             if w.winfo_class() == 'TCombobox'
+                             and any('P540_Turbernian_Commander' in str(value)
+                                     for value in w.cget('values'))][0]
+                    labels = list(combo.cget('values'))
+                    target = [i for i, label in enumerate(labels)
+                              if 'P540_Turbernian_Commander' in label]
+                    if len(target) != 1:
+                        raise RuntimeError('actor row is not unique: %r'
+                                           % labels)
+                    pointer_click(combo, 'actor combo')
+                    root.update()
+                    for _ in range(target[0] + 1):
+                        press_key(hwnd_of(panel), 0x28, 'actor down')
+                    press_key(hwnd_of(panel), 0x0D, 'actor enter')
+                    root.update()
+                    if 'P540_Turbernian_Commander' not in combo.get():
+                        raise RuntimeError('Commander was not selected: %r'
+                                           % combo.get())
+                    STATE['events'].append({'label': 'actor-selected',
+                                            'value': combo.get()})
+                    pointer_click(find_text(panel, 'Go to selected actor'),
+                                  'go to commander')
+                    deadline = time.time() + 60
+                    while time.time() < deadline:
+                        root.update()
+                        if session.view is not None:
+                            break
+                        if 'refused' in panel.journey_status.cget('text'):
+                            break
+                        time.sleep(0.2)
+                    if (session.view is None
+                            or session.view.get('phrase_key') != 7644):
+                        raise RuntimeError('Commander7644 did not open: %r'
+                                           % panel.journey_status.cget('text'))
+                    STATE['events'].append({
+                        'label': 'commander-7644',
+                        'page': session.view.get('phrase_key'),
+                        'status': panel.journey_status.cget('text')})
+                    pointer_click(find_exact(panel, 'Dismiss'), 'dismiss')
+                    root.update()
+                    STATE['events'].append({
+                        'label': 'dismissed',
+                        'status': panel.journey_status.cget('text'),
+                        'page': None if session.view is None
+                        else session.view.get('phrase_key')})
+                except Exception as exc:
+                    STATE['events'].append({'label': 'commander-refused',
+                                            'error': str(exc)})
                 STATE['events'].append({
                     'label': 'choices',
                     'texts': [w.cget('text') for w in

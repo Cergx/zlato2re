@@ -1,0 +1,85 @@
+{
+  "iteration": 2598,
+  "cycle_id": "RE-C459",
+  "revision": 5,
+  "state_integrity": {
+    "recorded_at_iteration": 2598
+  },
+  "recorded_utc": "2026-11-30T18:55:00Z",
+  "outcome": "partial",
+  "observation": "r5 qualified the actual effect gate before live input: probe mode on HWND0 refused with delivered0, refused1, latched true; wrong session pin refused before Tk; every gate now rechecks STOP/session. Live run: held Inventory through bad/valid Load and Save As with exact Entry readbacks; effects delivered172, refused0. Physical Commander7644 attempt refused because the actor combobox centre resolves to the panel Toplevel (invisible/off-view under the held panel), recorded commander-refused; no page or Dismiss claim. Save 4398 bytes SHA c1c67b...066e; CLI and fresh graphical readers accepted identical bytes (handler.calls=0, no-regrant).",
+  "artifacts": {
+    "runs/iteration2598-c459/probe.json": "22f7132dcddbe3b42f814043b7623f043f2c2f11dcbde270e9393efc17ba0fa3",
+    "runs/iteration2598-c459/physical.json": "81c5304f73ff5905ed641ab85ce98a54a53fa0ac2695cb86b81a9c88d77c54af",
+    "runs/iteration2598-c459/physical-saved.journey": "c1c67b5225a6867d7d97b07082d362bbe1cce90c56bc0b99dca853e4e52c066e",
+    "runs/iteration2598-c459/restored.png": "539b6651737ff430f80353e1efd1230a7ea8385e41b7abd437dc58d82b5e11da",
+    "runs/iteration2598-c459/refused.png": "3f13963263254cf19121eacd4fa435e0e9bf0d43162078e06afb7d07273f8727",
+    "runs/iteration2598-c459/retried.png": "df330ad898baa54802f5199bd3811f68b5c9f65642b36e58bbf608a83c4539a6",
+    "runs/iteration2598-c459/saved.png": "9aaf87b4ea5577c0ecb555d2c2bb7a1a25593d6c7840d2404c8b750324a9e6a4",
+    "runs/iteration2598-c459/cli-reader.out": "1763df53d8fb1e4b958b61c6ab464e2d31d4d4883db26fa0ebeb1bb87e9c9857",
+    "runs/iteration2598-c459/cli-reader.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2598-c459/fresh/reward-fresh.json": "3943c26dc9f318b059bffc5923034fceb9b793dcc64745bc2919a220987f9fda",
+    "runs/iteration2598-c459/fresh/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2598-c459/fresh/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2598-c459/fresh/earned-schema26.journey": "c1c67b5225a6867d7d97b07082d362bbe1cce90c56bc0b99dca853e4e52c066e",
+    "runs/iteration2598-c459/wrong-pin.stderr": "57b56268ed6f05deb00cffd9277c53d2a9ca1e0b4c14301f4392b422fe785fd1"
+  },
+  "probe": {
+    "result": "refused-as-expected",
+    "error": "refusing negative effect probe: target HWND is not foreground (expected 0, got 28574940)",
+    "effects": {
+      "delivered": 0,
+      "refused": 1
+    },
+    "latched": true
+  },
+  "physical": {
+    "result": "admitted",
+    "effects": {
+      "delivered": 172,
+      "refused": 0
+    },
+    "events": [
+      "restored",
+      "inventory",
+      "typed-bad",
+      "refused",
+      "typed-valid",
+      "retried",
+      "commander-refused",
+      "choices",
+      "typed-save",
+      "saved"
+    ],
+    "typed_bad": "runs/iteration2592-c458/branch7634/bad-terminal.journey",
+    "typed_valid": "runs/iteration2592-c458/branch7634/saved-as-terminal.journey",
+    "typed_save": "runs/iteration2598-c459/physical-saved.journey",
+    "refused_status": "Journey load refused: post-8390 terminal boundary does not match its reward branch",
+    "retried_status": "Journey loaded from runs/iteration2592-c458/branch7634/saved-as-terminal.journey",
+    "saved_status": "Journey saved 4398 bytes to runs/iteration2598-c459/physical-saved.journey",
+    "commander_refused": "actor combo: widget-centred point resolves to <tkinter.Toplevel object .!toplevel>"
+  },
+  "fresh_graphical": {
+    "handler_calls": 0,
+    "events": [
+      "restored",
+      "inventory",
+      "no-regrant"
+    ],
+    "saved_sha256": "c1c67b5225a6867d7d97b07082d362bbe1cce90c56bc0b99dca853e4e52c066e"
+  },
+  "cli": {
+    "exit": 0,
+    "startup_admission": true
+  },
+  "session_pin_refusal": {
+    "stderr_sha256": "57b56268ed6f05deb00cffd9277c53d2a9ca1e0b4c14301f4392b422fe785fd1",
+    "refused_before_tk": true
+  },
+  "limits": [
+    "Physical Commander7644/Dismiss unproven: actor combobox is not hittable while held panel/inventory layout is active.",
+    "CLI proves startup admission only.",
+    "Fresh graphical is the background-safe mocked-mainloop consumer, not physical input.",
+    "Late start reconciliation from 2597 remains disclosed."
+  ]
+}
