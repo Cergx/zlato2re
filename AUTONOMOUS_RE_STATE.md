@@ -16,6 +16,8 @@ Iteration: 2597
 - Current NEXT: **RE-C459 r4/G5/N2 (1/2): fail-closed physical gate and held-Inventory Load/Save accepted; Commander7644 physical reopen unproven; review next. PORT_ONLY.**
 Iteration: 2598
 - Current NEXT: **RE-C459 r5/G5/N1 (1/1): effect-gate probe and held Load/Save accepted; physical Commander7644 blocked by unhittable actor combo; review due. PORT_ONLY.**
+Iteration: 2599
+- Current NEXT: **RE-C460 r1/G6/N3: speaker row mapped and gate refusals proven; next 2600 real-mainloop physical Commander/Dismiss; review by 2601. PORT_ONLY.**
 - Closure record: **RE-C363 CLOSED PARTIAL at 4/10**, transition `e90e7555a55a0002f75773b47c6ecffc1cdb709ed7d71ae496c70e363c8c17ce` verified/activated; verified reporter `20261127T094330Z-dacffc57` acknowledged at parent clock `2026-11-27T09:43:03Z`. 0x1404CAE8 removes and 0x1404CD28 adds; selector-0x0e subtype1 transfers MON_1_0_1 only, not an item purchase. C363 G3 remains PARTIAL.
 - Revision record: verified r3→r4 receipt `eb4cc9eff7a1bb...`; review baseline2265, starts2263–2265 preserved (3/10), N2 final purchase interval.
 - Iteration record: **RE-C363 r3 research-only partial.** 0x1404CD28 rejects zero quantity and routes through 0x1404DBEC; 0x1404CAE8 direction remains unbound. No product change.
