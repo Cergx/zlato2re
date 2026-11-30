@@ -6442,8 +6442,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 and not journey_panel.get('nonwalking_debt')
                 and session.level.casefold() == 'l3_1'
                 and isinstance(choice, dict)
-                and choice.get('script') == 'tg_exit_L3_3.scr'
-                and choice.get('target') == 'L3_3'):
+                and choice.get('script') in ('tg_exit_L3_3.scr',
+                                             'tg_exit_L3_2.scr')
+                and choice.get('target') in ('L3_3', 'L3_2')):
             journey_panel['status'].configure(
                 text='Journey exit refused: use Approach selected exit to '
                 'reach the live mask')
@@ -7429,6 +7430,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and row['script'] == 'tg_exit_L3_3.scr'
             and row['target'] == 'L3_3')
         if cave_edge or l31_edge:
+        l38_edge = (
+            session.level.casefold() == 'l3_1'
+            and row['script'] == 'tg_exit_L3_2.scr'
+            and row['target'] == 'L3_2')
+        l32_edge = (
+            session.level.casefold() == 'l3_2'
+            and row['script'] == 'tg_exit_L3_1.scr'
+            and row['target'] == 'L3_1')
+        if cave_edge or l31_edge or l38_edge or l32_edge:
             from travel import active_trigger_anchors
             active = active_trigger_anchors(
                 session.levels, session.level, row['script'], point,
@@ -7623,9 +7633,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             session.level.casefold() == 'l3_1'
             and exit_choice.get('script') == 'tg_exit_L3_3.scr'
             and exit_choice.get('target') == 'L3_3')
+        l38_edge = (
+            session.level.casefold() == 'l3_1'
+            and exit_choice.get('script') == 'tg_exit_L3_2.scr'
+            and exit_choice.get('target') == 'L3_2')
+        l32_edge = (
+            session.level.casefold() == 'l3_2'
+            and exit_choice.get('script') == 'tg_exit_L3_1.scr'
+            and exit_choice.get('target') == 'L3_1')
         arrived = [session.walker.x, session.walker.y]
         arrived_point = None
         if cave_edge or l31_edge:
+        if cave_edge or l31_edge or l38_edge or l32_edge:
             try:
                 arrived_point = session.exit_point(
                     exit_choice['script'], arrived[0], arrived[1])
@@ -7699,6 +7718,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'level': session.level,
             'xy': [session.walker.x, session.walker.y]}
         if cave_edge or l31_edge:
+        if cave_edge or l31_edge or l38_edge or l32_edge:
             handoff_event.update({
                 'player_point': arrived,
                 'player_point_status': arrived_point.get('status')})
