@@ -1,0 +1,11 @@
+{
+  "iteration": 2564,
+  "cycle_id": "RE-C448",
+  "recorded_utc": "2026-11-30T06:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2564},
+  "status": "C448_JOINED_FRESH_GUI_ARTIFACT_ACCEPTED",
+  "outcome": "completed",
+  "observation": "Fresh joined manifest from distinct gated OS child PID10404: exact schema29 SHA c47637f7... unchanged, one earned launcher and one Journey Toplevel, page-free restore at2454/1186, rendered7644->7645 once with returned close, only L12 1->2; requests/owner/ledger/walker/allowlist preserved, derived root48/child56 registration, empty Diary and retired header exact. 25/25 checks true with raw streams and declared source hash key set. PORT_ONLY; no native/captured parity.",
+  "verification": "python runs/iteration2564-c448/joined_artifact.py 25/25 true; artifact runs/iteration2564-c448/manifest.json.",
+  "limits": ["PORT_ONLY mocked mainloop with focus/lift; no physical pointer/screenshot/native parity or whole-game completion."]
+}
