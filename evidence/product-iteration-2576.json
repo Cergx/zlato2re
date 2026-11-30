@@ -1,0 +1,11 @@
+{
+  "iteration": 2576,
+  "cycle_id": "RE-C452",
+  "recorded_utc": "2026-11-30T17:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2576},
+  "status": "C452_JOINED_RESTART_REFUSAL_FRESH_CONTINUITY",
+  "outcome": "partial",
+  "observation": "Joined Restart child cleared earned inventory state in same Toplevel, then both invalid and valid schema26 paths were refused after Restart by the capital-boundary provenance guard with exact view/session/file preservation; Close/reopen retained unavailable state. Distinct fresh child restored exact earned rows/total with zero choose calls and unchanged document bytes. Cross-child row/total equality asserted. Focused OK12.135s; C451 and shared checks 2 OK25.738s. Valid post-Restart Load remains unproven because the real guard requires a reached capital boundary or fresh capital launch; PORT_ONLY.",
+  "verification": "ZLATO2RE_C452_OUT=runs/iteration2576-c452 unittest focused 1 OK12.135s; C451+C450 2 OK25.738s; validate_evidence failures:0.",
+  "limits": ["Valid Load into the same Toplevel after Restart is refused by source-bound capital provenance, not accepted.", "No native/captured parity or whole-game completion."]
+}

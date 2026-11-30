@@ -860,6 +860,7 @@ def inventory_fresh_child(case, out_dir):
 
 def inventory_restart_child(case, out_dir):
     saved26 = os.path.join(out_dir, 'earned-schema26.journey')
+    invalid26 = os.path.join(out_dir, 'altered-branch-schema26.journey')
     events = []
     action_log = []
 
@@ -922,6 +923,40 @@ def inventory_restart_child(case, out_dir):
         case.assertEqual(restarted['total'], ['Carried total unavailable'])
         case.assertEqual(sha(saved26), before_sha)
         events.append(('restarted', restarted))
+        held = {'window_id': id(window),
+                'rows': list(listing.get(0, 'end')),
+                'recipients': list(recipient.get(0, 'end')),
+                'detail': detail.get('1.0', 'end'),
+                'total': [w.cget('text') for w in widgets(window)
+                          if w.winfo_class() == 'Label'
+                          and 'Carried total' in w.cget('text')],
+                'session': tools['snapshot'](), 'sha': sha(saved26)}
+        for path in (invalid26, saved26):
+            tools['set_path'](path)
+            tools['press']('Load journey')
+            case.assertIn('neither the reached capital boundary nor a fresh '
+                          'capital launch', tools['status']())
+            case.assertEqual(id(window), held['window_id'])
+            case.assertEqual(list(listing.get(0, 'end')), held['rows'])
+            case.assertEqual(list(recipient.get(0, 'end')),
+                             held['recipients'])
+            case.assertEqual(detail.get('1.0', 'end'), held['detail'])
+            case.assertEqual([w.cget('text') for w in widgets(window)
+                              if w.winfo_class() == 'Label'
+                              and 'Carried total' in w.cget('text')],
+                             held['total'])
+            case.assertEqual(tools['snapshot'](), held['session'])
+            case.assertEqual(sha(saved26), held['sha'])
+        events.append(('load-refused', held))
+        tools['press']('Close inventory')
+        tools['press']('Inventory')
+        tops = [w for w in widgets(panel) if w.winfo_class() == 'Toplevel'
+                and w is not panel]
+        case.assertEqual(len(tops), 1)
+        reopened = [w for w in widgets(tops[0]) if w.winfo_class() == 'Listbox'][0]
+        case.assertEqual(list(reopened.get(0, 'end')), held['rows'])
+        case.assertEqual(sha(saved26), held['sha'])
+        events.append(('reopened', {'rows': list(reopened.get(0, 'end'))}))
 
     run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved26],
                actions)
@@ -1162,6 +1197,10 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                         os.path.join(out_dir, 'earned-schema26.journey'))
         self.assertEqual(sha(os.path.join(ROOT, source)),
                          'b1a6eff711f62a5eeb5346a71b4cb57189c78713d106f109ca65ca6800e00d24')
+        invalid = 'runs/iteration2571-c450/altered-branch-schema26.journey'
+        shutil.copyfile(os.path.join(ROOT, invalid),
+                        os.path.join(out_dir,
+                                     'altered-branch-schema26.journey'))
         env = dict(os.environ, ZLATO2RE_TK_UI='1',
                    ZLATO2RE_JOURNEY_AUDIO='0')
         result = subprocess.run(
@@ -1181,9 +1220,39 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             child = json.load(stream)
         self.assertNotEqual(child['pid'], os.getpid())
         self.assertEqual([name for name, *_ in child['events']],
-                         ['earned', 'restarted'])
+                         ['earned', 'restarted', 'load-refused',
+                          'reopened'])
+        fresh = subprocess.run(
+            [sys.executable, os.path.abspath(__file__),
+             '--child', 'inventory-fresh', out_dir], cwd=ROOT, env=env,
+            capture_output=True, timeout=600)
+        with open(os.path.join(out_dir, 'inventory-fresh.stdout.log'),
+                  'wb') as s:
+            s.write(fresh.stdout)
+        with open(os.path.join(out_dir, 'inventory-fresh.stderr.log'),
+                  'wb') as s:
+            s.write(fresh.stderr)
+        self.assertEqual(fresh.returncode, 0, fresh.stderr[-2000:].decode(
+            'utf-8', 'replace'))
+        with open(os.path.join(out_dir, 'inventory-fresh.json'),
+                  encoding='utf-8') as stream:
+            fresh_child = json.load(stream)
+        self.assertNotEqual(fresh_child['pid'], child['pid'])
+        self.assertEqual(fresh_child['handler']['calls'], 0)
+        self.assertEqual([name for name, *_ in fresh_child['events']],
+                         ['restored', 'sword-detail'])
+        earned_rows = next(item['rows'] for name, item, *_ in child['events']
+                           if name == 'earned')
+        fresh_rows = next(item['rows'] for name, item, *_ in
+                          fresh_child['events'] if name == 'restored')
+        self.assertEqual(fresh_rows, earned_rows)
+        earned_total = next(item['total'] for name, item, *_ in child['events']
+                           if name == 'earned')
+        fresh_total = ['Carried total: 40 native units (4 kg) from 2 owned row(s)']
+        self.assertEqual(fresh_total, earned_total)
         manifest = {
             'pid': os.getpid(), 'child_pid': child['pid'],
+            'fresh_child_pid': fresh_child['pid'],
             'argv': [sys.executable, os.path.abspath(__file__),
                      '--child', 'inventory-restart', out_dir],
             'cwd': ROOT, 'returncode': result.returncode,
@@ -1192,11 +1261,15 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             'streams': {'stdout_sha256': sha(os.path.join(
                 out_dir, 'inventory-restart.stdout.log')),
                         'stderr_sha256': sha(os.path.join(
-                            out_dir, 'inventory-restart.stderr.log'))},
+                            out_dir, 'inventory-restart.stderr.log')),
+                        'fresh_stdout_sha256': sha(os.path.join(
+                            out_dir, 'inventory-fresh.stdout.log')),
+                        'fresh_stderr_sha256': sha(os.path.join(
+                            out_dir, 'inventory-fresh.stderr.log'))},
             'source_hashes': {'test': sha(os.path.abspath(__file__)),
                               'input_play': sha(os.path.join(
                                   ROOT, 'replay', 'input_play.py'))},
-            'child': child}
+            'fresh_child': fresh_child}
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
