@@ -1,0 +1,11 @@
+{
+  "iteration": 2592,
+  "cycle_id": "RE-C458",
+  "recorded_utc": "2026-11-30T23:59:00Z",
+  "state_integrity": {"recorded_at_iteration": 2592},
+  "status": "C458_R2_FINAL_TERMINAL_CONSUMER_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Both branches completed production-Tk terminal route and visible Save to strict terminal documents; held wrong-terminal Load refused with exact session/view/path/file preservation and same-control retry succeeded; distinct fresh graphical readers were page-free zero-choose with no regrant; independent CLI readers matched written state. Mutated documents differed only in terminal_reply and had distinct hashes. Focused OK36.868s; shared 3 OK19.626s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C458_OUT=runs/iteration2592-c458 unittest focused 1 OK36.868s; shared 3 OK19.626s; validate_evidence failures:0.",
+  "limits": ["Mocked mainloop and CLI only; no native/captured parity or whole-game completion."]
+}

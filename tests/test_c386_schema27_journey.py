@@ -1712,6 +1712,10 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                 capture_output=True, timeout=600)
             self.assertEqual(held.returncode, 0,
                              held.stderr[-2000:].decode('utf-8', 'replace'))
+            for name, stream in (('held.stdout.log', held.stdout),
+                                 ('held.stderr.log', held.stderr)):
+                with open(os.path.join(child_dir, name), 'wb') as out:
+                    out.write(stream)
             with open(os.path.join(child_dir, 'repeat-choice.json'),
                       encoding='utf-8') as stream:
                 writer = json.load(stream)
@@ -1731,6 +1735,10 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                 capture_output=True, timeout=600)
             self.assertEqual(graphical.returncode, 0,
                              graphical.stderr[-2000:].decode('utf-8', 'replace'))
+            for name, stream in (('graphical.stdout.log', graphical.stdout),
+                                 ('graphical.stderr.log', graphical.stderr)):
+                with open(os.path.join(reader_dir, name), 'wb') as out:
+                    out.write(stream)
             fresh_name = ('reward-fresh.json' if fresh_mode == 'reward-fresh'
                           else 'branch7635-fresh.json')
             with open(os.path.join(reader_dir, fresh_name),
@@ -1758,11 +1766,29 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             with open(terminal_doc, 'rb') as stream:
                 written = json.load(stream)
             self.assertEqual(written['boundary'], 'terminal_closed')
+            bad_doc = os.path.join(child_dir, 'bad-terminal.journey')
+            with open(bad_doc, 'rb') as stream:
+                bad_payload = json.load(stream)
+            self.assertNotEqual(sha(bad_doc), sha(terminal_doc))
+            self.assertEqual({key: value for key, value in bad_payload.items()
+                              if key != 'terminal_reply'},
+                             {key: value for key, value in written.items()
+                              if key != 'terminal_reply'})
             jobs.append({'label': label, 'pid': writer['pid'],
                          'fresh_pid': fresh['pid'],
                          'terminal_sha256': sha(terminal_doc),
+                         'bad_terminal_sha256': sha(bad_doc),
                          'terminal_reply': written['terminal_reply'],
-                         'events': names, 'cli_rows': len(rows)})
+                         'events': names, 'cli_rows': len(rows),
+                         'streams': {
+                             'held_stdout': sha(os.path.join(
+                                 child_dir, 'held.stdout.log')),
+                             'held_stderr': sha(os.path.join(
+                                 child_dir, 'held.stderr.log')),
+                             'fresh_stdout': sha(os.path.join(
+                                 reader_dir, 'graphical.stdout.log')),
+                             'fresh_stderr': sha(os.path.join(
+                                 reader_dir, 'graphical.stderr.log'))}})
         self.assertEqual(jobs[0]['terminal_reply'], 7637)
         self.assertEqual(jobs[1]['terminal_reply'], 4526)
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
