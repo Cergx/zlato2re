@@ -1,0 +1,11 @@
+{
+  "iteration": 2558,
+  "cycle_id": "RE-C446",
+  "recorded_utc": "2026-11-30T02:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2558},
+  "status": "C446_C386_SCHEMA27_INDEPENDENT_CLI_READER_ACCEPTED",
+  "outcome": "completed",
+  "observation": "Distinct OS child PID21480 resumed exact C386 Tk-produced schema27 SHA57395aa8..., matched initial identity/l21_2 target(325,322)/XY3906,2914/four scalars/ordered stage pair/Hero812x995+532x1/P543 ledger, reached Commander7649 and reply7651; only L12 changed2->1 with L11=2, no duplicate requests or reward, checkpoint bytes unchanged. 19/19 assertions true; affected Commander test OK5.493s. PORT_ONLY; C386 producer remains mocked-mainloop Tk.",
+  "verification": "python runs/iteration2558-c446/resume_schema27.py 19/19 true; artifact runs/iteration2558-c446/resume-result.json.",
+  "limits": ["PORT_ONLY; no physical pointer/screenshot/native parity, no new producer or product change."]
+}
