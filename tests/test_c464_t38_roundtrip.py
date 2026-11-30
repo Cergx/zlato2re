@@ -178,6 +178,20 @@ class C464T38RoundTripTest(unittest.TestCase):
             self.assertIsNone(session.view)
             self.assertEqual(session.committed.get('podstrekatel_povtor'), 3.0)
             self.assertEqual(session.committed.get('shantazhist_povtor'), 3.0)
+            save_path = os.path.abspath(
+                'runs/iteration2610-c466/composed.journey')
+            os.makedirs(os.path.dirname(save_path), exist_ok=True)
+            if os.path.exists(save_path):
+                os.remove(save_path)
+            entry = find(panel, 'Entry', lambda w: True)
+            entry.delete(0, 'end')
+            entry.insert(0, save_path)
+            find(panel, 'Button',
+                 lambda w: 'Save journey' in w.cget('text')).invoke()
+            panel.update()
+            seen['composed_save_status'] = panel.journey_status.cget('text')
+            self.assertIn('schema28 committed state', seen['composed_save_status'])
+            self.assertFalse(os.path.exists(save_path))
 
             find(panel, 'Button',
                  lambda w: 'Open / nearest speaker' in w.cget('text')).invoke()

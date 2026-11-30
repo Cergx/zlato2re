@@ -1,0 +1,21 @@
+{
+  "iteration": 2610,
+  "cycle_id": "RE-C466",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2610
+  },
+  "recorded_utc": "2026-12-01T01:20:00Z",
+  "outcome": "partial",
+  "observation": "At the composed first P333 close (identity l3_3 target [173,152] area L3_1 seed12345, entry L3_3_e_L3_1(157,38,5), walker (2010,1318)), ordinary Save refused with `Journey save refused: schema28 committed state must be the exact closed P333 delta` and created no file. Live committed was exactly podstrekatel_povtor=3.0, shantazhist_povtor=3.0, result=0.0. This is the observed incompatibility; schema28 v1 remains strict and no composed writer exists yet. Extended route test 1 OK75.030s.",
+  "artifacts": {
+    "tests/test_c464_t38_roundtrip.py": "429666501111629ce6419837e9ac69e8f226839badeb953941e6243a1923192f"
+  },
+  "tests": {
+    "c464_extended_composed_refusal": "1 OK75.030s"
+  },
+  "limits": [
+    "No schema29/composed writer or fresh resume; P344 scalar removal refusal not implemented.",
+    "PORT_ONLY; no physical/native parity."
+  ]
+}
