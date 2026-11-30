@@ -1,0 +1,27 @@
+{
+  "iteration": 2601,
+  "cycle_id": "RE-C460",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2601
+  },
+  "recorded_utc": "2026-11-30T18:50:00Z",
+  "outcome": "completed",
+  "observation": "Focused guard regression: PlacedTerminalTest.test_c365_held_load_enables_round_trip_and_post_adoption_retry 1 OK28.022s confirms held Load still publishes usable nonwalking controls, walking-mode debt control remains absent, and post-adoption retry works. C460 speaker-row and effect-gate tests were green in 2599/2600. Combined with the 2600 real-mainloop physical run (mapped row, exact Commander, page7644 [7645,7646], Dismiss page-free, choose0, conserved owner/committed/requests/ledger/walker, last_reply7637), the narrow C460 outcome is met.",
+  "artifacts": {
+    "evidence/product-iteration-2600.json": "1ead0c85e2924f3876d014481737b88f7c13da16562ac230fdc2b31a7d76de13",
+    "runs/iteration2600-c460/physical.json": "6c306c9b768705646228d2ca8e06d21f9e759f932e0871842f8c7ce2f4194d7d",
+    "replay/input_play.py": "cc87ffc8bab4fe2c5fc76982a247505681af8b4f3d23a42b5f47db8ae9a7541d",
+    "tests/c460_real_physical.py": "f6f40a73bef0c9b3637cec66a2ef1a642c6516c4c031e8f9b1821fe50dcd788e",
+    "tests/test_c460_speaker_controls.py": "8efd30cc9572b77e42803e5710d80291b40a7245b21a1186706a7128d293c240",
+    "tests/test_c460_effect_gate.py": "97aebac40838fdf7ca15ce26e5e24c99c317d918c2d916d5f2e5baaa117127e2"
+  },
+  "tests": {
+    "c365_held_load": "1 OK28.022s",
+    "c460_speaker_controls": "OK",
+    "c460_effect_gate": "OK"
+  },
+  "limits": [
+    "PORT_ONLY only; no native/captured/admitted parity, no whole-game completion, optimization unmeasured."
+  ]
+}
