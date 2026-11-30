@@ -6449,8 +6449,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         saved = {name: getattr(session, name) for name in journey_reply_fields}
         try:
             session.dismiss()
-            from placed_checkpoint import POST_8390_BRANCHES
-            if getattr(session, 'last_reply', None) not in POST_8390_BRANCHES:
+            from placed_checkpoint import POST_8390_BRANCHES, POST_8390_TERMINAL
+            if (getattr(session, 'last_reply', None)
+                    not in POST_8390_BRANCHES
+                    and getattr(session, 'last_reply', None)
+                    not in POST_8390_TERMINAL):
                 # A dismissal ends ordinary dialogue; a refined post-8390
                 # reward branch must survive for strict schema26 Save.
                 session.last_reply = None

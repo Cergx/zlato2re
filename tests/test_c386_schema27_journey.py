@@ -934,6 +934,58 @@ def repeat_choice_child(case, out_dir):
             case.assertEqual(terminal['quest_requests'],
                              opening['quest_requests'])
             events.append(('terminal', terminal, ui_state(panel)))
+        if os.environ.get('ZLATO2RE_C458_TERMINAL') == '1':
+            terminal_doc = os.path.join(out_dir, 'saved-as-terminal.journey')
+            bad_doc = os.path.join(out_dir, 'bad-terminal.journey')
+            tools['set_path'](terminal_doc)
+            tools['press']('Save journey')
+            case.assertIn('Journey saved', tools['status']())
+            with open(terminal_doc, 'rb') as stream:
+                raw = stream.read()
+            payload = json.loads(raw)
+            case.assertEqual(payload['boundary'], 'terminal_closed')
+            case.assertEqual(payload['branch'], branch)
+            case.assertEqual(payload['terminal_reply'],
+                             7637 if branch == 7634 else 4526)
+            events.append(('terminal-saved', {'sha256': sha(terminal_doc),
+                                              'branch': payload['branch']}))
+            tools['press']('Inventory')
+            children = [w for w in widgets(panel)
+                        if w.winfo_class() == 'Toplevel' and w is not panel]
+            case.assertEqual(len(children), 1)
+            listing = [w for w in widgets(children[0])
+                       if w.winfo_class() == 'Listbox'][0]
+            case.assertEqual(list(listing.get(0, 'end')),
+                             ['1. Деньги  x995',
+                              '2. Качественный стальной меч  x2'])
+            held = tools['snapshot']()
+            bad = dict(payload, terminal_reply=(
+                7637 if payload['terminal_reply'] == 4526 else 4526))
+            with open(bad_doc, 'wb') as stream:
+                stream.write(json.dumps(bad, sort_keys=True,
+                                        ensure_ascii=False).encode('utf-8'))
+            valid_sha = sha(terminal_doc)
+            bad_sha = sha(bad_doc)
+            tools['set_path'](bad_doc)
+            tools['press']('Load journey')
+            case.assertIn('terminal boundary does not match',
+                          tools['status']())
+            case.assertEqual(tools['snapshot'](), held)
+            case.assertEqual(list(listing.get(0, 'end')),
+                             ['1. Деньги  x995',
+                              '2. Качественный стальной меч  x2'])
+            case.assertEqual(sha(terminal_doc), valid_sha)
+            case.assertEqual(sha(bad_doc), bad_sha)
+            events.append(('terminal-refused', held))
+            tools['set_path'](terminal_doc)
+            tools['press']('Load journey')
+            case.assertIn('Journey loaded from', tools['status']())
+            case.assertEqual(list(listing.get(0, 'end')),
+                             ['1. Деньги  x995',
+                              '2. Качественный стальной меч  x2'])
+            case.assertEqual(sha(terminal_doc), valid_sha)
+            events.append(('terminal-retried', tools['snapshot']()))
+            tools['press']('Close inventory')
             tools['select_actor']('L10.P540_Turbernian_Commander')
             tools['press']('Go to selected actor')
             tools['press']('Open / nearest speaker')
@@ -949,7 +1001,8 @@ def repeat_choice_child(case, out_dir):
         tools['wait_page'](None)
         closed = tools['snapshot']()
         if os.environ.get('ZLATO2RE_C457_TERMINAL') == '1':
-            case.assertIsNone(closed['last_reply'])
+            case.assertIn(closed['last_reply'],
+                          placed_checkpoint.POST_8390_TERMINAL)
         else:
             case.assertEqual(closed['last_reply'], branch)
         events.append(('dismissed', closed, ui_state(panel)))
@@ -1629,6 +1682,93 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
+    @unittest.skipUnless(GATE, 'C458 requires ZLATO2RE_TK_UI=1')
+    def test_c458_terminal_checkpoint_consumers(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C458_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2591-c458')))
+        os.makedirs(out_dir, exist_ok=True)
+        jobs = []
+        for label, source, fresh_mode, fresh_file in (
+                ('branch7634',
+                 'runs/iteration2588-c457/branch7634/earned-schema26.journey',
+                 'reward-fresh', 'earned-schema26.journey'),
+                ('branch7635',
+                 'runs/iteration2588-c457/branch7635/earned-schema26.journey',
+                 'branch7635-fresh', 'earned-schema26-branch7635.journey')):
+            child_dir = os.path.join(out_dir, label)
+            os.makedirs(child_dir, exist_ok=True)
+            shutil.copyfile(os.path.join(ROOT, source),
+                            os.path.join(child_dir,
+                                         'earned-schema26.journey'))
+            env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                       ZLATO2RE_JOURNEY_AUDIO='0',
+                       ZLATO2RE_C457_TERMINAL='1',
+                       ZLATO2RE_C458_TERMINAL='1')
+            held = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', 'repeat-choice', child_dir], cwd=ROOT, env=env,
+                capture_output=True, timeout=600)
+            self.assertEqual(held.returncode, 0,
+                             held.stderr[-2000:].decode('utf-8', 'replace'))
+            with open(os.path.join(child_dir, 'repeat-choice.json'),
+                      encoding='utf-8') as stream:
+                writer = json.load(stream)
+            names = [name for name, *_ in writer['events']]
+            for expected in ('terminal-saved', 'terminal-refused',
+                             'terminal-retried', 'reopened-no-regrant'):
+                self.assertIn(expected, names)
+            terminal_doc = os.path.join(child_dir,
+                                        'saved-as-terminal.journey')
+            reader_dir = os.path.join(out_dir, label + '-fresh')
+            os.makedirs(reader_dir, exist_ok=True)
+            shutil.copyfile(terminal_doc,
+                            os.path.join(reader_dir, fresh_file))
+            graphical = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', fresh_mode, reader_dir], cwd=ROOT, env=env,
+                capture_output=True, timeout=600)
+            self.assertEqual(graphical.returncode, 0,
+                             graphical.stderr[-2000:].decode('utf-8', 'replace'))
+            fresh_name = ('reward-fresh.json' if fresh_mode == 'reward-fresh'
+                          else 'branch7635-fresh.json')
+            with open(os.path.join(reader_dir, fresh_name),
+                      encoding='utf-8') as stream:
+                fresh = json.load(stream)
+            self.assertEqual(fresh['handler']['calls'], 0)
+            self.assertIn('no-regrant',
+                          [name for name, *_ in fresh['events']])
+            cli = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+                 '--resume-checkpoint', terminal_doc], cwd=ROOT,
+                input='inspect\nopen\ninspect\nquit\n',
+                capture_output=True, text=True, timeout=300)
+            self.assertEqual(cli.returncode, 0, cli.stderr)
+            self.assertNotIn('Refused:', cli.stdout)
+            rows = [json.loads(line[line.index('{"identity"'):])
+                    for line in cli.stdout.splitlines()
+                    if '{"identity"' in line]
+            self.assertEqual(len(rows), 2)
+            for row in rows:
+                self.assertEqual(sorted((item['item_reference'],
+                                         item['amount'])
+                                        for item in row['current_owner']['items']),
+                                 [(532, 2), (812, 995)])
+            with open(terminal_doc, 'rb') as stream:
+                written = json.load(stream)
+            self.assertEqual(written['boundary'], 'terminal_closed')
+            jobs.append({'label': label, 'pid': writer['pid'],
+                         'fresh_pid': fresh['pid'],
+                         'terminal_sha256': sha(terminal_doc),
+                         'terminal_reply': written['terminal_reply'],
+                         'events': names, 'cli_rows': len(rows)})
+        self.assertEqual(jobs[0]['terminal_reply'], 7637)
+        self.assertEqual(jobs[1]['terminal_reply'], 4526)
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({'pid': os.getpid(), 'jobs': jobs}, stream,
+                      ensure_ascii=False, indent=2)
 
     @unittest.skipUnless(GATE, 'C457 requires ZLATO2RE_TK_UI=1')
     def test_c457_terminal_successor_continuation(self):

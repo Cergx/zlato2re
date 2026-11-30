@@ -1,0 +1,11 @@
+{
+  "iteration": 2591,
+  "cycle_id": "RE-C458",
+  "recorded_utc": "2026-11-30T23:59:00Z",
+  "state_integrity": {"recorded_at_iteration": 2591},
+  "status": "C458_TERMINAL_CONSUMER_PARTIAL_GATE_BLOCKED",
+  "outcome": "partial",
+  "observation": "Product changes: journey_dismiss now preserves terminal replies 7637/4526 so production-Tk Save uses the strict post-8390 profile; Tk child reached terminal-saved/terminal-refused with the named guard before final rerun. The final focused rerun after the last test-only mutation fix was blocked by the operator-away idle gate ('operator activity latched, idle 0.0s'), so no final green Tk acceptance is claimed. Non-Tk strict terminal round-trip and reward guard checks 3 OK19.545s; evidence failures0.",
+  "verification": "python -m unittest tests.test_c458_terminal_checkpoint tests.test_c457_reward_guard 3 OK19.545s; validate_evidence failures:0. Final C458 Tk method gate-blocked.",
+  "limits": ["Gate-blocked rerun is not green proof; fresh graphical and CLI joins remain unverified in final configuration."]
+}
