@@ -8959,9 +8959,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         exit_var = tkinter.StringVar(window)
 
         label = tkinter.Label(window)
-        label.pack()
         status_frame = tkinter.Frame(window)
-        status_frame.pack(fill='x')
         status_canvas = tkinter.Canvas(status_frame, height=104,
                                        highlightthickness=0)
         status_scroll = tkinter.Scrollbar(status_frame, orient='vertical',
@@ -8987,18 +8985,48 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         status_scroll.pack(side='right', fill='y')
         window.journey_status = status
         window.journey_status_canvas = status_canvas
-        path_controls = tkinter.Frame(window)
+        control_canvas = tkinter.Canvas(window, highlightthickness=0)
+        control_scroll = tkinter.Scrollbar(window, orient='vertical',
+                                           command=control_canvas.yview)
+        control_canvas.configure(yscrollcommand=control_scroll.set)
+        control_body = tkinter.Frame(control_canvas)
+        control_window = control_canvas.create_window(
+            (0, 0), window=control_body, anchor='nw')
+
+        def _control_region(_event=None):
+            control_canvas.configure(scrollregion=control_canvas.bbox('all'))
+
+        def _control_width(event):
+            control_canvas.itemconfigure(control_window, width=event.width)
+            _control_region()
+
+        control_body.bind('<Configure>', _control_region)
+        control_canvas.bind('<Configure>', _control_width)
+        control_canvas.bind(
+            '<MouseWheel>',
+            lambda event: control_canvas.yview_scroll(
+                int(-event.delta / 120), 'units'))
+        window.journey_controls_canvas = control_canvas
+        window.journey_controls_body = control_body
+        window.columnconfigure(0, weight=1)
+        window.rowconfigure(0, weight=3)
+        window.rowconfigure(2, weight=2)
+        label.grid(row=0, column=0, sticky='nsew')
+        status_frame.grid(row=1, column=0, sticky='ew')
+        control_canvas.grid(row=2, column=0, sticky='nsew')
+        control_scroll.grid(row=2, column=1, sticky='ns')
+        path_controls = tkinter.Frame(control_body)
         path_controls.pack(fill='x')
-        exit_controls = tkinter.Frame(window)
+        exit_controls = tkinter.Frame(control_body)
         exit_controls.pack(fill='x')
-        controls = tkinter.Frame(window)
+        controls = tkinter.Frame(control_body)
         controls.pack(fill='x')
         journey_panel['speaker_controls'] = controls
-        actions = tkinter.Frame(window)
+        actions = tkinter.Frame(control_body)
         actions.pack(fill='x')
-        motion_controls = tkinter.Frame(window)
+        motion_controls = tkinter.Frame(control_body)
         motion_controls.pack(fill='x')
-        choices = tkinter.Frame(window)
+        choices = tkinter.Frame(control_body)
         choices.pack(fill='x')
         tkinter.Entry(path_controls, textvariable=path_var, width=54).pack(side='left')
         tkinter.Button(path_controls, text='Save journey',

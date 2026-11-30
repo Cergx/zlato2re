@@ -1,0 +1,24 @@
+{
+  "iteration": 2602,
+  "cycle_id": "RE-C461",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2602
+  },
+  "recorded_utc": "2026-11-30T19:05:00Z",
+  "outcome": "completed",
+  "observation": "Actual Journey Toplevel at 640x480: the pre-repair test measured reply buttons as 1x1 unmapped at root 0,0 and the fixed control canvas at root y=597 outside the client. Repair uses weighted grid rows for scene/status/controls and a vertical scrollable control body; the existing widget set and scene/hit contract stay. After repair, normal-size replies are mapped; at 640x480 canvas yview 0.258->1.0 brings both replies fully inside the client with centre hit resolving to each button; invoking 7645 closes the page, removes reply controls, changes committed L12 1->2 only, preserves owner/requests/ledger/walker and input document bytes; resizing back restores the speaker/Go row. C460 speaker/gate tests 2 OK4.109s; C365 held Load/debt-control 1 OK28.321s.",
+  "artifacts": {
+    "replay/input_play.py": "1e825e1dc44c729a2c98a6594fb5c371bb71cf28767a61da5db97de4c86c5bf7",
+    "tests/test_c461_resize.py": "cfb07cd39b3752b2853af6fffd577b28ed059525505b0f62da3bccdc175ad0af",
+    "runs/iteration2602-c461/before-repair.json": "648294579cdec89f4b6f85a502aa486a6634f4f10443ac630c1ab58c10645acd"
+  },
+  "tests": {
+    "c461_resize": "1 OK5.521s",
+    "c460_speaker_and_gate": "2 OK4.109s",
+    "c365_held": "1 OK28.321s"
+  },
+  "limits": [
+    "PORT_ONLY; no native/captured/admitted parity; optimization unmeasured; whole project incomplete."
+  ]
+}
