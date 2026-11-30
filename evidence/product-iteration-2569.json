@@ -1,0 +1,11 @@
+{
+  "iteration": 2569,
+  "cycle_id": "RE-C450",
+  "recorded_utc": "2026-11-30T10:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2569},
+  "status": "C450_REWARD_ROUTE_EARNED_SCHEMA26_SAVE_BLOCKED",
+  "outcome": "partial",
+  "observation": "Gated Tk child consumed exact schema29, rendered 7644 [7645,7646], invoked7646 once -> 8390 [7634,7635], invoked7634 once -> 10433 and earned sword532 1->2 with no request/ledger duplicate. Dismiss closed the page. Strict schema26 Save then refused: 'paid Hero owner is not exactly 812=995 and 532=1' because the earned input carries L11=2 and owner532=2, which schema26's Commander1 codec cannot represent. No new schema or guard weakening introduced; temporary classifier experiment reverted. Focused method OK7.270s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C450_OUT=runs/iteration2569-c450 focused test 1 OK7.270s; manifest refusal retained.",
+  "limits": ["PORT_ONLY; schema26 Save unsupported for this earned post-7651+reward state; early review required."]
+}

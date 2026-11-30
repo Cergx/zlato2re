@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 import unittest
+import shutil  # noqa: E402
 from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -488,6 +489,88 @@ def continuous_fresh_child(case, out_dir):
                   stream, ensure_ascii=False, indent=2)
 
 
+def reward_child(case, out_dir):
+    source29 = os.path.join(out_dir, 'earned-schema29.journey')
+    saved26 = os.path.join(out_dir, 'earned-schema26.journey')
+    events = []
+    action_log = []
+    handler = {'calls': 0, 'keys': []}
+    real_choose = placed_session.PlacedSession.choose
+
+    def counted(self, key, *args, **kwargs):
+        returned = real_choose(self, key, *args, **kwargs)
+        handler['calls'] += 1
+        handler['keys'].append(key)
+        return returned
+
+    def actions(root, created):
+        tools = panel_tools(case, root, root, created)
+        launchers = [w for w in widgets(root) if w.winfo_class() == 'Button'
+                     and 'post-7651' in w.cget('text')]
+        case.assertEqual(len(launchers), 1)
+        tools['gate']('before C450 launcher')
+        launchers[0].invoke()
+        tops = [w for w in root.winfo_children()
+                if w.winfo_class() == 'Toplevel']
+        case.assertEqual(len(tops), 1)
+        panel = tops[0]
+        tools = panel_tools(case, root, panel, created)
+        record_actions(tools, action_log)
+        events.append(('restored', tools['snapshot'](), ui_state(panel)))
+        tools['select_actor']('L10.P540_Turbernian_Commander')
+        tools['press']('Go to selected actor')
+        tools['press']('Open / nearest speaker')
+        tools['wait_page'](7644)
+        keys = list(created[0].view['selectable_keys'])
+        case.assertEqual(keys, [7645, 7646])
+        opening = tools['snapshot']()
+        events.append(('page7644', opening, ui_state(panel)))
+        tools['choose'](7646)
+        tools['wait_page'](8390)
+        keys = list(created[0].view['selectable_keys'])
+        case.assertEqual(keys, [7634, 7635])
+        before = tools['snapshot']()
+        events.append(('page8390', before, ui_state(panel)))
+        tools['choose'](7634)
+        tools['wait_page'](10433)
+        granted = tools['snapshot']()
+        owner_open = sorted((row['item_reference'], row['amount'])
+                            for row in opening['current_owner']['items'])
+        owner_before = sorted((row['item_reference'], row['amount'])
+                              for row in before['current_owner']['items'])
+        owner_after = sorted((row['item_reference'], row['amount'])
+                             for row in granted['current_owner']['items'])
+        case.assertEqual(owner_open, [(532, 1), (812, 995)])
+        case.assertEqual(owner_before, [(532, 2), (812, 995)])
+        case.assertEqual(owner_after, owner_before)
+        case.assertEqual(granted['quest_requests'], before['quest_requests'])
+        case.assertEqual(granted['script_owners'], before['script_owners'])
+        events.append(('granted', granted, ui_state(panel)))
+        tools['press']('Dismiss')
+        tools['wait_page'](None)
+        closed = tools['snapshot']()
+        case.assertIsNone(closed['page'])
+        events.append(('dismissed', closed, ui_state(panel)))
+        tools['set_path'](saved26)
+        tools['press']('Save journey')
+        status = tools['status']()
+        case.assertIn('Journey save refused', status)
+        case.assertFalse(os.path.exists(saved26))
+        events.append(('save-refused', tools['snapshot'](), status))
+
+    with mock.patch.object(placed_session.PlacedSession, 'choose', counted):
+        run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', source29],
+                   actions)
+    with open(os.path.join(out_dir, 'reward.json'), 'w',
+              encoding='utf-8') as stream:
+        json.dump({'pid': os.getpid(), 'parent_pid': os.getppid(),
+                   'argv': sys.argv, 'cwd': os.getcwd(),
+                   'events': events, 'actions': action_log,
+                   'handler': handler, 'source29_sha256': sha(source29),
+                   'saved26_sha256': None},
+                  stream, ensure_ascii=False, indent=2)
+
+
 class _ChildCase(unittest.TestCase):
     def runTest(self):
         pass
@@ -705,6 +788,63 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
 
+    @unittest.skipUnless(GATE, 'C450 requires ZLATO2RE_TK_UI=1')
+    def test_c450_production_reward_and_schema26_save(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C450_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2569-c450')))
+        os.makedirs(out_dir, exist_ok=True)
+        source29 = ('runs/iteration2568-c449/earned-schema29.journey')
+        shutil.copyfile(os.path.join(ROOT, source29),
+                        os.path.join(out_dir, 'earned-schema29.journey'))
+        self.assertEqual(sha(os.path.join(
+            ROOT, source29)),
+            'c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c')
+        env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                   ZLATO2RE_JOURNEY_AUDIO='0')
+        result = subprocess.run(
+            [sys.executable, os.path.abspath(__file__),
+             '--child', 'reward', out_dir], cwd=ROOT, env=env,
+            capture_output=True, timeout=600)
+        with open(os.path.join(out_dir, 'reward.stdout.log'), 'wb') as stream:
+            stream.write(result.stdout)
+        with open(os.path.join(out_dir, 'reward.stderr.log'), 'wb') as stream:
+            stream.write(result.stderr)
+        self.assertEqual(result.returncode, 0, result.stderr[-2000:].decode(
+            'utf-8', 'replace'))
+        with open(os.path.join(out_dir, 'reward.json'),
+                  encoding='utf-8') as stream:
+            child = json.load(stream)
+        self.assertEqual(child['handler']['keys'], [7646, 7634])
+        self.assertNotEqual(child['pid'], os.getpid())
+        names = [name for name, *_ in child['events']]
+        self.assertEqual(names, ['restored', 'page7644', 'page8390',
+                                 'granted', 'dismissed', 'save-refused'])
+        manifest = {
+            'pid': os.getpid(), 'child_pid': child['pid'],
+            'argv': [sys.executable, os.path.abspath(__file__),
+                     '--child', 'reward', out_dir],
+            'cwd': ROOT, 'returncode': result.returncode,
+            'source29_sha256': sha(os.path.join(
+                out_dir, 'earned-schema29.journey')),
+            'saved26_sha256': child['saved26_sha256'],
+            'streams': {
+                'stdout_sha256': sha(os.path.join(
+                    out_dir, 'reward.stdout.log')),
+                'stderr_sha256': sha(os.path.join(
+                    out_dir, 'reward.stderr.log'))},
+            'source_hashes': {
+                'test': sha(os.path.abspath(__file__)),
+                'input_play': sha(os.path.join(ROOT, 'replay',
+                                               'input_play.py')),
+                'placed_terminal': sha(os.path.join(
+                    ROOT, 'replay', 'placed_terminal.py'))},
+            'child': child}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
+
 
 if __name__ == '__main__':
     if '--child' in sys.argv:
@@ -721,6 +861,8 @@ if __name__ == '__main__':
             producer_child(case, out_dir)
         elif mode == 'continuous-fresh':
             continuous_fresh_child(case, out_dir)
+        elif mode == 'reward':
+            reward_child(case, out_dir)
         else:
             raise SystemExit('unknown child mode')
     else:
