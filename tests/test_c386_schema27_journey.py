@@ -917,10 +917,41 @@ def repeat_choice_child(case, out_dir):
         case.assertEqual(chosen['quest_requests'],
                          opening['quest_requests'])
         events.append(('continued', chosen, ui_state(panel)))
+        if os.environ.get('ZLATO2RE_C457_TERMINAL') == '1':
+            if branch == 7634:
+                tools['choose'](7637)
+                tools['wait_page'](7640)
+                terminal = tools['snapshot']()
+                tools['press']('Dismiss')
+                tools['wait_page'](None)
+            else:
+                tools['choose'](4526)
+                tools['wait_page'](None)
+                terminal = tools['snapshot']()
+            case.assertEqual(sorted((row['item_reference'], row['amount'])
+                                    for row in terminal['current_owner']['items']),
+                             [(532, 2), (812, 995)])
+            case.assertEqual(terminal['quest_requests'],
+                             opening['quest_requests'])
+            events.append(('terminal', terminal, ui_state(panel)))
+            tools['select_actor']('L10.P540_Turbernian_Commander')
+            tools['press']('Go to selected actor')
+            tools['press']('Open / nearest speaker')
+            tools['wait_page'](7644)
+            reopened = tools['snapshot']()
+            case.assertEqual(sorted((row['item_reference'], row['amount'])
+                                    for row in reopened['current_owner']['items']),
+                             [(532, 2), (812, 995)])
+            case.assertEqual(list(created[0].view['selectable_keys']),
+                             [7645, 7646])
+            events.append(('reopened-no-regrant', reopened, ui_state(panel)))
         tools['press']('Dismiss')
         tools['wait_page'](None)
         closed = tools['snapshot']()
-        case.assertEqual(closed['last_reply'], branch)
+        if os.environ.get('ZLATO2RE_C457_TERMINAL') == '1':
+            case.assertIsNone(closed['last_reply'])
+        else:
+            case.assertEqual(closed['last_reply'], branch)
         events.append(('dismissed', closed, ui_state(panel)))
         if os.environ.get('ZLATO2RE_C456_SAVE_AS') == '1':
             output = os.path.join(out_dir, 'saved-as-second.journey')
@@ -1598,6 +1629,89 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
+    @unittest.skipUnless(GATE, 'C457 requires ZLATO2RE_TK_UI=1')
+    def test_c457_terminal_successor_continuation(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C457_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2588-c457')))
+        os.makedirs(out_dir, exist_ok=True)
+        jobs = []
+        for label, document, branch_key, terminal_key, terminal_ordinal in (
+                ('branch7634',
+                 'runs/iteration2585-c456/branch7634-writer/'
+                 'saved-as-second.journey', 7634, 7637, 1),
+                ('branch7635',
+                 'runs/iteration2585-c456/branch7635-writer/'
+                 'saved-as-second.journey', 7635, 4526, 1)):
+            child_dir = os.path.join(out_dir, label)
+            os.makedirs(child_dir, exist_ok=True)
+            shutil.copyfile(os.path.join(ROOT, document),
+                            os.path.join(child_dir,
+                                         'earned-schema26.journey'))
+            env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                       ZLATO2RE_JOURNEY_AUDIO='0',
+                       ZLATO2RE_C457_TERMINAL='1')
+            tk = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', 'repeat-choice', child_dir], cwd=ROOT, env=env,
+                capture_output=True, timeout=600)
+            self.assertEqual(tk.returncode, 0,
+                             tk.stderr[-2000:].decode('utf-8', 'replace'))
+            with open(os.path.join(child_dir, 'repeat-choice.json'),
+                      encoding='utf-8') as stream:
+                child = json.load(stream)
+            names = [name for name, *_ in child['events']]
+            self.assertIn('terminal', names)
+            self.assertIn('reopened-no-regrant', names)
+            self.assertEqual(child['handler']['keys'],
+                             [7646, branch_key, terminal_key])
+            source = os.path.join(ROOT, document)
+            commands = ['inspect', 'open', 'inspect', 'choose 2', 'inspect',
+                        'choose %d' % (1 if branch_key == 7634 else 2),
+                        'inspect', 'choose %d' % terminal_ordinal, 'inspect',
+                        'quit']
+            cli = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+                 '--resume-checkpoint', source], cwd=ROOT,
+                input='\n'.join(commands) + '\n', capture_output=True,
+                text=True, timeout=300)
+            self.assertEqual(cli.returncode, 0, cli.stderr)
+            self.assertNotIn('Refused:', cli.stdout)
+            rows = [json.loads(line[line.index('{"identity"'):])
+                    for line in cli.stdout.splitlines()
+                    if '{"identity"' in line]
+            self.assertEqual(len(rows), 5)
+            for row in rows:
+                self.assertEqual(sorted((item['item_reference'],
+                                         item['amount'])
+                                        for item in row['current_owner']['items']),
+                                 [(532, 2), (812, 995)])
+            before_sha = sha(source)
+            wrong = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+                 '--resume-checkpoint', source], cwd=ROOT,
+                input='\n'.join(commands[:-1] + ['choose 99', 'inspect',
+                                                 'quit']) + '\n',
+                capture_output=True, text=True, timeout=300)
+            self.assertEqual(wrong.returncode, 0, wrong.stderr)
+            self.assertIn('Refused:', wrong.stdout)
+            wrong_rows = [json.loads(line[line.index('{"identity"'):])
+                          for line in wrong.stdout.splitlines()
+                          if '{"identity"' in line]
+            self.assertEqual(wrong_rows[-2]['current_owner'],
+                             wrong_rows[-1]['current_owner'])
+            self.assertEqual(sha(source), before_sha)
+            jobs.append({'label': label, 'pid': child['pid'],
+                         'document_sha256': before_sha,
+                         'handler': child['handler'],
+                         'events': names, 'cli_rows': len(rows)})
+        self.assertNotEqual(jobs[0]['document_sha256'],
+                            jobs[1]['document_sha256'])
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump({'pid': os.getpid(), 'jobs': jobs}, stream,
+                      ensure_ascii=False, indent=2)
 
     @unittest.skipUnless(GATE, 'C456 requires ZLATO2RE_TK_UI=1')
     def test_c456_second_generation_save_and_readers(self):

@@ -45,7 +45,7 @@ class TestC457RewardGuard(unittest.TestCase):
                                      self.view['dialogue_member'])).hexdigest()))
             return original(self, candidate)
 
-        session = PlacedTerminalSession('l10_1', (210, 125))
+        session = PlacedTerminalSession('l10_1', (210, 125), allow_tk=True)
         session.walk_enable()
         session.walk_load_cave_returned_commander_position(PAID_PATH)
         with unittest.mock.patch.object(PlacedSession,

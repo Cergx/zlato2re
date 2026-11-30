@@ -1,0 +1,11 @@
+{
+  "iteration": 2588,
+  "cycle_id": "RE-C457",
+  "recorded_utc": "2026-11-30T23:59:00Z",
+  "state_integrity": {"recorded_at_iteration": 2588},
+  "status": "C457_JOINED_TERMINAL_CONTINUATION_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Bound authored terminal successors: branch7634 page10433 ->7637 -> page7640; branch7635 page7648 ->4526 -> placed_close. Distinct Tk children and ordinary CLI children completed both routes without duplicate sword/payment/request/ledger, Commander reopen stayed at 7644 with no regrant, and wrong terminal reply refused with owner/document preservation. Exact guard controls and C456 repeat consumer remained green. Focused OK26.545s; shared 3 OK22.149s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C457_OUT=runs/iteration2588-c457 unittest focused 1 OK26.545s; shared 3 OK22.149s; validate_evidence failures:0.",
+  "limits": ["Mocked mainloop and CLI only; no native/captured parity or whole-game completion."]
+}
