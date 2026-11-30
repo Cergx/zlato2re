@@ -1,0 +1,22 @@
+{
+  "iteration": 2609,
+  "cycle_id": "RE-C465",
+  "revision": 2,
+  "state_integrity": {
+    "recorded_at_iteration": 2609
+  },
+  "recorded_utc": "2026-12-01T01:00:00Z",
+  "outcome": "completed",
+  "observation": "One continuous Journey: reverse Take refused l3_2->l3_1; T38 Approach installed L3_2 (24,154,7), forward (294,1390); P344 page16871 [2803] close podstrekatel=3.0 at (1254,826); reverse fault retained (78,1390); retry installed L3_1 (194,64,3) at (2334,580), step to (2322,580); same panel then L3_3 Approach installed L3_3, P333 Go produced 1283->544->close with shantazhist_povtor=3.0, reopened page4648 and invoked 4649 once; podstrekatel=3.0 persisted and exactly one set-tribes-relation close occurred. Extended C464 test 1 OK75.341s; C463+C462 regressions 2 OK79.352s.",
+  "artifacts": {
+    "replay/input_play.py": "412675e7d1c5fdb8b277e3ae004c89ddca83f7cf5db4c5e59d0623f7fb93e2cb",
+    "tests/test_c464_t38_roundtrip.py": "e883ce46d79619cef948f013668b1585c286869e5fde00c566765951b46bbd66"
+  },
+  "tests": {
+    "c464_extended": "1 OK75.341s",
+    "c463_c462": "2 OK79.352s"
+  },
+  "limits": [
+    "PORT_ONLY gated widgets; no physical/native parity; optimization unmeasured; whole project incomplete."
+  ]
+}

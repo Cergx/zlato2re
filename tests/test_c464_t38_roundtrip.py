@@ -135,6 +135,72 @@ class C464T38RoundTripTest(unittest.TestCase):
             seen['step_xy'] = [session.walker.x, session.walker.y]
             self.assertEqual(session.committed.get('podstrekatel_povtor'), 3.0)
 
+            l33 = find(panel, 'TCombobox',
+                       lambda w: any('tg_exit_L3_3.scr' in str(v)
+                                     for v in w.cget('values')))
+            pick(l33, 'tg_exit_L3_3.scr')
+            approach.invoke()
+            deadline = time.time() + 240
+            while time.time() < deadline:
+                panel.update()
+                if session.level == 'l3_3':
+                    break
+                time.sleep(0.2)
+            self.assertEqual(session.level, 'l3_3',
+                             panel.journey_status.cget('text'))
+            self.assertEqual(session.committed.get('podstrekatel_povtor'), 3.0)
+
+            rows = session.speaker_rows()
+            index = [i for i, row in enumerate(rows)
+                     if row['person_id'] == 'L3_1.P333_Shantagist1'][0]
+            actors = [w for w in widgets(panel)
+                      if w.winfo_class() == 'TCombobox'
+                      and not any('tg_exit' in str(v)
+                                  for v in w.cget('values'))][0]
+            actors.current(index)
+            actors.event_generate('<<ComboboxSelected>>')
+            panel.update()
+            find(panel, 'Button',
+                 lambda w: 'Go to selected actor' in w.cget('text')).invoke()
+            deadline = time.time() + 120
+            while time.time() < deadline:
+                panel.update()
+                if session.view is not None:
+                    break
+                time.sleep(0.2)
+            self.assertEqual(session.view['phrase_key'], 1283)
+            for index in (1, 0):
+                buttons = [w for w in widgets(panel)
+                           if w.winfo_class() == 'Button'
+                           and w.cget('text').startswith(('1.', '2.'))]
+                buttons[index].invoke()
+                panel.update()
+            self.assertIsNone(session.view)
+            self.assertEqual(session.committed.get('podstrekatel_povtor'), 3.0)
+            self.assertEqual(session.committed.get('shantazhist_povtor'), 3.0)
+
+            find(panel, 'Button',
+                 lambda w: 'Open / nearest speaker' in w.cget('text')).invoke()
+            deadline = time.time() + 120
+            while time.time() < deadline:
+                panel.update()
+                if session.view is not None:
+                    break
+                time.sleep(0.2)
+            self.assertIsNotNone(session.view)
+            self.assertEqual(session.view['phrase_key'], 4648)
+            buttons = [w for w in widgets(panel)
+                       if w.winfo_class() == 'Button'
+                       and w.cget('text').startswith('1.')]
+            buttons[0].invoke()
+            panel.update()
+            self.assertIsNone(session.view)
+            self.assertEqual(session.committed.get('podstrekatel_povtor'), 3.0)
+            self.assertEqual(
+                1 if 'set-tribes-relation' in str(session.closed_view) else 0,
+                1)
+            seen['final_committed'] = dict(session.committed)
+
         run_viewer(self, ['--play', 'l3_1'], actions)
 
 
