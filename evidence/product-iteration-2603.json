@@ -7,10 +7,16 @@
   },
   "recorded_utc": "2026-11-30T19:20:00Z",
   "outcome": "partial",
-  "observation": "Fresh L3_1 session and exact exit row were confirmed through a production viewer invocation: level l3_1, walker (2208,576), exit row tg_exit_L3_3.scr -> L3_3 executable at point [3118,1507]. A production L3_1 Journey launcher/context and live-mask arrival wiring were attempted, but the created Journey Toplevel remained unpopulated (empty selectors/status; no test hooks) and the attempt was reverted. No production acceptance is claimed.",
+  "observation": "Root cause of the empty L3_1 Journey panel was the test-hooks assignment reading static_hud_layer.size when no HUD layer exists for l3_1; guarded to None. Fresh L3_1 production Journey then populated and the exact tg_exit_L3_3.scr row was executable at [3118,1507]. The scheduled Approach ran the live-mask anchor search plus actual arrival recheck and installed L3_3 entry: level l3_3, identity target [157,38], entry L3_3_e_L3_1 (157,38,5), walker (1890,346); test 1 OK17.558s. P333 dialogue and arrival-reader fault/retry remain for 2604.",
   "limits": [
-    "No L3_1 Journey panel route, no scheduled arrival, no L3_3 install, no P333 dialogue.",
-    "Incomplete product edits reverted; no schema or component changes retained."
+    "Arrival-reader refusal/retry and P333 dialogue not yet exercised.",
+    "PORT_ONLY; no native/captured parity."
   ],
-  "artifacts": {}
+  "artifacts": {
+    "replay/input_play.py": "2e1f13ecaee51468671f20cdea484ccc4bbce0c3f73b790673efec555f033b6a",
+    "tests/test_c462_l31_route.py": "50fbbcf0ea80bffd5b935ebdcc97f9500fbdf26b3c120812054743c288ca2db5"
+  },
+  "tests": {
+    "c462_l31_route": "1 OK17.558s"
+  }
 }

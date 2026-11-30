@@ -7412,7 +7412,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             session.level.casefold() == 'l21_2'
             and row['script'] == 'tg_exit_L10_5.scr'
             and row['target'] == 'L10_5')
-        if cave_edge:
+        l31_edge = (
+            session.level.casefold() == 'l3_1'
+            and row['script'] == 'tg_exit_L3_3.scr'
+            and row['target'] == 'L3_3')
+        if cave_edge or l31_edge:
             from travel import active_trigger_anchors
             active = active_trigger_anchors(
                 session.levels, session.level, row['script'], point,
@@ -7603,9 +7607,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             session.level.casefold() == 'l21_2'
             and exit_choice.get('script') == 'tg_exit_L10_5.scr'
             and exit_choice.get('target') == 'L10_5')
+        l31_edge = (
+            session.level.casefold() == 'l3_1'
+            and exit_choice.get('script') == 'tg_exit_L3_3.scr'
+            and exit_choice.get('target') == 'L3_3')
         arrived = [session.walker.x, session.walker.y]
         arrived_point = None
-        if cave_edge:
+        if cave_edge or l31_edge:
             try:
                 arrived_point = session.exit_point(
                     exit_choice['script'], arrived[0], arrived[1])
@@ -7678,7 +7686,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'event': 'exit_handoff', 'target': exit_choice.get('target'),
             'level': session.level,
             'xy': [session.walker.x, session.walker.y]}
-        if cave_edge:
+        if cave_edge or l31_edge:
             handoff_event.update({
                 'player_point': arrived,
                 'player_point_status': arrived_point.get('status')})
@@ -8812,6 +8820,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                 target=(173, 152),
                                                 area_key='L3_1',
                                                 allow_tk=True)
+            elif context == 'l3_1':
+                session = PlacedTerminalSession(level='l3_1',
+                                                target=(194, 64),
+                                                area_key='L3_1',
+                                                allow_tk=True)
             else:
                 session = PlacedTerminalSession(level='l1_3', target=(284, 68),
                                                 allow_tk=True)
@@ -9149,7 +9162,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'on_key': on_key,
                 'inventory_hud_rect': inventory_hud_rect,
                 'frame_size': lambda: holder.get('display_size'),
-                'base_size': static_hud_layer.size,
+                'base_size': (static_hud_layer.size
+                              if static_hud_layer is not None else None),
                 'refresh_journey': prepare_journey_panel,
                 'audio_backend': audio_backend,
             }
@@ -9250,6 +9264,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if journey_launcher['status'] is not None:
             journey_launcher['status'].configure(text='')
 
+    if scene.name.casefold() == 'l3_1' and levels_pak is not None:
+        tkinter.Button(details_parent if display_fit_mode else root,
+                       text='Open calculated L3_1 journey (PORT_ONLY)',
+                       command=lambda: open_journey_panel('l3_1')).pack()
     if scene.name.casefold() == 'l1_3' and levels_pak is not None:
         tkinter.Button(details_parent if display_fit_mode else root,
                        text='Open calculated journey (PORT_ONLY shared session)',
