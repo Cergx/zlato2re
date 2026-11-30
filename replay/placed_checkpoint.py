@@ -4488,6 +4488,18 @@ def save_post_7651_checkpoint(path, identity, committed, owner, walker, origin,
 POST_8390_SCHEMA = 26
 POST_8390_PROFILE = 'calculated-placed-commander-post-8390-reward-v1'
 POST_8390_BRANCHES = (7634, 7635)
+POST_8390_TERMINAL = {7637: 7634, 4526: 7635}
+
+
+def _post_8390_terminal_reply(reply):
+    if reply is None:
+        return None
+    if not isinstance(reply, int) or isinstance(reply, bool) \
+            or reply not in POST_8390_TERMINAL:
+        raise PlacedCheckpointError(
+            'post-8390 terminal reply is not 7637 or 4526')
+    return reply
+
 POST_8390_OWNER_ROWS = ((812, 995), (532, 2))
 
 
@@ -4521,15 +4533,28 @@ def post_8390_state(committed, owner, ledger, requests):
 
 def _post_8390_document(payload):
     document = _json_loads(payload)
-    _keys(document, ('schema', 'profile', 'boundary', 'branch', 'identity',
-                     'origin', 'committed', 'session', 'evaluation_sha256',
-                     'resource_sha256', 'owner', 'script_owners', 'requests',
-                     'walker'), 'checkpoint')
+    expected = ('schema', 'profile', 'boundary', 'branch', 'identity',
+                'origin', 'committed', 'session', 'evaluation_sha256',
+                'resource_sha256', 'owner', 'script_owners', 'requests',
+                'walker')
+    terminal = document.get('terminal_reply')
+    if 'terminal_reply' in document:
+        expected += ('terminal_reply',)
+    _keys(document, expected, 'checkpoint')
     if (document['schema'] != POST_8390_SCHEMA
-            or document['profile'] != POST_8390_PROFILE
-            or document['boundary'] != 'closed'):
+            or document['profile'] != POST_8390_PROFILE):
         raise PlacedCheckpointError(
             'checkpoint is not a closed post-8390 reward document')
+    if terminal is None:
+        if document['boundary'] != 'closed':
+            raise PlacedCheckpointError(
+                'checkpoint is not a closed post-8390 reward document')
+    else:
+        if (document['boundary'] != 'terminal_closed'
+                or _post_8390_terminal_reply(terminal) is None
+                or POST_8390_TERMINAL[terminal] != document['branch']):
+            raise PlacedCheckpointError(
+                'post-8390 terminal boundary does not match its reward branch')
     _post_8390_branch(document['branch'])
     return document
 
@@ -4537,7 +4562,8 @@ def _post_8390_document(payload):
 def encode_post_8390_checkpoint(identity, branch, committed, owner, walker,
                                 origin, requests, resource_blobs,
                                 session_values, evaluation_digest, items_pak,
-                                sdb_pak, script_owners=None):
+                                sdb_pak, script_owners=None,
+                                terminal_reply=None):
     script_owners = _script_owners_block(script_owners or {}, sdb_pak)
     if not isinstance(committed, dict):
         raise PlacedCheckpointError('committed overrides must be an object')
@@ -4549,10 +4575,17 @@ def encode_post_8390_checkpoint(identity, branch, committed, owner, walker,
             or walker_block['start'] != COMMANDER_CLOSE_WALKER['start']):
         raise PlacedCheckpointError(
             'post-8390 origin and walker must share the earned Restart')
+    terminal_reply = _post_8390_terminal_reply(terminal_reply)
+    if (terminal_reply is not None
+            and POST_8390_TERMINAL[terminal_reply] != branch):
+        raise PlacedCheckpointError(
+            'post-8390 terminal reply does not match its reward branch')
     document = {
         'schema': POST_8390_SCHEMA,
         'profile': POST_8390_PROFILE,
-        'boundary': 'closed',
+        'boundary': 'terminal_closed' if terminal_reply is not None
+                    else 'closed',
+        'terminal_reply': terminal_reply,
         'branch': _post_8390_branch(branch),
         'identity': _commander_close_identity_block(identity),
         'origin': origin_block,
@@ -4573,6 +4606,7 @@ def read_post_8390_identity(payload):
     document = _post_8390_document(payload)
     return {
         'branch': document['branch'],
+        'terminal_reply': document.get('terminal_reply'),
         'identity': _commander_close_identity_block(document['identity']),
         'origin': _commander_close_origin_block(document['origin']),
         'walker': _commander_close_walker_block(document['walker']),
@@ -4583,6 +4617,11 @@ def decode_post_8390_checkpoint(payload, expected_branch, expected_identity,
                                 resource_blobs, expected_session,
                                 evaluation_digest, items_pak, sdb_pak):
     document = _post_8390_document(payload)
+    terminal = _post_8390_terminal_reply(document.get('terminal_reply'))
+    if (terminal is not None
+            and POST_8390_TERMINAL[terminal] != document['branch']):
+        raise PlacedCheckpointError(
+            'post-8390 terminal reply does not match its reward branch')
     if document['branch'] != _post_8390_branch(expected_branch):
         raise PlacedCheckpointError(
             'post-8390 branch is not the expected earned reward')
@@ -4628,12 +4667,13 @@ def decode_post_8390_checkpoint(payload, expected_branch, expected_identity,
 def save_post_8390_checkpoint(path, identity, branch, committed, owner,
                               walker, origin, requests, resource_blobs,
                               session_values, evaluation_digest, items_pak,
-                              sdb_pak, script_owners=None):
+                              sdb_pak, script_owners=None,
+                              terminal_reply=None):
     path = resolve_path(path)
     payload = encode_post_8390_checkpoint(
         identity, branch, committed, owner, walker, origin, requests,
         resource_blobs, session_values, evaluation_digest, items_pak, sdb_pak,
-        script_owners=script_owners)
+        script_owners=script_owners, terminal_reply=terminal_reply)
     return _atomic_write(path, payload)
 L33_P333_SCHEMA = 28
 L33_P333_PROFILE = 'calculated-placed-closed-l3-3-p333-v1'

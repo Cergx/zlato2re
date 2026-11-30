@@ -1276,7 +1276,8 @@ class PlacedSession:
                 return 'palace_cave'
             if (set(self.committed)
                     == set(placed_checkpoint.POST_7651_COMMITTED)
-                    and self.last_reply in placed_checkpoint.POST_8390_BRANCHES
+                    and (self.last_reply in placed_checkpoint.POST_8390_BRANCHES
+                         or self.last_reply in placed_checkpoint.POST_8390_TERMINAL)
                     and self.hero_owner is not None
                     and sorted((item.item_reference, item.amount)
                                for item in self.hero_owner.current_owner.items)

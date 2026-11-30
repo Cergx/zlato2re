@@ -2965,8 +2965,16 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'the post-8390 save requires L10_1_e_L10_5 at the exact '
                 'reached capital entry')
-        if (getattr(self, 'calculated_quests', None) is not None
-                or getattr(self, 'calculated_diary', None) is not None):
+        terminal_reply = self.last_reply
+        if terminal_reply in placed_checkpoint.POST_8390_TERMINAL:
+            branch = placed_checkpoint.POST_8390_TERMINAL[terminal_reply]
+        else:
+            terminal_reply = None
+            branch = self.last_reply
+        installed = (getattr(self, 'calculated_quests', None) is not None
+                     or getattr(self, 'calculated_diary', None) is not None)
+        if installed and not (terminal_reply == 4526
+                              and len(self.quest_requests) == 2):
             raise PlacedSessionRefused(
                 'the post-8390 checkpoint cannot carry installed quests')
         try:
@@ -2990,10 +2998,11 @@ class PlacedTerminalSession(PlacedSession):
         items, sdb = self._owner_paks()
         blobs = self.commander_reward_resource_blobs(identity)
         return placed_checkpoint.save_post_8390_checkpoint(
-            target, identity, self.last_reply, self.committed, self.hero_owner,
+            target, identity, branch, self.committed, self.hero_owner,
             walker, origin, self.quest_requests, blobs, self.session_values(),
             self.owner_evaluation_digest(), items, sdb,
-            script_owners=self.script_owners)
+            script_owners=self.script_owners,
+            terminal_reply=terminal_reply)
 
     def walk_load_post_8390_position(self, path, payload=None, startup=False):
         """Install the exact dismissed branch, owner and Restart boundary."""
@@ -3069,7 +3078,7 @@ class PlacedTerminalSession(PlacedSession):
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
-        self.last_reply = branch
+        self.last_reply = stored.get('terminal_reply') or branch
         self.view = None
         self.published = None
         self.last_clear_header = None

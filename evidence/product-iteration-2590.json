@@ -1,0 +1,11 @@
+{
+  "iteration": 2590,
+  "cycle_id": "RE-C458",
+  "recorded_utc": "2026-11-30T23:59:00Z",
+  "state_integrity": {"recorded_at_iteration": 2590},
+  "status": "C458_STRICT_TERMINAL_WRITER_READER",
+  "outcome": "completed",
+  "observation": "Extended strict schema26 with terminal_closed boundary and terminal_reply mapping 7637->7634, 4526->7635; visible Save after either terminal writes a distinct strict terminal document with exact owner/committed/requests/ledger/walker and unchanged input. Fresh reader restores page-free state and terminal last_reply; wrong terminal reply refuses atomically. Focused 1 OK11.964s; shared 3 OK19.943s. PORT_ONLY.",
+  "verification": "python -m unittest tests.test_c458_terminal_checkpoint 1 OK11.964s; C458+C457 3 OK19.943s; validate_evidence failures:0.",
+  "limits": ["Known stale test_post_8390_checkpoint producer assertions remain unrelated; Tk held/independent consumers remain2591."]
+}
