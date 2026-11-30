@@ -8523,6 +8523,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 size = session.walk_save_post_8390_position(path)
             elif (session.level.casefold() == 'l10_1'
                   and session._checkpoint_profile(require_owner=True)
+                  == 'post_7651'):
+                size = session.walk_save_post_7651_position(path)
+            elif (session.level.casefold() == 'l10_1'
+                  and session._checkpoint_profile(require_owner=True)
                   == 'commander_close'):
                 size = session.walk_save_commander_close_position(path)
             elif (session.level.casefold() == 'l21_2'

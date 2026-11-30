@@ -1,0 +1,11 @@
+{
+  "iteration": 2561,
+  "cycle_id": "RE-C447",
+  "recorded_utc": "2026-11-30T04:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2561},
+  "status": "C447_GATED_JOURNEY_PRODUCER_ACCEPTED_FRESH_READER_BLOCKED",
+  "outcome": "partial",
+  "observation": "Gated mocked-mainloop Tk child PID24216 resumed retained schema27 through rendered controls to 7649/7651, saved strict schema29, changed live state, refused an altered held document with complete state preservation and retried the valid document; 11/11 producer checks true, raw streams and manifest retained. Added Journey save dispatch for post_7651; CLI held/fresh acceptance remains 19/19. Distinct fresh graphical reader from schema29 could not open a Journey Toplevel through available launchers; not accepted. No native/captured parity.",
+  "verification": "python runs/iteration2561-c447/producer_artifact.py 11/11 true; artifact runs/iteration2561-c447/manifest.json; CLI 19/19 true.",
+  "limits": ["PORT_ONLY; mocked mainloop with focus/lift; fresh graphical reader blocked; no native parity."]
+}
