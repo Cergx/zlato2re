@@ -20,6 +20,8 @@ Iteration: 2599
 - Current NEXT: **RE-C460 r1/G6/N3: speaker row mapped and gate refusals proven; next 2600 real-mainloop physical Commander/Dismiss; review by 2601. PORT_ONLY.**
 Iteration: 2600
 - Current NEXT: **RE-C460 r1/G6/N3: real-mainloop physical Commander7644/Dismiss accepted with conserved state; next 2601 focused guard regression and review. PORT_ONLY.**
+Iteration: 2601
+- Current NEXT: **RE-C460 r1/G6/N3: physical speaker-row acceptance and guard regression green; review due. PORT_ONLY.**
 - Closure record: **RE-C363 CLOSED PARTIAL at 4/10**, transition `e90e7555a55a0002f75773b47c6ecffc1cdb709ed7d71ae496c70e363c8c17ce` verified/activated; verified reporter `20261127T094330Z-dacffc57` acknowledged at parent clock `2026-11-27T09:43:03Z`. 0x1404CAE8 removes and 0x1404CD28 adds; selector-0x0e subtype1 transfers MON_1_0_1 only, not an item purchase. C363 G3 remains PARTIAL.
 - Revision record: verified r3→r4 receipt `eb4cc9eff7a1bb...`; review baseline2265, starts2263–2265 preserved (3/10), N2 final purchase interval.
 - Iteration record: **RE-C363 r3 research-only partial.** 0x1404CD28 rejects zero quantity and routes through 0x1404DBEC; 0x1404CAE8 direction remains unbound. No product change.
