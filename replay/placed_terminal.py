@@ -95,6 +95,8 @@ WALK_EDGE_DESTINATIONS = {
     ('l10_2', 'tg_exit_L10_2_1.scr', 'l10_2_1'),
     ('l10_2_1', 'tg_exit_L21_2.scr', 'l21_2'),
     ('l3_1', 'tg_exit_L3_3.scr', 'l3_3'),
+    ('l3_1', 'tg_exit_L3_2.scr', 'l3_2'),
+    ('l3_2', 'tg_exit_L3_1.scr', 'l3_1'),
 }
 
 
@@ -4154,6 +4156,23 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'unexpected L3_3 entry %s; state unchanged'
                 % (entry.name,))
+        exact_l38 = (self.level.casefold() == 'l3_1'
+                     and script_name == 'tg_exit_L3_2.scr'
+                     and target == 'l3_2')
+        exact_l32 = (self.level.casefold() == 'l3_2'
+                     and script_name == 'tg_exit_L3_1.scr'
+                     and target == 'l3_1')
+        pinned = None
+        if exact_l38:
+            pinned = ('L3_2_e_L3_1', 24, 154, 7)
+        elif exact_l32:
+            pinned = ('L3_1_e_L3_2', 194, 64, 3)
+        if pinned is not None and (
+                entry.name != pinned[0]
+                or (entry.x, entry.y, entry.direction) != pinned[1:]):
+            raise PlacedSessionRefused(
+                'unexpected %s entry %s; state unchanged'
+                % (target, entry.name))
         scene = load_destination_scene(
             self.levels, edge, scripts_pak=self.scripts, persons_pak=None)
         player = Player(scene,

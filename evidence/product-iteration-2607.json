@@ -1,0 +1,23 @@
+{
+  "iteration": 2607,
+  "cycle_id": "RE-C464",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2607
+  },
+  "recorded_utc": "2026-12-01T00:20:00Z",
+  "outcome": "completed",
+  "observation": "One continuous production Journey from fresh l3_1: Take refused for T38; scheduled Approach reached the live strict-interior mask and installed L3_2_e_L3_1 (24,154,7), forward walker (294,1390). P344 selector/Go produced page16871 with selectable [2803]; rendered reply closed page-free with podstrekatel_povtor=3.0 and close walker (1254,826). Reverse tg_exit_L3_1 Approach used live mask anchors; injected arrival mask-reader refusal retained l3_2 at reached (78,1390), selection and podstrekatel=3.0; same Approach retry installed L3_1_e_L3_2 (194,64,3), return walker (2334,580), no page. One legal Step left moved to (2322,580) with podstrekatel=3.0 intact. C464+C463+C462 3 tests OK121.321s; C464 final 1 OK39.860s.",
+  "artifacts": {
+    "replay/placed_terminal.py": "84f458364cf86d3e6d3ba7c8a3d696d6d4680edb4f98d6bb511853bff6efbfc2",
+    "replay/input_play.py": "2ab2300e10bf0182a167c970636fdc8d5621cdda52f2cfad4c4b5d31648e8ab4",
+    "tests/test_c464_t38_roundtrip.py": "9307d814985c94f9da2919706171ccc8a7f2797921a5112a30bb39b23713f25b"
+  },
+  "tests": {
+    "c464_roundtrip": "1 OK39.860s",
+    "c464_c463_c462": "3 OK121.321s"
+  },
+  "limits": [
+    "PORT_ONLY gated widgets; no physical input/native parity; optimization unmeasured; whole project incomplete."
+  ]
+}
