@@ -858,6 +858,104 @@ def inventory_fresh_child(case, out_dir):
                   stream, ensure_ascii=False, indent=2)
 
 
+def branch7635_child(case, out_dir):
+    source29 = os.path.join(out_dir, 'earned-schema29.journey')
+    saved26 = os.path.join(out_dir, 'earned-schema26-branch7635.journey')
+    wrong26 = os.path.join(out_dir, 'earned-schema26.journey')
+    events = []
+    action_log = []
+
+    def actions(root, created):
+        tools = panel_tools(case, root, root, created)
+        launchers = [w for w in widgets(root) if w.winfo_class() == 'Button'
+                     and 'post-7651' in w.cget('text')]
+        case.assertEqual(len(launchers), 1)
+        tools['gate']('before C453 launcher')
+        launchers[0].invoke()
+        tops = [w for w in root.winfo_children()
+                if w.winfo_class() == 'Toplevel']
+        case.assertEqual(len(tops), 1)
+        panel = tops[0]
+        tools = panel_tools(case, root, panel, created)
+        record_actions(tools, action_log)
+        tools['select_actor']('L10.P540_Turbernian_Commander')
+        tools['press']('Go to selected actor')
+        tools['press']('Open / nearest speaker')
+        tools['wait_page'](7644)
+        opening = tools['snapshot']()
+        events.append(('page7644', opening, ui_state(panel)))
+        tools['choose'](7646)
+        tools['wait_page'](8390)
+        before = tools['snapshot']()
+        case.assertEqual(list(created[0].view['selectable_keys']),
+                         [7634, 7635])
+        owner_open = sorted((row['item_reference'], row['amount'])
+                            for row in opening['current_owner']['items'])
+        owner_before = sorted((row['item_reference'], row['amount'])
+                              for row in before['current_owner']['items'])
+        case.assertEqual(owner_open, [(532, 1), (812, 995)])
+        case.assertEqual(owner_before, [(532, 2), (812, 995)])
+        case.assertEqual(before['quest_requests'], opening['quest_requests'])
+        events.append(('page8390', before, ui_state(panel)))
+        tools['choose'](7635)
+        tools['wait_page'](7648)
+        chosen = tools['snapshot']()
+        case.assertEqual(sorted((row['item_reference'], row['amount'])
+                                for row in chosen['current_owner']['items']),
+                         owner_before)
+        case.assertEqual(chosen['quest_requests'], before['quest_requests'])
+        events.append(('page7648', chosen, ui_state(panel)))
+        tools['press']('Dismiss')
+        tools['wait_page'](None)
+        closed = tools['snapshot']()
+        case.assertEqual(closed['last_reply'], 7635)
+        events.append(('dismissed', closed, ui_state(panel)))
+        tools['set_path'](saved26)
+        tools['press']('Save journey')
+        case.assertIn('Journey saved', tools['status']())
+        with open(saved26, 'rb') as stream:
+            raw = stream.read()
+        case.assertEqual(placed_checkpoint.document_profile(raw),
+                         placed_checkpoint.POST_8390_PROFILE)
+        payload = json.loads(raw)
+        case.assertEqual(payload['branch'], 7635)
+        case.assertEqual(sorted((row['item_reference'], row['amount'])
+                                for row in payload['owner']['items']),
+                         [(532, 2), (812, 995)])
+        case.assertEqual(payload['committed'], closed['committed_overrides'])
+        events.append(('saved', payload, sha(saved26)))
+        held = tools['snapshot']()
+        held_ui = ui_state(panel)
+        valid_sha = sha(saved26)
+        wrong_sha = sha(wrong26)
+        tools['set_path'](wrong26)
+        tools['press']('Load journey')
+        case.assertIn('post-8390 branch', tools['status']())
+        case.assertEqual(tools['snapshot'](), held)
+        case.assertEqual(ui_state(panel)['selectors'], held_ui['selectors'])
+        case.assertEqual(sha(saved26), valid_sha)
+        case.assertEqual(sha(wrong26), wrong_sha)
+        events.append(('refused', held, held_ui))
+        tools['set_path'](saved26)
+        tools['press']('Load journey')
+        case.assertIn('Journey loaded from', tools['status']())
+        retried = tools['snapshot']()
+        case.assertEqual(retried['committed_overrides'], payload['committed'])
+        case.assertEqual(retried['quest_requests'], payload['requests'])
+        events.append(('retried', retried, ui_state(panel)))
+
+    run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', source29],
+               actions)
+    with open(os.path.join(out_dir, 'branch7635.json'), 'w',
+              encoding='utf-8') as stream:
+        json.dump({'pid': os.getpid(), 'parent_pid': os.getppid(),
+                   'argv': sys.argv, 'cwd': os.getcwd(), 'events': events,
+                   'actions': action_log, 'source29_sha256': sha(source29),
+                   'saved26_sha256': sha(saved26),
+                   'wrong26_sha256': sha(wrong26)},
+                  stream, ensure_ascii=False, indent=2)
+
+
 def inventory_restart_child(case, out_dir):
     saved26 = os.path.join(out_dir, 'earned-schema26.journey')
     invalid26 = os.path.join(out_dir, 'altered-branch-schema26.journey')
@@ -1186,6 +1284,62 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
 
+    @unittest.skipUnless(GATE, 'C453 requires ZLATO2RE_TK_UI=1')
+    def test_c453_branch7635_producer_and_held_guard(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C453_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2577-c453')))
+        os.makedirs(out_dir, exist_ok=True)
+        source29 = 'runs/iteration2568-c449/earned-schema29.journey'
+        shutil.copyfile(os.path.join(ROOT, source29),
+                        os.path.join(out_dir, 'earned-schema29.journey'))
+        shutil.copyfile(os.path.join(
+            ROOT, 'runs/iteration2571-c450/earned-schema26.journey'),
+                        os.path.join(out_dir, 'earned-schema26.journey'))
+        self.assertEqual(sha(os.path.join(ROOT, source29)),
+                         'c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c')
+        env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                   ZLATO2RE_JOURNEY_AUDIO='0')
+        result = subprocess.run(
+            [sys.executable, os.path.abspath(__file__),
+             '--child', 'branch7635', out_dir], cwd=ROOT, env=env,
+            capture_output=True, timeout=600)
+        with open(os.path.join(out_dir, 'branch7635.stdout.log'),
+                  'wb') as s:
+            s.write(result.stdout)
+        with open(os.path.join(out_dir, 'branch7635.stderr.log'),
+                  'wb') as s:
+            s.write(result.stderr)
+        self.assertEqual(result.returncode, 0, result.stderr[-2000:].decode(
+            'utf-8', 'replace'))
+        with open(os.path.join(out_dir, 'branch7635.json'),
+                  encoding='utf-8') as stream:
+            child = json.load(stream)
+        self.assertNotEqual(child['pid'], os.getpid())
+        self.assertEqual([name for name, *_ in child['events']],
+                         ['page7644', 'page8390', 'page7648', 'dismissed',
+                          'saved', 'refused', 'retried'])
+        manifest = {
+            'pid': os.getpid(), 'child_pid': child['pid'],
+            'argv': [sys.executable, os.path.abspath(__file__),
+                     '--child', 'branch7635', out_dir],
+            'cwd': ROOT, 'returncode': result.returncode,
+            'source29_sha256': sha(os.path.join(
+                out_dir, 'earned-schema29.journey')),
+            'saved26_sha256': sha(os.path.join(
+                out_dir, 'earned-schema26-branch7635.journey')),
+            'wrong26_sha256': sha(os.path.join(
+                out_dir, 'earned-schema26.journey')),
+            'streams': {'stdout_sha256': sha(os.path.join(
+                out_dir, 'branch7635.stdout.log')),
+                        'stderr_sha256': sha(os.path.join(
+                            out_dir, 'branch7635.stderr.log'))},
+            'source_hashes': {'test': sha(os.path.abspath(__file__))},
+            'child': child}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
     @unittest.skipUnless(GATE, 'C452 requires ZLATO2RE_TK_UI=1')
     def test_c452_inventory_restart_lifecycle(self):
         out_dir = os.path.abspath(os.environ.get(
@@ -1458,6 +1612,8 @@ if __name__ == '__main__':
             inventory_fresh_child(case, out_dir)
         elif mode == 'inventory-restart':
             inventory_restart_child(case, out_dir)
+        elif mode == 'branch7635':
+            branch7635_child(case, out_dir)
         else:
             raise SystemExit('unknown child mode')
     else:
