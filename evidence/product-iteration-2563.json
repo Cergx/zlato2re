@@ -1,0 +1,11 @@
+{
+  "iteration": 2563,
+  "cycle_id": "RE-C448",
+  "recorded_utc": "2026-11-30T05:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2563},
+  "status": "C448_FRESH_SCHEMA29_JOURNEY_READER_ACCEPTED",
+  "outcome": "completed",
+  "observation": "Corrected fresh harness scene to l1_3 and added explicit POST_7651 startup dispatch in open_journey_panel. Distinct gated OS child PID12392 resumed exact schema29 SHA c47637f7..., opened one Journey Toplevel via earned launcher, restored page-free at2454,1186, reached7644 and invoked rendered7645 exactly once; only L12 changed1->2, requests/owner/ledger exact, checkpoint unchanged. 14/14 checks true; gated producer retained 11/11. Focused JourneyLaunchRefusal suite has 8 pre-existing errors from stale test_hooks expectations; not caused by this change. PORT_ONLY.",
+  "verification": "runs/iteration2563-c448/fresh_artifact.py 14/14 true; runs/iteration2561-c447/producer_artifact.py 11/11 true.",
+  "limits": ["PORT_ONLY mocked mainloop with focus/lift; no physical pointer/screenshot/native parity; stale focused-suite errors disclosed."]
+}

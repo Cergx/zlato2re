@@ -8868,6 +8868,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     elif profile == POST_8390_PROFILE:
                         session.walk_load_post_8390_position(
                             journey_resume_path, payload=payload, startup=True)
+                    elif profile == POST_7651_PROFILE:
+                        session.walk_load_post_7651_position(
+                            journey_resume_path, payload=payload, startup=True)
                     elif profile == COMMANDER_CLOSE_PROFILE:
                         session.walk_load_commander_close_position(
                             journey_resume_path, payload=payload, startup=True)
