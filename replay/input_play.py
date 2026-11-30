@@ -6436,7 +6436,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 and _walker_action_refused('take exit')):
             return
 
-        journey_take_exit_choice(journey_panel.get('exit_choice'))
+        choice = journey_panel.get('exit_choice')
+        session = journey_panel.get('session')
+        if (session is not None
+                and not journey_panel.get('nonwalking_debt')
+                and session.level.casefold() == 'l3_1'
+                and isinstance(choice, dict)
+                and choice.get('script') == 'tg_exit_L3_3.scr'
+                and choice.get('target') == 'L3_3'):
+            journey_panel['status'].configure(
+                text='Journey exit refused: use Approach selected exit to '
+                'reach the live mask')
+            return
+        journey_take_exit_choice(choice)
 
     def journey_owners():
         open_journey_inventory()

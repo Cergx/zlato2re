@@ -1,0 +1,23 @@
+{
+  "iteration": 2605,
+  "cycle_id": "RE-C463",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2605
+  },
+  "recorded_utc": "2026-11-30T19:30:00Z",
+  "outcome": "partial",
+  "observation": "Take selected exit now refuses on exact fresh L3_1 tg_exit_L3_3.scr with a normal Approach next action. In the same production panel, Approach installed L3_3, P333 1283->544->close emitted 10721/10725, post-close walker was exactly (2010,1318). Open-page Save refused without creating the file; closed-boundary Save wrote schema28 profile calculated-placed-closed-l3-3-p333-v1 with entry L3_3_e_L3_1, walker (2010,1318), empty owner/script/request populations. A legal Step left changed the walker; held Load restored the saved XY. Test 1 OK39.670s.",
+  "artifacts": {
+    "replay/input_play.py": "71c51ec109b3e8059b61dbb9879b27b82cdad40a645c0aff9804e330cfed9cca",
+    "tests/test_c463_l33_persistence.py": "9ab73b7a357d24f119885c39233aded2390559373132ef584c061041366374bb",
+    "runs/iteration2605-c463/earned.journey": "a542002569916e6dfc3c6240bc88bddc9387e62777b8ff7f22a6f5c899efb220"
+  },
+  "tests": {
+    "c463_earn_save_held_load": "1 OK39.670s"
+  },
+  "limits": [
+    "Distinct graphical OS child resume and deliberate page4648/4649 relation continuation not yet exercised.",
+    "PORT_ONLY gated widgets; no physical/native parity."
+  ]
+}
