@@ -1,0 +1,11 @@
+{
+  "iteration": 2549,
+  "cycle_id": "RE-C442",
+  "recorded_utc": "2026-11-30T00:45:00Z",
+  "state_integrity": {"recorded_at_iteration": 2549},
+  "status": "C442_FRESH_HERO_SOURCE_BOUND",
+  "outcome": "completed",
+  "observation": "Bound packaged scripts\\hero.scr Default block (SHA a60c8930...) via read_hero_attributes: intelligence=5 matching native945/946, versus configured-save intelligence=9. Fresh P382 seam in PlacedSession._evaluate identified with exact branch conditions; saved/resumed branches left unchanged. No product change yet.",
+  "verification": "python runs/iteration2549-c442/fresh_hero_seam.py; artifact runs/iteration2549-c442/fresh-hero-seam.json.",
+  "limits": ["PORT_ONLY; implementation and refused/retry consumer proof remain for2550/2551."]
+}
