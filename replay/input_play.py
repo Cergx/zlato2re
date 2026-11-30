@@ -8992,6 +8992,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         exit_controls = tkinter.Frame(window)
         exit_controls.pack(fill='x')
         controls = tkinter.Frame(window)
+        controls.pack(fill='x')
         journey_panel['speaker_controls'] = controls
         actions = tkinter.Frame(window)
         actions.pack(fill='x')
