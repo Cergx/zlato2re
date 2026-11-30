@@ -1,0 +1,98 @@
+{
+  "iteration": 2596,
+  "cycle_id": "RE-C459",
+  "revision": 3,
+  "recorded_utc": "2026-11-30T17:05:00Z",
+  "outcome": "partial",
+  "observation": "Physical guarded Entry focus now processed after the pointer click; Ctrl+A/Backspace replaces the path before typing. Real pointer/key phases: open earned post-8390 journey, Inventory rows, close Inventory, bad terminal Load refused, valid terminal Load restored, visible Save As wrote 4398 bytes byte-identical to the input (SHA c1c67b...066e). Independent CLI reader accepted the saved post_8390 document with --walk; fresh graphical reward-fresh child read the same bytes with handler.calls=0 and no-regrant. Physical Commander7644 reopen remains unproven.",
+  "artifacts": {
+    "runs/iteration2596-c459/physical.json": "f90c31949e689e1e2b62fdf2060c8a445b655ac73f47bb46b164d60131d0e683",
+    "runs/iteration2596-c459/physical-saved.journey": "c1c67b5225a6867d7d97b07082d362bbe1cce90c56bc0b99dca853e4e52c066e",
+    "runs/iteration2596-c459/cli-reader.out": "044b108b04d77c7d5df3305ea91551d4ae1e6fd3ee44a2c020681628e5b5026c",
+    "runs/iteration2596-c459/cli-reader.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2596-c459/fresh/reward-fresh.json": "c005377cfa13c33c8d56d29dadf402a3fa3194a012d8f7181145be9becd5b761",
+    "runs/iteration2596-c459/fresh/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2596-c459/fresh/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "physical": {
+    "result": "admitted",
+    "events": [
+      "restored",
+      "inventory",
+      "typed-bad",
+      "refused",
+      "retried",
+      "choices",
+      "saved"
+    ],
+    "actions": [
+      [
+        "pointer",
+        "launcher"
+      ],
+      [
+        "pointer",
+        "inventory"
+      ],
+      [
+        "pointer",
+        "close inventory"
+      ],
+      [
+        "pointer",
+        "bad path focus"
+      ],
+      [
+        "type",
+        "bad path"
+      ],
+      [
+        "pointer",
+        "bad load"
+      ],
+      [
+        "pointer",
+        "valid path focus"
+      ],
+      [
+        "type",
+        "valid path"
+      ],
+      [
+        "pointer",
+        "valid load"
+      ],
+      [
+        "pointer",
+        "save path focus"
+      ],
+      [
+        "type",
+        "save path"
+      ],
+      [
+        "pointer",
+        "visible save"
+      ]
+    ],
+    "refused_status": "Journey load refused: post-8390 terminal boundary does not match its reward branch",
+    "retried_status": "Journey loaded from runs/iteration2592-c458/branch7634/saved-as-terminal.journey",
+    "saved_status": "Journey saved 4398 bytes to runs/iteration2596-c459/physical-saved.journey"
+  },
+  "fresh_graphical": {
+    "handler_calls": 0,
+    "events": [
+      "restored",
+      "inventory",
+      "no-regrant"
+    ],
+    "saved_sha256": "c1c67b5225a6867d7d97b07082d362bbe1cce90c56bc0b99dca853e4e52c066e"
+  },
+  "limits": [
+    "Physical Commander7644 reopen/no-regrant not performed.",
+    "Fresh graphical reader is the existing background-safe mocked-mainloop consumer over identical bytes, not physical input."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 2596
+  }
+}

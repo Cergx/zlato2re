@@ -86,7 +86,18 @@ def pointer_click(widget, what):
 def type_path(widget, text, what):
     widget.update()
     pointer_click(widget, what + ' focus')
+    widget.update()
+    if widget.focus_get() is not widget:
+        raise RuntimeError('%s: Entry did not take pointer focus' % what)
     hwnd = hwnd_of(widget)
+    gate(hwnd, what)
+    user32.keybd_event(0x11, 0, 0, 0)
+    user32.keybd_event(0x41, 0, 0, 0)
+    user32.keybd_event(0x41, 0, 2, 0)
+    user32.keybd_event(0x11, 0, 2, 0)
+    user32.keybd_event(0x08, 0, 0, 0)
+    user32.keybd_event(0x08, 0, 2, 0)
+    mark_input()
     for char in text:
         gate(hwnd, what)
         vk = user32.VkKeyScanW(ord(char))
@@ -99,6 +110,7 @@ def type_path(widget, text, what):
         if shift:
             user32.keybd_event(0x10, 0, 2, 0)
         mark_input()
+    widget.update()
     STATE['actions'].append(['type', what, text])
 
 
@@ -178,6 +190,9 @@ def main():
                          if w.winfo_class() == 'Entry'
                          and '.journey' in w.get()][0]
                 type_path(entry, bad, 'bad path')
+                STATE['events'].append({'label': 'typed-bad',
+                                        'entry': entry.get()})
+
                 pointer_click(find_text(panel, 'Load journey'), 'bad load')
                 root.update()
                 if 'terminal boundary does not match' not in \
@@ -191,6 +206,11 @@ def main():
                 if 'Journey loaded from' not in panel.journey_status.cget('text'):
                     raise RuntimeError('valid terminal Load did not restore')
                 snapshot(session, panel, out_dir, 'retried', document, bad)
+                STATE['events'].append({
+                    'label': 'choices',
+                    'texts': [w.cget('text') for w in
+                              widgets_all(panel)
+                              if w.winfo_class() == 'Button']})
 
                 type_path(entry, output, 'save path')
                 pointer_click(find_text(panel, 'Save journey'), 'visible save')
