@@ -1,0 +1,11 @@
+{
+  "iteration": 2567,
+  "cycle_id": "RE-C449",
+  "recorded_utc": "2026-11-30T08:20:00Z",
+  "state_integrity": {"recorded_at_iteration": 2567},
+  "status": "C449_R2_FULL_DECLARED_STATE_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Extended gated C449 harness with fail-closed pre-root Tk gate, exact launcher/Toplevel cardinality, binary-exact streams and declared-state joins at refusal/retry/7651/fresh boundaries. Focused method 1 OK49.435s; fresh manifest has 20 declared keys, source/stream hashes and all document hashes. No focus/lift calls; PORT_ONLY.",
+  "verification": "ZLATO2RE_C449_OUT=runs/iteration2567-c449 unittest focused method 1 OK49.435s; artifact runs/iteration2567-c449/manifest.json.",
+  "limits": ["PORT_ONLY mocked mainloop; no physical pointer/screenshot/native parity; declared-state joins are not universal all-state equality."]
+}

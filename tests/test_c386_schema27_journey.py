@@ -16,7 +16,7 @@ for path in (ROOT, os.path.join(ROOT, 'replay')):
         sys.path.insert(0, path)
 
 from tests.test_tk_journey_panel import (  # noqa: E402
-    GATE, _acquisition, _journey_status, _probe_gate)
+    GATE, _acquisition, _journey_status, _make_gated_tk, _probe_gate)
 import input_play  # noqa: E402
 import placed_checkpoint  # noqa: E402
 import placed_terminal  # noqa: E402
@@ -31,6 +31,12 @@ CHILD_CASE = [None]
 def sha(path):
     with open(path, 'rb') as stream:
         return hashlib.sha256(stream.read()).hexdigest()
+def widgets(widget):
+    found = [widget]
+    for child in widget.winfo_children():
+        found.extend(widgets(child))
+    return found
+
 
 
 def run_viewer(case, argv, actions):
@@ -56,15 +62,20 @@ def run_viewer(case, argv, actions):
                 window.destroy()
         root.destroy()
 
+    real_tk = tkinter.Tk
+    gate_record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+    gated_tk = _make_gated_tk(
+        case, lambda label: _probe_gate(case, label), gate_record, real_tk)
     try:
-        with mock.patch.object(tkinter.Tk, 'mainloop', autospec=True,
-                               side_effect=fake_mainloop):
-            with mock.patch.object(tkinter, 'Toplevel',
-                                   side_effect=gated_toplevel):
-                with mock.patch.object(placed_terminal,
-                                       'PlacedTerminalSession',
-                                       side_effect=capture):
-                    input_play.main(argv)
+        with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+            with mock.patch.object(real_tk, 'mainloop', autospec=True,
+                                   side_effect=fake_mainloop):
+                with mock.patch.object(tkinter, 'Toplevel',
+                                       side_effect=gated_toplevel):
+                    with mock.patch.object(placed_terminal,
+                                           'PlacedTerminalSession',
+                                           side_effect=capture):
+                        input_play.main(argv)
     finally:
         tkinter.Tk.mainloop = original_mainloop
     return created
@@ -213,12 +224,15 @@ def producer_child(case, out_dir):
 
     def actions(root, created):
         tools = panel_tools(case, root, root, created)
-        launcher = tools['find_text'](root, 'commander payment journey')
-        case.assertIsNotNone(launcher)
+        launchers = [w for w in widgets(root) if w.winfo_class() == 'Button'
+                     and 'commander payment journey' in w.cget('text')]
+        case.assertEqual(len(launchers), 1)
         tools['gate']('before paid2 launcher')
-        launcher.invoke()
-        panel = [w for w in root.winfo_children()
-                 if w.winfo_class() == 'Toplevel'][0]
+        launchers[0].invoke()
+        tops = [w for w in root.winfo_children()
+                if w.winfo_class() == 'Toplevel']
+        case.assertEqual(len(tops), 1)
+        panel = tops[0]
         tools = panel_tools(case, root, panel, created)
         tools['select_exit']('tg_exit_L10_2.scr')
         tools['press']('Take selected exit')
@@ -280,6 +294,7 @@ def producer_child(case, out_dir):
         case.assertNotEqual([created[0].walker.x, created[0].walker.y],
                             before_second_step)
         held = tools['snapshot']()
+        events.append(('held-before-refusal', held))
         selections = [str(c.get()) for c in panel.winfo_children()
                       if c.winfo_class() == 'TCombobox']
         invalid_sha = sha(invalid)
@@ -315,6 +330,7 @@ def producer_child(case, out_dir):
         tools['press']('Go to selected actor')
         tools['wait_page'](7649)
         pre_reply = tools['snapshot']()
+        events.append(('pre-7651', pre_reply))
         tools['choose'](7651)
         tools['wait_page'](None)
         after = tools['snapshot']()
@@ -402,12 +418,15 @@ def continuous_fresh_child(case, out_dir):
 
     def actions(root, created):
         tools = panel_tools(case, root, root, created)
-        launcher = tools['find_text'](root, 'post-7651')
-        case.assertIsNotNone(launcher)
+        launchers = [w for w in widgets(root) if w.winfo_class() == 'Button'
+                     and 'post-7651' in w.cget('text')]
+        case.assertEqual(len(launchers), 1)
         tools['gate']('before saved29 launcher')
-        launcher.invoke()
-        panel = [w for w in root.winfo_children()
-                 if w.winfo_class() == 'Toplevel'][0]
+        launchers[0].invoke()
+        tops = [w for w in root.winfo_children()
+                if w.winfo_class() == 'Toplevel']
+        case.assertEqual(len(tops), 1)
+        panel = tops[0]
         tools = panel_tools(case, root, panel, created)
         events.append(('restored', tools['snapshot']()))
         tools['select_actor']('L10.P540_Turbernian_Commander')
@@ -500,7 +519,7 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
     def test_c449_continuous_p251_to_schema29_consumer(self):
         out_dir = os.path.abspath(os.environ.get(
             'ZLATO2RE_C449_OUT',
-            os.path.join(ROOT, 'runs', 'iteration2565-c449')))
+            os.path.join(ROOT, 'runs', 'iteration2567-c449')))
         os.makedirs(out_dir, exist_ok=True)
         env = dict(os.environ, ZLATO2RE_TK_UI='1')
         children = {}
@@ -508,16 +527,15 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                              ('continuous-fresh', 'continuous-fresh.json')):
             result = subprocess.run(
                 [sys.executable, os.path.abspath(__file__), '--child', mode,
-                 out_dir], cwd=ROOT, env=env, capture_output=True, text=True,
+                 out_dir], cwd=ROOT, env=env, capture_output=True,
                 timeout=600)
-            with open(os.path.join(out_dir, mode + '.stdout.log'), 'w',
-                      encoding='utf-8', newline='') as stream:
-                stream.write(result.stdout)
-            with open(os.path.join(out_dir, mode + '.stderr.log'), 'w',
-                      encoding='utf-8', newline='') as stream:
-                stream.write(result.stderr)
+            with open(os.path.join(out_dir, mode + '.stdout.log'), 'wb') as s:
+                s.write(result.stdout)
+            with open(os.path.join(out_dir, mode + '.stderr.log'), 'wb') as s:
+                s.write(result.stderr)
             self.assertEqual(result.returncode, 0,
-                             mode + ': ' + result.stderr[-2000:])
+                             mode + ': ' + result.stderr[-2000:].decode(
+                                 'utf-8', 'replace'))
             with open(os.path.join(out_dir, script), encoding='utf-8') as s:
                 children[mode] = json.load(s)
         self.assertNotEqual(children['continuous-producer']['pid'],
@@ -527,10 +545,94 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
         self.assertEqual(children['continuous-fresh']['handler']['calls'], 1)
         self.assertEqual(children['continuous-fresh']['handler'][
             'returns'][0]['key'], 7645)
-        manifest = {'children': children, 'paid2_sha256': sha(
-            os.path.join(ROOT, PAID)),
+        events = {name: state for name, state, *_ in
+                  children['continuous-producer']['events']}
+        fresh_events = dict(children['continuous-fresh']['events'])
+        declared = ('identity', 'source_snapshot', 'checkpoint_identity',
+                    'walker', 'page', 'replies', 'committed_overrides',
+                    'quest_requests', 'current_owner', 'script_owners',
+                    'party', 'party_result', 'calculated_diary',
+                    'calculated_quest_registration', 'calculated_diary_rows',
+                    'last_reply', 'published', 'closed_kind', 'delivery',
+                    'retired_header')
+        for key in declared:
+            self.assertEqual(events['held-before-refusal'][key],
+                             events['refused'][key], key)
+        with open(os.path.join(out_dir, 'earned-schema27.journey'),
+                  'rb') as stream:
+            saved27 = json.loads(stream.read())
+        with open(os.path.join(out_dir, 'earned-schema29.journey'),
+                  'rb') as stream:
+            saved29 = json.loads(stream.read())
+        for state, document in ((events['retried'], saved27),
+                                (fresh_events['restored'], saved29)):
+            self.assertEqual(state['committed_overrides'],
+                             document['committed'])
+            self.assertEqual(state['quest_requests'], document['requests'])
+            self.assertEqual(state['script_owners'], document['script_owners'])
+            self.assertEqual([[row['kind_u32'], row['item_reference'],
+                               row['amount']]
+                              for row in state['current_owner']['items']],
+                             [[row['kind_u32'], row['item_reference'],
+                               row['amount']]
+                              for row in document['owner']['items']])
+            self.assertEqual([state['walker']['x'], state['walker']['y']],
+                             [document['walker']['x'], document['walker']['y']])
+        pre, after = events['pre-7651'], events['held-7651']
+        expected = dict(pre['committed_overrides'])
+        expected['L12_Colonel_povtor'] = 1.0
+        self.assertEqual(after['committed_overrides'], expected)
+        for key in declared:
+            if key not in ('committed_overrides', 'identity', 'page',
+                           'replies', 'last_reply', 'closed_kind', 'published',
+                           'delivery', 'calculated_diary',
+                           'calculated_quest_registration', 'retired_header'):
+                self.assertEqual(pre[key], after[key], key)
+        self.assertEqual(pre['identity']['level'], after['identity']['level'])
+        self.assertEqual(pre['identity']['entry_point'],
+                         after['identity']['entry_point'])
+        fresh_before, fresh_after = (fresh_events['restored'],
+                                     fresh_events['7645'])
+        expected = dict(fresh_before['committed_overrides'])
+        expected['L12_Colonel_povtor'] = 2.0
+        self.assertEqual(fresh_after['committed_overrides'], expected)
+        for key in declared:
+            if key not in ('committed_overrides', 'identity',
+                           'checkpoint_identity', 'page', 'replies',
+                           'last_reply', 'closed_kind', 'published',
+                           'delivery', 'calculated_diary',
+                           'calculated_quest_registration', 'retired_header'):
+                self.assertEqual(fresh_before[key], fresh_after[key], key)
+        self.assertEqual(fresh_before['identity']['level'],
+                         fresh_after['identity']['level'])
+        self.assertEqual(fresh_before['identity']['entry_point'],
+                         fresh_after['identity']['entry_point'])
+        manifest = {
+            'children': children, 'paid2_sha256': sha(
+                os.path.join(ROOT, PAID)),
+            'schema27_sha256': sha(os.path.join(
+                out_dir, 'earned-schema27.journey')),
             'schema29_sha256': children['continuous-producer'][
-                'saved29_sha256']}
+                'saved29_sha256'],
+            'altered_sha256': children['continuous-producer'][
+                'invalid_sha256'],
+            'source_hashes': {
+                'test': sha(os.path.abspath(__file__)),
+                'input_play': sha(os.path.join(ROOT, 'replay',
+                                               'input_play.py')),
+                'placed_checkpoint': sha(os.path.join(
+                    ROOT, 'replay', 'placed_checkpoint.py')),
+                'placed_terminal': sha(os.path.join(
+                    ROOT, 'replay', 'placed_terminal.py')),
+                'placed_session': sha(os.path.join(
+                    ROOT, 'replay', 'placed_session.py'))},
+            'streams': {mode: {
+                'stdout_sha256': sha(os.path.join(
+                    out_dir, mode + '.stdout.log')),
+                'stderr_sha256': sha(os.path.join(
+                    out_dir, mode + '.stderr.log'))}
+                for mode in children},
+            'declared_keys': list(declared)}
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)

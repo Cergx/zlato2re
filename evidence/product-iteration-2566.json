@@ -1,0 +1,11 @@
+{
+  "iteration": 2566,
+  "cycle_id": "RE-C449",
+  "recorded_utc": "2026-11-30T07:40:00Z",
+  "state_integrity": {"recorded_at_iteration": 2566},
+  "status": "C449_R1_REVIEW_PARTIAL_REVISION_REQUIRED",
+  "outcome": "partial",
+  "observation": "Final review accepted the narrow continuous gameplay target but withheld acceptance: acceptance_met false, revise_approach to RE-C449 r2. Reviewer blocked on unfinished 2566 accounting and required a fresh ready revision with review baseline2566, N1, next2567. No product change in this iteration.",
+  "verification": "bridge receipt runs/opencode-migration/20261130T040108Z-f4d8ba73.json five fields true; validate_evidence failures0 before review.",
+  "limits": ["PORT_ONLY; acceptance incomplete; revision pending."]
+}
