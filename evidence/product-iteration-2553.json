@@ -1,0 +1,11 @@
+{
+  "iteration": 2553,
+  "cycle_id": "RE-C444",
+  "recorded_utc": "2026-11-30T01:25:00Z",
+  "state_integrity": {"recorded_at_iteration": 2553},
+  "status": "C444_TRANSFER_DEFECTS_AND_LEAD_BOUND_NO_ORDINARY_POSITIVE",
+  "outcome": "partial",
+  "observation": "Bound native 0x05000001 (source,destination,reference,amount) contract and three current production defects; reachable Hero-source defect refuses from script ledger instead of live owner. P553/QST_1_0_42 lead has no packaged placement in l10_1/l10_2/l10_5/l11_1/l11_2/l1_3. Provider+28 allocation/notification remain unclosed. No product change; early review required if no ordinary positive consumer.",
+  "verification": "python runs/iteration2553-c444/transfer_contract.py; artifact runs/iteration2553-c444/transfer-contract.json.",
+  "limits": ["PORT_ONLY; no native parity, no live transfer, no paper or equipment."]
+}
