@@ -1237,6 +1237,15 @@ class PlacedSession:
                         == 2.0):
                     return 'post_audience'
                 return 'palace_cave'
+            if (set(self.committed)
+                    == set(placed_checkpoint.POST_7651_COMMITTED)
+                    and self.committed.get('L11_Turbern_King_povtor') == 2.0
+                    and self.committed.get('L12_Colonel_povtor') == 1.0):
+                if require_owner and (self.hero_owner is None
+                                      or not self.hero_owner.current_owner.items):
+                    raise PlacedSessionRefused(
+                        'no earned calculated Hero owner is available to save')
+                return 'post_7651'
             close_entry = placed_checkpoint.COMMANDER_CLOSE_ENTRY
             if (self.level.casefold() == 'l10_1'
                     and tuple(self.target) in ((210, 125), (14, 142))

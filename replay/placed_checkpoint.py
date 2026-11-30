@@ -4348,6 +4348,139 @@ def save_post_audience_checkpoint(path, identity, committed, owner, walker,
         script_owners=script_owners)
     return _atomic_write(path, payload)
 
+# The exact post-second-audience Commander close after reply 7651.  Schema25
+# rejects L11=2, schema27 binds the cave identity and L12=2, and schema26
+# records a different reward branch; none can carry this boundary.
+POST_7651_SCHEMA = 29
+POST_7651_PROFILE = 'calculated-placed-commander-post-7651-close-v1'
+POST_7651_COMMITTED = {
+    'L06_MarvCapital_s1_GetAmulet': 41.0,
+    'L11_Turbern_King_povtor': 2.0,
+    'L12_Colonel_povtor': 1.0,
+    'L13_female1_povtor': 1.0,
+}
+
+
+def _post_7651_committed_block(committed):
+    block = _owner_committed_block(committed)
+    if block != POST_7651_COMMITTED:
+        raise PlacedCheckpointError(
+            'post-7651 committed state is not the exact second-audience map')
+    return block
+
+
+def post_7651_state(committed, owner, ledger, requests):
+    block = _post_7651_committed_block(committed)
+    rows = _palace_cave_requests_block(requests)
+    _paid_l10_pair(owner, ledger)
+    return block, rows, dict(ledger or {})
+
+
+def _post_7651_document(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'walker'), 'checkpoint')
+    if (document['schema'] != POST_7651_SCHEMA
+            or document['profile'] != POST_7651_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a post-7651 Commander close document')
+    return document
+
+
+def encode_post_7651_checkpoint(identity, committed, owner, walker, origin,
+                                requests, resource_blobs, session_values,
+                                evaluation_digest, items_pak, sdb_pak,
+                                script_owners=None):
+    script_owners = _script_owners_block(script_owners or {}, sdb_pak)
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('committed overrides must be an object')
+    block, request_block, script_owners = post_7651_state(
+        committed, owner, script_owners, requests)
+    origin_block = _commander_close_origin_block(origin)
+    walker_block = _commander_close_walker_block(walker)
+    if (origin_block.get('start') != COMMANDER_CLOSE_WALKER['start']
+            or walker_block['start'] != COMMANDER_CLOSE_WALKER['start']):
+        raise PlacedCheckpointError(
+            'post-7651 origin and walker must share the earned Restart')
+    document = {
+        'schema': POST_7651_SCHEMA,
+        'profile': POST_7651_PROFILE,
+        'boundary': 'closed',
+        'identity': _commander_close_identity_block(identity),
+        'origin': origin_block,
+        'committed': block,
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': script_owners,
+        'requests': request_block,
+        'walker': walker_block,
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_post_7651_identity(payload):
+    document = _post_7651_document(payload)
+    return {'identity': _commander_close_identity_block(document['identity']),
+            'origin': _commander_close_origin_block(document['origin']),
+            'walker': _commander_close_walker_block(document['walker'])}
+
+
+def decode_post_7651_checkpoint(payload, expected_identity, resource_blobs,
+                                expected_session, evaluation_digest,
+                                items_pak, sdb_pak):
+    document = _post_7651_document(payload)
+    if document['identity'] != _commander_close_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'post-7651 identity does not match the earned capital entry')
+    origin = _commander_close_origin_block(document['origin'])
+    walker = _commander_close_walker_block(document['walker'])
+    if (origin.get('start') != COMMANDER_CLOSE_WALKER['start']
+            or walker['start'] != COMMANDER_CLOSE_WALKER['start']):
+        raise PlacedCheckpointError(
+            'post-7651 origin and walker must share the earned Restart')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'post-7651 evaluation snapshot does not match packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'post-7651 resource identity does not match configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'post-7651 session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'post-7651 session %r does not match this session' % key)
+    committed = _post_7651_committed_block(document['committed'])
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    script_owners = _decode_script_owners_block(
+        document['script_owners'], sdb_pak)
+    committed, requests, script_owners = post_7651_state(
+        committed, owner, script_owners, document['requests'])
+    return committed, owner, script_owners, requests, walker, origin
+
+
+def save_post_7651_checkpoint(path, identity, committed, owner, walker, origin,
+                              requests, resource_blobs, session_values,
+                              evaluation_digest, items_pak, sdb_pak,
+                              script_owners=None):
+    path = resolve_path(path)
+    payload = encode_post_7651_checkpoint(
+        identity, committed, owner, walker, origin, requests, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak,
+        script_owners=script_owners)
+    return _atomic_write(path, payload)
+
 
 # Closed Commander reward branches after reply 7646 at page 8390.  Schema25
 # freezes owner 532=1 and has no branch field, so neither earned sword branch
