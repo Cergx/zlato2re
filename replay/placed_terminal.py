@@ -2825,10 +2825,10 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'the post-audience save requires L21_2_e_L10_2_1 at the '
                 'exact cave destination')
-        if (getattr(self, 'calculated_quests', None) is not None
-                or getattr(self, 'calculated_diary', None) is not None):
+        if (getattr(self, 'calculated_diary', None) is not None
+                and getattr(self, 'calculated_diary_rows', ())):
             raise PlacedSessionRefused(
-                'the post-audience checkpoint cannot carry installed quests')
+                'the post-audience checkpoint cannot carry installed Diary rows')
         try:
             placed_checkpoint._post_audience_state(
                 self.committed, self.hero_owner, self.script_owners,

@@ -20,6 +20,7 @@ from tests.test_tk_journey_panel import (  # noqa: E402
 import input_play  # noqa: E402
 import placed_checkpoint  # noqa: E402
 import placed_terminal  # noqa: E402
+import placed_session  # noqa: E402
 import tkinter  # noqa: E402
 
 PAID = ('runs/c255-acq-20261121T000948Z-13404-338000/'
@@ -206,6 +207,7 @@ def panel_tools(case, root, panel, created):
 
 def producer_child(case, out_dir):
     saved = os.path.join(out_dir, 'earned-schema27.journey')
+    saved29 = os.path.join(out_dir, 'earned-schema29.journey')
     invalid = os.path.join(out_dir, 'altered-l11.journey')
     events = []
 
@@ -257,6 +259,7 @@ def producer_child(case, out_dir):
                             before_step)
         tools['set_path'](saved)
         tools['press']('Save journey')
+        case.assertIn('Journey saved', tools['status']())
         payload = open(saved, 'rb').read()
         case.assertEqual(placed_checkpoint.document_profile(payload),
                          placed_checkpoint.POST_AUDIENCE_PROFILE)
@@ -298,7 +301,7 @@ def producer_child(case, out_dir):
         case.assertEqual(restored['walker']['y'], document['walker']['y'])
         for key in ('committed_overrides', 'current_owner', 'quest_requests',
                     'script_owners', 'party', 'party_result',
-                    'calculated_diary', 'calculated_diary_rows'):
+                    'calculated_diary_rows'):
             case.assertEqual(restored[key], held[key])
         events.append(('retried', restored, saved_sha))
         before_reply = restored
@@ -319,15 +322,31 @@ def producer_child(case, out_dir):
         expected['L12_Colonel_povtor'] = 1.0
         case.assertEqual(after['committed_overrides'], expected)
         for key in ('current_owner', 'quest_requests', 'script_owners',
-                    'party', 'party_result', 'calculated_diary',
-                    'calculated_diary_rows'):
+                    'party', 'party_result', 'calculated_diary_rows'):
             case.assertEqual(after[key], pre_reply[key])
+        case.assertEqual(after['calculated_diary'],
+                         {'roots': [], 'pending': []})
         events.append(('held-7651', after, sha(saved)))
+        saved29 = os.path.join(out_dir, 'earned-schema29.journey')
+        tools['set_path'](saved29)
+        tools['press']('Save journey')
+        case.assertIn('Journey saved', tools['status']())
+        payload29 = open(saved29, 'rb').read()
+        case.assertEqual(placed_checkpoint.document_profile(payload29),
+                         placed_checkpoint.POST_7651_PROFILE)
+        document29 = json.loads(payload29)
+        case.assertEqual(document29['committed'][
+            'L11_Turbern_King_povtor'], 2.0)
+        case.assertEqual(document29['committed'][
+            'L12_Colonel_povtor'], 1.0)
+        events.append(('saved-7651', tools['snapshot'](), sha(saved29)))
 
     run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint',
                       os.path.join(ROOT, PAID)], actions)
     manifest = {'pid': os.getpid(), 'events': events,
-                'saved_sha256': sha(saved), 'invalid_sha256': sha(invalid)}
+                'saved_sha256': sha(saved),
+                'saved29_sha256': sha(saved29),
+                'invalid_sha256': sha(invalid)}
     with open(os.path.join(out_dir, 'producer.json'), 'w',
               encoding='utf-8') as stream:
         json.dump(manifest, stream, ensure_ascii=False, indent=2)
@@ -366,6 +385,54 @@ def fresh_child(case, out_dir):
         json.dump({'pid': os.getpid(), 'events': events,
                    'saved_sha256': sha(saved)}, stream,
                   ensure_ascii=False, indent=2)
+
+
+def continuous_fresh_child(case, out_dir):
+    saved29 = os.path.join(out_dir, 'earned-schema29.journey')
+    events = []
+    handler = {'calls': 0, 'returns': []}
+    real_choose = placed_session.PlacedSession.choose
+
+    def counted(self, key, *args, **kwargs):
+        returned = real_choose(self, key, *args, **kwargs)
+        handler['calls'] += 1
+        handler['returns'].append({'key': key,
+                                   'last_reply': self.last_reply})
+        return returned
+
+    def actions(root, created):
+        tools = panel_tools(case, root, root, created)
+        launcher = tools['find_text'](root, 'post-7651')
+        case.assertIsNotNone(launcher)
+        tools['gate']('before saved29 launcher')
+        launcher.invoke()
+        panel = [w for w in root.winfo_children()
+                 if w.winfo_class() == 'Toplevel'][0]
+        tools = panel_tools(case, root, panel, created)
+        events.append(('restored', tools['snapshot']()))
+        tools['select_actor']('L10.P540_Turbernian_Commander')
+        tools['press']('Go to selected actor')
+        tools['press']('Open / nearest speaker')
+        tools['wait_page'](7644)
+        before = tools['snapshot']()
+        tools['choose'](7645)
+        tools['wait_page'](None)
+        after = tools['snapshot']()
+        expected = dict(before['committed_overrides'])
+        expected['L12_Colonel_povtor'] = 2.0
+        case.assertEqual(after['committed_overrides'], expected)
+        case.assertEqual(after['quest_requests'], before['quest_requests'])
+        case.assertEqual(after['script_owners'], before['script_owners'])
+        events.append(('7645', after))
+
+    with mock.patch.object(placed_session.PlacedSession, 'choose', counted):
+        run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved29],
+                   actions)
+    with open(os.path.join(out_dir, 'continuous-fresh.json'), 'w',
+              encoding='utf-8') as stream:
+        json.dump({'pid': os.getpid(), 'events': events,
+                   'handler': handler, 'saved29_sha256': sha(saved29)},
+                  stream, ensure_ascii=False, indent=2)
 
 
 class _ChildCase(unittest.TestCase):
@@ -429,6 +496,45 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
 
+    @unittest.skipUnless(GATE, 'C449 requires ZLATO2RE_TK_UI=1')
+    def test_c449_continuous_p251_to_schema29_consumer(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C449_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2565-c449')))
+        os.makedirs(out_dir, exist_ok=True)
+        env = dict(os.environ, ZLATO2RE_TK_UI='1')
+        children = {}
+        for mode, script in (('continuous-producer', 'producer.json'),
+                             ('continuous-fresh', 'continuous-fresh.json')):
+            result = subprocess.run(
+                [sys.executable, os.path.abspath(__file__), '--child', mode,
+                 out_dir], cwd=ROOT, env=env, capture_output=True, text=True,
+                timeout=600)
+            with open(os.path.join(out_dir, mode + '.stdout.log'), 'w',
+                      encoding='utf-8', newline='') as stream:
+                stream.write(result.stdout)
+            with open(os.path.join(out_dir, mode + '.stderr.log'), 'w',
+                      encoding='utf-8', newline='') as stream:
+                stream.write(result.stderr)
+            self.assertEqual(result.returncode, 0,
+                             mode + ': ' + result.stderr[-2000:])
+            with open(os.path.join(out_dir, script), encoding='utf-8') as s:
+                children[mode] = json.load(s)
+        self.assertNotEqual(children['continuous-producer']['pid'],
+                            children['continuous-fresh']['pid'])
+        self.assertEqual(children['continuous-producer']['saved29_sha256'],
+                         children['continuous-fresh']['saved29_sha256'])
+        self.assertEqual(children['continuous-fresh']['handler']['calls'], 1)
+        self.assertEqual(children['continuous-fresh']['handler'][
+            'returns'][0]['key'], 7645)
+        manifest = {'children': children, 'paid2_sha256': sha(
+            os.path.join(ROOT, PAID)),
+            'schema29_sha256': children['continuous-producer'][
+                'saved29_sha256']}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
 
 if __name__ == '__main__':
     if '--child' in sys.argv:
@@ -441,6 +547,10 @@ if __name__ == '__main__':
             producer_child(case, out_dir)
         elif mode == 'fresh':
             fresh_child(case, out_dir)
+        elif mode == 'continuous-producer':
+            producer_child(case, out_dir)
+        elif mode == 'continuous-fresh':
+            continuous_fresh_child(case, out_dir)
         else:
             raise SystemExit('unknown child mode')
     else:
