@@ -18,6 +18,8 @@ from dialogue_entry import (DialogueEntryError,  # noqa: E402
                             configured_area_save_inputs,
                             kotar_initial_world_inputs, level_person_names,
                             placed_person_entry)
+from hero_attributes import (ATTRIBUTE_TAGS, HeroAttributesError,  # noqa: E402
+                             read_hero_attributes)
 from interaction import DialoguePresentation  # noqa: E402
 from host_data import pak_data_dir  # noqa: E402
 from inventory import (bind_fresh_hero_current_owner,  # noqa: E402
@@ -597,16 +599,29 @@ class PlacedSession:
             # with the saved values the port opened the death monologue
             # (10443/13617) instead of the native morning page (16546/13649).
             live.update(kotar_initial_world_inputs(self.scripts))
+        session = self.session
         if (not live and not self.resumed and self.view is None
                 and self.closed_view is None and self.last_reply is None
                 and self.level.casefold() == 'l1_3'
                 and self.target == (207, 44)):
             # Native slot0 observation 945/946 and packaged graph 939 bind
-            # the first equipment-request opening. These are calculated
-            # initial context values, not a native fresh-save parity claim;
-            # INTELLIGENCE comes from the configured save's Hero sheet.
+            # the first equipment-request opening. The fresh Hero's sheet is
+            # the packaged hero.scr Default block, never the configured save
+            # sheet; read_hero_attributes fails closed before publication.
             live.update({'LastPhrase': 0, 'LastAnswer': 0,
                          'L1_Svetlograd_n1_GetWeapon': 0})
+            try:
+                fresh = read_hero_attributes(self.scripts)
+            except HeroAttributesError as exc:
+                raise PlacedSessionRefused(
+                    'fresh Hero packaged attributes refused: %s' % exc) from exc
+            if any(not isinstance(fresh.get(tag), int)
+                   or isinstance(fresh[tag], bool) for tag in ATTRIBUTE_TAGS):
+                raise PlacedSessionRefused(
+                    'fresh Hero packaged attribute sheet is incomplete')
+            session = dict(self.session)
+            session['hero_sheet_parameters'] = {
+                tag.upper(): float(fresh[tag]) for tag in ATTRIBUTE_TAGS}
         if self.party is not None and 'HeroHasParty' not in live:
             # The native reads the roster count; the configured save value is
             # only the initial positive control, not the live authority.
@@ -619,7 +634,7 @@ class PlacedSession:
             item_counts=self._live_item_counts(),
             state_overrides=live or None,
             party_members=self.party_members_input(),
-            **self.session)
+            **session)
 
     # -- publication (transactional) --------------------------------------
     def _publish(self, candidate):

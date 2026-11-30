@@ -1,0 +1,11 @@
+{
+  "iteration": 2550,
+  "cycle_id": "RE-C442",
+  "recorded_utc": "2026-11-30T00:55:00Z",
+  "state_integrity": {"recorded_at_iteration": 2550},
+  "status": "C442_FRESH_HERO_PARAMETERS_IMPLEMENTED",
+  "outcome": "completed",
+  "observation": "Fresh P382 first opening now reads packaged hero.scr Default attributes through read_hero_attributes, validates all seven tags before publication and uses uppercase INTELLIGENCE=5; saved/resumed sessions unchanged. Named missing-source refusal preserves view/committed/requests/last_reply, and same-open retry admits page2033 with replies2034/2036. 94 affected tests OK11.104s.",
+  "verification": "python runs/iteration2550-c442/fault_retry.py 6/6 true; unittest tests.test_ui_panel tests.test_dialogue tests.test_cscript_dialogue_subset 94 OK11.104s.",
+  "limits": ["PORT_ONLY; fresh-Hero source is packaged, not native/captured parity; full OS-child acceptance in2551."]
+}
