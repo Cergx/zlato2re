@@ -1,0 +1,11 @@
+{
+  "iteration": 2582,
+  "cycle_id": "RE-C455",
+  "recorded_utc": "2026-11-30T23:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2582},
+  "status": "C455_VISIBLE_SAVE_AS_WRITER_BOTH_BRANCHES",
+  "outcome": "completed",
+  "observation": "For both exact schema26 branches, a gated Tk child resumed, opened inventory, Restarted, re-admitted capital, Loaded in the same Toplevel, then invoked visible Save As to a distinct path. The writer emitted strict schema26 with identical branch/owner/committed/requests/walker and unchanged input bytes. Deterministic codec produced byte-identical output to the input for an unchanged restored state. Focused OK21.265s; C454 joined consumer OK33.654s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C455_OUT=runs/iteration2582-c455 unittest focused 1 OK21.265s; C454 1 OK33.654s; validate_evidence failures:0.",
+  "limits": ["Save As is deterministic for unchanged state, so output SHA equals the input SHA; round-trip is proven by a distinct control, not byte novelty. CLI/fresh independent readers remain2583."]
+}

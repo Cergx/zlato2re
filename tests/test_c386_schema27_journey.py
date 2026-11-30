@@ -861,6 +861,7 @@ def inventory_fresh_child(case, out_dir):
 def post_readmit_child(case, out_dir):
     saved26 = os.path.join(out_dir, 'earned-schema26.journey')
     wrong26 = os.path.join(out_dir, 'altered-branch-schema26.journey')
+    input_sha = sha(saved26)
     events = []
     action_log = []
 
@@ -956,6 +957,30 @@ def post_readmit_child(case, out_dir):
                     if w.winfo_class() == 'Listbox'][0]
         case.assertEqual(list(reopened.get(0, 'end')), before['rows'])
         events.append(('reopened', {'rows': list(reopened.get(0, 'end'))}))
+        if os.environ.get('ZLATO2RE_C455_SAVE_AS') == '1':
+            output = os.path.join(out_dir, 'saved-as-schema26.journey')
+            tools['set_path'](output)
+            tools['press']('Save journey')
+            case.assertIn('Journey saved', tools['status']())
+            with open(saved26, 'rb') as stream:
+                original = stream.read()
+            with open(output, 'rb') as stream:
+                written = stream.read()
+            case.assertEqual(hashlib.sha256(written).hexdigest(),
+                             hashlib.sha256(original).hexdigest())
+            case.assertEqual(placed_checkpoint.document_profile(written),
+                             placed_checkpoint.POST_8390_PROFILE)
+            payload = json.loads(written)
+            source_payload = json.loads(original)
+            case.assertEqual(payload['branch'], source_payload['branch'])
+            case.assertEqual(payload['committed'],
+                             source_payload['committed'])
+            case.assertEqual(payload['requests'], source_payload['requests'])
+            case.assertEqual(payload['owner'], source_payload['owner'])
+            case.assertEqual(payload['walker'], source_payload['walker'])
+            case.assertEqual(sha(saved26), input_sha)
+            events.append(('saved-as', {'sha256': sha(output),
+                                        'branch': payload['branch']}))
 
     run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved26],
                actions)
@@ -1478,6 +1503,68 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                 '7645': sorted(allowed_7645)},
             'owner_fields': list(owner_fields),
             'declared_keys': list(declared)}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
+    @unittest.skipUnless(GATE, 'C455 requires ZLATO2RE_TK_UI=1')
+    def test_c455_visible_save_as_after_restart_both_branches(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C455_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2582-c455')))
+        os.makedirs(out_dir, exist_ok=True)
+        jobs = []
+        for label, valid_name, wrong_name in (
+                ('branch7634',
+                 'runs/iteration2571-c450/earned-schema26.journey',
+                 'runs/iteration2578-c453/earned-schema26-branch7635.journey'),
+                ('branch7635',
+                 'runs/iteration2578-c453/earned-schema26-branch7635.journey',
+                 'runs/iteration2571-c450/earned-schema26.journey')):
+            child_dir = os.path.join(out_dir, label)
+            os.makedirs(child_dir, exist_ok=True)
+            shutil.copyfile(os.path.join(ROOT, valid_name),
+                            os.path.join(child_dir,
+                                         'earned-schema26.journey'))
+            shutil.copyfile(os.path.join(ROOT, wrong_name),
+                            os.path.join(child_dir,
+                                         'altered-branch-schema26.journey'))
+            env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                       ZLATO2RE_JOURNEY_AUDIO='0',
+                       ZLATO2RE_C455_SAVE_AS='1')
+            result = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', 'post-readmit', child_dir], cwd=ROOT, env=env,
+                capture_output=True, timeout=600)
+            with open(os.path.join(child_dir, 'stdout.log'), 'wb') as s:
+                s.write(result.stdout)
+            with open(os.path.join(child_dir, 'stderr.log'), 'wb') as s:
+                s.write(result.stderr)
+            self.assertEqual(result.returncode, 0,
+                             result.stderr[-2000:].decode('utf-8', 'replace'))
+            with open(os.path.join(child_dir, 'post-readmit.json'),
+                      encoding='utf-8') as stream:
+                child = json.load(stream)
+            self.assertEqual([name for name, *_ in child['events']][-1],
+                             'saved-as')
+            output = os.path.join(child_dir, 'saved-as-schema26.journey')
+            jobs.append({'label': label, 'pid': child['pid'],
+                         'argv': child['argv'], 'cwd': child['cwd'],
+                         'input_sha256': sha(os.path.join(
+                             child_dir, 'earned-schema26.journey')),
+                         'output_sha256': sha(output),
+                         'stdout_sha256': sha(os.path.join(
+                             child_dir, 'stdout.log')),
+                         'stderr_sha256': sha(os.path.join(
+                             child_dir, 'stderr.log')),
+                         'events': child['events']})
+        self.assertNotEqual(jobs[0]['output_sha256'],
+                            jobs[1]['output_sha256'])
+        manifest = {'pid': os.getpid(), 'jobs': jobs,
+                    'source_hashes': {
+                        'input_play': sha(os.path.join(
+                            ROOT, 'replay', 'input_play.py')),
+                        'test': sha(os.path.abspath(__file__))}}
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
