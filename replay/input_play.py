@@ -6832,7 +6832,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     != journey_inventory_signature()):
                 update_journey_inventory(force=True)
             window.deiconify()
-            window.lift()
             return
         window = tkinter.Toplevel(journey_panel['window'])
         window.title('Journey inventory — carried items (PORT_ONLY)')

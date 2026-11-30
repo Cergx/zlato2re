@@ -667,6 +667,87 @@ def reward_fresh_child(case, out_dir):
                   stream, ensure_ascii=False, indent=2)
 
 
+def inventory_child(case, out_dir):
+    saved26 = os.path.join(out_dir, 'earned-schema26.journey')
+    events = []
+    action_log = []
+
+    def actions(root, created):
+        tools = panel_tools(case, root, root, created)
+        launchers = [w for w in widgets(root) if w.winfo_class() == 'Button'
+                     and 'post-8390' in w.cget('text')]
+        case.assertEqual(len(launchers), 1)
+        tools['gate']('before inventory launcher')
+        launchers[0].invoke()
+        panel = [w for w in root.winfo_children()
+                 if w.winfo_class() == 'Toplevel'][0]
+        tools = panel_tools(case, root, panel, created)
+        record_actions(tools, action_log)
+        initial = tools['snapshot']()
+        tools['press']('Inventory')
+        tops = [w for w in widgets(panel) if w.winfo_class() == 'Toplevel'
+                and w is not panel]
+        case.assertEqual(len(tops), 1)
+        window = tops[0]
+        listing = [w for w in widgets(window)
+                   if w.winfo_class() == 'Listbox'][0]
+        recipient = [w for w in widgets(window)
+                     if w.winfo_class() == 'Listbox'][1]
+        detail = [w for w in widgets(window)
+                  if w.winfo_class() == 'Text'][0]
+        rows = list(listing.get(0, 'end'))
+        recipients = list(recipient.get(0, 'end'))
+        case.assertTrue(any('x995' in row for row in rows))
+        case.assertTrue(any('x2' in row and 'меч' in row.lower()
+                            for row in rows), rows)
+        case.assertTrue(any('MON_1_0_1' in row and 'amount=5' in row
+                            for row in recipients))
+        capture = {'rows': rows, 'recipients': recipients,
+                   'total': [w.cget('text') for w in widgets(window)
+                             if w.winfo_class() == 'Label'
+                             and 'Carried total' in w.cget('text')]}
+        events.append(('opened', capture, ui_state(panel)))
+        selector = [w for w in widgets(window)
+                    if w.winfo_class() == 'Entry'][0]
+        selector.delete(0, 'end')
+        selector.insert(0, '2')
+        tools['press']('Inspect exact selector')
+        good_detail = detail.get('1.0', 'end')
+        case.assertIn('amount=2', good_detail)
+        case.assertIn('packaged_name: Качественный стальной меч', good_detail)
+        case.assertNotIn('refused', good_detail.lower())
+        valid = tools['snapshot']()
+        valid_sha = sha(saved26)
+        selector.delete(0, 'end')
+        selector.insert(0, '9:9')
+        tools['press']('Inspect exact selector')
+        case.assertIn('Item detail refused', detail.get('1.0', 'end'))
+        case.assertEqual(tools['snapshot'](), valid)
+        case.assertEqual(list(listing.get(0, 'end')), rows)
+        case.assertEqual(sha(saved26), valid_sha)
+        events.append(('refused', {'detail': detail.get('1.0', 'end'),
+                                   'rows': list(listing.get(0, 'end'))},
+                       ui_state(panel)))
+        selector.delete(0, 'end')
+        selector.insert(0, '2')
+        tools['press']('Inspect exact selector')
+        case.assertEqual(detail.get('1.0', 'end'), good_detail)
+        case.assertEqual(tools['snapshot'](), initial)
+        events.append(('retried', {'detail': detail.get('1.0', 'end'),
+                                   'rows': list(listing.get(0, 'end'))},
+                       ui_state(panel)))
+
+    run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved26],
+               actions)
+    with open(os.path.join(out_dir, 'inventory.json'), 'w',
+              encoding='utf-8') as stream:
+        json.dump({'pid': os.getpid(), 'parent_pid': os.getppid(),
+                   'argv': sys.argv, 'cwd': os.getcwd(),
+                   'events': events, 'actions': action_log,
+                   'saved26_sha256': sha(saved26)},
+                  stream, ensure_ascii=False, indent=2)
+
+
 class _ChildCase(unittest.TestCase):
     def runTest(self):
         pass
@@ -884,6 +965,52 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
 
+    @unittest.skipUnless(GATE, 'C451 requires ZLATO2RE_TK_UI=1')
+    def test_c451_earned_schema26_inventory_consumer(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C451_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2572-c451')))
+        os.makedirs(out_dir, exist_ok=True)
+        source = 'runs/iteration2571-c450/earned-schema26.journey'
+        shutil.copyfile(os.path.join(ROOT, source),
+                        os.path.join(out_dir, 'earned-schema26.journey'))
+        self.assertEqual(sha(os.path.join(ROOT, source)),
+                         'b1a6eff711f62a5eeb5346a71b4cb57189c78713d106f109ca65ca6800e00d24')
+        env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                   ZLATO2RE_JOURNEY_AUDIO='0')
+        result = subprocess.run(
+            [sys.executable, os.path.abspath(__file__),
+             '--child', 'inventory', out_dir], cwd=ROOT, env=env,
+            capture_output=True, timeout=600)
+        with open(os.path.join(out_dir, 'inventory.stdout.log'), 'wb') as s:
+            s.write(result.stdout)
+        with open(os.path.join(out_dir, 'inventory.stderr.log'), 'wb') as s:
+            s.write(result.stderr)
+        self.assertEqual(result.returncode, 0, result.stderr[-2000:].decode(
+            'utf-8', 'replace'))
+        with open(os.path.join(out_dir, 'inventory.json'),
+                  encoding='utf-8') as stream:
+            child = json.load(stream)
+        self.assertNotEqual(child['pid'], os.getpid())
+        self.assertEqual([name for name, *_ in child['events']],
+                         ['opened', 'refused', 'retried'])
+        manifest = {
+            'pid': os.getpid(), 'child_pid': child['pid'],
+            'argv': [sys.executable, os.path.abspath(__file__),
+                     '--child', 'inventory', out_dir],
+            'cwd': ROOT, 'returncode': result.returncode,
+            'document_sha256': sha(os.path.join(
+                out_dir, 'earned-schema26.journey')),
+            'streams': {
+                'stdout_sha256': sha(os.path.join(
+                    out_dir, 'inventory.stdout.log')),
+                'stderr_sha256': sha(os.path.join(
+                    out_dir, 'inventory.stderr.log'))},
+            'child': child}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
     @unittest.skipUnless(GATE, 'C450 requires ZLATO2RE_TK_UI=1')
     def test_c450_production_reward_and_schema26_save(self):
         out_dir = os.path.abspath(os.environ.get(
@@ -984,6 +1111,8 @@ if __name__ == '__main__':
             reward_child(case, out_dir)
         elif mode == 'reward-fresh':
             reward_fresh_child(case, out_dir)
+        elif mode == 'inventory':
+            inventory_child(case, out_dir)
         else:
             raise SystemExit('unknown child mode')
     else:

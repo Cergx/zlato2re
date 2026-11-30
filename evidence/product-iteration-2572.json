@@ -1,0 +1,11 @@
+{
+  "iteration": 2572,
+  "cycle_id": "RE-C451",
+  "recorded_utc": "2026-11-30T13:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2572},
+  "status": "C451_EARNED_SCHEMA26_INVENTORY_CONSUMER",
+  "outcome": "completed",
+  "observation": "Removed Journey inventory window.lift() so opening uses deiconify/presentation only. Gated child resumed exact C450 schema26, opened one ownership Toplevel, verified money995/sword532x2 and P543 MON5 rows, exact sword detail, named invalid-selector refusal with state/rows/file preservation and same-selector retry. Focused method OK5.026s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C451_OUT=runs/iteration2572-c451 unittest focused method 1 OK5.026s; artifact runs/iteration2572-c451/manifest.json.",
+  "limits": ["PORT_ONLY mocked mainloop; held Load with view open and fresh inventory continuity remain2573/2574."]
+}
