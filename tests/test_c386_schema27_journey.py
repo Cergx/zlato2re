@@ -1372,6 +1372,70 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
 
+    @unittest.skipUnless(GATE, 'C454 requires ZLATO2RE_TK_UI=1')
+    def test_c454_restart_capital_provenance_refusal_both_branches(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C454_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2579-c454')))
+        os.makedirs(out_dir, exist_ok=True)
+        env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                   ZLATO2RE_JOURNEY_AUDIO='0')
+        jobs = []
+        for label, source_name, wrong_name in (
+                ('branch7634', 'runs/iteration2571-c450/earned-schema26.journey',
+                 'runs/iteration2578-c453/earned-schema26-branch7635.journey'),
+                ('branch7635',
+                 'runs/iteration2578-c453/earned-schema26-branch7635.journey',
+                 'runs/iteration2571-c450/earned-schema26.journey')):
+            child_dir = os.path.join(out_dir, label)
+            os.makedirs(child_dir, exist_ok=True)
+            shutil.copyfile(os.path.join(ROOT, source_name),
+                            os.path.join(child_dir,
+                                         'earned-schema26.journey'))
+            shutil.copyfile(os.path.join(ROOT, wrong_name),
+                            os.path.join(child_dir,
+                                         'altered-branch-schema26.journey'))
+            result = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', 'inventory-restart', child_dir], cwd=ROOT,
+                env=env, capture_output=True, timeout=600)
+            with open(os.path.join(child_dir, 'stdout.log'), 'wb') as s:
+                s.write(result.stdout)
+            with open(os.path.join(child_dir, 'stderr.log'), 'wb') as s:
+                s.write(result.stderr)
+            self.assertEqual(result.returncode, 0, result.stderr[-2000:].decode(
+                'utf-8', 'replace'))
+            with open(os.path.join(child_dir, 'inventory-restart.json'),
+                      encoding='utf-8') as stream:
+                child = json.load(stream)
+            self.assertEqual([name for name, *_ in child['events']],
+                             ['earned', 'restarted', 'load-refused',
+                              'reopened'])
+            jobs.append({
+                'label': label, 'pid': child['pid'],
+                'parent_pid': child['parent_pid'],
+                'argv': child['argv'], 'cwd': child['cwd'],
+                'source_sha256': sha(os.path.join(child_dir,
+                                                 'earned-schema26.journey')),
+                'wrong_sha256': sha(os.path.join(
+                    child_dir, 'altered-branch-schema26.journey')),
+                'stdout_sha256': sha(os.path.join(child_dir, 'stdout.log')),
+                'stderr_sha256': sha(os.path.join(child_dir, 'stderr.log')),
+                'events': child['events']})
+        self.assertNotEqual(jobs[0]['pid'], jobs[1]['pid'])
+        self.assertNotEqual(jobs[0]['source_sha256'],
+                            jobs[1]['source_sha256'])
+        manifest = {'pid': os.getpid(), 'jobs': jobs,
+                    'source_hashes': {
+                        'input_play': sha(os.path.join(
+                            ROOT, 'replay', 'input_play.py')),
+                        'placed_terminal': sha(os.path.join(
+                            ROOT, 'replay', 'placed_terminal.py')),
+                        'test': sha(os.path.abspath(__file__))}}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
     @unittest.skipUnless(GATE, 'C453 requires ZLATO2RE_TK_UI=1')
     def test_c453_branch7635_producer_and_held_guard(self):
         out_dir = os.path.abspath(os.environ.get(

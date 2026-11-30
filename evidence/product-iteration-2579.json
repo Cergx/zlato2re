@@ -1,0 +1,11 @@
+{
+  "iteration": 2579,
+  "cycle_id": "RE-C454",
+  "recorded_utc": "2026-11-30T20:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2579},
+  "status": "C454_RESTART_CAPITAL_PROVENANCE_REPRODUCED",
+  "outcome": "completed",
+  "observation": "Both exact schema26 branches resumed, opened inventory, Restart cleared earned state in same Toplevel; valid and wrong-branch Loads after Restart were both refused by the reached-or-fresh capital guard with exact preservation. Source trace: journey_restart resets level/target to invocation l1_3; open_journey_panel returns early while a panel exists, so no in-panel re-admission occurred. Focused OK13.512s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C454_OUT=runs/iteration2579-c454 unittest focused method 1 OK13.512s; manifest runs/iteration2579-c454/manifest.json.",
+  "limits": ["Valid post-Restart Load remains unproven; r2 must find supported same-process re-admission without weakening the guard."]
+}
