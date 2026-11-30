@@ -1,0 +1,11 @@
+{
+  "iteration": 2557,
+  "cycle_id": "RE-C445",
+  "recorded_utc": "2026-11-30T02:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2557},
+  "status": "C445_RETAINED_SCHEMA23_CLI_RESUME_ACCEPTANCE",
+  "outcome": "partial",
+  "observation": "Distinct OS CLI child PID15896 resumed the retained C351 schema23 bytes, returned from cave to Commander, played P251 13503->13506->13510 with exact stage pair unchanged, L11=2 and no duplicate requests; 11/11 assertions true, affected P251 test OK3.779s. Checkpoint is retained, not C445-produced; no graphical child in this cycle. No product change. PORT_ONLY.",
+  "verification": "python runs/iteration2557-c445/resume_acceptance.py 11/11 true; artifact runs/iteration2557-c445/resume-result.json.",
+  "limits": ["PORT_ONLY; retained C351 checkpoint, no newly produced schema23, no native parity, no graphical continuation child."]
+}
