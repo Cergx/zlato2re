@@ -1,0 +1,22 @@
+{
+  "iteration": 2608,
+  "cycle_id": "RE-C465",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2608
+  },
+  "recorded_utc": "2026-12-01T00:40:00Z",
+  "outcome": "partial",
+  "observation": "Reverse Take now refuses the exact l3_2 tg_exit_L3_1.scr row with Approach as the normal path; C464 continuous round trip re-run green including reverse Take refusal at l3_2 and one fault/retry return with podstrekatel=3.0. P333 continuation was not reachable in the same returned L3_1 panel because L3_1 speaker_rows contains 11 people but no P333 (P333 is in L3_3); the C465 plan predicate that it is available immediately after reverse return is false without another L3_1->L3_3 edge. No P333 4648/4649 same-Journey claim.",
+  "artifacts": {
+    "replay/input_play.py": "412675e7d1c5fdb8b277e3ae004c89ddca83f7cf5db4c5e59d0623f7fb93e2cb",
+    "tests/test_c464_t38_roundtrip.py": "3c1d922b8640dea58dc18abb371ac30ac142e1d5ce645f184035bab40be94031"
+  },
+  "tests": {
+    "c464_roundtrip": "1 OK39.734s"
+  },
+  "limits": [
+    "P333 continuation requires an additional L3_1->L3_3 route; not implemented in this iteration.",
+    "PORT_ONLY; no physical/native parity."
+  ]
+}

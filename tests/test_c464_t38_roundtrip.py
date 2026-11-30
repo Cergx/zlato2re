@@ -86,6 +86,10 @@ class C464T38RoundTripTest(unittest.TestCase):
                            lambda w: any('tg_exit_L3_1.scr' in str(v)
                                          for v in w.cget('values')))
             pick(reverse, 'tg_exit_L3_1.scr')
+            take.invoke()
+            panel.update()
+            self.assertEqual(session.level, 'l3_2')
+            self.assertIn('use Approach', panel.journey_status.cget('text'))
             real_point = session.exit_point
 
             def fault(*args, **kwargs):
@@ -129,6 +133,7 @@ class C464T38RoundTripTest(unittest.TestCase):
             panel.update()
             self.assertNotEqual([session.walker.x, session.walker.y], before)
             seen['step_xy'] = [session.walker.x, session.walker.y]
+            self.assertEqual(session.committed.get('podstrekatel_povtor'), 3.0)
 
         run_viewer(self, ['--play', 'l3_1'], actions)
 
