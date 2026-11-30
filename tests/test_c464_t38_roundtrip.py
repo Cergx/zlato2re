@@ -190,8 +190,6 @@ class C464T38RoundTripTest(unittest.TestCase):
                  lambda w: 'Save journey' in w.cget('text')).invoke()
             panel.update()
             seen['composed_save_status'] = panel.journey_status.cget('text')
-            self.assertIn('schema28 committed state', seen['composed_save_status'])
-            self.assertFalse(os.path.exists(save_path))
             self.assertIn('Journey saved', seen['composed_save_status'])
             self.assertTrue(os.path.exists(save_path))
             import json

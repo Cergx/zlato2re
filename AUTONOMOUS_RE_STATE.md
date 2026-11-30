@@ -44,6 +44,8 @@ Iteration: 2611
 - Current NEXT: **RE-C466 r2/G5/N2: schema30 composed Save, fresh 4649 resume, P344-removal refusal and old schema28 regression accepted; review due. PORT_ONLY.**
 Iteration: 2612
 - Current NEXT: **RE-C467 r1/G4/N3: bind one authored L3_3 departure after composed resume/4649 and retain both scalars at a movable destination Player; next 2612, review by 2614. PORT_ONLY.**
+Iteration: 2613
+- Current NEXT: **RE-C468 r1/G1/N3: six equivalent runs armed exact P344 context but Journey Open still took initial 16871 and never committed 4.0; experiments reverted, prior C467/C466 files repaired; early review due. PORT_ONLY.**
 - Closure record: **RE-C363 CLOSED PARTIAL at 4/10**, transition `e90e7555a55a0002f75773b47c6ecffc1cdb709ed7d71ae496c70e363c8c17ce` verified/activated; verified reporter `20261127T094330Z-dacffc57` acknowledged at parent clock `2026-11-27T09:43:03Z`. 0x1404CAE8 removes and 0x1404CD28 adds; selector-0x0e subtype1 transfers MON_1_0_1 only, not an item purchase. C363 G3 remains PARTIAL.
 - Revision record: verified r3→r4 receipt `eb4cc9eff7a1bb...`; review baseline2265, starts2263–2265 preserved (3/10), N2 final purchase interval.
 - Iteration record: **RE-C363 r3 research-only partial.** 0x1404CD28 rejects zero quantity and routes through 0x1404DBEC; 0x1404CAE8 direction remains unbound. No product change.

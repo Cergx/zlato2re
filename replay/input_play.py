@@ -7438,7 +7438,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             session.level.casefold() == 'l3_1'
             and row['script'] == 'tg_exit_L3_3.scr'
             and row['target'] == 'L3_3')
-        if cave_edge or l31_edge:
         l38_edge = (
             session.level.casefold() == 'l3_1'
             and row['script'] == 'tg_exit_L3_2.scr'
@@ -7447,7 +7446,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             session.level.casefold() == 'l3_2'
             and row['script'] == 'tg_exit_L3_1.scr'
             and row['target'] == 'L3_1')
-        if cave_edge or l31_edge or l38_edge or l32_edge:
         l33_out = (
             session.level.casefold() == 'l3_3'
             and row['script'] == 'tg_exit_L3_1.scr'
@@ -7661,8 +7659,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and exit_choice.get('target') == 'L3_1')
         arrived = [session.walker.x, session.walker.y]
         arrived_point = None
-        if cave_edge or l31_edge:
-        if cave_edge or l31_edge or l38_edge or l32_edge:
         if cave_edge or l31_edge or l38_edge or l32_edge or l33_out:
             try:
                 arrived_point = session.exit_point(
@@ -7736,8 +7732,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'event': 'exit_handoff', 'target': exit_choice.get('target'),
             'level': session.level,
             'xy': [session.walker.x, session.walker.y]}
-        if cave_edge or l31_edge:
-        if cave_edge or l31_edge or l38_edge or l32_edge:
         if cave_edge or l31_edge or l38_edge or l32_edge or l33_out:
             handoff_event.update({
                 'player_point': arrived,
