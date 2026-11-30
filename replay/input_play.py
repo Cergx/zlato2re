@@ -6449,10 +6449,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         saved = {name: getattr(session, name) for name in journey_reply_fields}
         try:
             session.dismiss()
-            # A dismissal ends the conversation rather than continuing its
-            # last authored answer; a stale last_reply makes the next actor
-            # open re-enter a graph node that no longer has a page.
-            session.last_reply = None
+            from placed_checkpoint import POST_8390_BRANCHES
+            if getattr(session, 'last_reply', None) not in POST_8390_BRANCHES:
+                # A dismissal ends ordinary dialogue; a refined post-8390
+                # reward branch must survive for strict schema26 Save.
+                session.last_reply = None
         except Exception as exc:
             journey_panel['status'].configure(
                 text='Journey dismiss refused: %s' % exc)

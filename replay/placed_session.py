@@ -1239,6 +1239,14 @@ class PlacedSession:
                 return 'palace_cave'
             if (set(self.committed)
                     == set(placed_checkpoint.POST_7651_COMMITTED)
+                    and self.last_reply in placed_checkpoint.POST_8390_BRANCHES
+                    and self.hero_owner is not None
+                    and sorted((item.item_reference, item.amount)
+                               for item in self.hero_owner.current_owner.items)
+                    == sorted(placed_checkpoint.POST_8390_OWNER_ROWS)):
+                return 'post_8390'
+            if (set(self.committed)
+                    == set(placed_checkpoint.POST_7651_COMMITTED)
                     and self.committed.get('L11_Turbern_King_povtor') == 2.0
                     and self.committed.get('L12_Colonel_povtor') == 1.0):
                 if require_owner and (self.hero_owner is None

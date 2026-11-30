@@ -4500,7 +4500,10 @@ def _post_8390_branch(branch):
 
 
 def post_8390_state(committed, owner, ledger, requests):
-    block = commander_close_committed_block(committed)
+    try:
+        block = _post_7651_committed_block(committed)
+    except PlacedCheckpointError:
+        block = commander_close_committed_block(committed)
     rows = sorted((item.item_reference, item.amount)
                   for item in owner.current_owner.items)
     if rows != sorted(POST_8390_OWNER_ROWS):

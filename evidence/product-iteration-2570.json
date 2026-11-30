@@ -1,0 +1,11 @@
+{
+  "iteration": 2570,
+  "cycle_id": "RE-C450",
+  "recorded_utc": "2026-11-30T11:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2570},
+  "status": "C450_SCHEMA26_REWARD_SAVE_REPAIRED",
+  "outcome": "completed",
+  "observation": "Repaired post-8390 profile precedence and Journey Dismiss reward-branch lifetime; schema26 accepts the earned post-7651 committed map with L11=2. Gated child rendered 7644->7646->8390->7634->10433, earned sword532 1->2 at 7646, dismissed with last_reply7634 and visibly saved strict schema26 branch7634. Focused method OK7.420s. No new schema or guard weakening; PORT_ONLY.",
+  "verification": "ZLATO2RE_C450_OUT=runs/iteration2570-c450 unittest focused method 1 OK7.420s; artifact runs/iteration2570-c450/manifest.json.",
+  "limits": ["PORT_ONLY; held/refusal/retry and fresh no-regrant reader remain 2571."]
+}

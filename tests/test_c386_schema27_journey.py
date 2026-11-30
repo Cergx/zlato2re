@@ -549,14 +549,22 @@ def reward_child(case, out_dir):
         tools['press']('Dismiss')
         tools['wait_page'](None)
         closed = tools['snapshot']()
-        case.assertIsNone(closed['page'])
+        case.assertEqual(closed['last_reply'], 7634)
         events.append(('dismissed', closed, ui_state(panel)))
         tools['set_path'](saved26)
         tools['press']('Save journey')
-        status = tools['status']()
-        case.assertIn('Journey save refused', status)
-        case.assertFalse(os.path.exists(saved26))
-        events.append(('save-refused', tools['snapshot'](), status))
+        case.assertIn('Journey saved', tools['status']())
+        with open(saved26, 'rb') as stream:
+            raw = stream.read()
+        case.assertEqual(placed_checkpoint.document_profile(raw),
+                         placed_checkpoint.POST_8390_PROFILE)
+        payload = json.loads(raw)
+        case.assertEqual(payload['branch'], 7634)
+        case.assertEqual(payload['committed'], closed['committed_overrides'])
+        case.assertEqual(sorted((row['item_reference'], row['amount'])
+                                for row in payload['owner']['items']),
+                         [(532, 2), (812, 995)])
+        events.append(('saved26', tools['snapshot'](), sha(saved26)))
 
     with mock.patch.object(placed_session.PlacedSession, 'choose', counted):
         run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', source29],
@@ -567,7 +575,7 @@ def reward_child(case, out_dir):
                    'argv': sys.argv, 'cwd': os.getcwd(),
                    'events': events, 'actions': action_log,
                    'handler': handler, 'source29_sha256': sha(source29),
-                   'saved26_sha256': None},
+                   'saved26_sha256': sha(saved26)},
                   stream, ensure_ascii=False, indent=2)
 
 
@@ -819,7 +827,7 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
         self.assertNotEqual(child['pid'], os.getpid())
         names = [name for name, *_ in child['events']]
         self.assertEqual(names, ['restored', 'page7644', 'page8390',
-                                 'granted', 'dismissed', 'save-refused'])
+                                 'granted', 'dismissed', 'saved26'])
         manifest = {
             'pid': os.getpid(), 'child_pid': child['pid'],
             'argv': [sys.executable, os.path.abspath(__file__),
