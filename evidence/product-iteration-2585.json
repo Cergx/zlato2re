@@ -1,0 +1,11 @@
+{
+  "iteration": 2585,
+  "cycle_id": "RE-C456",
+  "recorded_utc": "2026-11-30T23:59:00Z",
+  "state_integrity": {"recorded_at_iteration": 2585},
+  "status": "C456_JOINED_SECOND_GENERATION_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Both branches continued 7644→7646→8390→matching branch without duplicate reward, then visible Save As produced second-generation strict schema26 documents. Distinct graphical readers were page-free zero-choose with no regrant; independent CLI readers matched the written owner/committed/requests/walker; wrong-document Load refused in the same CLI child with unchanged owner and bytes, valid retry restored. Focused OK35.201s; C456+C455 2 OK35.009s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C456_OUT=runs/iteration2585-c456 unittest focused 1 OK35.201s; shared 2 OK35.009s; validate_evidence failures:0.",
+  "limits": ["Deterministic documents may be byte-identical to inputs; no native/captured parity or whole-game completion."]
+}

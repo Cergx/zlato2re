@@ -861,6 +861,7 @@ def inventory_fresh_child(case, out_dir):
 def repeat_choice_child(case, out_dir):
     saved26 = os.path.join(out_dir, 'earned-schema26.journey')
     events = []
+    input_sha = sha(saved26)
     action_log = []
     handler = {'calls': 0, 'keys': []}
     real_choose = placed_session.PlacedSession.choose
@@ -921,6 +922,21 @@ def repeat_choice_child(case, out_dir):
         closed = tools['snapshot']()
         case.assertEqual(closed['last_reply'], branch)
         events.append(('dismissed', closed, ui_state(panel)))
+        if os.environ.get('ZLATO2RE_C456_SAVE_AS') == '1':
+            output = os.path.join(out_dir, 'saved-as-second.journey')
+            tools['set_path'](output)
+            tools['press']('Save journey')
+            case.assertIn('Journey saved', tools['status']())
+            with open(saved26, 'rb') as stream:
+                original = stream.read()
+            with open(output, 'rb') as stream:
+                written = stream.read()
+            case.assertEqual(placed_checkpoint.document_profile(written),
+                             placed_checkpoint.POST_8390_PROFILE)
+            case.assertEqual(json.loads(written)['branch'],
+                             json.loads(original)['branch'])
+            case.assertEqual(sha(saved26), input_sha)
+            events.append(('saved-second', {'sha256': sha(output)}))
 
     with mock.patch.object(placed_session.PlacedSession, 'choose', counted):
         run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved26],
@@ -1579,6 +1595,115 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                 '7645': sorted(allowed_7645)},
             'owner_fields': list(owner_fields),
             'declared_keys': list(declared)}
+        with open(os.path.join(out_dir, 'manifest.json'), 'w',
+                  encoding='utf-8') as stream:
+            json.dump(manifest, stream, ensure_ascii=False, indent=2)
+
+    @unittest.skipUnless(GATE, 'C456 requires ZLATO2RE_TK_UI=1')
+    def test_c456_second_generation_save_and_readers(self):
+        out_dir = os.path.abspath(os.environ.get(
+            'ZLATO2RE_C456_OUT',
+            os.path.join(ROOT, 'runs', 'iteration2585-c456')))
+        os.makedirs(out_dir, exist_ok=True)
+        jobs = []
+        for label, writer_dir, fresh_mode, fresh_file, wrong in (
+                ('branch7634', 'runs/iteration2582-c455/branch7634',
+                 'reward-fresh', 'earned-schema26.journey',
+                 'runs/iteration2582-c455/branch7635/'
+                 'saved-as-schema26.journey'),
+                ('branch7635', 'runs/iteration2582-c455/branch7635',
+                 'branch7635-fresh', 'earned-schema26-branch7635.journey',
+                 'runs/iteration2582-c455/branch7634/'
+                 'saved-as-schema26.journey')):
+            writer_child = os.path.join(out_dir, label + '-writer')
+            os.makedirs(writer_child, exist_ok=True)
+            first = os.path.join(ROOT, writer_dir,
+                                 'saved-as-schema26.journey')
+            shutil.copyfile(first, os.path.join(writer_child,
+                                                'earned-schema26.journey'))
+            env = dict(os.environ, ZLATO2RE_TK_UI='1',
+                       ZLATO2RE_JOURNEY_AUDIO='0',
+                       ZLATO2RE_C456_SAVE_AS='1')
+            produced = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', 'repeat-choice', writer_child], cwd=ROOT, env=env,
+                capture_output=True, timeout=600)
+            self.assertEqual(produced.returncode, 0,
+                             produced.stderr[-2000:].decode('utf-8', 'replace'))
+            with open(os.path.join(writer_child, 'repeat-choice.json'),
+                      encoding='utf-8') as stream:
+                writer = json.load(stream)
+            self.assertEqual([name for name, *_ in writer['events']][-1],
+                             'saved-second')
+            second = os.path.join(writer_child, 'saved-as-second.journey')
+            reader_dir = os.path.join(out_dir, label + '-reader')
+            os.makedirs(reader_dir, exist_ok=True)
+            shutil.copyfile(second, os.path.join(reader_dir, fresh_file))
+            graphical = subprocess.run(
+                [sys.executable, os.path.abspath(__file__),
+                 '--child', fresh_mode, reader_dir], cwd=ROOT, env=env,
+                capture_output=True, timeout=600)
+            self.assertEqual(graphical.returncode, 0,
+                             graphical.stderr[-2000:].decode('utf-8', 'replace'))
+            fresh_name = ('reward-fresh.json' if fresh_mode == 'reward-fresh'
+                          else 'branch7635-fresh.json')
+            with open(os.path.join(reader_dir, fresh_name),
+                      encoding='utf-8') as stream:
+                fresh = json.load(stream)
+            self.assertEqual(fresh['handler']['calls'], 0)
+            self.assertIn('no-regrant',
+                          [name for name, *_ in fresh['events']])
+            cli = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+                 '--resume-checkpoint', second], cwd=ROOT,
+                input='inspect\nopen\ninspect\nquit\n',
+                capture_output=True, text=True, timeout=300)
+            self.assertEqual(cli.returncode, 0, cli.stderr)
+            self.assertNotIn('Refused:', cli.stdout)
+            rows = [json.loads(line[line.index('{"identity"'):])
+                    for line in cli.stdout.splitlines()
+                    if '{"identity"' in line]
+            self.assertEqual(len(rows), 2)
+            with open(second, 'rb') as stream:
+                written = json.load(stream)
+            for row in rows:
+                self.assertEqual(sorted((item['item_reference'],
+                                         item['amount'])
+                                        for item in row['current_owner']['items']),
+                                 [(532, 2), (812, 995)])
+                self.assertEqual(row['committed_overrides'],
+                                 written['committed'])
+                self.assertEqual(row['quest_requests'], written['requests'])
+                self.assertEqual((row['walker']['x'], row['walker']['y']),
+                                 (written['walker']['x'],
+                                  written['walker']['y']))
+            wrong_doc = os.path.join(ROOT, wrong)
+            before_sha = sha(second)
+            held = subprocess.run(
+                [sys.executable, '-m', 'replay.placed_terminal', '--walk',
+                 '--resume-checkpoint', second], cwd=ROOT,
+                input='\n'.join(['inspect', 'load ' + wrong_doc, 'inspect',
+                                 'load ' + second, 'inspect', 'quit']) + '\n',
+                capture_output=True, text=True, timeout=300)
+            self.assertEqual(held.returncode, 0, held.stderr)
+            self.assertIn('post-8390 branch', held.stdout)
+            held_rows = [json.loads(line[line.index('{"identity"'):])
+                         for line in held.stdout.splitlines()
+                         if '{"identity"' in line]
+            self.assertEqual(len(held_rows), 3)
+            self.assertEqual(held_rows[1]['current_owner'],
+                             held_rows[0]['current_owner'])
+            self.assertEqual(held_rows[2]['current_owner'],
+                             held_rows[0]['current_owner'])
+            self.assertEqual(sha(second), before_sha)
+            jobs.append({'label': label, 'writer_pid': writer['pid'],
+                         'graphical_pid': fresh['pid'],
+                         'first_sha256': sha(first),
+                         'second_sha256': before_sha,
+                         'cli_rows': len(rows)})
+        self.assertNotEqual(jobs[0]['second_sha256'],
+                            jobs[1]['second_sha256'])
+        manifest = {'pid': os.getpid(), 'jobs': jobs}
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
