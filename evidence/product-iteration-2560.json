@@ -1,0 +1,11 @@
+{
+  "iteration": 2560,
+  "cycle_id": "RE-C447",
+  "recorded_utc": "2026-11-30T04:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2560},
+  "status": "C447_SCHEMA29_HELD_FRESH_CLI_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Distinct OS children PID8768/20116: held child saved schema29, walked away, invalid document refused with complete state preservation, same valid document retried; fresh child restored page-free at2454,1186, reached7644 and reply7645; only L12 changed1->2, source bytes unchanged. 19/19 checks true. Journey classification wired for schema29; gated Tk writer test skipped, not a pass. PORT_ONLY.",
+  "verification": "python runs/iteration2560-c447/held_fresh_acceptance.py 19/19 true; py_compile input_play clean.",
+  "limits": ["PORT_ONLY; no graphical producer/consumer acceptance, no native parity; gated Tk test skipped."]
+}

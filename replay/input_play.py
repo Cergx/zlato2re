@@ -747,8 +747,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         post_8390_resume = False
         l33_p333_resume = False
         commander_close_resume = False
+        post_7651_resume = False
         if resume_checkpoint_path is not None:
             from placed_checkpoint import (COMMANDER_CLOSE_PROFILE,
+                                           POST_7651_PROFILE,
                                            L33_P333_PROFILE,
                                            POST_8390_PROFILE,
                                            document_profile, read_payload)
@@ -759,6 +761,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 document_profile(payload) == COMMANDER_CLOSE_PROFILE)
             post_8390_resume = (
                 document_profile(payload) == POST_8390_PROFILE)
+            post_7651_resume = (
+                document_profile(payload) == POST_7651_PROFILE)
             l33_p333_resume = (
                 document_profile(payload) == L33_P333_PROFILE)
         if post_8390_resume:
@@ -769,6 +773,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             placed_session.checkpoint_path = checkpoint_path
             placed_session.walk_enable()
             placed_session.walk_load_post_8390_position(
+                resume_checkpoint_path, payload=payload, startup=True)
+        elif post_7651_resume:
+            from placed_terminal import PlacedTerminalSession
+            placed_session = PlacedTerminalSession(
+                level='l10_1', target=(14, 142), levels_pak=levels_pak,
+                scripts_pak=scripts_pak, sdb_pak=sdb_pak, allow_tk=True)
+            placed_session.checkpoint_path = checkpoint_path
+            placed_session.walk_enable()
+            placed_session.walk_load_post_7651_position(
                 resume_checkpoint_path, payload=payload, startup=True)
         elif commander_close_resume:
             from placed_terminal import PlacedTerminalSession
@@ -871,6 +884,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     journey_resume_payload = None
     palace_cave_resume = False
     commander_close_resume = False
+    post_7651_resume = False
     post_audience_resume = False
     l33_p333_resume = False
     post_8390_resume = False
@@ -885,6 +899,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                        L21_2_WALK_PROFILE,
                                        PALACE_CAVE_WALK_PROFILE,
                                        POST_AUDIENCE_PROFILE,
+                                       POST_7651_PROFILE,
                                        POST_8390_PROFILE,
                                        L33_P333_PROFILE,
                                        COMMANDER_CLOSE_PROFILE,
@@ -906,6 +921,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 PALACE_CAVE_WALK_PROFILE,
                 POST_AUDIENCE_PROFILE,
                 POST_8390_PROFILE,
+                POST_7651_PROFILE,
                 L33_P333_PROFILE,
                 PAID_L10_PROFILE, RETURNED_COMMANDER_PROFILE,
                 RETURNED_JOURNEY_PROFILE, WALKER_COMPANION_PROFILE,
@@ -916,6 +932,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 document_profile(payload) == PALACE_CAVE_WALK_PROFILE)
             commander_close_resume = (
                 document_profile(payload) == COMMANDER_CLOSE_PROFILE)
+            post_7651_resume = (
+                document_profile(payload) == POST_7651_PROFILE)
             post_audience_resume = (
                 document_profile(payload) == POST_AUDIENCE_PROFILE)
             post_8390_resume = (
@@ -8586,6 +8604,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                            L21_2_WALK_PROFILE,
                                            PALACE_CAVE_WALK_PROFILE,
                                            POST_AUDIENCE_PROFILE,
+                                           POST_7651_PROFILE,
                                            POST_8390_PROFILE,
                                            L33_P333_PROFILE,
                                            COMMANDER_CLOSE_PROFILE,
@@ -8630,6 +8649,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     path, payload=payload)
             elif profile == RETURNED_JOURNEY_PROFILE:
                 session.walk_load_returned_journey_position(
+                    path, payload=payload)
+            elif profile == POST_7651_PROFILE:
+                session.walk_load_post_7651_position(
                     path, payload=payload)
             elif profile == POST_8390_PROFILE:
                 session.walk_load_post_8390_position(
@@ -8702,7 +8724,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                 allow_tk=True)
             elif context == 'l10_1':
                 target = ((14, 142) if (commander_close_resume
-                                        or post_8390_resume) else (210, 125))
+                                        or post_8390_resume
+                                        or post_7651_resume) else (210, 125))
                 session = PlacedTerminalSession(level='l10_1',
                                                 target=target,
                                                 allow_tk=True)
@@ -9146,6 +9169,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 details_parent if display_fit_mode else root,
                 text='Open earned post-audience cave journey (PORT_ONLY)',
                 command=lambda: open_journey_panel('l21_2')).pack()
+        if post_7651_resume:
+            tkinter.Button(
+                details_parent if display_fit_mode else root,
+                text='Open earned post-7651 Commander journey (PORT_ONLY)',
+                command=lambda: open_journey_panel('l10_1')).pack()
         if commander_close_resume:
             tkinter.Button(
                 details_parent if display_fit_mode else root,
