@@ -1,0 +1,11 @@
+{
+  "iteration": 2551,
+  "cycle_id": "RE-C442",
+  "recorded_utc": "2026-11-30T01:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2551},
+  "status": "C442_FRESH_HERO_OS_CHILD_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Distinct OS children PIDs21332/6388 with raw stdout/stderr and hashes prove: one-shot packaged-source fault refuses before page2033, same child retry admits page2033 then page2037, wrong-choice child closes at 2033, and source identity remains configured slot1. All 9 assertions true; 94 affected tests OK11.104s after last product edit.",
+  "verification": "python runs/iteration2551-c442/acceptance.py 9/9 true; artifact runs/iteration2551-c442/acceptance-result.json.",
+  "limits": ["PORT_ONLY mocked packaged attributes; no native/captured parity; paper/transfer/weapon route parked."]
+}
