@@ -8773,6 +8773,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                PAID_L10_PROFILE,
                                                RETURNED_COMMANDER_PROFILE,
                                                RETURNED_JOURNEY_PROFILE,
+                                               POST_7651_PROFILE,
                                                WALKER_COMPANION_PROFILE)
                 payload = journey_resume_payload
                 if payload is None:
@@ -8798,6 +8799,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     resume_applies = context == 'l10_1'
                 elif profile == L33_P333_PROFILE:
                     resume_applies = context == 'l3_3'
+                elif profile == POST_7651_PROFILE:
+                    resume_applies = context == 'l10_1'
             if context == 'l10_2':
                 if journey_resume_path is not None:
                     if profile != DEBT_REPAID_PROFILE or not resume_applies:
