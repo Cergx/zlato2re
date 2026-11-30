@@ -192,6 +192,17 @@ class C464T38RoundTripTest(unittest.TestCase):
             seen['composed_save_status'] = panel.journey_status.cget('text')
             self.assertIn('schema28 committed state', seen['composed_save_status'])
             self.assertFalse(os.path.exists(save_path))
+            self.assertIn('Journey saved', seen['composed_save_status'])
+            self.assertTrue(os.path.exists(save_path))
+            import json
+            payload = json.load(open(save_path, encoding='utf-8'))
+            self.assertEqual(payload['schema'], 30)
+            self.assertEqual(payload['committed'], {
+                'podstrekatel_povtor': 3.0,
+                'shantazhist_povtor': 3.0,
+                'result': 0.0})
+            seen['composed_sha'] = __import__('hashlib').sha256(
+                open(save_path, 'rb').read()).hexdigest()
 
             find(panel, 'Button',
                  lambda w: 'Open / nearest speaker' in w.cget('text')).invoke()
