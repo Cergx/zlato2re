@@ -6449,6 +6449,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                  and target in ('L3_3', 'L3_2'))
                 or (level == 'l3_2'
                     and script == 'tg_exit_L3_1.scr'
+                    and target == 'L3_1')
+                or (level == 'l3_3'
+                    and script == 'tg_exit_L3_1.scr'
                     and target == 'L3_1'))
         if (not journey_panel.get('nonwalking_debt') and bypass):
             journey_panel['status'].configure(
@@ -7445,6 +7448,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and row['script'] == 'tg_exit_L3_1.scr'
             and row['target'] == 'L3_1')
         if cave_edge or l31_edge or l38_edge or l32_edge:
+        l33_out = (
+            session.level.casefold() == 'l3_3'
+            and row['script'] == 'tg_exit_L3_1.scr'
+            and row['target'] == 'L3_1')
+        if cave_edge or l31_edge or l38_edge or l32_edge or l33_out:
             from travel import active_trigger_anchors
             active = active_trigger_anchors(
                 session.levels, session.level, row['script'], point,
@@ -7647,10 +7655,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             session.level.casefold() == 'l3_2'
             and exit_choice.get('script') == 'tg_exit_L3_1.scr'
             and exit_choice.get('target') == 'L3_1')
+        l33_out = (
+            session.level.casefold() == 'l3_3'
+            and exit_choice.get('script') == 'tg_exit_L3_1.scr'
+            and exit_choice.get('target') == 'L3_1')
         arrived = [session.walker.x, session.walker.y]
         arrived_point = None
         if cave_edge or l31_edge:
         if cave_edge or l31_edge or l38_edge or l32_edge:
+        if cave_edge or l31_edge or l38_edge or l32_edge or l33_out:
             try:
                 arrived_point = session.exit_point(
                     exit_choice['script'], arrived[0], arrived[1])
@@ -7725,6 +7738,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'xy': [session.walker.x, session.walker.y]}
         if cave_edge or l31_edge:
         if cave_edge or l31_edge or l38_edge or l32_edge:
+        if cave_edge or l31_edge or l38_edge or l32_edge or l33_out:
             handoff_event.update({
                 'player_point': arrived,
                 'player_point_status': arrived_point.get('status')})
