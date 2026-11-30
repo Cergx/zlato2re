@@ -1,0 +1,26 @@
+{
+  "iteration": 2612,
+  "cycle_id": "RE-C467",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2612
+  },
+  "recorded_utc": "2026-12-01T02:20:00Z",
+  "outcome": "completed",
+  "observation": "Resumed composed schema30 bytes 27801495... page-free at (2010,1318) with all three scalars; opened 4648 and consumed 4649 once; selected L3_3 tg_exit_L3_1.scr and Take refused with Approach. Arrival mask-reader refusal retained l3_3 at (1902,214), selection and scalars; same Approach retry installed L3_1_e_L3_3 (246,179,2), Player (2958,1615), page-free. One legal Step left moved to (2946,1615), all three scalars intact, input bytes unchanged. C467 test 1 OK27.090s; C463+C464 regressions 2 OK85.485s.",
+  "artifacts": {
+    "replay/placed_terminal.py": "31386d753fe055ceeb2375f31226556c6049adecab7b711a9d2fa3c5006d31b8",
+    "replay/input_play.py": "8b0de44a9a660f1cdfe22a165305c7e2610baf9dc5604a8671aec1c141f42931",
+    "tests/c467_departure_child.py": "5ff13ba1a10cca1ede51e3c0027423f01cf434a42fbd81dc49307c745b0614f8",
+    "tests/test_c467_departure.py": "313de3f5fd9d52ba05a47dacb960c923772e36a20cdb1295cd0a864018b6c79a",
+    "runs/iteration2612-c467/departure.json": "68148ad57faa4c626ee834d06ca0b8f77d96530be27046b0c9dc9f971832d505",
+    "runs/iteration2610-c466/composed.journey": "27801495a7cc7e59f0bdeaecf70db762c16441a9bd6b482703abcd9f75297135"
+  },
+  "tests": {
+    "c467_departure": "1 OK27.090s",
+    "c463_c464": "2 OK85.485s"
+  },
+  "limits": [
+    "PORT_ONLY gated widgets; no physical/native parity; optimization unmeasured; whole project incomplete."
+  ]
+}

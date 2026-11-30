@@ -97,6 +97,7 @@ WALK_EDGE_DESTINATIONS = {
     ('l3_1', 'tg_exit_L3_3.scr', 'l3_3'),
     ('l3_1', 'tg_exit_L3_2.scr', 'l3_2'),
     ('l3_2', 'tg_exit_L3_1.scr', 'l3_1'),
+    ('l3_3', 'tg_exit_L3_1.scr', 'l3_1'),
 }
 
 
@@ -4162,11 +4163,16 @@ class PlacedTerminalSession(PlacedSession):
         exact_l32 = (self.level.casefold() == 'l3_2'
                      and script_name == 'tg_exit_L3_1.scr'
                      and target == 'l3_1')
+        exact_l33_out = (self.level.casefold() == 'l3_3'
+                         and script_name == 'tg_exit_L3_1.scr'
+                         and target == 'l3_1')
         pinned = None
         if exact_l38:
             pinned = ('L3_2_e_L3_1', 24, 154, 7)
         elif exact_l32:
             pinned = ('L3_1_e_L3_2', 194, 64, 3)
+        elif exact_l33_out:
+            pinned = ('L3_1_e_L3_3', 246, 179, 2)
         if pinned is not None and (
                 entry.name != pinned[0]
                 or (entry.x, entry.y, entry.direction) != pinned[1:]):
