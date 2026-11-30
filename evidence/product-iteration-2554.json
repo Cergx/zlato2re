@@ -1,0 +1,11 @@
+{
+  "iteration": 2554,
+  "cycle_id": "RE-C444",
+  "recorded_utc": "2026-11-30T01:35:00Z",
+  "state_integrity": {"recorded_at_iteration": 2554},
+  "status": "C444_P569_TO_P251_GRAPH_BOUND_NO_ORDINARY_SOURCE",
+  "outcome": "partial",
+  "observation": "P569 node163 and P251 nodes427/482 both bound to QST_1_0_123 amount1. The only ordinary displayed path from l14_1 (55,154) through replies 16101/16103/16108/12449 ends closed without acquiring the item for Hero. No source-backed positive consumer; no product change. PORT_ONLY; early review per plan.",
+  "verification": "artifact runs/iteration2554-c444/p251-source-binding.json with packaged SHA256 dba821446ce9... and 5bda4574c61f....",
+  "limits": ["PORT_ONLY; no seeded item, no manual dialogue advance, no native parity."]
+}
