@@ -1,0 +1,11 @@
+{
+  "iteration": 2573,
+  "cycle_id": "RE-C451",
+  "recorded_utc": "2026-11-30T14:00:00Z",
+  "state_integrity": {"recorded_at_iteration": 2573},
+  "status": "C451_HELD_INVALID_LOAD_WITH_INVENTORY_VIEW",
+  "outcome": "completed",
+  "observation": "With one ownership Toplevel open and sword detail visible, the altered-branch schema26 Load refused by name while widget identity, rows, selection, detail, total, selector, session snapshot and both document bytes stayed exact; valid same-control retry restored document-derived state and the same Toplevel with exact rows/total/selector. Focused method OK5.728s. PORT_ONLY.",
+  "verification": "ZLATO2RE_C451_OUT=runs/iteration2573-c451 unittest focused method 1 OK5.728s; artifact runs/iteration2573-c451/manifest.json.",
+  "limits": ["PORT_ONLY; fresh inventory continuity remains2574."]
+}

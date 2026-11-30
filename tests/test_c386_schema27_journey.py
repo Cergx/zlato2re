@@ -669,6 +669,7 @@ def reward_fresh_child(case, out_dir):
 
 def inventory_child(case, out_dir):
     saved26 = os.path.join(out_dir, 'earned-schema26.journey')
+    invalid26 = os.path.join(out_dir, 'altered-branch-schema26.journey')
     events = []
     action_log = []
 
@@ -736,6 +737,45 @@ def inventory_child(case, out_dir):
         events.append(('retried', {'detail': detail.get('1.0', 'end'),
                                    'rows': list(listing.get(0, 'end'))},
                        ui_state(panel)))
+        def view():
+            return {
+                'window_id': id(window),
+                'rows': list(listing.get(0, 'end')),
+                'selection': list(listing.curselection()),
+                'detail': detail.get('1.0', 'end'),
+                'total': [w.cget('text') for w in widgets(window)
+                          if w.winfo_class() == 'Label'
+                          and 'Carried total' in w.cget('text')],
+                'selector': selector.get(),
+                'path': [w.get() for w in widgets(panel)
+                         if w.winfo_class() == 'Entry']}
+
+        held = {'view': view(), 'session': tools['snapshot'](),
+                'valid_sha': sha(saved26), 'invalid_sha': sha(invalid26)}
+        tools['set_path'](invalid26)
+        tools['press']('Load journey')
+        case.assertIn('post-8390 branch', tools['status']())
+        after_bad = view()
+        case.assertEqual(after_bad.pop('path'), [invalid26, '2'])
+        expected_bad = dict(held['view'])
+        expected_bad.pop('path')
+        case.assertEqual(after_bad, expected_bad)
+        case.assertEqual(tools['snapshot'](), held['session'])
+        case.assertEqual(sha(saved26), held['valid_sha'])
+        case.assertEqual(sha(invalid26), held['invalid_sha'])
+        events.append(('held-refused', held, after_bad))
+        tools['set_path'](saved26)
+        tools['press']('Load journey')
+        case.assertIn('Journey loaded from', tools['status']())
+        after_good = view()
+        case.assertEqual(after_good.pop('path'), [saved26, '2'])
+        case.assertEqual(after_good['window_id'], held['view']['window_id'])
+        case.assertEqual(after_good['rows'], held['view']['rows'])
+        case.assertEqual(after_good['total'], held['view']['total'])
+        case.assertEqual(after_good['selector'], held['view']['selector'])
+        case.assertEqual(tools['snapshot'](), held['session'])
+        case.assertEqual(id(window), held['view']['window_id'])
+        events.append(('held-retried', after_good, ui_state(panel)))
 
     run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved26],
                actions)
@@ -969,13 +1009,18 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
     def test_c451_earned_schema26_inventory_consumer(self):
         out_dir = os.path.abspath(os.environ.get(
             'ZLATO2RE_C451_OUT',
-            os.path.join(ROOT, 'runs', 'iteration2572-c451')))
+            os.path.join(ROOT, 'runs', 'iteration2573-c451')))
         os.makedirs(out_dir, exist_ok=True)
         source = 'runs/iteration2571-c450/earned-schema26.journey'
         shutil.copyfile(os.path.join(ROOT, source),
                         os.path.join(out_dir, 'earned-schema26.journey'))
         self.assertEqual(sha(os.path.join(ROOT, source)),
                          'b1a6eff711f62a5eeb5346a71b4cb57189c78713d106f109ca65ca6800e00d24')
+        bad_source = 'runs/iteration2571-c450/altered-branch-schema26.journey'
+        shutil.copyfile(os.path.join(ROOT, bad_source),
+                        os.path.join(out_dir, 'altered-branch-schema26.journey'))
+        self.assertEqual(sha(os.path.join(ROOT, bad_source)),
+                         '2d7b3466af69e970ffe7b003d8c04b5ce3ea0ab2ed3281db1ab8ade2a415191e')
         env = dict(os.environ, ZLATO2RE_TK_UI='1',
                    ZLATO2RE_JOURNEY_AUDIO='0')
         result = subprocess.run(
@@ -993,7 +1038,8 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             child = json.load(stream)
         self.assertNotEqual(child['pid'], os.getpid())
         self.assertEqual([name for name, *_ in child['events']],
-                         ['opened', 'refused', 'retried'])
+                         ['opened', 'refused', 'retried',
+                          'held-refused', 'held-retried'])
         manifest = {
             'pid': os.getpid(), 'child_pid': child['pid'],
             'argv': [sys.executable, os.path.abspath(__file__),
@@ -1001,6 +1047,8 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             'cwd': ROOT, 'returncode': result.returncode,
             'document_sha256': sha(os.path.join(
                 out_dir, 'earned-schema26.journey')),
+            'invalid_document_sha256': sha(os.path.join(
+                out_dir, 'altered-branch-schema26.journey')),
             'streams': {
                 'stdout_sha256': sha(os.path.join(
                     out_dir, 'inventory.stdout.log')),
