@@ -1,0 +1,103 @@
+{
+  "iteration": 2611,
+  "cycle_id": "RE-C466",
+  "revision": 2,
+  "state_integrity": {
+    "recorded_at_iteration": 2611
+  },
+  "recorded_utc": "2026-12-01T01:50:00Z",
+  "outcome": "completed",
+  "observation": "Narrow schema30 composed extension: same P333 profile, schema30 selected only for exact committed {podstrekatel_povtor:3, shantazhist_povtor:3, result:0}; schema28 v1 remains two-key strict. Ordinary Save at the composed first close wrote schema30 (C464 test asserts schema30, exact committed, saved status). Fresh child resumed the exact bytes: page-free l3_3 (2010,1318), opened 4648 [4649,4650], invoked 4649 once, closed last_reply4649 with one set-tribes-relation, committed preserved all three keys, file unchanged. Removing P344 from the same document is refused by the named predicate `schema30 committed state must be the exact composed P333 delta`. Old schema28 v1 child still closes 4649. C463+C462 regressions 2 OK78.392s.",
+  "artifacts": {
+    "replay/placed_checkpoint.py": "e1c89cecc5fc6a2e59c285c204973594811709933bffccfd3eb1edf854b9d2d5",
+    "tests/test_c464_t38_roundtrip.py": "c0edaecf77eff99fe29e678d129090f4a0e4a0192701abe38fc81436aa94c8ff",
+    "runs/iteration2610-c466/composed.journey": "27801495a7cc7e59f0bdeaecf70db762c16441a9bd6b482703abcd9f75297135",
+    "runs/iteration2611-c466/composed-fresh.json": "e1b2673e909a22eae87ecfd1361ea37783bd5508341f2d63b12a8831af82e453",
+    "runs/iteration2611-c466/no-p344.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2611-c466/old-v1.json": "06dc6b0001899ef30d1c658837567f88c7160bf3905bd92b9050ca7936d5e1a1"
+  },
+  "tests": {
+    "c464_composed_save": "1 OK75.266s",
+    "c466_fresh_children": "manual 2 OK",
+    "c463_c462": "2 OK78.392s"
+  },
+  "fresh_child": {
+    "pid": 6868,
+    "loaded": {
+      "level": "l3_3",
+      "page": null,
+      "xy": [
+        2010,
+        1318
+      ],
+      "identity": {
+        "level": "l3_3",
+        "target": [
+          173,
+          152
+        ],
+        "area_key": "L3_1",
+        "seed": 12345
+      }
+    },
+    "opened": {
+      "page": 4648,
+      "keys": [
+        4649,
+        4650
+      ]
+    },
+    "closed": {
+      "page": null,
+      "last_reply": 4649,
+      "committed": {
+        "podstrekatel_povtor": 3.0,
+        "result": 0.0,
+        "shantazhist_povtor": 3.0
+      },
+      "closed_view": {
+        "kind": "placed_close",
+        "person_id": "L3_1.P333_Shantagist1",
+        "display_name": "Подозрительный стражник",
+        "dialogue_member": "scripts\\dialogs\\l3_1\\l3_1.p333_shantagist1.d333.age.cs",
+        "inventory_reference": "inv001_swordsman_2handed",
+        "position": [
+          173,
+          152
+        ],
+        "phrase_key": null,
+        "reply_keys": [],
+        "selectable_keys": [],
+        "speaker": "Подозрительный стражник",
+        "lines": [],
+        "trade_panel_requested": false,
+        "ally_policy_commands": [],
+        "tribe_relations": [
+          {
+            "command_id": 50331650,
+            "effect": "set-tribes-relation"
+          }
+        ],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [
+          [
+            "result",
+            0.0
+          ]
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; the trade request is recorded, the native trade window is not modelled."
+      }
+    },
+    "relation_records": 1,
+    "document_sha256": "27801495a7cc7e59f0bdeaecf70db762c16441a9bd6b482703abcd9f75297135",
+    "document_unchanged": true,
+    "status": "Journey reply consumed: 1 set-tribes-relation effect(s)"
+  },
+  "limits": [
+    "PORT_ONLY gated widgets; no physical/native parity; optimization unmeasured; whole project incomplete."
+  ]
+}

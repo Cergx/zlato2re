@@ -4676,8 +4676,14 @@ def save_post_8390_checkpoint(path, identity, branch, committed, owner,
         script_owners=script_owners, terminal_reply=terminal_reply)
     return _atomic_write(path, payload)
 L33_P333_SCHEMA = 28
+L33_P333_COMPOSED_SCHEMA = 30
 L33_P333_PROFILE = 'calculated-placed-closed-l3-3-p333-v1'
 L33_P333_COMMITTED = {'shantazhist_povtor': 3.0, 'result': 0.0}
+L33_P333_COMPOSED_COMMITTED = {
+    'podstrekatel_povtor': 3.0,
+    'shantazhist_povtor': 3.0,
+    'result': 0.0,
+}
 L33_P333_WALKER = {
     'level': 'l3_3', 'target': [173, 152], 'start': [1890, 346],
     'x': 2010, 'y': 1318, 'step': 12,
@@ -4739,23 +4745,27 @@ def _l33_p333_origin_block(origin):
 
 def _l33_p333_state(committed, owner, script_owners, requests):
     block = _owner_committed_block(committed)
-    if block != L33_P333_COMMITTED:
+    if block == L33_P333_COMMITTED:
+        schema = L33_P333_SCHEMA
+    elif block == L33_P333_COMPOSED_COMMITTED:
+        schema = L33_P333_COMPOSED_SCHEMA
+    else:
         raise PlacedCheckpointError(
             'schema28 committed state must be the exact closed P333 delta')
     if owner or script_owners or requests:
         raise PlacedCheckpointError(
             'schema28 refuses fabricated populations on the owner-free route')
-    return block, [], {}
+    return block, [], {}, schema
 
 
 def encode_l33_p333_checkpoint(identity, committed, owner, walker, origin,
                                requests, resource_blobs, session_values,
                                evaluation_digest, items_pak, sdb_pak,
                                script_owners=None):
-    committed_block, request_block, script_owners = _l33_p333_state(
+    committed_block, request_block, script_owners, schema = _l33_p333_state(
         committed, owner, script_owners or {}, requests)
     document = {
-        'schema': L33_P333_SCHEMA,
+        'schema': schema,
         'profile': L33_P333_PROFILE,
         'boundary': 'closed',
         'identity': _l33_p333_identity_block(identity),
@@ -4779,11 +4789,20 @@ def _l33_p333_document(payload):
                      'committed', 'session', 'evaluation_sha256',
                      'resource_sha256', 'owner', 'script_owners', 'requests',
                      'walker'), 'checkpoint')
-    if (document['schema'] != L33_P333_SCHEMA
+    if (document['schema'] not in (L33_P333_SCHEMA,
+                                   L33_P333_COMPOSED_SCHEMA)
             or document['profile'] != L33_P333_PROFILE
             or document['boundary'] != 'closed'):
         raise PlacedCheckpointError(
             'checkpoint is not a closed L3_3 P333 document')
+    committed = _owner_committed_block(document['committed'])
+    if document['schema'] == L33_P333_SCHEMA:
+        if committed != L33_P333_COMMITTED:
+            raise PlacedCheckpointError(
+                'schema28 committed state must be the exact closed P333 delta')
+    elif committed != L33_P333_COMPOSED_COMMITTED:
+        raise PlacedCheckpointError(
+            'schema30 committed state must be the exact composed P333 delta')
     return document
 
 
@@ -4816,7 +4835,10 @@ def decode_l33_p333_checkpoint(payload, expected_identity, resource_blobs,
         elif not _same_number(left, right):
             raise PlacedCheckpointError('schema28 session %r mismatch' % key)
     committed = _owner_committed_block(document['committed'])
-    if committed != L33_P333_COMMITTED:
+    expected = (L33_P333_COMMITTED
+                if document['schema'] == L33_P333_SCHEMA
+                else L33_P333_COMPOSED_COMMITTED)
+    if committed != expected:
         raise PlacedCheckpointError('schema28 committed delta mismatch')
     if document['owner'] or document['script_owners'] or document['requests']:
         raise PlacedCheckpointError(
