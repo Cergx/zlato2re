@@ -1,0 +1,11 @@
+{
+  "iteration": 2556,
+  "cycle_id": "RE-C445",
+  "recorded_utc": "2026-11-30T02:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2556},
+  "status": "C445_P251_CONTINUATION_INVALIDATES_CAVE_SAVE_BOUNDARY",
+  "outcome": "partial",
+  "observation": "Ordinary CLI probes showed the P251 reopen path reaches 13503->13506->13510->13509, but its close leaves committed L11=1 and the palace cave Save refuses with 'palace cave committed state is not the exact pre-L11 earned palace progress'. The planned producer path cannot play the aftermath and then save schema23. No Tk child, no schema23 artifact, no product change; recorded interruption in accounting.",
+  "verification": "ordinary CLI probes runs/iteration2556-c445/probe-checkpoint.journey absent; cave refusal observed.",
+  "limits": ["PORT_ONLY; no native parity, no Save artifact, no graphical child."]
+}
