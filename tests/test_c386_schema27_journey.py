@@ -38,6 +38,28 @@ def widgets(widget):
     return found
 
 
+def record_actions(tools, sink):
+    for name in ('press', 'choose', 'select_exit', 'select_actor',
+                 'set_path'):
+        original = tools[name]
+
+        def wrapped(*args, _name=name, _original=original):
+            sink.append([_name] + [str(value) for value in args])
+            return _original(*args)
+
+        tools[name] = wrapped
+
+
+def ui_state(panel):
+    return {
+        'entries': [w.get() for w in widgets(panel)
+                    if w.winfo_class() == 'Entry'],
+        'selectors': [
+            {'values': [str(v) for v in w.cget('values')],
+             'selected': str(w.get())}
+            for w in widgets(panel) if w.winfo_class() == 'TCombobox']}
+
+
 
 def run_viewer(case, argv, actions):
     created = []
@@ -221,6 +243,7 @@ def producer_child(case, out_dir):
     saved29 = os.path.join(out_dir, 'earned-schema29.journey')
     invalid = os.path.join(out_dir, 'altered-l11.journey')
     events = []
+    action_log = []
 
     def actions(root, created):
         tools = panel_tools(case, root, root, created)
@@ -234,6 +257,7 @@ def producer_child(case, out_dir):
         case.assertEqual(len(tops), 1)
         panel = tops[0]
         tools = panel_tools(case, root, panel, created)
+        record_actions(tools, action_log)
         tools['select_exit']('tg_exit_L10_2.scr')
         tools['press']('Take selected exit')
         tools['wait_level']('l10_2', 'L10_2_e_L10_1')
@@ -294,7 +318,7 @@ def producer_child(case, out_dir):
         case.assertNotEqual([created[0].walker.x, created[0].walker.y],
                             before_second_step)
         held = tools['snapshot']()
-        events.append(('held-before-refusal', held))
+        events.append(('held-before-refusal', held, ui_state(panel)))
         selections = [str(c.get()) for c in panel.winfo_children()
                       if c.winfo_class() == 'TCombobox']
         invalid_sha = sha(invalid)
@@ -308,7 +332,8 @@ def producer_child(case, out_dir):
                           if c.winfo_class() == 'TCombobox'], selections)
         case.assertEqual(sha(invalid), invalid_sha)
         case.assertEqual(sha(saved), saved_sha)
-        events.append(('refused', tools['snapshot'](), invalid_sha))
+        events.append(('refused', tools['snapshot'](), invalid_sha,
+                       ui_state(panel)))
         tools['set_path'](saved)
         tools['press']('Load journey')
         restored = tools['snapshot']()
@@ -318,7 +343,7 @@ def producer_child(case, out_dir):
                     'script_owners', 'party', 'party_result',
                     'calculated_diary_rows'):
             case.assertEqual(restored[key], held[key])
-        events.append(('retried', restored, saved_sha))
+        events.append(('retried', restored, saved_sha, ui_state(panel)))
         before_reply = restored
         tools['select_exit']('tg_exit_L10_5.scr')
         tools['press']('Take selected exit')
@@ -359,7 +384,9 @@ def producer_child(case, out_dir):
 
     run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint',
                       os.path.join(ROOT, PAID)], actions)
-    manifest = {'pid': os.getpid(), 'events': events,
+    manifest = {'pid': os.getpid(), 'parent_pid': os.getppid(),
+                'argv': sys.argv, 'cwd': os.getcwd(),
+                'events': events, 'actions': action_log,
                 'saved_sha256': sha(saved),
                 'saved29_sha256': sha(saved29),
                 'invalid_sha256': sha(invalid)}
@@ -371,6 +398,7 @@ def producer_child(case, out_dir):
 def fresh_child(case, out_dir):
     saved = os.path.join(out_dir, 'earned-schema27.journey')
     events = []
+    action_log = []
 
     def actions(root, created):
         tools = panel_tools(case, root, root, created)
@@ -398,13 +426,16 @@ def fresh_child(case, out_dir):
     run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved], actions)
     with open(os.path.join(out_dir, 'fresh.json'), 'w',
               encoding='utf-8') as stream:
-        json.dump({'pid': os.getpid(), 'events': events,
+        json.dump({'pid': os.getpid(), 'parent_pid': os.getppid(),
+                   'argv': sys.argv, 'cwd': os.getcwd(),
+                   'events': events, 'actions': action_log,
                    'saved_sha256': sha(saved)}, stream,
                   ensure_ascii=False, indent=2)
 
 
 def continuous_fresh_child(case, out_dir):
     saved29 = os.path.join(out_dir, 'earned-schema29.journey')
+    action_log = []
     events = []
     handler = {'calls': 0, 'returns': []}
     real_choose = placed_session.PlacedSession.choose
@@ -428,7 +459,8 @@ def continuous_fresh_child(case, out_dir):
         case.assertEqual(len(tops), 1)
         panel = tops[0]
         tools = panel_tools(case, root, panel, created)
-        events.append(('restored', tools['snapshot']()))
+        record_actions(tools, action_log)
+        events.append(('restored', tools['snapshot'](), ui_state(panel)))
         tools['select_actor']('L10.P540_Turbernian_Commander')
         tools['press']('Go to selected actor')
         tools['press']('Open / nearest speaker')
@@ -442,14 +474,16 @@ def continuous_fresh_child(case, out_dir):
         case.assertEqual(after['committed_overrides'], expected)
         case.assertEqual(after['quest_requests'], before['quest_requests'])
         case.assertEqual(after['script_owners'], before['script_owners'])
-        events.append(('7645', after))
+        events.append(('7645', after, ui_state(panel)))
 
     with mock.patch.object(placed_session.PlacedSession, 'choose', counted):
         run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved29],
                    actions)
     with open(os.path.join(out_dir, 'continuous-fresh.json'), 'w',
               encoding='utf-8') as stream:
-        json.dump({'pid': os.getpid(), 'events': events,
+        json.dump({'pid': os.getpid(), 'parent_pid': os.getppid(),
+                   'argv': sys.argv, 'cwd': os.getcwd(),
+                   'events': events, 'actions': action_log,
                    'handler': handler, 'saved29_sha256': sha(saved29)},
                   stream, ensure_ascii=False, indent=2)
 
@@ -519,10 +553,14 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
     def test_c449_continuous_p251_to_schema29_consumer(self):
         out_dir = os.path.abspath(os.environ.get(
             'ZLATO2RE_C449_OUT',
-            os.path.join(ROOT, 'runs', 'iteration2567-c449')))
+            os.path.join(ROOT, 'runs', 'iteration2568-c449')))
         os.makedirs(out_dir, exist_ok=True)
+        saved = os.path.join(out_dir, 'earned-schema27.journey')
+        saved29 = os.path.join(out_dir, 'earned-schema29.journey')
+        invalid = os.path.join(out_dir, 'altered-l11.journey')
         env = dict(os.environ, ZLATO2RE_TK_UI='1')
         children = {}
+        processes = {}
         for mode, script in (('continuous-producer', 'producer.json'),
                              ('continuous-fresh', 'continuous-fresh.json')):
             result = subprocess.run(
@@ -538,6 +576,12 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                                  'utf-8', 'replace'))
             with open(os.path.join(out_dir, script), encoding='utf-8') as s:
                 children[mode] = json.load(s)
+            processes[mode] = {'parent_pid': os.getpid(),
+                               'child_pid': children[mode]['pid'],
+                               'argv': [sys.executable,
+                                        os.path.abspath(__file__),
+                                        '--child', mode, out_dir],
+                               'cwd': ROOT, 'returncode': result.returncode}
         self.assertNotEqual(children['continuous-producer']['pid'],
                             children['continuous-fresh']['pid'])
         self.assertEqual(children['continuous-producer']['saved29_sha256'],
@@ -545,9 +589,14 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
         self.assertEqual(children['continuous-fresh']['handler']['calls'], 1)
         self.assertEqual(children['continuous-fresh']['handler'][
             'returns'][0]['key'], 7645)
-        events = {name: state for name, state, *_ in
+        events = {name: (state, rest) for name, state, *rest in
                   children['continuous-producer']['events']}
-        fresh_events = dict(children['continuous-fresh']['events'])
+        fresh_events = {name: (state, rest) for name, state, *rest in
+                        children['continuous-fresh']['events']}
+        ui = {name: rest[-1] for name, (_state, rest) in events.items()
+              if rest}
+        fresh_ui = {name: rest[-1] for name, (_state, rest)
+                    in fresh_events.items() if rest}
         declared = ('identity', 'source_snapshot', 'checkpoint_identity',
                     'walker', 'page', 'replies', 'committed_overrides',
                     'quest_requests', 'current_owner', 'script_owners',
@@ -555,67 +604,76 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                     'calculated_quest_registration', 'calculated_diary_rows',
                     'last_reply', 'published', 'closed_kind', 'delivery',
                     'retired_header')
+        self.assertEqual(ui['held-before-refusal']['selectors'],
+                         ui['refused']['selectors'])
+        self.assertEqual(ui['refused']['entries'], [invalid])
+        self.assertEqual(ui['retried']['entries'], [saved])
+        self.assertEqual(fresh_ui['restored']['entries'], [saved29])
         for key in declared:
-            self.assertEqual(events['held-before-refusal'][key],
-                             events['refused'][key], key)
+            self.assertEqual(events['held-before-refusal'][0][key],
+                             events['refused'][0][key], key)
         with open(os.path.join(out_dir, 'earned-schema27.journey'),
                   'rb') as stream:
             saved27 = json.loads(stream.read())
         with open(os.path.join(out_dir, 'earned-schema29.journey'),
                   'rb') as stream:
             saved29 = json.loads(stream.read())
-        for state, document in ((events['retried'], saved27),
-                                (fresh_events['restored'], saved29)):
-            self.assertEqual(state['committed_overrides'],
+        owner_fields = ('kind_u32', 'item_reference', 'technical_name',
+                        'amount', 'raw_flags', 'stack_limit')
+        for event, document in ((events['retried'][0], saved27),
+                                (fresh_events['restored'][0], saved29)):
+            self.assertEqual(event['committed_overrides'],
                              document['committed'])
-            self.assertEqual(state['quest_requests'], document['requests'])
-            self.assertEqual(state['script_owners'], document['script_owners'])
-            self.assertEqual([[row['kind_u32'], row['item_reference'],
-                               row['amount']]
-                              for row in state['current_owner']['items']],
-                             [[row['kind_u32'], row['item_reference'],
-                               row['amount']]
+            self.assertEqual(event['quest_requests'], document['requests'])
+            self.assertEqual(event['script_owners'], document['script_owners'])
+            self.assertEqual([[row.get(field) for field in owner_fields]
+                              for row in event['current_owner']['items']],
+                             [[row.get(field) for field in owner_fields]
                               for row in document['owner']['items']])
-            self.assertEqual([state['walker']['x'], state['walker']['y']],
-                             [document['walker']['x'], document['walker']['y']])
-        pre, after = events['pre-7651'], events['held-7651']
+            self.assertEqual([event['walker']['x'], event['walker']['y']],
+                             [document['walker']['x'],
+                              document['walker']['y']])
+        allowed_7651 = {
+            'committed_overrides', 'identity', 'page', 'replies',
+            'last_reply', 'closed_kind', 'published', 'delivery',
+            'calculated_diary', 'calculated_quest_registration',
+            'retired_header'}
+        pre, after = events['pre-7651'][0], events['held-7651'][0]
         expected = dict(pre['committed_overrides'])
         expected['L12_Colonel_povtor'] = 1.0
         self.assertEqual(after['committed_overrides'], expected)
         for key in declared:
-            if key not in ('committed_overrides', 'identity', 'page',
-                           'replies', 'last_reply', 'closed_kind', 'published',
-                           'delivery', 'calculated_diary',
-                           'calculated_quest_registration', 'retired_header'):
+            if key not in allowed_7651:
                 self.assertEqual(pre[key], after[key], key)
         self.assertEqual(pre['identity']['level'], after['identity']['level'])
         self.assertEqual(pre['identity']['entry_point'],
                          after['identity']['entry_point'])
-        fresh_before, fresh_after = (fresh_events['restored'],
-                                     fresh_events['7645'])
+        allowed_7645 = allowed_7651 | {'checkpoint_identity'}
+        fresh_before = fresh_events['restored'][0]
+        fresh_after = fresh_events['7645'][0]
         expected = dict(fresh_before['committed_overrides'])
         expected['L12_Colonel_povtor'] = 2.0
         self.assertEqual(fresh_after['committed_overrides'], expected)
         for key in declared:
-            if key not in ('committed_overrides', 'identity',
-                           'checkpoint_identity', 'page', 'replies',
-                           'last_reply', 'closed_kind', 'published',
-                           'delivery', 'calculated_diary',
-                           'calculated_quest_registration', 'retired_header'):
+            if key not in allowed_7645:
                 self.assertEqual(fresh_before[key], fresh_after[key], key)
         self.assertEqual(fresh_before['identity']['level'],
                          fresh_after['identity']['level'])
         self.assertEqual(fresh_before['identity']['entry_point'],
                          fresh_after['identity']['entry_point'])
         manifest = {
-            'children': children, 'paid2_sha256': sha(
-                os.path.join(ROOT, PAID)),
+            'children': children, 'processes': processes,
+            'paid2_sha256': sha(os.path.join(ROOT, PAID)),
             'schema27_sha256': sha(os.path.join(
                 out_dir, 'earned-schema27.journey')),
             'schema29_sha256': children['continuous-producer'][
                 'saved29_sha256'],
             'altered_sha256': children['continuous-producer'][
                 'invalid_sha256'],
+            'resource_fingerprints': {
+                'schema27': saved27.get('resource_sha256'),
+                'schema29': saved29.get('resource_sha256'),
+                'source_snapshot': events['retried'][0]['source_snapshot']},
             'source_hashes': {
                 'test': sha(os.path.abspath(__file__)),
                 'input_play': sha(os.path.join(ROOT, 'replay',
@@ -632,6 +690,16 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
                 'stderr_sha256': sha(os.path.join(
                     out_dir, mode + '.stderr.log'))}
                 for mode in children},
+            'actions': {mode: children[mode]['actions']
+                        for mode in children},
+            'ui_boundaries': {
+                'held': ui['held-before-refusal'],
+                'refused': ui['refused'], 'retried': ui['retried'],
+                'fresh_restored': fresh_ui['restored']},
+            'transition_allowlists': {
+                '7651': sorted(allowed_7651),
+                '7645': sorted(allowed_7645)},
+            'owner_fields': list(owner_fields),
             'declared_keys': list(declared)}
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:

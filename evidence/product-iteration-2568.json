@@ -1,0 +1,11 @@
+{
+  "iteration": 2568,
+  "cycle_id": "RE-C449",
+  "recorded_utc": "2026-11-30T09:10:00Z",
+  "state_integrity": {"recorded_at_iteration": 2568},
+  "status": "C449_R3_PROVENANCE_AND_STATE_ALLOWLISTS_COMPLETE",
+  "outcome": "completed",
+  "observation": "C449 harness now records exact parent/child argv/cwd/return, 40 producer and 4 fresh ordered widget actions, adopted path Entry and selector values at refusal/retry/fresh boundaries, packaged resource fingerprints, complete declared owner item fields and named transition allowlists 7651/7645. Focused method 1 OK49.554s. PORT_ONLY; no native/captured parity.",
+  "verification": "ZLATO2RE_C449_OUT=runs/iteration2568-c449 unittest focused method 1 OK49.554s; manifest keys include processes/resource_fingerprints/actions/ui_boundaries/transition_allowlists/owner_fields/declared_keys.",
+  "limits": ["PORT_ONLY; declared-state joins are not universal all-state equality; no native parity."]
+}
