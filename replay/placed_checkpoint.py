@@ -4612,7 +4612,10 @@ def decode_post_8390_checkpoint(payload, expected_branch, expected_identity,
         elif not _same_number(left, right):
             raise PlacedCheckpointError(
                 'post-8390 session %r does not match' % key)
-    committed = commander_close_committed_block(document['committed'])
+    try:
+        committed = _post_7651_committed_block(document['committed'])
+    except PlacedCheckpointError:
+        committed = commander_close_committed_block(document['committed'])
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
     script_owners = _decode_script_owners_block(
         document['script_owners'], sdb_pak)

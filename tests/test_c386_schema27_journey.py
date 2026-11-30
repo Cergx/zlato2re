@@ -492,6 +492,7 @@ def continuous_fresh_child(case, out_dir):
 def reward_child(case, out_dir):
     source29 = os.path.join(out_dir, 'earned-schema29.journey')
     saved26 = os.path.join(out_dir, 'earned-schema26.journey')
+    invalid26 = os.path.join(out_dir, 'altered-branch-schema26.journey')
     events = []
     action_log = []
     handler = {'calls': 0, 'keys': []}
@@ -565,6 +566,39 @@ def reward_child(case, out_dir):
                                 for row in payload['owner']['items']),
                          [(532, 2), (812, 995)])
         events.append(('saved26', tools['snapshot'](), sha(saved26)))
+        with open(invalid26, 'wb') as stream:
+            bad = dict(payload, branch=7635)
+            stream.write(json.dumps(bad, sort_keys=True,
+                                    ensure_ascii=False).encode('utf-8'))
+        before_step = [created[0].walker.x, created[0].walker.y]
+        for label in ('Step down', 'Step up', 'Step left', 'Step right'):
+            tools['press'](label)
+            if [created[0].walker.x, created[0].walker.y] != before_step:
+                break
+        case.assertNotEqual([created[0].walker.x, created[0].walker.y],
+                            before_step)
+        held = tools['snapshot']()
+        held_ui = ui_state(panel)
+        valid_sha = sha(saved26)
+        invalid_sha = sha(invalid26)
+        tools['set_path'](invalid26)
+        tools['press']('Load journey')
+        case.assertIn('post-8390 branch', tools['status']())
+        case.assertEqual(tools['snapshot'](), held)
+        case.assertEqual(ui_state(panel)['selectors'], held_ui['selectors'])
+        case.assertEqual(ui_state(panel)['entries'], [invalid26])
+        case.assertEqual(sha(saved26), valid_sha)
+        case.assertEqual(sha(invalid26), invalid_sha)
+        events.append(('held-refused', held, held_ui))
+        tools['set_path'](saved26)
+        tools['press']('Load journey')
+        case.assertIn('Journey loaded from', tools['status']())
+        retried = tools['snapshot']()
+        case.assertEqual(retried['committed_overrides'], payload['committed'])
+        case.assertEqual(retried['quest_requests'], payload['requests'])
+        case.assertEqual([retried['walker']['x'], retried['walker']['y']],
+                         [payload['walker']['x'], payload['walker']['y']])
+        events.append(('held-retried', retried, ui_state(panel)))
 
     with mock.patch.object(placed_session.PlacedSession, 'choose', counted):
         run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', source29],
@@ -575,7 +609,61 @@ def reward_child(case, out_dir):
                    'argv': sys.argv, 'cwd': os.getcwd(),
                    'events': events, 'actions': action_log,
                    'handler': handler, 'source29_sha256': sha(source29),
-                   'saved26_sha256': sha(saved26)},
+                   'saved26_sha256': sha(saved26),
+                   'invalid26_sha256': sha(invalid26)},
+                  stream, ensure_ascii=False, indent=2)
+
+
+def reward_fresh_child(case, out_dir):
+    saved26 = os.path.join(out_dir, 'earned-schema26.journey')
+    events = []
+    action_log = []
+    handler = {'calls': 0}
+    real_choose = placed_session.PlacedSession.choose
+
+    def counted(self, key, *args, **kwargs):
+        handler['calls'] += 1
+        return real_choose(self, key, *args, **kwargs)
+
+    def actions(root, created):
+        tools = panel_tools(case, root, root, created)
+        launchers = [w for w in widgets(root) if w.winfo_class() == 'Button'
+                     and 'post-8390' in w.cget('text')]
+        case.assertEqual(len(launchers), 1)
+        tools['gate']('before fresh schema26 launcher')
+        launchers[0].invoke()
+        tops = [w for w in root.winfo_children()
+                if w.winfo_class() == 'Toplevel']
+        case.assertEqual(len(tops), 1)
+        panel = tops[0]
+        tools = panel_tools(case, root, panel, created)
+        record_actions(tools, action_log)
+        initial = tools['snapshot']()
+        case.assertIsNone(initial['page'])
+        events.append(('restored', initial, ui_state(panel)))
+        tools['select_actor']('L10.P540_Turbernian_Commander')
+        tools['press']('Go to selected actor')
+        tools['press']('Open / nearest speaker')
+        tools['wait_page'](7644)
+        case.assertEqual(list(created[0].view['selectable_keys']),
+                         [7645, 7646])
+        after = tools['snapshot']()
+        case.assertEqual(after['committed_overrides'],
+                         initial['committed_overrides'])
+        case.assertEqual(after['quest_requests'], initial['quest_requests'])
+        case.assertEqual(after['script_owners'], initial['script_owners'])
+        case.assertEqual(after['current_owner'], initial['current_owner'])
+        events.append(('no-regrant', after, ui_state(panel)))
+
+    with mock.patch.object(placed_session.PlacedSession, 'choose', counted):
+        run_viewer(case, ['--play', 'l1_3', '--resume-checkpoint', saved26],
+                   actions)
+    with open(os.path.join(out_dir, 'reward-fresh.json'), 'w',
+              encoding='utf-8') as stream:
+        json.dump({'pid': os.getpid(), 'parent_pid': os.getppid(),
+                   'argv': sys.argv, 'cwd': os.getcwd(),
+                   'events': events, 'actions': action_log,
+                   'handler': handler, 'saved26_sha256': sha(saved26)},
                   stream, ensure_ascii=False, indent=2)
 
 
@@ -800,7 +888,7 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
     def test_c450_production_reward_and_schema26_save(self):
         out_dir = os.path.abspath(os.environ.get(
             'ZLATO2RE_C450_OUT',
-            os.path.join(ROOT, 'runs', 'iteration2569-c450')))
+            os.path.join(ROOT, 'runs', 'iteration2571-c450')))
         os.makedirs(out_dir, exist_ok=True)
         source29 = ('runs/iteration2568-c449/earned-schema29.journey')
         shutil.copyfile(os.path.join(ROOT, source29),
@@ -827,7 +915,25 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
         self.assertNotEqual(child['pid'], os.getpid())
         names = [name for name, *_ in child['events']]
         self.assertEqual(names, ['restored', 'page7644', 'page8390',
-                                 'granted', 'dismissed', 'saved26'])
+                                 'granted', 'dismissed', 'saved26',
+                                 'held-refused', 'held-retried'])
+        fresh = subprocess.run(
+            [sys.executable, os.path.abspath(__file__),
+             '--child', 'reward-fresh', out_dir], cwd=ROOT, env=env,
+            capture_output=True, timeout=600)
+        with open(os.path.join(out_dir, 'reward-fresh.stdout.log'), 'wb') as s:
+            s.write(fresh.stdout)
+        with open(os.path.join(out_dir, 'reward-fresh.stderr.log'), 'wb') as s:
+            s.write(fresh.stderr)
+        self.assertEqual(fresh.returncode, 0, fresh.stderr[-2000:].decode(
+            'utf-8', 'replace'))
+        with open(os.path.join(out_dir, 'reward-fresh.json'),
+                  encoding='utf-8') as stream:
+            fresh_child = json.load(stream)
+        self.assertNotEqual(fresh_child['pid'], child['pid'])
+        self.assertEqual(fresh_child['handler']['calls'], 0)
+        self.assertEqual([name for name, *_ in fresh_child['events']],
+                         ['restored', 'no-regrant'])
         manifest = {
             'pid': os.getpid(), 'child_pid': child['pid'],
             'argv': [sys.executable, os.path.abspath(__file__),
@@ -835,19 +941,24 @@ class TestSchema27BackgroundSafeWidgets(unittest.TestCase):
             'cwd': ROOT, 'returncode': result.returncode,
             'source29_sha256': sha(os.path.join(
                 out_dir, 'earned-schema29.journey')),
-            'saved26_sha256': child['saved26_sha256'],
+            'fresh_child_pid': fresh_child['pid'],
+            'invalid26_sha256': child['invalid26_sha256'],
             'streams': {
                 'stdout_sha256': sha(os.path.join(
                     out_dir, 'reward.stdout.log')),
                 'stderr_sha256': sha(os.path.join(
-                    out_dir, 'reward.stderr.log'))},
+                    out_dir, 'reward.stderr.log')),
+                'fresh_stdout_sha256': sha(os.path.join(
+                    out_dir, 'reward-fresh.stdout.log')),
+                'fresh_stderr_sha256': sha(os.path.join(
+                    out_dir, 'reward-fresh.stderr.log'))},
             'source_hashes': {
                 'test': sha(os.path.abspath(__file__)),
                 'input_play': sha(os.path.join(ROOT, 'replay',
                                                'input_play.py')),
                 'placed_terminal': sha(os.path.join(
                     ROOT, 'replay', 'placed_terminal.py'))},
-            'child': child}
+            'child': child, 'fresh_child': fresh_child}
         with open(os.path.join(out_dir, 'manifest.json'), 'w',
                   encoding='utf-8') as stream:
             json.dump(manifest, stream, ensure_ascii=False, indent=2)
@@ -871,6 +982,8 @@ if __name__ == '__main__':
             continuous_fresh_child(case, out_dir)
         elif mode == 'reward':
             reward_child(case, out_dir)
+        elif mode == 'reward-fresh':
+            reward_fresh_child(case, out_dir)
         else:
             raise SystemExit('unknown child mode')
     else:

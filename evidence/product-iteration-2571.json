@@ -1,0 +1,11 @@
+{
+  "iteration": 2571,
+  "cycle_id": "RE-C450",
+  "recorded_utc": "2026-11-30T12:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 2571},
+  "status": "C450_JOINED_REWARD_SCHEMA26_NO_REGRANT_ACCEPTANCE",
+  "outcome": "completed",
+  "observation": "Joined gated children PID4516 and3712 (parent24100): reward route earned sword532=2 at7646, 7634 closed with branch retained, strict schema26 saved; altered-branch held Load refused with complete state/selector/path/file preservation and valid same-control retry succeeded; distinct fresh child restored schema26 page-free, passively reopened7644 with zero choose calls and no owner/request/ledger/scalar change. C450 focused 1 OK14.261s; C385 regression 1 OK10.470s. Schema26 encode/decode now accepts the earned post-7651 committed map strictly; no new schema. PORT_ONLY.",
+  "verification": "runs/iteration2571-c450/manifest.json with 8 producer and 2 fresh events; focused tests as above.",
+  "limits": ["PORT_ONLY mocked mainloop; no physical pointer/screenshot/native parity or whole-game completion."]
+}
