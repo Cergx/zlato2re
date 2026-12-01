@@ -1,0 +1,24 @@
+{
+  "iteration": 2621,
+  "cycle_id": "RE-C474",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2621
+  },
+  "recorded_utc": "2026-12-01T13:45:00Z",
+  "outcome": "completed",
+  "observation": "One ordinary terminal PID from schema32 completed the full circuit: L3_2 (1254,826) -> trigger_19 reverse to L3_1 (2334,580), step (2322,580), trigger_33 to L3_3 (1890,346), go P333 (2010,1318), page4648/[4649,4650], reply4649 once with one set-tribes-relation command50331650, then L3_3 trigger_4 return to L3_1_e_L3_3 at (2958,1615), L3_1 trigger_38 to L3_2_e_L3_1 at (294,1390), legal step to (282,1390). Map 4.0/3.0/0.0 intact at every boundary; input SHA unchanged. One-shot L3_3 return mask fault retained l3_3 (1902,214); same exit-go retried steps=0 mask=hit and completed both return legs. Help now names trigger_4/trigger_38.",
+  "artifacts": {
+    "replay/placed_terminal.py": "70fc98757c04c607516bfbaa414ca62bc288d0cf75f05cc1406b7a9202b0f028",
+    "tests/test_c474_terminal.py": "508e8ff09b5fe24b9d05c3ab6770aafaa28af13a31d78cd39b0f52fecba94bcc",
+    "runs/iteration2621-c474/manifest.json": "49e0f2ef790a85ee83859aa4ab8b877a10b7daaf8a7a971329f4773a7416d662",
+    "runs/iteration2616-c470/closed-save.journey": "4bf98d2a0fee040448ac691cf8759ee7abc42aa1cdea5560684c5260762f46cc"
+  },
+  "tests": {
+    "c474_full_circuit": "1 OK8.705s",
+    "c471_c472_c413": "3 OK19.153s"
+  },
+  "limits": [
+    "PORT_ONLY terminal; no native/physical parity; optimization unmeasured. C473 remains parked."
+  ]
+}
