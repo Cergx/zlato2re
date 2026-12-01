@@ -369,6 +369,120 @@ class PlacedTerminalSession(PlacedSession):
                                 else ' (ambiguous; select by coordinates)'))
         stream.write('\n'.join(lines) + '\n')
 
+
+    def _prepare_world_map_view(self):
+        """Stage every fallible packaged world-map read before publication."""
+        import sound_map
+        if self.scripts is None:
+            raise ValueError('packaged world-map source archive unavailable')
+        if self.sdb is None:
+            from host_data import pak_data_dir
+            self.sdb = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+        regions = sound_map.load_region_names(self.scripts)
+        texts = sound_map.load_region_texts(
+            self.sdb, [sid for _x, _y, sid in regions])
+        pins = sound_map.load_locimages(self.scripts)
+        return {'regions': regions, 'texts': texts, 'pins': pins,
+                'current_level': self.level}
+
+    def print_world_map(self, stream):
+        view = getattr(self, 'world_map_view', None)
+        if not getattr(self, 'world_map_mode', False) or view is None:
+            raise PlacedSessionRefused('world map mode is not active')
+        print('World map mode (packaged sources; PORT_ONLY; no destination '
+              'selection or dispatch):', file=stream)
+        print('  Regions: %d packaged rows' % len(view['regions']), file=stream)
+        for x, y, sid in view['regions']:
+            print('  region id=%d x=%d y=%d name=%s'
+                  % (sid, x, y, view['texts'][sid]), file=stream)
+        print('  Level pins: %d packaged rows (separate namespace; no region '
+              'association)' % len(view['pins']), file=stream)
+        for level, x, y, image in view['pins']:
+            print('  level=%s x=%d y=%d image=%s'
+                  % (level, x, y, image), file=stream)
+        print('  Current level: %s; paid/local progress is held read-only '
+              'while modal.' % view['current_level'], file=stream)
+
+    def walk_globalmap_plan(self, script_name):
+        """Plan to the exact authored L10_1 global-map active-mask hook."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot enter the world map while a page is open')
+        if getattr(self, 'world_map_mode', False):
+            raise PlacedSessionRefused('world map mode is already active')
+        if self.level.casefold() != 'l10_1':
+            raise PlacedSessionRefused(
+                'the world-map hook requires the exact l10_1 level')
+        if script_name != 'tg_exit_GM.scr':
+            raise PlacedSessionRefused(
+                'the l10_1 world-map hook is exactly tg_exit_GM.scr')
+        from travel import load_exits
+        outgoing = [edge for edge in load_exits(self.levels)[1]
+                    if edge.source_level.casefold() == 'l10_1'
+                    and edge.script_name == script_name]
+        if len(outgoing) != 1:
+            raise PlacedSessionRefused(
+                'expected one packaged global-map hook %r from l10_1, found %d'
+                % (script_name, len(outgoing)))
+        from scene_render import Player
+        from travel import native_trigger_domain
+        domain = native_trigger_domain(
+            self.levels, self.level, script_name)
+        if domain['asset_index'] != 3:
+            raise PlacedSessionRefused(
+                'l10_1 world-map hook is not packaged trigger_3')
+        active = active_trigger_anchors(
+            self.levels, self.level, script_name,
+            domain['representative_point'], (self.walker.x, self.walker.y),
+            Player.STEP, self.walk_scene.width, self.walk_scene.height)
+        if not active['anchors']:
+            raise PlacedSessionRefused(
+                'no reachable active lattice candidate for the l10_1 world map')
+        plan = self._walk_plan_candidates(
+            active['anchors'], 'globalmap:' + script_name,
+            (domain['representative_point'][0] // 12,
+             domain['representative_point'][1] // 9))
+        plan.update({'global_map': True, 'domain': domain,
+                     'active_mask': active})
+        return plan
+
+    def walk_globalmap_go(self, script_name, stream):
+        """Walk to the active hook, reread it, stage, then publish map mode."""
+        plan = self.walk_globalmap_plan(script_name)
+        moved = 0
+        for dx, dy, count in plan['runs']:
+            remaining = count
+            while remaining:
+                chunk = min(remaining, 256)
+                self.walk_run(dx, dy, chunk)
+                remaining -= chunk
+        endpoint = (self.walker.x, self.walker.y)
+        if endpoint != tuple(plan['endpoint']):
+            raise PlacedSessionWalkedRefused(
+                'world-map endpoint %d,%d != planned anchor %d,%d; no entry'
+                % (endpoint[0], endpoint[1], plan['endpoint'][0],
+                   plan['endpoint'][1]))
+        from travel import native_trigger_point
+        point = native_trigger_point(
+            self.levels, self.level, script_name, *endpoint)
+        if point['status'] != 'hit':
+            raise PlacedSessionWalkedRefused(
+                'world-map arrival point %d,%d is %s, not an active mask '
+                'pixel; no entry' % (endpoint[0], endpoint[1],
+                                     point['status']))
+        view = self._prepare_world_map_view()
+        self.world_map_mode = True
+        self.world_map_view = view
+        print('World-map hook reached: script=%s stored=%s endpoint=%d,%d '
+              'steps=%d mask=hit representative=%s; staged view published.'
+              % (script_name, plan['domain']['representative_point'],
+                 endpoint[0], endpoint[1], plan['steps'],
+                 plan['domain']['representative_point']), file=stream)
+        self.print_world_map(stream)
+        print('World map mode active: local movement, exits, travel, dialogue, '
+              'save/load and restart refuse until dismiss.', file=stream)
+        return view
+
     def print_atlas(self, stream):
         """Read-only packaged atlas: region names, separate level pins, context."""
         import sound_map
@@ -800,6 +914,9 @@ class PlacedTerminalSession(PlacedSession):
             'page': None if self.view is None else self.view['phrase_key'],
             'replies': [] if self.view is None else list(self.view['reply_keys']),
             'last_reply': self.last_reply,
+            'world_map_mode': bool(getattr(self, 'world_map_mode', False)),
+            'world_map_regions': (None if getattr(self, 'world_map_view', None)
+                                  is None else len(self.world_map_view['regions'])),
             'committed_overrides': self.committed,
             'quest_requests': self.quest_requests,
             'current_owner': self._owner_json(),
@@ -1182,6 +1299,13 @@ class PlacedTerminalSession(PlacedSession):
               'TDSC stored position is a source coordinate; no native trigger '
               'extent or radius is claimed. Coordinate-free travel remains '
               'diagnostic.', file=stream)
+        print('worldmap-go tg_exit_GM.scr walks to the exact l10_1 authored '
+              'global-map active-mask hook, rereads it, stages packaged region '
+              'names and level pins, then enters modal world-map mode. '
+              'worldmap reprints the staged view; dismiss leaves the modal and '
+              'retains the local scene/Player and paid progress. No destination '
+              'selection or dispatch is implemented. Local movement, exits, '
+              'travel, dialogue and persistence refuse while modal.', file=stream)
         print('choose <n> selects the displayed current-page choice by its 1..N '
               'ordinal (the Choices line maps it to the packaged source key); a bare '
               'reply key remains the advanced source-key interface.', file=stream)
@@ -4306,6 +4430,32 @@ class PlacedTerminalSession(PlacedSession):
             if folded == 'help':
                 self.print_help(stdout)
                 continue
+            if getattr(self, 'world_map_mode', False):
+                base = folded.split()[0] if folded else ''
+                if base not in ('worldmap', 'atlas', 'dismiss', 'inspect',
+                                'status', 'help', 'quit', 'exit'):
+                    print('Refused: world map mode is active; local movement, '
+                          'exits, travel, dialogue and persistence are '
+                          'blocked; dismiss it first.', file=stdout)
+                    continue
+            if folded == 'worldmap-go' or folded.startswith('worldmap-go '):
+                parts = command.split()
+                if len(parts) != 2:
+                    print('Refused: use worldmap-go tg_exit_GM.scr; '
+                          'state unchanged.', file=stdout)
+                    continue
+                try:
+                    self.walk_globalmap_go(parts[1], stdout)
+                except (PlacedSessionRefused, PlacedSessionWalkedRefused,
+                        OSError, KeyError, ValueError, PakError) as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                continue
+            if folded == 'worldmap':
+                try:
+                    self.print_world_map(stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                continue
             if folded == 'choose' or folded.startswith('choose '):
                 parts = command.split()
                 token = parts[1] if len(parts) == 2 else None
@@ -4917,6 +5067,12 @@ class PlacedTerminalSession(PlacedSession):
                 continue
             if folded == 'inspect':
                 self.print_inspect(stdout)
+                continue
+            if folded == 'dismiss' and getattr(self, 'world_map_mode', False):
+                self.world_map_mode = False
+                self.world_map_view = None
+                print('World map dismissed: local scene and Player retained; '
+                      'paid progress unchanged.', file=stdout)
                 continue
             if folded == 'dismiss':
                 try:

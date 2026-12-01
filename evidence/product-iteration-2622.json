@@ -1,0 +1,24 @@
+{
+  "iteration": 2622,
+  "cycle_id": "RE-C475",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2622
+  },
+  "recorded_utc": "2026-12-01T14:05:00Z",
+  "outcome": "completed",
+  "observation": "Ordinary terminal resumed paid2 at l10_1 L10_1_e_L10_5 (174,1282), walked the exact tg_exit_GM.scr trigger_3 active mask 268 steps to (2766,1906), reread mask=hit, staged 21 region names and level pins and entered modal world-map mode. Wrong token tg_exit_L10_2.scr refused at (174,1282). Inside mode, walk/save/travel refused; worldmap reprinted the staged view; dismiss retained the same Player and paid progress. A legal local step moved to (2778,1906). Paid checkpoint SHA, owner items (812x995/532x1), script owner and scalars remained unchanged. Scoped read fault at sound_map.load_region_names after the walked endpoint retained XY and paid state with mode false; identical worldmap-go retried and entered once.",
+  "artifacts": {
+    "replay/placed_terminal.py": "fd5331e1458a7efe0dc31d69adf6832d450f3a4cd0e0811a1407f9f86c2e68c7",
+    "tests/test_c475_worldmap.py": "d95a706c9c8cbd64f930ab8ae8b698b42e84abfb73a4bb0464986aaa0f43abe0",
+    "runs/iteration2622-c475/manifest.json": "558a41751a463d6ec20dd09571bac224c871f059420aad3e72685b19a503d3e4",
+    "runs/c255-acq-20261121T000948Z-13404-338000/c342-shots/c342-paid2.journey": "81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d"
+  },
+  "tests": {
+    "c475_worldmap": "1 OK4.890s",
+    "c474_c471_c472_c413": "4 OK27.691s"
+  },
+  "limits": [
+    "PORT_ONLY terminal; no destination selection/dispatch; no native/physical parity; optimization unmeasured."
+  ]
+}
