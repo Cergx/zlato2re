@@ -4895,3 +4895,129 @@ def save_l33_p333_checkpoint(path, identity, committed, owner, walker, origin,
         session_values, evaluation_digest, items_pak, sdb_pak,
         script_owners=script_owners, continuation=continuation)
     return _atomic_write(path, payload)
+
+
+P344_CLOSED_SCHEMA = 32
+P344_CLOSED_PROFILE = 'calculated-placed-closed-p344-l3-2-v1'
+P344_CLOSED_IDENTITY = {
+    'level': 'l3_2', 'target': [110, 85], 'area_key': 'L3_1', 'seed': 12345,
+}
+P344_CLOSED_ENTRY = {
+    'name': 'L3_2_e_L3_1', 'x': 24, 'y': 154, 'direction': 7,
+    'source_level': 'l3_1', 'script_name': 'tg_exit_L3_2.scr',
+    'target_level': 'L3_2',
+}
+P344_CLOSED_COMMITTED = {
+    'podstrekatel_povtor': 4.0,
+    'shantazhist_povtor': 3.0,
+    'result': 0.0,
+}
+P344_CLOSED_WALKER = {'x': 1254, 'y': 826, 'step': 12}
+P344_CLOSED_MEMBER = (
+    r'scripts\dialogs\l3_1\l3_2.p344_marvian_podstrekatel.d344.age.cs')
+
+
+def _p344_closed_member_sha(member_sha256):
+    if (not isinstance(member_sha256, str) or len(member_sha256) != 64
+            or any(ch not in '0123456789abcdef' for ch in member_sha256)):
+        raise PlacedCheckpointError(
+            'schema32 P344 member fingerprint is not a sha256')
+    return member_sha256
+
+
+def encode_p344_closed_checkpoint(identity, entry_point, committed, walker,
+                                  member_sha256, owner=None, script_owners=None,
+                                  requests=None):
+    if identity != P344_CLOSED_IDENTITY:
+        raise PlacedCheckpointError(
+            'schema32 identity is not the exact completed P344 L3_2 boundary')
+    if entry_point != P344_CLOSED_ENTRY:
+        raise PlacedCheckpointError(
+            'schema32 entry is not L3_2_e_L3_1(24,154,7)')
+    if _owner_committed_block(committed) != P344_CLOSED_COMMITTED:
+        raise PlacedCheckpointError(
+            'schema32 committed state is not the exact completed P344 map')
+    if walker != P344_CLOSED_WALKER:
+        raise PlacedCheckpointError(
+            'schema32 walker is not the reached P344 player footprint')
+    if owner or script_owners or requests:
+        raise PlacedCheckpointError(
+            'schema32 refuses fabricated populations on the owner-free route')
+    document = {
+        'schema': P344_CLOSED_SCHEMA,
+        'profile': P344_CLOSED_PROFILE,
+        'boundary': 'closed',
+        'identity': dict(P344_CLOSED_IDENTITY, target=list(P344_CLOSED_IDENTITY['target'])),
+        'entry_point': dict(P344_CLOSED_ENTRY),
+        'committed': dict(P344_CLOSED_COMMITTED),
+        'walker': dict(P344_CLOSED_WALKER),
+        'dialogue_member': P344_CLOSED_MEMBER,
+        'dialogue_sha256': _p344_closed_member_sha(member_sha256),
+        'owner': {},
+        'script_owners': {},
+        'requests': {},
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def _p344_closed_document(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity',
+                     'entry_point', 'committed', 'walker', 'dialogue_member',
+                     'dialogue_sha256', 'owner', 'script_owners', 'requests'),
+          'checkpoint')
+    if (document['schema'] != P344_CLOSED_SCHEMA
+            or document['profile'] != P344_CLOSED_PROFILE
+            or document['boundary'] != 'closed'):
+        raise PlacedCheckpointError(
+            'checkpoint is not a closed completed P344 L3_2 document')
+    if document['identity'] != P344_CLOSED_IDENTITY:
+        raise PlacedCheckpointError(
+            'schema32 identity is not the exact completed P344 L3_2 boundary')
+    if document['entry_point'] != P344_CLOSED_ENTRY:
+        raise PlacedCheckpointError(
+            'schema32 entry is not L3_2_e_L3_1(24,154,7)')
+    if _owner_committed_block(document['committed']) != P344_CLOSED_COMMITTED:
+        raise PlacedCheckpointError(
+            'schema32 committed state is not the exact completed P344 map')
+    if document['walker'] != P344_CLOSED_WALKER:
+        raise PlacedCheckpointError(
+            'schema32 walker is not the reached P344 player footprint')
+    if document['dialogue_member'] != P344_CLOSED_MEMBER:
+        raise PlacedCheckpointError(
+            'schema32 dialogue member is not the pinned P344 resource')
+    _p344_closed_member_sha(document['dialogue_sha256'])
+    if document['owner'] or document['script_owners'] or document['requests']:
+        raise PlacedCheckpointError(
+            'schema32 owner/script/request populations must be empty')
+    return document
+
+
+def read_p344_closed_identity(payload):
+    document = _p344_closed_document(payload)
+    return {'identity': dict(P344_CLOSED_IDENTITY,
+                             target=list(P344_CLOSED_IDENTITY['target'])),
+            'entry_point': dict(P344_CLOSED_ENTRY),
+            'walker': dict(P344_CLOSED_WALKER),
+            'dialogue_sha256': document['dialogue_sha256']}
+
+
+def decode_p344_closed_checkpoint(payload, member_sha256):
+    document = _p344_closed_document(payload)
+    if document['dialogue_sha256'] != _p344_closed_member_sha(member_sha256):
+        raise PlacedCheckpointError(
+            'schema32 pinned P344 member digest does not match the package')
+    return (dict(P344_CLOSED_COMMITTED),
+            dict(P344_CLOSED_IDENTITY, target=list(P344_CLOSED_IDENTITY['target'])),
+            dict(P344_CLOSED_ENTRY), dict(P344_CLOSED_WALKER))
+
+
+def save_p344_closed_checkpoint(path, identity, entry_point, committed, walker,
+                                member_sha256, owner=None, script_owners=None,
+                                requests=None):
+    path = resolve_path(path)
+    payload = encode_p344_closed_checkpoint(
+        identity, entry_point, committed, walker, member_sha256, owner,
+        script_owners, requests)
+    return _atomic_write(path, payload)

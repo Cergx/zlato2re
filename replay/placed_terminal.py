@@ -5024,6 +5024,102 @@ class PlacedTerminalSession(PlacedSession):
         self._journey_origin_start = tuple(origin['start'])
         return committed
 
+
+    def _p344_closed_member_sha(self):
+        member = placed_checkpoint.P344_CLOSED_MEMBER
+        if member not in self.scripts.by_name:
+            raise PlacedSessionRefused(
+                'schema32 requires the pinned P344 dialogue member')
+        return hashlib.sha256(self.scripts.read(member)).hexdigest()
+
+    def walk_save_p344_closed_position(self, target):
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('schema32 save requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot save while a page is open; dismiss it first')
+        entry = self.entry_point or {}
+        if (self.level.casefold() != 'l3_2'
+                or tuple(self.target) != (110, 85)
+                or entry != placed_checkpoint.P344_CLOSED_ENTRY
+                or self.walker.x != 1254 or self.walker.y != 826
+                or self.walker.blocked(self.walker.x, self.walker.y)):
+            raise PlacedSessionRefused(
+                'schema32 save requires the exact completed P344 L3_2 boundary')
+        if (self.hero_owner or self.script_owners or self.quest_requests
+                or getattr(self, 'reentry_context', None) is not None
+                or getattr(self, 'reentry_context_armed', False)):
+            raise PlacedSessionRefused(
+                'schema32 refuses owner/script/request or pending P344 context')
+        committed = dict(self.committed)
+        if committed != placed_checkpoint.P344_CLOSED_COMMITTED:
+            raise PlacedSessionRefused(
+                'schema32 committed state is not the exact completed P344 map')
+        return placed_checkpoint.save_p344_closed_checkpoint(
+            target, dict(placed_checkpoint.P344_CLOSED_IDENTITY), dict(entry),
+            committed, {'x': self.walker.x, 'y': self.walker.y,
+                        'step': getattr(self.walker, 'STEP', 12)},
+            self._p344_closed_member_sha())
+
+    def walk_load_p344_closed_position(self, path, payload=None, startup=False):
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
+        if (placed_checkpoint.document_profile(payload)
+                != placed_checkpoint.P344_CLOSED_PROFILE):
+            raise PlacedSessionRefused(
+                'checkpoint is not the completed P344 L3_2 profile')
+        if (self.level.casefold() != 'l3_2'
+                or tuple(self.target) != (110, 85)):
+            raise PlacedSessionRefused(
+                'schema32 load requires the exact completed L3_2 P344 context')
+        stored = placed_checkpoint.read_p344_closed_identity(payload)
+        committed, identity, entry, walker = (
+            placed_checkpoint.decode_p344_closed_checkpoint(
+                payload, self._p344_closed_member_sha()))
+        from scene_render import Player as _Player, load_scene
+        scene = (load_scene(self.levels, 'l3_2', self.levels, self.scripts,
+                            None) if startup else self.walk_scene)
+        prepared = _Player(scene, walker['x'], walker['y'])
+        if prepared.blocked(walker['x'], walker['y']):
+            raise PlacedSessionRefused(
+                'schema32 saved player position is blocked or outside frame')
+        self.level = 'l3_2'
+        self.target = [110, 85]
+        self.area_key = 'L3_1'
+        self.entry_point = dict(entry)
+        self.walk_mode = True
+        self.walk_scene = scene
+        self.walker = prepared
+        self.walk_start = [walker['x'], walker['y']]
+        self.hero_owner = None
+        self.committed = committed
+        self.script_owners = {}
+        self.quest_requests = []
+        self.reentry_context = None
+        self.reentry_context_armed = False
+        self.calculated_quests = None
+        self.calculated_diary = None
+        self.calculated_diary_rows = ()
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        from interaction import DialoguePresentation
+        from placed_session import DialogueDelivery
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        self.invocation_identity = {
+            'level': identity['level'], 'target': tuple(identity['target']),
+            'area_key': identity['area_key'], 'seed': identity['seed']}
+        self._journey_origin_start = (walker['x'], walker['y'])
+        return committed
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description='Foreground-free PORT_ONLY placed-dialogue line consumer.')

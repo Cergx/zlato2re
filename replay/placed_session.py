@@ -1173,6 +1173,15 @@ class PlacedSession:
                 and self.entry_point is not None
                 and self.entry_point.get('name') == 'L3_3_e_L3_1'):
             return 'l33_p333'
+        if (self.level.casefold() == 'l3_2'
+                and tuple(self.target) == (110, 85)
+                and self.entry_point is not None
+                and self.entry_point.get('name') == 'L3_2_e_L3_1'
+                and dict(self.committed) == {
+                    'podstrekatel_povtor': 4.0,
+                    'shantazhist_povtor': 3.0, 'result': 0.0}
+                and getattr(self, 'reentry_context', None) is None):
+            return 'p344_closed'
         if (self.level == 'l1_3' and tuple(self.target) == (284, 68)
                 and self.area_key == 'RL_5'):
             if self.entry_point is not None:

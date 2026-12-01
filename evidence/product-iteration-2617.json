@@ -1,0 +1,34 @@
+{
+  "iteration": 2617,
+  "cycle_id": "RE-C470",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2617
+  },
+  "recorded_utc": "2026-12-01T09:55:00Z",
+  "outcome": "completed",
+  "observation": "Schema32 strict completed P344 L3_2 profile: identity target [110,85], entry L3_2_e_L3_1(24,154,7), walker 1254,826, exact four-key map, pinned P344 member sha, absent populations/context. Producer PID 25672 saved 689 bytes SHA 4bf98d2a0fee040448ac691cf8759ee7abc42aa1cdea5560684c5260762f46cc; open-page Save refused with no file. Fresh reader PID 27124 loaded exact page-free boundary; malformed schema32 held Load refused by name retaining receiver; valid same control restored. Reverse Approach produced L3_1_e_L3_2(194,64,3) at (2334,580), Step to (2322,580), map unchanged, no dialogue, saved bytes unchanged.",
+  "artifacts": {
+    "replay/placed_checkpoint.py": "3bb75919b03226360d2591a0e2b99b12c7debf5bf7e7759fd5953d9e8b78779b",
+    "replay/placed_terminal.py": "62152819806eb63e9e45cfc6f5a50a0504ea85cc7c53439aa483c15fe8b17d02",
+    "replay/placed_session.py": "8e302ef74ca3e4f6ba18a9d6fb534bd02ad2b884f900d5d9e07a6d726d65c1bf",
+    "replay/input_play.py": "23f2d3f6eb0120631b59c412370a1b2ece306c93bf2a314fba95f790a296bccd",
+    "tests/c469_resume_child.py": "fafbe96b6bdf109f16b0c8014da35e9e115635cb609c40e61a13d8e93a77989f",
+    "tests/c470_resume_child.py": "702536b00bbe3a7d3885e9b0361bfeccade99b15f0fad25f184326d5ef62022d",
+    "tests/test_c470_resume.py": "b59708c0299158a57522766315a69701ef8b371a68c9b61876aae3420dcd25c8",
+    "runs/iteration2616-c470/closed-save.journey": "4bf98d2a0fee040448ac691cf8759ee7abc42aa1cdea5560684c5260762f46cc",
+    "runs/iteration2616-c470/producer.json": "069075d1c9baf913c14157a620e5962f2ca295b16169f3935342687988a1be38",
+    "runs/iteration2616-c470/fresh.json": "fa5eeceebc4eaf1842fd4bff631ccfa809abf4405c8f8707d429ade9c94d0c88"
+  },
+  "tests": {
+    "c470_codec_producer_resume": "3 OK183.347s",
+    "legacy_c469_codec_c467_c463": "3 OK40.009s"
+  },
+  "processes": {
+    "producer_pid": 25672,
+    "reader_pid": 27124
+  },
+  "limits": [
+    "PORT_ONLY gated production widgets; no physical/native parity; optimization unmeasured; whole project incomplete."
+  ]
+}

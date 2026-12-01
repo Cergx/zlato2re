@@ -765,6 +765,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 document_profile(payload) == POST_7651_PROFILE)
             l33_p333_resume = (
                 document_profile(payload) == L33_P333_PROFILE)
+            p344_closed_resume = (
+                document_profile(payload) == P344_CLOSED_PROFILE)
         if post_8390_resume:
             from placed_terminal import PlacedTerminalSession
             placed_session = PlacedTerminalSession(
@@ -887,6 +889,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     post_7651_resume = False
     post_audience_resume = False
     l33_p333_resume = False
+    p344_closed_resume = False
     post_8390_resume = False
     if (resume_checkpoint_path is not None
             and scene.name.casefold() == 'l1_3' and dialogue_pages
@@ -902,6 +905,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                        POST_7651_PROFILE,
                                        POST_8390_PROFILE,
                                        L33_P333_PROFILE,
+                                       P344_CLOSED_PROFILE,
                                        COMMANDER_CLOSE_PROFILE,
                                        PAID_L10_PROFILE,
                                        RETURNED_COMMANDER_PROFILE,
@@ -923,6 +927,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 POST_8390_PROFILE,
                 POST_7651_PROFILE,
                 L33_P333_PROFILE,
+                P344_CLOSED_PROFILE,
                 PAID_L10_PROFILE, RETURNED_COMMANDER_PROFILE,
                 RETURNED_JOURNEY_PROFILE, WALKER_COMPANION_PROFILE,
                 COMMANDER_CLOSE_PROFILE):
@@ -940,6 +945,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 document_profile(payload) == POST_8390_PROFILE)
             l33_p333_resume = (
                 document_profile(payload) == L33_P333_PROFILE)
+            p344_closed_resume = (
+                document_profile(payload) == P344_CLOSED_PROFILE)
 
 
     if (resume_checkpoint_path is not None
@@ -8649,6 +8656,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   and session.entry_point is not None
                   and session.entry_point.get('name') == 'L21_2_e_L10_5'):
                 size = session.walk_save_l21_2_position(path)
+            elif (session.level.casefold() == 'l3_2'
+                  and session.entry_point is not None
+                  and session.entry_point.get('name') == 'L3_2_e_L3_1'
+                  and session._checkpoint_profile() == 'p344_closed'):
+                size = session.walk_save_p344_closed_position(path)
             elif (session.level.casefold() == 'l3_3'
                   and session.entry_point is not None
                   and session.entry_point.get('name') == 'L3_3_e_L3_1'
@@ -8727,6 +8739,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                            POST_7651_PROFILE,
                                            POST_8390_PROFILE,
                                            L33_P333_PROFILE,
+                                           P344_CLOSED_PROFILE,
                                            COMMANDER_CLOSE_PROFILE,
                                            PAID_L10_PROFILE,
                                            RETURNED_COMMANDER_PROFILE,
@@ -8784,6 +8797,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     path, payload=payload)
             elif profile == L33_P333_PROFILE:
                 session.walk_load_l33_p333_position(
+                    path, payload=payload)
+            elif profile == P344_CLOSED_PROFILE:
+                session.walk_load_p344_closed_position(
                     path, payload=payload)
             else:
                 session.walk_load_journey_position(path, payload=payload)
@@ -8871,6 +8887,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                 target=(194, 64),
                                                 area_key='L3_1',
                                                 allow_tk=True)
+            elif context == 'l3_2':
+                session = PlacedTerminalSession(level='l3_2',
+                                                target=(110, 85),
+                                                area_key='L3_1',
+                                                allow_tk=True)
             else:
                 session = PlacedTerminalSession(level='l1_3', target=(284, 68),
                                                 allow_tk=True)
@@ -8890,6 +8911,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                                POST_AUDIENCE_PROFILE,
                                                POST_8390_PROFILE,
                                                L33_P333_PROFILE,
+                                               P344_CLOSED_PROFILE,
                                                COMMANDER_CLOSE_PROFILE,
                                                PAID_L10_PROFILE,
                                                RETURNED_COMMANDER_PROFILE,
@@ -8920,6 +8942,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     resume_applies = context == 'l10_1'
                 elif profile == L33_P333_PROFILE:
                     resume_applies = context == 'l3_3'
+                elif profile == P344_CLOSED_PROFILE:
+                    resume_applies = context == 'l3_2'
                 elif profile == POST_7651_PROFILE:
                     resume_applies = context == 'l10_1'
             if context == 'l10_2':
@@ -8943,6 +8967,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         'the closed L3_3 P333 journey requires its earned '
                         'schema28 checkpoint')
                 session.walk_load_l33_p333_position(
+                    journey_resume_path, payload=payload, startup=True)
+            elif context == 'l3_2':
+                if profile != P344_CLOSED_PROFILE or not resume_applies:
+                    raise PlacedSessionRefused(
+                        'the completed P344 L3_2 journey requires its earned '
+                        'schema32 checkpoint')
+                session.walk_load_p344_closed_position(
                     journey_resume_path, payload=payload, startup=True)
             elif context == 'l21_2':
                 if profile not in (PALACE_CAVE_WALK_PROFILE,
@@ -9357,6 +9388,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 details_parent if display_fit_mode else root,
                 text='Open earned L3_3 P333 journey (PORT_ONLY)',
                 command=lambda: open_journey_panel('l3_3')).pack()
+        if p344_closed_resume:
+            tkinter.Button(
+                details_parent if display_fit_mode else root,
+                text='Open completed P344 L3_2 journey (PORT_ONLY)',
+                command=lambda: open_journey_panel('l3_2')).pack()
     if scene.name.casefold() == 'l10_2':
         tkinter.Button(
             details_parent if display_fit_mode else root,
