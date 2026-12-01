@@ -4677,12 +4677,20 @@ def save_post_8390_checkpoint(path, identity, branch, committed, owner,
     return _atomic_write(path, payload)
 L33_P333_SCHEMA = 28
 L33_P333_COMPOSED_SCHEMA = 30
+L33_P333_CONTINUATION_SCHEMA = 31
 L33_P333_PROFILE = 'calculated-placed-closed-l3-3-p333-v1'
 L33_P333_COMMITTED = {'shantazhist_povtor': 3.0, 'result': 0.0}
 L33_P333_COMPOSED_COMMITTED = {
     'podstrekatel_povtor': 3.0,
     'shantazhist_povtor': 3.0,
     'result': 0.0,
+}
+L33_P333_P344_CONTINUATION = {
+    'person_id': 'L3_2.P344_Marvian_Podstrekatel',
+    'dialogue_member': r'scripts\dialogs\l3_1\l3_2.p344_marvian_podstrekatel.d344.age.cs',
+    'position': [110, 85],
+    'context': {'LastPhrase': 16871.0, 'LastAnswer': 2803.0, 'item': 1.0},
+    'armed': True,
 }
 L33_P333_WALKER = {
     'level': 'l3_3', 'target': [173, 152], 'start': [1890, 346],
@@ -4743,12 +4751,26 @@ def _l33_p333_origin_block(origin):
             'start': [2208, 576]}
 
 
-def _l33_p333_state(committed, owner, script_owners, requests):
+def _l33_p333_continuation_block(continuation):
+    if not isinstance(continuation, dict) or continuation != L33_P333_P344_CONTINUATION:
+        raise PlacedCheckpointError(
+            'schema31 continuation is not the exact earned P344 context')
+    return dict(L33_P333_P344_CONTINUATION,
+                position=list(L33_P333_P344_CONTINUATION['position']),
+                context=dict(L33_P333_P344_CONTINUATION['context']))
+
+
+def _l33_p333_state(committed, owner, script_owners, requests,
+                    continuation=None):
     block = _owner_committed_block(committed)
-    if block == L33_P333_COMMITTED:
+    if block == L33_P333_COMMITTED and continuation is None:
         schema = L33_P333_SCHEMA
+    elif block == L33_P333_COMMITTED:
+        raise PlacedCheckpointError(
+            'schema31 continuation requires the composed P333 committed map')
     elif block == L33_P333_COMPOSED_COMMITTED:
-        schema = L33_P333_COMPOSED_SCHEMA
+        schema = (L33_P333_CONTINUATION_SCHEMA if continuation is not None
+                  else L33_P333_COMPOSED_SCHEMA)
     else:
         raise PlacedCheckpointError(
             'schema28 committed state must be the exact closed P333 delta')
@@ -4761,9 +4783,9 @@ def _l33_p333_state(committed, owner, script_owners, requests):
 def encode_l33_p333_checkpoint(identity, committed, owner, walker, origin,
                                requests, resource_blobs, session_values,
                                evaluation_digest, items_pak, sdb_pak,
-                               script_owners=None):
+                               script_owners=None, continuation=None):
     committed_block, request_block, script_owners, schema = _l33_p333_state(
-        committed, owner, script_owners or {}, requests)
+        committed, owner, script_owners or {}, requests, continuation)
     document = {
         'schema': schema,
         'profile': L33_P333_PROFILE,
@@ -4779,18 +4801,24 @@ def encode_l33_p333_checkpoint(identity, committed, owner, walker, origin,
         'requests': request_block,
         'walker': _l33_p333_walker_block(walker),
     }
+    if continuation is not None:
+        document['continuation'] = _l33_p333_continuation_block(continuation)
     return json.dumps(document, sort_keys=True,
                       ensure_ascii=False).encode('utf-8')
 
 
 def _l33_p333_document(payload):
     document = _json_loads(payload)
-    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+    expected_keys = ['schema', 'profile', 'boundary', 'identity', 'origin',
                      'committed', 'session', 'evaluation_sha256',
                      'resource_sha256', 'owner', 'script_owners', 'requests',
-                     'walker'), 'checkpoint')
+                     'walker']
+    if document.get('schema') == L33_P333_CONTINUATION_SCHEMA:
+        expected_keys.append('continuation')
+    _keys(document, tuple(expected_keys), 'checkpoint')
     if (document['schema'] not in (L33_P333_SCHEMA,
-                                   L33_P333_COMPOSED_SCHEMA)
+                                   L33_P333_COMPOSED_SCHEMA,
+                                   L33_P333_CONTINUATION_SCHEMA)
             or document['profile'] != L33_P333_PROFILE
             or document['boundary'] != 'closed'):
         raise PlacedCheckpointError(
@@ -4803,7 +4831,16 @@ def _l33_p333_document(payload):
     elif committed != L33_P333_COMPOSED_COMMITTED:
         raise PlacedCheckpointError(
             'schema30 committed state must be the exact composed P333 delta')
+    if document['schema'] == L33_P333_CONTINUATION_SCHEMA:
+        _l33_p333_continuation_block(document['continuation'])
     return document
+
+
+def read_l33_p333_continuation(payload):
+    document = _l33_p333_document(payload)
+    if document['schema'] != L33_P333_CONTINUATION_SCHEMA:
+        return None
+    return _l33_p333_continuation_block(document['continuation'])
 
 
 def read_l33_p333_identity(payload):
@@ -4851,10 +4888,10 @@ def decode_l33_p333_checkpoint(payload, expected_identity, resource_blobs,
 def save_l33_p333_checkpoint(path, identity, committed, owner, walker, origin,
                              requests, resource_blobs, session_values,
                              evaluation_digest, items_pak, sdb_pak,
-                             script_owners=None):
+                             script_owners=None, continuation=None):
     path = resolve_path(path)
     payload = encode_l33_p333_checkpoint(
         identity, committed, owner, walker, origin, requests, resource_blobs,
         session_values, evaluation_digest, items_pak, sdb_pak,
-        script_owners=script_owners)
+        script_owners=script_owners, continuation=continuation)
     return _atomic_write(path, payload)

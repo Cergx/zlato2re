@@ -4933,10 +4933,16 @@ class PlacedTerminalSession(PlacedSession):
                   'seed': 12345, 'start': [2208, 576]}
         items, sdb = self._owner_paks()
         blobs = self.journey_walk_resource_blobs(identity)
+        continuation = None
+        if (getattr(self, 'reentry_context_armed', False)
+                and getattr(self, 'reentry_context', None)
+                == placed_checkpoint.L33_P333_P344_CONTINUATION['context']):
+            continuation = placed_checkpoint.L33_P333_P344_CONTINUATION
         return placed_checkpoint.save_l33_p333_checkpoint(
             target, identity, self.committed, {}, placed_checkpoint.L33_P333_WALKER,
             origin, [], blobs, self.session_values(),
-            self.owner_evaluation_digest(), items, sdb)
+            self.owner_evaluation_digest(), items, sdb,
+            continuation=continuation)
 
     def walk_load_l33_p333_position(self, path, payload=None, startup=False):
         if self.view is not None:
@@ -4964,6 +4970,13 @@ class PlacedTerminalSession(PlacedSession):
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'schema28 checkpoint refused: %s' % exc) from exc
+        continuation = placed_checkpoint.read_l33_p333_continuation(payload)
+        if continuation is None:
+            self.reentry_context = None
+            self.reentry_context_armed = False
+        else:
+            self.reentry_context = dict(continuation['context'])
+            self.reentry_context_armed = True
         from scene_render import Player as _Player, load_scene
         if startup:
             scene = load_scene(self.levels, 'l3_3', self.levels,

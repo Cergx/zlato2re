@@ -1,0 +1,28 @@
+{
+  "iteration": 2615,
+  "cycle_id": "RE-C469",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2615
+  },
+  "recorded_utc": "2026-12-01T01:05:00Z",
+  "outcome": "completed",
+  "observation": "Schema31 adds one strict pinned P344 continuation to the existing P333 codec; schema28/30 remain context-free and readable. Writer test earned L3_3 P333 checkpoint schema31 continuation exact at L3_2 P344 (110,85) with context 16871/2803/item1.0 armed. Distinct fresh child loaded entry L3_3_e_L3_1, Player(2010,1318), three-key committed map and armed context; consumed 4649, departed L3_3 to L3_1, T38 to L3_2, Go opened authored 4714/[4456]; one rendered 4456 committed exactly podstrekatel 4.0, preserved shantazhist3/result0, page-free, context exhausted, saved bytes unchanged. Held Load: malformed actor refused by name with live level/xy/context; old schema30 cleared pending context; valid schema31 restored it.",
+  "artifacts": {
+    "replay/placed_checkpoint.py": "e9c129d739e1d638faf48b9f3e86f56cc86d816544471bf2e16c421d605ffcb2",
+    "replay/placed_terminal.py": "cd2522a825e322c7f47827596557778c3c311d4028c13d7bde7589ba169ca82d",
+    "tests/test_c464_t38_roundtrip.py": "9ba8214a832b9feaacf6ae0dcfe347cb40c0874cb113651ab6294048d43b4c68",
+    "tests/c469_resume_child.py": "14fd69019a7fdeb25ba7bc4e5632b8ef411794c186027df08faf832c61c4b103",
+    "tests/test_c469_resume.py": "1db95a53eafb8ce0820196e6c3c137bb6ceda5a79c2bb580752acaede195a4f1",
+    "runs/iteration2615-c469/pending.journey": "e289dcbd8d8b75a91aeee78bb8f5582328922ac50ecad3177c5f39a7fc5b7f8e",
+    "runs/iteration2615-c469/fresh3.json": "bea2672f1a03c8e3b56ebb5761aea22f32b7f740ccfdac4fa964921e594c79f2"
+  },
+  "tests": {
+    "c464_writer": "1 OK234.830s",
+    "c469_codec_resume_held": "2 OK164.958s",
+    "c467_c463_legacy": "2 OK40.277s"
+  },
+  "limits": [
+    "PORT_ONLY gated production widgets; no physical/native parity; optimization unmeasured; whole project incomplete."
+  ]
+}
