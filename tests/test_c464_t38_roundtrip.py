@@ -179,7 +179,7 @@ class C464T38RoundTripTest(unittest.TestCase):
             self.assertEqual(session.committed.get('podstrekatel_povtor'), 3.0)
             self.assertEqual(session.committed.get('shantazhist_povtor'), 3.0)
             save_path = os.path.abspath(
-                'runs/iteration2610-c466/composed.journey')
+                'runs/iteration2615-c469/pending.journey')
             os.makedirs(os.path.dirname(save_path), exist_ok=True)
             if os.path.exists(save_path):
                 os.remove(save_path)
@@ -194,11 +194,18 @@ class C464T38RoundTripTest(unittest.TestCase):
             self.assertTrue(os.path.exists(save_path))
             import json
             payload = json.load(open(save_path, encoding='utf-8'))
-            self.assertEqual(payload['schema'], 30)
+            self.assertEqual(payload['schema'], 31)
             self.assertEqual(payload['committed'], {
                 'podstrekatel_povtor': 3.0,
                 'shantazhist_povtor': 3.0,
                 'result': 0.0})
+            self.assertEqual(payload['continuation'], {
+                'person_id': 'L3_2.P344_Marvian_Podstrekatel',
+                'dialogue_member': 'scripts\\dialogs\\l3_1\\l3_2.p344_marvian_podstrekatel.d344.age.cs',
+                'position': [110, 85],
+                'context': {'LastPhrase': 16871.0, 'LastAnswer': 2803.0,
+                            'item': 1.0},
+                'armed': True})
             seen['composed_sha'] = __import__('hashlib').sha256(
                 open(save_path, 'rb').read()).hexdigest()
 
