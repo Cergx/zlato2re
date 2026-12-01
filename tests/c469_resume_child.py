@@ -24,7 +24,7 @@ if _idle < 120000:
     raise SystemExit('operator activity latched (idle %.1fs)' % (_idle / 1000.0))
 
 CHECKPOINT, OUT, BAD, OLD30 = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-RESULT = {}
+RESULT = {'pid': os.getpid()}
 
 
 def widgets(widget):
@@ -173,6 +173,21 @@ def mainloop(root, *args, **kwargs):
                                   'armed': bool(getattr(session, 'reentry_context_armed', False))}
         assert session.view['phrase_key'] == 4714
         assert list(session.view['selectable_keys']) == [4456]
+        open_save_path = os.path.join(ROOT, 'runs', 'iteration2616-c470',
+                                      'closed-save.journey')
+        if os.path.exists(open_save_path):
+            os.remove(open_save_path)
+        entry_path = [w for w in widgets(panel)
+                      if w.winfo_class() == 'Entry'][0]
+        entry_path.delete(0, 'end')
+        entry_path.insert(0, open_save_path)
+        buttons(panel, 'Save journey')[0].invoke()
+        panel.update()
+        RESULT['open_save'] = {
+            'status': panel.journey_status.cget('text'),
+            'exists': os.path.exists(open_save_path)}
+        assert 'cannot save while a page is open' in RESULT['open_save']['status']
+        assert not RESULT['open_save']['exists']
         buttons(panel, '1.')[0].invoke()
         assert wait(panel, lambda: session.committed.get('podstrekatel_povtor') == 4.0, 120)
         panel.update()
@@ -201,7 +216,8 @@ def mainloop(root, *args, **kwargs):
             'committed': dict(session.committed),
             'page': None if session.view is None else session.view['phrase_key'],
             'context': getattr(session, 'reentry_context', None),
-            'armed': bool(getattr(session, 'reentry_context_armed', False))}
+            'armed': bool(getattr(session, 'reentry_context_armed', False)),
+            'profile': session._checkpoint_profile()}
         RESULT['document_unchanged'] = (
             hashlib.sha256(open(CHECKPOINT, 'rb').read()).hexdigest() == before)
         RESULT['result'] = 'admitted'
