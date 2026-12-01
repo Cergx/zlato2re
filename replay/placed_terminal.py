@@ -3867,16 +3867,23 @@ class PlacedTerminalSession(PlacedSession):
             or (self.level.casefold() == 'l10_5'
                 and script_name == 'tg_exit_L10_1.scr'
                 and edge.target_level == 'L10_1'))
-        if not cave_edge and self.walker.blocked(*center):
+        p344_edge = (self.level.casefold() == 'l3_2'
+                     and script_name == 'tg_exit_L3_1.scr'
+                     and edge.target_level == 'L3_1')
+        active_edge = cave_edge or p344_edge
+        if not active_edge and self.walker.blocked(*center):
             raise PlacedSessionRefused(
                 'source exit goal cell %s (stored %s) is blocked under the port '
                 'footprint; no source approach or handoff'
                 % (cell, goal['position']))
-        if cave_edge:
+        if active_edge:
             from scene_render import Player
             from travel import native_trigger_domain
             domain = native_trigger_domain(
                 self.levels, self.level, script_name)
+            if p344_edge and domain['asset_index'] != 19:
+                raise PlacedSessionRefused(
+                    'L3_2 reverse exit is not packaged trigger_19')
             active = active_trigger_anchors(
                 self.levels, self.level, script_name,
                 domain['representative_point'],
@@ -3924,6 +3931,14 @@ class PlacedTerminalSession(PlacedSession):
                        plan['endpoint'][1], plan['steps']))
                 raise error
             from travel import native_trigger_point
+            if (self.level.casefold() == 'l3_2'
+                    and script_name == 'tg_exit_L3_1.scr'
+                    and os.environ.pop(
+                        'ZLATO2RE_TEST_P344_ARRIVAL_FAULT', None) == 'once'):
+                raise PlacedSessionWalkedRefused(
+                    'P344 reverse arrival mask read refused after %d steps '
+                    'at %d,%d; no handoff'
+                    % (plan['steps'], endpoint[0], endpoint[1]))
             try:
                 point = native_trigger_point(
                     self.levels, self.level, script_name, *endpoint)
@@ -4424,7 +4439,8 @@ class PlacedTerminalSession(PlacedSession):
                                 placed_checkpoint.JOURNEY_WALK_PROFILE,
                                 placed_checkpoint.PALACE_CAVE_WALK_PROFILE,
                                 placed_checkpoint.POST_AUDIENCE_PROFILE,
-                                placed_checkpoint.L33_P333_PROFILE)
+                                placed_checkpoint.L33_P333_PROFILE,
+                                placed_checkpoint.P344_CLOSED_PROFILE)
                                 and self.walk_companion_context() is None):
                             self.walk_require_commander('load')
                     profile = placed_checkpoint.document_profile(
@@ -4469,6 +4485,11 @@ class PlacedTerminalSession(PlacedSession):
                             raise PlacedSessionRefused(
                                 'the closed L3_3 P333 profile requires --walk')
                         committed = self.walk_load_l33_p333_position(path)
+                    elif profile == placed_checkpoint.P344_CLOSED_PROFILE:
+                        if not getattr(self, 'walk_mode', False):
+                            raise PlacedSessionRefused(
+                                'the completed P344 L3_2 profile requires --walk')
+                        committed = self.walk_load_p344_closed_position(path)
                     elif profile == placed_checkpoint.POST_8390_PROFILE:
                         if not getattr(self, 'walk_mode', False):
                             raise PlacedSessionRefused(
@@ -5168,6 +5189,9 @@ def main(argv=None):
             elif profile == placed_checkpoint.L33_P333_PROFILE:
                 stored = placed_checkpoint.read_l33_p333_identity(
                     payload)['identity']
+            elif profile == placed_checkpoint.P344_CLOSED_PROFILE:
+                stored = placed_checkpoint.read_p344_closed_identity(
+                    payload)['identity']
             elif profile == placed_checkpoint.POST_8390_PROFILE:
                 stored = placed_checkpoint.read_post_8390_identity(
                     payload)['identity']
@@ -5231,6 +5255,7 @@ def main(argv=None):
                                   placed_checkpoint.POST_AUDIENCE_PROFILE,
                                   placed_checkpoint.POST_8390_PROFILE,
                                   placed_checkpoint.L33_P333_PROFILE,
+                                  placed_checkpoint.P344_CLOSED_PROFILE,
                                   placed_checkpoint.POST_7651_PROFILE,
                                   placed_checkpoint.COMMANDER_CLOSE_PROFILE))
             if walker_profile:
@@ -5246,6 +5271,9 @@ def main(argv=None):
                         args.resume_checkpoint, startup=True)
                 elif profile == placed_checkpoint.L33_P333_PROFILE:
                     session.walk_load_l33_p333_position(
+                        args.resume_checkpoint, startup=True)
+                elif profile == placed_checkpoint.P344_CLOSED_PROFILE:
+                    session.walk_load_p344_closed_position(
                         args.resume_checkpoint, startup=True)
                 elif profile == placed_checkpoint.POST_8390_PROFILE:
                     session.walk_load_post_8390_position(

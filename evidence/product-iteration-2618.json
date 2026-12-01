@@ -1,0 +1,28 @@
+{
+  "iteration": 2618,
+  "cycle_id": "RE-C471",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2618
+  },
+  "recorded_utc": "2026-12-01T11:05:00Z",
+  "outcome": "completed",
+  "observation": "Ordinary no-context `--walk --resume-checkpoint` admitted schema32 via terminal argv/load dispatch without GUI or explicit context. PID11268: page-free L3_2 entry L3_2_e_L3_1, target [110,85], walker (1254,826), exact three-key committed map, empty owners/scripts/requests. Active trigger_19 strict-interior mask planned 145 steps to endpoint (78,1390), reread mask=hit, one handoff to L3_1 entry L3_1_e_L3_2(194,64,3) at (2334,580); `walk -1 0 1` to (2322,580), map intact, no page. One-shot arrival-read fault retained l3_2 at (78,1390); same exit-go retried with steps=0 mask=hit and one handoff. Moved-first held reader: wrong member digest refused by name retaining (1242,826), valid same load restored (1254,826). Non-walk launch refused. Saved bytes SHA 4bf98d2a... unchanged before/after.",
+  "artifacts": {
+    "replay/placed_terminal.py": "f7dd7106cbfe0c25f0331863fcabe1a3158edce6b2e78d87376f439ca1d53da8",
+    "tests/test_c471_terminal.py": "9ae16fca44a5071cf4e1b7460d6124d0e54d42067a563083c40f9942cb8c3bf8",
+    "runs/iteration2618-c471/manifest.json": "6afed997cd1746dcb69b1f7881b08eda2fd8066723c47efc68f584d308d5a797",
+    "runs/iteration2616-c470/closed-save.journey": "4bf98d2a0fee040448ac691cf8759ee7abc42aa1cdea5560684c5260762f46cc"
+  },
+  "tests": {
+    "c471_terminal": "1 OK8.793s",
+    "c413_c467_regressions": "2 OK33.236s"
+  },
+  "processes": {
+    "terminal_pid": 11268
+  },
+  "limits": [
+    "Late begin disclosed: implementation preceded the durable start marker.",
+    "Terminal inspect presents historical area_key RL_5 while saved ingress is L3_1; entry/target/committed/walker exact. PORT_ONLY; no native/physical parity; optimization unmeasured."
+  ]
+}
