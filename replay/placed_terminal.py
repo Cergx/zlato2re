@@ -1172,15 +1172,16 @@ class PlacedTerminalSession(PlacedSession):
               'staged destination handoff. The source Player need not enter '
               'the mask; no movement or native event parity is claimed.',
               file=stream)
-        print('exit-go <script-name> plans to the exact stored source goal of '
-              'one outgoing transition script, walks there, refuses if the '
-              'player cell does not equal the packaged goal, and only then '
-              'invokes the staged explicit handoff. On the exact l21_2 '
-              'tg_exit_L10_5.scr cave edge it instead plans to a reachable '
-              'active mask anchor, validates the actual endpoint as a mask hit, '
-              'and then hands off. The TDSC stored position is used as a source '
-              'coordinate; no native trigger extent or radius is claimed. '
-              'Coordinate-free travel remains diagnostic.', file=stream)
+        print('exit-go <script-name> plans to a reachable strict-interior '
+              'active-mask anchor on the exact pinned l3_2 tg_exit_L3_1.scr '
+              '(trigger_19), l3_1 tg_exit_L3_3.scr (trigger_33), l3_3 '
+              'tg_exit_L3_1.scr (trigger_4), l3_1 tg_exit_L3_2.scr '
+              '(trigger_38) and l21_2 cave edges; other edges use the '
+              'packaged stored-cell goal. It walks there, rereads the actual '
+              'endpoint as a mask hit, then invokes the staged handoff. The '
+              'TDSC stored position is a source coordinate; no native trigger '
+              'extent or radius is claimed. Coordinate-free travel remains '
+              'diagnostic.', file=stream)
         print('choose <n> selects the displayed current-page choice by its 1..N '
               'ordinal (the Choices line maps it to the packaged source key); a bare '
               'reply key remains the advanced source-key interface.', file=stream)
@@ -3874,7 +3875,14 @@ class PlacedTerminalSession(PlacedSession):
         l31_l33_edge = (self.level.casefold() == 'l3_1'
                         and script_name == 'tg_exit_L3_3.scr'
                         and edge.target_level == 'L3_3')
-        active_edge = cave_edge or p344_edge or l31_l33_edge
+        l33_return = (self.level.casefold() == 'l3_3'
+                      and script_name == 'tg_exit_L3_1.scr'
+                      and edge.target_level == 'L3_1')
+        l38_edge = (self.level.casefold() == 'l3_1'
+                    and script_name == 'tg_exit_L3_2.scr'
+                    and edge.target_level == 'L3_2')
+        active_edge = (cave_edge or p344_edge or l31_l33_edge
+                       or l33_return or l38_edge)
         if not active_edge and self.walker.blocked(*center):
             raise PlacedSessionRefused(
                 'source exit goal cell %s (stored %s) is blocked under the port '
@@ -3891,6 +3899,12 @@ class PlacedTerminalSession(PlacedSession):
             if l31_l33_edge and domain['asset_index'] != 33:
                 raise PlacedSessionRefused(
                     'L3_1 onward exit is not packaged trigger_33')
+            if l33_return and domain['asset_index'] != 4:
+                raise PlacedSessionRefused(
+                    'L3_3 return exit is not packaged trigger_4')
+            if l38_edge and domain['asset_index'] != 38:
+                raise PlacedSessionRefused(
+                    'L3_1 return exit is not packaged trigger_38')
             active = active_trigger_anchors(
                 self.levels, self.level, script_name,
                 domain['representative_point'],
@@ -3952,6 +3966,14 @@ class PlacedTerminalSession(PlacedSession):
                         'ZLATO2RE_TEST_L31_ARRIVAL_FAULT', None) == 'once'):
                 raise PlacedSessionWalkedRefused(
                     'L3_1 onward arrival mask read refused after %d steps '
+                    'at %d,%d; no handoff'
+                    % (plan['steps'], endpoint[0], endpoint[1]))
+            if (self.level.casefold() == 'l3_3'
+                    and script_name == 'tg_exit_L3_1.scr'
+                    and os.environ.pop(
+                        'ZLATO2RE_TEST_L33_RETURN_FAULT', None) == 'once'):
+                raise PlacedSessionWalkedRefused(
+                    'L3_3 return arrival mask read refused after %d steps '
                     'at %d,%d; no handoff'
                     % (plan['steps'], endpoint[0], endpoint[1]))
             try:

@@ -60,6 +60,8 @@ Iteration: 2619
 - Current NEXT: **RE-C473 r1/G1/N3: test authored P382→P618 dialogue earning bow/ammunition in live Hero inventory from observed post-request context; next 2620, review by 2622. PAUSED pending operator approval. PORT_ONLY.**
 Iteration: 2620
 - Current NEXT: **RE-C474 r1/G4/N3: complete earned schema32 terminal circuit through P333, then both live-mask return legs to movable L3_2 in one session preserving progress; next 2621, review by 2623. PAUSED pending operator approval. PORT_ONLY.**
+Iteration: 2621
+- Current NEXT: **RE-C474 r1/G4/N3: full terminal circuit through P333 and both return masks accepted with fault/retry, L3_2 step and map intact; review due. PORT_ONLY.**
 - Closure record: **RE-C363 CLOSED PARTIAL at 4/10**, transition `e90e7555a55a0002f75773b47c6ecffc1cdb709ed7d71ae496c70e363c8c17ce` verified/activated; verified reporter `20261127T094330Z-dacffc57` acknowledged at parent clock `2026-11-27T09:43:03Z`. 0x1404CAE8 removes and 0x1404CD28 adds; selector-0x0e subtype1 transfers MON_1_0_1 only, not an item purchase. C363 G3 remains PARTIAL.
 - Revision record: verified r3→r4 receipt `eb4cc9eff7a1bb...`; review baseline2265, starts2263–2265 preserved (3/10), N2 final purchase interval.
 - Iteration record: **RE-C363 r3 research-only partial.** 0x1404CD28 rejects zero quantity and routes through 0x1404DBEC; 0x1404CAE8 direction remains unbound. No product change.
