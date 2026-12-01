@@ -1,0 +1,38 @@
+{
+  "iteration": 2627,
+  "cycle_id": "RE-C482",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2627
+  },
+  "recorded_utc": "2026-12-01T18:45:00Z",
+  "outcome": "partial",
+  "observation": "Read-only static trace recovered the ordinary-attack candidate chain from Client target request through Server selector2/target interaction to producer 0x1401bbcc, calculator 0x14055c58 and consumer 0x1401ccac. Confirmed: normal calculator path sets flags 0x401; base range FUN_140061e4 then FUN_1400619c rounding; factor (1-0.01*iVar5), optional 1.15, status contributions, conditional 5% ENERGY/LIFE transfers, final floor1; consumer event[2]&0x400 subtracts event[3] from receiver +0x14fc via setter 0x14019674, with a split ENERGY/LIFE branch when config/receiver+0x164 conditions hold and post-event FUN_14054ee4. RNG helper is inclusive with one LCG draw (no draw when high<=low); round helper is nearest half-away. A calculated illustration using seed12345/base range10..20 gives base12, factor0.8, rounded10, target LIFE99->89 under the simple branch. The ordinary target/action/resource row, receiver+0x164 condition, helper semantics and actual RNG state remain unbound; no runtime or product change.",
+  "artifacts": {
+    "runs/iteration2627-c482/combat_contract.json": "a26e47ba66719262d688bec1bfb0ce12350ddf9091d8520f370831ed06f9b13a",
+    "runs/iteration2627-c482/combat_trace.md": "e9a047895987855cbc0f973c963897cf9d764a22e29ef4090da4bc71211cd57a",
+    "runs/iteration2627-c482/fun_14055c58.c": "1f59eb33a34d9992cf0c7d52db485d369bdd9a6c5db2d0d869106d59ee3af439"
+  },
+  "tests": {
+    "static": "no runtime/input/product test; pinned bytes and retained evidence only"
+  },
+  "confirmed": [
+    "producer->calculator->consumer callsites and shared buffer",
+    "type2 source/target gates",
+    "RNG/rounding helper behavior",
+    "normal flags 0x401 and final floor1",
+    "consumer 0x400 LIFE branch and setter gate",
+    "target +0x14fc and +0x1500 writes"
+  ],
+  "inferred": [
+    "helper field meanings",
+    "0x1400c280/0x1400c1fc output order",
+    "FUN_1404f980 row semantics",
+    "FUN_14006288 exact inequality"
+  ],
+  "first_unbound_link": "ordinary attack target/action/resource admission selecting the calculator branch and binding actual inputs; receiver+0x164 split condition, nonlethal bound, RNG state and post-event helper semantics unresolved.",
+  "limits": [
+    "Read-only static analysis; no runtime, input, debugger, game launch, product change or native parity. PORT_ONLY.",
+    "A conditional arithmetic example is not an observed attack."
+  ]
+}
