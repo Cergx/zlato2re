@@ -1,0 +1,32 @@
+{
+  "iteration": 2620,
+  "cycle_id": "RE-C473",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2620
+  },
+  "recorded_utc": "2026-12-01T11:55:00Z",
+  "outcome": "partial",
+  "observation": "Original-game 946: after reply2036 visible page2037, GetWeapon stayed 0.0 in all before/1s/settle snapshots; Hero equipment/current owner references stayed [812,1019] with no QST_1_0_1(971), bow713 or ammo919. Port C440: ordinary P382 pages 2033->2037->274; page274 is the authored notice that a paper from Kotar is required, sole reply2043; no grant page2117 and no QST item command. C443 Kotar graph has seven QST_1_0_1 call nodes gated by LastPhrase 16546/13600/13612/10443 but transfer_hits is empty on ordinary displayed paths. Thus neither request2036 nor the notice establishes the paper prerequisite. Desktop gate was closed (idle109.5s<120s); unchanged native run not retried.",
+  "artifacts": {
+    "tests/test_c473_prerequisite.py": "00a0c8e287baca27fee91cfaefdbcec132ec2e411ccff86bcff2843083e5578b",
+    "runs/iteration2620-c473/audit.json": "c7db06f9f67293f760134e08d106f6a9bf47274e6c819351b924ee6a3436a07b"
+  },
+  "tests": {
+    "c473_prerequisite_audit": "1 OK0.012s"
+  },
+  "established": [
+    "P382 request reaches page2037",
+    "page274 is a paper notice",
+    "post-request GetWeapon=0 and no Hero QST971/bow/ammo"
+  ],
+  "unknown": [
+    "ordinary authored QST_1_0_1/GetWeapon=2 producer",
+    "P618 admission/grant branch from earned state",
+    "duplicate-grant behavior"
+  ],
+  "first_missing_link": "ordinary authored QST_1_0_1/GetWeapon=2 producer after the P382 request",
+  "limits": [
+    "No live acquisition or P618 route. Desktop gate closed; retained evidence only. PORT_ONLY; no native/physical parity."
+  ]
+}
