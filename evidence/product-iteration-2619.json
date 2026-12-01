@@ -1,0 +1,28 @@
+{
+  "iteration": 2619,
+  "cycle_id": "RE-C472",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2619
+  },
+  "recorded_utc": "2026-12-01T11:35:00Z",
+  "outcome": "completed",
+  "observation": "One ordinary terminal PID6308 resumed unchanged schema32, completed C471 reverse leg and step to (2322,580), then exit-go tg_exit_L3_3.scr used pinned trigger_33 active mask: 142 steps to (3042,1564), mask hit, one handoff to L3_3_e_L3_1(157,38,5), staged walker (1890,346). go P333 reached (2010,1318); open produced authored page4648 [4649,4650]; choose 1 selected 4649 once, closed page with last_reply=4649, exactly one set-tribes-relation command_id50331650, and unchanged three-key map. One-shot L3_1 arrival fault retained (3042,1564) and map; same exit-go retried steps=0 mask=hit and one handoff; repeat again page4648/4649 once. Input SHA unchanged.",
+  "artifacts": {
+    "replay/placed_terminal.py": "b4c6143fb7fb7044793ca12d4807dbb4eb180a3fba80e2fe62435b0cd57d3b09",
+    "tests/test_c472_terminal.py": "030448099a951a0ef8def1bae623d859dc6867c64e2b5d5bb41bd7754b1b90bf",
+    "runs/iteration2619-c472/manifest.json": "dcb39061862c7dcef15514293aa4ea7a60dbc5fe7506df0f970f81b12cacf9c9",
+    "runs/iteration2616-c470/closed-save.journey": "4bf98d2a0fee040448ac691cf8759ee7abc42aa1cdea5560684c5260762f46cc"
+  },
+  "tests": {
+    "c472_terminal": "1 OK7.070s",
+    "c471_c413": "2 passed within 12.360s combined",
+    "c467_gui": "2 gate skips (idle25.1s/75.7s), not green"
+  },
+  "processes": {
+    "terminal_pid": 6308
+  },
+  "limits": [
+    "C467 GUI regression gate-skipped twice, not green. Terminal inspect presents historical area_key RL_5 while saved ingress is L3_1. PORT_ONLY; no native/physical parity; optimization unmeasured."
+  ]
+}
