@@ -1,0 +1,21 @@
+{
+  "iteration": 2626,
+  "cycle_id": "RE-C480",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2626
+  },
+  "recorded_utc": "2026-12-01T16:35:00Z",
+  "outcome": "partial",
+  "observation": "Paid2 single-player l10_1 scene (walker 174,1282; scene 2880x2160) has no tg_exit_RL_24.scr trigger row. The single SEF transitions bind L10_1_T3_GM to tg_exit_GM.scr; only the archived multiplayer l10_1 SEF binds L10_1_T3_GM to tg_exit_RL_24.scr. The only script copies of tg_exit_rl_24.scr are under levels\\multiplayer (no scripts.pak copy). The multiplayer mask trigger_3 is active (84200 pixels) and has 596 lattice anchors with a read-only 268-step route from paid2, but that is the archived copy, not a live single-scene trigger. RL_24.lvl is present; the single RL_24 SEF has no RL_24_e_L10_1 entry, while the multiplayer RL_24 SEF has it at 11 72 RIGHT. The loadarea graph names the edge, but the live scene cannot bind it.",
+  "artifacts": {
+    "runs/iteration2626-c480/rl24_diagnostic.json": "42d488dbfb52448c5f1d131f7d54fb32935de38d792b5acc372d260d055773f9"
+  },
+  "tests": {
+    "diagnostic": "read-only; no product route/test changed"
+  },
+  "first_unsupported_link": "live single-player l10_1 trigger binding for tg_exit_RL_24.scr; the active row/script exist only in the archived multiplayer SEF/script pair.",
+  "limits": [
+    "PORT_ONLY read-only source/package diagnostic; no product admission, forced placement, RL_40/L41/Diary/P55, or native/desktop parity."
+  ]
+}
