@@ -1,0 +1,37 @@
+{
+  "iteration": 2628,
+  "cycle_id": "RE-C484",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2628
+  },
+  "recorded_utc": "2026-12-01T19:04:00Z",
+  "outcome": "partial",
+  "observation": "Static/retained trace joined Client 0x120c80a4/0x120c7358 → host 0x40fee4/0x415e88/0x4167fb → Server selector2 0x140294a0. Client kind2 target input is live owner+0x418/0x6f0/interface; host entry index selects Server1CF4 source while target is signed16 wire. Selector2 gates occupied source/target, target+0x150==0, type2 LIFE>0, source gate; world+0x605c zero path queues action0x11 through 0x14017aa4/0x1401d598 (dialogue/interaction), nonzero service branch unresolved. 0x1401d690 sets source+0x2660; cue producer 0x1401bbcc requires animation-frame equality and source+0x5f4 selectors; calculator 0x14055c58 uses receiver+0x50 mask and source+0x109c/DAT_14088df8 row. No static value selects the zero/nonzero branch, source row, action ID or calculator branch; synthetic 941 transport is not ordinary admission. No runtime/input/product change.",
+  "artifacts": {
+    "runs/iteration2628-c484/admission_trace.json": "6b08874bf3ed3acece0d117683e95709dbc9772b82020fa8a332618c0bb9c204",
+    "runs/iteration2628-c484/admission_trace.md": "c13459b640982c0ea7027722b7caf049c5cc9d92b044eb01e5896f51a11fe578"
+  },
+  "tests": {
+    "static": "no runtime/product test; retained evidence and pinned bytes only"
+  },
+  "confirmed": [
+    "Client→host→selector2 call path",
+    "host source-index/target-wire distinction",
+    "selector2 type2 gates",
+    "zero-mode action0x11 dialogue path",
+    "writer source+0x2660",
+    "cue-producer/calculator selectors"
+  ],
+  "undecidable": [
+    "ordinary attack zero vs nonzero world+0x605c branch",
+    "live source+0x109c/action/resource row",
+    "action ID/selector and calculator mask",
+    "legal target identity and nonlethal bound"
+  ],
+  "first_unbound_link": "ordinary attack branch selection between zero-mode action0x11 interaction and nonzero service/damage branch, plus the live source row/calculator mask; no static target/action selects it.",
+  "smallest_live_observation": "One ordinary left-click target action on retained disposable slot1/RL_5 with a legal non-self target; record host source/target, world+0x605c, source+0x2660, queued action, source+0x109c row, calculator mask/event, target LIFE before/after.",
+  "limits": [
+    "Read-only static/retained evidence; no runtime, input, debugger, product change or native parity. PORT_ONLY. No ordinary admission, action row, event or LIFE delta observed."
+  ]
+}
