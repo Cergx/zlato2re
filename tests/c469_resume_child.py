@@ -181,6 +181,27 @@ def mainloop(root, *args, **kwargs):
                             'committed': dict(session.committed),
                             'context': getattr(session, 'reentry_context', None),
                             'armed': bool(getattr(session, 'reentry_context_armed', False))}
+        save_path = os.path.join(ROOT, 'runs', 'iteration2616-c470',
+                                 'closed-save.journey')
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        if os.path.exists(save_path):
+            os.remove(save_path)
+        entry_path = [w for w in widgets(panel)
+                      if w.winfo_class() == 'Entry'][0]
+        entry_path.delete(0, 'end')
+        entry_path.insert(0, save_path)
+        buttons(panel, 'Save journey')[0].invoke()
+        panel.update()
+        RESULT['closed_save'] = {
+            'status': panel.journey_status.cget('text'),
+            'exists': os.path.exists(save_path),
+            'level': session.level,
+            'xy': [session.walker.x, session.walker.y],
+            'entry': dict(session.entry_point),
+            'committed': dict(session.committed),
+            'page': None if session.view is None else session.view['phrase_key'],
+            'context': getattr(session, 'reentry_context', None),
+            'armed': bool(getattr(session, 'reentry_context_armed', False))}
         RESULT['document_unchanged'] = (
             hashlib.sha256(open(CHECKPOINT, 'rb').read()).hexdigest() == before)
         RESULT['result'] = 'admitted'
