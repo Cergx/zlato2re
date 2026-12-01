@@ -1,0 +1,28 @@
+{
+  "iteration": 2623,
+  "cycle_id": "RE-C476",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2623
+  },
+  "recorded_utc": "2026-12-01T15:43:00Z",
+  "outcome": "partial",
+  "observation": "Bounded packaged-source check found no ordinarily reachable authored StageEnable(never,never_7) producer. scripts.pak contains exactly six .cs members with never_7. Parsed enable commands show P251 node846 StageEnable(never,never_8) and node851 StageComplete(never,never_7); the only never_7 enables are in l11_2/l11_1_1, outside the retained paid closure. A StorylineQuestEnable(never) root producer exists only in l43_1, also outside. Reachable never writers are never_8/l10_2_1, never_11/l10_2_1, never_11/l41 and never_12/l41. No code was changed and the known empty-Diary P251 route was not rerun.",
+  "artifacts": {
+    "runs/iteration2623-c476/bounded_writer_check.json": "bca0d7da2c46bb2da50494b96345627fabdda1d39d81bafe841a5ed2865ce93a"
+  },
+  "tests": {
+    "packaged_source_check": "source-only; no route rerun"
+  },
+  "first_missing_link": "reachable admission/enable of root48 child55 (never_7) on the paid closure; P251 only completes child55 and enables child56.",
+  "candidates": {
+    "P253_never_11": [
+      "scripts\\dialogs\\scen1\\l10_2_1.p253_kings_guard1.d253.age.cs",
+      "scripts\\dialogs\\multic\\l10_2_1.p253_kings_guard1.d253.age.cs"
+    ],
+    "L41_P262_never_12": "scripts\\dialogs\\scen1\\l41.p262_gertranger.d262.age.cs"
+  },
+  "limits": [
+    "PORT_ONLY packaged-source census; no native execution, Diary row synthesis, native parity or optimization measurement."
+  ]
+}
