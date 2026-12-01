@@ -54,6 +54,8 @@ Iteration: 2616
 - Current NEXT: **RE-C470 r1/G5/N3: completed L3_2 boundary bound page-free (1254,826) with four-key map; ordinary Save refused under generic L1_2 writer, no file; implement bounded writer/reader next. PORT_ONLY.**
 Iteration: 2617
 - Current NEXT: **RE-C471 r1/G4/N3: continue earned graphical schema32 save in foreground-free walking terminal via exact live-mask exit-go to L3_1 without replaying dialogue; next 2618, review by 2620. PAUSED pending operator approval. PORT_ONLY.**
+Iteration: 2618
+- Current NEXT: **RE-C471 r1/G4/N3: terminal schema32 admission, trigger_19 live-mask exit-go fault/retry, L3_1 arrival and step accepted with all three variables and bytes intact; review due. PORT_ONLY.**
 - Closure record: **RE-C363 CLOSED PARTIAL at 4/10**, transition `e90e7555a55a0002f75773b47c6ecffc1cdb709ed7d71ae496c70e363c8c17ce` verified/activated; verified reporter `20261127T094330Z-dacffc57` acknowledged at parent clock `2026-11-27T09:43:03Z`. 0x1404CAE8 removes and 0x1404CD28 adds; selector-0x0e subtype1 transfers MON_1_0_1 only, not an item purchase. C363 G3 remains PARTIAL.
 - Revision record: verified r3→r4 receipt `eb4cc9eff7a1bb...`; review baseline2265, starts2263–2265 preserved (3/10), N2 final purchase interval.
 - Iteration record: **RE-C363 r3 research-only partial.** 0x1404CD28 rejects zero quantity and routes through 0x1404DBEC; 0x1404CAE8 direction remains unbound. No product change.
