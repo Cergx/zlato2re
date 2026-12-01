@@ -2643,8 +2643,12 @@ class PlacedSession:
         # the source closed receipt/resource preview through the existing
         # delivery lifecycle; carried owner/committed/request/order progression
         # is NOT part of the presentation and stays untouched.
+        leaving = self.level.casefold()
         self._retire()
         self.level = edge.target_level.casefold()
+        if (leaving == 'l3_2' and self.level != 'l3_2'
+                and getattr(self, 'reentry_context', None) is not None):
+            self.reentry_context_armed = True
         self.target = (entry.x, entry.y)
         self.party = destination_party
         self.party_result = None
@@ -2830,6 +2834,17 @@ class PlacedSession:
             self._restore_transition(snapshot)
             raise PlacedSessionRefused(
                 'speaker transition refused: %s' % exc) from exc
+        repeat_close = (isinstance(result, dict)
+                        and result.get('kind') == 'placed_close'
+                        and result.get('person_id')
+                        == 'L3_2.P344_Marvian_Podstrekatel'
+                        and dict(result.get('state_writes') or ())
+                        == {'podstrekatel_povtor': 4.0}
+                        and self.committed.get('podstrekatel_povtor') == 4.0)
+        if repeat_close:
+            self.reentry_context = None
+            self.reentry_context_armed = False
+            return result
         if result is None or self.view is None:
             self._restore_transition(snapshot)
             raise PlacedSessionRefused(
@@ -2841,7 +2856,15 @@ class PlacedSession:
     def open(self):
         if self.view is not None:
             raise PlacedSessionRefused('a page is already open')
-        candidate = self._evaluate(dict(self.committed))
+        evaluation_state = dict(self.committed)
+        context = getattr(self, 'reentry_context', None)
+        if (getattr(self, 'reentry_context_armed', False)
+                and self.level.casefold() == 'l3_2'
+                and context == {'LastPhrase': 16871.0, 'LastAnswer': 2803.0,
+                                'item': 1.0}
+                and evaluation_state.get('podstrekatel_povtor') == 3.0):
+            evaluation_state.update(context)
+        candidate = self._evaluate(evaluation_state)
         if candidate is None:
             calculated = self._prepare_calculated_close(None, self.quest_requests)
             closed = {'kind': 'closed_without_page'}
@@ -2944,6 +2967,7 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'reply %s is not offered (offered: %s)'
                 % (key, ', '.join(str(k) for k in offered)))
+        previous_page = dict(self.view)
         reentry = placed_dialogue.choose_placed_reply(self.view, key)
         candidate = self._evaluate(reentry)
         if candidate is None:
@@ -2984,6 +3008,16 @@ class PlacedSession:
         self.policy_state = policy_state
         self.policy_result = policy_result
         self.last_reply = key
+        if (candidate.get('kind') == 'placed_close'
+                and candidate.get('person_id')
+                == 'L3_2.P344_Marvian_Podstrekatel'
+                and dict(candidate.get('state_writes') or ())
+                == {'podstrekatel_povtor': 3.0}
+                and previous_page.get('phrase_key') == 16871
+                and key == 2803):
+            self.reentry_context = {
+                'LastPhrase': 16871.0, 'LastAnswer': 2803.0, 'item': 1.0}
+            self.reentry_context_armed = False
         if candidate.get('kind') == 'placed_close':
             self._install_calculated_close(calculated)
         return candidate

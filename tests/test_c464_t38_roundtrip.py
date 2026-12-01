@@ -224,6 +224,83 @@ class C464T38RoundTripTest(unittest.TestCase):
                 1)
             seen['final_committed'] = dict(session.committed)
 
+            combo = find(panel, 'TCombobox',
+                         lambda w: any('tg_exit_L3_1.scr' in str(v)
+                                       for v in w.cget('values')))
+            pick(combo, 'tg_exit_L3_1.scr')
+            find(panel, 'Button',
+                 lambda w: w.cget('text') == 'Take selected exit').invoke()
+            panel.update()
+            self.assertIn('use Approach', panel.journey_status.cget('text'))
+            find(panel, 'Button',
+                 lambda w: 'Approach selected exit'
+                 in w.cget('text')).invoke()
+            deadline = time.time() + 240
+            while time.time() < deadline:
+                panel.update()
+                if session.level == 'l3_1':
+                    break
+                time.sleep(0.2)
+            self.assertEqual(session.level, 'l3_1')
+
+            combo = find(panel, 'TCombobox',
+                         lambda w: any('tg_exit_L3_2.scr' in str(v)
+                                       for v in w.cget('values')))
+            pick(combo, 'tg_exit_L3_2.scr')
+            find(panel, 'Button',
+                 lambda w: 'Approach selected exit'
+                 in w.cget('text')).invoke()
+            deadline = time.time() + 240
+            while time.time() < deadline:
+                panel.update()
+                if session.level == 'l3_2':
+                    break
+                time.sleep(0.2)
+            self.assertEqual(session.level, 'l3_2')
+            actor = find(panel, 'TCombobox',
+                         lambda w: any('P344_Marvian_Podstrekatel' in str(v)
+                                       for v in w.cget('values')))
+            pick(actor, 'P344_Marvian_Podstrekatel')
+            find(panel, 'Button',
+                 lambda w: 'Go to selected actor' in w.cget('text')).invoke()
+            deadline = time.time() + 120
+            while time.time() < deadline:
+                panel.update()
+                if session.walker.x // 32 == 110 and session.walker.y // 32 == 85:
+                    break
+                time.sleep(0.2)
+            find(panel, 'Button',
+                 lambda w: 'Open / nearest speaker'
+                 in w.cget('text')).invoke()
+            deadline = time.time() + 120
+            while time.time() < deadline:
+                panel.update()
+                if (session.committed.get('podstrekatel_povtor') == 4.0
+                        or session.view is not None):
+                    break
+                time.sleep(0.2)
+            if session.view is not None:
+                seen['repeat_page'] = session.view['phrase_key']
+                self.assertEqual(session.view['phrase_key'], 4714)
+                self.assertEqual(list(session.view['selectable_keys']), [4456])
+                buttons = [w for w in widgets(panel)
+                           if w.winfo_class() == 'Button'
+                           and w.cget('text').startswith('1.')]
+                buttons[0].invoke()
+                deadline = time.time() + 120
+                while time.time() < deadline:
+                    panel.update()
+                    if session.committed.get('podstrekatel_povtor') == 4.0:
+                        break
+                    time.sleep(0.2)
+            self.assertEqual(session.committed.get('podstrekatel_povtor'), 4.0,
+                             panel.journey_status.cget('text'))
+            self.assertEqual(session.committed.get('shantazhist_povtor'), 3.0)
+            self.assertEqual(session.committed.get('result'), 0.0)
+            self.assertEqual(session.last_reply, 4456)
+            self.assertIsNone(session.view, 'repeat close must stay page-free')
+            seen['repeat_committed'] = dict(session.committed)
+
         run_viewer(self, ['--play', 'l3_1'], actions)
 
 

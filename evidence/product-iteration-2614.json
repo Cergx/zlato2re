@@ -1,0 +1,23 @@
+{
+  "iteration": 2614,
+  "cycle_id": "RE-C468",
+  "revision": 2,
+  "state_integrity": {
+    "recorded_at_iteration": 2614
+  },
+  "recorded_utc": "2026-12-01T03:35:00Z",
+  "outcome": "completed",
+  "observation": "Session-local binding: first P344 close captured exact context on the shared receiver; travel out of l3_2 armed it; open applied it only at l3_2 with committed podstrekatel=3.0. After the live T38 return, the second P344 open produced the authored repeat page 4714/[4456] (not a no-page close). Consuming rendered 4456 once committed exactly podstrekatel_povtor 4.0, preserved shantazhist_povtor=3.0 and result=0.0, left no page, and last_reply=4456; no second 2803 invocation. C464 joined 1 + C467 regression 1 = 2 OK252.946s.",
+  "artifacts": {
+    "replay/placed_session.py": "775e6bd3dd059250c0b77725827566b0ecd6f57da024f72f6c164e975bc31069",
+    "tests/test_c464_t38_roundtrip.py": "83e8f46a1fb07873398e214718d0c7025437552ba2202664147659760bf7ef0f"
+  },
+  "tests": {
+    "c464_c468_joined_and_c467": "2 OK252.946s",
+    "repeat_page": 4714,
+    "repeat_reply": 4456
+  },
+  "limits": [
+    "PORT_ONLY gated production widgets; no physical/native parity; optimization unmeasured; whole project incomplete."
+  ]
+}
