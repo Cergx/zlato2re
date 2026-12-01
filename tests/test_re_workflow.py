@@ -143,6 +143,15 @@ class TestCycleWorkflow(unittest.TestCase):
         self.assertEqual(w.activate(self.root, 'receipt.json')['decision'], 'already_activated')
         self.assertIsNotNone(w.read_status(self.root)['reporting'])
 
+    def test_administrative_no_reporter_receipt_activates_without_pending_result(self):
+        r = self.transition()
+        r['reporter_required'] = False
+        self.put('receipt.json', json.dumps(r))
+        self.assertEqual(w.activate(self.root, 'receipt.json')['decision'], 'activated')
+        self.assertIsNone(w.read_status(self.root)['reporting'])
+        self.assertEqual(w.status(self.root)['decision'], 'execute')
+        self.assertEqual(w.begin(self.root, 948)['decision'], 'start_recorded')
+
     def test_incomplete_reporting_is_retained_and_ack_retry_does_not_reopen_it(self):
         self.transition(); w.activate(self.root, 'receipt.json')
         # A pending record created before timestamp enforcement has no requirement flag.

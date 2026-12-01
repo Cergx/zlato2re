@@ -375,14 +375,24 @@ def activate(root, receipt_path):
     expected = r['closed_cycle'] or r['transition_id']
     if w['review']['cycle_id'] != expected:
         raise WorkflowError('wrong pending review for receipt')
+    # Administrative handoffs may explicitly declare that no Russian report is
+    # owed (zero starts, no outcome). Honor that disposition instead of queuing
+    # a fabricated cycle_result. Older receipts omit the field and retain the
+    # historical reporter-required behavior.
+    if r.get('reporter_required', True):
+        reporting = {'status': 'pending', 'cycle_id': expected,
+                     'kind': 'cycle_result' if r['closed_cycle'] else 'bootstrap_status',
+                     'agent_id': None, 'input_receipt': receipt_path,
+                     'recorded_utc_required': True}
+        decision = 'activated_reporting_pending'
+    else:
+        reporting = None
+        decision = 'activated'
     w.update(active_cycle=r['next_cycle'], review=None,
              last_transition={'id': r['transition_id'], 'receipt': receipt_path},
-             reporting={'status': 'pending', 'cycle_id': expected,
-                        'kind': 'cycle_result' if r['closed_cycle'] else 'bootstrap_status',
-                        'agent_id': None, 'input_receipt': receipt_path,
-                        'recorded_utc_required': True})
+             reporting=reporting)
     write_status(root, w)
-    return {'decision': 'activated_reporting_pending', 'active_cycle': w['active_cycle'], 'reporting': w['reporting']}
+    return {'decision': decision, 'active_cycle': w['active_cycle'], 'reporting': w['reporting']}
 
 
 def reported(root, cycle):

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C485",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "Closed the reporting-only C485 handoff after C484 reporting completed. Zero authorized or counted starts, zero canonical reports, and no iteration range, budget transfer or substantive result. The operator excludes a C485 reporter. C486 is separately authorized to analyze the retained slot0/L1_3 capture.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 2628,
+  "review_baseline": 2628,
+  "review_budget": 1,
+  "execution_status": "paused",
+  "authorized_starts": 0,
+  "iteration_range": null,
+  "counted_iterations": 0,
+  "cycle_hard_max": 10,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "outcomes": {"completed": [], "partial": [], "failed": [], "interrupted": [], "research-only": []},
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "review_path": "reviews/review-RE-C485.md",
+  "authorization_path": "runs/20261201T200846.185495Z-native-kotar-attack/strategist-c485-to-analysis.md",
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C485/task-plan-r1.md",
+      "sha256": "5edc5f5d071ba698eed22d71d722c84998b393e73b94f30e35b880b7a39cc973"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C485/iteration-reports.md",
+      "sha256": "6f48aa977e636aecbf39dda4525f2a3ce4ede29c285d5737ca24fe9d31f6b3a7"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C486",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "bounded read-only retained Kotar attack analysis",
+    "baseline_iteration": 2628,
+    "review_baseline": 2628,
+    "N": 1,
+    "authorized_starts": 1,
+    "next_iteration": 2629,
+    "review_by_iteration": 2629
+  }
+}

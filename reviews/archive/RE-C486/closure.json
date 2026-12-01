@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C486",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Reconciled the retained slot0/L1_3 Kotar hit at state and static-layout level: source key 22 targeted key 2; event [22,2,1089,5,0] coincided with LIFE 92→87. Actual request-to-producer dispatch, calculator execution, 0x40 origin, independent damage inputs and consumer split branch remain unbound. No gameplay added, new native admission or parity.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "static_deliverable_met": true,
+  "project_complete": false,
+  "baseline_iteration": 2628,
+  "review_baseline": 2628,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "iteration_range": [2629, 2629],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "cycle_started_iteration_ids": [2629],
+  "final_interval_iteration_ids": [2629],
+  "outcomes": {
+    "completed": [],
+    "partial": [2629],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2629,
+      "iteration_id": "Iteration2629",
+      "outcome": "partial",
+      "body_sha256": "84dd5128a9a790e906de5b257a0735aad398f2d0ae29025943c21c76d8a59be7"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "review_path": "reviews/review-RE-C486.md",
+  "reporter_inputs_path": "reviews/archive/RE-C486/reporter-inputs.json",
+  "reporter_required": true,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C486/task-plan-r1.md",
+      "sha256": "500c45da7fb9f21ba8d09f4f926a59dc4c854d5926d9b11d736c2ed0af380de5"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C486/iteration-reports.md",
+      "sha256": "0b4503788ee1802f4ac97147925e0481a7d7ad56263ac1677d6a877f06351b41"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C487",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "paused administrative handoff",
+    "baseline_iteration": 2629,
+    "review_baseline": 2629,
+    "N": 1,
+    "execution_status": "paused",
+    "authorized_starts": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "reporter_required": false
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C485-to-RE-C486",
+  "closed_cycle": "RE-C485",
+  "next_cycle": "RE-C486",
+  "preimage_observed_utc": "2026-12-01T20:20:40.224909+00:00",
+  "workflow_observation_before_close": {
+    "cycle_id": "RE-C485",
+    "revision": 1,
+    "N": 1,
+    "review_baseline": 2628,
+    "cycle_hard_max": 10,
+    "counted_iterations": 0,
+    "iteration_ids": [],
+    "starts_since_review": 0,
+    "remaining_in_cycle": 10,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 2629,
+    "review": null
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "5edc5f5d071ba698eed22d71d722c84998b393e73b94f30e35b880b7a39cc973",
+    "AUTONOMOUS_RE_REPORTS.md": "6f48aa977e636aecbf39dda4525f2a3ce4ede29c285d5737ca24fe9d31f6b3a7",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "5c3a607db53a7465cbf70bebdd4f97622da7d7fcd6d0f562d14e4e058afbc504",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "3888205fb2fb1d7c912a082e995633ecf41a5829c50a963356543f58fae49fb4",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "2a5028cef1b6f85e8af56a7c06036b3b3b9d8a01f63572fcbb5c3d8223bf04a2"
+  },
+  "status_sha256": "ebb30228149bd532432d9478d6b0c030e5d5fad93be5584f2d3486de4804392a",
+  "state_sha256": "f23edcc25c87191a422507df8f9f13d5e5918c15007852efb8067c1b78715acd",
+  "history_preimage_length": 1930018,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C485/task-plan-r1.md",
+    "reviews/archive/RE-C485/iteration-reports.md"
+  ],
+  "prior_reporting_complete": "RE-C484",
+  "authorization_path": "runs/20261201T200846.185495Z-native-kotar-attack/strategist-c485-to-analysis.md",
+  "authorization_sha256": "9ca3208e585951490d1dfc12237aae8eab3cb71fef9e86a38d7eb12ea3f2d459",
+  "activation_performed": false,
+  "reporter_required": false,
+  "reporter_dispatched": false
+}

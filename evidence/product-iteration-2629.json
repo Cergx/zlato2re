@@ -1,0 +1,49 @@
+{
+  "iteration": 2629,
+  "cycle_id": "RE-C486",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2629
+  },
+  "recorded_utc": "2026-12-01T20:42:00Z",
+  "outcome": "partial",
+  "observation": "Same-instance slot0/L1_3 hit: Client owner+0x424=[2,2,0,0], target id2; world+0x605c=1; source actor key22 (not key1) has row_109c=44 and target_key=2; target actor key2 event [22,2,1089,5,0], LIFE 92->87, ENERGY782, gate0. The event layout matches producer 0x1401bbcc -> calculator 0x14055c58 -> consumer 0x1401ccac; 0x441=0x400|0x40|0x1. 0x40 is preserved by calculator from source+0xf54 mode, no-row default/normalization; consumer does not create it. The observed delta equals simple consumer current-5, but source+0xf54, resolved row/branch, RNG and receiver+0x164 are not sampled, so the actual branch/prediction is not bound. No new game, input, debugger, product or parity claim.",
+  "artifacts": {
+    "runs\\iteration2629-c486\\analysis.json": "351e185853104f89a59af6d32ee89ebd394cdd30786926f2b4b0b4c65537d05d",
+    "runs\\iteration2629-c486\\analysis.md": "ba3d6857f228e8ac4655e99343b2752cb15a47fb35309a4ecaff33825cbc3386",
+    "runs\\20261201T200846.185495Z-native-kotar-attack\\samples.jsonl": "1228628ca9a319f4c309798a22582ea594ac6117d5229c74928295c8d884e799",
+    "runs\\20261201T200846.185495Z-native-kotar-attack\\markers.jsonl": "54b8c9149162fda397268f8aea1369916ebf533ae12bd66f3c8b509c90b95c58",
+    "runs\\20261201T200846.185495Z-native-kotar-attack\\analysis.json": "832bbb52b6689ece2a5401789b052b40ac30b6cc4f1721faa3e251dcd7249ed2",
+    "runs\\20261201T200846.185495Z-native-kotar-attack\\report.md": "abd18ef2949c16e0513d045a93bc74d19c2198f9bd04885bd176e2b665fb9a7d",
+    "runs\\20261201T200846.185495Z-native-kotar-attack\\frames\\life-change-1796155938641.png": "01fbe82de1ea573d99f158ed9ef078320757a3d51b5353e2d775436074036f1e",
+    "runs\\iteration2627-c482\\combat_contract.json": "a26e47ba66719262d688bec1bfb0ce12350ddf9091d8520f370831ed06f9b13a",
+    "runs\\iteration2627-c482\\fun_14055c58.c": "1f59eb33a34d9992cf0c7d52db485d369bdd9a6c5db2d0d869106d59ee3af439",
+    "runs\\iteration2628-c484\\admission_trace.json": "6b08874bf3ed3acece0d117683e95709dbc9772b82020fa8a332618c0bb9c204",
+    "runs\\iteration813-attack-trigger\\attack-producer-refs.log": "32187d8f6d50ce61bb559e4451f4f69a057cf2e5822694a16cdca327a90262a2",
+    "runs\\iteration813-attack-trigger\\target-action.log": "0d2323d83d5e8fa4fe222193728197d3c78e2e4ae78ade37b6099e38f358def4",
+    "runs/iteration2629-c486/verification.json": "2d2477376422045ac57ec17dabcc6b96e05ff0a101c87dbd5486ac78f05e9e67"
+  },
+  "tests": {
+    "static": "read retained capture and C482/C484/813 decompiles only; no runtime/input/product test",
+    "static_assertions": "runs/iteration2629-c486/verification.json: 17/17 PASS on capture rows and retained decompile/log text"
+  },
+  "confirmed": [
+    "event layout [source,target,flags,magnitude,aux] and observed [22,2,0x441,5,0]",
+    "source22+0x2660=2 at event; target2 event copied to +0x69c",
+    "consumer 0x400 LIFE branch with event[3]=5 matches 92->87 in simple branch",
+    "calculator local_8ec OR 0x401 preserves preexisting 0x40; consumer does not create 0x40",
+    "0x1401d598 writes source+0xf54=0x40 when FUN_1402b518 returns1 and writes source+0x2660 target"
+  ],
+  "inferred": [
+    "event is output of producer/calculator path at state/layout level, not PC traced",
+    "0x40 came from source mode, no-row default, or pre-assignment normalization; specific origin unknown",
+    "target delta is consistent with simple consumer branch; split branch not excluded"
+  ],
+  "first_unbound_link": "source22+0xf54 mode origin and calculator selected row/branch/RNG: capture gives row index44 but not resolved row, mask, branch, helper values or RNG; receiver+0x164 split condition also unsampled",
+  "smallest_live_observation": "One same-instance calculator-entry/return record with source22/target2, source+0xf54, source+0x109c resolved row, local_cfc, selected low/high branch, RNG state before base draw, event buffer, and source/target +0x14fc/+0x1500; no input or product change.",
+  "limits": [
+    "Read-only retained evidence; no game, input, debugger, memory write or product change.",
+    "Client descriptor is not a wire packet.",
+    "No predicted damage, native admission, CAPTURED/ADMITTED parity or measured optimization."
+  ]
+}
