@@ -1,0 +1,21 @@
+{
+  "iteration": 2624,
+  "cycle_id": "RE-C477",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2624
+  },
+  "recorded_utc": "2026-12-01T15:53:00Z",
+  "outcome": "partial",
+  "observation": "Bound P253 scen1 SHA fdcac081... node121 RS_StageEnable(never,never_11). The writer is offered only after LastAnswer2883; that answer is on page9023, which requires LastAnswer9045. Answer9045 is emitted only in branches gated by hero_has_propusk_to_king==1 or GetAmulet==39 with FindGertranger==0. The pass is derived at node244 as RS_TestPersonHasItem(Hero,QST_1_0_78). Paid2 has the pass 0 and no QST_1_0_78; C388 ordinary page16082 offers only16085/16087. Retained C389/C390 evidence already found no ordinary QST_1_0_78/stage40 producer. Writer is unoffered; no code or Diary row changed.",
+  "artifacts": {
+    "runs/iteration2624-c477/p253_writer_bind.json": "05baa73f480215adafd2c194320b097f3c8a059c19e7e56d91452cc3a248c8a5"
+  },
+  "tests": {
+    "source_bind": "no route rerun; retained C388/C389 controls"
+  },
+  "first_missing_link": "earned QST_1_0_78/GetAmulet39 admission on the ordinary paid route; without it P253 never_11 remains unoffered.",
+  "limits": [
+    "PORT_ONLY source binding; no native execution, Diary row synthesis, pass seeding or parity."
+  ]
+}
