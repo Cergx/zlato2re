@@ -1,0 +1,22 @@
+{
+  "iteration": 2625,
+  "cycle_id": "RE-C478",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2625
+  },
+  "recorded_utc": "2026-12-01T16:07:00Z",
+  "outcome": "partial",
+  "observation": "Paid2 ordinary walking child refused all three exact packaged exits l10_1 tg_exit_RL_24.scr -> RL_24, rl_24 tg_exit_RL_40.scr -> RL_40, rl_40 tg_exit_L41.scr -> L41: walk_target_supported is false for every edge. P262 member SHA edcb8a8d... nodes451/487 never_12 remain unreached; no page, writer, Diary row or product change. The package has exactly one edge for each step, but no supported ordinary walking admission/active-mask route.",
+  "artifacts": {
+    "runs/iteration2625-c478/reach.out": "e703e5368e592aec3b54fc28872830fd2f56eb152e01ee827be59c2fae4d7c62",
+    "runs/iteration2625-c478/l41_route_bind.json": "05f3295c8d814e7239d37daf05de27a56f6c553c643a2469b9d692a714759f2c"
+  },
+  "tests": {
+    "ordinary_route": "3 travel refusals; no writer route"
+  },
+  "first_missing_link": "ordinary walk admission/active-mask route for the packaged RL_24, RL_40 and L41 edges; without it P262 cannot be placed or its never_12 offer tested.",
+  "limits": [
+    "PORT_ONLY walking-terminal admission check; no injected travel, seed, Diary row synthesis, native execution or parity."
+  ]
+}
