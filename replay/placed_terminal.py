@@ -799,6 +799,7 @@ class PlacedTerminalSession(PlacedSession):
             }),
             'page': None if self.view is None else self.view['phrase_key'],
             'replies': [] if self.view is None else list(self.view['reply_keys']),
+            'last_reply': self.last_reply,
             'committed_overrides': self.committed,
             'quest_requests': self.quest_requests,
             'current_owner': self._owner_json(),
@@ -3870,7 +3871,10 @@ class PlacedTerminalSession(PlacedSession):
         p344_edge = (self.level.casefold() == 'l3_2'
                      and script_name == 'tg_exit_L3_1.scr'
                      and edge.target_level == 'L3_1')
-        active_edge = cave_edge or p344_edge
+        l31_l33_edge = (self.level.casefold() == 'l3_1'
+                        and script_name == 'tg_exit_L3_3.scr'
+                        and edge.target_level == 'L3_3')
+        active_edge = cave_edge or p344_edge or l31_l33_edge
         if not active_edge and self.walker.blocked(*center):
             raise PlacedSessionRefused(
                 'source exit goal cell %s (stored %s) is blocked under the port '
@@ -3884,6 +3888,9 @@ class PlacedTerminalSession(PlacedSession):
             if p344_edge and domain['asset_index'] != 19:
                 raise PlacedSessionRefused(
                     'L3_2 reverse exit is not packaged trigger_19')
+            if l31_l33_edge and domain['asset_index'] != 33:
+                raise PlacedSessionRefused(
+                    'L3_1 onward exit is not packaged trigger_33')
             active = active_trigger_anchors(
                 self.levels, self.level, script_name,
                 domain['representative_point'],
@@ -3937,6 +3944,14 @@ class PlacedTerminalSession(PlacedSession):
                         'ZLATO2RE_TEST_P344_ARRIVAL_FAULT', None) == 'once'):
                 raise PlacedSessionWalkedRefused(
                     'P344 reverse arrival mask read refused after %d steps '
+                    'at %d,%d; no handoff'
+                    % (plan['steps'], endpoint[0], endpoint[1]))
+            if (self.level.casefold() == 'l3_1'
+                    and script_name == 'tg_exit_L3_3.scr'
+                    and os.environ.pop(
+                        'ZLATO2RE_TEST_L31_ARRIVAL_FAULT', None) == 'once'):
+                raise PlacedSessionWalkedRefused(
+                    'L3_1 onward arrival mask read refused after %d steps '
                     'at %d,%d; no handoff'
                     % (plan['steps'], endpoint[0], endpoint[1]))
             try:
