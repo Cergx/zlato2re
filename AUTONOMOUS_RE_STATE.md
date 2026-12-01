@@ -63,7 +63,7 @@ Iteration: 2620
 Iteration: 2621
 - Current NEXT: **RE-C475 r1/G4/N3: walk to authored L10_1 world-map trigger, enter/dismiss map mode, continue on foot with paid progress intact; no destination dispatch; next 2622, review by 2624. PAUSED pending operator approval. PORT_ONLY.**
 Iteration: 2622
-- Current NEXT: **RE-C475 r1/G4/N3: paid L10_1 trigger_3 world-map entry, 21-region staged view, blocked local actions, dismiss and step accepted; scoped read fault retained/retried; review due. PORT_ONLY.**
+- Current NEXT: **RE-C476 r1/G4/N3: bind one reachable authored P251 never writer, then read its localized Diary row after an ordinary close; no row synthesis if unestablished; next 2623, review by 2625. PAUSED pending operator approval. PORT_ONLY.**
 - Closure record: **RE-C363 CLOSED PARTIAL at 4/10**, transition `e90e7555a55a0002f75773b47c6ecffc1cdb709ed7d71ae496c70e363c8c17ce` verified/activated; verified reporter `20261127T094330Z-dacffc57` acknowledged at parent clock `2026-11-27T09:43:03Z`. 0x1404CAE8 removes and 0x1404CD28 adds; selector-0x0e subtype1 transfers MON_1_0_1 only, not an item purchase. C363 G3 remains PARTIAL.
 - Revision record: verified r3→r4 receipt `eb4cc9eff7a1bb...`; review baseline2265, starts2263–2265 preserved (3/10), N2 final purchase interval.
 - Iteration record: **RE-C363 r3 research-only partial.** 0x1404CD28 rejects zero quantity and routes through 0x1404DBEC; 0x1404CAE8 direction remains unbound. No product change.
