@@ -1,0 +1,85 @@
+{
+  "cycle_id": "RE-C516",
+  "final_revision": 1,
+  "status": "blocked",
+  "decision": "close_blocked",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "BLOCKED at 1/1. Sole start 2644 finished failed. Reverse-pair preflight passed synthetically; the one authorized session selected the second load row and clicked activate, but no READY, loaded scene, live equipment, strike, reverse calculator/factor call, resource row, term or factor was confirmed. No new gameplay, admission/PORT_ONLY behavior, native/port parity, product change or measured optimization.",
+  "blocker": "C516_REFUSED: reverse observer READY not confirmed",
+  "acceptance_met": false,
+  "priority_non_empty_row_proven": false,
+  "baseline_iteration": 2643,
+  "review_baseline": 2643,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "cycle_started_iteration_ids": [
+    2644
+  ],
+  "final_interval_iteration_ids": [
+    2644
+  ],
+  "iteration_range": [
+    2644,
+    2644
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2644,
+      "iteration_id": "Iteration2644",
+      "outcome": "failed",
+      "body_sha256": "0a45d1321dd3692f4da3edda456d2bf39ccbdc8d4270514a93739d533e721762"
+    }
+  ],
+  "outcomes": {
+    "completed": [],
+    "failed": [
+      2644
+    ],
+    "interrupted": [],
+    "partial": [],
+    "research-only": []
+  },
+  "review_path": "reviews/review-RE-C516.md",
+  "authorization_path": "runs/c516-review/assignment.md",
+  "authorization_sha256": "557c4c786f1e8857fe3bed6609f8ccf007230c10d2d75867ff746b8a4e04bb5d",
+  "session_authorization_path": "runs/c515-c516/assignment.md",
+  "session_authorization_sha256": "0cc11b6d305aafef6f723cc2e5cd568cf1857a11d25b9f2d47fbd4e2bf4f741e",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C516/task-plan-r1.md",
+      "sha256": "763088a667e9185ae3144be5e4c10c29d21112a4906dad00e247c0dc9bd3d34c"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C516/iteration-reports.md",
+      "sha256": "de319f4bf04d32c14797322b6aff330bf4b39ed4c69d14db77b1bcce36051493"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C517",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "baseline_iteration": 2644,
+    "review_baseline": 2644,
+    "N": 1,
+    "authorized_starts": 0,
+    "reporter_required": false,
+    "counted_iterations": 0,
+    "next_iteration": null,
+    "review_by_iteration": null
+  },
+  "carry_over_starts": 0,
+  "stop_reason": "The sole operator-authorized game session was consumed. No further launch, retry, RE start or /loop is authorized.",
+  "operator_action": "Only if a new session is explicitly authorized: read and confirm the loaded scene first, derive the actual hero key, then parameterize and arm the reverse observer. Confirm worn equipment/handles and READY before combat.",
+  "reporter_inputs_path": "reviews/archive/RE-C516/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}

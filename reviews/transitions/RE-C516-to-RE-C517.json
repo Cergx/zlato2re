@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C516-to-RE-C517",
+  "decision": "close_blocked",
+  "closed_cycle": "RE-C516",
+  "closed_cycle_outcome": "blocked",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_authorized_starts": 1,
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2644
+  ],
+  "closed_cycle_iteration_range": [
+    2644,
+    2644
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 9,
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C516/reporter-inputs.json",
+  "reporter_input_sha256": "3cd7d5e413a8751eac9d7abffc68358feb078c8c5a2d6544e899a03d2028b984",
+  "closure_path": "reviews/archive/RE-C516/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C516/task-plan-r1.md",
+      "sha256": "763088a667e9185ae3144be5e4c10c29d21112a4906dad00e247c0dc9bd3d34c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C516/iteration-reports.md",
+      "sha256": "de319f4bf04d32c14797322b6aff330bf4b39ed4c69d14db77b1bcce36051493"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C516/closure.json",
+      "sha256": "5a5f978b034bfe1b0195b83187b2345d4d5b7db795fd03c4ee68796abc29f621"
+    }
+  ],
+  "review_path": "reviews/review-RE-C516.md",
+  "review_sha256": "3af8cdfb60d4a2ea31c3e70c9bc1f57ff2cdf5019881311165a6ba7eee727d15",
+  "authorization_path": "runs/c516-review/assignment.md",
+  "authorization_sha256": "557c4c786f1e8857fe3bed6609f8ccf007230c10d2d75867ff746b8a4e04bb5d",
+  "pre_transition_path": "reviews/transitions/RE-C516-to-RE-C517.pre-transition.json",
+  "pre_transition_sha256": "ea5c9c70102e482d74817033af3b4ff8411a12919a794a61bc7af610bb3efeb9",
+  "next_cycle": "RE-C517",
+  "next_revision": 1,
+  "next_cycle_type": "paused administrative handoff",
+  "next_global_milestone": "G3",
+  "next_execution_status": "paused",
+  "next_baseline_iteration": 2644,
+  "next_review_baseline": 2644,
+  "next_review_budget": 1,
+  "next_authorized_starts": 0,
+  "next_counted_iterations": 0,
+  "next_iteration": null,
+  "review_by_iteration": null,
+  "next_reporter_required": false,
+  "next_plan_sha256": "4b18ddf7162c4d13a0a9747aa8b3b7d81ff4890269a2f6fe1188adf7ec122348",
+  "global_plan_sha256": "1ffa5f0759a3aacf4f85da42d0633c191135e1ad221efc7271aa0551fb2631f2",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "22e21d3e0ae863e59f8a8322689cbf3d65600e4a5eaa0581a456f9da4f50492b",
+  "user_actions_sha256": "447fbc3bdf25a11ba8c27d904cab662669335d772004d8c414767a1a7148f4c7",
+  "reports_sha256": "b8ce28d631f1ddc6c95a90739cfe2c6976162c178afdbbd18642bd26def2e079",
+  "reports_reset": true,
+  "carry_over_starts": 0,
+  "acceptance_met": false,
+  "priority_non_empty_row_proven": false,
+  "blocker": "C516_REFUSED: reverse observer READY not confirmed",
+  "stop_reason": "The sole operator-authorized game session was consumed. No further launch, retry, RE start or /loop is authorized.",
+  "operator_action": "Only if a new session is explicitly authorized: read and confirm the loaded scene first, derive the actual hero key, then parameterize and arm the reverse observer. Confirm worn equipment/handles and READY before combat.",
+  "project_complete": false,
+  "parent_required": "Independently verify and bind strategist execution. Verify this receipt, align STATE, activate C517 (expect activated_reporting_pending for C516 only), then dispatch and acknowledge one verified C516 reporter with fresh parent-clock recorded_utc. Stay paused. No C515/C517 reporter, new start, game launch, retry or /loop.",
+  "recommended_state_alignment": "Keep Iteration: 2644, mode, STOP, owner, roles and STATE history/high-water. Replace sole Current NEXT with: PAUSED — C516 r1/G3 closed blocked (2644, 1/1): hero-22 READY timed out; loaded scene and worn equipment were not confirmed. No strike, row, term or factor; save/source unchanged. Verify and activate C517 r1/G3 (both baselines 2644, schema-only N1, zero starts, no carry-over), dispatch and acknowledge one C516 reporter, then remain paused. No C517 reporter, new start, launch, retry or /loop. Only if separately authorized: confirm the loaded scene first, derive the actual hero key, then parameterize/arm the observer and confirm worn gear and READY before combat."
+}

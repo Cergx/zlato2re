@@ -1,3 +1,69 @@
+# 2026-12-02 — RE-C516 r1 closed blocked at 1/1; RE-C517 paused handoff
+
+C516 r1/G3 had both baselines at 2643, N1, one authorized cycle and
+one game session. Start 2644 was registered and finished `failed`;
+the cycle closes `blocked`. C515 stays closed, administrative and
+zero-start, with no reporter. The C516 final plan and REPORTS are
+preserved verbatim under `reviews/archive/RE-C516/`.
+
+Synthetic reverse-pair preflight passed on [7,22]: term chain and factor
+22, empty branch, wrong-context and wrong-source refusals, at most four
+slots. The content-identified second-menu-slot `slot1.sav` and retained
+`runs/iteration2644-c516/live/slot1-source.sav` both have SHA-256
+`a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c`.
+`BT_HERO` has base UIDs 702/297/381 at offsets 28004/28416/28632; Ilon
+and Zemfira names are present in the save. That is not live equipment
+or actor confirmation.
+
+One disposable session (game PID 14876, DXWnd 4120, nonce
+`44d35060f6d6f608`) selected the second load row (131.36 vs 142.63)
+and clicked Activate. The observer attached but its hero-key-22 READY
+did not fire within 75 seconds. `C516_REFUSED: reverse observer READY not confirmed`.
+The separate scene/equipment read was behind the same gate; load
+completion and the actual hero key remain unresolved. No combat input,
+strike, reverse `CALL_CALC`/`FACTOR_CALL`, row, term, factor or forecast
+comparison. No equipment change; save/source unchanged, no game process
+remained. No gameplay, admission, PORT_ONLY behavior, parity, product
+change or measured optimization. G3/G4 remain PARTIAL; RL_24, P55 and
+Diary stay parked. Review `reviews/review-RE-C516.md`; evidence
+`evidence/product-iteration-2644.json`.
+
+C517 r1/G3 is paused administrative at baselines 2644, schema-only
+N1, zero authorized/counted starts, no carry-over and no own reporter.
+Activate via `reviews/transitions/RE-C516-to-RE-C517.json`, report C516
+once and remain paused. No further launch, retry or `/loop`. Under a
+future explicit operator authorization, read the loaded scene first,
+derive the actual hero key, parameterize and arm the reverse observer
+and confirm live equipment and READY before combat. This is not work
+authorized by C517.
+
+# 2026-12-02 — RE-C515 r1 superseded before iteration; RE-C516 bounded runtime observation
+
+C515 r1/G3 remained administrative, with both baselines 2643,
+schema-only N1, zero starts and reports, no iteration range, no
+carry-over and no reporter. Its task plan and REPORTS are archived
+verbatim in `reviews/archive/RE-C515/`; review `reviews/review-RE-C515.md`.
+C514's reporting was acknowledged; do not dispatch it again.
+
+C516 r1/G3 has both baselines 2643, N1 and one authorized start and
+review at 2644. `runs/c515-c516/assignment.md` authorizes one autonomous
+disposable session with the equipped hero as the **target**, not the
+attacker. Reverse-pair preflight precedes any launch: actual source and
+target agree across the calculator and factor calls; the factor context
+matches hero target; both row branches reach `FACTOR_RETURN`, wrong pair
+and wrong context refuse and no more than four hardware slots are used.
+No Kotar dependency in readiness. The agent identifies the second-menu-slot
+save by content/loaded scene rather than a guessed filename and confirms
+Ilon, Zemfira, worn items, handles and READY before combat. One suitable
+inbound ordinary strike must join target, populated row and actual term.
+If inputs suffice, persist a fresh answer-isolated forecast before accessing
+that same call's return. If a gate or the observation fails, record the
+exact blocker; do not retry the launch or change equipment. No INT3, game
+code/data/save writes, product change or `/loop`. Evidence target:
+`evidence/product-iteration-2644.json`. Close/review at 2644 and report C516
+once, with a paused administrative successor at both baselines 2644, zero
+starts, no own reporter and no carry-over. G3/G4 remain PARTIAL.
+
 # 2026-12-02 — RE-C514 r1 closed completed at 1/1 (fallback); RE-C515 paused handoff
 
 C514 r1/G3 was the first cycle of the operator-authorized no-game combat

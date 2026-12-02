@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C515-to-RE-C516",
+  "closed_cycle": "RE-C515",
+  "next_cycle": "RE-C516",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "N": 1,
+    "authorized_starts": 0,
+    "review_baseline": 2643,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C515",
+      "reason": "Operator authorizes one autonomous reverse-pair session on the equipped hero: new start, reverse observer preflight, disposable save copy of the second menu slot, scene/equipment/READY confirmation before combat, one return strike, forecast before FACTOR_RETURN.",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "prior_settled_reporting": "C514 reporter 20261202T140832Z-80a86e88 acknowledged in STATE; live reporting:null.",
+  "authorization_path": "runs/c515-c516/assignment.md",
+  "authorization_sha256": "0cc11b6d305aafef6f723cc2e5cd568cf1857a11d25b9f2d47fbd4e2bf4f741e",
+  "preimage_observed_utc": "2026-12-02T15:03:35.186659+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C515/task-plan-r1.md",
+    "reviews/archive/RE-C515/iteration-reports.md"
+  ],
+  "pre_edit_owner_lengths": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": 2693,
+    "AUTONOMOUS_RE_REPORTS.md": 584,
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": 214387,
+    "AUTONOMOUS_RE_USER_ACTIONS.md": 19057,
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": 1992751
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "65350634edf047a8b64251efd5d9cc905fc07a0d2e96c7a2868f985b44e9edcf",
+    "AUTONOMOUS_RE_REPORTS.md": "1c75f7d1d2273db0307e84d72f136d799f0ee0ed8d35468076a5034ad78fb611",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "75cddce6f21ed3dcf2c734454293c625c31be15d0cb4c420eff45bf4c70135ac",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "f04f816277bbd238b8378f371c1578eac1b09a9e44067df05a4b5cf81894afba",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "e73489cb516775dcabafaa81e858708c462ce5926015472e5bbf1c4347bdbd95"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_STATE.md": "982bd0d11b3db5a6c0f22549532200f18c7713d9e655fa3d853a3457694f9e9c",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "ed003bbe98fcd5da13d462eaee371140b1df25cc63b64a09ef75058dccf4d25b",
+    "reviews/workflow-status.json": "c47ca3f246ac432633d87a20089b798e36d54ecb324f40bb2c69f2ac35aef7f8",
+    "evidence/product-iteration-2643.json": "4f1967efa09ae1c4aec58584a50fbc0f67444870ebf0f7efa4e56028495275e0",
+    "runs/c515-c516/assignment.md": "0cc11b6d305aafef6f723cc2e5cd568cf1857a11d25b9f2d47fbd4e2bf4f741e"
+  }
+}

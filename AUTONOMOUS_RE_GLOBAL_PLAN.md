@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2643 — C514 closed completed; C515 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2644 — C516 closed blocked; C517 paused handoff
 
 **RE-C514 r1/G3 closed completed at 1/1 (2643), on the planned
 retained-data fallback.** C502/C510 sampled only the empty resource-row
@@ -12,14 +12,27 @@ optimization. Review: `reviews/review-RE-C514.md`; evidence:
 `evidence/product-iteration-2643.json`. C513 remains an administrative
 supersede with no start or reporter; C512 reporting is already acknowledged.
 
-**RE-C515 r1/G3 paused administrative handoff.** Both baselines 2643,
-schema-only N1, zero authorized/counted starts, no carry-over or own
-reporter. Activate for the one C514 result, then stay paused. The next
-necessary observation requires a game launch; the no-game window ends
-after reporting (one of up to two cycles used). One operator action:
-authorize one disposable session for an enemy attacking the equipped
-hero, with C506 source/target parameterization prepared and preflighted
-under that authorization. No launch, setup or retry scheduled now.
+**RE-C515 r1/G3 superseded before iteration.** Both baselines 2643,
+schema-only N1, zero starts and reports, no iteration range, no carry-over
+or own reporter. Its final plan and REPORTS are archived verbatim.
+C514 reporting is acknowledged; no redispatch.
+
+**RE-C516 r1/G3 closed blocked at 1/1 (2644).** The sole authorized start
+failed and the sole game session was consumed. Synthetic reverse-pair
+preflight passed; `slot1.sav` was identified by content and the second menu
+row was selected and activated. The hero-key-22 READY gate timed out after
+75 s and prevented the separate scene read, so load completion, actual
+hero key and worn equipment were not confirmed. No strike, reverse call,
+populated resource row, term or factor; the save and source stayed unchanged.
+No product or playable/admitted/PORT_ONLY change, parity or measured
+optimization. `reviews/review-RE-C516.md`; `evidence/product-iteration-2644.json`.
+
+**RE-C517 r1/G3 paused administrative handoff.** Both baselines 2644,
+schema-only N1, zero authorized/counted starts, no carry-over or own reporter.
+Verify and activate only for one C516 report, then stay paused. No further
+launch is authorized. If separately authorized in the future, read the
+loaded scene first, derive the actual hero key, then parameterize/arm the
+reverse observer and confirm worn items and READY before combat.
 G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked;
 `project_complete:false`.
 

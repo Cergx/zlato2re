@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C516-to-RE-C517",
+  "closed_cycle": "RE-C516",
+  "next_cycle": "RE-C517",
+  "authorization_path": "runs/c516-review/assignment.md",
+  "authorization_sha256": "557c4c786f1e8857fe3bed6609f8ccf007230c10d2d75867ff746b8a4e04bb5d",
+  "preimage_observed_utc": "2026-12-02T15:24:21.822785+00:00",
+  "accounting_from_active_metadata_and_markers": {
+    "N": 1,
+    "authorized_starts": 1,
+    "review_baseline": 2643,
+    "started": [
+      2644
+    ],
+    "reported": [
+      2644
+    ],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C516",
+      "reason": "C516 start 2644 failed at the reverse-observer READY gate after the automated second-row load: row gate passed (131.36 vs 142.63) but hero-22 READY did not fire; scene/equipment/READY unconfirmed; no combat input; one authorized session consumed; save and source unchanged. Close blocked and activate a paused administrative successor; one reporter required.",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "763088a667e9185ae3144be5e4c10c29d21112a4906dad00e247c0dc9bd3d34c",
+    "AUTONOMOUS_RE_REPORTS.md": "de319f4bf04d32c14797322b6aff330bf4b39ed4c69d14db77b1bcce36051493",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "2a4b0470efabaaf317dda421ce2a25d0816b01cac8f2bdcdb5de234535d9de9b",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "97512a61a67dfe5e0c7a3d31d0a7c254663af39d5895eb158a2c96c085ca911f",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "69e827da332fe08c8caaf4f372b746954494b3effc7708c2d39a68e266ae991c"
+  },
+  "history_preimage_length": 1994477,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C516/task-plan-r1.md",
+    "reviews/archive/RE-C516/iteration-reports.md"
+  ],
+  "state_sha256": "47c798810c786fbac5185a8f3c835ce640f31c71532a90fa60b95a702be77b33",
+  "status_sha256": "49e87cf994edd2843f7b77f3041f6b51fe41ced76d26fd1e1a2dc6ef4908e7e6",
+  "results_sha256": "ed003bbe98fcd5da13d462eaee371140b1df25cc63b64a09ef75058dccf4d25b",
+  "activation_performed": false,
+  "reporter_dispatched": false
+}

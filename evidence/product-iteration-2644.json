@@ -1,0 +1,197 @@
+{
+  "iteration": 2644,
+  "cycle_id": "RE-C516",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2644
+  },
+  "recorded_utc": "2026-12-02T15:22:26.863048+00:00",
+  "outcome": "failed",
+  "derived_from": [
+    "AUTONOMOUS_RE_STATE.md",
+    "runs/iteration2644-c516/iteration-report.md"
+  ],
+  "artifacts": {
+    "runs\\iteration2644-c516\\preflight.json": "18995fec0ceb423d814b59fb6db8e1d38fc8e4a6676fbc6badb531fc9b9c5ee9",
+    "runs\\iteration2644-c516\\Observe.cs": "1cee89e8802a4520490934e60635ca978cd852cb41574abeb5bcc28f240f1415",
+    "runs\\iteration2644-c516\\Observe.exe": "9259c96b7d4f9084d37a5cbd8e3bdd9426d90c66833856ef2062ee3036695e99",
+    "runs\\iteration2644-c516\\c516.py": "9a1591033d05ebea15450054753e799b2444241324472e9eb786b9a50d33e2e7",
+    "runs\\iteration2644-c516\\watch_forecast.py": "27a1b94ed57f295d7961f80adb5b268a2f77dcb0c2e09b57667359652753eb03",
+    "runs\\iteration2644-c516\\verify.py": "cb619c65322bd1620d56d08863a3a9560b0c5ca9fa2688b3f984e9f9c60a3b7e",
+    "runs\\iteration2644-c516\\iteration-report.md": "a907c02a23914a2dcb9ade91d3c633d6402ec2b44a369f0be65313257350abed",
+    "runs\\iteration2644-c516\\live\\equipment.json": "e6d66061e4101d1ca7b1fc5df5e339a773cb73e8ae22f4714645ca3b3a2bf584",
+    "runs\\iteration2644-c516\\live\\session.json": "d063944aea230ae8e5f9091b61bdec6e96789091a094c2442e14199d01aec034",
+    "runs\\iteration2644-c516\\live\\process.json": "554b03eeeeeec8f3a2e6dc216bbf701cde1652817d0b29d9ff7903b284d38a9e",
+    "runs\\iteration2644-c516\\live\\load-gate.json": "55f86c70153e11f756b582e8af60722e167f401d7dfd381dd8ed8c07e8372c1b",
+    "runs\\iteration2644-c516\\live\\cleanup.json": "01d59cb03d98c111081d2d41cce2401ccacab86749288337f6d5061c2560b154",
+    "runs\\iteration2644-c516\\live\\slot1-source.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "runs\\iteration2644-c516\\phaseb\\hits.jsonl": "1ba7b3ca0ad8a4cbeb868380760ca6e401f63ff34617bba64f324cc064790c3f"
+  },
+  "authorization": {
+    "one_cycle": true,
+    "one_session": true,
+    "cycle": "RE-C516",
+    "c515_administrative": true,
+    "no_second_launch": true
+  },
+  "preflight": {
+    "status": "PASS",
+    "cases": {
+      "revfull7": {
+        "pair": [
+          7,
+          22
+        ],
+        "term_chain": true,
+        "factor": 22
+      },
+      "revempty7": {
+        "pair": [
+          7,
+          22
+        ],
+        "term_chain_skipped": true,
+        "factor": 22
+      },
+      "revbadctx": {
+        "refused": true
+      },
+      "wrongpair": {
+        "refused": true,
+        "rc": 1
+      }
+    },
+    "sha256": {
+      "Observe.exe": "9259c96b7d4f9084d37a5cbd8e3bdd9426d90c66833856ef2062ee3036695e99",
+      "Observe.cs": "1cee89e8802a4520490934e60635ca978cd852cb41574abeb5bcc28f240f1415"
+    },
+    "meaning": "synthetic reverse pair [7,22]: full term chain and factor 22; empty branch skips terms; wrong ctx and forward source 22 refused; <=4 slots"
+  },
+  "save_identification": {
+    "file": "runtime/disposable/work/game/Saves/slot1.sav",
+    "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "backup": "runs/iteration2644-c516/live/slot1-source.sav",
+    "menu_slot": "second menu slot (row 1), load row gate passed",
+    "identity": "trio 702/297/381 in BT_HERO; Ilon/Zemfira names in the save; only slot matching",
+    "equipment": [
+      {
+        "uid": 702,
+        "base_name": "Платиновый арбалет",
+        "hero_chunk_offsets": [
+          28004
+        ],
+        "instance_name_user": "Платиновый арбалет зимы"
+      },
+      {
+        "uid": 297,
+        "base_name": "Серебряная кольчуга",
+        "hero_chunk_offsets": [
+          28416,
+          32771,
+          49755
+        ],
+        "instance_name_user": "Серебряная кольчуга ловкости"
+      },
+      {
+        "uid": 381,
+        "base_name": "Облегченные золотые поножи",
+        "hero_chunk_offsets": [
+          28632
+        ],
+        "instance_name_user": "Облегчённые золотые поножи интеллекта"
+      }
+    ],
+    "note": "base item UIDs confirmed in the hero record; instance suffixes are operator-supplied; worn-slot mapping is inference from the hero record, not decoded"
+  },
+  "session": {
+    "game_pid": 14876,
+    "dxwnd_pid": 4120,
+    "nonce": "44d35060f6d6f608",
+    "menu_gate": "passed",
+    "load_gestures": [
+      {
+        "key": "CLICK",
+        "screen_point": [
+          778,
+          266
+        ],
+        "client_point": [
+          770,
+          235
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      {
+        "key": "CLICK",
+        "screen_point": [
+          218,
+          253
+        ],
+        "client_point": [
+          210,
+          222
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      },
+      {
+        "key": "CLICK",
+        "screen_point": [
+          626,
+          724
+        ],
+        "client_point": [
+          618,
+          693
+        ],
+        "move_events": 6,
+        "down_events": 1,
+        "up_events": 1,
+        "hold_s": 0.35,
+        "count": 1
+      }
+    ],
+    "row_means": {
+      "row0": 131.3568717948718,
+      "row1": 142.63107692307693
+    },
+    "observer_ready": false,
+    "scene_sample": null,
+    "runtime_equipment_confirmation": null,
+    "strike": null,
+    "call": null,
+    "return_strike": null,
+    "factor": null,
+    "observer_trace": "phaseb/hits.jsonl: 28 ARM/install lines and LOAD_SLOT0; no READY, CALL_CALC, FACTOR_CALL or FACTOR_RETURN",
+    "cleanup": {
+      "stage": "ready",
+      "errors": [
+        "observer terminated"
+      ],
+      "remaining": [],
+      "slot1_before": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "slot1_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "source_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "unchanged": true
+    }
+  },
+  "blocker": "C516_REFUSED: reverse observer READY not confirmed. The second-row load selection gate passed (row0 mean 131.36, row1 mean 142.63), but the observer READY condition (hero key 22 alive in the loaded world, world/table/bitmap and LIFE gates) did not fire within 75 s after activation. The driver gated the independent scene/equipment sample behind the same READY, so the loaded scene, the hero actual key and the worn items were not confirmed before combat. No strike was sent; the hero strike and the companion return strike are absent; no reverse CALL_CALC/FACTOR_CALL exists. Whether the load did not complete or the hero key is not 22 is unresolved.",
+  "known": [
+    "Reverse observer preflight passes for synthetic [7,22] pairs in both resource-row branches with wrong-pair/ctx refusals and <=4 slots.",
+    "The content-identified slot1 save carries base UIDs 702/297/381 in BT_HERO and the Ilon/Zemfira names; it is the only such slot; the copy is preserved and unchanged.",
+    "The automated load row gate can select the second menu row; the READY/scene confirmation did not follow and the one authorized session produced no combat/factor data.",
+    "Method defect found: the scene confirmation was not independent of the observer hero-22 readiness, so the hero actual key could not be derived after load."
+  ],
+  "next": {
+    "state": "paused before the next cycle",
+    "needs_operator": "new authorization for a further session only if desired; corrected method must read the loaded scene first, derive the hero actual key, then parameterize/arm the reverse observer, and confirm equipment before combat",
+    "no_product_or_native_parity_claim": true
+  }
+}

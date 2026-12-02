@@ -1,0 +1,62 @@
+{
+  "cycle_id": "RE-C515",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "C515 remained a paused administrative handoff: C514 reporting is settled; C515 closes before iteration with zero starts, zero reports and no own reporter. Distinct authorization opens a single bounded reverse-pair native observation under C516.",
+  "cycle_closed": true,
+  "execution_status": "paused",
+  "baseline_iteration": 2643,
+  "review_baseline": 2643,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts": 0,
+  "counted_iterations": 0,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "iteration_range": null,
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "outcomes": {
+    "completed": [],
+    "failed": [],
+    "interrupted": [],
+    "partial": [],
+    "research-only": []
+  },
+  "carry_over_starts": 0,
+  "acceptance_met": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C515.md",
+  "authorization_path": "runs/c515-c516/assignment.md",
+  "authorization_sha256": "0cc11b6d305aafef6f723cc2e5cd568cf1857a11d25b9f2d47fbd4e2bf4f741e",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C515/task-plan-r1.md",
+      "sha256": "65350634edf047a8b64251efd5d9cc905fc07a0d2e96c7a2868f985b44e9edcf"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C515/iteration-reports.md",
+      "sha256": "1c75f7d1d2273db0307e84d72f136d799f0ee0ed8d35468076a5034ad78fb611"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C516",
+    "revision": 1,
+    "type": "bounded runtime observation",
+    "global_milestone": "G3",
+    "execution_status": "bounded",
+    "baseline_iteration": 2643,
+    "review_baseline": 2643,
+    "N": 1,
+    "authorized_starts": 1,
+    "counted_iterations": 0,
+    "next_iteration": 2644,
+    "review_by_iteration": 2644,
+    "reporter_required": true
+  }
+}
