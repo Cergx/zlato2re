@@ -28,8 +28,13 @@ class _LASTINPUTINFO(C.Structure):
     _fields_ = [("cbSize", W.UINT), ("dwTime", W.DWORD)]
 
 
+class _KEYHOOK(C.Structure):
+    _fields_ = [("vk", W.DWORD), ("scan", W.DWORD), ("flags", W.DWORD),
+                ("time", W.DWORD), ("extra", C.c_size_t)]
+
+
 class _MOUSEHOOK(C.Structure):
-    _fields_ = [("pt", W.POINT), ("hwnd", W.HWND), ("flags", W.DWORD),
+    _fields_ = [("pt", W.POINT), ("mouseData", W.DWORD), ("flags", W.DWORD),
                 ("time", W.DWORD), ("extra", C.c_size_t)]
 
 
@@ -50,6 +55,10 @@ class OperatorActivityMonitor:
         self._user32 = C.WinDLL("user32", use_last_error=True)
         self._kernel32 = C.WinDLL("kernel32", use_last_error=True)
         self._user32.GetLastInputInfo.argtypes = [C.POINTER(_LASTINPUTINFO)]
+        self._user32.PeekMessageW.argtypes = [C.POINTER(W.MSG), W.HWND, W.UINT, W.UINT, W.UINT]
+        self._user32.PeekMessageW.restype = W.BOOL
+        self._user32.GetMessageW.argtypes = [C.POINTER(W.MSG), W.HWND, W.UINT, W.UINT]
+        self._user32.GetMessageW.restype = C.c_int
         self._user32.GetLastInputInfo.restype = W.BOOL
         self._user32.SetWindowsHookExW.argtypes = [C.c_int, _HOOKPROC, W.HINSTANCE, W.DWORD]
         self._user32.SetWindowsHookExW.restype = C.c_void_p
@@ -71,8 +80,8 @@ class OperatorActivityMonitor:
     def _on_keyboard(self, code, wparam, lparam):
         try:
             if code >= 0:
-                data = C.cast(lparam, C.POINTER(C.c_uint)).contents.value
-                if not (data & LLKHF_INJECTED) and not self.suppress.is_set():
+                data = C.cast(lparam, C.POINTER(_KEYHOOK)).contents
+                if not (data.flags & LLKHF_INJECTED) and not self.suppress.is_set():
                     self._mark_physical()
         except Exception:
             self._error = "keyboard hook callback failed"
@@ -108,11 +117,14 @@ class OperatorActivityMonitor:
             if not hm:
                 raise OSError(C.get_last_error(), "mouse hook install failed")
             self._hook_ids.append(hm)
-            self._ready.set()
             msg = W.MSG()
-            while self._user32.GetMessageW(C.byref(msg), None, 0, 0) > 0:
+            self._user32.PeekMessageW(C.byref(msg), None, 0, 0, 0)
+            self._ready.set()
+            while (result := self._user32.GetMessageW(C.byref(msg), None, 0, 0)) > 0:
                 self._user32.TranslateMessage(C.byref(msg))
                 self._user32.DispatchMessageW(C.byref(msg))
+            if result < 0:
+                raise C.WinError(C.get_last_error())
         except Exception as exc:
             self._error = str(exc)
             self._ready.set()
@@ -138,13 +150,15 @@ class OperatorActivityMonitor:
         return 0.0 if last is None else max(0.0, self._now() - last)
 
     def require_away(self):
+        if self._error or self._thread is None or not self._thread.is_alive():
+            raise RuntimeError(self._error or "operator-away monitor is not running")
         if self.active.is_set() or self.idle_seconds() < self.required_idle:
             raise RuntimeError("operator-away gate refused: physical activity detected")
         return self.idle_seconds()
 
     def stop(self):
         if self._thread is not None:
-            tid = self._thread.ident
+            tid = self._thread.native_id
             if tid:
                 self._user32.PostThreadMessageW(tid, WM_QUIT, 0, 0)
             self._thread.join(5)
