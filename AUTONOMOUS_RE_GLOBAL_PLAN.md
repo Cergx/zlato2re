@@ -1,4 +1,30 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2646 — C520 closed blocked; C521 paused handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2647 — C522 closed blocked; C523 paused handoff
+
+**RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
+schema-only N1, zero starts, sessions and reports, no carry-over or own
+reporter. Its final plan and REPORTS are archived verbatim. C520's
+reporting is acknowledged; no redispatch. `reviews/review-RE-C521.md`.
+
+**RE-C522 r1/G3 closed blocked at 1/1 (2647).** The sole start finished
+`partial`: it delivered the source-backed pre-launch determination, but
+`no_confirmed_combat_start_input` blocked the original capture objective.
+C502/C508/C510 used manual strikes; C500 never reached its scripted strike;
+C520 injected I/Esc had no intended effect and no mouse combat-start route
+was confirmed. Zero game launches/sessions; the conditional allowance
+expired unused. All ten disposable slots including `slot1.sav` match their
+existing C520 backups. No strike, populated resource row, factor, forecast,
+new playable/admitted or PORT_ONLY behavior, parity or measured optimization.
+Review: `reviews/review-RE-C522.md`; evidence: `evidence/product-iteration-2647.json`.
+
+**RE-C523 r1/G3 paused administrative handoff.** Both baselines 2647;
+schema-only N1, zero starts and sessions, no carry-over or own reporter.
+After verified activation acknowledge one C522 reporter and remain paused.
+A separately authorized future session first needs working Space delivery or
+an explicitly authorized operator Space keypress; then confirmed native load,
+live hero/wear, READY and one ordinary strike with at most one return strike
+joined to the hero's handle/row/term. Not scheduled. No launch, retry or
+`/loop`. G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked;
+`project_complete:false`.
 
 **RE-C514 r1/G3 closed completed at 1/1 (2643), on the planned
 retained-data fallback.** C502/C510 sampled only the empty resource-row
@@ -65,14 +91,8 @@ complete, no combat or factor data. No product, gameplay, admission,
 PORT_ONLY behavior, parity or measured optimization. See
 `reviews/review-RE-C520.md` and `evidence/product-iteration-2646.json`.
 
-**RE-C521 r1/G3 paused administrative handoff.** Both baselines 2646,
-schema-only N1, zero starts and sessions, no carry-over or own reporter.
-After verified activation acknowledge one C520 reporter, then remain
-paused. No further launch, retry or `/loop`. A separately authorized
-future session first needs a working route to normal Save/Load (keyboard
-input or an explicitly authorized operator keypress); then create and
-hash a separate test save and confirm scene/hero/wear live on load-back.
-G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked; `project_complete:false`.
+C520 reporting is settled. Its unverified normal Save/Load route and
+separate test-save/load-back remain historical gaps, not part of C522.
 
 # Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2640 — C508 closed failed; C509 paused handoff
 **RE-C508 r1/G3 CLOSED FAILED at 1/1** (protocol status

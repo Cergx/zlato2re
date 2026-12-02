@@ -1,0 +1,93 @@
+{
+  "iteration": 2647,
+  "cycle_id": "RE-C522",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2647
+  },
+  "recorded_utc": "2026-12-02T17:54:53.586228+00:00",
+  "outcome": "partial",
+  "derived_from": [
+    "AUTONOMOUS_RE_STATE.md",
+    "runs/iteration2647-c522/iteration-report.md",
+    "runs/iteration2647-c522/prelaunch.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md"
+  ],
+  "artifacts": {
+    "runs\\iteration2647-c522\\prelaunch.md": "2038e81cfcd97113b56aaa698a6e0135f11b73cb7a81c7f1cf1dd5f221602956",
+    "runs\\iteration2647-c522\\iteration-report.md": "f4f8a25f22a303900d1b9311bc353c4605fb44b26a364382c00d14bc00f3a358",
+    "runs\\iteration2641-c510\\live\\session.json": "8b86e9cff25ed858245bb11bed88c5087e6f50e3ee434698a1d6ac8e2c41c2e7",
+    "runs\\iteration2641-c510\\c510.py": "b2c639e3cc1cb762ece668072f27ce599bb4fe8a0cda52f33d62db45eb1573a8",
+    "runs\\iteration2640-c508\\live\\session.json": "7c27366aceb7dde39d6ef9c055ab6e3cbb7537fac182d4b1722d8ee1184dce5e",
+    "runs\\iteration2637-c502\\live\\session.json": "9e1600c477f822afa7e4b38d789bb14d0bc8c5084857cf4c8fe5715746778eb0",
+    "runs\\iteration2636-c500\\c500.py": "65f25468e656a2d3f48187f66437334ea87f884d65f516bb1884467be0fae22a",
+    "runs\\iteration2636-c500\\live\\session.json": "7bea303fb272a7f0e94785475bc5f4770d98dfbdcaedf1366fff9875d88434b5",
+    "runs\\iteration2646-c520\\live\\action-result-01.json": "bd2b0280d1da10e81569edaf03266a47eb3296eafe20af74167833c0219d7d96",
+    "runs\\iteration2646-c520\\live\\action-result-02.json": "0bf629f676cb2d1a447ccea26b38593cd7b3e965f54d1f9dff089a2c4861a60a",
+    "evidence\\product-iteration-2646.json": "3c9c2390b93947027538d21b3947f851745296c05e5350d064c4b7f7e41a6b34",
+    "runtime\\disposable\\work\\game\\Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "runs\\iteration2646-c520\\saves-before\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "reviews\\transitions\\RE-C521-to-RE-C522.json": "8b162cb170844a1be7a453100404cd8554630ffde6ee11e0b2fbc208e5d42163"
+  },
+  "pre_session": {
+    "operator_authorization": "preparation and at most one session for one ordinary return strike on the equipped hero from a copy of slot1.sav; before launch a confirmed combat-start method was required; if Space had no working send, stop before launch and report the exact blocker; no unverified C520 input; no equipment change or cheats",
+    "confirmed_combat_start": "absent",
+    "blocker": "no_confirmed_combat_start_input",
+    "manual_strikes": {
+      "c502": "manual load, manual Space+LMB",
+      "c508": "manual load+approach, manual strike",
+      "c510": "manual load+approach, manual strike; driver waits for operator attack-approved and Phase B; no _send_scan"
+    },
+    "never_executed_automation": {
+      "c500_c500_py_lines": "287-294 _send_scan(SPACE)+click+strike.json; C500 live lacks ready.json/hits.jsonl/strike.json"
+    },
+    "dead_injected_keyboard": {
+      "c520_I_esc": "action-result-01/02 no effect",
+      "skill": "goldenland-mouse-only-native-ui F5/Esc not delivered; no HUD save menu"
+    },
+    "no_mouse_combat_start": "C520 HUD mouse actions were character/spellbook/journal/portraits/tooltips; skill lists no combat-start control",
+    "transition": {
+      "path": "reviews/transitions/RE-C521-to-RE-C522.json",
+      "sha256": "8b162cb170844a1be7a453100404cd8554630ffde6ee11e0b2fbc208e5d42163"
+    },
+    "dispatch_recovery": {
+      "failed": "20261202T173923Z-37627e6d empty final completion execution-unverified",
+      "probe": "20261202T174543Z-292b5462 PROBE_OK all five flags",
+      "strategist": "20261202T174703Z-8ce3db8b completed verified"
+    },
+    "source_slot1": {
+      "path": "runtime/disposable/work/game/Saves/slot1.sav",
+      "sha256_before": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "sha256_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "backup": "runs/iteration2646-c520/saves-before/slot1.sav",
+      "backup_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "equal": true,
+      "all_ten_slots_equal_backup": true
+    }
+  },
+  "session": {
+    "launched": false,
+    "game_pid": null,
+    "dxwnd": false,
+    "observer": false,
+    "input": false,
+    "save_created": false,
+    "load_back": false,
+    "combat": false,
+    "strike": false,
+    "factor": false,
+    "sessions_used": 0,
+    "session_allowance_unused": true,
+    "reason": "no_confirmed_combat_start_input"
+  },
+  "known": {
+    "c520_load_and_worn_observations_valid_for_scene_only": true,
+    "not_input_or_handle_proof": true,
+    "no_port_or_playable_change": true
+  },
+  "first_unconfirmed_condition": "no_confirmed_combat_start_input",
+  "next": {
+    "state": "close C522 blocked at 1/1; activate paused C523; one C522 reporter; stay paused; no launch/retry/loop",
+    "needs": "a proven Space send (working injected route or explicitly authorized operator keypress) before any combat session; then load/hero/worn confirmation, observer target live hero key expected 1, READY, one ordinary strike and at most one return strike joined with handle/row/term"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "cycle_id": "RE-C522",
+  "final_revision": 1,
+  "status": "blocked",
+  "decision": "close_blocked",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "BLOCKED at 1/1. Sole start 2647 finished partial. The source-backed pre-launch determination was delivered, but the original native capture objective was blocked before launch: no confirmed combat-start input. Zero sessions were used; the conditional allowance was unused and does not carry over. No strike, return strike, handle/row/term capture, factor, forecast or product change. All ten disposable slots, including source slot1, matched their C520 backups.",
+  "blocker": "no_confirmed_combat_start_input",
+  "acceptance_met": false,
+  "preparation_acceptance_met": true,
+  "baseline_iteration": 2646,
+  "review_baseline": 2646,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2647,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 0,
+  "session_allowance_unused": true,
+  "game_launched": false,
+  "cycle_started_iteration_ids": [2647],
+  "final_interval_iteration_ids": [2647],
+  "iteration_range": [2647, 2647],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2647,
+      "iteration_id": "Iteration2647",
+      "outcome": "partial",
+      "body_sha256": "d7b0cc522253f91afbf766167c65e7148db7f58a802b69b927d55070ca3b5c49"
+    }
+  ],
+  "outcomes": {"completed": [], "failed": [], "interrupted": [], "partial": [2647], "research-only": []},
+  "review_path": "reviews/review-RE-C522.md",
+  "authorization_path": "runs/c522-review/assignment.md",
+  "authorization_sha256": "71717cfebe2de35df582fecc00c4a84ce157916a1fa3c4a4e0ef703e4bc788b4",
+  "session_authorization_path": "runs/c521-c522/assignment2.md",
+  "session_authorization_sha256": "95c4abafab8843fe5afa304cc52619ef2aef7755f63cf599613814bcbe046c36",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C522/task-plan-r1.md",
+      "sha256": "3273ca413431f5168c1282360b2ccef7aac4b45cfc3176b2a6a3d4ea2cb3b94d"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C522/iteration-reports.md",
+      "sha256": "4d2057465beac9334a86aacec16da8bffdad1885fefd4c91b09905e724a4dded"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C523",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "baseline_iteration": 2647,
+    "review_baseline": 2647,
+    "N": 1,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "reporter_required": false,
+    "next_iteration": null,
+    "review_by_iteration": null
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The operator required abort before launch absent confirmed combat-start input. No new start, launch, retry or /loop is authorized.",
+  "operator_action": "None now. Before a separately authorized future combat session, establish a working Space send or explicitly authorize an operator Space keypress. Then re-confirm the native load, live hero and wear, bind the observer to the live hero key, wait for READY and join one ordinary strike and at most one return strike to the return call's equipment handle, populated row and term as applicable.",
+  "reporter_inputs_path": "reviews/archive/RE-C522/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}

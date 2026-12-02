@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C521-to-RE-C522",
+  "closed_cycle": "RE-C521",
+  "next_cycle": "RE-C522",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2646,
+    "review_baseline": 2646,
+    "N": 1,
+    "authorized_starts": 0,
+    "authorized_game_sessions": 0,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {"decision": "review_pending", "cycle_id": "RE-C521", "agent_id": null, "reporting": null},
+  "prior_settled_reporting": "C520 acknowledgement is recorded in STATE, the unique complete result block has recorded_utc 2026-12-02T17:13:09Z, and live status has reporting:null.",
+  "authorization_path": "runs/c521-c522/assignment.md",
+  "authorization_sha256": "1dd0d5888fc3058cb0d4bfbf286493641b85ea097f5f570c0e3e3ff69d4fb01a",
+  "preimage_observed_utc": "2026-12-02T17:41:06.491841+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C521/task-plan-r1.md",
+    "reviews/archive/RE-C521/iteration-reports.md"
+  ],
+  "history_preimage_length": 2005799,
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c7c381ebaa23a1e866a5b4cfc8cc4740e1c471dc18491d4e0d32c2995be78825",
+    "AUTONOMOUS_RE_REPORTS.md": "623822fd03c86a83c46df9a0f70ec80f04a8ba01a12ed293a52733e425b7b040",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e64b863265eda453472d282aca25267c3c44ecb88b98b9500bc7847cf9e61a0e",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "3140314eaaa368c4d54db1c1caca02561bef7dcf8c4c9805c11340886db4d735",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "f83c4b7ee3282e8806c9ea390fddc97b12da440b8971cc0cd089834c5543e142"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "47d412cab048f751f3fa930689847fc3462f252dc0bbb65dd8caa823ed32dfb0",
+    "reviews/workflow-status.json": "f7ba2581d9a709e3b9848b615b05fdf15a1ae69e21f8c84e2aef3ef69571a3b3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "9b7d322673276119f487f8ff5d598622ba63b00748d358817b76b340ab0be581",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "evidence/product-iteration-2641.json": "24b19eebebc755231bb1612afadaf4527e8c42566665394fb921157352811a5d",
+    "evidence/product-iteration-2646.json": "3c9c2390b93947027538d21b3947f851745296c05e5350d064c4b7f7e41a6b34",
+    "runs/c521-c522/assignment.md": "1dd0d5888fc3058cb0d4bfbf286493641b85ea097f5f570c0e3e3ff69d4fb01a"
+  }
+}

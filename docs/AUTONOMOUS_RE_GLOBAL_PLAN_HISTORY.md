@@ -1,3 +1,58 @@
+# 2026-12-02 — RE-C522 r1 closed blocked at 1/1; RE-C523 paused handoff
+
+C522 r1/G3 had both baselines 2646, N1 and one authorized start and review
+deadline, 2647. The canonical `partial` report and actual sole start are
+archived verbatim with the final plan in `reviews/archive/RE-C522/`. The
+source-backed pre-launch determination was delivered; the original native
+capture was blocked by `no_confirmed_combat_start_input`. C502/C508/C510
+were operator-manual. C500's automated strike was downstream of its failed
+slot0 selection gate; teardown recorded `strike: null`. C520's `I`
+attempts and separate Esc attempt did not open the intended UI. Native
+mouse HUD actions are not confirmed combat start. See the corrected
+artifact citations in `reviews/review-RE-C522.md`.
+
+No launch or session, no DXWnd/observer/input/save, no strike, factor or
+forecast; the one conditional session allowance expired unused. All ten
+disposable slots match their C520 backups, including source `slot1.sav`
+(`a52e2e80…`). Evidence: `evidence/product-iteration-2647.json`. No product,
+playable/admitted or PORT_ONLY change, parity or measured optimization;
+G3/G4 remain PARTIAL. The C520 load and worn-item observations are not
+input delivery or equipment-handle proof.
+
+C523 r1/G3 is paused administrative at both baselines 2647, schema-only N1,
+zero starts/sessions, no carry-over or own reporter. On verified activation
+one C522 reporter is owed, then remain paused. A future separately authorized
+session needs a proven Space send or explicitly authorized operator Space
+keypress, then the proven load route, live hero/wear confirmation, observation
+target = live hero key (expected 1), READY, one ordinary strike and at most
+one return strike joined to the handle, populated row and term. Not scheduled;
+no launch, retry or `/loop`. RL_24, P55 and Diary remain parked.
+
+# 2026-12-02 — RE-C521 r1 superseded before iteration; RE-C522 pre-launch preparation
+
+C521 r1/G3 stayed paused administrative at both baselines 2646, schema-only
+N1: zero starts, sessions and reports, no iteration range, carry-over or
+own reporter. C520 results were acknowledged; no redispatch. C521 closed
+`superseded`; its final plan and REPORTS are archived verbatim in
+`reviews/archive/RE-C521/`. The prior unverified dispatch left only drafts;
+the original closure draft and pre-transition are retained as provenance.
+See `reviews/review-RE-C521.md`.
+
+The corrected operator instruction (`runs/c521-c522/assignment2.md`)
+authorizes C522 r1/G3 bounded pre-launch preparation, both baselines 2646,
+N1, solely start/review 2647. No confirmed combat-start method:
+`no_confirmed_combat_start_input`. C510/C502/C508 were operator-manual,
+C500 never reached its scripted strike, and C520 failed injected I/Esc;
+the confirmed mouse-only HUD actions do not establish a combat route.
+Record the no-launch decision and verify source slot1 and backup hashes.
+Zero sessions are to be used; the single allowance stays unused. After
+the accounted 2647 preparation, close C522 blocked, activate paused C523
+(both baselines 2647, schema-only N1, no starts, carry-over or own reporter),
+acknowledge one C522 reporter and remain paused. C522/C523 closure and
+reporting are not performed by this transition. No new gameplay, admission,
+PORT_ONLY behavior, parity or measured optimization. No launch, retry or
+`/loop`; G3/G4 remain PARTIAL.
+
 # 2026-12-02 — RE-C520 r1 closed blocked at 1/1; RE-C521 paused handoff
 
 C520 r1/G3 was bounded native scene preparation at both baselines 2645,
