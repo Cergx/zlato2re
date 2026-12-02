@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C526-to-RE-C527",
+  "closed_cycle": "RE-C526",
+  "next_cycle": "RE-C527",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2648,
+    "review_baseline": 2648,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 0,
+    "started": [2649],
+    "reported": [2649],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "cycle_id": "RE-C526",
+    "agent_id": null,
+    "reporting": null
+  },
+  "authorization_path": "runs/c526-review/assignment.md",
+  "authorization_sha256": "d88b892489586b69180a0110455c96032b27dceb964ce2ef2e16660eb62fa617",
+  "preimage_observed_utc": "2026-12-02T19:49:24.277844+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C526/task-plan-r1.md",
+    "reviews/archive/RE-C526/iteration-reports.md"
+  ],
+  "history_preimage_length": 2014787,
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "aaada60e69e31dcf9110b7d1adf53497845386a83f92e14090f69d3237bb3979",
+    "AUTONOMOUS_RE_REPORTS.md": "b630fe5a19a04ebc2b5b613a9b533bb07d3b8b70321ea60a07a0f832dd91933b",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "96e7bd4c8b171eaadf39c38eee8d23a4e8b671db238f22230351030d5b09b62f",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "22f0fcc60b0eafe2e7bf3f551e40686f6fc9f485757df48900b7fae79dfa4834",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "f3fa43a9d6bd0fdcb720b2e661a42344189acfaeb6bd0253ae256b84da8b777a"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "9ab8074416f7d06b1bc5967e5ff34d24e0263bee6b95cec76acb8ee1f3af141a",
+    "reviews/workflow-status.json": "6f60d93dbd9fb46cf1951429b34cb7a77413f4a8a163d898094d35d71fcdc5a5",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "169acf6b1ba5bbb77b73793956cd2b70675d422b74f0f6d63cb6beb6924f1347",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "evidence/product-iteration-2649.json": "888a72be9cb35c423ec362a8244841d83956d542de2a0ae839ee31727b27abf7"
+  }
+}

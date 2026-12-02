@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2648 — C524 blocked; C525 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2649 — C526 closed partial; C527 paused
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own
@@ -36,15 +36,30 @@ unexercised. Source slot1 and C520 backup unchanged (`a52e2e80…`);
 cleanup records observer termination and no remaining game/DXWnd.
 Review: `reviews/review-RE-C524.md`; evidence: `evidence/product-iteration-2648.json`.
 
-**RE-C525 r1/G3 paused administrative handoff.** Both baselines 2648,
-schema-only N1, zero starts and sessions, no carry-over or own reporter.
-After activation acknowledge exactly one C524 reporter and stay paused.
-A separately authorized diagnostic first needs qualified slot1/hero-1
-live READY; then evaluate the predeclared Space delivery and combat signs
-separately. No target click or reverse strike without confirmed combat and
-factor READY. No launch, retry or `/loop` authorized. No new product,
-playable/admitted or PORT_ONLY behavior, parity or measured optimization.
-G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked; `project_complete:false`.
+**RE-C525 r1/G3 superseded before iteration.** Both baselines 2648,
+schema-only N1, zero starts, sessions and canonical reports, no iteration
+range, carry-over or own reporter. Its final plan and REPORTS are archived
+verbatim. C524 reporting is acknowledged; no redispatch.
+Review: `reviews/review-RE-C525.md`.
+
+**RE-C526 r1/G3 closed partial at 1/1 (2649).** Offline observer uses
+the independent managed hero key and its own slot bit; hero 1 passed
+synthetically with slots 22/2 empty. Refusals include incomplete world,
+proxy-key mismatches and a read error. The lone/unequal-valid and null
+proxy controls are unproven, and the target-1 factor preflight pins a
+different build. No native refusal diagnosis, live READY, Space, combat
+entry, strike, product change, new playable/admitted or PORT_ONLY behavior,
+parity or measured optimization. Zero game sessions. Review:
+`reviews/review-RE-C526.md`; evidence: `evidence/product-iteration-2649.json`.
+
+**RE-C527 r1/G3 paused administrative handoff.** Both baselines 2649,
+schema-only N1, zero authorized starts/sessions, no carry-over or own
+reporter. Acknowledge one verified C526 result and stay paused. Future
+exact-build offline qualification and separately authorized live
+slot1/hero-1 READY precede any hybrid Space diagnostic; only confirmed
+combat and factor READY allow one reverse strike. No scheduled launch,
+retry or `/loop`. G3/G4 stay PARTIAL; RL_24, P55 and Diary stay parked;
+`project_complete:false`.
 
 **RE-C514 r1/G3 closed completed at 1/1 (2643), on the planned
 retained-data fallback.** C502/C510 sampled only the empty resource-row

@@ -1,0 +1,106 @@
+{
+  "iteration": 2649,
+  "cycle_id": "RE-C526",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2649
+  },
+  "recorded_utc": "2026-12-02T19:43:24.867271+00:00",
+  "outcome": "completed",
+  "derived_from": [
+    "AUTONOMOUS_RE_STATE.md",
+    "runs/iteration2649-c526/iteration-report.md"
+  ],
+  "artifacts": {
+    "runs\\iteration2649-c526\\Observe.cs": "2fcd84c96030d4e9f6e2517f5f30f9ab5407be9614dc452a13ccaaddaa69e298",
+    "runs\\iteration2649-c526\\Observe.exe": "831e27922d7b273936987edec675b5bc29ac43e39c8ddc907f4221e42d0ea3e8",
+    "runs\\iteration2649-c526\\test-ready.py": "7e80ac30996cd7a59fce375b19d014c7a7aaf8cab9f00b8e984c3b5497c8bdfa",
+    "runs\\iteration2649-c526\\ready-results\\summary.json": "ce229c7b336fe0c10f3e73cc3cf75cd5a3046eee1710da4c69f4c5adb5e38085",
+    "runs\\iteration2649-c526\\preflight.py": "1633dfd98c74572267c67b19ba77855478111af1c427bd29e99a9ca52dcefe52",
+    "runs\\iteration2649-c526\\preflight.json": "4686eea6bd3c9bb819e761f1a61f264abcbaa65af66036d750945048ba4fd26e",
+    "runs\\iteration2649-c526\\iteration-report.md": "831dafb12bacf0697ae5240480b2b47da4df4a3cbd3e831b38d4c4e7e55b3e55",
+    "runs\\iteration2648-c524\\Observe.cs": "5c822351614523b37efc53ef438e90577dbb0e57584287814190b21ab6cff5b2",
+    "runs\\iteration2648-c524\\live\\hero.json": "7e6f1d579dc26440aec1efb8cd0cd3b504932324bf7bb3140188499545b25b6d",
+    "runs\\iteration2648-c524\\c524.py": "ef31541c4de728e229a1b65bfeb17729a03c4ebff1cf52024b879946450eb468",
+    "runs\\iteration2649-c526\\ready-results\\positive\\ready-test-positive.json": "11c9c88b9fa08331dfc5b43871c70170fe064e1e56c268e640a568f3b9a5c9c3",
+    "runs\\iteration2649-c526\\ready-results\\neg_world\\ready-test-neg_world.json": "b14081c18cb321b3b9d0e1c1a124b0cad53502c73caebb8cc4615fa469829043",
+    "runs\\iteration2649-c526\\ready-results\\neg_proxy\\ready-test-neg_proxy.json": "2103c050eec72a48e00e00fcf7ec3d66340b845900bc2563ac232cacd5303c5d",
+    "runs\\iteration2649-c526\\ready-results\\neg_proxy2\\ready-test-neg_proxy2.json": "4ba391e27efaf5e49ecd400f9bf2fbcf02967e46b60e12365dc6e037ef85becb",
+    "runs\\iteration2649-c526\\ready-results\\read_error\\ready-test-read_error.json": "ce3036efb475652b5099c82991ec9dda35a35ccefac1104ce70bd81535290e1d",
+    "runs\\iteration2649-c526\\ready-results\\lone\\ready-test-lone.json": "16214f5348a8d080d2a76b18798984f517e744adb1f99dfc3f8662a06de995a7",
+    "runs\\iteration2649-c526\\ready-results\\changed\\ready-test-changed.json": "379d552d9dc2136aa56bc1537bb57d9e30af8cac164d4c7ef2a675acd3f32bc0",
+    "runs\\iteration2649-c526\\ready-results\\refused_between\\ready-test-refused_between.json": "16af1ec1bdd55baf2da4cf8b9d51abb5ece35d5e09bcfa32c03069e3294960db"
+  },
+  "pre_session": {
+    "authorization": "one background fix/verification of the C524 observer; no game launch",
+    "source": "C524 Observe.cs isolated copy",
+    "fix": [
+      "actual managed hero key from independent load confirmation; no 22 default",
+      "own bitmap bit only; slot-22/2 checks removed",
+      "kept world/table/capacity, record key/flag/LIFE, proxy vtable/key, two-equal stability",
+      "current-session scene confirmation replaces LOAD_SLOT0/C490_LOAD",
+      "read errors recorded"
+    ]
+  },
+  "verification": {
+    "harness": "ready-fixture/ready-test (same ReadyActors); synthetic child 0x12000000/0x14000000; x86",
+    "positive": {
+      "key": 1,
+      "slot22": "empty",
+      "slot2": "empty",
+      "ready": true,
+      "stable": true,
+      "is1": true,
+      "is2": false
+    },
+    "neg_world": {
+      "ready": false,
+      "reason": "world0"
+    },
+    "neg_proxy": {
+      "ready": false,
+      "reason": "proxykey:0"
+    },
+    "neg_proxy2": {
+      "ready": false,
+      "reason": "proxykey:2"
+    },
+    "read_error": {
+      "ready": false,
+      "error": "ReadProcessMemory @15000004"
+    },
+    "lone": {
+      "ready": false
+    },
+    "changed": {
+      "ready": false,
+      "reason": "life:0"
+    },
+    "refused_between": {
+      "ready": false
+    },
+    "target_capture": {
+      "target_key": 1,
+      "is1": true,
+      "is2": false,
+      "preflight": "PASS six target-1 cases"
+    },
+    "first_positive_transient": "transient synthetic read at 0x14088dc4 on the first attempt; re-run passed"
+  },
+  "session": {
+    "launched": false,
+    "game_sessions": 0,
+    "input": false,
+    "player_ready_live_claimed": false
+  },
+  "known": {
+    "offline_qualification_only": true,
+    "live_needs_separate_session": true,
+    "no_product_change": true
+  },
+  "first_unconfirmed_condition": "live_observer_readiness_not_validated",
+  "next": {
+    "state": "close C526; activate paused C527; one C526 reporter; stay paused; no launch/retry/loop",
+    "needs": "a separately authorized game session: fixed observer live READY/scene for hero key 1, then the hybrid Space diagnostic and only on confirmed combat one reverse strike"
+  }
+}

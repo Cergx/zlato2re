@@ -1,3 +1,60 @@
+# 2026-12-02 — RE-C526 closed partial; RE-C527 paused administrative handoff
+
+C526 r1/G3: both baselines 2648, N1, sole start/deadline 2649. Its
+canonical `completed` report and start are archived verbatim, but cycle
+acceptance is partial. In the isolated observer, the independently
+confirmed hero key replaces stale fixed slot assumptions: its own bitmap
+bit, world/table/capacity, record/flag/LIFE and matching proxy precede
+two equal scene samples and a current-session READY record. No game
+session, runtime input or product change.
+
+Synthetic hero 1 passes with slots 22 and 2 empty; world absent, proxy
+keys 0/2, unreadable record and valid/refused/valid do not publish READY.
+Key 0 is not a null proxy. The lone case forces the verdict after three
+equal valid samples; the changed case instead invalidates LIFE. Neither
+qualifies its named stability boundary. Target selection is key 1, but
+the six-case factor PASS pins a different source/executable pair. No
+same-build qualification, live READY, exact native refusal diagnosis,
+Space delivery, combat entry, strike, native factor or parity.
+
+C527 r1/G3 pauses at both baselines 2649, schema-only N1, zero starts and
+sessions, no carry-over or own reporter. Acknowledge one C526 report.
+A future separately authorized session requires exact-build offline
+qualification and live slot1/hero-1 READY before any hybrid Space trial;
+only confirmed combat and factor READY allow one reverse strike. No
+relaunch, retry or `/loop`. G3/G4 stay PARTIAL; RL_24, P55 and Diary
+remain parked; the project is not complete.
+
+Review: `reviews/review-RE-C526.md`; evidence: `evidence/product-iteration-2649.json`.
+
+# 2026-12-02 — RE-C525 superseded before iteration; RE-C526 offline READY qualification
+
+C525 r1/G3 stayed paused administrative at both baselines 2648, schema-only
+N1: zero starts, sessions and canonical reports, no iteration range,
+carry-over or own reporter. C524 reporting is acknowledged. C525's final
+plan and reports are archived verbatim in `reviews/archive/RE-C525/`;
+see `reviews/review-RE-C525.md`.
+
+The retained C524 scene journal confirmed managed hero key 1, LIFE 80, and
+the driver passed that key to the observer. The legacy slot-22 and slot-2
+gate and slot0 message remained; no READY arrived in 60 s. The exact native
+refusal is unknown, and the existing synthetic factor preflight does not
+exercise game-mode READY. No Space, combat-entry check or strike occurred.
+
+C526 r1/G3 has both baselines 2648, N1, sole authorized start and review
+deadline 2649, zero game sessions, no launch. In a disposable observer copy,
+use the independent hero key to validate its own occupancy, record/LIFE and
+managed proxy; confirm the current session on two stable reads. Qualify
+the same game predicate offline with x86 synthetic globals: hero 1 with
+legacy slots empty, incomplete load and wrong-actor proxy refusals,
+condition/read-error records, explicit target binding and existing target-1
+factor preflight. Pass means offline qualification only, not live READY.
+Finish/review and close by actual result, activate paused C527 at both
+baselines 2649 (schema-only N1, zero starts/sessions, no carry-over/own
+reporter), acknowledge one C526 reporter and stay paused. No product,
+playable/admitted or PORT_ONLY change, parity or measured optimization.
+G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked. No retry or `/loop`.
+
 # 2026-12-02 — RE-C524 r1 closed blocked at 1/1; RE-C525 paused handoff
 
 C524 r1/G3 had both baselines 2647, N1 and one authorized start and review

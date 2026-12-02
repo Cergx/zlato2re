@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C526",
+  "transition_receipt": "reviews/transitions/RE-C526-to-RE-C527.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist execution, verifies this transition, aligns STATE at 2649 and activates C527. Dispatch exactly one C526 reporter with a fresh parent-clock recorded_utc in the dispatch assignment; verify and acknowledge it, then stay paused. No C527 reporter or prior-cycle redispatch.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {"path": "reviews/archive/RE-C526/closure.json", "sha256": "60e15a9f7ff16e8a86b8d8ab5dfc1cab58c9802ada9b6311e8d30f0ff421f3e4"},
+    {"path": "reviews/review-RE-C526.md", "sha256": "4ef31c76d562fd759f64e982ca8ca0f7535e4c81ab28a8c0111e4641b04ecfa2"},
+    {"path": "reviews/archive/RE-C526/task-plan-r1.md", "sha256": "aaada60e69e31dcf9110b7d1adf53497845386a83f92e14090f69d3237bb3979"},
+    {"path": "reviews/archive/RE-C526/iteration-reports.md", "sha256": "b630fe5a19a04ebc2b5b613a9b533bb07d3b8b70321ea60a07a0f832dd91933b"},
+    {"path": "evidence/product-iteration-2649.json", "sha256": "888a72be9cb35c423ec362a8244841d83956d542de2a0ae839ee31727b27abf7"},
+    {"path": "runs/iteration2648-c524/live/hero.json", "sha256": "7e6f1d579dc26440aec1efb8cd0cd3b504932324bf7bb3140188499545b25b6d"},
+    {"path": "runs/iteration2649-c526/Observe.cs", "sha256": "2fcd84c96030d4e9f6e2517f5f30f9ab5407be9614dc452a13ccaaddaa69e298"},
+    {"path": "runs/iteration2649-c526/ready-results/summary.json", "sha256": "ce229c7b336fe0c10f3e73cc3cf75cd5a3046eee1710da4c69f4c5adb5e38085"},
+    {"path": "runs/iteration2649-c526/ready-results/lone/ready-test-lone.json", "sha256": "16214f5348a8d080d2a76b18798984f517e744adb1f99dfc3f8662a06de995a7"},
+    {"path": "runs/iteration2649-c526/ready-results/changed/ready-test-changed.json", "sha256": "379d552d9dc2136aa56bc1537bb57d9e30af8cac164d4c7ef2a675acd3f32bc0"},
+    {"path": "runs/iteration2649-c526/preflight.json", "sha256": "4686eea6bd3c9bb819e761f1a61f264abcbaa65af66036d750945048ba4fd26e"}
+  ],
+  "required_report_content": [
+    "RE-C526 r1/G3 closed partial at 1/1, sole iteration 2649. Its archived canonical iteration outcome is completed, not a fully qualified cycle; review and raw artifacts correct the scope of the immutable report and evidence. Link reviews/review-RE-C526.md.",
+    "Isolated observer uses the independently journaled managed hero key (C524 key 1/LIFE 80) and its own occupancy bit, drops the old slots 22/2 and slot0 prompt, keeps record/proxy checks and two equal valid scene reads. Same ReadyActors on the synthetic x86 child: key 1 succeeds with 22/2 empty; missing world, proxy key 0 or 2, unreadable record at 0x15000004 and valid/refused/valid do not produce READY in the fixture. The retained per-condition data are separate reads, not per-sample tracing.",
+    "Lone result was forced after three equal valid samples; changed invalidates LIFE rather than producing a different valid snapshot; key-0 proxy is non-null. No coverage of those named stability/null-proxy boundaries. The iteration reports a transient first synthetic read and a passing retained positive.",
+    "TargetKey=1, IsTarget(1) true, IsTarget(2) false. The six target-1 factor preflight cases pass for a different build (full/empty 7→1 and 3→1; wrong context and wrong pair refused); exact retained build's preflight is not established.",
+    "No game launch/input, live READY, hybrid Space delivery, combat entry, strike, product or gameplay change, native/port parity or measured optimization. For a separately authorized future session, first qualify the exact build offline, then validate live slot1/hero-1 READY and baseline. Diagnose hybrid Space delivery separately from combat entry; only on confirmed combat and factor READY allow at most one reverse strike.",
+    "C527 r1/G3 paused: both baselines 2649, schema-only N1, zero starts and sessions, no carry-over/own reporter, no relaunch, retry or /loop."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "cycle_id": "RE-C526",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "PARTIAL at 1/1. Sole start 2649 has a canonical completed report. The isolated observer uses the independently confirmed target key and own occupancy bit; retained synthetic positive, wrong-key, incomplete-world, read-error and intervening-refusal records support the predicate, not full stability coverage. Lone and unequal-valid controls do not establish their named behavior, the supposed absent proxy is non-null, and the factor preflight pins a different build. No live READY, input, strike, product change or game session.",
+  "blocker": "offline_qualification_incomplete",
+  "acceptance_met": false,
+  "baseline_iteration": 2648,
+  "review_baseline": 2648,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2649,
+  "authorized_game_sessions": 0,
+  "consumed_game_sessions": 0,
+  "game_launched": false,
+  "cycle_started_iteration_ids": [2649],
+  "final_interval_iteration_ids": [2649],
+  "iteration_range": [2649, 2649],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2649,
+      "iteration_id": "Iteration2649",
+      "outcome": "completed",
+      "body_sha256": "9704c2d4920c781d08c1e9effdba5f755c72557da8c5476d21c8938bd5190a83"
+    }
+  ],
+  "outcomes": {
+    "completed": [2649],
+    "failed": [],
+    "interrupted": [],
+    "partial": [],
+    "research-only": []
+  },
+  "review_path": "reviews/review-RE-C526.md",
+  "authorization_path": "runs/c526-review/assignment.md",
+  "authorization_sha256": "d88b892489586b69180a0110455c96032b27dceb964ce2ef2e16660eb62fa617",
+  "background_authorization_path": "runs/c525-c526/assignment.md",
+  "background_authorization_sha256": "db587d5163f429ef8252339ba518e7fb8a228a863ff4346b004b9acbb1f3e8a7",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C526/task-plan-r1.md",
+      "sha256": "aaada60e69e31dcf9110b7d1adf53497845386a83f92e14090f69d3237bb3979"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C526/iteration-reports.md",
+      "sha256": "b630fe5a19a04ebc2b5b613a9b533bb07d3b8b70321ea60a07a0f832dd91933b"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C527",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "baseline_iteration": 2649,
+    "review_baseline": 2649,
+    "N": 1,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "planned_game_sessions": 0,
+    "game_launch_allowed": false,
+    "reporter_required": false,
+    "next_iteration": null,
+    "review_by_iteration": null
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The sole background start is exhausted; the operator requires C527 to remain paused after one C526 report. No new start, game launch, retry or /loop.",
+  "operator_action": "None now. Before any separately authorized session, bind the required offline stability/refusal controls and factor preflight to the exact candidate build; then verify live slot1/hero-1 READY and baseline. Diagnose hybrid Space delivery separately from confirmed combat entry; only after confirmed combat and factor READY allow at most one ordinary reverse strike.",
+  "reporter_inputs_path": "reviews/archive/RE-C526/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}
