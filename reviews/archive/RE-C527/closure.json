@@ -1,0 +1,61 @@
+{
+  "cycle_id": "RE-C527",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "C527 remained paused administrative: zero starts, sessions and canonical reports, no iteration range, carry-over or own reporter. C526 reporting is settled. Separate authorization opens one C528 exact-build offline qualification and at most one disposable session conditional on full pass.",
+  "cycle_closed": true,
+  "execution_status": "paused",
+  "baseline_iteration": 2649,
+  "review_baseline": 2649,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts": 0,
+  "authorized_game_sessions": 0,
+  "counted_iterations": 0,
+  "counted_game_sessions": 0,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "iteration_range": null,
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C527.md",
+  "authorization_path": "runs/c527-c528/assignment.md",
+  "authorization_sha256": "cbe8cb10877ff64fa61d95133080ef7884f473b512a25224990330f426ebeb95",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C527/task-plan-r1.md",
+      "sha256": "b96dd1a722d8b0b9cf255bf123c4e4acdd86daec793d48519cf44017e8d21dd6"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C527/iteration-reports.md",
+      "sha256": "fb97c56bce7573babb73c448f4e69db34933dd486556e48432c627120e305d3f"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C528",
+    "revision": 1,
+    "type": "bounded observer qualification and conditional runtime diagnostic",
+    "global_milestone": "G3",
+    "execution_status": "bounded",
+    "baseline_iteration": 2649,
+    "review_baseline": 2649,
+    "N": 1,
+    "authorized_starts": 1,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 1,
+    "game_launch_allowed": true,
+    "game_launch_condition": "full_offline_qualification_pass",
+    "planned_game_sessions": 1,
+    "next_iteration": 2650,
+    "review_by_iteration": 2650,
+    "reporter_required": true
+  }
+}

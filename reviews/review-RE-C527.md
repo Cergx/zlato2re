@@ -1,0 +1,15 @@
+# RE-C527 r1/G3 review — superseded before iteration
+
+**Decision: `close_superseded` → RE-C528 r1/G3, bounded observer qualification and conditional runtime diagnostic.** C527 stayed paused administrative at both baselines 2649, schema-only N1. Zero authorized or counted starts, game sessions and canonical reports; no iteration range, carry-over or own reporter. Its final plan and REPORTS are archived byte-for-byte. STATE records the C526 result acknowledged, its unique result marker is present, and workflow has no pending reporting. Do not redispatch C526.
+
+## Retained behavior and bottleneck
+
+- C524 loaded the second-row copy of `slot1.sav` and independently saw managed hero key 1/LIFE 80 and three worn items. Tooltips establish wear, not equipment handles or resource-row binding. The live observer armed but never published READY within its 60 s gate; the exact failed predicate is unbound. C516 also timed out; C518 never got to the observer. No C524 Space, combat transition or inbound strike.
+- C526 exercised the key-1 own-slot check offline with slots 22/2 empty. It did not qualify the actual stateful game-mode gate: the lone verdict was forced, the changed sample was invalid, the absent proxy was non-null, and the six passing target-1 factor traces pinned another build. These are proof gaps, not evidence that the game gate must fail. See `reviews/review-RE-C526.md` and `evidence/product-iteration-2649.json`.
+- C524's proposed delivery/combat signs remain unexercised. Its driver waits for `sign.json` and `target.txt` and cannot serve unchanged as an unattended gate; neither a supplied verdict nor a client config pointer or Win32 return proves consumption. Predeclare an action-specific game-side delivery sign and an independent combat-state/UI check. Require actual scene, hero, wear and live READY, and abort on the first failed predicate. Only confirmed combat and factor READY allow one bounded companion provocation/inbound strike attempt; a positive capture joins attacker, hero target, equipment handle, populated row and term in one invocation.
+
+## Handoff
+
+`runs/c527-c528/assignment.md` authorizes only **2650** (both baselines 2649, N1, sole review deadline) and at most one unattended disposable session, conditional on complete offline qualification of one pinned x86 `Observe.exe`. No prior starts or sessions carry over. Default verifies the strategist execution and transition, aligns STATE at 2649, activates C528 with no C527 reporter, and passes live gates before the durable begin. On any failure stop, preserve the first failing values/read error, and do not retry. Finish and review 2650 by actual outcome; only then prepare and activate paused administrative C529 and acknowledge one verified C528 Russian report with a fresh parent-clock `recorded_utc`. Stay paused; no `/loop`.
+
+No new product, playable/admitted or PORT_ONLY behavior, native/port parity or measured optimization. G3/G4 stay PARTIAL; RL_24, P55 and Diary stay parked; `project_complete:false`. No operator assistance needed; `UA-C023-ATTACH` stays optional.

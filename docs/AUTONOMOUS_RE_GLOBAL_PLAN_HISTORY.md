@@ -1,3 +1,65 @@
+# 2026-12-02 — RE-C528 closed partial; RE-C529 paused administrative handoff
+
+C528 r1/G3 closed `partial` at 1/1: 2650 was the sole start and review
+deadline, and the sole disposable game session was consumed. The final
+plan, start and canonical `partial` report are preserved byte-for-byte in
+`reviews/archive/RE-C528/`. Review: `reviews/review-RE-C528.md`; evidence:
+`evidence/product-iteration-2650.json`.
+
+The exact x86 observer (`eeafbd702c…`) passed the five shared READY controls
+and all six target-1 synthetic factor preflights. The session
+`e10718d68ea98fe1`, PID 19700, confirmed the second-row slot1 load,
+managed hero key 1/LIFE 80, Zemfira key 2/LIFE 44, companion key 3/LIFE 99,
+three worn items via live 8-second tooltips and first live READY for the
+fixed observer. One hybrid Space down/up inserted 1/1 each under verified
+foreground. The sampled vkey object and actor rows were identical; the
+frames retained the travel HUD. Neither delivery nor combat was confirmed.
+The run stopped at `combat_entry_unconfirmed` with no target click, strike,
+populated row, native factor or forecast. Cleanup recorded and slot1/backup
+unchanged. No product, playable/admitted or PORT_ONLY change, parity or
+measured optimization.
+
+C529 r1/G3 stays paused administrative: both baselines 2650, schema-only
+N1, zero authorized starts or sessions, no carry-over or own reporter.
+After activation, acknowledge one C528 report and stay paused; no relaunch,
+retry or `/loop`. A future strike needs a different proven combat-start
+method with game-side delivery and independent combat confirmation before
+target action. G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked.
+
+# 2026-12-02 — RE-C527 superseded before iteration; RE-C528 bounded conditional diagnostic
+
+C527 r1/G3 stayed paused administrative at both baselines 2649, schema-only
+N1. Zero authorized and counted starts, sessions and canonical reports, no
+iteration range, carry-over or own reporter. The final plan and REPORTS are
+archived byte-for-byte in `reviews/archive/RE-C527/`. C526 reporting is
+acknowledged, not redispatched. See `reviews/review-RE-C527.md`.
+
+C524 confirmed the second-row slot1 load, managed hero 1 and visible worn
+gear but timed out at live READY before any Space input. C526 added the
+hero's own-slot check and passed a synthetic positive, but the lone and
+different-valid sample controls did not exercise the real stability
+boundaries, the absent proxy case was non-null, and the six target-1
+factor cases pinned an earlier binary. The exact live refusal is unknown.
+
+C528 r1/G3: both baselines 2649, N1, sole authorized start and review
+deadline 2650. One retained x86 `Observe.exe` pinned by full SHA-256
+must pass the real two-consecutive-sample READY decision (equal valid,
+lone, unequal valid, literal null proxy and valid/refused/valid), with
+logged diagnostics, and all six target-1 factor cases. Any failure means
+zero launches and no retry. Full pass allows at most one unattended
+disposable session with the copy of `slot1.sav`: verify scene, actual hero,
+wear and live READY before one hybrid Space press/release; prove delivery
+and combat separately. Only confirmed combat and factor READY allow one
+bounded inbound strike attempt and a same-call target/handle/populated-row/
+term capture. Stop and record the first failed predicate; verify the source
+save after any session. No INT3, memory writes, cheats, product change,
+new playable/admitted or PORT_ONLY behavior, parity or measured optimization.
+
+Finish and review 2650 by actual outcome; activate paused administrative
+C529 (both baselines 2650, zero starts/sessions, no carry-over/own reporter),
+acknowledge one C528 Russian report and stay paused. No `/loop`.
+G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked.
+
 # 2026-12-02 — RE-C526 closed partial; RE-C527 paused administrative handoff
 
 C526 r1/G3: both baselines 2648, N1, sole start/deadline 2649. Its

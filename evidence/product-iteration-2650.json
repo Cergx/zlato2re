@@ -1,0 +1,166 @@
+{
+  "iteration": 2650,
+  "cycle_id": "RE-C528",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2650
+  },
+  "recorded_utc": "2026-12-02T20:30:17.734648+00:00",
+  "outcome": "partial",
+  "derived_from": [
+    "AUTONOMOUS_RE_STATE.md",
+    "runs/iteration2650-c528/iteration-report.md"
+  ],
+  "artifacts": {
+    "runs\\iteration2650-c528\\Observe.cs": "fa1dfe91ec611cd167a25e1a730d376980861cfea40180aff469b5ab51837a74",
+    "runs\\iteration2650-c528\\Observe.exe": "eeafbd702c0e44bce1157943859f254245985295285c7d745f611a6fe998d386",
+    "runs\\iteration2650-c528\\test-ready.py": "3d36fff047c90ca685e89cbcafb3bf454b013223ea0e5f15149027feaacb2f98",
+    "runs\\iteration2650-c528\\ready-results\\summary.json": "1dcbde19f72208b4bc5945883ed1e849ff82c017bb971849f7001b155a4085a2",
+    "runs\\iteration2650-c528\\preflight.py": "1633dfd98c74572267c67b19ba77855478111af1c427bd29e99a9ca52dcefe52",
+    "runs\\iteration2650-c528\\preflight.json": "19b60ba93e64379a34185f48962abe89606d6238a0e0a9b3a8986935b5ec9a6c",
+    "runs\\iteration2650-c528\\c528.py": "a5acf9346a9bab5a7a723c6809c67894b95aa558394ab6f885d2fa306f71bc08",
+    "runs\\iteration2650-c528\\iteration-report.md": "acbbcbb324a9a7b75b8d287a279f78e00801a82a0541e526d23dee4467d57ee5",
+    "runs\\iteration2649-c526\\Observe.cs": "2fcd84c96030d4e9f6e2517f5f30f9ab5407be9614dc452a13ccaaddaa69e298",
+    "runs\\iteration2650-c528\\live\\session.json": "ec43e272df8de16f322ffdbe2fc4649225c983c6ce678e38ee21fd75e1be2a72",
+    "runs\\iteration2650-c528\\live\\process.json": "7c009150e9a57f92d89462189b862f1b942e6435fd464b9ed4f0892bae37fd72",
+    "runs\\iteration2650-c528\\live\\load-gate.json": "8da39902a2f1a189a09ddaa2f791b9e51ed863099561a2ce50d9efcccc3933c0",
+    "runs\\iteration2650-c528\\live\\hero.json": "48e484e6e6eb269cbb99352a72727e53251b64fe9994680ab472f81ec54eae86",
+    "runs\\iteration2650-c528\\live\\scene.json": "cba78f3f121231b9d64801b3f17506ec88ffa9043cebb64af15408852b1a6c1e",
+    "runs\\iteration2650-c528\\live\\equipment-live.json": "1452d4436b19002f054629b477cf442c5a8cc60fef941867012c592bbb211e46",
+    "runs\\iteration2650-c528\\live\\tip-L3.png": "fd9fdd5e64a6861330650237a2ff580bc9cf122cc1b67b1d15e580310d452399",
+    "runs\\iteration2650-c528\\live\\tip-L4.png": "9c17457845aa00ee60e6e2c5ef8971880548951f743f28e2e28939ff4966eb91",
+    "runs\\iteration2650-c528\\live\\tip-R4.png": "8a46ab9f5103d0b06535a6997866d52a8d37f0094d8a22aca4a09b455dafcd43",
+    "runs\\iteration2650-c528\\live\\baseline.json": "f7a0408ef3fb6d7b3e0ef5c20b3d966cc329724dee172f76abb285dcb6b076b3",
+    "runs\\iteration2650-c528\\live\\space.json": "4469da061c8eb5de092f028c748529ad35b97f937291a503f731f2c7f0e92a42",
+    "runs\\iteration2650-c528\\live\\space-state.json": "f0e485ba75fab7d3f485ec84834d642514a40e3296d4e82743362c2d34caf62a",
+    "runs\\iteration2650-c528\\live\\pre-space.png": "4c5776b68cc6041889cfcf271eacbd0c20dd7118e4576e36bfab2cf4402b43d2",
+    "runs\\iteration2650-c528\\live\\space-down.png": "74a091999ad0de42eee7228e13ae28fd50a9de8bb0e1c8c29c35ca77b48194d3",
+    "runs\\iteration2650-c528\\live\\post-space.png": "069cb1b13367ee26b0f2d5f9bcc1b6732bb8def82f22b1cf5920008061f68c9d",
+    "runs\\iteration2650-c528\\live\\sign.json": "ac01e6c17432b80ec5c6540f52d548de409e65ce5dc53e9c44d79aa97621780d",
+    "runs\\iteration2650-c528\\live\\sign-verdict.json": "16b622d9dc0db0833e8cf3e0e2816d9def70ce2f19bf15e922b4a16562e07009",
+    "runs\\iteration2650-c528\\live\\first-blocker.json": "d720006d281040257f1656bfa40c052793f668f492c241a04fe1e94d1bb33c08",
+    "runs\\iteration2650-c528\\live\\cleanup.json": "0f115dfbf80d642dbe8958ba6526671a1fedf3b54b412c3cf2da30e0ef40e71b",
+    "runs\\iteration2650-c528\\phaseb\\ready.json": "19b3a986f2a368e278ef750b250fc0c739f522d8e6a0d5a9e1700dfb7f007266",
+    "runs\\iteration2650-c528\\ready-results\\positive\\ready-test-positive.json": "acec76bcfed8408e32cf9e8f486b138dcd8c2b96014e0969c58d6e2d1a29fa77",
+    "runs\\iteration2650-c528\\ready-results\\one_sample\\ready-test-one_sample.json": "66387b129d964185dfa4803009ecb81d9a34585424077fae16fc0fd5d931aa33",
+    "runs\\iteration2650-c528\\ready-results\\different_valid\\ready-test-different_valid.json": "37135fa4f87bf04942366d898142ad6fc7367fd85dd496aa028fe0dc420a5a7a",
+    "runs\\iteration2650-c528\\ready-results\\null_proxy\\ready-test-null_proxy.json": "e203f6c2900c9c687ad6fbfb05159f3d6efe124ca3d773f8ba41abf7a3db77e3",
+    "runs\\iteration2650-c528\\ready-results\\refused_between\\ready-test-refused_between.json": "b7b0e20e7812605395ce914111650c45df3b44ce79e1e1366717554509c34799"
+  },
+  "offline_gate": {
+    "build_exe": "eeafbd702c0e44bce1157943859f254245985295285c7d745f611a6fe998d386",
+    "build_cs": "fa1dfe91ec611cd167a25e1a730d376980861cfea40180aff469b5ab51837a74",
+    "abi": "x86 PE32",
+    "shared_decision": "PairReady(prev,cur) used by game Capture and offline ReadyTest; no forced verdicts",
+    "positive": {
+      "ready": true,
+      "stable": true,
+      "reasons": [
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    "one_sample": {
+      "ready": false,
+      "stable": false,
+      "sample_valid": true
+    },
+    "different_valid": {
+      "ready": false,
+      "pair12": false,
+      "both_valid": true
+    },
+    "null_proxy": {
+      "ready": false,
+      "reasons": [
+        "proxy0",
+        "proxy0",
+        "proxy0"
+      ]
+    },
+    "refused_between": {
+      "ready": false,
+      "pair12": false,
+      "pair23": false
+    },
+    "target": {
+      "key": 1,
+      "is1": true,
+      "is2": false
+    },
+    "factor_preflight": "PASS six target-1 cases on the same binary"
+  },
+  "session": {
+    "nonce": "e10718d68ea98fe1",
+    "pid": 19700,
+    "launched": true,
+    "game_sessions": 1,
+    "load": "second-row gate passed",
+    "hero": {
+      "key": 1,
+      "life": 80,
+      "record": "0x40e5b8c",
+      "proxy": "0x1045f150"
+    },
+    "companions": [
+      {
+        "key": 2,
+        "name": "Zemfira",
+        "life": 44
+      },
+      {
+        "key": 3,
+        "life": 99
+      }
+    ],
+    "worn": [
+      "\u041f\u043b\u0430\u0442\u0438\u043d\u043e\u0432\u044b\u0439 \u0430\u0440\u0431\u0430\u043b\u0435\u0442 \u0437\u0438\u043c\u044b",
+      "\u0421\u0435\u0440\u0435\u0431\u0440\u044f\u043d\u0430\u044f \u043a\u043e\u043b\u044c\u0447\u0443\u0433\u0430 \u043b\u043e\u0432\u043a\u043e\u0441\u0442\u0438",
+      "\u041e\u0431\u043b\u0435\u0433\u0447\u0435\u043d\u043d\u044b\u0435 \u0437\u043e\u043b\u043e\u0442\u044b\u0435 \u043f\u043e\u043d\u043e\u0436\u0438 \u0438\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442\u0430"
+    ],
+    "live_ready": {
+      "fired": true,
+      "target": 1,
+      "scene": "current-session"
+    },
+    "space": {
+      "vk": 32,
+      "scan": 57,
+      "inserted": [
+        1,
+        1
+      ],
+      "foreground_ok": true
+    },
+    "delivery": {
+      "confirmed": false,
+      "vkey_ptr": "0x30a7120",
+      "bytes_identical": true,
+      "actors_identical": true
+    },
+    "combat": {
+      "confirmed": false,
+      "frames_unchanged": true
+    },
+    "strike": null,
+    "target_click": null,
+    "teardown": {
+      "remaining": [],
+      "slot1_unchanged": true,
+      "backup_unchanged": true,
+      "pin": "a52e2e80\u2026"
+    }
+  },
+  "known": {
+    "same_build_qualified_offline": true,
+    "first_live_ready": true,
+    "space_had_no_game_side_effect": true,
+    "no_product_change": true
+  },
+  "first_unconfirmed_condition": "combat_entry_unconfirmed",
+  "next": {
+    "state": "close C528 on actual outcome; activate paused C529; one C528 reporter; stay paused; no relaunch/retry/loop",
+    "needs": "a different proven combat-start input method before any further strike work"
+  }
+}
