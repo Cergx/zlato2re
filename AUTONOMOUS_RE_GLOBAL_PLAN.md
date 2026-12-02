@@ -1,19 +1,25 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2641 — C510 closed partial; C511 paused handoff
-**RE-C510 r1/G3 closed partial at 1/1.** One attended disposable
-guard strike reached the empty-row factor path. The actor confirmed
-by the operator bound to key 3 in the same call that returned 21%.
-The input-derived 21% matches; X is one ULP off. The pinned analysis
-decoded the return before persisting the forecast, so the required
-blind-read condition failed. Save unchanged, no remaining owned
-processes and no further retry. See `reviews/review-RE-C510.md`.
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2642 — C512 closed partial; C513 paused handoff
+**RE-C512 r1/G3 CLOSED PARTIAL at 1/1.** Both starting baselines
+2641, sole authorized and counted start 2642, canonical report
+unchanged. A two-stage retrospective check of the saved C510 guard
+call yielded X=`0x41A81894`, 21%, matching `F_X`, `F_P` and
+`FACTOR_RETURN`. Rounding `b*f32(0.334)` to f32 before adding `a`
+matches the captured X; retaining the product in double yielded
+`0x41A81893`. Use the rounded-product order for this branch in any
+future authorized forecast; the exact native x87 register/store
+path was not sampled. The forecast directory contained no answer,
+but isolation and refusal controls were not proved, and the verifier
+lacked digest/identity binding. No fresh blind capture; C510 remains
+partial. Review: `reviews/review-RE-C512.md`; evidence:
+`evidence/product-iteration-2642.json`.
 
-**RE-C511 r1/G3** is a paused administrative handoff: both baselines
-2641, schema-only N1, zero authorized or counted starts, no
-carry-over or reporter of its own. Activate for the required C510
-report only, then remain paused. C509 was already superseded with
-zero starts and no reporter. No new gameplay, admission, parity
-or measured optimization. G3/G4 remain PARTIAL; RL_24, P55 and
-Diary remain parked; `project_complete:false`.
+**RE-C513 r1/G3 paused administrative handoff.** Both baselines
+2642; schema-only N1, zero authorized/counted starts, no carry-over,
+no own reporter. After activation, acknowledge one verified C512
+reporter and remain paused. C511 remains superseded with no reporter.
+No launch, capture, debugger, runtime writes, port change or `/loop`.
+No new gameplay/admission/parity or measured optimization. G3/G4
+remain PARTIAL; RL_24, P55 and Diary parked; `project_complete:false`.
 
 # Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2640 — C508 closed failed; C509 paused handoff
 **RE-C508 r1/G3 CLOSED FAILED at 1/1** (protocol status

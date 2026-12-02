@@ -1,0 +1,15 @@
+# RE-C511 r1/G3 final review — administrative handoff superseded before iteration
+
+**Decision: `close_superseded` → RE-C512 r1/G3, bounded static observation, N1.** Both C511 baselines are 2641; zero authorized or counted starts, no canonical reports, no iteration range or carry-over, and no C511 reporter. The C510 result is acknowledged (`20261202T051128Z-9f9d2540`); the active reporting gate is clear. The verbatim C511 plan and empty reports are in `reviews/archive/RE-C511/`.
+
+## Retained behavior and limits
+
+C510 remains closed partial. In the retained guard-key-3 invocation, the observed empty-resource path has `a=15`, `b=18`, `row3=0` and same-call `F_P=21` and `FACTOR_RETURN=21`. The arithmetic also gives 21, but the recomputed X bits `1101535379` differ from `F_X=1101535380` by 1 ULP. This is a match of the rounded percentage, not exact intermediate parity. Kotar key 2's 22% is from a separate capture; C508's miss is not a contrast.
+
+The operational failure was at the file-reader boundary, not the observer's branch schedule: `runs/iteration2641-c510/c510.py:202` decodes the whole Phase B trace, including the answer, before line 219 writes the forecast. Line 220 is a field lookup, not the first read. Keep the existing capture and report immutable. More observer/launch setup would not demonstrate an input-only forecast, and no speedup is measured. No new playable/admitted or PORT_ONLY behavior, product change, native/port parity or project completion. G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked.
+
+## Bounded successor and handoff
+
+The operator authorized exactly one background task (`runs/c511-c512/assignment.md`). C512's only begin and review checkpoint is 2642, both starting baselines 2641. Prove an answer-absent, input-only forecast stage with a recorded sandbox listing and a real access boundary; open `FACTOR_RETURN` only in a separate stage after forecast persistence. Replay saved C510 bytes as a **retrospective check**, not a fresh blind capture or repair of the C510 verdict. Compare candidate ordered arithmetic and precision paths against the captured X bits; if unresolved, name the exact intermediate operation/precision and the observation that would distinguish the candidates. No launch, input, debugger, INT3, game/source writes, product or `/loop`. No user action is required; `UA-C023-ATTACH` remains optional.
+
+Default independently verifies and binds the specialist execution, verifies `reviews/transitions/RE-C511-to-RE-C512.json`, aligns the sole STATE NEXT at Iteration 2641, and activates C512 with `reporting:null`. Apply live STOP, ownership and accounting gates, then begin 2642 once. Close/review after that start even if acceptance fails; activate a paused administrative successor at both baselines 2642, zero starts, no carry-over and no reporter of its own. Dispatch and acknowledge one verified C512 reporter from the later C512 close archives, then remain paused. No C511 reporter and no redispatch of C510's acknowledged result.

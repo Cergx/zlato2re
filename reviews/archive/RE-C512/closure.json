@@ -1,0 +1,53 @@
+{
+  "cycle_id": "RE-C512",
+  "final_revision": 1,
+  "decision": "close_partial",
+  "status": "partial",
+  "outcome": "The two scripts reproduced X=0x41A81894 and 21% on the saved C510 guard call, and rounding the product before the add explains the prior 1-ULP error. The required isolation, refusal controls and programmatic digest/identity binding were not demonstrated.",
+  "cycle_closed": true,
+  "baseline_iteration": 2641,
+  "review_baseline": 2641,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2642],
+  "final_interval_iteration_ids": [2642],
+  "iteration_range": [2642, 2642],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {"iteration": 2642, "iteration_id": "Iteration2642", "outcome": "completed", "body_sha256": "df0311f14731262fa30438e6b3cc36437bd07a79560a84ece7ab3be586b0ee16"}
+  ],
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C512/task-plan-r1.md", "sha256": "592da6012cc4b98b9acc6623dbd7c6d767c021d7567c7c7920fdd58b66e5d979"},
+    "reports": {"path": "reviews/archive/RE-C512/iteration-reports.md", "sha256": "6f2ed536dd6b4c9483a049c49efbc3436b28fd89f265d201c90a1a9838a90d58"}
+  },
+  "authorization_path": "runs/c511-c512/assignment.md",
+  "authorization_sha256": "16644769dbd96b107345ed235fea8032c03e6360c2a14051cc8ebc04e6787512",
+  "acceptance_met": false,
+  "retrospective_numeric_match": true,
+  "answer_artifact_present_in_forecast_directory": false,
+  "forecast_read_barrier_met": false,
+  "forecast_read_barrier_proven": false,
+  "fresh_blind_capture": false,
+  "x_forecast_bits": "0x41A81894",
+  "x_native_bits": "0x41A81894",
+  "previous_forecast_x_bits": "0x41A81893",
+  "forecast_percent": 21,
+  "same_call_factor_return": 21,
+  "game_launch_authorized": false,
+  "further_retry_authorized": false,
+  "review_path": "reviews/review-RE-C512.md",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C512/reporter-inputs.json",
+  "carry_over_starts": 0,
+  "project_complete": false,
+  "successor": {
+    "cycle_id": "RE-C513", "revision": 1, "type": "paused administrative handoff",
+    "global_milestone": "G3", "execution_status": "paused",
+    "baseline_iteration": 2642, "review_baseline": 2642, "N": 1,
+    "authorized_starts": 0, "counted_iterations": 0, "reporter_required": false,
+    "next_iteration": null, "review_by_iteration": null
+  }
+}

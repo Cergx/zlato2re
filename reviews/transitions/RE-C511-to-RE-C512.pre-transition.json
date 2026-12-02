@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C511-to-RE-C512",
+  "closed_cycle": "RE-C511",
+  "next_cycle": "RE-C512",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "N": 1,
+    "authorized_starts": 0,
+    "review_baseline": 2641,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C511",
+      "reason": "Operator authorizes one no-game task: split forecast/verification stages, prove input-only forecast with the answer absent, retrospective C510 run, and 1-ULP X localization; C511 stays administrative.",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "prior_settled_reporting": "C510 reporter 20261202T051128Z-9f9d2540 acknowledged in STATE; one complete C510 result at recorded_utc 2026-12-02T05:11:19Z; live reporting:null.",
+  "authorization_path": "runs/c511-c512/assignment.md",
+  "authorization_sha256": "16644769dbd96b107345ed235fea8032c03e6360c2a14051cc8ebc04e6787512",
+  "preimage_observed_utc": "2026-12-02T05:17:54+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C511/task-plan-r1.md",
+    "reviews/archive/RE-C511/iteration-reports.md"
+  ],
+  "pre_edit_owner_lengths": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": 2117,
+    "AUTONOMOUS_RE_REPORTS.md": 506,
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": 213892,
+    "AUTONOMOUS_RE_USER_ACTIONS.md": 16961,
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": 1985200
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "1f05e9d73425664c7de6532376d4bbcf04ce54de15928fa828872486db1fe0e8",
+    "AUTONOMOUS_RE_REPORTS.md": "7c9894c2abcbd7e33493dffd4dbdba35205a1c639734ecc5c61cd881f687a46d",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ba4bd4a48e632b862a0be46d5e9f9ce2e547a62a8fb44d0db5ccd18a8875e0f1",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "269cba7bae3bbfc11f1251908347742a6b5bd598a4d944c599c227256f08d520",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "10f56913b4d19a5f630771abaa48f9aa4d0478d960f4b19de7b21dd960338b7c"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_STATE.md": "74914a1587ee8bc3cba4f425292f606166dcca78a4da358e7bee5218ce7275ac",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "4aa8b5a039b3fa0a979522dc3908230ec379c10def183ab82e559bee96ed4ece",
+    "reviews/workflow-status.json": "46aa19ff29c52a173271cd17282ea483b84b20ea1c28d43a727e9ee8c7aaf228",
+    "evidence/product-iteration-2641.json": "24b19eebebc755231bb1612afadaf4527e8c42566665394fb921157352811a5d",
+    "runs/c511-c512/assignment.md": "16644769dbd96b107345ed235fea8032c03e6360c2a14051cc8ebc04e6787512"
+  },
+  "qualified_c510_source_sha256": {
+    "runs/iteration2641-c510/c510.py": "b2c639e3cc1cb762ece668072f27ce599bb4fe8a0cda52f33d62db45eb1573a8",
+    "runs/iteration2641-c510/phaseb/hits.jsonl": "6db60922f15f5c5a4c46cd2d5ecae39a643ca6fcaf0c86a2711e687dff558d19"
+  }
+}

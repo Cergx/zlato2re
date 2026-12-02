@@ -1,0 +1,25 @@
+{
+  "cycle_id": "RE-C512",
+  "disposition": "close_partial at 1/1; one C512 reporter after C513 activation, then pause",
+  "dispatch_only_after": "Default verifies the C512 specialist result and transition, aligns STATE, and activates C513. Supply fresh parent-clock recorded_utc to the single C512 reporter; verify and acknowledge it. C511 and C513 have no reporter.",
+  "required_report_content": [
+    "Cycle RE-C512, sole iteration 2642; cycle closed partial, with the original completed iteration report archived unchanged.",
+    "Separate forecast and comparison on the saved C510 guard-key-3 call, explicitly retrospective: X=0x41A81894, forecast 21% matching F_P and FACTOR_RETURN 21. This is not a new blind capture and does not change C510's verdict.",
+    "Round b*f32(0.334) to f32 before adding a for this branch: that matches the captured X, whereas retaining the product in double gave 0x41A81893. The exact x87 register/store path was not observed.",
+    "No answer in the forecast directory, but directory separation did not establish enforced access isolation or the refusal controls; the verifier also lacked digest and call-identity binding. This is why the cycle is partial.",
+    "No game launch, new capture, gameplay or port change; C513 is an administrative pause with zero starts, and no new launch is authorized. Cite reviews/review-RE-C512.md."
+  ],
+  "inputs": [
+    {"path": "reviews/archive/RE-C512/closure.json", "sha256": "2fff9c4771117cbc7201a857cffaa45237c8b4916516b7e96ae4bd20591d855c"},
+    {"path": "reviews/review-RE-C512.md", "sha256": "25e181e6e0f9d6f63cb9fef0434a70149e9cd5990076560b43ad889f373f1cb0"},
+    {"path": "reviews/archive/RE-C512/task-plan-r1.md", "sha256": "592da6012cc4b98b9acc6623dbd7c6d767c021d7567c7c7920fdd58b66e5d979"},
+    {"path": "reviews/archive/RE-C512/iteration-reports.md", "sha256": "6f2ed536dd6b4c9483a049c49efbc3436b28fd89f265d201c90a1a9838a90d58"},
+    {"path": "evidence/product-iteration-2642.json", "sha256": "010371b08ae30fd2b8a20737acd405173b4dd8200fadfd5444d24d68a83bcd5a"},
+    {"path": "runs/iteration2642-c512/forecast_stage.py", "sha256": "e58b2c5c6a77e30a20d75afdd023768f64d93187b193ab58f44ba1213104c03c"},
+    {"path": "runs/iteration2642-c512/verify_stage.py", "sha256": "c911b22e6a83e2fa657ac1199cba20a363b942b65c57c96943c042f55824067f"},
+    {"path": "runs/iteration2642-c512/sandbox-proof.json", "sha256": "2cd10bcbee46471e0f72e810db272dad54f19ae07ee1943898b9ed925dd22bb9"},
+    {"path": "runs/iteration2642-c512/ulp.md", "sha256": "956c0b3f26d63175795dbc16f0524f4b41c935f2d32babb6143538718beb3708"},
+    {"path": "runs/iteration2642-c512/retro/verification.json", "sha256": "e394a8da06c40864268fc3e7eb7b142037bbf67e9354b17979d11178c6674940"},
+    {"path": "runs/iteration2641-c510/phaseb/hits.jsonl", "sha256": "6db60922f15f5c5a4c46cd2d5ecae39a643ca6fcaf0c86a2711e687dff558d19"}
+  ]
+}

@@ -1,0 +1,20 @@
+# RE-C512 r1/G3 final review — retrospective match; access boundary not proved
+
+**Decision: `close_partial` at 1/1 → RE-C513 r1/G3, paused administrative handoff, schema-only N1.** Sole start and canonical report: 2642. The iteration's `completed` marker is retained verbatim; that is not the independent cycle verdict. No extension, retry or carried start. C511 remains superseded with no reporter; C510 remains partial and its reporting acknowledged.
+
+## What the retained artifacts establish
+
+The forecast code reads the supplied `inputs.json` for source 22, guard key 3, `a=15`, `b=18`, `u3=u4=l=-1`, `row3=0`, no terms. It persists X=`0x41A81894`, 21%. The second script loads that forecast before reading the saved C510 trace. The artifacts report equality; independent inspection of the hash-pinned trace finds `FACTOR_CALL` key 3 and the `F_ROW3`, `F_X`, `F_H`, `F_P`, `FACTOR_RETURN` rows on the same thread (12204), frame (1765748) and buffer (1765800). The X and H bits are `0x41A81894`; `F_P` and `FACTOR_RETURN` are both 21. This is a **retrospective check of one saved call**, not a fresh blind capture or a correction of C510's failed read barrier.
+
+For this empty-row forecast, round the product before the add: `c=f32(0.334)` (`0x3EAB020C`), `p=f32(18*c)=6.01200008392334`, `X=f32(15+p)=0x41A81894`. Keeping the product in double until the final rounding yielded `0x41A81893`. These candidates first differ at product precision; f32 and extended addition agree at the final f32 for this input. Use the rounded-product order for this branch in any separately authorized forecast. This reproduces the observed bits; it does not identify a native spill/reload or prove the general x87 instruction sequence. Distinguishing register rounding from a store needs the multiply-to-add instruction sequence and the product operand, its precision and the x87 control word at the add. This cycle does not authorize acquiring them in-game.
+
+## Why the full acceptance was not met
+
+- `sandbox-proof.json` lists `inputs.json` **and the produced** `forecast.json`. It shows no local answer artifact, not a pre-run listing, filesystem isolation, or denial of a read through a parent/absolute path or inherited handle. Stage 1 opens an argv-selected pathname; source behavior on the intended input is not an enforced access boundary. There is no retained attempted-answer-read refusal or prefix-export/no-read-ahead record.
+- `verify_stage.py` loads a forecast before the trace, but does not check the committed forecast or trace digest before the answer read. It uses `{tag: row}`, silently replacing duplicates, with no session/target/thread/frame/buffer join. `answer_opened_after_forecast` is a literal, not an observed persistence/access proof. No missing-forecast refusal control was recorded. Manual review of the pinned trace corroborates this one numerical result; it is not acceptance of the verifier's identity or access controls.
+
+The operational gap is file access and provenance, not another native observer run. Independently authorized future proof work would need an enforced stage-1 file-access boundary and refusal, a bounded prefix export, and a digest/identity-bound stage-2 check that refuses before reading the answer when the committed forecast is missing. No additional substantive work is scheduled. No game launch, new capture, game/fixture mutation, port change, new playable/admitted or PORT_ONLY behavior, native/port parity or measured optimization. G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked. No user action required; UA-C023-ATTACH stays optional.
+
+## Handoff
+
+Default independently verifies and binds the specialist result, verifies `reviews/transitions/RE-C512-to-RE-C513.json`, aligns the sole STATE NEXT at Iteration 2642 and activates C513. Then dispatch and acknowledge exactly one verified C512 reporter from `reviews/archive/RE-C512/reporter-inputs.json` with fresh parent-clock `recorded_utc`. C513 has both baselines 2642, zero authorized/counted starts, no carry-over and no reporter of its own. Remain paused; no new start, launch or `/loop`.

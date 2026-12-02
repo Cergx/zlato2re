@@ -1,0 +1,84 @@
+{
+  "iteration": 2642,
+  "cycle_id": "RE-C512",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2642
+  },
+  "recorded_utc": "2026-12-02T05:23:44.300027+00:00",
+  "outcome": "completed",
+  "derived_from": [
+    "reviews/review-RE-C511.md",
+    "runs/iteration2642-c512/retro/verification.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2642-c512\\iteration-report.md": "0cf95733c7f7dc6bf4c31c239ec7fb58d3b812d3a65e1ee00eddc4cb085dd3ff",
+    "runs\\iteration2642-c512\\forecast_stage.py": "e58b2c5c6a77e30a20d75afdd023768f64d93187b193ab58f44ba1213104c03c",
+    "runs\\iteration2642-c512\\verify_stage.py": "c911b22e6a83e2fa657ac1199cba20a363b942b65c57c96943c042f55824067f",
+    "runs\\iteration2642-c512\\ulp.md": "956c0b3f26d63175795dbc16f0524f4b41c935f2d32babb6143538718beb3708",
+    "runs\\iteration2642-c512\\ulp.json": "2281a39c1ad493c2cc66324b196935075ec73ef26cba3d5c774e5762af67f1ee",
+    "runs\\iteration2642-c512\\sandbox-proof.json": "2cd10bcbee46471e0f72e810db272dad54f19ae07ee1943898b9ed925dd22bb9",
+    "runs\\iteration2642-c512\\retro\\sandbox\\inputs.json": "44416d6d73a804a76b993b4056cc7f0bd432d9ac3f9b568edefc56b212000be3",
+    "runs\\iteration2642-c512\\retro\\sandbox\\forecast.json": "6161f7c44ea7d8a390baa43a75f201d7dce183f3339c22e3c4732aff5527ac19",
+    "runs\\iteration2642-c512\\retro\\verification.json": "e394a8da06c40864268fc3e7eb7b142037bbf67e9354b17979d11178c6674940"
+  },
+  "split": {
+    "stage1": "inputs-only forecast persisted",
+    "stage2": "answer opened afterwards",
+    "sandbox": "retro/sandbox (no trace/answer)",
+    "proof": "runs/iteration2642-c512/sandbox-proof.json"
+  },
+  "retrospective": true,
+  "verification": {
+    "retrospective": true,
+    "forecast_X_bits": "0x41a81894",
+    "captured_F_X_bits": "0x41a81894",
+    "X_equal": true,
+    "forecast_percent": 21,
+    "captured_F_P": 21,
+    "captured_FACTOR_RETURN": 21,
+    "percent_equal": true,
+    "answer_opened_after_forecast": true,
+    "F_H_bits": "0x41a81894"
+  },
+  "ulp": {
+    "captured_F_X": {
+      "bits": "0x41a81894",
+      "value": 21.012001037597656
+    },
+    "c_f32": {
+      "bits": "0x3eab020c",
+      "value": 0.33399999141693115
+    },
+    "a": 15,
+    "b": 18,
+    "candidates": [
+      {
+        "path": "fused double: f32(a + b*c_f32)",
+        "value": 21.011999130249023,
+        "bits": "0x41a81893",
+        "match": false
+      },
+      {
+        "path": "product rounded to f32, then f32 add",
+        "value": 21.012001037597656,
+        "bits": "0x41a81894",
+        "match": true
+      },
+      {
+        "path": "product rounded to f32, then extended add -> f32",
+        "value": 21.012001037597656,
+        "bits": "0x41a81894",
+        "match": true
+      }
+    ],
+    "first_divergence": "the product b*c is rounded to f32 before the addition",
+    "detail": "f32(18*f32(0.334)) = 6.0120000839; f32(15 + that) = 0x41A81894 (captured). The old forecast fused b*c in double: 15+18*f32(0.334) = 0x41A81893 (1 ULP low). The add precision (f32 vs extended) does not change the result.",
+    "indeterminate": null,
+    "residual": "The exact x87 register/store instruction between multiply and add is inferred from the observable; no current point samples that intermediate. The observable X is fully explained by the f32 product rounding."
+  },
+  "limits": [
+    "Retrospective run on the saved C510 trace, not a fresh capture.",
+    "No game launch; no new coefficient captured."
+  ]
+}

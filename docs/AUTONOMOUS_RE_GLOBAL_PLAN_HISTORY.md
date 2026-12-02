@@ -1,3 +1,61 @@
+# 2026-12-02 — RE-C512 final r1 closed partial at 1/1; RE-C513 paused handoff
+
+C512 r1/G3 had both baselines 2641, N1 and one authorized and counted
+start, 2642. Its final plan and canonical report (`completed`) are
+archived verbatim; cycle acceptance is partial and no start carries over.
+C511 was superseded before iteration and has no reporter.
+
+Stage 1 produced X=`0x41A81894`, 21% from invocation inputs for
+source 22, guard key 3, `a=15`, `b=18`, `u3=u4=l=-1`, `row3=0`,
+no terms. Stage 2 loaded the forecast, then the saved C510 trace;
+`F_X`/`F_H` equal its X bits, and `F_P`/`FACTOR_RETURN` equal 21.
+This is retrospective, not a fresh blind capture or a correction of
+C510's failed barrier. The directory listing shows no local answer,
+but not a pre-run listing, enforced access isolation or refusal.
+No prefix-export/no-read-ahead proof, missing-forecast refusal
+control, or stage-2 digest and identity binding was retained.
+
+The earlier double-product path gave `0x41A81893`. For this branch,
+use `p=f32(b*f32(0.334))` before adding `a`, reproducing `0x41A81894`;
+f32 and extended addition agree here. The exact x87 register/store
+sequence remains unobserved, with no follow-on capture authorized.
+No game launch, new capture, input, writes to the game, product
+change, playable/admitted behavior, parity, measured optimization
+or `/loop`. G3/G4 PARTIAL; RL_24, P55 and Diary stay parked.
+
+C513 r1/G3 is a paused administrative handoff at both baselines 2642,
+schema-only N1, zero authorized/counted starts, no carry-over or own
+reporter. Activate, report C512 once, acknowledge, remain paused.
+Review: `reviews/review-RE-C512.md`; evidence:
+`evidence/product-iteration-2642.json`; transition:
+`reviews/transitions/RE-C512-to-RE-C513.json`.
+
+# 2026-12-02 — RE-C511 superseded before iteration; RE-C512 bounded static observation
+
+C511 r1/G3 was a paused administrative handoff. Both baselines 2641,
+schema-only N1, zero authorized or counted starts, no canonical reports,
+no iteration range, no carry-over and no reporter. The C510 reporter
+`20261202T051128Z-9f9d2540` is acknowledged; reporting is clear. C511's
+final plan and active REPORTS were archived verbatim in
+`reviews/archive/RE-C511/`. Review: `reviews/review-RE-C511.md`;
+transition: `reviews/transitions/RE-C511-to-RE-C512.json`.
+
+The operator authorized one offline C512 r1/G3 task (both baselines 2641,
+N1, only start and review 2642). Persist the forecast in an inputs-only
+sandbox with the answer physically absent and the read boundary proved;
+only then open the same-call `FACTOR_RETURN` in a separate stage. This is
+a retrospective check of the saved C510 trace, not a fresh blind capture
+or a repair of C510's failed read order. The empty-resource guard-key-3
+call returned 21%; the 1-ULP X discrepancy still needs the first
+distinguishing operation/precision or an explicit missing observation.
+
+No game launch/input, debugger, INT3, runtime writes, product or `/loop`.
+Record `evidence/product-iteration-2642.json`, close and review at 2642,
+activate a paused administrative successor (both baselines 2642, zero
+starts, no carry-over and no own reporter), report C512 once and pause.
+No new playable/admitted behavior, parity or measured optimization.
+G3/G4 PARTIAL; RL_24, P55 and Diary parked; `project_complete:false`.
+
 # 2026-12-02 — RE-C510 final r1 closed partial at 1/1; RE-C511 paused handoff
 
 C510 r1/G3 had both baselines 2640, N1 and one authorized and counted

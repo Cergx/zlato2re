@@ -1,32 +1,36 @@
-<!-- re-plan {"cycle_id":"RE-C511","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2641,"review_baseline":2641,"N":1,"latest_review":"reviews/review-RE-C510.md","execution_status":"paused","authorized_starts":0,"reporter_required":false} -->
-# RE-C511 r1/G3 — Paused administrative handoff
+<!-- re-plan {"cycle_id":"RE-C513","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2642,"review_baseline":2642,"N":1,"latest_review":"reviews/review-RE-C512.md","execution_status":"paused","authorized_starts":0,"reporter_required":false} -->
+# RE-C513 r1/G3 — Paused administrative handoff
 
-Both baselines 2641; schema-only N1; **zero authorized or counted
+Both baselines 2642; schema-only N1; **zero authorized or counted
 starts**. No carry-over, substantive target, next iteration or review
-deadline. Neither the schema's `active` nor any helper-computed
-`execute` or next ID grants authorization. C511 has no reporter.
+deadline. Neither schema `active` nor helper-computed `execute` or a
+next ID grants authorization. C513 has no reporter.
 
 ## Outcome and acceptance
 
-Complete the required C510 reporting handoff, then remain paused.
-Default independently verifies and binds the strategist result,
-verifies `reviews/transitions/RE-C510-to-RE-C511.json`, aligns STATE,
-and activates C511. Dispatch one C510 reporter with the pinned
-`reviews/archive/RE-C510/reporter-inputs.json` and a freshly sampled
-parent-clock `recorded_utc`. Accept and acknowledge the verified
-`@task` result only after confirming one complete C510 result block.
-An unresolved reporting gate stays pending; it does not permit
-substantive work or duplicate dispatch. No C509 reporter.
+Default verifies and binds the strategist result, verifies
+`reviews/transitions/RE-C512-to-RE-C513.json`, aligns STATE and
+activates C513. Dispatch exactly one C512 reporter using
+`reviews/archive/RE-C512/reporter-inputs.json` and a fresh parent-clock
+`recorded_utc`. Verify the `@task` result and unique completed C512
+result block, acknowledge it, then remain paused. A reporting failure
+stays pending and does not permit duplicate dispatch or substantive
+work. No C511 or C513 reporter.
 
 ## Retained behavior and boundaries
 
-C510 closed partial at 1/1. Iteration 2641 captured the confirmed
-guard (key 3), the empty-resource factor path, and same-call return
-21%, matching the input-derived 21%. X differed by one ULP. The
-analyzer decoded the complete trace before writing the forecast;
-the blind-read requirement was not met. The canonical report is
-archived verbatim; `reviews/review-RE-C510.md` records that correction.
-The save and source were unchanged, and teardown was clean.
+C512 closed partial at 1/1. Its scripts forecast and compare a single
+saved C510 guard call retrospectively: X=`0x41A81894`, 21% matching
+`F_P` and `FACTOR_RETURN`. The answer was outside the forecast
+directory, but enforced access isolation, refusal controls and
+stage-2 digest/identity binding were not demonstrated. This is not a
+fresh blind capture and does not change C510's partial verdict.
+
+For any separately authorized forecast of this empty-row branch,
+round the product to f32 before adding: `p=f32(b*f32(0.334))`,
+`X=f32(a+p)` for the retained inputs. Carrying the product in double
+gave `0x41A81893`. Exact native x87 register/store ordering is not
+observed; no further capture is scheduled.
 
 No launch, debugger, input, fixture edit, capture, further retry,
 product work, substantive start or `/loop`. Keep mode, STOP, owner
