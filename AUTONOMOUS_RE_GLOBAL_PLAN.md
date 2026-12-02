@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2647 — C522 closed blocked; C523 paused handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2648 — C524 blocked; C525 paused
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own
@@ -16,15 +16,35 @@ existing C520 backups. No strike, populated resource row, factor, forecast,
 new playable/admitted or PORT_ONLY behavior, parity or measured optimization.
 Review: `reviews/review-RE-C522.md`; evidence: `evidence/product-iteration-2647.json`.
 
-**RE-C523 r1/G3 paused administrative handoff.** Both baselines 2647;
+**RE-C523 r1/G3 superseded before iteration.** Both baselines 2647,
+schema-only N1, zero starts, sessions and reports, no iteration range,
+carry-over or own reporter. Its final plan and REPORTS are archived
+verbatim. C522 reporting is acknowledged; no redispatch.
+Review: `reviews/review-RE-C523.md`.
+
+**RE-C524 r1/G3 closed blocked at 1/1 (2648).** The sole start finished
+`failed` and consumed the sole authorized disposable session
+(`71f99e4f525f3338`). The second-row `slot1.sav` load passed
+(142.63 vs 131.36), managed hero key 1/LIFE 80, two companions
+(Zemfira and a second matching C520's Ilon); three worn items confirmed
+by live 8 s tooltips without console, cheats or gear change. The target-1
+observer attached/ARM and logged `LOAD_SLOT0` but did not produce live
+READY in 60 s: `observer_ready_unconfirmed`. No baseline, Space,
+delivery/combat-entry check, target click, return strike, factor or
+forecast. Both the hybrid input method and predeclared signs remain
+unexercised. Source slot1 and C520 backup unchanged (`a52e2e80…`);
+cleanup records observer termination and no remaining game/DXWnd.
+Review: `reviews/review-RE-C524.md`; evidence: `evidence/product-iteration-2648.json`.
+
+**RE-C525 r1/G3 paused administrative handoff.** Both baselines 2648,
 schema-only N1, zero starts and sessions, no carry-over or own reporter.
-After verified activation acknowledge one C522 reporter and remain paused.
-A separately authorized future session first needs working Space delivery or
-an explicitly authorized operator Space keypress; then confirmed native load,
-live hero/wear, READY and one ordinary strike with at most one return strike
-joined to the hero's handle/row/term. Not scheduled. No launch, retry or
-`/loop`. G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked;
-`project_complete:false`.
+After activation acknowledge exactly one C524 reporter and stay paused.
+A separately authorized diagnostic first needs qualified slot1/hero-1
+live READY; then evaluate the predeclared Space delivery and combat signs
+separately. No target click or reverse strike without confirmed combat and
+factor READY. No launch, retry or `/loop` authorized. No new product,
+playable/admitted or PORT_ONLY behavior, parity or measured optimization.
+G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked; `project_complete:false`.
 
 **RE-C514 r1/G3 closed completed at 1/1 (2643), on the planned
 retained-data fallback.** C502/C510 sampled only the empty resource-row

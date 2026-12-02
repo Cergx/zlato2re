@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C524-to-RE-C525",
+  "closed_cycle": "RE-C524",
+  "next_cycle": "RE-C525",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2647,
+    "review_baseline": 2647,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "consumed_game_sessions": 1,
+    "started": [
+      2648
+    ],
+    "reported": [
+      2648
+    ],
+    "failed": [
+      2648
+    ],
+    "unfinished": [],
+    "unreported": [],
+    "start": {
+      "iteration": 2648,
+      "iteration_id": "Iteration2648",
+      "cycle_id": "RE-C524",
+      "started_utc": "2026-12-02T18:28:20.659864+00:00"
+    },
+    "report": {
+      "iteration": 2648,
+      "iteration_id": "Iteration2648",
+      "cycle_id": "RE-C524",
+      "outcome": "failed",
+      "body_sha256": "6018211a34efff722753507d2213c64f2c79beb524d428464afc9b15c32930ec"
+    }
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "cycle_id": "RE-C524",
+    "agent_id": null,
+    "reporting": null
+  },
+  "authorization_path": "runs/c524-review/assignment.md",
+  "authorization_sha256": "a5fa6b9e10504f21b35e04a7a482f4e3164398b8d2e32aef35df0d1c8f10e1dd",
+  "preimage_observed_utc": "2026-12-02T18:55:38.335653+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C524/task-plan-r1.md",
+    "reviews/archive/RE-C524/iteration-reports.md"
+  ],
+  "history_preimage_length": 2011029,
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "06f8b54496a8fa6f920a5639a633272a736a8c5f6915d2c3a33e4a683be27d41",
+    "AUTONOMOUS_RE_REPORTS.md": "12746088ba870f64c9f53262e6d887a34b9aced6397db4de343a595f7cbea8d7",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "8c3155226fed942d1a725364535d2a6c11cbfe0a913f12008758f5fd39d8333b",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "eb450ad44257311b35c2acf3e254f4cc2ee6ba2bbafaf778bfd8110048fff30a",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "84c3530e12c48b81a75f020dc2079159cecc325ad11ab148a0a42d61b1b9e3c5"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "9ad1fb35f6102a579d9df91d95100a9f5841a5e2c6ed8201dce07be94ff7c67f",
+    "reviews/workflow-status.json": "5379612c99600c4d19e9e083b0a0caf157b070eaa979b4c05547d7e2ca326e2e",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "60338c2d9bf63800ec7577257b00732d806a9a669d9f7f6d44cfaa211aea7d9c",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "runs/c524-review/assignment.md": "a5fa6b9e10504f21b35e04a7a482f4e3164398b8d2e32aef35df0d1c8f10e1dd",
+    "runs/c523-c524/assignment.md": "303b17f78ced67e98620599ff5c50fef86865febaf6e4a4556bf9450d46d942f",
+    "evidence/product-iteration-2648.json": "6afd62bed508db323212b2a8478e463239567fa643f858bc3a092781ea1b5c8d"
+  },
+  "verified_evidence_artifact_hashes": 24
+}

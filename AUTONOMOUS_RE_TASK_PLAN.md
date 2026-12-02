@@ -1,42 +1,49 @@
-<!-- re-plan {"cycle_id":"RE-C523","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2647,"review_baseline":2647,"N":1,"latest_review":"reviews/review-RE-C522.md","execution_status":"paused","authorized_starts":0,"authorized_game_sessions":0,"game_launch_allowed":false,"reporter_required":false} -->
-# RE-C523 r1/G3 — Paused administrative handoff
+<!-- re-plan {"cycle_id":"RE-C525","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2648,"review_baseline":2648,"N":1,"latest_review":"reviews/review-RE-C524.md","execution_status":"paused","authorized_starts":0,"authorized_game_sessions":0,"game_launch_allowed":false,"planned_game_sessions":0,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":false} -->
+# RE-C525 r1/G3 — Paused administrative handoff
 
-Both baselines 2647; schema-only N1. **Zero authorized or counted starts**,
+Both baselines 2648; schema-only N1. **Zero authorized or counted starts**,
 zero sessions, no carry-over, substantive target, next iteration, review deadline
 or own reporter. The schema's `active` value and the helper's computed next ID
 do not authorize a start.
 
 ## Outcome and acceptance
 
-Complete the single required C522 results handoff, then remain paused.
-Default independently verifies and binds the strategist execution, verifies
-`reviews/transitions/RE-C522-to-RE-C523.json`, aligns STATE at 2647 and activates
-this handoff. Dispatch exactly one C522 `re-results-reporter` with
-`reviews/archive/RE-C522/reporter-inputs.json` and fresh parent-clock
-`recorded_utc`. Accept and acknowledge only a verified `@task` execution and
-the unique complete C522 result. A failed gate stays pending and does not
-authorize new RE or a duplicate dispatch. No C520 redispatch or C521/C523 reporter.
+Default verifies and binds the strategist execution, verifies
+`reviews/transitions/RE-C524-to-RE-C525.json`, aligns STATE at 2648 and
+activates this handoff. Dispatch exactly one C524 `re-results-reporter`
+with `reviews/archive/RE-C524/reporter-inputs.json` and fresh parent-clock
+`recorded_utc` in the dispatch assignment. Verify the `@task` execution and
+unique complete C524 result against the input requirements, acknowledge it,
+and stay paused. A failed gate stays pending; no duplicate or C525 reporter.
 
-## Retained observations and future prerequisite
+## Retained result and future prerequisite
 
-C522 closed `blocked` at 1/1; 2647 finished `partial`. The pre-launch
-determination was delivered, not a native capture. The retained manual strikes
-(C502/C508/C510), C500's unexecuted automation and C520's ineffective I/Esc
-establish no working injected Space route; no mouse-only combat start is
-confirmed. Blocker: `no_confirmed_combat_start_input`. No launch or session;
-the conditional allowance expired unused. All ten disposable slots, including
-source `slot1.sav`, match their C520 backups by SHA-256. No strike, factor or forecast.
+C524 closed `blocked` at 1/1; 2648 finished `failed` and the sole disposable
+session was consumed. The C520 second-row load completed, confirming hero
+key 1/LIFE 80, Zemfira and a second companion matching Ilon from C520.
+Three worn items were confirmed by live 8 s tooltips, not by handle reads.
+The target-1 observer armed but never produced live READY in 60 s:
+`observer_ready_unconfirmed`. No diagnostic baseline, Space send, delivery
+or combat-entry check, target click, strike, factor or forecast. Source
+`slot1.sav` and retained C520 backup have identical unchanged SHA-256
+`a52e2e80…`; cleanup records observer termination and no game/DXWnd remaining.
 
-Only for a separately authorized future combat session: establish a working Space
-send or obtain explicit authorization for an operator Space keypress before any
-launch. Then use the proven C520 load route, confirm the live hero and worn
-equipment, target the observed hero key (expected 1), wait for READY, make one
-ordinary strike and observe at most one ordinary return strike on the hero. Join
-the return strike with the equipment handle, populated row and term in the same
-call; forecast blind only if the inputs suffice and verify that the source save
-stayed untouched. This work is not scheduled.
+Before any separately authorized Space diagnostic, fix and qualify game-mode
+`ReadyActors` for slot1/hero key 1, including the legacy `LOAD_SLOT0` scene
+assumption; do not bypass READY. Any future live validation needs separate
+authorization and is not scheduled. Require same-session READY and baseline
+before the predeclared hybrid VK+scan press after verified foreground,
+with the exact permitted event envelope and safe release agreed beforehand.
+Delivery from the attributable client `vk_skip_turn` object/state sign is
+separate from combat entry (paired combat UI and agreeing game state).
+Neither sign nor the method was exercised. Only on confirmed combat and
+factor READY: one companion provocation and at most one ordinary return
+strike, joining attacker, hero, equipment handle, populated row and term
+in one call; forecast blind only if inputs suffice.
 
-No new start, game, debugger, input, game/save or product writes, retry or
+## Boundaries
+
+No new start, launch, debugger, input, game/save or product writes, retry or
 `/loop`. No new playable/admitted or PORT_ONLY behavior, native/port parity
 or measured optimization. G3/G4 remain PARTIAL; RL_24, P55 and Diary stay
 parked. Keep mode, STOP, owner and roles unchanged. `UA-C023-ATTACH` stays

@@ -1,3 +1,63 @@
+# 2026-12-02 — RE-C524 r1 closed blocked at 1/1; RE-C525 paused handoff
+
+C524 r1/G3 had both baselines 2647, N1 and one authorized start and review
+deadline, 2648. The sole start and canonical `failed` report are archived
+verbatim with the final plan in `reviews/archive/RE-C524/`. The one
+authorized disposable session was consumed (nonce `71f99e4f525f3338`).
+
+The C520 second-row load passed (142.63 vs 131.36). Managed hero key 1,
+LIFE 80, with Zemfira and a second companion matching C520's named Ilon.
+Eight-second worn-slot tooltips read Платиновый арбалет зимы,
+Серебряная кольчуга ловкости and Облегченные золотые поножи интеллекта;
+no console, cheats or equipment change. Visible wear is not a handle
+binding. The C518 target-1 observer attached/ARM and logged `LOAD_SLOT0`
+but no live READY or `ready.json` arrived in 60 s. Exact first blocker:
+`observer_ready_unconfirmed`. The gate stopped before baseline, Space,
+delivery/combat check, target click, strike, factor or forecast. The
+predeclared hybrid press and client vkey-object and paired-UI/state signs
+remain unexercised. Slot1 and retained C520 backup unchanged (`a52e2e80…`);
+cleanup records observer termination and no remaining game/DXWnd.
+`reviews/review-RE-C524.md`; `evidence/product-iteration-2648.json`.
+
+C525 is a paused administrative handoff (both baselines 2648, schema-only
+N1, zero starts and sessions, no carry-over or own reporter). Acknowledge
+one C524 reporter after activation and stay paused. Before any separately
+authorized Space diagnostic, fix and qualify `ReadyActors` for slot1/hero
+key 1 instead of the legacy slot0 scene assumption. Then require READY,
+evaluate delivery separately from combat, and allow one reverse capture
+only on confirmed combat and factor READY. No relaunch, retry or `/loop`.
+No product, playable/admitted or PORT_ONLY change, parity or measured
+optimization. G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked.
+
+# 2026-12-02 — RE-C523 superseded before iteration; RE-C524 bounded runtime diagnostic
+
+C523 r1/G3 stayed paused administrative at both baselines 2647, schema-only
+N1: zero starts, sessions and reports, no range, carry-over or own reporter.
+C522 reporting is acknowledged. C523's final plan and reports are archived
+verbatim in `reviews/archive/RE-C523/`; see `reviews/review-RE-C523.md`.
+
+C524 r1/G3 has both baselines 2647, N1, one authorized start and review
+deadline 2648, and at most one disposable `slot1.sav` session. C520 already
+proved the second-row load and live hero/wear; C522 did not attempt Space.
+The new authorization tests one changed Space path after explicit verified
+foreground. Before launch, bind the `vk_skip_turn` action and combat/turn
+predicate, declare separate delivery and combat-entry signs, and preflight
+the C518 observer on hero key 1 (both row branches, refusals, max four slots).
+Once loaded, reconfirm the actual live hero and wear, bind target and wait
+for READY. Send one hybrid VK/scan Space event. Handler execution can prove
+delivery but cannot alone admit the click. No target click unless combat
+entry is confirmed. Then one companion provocation and at most one ordinary
+inbound strike on the hero; require attacker, hero, equipment handle, populated
+row and term in one call. Forecast blind only if inputs suffice. No retries,
+cheats, equipment changes, memory writes, INT3 or `/loop`. Verify source and
+backup hashes and owned teardown.
+
+Finish/review 2648, close by actual outcome, activate paused C525 (both
+baselines 2648, schema-only N1, zero starts/sessions, no carry-over/own
+reporter), acknowledge one C524 reporter and stay paused. No new product,
+playable/admitted or PORT_ONLY behavior, parity or measured optimization.
+G3/G4 remain PARTIAL; RL_24, P55 and Diary remain parked.
+
 # 2026-12-02 — RE-C522 r1 closed blocked at 1/1; RE-C523 paused handoff
 
 C522 r1/G3 had both baselines 2646, N1 and one authorized start and review

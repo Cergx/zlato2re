@@ -1,0 +1,118 @@
+{
+  "iteration": 2648,
+  "cycle_id": "RE-C524",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2648
+  },
+  "recorded_utc": "2026-12-02T18:52:54.267137+00:00",
+  "outcome": "failed",
+  "derived_from": [
+    "AUTONOMOUS_RE_STATE.md",
+    "runs/iteration2648-c524/iteration-report.md",
+    "runs/iteration2648-c524/prelaunch-method.md"
+  ],
+  "artifacts": {
+    "runs\\iteration2648-c524\\c524.py": "ef31541c4de728e229a1b65bfeb17729a03c4ebff1cf52024b879946450eb468",
+    "runs\\iteration2648-c524\\prelaunch-method.md": "4ded196eba80558af14ae617a8b97e285d6ab936c684782dda99bafd2a26fbf5",
+    "runs\\iteration2648-c524\\iteration-report.md": "bd6f06301e4b148d0821639f6c573bba072ed814c2d1f9c84d66f6aee122d972",
+    "runs\\iteration2648-c524\\preflight.json": "4165af349161c1fdcd9e2b93b3ca9e86e7c6ac3634d35921cc3f2a9ec08db42f",
+    "runs\\iteration2648-c524\\preflight.py": "1633dfd98c74572267c67b19ba77855478111af1c427bd29e99a9ca52dcefe52",
+    "runs\\iteration2648-c524\\Observe.exe": "80ab092ec7a179fc9f2afad90596b1028e93d049580da81c3422bf4871ddc2e4",
+    "runs\\iteration2648-c524\\Observe.cs": "5c822351614523b37efc53ef438e90577dbb0e57584287814190b21ab6cff5b2",
+    "runs\\iteration2648-c524\\scene_journal.py": "23dee5af52e0dab0e5f11100d814b25c6f5347cfe9bbf529b2234ad6634799ea",
+    "runs\\iteration2648-c524\\scene_watch.py": "4a7a950f6b58f6d94fc8f8063f0fabab00b4277ef1a85d0bfd6e0270bacae98b",
+    "runs\\iteration2648-c524\\live\\session.json": "c8737dc0c45079f861bbe6279fa0288eb431118b7815ab85919908414a01579f",
+    "runs\\iteration2648-c524\\live\\process.json": "5a7f622d792063a76e19283696ec52f198c09d15ea6ffefbd765654650d7499b",
+    "runs\\iteration2648-c524\\live\\load-gate.json": "bd6262e846043188901ea29b4a480b020541629c37a58560dbc473533ef784c5",
+    "runs\\iteration2648-c524\\live\\hero.json": "7e6f1d579dc26440aec1efb8cd0cd3b504932324bf7bb3140188499545b25b6d",
+    "runs\\iteration2648-c524\\live\\scene.json": "d4a30076a508d99aca47935a9044ac71a314ed7feeb5241a199b4c4c7f067c52",
+    "runs\\iteration2648-c524\\live\\equipment-live.json": "e81507e09504a9cc2dbe3fbc0d6313393d088b7b0fa68456dd51840d19ef484b",
+    "runs\\iteration2648-c524\\live\\tip-L3.png": "fd9fdd5e64a6861330650237a2ff580bc9cf122cc1b67b1d15e580310d452399",
+    "runs\\iteration2648-c524\\live\\tip-L4.png": "9c17457845aa00ee60e6e2c5ef8971880548951f743f28e2e28939ff4966eb91",
+    "runs\\iteration2648-c524\\live\\tip-R4.png": "8a46ab9f5103d0b06535a6997866d52a8d37f0094d8a22aca4a09b455dafcd43",
+    "runs\\iteration2648-c524\\live\\first-blocker.json": "2dfb3088d87bf950594aae2474b9082153dbc0945b70a2b2b72c8464cd9da522",
+    "runs\\iteration2648-c524\\live\\cleanup.json": "67c77013110fe4ef8f59eeec76d58af2ca7250a5eea004db83d68681c84dee56",
+    "runs\\iteration2648-c524\\phaseb\\hits.jsonl": "85db82ea0d04b5622a3a799f6be1b07391f8854902175e9a9aac5e31344825ba",
+    "runs\\iteration2648-c524\\phaseb\\output.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime\\disposable\\work\\game\\Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "runs\\iteration2646-c520\\saves-before\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+  },
+  "pre_session": {
+    "authorization": "preparation and one autonomous diagnostic session to verify Space delivery; C523 administrative; new start; no /loop",
+    "method": "one hybrid SendInput press wVk=VK_SPACE wScan=0x39 flags 0 then KEYUP 2 after explicit focus/GetForegroundWindow; single press with 180 ms hold; not the prior _send_scan unchanged",
+    "delivery_sign": "client vk_skip_turn config object at client global 0x12106998 changes during the down and/or attributable game-side state change",
+    "combat_sign": "paired UI screenshots show a specific combat/turn display plus agreeing game state; ambiguity means stop",
+    "preflight": {
+      "status": "PASS",
+      "cases": [
+        "revfull_7_1",
+        "revempty_7_1",
+        "revfull_3_1",
+        "revempty_3_1",
+        "revbadctx_3_1",
+        "wrongpair_1_3"
+      ],
+      "observe_exe_sha256": "80ab092ec7a179fc9f2afad90596b1028e93d049580da81c3422bf4871ddc2e4"
+    },
+    "source_slot1": {
+      "path": "runtime/disposable/work/game/Saves/slot1.sav",
+      "sha256_before": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "backup": "runs/iteration2646-c520/saves-before/slot1.sav",
+      "backup_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "equal_before": true
+    }
+  },
+  "session": {
+    "launched": true,
+    "nonce": "71f99e4f525f3338",
+    "sessions_used": 1,
+    "load_gate": {
+      "row0_mean": 131.3568717948718,
+      "row1_mean": 142.63107692307693
+    },
+    "hero_key": 1,
+    "hero_life": 80,
+    "companions": 2,
+    "worn_tooltips": [
+      "tip-L3 \u041f\u043b\u0430\u0442\u0438\u043d\u043e\u0432\u044b\u0439 \u0430\u0440\u0431\u0430\u043b\u0435\u0442 \u0437\u0438\u043c\u044b",
+      "tip-L4 \u0421\u0435\u0440\u0435\u0431\u0440\u044f\u043d\u0430\u044f \u043a\u043e\u043b\u044c\u0447\u0443\u0433\u0430 \u043b\u043e\u0432\u043a\u043e\u0441\u0442\u0438",
+      "tip-R4 \u041e\u0431\u043b\u0435\u0433\u0447\u0435\u043d\u043d\u044b\u0435 \u0437\u043e\u043b\u043e\u0442\u044b\u0435 \u043f\u043e\u043d\u043e\u0436\u0438 \u0438\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442\u0430"
+    ],
+    "observer_started": true,
+    "observer_target": 1,
+    "observer_attach_arm": true,
+    "observer_load_slot0_message": true,
+    "observer_ready": false,
+    "observer_returncode_at_stop": null,
+    "space_sent": false,
+    "delivery_checked": false,
+    "combat_entry": false,
+    "target_click": false,
+    "strike": false,
+    "factor": false,
+    "forecast": false,
+    "console_used": false,
+    "cheats_used": false,
+    "equipment_changed": false,
+    "cleanup": {
+      "errors": [
+        "observer terminated"
+      ],
+      "remaining": [],
+      "slot1_unchanged": true,
+      "backup_unchanged": true
+    }
+  },
+  "known": {
+    "c524_plan_gate_refused_before_input": true,
+    "c518_target1_preflight_was_synthetic_only": true,
+    "c516_target22_live_ready_also_failed": true,
+    "c518_live_observer_never_reached": true
+  },
+  "first_unconfirmed_condition": "observer_ready_unconfirmed",
+  "next": {
+    "state": "close C524 blocked; activate paused C525; one C524 reporter; stay paused; no launch/retry/loop",
+    "needs": "fix/validate the observer live READY for the slot1/hero key 1 (ReadyActors/LOAD_SLOT0 assumption), then a separately authorized session for the predeclared hybrid Space diagnostic and, only on confirmed combat, one reverse strike"
+  }
+}

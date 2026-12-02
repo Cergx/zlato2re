@@ -1,0 +1,92 @@
+{
+  "cycle_id": "RE-C524",
+  "final_revision": 1,
+  "status": "blocked",
+  "decision": "close_blocked",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "BLOCKED at 1/1. Sole start 2648 finished failed. The sole session loaded slot1 and confirmed the live hero and visible wear. The observer attached and armed but never produced live READY in 60 s. No baseline, Space, delivery or combat-entry check, target click, strike, factor or forecast; source and C520 backup unchanged.",
+  "blocker": "observer_ready_unconfirmed",
+  "acceptance_met": false,
+  "baseline_iteration": 2647,
+  "review_baseline": 2647,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2648,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "session_allowance_unused": false,
+  "session_nonce": "71f99e4f525f3338",
+  "game_launched": true,
+  "cycle_started_iteration_ids": [
+    2648
+  ],
+  "final_interval_iteration_ids": [
+    2648
+  ],
+  "iteration_range": [
+    2648,
+    2648
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2648,
+      "iteration_id": "Iteration2648",
+      "outcome": "failed",
+      "body_sha256": "6018211a34efff722753507d2213c64f2c79beb524d428464afc9b15c32930ec"
+    }
+  ],
+  "outcomes": {
+    "completed": [],
+    "failed": [
+      2648
+    ],
+    "interrupted": [],
+    "partial": [],
+    "research-only": []
+  },
+  "review_path": "reviews/review-RE-C524.md",
+  "authorization_path": "runs/c524-review/assignment.md",
+  "authorization_sha256": "a5fa6b9e10504f21b35e04a7a482f4e3164398b8d2e32aef35df0d1c8f10e1dd",
+  "session_authorization_path": "runs/c523-c524/assignment.md",
+  "session_authorization_sha256": "303b17f78ced67e98620599ff5c50fef86865febaf6e4a4556bf9450d46d942f",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C524/task-plan-r1.md",
+      "sha256": "06f8b54496a8fa6f920a5639a633272a736a8c5f6915d2c3a33e4a683be27d41"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C524/iteration-reports.md",
+      "sha256": "12746088ba870f64c9f53262e6d887a34b9aced6397db4de343a595f7cbea8d7"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C525",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "baseline_iteration": 2648,
+    "review_baseline": 2648,
+    "N": 1,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "planned_game_sessions": 0,
+    "game_launch_allowed": false,
+    "reporter_required": false,
+    "next_iteration": null,
+    "review_by_iteration": null
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The sole authorized diagnostic start and session were consumed. The operator requires a paused administrative handoff after C524 reporting; no start, relaunch, retry or /loop.",
+  "operator_action": "None now. Before a separately authorized future diagnostic, fix and qualify game-mode READY for the loaded slot1/hero key 1 (ReadyActors legacy scene requirements and misleading LOAD_SLOT0 instruction). Then require same-session READY and the planned baseline, use the predeclared hybrid Space method with verified foreground and safe key release, and assess game-side delivery and combat entry separately. No target click without confirmed combat and factor READY; if both hold, one companion provocation and at most one ordinary return strike joined to attacker, hero, equipment handle, populated row and term in one call.",
+  "reporter_inputs_path": "reviews/archive/RE-C524/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}
