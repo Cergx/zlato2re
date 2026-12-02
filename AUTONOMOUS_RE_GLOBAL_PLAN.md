@@ -1,4 +1,51 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2632 — C492 CLOSED PARTIAL at 1/1; C493 paused administrative handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2633 — C494 CLOSED PARTIAL at 1/1; C495 paused handoff selected
+
+**RE-C494 r1/G3 CLOSED PARTIAL at 1/1**, sole authorized start and
+canonical partial report 2633. The ten-case synthetic preflight
+passed (full READY, per-predicate stops, dependent skips, distinct
+short/failed reads, nonce acknowledgement gate); Phase B is the C490
+binary pinned `f3e71312…`. The one ack-bound disposable slot0 launch
+(PID 10604, nonce `d39ca9cef3a31852`) consumed the operator
+acknowledgement at ack_ms 53513, recorded `SCENE_SNAPSHOT` (world
+`0x03fd4230`, occupancy bits 0–22, rows 22/2 key-alive, LIFE 92),
+opened the READY window only then and reached `ATTACK_ALLOWED` at
+pass 2 with 16/16 checks. The single manual strike captured
+`CALL_CALC`/`RET_CALC` only with event `[22,2,68,0,0]` (magnitude 0,
+no `DRAW_BEGIN`); the operator confirmed a miss, so the arithmetic
+inputs were not exercised and the forecast is null. Cleanup verified
+with readback; save SHA-256 unchanged; no owned processes remained.
+No new gameplay, product change, native admission/parity or measured
+optimization. This session must not be repeated unchanged. No
+carry-over. Review: `reviews/review-RE-C494.md`; evidence:
+`evidence/product-iteration-2633.json`.
+
+**RE-C495 r1/G3 paused administrative handoff.** Both baselines 2633;
+schema-only N1, zero authorized or counted starts, zero reports, no
+iteration range or carry-over. Final plan and reports archived
+verbatim; no C495 reporter. A separately authorized follow-up would
+need a strike that actually reaches `DRAW_BEGIN`; it is not scheduled
+and no second launch is authorized. Review:
+`reviews/review-RE-C494.md`.
+
+**RE-C493 r1/G3 superseded before iteration.** The C492 report is
+acknowledged (verified reporter `20261202T005512Z-96e8e219`). Both
+baselines 2632; schema-only N1, zero authorized or counted starts, zero
+reports, no iteration range or carry-over. Final plan and reports
+archived verbatim; no C493 reporter.
+Review: `reviews/review-RE-C493.md`.
+
+**RE-C494 r1/G3 bounded runtime observation.** Both baselines 2632,
+N1, sole authorized start and review deadline 2633. One ack-bound
+disposable slot0 session: Phase A per-check observer logs distinct
+LOAD_ALLOWED/ATTACK_ALLOWED, binds the operator acknowledgement by a
+run-directory nonce, records SCENE_SNAPSHOT, then opens the READY
+window; Phase B, only after READY in the same session, attaches the
+validated C490 observer (preflight-pinned SHA) and emits one attack
+signal for one manual strike, capturing calculator inputs and comparing
+the forecast with event[3]. No retry, second launch, synthetic input,
+INT3, game writes, product work or `/loop`. Close and report, then
+remain paused. No new gameplay, admission/parity or measured
+optimization beyond captured numbers; G3/G4 remain PARTIAL.
 
 **RE-C492 r1/G3 CLOSED PARTIAL at 1/1**, sole authorized start and
 canonical partial report 2632. The eight-case synthetic preflight

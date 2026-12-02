@@ -1,0 +1,236 @@
+{
+  "iteration": 2633,
+  "cycle_id": "RE-C494",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2633
+  },
+  "recorded_utc": "2026-12-02T01:12:14.622914+00:00",
+  "outcome": "partial",
+  "derived_from": [
+    "reviews/review-RE-C493.md",
+    "evidence/product-iteration-2632.json",
+    "runs/iteration2633-c494/preflight.json",
+    "runs/iteration2633-c494/live/analysis.json",
+    "runs/iteration2633-c494/phaseb/comparison.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2633-c494\\iteration-report.md": "d68b9bc329fb9eb6d1f2538c19774b101db521829de496a1f2ff1120e9e21098",
+    "runs\\iteration2633-c494\\preflight.json": "cadb5d716f5dba8b1a38f1730697f730a01127224559929557305ec18c78d0d3",
+    "runs\\iteration2633-c494\\Observe.cs": "a42785226814e96d1fd369eb6a6aaa763f0c462e364c48056bcb97c5e567f635",
+    "runs\\iteration2633-c494\\Fixture.cs": "979f6236faac694b3920bc4eaf12159b6d61dbe2fa759a0fb73881f799649926",
+    "runs\\iteration2633-c494\\c494.py": "d83ad926bdc9a48eef983461031a4ad64dc50d7a2df9fe8e7c4f322d418cdf90",
+    "runs\\iteration2633-c494\\live\\session.json": "973e5610a2b9ff9a45746ecada11a879fa933b0f50b97805d87f9cbe5a3dd9b3",
+    "runs\\iteration2633-c494\\live\\process.json": "41949c64c4526bdc106a976138c751fef073334344481a124357a25677bdf0a7",
+    "runs\\iteration2633-c494\\live\\load-allowed.json": "f1584f55773377c70febbb460da11ed57d9e7d87daecd15152b75f2a07d5879c",
+    "runs\\iteration2633-c494\\live\\operator-loaded.txt": "2ae1c2067b96ffff693f3de2912e385132b5e5573ee35870b1b262aa05847a0f",
+    "runs\\iteration2633-c494\\live\\scene.json": "60fd35da57af05ad64f2b514d990201e2473f107a75a802feac6939f3e66cd73",
+    "runs\\iteration2633-c494\\live\\attack-allowed.json": "b72bf9de6e6db921209f401e05206b3505efd4d4de217d8a007c67732baebd09",
+    "runs\\iteration2633-c494\\live\\observe.jsonl": "42028c5d8936cbcccdfe6c41936ce9c04e40c115a035b6987f390c963255582c",
+    "runs\\iteration2633-c494\\live\\final.json": "6ec69304975135bca1203efe2a366b0fd608a5d74cf7fc17f048a48c2d764015",
+    "runs\\iteration2633-c494\\live\\analysis.json": "e1d7452f716f4425331be04a56d52dfff610f7f6392c0223d17abb7765d7f146",
+    "runs\\iteration2633-c494\\live\\cleanup.json": "8f4aa8dafaedf64b2f4235de97817175877cf816e97c75454fd42f9612c2e87e",
+    "runs\\iteration2633-c494\\phaseb\\ready.json": "0ff90f610842c552a2b9dd7edf90b2dc6aee9b1829a92c0b8dd15b10e1658333",
+    "runs\\iteration2633-c494\\phaseb\\attack-go.json": "b199e9ecbd530aa299bc10aa1d6b0e88a16b21d63df996bfe3ffc609493526ac",
+    "runs\\iteration2633-c494\\phaseb\\hits.jsonl": "de56a446bf21aef722d06e089efd09fb75ec201d429af6bcc5e5ec0d704d4a6a",
+    "runs\\iteration2633-c494\\phaseb\\output.jsonl": "21c28de9a0289346d690f4f92663dc2a697bf7d10326a9d0893a4db2d910e2f7",
+    "runs\\iteration2633-c494\\phaseb\\expectation.json": "99a5a28bea354d091d3d7369665211f73c643a0c651810e20c097dfe92eddd46",
+    "runs\\iteration2633-c494\\phaseb\\comparison.json": "bdf5b9aca856ab4bdd7813d53451b0e311bbd12ba446d8dcc6a91e99f1b4f3f5"
+  },
+  "preflight": {
+    "status": "PASS",
+    "cases": {
+      "full": {
+        "first_unconfirmed": null,
+        "reason": "ready"
+      },
+      "noworld": {
+        "first_unconfirmed": "world",
+        "reason": "timeout"
+      },
+      "short": {
+        "first_unconfirmed": "capacity",
+        "reason": "timeout"
+      },
+      "fail": {
+        "first_unconfirmed": "capacity",
+        "reason": "timeout"
+      },
+      "nobit22": {
+        "first_unconfirmed": "bit22",
+        "reason": "timeout"
+      },
+      "nobit2": {
+        "first_unconfirmed": "bit2",
+        "reason": "timeout"
+      },
+      "nokey": {
+        "first_unconfirmed": "src_key",
+        "reason": "timeout"
+      },
+      "nolife": {
+        "first_unconfirmed": "tgt_life",
+        "reason": "timeout"
+      },
+      "ack_flow": {
+        "nonce": "9800b153e558a331",
+        "ok": true
+      },
+      "ack_reject": {
+        "nonce": "3a85d82d21db4916",
+        "ok": true
+      }
+    },
+    "ack_gate": "PASS (nonce bound; rejection path)",
+    "evidence_scope": "Ten isolated 32-bit test processes using the actual Phase A binary with synthetic world layouts; Phase B is the preflight-pinned C490 binary. No native gameplay acceptance."
+  },
+  "session": {
+    "authorized_launches": 1,
+    "observed_launches": 1,
+    "nonce": "d39ca9cef3a31852",
+    "game_pid": 10604,
+    "dxwnd_pid": 13356,
+    "load_allowed_utc": "2026-12-02T01:09:05.63Z",
+    "ack_ms": 53513,
+    "window_ms": 90000,
+    "ready_pass": 2,
+    "attack_allowed_utc": "2026-12-02T01:09:59.28Z",
+    "attack_signal_file": "runs/iteration2633-c494/live/attack-allowed.json",
+    "scene_at_ack": {
+      "world": "0x3fd4230",
+      "capacity": 256,
+      "table": "0x3fdaeb0",
+      "bitmap_struct": "0x3d2ee80",
+      "bitmap_ptr": "0x3e4ef38",
+      "bitmap_hex": "FFFF7F0000000000000000000000000000000000000000000000000000000000",
+      "src_key": 22,
+      "src_flags": 66,
+      "tgt_key": 2,
+      "tgt_flags": 66,
+      "tgt_life": 92
+    },
+    "checks_final": {
+      "world": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 66929200
+      },
+      "capacity": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 256
+      },
+      "table": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 66956976
+      },
+      "bitmap_struct": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 64155264
+      },
+      "bitmap_ptr": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 65335096
+      },
+      "bit22": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 127
+      },
+      "bit2": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 255
+      },
+      "src_ptr": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 284067672
+      },
+      "src_key": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 22
+      },
+      "src_alive": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 66
+      },
+      "tgt_ptr": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 277395008
+      },
+      "tgt_key": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 2
+      },
+      "tgt_alive": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 66
+      },
+      "tgt_life": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 92
+      },
+      "stable": {
+        "outcome": "ok",
+        "pass": true,
+        "value": null
+      },
+      "capture_armed": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 335658305
+      }
+    },
+    "ready_rows_before_ack": false
+  },
+  "strike": {
+    "points": [
+      "CALL_CALC",
+      "RET_CALC"
+    ],
+    "maximum_simultaneous_slots": 2,
+    "delivered_dr3_hits": 0,
+    "event": [
+      22,
+      2,
+      68,
+      0,
+      0
+    ],
+    "event_flags": 68,
+    "magnitude": 0,
+    "expected_magnitude": null,
+    "match": null,
+    "normal_event": false,
+    "missing_or_unsupported": "missing DRAW_BEGIN",
+    "operator_confirmation": "character missed (operator statement after the single strike)",
+    "interpretation": "No DRAW_BEGIN means the calculator took the no-draw/miss path: no RNG draw, factor or pre-add operands, magnitude 0. Not a damage roll; no forecast comparison possible.",
+    "second_strike": false
+  },
+  "cleanup": {
+    "errors": [],
+    "remaining": [],
+    "unchanged": true,
+    "slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "source_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "main_thread_cleared": true,
+    "exited_threads_unopenable": 1
+  },
+  "first_unbound_link": "A strike that reaches DRAW_BEGIN so the draw operands, RNG state/return, factor and pre-add values exist and the forecast can be compared with event[3].",
+  "limits": [
+    "No INT3, game code/data writes, synthetic input, product change, second strike, retry or /loop.",
+    "No damage arithmetic, native admission, port parity or measured optimisation is established.",
+    "The single strike was a miss: events [22,2,0x44,0,0] with magnitude 0; the consumer was never armed because PRE_OR was not reached.",
+    "One already-exited thread could not be reopened at detach; its per-thread debug registers died with it, recorded as state -1."
+  ]
+}
