@@ -1,3 +1,96 @@
+# 2026-12-02 — RE-C502 final r1 CLOSED PARTIAL at 1/1; RE-C503 paused handoff
+
+C502 r1/G3 had both baselines 2636, N1 and one authorized, counted
+start: 2637, canonical outcome partial; none completed, failed,
+interrupted, unfinished or unreported. The final plan and reports are
+archived verbatim. No carry-over. The attended capture produced a
+real same-invocation empty-resource factor path and a persisted input
+forecast, but the required `FACTOR_RETURN` equality was not obtained
+due to the linear-chain stall at the `F_ROW3` branch. One C502
+reporter is required after activation; C503 has no reporter.
+
+Preflight PASS on the hash-pinned C500 observer: 16 factor-path rows
+in order with at most four simultaneous slots, exercising the
+empty-resource row path (`row_index=-1`, `range_mode=0x40`). One
+attended disposable session (PID 15872, nonce `160a955a5ca56e9f`):
+Phase A `LOAD_ALLOWED`, manual operator Quick Save load with Kotar
+confirmation, scene gate from memory (world `0x03f84230`, table
+`0x03f8aeb0`, source key 22 `0x10ee8be0`, target key 2 `0x1088b640`
+LIFE 92, bitmap `ffff7f00`), nonce ack, READY 16/16, extended
+schedule armed, `ATTACK_ALLOWED`, one manual Space+LMB strike.
+Captured `CALL_CALC` through `F_ROW3` plus `CONFIG_GATE`/`FACTOR_ROUND`/
+`RET_CALC` with event `[22,2,1089,5,0]` (identical to C496): a=15,
+stat6=15, b=20, u3=u4=l=-1, row3=0, pre-round f32 5.46. Forecast 22
+persisted in `factor-forecast.json` before any `FACTOR_RETURN` sample
+(S=21.68, term loop skipped so D=0, X=21.68, round-half-away); no
+tuning toward 22. `F_TERM3`, `F_ROW4`, `F_TERM4`, `F_ROWL`, `F_TERML`,
+`F_X`, `F_H`, `F_P` and `FACTOR_RETURN` never armed: after `F_ROW3`
+the single linear chain armed `F_TERM3` (`0x1400a904`), which the
+empty-row branch never executes. Same-invocation equality with
+`FACTOR_RETURN` is NOT demonstrated; the 5.46-to-5 magnitude match
+with C496's factor-22 case is cross-invocation consistency only.
+Cleanup verified: `slot0.sav` and source `6c838fdb…` unchanged, no
+owned processes, no retry, INT3, writes, product change or `/loop`.
+Limits: one scene/target/strike, no LIFE/ENERGY delta, no new
+gameplay, admission, parity or measured optimization.
+
+C503 is `paused administrative handoff`, both baselines 2637, N1
+schema-only, zero authorized or counted starts, zero reports, no
+iteration range or carry-over, no C503 reporter. Complete the single
+required C502 results handoff using
+`reviews/archive/RE-C502/reporter-inputs.json` with a freshly sampled
+parent-clock `recorded_utc` (verified `@task` only), acknowledge it,
+then remain paused. The recorded remedy — a branch-aware schedule at
+the `F_ROW3` split with `FACTOR_RETURN` on an independent slot, both
+branches preflighted on a synthetic target before any launch — is not
+scheduled; no launch, measurement, retry, game, debugger, input,
+fixture edits, product work or `/loop`. No user action is required
+for reporting. Review: `reviews/review-RE-C502.md`, archives
+`reviews/archive/RE-C502/`, transition
+`reviews/transitions/RE-C502-to-RE-C503.json`.
+
+# 2026-12-02 — RE-C501 final r1 superseded before iteration; RE-C502 r1/G3/N1 selected
+
+C501 was the paused administrative handoff for C500 reporting; that
+report is acknowledged (verified `@task` reporter
+`20261202T024127Z-9080dc11`) and not repeated. Both baselines were 2636;
+N1 was schema-only. Zero authorized or counted starts, zero canonical
+reports, no iteration range and no budget transfer. Final plan and
+REPORTS archived verbatim. No C501 reporter; C500 stays closed blocked.
+
+C500's preflight passed on the synthetic target (16 factor-path rows
+in order, max 4 slots, empty-resource-row path `row_index=-1` /
+`range_mode=0x40`), but the single automatic slot0 launch aborted at
+the slot-0 selection gate (136.2 vs 137.8) before any input: no scene,
+no READY, no Phase B, no strike. The automatic menu route is the
+demonstrated gap; the extended observer schedule stays qualified only
+by its preflight.
+
+C502 is `bounded runtime observation`, both baselines 2636, N1 and sole
+authorized start and review deadline 2637. One attended disposable
+session per `runs/c501-c502/assignment.md`, exactly like C496: reuse
+the C500 extended schedule and observer only after hash pinning with
+a matching preflight (16 factor-path rows, max 4 slots,
+empty-resource-row path); any new driver gets a synthetic-target
+preflight first and no target-game launch before activation and begin
+2637. Phase A prints `LOAD_ALLOWED`, the operator loads Quick Save
+manually and confirms Kotar; only after the scene gate from memory
+AND Phase A READY may the driver emit `ATTACK_ALLOWED`, whereupon
+the operator presses Space and one LMB on Kotar. Phase B (extended
+12+15-point schedule) is attached and armed before `ATTACK_ALLOWED`.
+The factor forecast is computed from that same invocation's captured
+inputs and persisted BEFORE reading `FACTOR_RETURN`; no tuning toward
+22; single attempt, a miss is reported as a miss. Hardware execution
+breakpoints only; no INT3, code/data writes, product change or `/loop`;
+save hash unchanged; no retry; clean teardown. Acceptance is the
+same-invocation 12-point chain plus the 14 factor-internal samples
+with forecast equal to the observed `FACTOR_RETURN`, or an honest
+documented miss/refusal. Close and report, then remain paused. No new
+gameplay, admission/parity or measured optimization beyond captured
+numbers; G3/G4 remain PARTIAL. Review: `reviews/review-RE-C501.md`,
+archives `reviews/archive/RE-C501/`, transition
+`reviews/transitions/RE-C501-to-RE-C502.json`.
+
 # 2026-12-02 — RE-C500 final r1 CLOSED BLOCKED at 1/1; RE-C501 paused handoff
 
 C500 r1/G3 had both baselines 2635, N1 and one authorized, counted

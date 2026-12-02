@@ -1,4 +1,60 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2636 — C500 closed blocked at 1/1; C501 paused handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2637 — C502 closed partial; C503 paused handoff
+**RE-C502 r1/G3 CLOSED PARTIAL at 1/1**, sole authorized start and
+canonical partial report 2637. One operator-authorized attended
+disposable session (PID 15872, nonce `160a955a5ca56e9f`): manual Quick
+Save load with Kotar confirmation, scene gate plus READY 16/16,
+`ATTACK_ALLOWED`, one manual Space+LMB strike. Preflight PASS (16
+factor-path rows, max 4 slots, empty-resource row path). Captured the
+empty-resource factor path through `F_ROW3` plus
+`CONFIG_GATE`/`FACTOR_ROUND`/`RET_CALC`, event `[22,2,1089,5,0]` (same
+as C496): a=15, b=20, u3=u4=l=-1, row3=0, round 5.46; forecast 22
+persisted before any `FACTOR_RETURN` sample, no tuning. `F_TERM3`
+through `FACTOR_RETURN` never armed: the linear chain stalled at the
+`F_ROW3` branch (`F_TERM3` `0x1400a904` is skipped by the empty-row
+path), so same-invocation `FACTOR_RETURN` equality is NOT
+demonstrated. Save `6c838fdb…` unchanged, no owned processes, no
+retry, INT3, writes, product change or `/loop`. No new gameplay,
+admission/parity or measured optimization. No carry-over. Review:
+`reviews/review-RE-C502.md`; evidence:
+`evidence/product-iteration-2637.json`.
+
+**RE-C503 r1/G3 paused administrative handoff.** Both baselines 2637;
+schema-only N1, zero authorized or counted starts, zero reports, no
+iteration range or carry-over. The C502 final plan and reports are
+archived verbatim; no C503 reporter. The recorded remedy — a
+branch-aware schedule at the `F_ROW3` split with `FACTOR_RETURN` on
+an independent slot, both branches preflighted — is not scheduled
+and no launch or retry is authorized. Review:
+`reviews/review-RE-C502.md`.
+
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2636 — C501 superseded before iteration; C502 bounded observation
+**RE-C501 r1/G3 superseded before iteration.** The C500 report is
+acknowledged (verified reporter `20261202T024127Z-9080dc11`). Both
+baselines 2636; schema-only N1, zero authorized or counted starts, zero
+reports, no iteration range or carry-over. Final plan and reports
+archived verbatim; no C501 reporter.
+Review: `reviews/review-RE-C501.md`.
+
+**RE-C502 r1/G3 bounded runtime observation.** Both baselines 2636,
+N1, sole authorized start and review deadline 2637. One attended
+disposable session, exactly like C496: reuse the C500 extended
+schedule and observer only after hash pinning, with a matching
+preflight (16 factor-path rows in order, max 4 slots,
+empty-resource-row path); any new driver gets a synthetic-target
+preflight first. Phase A prints `LOAD_ALLOWED`; the operator loads
+Quick Save manually and confirms Kotar. Only after the scene gate
+from memory AND Phase A READY may the driver emit `ATTACK_ALLOWED`;
+the operator then presses Space and one LMB on Kotar (no turn pass,
+no other input). Phase B (extended 12+15-point schedule) is attached
+and armed before `ATTACK_ALLOWED`. The factor forecast is computed
+from that same invocation's captured inputs and persisted BEFORE
+reading `FACTOR_RETURN`; no tuning toward 22; single attempt, a miss
+is reported as a miss. Hardware execution breakpoints only; no INT3,
+code/data writes, product change or `/loop`; save hash unchanged; no
+retry; clean teardown. Close and report, then remain paused. No new
+gameplay, admission/parity or measured optimization beyond the
+captured numbers; G3/G4 remain PARTIAL.
+
 **RE-C500 r1/G3 CLOSED BLOCKED at 1/1**, sole authorized start and
 canonical failed report 2636. Preflight PASS on the synthetic target:
 16 factor-path rows in order (`FACTOR_CALL` + 14 `F_*` +

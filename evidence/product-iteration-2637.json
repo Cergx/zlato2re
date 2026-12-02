@@ -1,0 +1,153 @@
+{
+  "iteration": 2637,
+  "cycle_id": "RE-C502",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2637
+  },
+  "recorded_utc": "2026-12-02T02:58:53.912388+00:00",
+  "outcome": "partial",
+  "derived_from": [
+    "reviews/review-RE-C501.md",
+    "runs/iteration2637-c502/preflight.json",
+    "runs/iteration2637-c502/factor-forecast.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2637-c502\\iteration-report.md": "d765f472d384a59ee604882567e68588b85dab3c1cc4c120af6dbcf509fdb01b",
+    "runs\\iteration2637-c502\\preflight.json": "6b054bb91e24c07eff7abdced415a9bbcf7f35720fcf76a1e612f6aa6f65ae73",
+    "runs\\iteration2637-c502\\c502.py": "f3f3df3b42a25d5ad4296eff0b54ca5fe7c892bb959242b9ab06d5713f8f01ca",
+    "runs\\iteration2637-c502\\factor-forecast.json": "7d0abc10c8ec6c9efd7f0f0c98475ea12340cd8d9adc2f73493d2f4f3173b745",
+    "runs\\iteration2637-c502\\phaseb\\hits.jsonl": "4da120586df14d1166b93ba3c1e418956680c30f90699e0182ff024ff82aa8f7",
+    "runs\\iteration2637-c502\\phaseb\\output.jsonl": "88db79736dadb9295a910a643cf15484016a33187b89e0ef115179a3a110c9e0",
+    "runs\\iteration2637-c502\\phaseb\\ready.json": "354ac04cad904a8d068f5b633f8ac63fdfe9f0aafdd889f45cd4779f4171b023",
+    "runs\\iteration2637-c502\\live\\session.json": "9e1600c477f822afa7e4b38d789bb14d0bc8c5084857cf4c8fe5715746778eb0",
+    "runs\\iteration2637-c502\\live\\process.json": "309189791db41938e258a45122139da8f21ae85335d5f01e7ae5461b73ef4e7b",
+    "runs\\iteration2637-c502\\live\\scene.json": "4bcc15bba8fee8c5fe5f31112793b67abf93d11faba4a88dcf8119b1a5707b19",
+    "runs\\iteration2637-c502\\live\\attack-allowed.json": "d5902bdeeba3fe59f1e8f504cabbe12d41e35d211832766301210092681c49c4",
+    "runs\\iteration2637-c502\\live\\attack-go.json": "b933771b9defbafe9743a83f04ae69e217097501306c9849c29be852c58dca23",
+    "runs\\iteration2637-c502\\live\\cleanup.json": "b324f04dbbbe94fc3e79efad5fee81809d12e62ca29f715146e0012d9b504af9",
+    "runs\\iteration2637-c502\\live\\observe.jsonl": "ef0184e1df0a267540f3c5fd8f8eae3b00223bdb0f49802743261796c7a000c9"
+  },
+  "preflight": {
+    "status": "PASS",
+    "levels": {
+      "full": {
+        "rows": 16
+      },
+      "flat": {
+        "calc_return": true,
+        "factor_call": true
+      },
+      "early": {
+        "calc_return": true,
+        "factor_call": false
+      }
+    },
+    "scope": "Hash-pinned C500 observer; 16 factor-path rows, 4 slots, empty-resource row path."
+  },
+  "session": {
+    "authorized_launches": 1,
+    "observed_launches": 1,
+    "pid": 15872,
+    "nonce": "160a955a5ca56e9f",
+    "manual_quick_save_load": true,
+    "operator_kotar_confirmation": true,
+    "scene": {
+      "utc": "2026-12-02T02:54:59.7708302Z",
+      "nonce": "160a955a5ca56e9f",
+      "ack_ms": 34730,
+      "ack_text": "nonce=160a955a5ca56e9f\r\nconfirmed=operator_sees_kotar\r\nworld=0x3f84230\r\ntable=0x3f8aeb0\r\nsrc=0x10ee8be0\r\ntgt=0x1088b640\r\nlife=92\r\n",
+      "snapshot": {
+        "world_read": "ok",
+        "world_win32": null,
+        "world": 66601520,
+        "capacity_read": "ok",
+        "capacity": 256,
+        "table_read": "ok",
+        "table": 66629296,
+        "bitmap_struct_read": "ok",
+        "bitmap_struct": 63827584,
+        "bitmap_ptr_read": "ok",
+        "bitmap_ptr": 65007416,
+        "bitmap_read": "ok",
+        "bitmap_bytes": 32,
+        "bitmap_hex": "FFFF7F0000000000000000000000000000000000000000000000000000000000",
+        "bit22_set": true,
+        "bit2_set": true,
+        "src_ptr_read": "ok",
+        "src_ptr": 284068832,
+        "src_key": 22,
+        "src_flags": 66,
+        "src_life": 21,
+        "tgt_ptr_read": "ok",
+        "tgt_ptr": 277395008,
+        "tgt_key": 2,
+        "tgt_flags": 66,
+        "tgt_life": 92,
+        "nonce": "160a955a5ca56e9f",
+        "utc": "2026-12-02T02:54:59.7708302Z"
+      }
+    },
+    "ready_pass": 2,
+    "attack_signal_after_ready": true,
+    "strikes": 1,
+    "event": [
+      22,
+      2,
+      1089,
+      5,
+      0
+    ],
+    "chain": [
+      "CALL_CALC",
+      "DRAW_BEGIN",
+      "RNG_STEP",
+      "RAW_RNG_RETURN",
+      "DRAW_RETURN",
+      "ATTACK_GATE",
+      "FACTOR_CALL",
+      "F_LOOKUP6",
+      "F_BASE",
+      "F_V20",
+      "F_V1C",
+      "F_V24",
+      "F_ROW3",
+      "CONFIG_GATE",
+      "FACTOR_ROUND",
+      "RET_CALC"
+    ],
+    "factor_inputs": {
+      "utc": "2026-12-02T02:58:20.092294+00:00",
+      "iteration": 2637,
+      "nonce": "160a955a5ca56e9f",
+      "source": "same invocation F_LOOKUP6/F_BASE/F_V20/F_V1C/F_V24/F_ROW3; term loop skipped by the empty-resource branch",
+      "a": 15,
+      "b": 20,
+      "S": 21.68000030517578,
+      "u3": -1,
+      "u4": -1,
+      "l": -1,
+      "row3": 0,
+      "terms": [],
+      "D": 0.0,
+      "X": 21.68000030517578,
+      "P": 22,
+      "percent": 22,
+      "FACTOR_RETURN_captured": false,
+      "note": "FACTOR_RETURN was not sampled: after F_ROW3 the single linear chain armed F_TERM3 (0x1400a904), which the empty-row path never executes, so F_X/F_H/F_P/FACTOR_RETURN were never armed. CONFIG_GATE/FACTOR_ROUND fired on the independent slot. The forecast is computed from the captured inputs before any FACTOR_RETURN sample existed; the observed pre-round magnitude 5.46 rounds to event magnitude 5, matching C496 factor-22 (4.68 -> 5), but no same-invocation equality is demonstrated."
+    }
+  },
+  "first_unbound_link": "A branch-aware schedule at the F_ROW3 split: the empty-resource path skips the term loop, so F_TERM3/F_X/F_H/F_P/FACTOR_RETURN never arm in the linear chain.",
+  "limits": [
+    "No FACTOR_RETURN sample; same-invocation percent equality with the return is not demonstrated.",
+    "Forecast 22 is computed from captured inputs; event magnitude 5 matches C496 factor-22 only cross-invocationally.",
+    "No retry, INT3, writes, product change or /loop."
+  ],
+  "cleanup": {
+    "errors": [],
+    "remaining": [],
+    "unchanged": true,
+    "slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "source_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+  }
+}
