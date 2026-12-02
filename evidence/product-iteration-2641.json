@@ -1,0 +1,89 @@
+{
+  "iteration": 2641,
+  "cycle_id": "RE-C510",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2641
+  },
+  "recorded_utc": "2026-12-02T05:04:08.147096+00:00",
+  "outcome": "completed",
+  "derived_from": [
+    "reviews/review-RE-C509.md",
+    "runs/iteration2641-c510/preflight.json",
+    "runs/iteration2641-c510/separation.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2641-c510\\iteration-report.md": "93b9467919ab726d4556a05ff7aad945b42e8fd4ee1c64c89ca119adc0e09cd8",
+    "runs\\iteration2641-c510\\preflight.json": "06de4527d89610b598603209c42d349e7040a7561c8ac7e4c919d8057872e3d9",
+    "runs\\iteration2641-c510\\separation.json": "2f832ca12d34885a185b62d7fe44cf0d89a23fc65d38c8ed29868458ef6dc20e",
+    "runs\\iteration2641-c510\\c510.py": "b2c639e3cc1cb762ece668072f27ce599bb4fe8a0cda52f33d62db45eb1573a8",
+    "runs\\iteration2641-c510\\factor-forecast.json": "40c6219837a0b5065ec180667087d920ba161b48478529d87e1f157efe46b542",
+    "runs\\iteration2641-c510\\live\\session.json": "8b86e9cff25ed858245bb11bed88c5087e6f50e3ee434698a1d6ac8e2c41c2e7",
+    "runs\\iteration2641-c510\\live\\process.json": "a3d57036eb5be5d9775707d6370255922f374d14c8447141e224114b6508aabc",
+    "runs\\iteration2641-c510\\live\\scene-ready.json": "60b5835c7dc072874f4246c877b955c48deb53ea04bde5273d5f053aa8881222",
+    "runs\\iteration2641-c510\\live\\target-list.json": "801fb42fdee1d163fbd8913f1d97dfa4034b29245d833f44e8ec9520b5a5e7fc",
+    "runs\\iteration2641-c510\\live\\attack-go.json": "56c05b3adf7270fa14da706988c3b07b3389ea9601caece8a52870ed71af5aaa",
+    "runs\\iteration2641-c510\\live\\analysis.json": "70fe2dd28db639f2910cfffc13562566d4f8a61d96b920516c4dc63a0f657171",
+    "runs\\iteration2641-c510\\live\\cleanup.json": "b58eeaf214816613ef4d684a0207780d8bf2acd027c407540661d63b22ec9f4f",
+    "runs\\iteration2641-c510\\phaseb\\hits.jsonl": "6db60922f15f5c5a4c46cd2d5ecae39a643ca6fcaf0c86a2711e687dff558d19"
+  },
+  "prelaunch": {
+    "preflight": "PASS",
+    "separation": "PASS",
+    "scope": "fresh synthetic both-branches preflight + scene/target separation proof"
+  },
+  "session": {
+    "authorized_launches": 1,
+    "observed_launches": 1,
+    "pid": 20304,
+    "nonce": "a10b9c1c1fdd1b26",
+    "scene": {
+      "world": "0x04134230",
+      "src_key": 22,
+      "kotar_key": 2,
+      "kotar_life": 92
+    },
+    "candidates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "strikes": 1,
+    "target_key": 3,
+    "contrast": true,
+    "draw_begin": true,
+    "factor_call": true,
+    "early_exit": false,
+    "percent": 21,
+    "observed": 21,
+    "match": true,
+    "forecast": {
+      "a": 15,
+      "b": 18,
+      "S": 21.011999130249023,
+      "terms": [],
+      "D": 0.0,
+      "X": 21.011999130249023,
+      "X_matches": false,
+      "F_P": 21,
+      "percent": 21,
+      "source": "same-invocation inputs; round(X) input-only"
+    }
+  },
+  "contrast_basis": "Same-invocation target key 3 (not Kotar 2, in the alive candidate list); coefficient 21 differs from Kotar 22; input forecast 21 persisted before FACTOR_RETURN equals the observed 21.",
+  "cleanup": {
+    "errors": [],
+    "remaining": [],
+    "unchanged": true,
+    "slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+  },
+  "limits": [
+    "X bit-identity check is false by 1 ulp; F_P and FACTOR_RETURN both equal the input forecast 21.",
+    "Single attempt; no further retry without new authorization.",
+    "No gameplay/admission/parity/optimization claim beyond this contrast."
+  ]
+}

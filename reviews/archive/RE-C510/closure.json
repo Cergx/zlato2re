@@ -1,0 +1,49 @@
+{
+  "cycle_id": "RE-C510",
+  "final_revision": 1,
+  "decision": "close_partial",
+  "status": "partial",
+  "outcome": "Native guard key 3 returned 21%; the input-derived number matches in the same call, but the observer analysis read and decoded the return before persisting the forecast. Required blind read barrier failed.",
+  "cycle_closed": true,
+  "baseline_iteration": 2640,
+  "review_baseline": 2640,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_started_iteration_ids": [2641],
+  "final_interval_iteration_ids": [2641],
+  "iteration_range": [2641, 2641],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {"iteration": 2641, "iteration_id": "Iteration2641", "outcome": "completed", "body_sha256": "81d64b9ca2efe7ac0d8d41df50ed2ee102b3b756f9ef798be518b9f9920a162b"}
+  ],
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C510/task-plan-r1.md", "sha256": "b78f59a9dc5199481106ffb17d0d3e33b629208076aa7c77e31069a232acc7e8"},
+    "reports": {"path": "reviews/archive/RE-C510/iteration-reports.md", "sha256": "59b32957098991148f466f7035df6ea31b8ad640b81aff9c06bae60e1e25f156"}
+  },
+  "authorization_path": "runs/c509-c510/assignment.md",
+  "authorization_sha256": "6582588c4ca74424204bad90c65931dace20285f75b6b338c1f493c667098685",
+  "acceptance_met": false,
+  "native_guard_contrast": true,
+  "forecast_compared": true,
+  "forecast_read_barrier_met": false,
+  "forecast_percent": 21,
+  "same_call_factor_return": 21,
+  "x_forecast_bits": 1101535379,
+  "x_native_bits": 1101535380,
+  "further_retry_authorized": false,
+  "review_path": "reviews/review-RE-C510.md",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C510/reporter-inputs.json",
+  "carry_over_starts": 0,
+  "project_complete": false,
+  "successor": {
+    "cycle_id": "RE-C511", "revision": 1, "type": "paused administrative handoff",
+    "global_milestone": "G3", "execution_status": "paused",
+    "baseline_iteration": 2641, "review_baseline": 2641, "N": 1,
+    "authorized_starts": 0, "counted_iterations": 0, "reporter_required": false,
+    "next_iteration": null, "review_by_iteration": null
+  }
+}

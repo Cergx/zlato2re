@@ -1,0 +1,17 @@
+# RE-C510 r1/G3 final review — guard contrast captured; blind-read gate failed
+
+**Decision: `close_partial` at 1/1 → RE-C511 r1/G3/N1, paused administrative handoff.** The only authorized start and canonical report are 2641. The report's `completed` marker and original text are retained verbatim; this is the cycle verdict, not a relabeling of the iteration.
+
+## What the disposable session established
+
+The fresh synthetic observer preflight passed the non-Kotar target-7 full/empty branches (return 22 on both), explicit-key acceptance/refusal, context-mismatch refusal, flat/early controls and four-slot bound. Scene/target separation passed without turning off `(22,2)` readiness. These are observer checks, not a forecast read-order proof.
+
+In PID 20304, nonce `a10b9c1c1fdd1b26`, the operator confirmed the first guard near (267,86) after the manual load and approach. The post-approach readiness/candidate check preceded `ATTACK_ALLOWED`. One strike hit: `CALL_CALC [22,3,64,0,0]` targets the key-3 actor row in that session's candidate list; `FACTOR_CALL` and `F_LOOKUP6.ctx_key` independently carry key 3 on the same thread, calculator frame and output buffer. This is not a candidate-membership-only claim. The invocation reached draw/RNG and the factor path, took the explicitly observed empty row (`row3=0`), and completed the output store and return. The input-derived arithmetic (`a=15`, `b=18`, `u3=u4=l=-1`, no terms) yielded 21%, equal to `F_P` and the same-call `FACTOR_RETURN`. Recomputed X bits `1101535379` differ from captured `1101535380` by one ULP; integer equality is not bit-exact arithmetic parity. Guard key 3 returned 21 versus Kotar key 2's retained 22 from a **separate** capture. C508's miss remains a miss, not another contrast.
+
+## Why this is not complete
+
+The pinned wrapper `runs/iteration2641-c510/c510.py:32,198–220` calls `rows(pb)` at line 202, reading and JSON-decoding the **entire** Phase B trace, including `FACTOR_RETURN`, before line 219 writes `factor-forecast.json`. Line 220 is the first explicit lookup of its `factor` field, not the first read. The percent expression itself does not use that return value, so the numerical match stands, but the required before-read barrier does not. `preflight.py:45,49–83` likewise decodes complete fixture traces and does not exercise that barrier. The assignment, canonical report, and evidence description overstate the ordering; no blind same-call proof is accepted. A post hoc split of these already-read bytes cannot supply it. Do not retry under C510.
+
+Save/source hashes match and cleanup records no remaining game processes; the retained trace records observer detach. No INT3, game writes, product change, new playable/admitted behavior, native/port parity or measured optimization. G3/G4 stay PARTIAL; RL_24, P55 and Diary stay parked. UA-C023-ATTACH remains optional. No user action is required for reporting.
+
+Default: independently verify and bind the specialist result, verify `reviews/transitions/RE-C510-to-RE-C511.json`, align the sole STATE NEXT at Iteration 2641, and activate C511 for administrative reporting only. Dispatch and acknowledge one verified C510 reporter with a freshly sampled parent-clock `recorded_utc` and `reviews/archive/RE-C510/reporter-inputs.json`; then remain paused. C509 and C511 get no reporter. Both C511 baselines are 2641; schema-only N1, zero authorized or counted starts, no carry-over, no `/loop`.

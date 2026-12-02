@@ -1,0 +1,23 @@
+{
+  "cycle_id": "RE-C510",
+  "disposition": "close_partial at 1/1; one C510 reporter required after the C511 administrative activation, then pause",
+  "dispatch_only_after": "Default verifies the C510 specialist execution and transition, aligns STATE, and activates C511. Supply a freshly sampled parent-clock recorded_utc to the single C510 reporter; verify and acknowledge it. No C509 or C511 reporter.",
+  "required_report_content": [
+    "Cycle RE-C510, iteration 2641, sole authorized attended retry; cycle closed partial, the iteration's completed report remains verbatim.",
+    "First guard confirmed by the operator; key 3 bound to one calculator call and distinct from Kotar key 2. Empty-resource path returned 21%; input-derived 21% and F_P matched that same return. Kotar's 22% is from a separate capture, not that call.",
+    "X differed by one ULP. Explicitly correct the archived report's ordering claim: the analyzer read and decoded the whole trace before saving the forecast, and the synthetic observer preflight did not exercise the read barrier. This is a numerical match, not a passed blind forecast.",
+    "No subsequent retry authorized. Save unchanged, clean teardown and no new playable/admitted behavior, parity or measured optimization. C511 is an administrative pause with zero starts, not a new experiment. Cite reviews/review-RE-C510.md."
+  ],
+  "inputs": [
+    {"path": "reviews/archive/RE-C510/closure.json", "sha256": "4e60d449722726ce87ff74442a99f908608cd9a84e4eed3681d16dad16568843"},
+    {"path": "reviews/review-RE-C510.md", "sha256": "d7171703931340a8bab82c1afbb0ca85deebad8595a6c89077f6a0903f03f7f4"},
+    {"path": "reviews/archive/RE-C510/task-plan-r1.md", "sha256": "b78f59a9dc5199481106ffb17d0d3e33b629208076aa7c77e31069a232acc7e8"},
+    {"path": "reviews/archive/RE-C510/iteration-reports.md", "sha256": "59b32957098991148f466f7035df6ea31b8ad640b81aff9c06bae60e1e25f156"},
+    {"path": "evidence/product-iteration-2641.json", "sha256": "24b19eebebc755231bb1612afadaf4527e8c42566665394fb921157352811a5d"},
+    {"path": "runs/iteration2641-c510/c510.py", "sha256": "b2c639e3cc1cb762ece668072f27ce599bb4fe8a0cda52f33d62db45eb1573a8"},
+    {"path": "runs/iteration2641-c510/preflight.py", "sha256": "95e3473c3d278f9e409ed1390f6ead57f7a4ddc6ea1caeca09c41ca213674916"},
+    {"path": "runs/iteration2641-c510/factor-forecast.json", "sha256": "40c6219837a0b5065ec180667087d920ba161b48478529d87e1f157efe46b542"},
+    {"path": "runs/iteration2641-c510/phaseb/hits.jsonl", "sha256": "6db60922f15f5c5a4c46cd2d5ecae39a643ca6fcaf0c86a2711e687dff558d19"},
+    {"path": "runs/iteration2641-c510/live/cleanup.json", "sha256": "b58eeaf214816613ef4d684a0207780d8bf2acd027c407540661d63b22ec9f4f"}
+  ]
+}

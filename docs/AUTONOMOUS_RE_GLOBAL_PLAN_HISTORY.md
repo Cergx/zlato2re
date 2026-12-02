@@ -1,3 +1,73 @@
+# 2026-12-02 — RE-C510 final r1 closed partial at 1/1; RE-C511 paused handoff
+
+C510 r1/G3 had both baselines 2640, N1 and one authorized and counted
+start, 2641. Its final plan and canonical report (marked `completed`)
+were archived verbatim; the cycle verdict is partial, with no carry-over.
+C509 had already been superseded before iteration and has no reporter.
+
+Both pre-launch observer gates passed: fresh synthetic full/empty target-7
+checks, explicit-key and context refusals, flat/early paths and four slots;
+scene `(22,2)` readiness remained separate from attack-target binding.
+One attended session (PID 20304, nonce `a10b9c1c1fdd1b26`) loaded Quick
+Save manually, approached the first guard near (267,86), and rechecked
+scene, readiness, and seven alive candidates before `ATTACK_ALLOWED`.
+The operator confirmed the guard. The single strike hit. The candidate's
+row joined the call target, and `CALL_CALC`/`FACTOR_CALL`/context all bound
+key 3 within one calculator invocation. On the observed empty-resource
+branch (`row3=0`), inputs `a=15,b=18` gave 21%, equal to `F_P` and the
+same-call `FACTOR_RETURN`; X differed by one ULP. Kotar key 2's retained
+22% belongs to a separate capture. C508's miss is not a contrast.
+
+The pinned C510 analyzer loaded and JSON-decoded the full trace,
+including `FACTOR_RETURN`, before persisting the forecast. Its percent
+arithmetic does not use the return, but the specified blind-read gate
+failed; the synthetic observer preflight did not exercise this ordering.
+No second launch, strike, retry, INT3, game write or product change.
+Save/source digests matched and teardown was clean. No playable/admitted
+behavior, native/port parity or measured optimization added. G3/G4 remain
+PARTIAL; RL_24, P55 and Diary are parked. UA-C023-ATTACH remains optional.
+
+C511 r1/G3 is a paused administrative handoff: both baselines 2641,
+schema-only N1, zero authorized or counted starts, no reporter of its own
+or carry-over. Activate for one verified C510 result, acknowledge it, then
+remain paused. No `/loop`; `project_complete:false`. Evidence:
+`evidence/product-iteration-2641.json`. Review: `reviews/review-RE-C510.md`;
+transition: `reviews/transitions/RE-C510-to-RE-C511.json`.
+
+# 2026-12-02 — RE-C509 superseded before iteration; RE-C510 bounded retry
+
+C509 r1/G3 was administrative only: both baselines 2640, schema-only
+N1, zero authorized/counted starts, no reports, no iteration range,
+no reporter and no carry-over. C508 reporting is settled
+(`20261202T044934Z-7e23ecdb` acknowledged). C509's final plan and
+REPORTS were archived verbatim under `reviews/archive/RE-C509/`.
+Its review retains the actual C508 result: one operator-confirmed miss,
+attempted target key 3, no factor invocation, no coefficient, no contrast.
+
+Per `runs/c509-c510/assignment.md`, C510 r1/G3 is a bounded runtime
+observation with both baselines 2640, N1 and one authorized start and
+review deadline 2641. Reuse the same disposable slot0 and hash-pinned
+C508 setup; require fresh synthetic preflight (full/empty on target 7
+with return 22 each, wrong-key/ctx refusals, flat/early, max four
+hardware slots) and scene/target separation proof before any launch.
+One attended launch, manual Quick Save, out-of-combat approach to the
+same first guard near legacy (267,86), operator target confirmation,
+scene/readiness/alive-target re-check, separate `ATTACK_ALLOWED`, one
+manual Space+LMB without turn pass. Bind the actual target and persist
+the input-only forecast before reading the same-call `FACTOR_RETURN`;
+no tuning. An early exit needs explicit observation/trace provenance;
+a miss or unconfirmed target is not a contrast. The tile is not a key
+or coefficient prediction. No INT3, game writes, product changes,
+further retry or `/loop`; save hash unchanged. Evidence
+`evidence/product-iteration-2641.json`. Review and close at 2641,
+activate a paused administrative successor with both baselines 2641,
+zero starts, no own reporter and no carry-over; one C510 reporter then
+pause. No new playable behavior, admission, parity or measured
+optimization established by planning. G3/G4 remain PARTIAL.
+
+Review `reviews/review-RE-C509.md`; transition
+`reviews/transitions/RE-C509-to-RE-C510.json`.
+
 # 2026-12-02 — RE-C508 final r1 CLOSED FAILED at 1/1; RE-C509 paused handoff
 
 C508 r1/G3 had both baselines 2639, N1 and one authorized, counted

@@ -1,0 +1,69 @@
+{
+  "accounting_from_active_metadata_and_markers": {
+    "N": 1,
+    "authorized_starts": 0,
+    "reported": [],
+    "review_baseline": 2640,
+    "started": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "activation_performed": false,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C509/task-plan-r1.md",
+    "reviews/archive/RE-C509/iteration-reports.md"
+  ],
+  "authorization_path": "runs/c509-c510/assignment.md",
+  "authorization_sha256": "6582588c4ca74424204bad90c65931dace20285f75b6b338c1f493c667098685",
+  "closed_cycle": "RE-C509",
+  "next_cycle": "RE-C510",
+  "pre_edit_owner_lengths": {
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": 212867,
+    "AUTONOMOUS_RE_REPORTS.md": 609,
+    "AUTONOMOUS_RE_TASK_PLAN.md": 2926,
+    "AUTONOMOUS_RE_USER_ACTIONS.md": 16403,
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": 1980979
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "2ec248d5bdee4413e91475fc8e46eac79bdd31c11cb1fa8fbe2c3c7a693ed2e9",
+    "AUTONOMOUS_RE_REPORTS.md": "9d8d6a7eeb4db05841885f510a37d42c155501b1580f6792db3a7b53d542c53c",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "a5a6d987f5df777fe2c3861b066999bed090dc0c879d92bc4eedebfa4445e844",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "f365ff097f00d383491e9d5804c3bccb84e4795b312b6246a116a867969d49ce",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "76cbcfd0853ce2abe48632eb515af778fb69fc2cc3482c5676ea7b780fc6e8fc"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "6b70c766a2345b8d28849473799434af00c2ae97d5a8a95e64437510bedef2d1",
+    "AUTONOMOUS_RE_STATE.md": "404d2e38db524dc92860a1a4405b97dd674e90f979bce414093fc4b02761e462",
+    "evidence/product-iteration-2640.json": "39812736757c9495ffd931a5f619d8d41503b54e79be62af5383f69e7511a69a",
+    "reviews/workflow-status.json": "0fd8f7b63613e84402e159d935c805a0e27097f5813d6e28e56bb5b0f0454954",
+    "runs/c509-c510/assignment.md": "6582588c4ca74424204bad90c65931dace20285f75b6b338c1f493c667098685"
+  },
+  "preimage_observed_utc": "2026-12-02T04:55:47+00:00",
+  "prior_settled_reporting": "C508 reporter 20261202T044934Z-7e23ecdb verified; one complete C508 result at recorded_utc 2026-12-02T04:49:23Z; acknowledged in STATE; live reporting:null.",
+  "qualified_c508_setup_sha256": {
+    "runs/iteration2631-c490/points.txt": "426b80cfd0bc4b73eec3f837680c9a3537d4b793c10f5f78efa0be7f7b36cb19",
+    "runs/iteration2631-c490/segments.txt": "53ae847d9c879c592c156ca47ce6891ca2037fd538b8a10b6572016de1b9fb6a",
+    "runs/iteration2633-c494/Observe.exe": "83de9c3319039a74e2502935ecc6d1e0d1257d6e4b45dd3cd8f7484a441450d7",
+    "runs/iteration2639-c506/Observe.cs": "e8d63d558d3e54552ac602642a7506855dd9faab53635f18181f5b150d681926",
+    "runs/iteration2639-c506/Observe.exe": "a779d37a3d7c0f11f5afc025bc0a5d428ff37112c3e0a4fb28496b20750d1879",
+    "runs/iteration2639-c506/c506.py": "dedf6f85f90cb3acd5831f9d1b9947ca148fbede86da5321817055783b4c5f92",
+    "runs/iteration2640-c508/c508.py": "0cb49c7fd7e6b279d5dfcd560b6332bad94973a48786bd0c641c78b2cbc1b035",
+    "runs/iteration2640-c508/preflight.json": "1227efc9decf61d0c0cda476d725543af07027010da80e0aaed1905e663d9e20",
+    "runs/iteration2640-c508/separation.json": "4881d5d39ea0b3a3c93b5dbd26a1d28873027da9c7ab01b191e7b0343b5a98d4"
+  },
+  "reporter_dispatched": false,
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C509-to-RE-C510",
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "reporting": null,
+    "review": {
+      "agent_id": null,
+      "cycle_id": "RE-C509",
+      "reason": "Operator authorizes one retry launch with slot0 and the checked C508 observer: one strike at the same first guard, actual key, forecast before FACTOR_RETURN, one attempt then pause.",
+      "status": "pending"
+    }
+  }
+}
