@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2644 — C516 closed blocked; C517 paused handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2645 — C518 closed blocked; C519 paused handoff
 
 **RE-C514 r1/G3 closed completed at 1/1 (2643), on the planned
 retained-data fallback.** C502/C510 sampled only the empty resource-row
@@ -27,14 +27,31 @@ populated resource row, term or factor; the save and source stayed unchanged.
 No product or playable/admitted/PORT_ONLY change, parity or measured
 optimization. `reviews/review-RE-C516.md`; `evidence/product-iteration-2644.json`.
 
-**RE-C517 r1/G3 paused administrative handoff.** Both baselines 2644,
-schema-only N1, zero authorized/counted starts, no carry-over or own reporter.
-Verify and activate only for one C516 report, then stay paused. No further
-launch is authorized. If separately authorized in the future, read the
-loaded scene first, derive the actual hero key, then parameterize/arm the
-reverse observer and confirm worn items and READY before combat.
-G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked;
-`project_complete:false`.
+**RE-C517 r1/G3 superseded before iteration.** Both baselines 2644,
+schema-only N1, zero authorized/counted starts and zero reports, no range,
+carry-over or own reporter. Final plan and REPORTS archived verbatim.
+C516 reporting is acknowledged; no redispatch. `reviews/review-RE-C517.md`.
+
+**RE-C518 r1/G3 closed blocked at 1/1 (2645).** The sole start finished
+`partial` and the sole authorized game session was consumed. The independent
+journal confirmed the content-identified `slot1.sav` loaded, managed Hero
+key 1 (life 80), Zemfira by name and a second unnamed live companion. This
+explains the C516 key-22 READY failure without supplying a C516 live scene
+sample. The synthetic reverse observer passed both row branches at keys 22
+and 7; the journal distinguished the required A/B outcomes but ran a third
+case contrary to the exact-two gate. Live worn equipment/handles were not
+confirmed (`worn_equipment_unconfirmed`); the observer never started and
+there was no strike, reverse call, row, term, factor or forecast. The save
+and copy were unchanged and teardown was clean. No product, gameplay,
+admission or PORT_ONLY change, parity or measured optimization. See
+`reviews/review-RE-C518.md` and `evidence/product-iteration-2645.json`.
+
+**RE-C519 r1/G3 paused administrative handoff.** Both baselines 2645,
+schema-only N1, zero starts, sessions, carry-over or own reporter. Activate,
+report C518 once and pause: no launch, retry, new start or `/loop`. A future
+separately authorized session first needs a direct live worn-slot/item/handle
+source, then an observer bound to the live hero key before one return strike.
+G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked; `project_complete:false`.
 
 # Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2640 — C508 closed failed; C509 paused handoff
 **RE-C508 r1/G3 CLOSED FAILED at 1/1** (protocol status

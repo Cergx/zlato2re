@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C517-to-RE-C518",
+  "closed_cycle": "RE-C517",
+  "next_cycle": "RE-C518",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2644,
+    "review_baseline": 2644,
+    "N": 1,
+    "authorized_starts": 0,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C517",
+      "reason": "Operator authorizes preparation and one autonomous session with a copy of slot1.sav: register new start; pre-launch split of load/hero/READY with two synthetic journal cases (load not complete; loaded hero key != 22); observer parameterized to the found key; confirm scene/hero/worn items before combat; one ordinary return strike; save check/review/report; C517 stays administrative; no relaunch or loop.",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "prior_settled_reporting": "C516 reporter acknowledged in STATE; C516 result marker has recorded_utc 2026-12-02T15:28:13Z; live reporting:null.",
+  "authorization_path": "runs/c517-c518/assignment.md",
+  "authorization_sha256": "843dbefd7ac969889be5ce02114f368d92131239fb71f80e58b170fe0f710e6a",
+  "preimage_observed_utc": "2026-12-02T15:51:04.553010+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C517/task-plan-r1.md",
+    "reviews/archive/RE-C517/iteration-reports.md"
+  ],
+  "pre_edit_owner_lengths": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": 2452,
+    "AUTONOMOUS_RE_REPORTS.md": 587,
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": 215198,
+    "AUTONOMOUS_RE_USER_ACTIONS.md": 19453,
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": 1996705
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "4b18ddf7162c4d13a0a9747aa8b3b7d81ff4890269a2f6fe1188adf7ec122348",
+    "AUTONOMOUS_RE_REPORTS.md": "b8ce28d631f1ddc6c95a90739cfe2c6976162c178afdbbd18642bd26def2e079",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "1ffa5f0759a3aacf4f85da42d0633c191135e1ad221efc7271aa0551fb2631f2",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "447fbc3bdf25a11ba8c27d904cab662669335d772004d8c414767a1a7148f4c7",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "22e21d3e0ae863e59f8a8322689cbf3d65600e4a5eaa0581a456f9da4f50492b"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_STATE.md": "8db17d022ae7f321bed2ef7d8234144ac527e696b6ffc4b9ac6268dbf243b58e",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "8d8bb57cbe5afbb2b662bab37ee1a84dd25b199f227c663119fd59a1afc4d922",
+    "reviews/workflow-status.json": "ae059d876900d6759ca3b41b57d64e7bfd2233b4a71d65f85032f48d638960e9",
+    "evidence/product-iteration-2644.json": "83aa7570a3f828791ef0f53b6cbc1c3fcc1890f8f1e7e41c504a78c0d9c0ad67",
+    "runs/c517-c518/assignment.md": "843dbefd7ac969889be5ce02114f368d92131239fb71f80e58b170fe0f710e6a"
+  }
+}

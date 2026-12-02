@@ -1,0 +1,210 @@
+{
+  "iteration": 2645,
+  "cycle_id": "RE-C518",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2645
+  },
+  "recorded_utc": "2026-12-02T16:07:15.922939+00:00",
+  "outcome": "partial",
+  "derived_from": [
+    "AUTONOMOUS_RE_STATE.md",
+    "runs/iteration2645-c518/iteration-report.md"
+  ],
+  "artifacts": {
+    "runs\\iteration2645-c518\\preflight.json": "acc200214a22a4398e6478fe62062704bfc1ed580366dfadb49dd91b4898cb05",
+    "runs\\iteration2645-c518\\Observe.cs": "5c822351614523b37efc53ef438e90577dbb0e57584287814190b21ab6cff5b2",
+    "runs\\iteration2645-c518\\Observe.exe": "80ab092ec7a179fc9f2afad90596b1028e93d049580da81c3422bf4871ddc2e4",
+    "runs\\iteration2645-c518\\scene_journal.py": "23dee5af52e0dab0e5f11100d814b25c6f5347cfe9bbf529b2234ad6634799ea",
+    "runs\\iteration2645-c518\\test_scene_journal.py": "3c0dff91688460346a014d171ecd69435a38cc4c828c9a6664e79471cfc59bd9",
+    "runs\\iteration2645-c518\\scene-journal-tests.json": "245bd312f825867881bb48c7425cdc4a28e0fecf8429a5adb283d102c45c4e4b",
+    "runs\\iteration2645-c518\\c518.py": "ed56a7ee52a504425ebb70cf62ba6b1972c0f2ccd25e8add3f20f621f81d0a19",
+    "runs\\iteration2645-c518\\scene_watch.py": "4a7a950f6b58f6d94fc8f8063f0fabab00b4277ef1a85d0bfd6e0270bacae98b",
+    "runs\\iteration2645-c518\\watch_forecast.py": "42543c22255cc7b0a16ba5fb4f173655feaecf4f901dcd11b9b8a3e3cc38c0a7",
+    "runs\\iteration2645-c518\\verify.py": "45a916e271550dbefb0a88b401993024c6f6475ad825329f3ef57674526c7528",
+    "runs\\iteration2645-c518\\iteration-report.md": "d7218d9093d0de24374782884fcee98e158d5422b402b25849e78b91c57e3a18",
+    "runs\\iteration2645-c518\\live\\equipment.json": "e6d66061e4101d1ca7b1fc5df5e339a773cb73e8ae22f4714645ca3b3a2bf584",
+    "runs\\iteration2645-c518\\live\\hero.json": "0c9b2dbbff1afe4ec521460117f4506de927575223866a8cb5f8bb8f9f723af2",
+    "runs\\iteration2645-c518\\live\\scene-journal.jsonl": "bfa03f7a101d686d4802cc5d0d4922f1caab749adbe3a9d0fef071b5043e4cbd",
+    "runs\\iteration2645-c518\\live\\first-blocker.json": "0df3fee1aff4417697ec92f03273a723afaa0fc751997955cf13b6739651fdce",
+    "runs\\iteration2645-c518\\live\\cleanup.json": "c84e851f5e35c202c39a05cf38b59109dc7cf9e33f2d991e561de2c5c0414336",
+    "runs\\iteration2645-c518\\live\\load-gate.json": "8a7d676de5a2767de766943d6945dd779b2749d12db3b3999c7718d2be7c1491",
+    "runs\\iteration2645-c518\\live\\process.json": "385903ebbf5ea0607ade8b40fa5205be034c67d245ea1cfd61f4da6706bb9b3f",
+    "runs\\iteration2645-c518\\live\\session.json": "9054d599ba11e60386fee7d4672e5b9e636e87b8820de0f04c934ce375f396ae",
+    "runs\\iteration2645-c518\\live\\slot1-source.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+  },
+  "prelaunch": {
+    "scene_journal_tests": {
+      "status": "PASS",
+      "A": "load_not_complete",
+      "B": "loaded_hero_found",
+      "B_key": 7,
+      "B_equipment": true,
+      "distinguishes": true,
+      "sha256": {
+        "scene_journal.py": "23dee5af52e0dab0e5f11100d814b25c6f5347cfe9bbf529b2234ad6634799ea",
+        "test_scene_journal.py": "3c0dff91688460346a014d171ecd69435a38cc4c828c9a6664e79471cfc59bd9",
+        "scene-journal-tests.json": "245bd312f825867881bb48c7425cdc4a28e0fecf8429a5adb283d102c45c4e4b"
+      }
+    },
+    "observer_preflight": {
+      "status": "PASS",
+      "cases": {
+        "revfull_7_22": {
+          "pair": [
+            7,
+            22
+          ],
+          "target": 22,
+          "empty": false,
+          "factor": 22
+        },
+        "revempty_7_22": {
+          "pair": [
+            7,
+            22
+          ],
+          "target": 22,
+          "empty": true,
+          "factor": 22
+        },
+        "revfull_3_7": {
+          "pair": [
+            3,
+            7
+          ],
+          "target": 7,
+          "empty": false,
+          "factor": 22
+        },
+        "revempty_3_7": {
+          "pair": [
+            3,
+            7
+          ],
+          "target": 7,
+          "empty": true,
+          "factor": 22
+        },
+        "revbadctx_3_7": {
+          "refused": true
+        },
+        "wrongpair_7_3": {
+          "refused": true,
+          "rc": 1
+        }
+      },
+      "sha256": {
+        "Observe.exe": "80ab092ec7a179fc9f2afad90596b1028e93d049580da81c3422bf4871ddc2e4",
+        "Observe.cs": "5c822351614523b37efc53ef438e90577dbb0e57584287814190b21ab6cff5b2"
+      }
+    }
+  },
+  "session": {
+    "game_pid": 9224,
+    "dxwnd_pid": 14296,
+    "nonce": "b8c059e51248802e",
+    "server_base": "0x14000000",
+    "client_base": "0x12000000",
+    "load_gate": "second-row selected and activated; row0 131.36 vs row1 142.63",
+    "journal": "96 pre-load states loaded_hero_unconfirmed (client-proxy key -1, hero_key_out_of_table) then loaded_hero_found",
+    "load_completed": true,
+    "hero_key": 1,
+    "hero_life": 80,
+    "hero_row": 272965016,
+    "hero_name": "Hero (observed at offset 76)",
+    "hero_is_22": false,
+    "scene": {
+      "actors": [
+        {
+          "key": 0,
+          "life": 2820,
+          "alive": false,
+          "names": []
+        },
+        {
+          "key": 1,
+          "life": 80,
+          "alive": true,
+          "names": [
+            {
+              "name": "Hero",
+              "offset": 76
+            }
+          ]
+        },
+        {
+          "key": 2,
+          "life": 44,
+          "alive": true,
+          "names": [
+            {
+              "name": "Zemfira",
+              "offset": 86
+            }
+          ]
+        },
+        {
+          "key": 3,
+          "life": 99,
+          "alive": true,
+          "names": []
+        }
+      ],
+      "zemfira_named": true,
+      "second_companion_present": true,
+      "save_names": "Ilon/Zemfira in slot1.sav"
+    },
+    "equipment": {
+      "live_hero_object_uids": {
+        "702": [],
+        "297": [],
+        "381": []
+      },
+      "equipment_all_present": false,
+      "save_base_uids": [
+        702,
+        297,
+        381
+      ],
+      "note": "base UIDs are not in the 0x8000 hero object window; live worn-slot/handle source unavailable"
+    },
+    "first_unconfirmed": "worn_equipment_unconfirmed",
+    "first_unconfirmed_detail": {
+      "hero_key": 1,
+      "uids": {
+        "702": [],
+        "297": [],
+        "381": []
+      }
+    },
+    "observer_started": false,
+    "combat_input": false,
+    "strike": null,
+    "reverse_call": null,
+    "row": null,
+    "term": null,
+    "factor": null,
+    "cleanup": {
+      "stage": "scene_wait",
+      "errors": [],
+      "remaining": [],
+      "unchanged": true,
+      "slot1_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "source_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    }
+  },
+  "known": [
+    "The load completed and the managed hero is key 1, life 80, actor name Hero; the client-proxy key and the world-table actor agree.",
+    "The C516 hero-key-22 READY gate was structurally impossible; this iteration resolves the C516 load/READY ambiguity diagnostically.",
+    "The live scene has Zemfira (key 2, name) and a second companion (key 3) beside Hero; the save is the content-identified slot1.",
+    "The live worn equipment is unconfirmed: the hero object window contains none of the base UIDs 702/297/381; the save UIDs are not live proof.",
+    "No observer, combat input, reverse call, row, term, factor or forecast took place; the save and copy are unchanged."
+  ],
+  "first_unconfirmed_condition": "worn_equipment_unconfirmed (no live worn-item/equipment-handle confirmation; stopped before observer/combat)",
+  "next": {
+    "state": "paused before the next cycle; no relaunch, retry or /loop",
+    "needs": "a new operator authorization and a live worn-equipment source (client character sheet or equipment handles/item list); then the observer parameterized to the found hero key 1 and the return strike",
+    "no_product_or_native_parity_claim": true
+  }
+}

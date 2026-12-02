@@ -1,0 +1,71 @@
+{
+  "cycle_id": "RE-C518",
+  "final_revision": 1,
+  "status": "blocked",
+  "decision": "close_blocked",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "BLOCKED at 1/1. Sole start 2645 finished partial and the authorized session was consumed. The independent journal confirmed load completion, live managed hero key 1 and the companion scene. Live worn equipment and handles were unconfirmed. The observer never started and no strike, reverse calculator/factor call, resource row, term, factor or forecast was captured. No product change, new gameplay, admission/PORT_ONLY behavior, native/port parity or measured optimization.",
+  "blocker": "worn_equipment_unconfirmed",
+  "acceptance_met": false,
+  "priority_non_empty_row_proven": false,
+  "baseline_iteration": 2644,
+  "review_baseline": 2644,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "cycle_started_iteration_ids": [2645],
+  "final_interval_iteration_ids": [2645],
+  "iteration_range": [2645, 2645],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2645,
+      "iteration_id": "Iteration2645",
+      "outcome": "partial",
+      "body_sha256": "7f420e7ea52111fbac395c1965248a7ded5ad64d3e1088f1bd9673ee0c5d55c4"
+    }
+  ],
+  "outcomes": {"completed": [], "failed": [], "interrupted": [], "partial": [2645], "research-only": []},
+  "review_path": "reviews/review-RE-C518.md",
+  "authorization_path": "runs/c518-review/assignment.md",
+  "authorization_sha256": "a38af441c979a53155af9099a5636710c9c901fb9b0b8c1ef92820992d1bf207",
+  "session_authorization_path": "runs/c517-c518/assignment.md",
+  "session_authorization_sha256": "843dbefd7ac969889be5ce02114f368d92131239fb71f80e58b170fe0f710e6a",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C518/task-plan-r1.md",
+      "sha256": "c4b31cebfa2dd03b88693a23ff27fd2eb7ed2f53f7a782347d7541e1dffcad96"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C518/iteration-reports.md",
+      "sha256": "1490302aebe1a0f9b28183cc7f505825a398c5a7b54dd26d38854b0024a4a4d7"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C519",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "baseline_iteration": 2645,
+    "review_baseline": 2645,
+    "N": 1,
+    "authorized_starts": 0,
+    "authorized_game_sessions": 0,
+    "reporter_required": false,
+    "counted_iterations": 0,
+    "next_iteration": null,
+    "review_by_iteration": null
+  },
+  "carry_over_starts": 0,
+  "stop_reason": "The sole operator-authorized session was consumed. No further launch, retry, RE start or /loop is authorized.",
+  "operator_action": "None now. Only if separately authorized: qualify a direct live worn-slot/item/handle source, then bind the observer to the actual hero before one ordinary inbound return strike.",
+  "reporter_inputs_path": "reviews/archive/RE-C518/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}

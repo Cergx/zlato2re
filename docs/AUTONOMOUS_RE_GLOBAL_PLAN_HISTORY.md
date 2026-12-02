@@ -1,3 +1,81 @@
+# 2026-12-02 — RE-C518 r1 closed blocked at 1/1; RE-C519 paused handoff
+
+Both C518 baselines were 2644, N1. Sole start 2645 finished `partial`;
+the cycle closes `blocked` and the sole authorized session was consumed.
+Final plan and reports are archived verbatim in `reviews/archive/RE-C518/`.
+C516's failed 2644 report remains acknowledged; C517 had zero starts,
+zero reports and no reporter of its own.
+
+The independent scene journal distinguished world-zero `load_not_complete`
+and `loaded_hero_found` at key 7. The pinned artifact and its test script
+also include loaded key 22; the exact-two requirement was not met, and the
+world-zero case did not populate a stale actor. The separate synthetic
+reverse observer passed for targets 22 and 7 on both row branches; the
+empty branch skipped terms, both returned synthetic factor 22, wrong-pair
+and context controls refused and at most four hardware slots were used.
+
+The sole session (game PID 9224, DXWnd PID 14296, nonce `b8c059e51248802e`)
+selected and activated row 1 (row means 131.36 and 142.63). The independent
+journal first recorded 96 `loaded_hero_unconfirmed` samples (95 proxy key -1
+and one zero proxy), then confirmed the loaded scene of the content-identified
+`slot1.sav`: managed Hero key 1, life 80, Zemfira by name at key 2, unnamed
+second live companion at key 3, dead key 0. Ilon's name comes from the save,
+not the live record. Key 1 explains why C516's fixed key-22 READY gate
+could not confirm this hero; C516 itself supplied no direct scene read.
+
+`worn_equipment_unconfirmed` stopped the session before the observer or
+combat. Base UIDs 702/297/381 did not occur in readable pages of the
+sampled 0x8000-byte hero window; neither that negative nor save UIDs prove
+live wear. No READY, strike, reverse call, populated row, term, factor or
+forecast. The save and retained copy remained SHA-256
+`a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c`;
+no game process remained. No new gameplay, admission, PORT_ONLY behavior,
+native/port parity, product change or measured optimization. Review:
+`reviews/review-RE-C518.md`; evidence: `evidence/product-iteration-2645.json`.
+
+C519 is paused administrative at both baselines 2645, schema-only N1,
+zero starts/sessions, no carry-over or own reporter. After activation,
+acknowledge one C518 reporter and remain paused. No relaunch, retry or
+`/loop`. Only a separately authorized future session could proceed after
+qualifying a direct live worn-equipment source and binding the observer
+to the resolved hero key before one inbound return strike. G3/G4 remain
+PARTIAL; RL_24, P55 and Diary stay parked.
+
+# 2026-12-02 — RE-C517 r1 superseded before iteration; RE-C518 bounded runtime observation
+
+C517 r1/G3 was administrative throughout: both baselines 2644, schema-only
+N1, zero starts and reports, no range, carry-over or own reporter. C516
+reporting is acknowledged. Final plan and REPORTS archived verbatim at
+`reviews/archive/RE-C517/`; review `reviews/review-RE-C517.md`.
+
+C518 r1/G3 has both baselines 2644, N1 and sole start/review 2645. The
+operator authorized preparation and one autonomous disposable session on a
+content-identified `slot1.sav` copy (`runs/c517-c518/assignment.md`). Record
+begin before preparation. C516's 75 s fixed-key READY timeout also blocked
+its independent scene read; it did not distinguish an incomplete load from a
+different hero key. C518 requires distinct load/hero/READY records: before
+launch the independent scene journal must distinguish incomplete load from a
+loaded non-22 hero on exactly two hashed synthetic input/output pairs,
+using a measured hero identity signal, not a literal key. Independently
+preflight reverse observer key 22 and non-22 on both row branches, with
+wrong-pair/context refusals and at most four hardware execution slots. Any
+pre-launch gate failure means no launch.
+
+In the sole session, confirm the loaded Ilon/Zemfira scene and actual hero,
+verify live worn items/handles, then configure the observer to that key and
+require READY. Name the first unconfirmed gate and stop before combat on
+refusal. At most one ordinary return strike on the hero; join valid target
+handle, populated row and computed term in one call. If inputs suffice,
+persist the answer-isolated forecast before accessing matching `FACTOR_RETURN`.
+No equipment change, INT3, game code/data/save writes, retry or `/loop`.
+Verify source/copy hashes and owned teardown. This is native observation, not
+new gameplay, admission, PORT_ONLY behavior, parity or measured optimization.
+
+Close/review C518 at 2645 on actual evidence; activate paused administrative
+C519 (both baselines 2645, schema-only N1, zero starts, no carry-over and no
+own reporter). Acknowledge one C518 reporter and remain paused. G3/G4 remain
+PARTIAL; RL_24, P55 and Diary stay parked.
+
 # 2026-12-02 — RE-C516 r1 closed blocked at 1/1; RE-C517 paused handoff
 
 C516 r1/G3 had both baselines at 2643, N1, one authorized cycle and
