@@ -1,0 +1,82 @@
+{
+  "iteration": 2636,
+  "cycle_id": "RE-C500",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2636
+  },
+  "recorded_utc": "2026-12-02T02:35:29.594661+00:00",
+  "outcome": "failed",
+  "derived_from": [
+    "reviews/review-RE-C499.md",
+    "evidence/product-iteration-2635.json",
+    "runs/iteration2636-c500/preflight.json",
+    "runs/iteration2636-c500/live/cleanup.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2636-c500\\iteration-report.md": "1c1f349b9926366cb0e5f9371d2dc1f565ec9eba8466a54bdd6cf6e44852cc48",
+    "runs\\iteration2636-c500\\preflight.json": "994c5c5fab837785ed0fd109908c8a8a36b6ac6867f370beaf7a940a3d99854a",
+    "runs\\iteration2636-c500\\c500.py": "65f25468e656a2d3f48187f66437334ea87f884d65f516bb1884467be0fae22a",
+    "runs\\iteration2636-c500\\Observe.cs": "5e906f173d31f94cc176543729c67b79621a6ea1e5d8ea3847ec255382610285",
+    "runs\\iteration2636-c500\\live\\session.json": "7bea303fb272a7f0e94785475bc5f4770d98dfbdcaedf1366fff9875d88434b5",
+    "runs\\iteration2636-c500\\live\\process.json": "2c9886cfff57e2ce499b691ca7b3efcbaa7f7346f225a13cdb5e5a2edf7dd066",
+    "runs\\iteration2636-c500\\live\\load-allowed.json": "69e9873657b1f6ffb3bbc151d254a333f6f65c6b30a83251dbb4cd3d791f548e",
+    "runs\\iteration2636-c500\\live\\observe.jsonl": "eb5353e02acfd77e3e59e5617c69a258670f99dbb3d7f5876013592fcfaec0d1",
+    "runs\\iteration2636-c500\\live\\cleanup.json": "5810dd3a46b193727532850933e907ec02a91e8e3c152008501ef5ff0a48def8"
+  },
+  "preflight": {
+    "status": "PASS",
+    "cases": {
+      "full": {
+        "points": 16,
+        "max_slots": 4,
+        "empty_resource_row": true
+      },
+      "flat": {
+        "factor_call": true,
+        "calc_return": true
+      },
+      "early": {
+        "factor_call": false,
+        "calc_return": true
+      }
+    },
+    "scope": "Synthetic 32-bit fixture with a controlled factor trampoline; the empty-resource row path (row_index -1, range_mode 0x40) is the exercised path."
+  },
+  "session": {
+    "authorized_launches": 1,
+    "observed_launches": 1,
+    "game_pid": 10248,
+    "nonce": "863233eea2e661b2",
+    "main_menu_gate": true,
+    "focus_verified": true,
+    "phase_a_load_allowed": true,
+    "slot0_selection_gate": {
+      "row0_mean": 136.2,
+      "row1_mean": 137.8,
+      "required": "row0 > row1 + 3",
+      "passed": false
+    },
+    "ack_sent": false,
+    "scene_confirmed": false,
+    "ready_confirmed": false,
+    "phase_b_attached": false,
+    "strike": null,
+    "classification": "safe abort: load not confirmed; no attack"
+  },
+  "cleanup": {
+    "errors": [
+      "phase A terminated"
+    ],
+    "remaining": [],
+    "unchanged": true,
+    "slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "source_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+  },
+  "first_unbound_link": "A validated automatic load route: measured load-menu geometry and a slot-0 highlight predicate that this window geometry satisfies.",
+  "limits": [
+    "No factor terms, READY session or attack were captured; the extended schedule is preflighted only.",
+    "The automatic menu coordinates transferred from the slot-1 route did not select slot 0 at this geometry.",
+    "No second launch, retry, INT3, game writes, product change or /loop."
+  ]
+}

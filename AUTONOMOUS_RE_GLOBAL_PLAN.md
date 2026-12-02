@@ -1,4 +1,50 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2635 — C498 CLOSED COMPLETED at 1/1; C499 paused administrative handoff selected
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2636 — C500 closed blocked at 1/1; C501 paused handoff
+**RE-C500 r1/G3 CLOSED BLOCKED at 1/1**, sole authorized start and
+canonical failed report 2636. Preflight PASS on the synthetic target:
+16 factor-path rows in order (`FACTOR_CALL` + 14 `F_*` +
+`FACTOR_RETURN`), max 4 slots, empty-resource-row path (`row_index=-1`,
+`range_mode=0x40`); `flat`/`early` calculator paths completed. The one
+automatic disposable slot0 launch (PID 10248, nonce `863233eea2e661b2`)
+passed the menu gate and Phase A `LOAD_ALLOWED`, but the slot-0
+selection gate failed (136.2 vs 137.8), so no activate, ack, scene,
+READY, Phase B or strike. Save `6c838fdb…` unchanged, no owned
+processes, no retry, INT3, writes, product change or `/loop`. Bounded
+acceptance (factor terms captured and forecast) not met; the abort
+respected the operator's rule. No new gameplay, admission/parity or
+measured optimization. No carry-over. Review:
+`reviews/review-RE-C500.md`; evidence:
+`evidence/product-iteration-2636.json`.
+
+**RE-C501 r1/G3 paused administrative handoff.** Both baselines 2636;
+schema-only N1, zero authorized or counted starts, zero reports, no
+iteration range or carry-over. The C500 final plan and reports are
+archived verbatim; no C501 reporter. The extended observer and its
+preflight remain qualified; a next attempt would need measured
+load-menu geometry and a slot-0 highlight predicate preflighted
+before any launch. That measurement is not scheduled and no launch
+or retry is authorized. Review: `reviews/review-RE-C500.md`.
+
+**RE-C499 r1/G3 superseded before iteration.** The C498 report is
+acknowledged (verified reporter `20261202T015141Z-e35ec4e9`). Both
+baselines 2635; schema-only N1, zero authorized or counted starts, zero
+reports, no iteration range or carry-over. Final plan and reports
+archived verbatim; no C499 reporter.
+Review: `reviews/review-RE-C499.md`.
+
+**RE-C500 r1/G3 bounded runtime observation.** Both baselines 2635,
+N1, sole authorized start and review deadline 2636. One fully
+automatic disposable slot0 session: preflight the extended point
+schedule (12 established + 13 factor-internal points, including the
+empty-resource-row path) on a test process and refuse launch on any
+miss; the driver loads slot0 itself, confirms the loaded scene
+(`SCENE_SNAPSHOT`) and separately READY before any input; one attack
+(Space + one LMB, no turn pass, no second strike); compute the factor
+percentage from the captured terms of one invocation, persist it, then
+compare with `FACTOR_RETURN` of the same call without tuning to 22.
+No INT3, game writes, product change or `/loop`. Close and report,
+then remain paused. No new gameplay, admission/parity or measured
+optimization beyond the captured numbers; G3/G4 remain PARTIAL.
+
 **RE-C498 r1/G3 CLOSED COMPLETED at 1/1**, sole authorized start and
 canonical completed report 2635. One static pass over the saved
 `runs/iteration2634-c496/phaseb1/` files only; no game, debugger,

@@ -1,3 +1,73 @@
+# 2026-12-02 — RE-C500 final r1 CLOSED BLOCKED at 1/1; RE-C501 paused handoff
+
+C500 r1/G3 had both baselines 2635, N1 and one authorized, counted
+start: 2636, canonical outcome failed; none completed, partial,
+interrupted, unfinished or unreported. The final plan and reports are
+archived verbatim. No carry-over. The assignment's `close_failed`
+maps to the workflow-valid genuine-close status `blocked` (no failed
+cycle status exists; `verify-transition` accepts only
+completed/partial/blocked/superseded); the failed iteration is
+preserved in `outcomes.failed`. One C500 reporter is required after
+activation; C501 has no reporter.
+
+Preflight PASS on the synthetic target: `full` delivered 16
+factor-path rows in order with at most four simultaneous slots and
+sampled values equal to the controlled terms, exercising the
+empty-resource row path (`row_index=-1`, `range_mode=0x40`); `flat`
+and `early` calculator paths completed. One automatic disposable
+slot0 launch (PID 10248, nonce `863233eea2e661b2`) passed the
+main-menu gate with verified foreground and Phase A `LOAD_ALLOWED`,
+but the slot-0 selection gate failed (row means 136.2 vs 137.8,
+requires row0 > row1 + 3), so the activate click was not sent: no
+acknowledgement, scene snapshot, READY, Phase B or strike. Cleanup
+verified (Phase A terminated, no owned processes, `slot0.sav` and
+source `6c838fdb…` unchanged). Bounded acceptance (factor terms
+captured and forecast) was not met; the abort respected the
+operator's rule. No retry, INT3, writes, product change or `/loop`;
+no new gameplay, admission, parity or measured optimization.
+
+C501 is `paused administrative handoff`, both baselines 2636,
+schema-only N1, zero authorized or counted starts, zero reports, no
+iteration range or carry-over. The extended observer and its
+preflight remain qualified; a next attempt would need measured
+load-menu geometry and a slot-0 highlight predicate preflighted
+before any launch. That measurement is not scheduled and no launch
+or retry is authorized. Review: `reviews/review-RE-C500.md`,
+archives `reviews/archive/RE-C500/`, transition
+`reviews/transitions/RE-C500-to-RE-C501.json`.
+
+# 2026-12-02 — RE-C499 final r1 superseded before iteration; RE-C500 r1/G3/N1 selected
+
+C499 was the paused administrative handoff for C498 reporting; that
+report is acknowledged (verified `@task` reporter
+`20261202T015141Z-e35ec4e9`) and not repeated. Both baselines were 2635;
+N1 was schema-only. Zero authorized or counted starts, zero canonical
+reports, no iteration range and no budget transfer. Final plan and
+REPORTS archived verbatim. No C499 reporter; C498 stays closed completed.
+
+C498's static pass reproduced the C496 forecast from `hits.jsonl` alone
+(seed 428725210→3679521589, raw 23377, draw 6, factor 22%,
+4.6799998→5; event `[22,2,1089,5,0]`, match true, six checks true),
+classified every input by provenance and bound the 22% factor to the
+target key via `FUN_1400a870`, naming the first missing input
+(`FUN_1400cb64(ctx,2,6)` return at `0x1400a88f`). The second-target
+contrast (A=4 vs B=5 for d=6/f'=40%) is proposed, not evaluated. The
+only sampled factor value is the final `EAX=22`; nothing in the saved
+data decomposes it.
+
+C500 is `bounded runtime observation`, both baselines 2635, N1 and sole
+authorized start and review deadline 2636. One fully automatic
+disposable slot0 session per `runs/c499-capture-plan/capture-plan.md`:
+preflight the extended 12+13 point schedule (including the
+empty-resource-row path) on a test process, driver self-load with
+`SCENE_SNAPSHOT` and separate READY confirmation, one Space+LMB attack
+without ending the turn, then a factor percentage computed from the
+captured terms of one invocation, persisted before the `FACTOR_RETURN`
+comparison. No INT3, game writes, product change or `/loop`. One C500
+reporter is required after the C500 close. Review:
+`reviews/review-RE-C499.md`, archives `reviews/archive/RE-C499/`,
+transition `reviews/transitions/RE-C499-to-RE-C500.json`.
+
 # 2026-12-02 — RE-C498 final r1 CLOSED COMPLETED at 1/1; RE-C499 paused handoff
 
 C498 r1/G3 had both baselines 2634, N1 and one authorized, counted
