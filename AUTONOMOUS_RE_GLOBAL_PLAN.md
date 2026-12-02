@@ -1,3 +1,60 @@
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2638 — C504 closed completed; C505 paused handoff
+**RE-C504 r1/G3 CLOSED COMPLETED at 1/1**, sole authorized start and
+canonical completed report 2638. One operator-authorized no-game-launch
+iteration: (A) a static uniqueness verdict NOT UNIQUE — C496 draw 6 →
+`FACTOR_ROUND` f32 4.68 (`0x4095C28F`), exactly `f32(6*0.78)`, with
+observed `FACTOR_RETURN` 22; C502 draw 7 → `FACTOR_ROUND` f32 5.46
+(`0x40AEB852`), exactly `f32(7*0.78)`, with no direct `FACTOR_RETURN`
+in the record — so 22% is not derivable from 7→5.46 and remains the
+input forecast (a=15, b=20, empty rows, X=21.68, round 22); (B) a
+capture-means repair qualified synthetically — `FACTOR_RETURN` on an
+independent slot at `FACTOR_CALL`, branch-aware `F_ROW3` split on EAX,
+preflight PASS on both row paths with `FACTOR_RETURN` 22 each plus
+flat/early controls, max 4 slots. No target-game launch, INT3, writes,
+product change or `/loop`; save/source untouched; no game processes.
+No new gameplay, admission/parity or measured optimization. No
+carry-over. Review: `reviews/review-RE-C504.md`; evidence:
+`evidence/product-iteration-2638.json`.
+
+**RE-C505 r1/G3 paused administrative handoff.** Both baselines 2638;
+schema-only N1, zero authorized or counted starts, zero reports, no
+iteration range or carry-over. The C504 final plan and reports are
+archived verbatim; no C505 reporter. A future capture with the
+repaired observer must keep `FACTOR_RETURN` on the independent slot,
+the branch-aware `F_ROW3` split and max 4 slots; it is not scheduled
+and no launch is authorized. Review:
+`reviews/review-RE-C504.md`.
+
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2637 — C503 superseded before iteration; C504 bounded static observation
+**RE-C503 r1/G3 superseded before iteration.** The C502 report is
+acknowledged (verified reporter `20261202T030300Z-2e0f7aa8`). Both
+baselines 2637; schema-only N1, zero authorized or counted starts, zero
+reports, no iteration range or carry-over. Final plan and reports
+archived verbatim; no C503 reporter.
+Review: `reviews/review-RE-C503.md`.
+
+**RE-C504 r1/G3 bounded static observation.** Both baselines 2637,
+N1, sole authorized start and review deadline 2638. One no-game-launch
+iteration: (A) a static test, from retained C502/C496 artifacts only,
+of whether the saved C502 path from `DRAW_RETURN`=7 to `FACTOR_ROUND`
+f32 5.46 uniquely yields the 22% coefficient under the recorded
+conditions (a=15, b=20, u3=u4=l=-1, row3=0, mask 0x40, key 2,
+draw/round pair), compared against C496 (draw=6 → f32 4.68), with an
+explicit statement that no direct `FACTOR_RETURN` exists in the C502
+record and a uniqueness verdict with arithmetic; (B) repair of only
+the capture means — a branch-aware schedule that after `F_ROW3`
+branches on the row pointer (`EAX==0` skips the term chain) with
+`FACTOR_RETURN` on an independent hardware slot at `FACTOR_CALL` —
+preflighted synthetically on both row paths plus the flat/early
+controls, max 4 slots, no target-game launch. Hardware breakpoints
+only on the synthetic target; no INT3, writes, product change or
+`/loop`; save hash untouched; single start; evidence
+`evidence/product-iteration-2638.json`. Close and review at 2638, one
+reporter, then pause; the successor is a paused administrative handoff
+with both baselines 2638, zero starts, no reporter, no carry-over. No
+new gameplay, admission/parity or measured optimization beyond the
+retained numbers and the preflight; G3/G4 remain PARTIAL.
+
 # Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2637 — C502 closed partial; C503 paused handoff
 **RE-C502 r1/G3 CLOSED PARTIAL at 1/1**, sole authorized start and
 canonical partial report 2637. One operator-authorized attended

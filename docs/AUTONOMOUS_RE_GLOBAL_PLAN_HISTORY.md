@@ -1,3 +1,67 @@
+# 2026-12-02 — RE-C504 final r1 CLOSED COMPLETED at 1/1; RE-C505 paused handoff
+
+C504 r1/G3 had both baselines 2637, N1 and one authorized, counted
+start: 2638, canonical outcome completed; none partial, failed,
+interrupted, unfinished or unreported. The final plan and reports are
+archived verbatim. No carry-over. One no-game-launch iteration per
+`runs/c503-c504/assignment.md`: (A) a static test from retained
+C502/C496 artifacts of whether draw=7 → 5.46 uniquely yields 22%
+under the recorded conditions returned NOT UNIQUE — both magnitudes
+are exactly `f32(draw*0.78)` bit-for-bit and the C502 record holds no
+direct `FACTOR_RETURN`, so 22% stays the input forecast (a=15, b=20,
+empty rows, X=21.68, round 22); (B) repair of only the capture means
+— branch on the row pointer after `F_ROW3` (`EAX==0` skips the term
+chain), `FACTOR_RETURN` on an independent hardware slot at
+`FACTOR_CALL` — preflighted synthetically on both row paths plus the
+flat/early controls (PASS, `FACTOR_RETURN` 22 on each path, max 4
+slots), C500 baseline untouched. No target-game launch, INT3, writes,
+product change or `/loop`; save/source untouched; no game processes.
+No new gameplay, admission/parity or measured optimization beyond the
+retained numbers and the preflight; G3/G4 remain PARTIAL. One C504
+reporter is required after activation; C505 has no reporter. Review:
+`reviews/review-RE-C504.md`, archives `reviews/archive/RE-C504/`,
+transition `reviews/transitions/RE-C504-to-RE-C505.json`.
+
+# 2026-12-02 — RE-C503 final r1 superseded before iteration; RE-C504 r1/G3/N1 selected
+
+C503 was the paused administrative handoff for C502 reporting; that
+report is acknowledged (verified `@task` reporter
+`20261202T030300Z-2e0f7aa8`) and not repeated. Both baselines were 2637;
+N1 was schema-only. Zero authorized or counted starts, zero canonical
+reports, no iteration range and no budget transfer. Final plan and
+REPORTS archived verbatim. No C503 reporter; C502 stays closed partial.
+
+C502's attended capture produced a real same-invocation empty-resource
+factor path (`DRAW_RETURN`=7, a=15, b=20, u3=u4=l=-1, row3=0,
+`FACTOR_ROUND` f32 5.46, forecast 22 persisted before any
+`FACTOR_RETURN` sample) with event `[22,2,1089,5,0]`, but the single
+linear schedule stalled at the `F_ROW3` branch (`F_TERM3` never armed),
+so same-invocation `FACTOR_RETURN` equality is NOT demonstrated. The
+recorded remedy — a branch-aware schedule at the `F_ROW3` split with
+`FACTOR_RETURN` on an independent slot, both branches preflighted —
+is now scheduled as harness repair only, with no game launch.
+
+C504 is `bounded static observation`, both baselines 2637, N1 and sole
+authorized start and review deadline 2638. One no-game-launch iteration
+per `runs/c503-c504/assignment.md`: (A) a static test from retained
+C502/C496 artifacts only of whether draw=7 → 5.46 uniquely yields 22%
+under the recorded conditions, compared against C496 (draw=6 → 4.68),
+with an explicit no-direct-`FACTOR_RETURN` statement and a uniqueness
+verdict with arithmetic; (B) repair of only the capture means —
+branch on the row pointer after `F_ROW3` (`EAX==0` skips the term
+chain), `FACTOR_RETURN` on an independent hardware slot at
+`FACTOR_CALL` — preflighted synthetically on both row paths plus the
+flat/early controls, max 4 slots, no target-game launch. Hardware
+breakpoints only on the synthetic target; no INT3, writes, product
+change or `/loop`; save hash untouched; single start; evidence
+`evidence/product-iteration-2638.json`. Close and review at 2638, one
+reporter, then pause; the successor is a paused administrative handoff
+with both baselines 2638, zero starts, no reporter, no carry-over. No
+new gameplay, admission/parity or measured optimization beyond the
+retained numbers and the preflight; G3/G4 remain PARTIAL. Review:
+`reviews/review-RE-C503.md`, archives `reviews/archive/RE-C503/`,
+transition `reviews/transitions/RE-C503-to-RE-C504.json`.
+
 # 2026-12-02 — RE-C502 final r1 CLOSED PARTIAL at 1/1; RE-C503 paused handoff
 
 C502 r1/G3 had both baselines 2636, N1 and one authorized, counted

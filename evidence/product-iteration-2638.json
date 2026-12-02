@@ -1,0 +1,105 @@
+{
+  "iteration": 2638,
+  "cycle_id": "RE-C504",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2638
+  },
+  "recorded_utc": "2026-12-02T03:16:18.649288+00:00",
+  "outcome": "completed",
+  "derived_from": [
+    "reviews/review-RE-C503.md",
+    "runs/iteration2638-c504/uniqueness.json",
+    "runs/iteration2638-c504/preflight.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2638-c504\\iteration-report.md": "d8d88eb5a6fd0a485c535a63d925745240e594353e0046ad785cdbe6cc435f39",
+    "runs\\iteration2638-c504\\preflight.json": "6e6be50073b6141a97a947a7ae415d770fef6963842ef42517b4ae13f0dc1ae9",
+    "runs\\iteration2638-c504\\analysis-uniqueness.md": "6781a29058fe03d76719b1b9ed6f0688b29340855277124be4a0bb7b1b8efd9e",
+    "runs\\iteration2638-c504\\uniqueness.json": "ea49069063ef5ed98aee952cbdba11d11dd601ab7d62d70fcc3f19e9ee3b1fc5",
+    "runs\\iteration2638-c504\\c504.py": "6cef9717a5738a451a07bec9c0ee423619a6bd77ee42e0c0510ab442ba280894",
+    "runs\\iteration2638-c504\\Observe.cs": "92846314c2545e2aaadbcfb9f8d509f32d8edb26b3f7575cb7705439f32f8bc2",
+    "runs\\iteration2638-c504\\Observe.exe": "a5455103c60a7b742140d4434e47a192f7eb70b2318030f6dccb18faf0b3cfa1",
+    "runs\\iteration2638-c504\\preflight\\full\\hits.jsonl": "b0a37c283cd0984771be836e5ddb07295a0e20cfd38b5da9f23cfd8e9030d767",
+    "runs\\iteration2638-c504\\preflight\\full\\fixture.json": "fbca5fecf606124087105dc872dfef752b626552dcf8f1ad18d20dc02f397c66",
+    "runs\\iteration2638-c504\\preflight\\empty\\hits.jsonl": "1cce95b05ade1e717c1c69598f4ef633959865e620cf3e7bb0da35d8202fe4f0",
+    "runs\\iteration2638-c504\\preflight\\empty\\fixture.json": "b365e604a444cfc54b8ca92575e489c3487b7149f7ea9e62ddddbc0f86f6e0fb",
+    "runs\\iteration2638-c504\\preflight\\flat\\hits.jsonl": "c7e8c234b9657338b0c535a082634ae19682376303d262a06dfac7eedf08ef90",
+    "runs\\iteration2638-c504\\preflight\\flat\\fixture.json": "64b9f0dbda6a9dd199e5389ce1bd9e93e1744b9ad222990f32002cccded33f87",
+    "runs\\iteration2638-c504\\preflight\\early\\hits.jsonl": "38701d240b82d6e0610898a2794e1ea0b66fc6e7bf34a13eda46003c056001e2",
+    "runs\\iteration2638-c504\\preflight\\early\\fixture.json": "53000e11af890ad1c3f1545e19fa6a8f8e4d127f9c572ceb6e958a44474cb680"
+  },
+  "uniqueness": {
+    "utc": "2026-12-02T03:15:00Z",
+    "iteration": 2638,
+    "question": "Does DRAW_RETURN=7 -> FACTOR_ROUND=5.46 uniquely yield the 22% coefficient?",
+    "samples": [
+      {
+        "run": "C496",
+        "draw": 6,
+        "factor_round_f32": 4.679999828338623,
+        "factor_round_bits": "0x4095c28f",
+        "ratio": 0.7799999713897705,
+        "equals_f32_draw_x_0_78": true,
+        "FACTOR_RETURN": 22
+      },
+      {
+        "run": "C502",
+        "draw": 7,
+        "factor_round_f32": 5.460000038146973,
+        "factor_round_bits": "0x40aeb852",
+        "ratio": 0.7800000054495675,
+        "equals_f32_draw_x_0_78": true,
+        "FACTOR_RETURN": null
+      }
+    ],
+    "f32_0_78_bits": "0x3f47ae14",
+    "conditions_c502": {
+      "a": 15,
+      "b": 20,
+      "u3": -1,
+      "u4": -1,
+      "l": -1,
+      "row3": 0,
+      "mask": 64,
+      "key": 2,
+      "c": 0,
+      "k14": 2
+    },
+    "verdict": "NOT UNIQUE: in both records FACTOR_ROUND equals f32(draw*0.78) bit-exactly (C496 0x4095C28F, C502 0x40AEB852). The magnitude path has one equation for two unknowns (factor, multiplier) and the record has no direct FACTOR_RETURN. 22% is only the input-derived forecast (a=15,b=20, empty rows -> X=21.68 -> 22), not a consequence of 7->5.46.",
+    "explicit_gap": "The C502 record contains no FACTOR_RETURN sample; the 22% value remains unconfirmed in that invocation."
+  },
+  "preflight": {
+    "status": "PASS",
+    "utc": "2026-12-02T03:15:47.478784+00:00",
+    "cases": {
+      "full": {
+        "term_chain": true,
+        "factor": 22,
+        "max_slots": 4
+      },
+      "empty": {
+        "term_chain_skipped": true,
+        "factor": 22,
+        "max_slots": 4
+      },
+      "flat": {
+        "calc_return": true,
+        "factor_call": true
+      },
+      "early": {
+        "calc_return": true,
+        "factor_call": false
+      }
+    },
+    "sha256": {
+      "Observe.cs": "92846314c2545e2aaadbcfb9f8d509f32d8edb26b3f7575cb7705439f32f8bc2",
+      "Observe.exe": "a5455103c60a7b742140d4434e47a192f7eb70b2318030f6dccb18faf0b3cfa1"
+    }
+  },
+  "scope": "No target-game launch; synthetic preflight only.",
+  "limits": [
+    "The 22% forecast remains unconfirmed in C502; no FACTOR_RETURN exists there.",
+    "The repaired schedule is not yet exercised on the live game."
+  ]
+}

@@ -1,44 +1,47 @@
-<!-- re-plan {"cycle_id":"RE-C503","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2637,"review_baseline":2637,"N":1,"latest_review":"reviews/review-RE-C502.md","execution_status":"paused","authorized_starts":0,"reporter_required":false} -->
-# RE-C503 r1/G3 — Paused administrative handoff
+<!-- re-plan {"cycle_id":"RE-C505","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2638,"review_baseline":2638,"N":1,"latest_review":"reviews/review-RE-C504.md","execution_status":"paused","authorized_starts":0,"reporter_required":false} -->
+# RE-C505 r1/G3 — Paused administrative handoff
 
-Both baselines 2637; schema-only N1; **zero authorized or counted starts**.
+Both baselines 2638; schema-only N1; **zero authorized or counted starts**.
 No carry-over, substantive target, next iteration or review deadline.
 The schema's `active` value and the helper's computed `execute` or
-next ID do not authorize a start. C503 has no reporter.
+next ID do not authorize a start. C505 has no reporter.
 
 ## Outcome and acceptance
 
-Complete the single required C502 results handoff, then remain paused.
-Default independently verifies and binds the C502 specialist result,
-verifies `reviews/transitions/RE-C502-to-RE-C503.json`, aligns STATE,
-and activates this handoff. Dispatch exactly one C502 reporter using
-`reviews/archive/RE-C502/reporter-inputs.json` and a freshly sampled
+Complete the single required C504 results handoff, then remain paused.
+Default independently verifies and binds the C504 specialist result,
+verifies `reviews/transitions/RE-C504-to-RE-C505.json`, aligns STATE,
+and activates this handoff. Dispatch exactly one C504 reporter using
+`reviews/archive/RE-C504/reporter-inputs.json` and a freshly sampled
 parent-clock `recorded_utc`. Accept only the verified `@task` execution
-and the unique complete C502 result; acknowledge it before recording
+and the unique complete C504 result; acknowledge it before recording
 the settled pause. A failed gate stays pending, not a basis to begin
 RE or duplicate a completed dispatch.
 
 ## Boundaries and retained context
 
-C502 closed PARTIAL at 1/1 (sole canonical partial report 2637). The
-attended disposable session (PID 15872, nonce `160a955a5ca56e9f`) ran a
-manual Quick Save load with Kotar confirmation, scene gate plus READY
-16/16, and one manual Space+LMB strike: the empty-resource factor path
-through F_ROW3 plus CONFIG_GATE/FACTOR_ROUND/RET_CALC with event
-`[22,2,1089,5,0]` (same as C496), forecast 22 persisted before any
-FACTOR_RETURN sample, no tuning. F_TERM3 through FACTOR_RETURN never
-armed: the single linear chain stalled at the F_ROW3 branch, so
-same-invocation FACTOR_RETURN equality is NOT demonstrated. Save
-`6c838fdb…` unchanged, no owned processes, no retry, INT3, writes,
-product change or `/loop`. The recorded remedy — a branch-aware
-schedule at the F_ROW3 split with FACTOR_RETURN on an independent
-slot, both branches preflighted before any launch — is not scheduled
+C504 closed COMPLETED at 1/1 (sole canonical completed report 2638).
+One no-game-launch iteration: (A) a static uniqueness verdict NOT
+UNIQUE — C496 draw 6 → `FACTOR_ROUND` f32 4.68 (`0x4095C28F`),
+exactly `f32(6*0.78)`, with observed `FACTOR_RETURN` 22; C502 draw 7
+→ `FACTOR_ROUND` f32 5.46 (`0x40AEB852`), exactly `f32(7*0.78)`,
+with no direct `FACTOR_RETURN` in the record — so 22% is not
+derivable from 7→5.46 and remains the input forecast (a=15, b=20,
+empty rows, X=21.68, round 22); (B) a capture-means repair qualified
+synthetically (patched `Observe` copy, C500 baseline untouched) —
+`FACTOR_RETURN` on an independent slot at `FACTOR_CALL`, branch-aware
+`F_ROW3` split on EAX — with preflight PASS on both row paths
+(`FACTOR_RETURN` 22 each) plus flat/early controls, max 4 slots. No
+target-game launch, INT3, writes, product change or `/loop`;
+save/source untouched; no game processes. A future capture with the
+repaired observer must keep `FACTOR_RETURN` on the independent slot,
+the branch-aware `F_ROW3` split and max 4 slots; it is not scheduled
 here and no launch or retry is authorized. See
-`reviews/review-RE-C502.md` and `reviews/archive/RE-C502/`.
+`reviews/review-RE-C504.md` and `reviews/archive/RE-C504/`.
 
 No game, debugger, input, fixture edits, new capture, product work,
 `/loop` or substantive start. No user action is required for
 reporting; `UA-C023-ATTACH` stays optional. RL_24, P55 and Diary stay
 parked. Keep mode, STOP, owner and roles unchanged. G3/G4 remain
-PARTIAL; `project_complete:false`. C501 remains a zero-start
+PARTIAL; `project_complete:false`. C503 remains a zero-start
 administrative supersede without reporter.
