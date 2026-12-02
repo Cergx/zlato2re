@@ -1,3 +1,95 @@
+# 2026-12-02 — RE-C508 final r1 CLOSED FAILED at 1/1; RE-C509 paused handoff
+
+C508 r1/G3 had both baselines 2639, N1 and one authorized, counted
+start: 2640, canonical outcome failed; none completed, partial,
+interrupted, unfinished or unreported. The final plan and reports are
+archived verbatim. No carry-over. One operator-authorized attended
+disposable guard session with the C506 observer per
+`runs/c508-review/assignment.md`: both pre-launch gates PASS (a fresh
+synthetic preflight with a non-2 target on both branches —
+`FACTOR_RETURN` 22 each — plus explicit-key/wrong-key and
+ctx-mismatch refusals and flat/early controls, max 4 slots; a static
+separation proof keeping source-scene readiness (22,2) enabled and
+distinct from key-agnostic attack-target binding at
+`CALL_CALC`/`FACTOR_CALL`), then one launch (PID 18440, nonce
+`3a5ca1f8c6bc23e9`), manual Quick Save load, out-of-combat approach
+to the first guard at legacy tile (267,86), scene re-check (world
+`0x04174230`, source 22, Kotar 2 LIFE 92), Phase A READY with Phase B
+armed, 23 actor rows with 7 branch-relevant candidates (keys 1–7),
+and a separate `ATTACK_ALLOWED`. The one manual Space+LMB strike
+missed: `CALL_CALC` `[22,3,64,0,0]` → `RET_CALC`, no `DRAW_BEGIN`,
+no RNG, no `FACTOR_CALL`; the operator confirms the miss. No
+coefficient; bound key 3 is the attempted swing target, not a
+verified guard identity; the attempt is NOT a contrast per the
+operator rule. The target-confirmation machinery itself worked (7
+candidates enumerated, key 3 bound at the call). Save `6c838fdb…`
+unchanged; no owned processes, retry, INT3, writes, product change
+or `/loop`. The assignment's `close_failed` is encoded as closure
+status `blocked` (`verify-transition` admits only
+completed/partial/blocked/superseded; the failed-single-start
+RE-C500 precedent governs; `partial` would wrongly imply a
+contrast). No new gameplay, admission/parity or measured
+optimization. A next guard attempt needs a new operator
+authorization; it is not scheduled. Review:
+`reviews/review-RE-C508.md`; archives `reviews/archive/RE-C508/`;
+transition `reviews/transitions/RE-C508-to-RE-C509.json`.
+
+C509 is a paused administrative handoff: both baselines 2640,
+schema-only N1, zero authorized or counted starts, zero reports, no
+iteration range or carry-over, no reporter. G3/G4 remain PARTIAL;
+`project_complete:false`.
+
+# 2026-12-02 — RE-C507 final r1 superseded before iteration; RE-C508 r1/G3/N1 selected
+
+C507 was the paused administrative handoff for C506 reporting; that
+report is acknowledged (verified `@task` reporter
+`20261202T035531Z-76ed95db`, complete block
+`AUTONOMOUS_RE_RESULTS_RU.md:5113`) and not repeated. Both baselines
+were 2639; N1 was schema-only. Zero authorized or counted starts, zero
+canonical reports, no iteration range and no budget transfer. Final
+plan and REPORTS archived verbatim. No C507 reporter; C506 stays
+closed completed.
+
+C506's retarget-ready observer (actual target key bound at
+`CALL_CALC`/`FACTOR_CALL` with the `[ctx+0x14]` check, never literal
+2; wildcard plus explicit-key modes), its both-branches synthetic
+preflight PASS with target 7 (`FACTOR_RETURN` 22 each, max 4 slots,
+wrong-key and ctx-mismatch refusals, flat/early controls) and the
+recorded target-confirmation plan are retained, but no native capture
+with a non-2 key exists and the game-mode `ReadyActors` gate still
+pins (22,2). The recorded next step — one attended capture on the
+first guard near Kotar with the confirmation gate — is now scheduled
+with a static scene/target separation proof as an additional
+pre-launch gate.
+
+C508 is `bounded runtime observation`, both baselines 2639, N1 and
+sole authorized start and review deadline 2640. One attended
+disposable slot0 session per `runs/c507-c508/assignment.md`: (a) a
+fresh synthetic preflight of the C506 observer with a non-2 target on
+both branches plus explicit-key/wrong-key and ctx-mismatch controls,
+max 4 slots; (b) an explicit static separation proof that
+source-scene readiness (actors 22,2, Phase A gate) is distinct from
+attack-target confirmation, with the call target bound
+key-agnostically at `CALL_CALC`/`FACTOR_CALL` and readiness checks
+staying enabled — no launch unless both pass. Then manual Quick Save
+load after `LOAD_ALLOWED`, out-of-combat approach to the first guard
+at legacy tile (267,86) with the guard confirmed in front, re-check of
+scene + readiness + alive-target enumeration, a separate
+`ATTACK_ALLOWED`, and one manual Space+LMB strike (no turn pass). The
+actual target key is bound to the call; the percentage is computed
+from that invocation's captured inputs and persisted before reading
+same-call `FACTOR_RETURN`, no tuning; key 2 or an unconfirmed target
+is NOT a contrast. Hardware breakpoints only; no INT3, writes,
+product change or `/loop`; save hash unchanged; single attempt, no
+retry; evidence `evidence/product-iteration-2640.json`. Close and
+review at 2640, one reporter, then pause; the successor is a paused
+administrative handoff with both baselines 2640, zero starts, no
+reporter, no carry-over. Legacy tile (267,86) is an approach marker
+only. No new gameplay, admission/parity or measured optimization
+beyond the captured numbers; G3/G4 remain PARTIAL. Review:
+`reviews/review-RE-C507.md`; archives `reviews/archive/RE-C507/`;
+transition `reviews/transitions/RE-C507-to-RE-C508.json`.
+
 # 2026-12-02 — RE-C506 final r1 CLOSED COMPLETED at 1/1; RE-C507 paused handoff
 
 C506 r1/G3 had both baselines 2638, N1 and one authorized, counted

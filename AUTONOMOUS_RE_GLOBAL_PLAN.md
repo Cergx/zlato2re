@@ -1,3 +1,63 @@
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2640 — C508 closed failed; C509 paused handoff
+**RE-C508 r1/G3 CLOSED FAILED at 1/1** (protocol status
+`blocked`), sole authorized start and canonical failed report 2640.
+One operator-authorized attended disposable guard session with the
+C506 observer (PID 18440, nonce `3a5ca1f8c6bc23e9`): both
+pre-launch gates PASS — a fresh synthetic preflight (non-2 target,
+both branches, `FACTOR_RETURN` 22 each, wrong-key and ctx-mismatch
+refusals, flat/early controls, max 4 slots) and a static proof
+separating source-scene readiness (22,2) from key-agnostic
+attack-target binding at `CALL_CALC`/`FACTOR_CALL` — then manual
+Quick Save load, out-of-combat approach, scene re-check (world
+`0x04174230`, source 22, Kotar 2 LIFE 92), 7 enumerated candidates
+and a separate `ATTACK_ALLOWED`. The one manual Space+LMB strike
+missed: `CALL_CALC` `[22,3,64,0,0]` → `RET_CALC`, no `DRAW_BEGIN`,
+no RNG, no `FACTOR_CALL`; the operator confirms the miss. No
+coefficient; bound key 3 is the attempted swing target, not a
+verified guard identity; the attempt is NOT a contrast per the
+operator rule. The target-confirmation machinery itself worked.
+Save `6c838fdb…` unchanged; no owned processes, retry, INT3,
+writes, product change or `/loop`. No new gameplay,
+admission/parity or measured optimization. No carry-over. Review:
+`reviews/review-RE-C508.md`; evidence:
+`evidence/product-iteration-2640.json`.
+
+**RE-C509 r1/G3 paused administrative handoff.** Both baselines 2640;
+schema-only N1, zero authorized or counted starts, zero reports, no
+iteration range or carry-over. The C508 final plan and reports are
+archived verbatim; no C509 reporter. A next guard attempt needs a
+new operator authorization; it is not scheduled and no launch or
+retry is authorized. Review:
+`reviews/review-RE-C508.md`.
+
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2639 — C507 superseded before iteration; C508 bounded runtime observation
+**RE-C507 r1/G3 superseded before iteration.** The C506 report is
+acknowledged (verified reporter `20261202T035531Z-76ed95db`). Both
+baselines 2639; schema-only N1, zero authorized or counted starts, zero
+reports, no iteration range or carry-over. Final plan and reports
+archived verbatim; no C507 reporter.
+Review: `reviews/review-RE-C507.md`.
+
+**RE-C508 r1/G3 bounded runtime observation.** Both baselines 2639,
+N1, sole authorized start and review deadline 2640. One attended
+disposable slot0 capture on the first guard near Kotar with the C506
+observer, per `runs/c507-c508/assignment.md`: pre-launch gates are a
+fresh synthetic preflight (non-2 target, both branches, wrong-key and
+ctx-mismatch controls, max 4 slots) and a static proof separating
+source-scene readiness (22,2) from attack-target confirmation with
+readiness checks enabled — no launch unless both pass; then manual
+Quick Save load, out-of-combat approach to legacy tile (267,86),
+scene/readiness/alive-target re-check, separate `ATTACK_ALLOWED`, one
+Space+LMB strike, actual-key binding with the percentage forecast
+persisted before same-call `FACTOR_RETURN`. Hardware breakpoints only;
+no INT3, writes, product change or `/loop`; save hash unchanged; one
+attempt, no retry; evidence `evidence/product-iteration-2640.json`.
+Close and review at 2640, one reporter, then pause; the successor is a
+paused administrative handoff with both baselines 2640, zero starts,
+no reporter, no carry-over. No new gameplay, admission/parity or
+measured optimization beyond the captured numbers; G3/G4 remain
+PARTIAL.
+
 # Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2639 — C506 closed completed; C507 paused handoff
 **RE-C506 r1/G3 CLOSED COMPLETED at 1/1**, sole authorized start and
 canonical completed report 2639. One operator-authorized no-game-launch

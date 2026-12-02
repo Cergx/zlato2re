@@ -1,0 +1,84 @@
+{
+  "iteration": 2640,
+  "cycle_id": "RE-C508",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2640
+  },
+  "recorded_utc": "2026-12-02T04:42:47.862290+00:00",
+  "outcome": "failed",
+  "derived_from": [
+    "reviews/review-RE-C507.md",
+    "runs/iteration2640-c508/preflight.json",
+    "runs/iteration2640-c508/separation.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2640-c508\\iteration-report.md": "0ccd9233e7d98069dfe70c345ff226868407cdb7ca71576b2660fe5b192c4016",
+    "runs\\iteration2640-c508\\preflight.json": "1227efc9decf61d0c0cda476d725543af07027010da80e0aaed1905e663d9e20",
+    "runs\\iteration2640-c508\\separation.json": "4881d5d39ea0b3a3c93b5dbd26a1d28873027da9c7ab01b191e7b0343b5a98d4",
+    "runs\\iteration2640-c508\\c508.py": "0cb49c7fd7e6b279d5dfcd560b6332bad94973a48786bd0c641c78b2cbc1b035",
+    "runs\\iteration2640-c508\\preflight\\full7\\hits.jsonl": "8f629437d670a41c24e3ccc3d5d62eef09fef7a7b6676a5658077761c034f43f",
+    "runs\\iteration2640-c508\\preflight\\empty7\\hits.jsonl": "6a2aaab2e9a28d0de4e2cf5ec9d9b1baaf69894e2a60c9e41cb988d032aa9e80",
+    "runs\\iteration2640-c508\\preflight\\badctx\\hits.jsonl": "a2082b5323b8dc2fa113ec68f612761f7bbbf5497bcd88a5ab4c0e5a21421d19",
+    "runs\\iteration2640-c508\\live\\session.json": "7c27366aceb7dde39d6ef9c055ab6e3cbb7537fac182d4b1722d8ee1184dce5e",
+    "runs\\iteration2640-c508\\live\\process.json": "6115498629d77b2bf2a07ff9db623cd11cbde66e372691f6c11ec122fd87c198",
+    "runs\\iteration2640-c508\\live\\scene.json": "888198ead1d963d965730e6a584da2db1510b668abda5defc20f0f7f46186d57",
+    "runs\\iteration2640-c508\\live\\scene-ready.json": "5ed799ad0201d41c28b7d42151ef944f482b3b77e0fbd002e45f14afe4566bde",
+    "runs\\iteration2640-c508\\live\\target-list.json": "e3466f1835c29c814900ca1403f1660f4b3f9232f66bc3ee126652214296130a",
+    "runs\\iteration2640-c508\\live\\attack-go.json": "5489db53a83fc7d1d1f5bc0babbfa3740a507130aa3052a4e6ceeadd2d15accc",
+    "runs\\iteration2640-c508\\live\\analysis.json": "a759048966ee4f79e56e57324e59becf1d25f9dfcceefe024d756b6cdb5de57b",
+    "runs\\iteration2640-c508\\live\\cleanup.json": "942e69f702833e49fd0df7f6463d3426a1e3688a5e8a25647fb44cc9eb5a58a1",
+    "runs\\iteration2640-c508\\phaseb\\hits.jsonl": "8944b9a6c2b389718033c2bb33cbbbf952062a2264d46670402ba8be825109e1"
+  },
+  "prelaunch": {
+    "preflight": "PASS",
+    "separation": "PASS",
+    "scope": "fresh synthetic preflight + static scene/target separation proof; no launch otherwise"
+  },
+  "session": {
+    "authorized_launches": 1,
+    "observed_launches": 1,
+    "pid": 18440,
+    "nonce": "3a5ca1f8c6bc23e9",
+    "scene": {
+      "world": "0x04174230",
+      "src_key": 22,
+      "kotar_key": 2,
+      "kotar_life": 92
+    },
+    "candidates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "strikes": 1,
+    "target_key_bound": 3,
+    "call_input": [
+      22,
+      3,
+      64,
+      0,
+      0
+    ],
+    "draw_begin": false,
+    "factor_chain": false,
+    "miss": true,
+    "contrast_capture": false,
+    "classification": "one strike missed: no draw, no factor call, no coefficient; not a contrast"
+  },
+  "cleanup": {
+    "errors": [],
+    "remaining": [],
+    "unchanged": true,
+    "slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+  },
+  "limits": [
+    "No coefficient was obtained; the attempt is a miss.",
+    "Key 3 is the attempted swing target, not a verified guard identity.",
+    "No retry without new operator authorization."
+  ]
+}
