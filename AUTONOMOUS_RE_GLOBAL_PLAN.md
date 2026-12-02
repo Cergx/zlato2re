@@ -1,3 +1,65 @@
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2639 — C506 closed completed; C507 paused handoff
+**RE-C506 r1/G3 CLOSED COMPLETED at 1/1**, sole authorized start and
+canonical completed report 2639. One operator-authorized no-game-launch
+iteration: a retarget-ready observer on the C504 basis (C500 baseline
+untouched) — `CALL_CALC` records source/target and caller actor keys and
+binds the actual target key, `FACTOR_CALL` reads frame `-0xc` (target)
+and `-8` (source 22) and requires `[ctx+0x14] == target`, the
+factor-internal chain, store and event checks use the captured key
+(never literal 2), wildcard plus explicit-key modes, `F_LOOKUP6`
+records `ctx_key` — qualified by a synthetic preflight with target 7,
+source 22: `full7` executes the term chain with `FACTOR_RETURN` 22,
+`empty7` (row3=0) genuinely skips it with `FACTOR_RETURN` 22, explicit 7
+accepted, explicit 5 refused (`SKIP_CALL`), `badctx` (frame target 7,
+`[ctx+0x14]=9`) refused at the binding check, flat/early controls
+completed, max 4 slots. Target-confirmation plan recorded for a future
+attended session (scene gate + READY, read-only alive-person
+enumeration, operator visual confirmation, then `ATTACK_ALLOWED`; key
+bound only at `CALL_CALC`/`FACTOR_CALL`). No target-game launch, INT3,
+writes, product change or `/loop`; save/source untouched; no game
+processes. No new gameplay, admission/parity or measured optimization.
+No carry-over. Review: `reviews/review-RE-C506.md`; evidence:
+`evidence/product-iteration-2639.json`.
+
+**RE-C507 r1/G3 paused administrative handoff.** Both baselines 2639;
+schema-only N1, zero authorized or counted starts, zero reports, no
+iteration range or carry-over. The C506 final plan and reports are
+archived verbatim; no C507 reporter. A future attended capture with the
+retarget-ready observer must use wildcard binding with the confirmation
+gate (scene + READY, enumeration, operator confirmation, then
+`ATTACK_ALLOWED`); the game-mode `ReadyActors` gate still pins (22,2)
+and must be reworked or bypassed first. That capture is not scheduled
+and no launch is authorized. Review:
+`reviews/review-RE-C506.md`.
+
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2638 — C505 superseded before iteration; C506 bounded static observation
+**RE-C505 r1/G3 superseded before iteration.** The C504 report is
+acknowledged (verified reporter `20261202T032023Z-b4d72c8b`). Both
+baselines 2638; schema-only N1, zero authorized or counted starts, zero
+reports, no iteration range or carry-over. Final plan and reports
+archived verbatim; no C505 reporter.
+Review: `reviews/review-RE-C505.md`.
+
+**RE-C506 r1/G3 bounded static observation.** Both baselines 2638,
+N1, sole authorized start and review deadline 2639. One no-game-launch
+iteration: (A) a retarget-ready observer on the C504 basis — `CALL_CALC`
+records source/target and caller actor keys, `FACTOR_CALL` records
+frame `-0xc` (target) and `-8` (source) and requires `[ctx+0x14] ==
+target`, the factor-internal chain uses the captured key (never literal
+2), wildcard plus explicit-key modes, `FACTOR_RETURN` on the independent
+slot, branch-aware `F_ROW3` split, max 4 slots; (B) a synthetic preflight
+of both branches with a non-2 target (e.g. 7), source 22 —
+`FACTOR_RETURN` on the independent slot in both — plus a ctx-mismatch
+refusal control and flat/early controls. Legacy `L0.p744_oficer1` tiles
+are a lead only; the actual key binds at capture time. Hardware
+breakpoints only on the synthetic target; no INT3, writes, product
+change or `/loop`; save hash untouched; single start; evidence
+`evidence/product-iteration-2639.json`. Close and review at 2639, one
+reporter, then pause; the successor is a paused administrative handoff
+with both baselines 2639, zero starts, no reporter, no carry-over. No
+new gameplay, admission/parity or measured optimization beyond the
+preflight; G3/G4 remain PARTIAL.
+
 # Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2638 — C504 closed completed; C505 paused handoff
 **RE-C504 r1/G3 CLOSED COMPLETED at 1/1**, sole authorized start and
 canonical completed report 2638. One operator-authorized no-game-launch

@@ -1,3 +1,75 @@
+# 2026-12-02 — RE-C506 final r1 CLOSED COMPLETED at 1/1; RE-C507 paused handoff
+
+C506 r1/G3 had both baselines 2638, N1 and one authorized, counted
+start: 2639, canonical outcome completed; none partial, failed,
+interrupted, unfinished or unreported. The final plan and reports are
+archived verbatim. No carry-over. One no-game-launch iteration per
+`runs/c505-c506/assignment.md`: a retarget-ready observer on the C504
+basis (C500 baseline untouched) — `CALL_CALC` records source/target and
+caller actor keys and binds the actual target key, `FACTOR_CALL` reads
+frame `-0xc` (target) and `-8` (source 22) and requires `[ctx+0x14] ==
+target`, the factor-internal chain, store and event checks use the
+captured key (never literal 2), wildcard plus explicit-key modes,
+`F_LOOKUP6` records `ctx_key` — qualified by a synthetic preflight with
+target 7, source 22: `full7` executes `F_TERM3`…`F_TERML` with
+`FACTOR_RETURN` 22; `empty7` (row3=0) genuinely skips the term chain,
+keeps `F_X`/`F_H`/`F_P`, with `FACTOR_RETURN` 22; explicit 7 accepted,
+explicit 5 refused (`SKIP_CALL`); `badctx` (frame target 7,
+`[ctx+0x14]=9`) refused at the binding check; flat/early controls
+completed (`early` has no factor call); max 4 slots. A
+target-confirmation plan for a future attended session is recorded
+(scene gate + READY, read-only alive-person enumeration, operator
+visual confirmation, then `ATTACK_ALLOWED`; key bound only at
+`CALL_CALC`/`FACTOR_CALL`; legacy tiles are a lead only). No
+target-game launch, INT3, writes, product change or `/loop`;
+save/source untouched; no game processes. No new gameplay,
+admission/parity or measured optimization beyond the preflight; G3/G4
+remain PARTIAL. One C506 reporter is required after activation; C507
+has no reporter. Review: `reviews/review-RE-C506.md`, archives
+`reviews/archive/RE-C506/`, transition
+`reviews/transitions/RE-C506-to-RE-C507.json`.
+
+# 2026-12-02 — RE-C505 final r1 superseded before iteration; RE-C506 r1/G3/N1 selected
+
+C505 was the paused administrative handoff for C504 reporting; that
+report is acknowledged (verified `@task` reporter
+`20261202T032023Z-b4d72c8b`) and not repeated. Both baselines were 2638;
+N1 was schema-only. Zero authorized or counted starts, zero canonical
+reports, no iteration range and no budget transfer. Final plan and
+REPORTS archived verbatim. No C505 reporter; C504 stays closed completed.
+
+C504's static verdict (NOT UNIQUE: both magnitudes exactly
+`f32(draw*0.78)` bit-for-bit, no direct `FACTOR_RETURN` in C502, 22%
+stays the input forecast) and its branch-aware capture-means repair
+(`FACTOR_RETURN` on the independent slot, `F_ROW3` split on EAX,
+both-branches synthetic preflight PASS, max 4 slots) are retained, but
+the observer is still pinned to Server key 1 / target key 2. The
+recorded next step — a retarget-ready observer binding the actual target
+key at `CALL_CALC`/`FACTOR_CALL`, preflighted synthetically with a
+non-2 target — is now scheduled as harness preparation only, with no
+game launch.
+
+C506 is `bounded static observation`, both baselines 2638, N1 and sole
+authorized start and review deadline 2639. One no-game-launch iteration
+per `runs/c505-c506/assignment.md`: (A) a retarget-ready observer on the
+C504 basis — `CALL_CALC` records source/target and caller actor keys,
+`FACTOR_CALL` records frame `-0xc` (target) and `-8` (source) and
+requires `[ctx+0x14] == target`, the factor-internal chain uses the
+captured key (never literal 2), wildcard plus explicit-key modes; (B) a
+synthetic preflight of both row branches with a non-2 target (e.g. 7),
+source 22, `FACTOR_RETURN` on the independent slot in both, max 4 slots,
+plus a ctx-mismatch refusal control and the flat/early controls. Legacy
+`L0.p744_oficer1` tiles (267,86) and (275,92) are a lead only; the actual
+key binds at capture time. Hardware breakpoints only on the synthetic
+target; no INT3, writes, product change or `/loop`; save hash untouched;
+single start; evidence `evidence/product-iteration-2639.json`. Close and
+review at 2639, one reporter, then pause; the successor is a paused
+administrative handoff with both baselines 2639, zero starts, no
+reporter, no carry-over. No new gameplay, admission/parity or measured
+optimization beyond the preflight; G3/G4 remain PARTIAL. Review:
+`reviews/review-RE-C505.md`, archives `reviews/archive/RE-C505/`,
+transition `reviews/transitions/RE-C505-to-RE-C506.json`.
+
 # 2026-12-02 — RE-C504 final r1 CLOSED COMPLETED at 1/1; RE-C505 paused handoff
 
 C504 r1/G3 had both baselines 2637, N1 and one authorized, counted
