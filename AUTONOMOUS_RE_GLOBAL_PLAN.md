@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2645 — C518 closed blocked; C519 paused handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2646 — C520 closed blocked; C521 paused handoff
 
 **RE-C514 r1/G3 closed completed at 1/1 (2643), on the planned
 retained-data fallback.** C502/C510 sampled only the empty resource-row
@@ -46,11 +46,32 @@ and copy were unchanged and teardown was clean. No product, gameplay,
 admission or PORT_ONLY change, parity or measured optimization. See
 `reviews/review-RE-C518.md` and `evidence/product-iteration-2645.json`.
 
-**RE-C519 r1/G3 paused administrative handoff.** Both baselines 2645,
-schema-only N1, zero starts, sessions, carry-over or own reporter. Activate,
-report C518 once and pause: no launch, retry, new start or `/loop`. A future
-separately authorized session first needs a direct live worn-slot/item/handle
-source, then an observer bound to the live hero key before one return strike.
+**RE-C519 r1/G3 superseded before iteration.** Both baselines 2645,
+schema-only N1, zero starts, reports, sessions, carry-over or own reporter.
+Final plan and reports are archived verbatim; C518 reporting is already
+acknowledged. `reviews/review-RE-C519.md`.
+
+**RE-C520 r1/G3 closed blocked at 1/1 (2646).** The sole start finished
+`partial`; the sole authorized game session was consumed. The second-row
+load completed. The independent journal identified managed hero key 1
+(LIFE 80, actor `Hero`, panel `Cergx`) and Zemfira; Ilon was named by
+the live second-portrait status. Specific-slot tooltips after 8 s
+confirmed the already-worn Platinum winter crossbow, Silver chainmail
+of agility and Light golden greaves of intelligence. No console command,
+item grant, skill or invulnerability change. `normal_save_menu_unreachable`:
+the keyboard input route did not reach the normal Save/Load UI. No
+separate test save, hash or load-back; all slots unchanged, cleanup
+complete, no combat or factor data. No product, gameplay, admission,
+PORT_ONLY behavior, parity or measured optimization. See
+`reviews/review-RE-C520.md` and `evidence/product-iteration-2646.json`.
+
+**RE-C521 r1/G3 paused administrative handoff.** Both baselines 2646,
+schema-only N1, zero starts and sessions, no carry-over or own reporter.
+After verified activation acknowledge one C520 reporter, then remain
+paused. No further launch, retry or `/loop`. A separately authorized
+future session first needs a working route to normal Save/Load (keyboard
+input or an explicitly authorized operator keypress); then create and
+hash a separate test save and confirm scene/hero/wear live on load-back.
 G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked; `project_complete:false`.
 
 # Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2640 — C508 closed failed; C509 paused handoff

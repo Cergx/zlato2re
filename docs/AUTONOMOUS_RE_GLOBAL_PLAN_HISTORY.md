@@ -1,3 +1,73 @@
+# 2026-12-02 — RE-C520 r1 closed blocked at 1/1; RE-C521 paused handoff
+
+C520 r1/G3 was bounded native scene preparation at both baselines 2645,
+N1. Sole start 2646 finished `partial`; the only authorized game session
+was consumed. Closed `blocked` because the new test-save and live load-back
+acceptance was unmet. Final plan and REPORTS archived verbatim in
+`reviews/archive/RE-C520/`; substantive accounting for C518 and the
+zero-start administrative supersede of C519 remain unchanged.
+
+Game PID 12576, DXWnd PID 20376, nonce `75d310c9ceb99c5e`. The
+content-identified `slot1.sav` copy loaded via the second row (row means
+131.36 and 142.63). Independently of READY, the journal moved from
+`loaded_hero_unconfirmed` (key −1) to `loaded_hero_found`: managed hero
+key 1, LIFE 80, actor `Hero`. The character panel showed `Cergx`. The
+journal found Zemfira by name; the second portrait's live status identified
+Ilon at 99/99. This does not retroactively prove load completion in C516.
+
+The known save reader found `BT_HERO` base UIDs 702/297/381; this is not
+wear or handle proof. Direct 8 s character-panel hovers at weapon
+(25,490), armour (25,555), and legs (260,555) showed Платиновый арбалет
+зимы, Серебряная кольчуга ловкости and Облегченные золотые поножи
+интеллекта. The local console instruction was checked, but no command,
+grant, skill or invulnerability change was needed.
+
+First blocker `normal_save_menu_unreachable`: injected I/Esc had no
+intended effect; F5 failure is prior evidence. The mouse route opened
+the character panel and Journal, not Save/Load; the binary editor was
+excluded. No separate test save, hash or live load-back. Ten slots
+unchanged, including slot1 (`a52e2e80…`); no remaining game processes.
+No combat, factor data, new gameplay, admission, PORT_ONLY behavior,
+native/port parity or measured optimization. G3/G4 remain PARTIAL.
+
+C521 r1/G3 is paused administrative at both baselines 2646, schema-only
+N1, zero starts and sessions, no carry-over or own reporter. Default
+activates after verification and acknowledges one C520 reporter, then
+stays paused. No further launch, retry or `/loop`. A separately
+authorized future session first needs working normal Save/Load access
+via keyboard or an explicitly authorized operator keypress, then the
+separate hashed test save, same-session load-back and live confirmation.
+See `reviews/review-RE-C520.md` and `evidence/product-iteration-2646.json`.
+
+# 2026-12-02 — RE-C519 r1 superseded before iteration; RE-C520 scene preparation
+
+C519 stayed paused administrative at both baselines 2645, schema-only N1,
+with zero starts, reports and sessions, no range, carry-over or own
+reporter. C518 reporting is acknowledged; no redispatch. Final C519 plan
+and REPORTS archived verbatim. See `reviews/review-RE-C519.md`.
+
+Operator authorization `runs/c519-c520/assignment.md` opens C520 r1/G3,
+type bounded runtime observation (scene preparation), both baselines
+2645, N1 and sole start/review 2646. After verified activation and durable
+begin, at most one disposable game session. Load the copy of `slot1.sav`
+and confirm the scene and the client-proxy hero key live. Check worn gear
+first via the known container reader and/or a specific-slot tooltip
+with a hover longer than three seconds. Save UIDs do not prove wear.
+If needed, validate the repository console instruction, grant only the
+needed item, equip through the ordinary UI and log commands and results.
+No skill or invulnerability changes.
+
+Normal Save to a separate test slot, pin its SHA-256, load back in the
+same session and confirm scene, managed hero and needed worn item live.
+Original slot1 is preserved. Keep focus/idle/STOP and disposable-only,
+read-only memory gates. No debugger, INT3, direct writes, binary save
+editor, combat capture, relaunch, retry or `/loop`. Stop at the first
+unconfirmed requirement, record the blocker and close/review at 2646.
+Activate paused administrative C521 at both baselines 2646 with schema-only
+N1, zero starts, no carry-over or own reporter; acknowledge one C520
+reporter and remain paused. No new gameplay, admission, PORT_ONLY
+behavior, parity or measured optimization; G3/G4 remain PARTIAL.
+
 # 2026-12-02 — RE-C518 r1 closed blocked at 1/1; RE-C519 paused handoff
 
 Both C518 baselines were 2644, N1. Sole start 2645 finished `partial`;

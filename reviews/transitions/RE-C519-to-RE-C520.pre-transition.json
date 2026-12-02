@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C519-to-RE-C520",
+  "closed_cycle": "RE-C519",
+  "next_cycle": "RE-C520",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2645,
+    "review_baseline": 2645,
+    "N": 1,
+    "authorized_starts": 0,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C519",
+      "reason": "Operator authorizes one bounded cycle to prepare a reproducible combat scene in the disposable slot1 copy: load and confirm scene/actual managed hero; check already-worn equipment via the known container reader or a tooltip over a specific slot (3s without tooltip not proof); if needed, use the built-in console per the local instruction for only that item and equip via the normal UI; no skills/invulnerability; normal save to a separate test slot, load back and confirm; never overwrite slot1.sav; no binary save editor; one session; review/report/pause; C519 stays administrative; no /loop.",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "prior_settled_reporting": "C518 acknowledgement is recorded in STATE, the unique complete result block has recorded_utc 2026-12-02T16:16:25Z, and live status has reporting:null.",
+  "authorization_path": "runs/c519-c520/assignment.md",
+  "authorization_sha256": "a5ae253aaf554a007f423d7c3103635ce5ea438126b689f79d7c9d02f4ee3e31",
+  "preimage_observed_utc": "2026-12-02T16:45:59.411003+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C519/task-plan-r1.md",
+    "reviews/archive/RE-C519/iteration-reports.md"
+  ],
+  "pre_edit_owner_lengths": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": 2997,
+    "AUTONOMOUS_RE_REPORTS.md": 622,
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": 216390,
+    "AUTONOMOUS_RE_USER_ACTIONS.md": 20275,
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": 2001531
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "479d9326ddec5bac498e8e3bdf6f673d44409d6a9c6521251446d8148378e29e",
+    "AUTONOMOUS_RE_REPORTS.md": "841d9da59beb744bd2971dc3fc58c37a7ea72682fbc57c52303190546c013f5c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "cbe073038209c557eb3bcae7da08cdcad32e5f6d9cb8320a360f2c1763f985a4",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "d9e1597c74fbec79bf45fa6ca6e44b59f18aa1364e02ba291eb3d13eb64d2ab8",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "4737712c29c1777338fff237b7ee0a8d6cda303a73d7d55f0b1c2a47424d7b8c"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "bc9b2d11dcfa98c2eb1599751ddbeda7c4346fa4a9949d0b92a45b9b27f4d8c1",
+    "reviews/workflow-status.json": "ddb2ffac271e9144ad8e65dd40f61c82dc961b88407b10988b3c6f68ed25e505",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "59f7f6cda05122f4c79214c6815dd0b05ad536845a098201534ca51fdd57aa89",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "evidence/product-iteration-2645.json": "eef685bea92d521d98cdb14751a01a1ab03e6935b5f7c30cfc51ec2b6f042700",
+    "runs/c519-c520/assignment.md": "a5ae253aaf554a007f423d7c3103635ce5ea438126b689f79d7c9d02f4ee3e31"
+  }
+}

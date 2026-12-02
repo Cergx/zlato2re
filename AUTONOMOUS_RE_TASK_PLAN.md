@@ -1,45 +1,40 @@
-<!-- re-plan {"cycle_id":"RE-C519","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2645,"review_baseline":2645,"N":1,"latest_review":"reviews/review-RE-C518.md","execution_status":"paused","authorized_starts":0,"authorized_game_sessions":0,"reporter_required":false} -->
-# RE-C519 r1/G3 — Paused administrative handoff
+<!-- re-plan {"cycle_id":"RE-C521","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2646,"review_baseline":2646,"N":1,"latest_review":"reviews/review-RE-C520.md","execution_status":"paused","authorized_starts":0,"authorized_game_sessions":0,"reporter_required":false} -->
+# RE-C521 r1/G3 — Paused administrative handoff
 
-Both baselines 2645; schema-only N1; **zero authorized or counted starts**.
-No carry-over, substantive target, next iteration, review deadline or own
-reporter. Neither the schema's `active` value nor a helper-computed next ID
-authorizes a start.
+Both baselines 2646; schema-only N1; **zero authorized or counted starts**,
+zero sessions, no carry-over, substantive target, next iteration, review deadline
+or own reporter. The schema's `active` value and the helper's computed next ID
+do not authorize a start.
 
 ## Outcome and acceptance
 
-Complete the single required C518 results handoff, then remain paused.
+Complete the single required C520 results handoff, then remain paused.
 Default independently verifies and binds the strategist execution, verifies
-`reviews/transitions/RE-C518-to-RE-C519.json`, aligns STATE at 2645 and
-activates this handoff. Dispatch exactly one C518 `re-results-reporter` with
-`reviews/archive/RE-C518/reporter-inputs.json` and a fresh parent-clock
+`reviews/transitions/RE-C520-to-RE-C521.json`, aligns STATE at 2646 and activates
+this handoff. Dispatch exactly one C520 `re-results-reporter` with
+`reviews/archive/RE-C520/reporter-inputs.json` and a fresh parent-clock
 `recorded_utc`. Accept and acknowledge only a verified `@task` execution and
-the unique complete C518 result. An unresolved gate stays pending and does
-not authorize new RE or a duplicate dispatch. No C516 redispatch or
-C517/C519 reporter.
+the unique complete C520 result. An unresolved gate stays pending and does not
+authorize new RE or a duplicate dispatch. No C518 redispatch or C519/C521 reporter.
 
-## Retained limits and future prerequisite
+## Retained observations and future prerequisite
 
-C518 closed blocked at 1/1; start 2645 finished `partial`, and the one
-authorized session was consumed. The independent journal confirmed load of
-the content-identified `slot1.sav`, managed Hero key 1 (not 22), Zemfira by
-name and an unnamed second companion. Key 1 explains why C516's fixed-key
-READY could not confirm the actual hero; C516 itself did not read the loaded
-scene. The reverse observer passed synthetic tests at keys 22 and 7 on
-both row branches, but never started live. The independent synthetic journal
-passed the required A/B outcomes but included a third case, contrary to the
-exactly-two gate. First live blocker: `worn_equipment_unconfirmed`. No combat,
-row, term, factor or forecast. The save and retained copy stayed unchanged;
-no owned game process remained.
+C520 closed `blocked` at 1/1; start 2646 finished `partial` and its only
+session was consumed. The original game loaded the `slot1.sav` copy: the live
+journal verified managed hero key 1 (LIFE 80, actor `Hero`, panel `Cergx`)
+and Zemfira; the second portrait identified Ilon. Live 8 s slot tooltips
+verified the already-worn Platinum winter crossbow, Silver chainmail of agility
+and Light golden greaves of intelligence. No console command, grant, skill or
+invulnerability change. `normal_save_menu_unreachable` blocked the separate test
+save and same-session load-back. All ten slots, including `slot1.sav`, were
+unchanged; no game process remained and no combat or factor data was captured.
 
-Only if separately authorized: qualify a direct live worn-slot/item/handle
-source (client character sheet or equipment handles/item list). Keep load
-and hero confirmation independent of READY, enforce the prescribed
-preflight case set, bind the observer to the actual live key (1 in C518),
-and require same-session READY before at most one ordinary inbound return
-strike. The worn-handle → populated-row → computed-term join must come from
-the same invocation; no inference from save UIDs or an empty row. This work
-is not scheduled or carried into C519.
+Only if separately authorized: first establish access to normal Save/Load
+with a working keyboard route or an explicitly authorized operator keypress.
+Then use normal Save to a separate test slot, retain its SHA-256, load it back
+in the same session and re-confirm scene, actual managed hero and wear live.
+Preserve `slot1.sav`. Do not repeat unchanged injection, substitute a binary
+save editor or discard the live scene/wear evidence. This work is not scheduled.
 
 No new start, game, debugger, input, game/save or product writes, retry or
 `/loop`. No new playable/admitted or PORT_ONLY behavior, native/port parity

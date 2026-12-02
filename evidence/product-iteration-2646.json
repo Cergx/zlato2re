@@ -1,0 +1,242 @@
+{
+  "iteration": 2646,
+  "cycle_id": "RE-C520",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2646
+  },
+  "recorded_utc": "2026-12-02T17:05:16.821552+00:00",
+  "outcome": "partial",
+  "derived_from": [
+    "AUTONOMOUS_RE_STATE.md",
+    "runs/iteration2646-c520/iteration-report.md"
+  ],
+  "artifacts": {
+    "runs\\iteration2646-c520\\scene_journal.py": "23dee5af52e0dab0e5f11100d814b25c6f5347cfe9bbf529b2234ad6634799ea",
+    "runs\\iteration2646-c520\\test_scene_journal.py": "3c0dff91688460346a014d171ecd69435a38cc4c828c9a6664e79471cfc59bd9",
+    "runs\\iteration2646-c520\\scene-journal-tests.json": "245bd312f825867881bb48c7425cdc4a28e0fecf8429a5adb283d102c45c4e4b",
+    "runs\\iteration2646-c520\\scene_watch.py": "4a7a950f6b58f6d94fc8f8063f0fabab00b4277ef1a85d0bfd6e0270bacae98b",
+    "runs\\iteration2646-c520\\container-reader.json": "2c016ab597875d8a15fb3a6bca9a45c93fb8abb7c6266efc8acf677731141f90",
+    "runs\\iteration2646-c520\\console-instruction.json": "00ac71fe8f094836c783079862a3947b981e66bcfdf99a14c02cebca8521e9b6",
+    "runs\\iteration2646-c520\\saves-before.json": "73f5a169c9b1e38493063958c2f5d361f198985893046195324dfff1b70051c1",
+    "runs\\iteration2646-c520\\c520.py": "452a6b2d92da962ebca967da2d0539be16c895e3e8c8b1be3a0bdf5a9d05f686",
+    "runs\\iteration2646-c520\\iteration-report.md": "923e0b7738116805ef35f239e756f9f843dafc31d54ff64620a8f489e21623c7",
+    "runs\\iteration2646-c520\\live\\hero.json": "4d037fac9e87d9a5842ee68b1de995c3412dccdffb434c525af2f807548ac5a6",
+    "runs\\iteration2646-c520\\live\\scene-journal.jsonl": "47e96211fe3f6e364e371295dece0836748cb68b85acb8dc0ed6e424bd5d87d4",
+    "runs\\iteration2646-c520\\live\\load-gate.json": "559a83d6d7a3bcda95608053cb0e9a48bea25dcd8d77ca37f5e76b414f6a045d",
+    "runs\\iteration2646-c520\\live\\process.json": "bff4586613982ffb3023940f1b4ffc45ad53652c7c6c32fc03269ca61bb3f8cb",
+    "runs\\iteration2646-c520\\live\\session.json": "c935c2704e406b4de37d2b09b59d6415a8986fe8b7d64a6fc5f76bf9bbc5a365",
+    "runs\\iteration2646-c520\\live\\cleanup.json": "a57d8c2c8e8c9aca07e1c7533026f4e9ce8021b7d73b86923602730b9ec8c001",
+    "runs\\iteration2646-c520\\live\\actions-log.json": "4b2dde5909805593a4e54fc3cc2f91221ac2ab1c26bfd2213f4f7c3a22050e53",
+    "runs\\iteration2646-c520\\live\\scene-initial.png": "2ae4ae17efc8bd12d86c90aa1b3ba2a4c691b669d3378cbaed272c38e8ea829d",
+    "runs\\iteration2646-c520\\live\\inventory.png": "cfeee38dd89fd5481618c67519aae94e2389a19ec2225e1b5afd910f35e47365",
+    "runs\\iteration2646-c520\\live\\menu1.png": "0687eb79308adb5af134c1f29d31099fcee1a24a7b8bdee5a14f5750ee97575e",
+    "runs\\iteration2646-c520\\live\\portrait2.png": "5f91722275204fa4313df65e368ceb3419d02c57b5dcd56beb43d6bce342251a",
+    "runs\\iteration2646-c520\\live\\char1.png": "0687eb79308adb5af134c1f29d31099fcee1a24a7b8bdee5a14f5750ee97575e",
+    "runs\\iteration2646-c520\\live\\tip-L3.png": "31a4d4eb7ed2a93855442a48f4f35fad68af9e7d03406cf7e168f4352eb4d24c",
+    "runs\\iteration2646-c520\\live\\tip-L4.png": "489e5b62907dcc24aa8ba3bd5751a258f1c8f8e1347ba16df8852a95c31339fe",
+    "runs\\iteration2646-c520\\live\\tip-R4.png": "73fe760ad46d92b317643490de58eab77edc1a07eca738b998b5f35890d61b44"
+  },
+  "pre_session": {
+    "container_reader": {
+      "reader": "replay.pak_reader + replay.sdb_text (save BT_HERO container / SDB tables)",
+      "save_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "bt_hero_payload_bytes": 51359,
+      "records": [
+        {
+          "uid": 702,
+          "payload_offset": 28004,
+          "record_hex": "be02000007280000010000002200000000000000000000000100000001000000040000004100000000000000000000004822091490fa431d09000000180140c0",
+          "lit_name": "Платиновый арбалет",
+          "tech_name": "CBW_2_08_1"
+        },
+        {
+          "uid": 297,
+          "payload_offset": 28416,
+          "record_hex": "2901000007280000010000006100000000000000000000000100000009000000020000004100000000000000000000004822091490fa431d0e000000040220c0",
+          "lit_name": "Серебряная кольчуга",
+          "tech_name": "ARM_1_05_2"
+        },
+        {
+          "uid": 381,
+          "payload_offset": 28632,
+          "record_hex": "7d0100000728000001000000600000000000000000000000020000000a000000020000004100000000000000000000001c000000070000004100000000000000",
+          "lit_name": "Облегченные золотые поножи",
+          "tech_name": "ELB_1_06_1"
+        }
+      ],
+      "note": "item base records present in the hero container; worn-slot proof requires the live tooltip/reader, per C520 plan"
+    },
+    "console_instruction": {
+      "instruction_path": "local/authoritative/zlato2/Прохождение.txt",
+      "lines": "52-68",
+      "ini": "local/authoritative/zlato2/GoldenLand.ini (d_console 1)",
+      "open_key": "[~]",
+      "enable": "sv_cheats 1",
+      "give": "ch_give \"имя\" \"число\" (example ch_give MON_1_0_1 1000000)",
+      "forbidden": [
+        "ch_god 1",
+        "ch_all_skills",
+        "ch_add_exp (unless separately authorized)"
+      ],
+      "grant_target": "only the needed item"
+    },
+    "saves_before": {
+      "utc": null,
+      "slots": {
+        "slot0.sav": {
+          "bytes": 159522,
+          "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+        },
+        "slot1.sav": {
+          "bytes": 495544,
+          "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+        },
+        "slot2.sav": {
+          "bytes": 485433,
+          "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+        },
+        "slot3.sav": {
+          "bytes": 510851,
+          "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+        },
+        "slot4.sav": {
+          "bytes": 200091,
+          "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+        },
+        "slot5.sav": {
+          "bytes": 296462,
+          "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+        },
+        "slot6.sav": {
+          "bytes": 417845,
+          "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+        },
+        "slot7.sav": {
+          "bytes": 52716,
+          "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+        },
+        "slot8.sav": {
+          "bytes": 341782,
+          "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+        },
+        "slot9.sav": {
+          "bytes": 160032,
+          "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+        }
+      },
+      "slot1_pin": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    }
+  },
+  "session": {
+    "game_pid": 12576,
+    "dxwnd_pid": 20376,
+    "nonce": "75d310c9ceb99c5e",
+    "load_gate": "second-row selected/activated; row0 131.36 vs row1 142.63",
+    "journal": "pre-load loaded_hero_unconfirmed (client-proxy key -1) then loaded_hero_found",
+    "load_completed": true,
+    "hero_key": 1,
+    "hero_life": 80,
+    "hero_is_22": false,
+    "hero_name": "Hero (actor name); character panel Cergx",
+    "scene": {
+      "actors": [
+        {
+          "key": 0,
+          "life": 1953718066,
+          "names": []
+        },
+        {
+          "key": 1,
+          "life": 80,
+          "names": [
+            {
+              "name": "Hero",
+              "offset": 76
+            }
+          ]
+        },
+        {
+          "key": 2,
+          "life": 44,
+          "names": [
+            {
+              "name": "Zemfira",
+              "offset": 86
+            }
+          ]
+        },
+        {
+          "key": 3,
+          "life": 99,
+          "names": []
+        }
+      ],
+      "zemfira": "live name (key 2)",
+      "ilon": "live status text Илон, здоровье 99/99 (second portrait)",
+      "companion_key3": "present"
+    },
+    "worn_equipment_live": {
+      "weapon_slot": {
+        "xy": [
+          25,
+          490
+        ],
+        "hover_s": 8,
+        "tooltip": "Платиновый арбалет зимы",
+        "screenshot": "runs/iteration2646-c520/live/tip-L3.png"
+      },
+      "armour_slot": {
+        "xy": [
+          25,
+          555
+        ],
+        "hover_s": 8,
+        "tooltip": "Серебряная кольчуга ловкости",
+        "screenshot": "runs/iteration2646-c520/live/tip-L4.png"
+      },
+      "legs_slot": {
+        "xy": [
+          260,
+          555
+        ],
+        "hover_s": 8,
+        "tooltip": "Облегченные золотые поножи интеллекта",
+        "screenshot": "runs/iteration2646-c520/live/tip-R4.png"
+      }
+    },
+    "console_used": false,
+    "item_granted": false,
+    "skills_or_invulnerability_changed": false,
+    "keyboard_injection": {
+      "I": "no inventory panel (mouse HUD button used)",
+      "ESC": "no game menu",
+      "F5": "dead per established mouse-only contract",
+      "source": "skill goldenland-mouse-only-native-ui"
+    },
+    "test_save": null,
+    "test_save_created": false,
+    "load_back_done": false,
+    "cleanup": {
+      "stage": "teardown",
+      "errors": [],
+      "remaining": [],
+      "changed_slots": [],
+      "slot1_after": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "slot1_unchanged": true
+    }
+  },
+  "known": [
+    "The load completed; managed hero key 1 (life 80, actor name Hero, character panel Cergx); Zemfira and Ilon are live scene-confirmed.",
+    "The already-worn equipment is live-confirmed by 8-second tooltips over the specific slots: Platinum winter crossbow (weapon), Silver chainmail of agility (armour), Light golden greaves of intelligence (legs).",
+    "The known save-container reader lists the base UIDs 702/297/381 and tech names; the live tooltips provide the worn-slot proof. No item needed granting; no console command was used; no skill/invulnerability change.",
+    "The normal in-game Save/Load menu is unreachable: injected keyboard (I/ESC, F5 per contract) is dead, no HUD button opens a save menu, and a binary save editor is forbidden this cycle; therefore no separate test save or load-back exists.",
+    "slot1.sav and all slots are unchanged; no game process remained; no combat or factor data was captured."
+  ],
+  "first_unconfirmed_condition": "normal_save_menu_unreachable (keyboard injection dead; no HUD save button; binary save editor forbidden)",
+  "next": {
+    "state": "paused before the next cycle; no relaunch, retry or /loop",
+    "needs": "a working route to the normal Save/Load menu (fixed keyboard input path or explicitly authorized operator keypress), then the separate test save, load-back and live re-confirmation of scene/hero/worn items",
+    "no_product_or_native_parity_claim": true
+  }
+}
