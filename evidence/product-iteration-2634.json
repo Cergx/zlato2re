@@ -1,0 +1,248 @@
+{
+  "iteration": 2634,
+  "cycle_id": "RE-C496",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2634
+  },
+  "recorded_utc": "2026-12-02T01:29:15.320051+00:00",
+  "outcome": "completed",
+  "derived_from": [
+    "reviews/review-RE-C495.md",
+    "evidence/product-iteration-2633.json",
+    "runs/iteration2634-c496/preflight.json",
+    "runs/iteration2634-c496/phaseb1/comparison.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2634-c496\\iteration-report.md": "7bbd1f95eb0aa954dfb6690335fb5a93f31d4abfa0b525a135748f8e8803bce7",
+    "runs\\iteration2634-c496\\preflight.json": "01b66168e98b42cf801a570096ab9e8229246ca8d56b74ce17d5b4398c69cb1f",
+    "runs\\iteration2634-c496\\c496.py": "1c9815e2134ac757e337256e635f6cd59c074cf59e762af0da251f91ac2d750e",
+    "runs\\iteration2634-c496\\live\\session.json": "7b0bc9441b51c2df0e448e5372a0c6d23d04f888900c3a7ec11710eeb40f0b9c",
+    "runs\\iteration2634-c496\\live\\process.json": "d5be9ec78a01e7d48094ffa8cdcadc010c086821f5e311f8c66090c76d9e7270",
+    "runs\\iteration2634-c496\\live\\load-allowed.json": "7af06c08c86e8e9967dcf928c016cc46bcdf1712cb0be33a2778778a115041fe",
+    "runs\\iteration2634-c496\\live\\operator-loaded.txt": "84ba2deff3559565ed46ab03f7b5f9630d1aa1d83926c326c4227bb983eb24eb",
+    "runs\\iteration2634-c496\\live\\scene.json": "192f1ece1a5743a2d56418c59cbe503a906661c44f624bb73785e048f05483da",
+    "runs\\iteration2634-c496\\live\\attack-allowed.json": "19b08e5edce9921f5a98d061e469408a3a9309e45acf33fc004877129049d439",
+    "runs\\iteration2634-c496\\live\\observe.jsonl": "ad9b50b41c2ed5d21ab7f9f8d875a537efb17dee2128e65c2feb375730efeaef",
+    "runs\\iteration2634-c496\\live\\final.json": "bf4f3b360add787da46a4279579b078b3d19791fd5d52296bcb78b1adc5ec4ba",
+    "runs\\iteration2634-c496\\live\\analysis.json": "b84d4c1aa9d3956580a227898e64cdadab605b46224cd057ee352b152b1dc60a",
+    "runs\\iteration2634-c496\\live\\cleanup.json": "d459e87bfca1a2692b9a27d0d6229b70c6ce9466d3e17c2fd8a5feb2bc7c75b0",
+    "runs\\iteration2634-c496\\live\\attempts.json": "15d4dd5d98916e3dbfb1c565bbd21d39470dbb505d5d1265f639f341178cff9d",
+    "runs\\iteration2634-c496\\phaseb1\\ready.json": "9b43fa56d2a17243114d8b1cc030510ba219c055392bd623bfa64a75f42caa6b",
+    "runs\\iteration2634-c496\\phaseb1\\attack-go.json": "c833de33cebafb15fa9a24eb22ddd773b6cf1083113fb1dde46f26c2bae09384",
+    "runs\\iteration2634-c496\\phaseb1\\hits.jsonl": "2000d6e47a7e5061b8d204c7cd14a78f7b349b1f34dce405db656e1cbc6d2ed1",
+    "runs\\iteration2634-c496\\phaseb1\\output.jsonl": "61f19dcb7005240a385afbbe741d79985d020e1d3c279ca5b35acdf33e4d2414",
+    "runs\\iteration2634-c496\\phaseb1\\expectation.json": "ac98c81a35eb962864b4e6a87c561788fcbc8120a3ac6fecc6ecb8116d40f9b0",
+    "runs\\iteration2634-c496\\phaseb1\\comparison.json": "721b595855e08220ada0bf59ddecc150aa3adcdb6a66c45f9961cc78d861cb99"
+  },
+  "preflight": {
+    "status": "PASS",
+    "phase_a_sha256": "83de9c3319039a74e2502935ecc6d1e0d1257d6e4b45dd3cd8f7484a441450d7",
+    "phase_b_sha256": "f3e713120d29520a8d3b5abe5f9387a085144eea597c6c5170e6ee2aa48e637c",
+    "evidence_scope": "Re-used hash-pinned qualified observers; no new synthetic run in this iteration."
+  },
+  "session": {
+    "authorized_launches": 1,
+    "observed_launches": 1,
+    "nonce": "f89452a7b8c38b8f",
+    "game_pid": 6896,
+    "load_allowed_utc": "2026-12-02T01:25:15.85Z",
+    "ack_ms": 46292,
+    "window_ms": 90000,
+    "ready_pass": 2,
+    "attack_signal": true,
+    "scene_at_ack": {
+      "world": "0x3fd4230",
+      "capacity": 256,
+      "table": "0x3fdaeb0",
+      "bitmap_struct": "0x3d2ee80",
+      "bitmap_ptr": "0x3e4ef38",
+      "bitmap_hex": "FFFF7F0000000000000000000000000000000000000000000000000000000000",
+      "src_key": 22,
+      "src_flags": 66,
+      "src_life": 21,
+      "tgt_key": 2,
+      "tgt_flags": 66,
+      "tgt_life": 92
+    },
+    "checks_final": {
+      "world": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 66929200
+      },
+      "capacity": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 256
+      },
+      "table": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 66956976
+      },
+      "bitmap_struct": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 64155264
+      },
+      "bitmap_ptr": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 65335096
+      },
+      "bit22": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 127
+      },
+      "bit2": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 255
+      },
+      "src_ptr": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 68274960
+      },
+      "src_key": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 22
+      },
+      "src_alive": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 66
+      },
+      "tgt_ptr": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 277963728
+      },
+      "tgt_key": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 2
+      },
+      "tgt_alive": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 66
+      },
+      "tgt_life": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 92
+      },
+      "stable": {
+        "outcome": "ok",
+        "pass": true,
+        "value": null
+      },
+      "capture_armed": {
+        "outcome": "ok",
+        "pass": true,
+        "value": 335658305
+      }
+    }
+  },
+  "capture": {
+    "attempts_used": 1,
+    "attempts_allowed": 3,
+    "invocation": {
+      "tid": 18372,
+      "frame": 1765748,
+      "buffer": 1765800
+    },
+    "order": [
+      "CALL_CALC",
+      "DRAW_BEGIN",
+      "RNG_STEP",
+      "RAW_RNG_RETURN",
+      "DRAW_RETURN",
+      "ATTACK_GATE",
+      "FACTOR_RETURN",
+      "CONFIG_GATE",
+      "FACTOR_ROUND",
+      "FINAL_ADD",
+      "OUTPUT_STORE",
+      "RET_CALC"
+    ],
+    "maximum_simultaneous_slots": 4,
+    "delivered_dr3_hits": 3,
+    "call": {
+      "input": [
+        22,
+        2,
+        64,
+        0,
+        0
+      ],
+      "source": 68274960,
+      "target": 277963728
+    },
+    "range": {
+      "low": 1,
+      "high": 8,
+      "row_index": -1,
+      "range_mode": 64
+    },
+    "rng": {
+      "seed": 428725210,
+      "state_after": 3679521589,
+      "raw": 23377,
+      "expected_draw": 6
+    },
+    "factor": {
+      "return": 22,
+      "base_check": 6,
+      "mask": 64,
+      "round_arg": "9814671/2097152",
+      "rounded": 5,
+      "addend": 0
+    },
+    "event": [
+      22,
+      2,
+      1089,
+      5,
+      0
+    ],
+    "event_flags": 1089,
+    "magnitude": 5,
+    "expected_magnitude": 5,
+    "match": true,
+    "output_readback_matches_store": true,
+    "suffix_matches_event": true,
+    "all_numeric_crosschecks": true,
+    "checks": {
+      "initial_seed": true,
+      "raw_step": true,
+      "draw": true,
+      "base": true,
+      "round_arg": true,
+      "rounded": true,
+      "addend_register": true
+    },
+    "forecast_persisted_before_event": true,
+    "missing_or_unsupported": null,
+    "second_attempts": []
+  },
+  "cleanup": {
+    "errors": [],
+    "remaining": [],
+    "unchanged": true,
+    "slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "source_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "main_thread_cleared": true
+  },
+  "first_unbound_link": null,
+  "limits": [
+    "One scene, one target and one strike; no LIFE/ENERGY delta was recorded by this schedule.",
+    "The 0x40 flag comes from the no-row path; ATTACK_GATE returned 0, so the split branch did not run.",
+    "No native admission, port parity, generalisation or measured optimisation is claimed.",
+    "No second launch, retry, INT3, game writes, synthetic input, product change or /loop."
+  ]
+}

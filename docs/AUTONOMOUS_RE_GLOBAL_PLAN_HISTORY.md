@@ -1,3 +1,86 @@
+# 2026-12-02 — RE-C496 final r1 CLOSED COMPLETED at 1/1; RE-C497 paused handoff
+
+C496 r1/G3 had both baselines 2633, N1 and one authorized, counted
+start: 2634, canonical outcome completed; none failed, interrupted,
+unfinished or unreported. The final plan and reports are archived
+verbatim. Attempts 2–3 were never used and are not starts. No
+carry-over. C495 remains a separate zero-start administrative
+supersede without reporter.
+
+Phase A/B observers were re-used from hash-pinned preflights
+(`83de9c33…`, `f3e71312…`); no new synthetic run. The one ack-bound
+disposable slot0 launch (game PID 6896, nonce `f89452a7b8c38b8f`)
+logged `LOAD_ALLOWED` at 01:25:15Z, consumed the operator
+acknowledgement at ack_ms 46292, recorded `SCENE_SNAPSHOT` (world
+`0x03fd4230`, capacity 256, table `0x03fdaeb0`, bitmap `FFFF7F00…`
+bits 0–22, row 22 key 22 flags 66 LIFE 21, row 2 key 2 flags 66
+LIFE 92), opened the READY window only at the acknowledgement and
+reached `ATTACK_ALLOWED` at pass 2 with 16/16 checks.
+
+Attempt 1 captured the ordered 12-point same-invocation chain (tid
+18372, frame 1765748, buffer 1765800; max 4 simultaneous slots; 3
+DR3 hits): low 1, high 8, row −1, seed 428725210→3679521589, raw
+23377, draw 6, factor 22%, round arg `9814671/2097152` ≈ 4.6812 →
+5, addend 0, stored 5; event `[22,2,1089,5,0]` (`0x441`). The
+forecast (5) was persisted before the event was read, equals
+`event[3]`, and `match`, store/readback, suffix and all seven
+numeric cross-checks are true. The `0x40` flag comes from the
+no-row path; `ATTACK_GATE` returned 0, so the split branch did not
+run. Cleanup verified with readback; save SHA-256 unchanged; no
+owned processes remained. One scene, one target, one strike; no
+LIFE/ENERGY delta, admission, parity, generalisation or measured
+optimization. This answers the C494-open draw-path question for
+this invocation only.
+
+C497 is `paused administrative handoff`, both baselines 2634, N1
+schema-only and zero authorized or counted starts. Verify and
+acknowledge one C496 reporter after activation, then remain paused.
+No C497 reporter, new start, second launch, product work or `/loop`.
+A consumer-point LIFE/ENERGY capture needs separate operator
+authorization; it is not scheduled. RL_24, P55 and Diary stay
+parked. G3/G4 remain PARTIAL; `project_complete:false`. Review
+`reviews/review-RE-C496.md`, archives `reviews/archive/RE-C496/`,
+transition `reviews/transitions/RE-C496-to-RE-C497.json`.
+
+# 2026-12-02 — RE-C495 final r1 superseded before iteration; RE-C496 r1/G3/N1 selected
+
+C495 was the paused administrative handoff for C494 reporting; that
+report is acknowledged (verified `@task` reporter
+`20261202T011742Z-7a64228c`) and not repeated. Both baselines were 2633;
+N1 was schema-only. Zero authorized or counted starts, zero canonical
+reports, no iteration range and no budget transfer. Final plan and
+REPORTS archived verbatim. No C495 reporter; C494 stays closed partial.
+
+C494's single ack-bound slot0 session reached ATTACK_ALLOWED after an
+operator-acknowledged load and scene snapshot (world `0x03fd4230`,
+occupancy bits 0–22, rows 22/2 key-alive, LIFE 92), then captured its
+one manual strike as a miss: `CALL_CALC`/`RET_CALC` only, event
+`[22,2,68,0,0]`, magnitude 0, no `DRAW_BEGIN`, null forecast. The
+operator confirmed the miss. The ten-case synthetic preflight passed;
+it is fixture qualification, not native acceptance. The arithmetic
+inputs remain unexercised. This session must not be repeated unchanged.
+
+C496 is `bounded runtime observation`, both baselines 2633, N1 and sole
+start and review deadline 2634. Phase A unchanged and pinned: distinct
+LOAD_ALLOWED and ATTACK_ALLOWED, run-directory nonce bind (mismatches
+rejected), SCENE_SNAPSHOT, then the READY window; without READY it
+finishes attack-free with the first unconfirmed condition and its row.
+Phase B, only after Phase A READY in the same live session, attaches
+the validated C490 observer (preflight-pinned SHA, re-verified before
+attach), waits for its armed `ready.json`, then emits the strike signal
+for one manual strike without ending the turn, capturing calculator
+inputs and comparing the forecast with event[3]. On a miss it
+re-attaches in the same session, up to three attempts total, stopping
+at the first `DRAW_BEGIN` capture with non-null forecast and the `0x400`
+branch; every attempt is recorded separately. No second launch, fourth
+attempt, synthetic input, INT3, game writes, product work or `/loop`.
+Verify teardown and save SHA-256; close and report, then remain paused.
+No new gameplay, admission/parity or measured optimization beyond
+captured numbers. G3/G4 remain PARTIAL; `project_complete:false`.
+RL_24, P55 and Diary stay parked. Review
+`reviews/review-RE-C495.md`, archives `reviews/archive/RE-C495/`,
+transition `reviews/transitions/RE-C495-to-RE-C496.json`.
+
 # 2026-12-02 — RE-C494 final r1 CLOSED PARTIAL at 1/1; RE-C495 paused handoff
 
 C494 r1/G3 had both baselines 2632, N1 and one authorized, counted

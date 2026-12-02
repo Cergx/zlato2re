@@ -1,42 +1,43 @@
-<!-- re-plan {"cycle_id":"RE-C495","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2633,"review_baseline":2633,"N":1,"latest_review":"reviews/review-RE-C494.md","execution_status":"paused","authorized_starts":0,"reporter_required":false} -->
-# RE-C495 r1/G3 — Paused administrative handoff
+<!-- re-plan {"cycle_id":"RE-C497","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2634,"review_baseline":2634,"N":1,"latest_review":"reviews/review-RE-C496.md","execution_status":"paused","authorized_starts":0,"reporter_required":false} -->
+# RE-C497 r1/G3 — Paused administrative handoff
 
-Both baselines 2633; schema-only N1; **zero authorized or counted starts**.
+Both baselines 2634; schema-only N1; **zero authorized or counted starts**.
 No carry-over, substantive target, next iteration or review deadline.
 The schema's `active` value and the helper's computed `execute` or
-next ID do not authorize a start. C495 has no reporter.
+next ID do not authorize a start. C497 has no reporter.
 
 ## Outcome and acceptance
 
-Complete the single required C494 results handoff, then remain paused.
-Default independently verifies and binds the C494 specialist result,
-verifies `reviews/transitions/RE-C494-to-RE-C495.json`, aligns STATE,
-and activates this handoff. Dispatch exactly one C494 reporter using
-`reviews/archive/RE-C494/reporter-inputs.json` and a freshly sampled
+Complete the single required C496 results handoff, then remain paused.
+Default independently verifies and binds the C496 specialist result,
+verifies `reviews/transitions/RE-C496-to-RE-C497.json`, aligns STATE,
+and activates this handoff. Dispatch exactly one C496 reporter using
+`reviews/archive/RE-C496/reporter-inputs.json` and a freshly sampled
 parent-clock `recorded_utc`. Accept only the verified `@task` execution
-and the unique complete C494 result; acknowledge it before recording
+and the unique complete C496 result; acknowledge it before recording
 the settled pause. A failed gate stays pending, not a basis to begin
 RE or duplicate a completed dispatch.
 
 ## Boundaries and retained context
 
-C494 closed PARTIAL at 1/1 (sole canonical partial report 2633).
-The ten-case synthetic preflight passed. One ack-bound disposable
-`slot0` session reached `ATTACK_ALLOWED` after an operator-acknowledged
-load and scene snapshot, then captured one manual strike as
-`CALL_CALC`/`RET_CALC` only with `[22,2,68,0,0]` (magnitude 0, no
-`DRAW_BEGIN`); the operator confirmed a miss, so the arithmetic inputs
-were not exercised and the forecast is null. Cleanup verified, save
-digest unchanged, no owned processes remained. No new gameplay, product
-change, new native admission/parity or measured optimization; this
-session must not be repeated unchanged. See
-`reviews/review-RE-C494.md` and `reviews/archive/RE-C494/`.
+C496 closed COMPLETED at 1/1 (sole canonical completed report 2634).
+Hash-pinned Phase A/B observers were re-used with no new synthetic
+run. One ack-bound disposable `slot0` session reached `ATTACK_ALLOWED`
+after an operator-acknowledged load and scene snapshot, then captured
+attempt 1 as the full 12-point calculator chain with event
+`[22,2,1089,5,0]`; the forecast (5) was persisted before the event
+read, equals `event[3]`, and all cross-checks are true. Attempts 2–3
+were unused and are not starts. Cleanup verified, save digest
+unchanged, no owned processes remained. One scene/target/strike; no
+LIFE/ENERGY delta, admission/parity, generalisation or measured
+optimization. See `reviews/review-RE-C496.md` and
+`reviews/archive/RE-C496/`.
 
 No game, debugger, input, fixture edits, new capture, product work,
-`/loop` or substantive start. Another strike that reaches `DRAW_BEGIN`
-requires separate operator authorization; it is not scheduled here and
-is not a retry of the C494 session. No user action is required for
+`/loop` or substantive start. A consumer-point LIFE/ENERGY capture
+requires separate operator authorization; it is not scheduled here
+and no second launch is authorized. No user action is required for
 reporting; `UA-C023-ATTACH` stays optional. RL_24, P55 and Diary stay
 parked. Keep mode, STOP, owner and roles unchanged. G3/G4 remain
-PARTIAL; `project_complete:false`. C493 remains a zero-start
+PARTIAL; `project_complete:false`. C495 remains a zero-start
 administrative supersede without reporter.
