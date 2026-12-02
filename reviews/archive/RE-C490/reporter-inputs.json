@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "cycle_id": "RE-C490",
+  "kind": "cycle_result",
+  "closed_cycle": true,
+  "outcome": "partial",
+  "dispatch_only_after": "Default independently verifies and binds the C490 review, verifies the transition, aligns STATE and activates the C491 administrative handoff. Dispatch one C490 reporter with freshly sampled parent-clock recorded_utc; verify and acknowledge it, then remain paused.",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C490/closure.json",
+      "sha256": "71a845af28e42570a687631f036979a015b55796ac3144c3eedf3ebe4319ece6"
+    },
+    {
+      "path": "reviews/review-RE-C490.md",
+      "sha256": "c678dd2a227c6b6bbab3fae7cf766db2ee1b7172ea3d450e0c9e20000909ba74"
+    },
+    {
+      "path": "reviews/archive/RE-C490/task-plan-r1.md",
+      "sha256": "3421c6b6e5d0bfde3687d580261ed0e6fe03f6b441b88ffeeef57086c54b8081"
+    },
+    {
+      "path": "reviews/archive/RE-C490/iteration-reports.md",
+      "sha256": "def9c07dafc42b80fdd9786984b5ed9e964103779fdb21334f62661673e59df2"
+    },
+    {
+      "path": "evidence/product-iteration-2631.json",
+      "sha256": "0badb13926defe07578a47064d0fe40f8b368e15368088b408e7e9662731a075"
+    },
+    {
+      "path": "runs/iteration2631-c490/preflight.json",
+      "sha256": "fee680e1543b490a116cf366b3a71776abd13ef37a49318173ec7c18c721d0be"
+    },
+    {
+      "path": "runs/iteration2631-c490/constants.json",
+      "sha256": "fec39368c0c8ce17be5da7c9920910bb954cc0da668d903505cd15af069fbae8"
+    },
+    {
+      "path": "runs/iteration2631-c490/bound-x86.txt",
+      "sha256": "3398243ebfc3d3fffaa126c1e8795aa5efce9d7b0c936faec882e21369bb9128"
+    },
+    {
+      "path": "runs/iteration2631-c490/live/comparison.json",
+      "sha256": "c1e4a0cdcaac8847d337208e10dc0efca637fc7a8eb3bedf54a4f096b7a96c19"
+    },
+    {
+      "path": "runs/iteration2631-c490/live/cleanup.json",
+      "sha256": "31d04971cbd35d702067c203a926f800dba052bfa3214d9d350a1bd13b534377"
+    }
+  ],
+  "required_report_content": [
+    "C490 final r1/G3 CLOSED PARTIAL at 1/1 during the one-invocation Kotar observation. 2631 was the sole start and canonical partial report. Link the review.",
+    "Standalone x86 preflight delivered 14 ordered points in four slots including DR3 delivery after re-use. Forecasts 9 and 1 matched fixture events; no forecast for the missing-factor early fixture. The pinned binary64 range scale is 1/32767, not C482 prose 1/32768. Fixture results are not native measurements.",
+    "The one pinned disposable slot0 launch attached but timed out (~160 s) without READY or CALL_CALC. No per-condition readiness samples, confirmed slot-load completion or identified reason. Neither hit nor miss was recorded. No selected native invocation, linked operands, event, independent magnitude or comparison.",
+    "Detached while the game was alive; the save hash stayed unchanged and no owned process remained. No second launch, new gameplay, product change, native admission, native/port parity or measured optimization.",
+    "C491 is a paused administrative handoff: both baselines 2631, schema-only N1, zero authorized starts or carry-over, no own reporter. No user action for reporting and no capture authorized. C489 stays a zero-start administrative supersede without reporter; C488 is already reported."
+  ],
+  "results_writer": "re-results-reporter only",
+  "transition_receipt": "reviews/transitions/RE-C490-to-RE-C491.json",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md"
+}

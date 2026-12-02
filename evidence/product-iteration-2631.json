@@ -1,0 +1,48 @@
+{
+  "iteration": 2631,
+  "cycle_id": "RE-C490",
+  "revision": 1,
+  "state_integrity": {"recorded_at_iteration": 2631},
+  "recorded_utc": "2026-12-02T00:19:57.279838+00:00",
+  "outcome": "partial",
+  "derived_from": ["reviews/review-RE-C488.md", "evidence/product-iteration-2630.json", "runs/iteration2631-c490/preflight.json", "runs/iteration2631-c490/live/hits.jsonl"],
+  "artifacts": {
+    "runs/iteration2631-c490/iteration-report.md": "b98daaac68c97e00ece11920473b39d15e5f75114f0d1ece9a4e2df6b9759e26",
+    "runs/iteration2631-c490/preflight.json": "fee680e1543b490a116cf366b3a71776abd13ef37a49318173ec7c18c721d0be",
+    "runs/iteration2631-c490/bound-x86.txt": "3398243ebfc3d3fffaa126c1e8795aa5efce9d7b0c936faec882e21369bb9128",
+    "runs/iteration2631-c490/preflight/20261202T001554.617057Z/full/hits.jsonl": "d8d2becf71d342326ef4fc689c3deec4a1dbfbb3dfefd4f0deea5865fead9977",
+    "runs/iteration2631-c490/preflight/20261202T001554.617057Z/full/expectation.json": "1553e237cfbd6e267301b18d67d7982f69b228ef5059b88f5ee209c943074a32",
+    "runs/iteration2631-c490/live/admission.json": "1293ba33e70f621852cda2d3dd19651ec3b35df41e4db6b6b45a2646ff54d1a3",
+    "runs/iteration2631-c490/live/process.json": "6e376d3061215c2551561d85eb11977103a67f645190a83c94a1f49f4f651d1d",
+    "runs/iteration2631-c490/live/hits.jsonl": "035a0bfc2e47bdbcdadb8fcc9a1862c7ae08b8792ee17f9535de3c3f99c09f6a",
+    "runs/iteration2631-c490/live/output.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration2631-c490/live/expectation.json": "f54fdb9917ceea6c8938cf6d049b6122a4e29b6b5bb1552d14e0e05106df266f",
+    "runs/iteration2631-c490/live/comparison.json": "c1e4a0cdcaac8847d337208e10dc0efca637fc7a8eb3bedf54a4f096b7a96c19",
+    "runs/iteration2631-c490/live/cleanup.json": "31d04971cbd35d702067c203a926f800dba052bfa3214d9d350a1bd13b534377"
+  },
+  "preflight": {
+    "status": "PASS",
+    "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "evidence_scope": "Three standalone x86 test processes, actual observer and pinned arithmetic/ABI slices; fixture stubs only for unrelated helpers. No native gameplay acceptance.",
+    "maximum_simultaneous_slots": 4,
+    "full_path_ordered_pc_hits": 14,
+    "dr3_delivery": "RNG_STEP at 0x1406c0a4 then RAW_RNG_RETURN at 0x14006200, readback DR7=0x45 with L3 set and DR6.B3 on both exact PCs. The full route also delivered ATTACK_GATE and ATTACK_SCALAR on DR3, reaching four enabled slots (DR7=0x55).",
+    "mutation": "Clear L3 on RNG_STEP Arm-after readback -> rejected by ARM readback address/enable/type, not by an adjacent assertion.",
+    "calculation": "Full forecast 9 and flat forecast 1 match their respective test events; early return reports missing FACTOR_RETURN with no numeric forecast. Expectation is written before reading output.jsonl.",
+    "static_rng": "0x1406ec31 resolves CRT data from TlsGetValue([0x1407cd00]); 0x1406c0a4 reads its +0x14 seed. In 0x140061e4, signed high<=low returns low without one LCG step. Range scale loaded at 0x1408d7b8 is the binary64 constant for 1/32767; prior C482 prose 1/32768 is not the decoded operand."
+  },
+  "runtime": {
+    "authorized_launches": 1,
+    "observed_launches": 1,
+    "pid": 10048,
+    "disposable_slot0_sha256_before_and_after": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "ready": false,
+    "selected_invocations": 0,
+    "output_event": null,
+    "expected_magnitude": null,
+    "classification": "No manual-attack-ready signal or calculator entry recorded; not a miss, not an observed hit. Readiness timed out in about 160 s; the game was alive at detach, work save and source save unchanged, no owned game/DXWnd process remained.",
+    "readiness_limit": "The observer recorded successful attach/idle wait, entry-slot readback, and LOAD_SLOT0, but did not log its per-condition world/bitmap/key/actor/LIFE reads or errors. Neither successful loading of slot0 nor the individual cause of not READY is established."
+  },
+  "first_unbound_link": "A selected native CALL_CALC on the same thread, calculator frame, and output buffer. No new native low/high, RNG state or return, factor, pre-add operands or event[3]; no native stage derivation or comparison.",
+  "limits": ["No INT3, game code or data writes by the observer, synthetic input, product change, repeated launch or /loop.", "A readiness diagnostic is the next useful check if separately authorized; do not infer operator actions or propose an automatic retry.", "No new gameplay, native admission, port parity or measured optimization."]
+}

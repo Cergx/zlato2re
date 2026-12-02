@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C490",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "The standalone x86 four-slot sequence and DR3 re-use passed. The one pinned disposable slot0 launch attached but timed out without recorded READY or CALL_CALC. No selected native invocation, event, independent magnitude or comparison; no recorded miss or identified readiness condition. Detached alive; save hash unchanged and no owned processes remained. No new gameplay, product change, native admission, port parity or measured optimization.",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "fixture_preflight_met": true,
+  "independent_magnitude_derived": false,
+  "project_complete": false,
+  "baseline_iteration": 2630,
+  "review_baseline": 2630,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "iteration_range": [
+    2631,
+    2631
+  ],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "carry_over_starts": 0,
+  "cycle_started_iteration_ids": [
+    2631
+  ],
+  "final_interval_iteration_ids": [
+    2631
+  ],
+  "outcomes": {
+    "completed": [],
+    "partial": [
+      2631
+    ],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "canonical_reports": [
+    {
+      "iteration": 2631,
+      "iteration_id": "Iteration2631",
+      "outcome": "partial",
+      "body_sha256": "c59a3c9be8d87cc3a633695ea820fbf9c8ba43562c1af8f620418254887e4910"
+    }
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "review_path": "reviews/review-RE-C490.md",
+  "reporter_inputs_path": "reviews/archive/RE-C490/reporter-inputs.json",
+  "reporter_required": true,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C490/task-plan-r1.md",
+      "sha256": "3421c6b6e5d0bfde3687d580261ed0e6fe03f6b441b88ffeeef57086c54b8081"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C490/iteration-reports.md",
+      "sha256": "def9c07dafc42b80fdd9786984b5ed9e964103779fdb21334f62661673e59df2"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C491",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "paused administrative handoff",
+    "baseline_iteration": 2631,
+    "review_baseline": 2631,
+    "N": 1,
+    "execution_status": "paused",
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "reporter_required": false
+  }
+}
