@@ -1,0 +1,154 @@
+{
+  "iteration": 2651,
+  "cycle_id": "RE-C530",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2651
+  },
+  "recorded_utc": "2026-12-02T22:47:08.837188+00:00",
+  "outcome": "partial",
+  "derived_from": [
+    "AUTONOMOUS_RE_STATE.md",
+    "runs/iteration2651-c530/iteration-report.md"
+  ],
+  "artifacts": {
+    "runs\\iteration2651-c530\\Observe.exe": "eeafbd702c0e44bce1157943859f254245985295285c7d745f611a6fe998d386",
+    "runs\\iteration2651-c530\\preflight.json": "19b60ba93e64379a34185f48962abe89606d6238a0e0a9b3a8986935b5ec9a6c",
+    "runs\\iteration2651-c530\\c530.py": "5cb95b5ad6333e83bf66aebb128fd73b4da23fa0d89c6a676374226de430759f",
+    "runs\\iteration2651-c530\\iteration-report.md": "7269584395b119ba2b867c5f86ad8a298e6a5afec314d073c41ecc0d3979893a",
+    "runs\\iteration2651-c530\\attempt1\\note.json": "6c9c8730653056f031432f790031274623a94c0fbfe9c78f1665bb74f65ba7f2",
+    "runs\\iteration2651-c530\\attempt1\\session.json": "92b75a3261127a030da66e861671ce9b410aee6387c2c997cce0a5eff318d17a",
+    "runs\\iteration2651-c530\\attempt1\\cleanup.json": "42c50436123d4dc5ac1b5be1e22e1aff404616e9d3e7247f3cbd5be0c8a5ae7b",
+    "runs\\iteration2651-c530\\live\\session.json": "27575b580597c3cfec852515f59c457afea155bae6679c0f29734ec747c92175",
+    "runs\\iteration2651-c530\\live\\process.json": "c219c989b9d8e3ba167580edc6be2dd3742517f4ab0030623ef7d16d80efaac5",
+    "runs\\iteration2651-c530\\live\\load-gate.json": "e666cf1823e8a07c2c4b842a307cb22389655cdabb903f0bb72f111e4635039d",
+    "runs\\iteration2651-c530\\live\\hero.json": "63c612bd44d910ccf7d4dd8ea4e12a114947aa7d74a69498305943116ae6512f",
+    "runs\\iteration2651-c530\\live\\scene.json": "6c4dc3a6d92ee26ba8b9feb1eebe6e6127c71c47ff43b300d27aff31c3dd1e7c",
+    "runs\\iteration2651-c530\\live\\equipment-live.json": "f65e64ea9b89496a3330115b133a942c11f947d1a6f28471da37889b845e5fb5",
+    "runs\\iteration2651-c530\\live\\tip-L3.png": "fd9fdd5e64a6861330650237a2ff580bc9cf122cc1b67b1d15e580310d452399",
+    "runs\\iteration2651-c530\\live\\tip-L4.png": "9c17457845aa00ee60e6e2c5ef8971880548951f743f28e2e28939ff4966eb91",
+    "runs\\iteration2651-c530\\live\\tip-R4.png": "8a46ab9f5103d0b06535a6997866d52a8d37f0094d8a22aca4a09b455dafcd43",
+    "runs\\iteration2651-c530\\live\\baseline.json": "883ae5ad93aabea14c97fa3548489541c36a64001955b0513a4786d2abac46b7",
+    "runs\\iteration2651-c530\\live\\need-space.json": "0cd273993aa70c7130e36a9f8fdd88eb59f57eff9a79e61af429df5be03a107d",
+    "runs\\iteration2651-c530\\live\\space-done.txt": "2bff6a43b9cbde9c128723f02cca77c134e80800d56de7d9015370e827d09e4d",
+    "runs\\iteration2651-c530\\live\\space.json": "4171b093bcb2efce15ae0528675c363d05266434836a900bdee2b7a6429c2fad",
+    "runs\\iteration2651-c530\\live\\space-state.json": "30eb851995b2c85dc77c0d9befaf0f615b90c04ebe421fc2327ac6e6577f532d",
+    "runs\\iteration2651-c530\\live\\pre-space.png": "10baab6d6adb40414dd8364314d9250a360cb0e5dac9874e6c29f18bc07bceb0",
+    "runs\\iteration2651-c530\\live\\post-space.png": "3dc4646f0d4f0cbda3582ba8dbd874a38cee6917e86abf6bb244e70db153becd",
+    "runs\\iteration2651-c530\\live\\sign.json": "64e7962be0f8c8add9815627781370be101ef491e093d06e48d751c6cb15c733",
+    "runs\\iteration2651-c530\\live\\sign-verdict.json": "59f820116b9dbf7b707f17c4329a6c83d566958a7d1112c41637a06bb41cb4fd",
+    "runs\\iteration2651-c530\\live\\need-provocation.json": "d988a23d73bac22611eab5a9830f5b577fab433f3850cce9ace99a1648f7515a",
+    "runs\\iteration2651-c530\\live\\scene.png": "85ad7bc318e8819dd0d94a58e3084b5ef07e87c9309b1a71663ad94d32929d6d",
+    "runs\\iteration2651-c530\\live\\provocation-done.txt": "5d3f13bbedb979e38c6f4639dc8b4df08bb76e39ea79f70dac22df9cff297aa7",
+    "runs\\iteration2651-c530\\live\\provocation.json": "1ae652fe00bedba47e52fbb8a0dc5185ce3c3abdd1b9efef708ae1a6ef694482",
+    "runs\\iteration2651-c530\\live\\need-turnpass.json": "74c99c7a4231319bdb51e6940951fd948db37511df9026c77654d9b5b9a8ebed",
+    "runs\\iteration2651-c530\\live\\turnpass-done.txt": "4a23e49fa94d3b3bc5c40c8a2351374a9b32d37d65f58449dc06fede8c277450",
+    "runs\\iteration2651-c530\\live\\turnpass.json": "8be06808a83aed06331a19c75d4d0a0a0bc7f9b780b6cc590f726e2b0210b2ab",
+    "runs\\iteration2651-c530\\live\\scene3.png": "0ebd6c67f653a51223ae2504cf5911b0b0563219fac3b38cbb9cd69c39f436c2",
+    "runs\\iteration2651-c530\\live\\scene4.png": "0c074aef1efd49b25a4c56e0b05db9a69890754c25df43350e32718a9303e64e",
+    "runs\\iteration2651-c530\\live\\observer-end.txt": "3690fe9916ced96bd26454383bb2f58c59df1e1a57814aebaa71f247aa18f51f",
+    "runs\\iteration2651-c530\\live\\cleanup.json": "d4f69858602fed73b917819c35bc0d1a186b15c4415c572b1b71ffa5cbd7451e",
+    "runs\\iteration2651-c530\\phaseb\\ready.json": "2bc1357b75fd2929690f7a3a411333655f84f2fcd2bdcddefa871637b6a439c8",
+    "runs\\iteration2651-c530\\phaseb\\hits.jsonl": "93ae2b7778f92a72147db9b6376d8127b27cba02e844f99a0075aa3dcde1a6b6"
+  },
+  "build": {
+    "exe": "eeafbd702c0e44bce1157943859f254245985295285c7d745f611a6fe998d386",
+    "reused_c528_unchanged": true
+  },
+  "attempt1": {
+    "nonce": "90674de976cceaa8",
+    "refusal": "focus/foreground refused at 40s (operator desktop activity)",
+    "teardown_clean": true,
+    "saves_unchanged": true,
+    "replacement": "operator explicitly authorized one replacement session with hands-off until the Space signal"
+  },
+  "session": {
+    "nonce": "04cf2879fa7a666f",
+    "pid": 18748,
+    "observer_pid": 3144,
+    "game_sessions": 1,
+    "load": "second-row gate passed",
+    "hero": {
+      "key": 1,
+      "life": 80
+    },
+    "companions": [
+      {
+        "key": 2,
+        "name": "Zemfira",
+        "life": 44
+      },
+      {
+        "key": 3,
+        "name": "Ilon",
+        "life": 99
+      }
+    ],
+    "worn": [
+      "\u041f\u043b\u0430\u0442\u0438\u043d\u043e\u0432\u044b\u0439 \u0430\u0440\u0431\u0430\u043b\u0435\u0442 \u0437\u0438\u043c\u044b",
+      "\u0421\u0435\u0440\u0435\u0431\u0440\u044f\u043d\u0430\u044f \u043a\u043e\u043b\u044c\u0447\u0443\u0433\u0430 \u043b\u043e\u0432\u043a\u043e\u0441\u0442\u0438",
+      "\u041e\u0431\u043b\u0435\u0433\u0447\u0435\u043d\u043d\u044b\u0435 \u0437\u043e\u043b\u043e\u0442\u044b\u0435 \u043f\u043e\u043d\u043e\u0436\u0438 \u0438\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442\u0430"
+    ],
+    "live_ready": {
+      "fired": true,
+      "target": 1
+    },
+    "space": {
+      "method": "manual-operator",
+      "pressed": true
+    },
+    "delivery": {
+      "confirmed": true,
+      "via": "hero flags 66->2114 across the press",
+      "vkey_bytes_identical": true
+    },
+    "combat": {
+      "confirmed": true,
+      "via": "combat tint, action-points bar, formation, hero combat bit"
+    },
+    "provocation": {
+      "action": "one manual hero crossbow attack on Ilon",
+      "bolt": "50->49",
+      "ilon_hover": "~80/99",
+      "retaliation": false,
+      "note": "single attack treated as accident"
+    },
+    "turnpass": {
+      "method": "manual Space",
+      "done": true
+    },
+    "combat_end": {
+      "flags": 66,
+      "ilon_final_life": 99,
+      "regen_mechanism": "unknown"
+    },
+    "capture": {
+      "trace_rows": 32,
+      "call_calc": 0,
+      "factor_rows": 0,
+      "return_strike": null,
+      "forecast": null,
+      "verification": null,
+      "note": "no captured calc for outbound friendly-fire attack (missed or off-path, cause unknown); observer terminated by harness after combat end"
+    },
+    "teardown": {
+      "remaining": [],
+      "slot1_unchanged": true,
+      "backup_unchanged": true,
+      "pin": "a52e2e80\u2026",
+      "cleanup_errors": [
+        "watcher terminated"
+      ],
+      "driver_label": "C530_REFUSED solely from the strict not-cleanup final gate after null capture"
+    }
+  },
+  "known": {
+    "null_result_recorded_without_retry": true,
+    "no_product_change": true
+  },
+  "first_unconfirmed_condition": "return_strike_not_provoked",
+  "next": {
+    "state": "close C530 on actual outcome; activate paused C531; one C530 reporter; stay paused; no relaunch/retry/loop",
+    "needs": "hostiles in contact or a proven friendly-fire retaliation route before any further strike work"
+  }
+}

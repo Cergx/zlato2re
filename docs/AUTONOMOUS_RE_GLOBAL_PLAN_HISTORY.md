@@ -1,3 +1,63 @@
+# 2026-12-02 — RE-C530 closed partial; RE-C531 paused administrative handoff
+
+C530 r1/G3 closed `partial` at 1/1, sole iteration/deadline 2651.
+The original disposable launch (`90674de976cceaa8`) focus-refused at
+40 s before slot load. The operator explicitly authorized one
+replacement (`04cf2879fa7a666f`), hands off until the Space signal.
+Two launches, one reached attended observation, one durable start and
+one canonical report. The final plan and REPORTS are archived verbatim.
+
+The replacement confirmed second-row slot1 load, hero 1/LIFE 80,
+Zemfira 2/LIFE 44, Ilon 3/LIFE 99, three worn items and target-1
+live READY on the unchanged C528 observer. One manual Space changed
+flags 66→2114 and showed the combat HUD and formation. The recorded
+Ilon shot (bolts 50→49) and turn-pass yielded no observed retaliation;
+combat ended. The raw trace contains 32 ARM records plus scene and
+READY records, no calculation/factor/return. No inbound invocation,
+equipment-handle/row/term join, forecast or verification. Both launches
+left no owned processes or save changes; the replacement's strict
+teardown label reflects termination of the forecast watcher.
+
+C531 is paused administrative at both baselines 2651, schema-only
+N1, no starts, sessions, carry-over or own reporter. Acknowledge one
+C530 result after activation and stay paused. Before future strike work,
+establish hostiles in contact or a proven friendly-fire retaliation
+route; no relaunch, retry or `/loop`. No new playable/admitted or
+PORT_ONLY behavior, parity or measured optimization. G3/G4 remain
+PARTIAL; RL_24, P55 and Diary stay parked. Review:
+`reviews/review-RE-C530.md`; evidence: `evidence/product-iteration-2651.json`.
+
+# 2026-12-02 — RE-C529 superseded before iteration; RE-C530 bounded attended capture
+
+C529 r1/G3 remained administrative at both baselines 2650, schema-only
+N1. Zero authorized or counted starts, sessions and reports, no range,
+carry-over or own reporter. Final plan and REPORTS archived verbatim.
+C528 reporting is acknowledged; no redispatch. `reviews/review-RE-C529.md`.
+
+C528 established live READY on the exact qualified x86 observer after
+loading slot1 and confirming the managed hero and wear. Hybrid Space
+did not establish game-side delivery or combat; no strike or populated
+row was observed. The unused scripted combat branch was not validated.
+
+Separate authorization (`runs/c529-c530/assignment.md`) opens only
+C530 r1/G3, both baselines 2650, N1, sole iteration/deadline 2651 and at
+most one attended disposable slot1-copy session. Keep the C528 observer
+unchanged and recheck its full hash. Default loads the copy and confirms
+scene, managed hero, worn gear and current-session live READY. A distinct
+signal hands control to the operator for one manual Space. Default
+confirms combat from paired screenshots and agreeing game state before
+suggesting exactly one manual provocation and only if needed one manual
+turn-pass. Accept only the first ordinary inbound strike on the equipped
+hero if attacker, hero target, handle, populated resource row and computed
+term join in one invocation. Missing strike, empty row or unconfirmed
+gate ends the attempt without retry. Verify source save and owned cleanup.
+
+Review 2651 by actual outcome; expected successor paused C531; verify
+and acknowledge one genuine C530 Russian report and stay paused. No
+scripted combat input, INT3, target writes, cheats, product change,
+parity, measured optimization or `/loop`. G3/G4 stay PARTIAL; RL_24, P55
+and Diary stay parked.
+
 # 2026-12-02 — RE-C528 closed partial; RE-C529 paused administrative handoff
 
 C528 r1/G3 closed `partial` at 1/1: 2650 was the sole start and review

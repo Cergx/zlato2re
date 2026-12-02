@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C530-to-RE-C531",
+  "closed_cycle": "RE-C530",
+  "next_cycle": "RE-C531",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2650,
+    "review_baseline": 2650,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "operator_authorized_replacement_sessions": 1,
+    "consumed_game_sessions": 2,
+    "attended_observation_sessions": 1,
+    "started": [2651],
+    "reported": [2651],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "cycle_id": "RE-C530",
+    "agent_id": null,
+    "reporting": null
+  },
+  "authorization_path": "runs/c530-review/assignment.md",
+  "authorization_sha256": "809e08de68161e6a3327e61f9f4688b63124adb763c64981ff32cde54fba9fcb",
+  "preimage_observed_utc": "2026-12-02T22:49:25.958848+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C530/task-plan-r1.md",
+    "reviews/archive/RE-C530/iteration-reports.md"
+  ],
+  "history_preimage_length": 2022056,
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c071cd48f68683c6bdf45b7f7dcf04d3c663821d5328b083ded991e13b642b37",
+    "AUTONOMOUS_RE_REPORTS.md": "8c3f3f93ab79d095f9182c08932c176aea0d52c0d71ad993abbce43a2a955ed5",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "2d73c415691c63963fca1d4c6737c6a9242a0bfb7422360fb0c5bd9072444f5c",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "24dc2b0b3bd3e8ddb9828ea4c6e04dab2829a3e1f460b8668479c6179bfcb18e",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "5f94d19c2033e1d27c87e233ec6377d219247d76e501d6303e93e41060739759"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "aa974e81a7ccf41f99c05b1205b46eea0545674d554aae99f1796a44dbcaddde",
+    "reviews/workflow-status.json": "df3af672539e6a0996be49802be3dc732bdba943b7fe0444eb2ba85a5ed58f1c",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "adabd59fea0bc7304fde5b364f91e22ce0e0bffd75516c6d070593cf7292ffe9",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "evidence/product-iteration-2651.json": "82df6494e961e2cc20769188a7ea9baa83d7a5fc1a532a6a2de21cf0670f26a3"
+  }
+}

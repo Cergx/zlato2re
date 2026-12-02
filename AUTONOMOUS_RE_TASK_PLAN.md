@@ -1,7 +1,7 @@
-<!-- re-plan {"cycle_id":"RE-C529","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2650,"review_baseline":2650,"N":1,"latest_review":"reviews/review-RE-C528.md","execution_status":"paused","authorized_starts":0,"authorized_game_sessions":0,"game_launch_allowed":false,"planned_game_sessions":0,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":false} -->
-# RE-C529 r1/G3 — Paused administrative handoff
+<!-- re-plan {"cycle_id":"RE-C531","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2651,"review_baseline":2651,"N":1,"latest_review":"reviews/review-RE-C530.md","execution_status":"paused","authorized_starts":0,"authorized_game_sessions":0,"game_launch_allowed":false,"planned_game_sessions":0,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":false} -->
+# RE-C531 r1/G3 — Paused administrative handoff
 
-Both baselines 2650; schema-only N1. **Zero authorized or counted starts,
+Both baselines 2651; schema-only N1. **Zero authorized or counted starts,
 zero sessions, no carry-over, substantive target, next iteration, review
 deadline or own reporter.** The schema's `active` value and the helper's
 computed next ID do not authorize a start.
@@ -9,30 +9,30 @@ computed next ID do not authorize a start.
 ## Outcome and acceptance
 
 Default independently verifies and binds the strategist execution, verifies
-`reviews/transitions/RE-C528-to-RE-C529.json`, aligns STATE at 2650 and
-activates this handoff. Dispatch exactly one C528 `re-results-reporter`
-with `reviews/archive/RE-C528/reporter-inputs.json` and a fresh parent-clock
+`reviews/transitions/RE-C530-to-RE-C531.json`, aligns STATE at 2651 and
+activates this handoff. Dispatch exactly one C530 `re-results-reporter`
+with `reviews/archive/RE-C530/reporter-inputs.json` and a fresh parent-clock
 `recorded_utc` in the assignment. Verify the execution and unique complete
-C528 result, acknowledge it and stay paused. A failed gate stays pending;
-no duplicate, prior-cycle redispatch or C529 reporter.
+C530 result, acknowledge it and stay paused. A failed gate stays pending;
+no duplicate, prior-cycle redispatch or C531 reporter.
 
 ## Retained result and future prerequisite
 
-C528 closed **partial** at 1/1; its start and canonical `partial` report are
-preserved verbatim. Five offline READY controls and six synthetic target-1
-factor cases passed on the same x86 observer. The sole session confirmed
-second-row slot1 load, hero key 1/LIFE 80, two companions, three worn items
-and live target-1 READY. One hybrid Space was inserted down/up 1/1 each,
-but game-side delivery and combat were not confirmed. The run stopped at
-`combat_entry_unconfirmed`; no target action, strike, populated row, native
-factor or forecast. Cleanup recorded; slot1 and backup unchanged.
+C530 closed **partial** at 1/1; its start and canonical `partial` report are
+preserved verbatim. The original launch refused at the focus gate; one
+explicitly authorized replacement confirmed slot1, managed hero 1, three
+worn items and live READY, then native combat after one manual Space.
+The recorded Ilon shot and turn-pass produced no observed retaliation.
+No captured inbound invocation, resource row, native factor or forecast.
+Both attempts ended with no remaining owned processes and unchanged
+slot1 and backup. The replacement's driver label reflects the terminated
+forecast watcher, not a save mismatch or failed combat entry.
 
-Any future strike work first requires a **different, proven combat-start
-input method**: observe action-specific game-side delivery and independently
-confirm combat state with corroborating UI. Keep same-session READY and
-factor READY gates; any future capture must join attacker, hero target,
-equipment handle, populated row and term in one invocation. No new session
-is scheduled, and the unexercised C528 strike branch is not accepted.
+Before any future strike work, establish **hostiles in contact or a proven
+friendly-fire retaliation route**. A future capture still needs live READY,
+independent combat corroboration, and a same-call attacker/hero target/
+equipment handle/populated resource row/computed term join. No session is
+scheduled.
 
 ## Boundaries
 

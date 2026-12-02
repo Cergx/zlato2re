@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2650 — C528 closed partial; C529 paused handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2651 — C530 closed partial; C531 paused handoff
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own
@@ -70,13 +70,31 @@ unchanged. No new playable/admitted or PORT_ONLY behavior, product change,
 native/port parity or measured optimization. `reviews/review-RE-C528.md`;
 `evidence/product-iteration-2650.json`.
 
-**RE-C529 r1/G3 paused administrative handoff.** Both baselines 2650,
+**RE-C529 r1/G3 superseded before iteration.** Both baselines 2650,
+schema-only N1, zero starts, sessions and canonical reports, no iteration
+range, carry-over or own reporter. Its final plan and REPORTS are archived
+verbatim. C528 reporting is acknowledged; no redispatch.
+Review: `reviews/review-RE-C529.md`.
+
+**RE-C530 r1/G3 closed partial at 1/1 (2651).** Two launches under the
+sole start: the first focus-refused at 40 s, then one explicitly
+authorized replacement passed second-row slot1 load, hero/wear and live
+READY on the unchanged C528 observer. Manual Space confirmed native
+combat in both UI and game state (hero flags 66→2114). The recorded Ilon
+shot and turn-pass yielded no observed retaliation. No return-strike
+invocation, observed resource row, native factor or forecast. No owned
+processes remained; slot1 and backup were unchanged. The driver's final
+refusal reflects forecast-watcher termination. No new playable/admitted
+or PORT_ONLY behavior, product change, native/port parity or measured
+optimization. G3/G4 stay PARTIAL; RL_24, P55 and Diary stay parked;
+`project_complete:false`. `reviews/review-RE-C530.md`;
+`evidence/product-iteration-2651.json`.
+
+**RE-C531 r1/G3 paused administrative handoff.** Both baselines 2651,
 schema-only N1, zero starts and sessions, no carry-over or own reporter.
-After activation acknowledge exactly one C528 report, then stay paused.
-A different proven combat-start input method, with game-side delivery and
-independently confirmed combat, is the prerequisite to any future strike
-work. No relaunch, retry or `/loop`. G3/G4 stay PARTIAL; RL_24, P55 and
-Diary stay parked; `project_complete:false`.
+After activation, acknowledge one C530 result and stay paused. Before
+any future strike work, establish hostiles in contact or a proven
+friendly-fire retaliation route. No relaunch, retry or `/loop`.
 
 **RE-C514 r1/G3 closed completed at 1/1 (2643), on the planned
 retained-data fallback.** C502/C510 sampled only the empty resource-row
