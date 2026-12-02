@@ -1,3 +1,4414 @@
+# 2026-12-02 — RE-C492 final r1 CLOSED PARTIAL at 1/1; RE-C493 paused handoff
+
+C492 r1/G3 had both baselines 2631, N1 and one authorized, counted
+start: 2632, canonical outcome partial; none failed, interrupted,
+unfinished or unreported. The final plan and reports are archived
+verbatim. No carry-over. C491 remains a separate zero-start
+administrative supersede without reporter.
+
+The eight-case synthetic preflight against the actual observer binary
+passed: full→READY; noworld→first `world` with 14 dependent `skip`s;
+short→`capacity` outcome `short`, 2 bytes; fail→`capacity` outcome
+`fail`, Win32 299, 0 bytes; nobit22/nobit2/nokey/nolife each stop at
+their predicate. 16 rows per pass with arming readback. Fixture
+qualification is not native acceptance.
+
+The one pinned disposable slot0 launch (DXWnd 13228, game 17612,
+`Server.dll` base `0x14000000`) armed 27 threads and ran 959
+readiness passes over 150 s with no calculator entry hit, stopping at
+timeout on first unconfirmed READY condition `bit22`: byte
+`0x0402ef3a` = `0x00`, `bit2` byte also `0x00`,
+`table[22]=table[2]=0`, and the five-value state signature constant,
+so no actor-table transition was observed. Load attempt unconfirmed
+(prompt only, no operator acknowledgement, no attributable runtime
+evidence); scene not confirmed; capture READY false. Main-thread DRs
+cleared with readback; no owned process remained; `slot0.sav` and
+source both `6c838fdb...`. No gameplay, product change, new native
+admission/parity or measured optimization. This run must not be
+repeated unchanged. A separately authorized follow-up would need
+attributable load evidence or an operator-acknowledged load before
+observation; it is not scheduled and no second launch is authorized.
+
+C493 r1/G3 is administrative only; both baselines 2632, schema-only
+N1, zero authorized/counted starts, no substantive target, iteration
+or reporter. Default verifies the transition, activates C493,
+verifies and acknowledges one C492 report, then remains paused. No
+new capture, product work or `/loop`. G3/G4 remain PARTIAL;
+`project_complete:false`. RL_24, P55 and Diary stay parked. Review
+`reviews/review-RE-C492.md`, archives `reviews/archive/RE-C492/`,
+evidence `evidence/product-iteration-2632.json`, transition
+`reviews/transitions/RE-C492-to-RE-C493.json`.
+
+# 2026-12-02 — RE-C491 final r1 superseded before iteration; RE-C492 r1/G3/N1 selected
+
+C491 was the paused administrative handoff for C490 reporting; that
+report is acknowledged (verified `@task` reporter
+`20261202T002746Z-8960a71c`) and not repeated. Both baselines were 2631;
+N1 was schema-only. Zero authorized or counted starts, zero canonical
+reports, no iteration range and no budget transfer. Final plan and
+REPORTS archived verbatim. No C491 reporter; C490 stays closed partial.
+
+C490's single slot0 launch attached but timed out without `READY` or
+`CALL_CALC`; slot-load completion and the failing readiness condition
+are unknown, not a recorded miss. The gate collapses roughly ten
+ordered world/bitmap/key/LIFE checks plus stability into one bit with
+no per-condition samples.
+
+C492 is `bounded runtime observation`, both baselines 2631, N1 and sole
+start and review deadline 2632. Qualify the diagnostic read schedule on
+an isolated test process, then run one pinned disposable slot0 launch
+with manual load only if needed: one attributable row per READY check,
+short vs failed reads distinct, dependent skips marked, stop at the
+first unconfirmed condition with log row and raw observation. No
+attack, input injection, focus actions, INT3, game writes, driver
+change, Procmon requirement, second launch, product work or `/loop`.
+Verify teardown and save SHA-256; close and report, then remain paused.
+No new gameplay, native combat proof, parity or measured optimization.
+G3/G4 remain PARTIAL; `project_complete:false`. RL_24, P55 and Diary
+stay parked. Review `reviews/review-RE-C491.md`, archives
+`reviews/archive/RE-C491/`, transition
+`reviews/transitions/RE-C491-to-RE-C492.json`.
+
+# 2026-12-02 — RE-C490 final r1 CLOSED PARTIAL at 1/1; RE-C491 paused handoff
+
+C490 r1/G3 had both baselines 2630, N1 and one authorized, counted
+start: 2631, canonical outcome partial; none failed, interrupted,
+unfinished or unreported. The final plan and reports are archived
+verbatim. No carry-over. C489 remains a separate zero-start
+administrative supersede without reporter; C488 reporting is acknowledged.
+
+The standalone x86 full fixture delivered 14 ordered points in four
+hardware slots, including DR3 delivery at the RNG step and again at
+the RNG return after re-arm. Full and flat forecasts matched fixture
+events (9 and 1); the early fixture stopped without a forecast at the
+missing factor return. The pinned binary64 operand is `1/32767`, not
+C482's prose `1/32768`. Fixture qualification is not native acceptance.
+
+The one pinned disposable slot0 launch attached and recorded entry
+arming and `LOAD_SLOT0`, then reached its approximately 160 s timeout
+without `READY` or `CALL_CALC`. No per-condition readiness samples:
+slot-load completion and the failing condition are unknown; this is
+not a recorded miss. No selected same-thread/frame/buffer calculator
+invocation, native operands, event, independent magnitude or comparison.
+Detached alive; the save hash was unchanged; no owned process remained.
+No gameplay, product change, new native admission/parity or measured
+optimization. A separately authorized readiness diagnostic is the one
+recommendation, not another unchanged capture or an authorized start.
+
+C491 r1/G3 is administrative only; both baselines 2631, schema-only
+N1, zero authorized/counted starts, no substantive target, iteration
+or reporter. Default verifies the transition, activates C491, verifies
+and acknowledges one C490 report, then remains paused. No new capture,
+product work or `/loop`. G3/G4 remain PARTIAL; `project_complete:false`.
+RL_24, P55 and Diary stay parked. Review `reviews/review-RE-C490.md`,
+archives `reviews/archive/RE-C490/`, evidence
+`evidence/product-iteration-2631.json`, transition
+`reviews/transitions/RE-C490-to-RE-C491.json`.
+
+# 2026-12-02 — RE-C489 final r1 superseded before iteration; RE-C490 r1/G3/N1 selected
+
+C489 was the paused administrative handoff for C488 reporting; that
+report is acknowledged and not repeated. Both baselines were 2630; N1
+was schema-only. Zero authorized or counted starts, zero canonical
+reports, no iteration range and no budget transfer. Final plan and
+REPORTS archived verbatim. No C489 reporter.
+
+Retained Kotar attempt 8 joins calculator output `[22,2,1089,2,0]` to
+LIFE `92→90` and unchanged ENERGY. C488 found the actual range high,
+RNG state/return, multiplier return and final add input absent. The
+observed magnitude 2 is not an independent derivation.
+
+C490 is `runtime observation`, both baselines 2630, N1 and sole start
+and review deadline 2631. An ordered four-slot test-process preflight
+gates one disposable `slot0` run with operator Space and one LMB on
+Kotar. Join the pre-draw endpoints and RNG state, RNG and multiplier
+returns, final add operands and emitted event by thread, frame and
+buffer. Derive expected magnitude before inspecting event[3], or stop
+at the exact missing link. No INT3, game code/data writes, synthetic
+input, turn pass, second launch, product work or `/loop`. No new
+gameplay, native/port parity or measured optimization. G3/G4 remain
+PARTIAL; `project_complete:false`. RL_24, P55 and Diary stay parked.
+Review `reviews/review-RE-C489.md`, archives `reviews/archive/RE-C489/`,
+transition `reviews/transitions/RE-C489-to-RE-C490.json`.
+
+# 2026-12-02 — RE-C488 final r1 CLOSED PARTIAL at 1/1; RE-C489 paused handoff
+
+C488 r1/G3 had both baselines 2629, N1 and one authorized, counted
+start: 2630, canonical outcome partial; none failed, interrupted,
+unfinished or unreported. The final plan and reports are archived
+verbatim. No carry-over. C487 remains a separate zero-start
+administrative record with no reporter.
+
+Retained Kotar attempt 8 joins calculator to consumer on thread 304,
+buffer `0x1af1a8` and target `0x10846fc0`/key 2. Event `[22,2,1089,2,0]`
+produced LIFE `92→90`, ENERGY `782→782`; alive at 5140 ms. The post
+sample confirms stats, not original event bytes. The no-row path's
+`[ebp-0x8e4]` is the magnitude accumulator; `[ebp-0x8e0]` is input
+`param_1[4]` and event[4] is 0. Capture `high=1` was actual low
+`[ebp-0x8dc]`. The static deliverable identifies actual high
+`[ebp-0x8d8]` as the first missing operand: sample both dwords in
+the same calculator frame immediately before `0x140568f3`, with RNG
+state before the draw and return at `0x140568f8`, factor return at
+`0x140569f8`, and `[ebp-0x24]` before `0x14056dbf`. These were not
+acquired; no independent derivation of 2. The retained 26/26 checks
+are static. No gameplay, product change, new admission/parity or
+measured optimization.
+
+C489 r1/G3 is administrative only; both baselines 2630, schema-only
+N1, zero authorized/counted starts, no substantive target, iteration
+or reporter. Default verifies the transition, activates C489, verifies
+and acknowledges one C488 report, then remains paused. G3/G4 remain
+PARTIAL; `project_complete:false`. RL_24, P55 and Diary stay parked.
+Review `reviews/review-RE-C488.md`, archives `reviews/archive/RE-C488/`,
+evidence `evidence/product-iteration-2630.json`, transition
+`reviews/transitions/RE-C488-to-RE-C489.json`.
+
+# 2026-12-02 — RE-C487 final r1 superseded before iteration; RE-C488 r1/G3/N1 selected
+
+C487 was the zero-start reporting handoff for C486. C486 reporting is
+acknowledged and not repeated. C487 kept both baselines at 2629; N1
+was schema-only. Zero authorized or counted starts, zero canonical
+reports, no range and no budget transfer. Final plan and REPORTS
+archived verbatim. No C487 reporter.
+
+Retained Kotar attempt 8 supplies a distinct same-invocation observation:
+thread 304, calculator input `[22,2,64]`, row sentinel `0xffffffff` and
+null resolved row pointer at `PRE_OR`, event `[22,2,1089,2,0]` in the
+same buffer at calculator return and consumer call; target key 2 LIFE
+`92→90`, ENERGY unchanged. This is not C486's earlier five-point hit,
+an independent prediction, or new playable behavior.
+
+C488 r1/G3 is `static analysis`, both baselines 2629, N1 for 2630 and
+review at 2630. Verify the hit join and trace no-row `aux` to the
+event magnitude in the pinned Server DLL; independently derive that
+magnitude or identify the first missing operand/condition and precise
+capture point. No runtime, debugger, input, product work or `/loop`.
+G3/G4 remain PARTIAL; `project_complete:false`.
+Review `reviews/review-RE-C487.md`, archives `reviews/archive/RE-C487/`,
+transition `reviews/transitions/RE-C487-to-RE-C488.json`. Default
+verifies and activates before any substantive start.
+
+# 2026-12-02 — RE-C486 final r1 CLOSED PARTIAL at 1/1; RE-C487 paused handoff
+
+C486 r1/G3 retained both baselines at 2628. Its only authorized start
+and canonical report are 2629 partial; none failed, interrupted,
+unfinished or unreported. The final plan and reports are archived
+verbatim; no extension or unused ceiling starts transfer.
+
+In the retained slot0/L1_3 operator capture, the Client descriptor was
+`[2,2,0,0]` targeting key 2 with sampled `world+0x605c=1`. Event source
+is key 22 (row index 44), not key 1; its `+0x2660` became 2, and target
+2 held `[22,2,1089,5,0]` with LIFE `92→87` and ENERGY 782. The retained
+frame reports 5 damage. The descriptor is not wire bytes. The event
+matches the static direct producer/calculator/consumer layout, but the
+actual action dispatch, calculator call and consumer split branch were
+not traced. `0x441` is compatible with the normal pre-OR `0x40` and
+`|0x401`; its origin, resolved row, RNG/helper inputs and independent
+damage prediction are unbound. The review specifies the minimum keyed
+same-action discriminator; it was not acquired. No gameplay added, new
+native admission, CAPTURED/ADMITTED parity or measured optimization.
+
+C487 r1/G3 is administrative only, with both baselines 2629, schema-only
+N1, zero authorized starts and no reporter of its own. Default verifies
+and binds the C486 strategist result, verifies/activates the handoff,
+verifies and acknowledges one C486 reporter, then remains paused. No new
+start, runtime/input, product work or `/loop`. RL_24, P55 and Diary stay
+parked. G3/G4 remain PARTIAL; `project_complete:false`.
+Review `reviews/review-RE-C486.md`; archives `reviews/archive/RE-C486/`;
+transition `reviews/transitions/RE-C486-to-RE-C487.json`.
+
+# 2026-12-01 — RE-C485 final r1 superseded before iteration; RE-C486 r1/G3/N1 selected
+
+C485 was the zero-start reporting handoff for C484. C484 reporting is
+complete; do not repeat it. Both C485 baselines were 2628, N1 was
+schema-only, and zero starts/reports and no range are preserved. The
+final plan and reports were copied and byte-compared before replacement.
+No budget transfers and the operator explicitly excludes a C485 reporter.
+
+The operator separately authorized C486 r1/G3/N1, both baselines 2628,
+only start 2629. Retained slot0/L1_3 Kotar capture shows sampled Client
+target id 2 in a kind-2 descriptor, sampled nonzero world mode, and
+later key-2 event `[22,2,1089,5,0]` with LIFE `92→87`. Reconcile that
+event with C482/C484, prioritizing the first unbound producer/consumer
+edge and the origin of `0x40`. No wire payload, executed branch, selected
+resource row or calculator invocation is inferred from sample coincidence.
+No slot1/RL_5 data substitution, runtime, input, port change, parity or
+measured optimization. G3/G4 remain PARTIAL; `project_complete:false`.
+
+Default verifies and binds the C485 review and verifies the transition.
+Stock activation would incorrectly queue C485 reporting despite the
+no-reporter disposition; hold 2629 until activation is reconciled and
+live gates are clear. One start only, then ordinary C486 close and reporting,
+then pause. No further work or `/loop`.
+Review `reviews/review-RE-C485.md`; archives `reviews/archive/RE-C485/`;
+transition `reviews/transitions/RE-C485-to-RE-C486.json`.
+
+# 2026-12-01 — RE-C484 final r1 CLOSED PARTIAL at 1/1; RE-C485 paused handoff
+
+C484 r1/G3 consumed its only authorized start, 2628, with one canonical
+partial report. Both baselines were 2627. No failed, interrupted,
+unfinished or unreported starts; the nine unused ceiling starts do not
+transfer. Final plan and reports are archived verbatim.
+
+The retained Client → host → Server selector 2 trace distinguishes
+the host-selected source from the wire target and identifies the
+conditional zero-mode `0x11` interaction queue. The 941 synthetic
+transport is not ordinary admission. Legal target, ordinary action,
+concrete resource/row, calculator branch and resulting LIFE delta
+remain unbound. Retained RL_5 establishes the source, not a legal
+target or nonlethal bound. The proposed discriminator was not run;
+no new gameplay, implementation, native parity or measured optimization.
+PORT_ONLY. G3 and G4 stay PARTIAL; `project_complete:false`.
+
+C485 r1/G3 is reporting-only: both baselines 2628, schema-only N1,
+zero authorized starts and no next iteration. Default binds the
+verified review, verifies/activates, verifies and acknowledges one C484
+report, then remains paused. No user prerequisite, further start or
+`/loop` resumption; RL_24, P55 and Diary stay parked.
+Review `reviews/review-RE-C484.md`; archive `reviews/archive/RE-C484/`;
+transition `reviews/transitions/RE-C484-to-RE-C485.json`.
+
+# 2026-12-01 — RE-C483 final r1 superseded before iteration; RE-C484 r1/G3/N1 selected
+
+C483 was the paused reporting-only handoff for C482. C482 reporting is
+complete; no re-report. C483 retained both baselines at 2627, schema-only
+N1, zero authorized or counted starts, zero reports and no iteration range.
+Its plan and reports are archived verbatim, with no transfer of budget.
+No gameplay, attack execution, implementation, acceptance or measured
+optimization. RL_24, P55 and Diary stay parked.
+
+The operator separately authorized one read-only static combat admission
+trace, RE-C484 r1/G3/N1. Join one ordinary legal target/action through
+Client, host and Server to the concrete action/resource row and calculator
+branch; separate proven static edges, live dependencies and synthetic
+transport. If not joined, state the first ambiguity and minimum one-action
+observation; do not perform it. No runtime, input, product work or
+native/captured/admitted parity. G3 and G4 remain PARTIAL;
+`project_complete:false`.
+
+Default binds the verified C483 review, verifies/activates the successor,
+and acknowledges one verified C483 report before allowed begin2628.
+Review after that one start. No extension or `/loop` resumption.
+Review `reviews/review-RE-C483.md`; archives `reviews/archive/RE-C483/`;
+transition `reviews/transitions/RE-C483-to-RE-C484.json`.
+
+# 2026-12-01 — RE-C482 final r1 CLOSED PARTIAL at 1/2; RE-C483 paused handoff
+
+RE-C482 r1/G3, baseline and review baseline 2626, canonical 2627
+partial; no failed, interrupted, unfinished or unreported starts.
+Early close after the first-unbound-link deliverable, not interval
+exhaustion. The unused interval start and nine unused ceiling starts
+do not transfer. The final plan and reports are archived verbatim.
+
+The retained Client/host/Server request route ends short of ordinary
+attack admission. The same five-dword buffer joins the direct Server
+calculator and guarded LIFE/ENERGY consumer. Normal rounding, scaling,
+floor and conditional stores are documented; the example is an
+assumed immediate setter result, not an observed final actor delta.
+The first missing input is one ordinary target/action selecting its
+actual resource row and branch. No live attack, playable combat,
+product change, native parity or measured optimization. G3 and G4
+remain PARTIAL; `project_complete:false`.
+
+RE-C483 r1/G3 is administrative only: baselines 2627, schema-only N1,
+zero authorized starts, no next iteration. After verified activation,
+complete one verified C482 report and remain paused. No new combat,
+RL_24, P55 or Diary work and no user prerequisite. Review
+`reviews/review-RE-C482.md`; archives `reviews/archive/RE-C482/`;
+transition `reviews/transitions/RE-C482-to-RE-C483.json`.
+
+# 2026-12-01 — RE-C481 final r1 superseded before iteration; RE-C482 r1/G3/N2 selected
+
+RE-C481 was a paused administrative successor for C480 reporting only.
+C480 reporting completed; C481 retained both baselines at 2626, schema-only
+N1, zero authorized and counted starts, zero reports, and no iteration range.
+Its plan and report header were archived verbatim. No budget transfers;
+no gameplay, acceptance or measured optimization. Leave C480's report
+unchanged. RL_24, P55 and Diary stay parked.
+
+The operator separately authorized one read-only combat analysis cycle.
+C482 subsumes only the evidence needed for one candidate ordinary attack:
+retained Client/host/Server admission and queue/cue, authoritative event
+calculation and its exact direct LIFE/post-event consumption. Preserve a
+worked case only if the chain binds; otherwise name the first unbound
+link and a discriminating check. G3 and G4 remain PARTIAL. No product
+change, runtime, input, target hunt, new user prerequisite or native parity.
+Baselines 2626, N2, mandatory review by the second start; no extension
+or substantive successor under this authorization. Pause after closure
+and reporting. `project_complete:false`.
+
+Review `reviews/review-RE-C481.md`; archives `reviews/archive/RE-C481/`;
+transition `reviews/transitions/RE-C481-to-RE-C482.json`. Verify C481
+review and activate, then acknowledge its one closed-cycle report
+before eligible begin2627.
+
+# 2026-12-01 — RE-C480 final r1 CLOSED PARTIAL at 1/10; RE-C481 paused handoff
+
+Cycle/review baseline 2625; final interval 1/1, canonical 2626 partial.
+No failed, interrupted, unfinished or unreported starts. Nine unused
+ceiling starts do not transfer.
+
+The earned paid2 single-player `L10_1` scene starts at `(174,1282)`.
+Its nine transition rows include active `L10_1_T3_GM → tg_exit_GM.scr`,
+not `tg_exit_RL_24.scr`. The latter is bound only in the inspected
+multiplayer source. The shared `trigger_3` has a 596-anchor, 268-step
+diagnostic plan, not a live RL_24 walk. Independently, `RL_24.lvl` exists
+but `RL_24_e_L10_1` is absent from the single-player SEF and present in
+the multiplayer copy at `(11,72) RIGHT`. The active source binding is
+the first unsupported link; live mask reachability was not reached.
+No gameplay, admission, forced placement, downstream travel, Diary/P55
+work, native parity or measured optimization. PORT_ONLY, G4 PARTIAL,
+`project_complete:false`.
+
+Default verifies, activates the paused administrative handoff for one
+C480 report, verifies and acknowledges the report, and remains paused.
+Baselines 2626; N1 is schema-only, zero starts authorized, no next
+iteration. P55 and the Diary trial remain parked. No user prerequisite.
+Review `reviews/review-RE-C480.md`; archives `reviews/archive/RE-C480/`;
+receipt `reviews/transitions/RE-C480-to-RE-C481.json`.
+
+# 2026-12-01 — RE-C479 final r1 superseded before iteration; RE-C480 r1/G4/N1 selected
+
+RE-C479 r1/G3/N3 staged a P55 stock and purchase source audit, conditional
+on a concrete new P55-specific lead. The operator replaced that outcome
+before any RE. Cycle/review baseline 2625; zero starts and reports, no
+iteration ID or range, three unused interval starts that do not transfer.
+The existing person-bound resource preview remains read-only; no P55 audit
+or purchase was attempted and no gameplay changed. P55 stays parked.
+
+Select one PORT_ONLY diagnostic of the first ordinary paid2 `L10_1 →
+RL_24` walking edge. The C478 refusal reached the support gate, not the
+live mask or destination reader. Require the exact active
+`tg_exit_RL_24.scr` binding and source provenance, a reachable strict
+interior point under the live walker's rules and the same package's
+`RL_24 / RL_24_e_L10_1`. Separate the archived multiplayer copy. Retain
+the first unsupported link or implementation readiness; no admission
+change, forced placement, further travel, Diary/P55 or desktop work.
+Baselines 2625, only iteration 2626, review on finish. C478 and the
+broader Diary trial remain closed/parked; G3 and G4 remain PARTIAL.
+No native parity or measured optimization. `project_complete:false`.
+
+Review `reviews/review-RE-C479.md`; archives `reviews/archive/RE-C479/`;
+transition `reviews/transitions/RE-C479-to-RE-C480.json`. C479's genuine
+zero-start closure requires reporting before any C480 start.
+
+# 2026-12-01 — RE-C478 final r1 CLOSED PARTIAL at 1/10; trial ends, RE-C479 staged
+
+Cycle/review baseline 2624; canonical 2625 partial, final interval 1/3.
+No failed, interrupted, unfinished or unreported starts. Early closure
+for material invalidation, not budget exhaustion. Nine unused ceiling
+starts do not transfer. G4 stays PARTIAL; `project_complete:false`.
+
+The exact packaged `l10_1 → RL_24 → RL_40 → L41` chain has one
+edge per leg. `walk_target_supported` rejects all three; one ordinary
+paid2 `--walk` child refused all three travel commands in `l10_1`
+before destination preparation. RL_24 is the first missing ordinary
+admission. The downstream legs were not reached. P262 candidate
+`never_12` nodes451/487 were not executed; no page, writer, request,
+localized Diary row, product edit, native/captured/admitted parity or
+measured optimization. No rerun or seeded state.
+
+The three-cycle trial (2623–2625) ends after C478 reporting; no start
+of a fourth cycle under the trial. C476 lacks ordinary root/child55
+admission; C477 lacks the earned pass or other bound 9045 admission;
+C478 lacks the walking route; the installed Diary root remains a
+separate gate. Park the chain until new concrete admission evidence.
+
+Stage RE-C479 r1/G3/N3 for later resumed work: one P55 generated
+stock/valuation source audit, conditional on a new exact P55 lead.
+C352/C363/C364 and the person-bound 417-row resource preview remain
+unchanged. No generic trade scan or inferred purchase; require the
+actual item-side action before implementing it. World-map dispatch
+remains parked at selection → authored admission. Baselines 2625,
+first eligible 2626, review by 2628 if resumed. No user/desktop
+prerequisite. Review `reviews/review-RE-C478.md`; archives
+`reviews/archive/RE-C478/`; receipt `reviews/transitions/RE-C478-to-RE-C479.json`.
+
+# 2026-12-01 — RE-C477 final r1 CLOSED PARTIAL at 1/10; RE-C478 r1/G4/N3 selected
+
+Cycle/review baseline 2623; canonical 2624 partial, final interval 1/3.
+No failed, interrupted, unfinished or unreported starts. Early closure for
+material invalidation of the exact P253 writer route; nine unused ceiling
+starts do not transfer. G4 remains PARTIAL and `project_complete:false`.
+
+The pinned `scen1` P253 node121 `RS_StageEnable(never,never_11)` follows
+answer2883 on page9023, which needs answer9045. The bound upstream guards
+check the Hero's `QST_1_0_78` pass or `GetAmulet=39` with `FindGertranger=0`.
+Retained ordinary paid2 C388 offers only16085/16087 at16082, with no pass or
+audience. C389/C390 bind the authored P252 stage40/pass writes but did not
+reach their ordinary 14512 predecessor. C477 is a source binding, not a
+new run or disproof of unobserved routes. No new gameplay, implementation,
+Diary row, native/captured/admitted parity or measured optimization. Child
+registration by itself does not admit a Diary root.
+
+Select the distinct L41/P262 `never_12` consequence as trial cycle 3 of 3.
+The paid closure and nodes451/487 identify a candidate, not an earned
+offer. Bind the exact actor, ordinary branch and producer inputs; play an
+emitted action if supported, then prove independently admitted root and
+visible localized child after close. If unoffered or child-only, park
+this Diary chain at the trial boundary. Do not retry P253/P251 or invent
+map dispatch or P55 stock. Baseline/review baseline 2624, next 2625,
+review by 2627. No user/desktop prerequisite; respect STOP/pause.
+Review `reviews/review-RE-C477.md`; archives `reviews/archive/RE-C477/`;
+receipt `reviews/transitions/RE-C477-to-RE-C478.json`.
+
+# 2026-12-01 — RE-C476 final r1 CLOSED PARTIAL at 1/10; RE-C477 r1/G4/N3 selected
+
+Cycle/review baseline 2622, canonical 2623 partial, final interval 1/3.
+No failed, interrupted, unfinished or unreported starts. Early closure for
+material invalidation; nine unused ceiling starts do not transfer. G4 remains
+PARTIAL and `project_complete:false`.
+
+In the bounded packaged-source result, six `.cs` members contain `never_7`.
+P251 node846 enables `never_8`; node851 completes `never_7`. Only P242/P247
+members in `l11_2`/`l11_1_1` have the requisite `never_7` enable, and the
+scanned `StorylineQuestEnable(never)` is on `l43_1`. All are outside the
+retained paid closure. Prior ordinary P251 still retains root48/child56,
+absent child55 and empty Diary. No P251 rerun, product edit, new gameplay,
+native/captured/admitted parity or measured optimization.
+
+Select the distinct P253 `never_11` branch: C388 played the guard's paid2
+placement and two non-writer successors, and the same ordinary packaged
+member contains node121. Reachability of the node and a flagged Diary root
+notification are separate gates; a child-only request must not produce a
+row. If the branch and root are earned, read the exact localized entry after
+ordinary close and verify no duplicate on reopen. C477 baseline/review baseline
+2623, next 2624, review by 2626. L41/P262 remains a separate candidate with
+unbound action and root admission; map dispatch and P55 remain parked.
+Review `reviews/review-RE-C476.md`; archives `reviews/archive/RE-C476/`;
+receipt `reviews/transitions/RE-C476-to-RE-C477.json`.
+
+# 2026-12-01 — RE-C475 final r1 CLOSED PARTIAL at 1/10; RE-C476 r1/G4/N3 selected
+
+Cycle/review baseline 2621. One canonical completed start/report (2622),
+final interval 1/3; no failed, interrupted, unfinished or unreported starts.
+Early review at the achieved playable entry and return. Nine unused ceiling
+starts do not transfer. G1–G6 remain partial; `project_complete:false`.
+
+The ordinary paid2 clean terminal walks `tg_exit_GM.scr`/`trigger_3`
+from `(174,1282)` to `(2766,1906)` in 268 steps and rereads a mask hit.
+Modal view publishes 21 names and 37 separate level pins; walk/save/travel
+refuse. Dismiss retains the scene and Player; a legal step reaches
+`(2778,1906)`. Hero/recipient, paid scalars, requests and input bytes are
+unchanged. A distinct in-process scoped region-reader fault leaves the
+walked endpoint without a modal install; the same command enters once
+with zero further steps. Independent consumed-member digests and the
+active-page refusal observation are absent. Recorded focused test
+1 OK / 4.890s, nearby regressions 4 OK / 27.691s, validator failures 0
+reported by the iteration. PORT_ONLY; no destination dispatch,
+native/captured/physical parity or measured optimization.
+
+Select one earned P251 localized installed Diary row with an explicit
+writer acquisition gate, not full child55 completion. Existing stage-first
+registration leaves Diary empty. No repeated direct-exit census or
+synthesized grant. World-map dispatch remains parked at the unjoined
+selected-name consumer; no P55 or C473 reopen without new evidence.
+Baseline/review baseline 2622, next 2623, review by 2625. Respect pause.
+Review `reviews/review-RE-C475.md`; archives `reviews/archive/RE-C475/`;
+receipt `reviews/transitions/RE-C475-to-RE-C476.json`.
+
+# 2026-12-01 — RE-C474 final r1 CLOSED PARTIAL at 1/10; RE-C475 r1/G4/N3 selected
+
+Cycle and review baseline 2620. One canonical completed start/report (2621),
+final interval 1/3; no failed, interrupted, unfinished or unreported starts.
+Early review at the achieved playable circuit; nine unused ceiling starts
+do not transfer. G1–G6 remain partial; `project_complete:false`.
+
+Ordinary terminal PID 7504 starts from unchanged earned schema32 in L3_2,
+walks trigger_19 and trigger_33 via L3_1 to P333, sees 4648/[4649,4650],
+and chooses 4649 once with one calculated relation record 50331650. It
+then walks trigger_4 after 101 steps and trigger_38 after 138 steps into
+exact return entries and makes the legal page-free L3_2 step to
+`(282,1390)`. Committed `4.0/3.0/0.0`, absent current owner, empty script
+owner ledger and ordered requests, and saved bytes are retained. Four
+handoffs, no point shortcut, Load or Restart. Fault PID 10732 keeps
+`(1902,214)` page-free on the reached refusal, then takes the same
+command with zero steps and one hit/handoff. That fault precedes the
+actual mask reread and uses a new permanent environment hook forbidden
+by the plan; foreign/wrong-case execution and independent consumed
+level/script/mask hashes are absent. Recorded focused test 1 OK / 8.705s,
+nearby regressions 3 OK / 19.153s, evidence validation failures 0.
+PORT_ONLY; no native, physical or captured parity; optimization unmeasured.
+
+Select C475 for a walked `l10_1` `L10_1_T3_GM` entry into and return
+from the destinationless global-map mode in the ordinary paid terminal.
+The packaged hook and pending map action are distinct from `WD_LoadArea`;
+Vega dispatch remains unbound. The P55 resource preview is not an
+authored purchase witness; do not reopen the exhausted scan route.
+Baseline/review baseline 2621, next 2622, review by 2624. No desktop or
+user prerequisite. Respect pause. Review `reviews/review-RE-C474.md`;
+archives `reviews/archive/RE-C474/`; receipt
+`reviews/transitions/RE-C474-to-RE-C475.json`.
+
+# 2026-12-01 — RE-C473 final r1 CLOSED PARTIAL at 1/10; RE-C474 r1/G4/N3 selected
+
+Cycle/review baseline 2619. One canonical partial start/report (2620),
+final interval 1/3. No failed, interrupted, unfinished or unreported
+starts; nine unused ceiling starts do not transfer. The retained path
+does not supply the prerequisite; the differentiated native continuation
+was unavailable under the activity gate. The native route is not refuted.
+
+Native946 observes only the equipment request reply2036 and resulting
+visible text joined to page2037. GetWeapon is zero and Hero has current
+refs 812/1019 and empty equipment in all three samples. Separately C440
+reaches paper notice274 after 2038 with sole 2043 (not chosen) and no live
+owner; C443 has seven decoded calls but no transfer hit in its bounded
+fresh-entry trace. No ordinary post-request paper/GetWeapon2 producer,
+P618 admission/grant or repeat observed; no transfer code or new playable
+behavior. Idle 109.5s <120s, no fresh native run. Retained audit 1 OK in
+0.012s and evidence validation failures 0; optimization unmeasured.
+
+C474 targets the earned schema32 terminal L3 circuit after P333: add the
+two already admitted return legs through real active masks and end
+movable in L3_2 in the same receiver. C467 and C464 bind the scheduled
+calculated edges and exact entries; C471/C472 already supply the held
+terminal prefix. PORT_ONLY, no new schema, desktop or user prerequisite.
+Baseline/review baseline 2620, next 2621, review by 2623; respect pause.
+G1–G6 remain partial. Review `reviews/review-RE-C473.md`; archives
+`reviews/archive/RE-C473/`; receipt
+`reviews/transitions/RE-C473-to-RE-C474.json`.
+
+# 2026-12-01 — RE-C472 final r1 CLOSED PARTIAL at 1/10; RE-C473 r1/G1/N3 selected
+
+Cycle and review baseline 2618. One canonical completed iteration (2619),
+final interval 1/3; early review at the achieved playable outcome. No failed,
+interrupted, unfinished or unreported start. Nine unused ceiling starts do not
+transfer.
+
+One ordinary pipe child resumes the unchanged graphical schema32, takes the
+reverse leg and legal step to L3_1 `(2322,580)`, then walks 142 steps through
+trigger_33 to `(3042,1564)`. It rereads a mask hit, hands off once into the
+exact L3_3 entry, and reaches P333 at `(2010,1318)`. Page4648 exposes
+4649/4650; choice1 closes with last reply4649 and one calculated relation
+record 50331650. The 4.0/3.0/0.0 map, empty owner/script/request populations
+and document bytes are unchanged. Fault child retains reached XY on a
+one-shot pre-reread refusal; exact retry takes no new steps and hands off once.
+The help text and independent consumed resource hashes are missing from the
+full acceptance. Recorded checks: C472 one pass in 7.070 s; C471+C413 pass;
+C467 stopped on activity in the mixed run and retry, not green. PORT_ONLY,
+no native/physical/captured/admitted parity or measured optimization.
+
+C473 prioritizes the P382 equipment-request → Kotar paper → P618 bow/ammo
+ownership chain, a new player outcome rather than another L3 exit. Native945/
+946 stop at the live 2037 boundary before choice2038; use that context for
+the source check instead of repeating C441/C443's fresh Kotar search.
+Baseline/review baseline 2619, next 2620, review by 2622. G1–G6 remain partial.
+No user prerequisite; respect the pause. Review `reviews/review-RE-C472.md`;
+archives `reviews/archive/RE-C472/`; transition
+`reviews/transitions/RE-C472-to-RE-C473.json`.
+
+# 2026-12-01 — RE-C471 final r1 CLOSED PARTIAL at 1/10; RE-C472 r1/G4/N3 selected
+
+Cycle and review baseline 2617. One canonical completed iteration (2618,
+late durable begin disclosed), final interval 1/3; early review at the
+achieved narrow playable outcome. No failed, interrupted, unfinished or
+unreported start. Nine unused ceiling starts do not transfer.
+
+The ordinary foreground-free `--walk --resume-checkpoint` child resumes
+the unchanged graphical schema32 file, page-free in L3_2 at `(1254,826)`.
+The 145-step `exit-go` reaches trigger_19 at `(78,1390)`, rereads the mask,
+hands off once to the exact L3_1 entry and steps to `(2322,580)`. The three
+committed values `4.0/3.0/0.0` and file bytes stay intact. The reached
+one-shot pre-reread refusal retains its position; same-command retry
+hands off once with zero additional steps. Non-walk launch refuses.
+A moved-first held Load names the wrong member digest and retains the
+position; valid Load succeeds from a different path, leaving planned
+same-path recovery unproved. Recorded checks C471 `1 OK8.793s`,
+C413+C467 `2 OK33.236s`; evidence failures 0. No native, physical,
+captured/admitted parity or measured optimization. G1–G6 remain partial.
+
+C472 continues the same resumed terminal through the live L3_1→L3_3
+exit to proximity-opened P333's authored repeat. Baseline/review baseline
+2618, next 2619, review by 2621. No user prerequisite; respect the pause.
+Review `reviews/review-RE-C471.md`; archives `reviews/archive/RE-C471/`;
+transition `reviews/transitions/RE-C471-to-RE-C472.json`.
+
+# 2026-12-01 — RE-C470 final r1 CLOSED PARTIAL at 2/10; RE-C471 r1/G4/N3 selected
+
+Cycle and review baseline 2615. Canonical 2616 partial and 2617 completed,
+final interval 2/3; early review at the achieved narrow playable outcome.
+No failed, interrupted, unfinished or unreported starts. Eight unused
+ceiling starts do not transfer.
+
+One rendered 4456 closed P344 in L3_2. Open-page Save refused without
+a file; ordinary closed Save wrote 689-byte schema32 at `(1254,826)`,
+entry `L3_2_e_L3_1(24,154,7)`, pinned P344 member, exact committed
+`4.0/3.0/0.0` and no pending reentry inputs. Fresh graphical argv reader
+initially restored the page-free boundary. The held bad-map refusal and
+valid same-control Load preceded reverse Approach to `L3_1_e_L3_2`
+at `(2334,580)` and Step to `(2322,580)`, with no dialogue and unchanged
+map/file. Late GUI rollback omits prior reentry context. The travel
+proof follows a further valid Load, and neither the exact opening
+control nor action-level desktop gates are established. Retained
+checks `3 OK183.347s` plus legacy `3 OK40.009s`; PORT_ONLY generated
+widget events, not physical/native/captured/admitted parity.
+Optimization unmeasured; project and G1–G6 remain partial.
+
+C471 makes the earned graphical save playable in the existing foreground-free
+terminal and adds exact active-mask `exit-go` for the reverse L3_2→L3_1
+edge. Reuse the shared installer and planner; no new writer/schema or
+gated writer rerun. Baseline/review baseline 2617, next 2618, review by
+2620. No user prerequisite; operator pause forbids a successor start.
+Review `reviews/review-RE-C470.md`; archives `reviews/archive/RE-C470/`;
+transition `reviews/transitions/RE-C470-to-RE-C471.json`.
+
+# 2026-12-01 — RE-C469 final r1 CLOSED PARTIAL at 1/10; RE-C470 r1/G5/N3 selected
+
+Cycle and review baseline 2614. Canonical 2615 completed, final interval
+1/3; early review because the narrow durable playable result was reached.
+No failed, interrupted, unfinished or unreported starts. Nine unused
+ceiling starts do not transfer.
+
+Ordinary closed L3_3 P333 Save wrote schema31 containing the composed
+map and armed exact P344 tuple. A separate graphical reader entered at
+`L3_3_e_L3_1`, Player `(2010,1318)`, with that map and context; held
+malformed actor refused by name, schema30 cleared context and valid
+schema31 restored it. In that child, P333 4649 and the scheduled
+L3_3→L3_1→L3_2 return led to P344 4714/[4456]. One rendered 4456 closed
+at `podstrekatel_povtor=4.0`, preserving `shantazhist_povtor=3.0`,
+`result=0.0` and the input file digest. The serialized identity does
+not bind the live receiver or the member digest; late Load/frame
+rollback, the exhaustion boundary and the complete route join were
+not accepted. The offer already reports the context unarmed and the
+driver cannot distinguish Go from fallback Open. Recorded writer
+`1 OK234.830s`, codec/fresh/held `2 OK164.958s`, legacy `2 OK40.277s`.
+PORT_ONLY production widgets, not physical/native/captured/admitted
+parity. Optimization unmeasured; project and G5 remain partial.
+
+C470 targets ordinary Save at the **completed** L3_2 boundary and
+fresh onward travel to movable L3_1. This is not a cycle to improve
+the C469 artifact. Baseline/review baseline 2615; next 2616, review
+by 2618. No user prerequisite. Review `reviews/review-RE-C469.md`;
+archives `reviews/archive/RE-C469/`; transition
+`reviews/transitions/RE-C469-to-RE-C470.json`.
+
+# 2026-12-01 — RE-C468 final r2 CLOSED PARTIAL at 2/10; RE-C469 r1/G5/N3 selected
+
+Cycle baseline 2612; final review baseline 2613. Canonical 2613 partial and
+2614 completed are preserved; 2614's durable start was late and disclosed.
+Final interval 1/2, early review because the page-free premise was
+contradicted, not budget exhaustion. No failed, interrupted, unfinished or
+unreported starts. Eight unused ceiling starts do not transfer.
+
+Session-local context comes from the actual P344 16871/2803 close and
+arms on L3_2 departure. The recorded joined Journey includes the P333
+4648/4649 continuation, scheduled L3_3 departure and T38 return. The
+second P344 encounter offers 4714/[4456]; selecting 4456 closes with
+`podstrekatel_povtor=4.0`, P333 `3.0`, `result=0.0` and `last_reply=4456`.
+No second 2803 is reported. The retained regression does not uniquely
+identify which button opened the second encounter or enforce the full
+action/delta join. The level/scalar guard does not exclude other L3_2
+speakers, and reached frame rollback with context preservation is
+unaccepted. PORT_ONLY, not physical/native parity, applied tribe
+relation or checkpoint persistence. Recorded C464+C467 tests
+`2 OK252.946s`; optimization unmeasured.
+
+C469 targets one different gameplay capability: restoring an already
+earned pending continuation from ordinary closed L3_3 Journey Save in
+a fresh process and playing it after the existing return. Baseline/review
+baseline 2614; next 2615, review by 2617. No user action required. Review
+`reviews/review-RE-C468.md`; closure/reporter inputs
+`reviews/archive/RE-C468/`; transition
+`reviews/transitions/RE-C468-to-RE-C469.json`.
+
+# 2026-12-01 — RE-C468 r1 → r2/G1/N2; same cycle, 1/10 preserved
+
+Canonical 2613 `partial` is preserved verbatim (r1 interval 1/3;
+none failed, interrupted, unfinished or unreported). Cycle baseline
+2612, review baseline 2613, next 2614, review by 2615. No closure,
+report reset, reporter, or extra starts beyond the original window.
+
+In the reverted experiment P344's exact reply context was captured
+and armed, but final Journey Open passed no override, reopened
+16871/[2803], and did not commit `4.0`. Prior-cycle C464/C467 repairs
+alone are retained. R2 replaces the failed UI-state method with a
+focused trace through walking Open/Go arrival → `walk_open` → speaker
+selection → evaluation, then through the separate no-page selection
+and frame publication boundary. The original source-backed, page-free
+`3.0→4.0` commit on one live round trip remains the acceptance target.
+PORT_ONLY, optimization unmeasured. Review `reviews/review-RE-C468-r1.md`;
+revision receipt `reviews/transitions/RE-C468-r1-to-r2.json`.
+
+# 2026-12-01 — RE-C467 final r1 CLOSED PARTIAL at 1/10; RE-C468 r1/G1/N3 selected
+
+Cycle/review baseline 2611. Canonical 2612 `completed` remains preserved.
+Early review at the reached playable departure, final interval 1/3, not
+N exhaustion. No other, unfinished or unreported starts; nine unused
+ceiling starts do not transfer.
+
+A fresh production Journey resumes the exact schema30 input at
+`(2010,1318)`, opens P333 page4648 and closes via reply4649. Exact local
+`l3_3/tg_exit_L3_1.scr → L3_1` now requires scheduled Approach. Take
+refuses; an injected arrival-reader exception stops at `(1902,214)` in
+L3_3. Same Approach after restoration reaches `L3_1_e_L3_3(246,179,2)`
+at `(2958,1615)`; Step moves the new Player to `(2946,1615)`. Exact P344
+3.0, P333 3.0 and result 0.0 survive observed boundaries. The document
+stays unchanged from after open through Step and matches the prior pin.
+Recorded C467 1 OK27.090s; C463+C464 2 OK85.485s. Optimization unmeasured.
+
+The live ordered reply/close-effect and complete population, install,
+refusal and per-action gate joins are unaccepted. Mocked-mainloop production
+widgets only; no physical/native/captured/admitted parity, applied tribe
+relation or exit census. Do not rerun the fixed-path C467 driver unchanged.
+
+C468 earns actor-local P344 reply context before travel and consumes it
+through the actual Journey's no-page repeat close `3.0→4.0` on returning.
+Reuse existing exact edges and combine the C400 read evidence with the
+real writer; no new schema or user action. Baseline/review baseline 2612,
+first 2613, review by 2615. Review `reviews/review-RE-C467.md`; archives and
+reporter inputs `reviews/archive/RE-C467/`; transition
+`reviews/transitions/RE-C467-to-RE-C468.json`.
+
+# 2026-12-01 — RE-C466 final r2 CLOSED PARTIAL at 2/10; RE-C467 r1/G4/N3 selected
+
+Cycle baseline 2609, final review baseline 2610. Canonical 2610 partial and
+2611 completed are preserved. Final interval 1/2: early close at the reached
+narrow playable outcome, not exhausted N. No failed, interrupted, unfinished
+or unreported starts; eight unused ceiling starts do not transfer.
+
+Ordinary Journey Save after the authored P344 round trip and first P333
+close writes schema30 with exact P344 3.0, P333 3.0 and result 0.0. A fresh
+Journey resumes the exact bytes page-free at (2010,1318), opens
+4648/[4649,4650], closes via 4649 and retains one structured `0x03000002`
+relation record and the exact map, without changing the document. The
+schema28 two-key fresh continuation still works. Recorded C464 1 OK75.266s,
+C463+C462 2 OK78.392s; check times are not performance measurements.
+
+Schema30 uses the same profile string; the P333 resource member is unpinned.
+Composed changed-XY held Load and full live writer/file/reader joins remain
+unproved. The P344-only deletion fixture hits a named source predicate,
+but the recorded negative launcher artifact shows IndexError, not the
+named refusal or verified pre-install outcome. PORT_ONLY; no physical,
+native/captured/admitted parity or applied/persisted world relation.
+
+C467 advances a new playable transition out of restored L3_3. Bind a
+single local packaged exit first, then use scheduled live-mask Approach
+and install a movable destination Player with both scalars after 4649.
+Baseline/review baseline 2611, first 2612, review by 2614. No new schema
+or user action. Review `reviews/review-RE-C466.md`; archives and reporter
+inputs `reviews/archive/RE-C466/`; transition
+`reviews/transitions/RE-C466-to-RE-C467.json`.
+
+# 2026-12-01 — RE-C466 r1 reviewed PARTIAL; same cycle r2/G5/N2
+
+Ordinary Journey Save at the composed first P333 close refused the schema28
+committed-state predicate and produced no file. The iteration reports live
+`podstrekatel_povtor=3.0`, `shantazhist_povtor=3.0`, `result=0.0` and walker
+`(2010,1318)` at the reached L3_3 P333 admission. The retained regression
+checks the refusal substring and file absence; the full identity/map
+is the iteration record, not an independent test snapshot. No composed
+writer or fresh resume. PORT_ONLY; no native parity or measured optimization.
+
+`extend_budget` keeps cycle baseline 2609 and start/report 2610 (`partial`,
+1/10); review baseline 2610, next 2611, review by 2612. Earn strict schema30
+through ordinary Save and consume the same bytes in a distinct Journey via
+P333 4648/4649. Schema28 stays strict; schema29 is Commander's post-7651
+profile. No closure, reset or reporting. Review `reviews/review-RE-C466-r1.md`;
+preimage and superseded revision under `reviews/transitions/` and
+`reviews/archive/RE-C466/`.
+
+# 2026-12-01 — RE-C465 final r2 CLOSED PARTIAL at 2/10; RE-C466 r1/G5/N3 selected
+
+Baseline 2607, final review baseline 2608. Canonical 2608 partial and
+2609 completed stay unchanged. Last interval 1/2; early closure at the
+reached gameplay outcome, not exhausted N. No failed, interrupted,
+unfinished or unreported start and no transfer of the eight unused starts.
+
+The three walking Take shortcuts are refused. One fresh Journey
+takes scheduled T38, earns `podstrekatel_povtor=3.0` at P344
+16871/[2803], retains the source at the reverse arrival-read refusal
+and uses the same Approach to return to a movable L3_1 Player. The
+existing onward Approach reaches L3_3 and P333 in the same panel.
+First close keeps both earned scalars at `3.0`; reopening page4648
+and invoking the first rendered reply closes with relation-effect
+presence and P344 `3.0` still carried. Recorded extended C464
+1 OK75.341s and C463+C462 regressions 2 OK79.352s.
+
+Exact final reply/effect cardinality, complete carried-state joins,
+onward arrival/install and per-action gate trace were not established.
+PORT_ONLY programmatic production widgets; no physical/native or
+captured/admitted parity, applied native relations, measured
+optimization, project completion or user action.
+
+C466 selects a different behavior: ordinary Save at the combined first
+close and fresh resume of the earned bytes to continue 4648/4649.
+P333-only schema28 v1 has an exact two-key committed contract; keep it
+strict and separately support the earned additional P344 scalar.
+Baseline/review baseline 2609; next 2610, review by 2612. G4/G5 remain
+partial. Review `reviews/review-RE-C465.md`, closure and reporter inputs
+under `reviews/archive/RE-C465/`, transition
+`reviews/transitions/RE-C465-to-RE-C466.json`.
+
+# 2026-12-01 — RE-C465 r1 reviewed PARTIAL; same cycle r2/G4/N2
+
+Canonical start/report 2608 partial is retained at 1/10. Cycle baseline
+2607, review baseline 2608, next 2609, review by 2610. No failed,
+interrupted, unfinished or unreported starts. The revised interval uses
+the remaining two starts of the original window; no cycle close,
+accounting reset or reporter.
+
+Reverse Take now refuses in favor of Approach. The C464 regression
+exercises the corrected control, reverse arrival-mask fault and retry,
+and observes earned `podstrekatel_povtor=3.0` after return and a Step.
+Recorded 1 OK39.734s; this is not a measured bottleneck. P333 is in L3_3,
+not the returned L3_1 selector; r1 already required the existing onward
+Approach. Its returned-Player reachability and composed P333 continuation
+were not attempted in the recorded run. R2 attempts that exact leg and
+one joined production Journey through the first P333 close and 4648/4649,
+without a fixture or a new edge. PORT_ONLY; no physical, native,
+captured or admitted parity, or user action.
+
+Review `reviews/review-RE-C465-r1.md`; archived r1 and pre-edit reports
+`reviews/archive/RE-C465/`; revision receipt
+`reviews/transitions/RE-C465-r1-to-r2.json`. Default verifies the bridge
+and applies `revise` after STATE alignment.
+
+# 2026-11-30 — RE-C464 final r1 CLOSED PARTIAL at 1/10; RE-C465 r1/G4/N3 selected
+
+Baseline and review baseline 2606. Canonical start/report 2607 completed;
+no failed, interrupted, unfinished or unreported starts. Final interval
+1/3; early close at the scheduled round-trip milestone, not N
+exhaustion. Nine unused ceiling starts do not transfer.
+
+Fresh production Journey Take refuses outbound T38. Scheduled Approach
+installs exact L3_2 entry `(24,154,7)`; P344 selector/Go yields
+16871/[2803], and the rendered reply closes with
+`podstrekatel_povtor=3.0`. Reverse Approach refuses an injected arrival
+mask-read error without leaving L3_2 or losing `3.0`; same-control retry
+installs exact L3_1 entry `(194,64,3)` with `3.0` and a legal Step
+changes XY. Recorded C464 1 OK39.860s; C464+C463+C462 3 OK121.321s.
+
+The reverse Take control still falls through to representative-point
+travel. No complete action/state/resource trace or per-action gate
+proof is retained. PORT_ONLY; no physical inputs, native/captured/admitted
+parity, measured optimization, project completion or user action.
+
+C465 (baseline/review baseline 2607; next2608, review by2610) protects
+the reverse edge as a prerequisite, then walks the actual returned
+L3_1 Player through the existing L3_3 mask to P333's first close and
+the authored 4648/4649 relation close. Same panel, both earned scalars;
+no fixture or schema expansion.
+
+Review `reviews/review-RE-C464.md`; archive `reviews/archive/RE-C464/`;
+transition `reviews/transitions/RE-C464-to-RE-C465.json`. Default verifies,
+aligns STATE, activates and completes C464 reporting before begin2608.
+
+# 2026-11-30 — RE-C463 final r1 CLOSED PARTIAL at 2/10; RE-C464 r1/G4/N3 selected
+
+Baseline/review baseline 2604; canonical 2605 partial and 2606 completed.
+2606's late reconciled begin is preserved verbatim; no unfinished or
+unreported starts. Final interval 2/3; early close at the fresh-producer
+and child consumer milestone, not N exhaustion. Eight unused starts do
+not transfer.
+
+Fresh L3_1 Journey Take refuses the exact L3_3 row and directs to Approach.
+That path reaches the P333 close and earns strict schema28 from the live
+walker `(2010,1318)`; open-page Save refuses and held Load restores after
+a legal Step. The separate child resumes the exact document page-free,
+opens 4648 and closes via rendered 4649 with one retained tribe-relation
+record, the exact committed map and unchanged bytes. Recorded focused
+1 OK39.670s and 1 OK8.478s; not rerun by reviewer.
+
+The fresh producer does not record intermediate page544 or emitted
+10721/10725; the child relation check is presence rather than a count,
+and complete live population and process/resource joins are absent.
+PORT_ONLY; no physical input evidence, native/captured/admitted parity,
+measured optimization, whole-project completion or user action.
+
+C464 (baseline/review baseline 2606; next2607, review by2609) adds a
+distinct walked round trip: T38→L3_2, P344 close via 2803, exact L3_1 return
+with `podstrekatel_povtor=3.0`, same Journey. First bind both actual
+reachability predicates; no representative-point fallback or P333 proof retry.
+
+Review `reviews/review-RE-C463.md`; archive `reviews/archive/RE-C463/`;
+transition `reviews/transitions/RE-C463-to-RE-C464.json`. Default verifies,
+aligns STATE, activates and completes C463 reporting before begin2607.
+
+# 2026-11-30 — RE-C462 final r1 CLOSED PARTIAL at 2/10; RE-C463 r1/G5/N3 selected
+
+Baseline and review baseline 2602. Canonical 2603 partial (late begin
+reconciled after refused finish) and 2604 completed; no unfinished or
+unreported starts. Final interval 2/3. Early review at the reached
+scheduled travel + first authored close milestone, not N exhaustion.
+Eight unused ceiling starts do not transfer.
+
+Fresh L3_1 launcher uses the existing L3_1 source and walker `(2208,576)`;
+the absent HUD layer no longer aborts the gated panel's test hooks.
+Exact `tg_exit_L3_3.scr` Approach plans against active mask anchors,
+refuses a faulted arrival read at the reached source, and same-Approach
+retry installs `L3_3_e_L3_1(157,38,5)` at `(1890,346)`. P333 selection,
+Go and reply widgets play 1283→544→close; committed
+`shantazhist_povtor=3.0/result=0.0`. Recorded focused 1 OK37.508s and
+C462+C460+C461 4 OK47.555s; not rerun by reviewer.
+
+Walking `Take selected exit` still uses row coordinates instead of live
+arrival. Exact reply keys/cardinality and complete state/resource/action
+joins are unaccepted. PORT_ONLY; no physical input, native/captured/admitted
+parity or measured optimization. Project incomplete, no user action.
+
+C463 (baseline/review baseline 2604; next 2605, review by 2607) targets
+fresh earned schema28 persistence. Close the exact-edge Take bypass so the
+producer walks, save the actual closed P333 state via the strict writer,
+then restore/continue from the same bytes through held and fresh Journey.
+No seeded checkpoint, schema expansion or repeat of the C462 full proof tail.
+
+Review `reviews/review-RE-C462.md`; archive `reviews/archive/RE-C462/`;
+transition `reviews/transitions/RE-C462-to-RE-C463.json`. Default verifies,
+aligns STATE, activates and completes C462 reporting before begin2605.
+
+# 2026-11-30 — RE-C461 final r1 CLOSED PARTIAL at 1/10; RE-C462 r1/G4/N3 selected
+
+Baseline and review baseline 2601. Canonical start/report 2602 completed;
+one of three interval starts, no failed, interrupted, unfinished or
+unreported work. The begin was reconciled late at 18:16:30Z after finish
+refused a missing start. The archived report stays verbatim; nine unused
+ceiling starts do not transfer. Live entry was `execute`, no pending review
+or reporting. Early closure at a reached repair and retained reply consumer,
+not N exhaustion.
+
+Before repair, replies in the actual 640×480 Journey Toplevel were unmapped
+1×1 and controls were below the client. Weighted grid and a vertically
+scrollable body retain the existing controls. The programmatic Tk check
+normal-selects Commander, opens 7644 `[7645,7646]`, resizes the actual panel,
+scrolls to the controls and hits both reply centres. The first rendered
+reply is invoked once; page/reply widgets retire, only committed L12 1→2
+changes, document digest stays equal, and Go maps after resize back.
+Recorded checks: C461 1 OK5.521s; C460 2 OK4.109s; C365 1 OK28.321s.
+
+Full containment/text readability, constrained actions/other controls,
+marker hit continuity, independent owner/request/ledger/walker snapshots
+and a retained post-repair geometry artifact are unaccepted. PORT_ONLY,
+mocked mainloop/programmatic actions, no physical click, native/captured/
+admitted parity, new game rule or measured optimization. Prior physical
+driver and checkpoint-proof tails stay parked.
+
+C462 (baseline/review baseline 2602; next 2603, review by 2605) targets
+an actual scheduled L3_1 → L3_3 exit from the fresh calculated Journey
+and the first authored P333 close in that panel. Reuse C413's ordinary
+source and exact packaged entry; no pre-completed schema28, representative
+point bypass, stateless viewer unification or new save model. No user action.
+
+Review `reviews/review-RE-C461.md`; archive `reviews/archive/RE-C461/`;
+transition `reviews/transitions/RE-C461-to-RE-C462.json`. Default verifies,
+aligns STATE, activates and completes C461 reporting before begin2603.
+
+# 2026-11-30 — RE-C460 final r1 CLOSED PARTIAL at 3/10; RE-C461 r1/G6/N3 selected
+
+Baseline and review baseline 2598. Canonical starts/reports 2599 and 2600
+partial, 2601 completed; none failed, interrupted, unfinished or unreported.
+Final interval 3/3; seven unused ceiling starts do not transfer.
+
+Production speaker frame mapped. Real-mainloop PID22208 delivered Win32
+input to the mapped Commander selector, Go and Dismiss. Model 7644 offered
+7645/7646; Dismiss returned page-free with zero choose calls. Owner,
+committed flags, ordered requests, sole P543 MON_1_0_1=5, walker2454,1186
+and last_reply7637 conserved. Already in range; no traversed route.
+19 delivery batches, zero counted refusals. Focused C365 held Load/retry
+recorded 1 OK28.022s; broad Tk suite timed out. No gameplay-rule change,
+native/captured/admitted parity or measured optimization.
+
+Strict acceptance unmet: `640x480` changes the launcher, not Journey;
+commander.png does not show settled page/replies; direct guard and
+post-latch `mark_input` probes do not exercise effect ingress. Foreign
+PID is not an owner-record mismatch. No live input classification/health
+proof; input tick resampled after delivery and focus forced on handoff.
+Do not rerun the driver unchanged. C459 proof tails stay parked.
+
+C461 (baseline/review baseline2601; next2602, review by2604) targets a
+usable actual Journey Toplevel at normal and constrained client sizes
+with a real 7645 widget action from C448's earned schema29, not C460's
+physical no-reply trace. No physical effect or capture run, new schema,
+admission change, or user action.
+
+Review `reviews/review-RE-C460.md`; archive `reviews/archive/RE-C460/`;
+transition `reviews/transitions/RE-C460-to-RE-C461.json`. Default verifies,
+aligns STATE, activates and completes C460 reporting before begin2602.
+
+# 2026-11-30 — RE-C459 final r5 CLOSED PARTIAL at 6/10; RE-C460 r1/G6/N3 selected
+
+Baseline 2592, final review baseline 2597 and interval 2598 (1/1). Canonical
+starts/reports2593 completed, 2594–2598 partial; no failed, interrupted,
+unfinished or unreported IDs. Preserve all four revision archives and 2597's
+late start disclosure. Four unused ceiling starts do not transfer.
+
+Physical PID 8664 used real Win32 input with manual Tk pumping. Held Inventory,
+exact Entry paths, wrong-terminal refusal, valid retry and exact Save As are
+observed; the 4398-byte file matches the source and fresh copy. Initial rows
+and equal session snapshots do not prove complete held view. CLI has
+admission and inspect, no onward Commander; fresh programmatic Tk has exact
+inventory and 7644/7645/7646, zero choose calls. No physical Commander,
+Dismiss, post-Dismiss writer, or full gate/effect/prelaunch qualification.
+The production speaker-controls frame never maps, not an observed codec or
+inventory-overlay failure. No new gameplay, native/captured parity or
+measured optimization; user assistance not required.
+
+C460 (baseline/review baseline2598; next2599, review by2601) is the product
+visibility repair for the existing Journey speaker row and ordinary
+Commander interaction. C459's compound checkpoint-proof tail stays parked.
+Review `reviews/review-RE-C459.md`; archive `reviews/archive/RE-C459/`;
+transition `reviews/transitions/RE-C459-to-RE-C460.json`. Default verifies,
+aligns STATE, activates and completes C459 reporting before begin2599.
+
+# 2026-11-30 — RE-C459 r4 reviewed PARTIAL at 5/10; same-cycle r5/G5/N1
+
+`revise_approach`; baseline 2592, review baseline 2597; next and review by
+2598. Preserve 2593 completed and 2594–2597 partial; no failed, interrupted,
+unfinished or unreported IDs. The 2597 start was reconciled late and kept
+verbatim. R4 used 1/2; the early trigger is material safety invalidation:
+preflight-only STOP/session checks, unguarded Inventory return focus and
+a non-latching gate-only probe before later real delivery. Five ceiling
+starts remain, one authorized. No cycle close, REPORTS reset or reporter.
+
+R2597 records physical exact Entry/bad-terminal refusal/valid retry and
+4398-byte identical Save As without closing Inventory. Initial rows and
+session snapshots do not prove the full held view. CLI emitted matching
+inspect/inventory/owners, not item detail or reopen; fresh programmatic
+production Tk observed exact inventory and Commander7644/no-regrant.
+No physical Commander or Dismiss, new gameplay, native/captured parity,
+or measured optimization.
+
+R5 qualifies the actual effect gate and, only if admitted, uses the real
+Tk event loop for held Load, Commander7644/Dismiss and deterministic Save
+with distinct readers. No new schema or user gate.
+
+Review: `reviews/review-RE-C459-r4.md`.
+Disposition: `reviews/archive/RE-C459/revision-r4-to-r5.json`.
+Receipt: `reviews/transitions/RE-C459-r4-to-r5.json`.
+
+# 2026-11-30 — RE-C459 r3 reviewed PARTIAL at 4/10; same-cycle r4/G5/N2
+
+`revise_approach`; baseline 2592, review baseline 2596, next 2597, review
+by 2598. Preserve 2593 completed and 2594–2596 partial; no failed,
+interrupted, unfinished or unreported IDs. R3 used 1/2; the material early
+trigger is the retained live driver's pre-guard foreground actions and
+missing operator-away/session-pinned effect boundary. Six ceiling starts
+remain; two authorized. No closure, reset, activation or reporter.
+
+R2596 observed physical Entry focus/path, Hero995/sword532×2, wrong-terminal
+refusal, valid retry, four phase PNGs and visible 4398-byte exact Save As.
+Inventory was closed before the Load pair. The ordinary CLI admitted the
+new document at startup but `checkpoint-info` refused its profile. A
+distinct programmatic production-Tk reader on identical bytes observed
+exact inventory/detail/total and page7644/7645,7646, conserved state and
+zero reply calls. No physical Commander, held-window or complete driver
+gate/provenance acceptance. No new gameplay or native/captured parity.
+
+R4 qualifies the actual effect gate, then drives the same full held
+Inventory/Commander/Dismiss/Save As sequence and independent readers.
+No new schema or user gate. Optimization unmeasured.
+
+Review: `reviews/review-RE-C459-r3.md`.
+Disposition: `reviews/archive/RE-C459/revision-r3-to-r4.json`.
+Receipt: `reviews/transitions/RE-C459-r3-to-r4.json`.
+
+# 2026-11-30 — RE-C459 r2 reviewed PARTIAL at 3/10; same-cycle r3/G5/N2
+
+`revise_approach`; baseline 2592, review baseline 2595, next 2596, review by
+2597. Accounting 2593 completed, 2594/2595 partial; no failed/interrupted/
+unfinished starts. Seven ceiling starts remain, two authorized in r3.
+No cycle closure, report reset, activation or reporter.
+
+R2595 serviced the drive callback and retained physical launcher, Inventory,
+exact two Hero rows, Inventory close and one restored PNG. `typed-bad`
+still shows the valid path; the click labeled bad Load did not establish
+a wrong-terminal read, refusal or retry. No Commander/reward phase, physical
+Save or physical reader provenance. Recorded non-physical checks: gate
+`2 OK`, C458 harness `1 OK55.423s`, evidence failures 0. The blocker is
+driver focus/input attestation and safe delivery, not an observed codec
+failure or measured product slowdown.
+
+R3 applies guarded physical Entry focus/readback, preserving Inventory across
+the wrong Load/valid pair, followed by the full real sequence with
+Commander7644 no-regrant, Dismiss, byte-exact Save As and fresh graphical/
+CLI readers of the written file. No programmatic input substitute, new
+schema, native/captured/admitted parity, or new user action. Existing
+operator-away/foreground/owner and failure-latch boundaries remain required.
+
+Review: `reviews/review-RE-C459-r2.md`.
+Disposition: `reviews/archive/RE-C459/revision-r2-to-r3.json`.
+Receipt: `reviews/transitions/RE-C459-r2-to-r3.json`.
+
+# 2026-11-30 — RE-C459 r1 reviewed PARTIAL at2/10; same-cycle r2/G5/N1 selected
+
+Decision:`revise_approach`, RE-C459 remains open as r2/G5/N1;
+`acceptance_met:false`,`gameplay_target_met:false` for the declared physical
+consumer outcome,`strict_harness_acceptance_met:false`,`cycle_closed:false`,
+`project_complete:false`. Baseline stays2592; r1 review baseline2592; final
+interval2593–2594,2/2; cycle2/10. Canonical outcomes remain2593 completed and
+2594 partial; no failed, interrupted or unfinished ID exists. Eight ceiling
+starts remain. No reporter, report reset or closed-cycle activation.
+
+Iteration2593 retained the C458/C386 harness extensions: complete held terminal
+view, branch7634 fresh inventory/detail/total, raw CLI bytes/process metadata,
+prelaunch source/resource hashes and shared gate controls. Recorded gate
+`2 OK0.000s` and enhanced C458 harness `1 OK37.197s`; not reviewer-rerun.
+
+Iteration2594 added `tests/c459_physical_reader.py`. Its PID6688 artifact has
+result `unfinished` and empty events/actions/shots; no pointer input,
+screenshot or physical Save exists. Recorded non-physical checks remain gate
+`2 OK0.000s`, C458 harness `1 OK37.046s`, evidence failures0. The C458 branch7634
+input SHA `c1c67b52...` and bad-terminal SHA `621cbcea...` are retained.
+
+The source-backed defect is narrower than the finish wording. `input_play.play`
+calls `root.mainloop()` at input_play.py:9539, but the physical shim's
+`fake_mainloop` only schedules `root.after(200, drive)` and returns without the
+original loop or an event pump. Its sole callback therefore cannot run; the
+artifact does not prove the shim itself was never entered. The drive also goes
+directly from valid Load to Save As, omitting the existing C386 Commander7644
+reopen sequence, and calls SetForegroundWindow/lift/focus_force before its first
+shared gate. The unfinished run did not reach those focus calls. Physical
+provenance is not joined to the manifest; gate2 OK is method-level, not an
+OS-observed foreground refusal.
+
+RE-C459 r2/G5/N1, review baseline2594, next2595/review by2595: repair only the
+retained physical harness callback and gate every focus/input transition; then
+perform one fresh real gated pointer/key branch7634 Inventory, wrong-terminal
+Load preservation, unchanged valid retry, Commander7644 no-regrant, Dismiss and
+deterministic Save As run. Retain complete held-view/session/files/screenshots,
+raw physical/CLI streams, process/action/prelaunch provenance, and independent
+fresh graphical/CLI reader joins. Focused checks only; a gate refusal is
+preserved and reviewed without bypass or identical retry spin.
+
+No new save schema, viewer/owner model, codec shortcut, manual reward/owner
+seed, weakened validator, equipment action, P251 child55/Diary, P333, P382/P618,
+native/captured/admitted parity, aggregate suite or optimization claim.
+Optimization UNMEASURED; recorded 37-second harness timings are correctness
+results. No user action. Default verifies the ready revision receipt, aligns
+STATE/NEXT, then runs `revise`; never `activate` for this revision.
+
+
+# 2026-11-30 — RE-C458 final r2 CLOSED PARTIAL at4/10; RE-C459 r1/G5/N2 selected
+
+Decision:`close_partial`, successor RE-C459 r1/G5/N2;
+`acceptance_met:false`,`gameplay_target_met:true` only for the narrow strict
+post-terminal writer/reader and no-regrant continuation,
+`strict_harness_acceptance_met:false`,
+`full_identity_state_resource_equality_met:false`,`cycle_closed:true`,
+`project_complete:false`. Baseline2588; final r2 review baseline2591; final
+interval2592,1/1; cycle4/10. Canonical outcomes remain2589 completed,2590
+completed,2591 partial,2592 completed; no failed, interrupted or unfinished ID
+exists. Six unused ceiling starts do not transfer. One C458 reporter is
+required after verified C459 activation.
+
+Strict schema26 now carries `terminal_closed` with `POST_8390_TERMINAL`
+7637→7634 and4526→7635. Writer/reader reject branch/reply disagreement before
+installation; `journey_dismiss` retains terminal replies for ordinary Save.
+The final output root preserves both C457 inputs and distinct terminal files:
+branch7634 SHA
+`c1c67b5225a6867d7d97b07082d362bbe1cce90c56bc0b99dca853e4e52c066e`,
+branch7635 SHA
+`12051980a2761717cbbd547e018e156299613edd7f733ca48edd393c9cf523b5`.
+Each bad document differs only in terminal_reply and has a distinct hash.
+Both production-Tk children record exact terminal routes, Save, held
+wrong-terminal refusal, same-control valid retry, Commander7644 reopen and
+Dismiss. Recorded stable-state owner812=995/532=2, committed
+L06=41/L11=2/L12=1/L13=1, ordered P251 requests, sole P543 MON5=5 ledger,
+walker and source-snapshot identity are conserved. Distinct fresh graphical
+children restore page-free with zero choose calls and no regrant. Recorded,
+not reviewer-rerun: focused `1 OK36.868s`, shared C458+C457 `3 OK19.626s`,
+evidence failures0.
+
+The declared r2 acceptance is not met. Branch7634 `reward_fresh_child` never
+opens Inventory and retains only restored/no-regrant events; exact fresh
+rows/recipients/detail/total exist only for branch7635. CLI uses `text=True`,
+checks two owner-row snapshots and discards output; no raw CLI files,
+PID/argv/cwd/return or ordered commands exist. Manifest stream hashes cover
+only empty held/fresh Tk-child logs. No prelaunch changed-source/resource/
+document hash set exists. The held child asserts session equality, inventory
+rows and both file hashes, but does not retain complete Toplevel/selection/
+recipients/detail/total/selector/path state; `terminal-refused` stores only
+the session snapshot. CLI owner-row checks do not prove full committed/
+request/ledger/walker/resource equality. These are proof-scope corrections,
+not observed product failures.
+
+All behavior remains PORT_ONLY production-Tk/ordinary-CLI with real widgets,
+programmatic events and mocked mainloop. No physical pointer/screenshot,
+native/captured/admitted parity, equipment action, P251 child55/Diary, P333,
+P382/P618 or whole-game completion. Optimization UNMEASURED; no repeated
+equivalent product failure or measured performance bottleneck exists.
+
+RE-C459 r1/G5/N2, baseline/review baseline2592, next2593/review by2594:
+extend the retained C458/C386 harness for complete branch7634 held/fresh
+inventory, raw CLI process/commands/full state and prelaunch provenance; then
+drive the exact terminal document through real gated Win32 pointer Inventory,
+wrong Load, valid retry, Commander7644 and visible Save As. Retain screenshots,
+zero-delivery refusal controls and terminal latch. Reuse strict codec, existing
+viewer/CLI and shared input gates; no new schema/viewer/owner/reward path.
+If the operator-away gate refuses, preserve evidence and review without bypass
+or retry spin. No user action.
+
+Review:`reviews/review-RE-C458-r2.md`. Verbatim final r2 plan/reports:
+`reviews/archive/RE-C458/task-plan-r2.md` and
+`reviews/archive/RE-C458/iteration-reports-r2.md`. Closure:
+`reviews/archive/RE-C458/closure.json`. Reporter inputs:
+`reviews/archive/RE-C458/reporter-inputs.json`. Ready transition receipt LAST:
+`reviews/transitions/RE-C458-to-RE-C459.json`.
+
+Default independently verifies the authentic specialist bridge receipt/result,
+binds its run ID, runs `verify-transition`, aligns sole STATE/NEXT without
+rewriting owner edits, then runs `activate`. Dispatch and acknowledge one C458
+reporter before begin2593. Preserve starts/reports2589–2592, immutable finish/
+evidence bytes and all archives. Reviewer leaves STATE/status/RESULTS_RU/LOOP/
+product/tests/evidence, STOP/mode/pause/owner/roles unchanged and launches no
+research, tests, agents, activation or reporter.
+
+
+# 2026-11-30 — RE-C458 r1 reviewed PARTIAL at3/10; same-cycle r2/G5/N1 selected
+
+Decision:`extend_budget`, successor revision RE-C458 r2/G5/N1;
+`acceptance_met:false`,`gameplay_target_met:true` only for the strict terminal
+writer/reader,`strict_harness_acceptance_met:false`,
+`full_identity_state_resource_equality_met:false`,`cycle_closed:false`,
+`project_complete:false`. Baseline2588; r1 review baseline2591; r1 interval
+2589–2591,3/3; cycle3/10. Canonical outcomes remain2589 completed,2590
+completed and2591 partial; no failed, interrupted or unfinished ID exists.
+Seven ceiling starts remain after2591 and six after r2. This is not a cycle
+close and creates no reporter.
+
+Iteration2589 bound both post-terminal boundaries and retained ordinary Save
+refusal with state/document preservation. Iteration2590 extended strict
+schema26 with `boundary=terminal_closed` and terminal mapping7637→7634,
+4526→7635; mismatched terminal/branch admission refuses before installation.
+Recorded non-Tk results:2589 `1 OK3.892s`;2590 focused `1 OK11.964s` and
+shared `3 OK19.943s`;2591 final non-Tk `3 OK19.545s`; evidence failures0.
+
+Iteration2591 changed `journey_dismiss` to retain terminal replies7637/4526
+for production Save. The retained branch7634 Tk artifact records the real
+terminal route, visible Save, held refusal, valid retry, Commander7644 reopen
+and a distinct fresh page-free no-regrant reader. It is not final acceptance:
+the final rerun after the last test-only mutation fix was blocked by the
+operator-away idle gate (`operator activity latched, idle 0.0s`).
+
+The retained proof is internally incomplete. Current branch7634 and branch7635
+`bad-terminal.journey` files are byte-identical to their valid counterparts,
+so the historical refusal cannot be rejoined to a discriminating current
+input. Branch7635 has no retained Tk/fresh artifact. The C458 method still
+uses text CLI capture, omits CLI PID/argv/cwd/return and prelaunch
+source/resource/document hashes, and its branch7634 fresh reader omits
+inventory recipients/detail/total. An unchanged green rerun would not meet
+the declared acceptance.
+
+RE-C458 r2/G5/N1, baseline2588, review baseline2591, next2592/review by2592:
+use a new output root; make the wrong-terminal mutation exact and assert
+distinct hashes; repeat both production Save/held-refusal/valid-retry paths;
+use distinct fresh graphical readers with exact inventory and Commander
+no-regrant evidence; repeat through ordinary CLI; retain raw streams,
+PID/argv/cwd/return, ordered commands and prelaunch source/resource/document
+hashes. Run only directly affected checks once under the existing gate. If
+the gate blocks again, preserve evidence and review without retry spin.
+
+No new save schema, direct codec shortcut, manual reward/owner seed, equipment
+action, new launcher/viewer/owner model, P251 child55/Diary, P333, P382/P618,
+native/captured/physical parity, aggregate suite or optimization claim.
+Review:`reviews/review-RE-C458-r1.md`. Verbatim r1 plan/reports:
+`reviews/archive/RE-C458/task-plan-r1.md` and
+`reviews/archive/RE-C458/iteration-reports-r1-to-r2.md`. Revision closure:
+`reviews/archive/RE-C458/revision-r1-to-r2.json` with `cycle_closed:false`.
+Recovery preimage:
+`reviews/transitions/RE-C458-r1-to-r2.pre-revision-ready.json`. Ready revision
+receipt LAST:`reviews/transitions/RE-C458-r1-to-r2.json`.
+
+Default verifies the authentic specialist receipt/result, binds its run ID,
+runs `verify-revision`, aligns sole STATE/NEXT, then runs `revise`. Do not run
+`verify-transition`/`activate`, reset REPORTS or dispatch a reporter. Preserve
+starts/reports2589–2591, immutable finish/evidence bytes and all archives.
+Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence, STOP/mode/
+pause/owner/roles unchanged and launches no research, tests, agents,
+activation or reporter.
+
+
+
+# 2026-11-30 — RE-C457 final r1 CLOSED COMPLETED at3/10; RE-C458 r1/G5/N3 selected
+
+Decision:`close_completed`, successor RE-C458 r1/G5/N3;
+`acceptance_met:true` only for the exact authored Commander reward-command
+guard and both earned terminal continuations through authored close/reopen,
+`gameplay_target_met:true` only in that scope,
+`strict_harness_acceptance_met:false`,
+`full_identity_state_resource_equality_met:false`,`cycle_closed:true`,
+`project_complete:false`. Baseline/review baseline2585; starts2586–2588,
+3/3 interval and3/10 cycle. All canonical outcomes are completed; no failed,
+interrupted or unfinished ID exists. Seven unused ceiling starts do not
+transfer. One C457 reporter is required after verified C458 activation.
+
+Iteration2586 bound reply7646's sole packaged item command to command ID
+83886084, Hero, SWR_1_02_1, amount1, direction in, no source and cardinality
+one on page8390 in member
+`scripts\dialogs\l10_1\l10.p540_turbernian_commander.d540.age.cs`, SHA-256
+`84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8`.
+The broad guard's unrelated MON_1_0_1 suppression was reproduced as an
+intended red control.
+
+Iteration2587 narrowed `_owners_after_item_commands` to the exact member,
+page, command tuple and earned resumed/post-8390/L11=2 context. Exact reward
+suppression remains; unrelated item and amount grants survive. Preparation
+still precedes publication/install. Recorded focused`2 OK7.595s` and shared
+`2 OK36.145s`, evidence failures0.
+
+Iteration2588 used parent19736 and distinct Tk children9004/24100. Branch7634
+executed`7646→7634→10433→7637→7640`, dismissed and reopened Commander7644;
+branch7635 executed`7646→7635→7648→4526→placed_close` and reopened7644. At
+every retained Tk event the complete recorded owner object, committed
+L06=41/L11=2/L12=1/L13=1, ordered P251 request pair and sole P543 MON5 ledger
+row equal the restored baseline. Hero995/sword532×2 is conserved and no
+regrant occurs. Recorded ordinary CLI checks completed both routes; wrong
+`choose99` preserved compared owner and one source hash. Recorded focused
+`1 OK26.545s`, shared`3 OK22.149s`, evidence failures0.
+
+The broader plan is not accepted: the full wrong-context/sourced/mixed matrix,
+live inventory widget equality, complete CLI state equality, raw CLI streams/
+process metadata, prelaunch full source/resource/document hashes and full
+wrong-reply session/view/path/both-file atomicity are absent. Branch7635's
+extra negative follows placed_close and is a no-page refusal. Terminal-close
+Save/Load remains unsupported. All behavior is production-Tk/ordinary-CLI
+PORT_ONLY with real widgets, programmatic events and mocked mainloop. No
+physical/native parity, equipment action, P251 child55/Diary, P333, P382/P618
+or whole-game completion. Optimization UNMEASURED.
+
+RE-C458 r1/G5/N3, baseline/review baseline2588, next2589/review by2591:
+2589 binds the actual terminal state and retains the current Save refusal with
+discriminating controls;2590 implements only the required strict terminal
+writer/reader and atomic admission;2591 drives visible Save, held wrong/altered
+refusal/valid retry and distinct fresh graphical/CLI readers with complete
+named equality and raw process/stream provenance. Reuse C457 documents, exact
+guard, strict post-8390 codec and existing viewer/CLI seams. No manual reward,
+generic save fallback, equipment action, native/captured/physical proof or
+optimization claim. Default verifies
+`reviews/transitions/RE-C457-to-RE-C458.json`, aligns STATE/NEXT, activates and
+acknowledges one C457 reporter before begin2589. G1/G3/G5 remain PARTIAL;
+`project_complete:false`.
+
+# 2026-11-30 — RE-C456 final r1 CLOSED COMPLETED at2/10; RE-C457 r1/G5/N3 selected
+
+Decision:`close_completed`, successor RE-C457 r1/G5/N3;
+`acceptance_met:true` only for the narrow real post-resume Commander
+7644→7646→8390→matching7634/7635 continuation, second visible Save As and
+bounded independent graphical/CLI readers,`gameplay_target_met:true` only in
+that scope,`strict_harness_acceptance_met:false`,
+`full_identity_state_resource_equality_met:false`,`cycle_closed:true`,
+`project_complete:false`. Baseline/review baseline2583; starts2584–2585,
+2/2 interval and2/10 cycle. Both canonical outcomes are completed; no failed,
+interrupted or unfinished ID exists. Eight unused ceiling starts do not
+transfer. One C456 reporter is required after verified C457 activation.
+
+Iteration2584 used parent21380 and children12276/14504. Both exact C455
+schema26 branches restored page-free, opened Commander7644, chose7646 once,
+reached8390, chose the matching saved branch once, reached10433/7648 and
+dismissed. Hero812=995/sword532=2, committed L06=41/L11=2/L12=1/L13=1, ordered
+P251 requests and sole P543 MON5 ledger were retained without duplicate
+sword/payment/request/ledger/progression. The production guard in
+`_owners_after_item_commands` skips a source-less additive Hero command in the
+resumed post-8390/L11=2 context when already owned at the authored amount.
+Recorded checks, not rerun: focused`1 OK14.486s`, shared`2 OK53.826s`.
+
+Iteration2585 used parent13288, writers6936/21332 and fresh graphical readers
+5820/8636. Both writers repeated the continuation and invoked visible Save to
+distinct second-generation strict schema26 paths. Outputs were byte-identical
+to unchanged inputs: branch7634
+`b1a6eff711f62a5eeb5346a71b4cb57189c78713d106f109ca65ca6800e00d24`,
+branch7635
+`2d7b3466af69e970ffe7b003d8c04b5ce3ea0ab2ed3281db1ab8ade2a415191e`.
+Fresh graphical children restored page-free with zero choose calls and
+Commander7644 no-regrant; branch7635 also captured exact inventory. CLI
+children restored written owner reference/amount pairs, committed map,
+requests and walker x/y; a same-child wrong-document retry preserved compared
+current_owner and valid-file bytes. Recorded checks, not rerun: focused
+`1 OK35.201s`, shared`2 OK35.009s`, evidence failures0.
+
+The guard is context-bound, not exact-reward-bound: command ID, item,
+amount, reply and cardinality are unchecked, so unrelated additive grants in
+the same context may be suppressed. Branch7634 fresh inventory, full CLI
+owner/ledger/resource equality, full wrong-document atomicity, raw CLI
+streams/process metadata and prelaunch full source/resource hashes are absent.
+All behavior is production-Tk/ordinary-CLI PORT_ONLY with real widgets,
+programmatic events and mocked mainloop. No physical/native parity,
+equipment/transfer, P251 child55/Diary, P333, P382/P618 or whole-game
+completion. Optimization UNMEASURED.
+
+RE-C457 r1/G5/N3, baseline/review baseline2585, next2586/review by2588:
+
+1. Bind the exact packaged reply7646 reward tuple and the ordinary successor
+   chains from10433/7648 through first successors7637/4526. Reproduce the
+   broad guard with an unrelated additive Hero grant and add discriminating
+   exact-reward/fresh/unrelated/sourced/wrong-context/atomic-refusal controls.
+2. Narrow `_owners_after_item_commands` to the exact earned reward tuple and
+   implement only any source-backed terminal-continuation gap. Preserve
+   first-time grants, unrelated grants, sourced transfers and atomic refusal.
+3. Drive both exact C456 second-generation documents through real Tk and
+   ordinary CLI terminal continuation to authored close/reopen with complete
+   named owner/inventory/committed/request/ledger/walker/resource equality,
+   raw process/stream provenance and wrong-reply full-state/both-file
+   preservation/valid retry.
+
+No new save schema or post-terminal-save claim, launcher/viewer/owner model,
+manual reward, equipment action, full-route substitute, native/captured/
+physical parity, aggregate suite or optimization claim. No user action.
+G3/G5 and`project_complete:false` remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C456-r1.md`. Verbatim final plan/reports:
+`reviews/archive/RE-C456/task-plan-r1.md` and
+`reviews/archive/RE-C456/iteration-reports.md`. Closure:
+`reviews/archive/RE-C456/closure.json`. Reviewer verification:
+`reviews/archive/RE-C456/review-verification-r1.json`. Recovery preimage:
+`reviews/transitions/RE-C456-to-RE-C457.pre-transition.json`. Reporter inputs:
+`reviews/archive/RE-C456/reporter-inputs.json`. Ready close receipt LAST:
+`reviews/transitions/RE-C456-to-RE-C457.json`.
+
+
+# 2026-11-30 — RE-C455 final r1 CLOSED COMPLETED at2/10; RE-C456 r1/G5/N2 selected
+
+Decision:`close_completed`, successor RE-C456 r1/G5/N2;
+`acceptance_met:true` only for the narrow production-Tk visible Save As after
+real Restart/re-admission/Load and bounded independent graphical/CLI readers,
+`gameplay_target_met:true` only in that scope,
+`strict_harness_acceptance_met:false`,
+`full_identity_state_resource_equality_met:false`,`cycle_closed:true`,
+`project_complete:false`. Baseline/review baseline2581; starts2582–2583,
+2/2 interval and2/10 cycle. Both canonical outcomes are completed; no failed,
+interrupted or unfinished ID exists. Eight unused ceiling starts do not
+transfer. One C455 reporter is required after verified C456 activation.
+
+Iteration2582 used parent13692 and children1856/14696. Both exact schema26
+branches were resumed, opened in the real inventory, Restarted, re-admitted at
+the strict post-8390 capital boundary, Loaded through the same control,
+inspected and saved through the visible Save journey control to distinct paths.
+One Toplevel, exact Hero995/sword532×2/P543 MON5 rows/recipients/detail/40-unit
+total, altered-branch preservation and unchanged valid retry were retained.
+The deterministic codec emitted byte-identical output to each unchanged input:
+branch7634 SHA-256
+`b1a6eff711f62a5eeb5346a71b4cb57189c78713d106f109ca65ca6800e00d24`,
+branch7635 SHA-256
+`2d7b3466af69e970ffe7b003d8c04b5ce3ea0ab2ed3281db1ab8ade2a415191e`.
+The plan's byte-novelty predicate was inappropriate for unchanged restored
+state; evidence2582 discloses equality. Recorded checks, not rerun: focused
+`1 OK21.265s`, C454 `1 OK33.654s`.
+
+Iteration2583 used parent8848 and distinct fresh graphical children22328/10940.
+Both restored page-free with zero choose calls and Commander7644 reopen without
+named owner/committed/request/script-owner regrant. Branch7635 also captured
+exact inventory. Independent CLI children restored written owner reference/
+amount pairs, committed map, ordered requests and walker x/y; a same-child
+wrong-document refusal/valid retry preserved compared owner and valid-file
+bytes. Recorded checks, not rerun: focused `1 OK20.753s`, C455+C454
+`2 OK55.100s`, evidence failures0.
+
+C455 adds no surviving product behavior. Branch7634 fresh inventory, full CLI
+owner/ledger/resource equality, full wrong-document session/view/path atomicity,
+raw CLI streams/process metadata and prelaunch full source/resource hashes are
+absent. Finish body2583's “CLI full-state equality” wording is withdrawn to the
+bounded predicates above. All behavior is production-Tk/ordinary-CLI PORT_ONLY
+with real widgets, programmatic events and mocked mainloop. No physical/native
+parity, equipment/transfer, P251 child55/Diary, P333, P382/P618 or whole-game
+completion. Optimization UNMEASURED.
+
+RE-C456 r1/G5/N2, baseline/review baseline2583, next2584/review by2585:
+
+1. Resume each exact C455 Save As document in a distinct fresh graphical child;
+   capture complete restored inventory/state, choose7646 through the real
+   control and require exact reward conservation. If the choice regrants, bind
+   the packaged repeat predicate/current branch consumer and implement only the
+   smallest source-backed guard. Continue through8390 and matching7634/7635 to
+   10433/7648, then dismiss.
+2. Invoke visible Save As to a second distinct strict schema26 path. Resume
+   those exact bytes in distinct graphical and CLI children with page-free
+   zero-choose restore, complete named owner/inventory/committed/request/ledger/
+   walker/resource equality and no-regrant. Exercise one same-child wrong-
+   document refusal/valid retry with named full-session/file preservation and
+   retain raw process/stream and prelaunch provenance joins.
+
+No new save schema, launcher/viewer/owner model, manual reward, equipment action,
+full-route substitute, native/captured/physical parity, aggregate suite or
+optimization claim. No user action. G3/G5 and`project_complete:false` remain
+PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C455-r1.md`. Verbatim final plan/reports:
+`reviews/archive/RE-C455/task-plan-r1.md` and
+`reviews/archive/RE-C455/iteration-reports.md`. Closure:
+`reviews/archive/RE-C455/closure.json`. Reviewer verification:
+`reviews/archive/RE-C455/review-verification-r1.json`. Recovery preimage:
+`reviews/transitions/RE-C455-to-RE-C456.pre-transition.json`. Reporter inputs:
+`reviews/archive/RE-C455/reporter-inputs.json`. Ready close receipt LAST:
+`reviews/transitions/RE-C455-to-RE-C456.json`.
+
+
+# 2026-11-30 — RE-C454 final r1 CLOSED COMPLETED at3/10; RE-C455 r1/G5/N2 selected
+
+Decision:`close_completed`, successor RE-C455 r1/G5/N2;
+`acceptance_met:true` only for the narrow production-Tk same-Toplevel
+Restart→re-admit→Load lifecycle,`gameplay_target_met:true` only in that scope,
+`strict_harness_acceptance_met:false`,
+`full_identity_state_resource_equality_met:false`,`cycle_closed:true`,
+`project_complete:false`. Baseline/review baseline2578; starts2579–2581,
+3/3 interval and3/10 cycle. All canonical outcomes are completed; no failed,
+interrupted or unfinished ID exists. Seven unused ceiling starts do not
+transfer. One C454 reporter is required after verified C455 activation.
+
+Iteration2579 reproduced post-Restart capital-provenance refusal on both
+branches. Iteration2580 added `journey_readmit_post_8390` and the gated
+in-panel `Re-admit post-8390 capital` control. It constructs a fresh capital
+session and calls the existing strict post-8390 reader before replacing the
+panel session; the reached-or-fresh guard and schema26 validators are unchanged.
+
+Iteration2581 retained one inventory Toplevel across Restart/re-admission/valid
+Load for branches7634/7635, exact Hero995/sword532×2/P543 MON5
+rows/recipients/packaged sword detail/40-native-unit total, wrong-branch
+refusal preservation and exact same-control retry. Close/reopen creates a new
+Toplevel by design. Distinct fresh children restored page-free with zero choose
+calls, unchanged bytes and Commander7644 reopen without regrant. Branch7635
+also captures complete fresh inventory; branch7634 captures declared owner and
+no-regrant state but not inventory widgets. Recorded checks, not rerun:2579
+`1 OK13.512s`,2580`1 OK10.415s` and shared`2 OK25.953s`,2581 C454
+`2 OK44.561s` and shared`2 OK28.773s`,evidence failures0.
+
+The final top-level joined manifest was overwritten by focused child5852;
+per-branch held/fresh artifacts remain. Full prelaunch source/resource hashes,
+branch7634 fresh inventory, unrelated-context refusal and injected preparation
+failure are absent. All behavior is production-Tk PORT_ONLY with real widgets,
+programmatic events and mocked mainloop. No physical/native parity,
+equipment/transfer, P251 child55/Diary, P333, P382/P618 or whole-game completion.
+Optimization UNMEASURED.
+
+RE-C455 r1/G5/N2, baseline/review baseline2581, next2582/review by2583:
+
+1. Through the real production controls, perform Restart→re-admit→Load→sword
+   inspection and visible Save As to distinct new strict schema26 paths for
+   both earned branches. Preserve exact state/inventory and input bytes;
+   implement only a reached Save dispatch gap. Capture prelaunch source/
+   resource/document hashes and non-colliding parent/child artifacts.
+2. Resume each new document in distinct graphical and ordinary CLI children;
+   require page-free zero-choose restore, complete inventory/state equality,
+   unchanged bytes, wrong-document refusal/valid retry and Commander7644
+   no-regrant. Check in both branches' complete held/fresh predicates.
+
+No new save schema, launcher/viewer/owner model, manual reward, equipment/
+transfer, full-route substitute, native/captured/physical parity, aggregate
+suite or optimization claim. No user action. G3/G5 and`project_complete:false`
+remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C454-r1.md`. Verbatim final plan/reports:
+`reviews/archive/RE-C454/task-plan-r1.md` and
+`reviews/archive/RE-C454/iteration-reports.md`. Closure:
+`reviews/archive/RE-C454/closure.json`. Reviewer verification:
+`reviews/archive/RE-C454/review-verification-r1.json`. Recovery preimage:
+`reviews/transitions/RE-C454-to-RE-C455.pre-transition.json`. Reporter inputs:
+`reviews/archive/RE-C454/reporter-inputs.json`. Ready close receipt LAST:
+`reviews/transitions/RE-C454-to-RE-C455.json`.
+
+
+# 2026-11-30 — RE-C453 final r1 CLOSED COMPLETED at2/10; RE-C454 r1/G5/N3 selected
+
+Decision:`close_completed`, successor RE-C454 r1/G5/N3;
+`acceptance_met:true` only for the narrow production-Tk branch7635 graphical
+lifecycle,`gameplay_target_met:true` only in that scope,
+`strict_harness_acceptance_met:false`,
+`full_identity_state_resource_equality_met:false`,`cycle_closed:true`,
+`project_complete:false`. Baseline/review baseline2576; starts2577–2578,
+2/2 interval and2/10 cycle. Both canonical outcomes are completed; no failed,
+interrupted or unfinished ID exists. Eight unused ceiling starts do not
+transfer. One C453 reporter is required after verified C454 activation.
+
+Iteration2577 resumed exact C449 schema29 and rendered
+7644→7646→8390→7635→7648 through real production Tk controls. Complete owner
+records place the sole sword532 1→2 delta at7646; page7635 adds no observed
+owner/committed/request/ledger delta. Visible Save wrote strict schema26
+branch7635 SHA-256
+`2d7b3466af69e970ffe7b003d8c04b5ce3ea0ab2ed3281db1ab8ade2a415191e`.
+Held branch7634 Load refused without session/file change; unchanged branch7635
+retry restored the saved state.
+
+Iteration2578 used a distinct fresh child. It restored page-free at capital
+target14,142 and walker2454,1186 with zero choose calls and unchanged bytes.
+Held dismissed and fresh restored walker, complete owner, committed map,
+ordered P251 requests and sole P543 MON5 script owner compare equal. The
+inventory records exact Hero995/sword532×2 rows, recipient, packaged sword
+detail and40-native-unit total. Commander7644 reopen causes no regrant or
+progression delta. Recorded checks, not rerun:2577`1 OK8.044s`,
+2578`1 OK14.236s`,C450+C451`2 OK25.497s`,evidence failures0.
+
+C453 adds no surviving product behavior. Fresh recipient/detail assertions use
+substrings/literals; the held branch7635 child does not open inventory. Exact
+complete rows/recipients/detail/total equality is a reviewer comparison with
+the earlier C451 artifact, not a checked-in same-branch held/fresh predicate.
+The manifest records one post-run test hash, not a prelaunch full source/
+resource set. All behavior is production-Tk PORT_ONLY with real widgets,
+programmatic events and mocked mainloop. No physical/native parity,
+equipment/transfer, P251 child55/Diary, P333, P382/P618 or whole-game completion.
+Optimization UNMEASURED.
+
+RE-C454 r1/G5/N3, baseline/review baseline2578, next2579/review by2581:
+
+1. Bind and reproduce exact post-Restart Load refusal for branch7634/branch7635
+   through the retained real controls; trace Restart, Load dispatch, post-8390
+   launcher and capital-provenance reader to the smallest supported same-process
+   re-admission.
+2. Implement that bounded repair through the existing control/session lifecycle
+   while preserving strict validation, the reached-or-fresh capital guard, one
+   inventory Toplevel and atomic rollback. No new schema, launcher/viewer/owner
+   model, reward, full-route substitute or guard bypass.
+3. Prove valid same-control Load after Restart with exact owner/inventory/
+   requests/walker/bytes, named altered/unrelated refusals and valid retry;
+   recheck Close/reopen and distinct fresh zero-choose continuity. Strengthen
+   complete cross-child and prelaunch provenance predicates; run only directly
+   affected C454/C451/C452/C453 consumers.
+
+No user action. G3/G5 and`project_complete:false` remain PARTIAL/incomplete.
+Review:`reviews/review-RE-C453-r1.md`. Verbatim final plan/reports:
+`reviews/archive/RE-C453/task-plan-r1.md` and
+`reviews/archive/RE-C453/iteration-reports.md`. Closure:
+`reviews/archive/RE-C453/closure.json`. Reviewer verification:
+`reviews/archive/RE-C453/review-verification-r1.json`. Recovery preimage:
+`reviews/transitions/RE-C453-to-RE-C454.pre-transition.json`. Reporter inputs:
+`reviews/archive/RE-C453/reporter-inputs.json`. Ready close receipt LAST:
+`reviews/transitions/RE-C453-to-RE-C454.json`.
+
+
+# 2026-11-30 — RE-C452 final r1 CLOSED PARTIAL at2/10; RE-C453 r1/G5/N2 selected
+
+Decision:`close_partial`, successor RE-C453 r1/G5/N2;
+`acceptance_met:false`,`gameplay_target_met:false`,`cycle_closed:true`,
+`project_complete:false`. Baseline/review baseline2574; starts2575–2576,
+2/2 interval and2/10 cycle. Canonical outcomes are completed/partial; no
+failed, interrupted or unfinished ID exists. Eight unused ceiling starts do
+not transfer. One C452 reporter is required after verified C453 activation.
+
+Iteration2575 kept one earned inventory Toplevel across real Restart and
+cleared Hero995/sword532×2/P543 MON5 rows, selection/detail and total to
+explicit no-owner/unavailable state without changing schema26 bytes.
+Iteration2576 repeated that result; both altered and valid Loads then refused
+by the real post-8390 capital-provenance guard with exact view/session/file
+preservation, and Close/reopen retained no-owner state. A distinct fresh child
+restored exact complete rows/recipients/sword detail with zero choose calls
+and unchanged document bytes. Held total was40 native units/4kg.
+
+The first unmet predicate is valid post-Restart Load into the same Toplevel.
+`walk_load_post_8390_position` requires the reached capital entry or a fresh
+`l10_1` target14,142 launch with no entry; `journey_restart` creates neither.
+No supported same-process fresh-capital control exists, and adding a new
+launcher/session model or weakening the guard is outside C452. Close partial
+rather than rename the missing edge.
+
+Reviewer JSON comparison confirms held/fresh complete rows, recipients and
+detail equality. The checked-in test compares complete rows and a literal
+total, but does not capture fresh total or assert cross-child recipient/detail
+equality; its manifest has two post-run source hashes rather than a prelaunch
+full source/resource set. Recorded checks, not rerun:2575`1 OK6.448s`,
+2576`1 OK12.135s`,C451+C450`2 OK25.738s`,evidence failures0.
+
+All behavior remains production-Tk PORT_ONLY with real widgets, programmatic
+events and mocked mainloop. No physical pointer/screenshot, native/captured
+parity, equipment/use/drop/transfer, P251 child55/Diary, P333, P382/P618 or
+whole-game completion is claimed. No repeated equivalent failure or measured
+performance bottleneck occurred; optimization UNMEASURED.
+
+RE-C453 r1/G5/N2, baseline/review baseline2576, next2577/review by2578:
+
+1. In one real production-Tk child, resume exact C449 schema29, play
+   7644→7646→8390→7635→7648, assert the sole sword532 1→2 delta at7646 and
+   visibly Save strict schema26 branch7635. Prove held wrong-branch7634 Load
+   refusal with exact view/session/file preservation and valid same-control
+   retry.
+2. In a distinct fresh graphical child, restore the exact branch7635 bytes
+   page-free with zero choose calls, exact complete inventory rows/recipients/
+   detail/total and unchanged bytes; reopen Commander7644 without regrant or
+   progression. Strengthen complete cross-child and prelaunch provenance
+   predicates; run only directly affected C453/C450/shared consumers.
+
+No new save schema, launcher/viewer/owner model, manual reward, equipment
+action, C452 Restart repair, full C436 physical proof, native/captured parity,
+aggregate suite or optimization claim. Authoritative, legacy and base roots
+remain immutable. No user action. G3/G5 and`project_complete:false` remain
+PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C452-r1.md`. Verbatim final r1 plan/reports:
+`reviews/archive/RE-C452/task-plan-r1.md` and
+`reviews/archive/RE-C452/iteration-reports.md`. Closure:
+`reviews/archive/RE-C452/closure.json`. Reviewer verification:
+`reviews/archive/RE-C452/review-verification-r1.json`. Recovery preimage:
+`reviews/transitions/RE-C452-to-RE-C453.pre-transition.json`. Reporter inputs:
+`reviews/archive/RE-C452/reporter-inputs.json`. Ready close receipt LAST:
+`reviews/transitions/RE-C452-to-RE-C453.json`.
+
+
+# 2026-11-30 — RE-C451 final r1 CLOSED COMPLETED at3/10; RE-C452 r1/G3/N2 selected
+
+Decision:`close_completed`, successor RE-C452 r1/G3/N2;
+`acceptance_met:true` only for the narrow production-Tk inventory lifecycle,
+`strict_harness_acceptance_met:false`,
+`full_identity_state_resource_equality_met:false`,`cycle_closed:true`,
+`project_complete:false`. Baseline/review baseline2571; starts2572–2574,
+3/3 interval and3/10 cycle. Canonical outcomes are completed/completed/
+completed; no failed, interrupted or unfinished ID exists. Seven unused
+ceiling starts do not transfer. One C451 reporter is required after verified
+C452 activation.
+
+The product change removes unconditional`window.lift()` from the existing
+Journey inventory reopen path; it uses`deiconify()` only and the function has
+no explicit focus/lift call. Current`replay/input_play.py` SHA-256 is
+`d2d12cd7a97290ff6649c8770f7e46da4904cb66e0b83f68cdd07cd9bde46643`.
+This is a bounded source observation, not universal Tk focus or physical
+desktop safety proof.
+
+Parent PID6860 launched held child4492 and distinct fresh child22300 with
+recorded argv/cwd and return0. Valid schema26 SHA-256
+`b1a6eff711f62a5eeb5346a71b4cb57189c78713d106f109ca65ca6800e00d24`
+and altered branch
+`2d7b3466af69e970ffe7b003d8c04b5ce3ea0ab2ed3281db1ab8ade2a415191e`
+match the retained C450 inputs. Four joined streams are empty with matching
+hashes.
+
+The held child opened exactly one inventory Toplevel. Complete recorded rows
+are`1. Деньги  x995` and`2. Качественный стальной меч  x2`; the recipient
+list contains sole`L10.P543_Anarchists_Agent/MON_1_0_1` amount5. The total is
+`Carried total: 40 native units (4 kg) from 2 owned row(s)`. Exact selector2
+prints reference532/amount2, packaged sword name/description and20-unit
+per-item weight. Invalid9:9 produces the named one-exact-row refusal; rows,
+state and file stay equal and the same selector retry restores identical
+detail.
+
+With sword selection/detail visible, altered-branch Load refuses by the
+post-8390 branch name. Toplevel identity, rows, selection, detail, total,
+selector, the21-key session snapshot and both document hashes are preserved;
+only the selected path changes. Unchanged valid same-control retry keeps the
+same Toplevel and restores exact rows/total/selector/session without
+duplication. Successful reload clears selection/detail so no stale selected
+row survives.
+
+Fresh child22300 restores page-free with the same complete recorded Hero and
+recipient rows, repeats exact sword detail, records zero choose calls and
+leaves the document hash unchanged. Reviewer JSON comparison confirms held
+and fresh rows/recipients/detail equality. Independently recalculated
+artifacts are`inventory.json`
+`89ccf82b308a1f646053410ba63071b7a6edca2abcc7f8017fed0d2d5b70206d`,
+`inventory-fresh.json`
+`202346a635d501fd697ed4ea599aa9328332265142d9d36c0cff00da12501964`
+and`manifest.json`
+`489856f4a4c3c655be398dcbb00f0c18aa8b6726ba6879ee1c6c2f050d65f72e`.
+Recorded focused results are2572`1 OK5.026s`,2573`1 OK5.728s` and joined
+2574`1 OK11.055s`; the reviewer did not rerun them.
+
+The checked-in child assertions are weaker than the plan: row checks use
+substrings, do not compare complete row sets to the decoded document and do
+not assert numeric total. The fresh child does not capture its total label,
+and the manifest has no run-time source/resource hash set. Exact held/fresh
+equality and held total are reviewer findings from retained JSON, not strong
+checked-in regression predicates. This prevents strict-harness, full-resource
+census or universal all-state equality claims without erasing the observed
+narrow behavior.
+
+All behavior remains production-Tk PORT_ONLY with real widgets, programmatic
+events and mocked mainloop. No physical pointer/screenshot, native/captured/
+admitted parity, equipment/use/drop/transfer, P251 child55/Diary, P333,
+P382/P618 or whole-game completion is claimed. No repeated equivalent failure
+or measured performance bottleneck occurred; optimization is UNMEASURED.
+
+RE-C452 r1/G3/N2, baseline/review baseline2574, next2575/review by2576:
+
+1. Resume exact C451 schema26 in a distinct gated child, open the sole
+   inventory Toplevel, select sword532 and invoke real Restart. Require the
+   same Toplevel identity, explicit no-owner/unavailable Hero and recipient
+   state, no stale earned rows/selection/detail/total, existing restart
+   semantics and unchanged document hashes. Repair only a reached stale-view
+   or rollback defect.
+2. Through the same real Entry/Load control, restore the unchanged valid
+   schema26 into that Toplevel. Require exact Hero995/sword2/P543 MON5 rows,
+   packaged sword detail,40-unit total and complete session without
+   duplication. Recheck altered-branch refusal, Close/reopen and a distinct
+   fresh child with zero choose calls and unchanged bytes.
+3. Strengthen retained assertions to compare complete row sets, total and
+   cross-child equality; record current source/resource/document hashes in a
+   prelaunch manifest. Run only directly affected C452/C451/shared consumer
+   checks after the last edit.
+
+No new save schema, launcher/viewer/owner model, equipment/transfer, native
+producer, physical pointer/screenshot, full selector matrix, P251/P333/P382/
+P618, aggregate suite or optimization claim. Authoritative, legacy and base
+roots remain immutable. No user action. G3/G5 and`project_complete:false`
+remain PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C451-r1.md`. Verbatim final r1 plan/reports:
+`reviews/archive/RE-C451/task-plan-r1.md` and
+`reviews/archive/RE-C451/iteration-reports.md`. Closure:
+`reviews/archive/RE-C451/closure.json`. Reviewer verification:
+`reviews/archive/RE-C451/review-verification-r1.json`. Recovery preimage:
+`reviews/transitions/RE-C451-to-RE-C452.pre-transition.json`. Reporter inputs:
+`reviews/archive/RE-C451/reporter-inputs.json`. Ready close receipt LAST:
+`reviews/transitions/RE-C451-to-RE-C452.json`.
+
+Default verifies the authentic specialist bridge receipt/result, binds its
+run ID, runs`verify-transition`, aligns factual STATE/sole NEXT, then runs
+`activate`. Dispatch and acknowledge one C451 reporter before begin2575.
+Preserve all three starts/reports, immutable finish/evidence bytes and all
+C450/C451 archives. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/
+tests/evidence, STOP/mode/pause/owner/roles unchanged and launches no research,
+tests, agents, activation or reporter.
+
+
+
+# 2026-11-30 — RE-C450 final r2 CLOSED COMPLETED at3/10; RE-C451 r1/G3/N3 selected
+
+Decision:`close_completed`, successor RE-C451 r1/G3/N3;
+`acceptance_met:true` only for the narrow reward/schema26 outcome,
+`full_identity_state_resource_equality_met:false`,`cycle_closed:true`,
+`project_complete:false`. Baseline2568; final review baseline2569; final
+interval2570–2571,2/2; cycle3/10. Canonical outcomes remain2569 partial,2570
+completed and2571 completed; no failed, interrupted or unfinished ID exists.
+Seven unused ceiling starts do not transfer. One C450 reporter is required
+after verified C451 activation.
+
+Parent PID24100 launched producer PID4516 and distinct fresh PID3712 with
+matching argv/cwd and observed return0. The producer consumed exact C449
+schema29 SHA-256
+`c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c`,
+restored page-free2454,1186, rendered7644`[7645,7646]`, invoked7646 once,
+rendered8390`[7634,7635]`, invoked7634 once, reached10433 and dismissed with
+`last_reply=7634`. Handler keys are exactly`[7646,7634]`; the fresh handler
+made zero choose calls.
+
+Independent event comparison establishes that Hero532 changes1→2 at7646.
+The 7644→8390 delta is the sword amount plus authored page/reply/publication/
+delivery metadata; Hero812×995, committed map, ordered requests and P543 MON5
+remain equal. Reply7634 reaches10433 with only page/reply/publication/
+last_reply/delivery changes and no owner/committed/request/ledger delta.
+Visible ordinary Journey Save wrote strict schema26 branch7634 SHA-256
+`b1a6eff711f62a5eeb5346a71b4cb57189c78713d106f109ca65ca6800e00d24`
+(4365 bytes), with Hero812×995+532×2 and the earned post-7651 committed map.
+
+After one real Step, altered-branch schema26 SHA-256
+`2d7b3466af69e970ffe7b003d8c04b5ce3ea0ab2ed3281db1ab8ade2a415191e`
+was refused through the same Entry/Load control. The recorded session snapshot,
+Journey selectors and selected invalid path were preserved; both document
+hashes remained unchanged. The unchanged valid file then loaded through the
+same control and restored its committed/request/walker values. Fresh PID3712
+restored the same schema26 page-free, reopened rendered7644`[7645,7646]` with
+zero choose calls, and preserved owner/walker/committed/requests/ledger. Its
+event diff contains only expected actor-admission/page/publication/delivery
+changes; the saved document hash is unchanged after the fresh read.
+
+The landed repairs are exact post-8390 profile precedence in
+`PlacedSession._checkpoint_profile`, earned reward-branch lifetime across
+`journey_dismiss`, and strict schema26 acceptance of the earned post-7651
+committed map. No new schema, direct codec shortcut, synthetic owner or manual
+reward was added. Current source hashes are `placed_session.py`
+`c212a90740cd9950ff817b8481ac45428c4e33917edd75f5bc73a5df2ac27c8c`,
+`input_play.py`
+`ba9a882b7b345edab395f95fee525e2b32b698ca1e253c4215f6176de13751d5`,
+`placed_checkpoint.py`
+`5d7d1ccdc2c126076e34650b2ce943c9a8d968ceed9f33b60ed849485b806c6b`,
+and test
+`10726083d8a74faad3423962b92bf7a60e888e2b90c49db5020eee1eeabbfb52`.
+The C450 manifest SHA-256 is
+`944467ea83f0f6e7e6dca002ee0b86a3b9f8b10c824bf53047107fd410435b74`.
+Reviewer recalculated source29, valid/invalid schema26, producer/fresh
+artifacts, four empty stream hashes and three manifest source hashes; all
+match. Recorded focused results are C450`1 OK14.261s` and C385`1 OK10.470s`;
+review did not rerun them.
+
+All behavior remains production-Tk PORT_ONLY with real widgets, programmatic
+events and mocked mainloop. The manifest is not an independent census of every
+packaged resource read or universal all-state equality proof. No physical
+pointer/screenshot, native/captured/admitted parity, second7635 branch,
+equipment/use/drop/transfer, P251 child55/Diary, P333, P382/P618 or whole-game
+completion is claimed. Optimization is UNMEASURED; no user action is required.
+G3/G5 and`project_complete:false` remain PARTIAL/incomplete.
+
+RE-C451 r1/G3/N3, baseline/review baseline2571, next2572/review by2574:
+
+1. Make the ordinary Journey inventory opening background-safe without
+   focus/lift, then drive the real Inventory control from exact C450 schema26.
+   Require one actual Toplevel, complete document-derived Hero995/sword2 and
+   P543 MON5 rows, packaged detail/total, one exact selector and one named
+   invalid-selector refusal/retry. Do not reopen the full C436 selector matrix.
+2. Keep the Toplevel and selected sword detail open, issue held altered-branch
+   Load through the same Entry/control, and require exact session/widget/rows/
+   selection/detail/total/path/file preservation. Retry the unchanged valid
+   file through the same control without duplicate rows/effects.
+3. Use a distinct fresh child to restore the same schema26 page-free and
+   reproduce the exact inventory state with zero choose calls, no regrant and
+   unchanged checkpoint bytes. Retain process/action/source/resource/document/
+   stream joins and actual Toplevel captures. Run only directly affected C451,
+   C450 and shared schema26/inventory checks after the last edit.
+
+No new save schema, second launcher/viewer/owner model, synthetic owner/reward,
+equipment/use/drop/transfer, full C436 physical proof tail, P251/P333/P382/P618,
+native/captured/physical parity, aggregate suite or optimization claim.
+Review:`reviews/review-RE-C450-r2.md`. Verbatim final r2 plan/reports:
+`reviews/archive/RE-C450/task-plan-r2.md` and
+`reviews/archive/RE-C450/iteration-reports-r2.md`. Closure:
+`reviews/archive/RE-C450/closure.json` with`cycle_closed:true`. Recovery
+preimage:`reviews/transitions/RE-C450-to-RE-C451.pre-transition.json`. Reporter
+inputs:`reviews/archive/RE-C450/reporter-inputs.json`. Ready close receipt LAST:
+`reviews/transitions/RE-C450-to-RE-C451.json`.
+
+Default verifies the authentic specialist bridge receipt/result, binds its run
+ID, runs`verify-transition`, aligns sole STATE/NEXT, then runs`activate`.
+Dispatch and acknowledge one C450 reporter before begin2572. Preserve all C450
+starts/reports, immutable finish/evidence bytes and r1/r2 archives. Reviewer
+leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence, STOP/mode/pause/
+owner/roles unchanged and launches no research, tests, agents, activation or
+reporter.
+
+
+
+
+# 2026-11-30 — RE-C450 r1 reviewed PARTIAL at1/10; same-cycle r2/G5/N2 selected
+
+Decision:`revise_approach`, successor revision RE-C450 r2/G5/N2;
+`acceptance_met:false`,`gameplay_target_met:true`,`cycle_closed:false`,
+`project_complete:false`. Baseline2568; r1 early review baseline2569;
+r1 interval2569,1/2; cycle1/10. Canonical outcome remains2569 partial; no
+failed, interrupted or unfinished ID exists. Nine unused ceiling starts remain
+after2569 and seven after r2. This is not a cycle close and creates no reporter.
+
+Parent PID10264 launched child PID8632 with matching argv/cwd and observed
+return0. The child consumed exact C449 schema29 SHA-256
+`c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c`, restored
+page-free2454,1186, rendered7644`[7645,7646]`, invoked7646 once, rendered8390
+`[7634,7635]`, invoked7634 once, reached10433 and dismissed. Ordered actions
+and two empty raw streams are retained. Manifest SHA-256 is
+`4ef114ca579f8c15bac25e2b10214aa7df7e044d6fcb443ad36c37a4221711e7`; child
+artifact SHA-256 is
+`2ae4570f51c2f90cfec54f2a73e7b31bbab92e983a0d6d486bea640d587b20f9`.
+
+The actual effect boundary is corrected: Hero532 changes1→2 at reply7646.
+Reply7634 reaches10433 but makes no observed owner, committed-scalar, request
+or P543-ledger change. The r1 finish/evidence attribution of the sword grant to
+7634 is superseded by the review; immutable bytes remain unchanged.
+
+Visible Save refused`paid Hero owner is not exactly 812=995 and 532=1` and wrote
+no schema26. Existing schema26 already represents branch7634/7635, committed
+`L06=41/L11=2/L12=1/L13=1`, Hero812×995+532×2, ordered P251 requests and sole
+P543 MON5. `_checkpoint_profile` returns post-7651 before the exact post-8390
+branch/owner predicate because both share the committed map; Journey Dismiss
+also clears`last_reply`, which the post-8390 classifier/writer uses as branch.
+The recorded focused result is`1 OK7.270s`; review did not rerun it.
+
+RE-C450 r2/G5/N2, baseline2568, review baseline2569, next2570/review by2571:
+
+1. Repair exact post-8390 classification precedence and preserve the earned
+   reward branch across Journey Dismiss for visible Save. Keep pre-reward532×1
+   on schema29; preserve wrong-branch/owner/request refusals and prevent stale
+   page re-entry or regrant on reopen. Update the C450 refusal expectation and
+   add focused earned/pre-reward/refusal/reopen controls.
+2. Repeat the actual production widget route, assert the sole sword delta at
+   7646 and no observed reward delta at7634 beyond an exact allowlist, visibly
+   Save schema26, prove one held invalid-Load refusal with complete session/
+   panel/path/file preservation and valid same-control retry, then use a
+   distinct fresh graphical reader for page-free restore and Commander7644
+   reopen without a second grant. Retain exact process/action/source/resource/
+   document/stream joins and field-level transitions.
+
+No new save schema, direct codec shortcut, seeded owner, manual reward, second
+reward branch, equip action, P251 child55/Diary, P333, P382/P618,
+native/captured/physical parity, aggregate suite or optimization claim.
+Review:`reviews/review-RE-C450-r1.md`. Verbatim r1 plan/reports:
+`reviews/archive/RE-C450/task-plan-r1.md` and
+`reviews/archive/RE-C450/iteration-reports-r1-to-r2.md`. Revision closure:
+`reviews/archive/RE-C450/revision-r1-to-r2.json` with`cycle_closed:false`.
+Recovery preimage:
+`reviews/transitions/RE-C450-r1-to-r2.pre-revision-ready.json`. Ready revision
+receipt LAST:`reviews/transitions/RE-C450-r1-to-r2.json`.
+
+Default verifies the authentic specialist receipt/result, binds its run ID,
+runs`verify-revision`, aligns sole STATE/NEXT, then runs`revise`. Do not run
+`verify-transition`/`activate`, reset REPORTS or dispatch a reporter. Preserve
+start/report2569, immutable finish/evidence bytes and all archives. Reviewer
+leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence, STOP/mode/pause/
+owner/roles unchanged and launches no research, tests, agents, activation or
+reporter.
+
+
+
+# 2026-11-30 — RE-C449 final r3 CLOSED PARTIAL at4/10; RE-C450 r1/G5/N2 selected
+
+Decision:`close_partial`, successor RE-C450 r1/G5/N2;
+`acceptance_met:false`,`gameplay_target_met:true`,`cycle_closed:true`,
+`project_complete:false`. Baseline2564; final review baseline2567; final
+interval2568,1/1; cycle4/10. Canonical outcomes remain2565 completed,2566
+partial,2567 completed and2568 completed; no failed, interrupted or unfinished
+ID exists. Six unused ceiling starts do not transfer. One C449 reporter is
+required after verified C450 activation.
+
+Parent PID10292 launched producer PID13908 and fresh PID11152 with exact
+argv/cwd and observed return0. The producer resumed paid2 SHA-256
+`81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`, played
+both P251 audiences and12873, took the cave edge, stepped, saved schema27 SHA
+`57395aa828bd6d0662812cb5eb9f323b60bf88b2eacf5d2039458329060b7535`, refused
+altered-L11 SHA`e78b22d4941b4c062f6c013f8e73a3cd43a33417a08d1dfe7e18bd2576e9b5d2`
+with exact held/refused state, retried schema27, returned through both exits,
+chose7651 and saved schema29 SHA
+`c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c`.
+The fresh child restored page-free2454,1186, reached rendered7644 and invoked
+7645 once. Only committed`L12`changed2→1 at7651 and1→2 at7645.
+
+R3 retained40 producer/4 fresh ordered actions, path Entry and selector
+boundaries,20 declared keys,14 schema27 and21 schema29 resource fingerprints,
+five current source hashes, four document hashes and four empty stream hashes.
+Manifest SHA-256 is
+`0ae90d02d481cedbf9d24326b101d9c27f2384b6b74f2625387537c766b2d48a`.
+Held/refused snapshots are exactly equal; six owner item fields match the
+documents. The focused method`1 OK49.554s` is reported, not rerun by review.
+
+Full acceptance remains unmet. Top-level transition allowlists do not pin
+exact page/reply/publication/delivery/Diary/registration/retired-header
+subfields. Owner comparison omits`template_sha256` and owner metadata.
+Resource maps are checkpoint-bound provenance, not an independent runtime
+read census. Retried selectors are retained but not separately asserted equal.
+Evidence2568's completion wording is corrected by the r3 review; immutable
+finish/evidence bytes remain unchanged.
+
+R3 added no product behavior. The retained product repair permits derived
+registration with no installed Diary rows at the post-audience Save guard;
+installed rows still refuse. Optimization is UNMEASURED;49.554s versus49.435s
+is not an optimization result. Three revisions repeated the same verifier
+tail, so the exact-subfield/complete-owner/resource-census proof is parked.
+
+RE-C450 r1/G5/N2, baseline/review baseline2568, next2569/review by2570:
+
+1. In a distinct background-safe production Tk child, consume exact C449
+   schema29, render7644 `[7645,7646]`, invoke7646 once, render8390
+   `[7634,7635]`, invoke7634 once and prove one sword532 1→2 grant without
+   duplicate payment/request/ledger/progression. Dismiss page10433 and visibly
+   Save strict schema26 to a fresh path.
+2. Prove one held invalid-Load refusal with complete session/panel/path/file
+   preservation and valid same-control retry, then a distinct fresh graphical
+   schema26 reader with page-free restore and passive Commander7644 reopen
+   without a second grant. Retain complete process/action/source/resource/
+   document/stream provenance and exact field-level reward transitions.
+
+No new save schema, second launcher/viewer/owner model, synthetic owner,
+manual reward, second reward branch, equip action, P251 child55/Diary, P333,
+native/captured/physical parity, aggregate suite or optimization claim.
+Review:`reviews/review-RE-C449-r3.md`. Verbatim final plan/reports:
+`reviews/archive/RE-C449/task-plan-r3.md` and
+`reviews/archive/RE-C449/iteration-reports-r3.md`. Recovery preimage:
+`reviews/transitions/RE-C449-to-RE-C450.pre-transition.json`. Ready close
+receipt LAST:`reviews/transitions/RE-C449-to-RE-C450.json`.
+
+Default verifies the authentic specialist receipt, records pending review,
+runs`verify-transition`, aligns sole STATE/NEXT, then runs`activate`. Dispatch
+and acknowledge one C449 reporter before begin2569. Reviewer leaves
+STATE/status/RESULTS_RU/LOOP/product/tests/evidence, STOP/mode/pause/owner/roles
+unchanged and launches no research, tests, agents, activation or reporter.
+
+
+
+# 2026-11-30 — RE-C449 r2 reviewed PARTIAL at3/10; same-cycle r3/N1 selected
+
+Decision:`revise_approach`, successor revision RE-C449 r3/G4/N1;
+`acceptance_met:false`,`gameplay_target_met:true`,`cycle_closed:false`,
+`project_complete:false`. Baseline2564; r2 interval2567,1/1; cycle3/10.
+Canonical outcomes remain2565 completed,2566 partial and2567 completed; no
+failed, interrupted or unfinished ID exists. Seven unused ceiling starts do not
+transfer. This is not a cycle close and creates no reporter.
+
+Producer PID23924 continuously resumed exact paid2 SHA-256
+`81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`, played
+both P251 audiences, saved schema27 SHA-256
+`57395aa828bd6d0662812cb5eb9f323b60bf88b2eacf5d2039458329060b7535`,
+retained altered-L11 held-Load refusal/valid retry, returned to Commander7651
+and saved schema29 SHA-256
+`c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c`.
+Fresh PID17556 consumed that schema29, restored page-free at2454,1186, reached
+rendered7644 and invoked7645 once with closed return. Only committed`L12`
+changed2→1 at7651 and1→2 at7645. Owner, requests, P543 ledger, walker,
+root48/child56, absent child55 and empty installed Diary remained retained.
+
+R2 added fail-closed pre-root gating and exact paid2/post-7651 launcher/Toplevel
+cardinality. The focused method`1 OK49.435s` is reported, not rerun by review.
+Binary streams are empty with matching SHA-256 values; five current source and
+four document hashes match. All20 declared keys are present. Independent joins
+show exact held/refused equality; retry changes only walker/Diary/registration.
+These are PORT_ONLY production-Tk observations with real widgets,
+programmatic events and mocked mainloop, not native/captured/physical parity.
+
+Full r2 acceptance remains unmet. The manifest lacks parent PID, parent/child
+argv, retained return code, ordered widget actions and actual packaged-resource
+hashes. Path Entry and selector boundary records are absent. Retry/fresh
+document comparisons project owner items rather than complete owner records.
+Excluded-key tuples do not pin exact permitted metadata subfield transitions.
+Evidence2567's `FULL_DECLARED_STATE_ACCEPTANCE` wording is corrected by the
+r2 review; immutable finish/evidence bytes remain unchanged.
+
+The only product repair remains the post-audience Save guard accepting derived
+registration when no installed Diary rows exist; installed rows still refuse.
+No new schema, launcher, viewer, owner model, seeded state, manual reward,
+transfer/equipment or native behavior was added. Optimization is UNMEASURED;
+49.435s versus49.369s is not an optimization result.
+
+RE-C449 r3/G4/N1, review baseline2567, next2568/review by2568:
+
+1. Extend the same focused consumer with a fresh iteration2568 output directory;
+   retain pre-root/Toplevel/pump gates, exact cardinality and raw streams.
+2. Retain parent/child PID, argv/cwd, return, ordered widget actions, current
+   sources, actual consumed packaged-resource identities/hashes and documents.
+3. Retain path Entry/selectors and compare complete owner/item records plus all
+   20 declared keys using exact authored key/subfield transition allowlists.
+4. Run only the directly affected C449 focused method once after the last edit;
+   it launches the intended producer and distinct fresh child once each.
+
+No new save schema, second launcher/viewer/owner model, seeded state, manual
+reward, transfer/equipment, P251 child55/Diary installation, P333, native parity,
+aggregate suite or optimization claim. G4/G5 remain PARTIAL; no user action.
+
+Review:`reviews/review-RE-C449-r2.md`. Verbatim r2 plan and reports:
+`reviews/archive/RE-C449/task-plan-r2.md` and
+`reviews/archive/RE-C449/iteration-reports-r2-to-r3.md`. Pre-revision recovery:
+`reviews/transitions/RE-C449-r2-to-r3.pre-revision-ready.json`. Revision
+disposition:`reviews/archive/RE-C449/revision-r2-to-r3.json`. Ready revision
+receipt LAST:`reviews/transitions/RE-C449-r2-to-r3.json`.
+
+Default verifies the authentic specialist receipt, records pending review, runs
+`verify-revision`, aligns sole STATE/NEXT, then runs`revise`. No
+`verify-transition`/`activate`, REPORTS reset or reporter. Reviewer leaves
+STATE/status/RESULTS_RU/LOOP/product/tests/evidence, STOP/mode/pause/owner/roles
+unchanged and launches no research, tests, agents, activation or reporter.
+
+
+
+# 2026-11-30 — RE-C449 r1 reviewed PARTIAL at2/10; same-cycle r2/N1 selected
+
+Decision:`revise_approach`, successor revision RE-C449 r2/G4/N1;
+`acceptance_met:false`,`gameplay_target_met:true`,`cycle_closed:false`,
+`project_complete:false`. Baseline2564; r1 interval2565–2566,2/2; cycle2/10.
+Canonical outcomes remain2565 completed and2566 partial; no failed, interrupted
+or unfinished ID exists. Eight unused ceiling starts do not transfer. This is
+not a cycle close and creates no reporter.
+
+One production Tk child continuously resumed exact paid2 SHA-256
+`81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`, played
+both P251 audiences and reply12873, saved schema27 SHA-256
+`57395aa828bd6d0662812cb5eb9f323b60bf88b2eacf5d2039458329060b7535`,
+retained altered-L11 held-Load refusal/valid retry, returned to Commander7651
+and saved schema29 SHA-256
+`c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c`.
+A distinct fresh child consumed that schema29, restored page-free at2454,1186,
+reached rendered7644 and invoked7645 once with closed return. Only committed
+`L12`changed2→1 at7651 and1→2 at7645. Ordered P251 requests, Hero812×995/532×1,
+sole P543`MON_1_0_1=5`, walker, root48/child56, absent child55 and empty Diary
+remained exact at the named boundaries. These are PORT_ONLY production-Tk
+observations with mocked mainloop, not native/captured/physical parity.
+
+The product repair permits derived calculated registration with no installed
+Diary rows while still refusing installed rows at the post-audience and
+post-7651 Save guards. No new schema, launcher, viewer or owner model was added.
+The r1 focused result`1 OK49.369s` is reported, not rerun by this review.
+
+Full planned acceptance remains unmet. First missing predicate: fail-closed
+admitted UI topology—gate before `tkinter.Tk` construction and prove exactly one
+expected launcher/Toplevel at paid2 and post-7651 entry. R2 also retains
+binary-exact streams, parent/child PID/argv/return/ordered actions, current
+test/implementation/packaged-resource/document hashes, complete declared-key
+refusal/retry/7651/fresh-reader comparisons and an authored transition
+allowlist. Owner checks cover every declared item field. These are declared-
+state/resource joins, not universal all-state equality.
+
+RE-C449 r2/G4/N1, review baseline2566, next2567/review by2567:
+
+1. Extend `tests/test_c386_schema27_journey.py` in place with a fresh output
+   directory. Reuse `_make_gated_tk` or an equivalent fail-closed root wrapper;
+   retain every Toplevel/pump/wait gate and exact launcher/Toplevel cardinality.
+2. Retain raw process/action/source/resource/document provenance and complete
+   declared-state boundary comparisons with an explicit expected-transition
+   allowlist. Run only the directly affected C449 focused method once, then the
+   intended producer/fresh children once.
+
+No new save schema, second launcher/viewer/owner model, seeded state, manual
+reward, item transfer/equipment, P251 child55/Diary installation, native parity,
+aggregate suite or optimization claim. G4/G5 remain PARTIAL; no user action.
+
+Review:`reviews/review-RE-C449-r1-recovery.md`, adopting
+`reviews/review-RE-C449-r1.md`. Verbatim r1 plan and recovered reports:
+`reviews/archive/RE-C449/task-plan-r1.md` and
+`reviews/archive/RE-C449/iteration-reports-r1-to-r2.md`. Revision disposition:
+`reviews/archive/RE-C449/revision-r1-to-r2.json`. Ready preimage:
+`reviews/transitions/RE-C449-r1-to-r2.pre-revision-ready.json`. The earlier
+blocked receipt/preimage and pre-recovery reports remain immutable. Ready
+revision receipt LAST:`reviews/transitions/RE-C449-r1-to-r2.json`.
+
+Default verifies the authentic specialist receipt, records pending review, runs
+`verify-revision`, aligns sole STATE/NEXT, then runs`revise`. No
+`verify-transition`/`activate`, REPORTS reset or reporter. Reviewer leaves
+STATE/status/RESULTS_RU/LOOP/product/tests/evidence, STOP/mode/pause/owner/roles
+unchanged and launches no research, tests, agents, activation or reporter.
+
+
+
+# 2026-11-30 — RE-C448 final r1 CLOSED COMPLETED at2/10 (narrow fresh schema29 reader); RE-C449 selected
+
+Decision:`close_completed`, successor RE-C449 r1/G4/N2;
+`acceptance_met:true`,`gameplay_target_met:true`,`cycle_closed:true`,
+`project_complete:false`. Baseline/review baseline2562; final interval2563–
+2564,2/2; cycle2/10. Canonical outcomes remain2563 completed and2564
+completed; no failed, interrupted or unfinished ID exists. Eight unused ceiling
+starts do not transfer. Acceptance applies only to the narrow PORT_ONLY fresh
+graphical schema29 reader, not complete identity/state/resource equality or
+native/captured/physical parity.
+
+Iteration2563 retained pre-change child PID2604, parent1496, return1, empty
+stdout and stderr SHA-256
+`6e3dc91ab5dbfc889df80ebaf42dbc77a0c6da2138d3a75c41136abeb1e0b507`.
+The exact refusal is `expected one post-7651 launcher`; the retained button
+list has no earned post-7651 launcher. The repair changed the fresh harness to
+`l1_3` and added the explicit `POST_7651_PROFILE` startup branch in
+`open_journey_panel`, calling
+`walk_load_post_7651_position(..., startup=True)`. Corrected child PID12392
+returned0 with14/14 named checks. The recorded JourneyLaunchRefusal focused
+suite has eight stale-hook errors; the review did not rerun it or claim a green
+suite.
+
+Iteration2564 retained distinct child PID10404, parent20140, return0,25/25
+named checks against exact schema29 SHA-256
+`c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c`.
+The source-pinned child passed exactly-one-launcher and exactly-one-Journey-
+Toplevel gates, restored page-free at `l10_1`/`L10_1_e_L10_5`, walker2454,1186
+with Restart2400,1125, reached rendered Commander7644 `[7645,7646]` and invoked
+rendered7645 exactly once. The real choose handler returned closed with
+`last_reply=7645`.
+
+Only committed `L12_Colonel_povtor` changed1→2; `L06=41`, `L11=2` and `L13=1`
+remained exact. The ordered P251 request pair, Hero reference/amount rows
+812×995 and532×1, sole P543`MON_1_0_1=5`, walker, party/publication allowlist
+and checkpoint bytes remained exact at their named boundaries. Final derived
+registration is root48/child56 with no completed children or pending rows;
+child55 remains absent, Diary remains empty and the retired header is exactly
+`020000000000000000000000`.
+
+The manifest SHA-256 is
+`b12d0b0387d154947a52beaa2d70f21fcb19a91b6a01d793ba9c2e6797e5d322`.
+The review independently matched five current implementation/harness source
+hashes, the document hash and raw stdout/stderr hashes without rerunning the
+child. The25 checks are named projections: owner predicates compare
+reference/amount rather than every item field; `one_launcher_invoked` counts
+`List speakers` while exact launcher/Toplevel cardinality is enforced by the
+source-pinned child at lines64–82; `walker_exact` checks final X/Y;
+`allowlist_preserved` covers only party, party_result and published; derived
+registration/Diary checks compare final constants; and `raw_streams_retained`
+checks lengths. Full retained owner/walker/source-snapshot/request/ledger rows
+were independently compared by the reviewer, but no packaged-resource hash set,
+general effect-cardinality proof or complete all-state/resource equality is
+claimed. The run uses mocked mainloop and focus/lift.
+
+The finish phrase “Full declared state and derived boundaries joined” is
+narrowed to the actual declared checks and retained snapshots. C448 is completed
+for the fresh-reader outcome only. No physical pointer/screenshot,
+native/captured/admitted parity, P251 child55/Diary, item transfer/equipment or
+whole-game completion was obtained. G5 and `project_complete:false` remain
+PARTIAL/incomplete; optimization is UNMEASURED and no user action is required.
+
+RE-C449 r1/G4/N2, baseline/review baseline2564, next2565/review by2566:
+
+1. Extend `tests/test_c386_schema27_journey.py` in place with a new
+   cycle-specific output directory. Gate root/Toplevel creation and every
+   update/pump/wait; no focus/lift. In one child resume exact C342 paid2 SHA
+   `81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`,
+   play both P251 audiences and reply12873, take `tg_exit_L21_2.scr`, make a
+   legal Step and visibly Save schema27. Retain altered-L11 held-Load refusal
+   and same-control valid retry with complete declared session/path/selector
+   preservation. Continue the same child through both return exits, choose
+   Commander7651 and visibly Save strict schema29. Record the new document SHA;
+   do not overwrite C386/C447/C448 artifacts.
+2. Launch a distinct background-safe fresh child on the newly earned schema29.
+   Require one post-7651 launcher/Toplevel, page-free2454,1186 and rendered
+   Commander7644→7645 exactly once with closed return and only committed L12
+   1→2. Compare full declared key sets with an authored expected-transition
+   allowlist and retain binary-exact streams, PID/parent/argv/return and current
+   source/resource/document hashes. Run only the focused affected file after
+   the last edit, then the intended child once.
+
+No new save schema, second launcher/viewer/owner model, generic VM, seeded
+page/scalar/item, manual reward, item-source search, `0x05000001` transfer or
+equipment, P382/P618, full P251 child55/Diary, P333 continuation,
+native/captured/physical parity or optimization claim. G4/G5 remain PARTIAL.
+
+Review:`reviews/review-RE-C448-r1.md`. Verbatim final r1 plan/pre-reset reports,
+closure and reporter inputs:`reviews/archive/RE-C448/`. Recovery preimage:
+`reviews/transitions/RE-C448-to-RE-C449.pre-transition.json`. Ready close receipt
+LAST:`reviews/transitions/RE-C448-to-RE-C449.json`. Default verifies the authentic
+specialist receipt, records pending review, runs`verify-transition`, aligns sole
+STATE/NEXT, then`activate`; dispatch and acknowledge one C448 reporter before
+begin2565. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence,
+STOP/mode/pause/owner/roles unchanged and launches no research, tests, agents,
+activation or reporter.
+
+
+
+
+# 2026-11-30 — RE-C447 final r2 CLOSED PARTIAL at4/10; RE-C448 selected for the fresh graphical reader
+
+Decision:`close_partial`, successor RE-C448 r1/G5/N2;
+`acceptance_met:false`,`gameplay_target_met:false`,`cycle_closed:true`,
+`project_complete:false`. Baseline2558; r2 review baseline2561; final interval
+2562,1/1; cycle4/10. Canonical outcomes remain2559 completed,2560 completed,
+2561 partial and2562 partial; no failed, interrupted or unfinished ID exists.
+Six unused ceiling starts do not transfer. No extension by rename, accounting
+reset or fabricated acceptance.
+
+Strict schema29`calculated-placed-commander-post-7651-close-v1` remains
+unchanged. The retained document
+`runs/iteration2561-c447/gui-good.journey` has SHA
+`c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c`.
+Direct codec controls remain15/15. Current gated producer child PID5176,
+parent3500, returned0 with11/11 named checks after rendered7649/7651, Save,
+invalid held-Load refusal and valid retry. Its four source hashes match the
+current`input_play.py`,`placed_checkpoint.py`,`placed_session.py` and
+`placed_terminal.py` bytes.
+
+Current ordinary held child PID12316 and fresh child PID10032, parent4044,
+returned0 with19/19 named checks. The fresh child restored page-free at
+2454,1186, reached7644 and selected7645; only committed L12 changed1→2, with
+exact ordered requests, Hero reference/amount rows and P543 ledger. The CLI
+artifact has no implementation-source hash set. Producer`same_pid_artifact`
+is self-equality,`raw_streams` accepts empty stderr and`valid_retry` compares
+only committed map and walker. These counts are named projections, not complete
+all-state/resource equality.
+
+R2 added the`POST_7651_PROFILE` import and`context=='l10_1'` classification,
+but the planned startup loader branch remains absent.
+`replay/input_play.py:8838-8876` falls through to
+`walk_load_journey_position` instead of calling
+`walk_load_post_7651_position(..., startup=True)`. The retained fresh harness
+launches`l10_1` at`schema29_gui_child.py:211-213`, while Journey launcher
+buttons are created only for scene`l1_3` at`input_play.py:9156-9198`. No fresh
+graphical Toplevel or7644→7645 artifact is retained, so that consumer is not
+accepted. All behavior remains PORT_ONLY; no native/captured/physical parity,
+whole-game completion or optimization measurement was obtained.
+
+RE-C448 r1/G5/N2, baseline/review baseline2562, next2563/review by2564:
+
+1. Retain one pre-change fresh-mode refusal with raw streams. Change only the
+   fresh harness scene to`l1_3`, add the explicit`POST_7651_PROFILE` startup
+   branch in`open_journey_panel`, update the directly affected assertion in
+   `tests/test_tk_journey_panel.py`, and run only that focused file after the
+   last edit. Do not rerun the stale commander suite or change codec/save guards.
+2. Run one distinct background-safe fresh child against the exact schema29
+   bytes. Require one earned launcher and one Journey Toplevel, use rendered
+   controls to reach7644 and invoke7645 exactly once, count the real handler's
+   closed return, and retain complete declared initial/page/after state with an
+   authored metadata allowlist. Only committed L12 may change1→2. Retain PID,
+   parent, argv, return, raw streams, source/resource/document hashes and a fresh
+   `runs/iteration2564-c448/manifest.json`. Review early if the same no-Toplevel
+   failure repeats after both corrections.
+
+No new save schema, guard loosening, second launcher/viewer, synthetic state,
+manual reward, item transfer/equipment, P382/P618, full P251 child55/Diary,
+P333 continuation, native absent-root allocation, native/captured/physical
+parity or optimization claim. G5 remains PARTIAL; optimization UNMEASURED; no
+user action is required.
+
+Review:`reviews/review-RE-C447-r2.md`. Verbatim final r2 plan/pre-reset reports,
+closure and reporter inputs:`reviews/archive/RE-C447/`. Recovery preimage:
+`reviews/transitions/RE-C447-to-RE-C448.pre-transition.json`. Ready close receipt
+LAST:`reviews/transitions/RE-C447-to-RE-C448.json`. Default verifies the authentic
+specialist receipt, records pending review, runs`verify-transition`, aligns sole
+STATE/NEXT, then`activate`; dispatch and acknowledge one C447 reporter before
+begin2563. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence,
+STOP/mode/pause/owner/roles unchanged and launches no research, tests, agents,
+activation or reporter.
+
+
+
+# 2026-11-30 — RE-C447 r1 reviewed PARTIAL; same-cycle r2 selected for the fresh graphical reader
+
+Decision:`revise_approach`, successor RE-C447 r2/G5/N1;
+`acceptance_met:false`,`gameplay_target_met:false`,`cycle_closed:false`,
+`project_complete:false`. Baseline/review baseline2558; final interval2559–
+2561,3/3; cycle3/10. Canonical outcomes remain2559 completed,2560 completed
+and2561 partial; no failed, interrupted or unfinished ID exists. R2 review
+baseline2561, next2562, review by2562. Seven ceiling starts remain. No reporter,
+activation, REPORTS reset or cycle rename.
+
+Strict schema29`calculated-placed-commander-post-7651-close-v1` was added
+without loosening schemas25/26/27. The retained document
+`runs/iteration2561-c447/gui-good.journey` has SHA
+`c47637f72474d2c9fbaaeb54cf0342e3f86704b235f2f671622e97a1dc281c2c`.
+Direct codec controls are15/15. Distinct ordinary children PID12188/23388,
+parent23584, proved held invalid-Load projection preservation/valid retry and
+fresh page-free Commander7644→7645 with only committed L12 1→2, exact requests,
+Hero reference/amount rows and P543 ledger (19/19).
+
+Gated mocked-mainloop Tk child PID24216, parent23980, resumed retained C386
+schema27, used rendered Journey controls through7649/7651, saved the same
+schema29 digest, moved, refused an altered held Load with full snapshot equality
+and retried the valid document. The manifest records11/11, raw streams and
+source hashes. Audit limits:`same_pid_artifact` is self-equality;
+`raw_streams` accepts any stderr length;`valid_retry` compares committed map
+and walker only. CLI predicates likewise cover named projections, not complete
+all-state/resource equality or general effect cardinality.
+
+No fresh graphical reader artifact, raw stream or successful Toplevel is
+retained, so that consumer is not accepted. Source inspection finds that
+`replay/input_play.py` recognises`post_7651_resume` and creates the earned
+launcher, but`open_journey_panel` omits`POST_7651_PROFILE` from startup imports,
+context admission and loader dispatch and falls through to the schema16 generic
+loader. The exact refusal text was not retained; attributing the observed
+no-Toplevel result to this fallback remains an inference until reproduced.
+
+RE-C447 r2/G5/N1, baseline2558/review baseline2561, next2562/review by2562:
+reproduce the fresh launcher refusal once, add only the missing
+`POST_7651_PROFILE` startup import,`context=='l10_1'` admission and
+`walk_load_post_7651_position(..., startup=True)` branch, update directly
+affected assertions, then run one distinct fresh graphical child from the exact
+schema29 bytes. It must open the existing Journey Toplevel, restore page-free
+at2454,1186, reach rendered7644 and invoke7645 exactly once with only committed
+L12 1→2 and complete declared-state/raw-provenance preservation. Repair only a
+defect reached by that consumer; review early on achieved acceptance, material
+route invalidation, protected-file need, repeated equivalent failure or safety
+stop.
+
+No new save schema, guard loosening, second viewer/save convention, manual
+reward, seeded page/scalar/item, generic VM, item transfer/equipment,
+P382/P618, full P251 child55/Diary, P333, native absent-root allocation,
+native/captured/physical parity or optimization claim. The stale commander
+suite's3 failures/3 errors are pre-existing. G5 remains PARTIAL; optimization
+UNMEASURED; no user action is required.
+
+Review:`reviews/review-RE-C447-r1.md`. Verbatim r1 plan/pre-revision reports
+and revision disposition:`reviews/archive/RE-C447/`. Recovery preimage:
+`reviews/transitions/RE-C447-r1-to-r2.pre-revision.json`. Ready revision receipt
+LAST:`reviews/transitions/RE-C447-r1-to-r2.json`. Default verifies the authentic
+specialist receipt, records pending review, runs`verify-revision`, aligns sole
+STATE/NEXT, then`revise`. No closed-cycle activation or reporter. Reviewer
+leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence, STOP/mode/pause/
+owner/roles unchanged and launches no research, tests, agents, activation or
+reporter.
+
+
+
+# 2026-11-30 — RE-C446 final r1 CLOSED COMPLETED (narrow independent schema27 CLI reader); RE-C447 selected
+
+Decision: `close_completed`, successor RE-C447 r1/G5/N3;
+`acceptance_met:true`, `gameplay_target_met:true` only for the narrow independent
+ordinary CLI reader, `cycle_closed:true`, `project_complete:false`.
+Baseline/review baseline2557; final interval2558,1/1; cycle1/10. Canonical
+start/report2558 remains completed; no failed, interrupted or unfinished ID
+exists. Nine unused ceiling starts do not transfer.
+
+Distinct OS child PID21480, parent16444, returned0 from
+`python -m replay.placed_terminal --walk --resume-checkpoint` against retained
+C386 file
+`runs/c255-acq-20261128T124213Z-12080-371200/c386-r2-background-safe/earned-schema27.journey`,
+SHA`57395aa828bd6d0662812cb5eb9f323b60bf88b2eacf5d2039458329060b7535`
+(3242 bytes). It resumed`l21_2/L21_2_e_L10_2_1` at3906,2914 with the four
+scalars, exact ordered P251 pair, Hero812×995/532×1 and sole P543 MON5. The
+child took`tg_exit_L10_5.scr` and`tg_exit_L10_1.scr`, reached Commander7649 and
+selected7651. Final`l10_1/L10_1_e_L10_5` walker2454,1186 retained
+`L06=41/L11=2/L12=1/L13=1`, the request pair, Hero reference/amount rows and
+ledger. The checkpoint SHA remained unchanged. All19 named assertions passed;
+the recorded affected Commander check passed in5.493s.
+
+Completion is restricted to that ordinary-reader handoff. C446 added no
+product change, new Save, graphical producer, native/captured/admitted result
+or physical pointer/screenshot proof. C386 remains a mocked-mainloop Tk
+producer. The19 assertions are non-vacuous for the named route but narrower
+than their labels: `manifest_present` is existence-only; initial identity does
+not join every identity/origin/source field; owner checks compare item
+reference/amount rather than complete rows; `only_l12_changed` is a final
+committed-map predicate rather than all-state equality; raw-stream retention
+checks lengths. Reviewer hash checks independently matched the C386 manifest
+SHA`88a6a4d71e75416e07c95d9ebdb553f0eb5dfdb130edc0ad2a95284eb361735c` and
+stdout/stderr hashes. No packaged-resource hash set or general effect
+cardinality predicate is present.
+
+The next concrete dependency is persistence of the exact final state. Schema27
+requires the cave identity and`L12=2`; schema25 requires the earlier committed
+map without`L11`; schema26 requires a reached post-8390 reward branch. None
+can carry the earned`L11=2/L12=1` capital boundary without weakening a guard.
+
+RE-C447 r1/G5/N3: baseline/review baseline2558; next2559; review by2561.
+2559 adds one strict schema29 profile
+`calculated-placed-post-audience-commander-close-v1`, deriving identity,
+walker/origin, committed map, requests, paid owner/ledger and complete
+session/resource pins from the earned final inspect. 2560 proves ordinary
+Save, moved invalid held-Load preservation/valid retry and distinct fresh
+resume through Commander7644→7645, then wires existing production Journey
+paths. 2561 uses real production Tk widgets with mocked mainloop to Save,
+refuse/retry held Load and invoke the rendered7645 control from a distinct
+fresh reader, retaining complete declared state and raw provenance. Only
+L12 may change1→2 among committed scalars; no duplicate P251 request/payment/
+reward or source-checkpoint mutation is allowed.
+
+No generalized save framework, second save convention, seeded state, manual
+reward, item transfer/equipment, P382/P618, full P251 child55/Diary, P333,
+native/captured/physical parity or optimization claim. G5 remains PARTIAL;
+optimization UNMEASURED; no user action is required.
+
+Review:`reviews/review-RE-C446-r1.md`. Verbatim final r1 plan/pre-reset reports
+and closure:`reviews/archive/RE-C446/`. Reporter inputs:
+`reviews/archive/RE-C446/reporter-inputs.json`. Recovery preimage:
+`reviews/transitions/RE-C446-to-RE-C447.pre-transition.json`. Ready close receipt
+LAST:`reviews/transitions/RE-C446-to-RE-C447.json`. Default verifies the authentic
+specialist receipt, records pending review, runs`verify-transition`, aligns sole
+STATE/NEXT, then`activate`; dispatches and acknowledges one C446 reporter before
+begin2559. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence,
+STOP/mode/pause/owner/roles unchanged and launches no research, tests, agents,
+activation or reporter.
+
+
+
+# 2026-11-30 — RE-C445 final r1 CLOSED COMPLETED (narrow retained schema23 CLI resume); RE-C446 selected
+
+Decision: `close_completed`, successor RE-C446 r1/G4/N1;
+`acceptance_met:true`, `gameplay_target_met:true` only for the narrow retained
+pre-aftermath schema23 CLI resume, `cycle_closed:true`, `project_complete:false`.
+Baseline/review baseline2554; final interval2555–2557,3/3; cycle3/10. Canonical
+starts/reports2555–2557 remain counted as completed/partial/partial; no failed,
+interrupted or unfinished ID exists. Seven unused ceiling starts do not transfer.
+The original new-graphical-Save integration is not accepted.
+
+Iteration2555 pinned paid2 provider SHA
+`81e689c3ec07cbd5dcaf9615ede0c13ee38d1e2a1d055ec8dd483ba2cb47192d`
+and the ordinary21-page P251 sequence through13510; one CLI test passed in
+3.749s. No Tk child ran. Iteration2556 reached13503→13506→13510→13509 with
+L11=1 in its probe, and schema23 correctly refused the non-pre-L11 state. No
+Tk child, Save or product change was produced; only the finish body remains.
+
+Iteration2557 launched distinct child PID15896/parent11540 against retained
+C351 schema23 SHA
+`75a467ce19b156da4e3e8903f9604b8a6c5c2421c147d083950db8dc02e06e3d`.
+It resumed cave XY3918,2914, returned to P251, played13503→13506→13510, kept
+the exact ordered StageEnable/StageComplete pair, committed L11=2 and added no
+duplicate request. All11 named assertions passed; the recorded affected test
+passed in3.779s. The assertions do not mechanically compare owner/ledger rows,
+although the three snapshots show equal Hero812×995/532×1 and P543=5.
+
+R1's post-aftermath schema23 requirement was invalid by design. Schema23 accepts
+only the exact pre-L11 scalar set; schema27 already carries L11=2. C383 bound
+the codec and ordinary CLI route, and C386 drove the production Tk widgets
+through both audiences, reply12873, cave movement and visible schema27 Save.
+The retained C386 file is
+`runs/c255-acq-20261128T124213Z-12080-371200/c386-r2-background-safe/earned-schema27.journey`,
+SHA`57395aa828bd6d0662812cb5eb9f323b60bf88b2eacf5d2039458329060b7535`.
+C386 remains a mocked-mainloop widget proof without physical pointer input or
+screenshots; its manifest also lacks child argv despite broader evidence wording.
+
+RE-C446 r1/G4/N1: baseline/review baseline2557; next2558; review by2558.
+One distinct ordinary CLI child resumes those exact schema27 bytes, matches
+identity/XY/four scalars/ordered requests/Hero rows/P543 ledger, returns to
+Commander7649 and chooses7651. Only L12 may change2→1; L11=2, requests,
+owner/ledger and checkpoint bytes must remain exact. Retain PID/argv/return,
+raw streams and source/resource/checkpoint hashes. Do not repeat the graphical
+producer, loosen schema23, seed state, add a Save schema or claim native/
+captured/physical parity. G4 remains PARTIAL; optimization UNMEASURED; no user
+action is required.
+
+Review:`reviews/review-RE-C445-r1.md`. Verbatim final r1 plan/pre-reset reports
+and closure:`reviews/archive/RE-C445/`. Reporter inputs:
+`reviews/archive/RE-C445/reporter-inputs.json`. Recovery preimage:
+`reviews/transitions/RE-C445-to-RE-C446.pre-transition.json`. Ready close receipt
+LAST:`reviews/transitions/RE-C445-to-RE-C446.json`. Default verifies the authentic
+specialist receipt, records pending review, runs`verify-transition`, aligns sole
+STATE/NEXT, then`activate`; dispatches and acknowledges one C445 reporter before
+begin2558. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence,
+STOP/mode/pause/owner/roles unchanged and launches no research, tests, agents,
+activation or reporter.
+
+
+# 2026-11-30 — RE-C444 r2 CLOSED BLOCKED at2/10; select graphical P251 continuation
+
+Decision: `close_blocked`, successor RE-C445 r1/G4/N3;
+`acceptance_met:false`, `gameplay_target_met:false`, `cycle_closed:true`,
+`project_complete:false`. Baseline2552; r2 review baseline2553; final interval
+2554,1/3, cycle2/10. Canonical partial starts/reports2553–2554 remain counted;
+no failed, interrupted or unfinished ID exists. Eight unused ceiling starts do
+not transfer. No extension by rename, accounting reset or fabricated acceptance.
+
+C444 added no product behavior. Iteration2553 retained native
+`0x05000001 RS_PersonTransferItemI` order
+`(source,destination,reference,amount)`, handler`0x140401dc` and primitive
+`0x14048790`. Current production still reverses argument0/argument1 in the
+call-result arm, writes the requested amount into`result`, omits source debit
+in the bare move arm, and cannot correctly debit an outgoing live Hero source
+through the script-owner ledger. The native fixture remains`cases_passed:0`
+at provider+28`0x1404A861`; allocation/notification and runtime partial/zero-
+source behavior are unproved.
+
+Iteration2554 pins P569 node163 as`L14.P569_Invisible_Mage -> Hero`,
+`QST_1_0_123`, amount1, member SHA-256
+`dba821446ce966c0c9b07d3d1ffbd1921f479944df44bafc71754e94388afd97`.
+P251 nodes427/482 are`Hero -> L10_2_1.P251_King`, same item/amount, member SHA-256
+`5bda4574c61fc7f2bb12da25588951b62c69fc3655db574bff9327383885eeba`.
+The retained ordinary P569 path from`l14_1 (55,154)` records pages/replies
+16099/16101,16102/16103,16107/16108 and16623/12449 with no item command, then
+closes without Hero acquisition. No P251 transfer executed.
+
+This is a bounded negative, not package-wide absence. The artifact omits the
+full predecessor/guard graph, enclosing reply guards, source-owner rows and a
+reproducible generator. No item was seeded, no dialogue state manually advanced
+and no owner changed. PORT_ONLY/static only; no native/captured/physical parity.
+The planned first predicate—one ordinary path that acquires the item for Hero
+and reaches P251—remains unmet, so2555–2556 fixture-only implementation is not
+authorized.
+
+C440–C444 spent14 starts on overlapping paper/transfer source and consumer
+questions. C442 delivered packaged fresh-Hero admission, but no paper, accepted
+item transfer, P618 weapon or equipment action resulted. Close at the planned
+early-review gate rather than repeat a generic writer census. Optimization
+UNMEASURED; no user-only action.
+
+RE-C445 r1/G4/N3: baseline/review baseline2554; next2555; review by2557.
+2555 binds the production graphical P251 continuation through
+`13503→13504→13506→13507→close/reopen13510`; 2556 plays it in one guarded Tk
+child, verifies exact owner/scalar/request joins and writes the authored cave
+visit as schema23; 2557 resumes those exact bytes in a distinct ordinary CLI
+child and verifies return/no-duplication. Reuse C345/C346 and C351. No new item
+source, manual reward, transfer/equipment action, save schema, P333, full P251
+child55/Diary, native/captured parity or optimization claim. G4 remains PARTIAL.
+
+Review:`reviews/review-RE-C444-r2.md`. Verbatim final r2 plan/pre-reset reports
+and closure:`reviews/archive/RE-C444/`. Reporter inputs:
+`reviews/archive/RE-C444/reporter-inputs.json`. Recovery preimage:
+`reviews/transitions/RE-C444-to-RE-C445.pre-transition.json`. Ready close receipt
+LAST:`reviews/transitions/RE-C444-to-RE-C445.json`. Default verifies the authentic
+specialist receipt, records pending review, runs`verify-transition`, aligns sole
+STATE/NEXT, then`activate`; dispatches and acknowledges one C444 reporter before
+begin2555. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence,
+STOP/mode/pause/owner/roles unchanged and launches no research, tests, agents,
+activation or reporter.
+
+
+
+# 2026-11-30 — RE-C443 r1 CLOSED BLOCKED at1/10; select native item-transfer contract repair
+
+Decision: `close_blocked`, successor RE-C444 r1/G3/N3;
+`acceptance_met:false`, `gameplay_target_met:false`, `cycle_closed:true`,
+`project_complete:false`. Baseline/review baseline2551, final interval2552,
+1/3, cycle1/10. Canonical partial start/report2552 remains counted; no failed,
+interrupted or unfinished ID exists. Nine unused ceiling starts do not transfer.
+No extension by rename, accounting reset or fabricated acceptance.
+
+No product behavior was added. `producer-graph.json` pins the 19,123-byte
+`l1_3.p1_kotar.d1.age.cs` member at SHA-256
+`41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0`.
+Seven hard-coded call nodes (621/660/699/738/777/816/855) resolve to
+`0x05000001 (L1_3.P1_Kotar,Hero,QST_1_0_1,tag24=1)`. Four specific
+LastPhrase guards resolve to16546/13600/13612/10443.
+
+The ordinary probe starts at fresh `l1_3 (284,68)`, opens page16546 and walks
+displayed choices to depth7. It retains seven distinct page records and zero
+view `item_commands` containing `QST_1_0_1`. This is a bounded negative, not a
+complete producer graph: enclosing replies, LastPhrase/LastAnswer writers, the
+eighth ghost-member node, source-owner availability and authored-entry proof
+are absent. BFS deduplication uses only phrase_key/last_reply/committed and
+silently skips `choose` exceptions. The page walk is a positive enumeration
+control, not a positive transfer control.
+
+No paper was seeded, no owner changed, and no ordinary transfer, P382 page274
+pass, P618 visit, bow/arrows or equip/unequip occurred. The finish/evidence
+phrase “producer graph bound” is narrowed to exact tuple/amount extraction plus
+the bounded displayed-choice walk. Universal absence is not claimed.
+Optimization UNMEASURED; no user-only action.
+
+The successor changes task rather than repeating the Kotar entry walk.
+Evidence940 defines `0x05000001 RS_PersonTransferItemI` as
+`(source,destination,reference,amount)` and retains the unresolved provider+28
+call at`0x1404A861` inside`0x1404A04C`. Production currently reverses argument
+direction in the call-result arm, omits source debit in the bare item-move arm,
+and cannot debit an outgoing Hero source through the script-owner ledger.
+These are independent defects that directly affect the later P382→P618 handoff.
+
+RE-C444 r1/G3/N3: baseline/review baseline2552; next2553; review by2555.
+2553 binds provider+28, positive partial/zero-source and call-result behavior,
+plus one ordinary source-backed consumer from the bounded P553 nodes151/219
+lead; P382 nodes163/198 are context only. 2554 repairs both evaluator arms and
+the existing atomic Hero/script-owner transaction only as proven. 2555 runs one
+distinct ordinary OS child through displayed choices with exact owner, result,
+refusal/retry and no-duplication joins. If no ordinary positive consumer exists,
+review early rather than broaden into a generic writer census or fixture-only
+proof. No paper grant, P382 page274 bypass, P618 grant, equipment, commerce,
+combat, new save schema, generalized VM, native/captured/physical parity or
+optimization claim. G2/G3 remain PARTIAL.
+
+Review: `reviews/review-RE-C443-r1.md`. Verbatim final r1 plan/pre-reset reports
+and closure: `reviews/archive/RE-C443/`. Reporter inputs:
+`reviews/archive/RE-C443/reporter-inputs.json`. Recovery preimage:
+`reviews/transitions/RE-C443-to-RE-C444.pre-transition.json`. Ready close receipt
+LAST: `reviews/transitions/RE-C443-to-RE-C444.json`. Default verifies the
+authentic specialist receipt, records pending review, runs `verify-transition`,
+aligns sole STATE/NEXT, then `activate`; dispatches and acknowledges one C443
+reporter before begin2553. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/
+tests/evidence, STOP/mode/pause/owner/roles unchanged and launches no research,
+tests, agents, activation or reporter.
+
+
+# 2026-11-30 — RE-C442 r1 CLOSED COMPLETED at3/10; select authored Kotar paper transfer
+
+Decision: `close_completed`, successor RE-C443 r1/G3/N3;
+`acceptance_met:true` for the narrow packaged fresh-Hero P382 admission scope,
+`gameplay_target_met:true` for that scope, `cycle_closed:true`,
+`project_complete:false`. Baseline/review baseline2548, final interval
+2549–2551,3/3, cycle3/10. Canonical starts/reports2549–2551 all remain
+completed; no failed, interrupted or unfinished ID exists. Seven unused
+ceiling starts do not transfer. No extension by rename or accounting reset.
+
+Fresh `l1_3 (207,44)` P382 admission now reads packaged `scripts\hero.scr`
+`Default` through `read_hero_attributes` before page evaluation/publication.
+The retained member SHA is
+`a60c8930abf9efbd9363d9883595f4efadcbca8e749d6cf71890391af317e0c5`;
+all seven core attributes are5 and INTELLIGENCE5 joins reused native945/946.
+Configured-save INTELLIGENCE9 is no longer the fresh input. Saved/resumed
+branches remain outside the fresh condition.
+
+Distinct ordinary OS children PID21332/6388 with parent12864 returned0. The
+fault child's ordinary startup auto-open hit the one-shot reader error before
+any page was printed; the next `speaker` command internally retried `open()`
+in the same child, admitted page2033 `[2034,2036]`, and displayed choice2
+reached page2037 `[2038,2040]`. The wrong-choice child closed through reply2034
+at page2033 without entering2037. Raw stdout/stderr bytes and current source
+hashes are retained. Recorded affected regression:94 tests OK11.104s after the
+last product edit; the reviewer did not rerun it.
+
+Completed is restricted to the narrow admission dependency. The 9/9 assertions
+are discriminating for the page/fault/retry boundary, but `no_page_after_fault`
+is ordering only, `packaged_source_provenance` checks configured snapshot
+identity rather than the consumed attribute value, and no `inspect` snapshot
+exists at the startup fault boundary. The retry is `speaker`->`open`, not a
+repeated literal `open` command. The2550 in-process artifact proves only
+limited view/closed/committed/request/last-reply equality around a mocked
+reader refusal. No physical `hero.scr` deletion/restoration, ambiguous-block/
+attribute matrix, owner-mismatch case, full OS owner/ledger/session equality,
+native execution, paper, transfer, P618, bow/arrows, equip/unequip, commerce,
+combat, new save schema or generalized VM was obtained. PORT_ONLY only.
+
+C441's first missing predicate remains the exact Kotar paper producer:
+eight Kotar->Hero `0x05000001` call-result nodes were retained, but tag24
+amounts, enclosing replies/guards, LastPhrase/LastAnswer writers, source-owner
+availability and entry reachability were not resolved. C443 changes method to
+the authored-entry/call-result graph and ordinary consumer rather than
+repeating the bounded census. Evidence940 defines
+`0x05000001` as `(source,destination,reference,amount)`; the current reversed
+mapping and bare-move source gap are directly affected if the proved route
+reaches them. No paper may be seeded.
+
+RE-C443 r1/G3/N3: baseline/review baseline2551; next2552; review by2554.
+2552 binds the exact ordinary Kotar producer graph and positive control;
+2553 implements only the proved Kotar->Hero transfer with atomic existing
+owner publication;2554 runs one ordinary OS child through displayed choices,
+verifies one exact Hero `QST_1_0_1` row and no duplicate on close/reopen, then
+passes P382 page274. If no source-backed producer exists, request early review
+and close the negative honestly. No P382-to-P618 transfer/grant or equipment.
+Optimization UNMEASURED; no user-only action. G2/G3 remain PARTIAL.
+
+Review: `reviews/review-RE-C442-r1.md`. Verbatim final r1 plan/pre-reset reports
+and closure: `reviews/archive/RE-C442/`. Reporter inputs:
+`reviews/archive/RE-C442/reporter-inputs.json`. Recovery preimage:
+`reviews/transitions/RE-C442-to-RE-C443.pre-transition.json`. Ready close receipt
+LAST: `reviews/transitions/RE-C442-to-RE-C443.json`. Default verifies the
+authentic specialist receipt, records pending review, runs `verify-transition`,
+aligns sole STATE/NEXT, then `activate`; dispatches and acknowledges one C442
+reporter before begin2552. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/
+tests/evidence, STOP/mode/pause/owner/roles unchanged and launches no research,
+tests, agents, activation or reporter.
+
+
+
+# 2026-11-30 — RE-C441 r3 CLOSED PARTIAL at4/10; select packaged fresh-Hero P382 admission
+
+Decision: `close_partial`, successor RE-C442 r1/G2/N3;
+`acceptance_met:false`, `gameplay_target_met:false`, `cycle_closed:true`,
+`project_complete:false`. Baseline2544, r3 review baseline2547, final interval
+2548,1/3, cycle4/10. Canonical starts/reports2545–2548 all remain partial; no
+failed, interrupted or unfinished ID exists. Six unused ceiling starts do not
+transfer. No extension by rename, accounting reset or fabricated acceptance.
+
+No product behavior was added in2545–2548. R1 bound the P382 page274 Hero
+`QST_1_0_1`/GetWeapon==2 prerequisite. R2 retained seven Kotar->Hero
+call-result leads and LastPhrase guard leads without complete graph provenance.
+R3's retained census scanned73 packaged `.cs` members containing the exact
+`QST_1_0_1` bytes and recorded eight `0x05000001` call-result nodes: seven in
+`l1_3.p1_kotar.d1.age.cs`, one in `l1_3.p2_kotar_ghost.d2.age.cs`. Every tuple
+is `(L1_3.P1_Kotar,Hero,QST_1_0_1,<tag24>)`. No direct literal transfer/add/
+remove writer into Kotar was found in that scope. No paper was seeded, no
+owner changed and no ordinary grant/close/re-entry ran. PORT_ONLY throughout.
+
+The negative is bounded. The script examines only tag48 transfer/add/remove
+commands with literal operands in `.cs` members containing the item name. It
+does not resolve tag24 amounts, enclosing replies, complete predecessor guards,
+LastPhrase/LastAnswer writers or graph reachability. Its entry pass is a raw
+substring scan for the member name or `p1_kotar` in `.scr`;
+`entry_references:[]` is not an authored-entry graph proof. The P382 control
+is `["before","unimplemented here"]`, farewell is only a marker string, and
+trade exclusion is an unexercised boolean. The artifact supports no direct
+literal source writer in the scanned scope, not universal dynamic/generic
+writer or authored-route absence. The finish/evidence phrase “no packaged
+source writer” is retained only at that narrow scope; “no authored-entry path”
+is withdrawn as a graph claim.
+
+First missing predicate: an authored source writer that makes `QST_1_0_1`
+available at the exact Kotar transfer source plus an ordinary displayed-choice
+path from an authored entry to one live-Hero transfer. The operational
+bottleneck was missing graph provenance and positive controls, not budget.
+Close the producer outcome rather than rename it for more starts.
+Optimization UNMEASURED; no user-only action.
+
+RE-C442 r1/G2/N3 is a distinct admission dependency. Evidence945/946 observes
+native initial `intel=5` and the first P382 equipment request.
+`scripts\hero.scr` `Default` and `evidence/native-hero-archetypes.json` carry
+intelligence5. `replay/hero_attributes.py` already reads that exact block
+fail-closed, while `PlacedSession._evaluate` still documents INTELLIGENCE as
+configured-save input. Baseline/review baseline2548; next2549; review by2551:
+
+1. 2549 joins the packaged Default sheet, packaged initial world inputs and
+   native945/946 observation to the exact fresh `l1_3 (207,44)` session path;
+   records source hashes, consumed parameters and saved/resumed behavior that
+   must remain unchanged. No captured constant or manual page state.
+2. 2550 wires only the existing packaged reader into fresh P382 admission.
+   Missing/ambiguous source refuses before publication and preserves owner,
+   ledger, session, page/status, requests and walker. Saved/resumed semantics
+   stay unchanged; no new owner model, save schema, characteristic VM, reward
+   API or equipment behavior.
+3. 2551 runs one distinct ordinary terminal child through displayed choices to
+   the first-request page boundary, with wrong-choice close and a reached
+   missing-`hero.scr` refusal/exact-source same-child retry. Retains process,
+   raw-stream, parameter, state and source/resource hash joins; runs only
+   affected attribute/dialogue/session tests plus that child after last edit.
+
+No Kotar paper, P382-to-P618 transfer correction, P618 query/grant,
+bow713/arrows919, equip/unequip, commerce, combat, new save schema, generalized
+characteristic/quest VM, diagnostic state, synthetic checkpoint,
+native/captured/physical parity or optimization claim. C441's broader writer/
+entry questions, C439 graphical proof, C426/P333, full P251 child55/Diary and
+native absent-root allocation remain parked. G2/G3 and
+`project_complete:false` remain PARTIAL.
+
+Review: `reviews/review-RE-C441-r3.md`. Verbatim final r3 plan/pre-reset reports
+and closure: `reviews/archive/RE-C441/`. Reporter inputs:
+`reviews/archive/RE-C441/reporter-inputs.json`. Recovery preimage:
+`reviews/transitions/RE-C441-to-RE-C442.pre-transition.json`. Ready close receipt
+LAST: `reviews/transitions/RE-C441-to-RE-C442.json`. Default verifies the
+authentic specialist receipt, records pending review, runs `verify-transition`,
+aligns sole STATE/NEXT, then `activate`; dispatches and acknowledges one C441
+reporter before begin2549. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/
+tests/evidence, STOP/mode/pause/owner/roles unchanged and launches no research,
+tests, agents, activation or reporter.
+
+
+
+
+# 2026-11-29 — RE-C441 r2 reviewed PARTIAL at3/10; revise same-cycle producer census
+
+Decision: `revise_approach`, same RE-C441 r3/G3/N3; `acceptance_met:false`,
+`gameplay_target_met:false`, `cycle_closed:false`, `project_complete:false`.
+Baseline2544, r2 review baseline2545, final interval2546–2547,2/3, cycle3/10.
+Canonical starts/reports2545–2547 all remain partial; no failed, interrupted
+or unfinished ID exists. R3 review baseline2547, next2548, review by2550;
+seven ceiling starts remain. No extension by rename, accounting reset,
+activation or reporter.
+
+No product behavior was added in2545–2547. Iteration2545 bound the P382
+page274 prerequisite to Hero `QST_1_0_1` count and GetWeapon==2. Iteration2546
+reports seven Kotar->Hero `QST_1_0_1` `0x05000001` call sites and predecessor
+guards on LastPhrase16546/13600/13612/10443. Its ordinary configured Kotar
+probes reached page16546->12711 and then either the known
+`QST_1_0_51`/MainQuest1 farewell or a refusal after that state. No ordinary
+displayed path reached a paper transfer. Iteration2547 only requested review.
+All claims remain PORT_ONLY.
+
+Evidence2546 and its finish body are summary-only. They retain neither the
+seven node indices nor ordered operands, command shape (bare tag-50 move versus
+call-result assignment), enclosing replies, complete predecessor guards,
+source-owner writer, raw scan output or source/resource hashes. The saved
+`kotar-after-farewell.journey` is a closed calculated checkpoint, not a paper
+producer or raw graph census. The seven-call count and guard list are useful
+leads, not a complete producer contract; the initial/farewell non-observation
+does not prove package-wide absence.
+
+Current source confirms the implementation gap. The bare transfer arm in
+`replay/cs_dialogue.py:534-566` uses argument1 as destination but omits the
+source debit. `PlacedSession._owners_after_item_commands` already conserves a
+named non-Hero source when the command carries `source`. The separate P382
+call-result arm at lines624-644 still reverses the measured
+`(source,destination,item,amount)` contract and remains parked.
+
+First missing predicate: an authored writer that makes `QST_1_0_1` available
+at the exact Kotar transfer source, plus an ordinary displayed-choice path
+from an authored dialogue entry to one transfer into the live Hero.
+
+R3 changes method rather than repeating initial/farewell CLI probes:
+2548 enumerates every packaged item command that can write or deplete
+`(L1_3.P1_Kotar,QST_1_0_1)`, every Kotar dialogue entry and every packaged
+writer of the specific LastPhrase/LastAnswer guard state, then computes
+reachability to all seven transfer candidates. It retains node indices,
+command shape, ordered operands, amount, enclosing phrase/reply, complete
+guards, source-writer path, exact resource/source hashes and raw output, with
+the known QST_1_0_51 farewell and P382 QST_1_0_1 calls as positive controls.
+If no source writer and no authored-entry route exist, retain the bounded
+negative and request early review to close. If only C440's parked call-result
+candidate exists, stop for review rather than changing it here.
+2549 implements only an exact proven bare transfer, preserving
+`(from,to,item,count)`, publishing the source and staging source debit/Hero
+credit atomically with complete refusal preservation and same-source retry.
+2550 runs one distinct ordinary OS child through displayed choices, prints
+the exact paper owner row once, closes/reopens without duplication and keeps
+complete process/state/source/resource joins. N is a maximum, not a quota.
+
+No manual reward, diagnostic LastPhrase/LastAnswer, synthetic checkpoint,
+P382-to-P618 transfer correction, P618 query/grant, bow/arrows, equip/unequip,
+commerce, combat, new owner model/save schema, generalized VM,
+native/captured/physical parity or optimization claim. Existing native evidence
+is sufficient for initial binding; no user launch is required. G3 and
+`project_complete:false` remain PARTIAL. Optimization UNMEASURED.
+
+Review: `reviews/review-RE-C441-r2.md`. Verbatim r2 plan/pre-revision reports
+and revision disposition: `reviews/archive/RE-C441/`. Recovery preimage:
+`reviews/transitions/RE-C441-r2-to-r3.pre-revision.json`. Ready revision receipt
+LAST: `reviews/transitions/RE-C441-r2-to-r3.json`. Default verifies the authentic
+specialist receipt, records pending review, runs `verify-revision`, aligns sole
+STATE/NEXT, then `revise`; no `verify-transition`/`activate`, REPORTS reset or
+reporter. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence,
+STOP/mode/pause/owner/roles unchanged and launches no research, tests or agents.
+
+
+
+
+# 2026-11-29 — RE-C441 r1 reviewed PARTIAL at1/10; revise same-cycle source-writer binding
+
+Decision: `revise_approach`, same RE-C441 r2/G3/N3; `acceptance_met:false`,
+`gameplay_target_met:false`, `cycle_closed:false`, `project_complete:false`.
+Baseline2544, r1 review baseline2544, final interval2545,1/3, cycle1/10.
+Canonical start/report2545 remains partial; no failed, interrupted or
+unfinished ID exists. R2 review baseline2545, next2546, review by2548; nine
+ceiling starts remain. No extension by rename, accounting reset, activation or
+reporter.
+
+Iteration2545 added no product behavior. Its retained summary binds P382
+page274 to Hero `QST_1_0_1` count and `L1_Svetlograd_n1_GetWeapon==2`. C440's
+ordinary children remain the accepted PORT_ONLY boundary page2033 ->2037 ->274
+with wrong choice2034 closing at2033. No paper, transfer, P618 visit or weapon
+grant was observed. The known ordinary Kotar farewell grants
+`QST_1_0_51`/reference1019 and MainQuest1, not reference971.
+
+Evidence2545 is summary-only: no call-site node IDs, ordered command operands,
+predecessor guards, source-owner writer, displayed ordinary path, raw child
+streams or artifact hashes are retained. The seven reported transfer calls
+are candidates, not a complete producer contract, and the bounded CLI
+non-observation does not prove universal absence. The canonical report and
+finish body match the narrow summary; no focused check or wrong-choice control
+is recorded.
+
+Evidence1577/1580/1581 establishes
+`RS_PersonTransferItemI(from,to,item,count)` and executed-move ownership for
+non-Hero actors. Current `cs_dialogue.py` raw transfer arm credits the second
+argument but omits source debit. C440's separate P382 call-result direction
+contradiction remains parked. First missing predicate: an authored source-side
+`QST_1_0_1` writer plus an ordinary displayed Kotar reply chain that reaches
+one exact transfer into the live Hero owner.
+
+R2 changes method rather than repeating initial/farewell CLI paths:
+2546 retains every candidate call site's ordered operands, guards, enclosing
+reply and prior source-item writes; selects at most one complete ordinary
+displayed path from the supported Kotar context; joins the source writer,
+reference971/amount1 transfer, live Hero reader and P382 guard; and retains
+wrong-choice plus known-farewell positive controls. If no complete candidate
+exists, request early review and close the negative result without code.
+2547 implements only the proven source debit/Hero credit atomically in the
+existing owner/ledger, with complete refusal preservation and same-source
+retry. 2548 runs one distinct ordinary OS child through displayed choices,
+prints the exact paper row once, closes/reopens without duplication and keeps
+complete process/state/source/resource joins. N is a maximum, not a quota.
+
+No manual reward, diagnostic LastPhrase/LastAnswer, synthetic checkpoint,
+P382-to-P618 transfer correction, P618 query/grant, bow/arrows, equip/unequip,
+commerce, combat, new owner model/save schema, generalized VM,
+native/captured/physical parity or optimization claim. Existing native evidence
+is sufficient for initial binding; no user launch is required. G3 and
+`project_complete:false` remain PARTIAL. Optimization UNMEASURED.
+
+Review: `reviews/review-RE-C441-r1.md`. Verbatim r1 plan/pre-revision reports
+and revision disposition: `reviews/archive/RE-C441/`. Recovery preimage:
+`reviews/transitions/RE-C441-r1-to-r2.pre-revision.json`. Ready revision receipt
+LAST: `reviews/transitions/RE-C441-r1-to-r2.json`. Default verifies the authentic
+specialist receipt, records pending review, runs `verify-revision`, aligns sole
+STATE/NEXT, then `revise`; no `verify-transition`/`activate`, REPORTS reset or
+reporter. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence,
+STOP/mode/pause/owner/roles unchanged and launches no research, tests or agents.
+
+
+
+# 2026-11-29 — RE-C440 final r3 CLOSED PARTIAL at4/10; select RE-C441
+
+Decision: `close_partial`; `acceptance_met:false`, `gameplay_target_met:false`,
+`cycle_closed:true`, `project_complete:false`. Baseline2540, r3 review
+baseline2542, final interval2543–2544,2/3, cycle4/10. Canonical starts/reports
+2541–2544 all remain partial; no failed, interrupted or unfinished ID exists.
+Six unused ceiling starts do not transfer. No extension, rename, accounting
+reset or reporter for a superseded revision.
+
+Iteration2543 added a scoped PORT_ONLY calculated P382 opening at
+`l1_3 (207,44)` from `LastPhrase=0`, `LastAnswer=0`,
+`L1_Svetlograd_n1_GetWeapon=0`, with `INTELLIGENCE` from the configured
+`slot1.sav` Hero sheet. Distinct ordinary children12460/18024 with parent23736
+returned0 and played displayed choices page2033 →2037 →274; wrong choice2034
+closed at2033. Raw stream bytes, three current source hashes and the recorded
+88 tests OK106.367s after the last product edit remain valid at that scope.
+
+No paper was acquired, no `QST_1_0_1` transfer ran, P618 was not opened, and no
+bow713/arrows919 grant, close/re-entry or onward movement occurred. The 8/8
+consumer assertions include an expected no-grant negative and do not prove
+finite consumed intelligence, complete wrong-control state equality, transfer/
+refusal/retry, P618, repeat, movement, checkpoint or resource hashes.
+
+First missing predicate: the exact P382 prerequisite guard reached by reply2038
+has no ordinary source-backed Kotar-paper producer/owner state. Page274 is the
+prerequisite notice, not paper ownership. Static correction: evidence940
+defines `0x05000001` as `(source,destination,reference,amount)` and P382 passes
+`(Hero,L1.P618_Svet_1Zav,QST_1_0_1,1)`, but `cs_dialogue.py:624-644` maps
+argument0 to destination and argument1 to source; the bare item-move arm also
+omits source. The retained conserved-transfer wording is narrowed to unaccepted
+code. No ordinary consumer reached that branch.
+
+C440 consumed four partial starts without transfer or grant. Close rather than
+rename the same weapon outcome for more budget. Optimization UNMEASURED; no
+user-only action.
+
+RE-C441 r1/G3/N3 selects a distinct standalone producer: bind the exact P382
+paper guard and ordinary packaged Kotar producer, implement only that authored
+paper grant in the existing Hero owner, then verify one real terminal grant/
+close/re-entry without duplication. If no ordinary producer exists, request
+early review and close the negative result; never seed the item or invent a
+grant. No P382-to-P618 transfer correction, P618 query/grant, equip/unequip,
+commerce, combat, new owner model/save schema, generalized VM, manual dialogue
+state, native/captured/physical parity or optimization claim.
+
+Baseline/review baseline2544; next2545; review by2547; N3:
+2545 binds the exact guard/producer/item/reply path with resource hashes and a
+wrong-choice control;2546 implements only the proven paper grant atomically in
+the existing owner with refusal/retry and repeat controls;2547 runs one real
+ordinary child with exact owner/session/process/resource joins and focused
+tests. C440's reversed transfer mapping, P618 local query, weapon grant, C439
+graphical proof, C426/P333, full P251 child55/Diary and native absent-root
+allocation remain parked. G3 and `project_complete:false` remain PARTIAL.
+
+Review: `reviews/review-RE-C440-r3.md`. Verbatim r3 plan/pre-reset reports,
+closure and reporter inputs: `reviews/archive/RE-C440/`. Recovery preimage:
+`reviews/transitions/RE-C440-to-RE-C441.pre-transition.json`. Ready receipt LAST:
+`reviews/transitions/RE-C440-to-RE-C441.json`. Default verifies the authentic
+specialist receipt, records pending review, runs `verify-transition`, aligns
+sole STATE/NEXT, then `activate`; dispatch and acknowledge one RE-C440 reporter
+before2545. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence,
+STOP/mode/pause/owner/roles unchanged and launches no research, tests or agents.
+
+
+# 2026-11-29 — RE-C439 final r2 CLOSED PARTIAL at4/10; select RE-C440
+
+Decision: `close_partial`; `acceptance_met:false`, `gameplay_target_met:false`,
+`cycle_closed:true`, `project_complete:false`. Baseline2536, r2 review
+baseline2539, final interval2540,1/1, cycle4/10. Canonical starts/reports2537–
+2540 all remain completed; no failed, interrupted or unfinished ID exists.
+Six unused ceiling starts do not transfer. No extension, rename, accounting
+reset or reporter for a superseded revision.
+
+The production `input_play` child14060 with parent23624 returned0 and ran three
+tests in89.373s (`OK` in raw stderr; compact report89.414s). Raw stream bytes,
+five recorded source hashes, exact paid Hero995/sword1/recipient5, C301 carried
+rows/detail/total, selector refusal/retry, held Load/Restart, failed-Load
+preservation and packaged-reader atomicity remain valid PORT_ONLY observations.
+No product code changed in C439.
+
+R2 `strict_artifact.py` rereads the retained streams/current source hashes,
+selects the schema26 manifest for child14060, verifies exact
+saved/refused/restored/reopened/fresh events with full retained snapshots and
+statuses, checks three C385 document digests, and joins the C438 schema23
+checkpoint digest/profile/request count after writing `strict-artifact.json`.
+The artifact honestly discloses Tk focus/lift and Commander ImageGrab PNGs and
+makes no foreground-free, capture-free, native/captured or physical-pointer claim.
+
+First missing predicate: no fresh2540 child ran the three consumers with zero
+Tk focus/foreground forcing and zero desktop capture; no fail-closed guard or
+zero-attempt counter was added. The narrowed artifact also still globs historical
+manifests and takes the first PID match, trusts previous process assertions,
+checks only dict/string snapshot types, and omits actual Toplevel geometry,
+Commander/C301 exact payloads, C301 fixture digest, complete checkpoint boundary
+joins and focus/capture counters. The valid schema26/document/checkpoint subset
+does not satisfy the r2 contract.
+
+C438 r3–r6 and C439 r1–r2 spent eight starts on publication/consumer evidence
+without product behavior change. Close rather than continue verifier-only
+fragmentation. Optimization UNMEASURED; no user-only action.
+
+RE-C440 r1/G3/N4 selects a distinct playable authored branch: ordinary P382
+equipment request → exact `QST_1_0_1` handoff → return to P618 → source-backed
+bow713×1/arrows919×50 and graph-proven completion effects. Evidence945 binds
+native P382 admission,946 observes the first request/unchanged owners, and939
+pins both exact graphs plus the conditional P618 grant. Current port code reads
+the saved Hero sheet and evaluates item/parameter arms; exact transfer semantics,
+persisted non-Hero counts and the ordinary cross-dialogue consumer remain to be
+integrated. This is not C082/C168/C169 equipment eligibility or a manual reward.
+
+Baseline/review baseline2540; next2541; review by2544; N4:
+2541 binds/plays the ordinary P382 route and native 0x05000001 semantics;
+2542 implements one atomic conserved transfer and persisted recipient counts;
+2543 executes P618's offer/grant once with wrong-choice/absent-item/repeat
+controls;2544 proves one real ordinary-terminal child with exact owner/state,
+raw streams and source/resource/checkpoint hashes. Review early on achieved
+outcome or material invalidation. No equip/unequip, commerce, combat, native run,
+physical input, new owner model/viewer/save schema, generalized quest VM or
+optimization claim. C439 graphical proof, C426/P333, full P251 child55/Diary and
+native absent-root allocation remain parked. G3 and `project_complete:false`
+remain PARTIAL/incomplete.
+
+Review: `reviews/review-RE-C439-r2.md`. Verbatim r2 plan/pre-reset reports,
+closure and reporter inputs: `reviews/archive/RE-C439/`. Recovery preimage:
+`reviews/transitions/RE-C439-to-RE-C440.pre-transition.json`. Ready receipt LAST:
+`reviews/transitions/RE-C439-to-RE-C440.json`. Default verifies the authentic
+specialist receipt, records pending review, runs `verify-transition`, aligns
+sole STATE/NEXT, then `activate`; dispatch and acknowledge one RE-C439 reporter
+before2541. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence,
+STOP/mode/pause/owner/roles unchanged and launches no research, tests or agents.
+
+
+# 2026-11-29 — RE-C439 r1 reviewed PARTIAL at3/10; revise same-cycle non-focusing acceptance
+
+Decision: `revise_approach`, same RE-C439 r2/G1/N1; `acceptance_met:false`,
+`cycle_closed:false`, `project_complete:false`. Baseline2536, r1 review
+baseline2536, final interval2537–2539,3/3, cycle3/10. All three canonical
+starts/reports remain completed; no failed, interrupted or unfinished ID.
+R2 review baseline2539, next2540, review by2540; seven ceiling starts remain.
+No cycle close, REPORTS reset, activation or reporter.
+
+The selected production `input_play` tests exercise real Tk widgets under a
+mocked mainloop. Commander earns/displays exact Hero995/sword1/recipient5 and
+checks selector1/invalid9:9/retry, held Load/Restart, failed-Load view/selector/
+detail/checkpoint preservation and a real packaged-reader refusal/recovery.
+C301 checks pinned schema16 carried rows/detail/total, movement preservation,
+Restart and Kotar continuation. Schema26 checks saved/refused/restored/
+reopened/fresh state and recipient-reader recovery. No product change was needed.
+
+Fresh child14060/parent23624 returned0; raw stderr records three tests in
+89.373s and OK, while compact reports say89.414s. Raw stream bytes and all five
+declared source hashes independently match. The joined JSON has seven true
+process-level assertions and no gate skip. The current schema26 manifest names
+PID14060 and matching hashes; C301 retains two loaded rows and its exact total.
+
+First missing predicate: the child is not foreground-free. Commander calls
+`panel.lift()`/`panel.focus_force()` at test lines2161–2163 and `ImageGrab.grab()`
+at2252–2258; thirteen Commander PNGs exist. C301 forces focus at13942–13946;
+schema26 calls lift/focus at25166–25171; `_choose_exit` forces focus at103–104.
+The no-focus/no-capture wording in the canonical reports and affected evidence
+is withdrawn for acceptance. Default appends the factual correction without
+rewriting canonical reports or retained evidence bytes.
+
+Second missing predicate: the joined artifact does not contain the required
+actual Toplevel tree/geometry/actions, Commander/C301 exact row/detail/total,
+C301 resource hash, complete checkpoint boundary joins or strict required-key/
+type reread. It globs thirteen historical schema26 manifests rather than a
+declared current-child set. Passing tests and raw process streams do not fill
+those omissions.
+
+R2 uses start2540 once to parameterize the existing three consumers into a
+fail-closed non-focusing mode, remove focus/lift/Tcl-focus/ImageGrab and the
+screenshot-producing nested reader path, retain every exact behavioral
+assertion, and publish/reread one fresh complete process/widget/state/resource
+artifact. A gate refusal is a skip, not acceptance. If still incomplete, close
+honestly and select a different task; do not rename the outcome for more budget.
+Optimization UNMEASURED; no user action. Physical/native parity, equipment/use/
+combat/commerce, new save schema, C426/P333 and full P251 child55/Diary remain
+parked. G1 and `project_complete:false` remain PARTIAL/incomplete.
+
+Review: `reviews/review-RE-C439-r1.md`. Verbatim r1 plan/pre-revision reports and
+revision disposition: `reviews/archive/RE-C439/`. Recovery preimage:
+`reviews/transitions/RE-C439-r1-to-r2.pre-revision.json`. Ready receipt LAST:
+`reviews/transitions/RE-C439-r1-to-r2.json`. Default verifies the authentic
+specialist receipt, records pending review, runs `verify-revision`, aligns sole
+STATE/NEXT, then `revise`; no `verify-transition`, `activate`, REPORTS reset or
+reporter. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence,
+STOP/mode/pause/owner/roles unchanged and launches no research, tests or agents.
+
+
+# 2026-11-29 — RE-C438 final r6 CLOSED PARTIAL at8/10; select RE-C439
+
+Canonical starts/reports2529–2536 remain in RE-C438 with outcomes `partial`,
+`partial`, `completed`, `partial`, `completed`, `completed`, `completed`,
+`completed`; baseline2528, r6 review baseline2535, final interval2536,1/1,
+cycle8/10. No failed, interrupted or unfinished start remains. The two unused
+ceiling starts do not transfer. The immutable2536 report stays `completed`;
+the narrower r6 publication contract is incomplete.
+
+The cycle implemented the bounded P251 stage-first calculated registration
+consumer. The ordinary producer16504 and fresh reader20656 share parent16600
+and return0. Producer stdout records13497→9015→13499→close→later open→13503→
+dismiss→cave save. The schema23 checkpoint remains
+`d77889d89cd57d4876eb0e2894038e2b5a383cfe0d1b84a00ed8549a31fbbbee`.
+Current producer and final reader state contain exact root48/child56, absent
+child55, empty registration pending and Diary roots/pending/rows, ordered
+`never_8`/`never_7` requests, Hero532×1/812×995, recipient5 and `L06=41`.
+Both named refusals and three equal pre-Load reader snapshots remain. All13
+recorded booleans are true; independent reread confirms retained stream-file,
+eight source and checkpoint digests.
+
+First missing predicate: `launch()` uses `subprocess.run(text=True)`, so child
+stdout/stderr are universal-newline normalized before encoding and
+`write_bytes`. The retained files and declared hashes are self-consistent but
+are not raw child byte streams. The named order checks only Page13482, Page9015,
+reply13499 and Page13503; it omits reply13497, explicit close/open, dismiss and
+save. `exact_state()` has no strict required-key/type checks and can raise on
+missing nested fields. Reader refusal preservation is equality-only, not an
+independent exact baseline. Negative-checkpoint digests and a post-harness
+focused rerun are absent. R6 added no product behavior; the last recorded88
+tests OK106.050s belong to2531.
+
+Native `0x1405A46C` absent-root allocation, full child55/Diary installation,
+native parity and C436 physical graphical proof remain parked. R3–r6 spent four
+starts revising one acceptance publisher without new integration gain; close
+at8/10 rather than spend the last two starts on verifier polish.
+
+Select RE-C439 r1/G1/N3 with baseline/review baseline2536, next2537 and review
+by2539. This changes method and bounded target rather than retrying C436's
+physical desktop route:
+
+1. 2537 invokes production `input_play` in a foreground-free gated OS child with
+   real Tk widgets, programmatic events and mocked mainloop; require one ownership
+   Toplevel, exact ordinary paid and pinned C301 rows, selector ordinal1 and
+   invalid9:9 refusal/same-control retry.
+2. 2538 proves held Load/Restart identity, exact failed-Load preservation and a
+   one-shot failure in the real packaged recipient-description reader with
+   whole-section atomic refusal and same-control recovery. Repair only reached
+   product defects; otherwise review early.
+3. 2539 repeats in a fresh OS child and joins PID/argv/return/raw streams,
+   ordered widget actions, actual Toplevel widget-tree/geometry captures, exact
+   rows/detail/total, source/resource/checkpoint hashes, complete state and
+   focused caller results after final edit.
+
+No physical pointer/focus/ImageGrab proof, native arm, new viewer/owner model,
+save schema, manual grant, equipment/commerce, P333 continuation or optimization
+claim. Full P251 child55/Diary, native absent-root allocation, C436 live
+graphical proof and recipient-only authored refresh remain parked. G1 and
+`project_complete:false` remain PARTIAL/incomplete. No user action.
+
+Review:`reviews/review-RE-C438-r6.md`; final r6 plan/reports, closure and reporter
+inputs:`reviews/archive/RE-C438/`. Default independently verifies the specialist
+bridge receipt/result, records the pending review, runs `verify-transition`,
+aligns STATE/NEXT and activates RE-C439 with
+`reviews/transitions/RE-C438-to-RE-C439.json`. Dispatch and acknowledge one C438
+reporter before begin2537. This review performs no activation, reporter
+dispatch, implementation, evidence edit or test.
+
+
+# 2026-11-29 — RE-C437 final r1 CLOSED PARTIAL at1/10; select RE-C438
+
+Canonical start/report2528 remains in RE-C437 with final outcome `partial`;
+baseline/review baseline2527, final interval1/3, cycle1/10. No failed, interrupted
+or unfinished start remains. The nine unused ceiling starts do not transfer.
+Early review is required by material route invalidation, not by a repeated
+equivalent failure.
+
+The ordinary packaged-exit BFS from `l10_1` contains23 levels and no `l11_*`.
+All16 packaged edges targeting `l11_*` originate inside the `l11` cluster, and
+`external_edges_into_l11_cluster` is empty. The only authored
+`StageEnable(never,never_7)` producers are `l11_2.p242` and
+`l11_1_1.p247` (including scenario variants), outside the retained closure.
+`tests.test_quest_registration` passed11 tests as a positive consumer control.
+No supported ordinary route, product change, native execution, checkpoint seed,
+manual quest grant or Diary installation was obtained. The full P251
+child55-completed/child56-enabled/Diary-row target is parked; repeating the BFS
+or inventing an l11 admission has no demonstrated information gain.
+
+Current code leaves P251's ordered requests as diagnostics because
+`QuestRegistrations.enqueue` rejects a stage without an admitted/queued root,
+`consume` assumes an existing root for child records, and
+`DiaryRegistrations.receive` rejects child-first delivery. C355's native drain
+shows the bounded supported behavior that remains: an unknown root is allocated
+from the child record, a status0 child is appended, and a missing status1 child
+is ignored.
+
+Select RE-C438 r1/G4/N3 with baseline/review baseline2528, next2529 and review
+by2531. This is a distinct consumer-correctness outcome, not a rename of C437's
+full-Diary goal:
+
+1. 2529 executes the unchanged native `0x1405A46C` bytes over the exact P251
+   stage-first batch and controls, retaining the output/notification shape.
+2. 2530 implements unknown-root allocation for source-bound stage enable only,
+   preserves the missing-child status1 no-op, separates calculated registration
+   from Diary state, and adds focused duplicate/reordered/Kotar controls.
+3. 2531 runs ordinary P251 through13497/9015/13499/13503 and requires root48 with
+   child56 enabled, child55 absent, empty Diary, exact owner/ledger/scalars and
+   no duplicate reopen. Existing checkpoint support must preserve the exact
+   state or refuse by name without silent loss.
+
+No l11 route, manual quest mutation, synthetic checkpoint, live native arm,
+generalized quest VM, Diary-row fabrication, equipment/commerce or optimization
+claim. C436 live graphical proof, recipient-only authored refresh, C426/P333,
+full P251 child55/Diary and native parity remain parked. G4 and
+`project_complete:false` remain PARTIAL/incomplete. No user action.
+
+Review:`reviews/review-RE-C437.md`; final r1 plan/reports, closure and reporter
+inputs:`reviews/archive/RE-C437/`. Default independently verifies the specialist
+bridge receipt/result, records the pending review, runs `verify-transition`,
+aligns STATE/NEXT and activates RE-C438 with
+`reviews/transitions/RE-C437-to-RE-C438.json`. Dispatch and acknowledge one C437
+reporter before begin2529. This review performs no activation, reporter
+dispatch, implementation, evidence edit or test.
+
+
+# 2026-11-29 — RE-C436 final r3 CLOSED PARTIAL at8/10; select RE-C437
+
+Canonical starts/reports2520–2527 all remain in RE-C436 with final outcome
+`partial`; baseline2519, r3 review baseline2525, final interval2526–2527,2/2.
+No failed, interrupted or unfinished start remains. The cycle is closed before
+the hard maximum because the remaining graphical acceptance still depends on
+the same repeatedly unavailable operator-away gate. The two unused ceiling
+starts do not transfer.
+
+R3 retains the single calculated-Journey Hero/recipient inventory Toplevel,
+retired main-panel item controls/preview twin, earlier real Inventory
+Entry/button ordinal`1` selection and invalid`9:9` refusal/status/session
+equality/same-row retry (iteration2521,1 OK62.869s), paid Commander and C301
+consumers, and the fresh C436 parent/child process/return/stream/source-hash
+manifest (iteration2522,1 OK63.947s). Product `replay/input_play.py` remains
+`84e8bb039b7e653be56fe150e8e6dd5fb3fb877d442e39bd438046fe45a4011a`; current
+`tests/test_tk_journey_panel.py` is
+`5e18e2cc4e58aee1425d72062417bc6b032c50e01d1424e7270d19eca8e88106`.
+Earlier green results are provenance, not final-r3 reruns.
+
+Current failed paid Load ownership-window/rows/selector/detail/checkpoint
+assertions remain unexecuted. Iterations2523 and2524 were refused before Tk
+root creation at idle88.6s and44.3s. Iteration2526's initial942.8s idle probe
+was followed by operator activity at1.8–1.9s before Tk root/visible panel/C301;
+its failures came from `_probe_gate`, not product assertions. Iteration2527
+compiled `replay/input_play.py` and `tests/test_tk_journey_panel.py` and validated
+2855 evidence files with zero failures. R3 added no surviving product change.
+
+First missing predicate: a green final-byte `test_visible_journey_panel_route`
+with reached actor/moving refusal, photo/control identity and step-refusal
+state. Full selector categories/checkpoint preservation, paid/C301 successful
+Load/Restart view identity, exact failed-Load view preservation and the complete
+joined paid/C301 ownership-Toplevel artifact also remain unproven. Production
+remains calculated-Journey Tk with real widgets, programmatic events and mocked
+mainloop: PORT_ONLY. No native/captured/physical parity, equipment/use/drop/
+transfer, commerce, new owner model/viewer/route/save schema or measured
+optimization was added. The operational bottleneck is runtime-gate availability
+and stale/unexecuted consumer assertions, not a demonstrated owner-model defect.
+
+Select RE-C437 r1/G4/N3 with baseline/review baseline2527, next2528 and review
+by2530. This is a distinct quest-consumer outcome, not a rename of C436's proof
+tail. C355 bound P251's ordered `StageEnable(never,never_8)` then
+`StageComplete(never,never_7)` requests and proved that absent child55 status1 is
+ignored after child56 enable. The identified `never_7` producers are
+`l11_2.p242` and `l11_1_1.p247`, outside the retained `l10_2_1` load-area exit
+closure.
+
+1. 2528 binds the exact supported origin/load-area edge/entry/trigger/speaker
+   for the authored prerequisite, with P251 and Kotar positive controls and a
+   bounded negative control.
+2. 2529 implements only the missing source-supported travel/admission/dialogue
+   connection, with named pre-commit refusal and same-command retry. If the
+   packaged graph has no supported route, request early review with the exact
+   closure rather than repeating generic scans.
+3. 2530 runs the ordinary `replay.placed_terminal` consumer through the enable
+   and P251, proving root48 with child55 completed/child56 enabled, exact
+   localized Diary row/date, `L06=41`, paid Hero532×1/812×995 and recipient5
+   retained. Fresh paid2 without the prerequisite remains empty; duplicate or
+   reordered controls do not fabricate or duplicate rows.
+
+No manual quest grant, drain weakening, native arm, new save schema,
+equipment/commerce or optimization claim. C436 live graphical proof,
+recipient-only authored refresh, C426/P333 and native parity remain parked.
+G4 and `project_complete:false` remain PARTIAL/incomplete. No user action.
+
+Review:`reviews/review-RE-C436.md`; final r3 plan/reports, closure and reporter
+inputs:`reviews/archive/RE-C436/`. Default independently verifies the
+specialist bridge receipt/result, records the pending review, runs
+`verify-transition`, aligns factual STATE/NEXT and activates RE-C437 with
+`reviews/transitions/RE-C436-to-RE-C437.json`. Dispatch and acknowledge one
+RE-C436 reporter before begin2528. This review performs no activation, reporter
+dispatch, implementation or test.
+
+
+# 2026-11-29 — RE-C435 final r5 CLOSED PARTIAL at10/10; select RE-C436
+
+Canonical starts/reports2510–2519 all remain in RE-C435 with final outcome
+`partial`; baseline2509, r5 review baseline2518, final interval1/1. No failed,
+interrupted or unfinished start remains. The final canonical body SHA-256 for
+2519 is `a111586866dca4a5c198a2302d378f57232feded093a545344ebcd83edc3b03c`.
+The cycle reaches the hard maximum10 and is closed PARTIAL; no unused ceiling
+start transfers. Iterations2514,2516 and2518 are review-dispatch/accounting work,
+not product acceptance.
+
+R5 retains the single calculated-Journey Hero/recipient inventory Toplevel,
+in-window ordinal/`kind:reference` selector, retired main-panel item
+Entry/`List items`/`Item detail`, two migrated callers, removed presented
+Journey preview twin, C301 post-cutover result and dead
+`item_var`/`journey_list_items` removal. C301's retained result is1 OK15.609s
+with the pinned C285 schema16 fixture
+`af8bf549abf2e796af74f029b3a0bda1253ad73c7e5359717c098d417b10cd8d`.
+Earlier paid/Commander/schema26 results remain provenance, not a final r5 rerun.
+Current source/test hashes are
+`84e8bb039b7e653be56fe150e8e6dd5fb3fb877d442e39bd438046fe45a4011a` and
+`049e2bdf9eb5cf86693d6df0ef516360bde3c9616839a545e42b5974020e504b`.
+
+R5 corrected visible-panel actor-moving, photo/control identity and
+step-refusal expectations. The final rerun was SKIPPED by the operator-away
+idle gate at53.2s, so no green migrated graphical caller set is claimed.
+Focused proof through the real Inventory Entry/button for ordinal/reference,
+duplicate ordinal identity and named missing/malformed/ambiguous/out-of-range
+refusals with unchanged owner/status/session/checkpoint bytes and valid retry
+remains absent. Production remains calculated-Journey Tk with real widgets,
+programmatic events and mocked mainloop: PORT_ONLY. No native/captured/physical
+parity, equipment/use/drop/transfer, commerce, new owner model/viewer/route/save
+schema or measured optimization was added.
+
+The recurring bottleneck is stale consumer assertions, missing focused
+verifier coverage and runtime-gate availability, not the owner model or paid
+route. Select RE-C436 r1/G3/N3 with baseline/review baseline2519, next2520 and
+review by2522. This is a distinct consumer/lifecycle/artifact outcome, not a
+rename of the remaining C435 edge:
+
+1. 2520 greens the retained visible-panel route and proves the real
+   Inventory Entry/button selector, named refusal/retry and state atomicity;
+   re-run paid/C301 after the final edit.
+2. 2521 proves distinct successful Load/Restart view identities, stale
+   row/selection/detail isolation and exact failed-Load preservation with
+   identical valid retry through paid and C301 consumers.
+3. 2522 joins complete parent/child/nested process, action, resource,
+   checkpoint, declared-state and actual Toplevel captures for paid/C301, then
+   re-runs visible-panel, paid, C301, focused selector/lifecycle and directly
+   affected C304/C305/schema26 checks.
+
+Live recipient-only authored refresh remains parked: C434 demonstrated no
+supported ordinary producer, and forced `Recipient owners` refresh is not
+acceptance. C426/P333 and native parity remain parked. No user action;
+optimization UNMEASURED. G1/G2/G3/G5 and `project_complete:false` remain
+PARTIAL/incomplete.
+
+Review:`reviews/review-RE-C435-r5.md`; final r5 plan/reports, closure and
+reporter inputs:`reviews/archive/RE-C435/`. Default independently verifies the
+specialist bridge receipt/result, records the pending review, runs
+`verify-transition`, aligns factual STATE/NEXT and activates RE-C436 with
+`reviews/transitions/RE-C435-to-RE-C436.json`. Dispatch and acknowledge one
+RE-C435 reporter before begin2520. No revision receipt, activation or reporter
+is performed by this review.
+
+
+# 2026-11-29 — RE-C435 r3 reviewed PARTIAL; revise same cycle to r4
+
+Canonical starts/reports2510–2516 remain in RE-C435 (7/10), all final outcome
+`partial`; baseline2509, r3 review baseline2514, final interval2/2. Body SHA-256
+values for2515/2516 are
+`c1dc7c6a1653d9dbaed453cbc9376394e76fe11510464dddb0bb80bdd6cabc42` and
+`1cb6d764f37d29a1bc83369fb85e7caa4d056a9a50babf7cc86dd7345041718b`.
+No failed, interrupted or unfinished start remains. The cycle stays open;
+three unused ceiling starts do not transfer to another cycle.
+
+R3 retains the in-window exact selector, retired main-panel item Entry/List
+items/Item detail, two migrated graphical callers, removal of the presented
+Journey preview twin and green Commander/paid consumers. Recorded, not rerun:
+Commander 1 OK62.882s and paid schema26 1 OK10.402s after the latest test edits.
+Iteration2516 only dispatched review. Product `input_play.py` remains at the
+r2 reviewed SHA-256 `32bb0b8ce21e8dc836252e5bb5b41f906a9e6a0e4424ad56e7d6348998275e95`.
+
+The first unmet predicate is a green migrated graphical caller set: several
+visible-panel expectations were migrated, but the route remains red later on
+an actor-refusal/moving-status mismatch. C301's post-cutover consumer has not
+run because `C301_SCHEMA16_DOC` is unset. The input is not missing: reuse the
+retained earned C285 schema16 document
+`runs/c255-acq-20261117T211611Z-17660-201400/exit-marker-shots/c285-moving-exit.journey`
+(2871 bytes; SHA-256
+`af8bf549abf2e796af74f029b3a0bda1253ad73c7e5359717c098d417b10cd8d`).
+Dead `item_var`/`journey_list_items` and focused duplicate/invalid
+exact-selector assertions remain absent.
+
+The recurring bottleneck is stale consumer assertions and an unset
+retained-input variable, not the owner model or paid route. Revise the same
+cycle rather than rename these missing predicates. RE-C435 r4/G3/N2 keeps
+baseline2509, takes review baseline2516, next2517 and review by2518. Start2517
+removes dead remnants, corrects the reached visible-panel actor expectation,
+pins the C285 input and adds focused exact-selector proof. Start2518 runs the
+ordinary paid and C301 consumers plus visible-panel and directly affected
+reader/lifecycle checks, repairing only reached defects. Two starts would
+bring the cycle to9/10.
+
+No new viewer, owner model, transfer/equipment action, route, save schema,
+producer, commerce, P333 continuation, native/captured/physical parity or
+optimization claim. C434 refresh/identity/artifact tails, C426/P333 and native
+parity remain parked. No user action; optimization UNMEASURED. G1/G2/G3/G5
+remain PARTIAL; project_complete:false.
+
+Review:`reviews/review-RE-C435-r3.md`; r3 plan/reports archives:
+`reviews/archive/RE-C435/`. Default independently verifies the specialist
+receipt/result, records the pending review, runs `verify-revision`, aligns
+factual STATE/NEXT and applies `revise` with
+`reviews/transitions/RE-C435-r3-to-r4.json`. No cycle close, REPORTS reset,
+activation or reporter.
+
+
+# 2026-11-29 — RE-C435 r2 reviewed PARTIAL; revise same cycle to r3
+
+Canonical starts/reports2510–2514 remain in RE-C435 (5/10), all final outcome
+`partial`; baseline2509, r2 review baseline2512, final interval2/2. Body SHA-256
+values for2513/2514 are
+`b164d687597605db5936ec08bbbb9343142504aa95bb5c924342dda4bab3fcd9` and
+`99e121eff4a1512e14eab99d98e711bbae72d97447e3fd8a1882a91ebdeb7d1b`.
+No failed, interrupted or unfinished start remains. The cycle stays open;
+five unused ceiling starts do not transfer to another cycle.
+
+R2 retains the in-window exact selector, retired main-panel item Entry/List
+items/Item detail, two migrated graphical callers, removal of the presented
+Journey preview twin and corrected no-earned-Hero save-refusal expectation.
+Recorded, not rerun: after the last product edit `py_compile` passed, Commander
+1 OK63.102s and paid schema26 1 OK10.088s. Iteration2514 only dispatched review.
+
+The first unmet predicate is a green migrated graphical caller set:
+`test_visible_journey_panel_route` still fails at a later stale `PhotoImage`
+identity assertion after Load. C301's earned bracelet25/reference1019 consumer
+still lacks `C301_SCHEMA16_DOC`. Dead `item_var` at
+`replay/input_play.py:8867,8976` and `journey_list_items` at `7161-7163` remain;
+focused duplicate/invalid exact-selector proof is absent.
+
+The recurring bottleneck is stale consumer assertions and a missing supported
+input, not the owner model or paid route. Revise the same cycle rather than
+rename these missing predicates. RE-C435 r3/G3/N2 keeps baseline2509, takes
+review baseline2514, next2515 and review by2516. Start2515 removes dead
+remnants, corrects the reached visible-panel assertion, produces C301's
+schema16 input through an existing supported producer and adds focused
+exact-selector proof. Start2516 runs the ordinary paid and C301 consumers plus
+the visible-panel and directly affected reader/lifecycle checks, repairing only
+reached defects.
+
+No new viewer, owner model, transfer/equipment action, route, save schema,
+commerce, P333 continuation, native/captured/physical parity or optimization
+claim. C434 refresh/identity/artifact tails, C426/P333 and native parity remain
+parked. No user action; optimization UNMEASURED. G1/G2/G3/G5 remain PARTIAL;
+project_complete:false.
+
+Review:`reviews/review-RE-C435-r2.md`; r2 plan/reports archives:
+`reviews/archive/RE-C435/`. Default independently verifies the specialist
+receipt/result, records the pending review, runs `verify-revision`, aligns
+factual STATE/NEXT and applies `revise` with
+`reviews/transitions/RE-C435-r2-to-r3.json`. No cycle close, REPORTS reset,
+activation or reporter.
+
+
+# 2026-11-29 — RE-C435 r1 reviewed PARTIAL; revise same cycle to r2
+
+Canonical starts/reports2510–2512 remain in RE-C435 (3/10), all final outcome
+`partial`; baseline2509, r1 review baseline2509, final interval3/3. Body SHA-256
+values are `f8575461dfdd1679d995b0748ad96e99b3115c7e41cbba8d9baa9038fc95dbc9`,
+`65cea9a4fd71e02e0ddae3724000e0c6a9d866a40b4a027d23ef2c4a379b9ca7` and
+`9ebfe24b23c2d6187ce48443780e065b81c8128d4ffaa4e43d7b57d460efd31c`.
+No failed, interrupted or unfinished start remains. The cycle stays open;
+seven unused ceiling starts do not transfer to another cycle.
+
+Iteration2510 adds the exact selector Entry/button inside the existing Journey
+ownership Toplevel and makes `journey_item_detail` read that in-window selector.
+Iteration2511 removes the main-panel item Entry/`List items`/`Item detail` and
+migrates two graphical callers to `Inventory` plus in-window rows. Recorded,
+not rerun: after the last product edit `py_compile` passed, Commander payment
+test 1 OK62.568s and paid schema26 consumer 1 OK10.047s. Iteration2512 only
+traces the reached stale save-refusal assertion and applies no further product
+repair. C301 did not run because `C301_SCHEMA16_DOC` is absent.
+
+The first unmet predicate is removal of the disabled calculated-Journey
+main-panel inventory-preview twin (`replay/input_play.py:9367-9377`), still
+required by `tests/test_tk_journey_panel.py:1095-1097`. Dead `item_var` state and
+the unused `journey_list_items` helper also remain. The visible-panel route is
+red at its save-refusal assertion: it expects injected `os.replace` failure,
+while the current no-earned-Hero path refuses earlier. C301's earned
+bracelet25/reference1019 consumer and focused duplicate/invalid exact-selector
+assertions remain unproven after the cutover.
+
+The recurring bottleneck is consumer/control selection and stale assertions,
+not the owner model or paid route. Revise the same cycle rather than rename
+these missing predicates. RE-C435 r2/G3/N2 keeps baseline2509, takes review
+baseline2512, next2513 and review by2514. Start2513 removes the twin/dead
+remnants, corrects the visible-panel save expectation, obtains C301's schema16
+input through an existing supported producer and adds exact-selector proof to
+the paid caller. Start2514 is only reached repair/final acceptance through the
+ordinary paid and C301 consumers; N2 is not a quota.
+
+No new viewer, owner model, transfer/equipment action, route, save schema,
+commerce, P333 continuation, native/captured/physical parity or optimization
+claim. C434 refresh/identity/artifact tails, C426/P333 and native parity remain
+parked. No user action; optimization UNMEASURED. G1/G2/G3/G5 remain PARTIAL;
+project_complete:false.
+
+Review:`reviews/review-RE-C435-r1.md`; r1 plan/reports archives:
+`reviews/archive/RE-C435/`. Default independently verifies the specialist
+receipt/result, records the pending review, runs `verify-revision`, aligns
+factual STATE/NEXT and applies `revise` with
+`reviews/transitions/RE-C435-r1-to-r2.json`. No cycle close, REPORTS reset,
+activation or reporter.
+
+
+# 2026-11-29 — RE-C434 final r1 CLOSED PARTIAL; select single Journey inventory surface C435
+
+Canonical starts/reports2508–2509 remain in RE-C434 (2/10), both final outcome
+`partial`; baseline/review baseline2507, final interval2/2. Body SHA-256 values
+are `6d72d99c2785fb5c79c5505feccf0ae46e090e9e1c2bd1de9c8cb471c98c766d`
+and `784761271ea2dbde99f6252be0d83e76c9d723adeae026376a03e20069cc15a8`.
+No failed, interrupted or unfinished start remains. The cycle closes PARTIAL;
+eight unused ceiling starts do not transfer. No acceptance promotion or whole-
+project completion.
+
+C433's ordinary paid Journey consumer remains intact: Hero812=995, sword532=1,
+recipient `L10.P543_Anarchists_Agent/MON_1_0_1=5`, independently exact packaged
+recipient Listbox/shared-detail line, complete carried-total label and real
+`packaged_item_description` refusal atomicity with same-control retry.
+
+Iteration2508 tried production Open / List speakers / Go-to-actor controls and
+a nested script-owner change. None triggered the normal non-forced recipient
+refresh; rows stayed at amount=5. The unproven identity/edit was reverted.
+Recorded checks, not rerun: `py_compile` passed and Commander payment test
+1 OK62.526s after revert. Current `replay/input_play.py`,
+`replay/placed_terminal.py`, `tests/test_tk_journey_panel.py` and
+`tests/test_c431_joined_artifact.py` have no working-tree diff. Iteration2509
+only dispatched review; its final body is review/accounting work, not product
+acceptance.
+
+The first unmet predicate is a controlled recipient-only live change through
+the normal non-forced production signature refresh with exact recipient change
+and equal Hero/unrelated state. The attempted UI controls do not author that
+move. Distinct successful Load/Restart view identities, stale row/selection/
+detail isolation, failed-Load preservation and the complete joined
+process/action/resource/checkpoint/state/Toplevel artifact remain unproven.
+
+C427–C434 spent eight cycles on the shared ownership view. The recurring miss
+is consumer/control selection and evidence assembly, not the owner model or
+payment route. No measured performance baseline exists; optimization remains
+UNMEASURED. Close at retained behavior rather than rename the same refresh tail.
+
+RE-C435 r1/G3/N3 changes the actual UI surface: make the existing Journey-owned
+Hero/recipient Toplevel the only calculated-Journey inventory path. Start2510
+moves exact ordinal and `kind:reference` selection into that window, retires
+the main-panel item entry/`List items`/`Item detail` and Journey-mode disabled
+preview twin, and preserves non-Journey/terminal behavior. Start2511 migrates
+all affected callers and exercises the real paid Commander→P543 and C301
+bracelet1019 consumers, including exact rows/details/total, invalid-selector
+refusal, reached detail-reader refusal/retry, movement readability, Restart,
+close and same-launcher re-entry. Start2512 is only reached repair/final
+acceptance if needed; N3 is not a quota.
+
+No new viewer, owner model, transfer/equipment action, route, save schema,
+commerce, P333 continuation, native/captured/physical parity or optimization
+claim. C434's refresh/identity/artifact predicates remain open but are not
+C435 acceptance. C426/P333 and native parity stay parked. No user action.
+G1/G2/G3/G5 remain PARTIAL; project_complete:false.
+
+Review:`reviews/review-RE-C434-r1.md`; canonical archives, closure and reporter
+inputs:`reviews/archive/RE-C434/`. Default independently verifies the
+specialist receipt and `reviews/transitions/RE-C434-to-RE-C435.json`, records
+the pending review, aligns STATE/NEXT, activates C435 and dispatches/
+acknowledges one C434 reporter with a fresh parent-clock `recorded_utc` before
+begin2510. Baseline/review baseline2509; N3; next2510; review by2512.
+
+
+# 2026-11-29 — RE-C433 final r1 CLOSED PARTIAL; select recipient refresh/session isolation and joined evidence C434
+
+Canonical starts/reports2506–2507 remain in RE-C433 (2/10), both final outcome
+`partial`; baseline/review baseline2505, final interval2/2. No failed,
+interrupted or unfinished start remains. The cycle closes PARTIAL; eight
+unused ceiling starts do not transfer. No acceptance promotion or whole-
+project completion.
+
+The ordinary `test_zzzz_commander_payment` production Journey caller retains
+Commander7807→8390, the exact l10_1→l10_2 handoff and P5437741→7750. Iteration2506
+independently builds the complete expected recipient line from packaged
+technical-reference/name/description readers and asserts exact equality with
+the recipient Listbox row and sole shared Text body. It also asserts the
+complete `Carried total` label against `_carried_total_with_contributions`.
+The real one-shot `packaged_item_description` refusal still leaves no stale
+recipient row, empty shared detail, unchanged status/snapshot/checkpoint bytes
+and retained Hero rows; same-control retry restores the exact prior rows.
+
+Recorded checks, not rerun: exact-line test 1 OK62.400s; joined wrapper 1 OK
+62.840s. The explicit `ZLATO2RE_C431_OUT=runs/iteration2507-c433` run wrote a
+fresh outer manifest with parent PID15516, child PID21564, argv, returncode0,
+stdout/stderr, required keys and four current hashes. Its SHA-256 is
+`7c3eab27c2adc6901fa24327ddabe5a34756a1457aa4b65dbe68d0e3478082f5`.
+The child stderr reports 62.329s; the finish body records total wrapper time.
+
+The first unmet predicate is a controlled recipient-only live change through
+the normal non-forced production signature refresh with Hero rows and
+unrelated state equal. The signature includes script-owner rows and the panel
+refresh calls the recipient updater, but no test exercises that recipient-only
+change. Distinct successful Load/Restart view identities and selected-detail
+isolation are not recorded. Existing Load/Restart row checks do not prove that
+an old selection/detail cannot cross.
+
+Artifact scope remains partial: the wrapper does not join nested PID16244,
+nested argv/return/streams, real actions, resource/checkpoint hashes, exact
+rows/details/total or boundary snapshots. It does not reject missing/foreign
+destination provenance before `Popen`; C433 safety depended on the explicit
+environment binding and the old C431 default remains. `08-owners.png` captures
+the Journey panel bbox, not the ownership Toplevel. The fresh path fixes the
+historical overwrite only.
+
+RE-C434 r1/G3/N2 closes the remaining contract on the existing consumer:
+start2508 proves recipient-only normal-signature refresh and ephemeral
+successful Load/Restart identity/selection/detail isolation, including failed
+Load preservation. Start2509 writes the complete joined parent/child/nested
+process/action/hash/snapshot artifact, rejects bad destination provenance
+before launch and captures the actual Toplevel. No new viewer, owner model,
+transfer action, route, save schema, P333 work, native arm or speculative
+optimization. C301/C426/C422–C425 proof tails and native parity stay parked.
+No user action; optimization UNMEASURED.
+
+Review:`reviews/review-RE-C433-r1.md`; canonical archives, closure and reporter
+inputs:`reviews/archive/RE-C433/`. Default independently verifies the
+specialist receipt and `reviews/transitions/RE-C433-to-RE-C434.json`, aligns
+STATE/NEXT, activates C434 and dispatches/acknowledges one C433 reporter before
+begin2508. Baseline/review baseline2507; N2; next2508; review by2509.
+G1/G2/G3/G5 remain PARTIAL; project_complete:false.
+
+
+# 2026-11-29 — RE-C432 final r1 CLOSED PARTIAL; select exact recipient/session and artifact completion C433
+
+Canonical starts/reports2504–2505 remain in RE-C432 (2/10), both final outcome
+`partial`; baseline/review baseline2503, final interval2/2. Iteration2505's
+recorded body SHA-256 is
+`4dd09c9d036392d17041c91ab8be4a94b2fab5ea2e3fed7965a72c423067ea0d`.
+The earlier unfinished-2505 closure blocker is obsolete and must not cause a
+second finish or overwrite. No failed, interrupted or unfinished start remains.
+The cycle closes PARTIAL; eight unused ceiling starts do not transfer. No
+acceptance promotion or whole-project completion.
+
+The ordinary `test_zzzz_commander_payment` production Journey caller retains
+Commander7807→8390, the exact l10_1→l10_2 handoff and P5437741→7750. One shared
+window asserts Hero812=995, sword532=1 and recipient
+`L10.P543_Anarchists_Agent/MON_1_0_1=5`. The test selects recipient detail,
+fails the actual `packaged_item_description` callable once, observes the named
+recipient-section refusal, no stale P543 row, empty shared Text detail,
+unchanged Journey status/`print_inspect` snapshot/checkpoint SHA-256 and
+retained Hero rows. The same control calls the real reader again and restores
+the exact prior rows with two reader calls.
+
+The stale recipient-status assertion now reads the recipient Listbox rather
+than Journey status. The `ZLATO2RE_TEST_RECIPIENT_READ_FAULT` pre-reader hook
+remains because a schema26 consumer still uses it; retirement was conditional
+and is not an open gap. The wrapper's former `digest(path)==digest(path)`
+tautology is replaced by a declared required-source key set and recomputation
+of all four current hashes.
+
+Recorded checks, not rerun: iteration2504 Commander 1 OK63.126s; joined wrapper
+1 OK63.003s. The current wrapper manifest records child PID9948, argv,
+returncode0, stdout/stderr and a 62.532s child; its four hashes match the
+current files at review time. Evidence2505 records review dispatch and a
+pre-dispatch validator pass, not new product acceptance.
+
+The first unmet predicate remains independent exact recipient detail and
+complete carried-total acceptance. The detail assertion searches shared Text
+for the same Listbox string copied there by `recipient_select`; it does not
+independently resolve the packaged line. The total assertion is numeric
+substring membership, not complete-label equality.
+
+Recipient-only automatic refresh remains unobserved: every ordinary recipient
+action force-refreshes. Held Load restores the paid checkpoint and Restart
+clears rows, but distinct Load/Restart identities and selected-detail
+isolation are not recorded. The joined artifact still lacks parent/nested PID
+joins, control actions, before/refusal/retry/Load/Restart/re-entry snapshots,
+resource/checkpoint hashes and exact ownership rows/details/total.
+`08-owners.png` captures the Journey panel, not the ownership Toplevel.
+
+Artifact defect: the wrapper still defaults to `runs/iteration2503-c431`, so
+the C432 run overwrote the historical C431 manifest path. The current PID9948
+manifest is a C432 artifact; C431 reporter inputs pin the older hash
+`ef34318b0d1f157daa65a9f830095d6b83dadf325c9ff483335d30a479d1f926`.
+Do not invent or reconstruct C431 evidence. C433 binds a fresh cycle-specific
+output before launch.
+
+RE-C433 r1/G3/N2 closes the remaining contract on the existing consumer:
+start2506 independently asserts exact recipient Listbox/detail and complete
+total, proves recipient-only production-signature refresh with unchanged Hero
+rows, and records distinct held Load/Restart identity/selection/detail
+isolation. Start2507 writes the complete joined parent/child/nested
+process/action/hash/snapshot artifact, captures the actual Toplevel and makes
+missing keys fail by name in a fresh C433 path. No new viewer, owner model,
+transfer action, route, save schema, P333 work, native arm or speculative
+optimization. C301/C426/C422–C425 proof tails and native parity stay parked.
+No user action; optimization UNMEASURED.
+
+Review:`reviews/review-RE-C432-r1.md`; canonical archives, closure and reporter
+inputs:`reviews/archive/RE-C432/`. Default independently verifies the
+specialist receipt and `reviews/transitions/RE-C432-to-RE-C433.json`, aligns
+STATE/NEXT, activates C433 and dispatches/acknowledges one C432 reporter before
+begin2506. Baseline/review baseline2505; N2; next2506; review by2507.
+G1/G2/G3/G5 remain PARTIAL; project_complete:false.
+
+
+# 2026-11-29 — RE-C431 final r1 CLOSED PARTIAL; select ownership atomicity/identity evidence C432
+
+Canonical partial starts/reports2501–2503 remain in RE-C431 (3/10);
+baseline/review baseline2500, final interval3/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; seven unused ceiling starts
+do not transfer. No acceptance promotion or whole-project completion.
+
+The ordinary `test_zzzz_commander_payment` production Journey route retains
+Commander7807→8390, the exact l10_1→l10_2 handoff and P5437741→7750. One shared
+window asserts Hero812=995, sword532=1 and recipient `MON_1_0_1=5`. The test
+selects the recipient row, checks its appearance in the shared detail and
+checks numeric carried-total membership; the sword detail remains exact.
+Recorded checks, not rerun: iteration2501 1 OK60.367s, iteration2502
+1 OK62.576s, iteration2503 wrapper 1 OK63.180s; wrapper child 1 OK62.764s.
+
+Iteration2501 fails the actual `packaged_item_description` callable once.
+The recipient section shows the named refusal, no P543 row remains, and the
+same control calls the real reader again and restores the exact prior rows.
+Journey status and `print_inspect` state remain equal. The product now clears
+shared detail before the read, but the test does not assert refusal-time detail
+or checkpoint bytes.
+
+Journey close destroys the single ownership Toplevel and the same launcher
+opens one fresh Journey with no ownership child, selection or stale rows.
+The separate paid reader records PID6004 and checkpoint continuity, not
+ownership lifetime.
+
+The first unmet predicate is independent exact recipient detail/total
+acceptance. The detail assertion compares the Text against the same Listbox
+string copied there by `recipient_select`; it does not independently resolve
+the packaged line. The total assertion is substring membership, not complete
+label equality. The evidence2501 phrase “Exact recipient detail and carried
+total asserted” is withdrawn as full acceptance.
+
+The next unmet predicate is refusal-time detail/checkpoint atomicity.
+`tests/test_tk_journey_panel.py:8794` still expects `no authored non-Hero moves`
+in Journey status after `Recipient owners`, and the obsolete
+`ZLATO2RE_TEST_RECIPIENT_READ_FAULT` pre-reader hook remains. Every ordinary
+caller recipient action force-refreshes; recipient-only automatic refresh and
+distinct Load/Restart identity/selection/detail isolation remain unobserved.
+
+`runs/iteration2503-c431/manifest.json` records child PID5844, argv,
+returncode0, stdout/stderr and four current source/test hashes. Those hashes
+match the current files at review time. It has no action/snapshot/resource/
+checkpoint keys or parent/nested-child join. `tests/test_c431_joined_artifact.py:53`
+asserts `digest(path) == digest(path)`, a tautology. The ownership-labelled
+screenshots capture the Journey panel/context menu, not the ownership Toplevel.
+
+RE-C432 r1/G3/N2 closes the remaining contract on the existing consumer:
+start2504 independently asserts exact recipient line/total, real-reader
+refusal detail/checkpoint atomicity, stale-caller migration, recipient-only
+refresh and distinct identity isolation; start2505 writes a self-verifying
+joined parent/child/nested process/action/hash/snapshot artifact and captures
+the actual Toplevel. No new viewer, owner model, transfer action, route, save
+schema, P333 work, native arm or speculative optimization. C301/C426/C422–C425
+proof tails and native parity stay parked. No user action; optimization
+UNMEASURED.
+
+Review:`reviews/review-RE-C431-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C431/closure.json`,
+`reviews/archive/RE-C431/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C431-to-RE-C432.json`, then dispatches and acknowledges
+one C431 reporter before begin2504. Baseline/review baseline2503; N2;
+next2504; review by2505. G1/G2/G3/G5 remain PARTIAL; project_complete:false.
+
+
+# 2026-11-29 — RE-C430 final r1 CLOSED PARTIAL; select packaged-reader/lifetime completion C431
+
+Canonical partial starts/reports2498–2500 remain in RE-C430 (3/10);
+baseline/review baseline2497, final interval3/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; seven unused ceiling starts
+do not transfer. No acceptance promotion or whole-project completion.
+
+The ordinary `test_zzzz_commander_payment` production Journey route now plays
+Commander7807→8390, the exact l10_1→l10_2 handoff and P5437741→7750. One shared
+window asserts Hero812=995, sword532=1 and recipient `MON_1_0_1=5`; the sword
+detail, paid Load and Restart row clearing are retained. `l33_p333_resume` is
+bound in `replay/input_play.py`. Recorded checks, not rerun: iteration2498
+1 OK60.342s plus `py_compile`, iteration2499 1 OK60.694s, iteration2500
+1 OK60.635s.
+
+The first unmet predicate is the complete 2498 caller acceptance. The test
+never selects the recipient row, never asserts the exact carried total, and
+`tests/test_tk_journey_panel.py:8736-8737` still expects recipient text in
+Journey status after `Recipient owners`. The claim that all stale assertions
+were migrated is withdrawn.
+
+The 2499 fault patches `PlacedTerminalSession.print_owners` with a wrapper that
+raises before the real method executes. It proves named recipient-list refusal,
+no stale P543 rows, unchanged status/snapshot and same-control row retry, but
+not failure of an actual packaged reader. `update_journey_recipients` leaves
+the shared detail Text unchanged on failure, and the ordinary test never
+selects a recipient before the fault. Checkpoint bytes are not compared there.
+The older `ZLATO2RE_TEST_RECIPIENT_READ_FAULT` pre-reader hook remains.
+
+Restart clears P543/x995 rows and held Load restores the same paid checkpoint,
+but distinct session identity, recipient-only refresh and selection/detail
+isolation are unobserved. The test destroys panel/root without proving child
+close or same-launcher re-entry. The separate paid-child reader is checkpoint
+continuity, not ownership lifetime.
+
+The final run directory has no ownership manifest. `08-owners.png` and
+`08a-sword-detail.png` are byte-identical; `shot()` captures the Journey panel,
+not the inventory Toplevel. PID/argv/actions, source/test/resource hashes,
+ownership fault snapshots, recipient detail and carried total are not joined.
+
+RE-C431 r1/G3/N3 completes the existing ordinary paid consumer: start2501
+selects recipient detail/total, finishes assertion migration and fails one
+actual packaged reader with rows/detail/checkpoint atomicity and exact retry;
+start2502 proves recipient-only refresh, distinct Load/Restart identity and
+child close/re-entry; start2503 records the joined artifact and runs focused
+consumer/lifecycle checks. No new viewer, owner model, transfer action, route,
+save schema, P333 work, native arm or speculative optimization. C301/C426/
+C422–C425 proof tails and native parity stay parked. No user action;
+optimization UNMEASURED.
+
+Review:`reviews/review-RE-C430-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C430/closure.json`,
+`reviews/archive/RE-C430/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C430-to-RE-C431.json`, then dispatches and acknowledges
+one C430 reporter before begin2501. Baseline/review baseline2500; N3;
+next2501; review by2503. G1/G2/G3/G5 remain PARTIAL; project_complete:false.
+
+
+# 2026-11-29 — RE-C429 final r1 CLOSED PARTIAL; select ordinary paid caller acceptance C430
+
+Canonical partial starts/reports2495–2497 remain in RE-C429 (3/10);
+baseline/review baseline2494, final interval3/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; seven unused ceiling starts
+do not transfer. No acceptance promotion or whole-project completion.
+
+The production C385 schema26 widget resumes `branch7634.journey`, opens one
+shared Journey inventory Toplevel through `Inventory`/`Recipient owners`, and
+observes Hero money x995, sword x2 and recipient
+`L10.P543_Anarchists_Agent reference=812 amount=5`. This is the post-8390
+fixture, not the planned ordinary Commander7629→P5437741 route or sword532=1
+state. Recorded checks, not rerun: iteration2495 1 OK10.460s, iteration2496
+1 OK10.097s plus `py_compile`, iteration2497 1 OK10.296s.
+
+A one-shot `ZLATO2RE_TEST_RECIPIENT_READ_FAULT` environment branch immediately
+before `session.print_owners` proves named recipient-list refusal and
+same-control row retry with unchanged journey status, `print_inspect` snapshot
+and checkpoint bytes. It does not fail an actual packaged reader.
+`update_journey_recipients` leaves the shared detail pane unchanged on failure,
+and the test never selects a row before the fault, so stale-detail atomicity is
+unobserved. Held Load reuses the same window and restores the same saved
+money/recipient rows with snapshot equality; it does not assert the sword row,
+distinct session identity, Restart with the window open, cross-session selection/
+detail isolation, Journey-close child destruction or fresh same-launcher
+ownership re-entry.
+
+The first unmet predicate is the actual ordinary paid caller. No C429 artifact
+plays Commander7629→P5437741 and asserts Hero812=995, sword532=1 and recipient
+`MON_1_0_1=5` in one shared window, selects both sections' exact packaged
+details, verifies the carried total, or proves unchanged journey status/state.
+The three assertions in `tests/test_tk_journey_panel.py` at lines2324–2325,
+2428 and8673 still expect recipient text in journey status; no recorded C429
+check runs that caller. The three manifests record PID/argv, source/test/
+document hashes and saved/refused/restored/reopened/fresh snapshots, but omit
+ownership actions, ownership fault snapshots, selected details, carried total
+and resource hashes; their run directories contain no screenshots.
+
+RE-C430 r1/G3/N3 selects the actual ordinary Commander payment consumer rather
+than another detached fixture. Start2498 migrates all three stale assertions
+and exercises exact Hero995/sword1/recipient5 rows, both selected details,
+carried total and unchanged journey state. Start2499 fails one real packaged
+recipient reader and proves whole-section rows/detail atomicity plus exact
+same-control retry. Start2500 proves recipient-only refresh, distinct held
+Load/Restart identity isolation, Journey-close child destruction and fresh
+same-launcher re-entry. No new viewer, owner model, transfer action, route,
+save schema, P333 work, native arm or speculative optimization. C301/C426/
+C422–C425 proof tails and native parity stay parked. No user action;
+optimization UNMEASURED.
+
+Review:`reviews/review-RE-C429-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C429/closure.json`,
+`reviews/archive/RE-C429/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C429-to-RE-C430.json`, then dispatches and acknowledges
+one C429 reporter before begin2498. Baseline/review baseline2497; N3;
+next2498; review by2500. G1/G2/G3/G5 remain PARTIAL; project_complete:false.
+
+
+# 2026-11-29 — RE-C428 final r1 CLOSED PARTIAL; select paid ownership acceptance C429
+
+Canonical partial starts/reports2493–2494 remain in RE-C428 (2/10);
+baseline/review baseline2492, final interval2/2. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; eight unused ceiling starts
+do not transfer. No acceptance promotion or whole-project completion.
+
+C428 adds `script_owners` to `journey_inventory_signature`, refreshes the
+recipient section during `prepare_journey_panel`, and binds recipient Listbox
+selection to the existing shared detail pane. The selected detail is the exact
+formatted `PlacedTerminalSession.print_owners` line, including packaged name
+and description; no second owner model was added.
+
+Recorded checks, not rerun: iteration2493 C415 1 OK24.177s, C395 1 OK32.737s,
+C413 1 OK4.855s and `py_compile`; iteration2494 C415 1 OK24.082s and
+`py_compile`. C415 opens one ownership Toplevel, observes both sections and
+selects recipient row0 into the shared Text widget. Its manifest records
+`current_owner:null` and `script_owners:{}`; it does not select a Hero row or
+exercise paid ownership. C395/C413 remain P333 consumers.
+
+The first unmet predicate is the actual paid Journey consumer: no artifact
+asserts Hero812=995, sword532=1 and recipient
+`L10.P543_Anarchists_Agent/MON_1_0_1=5` in one open view, selects both sections
+or verifies exact packaged details and unchanged journey status/state. The
+planned caller cutover is also incomplete: `tests/test_tk_journey_panel.py`
+lines2324–2325,2428 and8673 still expect recipient text in journey status, and
+no recorded C428 check runs that paid caller.
+
+Real recipient source-reader refusal/restore/same-control retry, whole-section
+rows/detail atomicity, unchanged session/checkpoint bytes, held Load/Restart
+identity isolation and Journey close/same-launcher re-entry remain unproven.
+The complete ownership PID/argv/action/hash/before-refusal-retry artifact is
+absent. Session identity in the signature is represented by Hero owner/current
+object IDs rather than an explicit session key; cross-session sufficiency is
+unobserved.
+
+RE-C429 r1/G3/N3 selects completion of the same production consumer rather than
+another detached fixture. Start2495 migrates the stale caller assertions and
+exercises exact paid rows/details in one window. Start2496 fails one real
+recipient packaged source reader and proves atomic refusal plus same-control
+retry. Start2497 proves recipient-only refresh, held Load/Restart isolation,
+child close and fresh same-launcher re-entry. No new viewer, owner model,
+transfer action, route, save schema, P333 work, native arm or speculative
+optimization. C301/C426/C422–C425 proof tails and native parity stay parked.
+No user action; optimization UNMEASURED.
+
+Review:`reviews/review-RE-C428-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C428/closure.json`,
+`reviews/archive/RE-C428/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C428-to-RE-C429.json`, then dispatches and acknowledges
+one C428 reporter before begin2495. Baseline/review baseline2494; N3;
+next2495; review by2497. G1/G2/G3/G5 remain PARTIAL; project_complete:false.
+
+
+# 2026-11-29 — RE-C427 final r1 CLOSED PARTIAL; select Journey ownership details C428
+
+Canonical partial starts/reports2491–2492 remain in RE-C427 (2/10);
+baseline/review baseline2490, final interval2/2. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; eight unused ceiling starts
+do not transfer. No acceptance promotion or whole-project completion.
+
+C427 routes `Recipient owners` into the existing Journey inventory Toplevel,
+adds a recipient Listbox and clears its retained state on close. The gated C415
+consumer invokes `Inventory` and `Recipient owners`, finds one inventory window
+and observes both Hero inventory and `Script owners:` sections without a
+refusal row. Recorded checks, not rerun: C415 1 OK24.092s, C395 1 OK32.769s,
+C413 1 OK4.747s; `py_compile` passed. All behavior is PORT_ONLY with real
+widgets, programmatic events and mocked mainloop.
+
+The first unmet predicate is one complete refresh signature for both sections.
+`journey_inventory_signature` omits `script_owners`, and
+`prepare_journey_panel` calls only `update_journey_inventory`, not
+`update_journey_recipients`; reopening the child also checks only inventory
+state. Recipient-only changes and Load/Restart can therefore leave stale
+recipient rows until an explicit forced control invocation. The iteration2491
+phrase “Session-signature refresh” is withdrawn as a complete claim.
+
+The C415 manifest records `current_owner:null` and `script_owners:{}`. No C427
+artifact asserts paid Hero812 1000→995, sword532=1 and recipient
+`L10.P543_Anarchists_Agent/MON_1_0_1=5` in the same open view. Real recipient
+source refusal/restore/same-control retry, movement readability, Load/Restart
+isolation and child close/re-entry lifetime remain unproven. Three
+`tests/test_tk_journey_panel.py` assertions still expect recipient text in
+journey status; no recorded C427 check ran that caller, so no failing run is
+claimed.
+
+RE-C428 r1/G3/N2 selects a distinct user-facing outcome: selectable Hero and
+recipient details in the same ownership window. Start2493 shares the complete
+`print_owners` source projection between terminal and UI, adds recipient
+selection to the existing detail pane, covers session/Hero/`script_owners` in
+one signature, refreshes both sections during panel preparation and migrates
+the stale caller assertions. Start2494 resumes the accepted paid l10 profile
+through the production Journey consumer, selects exact Hero and recipient
+rows/details, proves atomic source refusal/retry and Load/Restart/lifetime,
+and repairs only reached defects. No new owner model, transfer action, route,
+save schema, P333 work, native arm or speculative optimization. C301/C426/
+C422–C425 proof tails and native parity stay parked. No user action;
+optimization UNMEASURED.
+
+Review:`reviews/review-RE-C427-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C427/closure.json`,
+`reviews/archive/RE-C427/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C427-to-RE-C428.json`, then dispatches and acknowledges
+one C427 reporter before begin2493. Baseline/review baseline2492; N2;
+next2493; review by2494. G1/G2/G3/G5 remain PARTIAL; project_complete:false.
+
+
+
+# 2026-11-29 — RE-C426 final r1 CLOSED PARTIAL; select live Journey ownership view C427
+
+Canonical partial starts/reports2488–2490 remain in RE-C426 (3/10);
+baseline/review baseline2487, final interval3/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; seven unused ceiling starts
+do not transfer. No acceptance promotion or whole-project completion.
+
+C426 attempted two retained-`PlacedSession` admissions on the fresh ordinary
+L3_3/P333 route and reverted both. The first changed the post-close reopen offer
+4649→10723; c395 restored1 OK32.095s. The second used committed overrides to
+fix the offer but left only two wrapped handler calls and an unconsumed
+preparation fault; c395 restored1 OK32.295s. No surviving C426 product change
+remains. `replay/input_play.py` stays at SHA
+`e7b11173b9dd3839e5c7404612411a3da4b740da564147440884d1b54ef529ff`.
+
+Existing behavior remains green: stateless ordinary C395 plays the P333
+page/reply/relation lifecycle through real P/digit controls; schema28 Journey
+C415 retains exact session choose calls/returns and one relation; ordinary CLI
+C413 retains keys10721/10725/4649. Fresh
+`runs/iteration2490-c426/manifest.json` SHA
+`9213db5c37075f341e44eb6b2e4909b02e566fecdfe5755837cb028f3194f0be`
+verifies nested listed hashes4/4/5. Recorded joined check, not rerun:1
+OK61.706s. The outer wrapper has no child PID/return-code fields; nested C395
+has PID/argv but no return code/streams. All behavior is PORT_ONLY.
+
+The first unmet predicate is a compatible retained `PlacedSession` on the
+fresh ordinary P333 caller. Exact ordinary session choose calls/returns, a real
+production preparation failure after choose, same-bound-control retry and
+complete joined provenance remain unobserved. C418–C426 consume26 starts on
+overlapping P333 observability/rollback evidence; park the fresh-session
+unification tail rather than rename it.
+
+RE-C427 r1/G1/N2 selects a distinct consumer outcome: extend the existing
+Journey inventory Toplevel into one live Hero+recipient ownership view. Start
+2491 wires `Recipient owners` to that same window and refreshes both sections
+from one session signature without status overwrite or cross-Load leakage.
+Start2492 uses the real Commander7629→P5437741 paid route to observe Hero812
+1000→995, sword532×1 and recipient `L10.P543_Anarchists_Agent/MON_1_0_1=5`,
+then movement, held Load, Restart, one real recipient-source refusal/restore/
+same-control retry, unchanged checkpoint bytes and child-view/same-launcher
+lifetime. No new owner model, transfer action, route, save schema, P333 work,
+native arm or speculative optimization. C301's retired-control tail and native
+parity stay parked. No user action; optimization UNMEASURED.
+
+Review:`reviews/review-RE-C426-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C426/closure.json`,
+`reviews/archive/RE-C426/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C426-to-RE-C427.json`, then dispatches and acknowledges
+one C426 reporter before begin2491. Baseline/review baseline2490; N2;
+next2491; review by2492. G1/G2/G3/G5 remain PARTIAL; project_complete:false.
+
+
+
+# 2026-11-29 — RE-C425 final r1 CLOSED PARTIAL; select fresh ordinary P333 transaction unification C426
+
+Canonical partial starts/reports2486–2487 remain in RE-C425 (2/10);
+baseline/review baseline2485, final interval2/2. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; eight unused ceiling
+starts do not transfer. No acceptance promotion or whole-project completion.
+
+C425 retains a real product repair: the session-backed ordinary generic
+exception path restores a deep-copied session/state/status snapshot. Fresh
+`runs/iteration2487-c425/manifest.json` SHA
+`7ac54f998a79bb4e9c37ec9f6d5edf62a9aff052031c38fb218b0250de8f90ff`
+records separate C395/C415/C413 directories, nested listed hashes4/4/5 and
+exact CLI keys10721/10725/4649 with returned repr/SHA-256. Recorded check,
+not rerun: harness1 OK61.458s; iteration2486 separately records c3951
+OK31.948s and c4151 OK23.739s. Production-Tk/CLI PORT_ONLY only.
+
+The first unmet predicate is primary ordinary schema28 resume and entry into
+`state['placed_session']`. C395 remains stateless ordinary play, C415 is
+Journey and C413 is CLI. The session-backed production fault remains the
+test-only `ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT` early-return; no real
+preparation helper fails after `choose`. Exact ordinary call/return,
+same-control retry, no-replay and complete joined provenance remain open.
+The outer harness records no child PID/return-code field and requires no
+complete hash-key set; nested C395 has PID/argv but no return code/streams.
+Preserve current bytes and immutable finish/evidence files.
+
+C418–C425 consume23 starts on overlapping P333 consumer observability and
+rollback evidence. C425's checkpoint-resume/session proof tail stays parked.
+RE-C426 r1/G2/N3 is a distinct product/caller unification: make the already
+reachable fresh ordinary P333 route use one retained `PlacedSession`
+transaction and retire its duplicate stateless P333 branch. Start2488 binds
+the real P/digit consumer;2489 fails a real production preparation callable
+after choose and proves full rollback plus same-control retry;2490 proves
+exact call/return, one4649 relation, no-reply zero deltas and directly
+affected Journey/CLI/Load regressions. No new route/schema/native arm;
+C414 broader matrix, C422/C423/C424/C425 proof tails and native parity stay
+parked. No user action; optimization UNMEASURED.
+
+Review:`reviews/review-RE-C425-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C425/closure.json`,
+`reviews/archive/RE-C425/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C425-to-RE-C426.json`, then dispatches and acknowledges
+one C425 reporter before begin2488. Baseline/review baseline2487; N3;
+next2488; review by2490. G1/G2/G5 remain PARTIAL; project_complete:false.
+
+
+
+# 2026-11-29 — RE-C424 final r1 CLOSED PARTIAL; select primary ordinary P333 resume C425
+
+Canonical partial starts/reports2483–2485 remain in RE-C424 (3/10);
+baseline/review baseline2482, final interval3/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; seven unused ceiling
+starts do not transfer. No acceptance promotion or whole-project completion.
+
+C424 retains session-backed ordinary result/count staging, staged
+owner/count/result/view/status publication and named synthetic-fault snapshot
+rollback. Fresh `runs/iteration2485-c424/manifest.json` SHA
+`7db4808a1e1476395e2c47dcd496190e54ba8a63f948b1d73e19d5847e88aeef`
+records three fresh consumer directories, nested manifest hashes
+`e92188a4…`/`555a2943…`/`f0693337…`, return-code-gated streams and 4/4/5 listed
+current hashes. CLI retains exact keys10721/10725/4649 and returned
+repr/SHA-256 values. Recorded check, not rerun: harness1 OK61.579s.
+Production-Tk/CLI PORT_ONLY only.
+
+The first unmet predicate is entry into the primary ordinary
+`state['placed_session']` reply branch. C395 exercises the stateless fallback,
+C415 the Journey panel and C413 CLI. The session-backed fault is a synthetic
+environment branch; no real preparation helper fails after `choose`, and the
+generic exception path does not restore the session snapshot. Exact ordinary
+call/return, same-control retry, no-replay and complete joined provenance also
+remain open. The outer harness has no child PID/return-code fields or required
+hash-key set. Preserve current bytes and immutable finish/evidence files; do
+not reconstruct history.
+
+C418–C424 consume21 starts on overlapping P333 consumer observability and
+rollback evidence. The C424 synthetic-fault proof tail stays parked rather
+than being renamed. RE-C425 r1/G2/N2 targets a concrete integration: resume the
+existing earned L33_P333 schema28 checkpoint through the primary ordinary
+viewer, then prove the atomic reply on that actual caller. Start2486 adds the
+coherent primary ordinary admission;2487 proves exact call/return, real
+preparation refusal/rollback, same-control retry, one relation and no-replay
+with required provenance. No new route/schema/native arm; C414 broader matrix,
+C422/C423/C424 proof tails and native parity stay parked. No user action;
+optimization UNMEASURED.
+
+Review:`reviews/review-RE-C424-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C424/closure.json`,
+`reviews/archive/RE-C424/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C424-to-RE-C425.json`, then dispatches and acknowledges
+one C424 reporter before begin2486. Baseline/review baseline2485; N2;
+next2486; review by2487. G1/G2/G5 remain PARTIAL; project_complete:false.
+
+
+
+# 2026-11-29 — RE-C423 final r1 CLOSED PARTIAL; select session-backed ordinary atomicity C424
+
+Canonical partial starts/reports2480–2482 remain in RE-C423 (3/10);
+baseline/review baseline2479, final interval3/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; seven unused ceiling
+starts do not transfer. No acceptance promotion or whole-project completion.
+
+C423 retains stateless ordinary named-fault page/status preservation,
+same-callback retry into one4649 close/relation and limited no-replay. Fresh
+`runs/iteration2482-c423/manifest.json` SHA
+`c3a3ba356224ef51bc5688d34f83ecbe696f6a9c7928c12ffe33749ac0936714`
+records separate ordinary/Journey/CLI directories, per-case manifest hashes,
+return-code-gated streams and 4/4/5 listed current hashes. CLI retains exact
+keys10721/10725/4649 and returned repr/SHA-256. Recorded check, not rerun:
+harness1 OK61.222s. Production-Tk/CLI PORT_ONLY only.
+
+The first unmet predicate is a real configured-source read failure after the
+ordinary handler. C395 sets `ZLATO2RE_TEST_ORDINARY_PREPARE_FAULT=frame` and
+production raises a synthetic `RuntimeError`; the `l3_3` branch uses its pinned
+snapshot and never calls `configured_area_save_inputs`. Exact ordinary
+cardinality/return, complete refusal state/status/result/count/effect/bytes,
+no-reply effect/status deltas and joined process provenance also remain open.
+The outer harness has no child PIDs, required complete hash-key set or joined
+ordinary handler/control/state/byte transaction. Preserve current bytes and
+immutable finish/evidence files; do not reconstruct history.
+
+C418–C423 consume18 starts on overlapping P333 consumer observability and
+rollback evidence. The stateless C423 proof tail stays parked rather than being
+renamed. RE-C424 r1/G1/N3 targets a distinct production caller: the primary
+ordinary viewer's `placed_session` branch commits `PlacedSession.choose` before
+visible publication and lacks rollback. Start2483 reproduces a real preparation
+failure;2484 stages/rolls back before publication;2485 proves exact call/return,
+same-control retry, one close/relation and no-replay with fresh provenance.
+No new route/schema/native arm; C414/C422/C423 proof tails and native parity
+stay parked. No user action; optimization UNMEASURED.
+
+Review:`reviews/review-RE-C423-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C423/closure.json`,
+`reviews/archive/RE-C423/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C423-to-RE-C424.json`, then dispatches and acknowledges
+one C423 reporter before begin2483. Baseline/review baseline2482; N3;
+next2483; review by2485. G1/G5 remain PARTIAL; project_complete:false.
+
+
+# 2026-11-29 — RE-C422 final r1 CLOSED PARTIAL; select ordinary refusal repair C423
+
+Canonical partial starts/reports2477–2479 remain in RE-C422 (3/10);
+baseline/review baseline2476, final interval3/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; seven unused ceiling
+starts do not transfer. No acceptance promotion or whole-project completion.
+
+C422 adds guarded CLI `PlacedSession.choose` records with exact keys10721/
+10725/4649, returned `repr` and SHA-256 values; the final return carries one
+`0x03000002` / `set-tribes-relation` record. Ordinary C395 adds a named
+post-handler frame-fault branch that preserves the page, six nullable
+continuity populations and one pinned configured-save hash. Journey C415
+retains full `print_inspect` equality at its named preparation refusal and
+exactly two choose calls in test memory. The fresh outer harness launches
+ordinary, Journey and CLI into separate C422 directories and verifies the
+current hashes listed by nested manifests. Recorded check, not rerun:
+harness1 OK60.195s. Production-Tk/CLI PORT_ONLY only.
+
+The first unmet planned predicate is exact independent handler cardinality
+and retained return across all three consumers. CLI meets its local boundary;
+C395 uses lower-bound counts and retains no returns, while C415's exact
+calls/returns are not in the joined artifact. Complete declared-state
+allowlists, command-bound saved/checkpoint byte pairs, same-control identity,
+cross-consumer no-reply and complete joined provenance also remain open.
+
+Fresh `runs/iteration2479-c422/manifest.json` SHA
+`295fc354586741fbb92cf4b0c62d9d8eedf426507ab5c590a8ba71737b381866`
+records three fresh directories, per-case manifest hashes, return-code-gated
+streams and 4/4/5 listed current hashes. The outer `subprocess.run` retains no
+child PIDs, requires no complete hash-key set, and joins no ordinary/Journey
+handler records, widget identities, complete state pairs or command-bound
+byte pairs. Preserve current bytes and immutable finish/evidence files; do
+not reconstruct history.
+
+The actual ordinary fallback at `replay/input_play.py:5273-5305` re-reads
+configured inputs after the real handler and sets `placed_view=None` on any
+exception, before any effect publication. C422's environment fault returns
+before that path and does not repair the real page-loss defect.
+
+RE-C423 r1/G1/N3 is the distinct successor: reproduce the real ordinary
+source/preparation refusal, stage all fallback work before publication, and
+prove same-control retry/no-replay on the real ordinary consumer. Start2480
+owns the red reproduction;2481 owns staged publication;2482 owns ordinary
+intended-consumer acceptance and directly affected regressions. No new
+route/schema/native arm; C422's full all-consumer proof matrix, C414's broader
+matrix and native parity stay parked. No user action; optimization
+UNMEASURED.
+
+Review:`reviews/review-RE-C422-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C422/closure.json`,
+`reviews/archive/RE-C422/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C422-to-RE-C423.json`, then dispatches and acknowledges
+one C422 reporter before begin2480. Baseline/review baseline2479; N3;
+next2480; review by2482. G1/G5 remain PARTIAL; project_complete:false.
+
+
+# 2026-11-29 — RE-C421 final r1 CLOSED PARTIAL; select complete transaction acceptance C422
+
+Canonical partial starts/reports2474–2476 remain in RE-C421 (3/10);
+baseline/review baseline2473, final interval3/3. No failed, interrupted or
+unfinished start remains. The cycle closes PARTIAL; seven unused ceiling
+starts do not transfer. No acceptance promotion or whole-project completion.
+
+C421 parameterizes fresh separate consumer outputs, independently observes
+three ordinary `choose_placed_reply` calls and two Journey
+`PlacedSession.choose` calls with exact4649 returned close, and observes no
+further Journey call on no-reply reopen. The self-verifying harness launches
+three consumers into separate fresh directories and verifies the current
+source/test hashes listed by each nested manifest. Recorded check, not rerun:
+harness1 OK58.740s. Production-Tk/CLI PORT_ONLY only.
+
+The first unmet predicate is cross-consumer exact handler cardinality and
+return. C395 and C415 now meet their local boundaries; C413 still observes
+printer output without an independent handler count/return. Complete
+declared-state field allowlists, command-bound saved/checkpoint byte pairs,
+ordinary preparation rollback, same-control identity and cross-consumer
+no-reply reopen are also absent.
+
+Fresh `runs/iteration2476-c421/manifest.json` SHA
+`9e4e738f606a822fbf5df44b21efe6f561519cf42eccb196628eb7e7765f9d36`
+joins three fresh output directories, per-case manifest hashes,
+return-code-gated streams and four listed current hashes per nested manifest.
+It does not retain actual outer child PIDs, require a complete hash-key set,
+or join handler records, widget/source-key mapping, complete state pairs and
+command-bound byte pairs. C395's six continuity populations are all null;
+C415's equal source/final document hashes are not command-bound byte pairs.
+Preserve current bytes and immutable finish/evidence files; do not reconstruct
+history.
+
+RE-C422 r1/G5/N3 is the distinct successor: complete CLI handler observation,
+declared-state/byte transactions, ordinary atomic rollback and a
+self-verifying fresh ordinary/Journey/CLI artifact. Start2477 owns complete
+transaction snapshots;2478 owns ordinary rollback, Journey result/count and
+same-widget assertions, and no-replay;2479 owns the complete joined
+acceptance. No new route/schema/native arm; C414's broader matrix and native
+parity stay parked. No user action; optimization UNMEASURED.
+
+Review:`reviews/review-RE-C421-r1.md`; closure and reporter inputs:
+`reviews/archive/RE-C421/closure.json`,
+`reviews/archive/RE-C421/reporter-inputs.json`. Default verifies and activates
+`reviews/transitions/RE-C421-to-RE-C422.json`, then dispatches and acknowledges
+one C421 reporter before begin2477. Baseline/review baseline2476; N3;
+next2477; review by2479. G5 remains PARTIAL; project_complete:false.
+
+
 # 2026-11-29 — RE-C420 final r1 CLOSED PARTIAL; select production transaction acceptance C421
 
 Canonical partial starts/reports2471–2473 remain in RE-C420 (3/10);

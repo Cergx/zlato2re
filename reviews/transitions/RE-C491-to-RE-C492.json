@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C491-to-RE-C492",
+  "closed_cycle": "RE-C491",
+  "next_cycle": "RE-C492",
+  "closed_cycle_outcome": "superseded",
+  "closed_cycle_disposition": "superseded-before-iteration",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_iteration_range": null,
+  "closed_cycle_counted_iterations": 0,
+  "closed_cycle_authorized_starts": 0,
+  "closed_cycle_final_interval": [],
+  "closed_cycle_hard_max": 10,
+  "carry_over_starts": 0,
+  "next_revision": 1,
+  "next_global_milestone": "G3",
+  "next_cycle_type": "bounded runtime observation",
+  "next_review_budget": 1,
+  "next_execution_status": "bounded",
+  "next_authorized_starts": 1,
+  "next_baseline_iteration": 2631,
+  "next_review_baseline": 2631,
+  "next_iteration": 2632,
+  "review_by_iteration": 2632,
+  "review_path": "reviews/review-RE-C491.md",
+  "review_sha256": "68fb8f00ed646a1a686150bc9f0590575d395e0fd6bdbc48634efa3659d6829b",
+  "next_plan_sha256": "dfe22607e1f06b08b03c7a71321c5c6a7de3b421c83979b0facd0b005fd96806",
+  "global_plan_sha256": "fa883a868b338d5825c3b42414a7530b877b48bf81e85672edeb20168ba30387",
+  "user_actions_sha256": "f17f2b052913eb14909f034ebce08228bccc062e9c4263c04cbea4210a46ce09",
+  "reports_sha256": "5568f1db4fb50f881e6ed24d6ba670182fa0d530cce7eb30911cac890b523ec4",
+  "closure_path": "reviews/archive/RE-C491/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C491/task-plan-r1.md",
+      "sha256": "accb7487d1f2428b30349e54f3a78cc2317de86ba3bce7ebc6420679c0d61368"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C491/iteration-reports.md",
+      "sha256": "e300a6fc8933666dffbbf5078f51cb8d538904bcf6255d4fe666fe8730382674"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C491/closure.json",
+      "sha256": "bcaaf01ace5ee64e2686847a36e946e3852e62a03763bf34bb7bf91dc53498d7"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "f1c26578eff9476a50ca7588749315f3c20a9ebb6e4ede1f79396262b060f661",
+  "pre_transition_path": "reviews/transitions/RE-C491-to-RE-C492.pre-transition.json",
+  "pre_transition_sha256": "d5b767dbd79f48a0f47610e5c99d6cbfb7437f75bb7ad70f84686ba641682434",
+  "authorization_path": "runs/c491-c492-transition/assignment.md",
+  "authorization_sha256": "c51a6cdb531a129432d2585b6fef261bd1eaccce50b5faba22056717c385764a",
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "reports_reset": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "parent_required": "Independently verify and bind the specialist result to the pending C491 review. Verify this receipt, align STATE, activate C492 for the single bounded diagnostic only, then run durable begin 2632 before substantive prep. Expect activated with reporting:null. Do not dispatch a C491 reporter, reopen C490, or repeat C490 reporting. No activation or reporter dispatch by the strategist.",
+  "recommended_state_alignment": "Keep Iteration: 2631, mode, owner, STOP, roles and STATE history/high-water. Retain the pause before activation. Once activated and live gates pass, use sole Current NEXT: RE-C492 r1/G3/N1 — durable begin 2632 for one slot0 readiness diagnostic. Qualify the path on an isolated test process; log one result per READY check; stop at the first unconfirmed condition with log row and raw observation. One pinned disposable launch, manual load only if needed, no attack/input/INT3/writes, no retries. Verify teardown and save SHA-256; close and report, then remain paused."
+}

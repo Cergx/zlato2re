@@ -1,0 +1,130 @@
+{
+  "iteration": 2632,
+  "cycle_id": "RE-C492",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2632
+  },
+  "recorded_utc": "2026-12-02T00:51:45.868097+00:00",
+  "outcome": "partial",
+  "derived_from": [
+    "reviews/review-RE-C491.md",
+    "evidence/product-iteration-2631.json",
+    "runs/iteration2632-c492/preflight.json",
+    "runs/iteration2632-c492/live/analysis.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2632-c492\\iteration-report.md": "8c942afb103f674a0b50aecaaf69802ad91ef3ec0eb63a396c66d20d5d27677e",
+    "runs\\iteration2632-c492\\preflight.json": "ebdb3b7f07ac30bfc729aa847d119d3ab1454f6bd7069b05a68b6baa7c6d1d4b",
+    "runs\\iteration2632-c492\\Observe.cs": "e44be2dc13105adae9aa3aa110e7cfdaa9f76ac3cda1cfca974b57a8a424de14",
+    "runs\\iteration2632-c492\\Fixture.cs": "979f6236faac694b3920bc4eaf12159b6d61dbe2fa759a0fb73881f799649926",
+    "runs\\iteration2632-c492\\c492.py": "63c7e408368b826b7d3098f52c20165c1e70407e2cff5eaa8c9e434aab733a6f",
+    "runs\\iteration2632-c492\\live\\admission.json": "1c66d8017262220862679995745f33291889ade693d4395b9cec5d44e1c7e01e",
+    "runs\\iteration2632-c492\\live\\process.json": "faa990efe2525ac33324182ac5ec10c9864e089029178032b6d4ea23c886bc10",
+    "runs\\iteration2632-c492\\live\\observe.jsonl": "e79d65909bf317cd4602836bc2ad0d35ce50102282b88bd8ce0f39d1e56766f0",
+    "runs\\iteration2632-c492\\live\\final.json": "875140d1ccf992d2c78823e3c9034b090ca5fdbc71533918f2390617ca4d153b",
+    "runs\\iteration2632-c492\\live\\analysis.json": "e530b94909f73a0ed80a616d755ecc931eaccf150d49577b54446eab9df79746",
+    "runs\\iteration2632-c492\\live\\cleanup.json": "841ee0bba9eab1b28e84451cad6e66e5db7bde2537c14155fb63da31d1d51a92",
+    "runs\\iteration2632-c492\\Observe.exe": "d587f04c05459c1ae1d8357d574360659e5d0ddb5e38ac50d181b2f66fc26022",
+    "runs\\iteration2632-c492\\Fixture.exe": "21449913c7780cc13d8b1197f5b91e2d4c5dc18d27f724e55835c10a13d3a495"
+  },
+  "preflight": {
+    "status": "PASS",
+    "cases": {
+      "full": {
+        "first_unconfirmed": null,
+        "reason": "ready"
+      },
+      "noworld": {
+        "first_unconfirmed": "world",
+        "reason": "timeout"
+      },
+      "short": {
+        "first_unconfirmed": "capacity",
+        "reason": "timeout"
+      },
+      "fail": {
+        "first_unconfirmed": "capacity",
+        "reason": "timeout"
+      },
+      "nobit22": {
+        "first_unconfirmed": "bit22",
+        "reason": "timeout"
+      },
+      "nobit2": {
+        "first_unconfirmed": "bit2",
+        "reason": "timeout"
+      },
+      "nokey": {
+        "first_unconfirmed": "src_key",
+        "reason": "timeout"
+      },
+      "nolife": {
+        "first_unconfirmed": "tgt_life",
+        "reason": "timeout"
+      }
+    },
+    "evidence_scope": "Eight isolated 32-bit test processes using the actual observer binary; synthetic world layout at fixed addresses. No native gameplay acceptance.",
+    "checks_per_pass": 16,
+    "arming_proved": true
+  },
+  "runtime": {
+    "authorized_launches": 1,
+    "observed_launches": 1,
+    "dxwnd_pid": 13228,
+    "game_pid": 17612,
+    "server_base": "0x14000000",
+    "armed_threads": 27,
+    "main_tid": 17288,
+    "main_dr0": 335658305,
+    "main_dr7": 1,
+    "readiness_passes": 959,
+    "ready": false,
+    "stop_reason": "timeout",
+    "first_unconfirmed": "bit22",
+    "first_unconfirmed_row": {
+      "check": "bit22",
+      "kind": "read",
+      "expected": "bit 22 set (byte2 & 0x40)",
+      "outcome": "ok",
+      "pass": false,
+      "addr": 67301178,
+      "value": 0,
+      "extra": {
+        "raw": "00"
+      },
+      "tag": "READY_CHK",
+      "pass_no": 959,
+      "ms": 150025
+    },
+    "final_state": {
+      "world": "0x041b4230",
+      "capacity": 256,
+      "table": "0x041baeb0",
+      "bitmap_struct": "0x03f0ee80",
+      "bitmap_ptr": "0x0402ef38",
+      "bit22_byte": "0x00",
+      "bit2_byte": "0x00",
+      "table_22": 0,
+      "table_2": 0
+    },
+    "signature_constant": true,
+    "load_attempt": "unconfirmed: prompt seen, no operator acknowledgement, no attributable runtime evidence",
+    "scene_confirmed": false,
+    "disposable_slot0_sha256_before_and_after": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "source_slot0_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "cleanup": {
+      "errors": [],
+      "remaining": [],
+      "main_cleared": true,
+      "exited_threads_unopenable": 4
+    }
+  },
+  "first_unbound_link": "Confirmation that a slot0 load occurred and that the resulting world registers source actor 22 and target actor 2. The world object existed with capacity 256, but both occupancy bits and both table rows were zero for the whole window.",
+  "limits": [
+    "No INT3, game code or data writes, synthetic input, product change, repeated launch or /loop.",
+    "No load completion, scene identity, native combat, admission/parity or measured optimization is established.",
+    "The prompt is our signal, not a load; no operator acknowledgement or attributable runtime load evidence was captured.",
+    "Threads that exited before detach could not be reopened; their debug registers were per-thread and died with them, recorded as state -1."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "accounting_from_active_metadata_and_markers": {
+    "N": 1,
+    "authorized_starts": 0,
+    "reported": [],
+    "review_baseline": 2631,
+    "started": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "activation_performed": false,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C491/task-plan-r1.md",
+    "reviews/archive/RE-C491/iteration-reports.md"
+  ],
+  "authorization_path": "runs/c491-c492-transition/assignment.md",
+  "authorization_sha256": "c51a6cdb531a129432d2585b6fef261bd1eaccce50b5faba22056717c385764a",
+  "closed_cycle": "RE-C491",
+  "history_preimage_length": 1940092,
+  "next_cycle": "RE-C492",
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "3c54cb2b5eeb212f2960490fe3cc6c56e375c7fd34aaad93fe9d106d37bbf3a5",
+    "AUTONOMOUS_RE_REPORTS.md": "e300a6fc8933666dffbbf5078f51cb8d538904bcf6255d4fe666fe8730382674",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "accb7487d1f2428b30349e54f3a78cc2317de86ba3bce7ebc6420679c0d61368",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "11c4e1e24f16880e80a04c10dc8a677aa2323d549da1a83099906f6564826d66",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "ad9390aaa656acafa4c20dc3dd79faf4ec569dd5da67a0368943c8edcf52e0df"
+  },
+  "preimage_observed_utc": "2026-12-02T00:34:07.548172+00:00",
+  "prior_reporter_receipt_path": "runs/opencode-migration/20261202T002746Z-8960a71c.json",
+  "prior_reporter_receipt_sha256": "4e9ad29cd1e8262165f77807406f947ed4159048286199cc401803af158f4c2e",
+  "reporter_dispatched": false,
+  "results_sha256": "0d0f658b87a3a6251c38d7d740b341b9924a7680c392010a3931e06d8288176e",
+  "schema": 1,
+  "state_sha256": "6752d7c557a6cd1b44e4f996337b3a69fbe4d274c43c937900c755e834888621",
+  "status": "preserved",
+  "status_sha256": "ae38dedc1c6a35b5a1dd310d73c58fda8a4b70c7b83889ad1b91dd9734ffa7a3",
+  "transition_id": "RE-C491-to-RE-C492",
+  "workflow_observation_before_close": {
+    "cycle_id": "RE-C491",
+    "decision": "review_pending",
+    "reporting": null,
+    "review": {
+      "agent_id": null,
+      "cycle_id": "RE-C491",
+      "reason": "Operator-authorized zero-start administrative supersede of C491 into one diagnostic slot0 launch without attack or loop.",
+      "status": "pending"
+    }
+  }
+}

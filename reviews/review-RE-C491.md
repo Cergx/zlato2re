@@ -1,0 +1,11 @@
+# RE-C491 r1/G3 final review — superseded before iteration
+
+**Decision: `close_superseded` → RE-C492 r1/G3/N1, bounded runtime observation.** C491 was the paused administrative handoff for C490 reporting. The C490 reporter `20261202T002746Z-8960a71c` is verified (`role/agent-identity/execution/usage/result/execution` all true, `completed`) and acknowledged; STATE records it, one C490 result block exists, live status has `reporting:null`. C491 had no substantive target, authorized or counted starts, canonical reports, or iteration range. Both baselines were 2631; N1 was schema-only. Plan and reports were copied and byte-compared before replacement. No C491 reporter, no repeated C490 report, no carry-over, no reopened C490.
+
+## Why one readiness diagnostic
+
+C490's single slot0 launch attached but timed out (~160 s) without `READY` or `CALL_CALC`; neither slot-load completion nor the failing condition is established, and it is not a recorded miss. The readiness gate (`ReadyActors` in `runs/iteration2631-c490/Observe.cs`) collapses roughly ten ordered checks — world pointer at `0x14088dc4`, count at `+0x256c`, table/bitmap pointers, two bitmap flag bytes, source/target key rows 22/2 with flag `0x14` bit 1, target LIFE at `+0x14fc`, plus two-sample stability — into one null/READY bit with no per-condition samples or read-error retention. Another unchanged capture cannot identify the gap. The operator separately authorized one diagnostic native launch of the disposable slot0 with no attack. C492 is that single read-only diagnostic: qualify the path on an isolated test process first, then log an individual result per READY check and stop at the first unconfirmed condition. No calculator observation, gameplay, product work, parity or optimization.
+
+## Default handoff
+
+Independently verify and bind the specialist result to the pending C491 review, verify `reviews/transitions/RE-C491-to-RE-C492.json`, align STATE and activate. Expect `activated` with `reporting:null`. Keep `Iteration: 2631`, mode, STOP, owner, roles and STATE history/high-water. Register durable begin 2632 before substantive prep, and only after activation with live authorization, STOP, ownership and accounting gates passing. After the 2632 close and report, remain paused. No C491 reporter.

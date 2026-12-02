@@ -1,0 +1,58 @@
+{
+  "acceptance_met": false,
+  "archives": {
+    "reports": {
+      "path": "reviews/archive/RE-C491/iteration-reports.md",
+      "sha256": "e300a6fc8933666dffbbf5078f51cb8d538904bcf6255d4fe666fe8730382674"
+    },
+    "task_plan": {
+      "path": "reviews/archive/RE-C491/task-plan-r1.md",
+      "sha256": "accb7487d1f2428b30349e54f3a78cc2317de86ba3bce7ebc6420679c0d61368"
+    }
+  },
+  "authorization_path": "runs/c491-c492-transition/assignment.md",
+  "authorized_starts": 0,
+  "baseline_iteration": 2631,
+  "canonical_reports": [],
+  "carry_over_starts": 0,
+  "counted_iterations": 0,
+  "cycle_closed": true,
+  "cycle_hard_max": 10,
+  "cycle_id": "RE-C491",
+  "cycle_started_iteration_ids": [],
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "execution_status": "paused",
+  "final_interval_iteration_ids": [],
+  "final_revision": 1,
+  "iteration_range": null,
+  "outcome": "C490 reporting is settled (verified reporter 20261202T002746Z-8960a71c acknowledged). C491 was an administrative handoff with no substantive target, authorized or counted starts, canonical reports, iteration range or transferable budget. No C491 reporter. C492 is separately authorized for one bounded readiness diagnostic.",
+  "outcomes": {
+    "completed": [],
+    "failed": [],
+    "interrupted": [],
+    "partial": [],
+    "research-only": []
+  },
+  "project_complete": false,
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "review_baseline": 2631,
+  "review_budget": 1,
+  "review_path": "reviews/review-RE-C491.md",
+  "status": "superseded",
+  "successor": {
+    "N": 1,
+    "authorized_starts": 1,
+    "baseline_iteration": 2631,
+    "cycle_id": "RE-C492",
+    "global_milestone": "G3",
+    "next_iteration": 2632,
+    "review_baseline": 2631,
+    "review_by_iteration": 2632,
+    "revision": 1,
+    "type": "bounded runtime observation"
+  },
+  "unfinished_iterations": [],
+  "unreported_iterations": []
+}
