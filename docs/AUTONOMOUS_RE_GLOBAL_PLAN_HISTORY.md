@@ -1,3 +1,74 @@
+# 2026-12-02 — RE-C514 r1 closed completed at 1/1 (fallback); RE-C515 paused handoff
+
+C514 r1/G3 was the first cycle of the operator-authorized no-game combat
+window. Both baselines 2642; N1; 2643 is the sole durable start and completed
+report. Verbatim final plan and reports, accounting and closure are in
+`reviews/archive/RE-C514/`. Decision: `close_completed` on the planned
+retained-data fallback, not on the priority populated-row scenario.
+
+Retained C502/key 2 and C510/key 3 show handles `-1`, `row3=0` and the
+empty branch. The Kotar census identifies live class `0x40` keys 0–7
+and 22 but does not bind all actor handles. Static `FUN_1400a870`: handle
+getters `+0x20/+0x1c/+0x24` → `+0x28(handle)` → `+0x2c(handle)` and
+`[row+0x7c]` on a populated row. The valid target handle's equipment
+producer/loader is unbound. Enemy attacking the equipped hero (retained key
+22) is a structural lead only; verify the actor/equipment and factor context,
+valid handle, non-null `F_ROW3`, and actual term read in a single native call.
+C506 still pins source 22 and excludes target 22.
+
+Raw saved `FACTOR_ROUND` matches `f32(draw × (1 − factor/100))` without
+tuning: C510 direct factor 21% and draw 7 give f32 `0x40B0F5C3`
+(5.53) → 6; C496 direct factor 22% and draw 6 give f32 `0x4095C28F`
+(4.68) → 5. Both addends are zero and stored event magnitudes match.
+No LIFE/ENERGY delta, new game observation, gameplay, admission, PORT_ONLY
+behavior, parity, product change or measured optimization.
+
+C515 r1/G3 is paused administrative: both baselines 2643, schema-only
+N1, no authorized/countable starts, no carry-over or own reporter.
+After one verified and acknowledged C514 result, end the no-game window
+without a second cycle: confirmation requires a launch. The operator's
+single next action is to authorize one disposable session for an enemy
+attacking the equipped hero (or an armed-adjacent-NPC save as an alternate
+setup); prepare and preflight C506 parameterization only under that
+authorization. No launch or retry authorized here. C513 stays reporter-free;
+G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked.
+Review `reviews/review-RE-C514.md`; evidence `evidence/product-iteration-2643.json`;
+transition `reviews/transitions/RE-C514-to-RE-C515.json`.
+
+# 2026-12-02 — RE-C513 superseded before iteration; RE-C514 bounded static observation
+
+C513 r1/G3 was a paused administrative handoff. Both baselines 2642,
+schema-only N1, zero authorized or counted starts, no canonical reports,
+no iteration range, no carry-over and no reporter. Its final plan and
+empty REPORTS are archived verbatim in `reviews/archive/RE-C513/`.
+C512 is closed partial and its result is acknowledged
+(`20261202T053134Z-0966ee73`); no reporting is pending for that outcome.
+Review: `reviews/review-RE-C513.md`; transition:
+`reviews/transitions/RE-C513-to-RE-C514.json`.
+
+The operator authorized up to two background combat cycles in
+`runs/c513-c514/assignment.md`. The first, C514 r1/G3, has both baselines
+2642, N1 and sole authorized begin/review 2643. From retained data,
+bind the getter/loader/valid-handle/static-row chain in `FUN_1400a870`
+to a concrete ordinary-attack save, actor and equipment state and
+name the resolving same-invocation observation. C502/C510 were empty
+paths; C506's non-empty row was synthetic. If no state is provable,
+scope the negative and check the C510 factor-21/draw-7 `FACTOR_ROUND`
+f32 and `FINAL_ADD.rounded_check` against the same formula on a retained
+direct factor-22 record, without tuning. No new attempts on Kotar or the
+guard, or re-opening C512.
+
+No target-game launch, input, debugger, INT3, game/save writes,
+product work or `/loop`. Record `evidence/product-iteration-2643.json`,
+close/review at 2643 and activate a paused administrative successor at
+both baselines 2643: zero starts, no carry-over or own reporter.
+Acknowledge one C514 reporter before any further cycle. Only open a
+distinct second question if supported without launch. If the next
+required step for the non-empty row needs a launch, stop after
+reporting and name the single operator action. No new playable,
+admitted or PORT_ONLY behavior, parity or measured optimization.
+G3/G4 PARTIAL; RL_24, P55 and Diary stay parked.
+
 # 2026-12-02 — RE-C512 final r1 closed partial at 1/1; RE-C513 paused handoff
 
 C512 r1/G3 had both baselines 2641, N1 and one authorized and counted

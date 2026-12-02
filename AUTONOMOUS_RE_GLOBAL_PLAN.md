@@ -1,25 +1,27 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2642 — C512 closed partial; C513 paused handoff
-**RE-C512 r1/G3 CLOSED PARTIAL at 1/1.** Both starting baselines
-2641, sole authorized and counted start 2642, canonical report
-unchanged. A two-stage retrospective check of the saved C510 guard
-call yielded X=`0x41A81894`, 21%, matching `F_X`, `F_P` and
-`FACTOR_RETURN`. Rounding `b*f32(0.334)` to f32 before adding `a`
-matches the captured X; retaining the product in double yielded
-`0x41A81893`. Use the rounded-product order for this branch in any
-future authorized forecast; the exact native x87 register/store
-path was not sampled. The forecast directory contained no answer,
-but isolation and refusal controls were not proved, and the verifier
-lacked digest/identity binding. No fresh blind capture; C510 remains
-partial. Review: `reviews/review-RE-C512.md`; evidence:
-`evidence/product-iteration-2642.json`.
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2643 — C514 closed completed; C515 paused
 
-**RE-C513 r1/G3 paused administrative handoff.** Both baselines
-2642; schema-only N1, zero authorized/counted starts, no carry-over,
-no own reporter. After activation, acknowledge one verified C512
-reporter and remain paused. C511 remains superseded with no reporter.
-No launch, capture, debugger, runtime writes, port change or `/loop`.
-No new gameplay/admission/parity or measured optimization. G3/G4
-remain PARTIAL; RL_24, P55 and Diary parked; `project_complete:false`.
+**RE-C514 r1/G3 closed completed at 1/1 (2643), on the planned
+retained-data fallback.** C502/C510 sampled only the empty resource-row
+path. `FUN_1400a870`'s handle→row→`[row+0x7c]` chain is static;
+enemy attacking the equipped hero is an unverified lead, not a bound
+equipment-to-handle producer or native populated row. Raw C510
+(21%, draw 7) and C496 (22%, draw 6) match the same calculation at the
+f32 round input and yield stored magnitudes 6 and 5 with zero addends.
+No launch, new gameplay, admission, PORT_ONLY behavior, parity or measured
+optimization. Review: `reviews/review-RE-C514.md`; evidence:
+`evidence/product-iteration-2643.json`. C513 remains an administrative
+supersede with no start or reporter; C512 reporting is already acknowledged.
+
+**RE-C515 r1/G3 paused administrative handoff.** Both baselines 2643,
+schema-only N1, zero authorized/counted starts, no carry-over or own
+reporter. Activate for the one C514 result, then stay paused. The next
+necessary observation requires a game launch; the no-game window ends
+after reporting (one of up to two cycles used). One operator action:
+authorize one disposable session for an enemy attacking the equipped
+hero, with C506 source/target parameterization prepared and preflighted
+under that authorization. No launch, setup or retry scheduled now.
+G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked;
+`project_complete:false`.
 
 # Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2640 — C508 closed failed; C509 paused handoff
 **RE-C508 r1/G3 CLOSED FAILED at 1/1** (protocol status

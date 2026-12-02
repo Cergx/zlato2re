@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C514-to-RE-C515",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C514",
+  "closed_cycle_outcome": "completed",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_authorized_starts": 1,
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2643
+  ],
+  "closed_cycle_iteration_range": [
+    2643,
+    2643
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_remaining_ceiling_starts": 9,
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C514/reporter-inputs.json",
+  "reporter_input_sha256": "fb9c520fb09e1e2c6cd67376a8ab021df0abaa40b9d8aa1da4ff786df312876e",
+  "closure_path": "reviews/archive/RE-C514/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C514/task-plan-r1.md",
+      "sha256": "9ac05926a05b9f373f38e4b8f9064627649b5ce1acd2b57f6bb6571abd1cf8c4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C514/iteration-reports.md",
+      "sha256": "6b4fb4f7bf245c5cdb1b1e7531a4725e880febd14ca06678cb720fd26162fd88"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C514/closure.json",
+      "sha256": "f06748429f9bfba1c47fed3f4d34a83f8e7bcc45a68e3339caaf4ef089d87571"
+    }
+  ],
+  "review_path": "reviews/review-RE-C514.md",
+  "review_sha256": "ed909d233c53ea32fb1579af441051fe616f265436ab8eb1d5a5653976748fca",
+  "authorization_path": "runs/c514-review/assignment.md",
+  "authorization_sha256": "e2aa2e4e6773cfa0b99f7bfab60de491e30edb7703f2a7e401fe700fa74cf8f0",
+  "pre_transition_path": "reviews/transitions/RE-C514-to-RE-C515.pre-transition.json",
+  "pre_transition_sha256": "872ec59451212160230c6c1a6c8bb32cd9a03e62567e4dbf060aac8149b5c199",
+  "next_cycle": "RE-C515",
+  "next_revision": 1,
+  "next_cycle_type": "paused administrative handoff",
+  "next_global_milestone": "G3",
+  "next_execution_status": "paused",
+  "next_baseline_iteration": 2643,
+  "next_review_baseline": 2643,
+  "next_review_budget": 1,
+  "next_authorized_starts": 0,
+  "next_counted_iterations": 0,
+  "next_iteration": null,
+  "review_by_iteration": null,
+  "next_reporter_required": false,
+  "next_plan_sha256": "65350634edf047a8b64251efd5d9cc905fc07a0d2e96c7a2868f985b44e9edcf",
+  "global_plan_sha256": "75cddce6f21ed3dcf2c734454293c625c31be15d0cb4c420eff45bf4c70135ac",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "e73489cb516775dcabafaa81e858708c462ce5926015472e5bbf1c4347bdbd95",
+  "user_actions_sha256": "f04f816277bbd238b8378f371c1578eac1b09a9e44067df05a4b5cf81894afba",
+  "reports_sha256": "1c75f7d1d2273db0307e84d72f136d799f0ee0ed8d35468076a5034ad78fb611",
+  "reports_reset": true,
+  "carry_over_starts": 0,
+  "acceptance_met": true,
+  "acceptance_basis": "retained-data fallback only",
+  "priority_non_empty_row_proven": false,
+  "stop_reason": "The next necessary observation requires a game launch outside the operator-authorized no-game window; end the window after C514 reporting.",
+  "operator_action": "Authorize one disposable session for an enemy attacking the equipped hero (or an existing save with an armed adjacent NPC as an alternate setup); prepare and preflight C506 source/target parameterization under that authorization.",
+  "project_complete": false,
+  "parent_required": "Independently verify and bind specialist execution. Verify this receipt, align STATE, activate C515 for administrative reporting only, then dispatch and acknowledge one verified C514 reporter with fresh parent-clock recorded_utc. Stay paused. No C515 reporter, second background cycle, new start, launch, retry or /loop; no reporting for C513 or repeat of C512.",
+  "recommended_state_alignment": "Keep Iteration: 2643, mode, STOP, owner, roles and STATE history/high-water. Replace sole Current NEXT with: PAUSED — C514 r1/G3 closed completed on the retained-data fallback (2643, 1/1); C510/C496 stored magnitudes 6/5 matched, but no native populated row was observed. Verify and activate C515 r1/G3 (both baselines 2643, schema-only N1, zero starts); dispatch and acknowledge one C514 reporter, then stay paused. No C515 reporter, new start, launch or /loop. The next operator action is to authorize one disposable session for an enemy attacking the equipped hero; parameterize and preflight C506 only under that authorization."
+}

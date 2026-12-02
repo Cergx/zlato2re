@@ -1,0 +1,82 @@
+{
+  "cycle_id": "RE-C514",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "COMPLETED at 1/1 on the planned retained-data fallback. C502/C510 were empty-row captures; populated-row source is static and the equipped-target case is unobserved. Raw C510 factor 21/draw 7 and C496 factor 22/draw 6 match the same magnitude formula bit-exactly for the saved FACTOR_ROUND samples and round to the stored values 6 and 5 with zero addends. No game launch, product change, new gameplay, admission, parity or measured optimization.",
+  "acceptance_met": true,
+  "acceptance_basis": "retained-data fallback only",
+  "priority_non_empty_row_proven": false,
+  "first_unbound_link": "The actor/equipment producer and loader/writer of a valid target-side handle are not bound to a concrete retained save/actor and populated row. Enemy → equipped hero (retained key 22) is a structural lead only; the verifying native capture requires a game launch.",
+  "baseline_iteration": 2642,
+  "review_baseline": 2642,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "cycle_started_iteration_ids": [
+    2643
+  ],
+  "final_interval_iteration_ids": [
+    2643
+  ],
+  "iteration_range": [
+    2643,
+    2643
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2643,
+      "iteration_id": "Iteration2643",
+      "outcome": "completed",
+      "body_sha256": "972cd78542a3372350e5bc81f99154b9ed93633e1bdd4f6f330c12c872407ac5"
+    }
+  ],
+  "outcomes": {
+    "completed": [
+      2643
+    ],
+    "failed": [],
+    "interrupted": [],
+    "partial": [],
+    "research-only": []
+  },
+  "review_path": "reviews/review-RE-C514.md",
+  "authorization_path": "runs/c514-review/assignment.md",
+  "authorization_sha256": "e2aa2e4e6773cfa0b99f7bfab60de491e30edb7703f2a7e401fe700fa74cf8f0",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C514/task-plan-r1.md",
+      "sha256": "9ac05926a05b9f373f38e4b8f9064627649b5ce1acd2b57f6bb6571abd1cf8c4"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C514/iteration-reports.md",
+      "sha256": "6b4fb4f7bf245c5cdb1b1e7531a4725e880febd14ca06678cb720fd26162fd88"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C515",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2643,
+    "review_baseline": 2643,
+    "N": 1,
+    "execution_status": "paused",
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "reporter_required": false
+  },
+  "carry_over_starts": 0,
+  "stop_reason": "The next necessary observation requires a game launch outside the operator-authorized no-game window; end the window after C514 reporting.",
+  "operator_action": "Authorize one disposable session for an enemy attacking the equipped hero (or an existing save with an armed adjacent NPC as an alternate setup); prepare and preflight C506 source/target parameterization under that authorization.",
+  "reporter_inputs_path": "reviews/archive/RE-C514/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}

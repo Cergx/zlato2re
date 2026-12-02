@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C514",
+  "transition_receipt": "reviews/transitions/RE-C514-to-RE-C515.json",
+  "dispatch_only_after": "Default independently verifies and binds the C514 review, verifies the transition, aligns STATE and activates C515. Dispatch one C514 reporter with freshly sampled parent-clock recorded_utc; verify and acknowledge it, then remain paused.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C514/closure.json",
+      "sha256": "f06748429f9bfba1c47fed3f4d34a83f8e7bcc45a68e3339caaf4ef089d87571"
+    },
+    {
+      "path": "reviews/review-RE-C514.md",
+      "sha256": "ed909d233c53ea32fb1579af441051fe616f265436ab8eb1d5a5653976748fca"
+    },
+    {
+      "path": "reviews/archive/RE-C514/task-plan-r1.md",
+      "sha256": "9ac05926a05b9f373f38e4b8f9064627649b5ce1acd2b57f6bb6571abd1cf8c4"
+    },
+    {
+      "path": "reviews/archive/RE-C514/iteration-reports.md",
+      "sha256": "6b4fb4f7bf245c5cdb1b1e7531a4725e880febd14ca06678cb720fd26162fd88"
+    },
+    {
+      "path": "evidence/product-iteration-2643.json",
+      "sha256": "4f1967efa09ae1c4aec58584a50fbc0f67444870ebf0f7efa4e56028495275e0"
+    },
+    {
+      "path": "runs/iteration2643-c514/cycle1-report.md",
+      "sha256": "64183df81e6778e80e57e15c1dd425658c27d20c800d12f476491a4fac19ecfe"
+    },
+    {
+      "path": "runs/iteration2643-c514/row-source.json",
+      "sha256": "dcc40af056d8132b9c1357f7e77949a6356673ac2c8feb1ca1a4640b65220c6a"
+    },
+    {
+      "path": "runs/iteration2643-c514/magnitude.json",
+      "sha256": "75fd7c76e1c4afb44f9fa9343642f332d05c126b0801825dfa0a11f678a1a0fe"
+    },
+    {
+      "path": "runs/iteration2634-c496/phaseb1/hits.jsonl",
+      "sha256": "2000d6e47a7e5061b8d204c7cd14a78f7b349b1f34dce405db656e1cbc6d2ed1"
+    },
+    {
+      "path": "runs/iteration2641-c510/phaseb/hits.jsonl",
+      "sha256": "6db60922f15f5c5a4c46cd2d5ecae39a643ca6fcaf0c86a2711e687dff558d19"
+    },
+    {
+      "path": "runs/iteration2634-c496/phaseb1/output.jsonl",
+      "sha256": "61f19dcb7005240a385afbbe741d79985d020e1d3c279ca5b35acdf33e4d2414"
+    },
+    {
+      "path": "runs/iteration2641-c510/phaseb/output.jsonl",
+      "sha256": "e2961a45309ec838e085f7b8f15df10a17e1a42cea6e0ad4de516ed4ccb0f0c9"
+    }
+  ],
+  "required_report_content": [
+    "C514 r1/G3 completed at 1/1 (sole start 2643) on the retained-data fallback; link the review. C502/C510 only show empty rows. Static handle→row→[row+0x7c] is established; enemy attacking the equipped hero is an unverified lead, not a populated-row capture.",
+    "Saved C510 draw 7/factor 21 gives 5.53→6; C496 draw 6/factor 22 gives 4.68→5, both matching raw f32 and stored magnitude with zero addend. No new gameplay, fresh runtime observation or port change.",
+    "C515 is a paused administrative handoff with zero starts, no carry-over and no own report. The no-game window ends after C514 reporting. The one operator action for further native confirmation is to authorize one disposable game session for an enemy attacking the equipped hero (or an armed-adjacent-NPC save as an alternate setup); C506 source/target parameterization remains to be prepared."
+  ]
+}

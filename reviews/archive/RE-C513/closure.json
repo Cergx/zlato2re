@@ -1,0 +1,62 @@
+{
+  "cycle_id": "RE-C513",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "C513 remains a paused administrative handoff, superseded before iteration with zero starts, reports or own reporter. C512 reporting is settled. Distinct authorization opens a bounded offline combat question under C514.",
+  "cycle_closed": true,
+  "execution_status": "paused",
+  "baseline_iteration": 2642,
+  "review_baseline": 2642,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts": 0,
+  "counted_iterations": 0,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "iteration_range": null,
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "outcomes": {
+    "completed": [],
+    "failed": [],
+    "interrupted": [],
+    "partial": [],
+    "research-only": []
+  },
+  "carry_over_starts": 0,
+  "acceptance_met": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C513.md",
+  "authorization_path": "runs/c513-c514/assignment.md",
+  "authorization_sha256": "337d4b394273d92867364d883f04c1ebf2c0cc59124b6f311df729d8b9b421ac",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C513/task-plan-r1.md",
+      "sha256": "71a7a81683484ecee19b953250070fe59944d63d659ff6019b4d1939f9814129"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C513/iteration-reports.md",
+      "sha256": "f1d0a2ced79f7ab6d875ea6f01f804a02fc2aad41ddf860cb0a0d9bdd9eea27f"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C514",
+    "revision": 1,
+    "type": "bounded static observation",
+    "global_milestone": "G3",
+    "execution_status": "bounded",
+    "baseline_iteration": 2642,
+    "review_baseline": 2642,
+    "N": 1,
+    "authorized_starts": 1,
+    "counted_iterations": 0,
+    "next_iteration": 2643,
+    "review_by_iteration": 2643,
+    "reporter_required": true
+  }
+}

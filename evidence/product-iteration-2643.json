@@ -1,0 +1,116 @@
+{
+  "iteration": 2643,
+  "cycle_id": "RE-C514",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2643
+  },
+  "recorded_utc": "2026-12-02T14:00:32.908770+00:00",
+  "outcome": "completed",
+  "derived_from": [
+    "reviews/review-RE-C513.md",
+    "runs/iteration2643-c514/row-source.json",
+    "runs/iteration2643-c514/magnitude.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2643-c514\\cycle1-report.md": "64183df81e6778e80e57e15c1dd425658c27d20c800d12f476491a4fac19ecfe",
+    "runs\\iteration2643-c514\\row-source.json": "dcc40af056d8132b9c1357f7e77949a6356673ac2c8feb1ca1a4640b65220c6a",
+    "runs\\iteration2643-c514\\magnitude.json": "75fd7c76e1c4afb44f9fa9343642f332d05c126b0801825dfa0a11f678a1a0fe"
+  },
+  "non_empty_row": {
+    "row_source_snippet": [
+      "uVar3 = (**(code **)(*(int *)this + 0x20))();",
+      "uVar4 = (**(code **)(*(int *)this + 0x1c))(param_1);",
+      "local_28 = (**(code **)(*(int *)this + 0x24))(param_1);",
+      "iVar5 = (**(code **)(*(int *)this + 0x28))(uVar3);",
+      "fVar6 = (float)(**(code **)(*(int *)this + 0x2c))(uVar3);",
+      "((float)*(int *)(iVar5 + 0x7c) +",
+      "*(float *)(&DAT_1408db48 + (*(int *)(iVar5 + 0x7c) >> 0x1f) * -4)) +",
+      "iVar5 = (**(code **)(*(int *)this + 0x28))(uVar4);",
+      "iVar7 = (**(code **)(*(int *)this + 0x2c))(uVar4);",
+      "((double)*(int *)(iVar5 + 0x7c) +",
+      "(double)*(float *)(&DAT_1408db48 + (*(int *)(iVar5 + 0x7c) >> 0x1f) * -4)) +",
+      "iVar5 = (**(code **)(*(int *)this + 0x28))(iVar2);"
+    ],
+    "row_expr": "handle = vtable+0x20() | +0x1c(target) | +0x24(target); row = vtable+0x28(handle); term uses vtable+0x2c(handle) and [row+0x7c]",
+    "live_branch_actors": [
+      {
+        "key": 0,
+        "flags": "0x42",
+        "life": 28,
+        "alive": true
+      },
+      {
+        "key": 1,
+        "flags": "0x42",
+        "life": 66,
+        "alive": true
+      },
+      {
+        "key": 2,
+        "flags": "0x42",
+        "life": 92,
+        "alive": true
+      },
+      {
+        "key": 3,
+        "flags": "0x42",
+        "life": 74,
+        "alive": true
+      },
+      {
+        "key": 4,
+        "flags": "0x42",
+        "life": 74,
+        "alive": true
+      },
+      {
+        "key": 5,
+        "flags": "0x42",
+        "life": 59,
+        "alive": true
+      },
+      {
+        "key": 6,
+        "flags": "0x42",
+        "life": 28,
+        "alive": true
+      },
+      {
+        "key": 7,
+        "flags": "0x42",
+        "life": 76,
+        "alive": true
+      },
+      {
+        "key": 22,
+        "flags": "0x42",
+        "life": 21,
+        "alive": true
+      }
+    ],
+    "live_empty": "C502 target key2 and C510 target key3: handles -1, row3=0; no F_TERM* executed",
+    "non_empty_requirement": "a valid handle from the target side, i.e. an equipped item/resource row",
+    "concrete_lead": "target with an equipped item; best retained candidate is the hero as target (hero inventory/equipment in the save, hero_items.inv), attacked by an enemy (source = enemy key, target = hero key 22)",
+    "basis": "static handles/rows are target-side; the hero has inventory/equipment items in retained save data; the unarmed persons in the Kotar scene have handles -1",
+    "confirming_observation": "FACTOR_CALL with target = the equipped actor; F_ROW3 != 0; F_TERM3..F_TERML executed; [row+0x7c] read; percent includes term contributions",
+    "caveat": "the C506 observer pins source 22 and IsTarget excludes key 22; the handle<->equipment mapping is not pinned; a source-parameterized observer and one live session are needed"
+  },
+  "magnitude": {
+    "C496": {
+      "draw": 6,
+      "factor": 22,
+      "factor_round": 4.679999828338623,
+      "rounded": 5
+    },
+    "C510": {
+      "draw": 7,
+      "factor": 21,
+      "factor_round": 5.53000020980835,
+      "rounded": 6
+    },
+    "formula": "magnitude = round(draw * (1 - factor/100)); C496 6*0.78=4.68->5; C510 7*0.79=5.53->6 (match)"
+  },
+  "scope": "Retained data only; no game launch. Hero-as-target is a structural lead, not an observation.",
+  "next": "Source-parameterized observer + one live session with an equipped target (launch required)."
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C513-to-RE-C514",
+  "closed_cycle": "RE-C513",
+  "next_cycle": "RE-C514",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "N": 1,
+    "authorized_starts": 0,
+    "review_baseline": 2642,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C513",
+      "reason": "Operator authorizes up to two no-game combat research cycles; cycle 1 C514: hunt a concrete non-empty resource-row scenario from retained data, else answer the C510 magnitude formula; C513 stays administrative.",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "prior_settled_reporting": "C512 reporter 20261202T053134Z-0966ee73 acknowledged in STATE; live reporting:null.",
+  "authorization_path": "runs/c513-c514/assignment.md",
+  "authorization_sha256": "337d4b394273d92867364d883f04c1ebf2c0cc59124b6f311df729d8b9b421ac",
+  "preimage_observed_utc": "2026-12-02T13:54:55.662540+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C513/task-plan-r1.md",
+    "reviews/archive/RE-C513/iteration-reports.md"
+  ],
+  "pre_edit_owner_lengths": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": 2258,
+    "AUTONOMOUS_RE_REPORTS.md": 568,
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": 214282,
+    "AUTONOMOUS_RE_USER_ACTIONS.md": 17809,
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": 1988511
+  },
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "71a7a81683484ecee19b953250070fe59944d63d659ff6019b4d1939f9814129",
+    "AUTONOMOUS_RE_REPORTS.md": "f1d0a2ced79f7ab6d875ea6f01f804a02fc2aad41ddf860cb0a0d9bdd9eea27f",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "8d89f3b35d67295ea759ce3aac8720af8424c98c69e676103c74d8cf5bdc8913",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "d64a378106d49213f50aab660c510fefe644cb06cb74f95b232e9a2cb30b9539",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "64f91da1e3cedffba8e65f6e2d3a6357179fcf83ac16dcb37aa1f1f2e5c31240"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_STATE.md": "77fe0980fa039f42670a2e0712dc06d67463a5da8d6c213d88d8ce16af5c343d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "05451fe96911060458fc8649bbcc6fb8a1c2d15676ecb3ef77f36e88bf678901",
+    "reviews/workflow-status.json": "67a212932bfb9e5a34ddebb627d9db8edefcaf33275817e281595cb749d5fffb",
+    "evidence/product-iteration-2641.json": "24b19eebebc755231bb1612afadaf4527e8c42566665394fb921157352811a5d",
+    "evidence/product-iteration-2642.json": "010371b08ae30fd2b8a20737acd405173b4dd8200fadfd5444d24d68a83bcd5a",
+    "runs/c513-c514/assignment.md": "337d4b394273d92867364d883f04c1ebf2c0cc59124b6f311df729d8b9b421ac"
+  },
+  "prefix_suffix_preimages": {
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": {
+      "prefix_length": 1414,
+      "prefix_sha256": "10d7a9fa764541eb6f4865cff300045058bcbe6ed722d9a38c76fe705aee8172",
+      "suffix_length": 212868,
+      "suffix_sha256": "d01e1744d7712fde170ef2e997cb00c6fe3d60ff341b6584b08c5f05e2494526"
+    },
+    "AUTONOMOUS_RE_USER_ACTIONS.md": {
+      "prefix_length": 121,
+      "prefix_sha256": "16523874d353bc98b007874b78522ada2025ca3eddf607fc43f7227520ac70de",
+      "suffix_length": 17688,
+      "suffix_sha256": "000b85b770dcec2a14c1ef4954d0cab4cfd3161157edf10f4e77feec0114c7cd"
+    },
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": {
+      "prefix_length": 0,
+      "prefix_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "suffix_length": 1988511,
+      "suffix_sha256": "64f91da1e3cedffba8e65f6e2d3a6357179fcf83ac16dcb37aa1f1f2e5c31240"
+    }
+  }
+}
