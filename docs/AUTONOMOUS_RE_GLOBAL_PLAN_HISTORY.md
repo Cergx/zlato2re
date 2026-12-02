@@ -1,3 +1,76 @@
+# 2026-12-02 — RE-C498 final r1 CLOSED COMPLETED at 1/1; RE-C499 paused handoff
+
+C498 r1/G3 had both baselines 2634, N1 and one authorized, counted
+start: 2635, canonical outcome completed; none failed, interrupted,
+unfinished or unreported. The final plan and reports are archived
+verbatim. No carry-over. C497 remains a separate zero-start
+administrative supersede without reporter.
+
+One static pass over the saved C496 phase-B files only (`hits.jsonl`,
+`output.jsonl`, `comparison.json`, `expectation.json`); no game,
+debugger, writes, product change or `/loop`. `static_forecast.py`
+(`8bc1d1d6…`) read `hits.jsonl` plus pinned constants and persisted
+`forecast.json` (`1f8fa020…`) before the output-event read: seed
+428725210→3679521589, raw 23377, draw 6 (low 1/high 8), base 6,
+factor 22%, 4.6799998→5, addend 0; event `[22,2,1089,5,0]`, match
+true, six checks true. Inputs split into state-derived (seed, x87
+control), static constants and trace intermediates; the factor is the
+only arithmetic input neither state-derived nor constant.
+
+The `(flags & 0x1c0) == 0x40` branch at `0x140569a9` calls
+`FUN_1400a870([0x14088e00], target key 2)` at `0x140569f3`, which
+re-binds the context to key 2 and composes a 0…90 percentage from the
+type-6 stat, base terms, five virtual calls, `[row+0x7c]` and
+constants: 22% is target-key-derived, not an attacker constant. First
+missing input is the `FUN_1400cb64(ctx,2,6)` return at `0x1400a88f`
+(`[ctx+0x94]` + `[ctx+0x1b0]`); the trace sampled only final EAX at
+`0x140569f8`. The second-target contrast (A=4 vs B=5 for d=6/f'=40%)
+is proposed with its deciding observation named, not run. Vtable
+targets are runtime-filled and unbound; stat values were never
+sampled. No admission, parity, generalisation or measured
+optimization.
+
+C499 is `paused administrative handoff`, both baselines 2635,
+schema-only N1, zero authorized or counted starts, zero reports, no
+iteration range or carry-over. Verify and acknowledge one C498
+reporter after activation, then remain paused. No C499 reporter.
+Review: `reviews/review-RE-C498.md`, archives
+`reviews/archive/RE-C498/`, transition
+`reviews/transitions/RE-C498-to-RE-C499.json`.
+
+# 2026-12-02 — RE-C497 final r1 superseded before iteration; RE-C498 r1/G3/N1 selected
+
+C497 was the paused administrative handoff for C496 reporting; that
+report is acknowledged (verified `@task` reporter
+`20261202T013342Z-cbbef84b`) and not repeated. Both baselines were 2634;
+N1 was schema-only. Zero authorized or counted starts, zero canonical
+reports, no iteration range and no budget transfer. Final plan and
+REPORTS archived verbatim. No C497 reporter; C496 stays closed completed.
+
+C496's one ack-bound slot0 session reached ATTACK_ALLOWED after an
+operator-acknowledged load and scene snapshot (world `0x03fd4230`,
+occupancy bits 0–22, row 22 LIFE 21, row 2 LIFE 92), then captured its
+first manual strike as the full 12-point calculator chain: low 1, high
+8, seed 428725210→3679521589, raw 23377, draw 6, factor 22%, round
+≈4.6812→5, addend 0, event `[22,2,1089,5,0]` with the forecast (5)
+persisted before the event read and equal to `event[3]`. Attempts 2–3
+were never used and are not starts. The 22% factor's origin on this
+branch is not established from the trace alone.
+
+C498 is `bounded static observation`, both baselines 2634, N1 and sole
+authorized start and review deadline 2635. One static pass over the
+saved `runs/iteration2634-c496/phaseb1/` files only: reproduce the
+forecast from `hits.jsonl` alone with persistence before the output
+event read, classify every input as state-derived or trace-intermediate
+(naming which are neither), bind the factor origin from the pinned
+Server.dll or name the first missing input precisely, and propose one
+contrast case with two distinguishable predictions. No game, debugger
+attach, synthetic input, product work or `/loop`. Close and report,
+then remain paused; one verified C498 reporter is required only after
+the C498 close. Review: `reviews/review-RE-C497.md`, archives
+`reviews/archive/RE-C497/`, transition
+`reviews/transitions/RE-C497-to-RE-C498.json`.
+
 # 2026-12-02 — RE-C496 final r1 CLOSED COMPLETED at 1/1; RE-C497 paused handoff
 
 C496 r1/G3 had both baselines 2633, N1 and one authorized, counted

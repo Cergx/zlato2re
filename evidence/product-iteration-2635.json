@@ -1,0 +1,148 @@
+{
+  "iteration": 2635,
+  "cycle_id": "RE-C498",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2635
+  },
+  "recorded_utc": "2026-12-02T01:48:32.625363+00:00",
+  "outcome": "completed",
+  "derived_from": [
+    "reviews/review-RE-C497.md",
+    "evidence/product-iteration-2634.json",
+    "runs/iteration2634-c496/phaseb1/hits.jsonl",
+    "runs/iteration2635-c498/forecast.json"
+  ],
+  "artifacts": {
+    "runs\\iteration2635-c498\\iteration-report.md": "ae21f561296564b17df747821df4483c0d61f8658b3a44ed4894f075a52ad24a",
+    "runs\\iteration2635-c498\\analysis.md": "7080dde313c5bf7553e2a028555f590a85e9ab9e893103dd59cabff27358a4fd",
+    "runs\\iteration2635-c498\\static_forecast.py": "8bc1d1d6071cc18bf3b1fedc2ee7758009de48edb4471df04b5468825fcfa369",
+    "runs\\iteration2635-c498\\forecast.json": "1f8fa0208c4360fbc67a70f9bbac7b3b284194e028c349471583c2412317a535",
+    "runs\\iteration2635-c498\\comparison-static.json": "0f668dffb96404c36ffce126012cafc884955d8bd46bb4eaf79cfa23c4defc79",
+    "runs\\iteration2635-c498\\factor-dump.txt": "59632a8d21fc4420dab2269efffdf82174f25c48e1573755e425175bf21c78b9",
+    "runs\\iteration2635-c498\\ghidra_1400a870.txt": "6ea6b841f92b53229ab66c061ffc999dc60bd7784682704e233b6fb28fc8b1d3",
+    "runs\\iteration2635-c498\\ghidra_1400cb64.txt": "89ecbc49e9545bf8289fedc620e2a61063ab01094ea81748d47bbf4f3e396c64",
+    "runs\\iteration2635-c498\\ghidra_1400d610.txt": "d08bef72d80ac3a0e49ab44b248a34e77c0cd9fcc812ce26a6b797d8b588ff68"
+  },
+  "preflight": {
+    "status": "not-applicable",
+    "reason": "static cycle; no observer, no launch"
+  },
+  "static": {
+    "server_sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837",
+    "forecast_without_event": {
+      "expected": 5,
+      "steps": {
+        "next_seed": 3679521589,
+        "raw": 23377,
+        "draw": 6,
+        "base_after_rounds": 6,
+        "scaled_f64_bits": "000000e051b81240",
+        "factor_round_arg": "9814671/2097152",
+        "rounded": 5,
+        "addend": 0
+      },
+      "checks": {
+        "raw_step": true,
+        "draw": true,
+        "base": true,
+        "round_arg": true,
+        "rounded": true,
+        "addend_register": true
+      },
+      "provenance": {
+        "state_derived": {
+          "seed": {
+            "trace": "RNG_STEP.seed",
+            "value": 428725210,
+            "note": "thread-local RNG state sampled in the trace"
+          },
+          "x87_control": {
+            "trace": "DRAW_BEGIN.cw",
+            "value": 127,
+            "note": "precision/rounding control sampled in the trace"
+          }
+        },
+        "static_constants": {
+          "rand_scale": "35185445863425/1152921504606846976",
+          "range_bias": "9007109182748445/9007199254740992",
+          "unit": "1",
+          "minus_pct": "-5368709/536870912",
+          "source": "runs\\iteration2631-c490\\constants.json"
+        },
+        "trace_intermediates": {
+          "low": 1,
+          "high": 8,
+          "range_mode": 64,
+          "row_index": -1,
+          "factor_return": 22,
+          "addend": 0,
+          "attack_gate": false,
+          "note": "sampled at breakpoints; the factor origin is not in this trace"
+        },
+        "derived": [
+          "next_seed",
+          "raw",
+          "draw",
+          "base_after_rounds",
+          "scaled",
+          "factor_round_arg",
+          "rounded",
+          "magnitude"
+        ]
+      },
+      "forecast_file": "runs\\iteration2635-c498\\forecast.json"
+    },
+    "comparison": {
+      "event": [
+        22,
+        2,
+        1089,
+        5,
+        0
+      ],
+      "event_magnitude": 5,
+      "match": true,
+      "normal_event": true
+    },
+    "factor_origin": {
+      "callsite": "0x140569f3 (mask 0x40 branch at 0x140569a9)",
+      "callee": "0x1400a870",
+      "context": "[0x14088e00] (ECX at 0x1401bd2d, [ebp-0x10])",
+      "argument": "[ebp-0xc] = input[1] = target key 2",
+      "source_key": "[ebp-8] = input[0] = 22",
+      "stat_reads": [
+        "[ctx+0x94] (type-6 slot, via FUN_1400cb64 at 0x1400a88f)",
+        "[ctx+0x1b0] (bonus when [ctx+0xc]!=0)",
+        "[ctx+0x54] and [ctx+0x170] (via FUN_1400d610 at 0x1400a899)",
+        "virtual +0x20/+0x1c/+0x24/+0x28/+0x2c at 0x1400a8bf/0x1400a8c9/0x1400a8d3/0x1400a8e9/0x1400a8f7",
+        "[row+0x7c] at 0x1400a8fa/0x1400a941/0x1400a991"
+      ],
+      "constants": [
+        "0x1408db38 f32 0.005",
+        "0x1408db3c f32 0.5",
+        "0x1408db44 f32 0.334"
+      ],
+      "conclusion": "22% is target-key-derived, not an attacker constant",
+      "first_missing_input": "return of FUN_1400cb64(ctx,2,6) at 0x1400a88f: [ctx+0x94] (+[ctx+0x1b0])"
+    },
+    "contrast_case": {
+      "hypothesis_a": "target-derived f' -> round(d*(1-f'/100))",
+      "hypothesis_b": "attacker constant 22 -> round(d*0.78)",
+      "example": {
+        "d": 6,
+        "f_prime": 40,
+        "A": 4,
+        "B": 5
+      },
+      "state": "proposed; saved data has one target and one factor sample",
+      "needed_observation": "second target: DRAW_BEGIN/FACTOR_RETURN/FINAL_ADD plus [ctx+0x94],[ctx+0x1b0],[ctx+0x54],[ctx+0x170],[row+0x7c]"
+    }
+  },
+  "limits": [
+    "Static only; no game launch, debugger, writes, product change or /loop.",
+    "The vtable target identity behind the five indirect calls is runtime-filled and not bound.",
+    "The contrast case is proposed, not evaluated; the stat values were never sampled.",
+    "No admission, parity, generalisation or measured optimisation is claimed."
+  ]
+}

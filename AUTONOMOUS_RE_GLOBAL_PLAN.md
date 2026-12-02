@@ -1,4 +1,47 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2634 — C496 CLOSED COMPLETED at 1/1; C497 paused handoff selected
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2635 — C498 CLOSED COMPLETED at 1/1; C499 paused administrative handoff selected
+**RE-C498 r1/G3 CLOSED COMPLETED at 1/1**, sole authorized start and
+canonical completed report 2635. One static pass over the saved
+`runs/iteration2634-c496/phaseb1/` files only; no game, debugger,
+writes, product change or `/loop`. `static_forecast.py` reproduced the
+C496 forecast from `hits.jsonl` alone (seed 428725210→3679521589, raw
+23377, draw 6, factor 22%, 4.6799998→5), persisted before the event;
+`event[3]=5`, match true, six checks true. Inputs split into
+state-derived, static constants and trace intermediates. The 0x40
+branch calls `FUN_1400a870` with target key 2: 22% is
+target-key-derived, not an attacker constant; the first missing input
+is the `FUN_1400cb64(ctx,2,6)` return at `0x1400a88f`. The
+second-target contrast (A=4 vs B=5 for d=6/f'=40%) is proposed, not
+evaluated. Vtable targets unbound, stat values never sampled; no
+admission, parity, generalisation or measured optimization. No
+carry-over. Review: `reviews/review-RE-C498.md`; evidence:
+`evidence/product-iteration-2635.json`.
+
+**RE-C499 r1/G3 paused administrative handoff.** Both baselines 2635;
+schema-only N1, zero authorized or counted starts, zero reports, no
+iteration range or carry-over. The C498 final plan and reports are
+archived verbatim; no C499 reporter. A factor-decomposition or
+second-target capture would need separate operator authorization; it
+is not scheduled and no launch is authorized. Review:
+`reviews/review-RE-C498.md`.
+
+**RE-C497 r1/G3 superseded before iteration.** The C496 report is
+acknowledged (verified reporter `20261202T013342Z-cbbef84b`). Both
+baselines 2634; schema-only N1, zero authorized or counted starts, zero
+reports, no iteration range or carry-over. Final plan and reports
+archived verbatim; no C497 reporter.
+Review: `reviews/review-RE-C497.md`.
+
+**RE-C498 r1/G3 bounded static observation.** Both baselines 2634,
+N1, sole authorized start and review deadline 2635. One static pass
+over the saved `runs/iteration2634-c496/phaseb1/` files only: reproduce
+the C496 forecast from `hits.jsonl` alone (persist before reading the
+output event), classify every input as state-derived or
+trace-intermediate, bind the 22% factor origin from the pinned
+Server.dll or name the first missing input precisely, and propose one
+contrast case with two distinguishable predictions. No game, debugger
+attach, synthetic input, product work or `/loop`. Close and report,
+then remain paused. No new gameplay, admission/parity or measured
+optimization beyond the saved numbers; G3/G4 remain PARTIAL.
 
 **RE-C496 r1/G3 CLOSED COMPLETED at 1/1**, sole authorized start and
 canonical completed report 2634. Hash-pinned Phase A/B observers were
