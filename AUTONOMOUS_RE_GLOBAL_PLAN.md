@@ -1,4 +1,31 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2661 — C550 blocked; C551 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2662 — C552 closed partial; C553 paused
+
+**RE-C553 r1/G3 — paused administrative handoff.** Both baselines
+2662, schema-only N1. Zero authorized starts or sessions, no carry-over,
+next iteration, review deadline or C553 reporter. Activate only for
+accounting; verify and acknowledge one C552 result, then stay paused.
+No successor RE or preparation, retry, relaunch or `/loop`.
+`AUTONOMOUS_RE_TASK_PLAN.md`; `reviews/review-RE-C552.md`.
+
+**RE-C552 r1/G3 closed partial at 1/1 (2662).** The corrected actual
+driver passed retained-scene replay through a written step result
+using a synthetic post-frame; a wrong scene refused before Space.
+Exact-build preflight passed. The sole session independently confirmed
+`slot1` and the managed hero, then combat after one released Space
+(AP bar at 0.566 s and flags 66→2114 at 2.266 s, not a turn verdict).
+One safe ground click at `(590,450)`; the tracked anchor stabilized
+at `(564,381)` with fixed landmarks, but destination appearance
+25.383 > 19 refused same-hero step confirmation. Numeric AP read
+38→23 separately. Saves and checked files unchanged, scoped HKCU
+restored, owned exit verified. No playable/admitted or PORT_ONLY
+change, native/port parity or measured optimization. G3/G4 stay
+PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C552.md`; `evidence/product-iteration-2662.json`.
+
+**RE-C551 r1/G3 superseded before iteration.** Both baselines 2661,
+schema-only N1, zero starts, sessions and canonical reports, no
+iteration range, carry-over or reporter. Plan and REPORTS archived
+verbatim; C550 acknowledged, no redispatch. `reviews/review-RE-C551.md`.
 
 **RE-C532 r1/G3 closed partial at 1/1 (2652).** One unattended
 disposable session: a direct click opened Load, then a monotone six-point
@@ -176,13 +203,6 @@ Save census, checked settings, scoped HKCU restoration and owned exit
 verified. No new playable/admitted or PORT_ONLY behavior, native/port
 parity or measured optimization. `reviews/review-RE-C550.md`;
 `evidence/product-iteration-2661.json`.
-
-**RE-C551 r1/G3 paused administrative handoff.** Both baselines 2661,
-schema-only N1, zero starts, sessions, carry-over or own reporter.
-Verify and acknowledge one C550 result, then stay paused without
-successor RE, preparation, retry, relaunch or `/loop`. C549 has no
-reporter; C548 was acknowledged. G3/G4 stay PARTIAL; RL_24/P55/Diary
-stay parked; `project_complete:false`.
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own

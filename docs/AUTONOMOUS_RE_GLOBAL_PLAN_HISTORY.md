@@ -1,3 +1,69 @@
+# 2026-12-03 — RE-C552 closed partial; RE-C553 paused administrative handoff
+
+C552 r1/G3 closed partial at 1/1, canonical iteration 2662 `partial`.
+Both baselines were 2661. The sole start and sole disposable session
+were consumed. Final plan and canonical REPORTS are archived verbatim
+in `reviews/archive/RE-C552/`. The corrected C550 driver restores
+`game_landmarks` at the actual caller. Foreground-free replay through
+its written step result used retained frames and a synthetic post-step
+frame; a wrong-scene frame refused before Space with zero pulses or
+clicks. Exact-build preflight passed. Offline branch coverage is not
+native step evidence.
+
+The sole session independently confirmed `slot1` after the fresh picker
+ACCEPT, with landmarks `[2.856,3.379,4.495]` and managed hero key 1/LIFE 80.
+One released Space confirmed combat: AP bar at 0.566 s and same hero
+flags 66→2114 at 2.266 s. No hero turn or turn pass demonstrated.
+The safe-ground gate allowed one click at `(590,450)`. The tracked anchor
+settled at `(564,381)` in 16/18 samples, distance 120.337 px, progress
+119.63 px and landmark MADs `[0.0,0.0,0.0]`; the managed actor stayed the
+same. The destination sprite was highlighted green; appearance
+25.383 > 19 failed the identity predicate. No accepted step, companion
+action, attack, turn pass, retry or relaunch. Separate readable AP
+crops show 38→23 (decrease 15), not a step-cost contract. Saves and
+checked files unchanged, scoped HKCU restored, owned exit verified.
+No playable/admitted or PORT_ONLY change, native/port parity or measured
+optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+`reviews/review-RE-C552.md`; `evidence/product-iteration-2662.json`.
+
+C553 r1/G3 is accounting-only: both baselines 2662, schema-only N1,
+zero authorized starts or sessions, no next iteration, review deadline,
+carry-over or own reporter. After activation, acknowledge one verified
+C552 result, then stay paused. No successor RE or preparation, retry,
+relaunch or `/loop`. No C551/C553 reporter or C550 redispatch.
+`reviews/transitions/RE-C552-to-RE-C553.json`.
+
+# 2026-12-03 — RE-C551 superseded before iteration; RE-C552 bounded native hero-step observation
+
+C551 r1/G3 was a paused accounting handoff at both baselines 2661,
+schema-only N1. Superseded with zero starts, sessions and canonical
+reports, no iteration range, carry-over or reporter. Final plan and
+REPORTS archived byte-for-byte in `reviews/archive/RE-C551/`.
+C550 reporting is acknowledged; no redispatch.
+`reviews/review-RE-C551.md`; `reviews/transitions/RE-C551-to-RE-C552.json`.
+
+C552 r1/G3: baseline and review baseline 2661, N1, sole authorized
+start and review deadline 2662; at most one disposable session in
+this turn. C550's native crash at `scene_frame` was not exercised
+by its direct `delta` check. In a new C550 driver copy, restore
+`game_landmarks` in the actual caller and add only the capture/input
+seam needed offline; no unshimmed launch change. Before live use,
+the same driver must process retained frames from load confirmation
+through ground choice and writing a step result, and separately
+refuse a wrong scene without Space. Keep exact-build and live gates.
+
+In the conditional session, confirm `slot1` and the managed hero,
+then verify combat entry after one released Space. Allow at most one
+safe ground click; accept only same-hero displacement against fixed
+landmarks. Report numeric AP separately if legible. Preserve stage and
+traceback on failure, verify saves/settings and owned exit, and do
+not retry. No companion action, attack, turn pass, relaunch, port
+change or `/loop`. Review, one C552 report, then pause. No native step
+is claimed yet; no new playable/admitted or PORT_ONLY behavior, native/
+port parity or measured optimization. G3/G4 stay PARTIAL;
+RL_24/P55/Diary stay parked; `project_complete:false`.
+
 # 2026-12-03 — RE-C550 closed blocked; RE-C551 paused administrative handoff
 
 C550 r1/G3 closed blocked at 1/1 (2661, canonical `failed`). Both

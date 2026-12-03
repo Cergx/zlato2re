@@ -1,0 +1,187 @@
+{
+  "cycle_id": "RE-C552",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "Iteration 2662 confirmed native slot1 load, the managed hero and combat entry after one released Space. One accepted ground point and click; the destination appearance gate refused, so no same-hero step was accepted. Numeric AP read separately: 38 to 23 (15 decrease). Same-driver offline controls and exact-build preflight passed. Saves and checked files unchanged, scoped HKCU restored, owned exit verified. No playable/admitted or PORT_ONLY change, native/port parity or measured optimization.",
+  "iteration_outcome": "partial",
+  "acceptance_met": false,
+  "blocker": "verify hero step: destination appearance MAD 25.383 exceeds the predeclared limit of 19; stable tracked anchor and same managed actor did not yield an accepted same-hero step.",
+  "baseline_iteration": 2661,
+  "review_baseline": 2661,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2662,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "sessions": [
+    {
+      "dxwnd_pid": 8292,
+      "game_pid": 22856,
+      "game_hwnd": 2295872,
+      "physical_idle_s_at_launch": 820.345,
+      "status": "refused",
+      "foreground_confirmed": true,
+      "activation_attempts": 0,
+      "operator_assist_requests": 0,
+      "slot1_picker": "ACCEPT",
+      "slot1_menu_clicks": 3,
+      "slot1_confirmed_loaded": true,
+      "scene_landmark_mad": [
+        2.856,
+        3.379,
+        4.495
+      ],
+      "controlled_hero": {
+        "key": 1,
+        "life": 80
+      },
+      "space_inputs": 1,
+      "combat_mode_confirmed": true,
+      "ap_bar_seconds_after_release": 0.566,
+      "same_hero_flag_transition": {
+        "before": 66,
+        "after": 2114,
+        "seconds_after_release": 2.266
+      },
+      "hero_turn_confirmed": false,
+      "ground_clicks": 1,
+      "step_click": {
+        "point": [
+          590,
+          450
+        ],
+        "box_gaps": [
+          79.0,
+          72.8,
+          45.0
+        ],
+        "cloth_gap": 54.0,
+        "patch_mad": 5.569
+      },
+      "step_confirmed": false,
+      "settle_trajectory": {
+        "samples": 18,
+        "stable_anchor": [
+          564,
+          381
+        ],
+        "stable_samples": 16,
+        "distance_px": 120.337,
+        "progress_px": 119.63,
+        "landmark_mad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "same_managed_actor": true,
+        "end_best_mad": 25.383,
+        "end_limit": 19.0
+      },
+      "numeric_ap": {
+        "before": 38,
+        "after": 23,
+        "spend": 15,
+        "method": "digits read in retained ap-before/ap-after crops"
+      },
+      "first_refusal": {
+        "stage": "verify hero step",
+        "error": "RuntimeError: hero displacement not confirmed",
+        "last_safe_frame": "09-step-post.png"
+      },
+      "cleanup": {
+        "save_census_unchanged": true,
+        "slot1_base_work_backup_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "checked_file_hashes_unchanged": [
+          "dxwnd.exe",
+          "dxwnd.ini",
+          "GoldenLand.ini"
+        ],
+        "settings_file_restore_needed": false,
+        "scoped_hkcu_restoration_verified": true,
+        "remaining_after_wait": [],
+        "independent_post_exit_inventory": [],
+        "errors": []
+      },
+      "result_path": "runs/iteration2662-c552/live/result.json",
+      "result_sha256": "45dfd4cd32fb334ef1f0f4259f021184937f3da5d9cb4cdb22d9cb826f20008b"
+    }
+  ],
+  "cycle_started_iteration_ids": [
+    2662
+  ],
+  "final_interval_iteration_ids": [
+    2662
+  ],
+  "iteration_range": [
+    2662,
+    2662
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2662,
+      "iteration_id": "Iteration2662",
+      "cycle_id": "RE-C552",
+      "outcome": "partial",
+      "body_sha256": "ab2b25fc496c2616e73ca195bbe26dc3c4dd45d0a60734f35f72667e17d60e3e"
+    }
+  ],
+  "canonical_report_words": 188,
+  "outcomes": {
+    "completed": 0,
+    "partial": 1,
+    "failed": 0,
+    "research-only": 0,
+    "interrupted": 0
+  },
+  "review_path": "reviews/review-RE-C552.md",
+  "assignment_path": "runs/c552-close/assignment.md",
+  "assignment_sha256": "30aaded8a7b12029181a393110f73eeba2ce8ff438342d9f14928721ab7a923c",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C552/task-plan-r1.md",
+      "sha256": "9ef630084407d2a0f425372017432604ddc27c0c744594913415362cfc16e7f4"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C552/iteration-reports.md",
+      "sha256": "02915c1e7bdd641256831b2613dc78d39676f43580926de01b48c294dd623c20"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C553",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2662,
+    "review_baseline": 2662,
+    "N": 1,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The sole authorized C552 start and disposable session were consumed under the bounded operator turn. Acknowledge one C552 result, then stay paused. No successor RE, preparation, retry, relaunch or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C552/reporter-inputs.json",
+  "project_complete": false
+}
