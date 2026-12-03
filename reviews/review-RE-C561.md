@@ -1,0 +1,17 @@
+# RE-C561 r1/G3 review — superseded before iteration
+
+**Decision: `close_superseded` → RE-C562 r1/G3.** C561 was an accounting-only pause at 2666, with schema-only N1. Its plan and REPORTS authorize zero starts and sessions; there are no start or report markers. Both were archived verbatim. No iteration range, carry-over or C561 reporter. C560 reporting is acknowledged; do not redispatch it.
+
+## Retained behavior and bottleneck
+
+C560 (2666, canonical `failed`) confirmed native `slot1` load and combat entry, not a turn. In the archived `memread.py`, the exact Latin name rejects Cyrillic `Земфира`; the synthetic positive used Latin too. C896 and C901 retained `slot1` tables with one Client type2 ID2 decoded as `Земфира` and one Server type2 key2. C901's color-derived hover joined the native hit to that record, not to a memory-derived point. C560 refused before preserving the Client census or computing a point: a harness defect, not a live projection or pick verdict. Its settle check omits grid, its hit check permits a replacement ID2 pointer, and its ground check accepts any different pointer. Those gaps are testable offline without spending another launch on setup. No new playable/admitted or PORT_ONLY behavior, native/port parity or measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary remain parked; the project is not complete.
+
+## Bounded successor
+
+One newly authorized start, 2667 (both baselines 2666, N1); one bounded harness correction and at most one disposable session, only after the actual driver qualifies offline. Pin both native inputs independently of the predicate. Prove unique ID2 before the CP1251 name check and require unique Server key2. Refuse wrong name, missing rows and duplicates; publish both bounded prefilter table samples before any rejection. Cover grid drift, cursor mismatch, pointer replacement and stale or other-actor ground results in the same driver.
+
+After verified `slot1` load, record a coherent actor/position/grid/camera/viewport/frame sample and one safe, sourced client point before input. Hover once; require verified cursor position and a fresh hit of the same pointer used for the calculation. Only after a match, one cursor-only clear-ground control may distinguish a fresh native no-actor result from a stale or different hit. At the first refusal or mismatch, record point, frame and observed pointer/key (or explicit unavailability); no alternate target, search or retry. No actor clicks, attacks, internal handler calls, request substitution, color search, full-screen scan, game relaunch or `/loop`. Keep runtime ownership, idle/foreground gates and verified cleanup. A pass establishes one scene-specific pick/control, not general projection or port acceptance.
+
+Default verifies/binds this specialist execution, verifies the receipt, aligns the sole STATE NEXT at 2666 and activates C562 with no reporting for C561. After the shared gates, begin only 2667; finish at the observed outcome and return to review at N1 without another start. No user action is needed; `UA-C023-ATTACH` stays optional.
+
+Sources: `runs/c561-c562/assignment.md`; `reviews/review-RE-C560.md`; `evidence/product-iteration-2666.json`; `evidence/product-iteration-896.json` and `evidence/product-iteration-901.json` with their retained route observations; `runs/iteration2666-c560/{memread,drive,qualify_memory_hover}.py`; `reviews/archive/RE-C561/`.

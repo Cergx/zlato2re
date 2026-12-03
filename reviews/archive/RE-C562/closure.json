@@ -1,0 +1,111 @@
+{
+  "cycle_id": "RE-C562",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "Canonically completed iteration 2667 produced one native same-pointer hover and fresh null ground control in the loaded slot1 combat scene. Full plan acceptance not met. No product change.",
+  "iteration_outcome": "completed",
+  "acceptance_met": false,
+  "native_pick_verdict": "matched_same_client_pointer_then_fresh_null_in_observed_combat_scene",
+  "native_projection_verified": false,
+  "acceptance_gap": "The live hover and null control passed in the observed combat scene, but the live driver sent the excluded Space/combat-entry action and the required ID-first join, census and offline controls were incomplete.",
+  "baseline_iteration": 2666,
+  "review_baseline": 2666,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2667,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "sessions": [
+    {
+      "iteration": 2667,
+      "started_utc": "2026-12-03T23:02:46.618546+00:00",
+      "finished_utc": "2026-12-03T23:04:05.133032+00:00",
+      "pid": 16552,
+      "outcome": "completed",
+      "result_path": "runs/iteration2667-c562/live/result.json",
+      "result_sha256": "e13f80eb29aa82e16d5785345264f690da66808bd6221a488484292fcf3029ff",
+      "actor_clicks": 0,
+      "attack_inputs": 0,
+      "retry": false,
+      "relaunch": false
+    }
+  ],
+  "cycle_started_iteration_ids": [
+    2667
+  ],
+  "final_interval_iteration_ids": [
+    2667
+  ],
+  "iteration_range": [
+    2667,
+    2667
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2667,
+      "iteration_id": "Iteration2667",
+      "cycle_id": "RE-C562",
+      "outcome": "completed",
+      "body_sha256": "ad84c9c7203c7b3ecdf16bf2bc6ed77faf10b9b5970ad10ad7f9133ff4fe699b"
+    }
+  ],
+  "canonical_report_words": 221,
+  "outcomes": {
+    "partial": 0,
+    "failed": 0,
+    "research-only": 0,
+    "interrupted": 0,
+    "completed": 1
+  },
+  "review_path": "reviews/review-RE-C562.md",
+  "assignment_path": "runs/c562-close/assignment.md",
+  "assignment_sha256": "b3d1fc14021791b42e410e449cf4b16ffdf217a3003a920dc460a5daa995f3ba",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C562/task-plan-r1.md",
+      "sha256": "d837527091bde6252c93c5e2f72301ee0261cedd645adc2718bdb91b8e5c7fdb"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C562/iteration-reports.md",
+      "sha256": "47568285b0c25a6bfd590bfa122401adf79fb7b81c8c20c0dfccaaae358b7449"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C563",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2667,
+    "review_baseline": 2667,
+    "N": 1,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "C562 consumed its one authorized start and session. The bounded assignment ends with one C562 result and the C563 administrative pause; no successor RE, preparation, retry, relaunch or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C562/reporter-inputs.json",
+  "project_complete": false
+}

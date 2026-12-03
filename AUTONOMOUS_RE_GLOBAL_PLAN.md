@@ -1,10 +1,30 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2666 — C560 blocked; C561 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2667 — C562 closed partial; C563 paused
 
-**RE-C561 r1/G3 — paused administrative handoff.** Both baselines
-2666, schema-only N1. Zero starts, sessions, carry-over or own reporter.
-Verify and acknowledge one C560 result, then stay paused. No new RE,
-preparation, game launch, retry, relaunch or `/loop`.
+**RE-C563 r1/G3 — paused administrative handoff.** Both baselines 2667,
+schema-only N1, zero starts, sessions, carry-over or own reporter.
+After accounting-only activation and one verified C562 result, stay
+paused. No new RE, preparation, launch, retry, relaunch or `/loop`.
 `AUTONOMOUS_RE_TASK_PLAN.md`.
+
+**RE-C562 r1/G3 closed partial at 1/1 (2667, canonical completed).**
+The sole disposable session confirmed `slot1` load and, after one
+released Space, combat entry, not hero turn. The uncorrected memory
+point `(658,528)` picked the same Client ID2 pointer for Zemfira,
+joined to Server key2 and visible actor status. Clear ground `(560,440)`
+returned a fresh null. Three menu clicks only; no actor click, attack
+or relaunch. Saves, checked settings, scoped HKCU and owned exit verified.
+The active plan excluded Space, and the recorded exact-build PASS and
+eleven replay refusals do not establish the required ID-first join,
+complete census or all offline controls. Retain the one-scene result;
+no general projection, playable/admitted or PORT_ONLY change, parity
+or measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`. `reviews/review-RE-C562.md`;
+`evidence/product-iteration-2667.json`.
+
+**RE-C561 r1/G3 superseded before iteration.** Both baselines 2666,
+schema-only N1, zero starts, sessions, carry-over or own reporter.
+Plan and REPORTS archived verbatim; C560 reporting is acknowledged
+and will not be repeated. `reviews/review-RE-C561.md`.
 
 **RE-C560 r1/G3 closed blocked at 1/1 (2666, failed).** Recorded
 exact-build preflight and synthetic parsing/replay passed; the sole

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C562",
+  "transition_receipt": "reviews/transitions/RE-C562-to-RE-C563.json",
+  "dispatch_only_after": "Independently verify and bind strategist bridge execution; verify this receipt, align sole STATE NEXT at 2667 and activate C563 for accounting only (expect activated_reporting_pending for RE-C562). Dispatch one C562 reporter with fresh parent-clock recorded_utc; verify it and acknowledge C562, or preserve reporting pending on failure. Stay paused. No C563 reporter, new RE start, preparation, game session or /loop.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C562/closure.json",
+      "sha256": "4b771d74fd1fa9367ea47da7c7f695ce644e17755b49b148797fc46a9663bfd6"
+    },
+    {
+      "path": "reviews/review-RE-C562.md",
+      "sha256": "821dbd244b85b02825de4548740dfd43d9809a4294c476605b3663b6ce1b63a8"
+    },
+    {
+      "path": "reviews/archive/RE-C562/task-plan-r1.md",
+      "sha256": "d837527091bde6252c93c5e2f72301ee0261cedd645adc2718bdb91b8e5c7fdb"
+    },
+    {
+      "path": "reviews/archive/RE-C562/iteration-reports.md",
+      "sha256": "47568285b0c25a6bfd590bfa122401adf79fb7b81c8c20c0dfccaaae358b7449"
+    },
+    {
+      "path": "evidence/product-iteration-2667.json",
+      "sha256": "5cff92c0d1555e368ab90ec32f23f4f665317cde231a03cb17381dd79674cf1f"
+    },
+    {
+      "path": "runs/iteration2667-c562/iteration-report.md",
+      "sha256": "8db12f5dd07e8e4f3f2754e5066e0a8eb7ac55d2695093cc3e6b8315545fdac1"
+    },
+    {
+      "path": "runs/iteration2667-c562/live/result.json",
+      "sha256": "e13f80eb29aa82e16d5785345264f690da66808bd6221a488484292fcf3029ff"
+    }
+  ],
+  "required_report_content": [
+    "C562 r1/G3 closed partial at 1/1 (2667, canonical completed); the one authorized session was consumed. Link reviews/review-RE-C562.md. Eleven replay refusals and recorded exact-build PASS did not cover all mandatory gates: ID-first uniqueness and census/controls incomplete; actual Space was excluded by the plan.",
+    "Independently confirmed slot1 load and combat entry after one released Space, not the hero turn. Three menu clicks only; no actor click or attack.",
+    "The pre-recorded uncorrected memory anchor (658,528) hit the exact Zemfira Client ID2 pointer joined to Server key2. The highlight/status confirmed the target; fresh null on ground (560,440). This is one scene-specific pick/control, not general projection.",
+    "Saves and checked settings unchanged; scoped HKCU restored and owned exit verified. No playable/admitted or PORT_ONLY change, native/port parity or speedup claim.",
+    "C563 is an accounting-only pause at 2667, with zero starts, sessions, carry-over and no own result. After one C562 result stay paused without new RE/preparation, retry, relaunch or /loop."
+  ]
+}
