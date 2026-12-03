@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2659 — C546 closed partial; C547 paused administrative handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2660 — C548 closed partial; C549 paused
 
 **RE-C532 r1/G3 closed partial at 1/1 (2652).** One unattended
 disposable session: a direct click opened Load, then a monotone six-point
@@ -141,12 +141,33 @@ playable/admitted or PORT_ONLY behavior, native/port parity or
 measured optimization. `reviews/review-RE-C546.md`;
 `evidence/product-iteration-2659.json`.
 
-**RE-C547 r1/G3 paused administrative handoff.** Both baselines 2659,
-schema-only N1 under hard max 10, zero starts, sessions, carry-over
-or own reporter. Activate only for accounting; verify and acknowledge
-one C546 result, then stay paused. C545 has no reporter. No successor
-RE, preparation, retry, relaunch or `/loop`. G3/G4 stay PARTIAL;
-RL_24/P55/Diary stay parked; `project_complete:false`.
+**RE-C547 r1/G3 superseded before iteration.** Both baselines 2659,
+schema-only N1; zero starts, sessions and canonical reports, no
+iteration range, carry-over or own reporter. Plan and REPORTS archived
+verbatim. C546 reporting is acknowledged; no redispatch.
+`reviews/review-RE-C547.md`.
+
+**RE-C548 r1/G3 closed partial at 1/1 (2660).** The sole
+disposable session confirmed owned foreground without an activation
+request, loaded `slot1` with actual hero key 1/LIFE 80, and sent one
+released Space. Combat entry confirmed: AP bar at 0.566 s and the
+same hero's flags 66→2114 at 2.249 s. The refusal frame shows 38 AP,
+not a hero-turn or spend result. The fresh companion mask spanned
+18×28 against maxima 24×26, so the detector stopped before ground
+selection or click. No step, post-step AP or actor-identifying hover;
+no game-side rejection or finding that safe ground was absent.
+Save census, checked settings, scoped HKCU and owned exit verified.
+Offline qualification did not add gameplay, admission, PORT_ONLY
+behavior, native/port parity or measured optimization.
+`reviews/review-RE-C548.md`; `evidence/product-iteration-2660.json`.
+
+**RE-C549 r1/G3 paused administrative handoff.** Both baselines 2660,
+schema-only N1; zero authorized starts or sessions, no carry-over or
+own reporter. After accounting-only activation, verify and acknowledge
+one C548 result and stay paused. C547 had no reporter, and C546 is
+already acknowledged; no redispatch. No successor RE, preparation,
+retry, relaunch or `/loop`. G3/G4 stay PARTIAL; RL_24/P55/Diary stay
+parked; `project_complete:false`.
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own

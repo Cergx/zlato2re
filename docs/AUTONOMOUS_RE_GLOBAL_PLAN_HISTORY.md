@@ -1,3 +1,67 @@
+# 2026-12-03 — RE-C548 closed partial; RE-C549 paused administrative handoff
+
+C548 r1/G3 closed partial at 1/1 (2660), consuming its sole authorized
+disposable session. The final plan and canonical REPORTS are archived
+verbatim in `reviews/archive/RE-C548/`. The owned game was already
+foreground; no activation request or operator assistance. Fresh
+1024×768 slot selection and independent scene/managed-state checks
+confirmed `slot1` loaded, hero key 1/LIFE 80. One scan-only Space
+was pressed and confirmed released. The combat AP bar appeared at
+0.566 s and the same hero's flags changed 66→2114 at 2.249 s after
+release. The last safe frame shows 38 AP. No proof of a hero turn
+or turn pass.
+
+The fresh companion mask had 130 pink pixels spanning 18×28 against
+maxima 24×26. Its vertical limit refused before ground selection or
+click, despite a passing hero template and stable paired frames.
+This was a detector refusal, not a game response or a finding that
+no safe ground existed. No step, post-step AP/spend, hover or native
+actor identity cue. Build, retained checks and 10 controls passed
+offline; handoff and landmark displacement were not exercised live.
+Save census/base-work-backup, checked file hashes, scoped HKCU
+restoration and empty owned-process inventories were verified.
+No new playable/admitted or PORT_ONLY behavior, native/port parity
+or measured optimization. See `reviews/review-RE-C548.md` and
+`evidence/product-iteration-2660.json`.
+
+C549 r1/G3 is accounting-only: both baselines 2660, schema-only
+N1 under hard max 10, zero starts, sessions, carry-over or own
+reporter. After activation, acknowledge one C548 result and stay
+paused. C547 remains zero-start administrative with no reporter;
+C546 is already acknowledged. No successor RE, preparation, retry,
+relaunch or `/loop`. G3/G4 stay PARTIAL, RL_24/P55/Diary stay parked,
+`project_complete:false`.
+
+# 2026-12-03 — RE-C547 superseded before iteration; RE-C548 bounded native hero-control observation
+
+C547 r1/G3 was the paused C546 accounting handoff, at both baselines
+2659, schema-only N1 under hard max 10. Superseded with zero starts,
+sessions and canonical reports, no iteration range or carry-over.
+Plan and REPORTS are archived verbatim in `reviews/archive/RE-C547/`.
+No C547 reporter; C546 reporting is acknowledged, with no redispatch.
+See `reviews/review-RE-C547.md` and `reviews/transitions/RE-C547-to-RE-C548.json`.
+
+C548 r1/G3 has both baselines 2659, N1, sole authorized start and review
+deadline 2660; at most one disposable session in the current bounded turn.
+The operator has already granted both. Reuse C546's offline preparation;
+C546 itself refused focus before input or capture and supplied no live
+step or hover. If normal activation fails, no automated input or capture;
+one request to activate the same window, then fresh owned HWND/PID,
+foreground and unchanged physical-idle checks before resuming. Refusal
+ends the session without input.
+
+After confirmed `slot1` load and actual hero identity, require one released
+Space, the AP bar and 66→2114 (C544 combat entry signs, not hero-turn or
+turn-pass proof). One click on clear ground from a fresh frame; require
+the same hero to move relative to fixed landmarks. Record numeric hero AP
+before/after only if readable. Only after a proven step, hover a freshly
+located companion once without clicking; retain the native identity cue or
+record unconfirmed. Verify saves, checked settings, scoped HKCU and owned
+exit. No attack, turn pass, retry, relaunch, port change or `/loop`. Review,
+one C548 result, then pause. No new playable/admitted or PORT_ONLY
+behavior, native/port parity or measured optimization. G3/G4 stay PARTIAL;
+RL_24/P55/Diary stay parked; `project_complete:false`.
+
 # 2026-12-03 — RE-C546 closed partial; RE-C547 paused administrative handoff
 
 C546 r1/G3 closed partial at 1/1. Sole start and canonical `partial`
