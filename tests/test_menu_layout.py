@@ -2,16 +2,27 @@
 import unittest
 
 from automation.menu_layout import (check_row_formula, client_to_raster,
-                                    client_to_screen, confirm_point,
+                                    client_to_screen, confirm_point, confirm_record,
                                     inside_rect, point_margin, raster_to_client,
                                     rect_to_raster, row_box)
-
 
 class MenuLayoutTest(unittest.TestCase):
     def test_row_formula_boxes(self):
         self.assertTrue(check_row_formula())
         self.assertEqual(row_box(0), (60, 110, 360, 175))
         self.assertEqual(row_box(1), (60, 198, 360, 263))
+
+    def test_confirm_record_and_center(self):
+        rec = {'OBJECT_ID': '2', 'OBJECT_TYPE': 'GUI_SIMPLE_BUTTON', 'OBJECT_VISIBLE': 'TRUE',
+               'OBJECT_ENABLED': 'TRUE', 'OBJECT_LEFT': '581', 'OBJECT_TOP': '659',
+               'OBJECT_WIDTH': '75', 'OBJECT_HEIGHT': '69',
+               'IMAGE_BASE': 'engineres\\interface\\save_load_menu\\ok_up',
+               'IMAGE_LIGHTED': 'engineres\\interface\\save_load_menu\\ok_glow',
+               'IMAGE_PRESSED': 'engineres\\interface\\save_load_menu\\ok_down'}
+        self.assertIs(confirm_record([rec]), rec)
+        self.assertEqual(confirm_point((581, 659, 75, 69)), (618, 693))
+        with self.assertRaises(ValueError):
+            confirm_record([dict(rec, IMAGE_BASE='engineres\\interface\\save_load_menu\\close_up')])
 
     def test_confirm_center_and_margins(self):
         rect = (581, 659, 75, 69)

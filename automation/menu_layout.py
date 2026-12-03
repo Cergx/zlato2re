@@ -20,6 +20,9 @@ from replay.ui_panel import parse_objects, rect_of
 
 MENU_MEMBER = 'scripts\\ui\\save_load_menu.scr'
 CONFIRM_ID = '2'
+CONFIRM_IMAGES = ('engineres\\interface\\save_load_menu\\ok_up',
+                  'engineres\\interface\\save_load_menu\\ok_glow',
+                  'engineres\\interface\\save_load_menu\\ok_down')
 # Measured client layout formula (client px at 1024x768): plate-face tops
 # 114,202,290,378,466,554,642 fit 114+88i within 2 px on live frames.
 ROW_X = (60, 360)
