@@ -216,21 +216,6 @@ def _move_and_click(hwnd, x, y, hold=0.35, steps=1):
     """Place from the actual cursor position, then send one held click."""
     return NativePointer(hwnd).click((x or 0, y or 0), hold=hold, steps=steps)
 
-    user32 = C.WinDLL("user32", use_last_error=True)
-    user32.SendInput.argtypes = [W.UINT, C.c_void_p, C.c_int]
-    user32.SendInput.restype = W.UINT
-    user32.GetForegroundWindow.restype = W.HWND
-    user32.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]
-    user32.ClientToScreen.restype = W.BOOL
-    if user32.GetForegroundWindow() != hwnd:
-    origin = W.POINT(0, 0)
-
-    def button(down):
-        item = _INPUT()
-        item.type = 0
-        item.mi = _MOUSEINPUT(0, 0, 0, 0x0002 if down else 0x0004, 0, 0)
-        return item
-
 
 def _double_click(hwnd, x, y, steps=6):
     """Move to a client point, then send two left clicks inside Windows' double-click time."""
@@ -779,7 +764,6 @@ def main():
 
         for index, (name, count, target) in enumerate(steps, start=1):
             if name in ("HOVER", "DOUBLE") and target is None:
-            if name in ("HOVER", "DOUBLE", "BURST") and target is None:
                 raise ValueError(f"{name} requires an explicit client point: {name}@x:y")
             before = _grab(hwnd)
             before_path = None
