@@ -1,3 +1,77 @@
+# 2026-12-03 — RE-C536 closed partial; RE-C537 paused administrative handoff
+
+C536 r1/G3 closed `partial` at 1/1, sole start, canonical report and
+deadline 2654. One unattended disposable session (DXWnd 20172, game
+22344, about 1166 s idle at launch, no intervention recorded). Final
+plan and reports archived verbatim before replacement.
+
+The actual build's `scripts.pak` supplied `save_load_menu.scr` (2813
+bytes, `c1dfd978…`, no update override). Object 2 `ok_*` rect
+`(581,659,75,69)` gives `(618,693)` with at least 34 px margin.
+`(693,656)` is outside by 38 px right and 3 px above. The seven plates
+match `top(i)=114+88i` within 2 px; the gap control passed. Fresh
+retained C534 frame checks accepted second-row `slot1` and rejected
+Quick save without using the stale digest. Exact-build preflight
+recorded 12/13 normalized HEAD module matches, `host_paths` equivalence
+on the consumed surface, matching frozen `_stats`, executable/DLL,
+DXWnd/profile, menu and reference pins, Python 3.13.14 and PIL 12.3.0.
+The pre-launch missing-constant refusal consumed no session and was
+corrected with driver-exact coverage before launch.
+
+Live selection passed, then one derived confirm click loaded `slot1`.
+The immediate frame still shows the picker; the separate scene check
+passed (`[2.856,3.379,4.495]`; hero key 1/LIFE 80, companions LIFE
+44/99, flags 66). One HUD click `(902,648)` opened the diary (zero
+panel-box deltas against reference); the cursor trail stayed in the
+24 px interior. The first refusal (`[72.487,65.683,37.3]`) came from
+comparing the diary-open frame to the closed world frame. The fullscreen
+modal covers the world boxes: the comparison does not measure camera
+motion or stability and is not a game rejection. J was withheld.
+No actor click, attack or damage capture; Space was outside scope.
+Saves unchanged (`slot1` `a52e2e80…`); immediate teardown listed the
+exiting game PID without an image path, later process inventory empty.
+HKCU restoration skipped and unverified.
+
+C537 r1/G3 is paused: both baselines 2654, schema-only N1, zero starts,
+sessions, carry-over or own reporter. Verify activation, acknowledge
+one C536 result and stay paused. C535 remains administrative, no
+reporter; no C534 redispatch, successor RE, relaunch, retry or `/loop`.
+No new playable/admitted or PORT_ONLY behavior, native/port parity or
+measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+mode, STOP, owner and roles unchanged; `project_complete:false`.
+Review: `reviews/review-RE-C536.md`;
+evidence: `evidence/product-iteration-2654.json`.
+
+# 2026-12-03 — RE-C535 superseded before iteration; RE-C536 bounded native menu control
+
+C535 r1/G3 remained administrative at both baselines 2653, schema-only
+N1. Zero starts, sessions and canonical reports; no iteration range,
+carry-over or own reporter. Final plan and REPORTS archived verbatim.
+C534's sole result remains acknowledged; no redispatch.
+Review: `reviews/review-RE-C535.md`.
+
+`runs/c535-c536/assignment.md` authorizes C536 r1/G3, both baselines
+2653, N1, sole iteration/review deadline 2654, at most one unattended
+disposable session. C534 selected `slot1` but clicked the chains at
+client `(693,656)` instead of the visible confirm button; no immediate
+post-click frame or independent scene load. Use the actual build's
+`save_load_menu.scr`, dialog object 2 and the Client layout formula
+for the slot1 row. On retained C534 frames prove that the transformed
+point is in the drawn button and reject `(693,656)` on geometry.
+Preflight the exact launch build against HEAD and self-check its pins;
+preserve foreign changes.
+
+If all gates pass: verify selection, click confirm once directly,
+save a frame immediately, and separately confirm the scene loaded.
+Then prove one safe HUD click without camera scroll and one key with
+visible effect. First unmet condition ends the pass with a refusal
+frame and exact reason. Preserve saves and verify owned cleanup. No
+retries, relaunch, carry-over, actor clicks, attacks, damage capture
+or `/loop`. Review at 2654, close, acknowledge one C536 result, pause.
+No gameplay/port claim beyond observed behavior; effect unmeasured
+unless measured. Mode/STOP/owner/roles unchanged; G3/G4 remain
+PARTIAL, RL_24/P55/Diary parked, `project_complete:false`.
+
 # 2026-12-03 — RE-C534 closed partial; RE-C535 paused administrative handoff
 
 C534 r1/G3 closed `partial` at 1/1: sole start, canonical report and

@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2653 — C534 closed partial; C535 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2654 — C536 closed partial; C537 paused handoff
 
 **RE-C532 r1/G3 closed partial at 1/1 (2652).** One unattended
 disposable session: a direct click opened Load, then a monotone six-point
@@ -28,11 +28,28 @@ Harness evidence only; no new gameplay, admission, PORT_ONLY behavior,
 native/port parity or measured optimization. `reviews/review-RE-C534.md`;
 `evidence/product-iteration-2653.json`.
 
-**RE-C535 r1/G3 paused administrative handoff.** Both baselines 2653;
-schema-only N1, zero starts, sessions, carry-over or own reporter.
-After verified activation acknowledge one C534 result and stay paused.
-No relaunch, retry, successor RE or `/loop`. G3/G4 stay PARTIAL;
-RL_24/P55/Diary stay parked. `project_complete:false`.
+**RE-C535 r1/G3 superseded before iteration.** Both baselines 2653,
+schema-only N1; zero starts, sessions and canonical reports, no
+iteration range, carry-over or own reporter. Plan and REPORTS archived
+verbatim. C534 reporting remains acknowledged; no redispatch.
+`reviews/review-RE-C535.md`.
+
+**RE-C536 r1/G3 closed partial at 1/1 (2654).** The sole unattended
+disposable session loaded `slot1` via the actual-build object-2
+confirm point `(618,693)`; the independent scene check passed. A HUD
+click opened the native diary. Its fullscreen panel hid the landmarks,
+making the open-vs-closed camera comparison invalid. Camera stability
+unmeasured, J withheld. No cursor edge contact, save changes or later
+owned processes; HKCU restoration unverified. Native harness evidence
+only: no new playable/admitted or PORT_ONLY behavior, native/port parity
+or measured optimization. `reviews/review-RE-C536.md`;
+`evidence/product-iteration-2654.json`.
+
+**RE-C537 r1/G3 paused administrative handoff.** Both baselines 2654,
+schema-only N1, zero starts, sessions, carry-over or own reporter. Verify
+activation, acknowledge one C536 result, then stay paused. No C535
+reporter, C534 redispatch, relaunch, retry, successor RE or `/loop`.
+G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own

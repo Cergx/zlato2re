@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C536-to-RE-C537",
+  "closed_cycle": "RE-C536",
+  "next_cycle": "RE-C537",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2653,
+    "review_baseline": 2653,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "started": [
+      2654
+    ],
+    "reported": [
+      2654
+    ],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C536",
+      "reason": "C536 sole start and sole session consumed; close on loaded scene plus proven HUD click and misdesigned camera gate, then pause via C537",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "prior_settled_reporting": {
+    "cycle_id": "RE-C534",
+    "redispatch": false
+  },
+  "authorization_path": "runs/iteration2654-c536/review-assignment.md",
+  "authorization_sha256": "0910055c9039b3c7e31cdb023767ca01c7f49bc68052787b159972a15bfc7c15",
+  "preimage_observed_utc": "2026-12-03T02:05:58.975494+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C536/task-plan-r1.md",
+    "reviews/archive/RE-C536/iteration-reports.md"
+  ],
+  "history_preimage_length": 2033223,
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "8ecd9c18ffe6b88b7919d0cb530a011af85d435a045329b60071fb1530e38028",
+    "AUTONOMOUS_RE_REPORTS.md": "2c59c6a39f3b7dafe1e4d38c36f085bc2ab4ddff140df31f164a3c9b1a74e5fa",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "b3ec763e6a69e9749e55c3e45838c2dc0335b100dd2913255258e81a613549b4",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "c8e36a6150b9a2ce724194081ba5348c52775f5c00d1dc9ebda7d0b66c7b6ce0",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "ee299c3df1116d6a5d0149669c7b9e457c4378a3d605fa42ea32bc45e12f0341"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "395a08c887196a68c8f265d3a9c13f47ddc02efb7408b1a9b2cf7254b799260c",
+    "reviews/workflow-status.json": "4f540a02c20131f04853d145a9d0e3b28b446ad5294825479c725b14e1451b1c",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "c8f28e504ba30f0a132844e5a79f032ae19b57da3d7e5f278190933c60f8e3e1",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    ".omp/agents/re-strategist.md": "ed61ffeaa56a8c8d9e54c763105c119b801419107dc68b73ad522aac7fe313dd",
+    ".omp/agents/re-results-reporter.md": "2df81a98ebba3b8e3bee5055d278fe295629d1d20381922f0b638e30a4783038",
+    "evidence/product-iteration-2654.json": "5151fdee0de58412da1922d91af4359180007f5517ca0e299f2ddec622fdf2e8",
+    "runs/opencode-control/owner.json": "b701c1e50d14ab011574a9111776e80efbd5ef7b62ab48471dd3f5a3a4a0dc5f"
+  },
+  "stop_present": false,
+  "stop_sha256": null,
+  "verified_retained_artifacts": {
+    "evidence/product-iteration-2654.json": "5151fdee0de58412da1922d91af4359180007f5517ca0e299f2ddec622fdf2e8",
+    "automation/menu_layout.py": "d287e574e4b3f18a0982bdebe68750060c15cf4796f1fcf178ae284eef790342",
+    "automation/picker_gate.py": "400991dbb785f53876a3ca9689f7880ed782dc57992da81fc6ab2fcf4331d6e6",
+    "runs/iteration2654-c536/build-pins.json": "eb892d5b50886b86cdd450f9086b204ba495bd7ad49a8bc9b448d286b888fb45",
+    "runs/iteration2654-c536/drive.py": "25abf008d242932df6371c6471ed2963766fc5f30c71c9b9d56511a21296f14d",
+    "runs/iteration2654-c536/live/00-menu.png": "893dfbd923a905709bdfcdbd20136a9e36cfb25be06aa0d93686a28ded80bc11",
+    "runs/iteration2654-c536/live/01-picker.png": "62917f2bec160d60d56acf024152b847b923b10e77c32de0d6c518abbafd5c23",
+    "runs/iteration2654-c536/live/02-picker-selected.png": "832fbab58fda5728350a5392f9d58423ae79518337f99889c9a3b3b91c0b28e6",
+    "runs/iteration2654-c536/live/03-post-click.png": "9875bc75c4e7e5f332a91eef62247c79db862311cec4386b9a2752d6ef688438",
+    "runs/iteration2654-c536/live/04-pre-click.png": "f3ccd0b8d64fa21010f510f7ce941452159f71e83904048a7bd19eb3c964b961",
+    "runs/iteration2654-c536/live/05-click-open.png": "6d3a022f9a49198a44cc14d204978159fd27456d9d9c6e2ea17258726ac64def",
+    "runs/iteration2654-c536/live/result.json": "d6da030b083135aba37cdc738245fcfe4776c2edab9c1380976940409d1bf02b",
+    "runs/iteration2654-c536/menu-gate.json": "1549b35c93b5b663fefcefedea54bc9d711a68e392b94ca20f194785d5bbf14a",
+    "runs/iteration2654-c536/menu-overlay.png": "51c46fbd866a28948b8211b0b47030caf43eda2a4afbbb1c855532fb5dfaa67f",
+    "runs/iteration2654-c536/preflight_build.py": "e36e8581fa1bfbb65d85f59cdaa0cbbca5680424b28d685e0652e4dde47ae523",
+    "runs/iteration2654-c536/qualify_menu.py": "7fdab15188491cb10e23f04026691dfae9f8b6499532dbd73e07f5f79c8ae96b",
+    "runs/iteration2654-c536/test_drive.py": "3a3e81b80a6844b3df6e9efde0c7e54a54708d624283b2f44ade54352c0011fd",
+    "tests/test_menu_layout.py": "acc6cd8d943eb5d5d73359327ef985e94a423143d3be249c7318788d07182f31",
+    "tests/test_picker_gate.py": "97148b6bbcc4ce9c7bd79a7c7394216a0981a8c3ff898a9c04bc4ad605d40830"
+  }
+}

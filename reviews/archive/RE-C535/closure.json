@@ -1,0 +1,63 @@
+{
+  "cycle_id": "RE-C535",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "C535 remained paused administrative: zero starts, sessions and canonical reports; no iteration range, carry-over or own reporter. C534 reporting is acknowledged. Separate operator authorization enables the bounded C536 menu-control cycle.",
+  "cycle_closed": true,
+  "execution_status": "paused",
+  "baseline_iteration": 2653,
+  "review_baseline": 2653,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts": 0,
+  "authorized_game_sessions": 0,
+  "counted_iterations": 0,
+  "counted_game_sessions": 0,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "iteration_range": null,
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C535.md",
+  "authorization_path": "runs/c535-c536/assignment.md",
+  "authorization_sha256": "3f04e29ee84ff80777a4aaf29334ccd91a9851c5078f9b92626498b029665a72",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C535/task-plan-r1.md",
+      "sha256": "2bb0b42621d55b7ef68969be4a7c3c6eddd498085c13584bbdd5bb9f9951510c"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C535/iteration-reports.md",
+      "sha256": "5219d1f77279a78f74f355ef0abbdf0de8bf7ff42809e22ba80514e1942f4f5d"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C536",
+    "revision": 1,
+    "type": "bounded unattended native menu control",
+    "global_milestone": "G3",
+    "execution_status": "bounded",
+    "baseline_iteration": 2653,
+    "review_baseline": 2653,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "game_launch_allowed": true,
+    "game_launch_condition": "actual_build_menu_resource_client_layout_and_C534_frame_controls_PASS_and_exact_HEAD_preflight_and_live_unattended_gates",
+    "planned_game_sessions": 1,
+    "next_iteration": 2654,
+    "review_by_iteration": 2654,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": true,
+    "counted_iterations": 0
+  }
+}

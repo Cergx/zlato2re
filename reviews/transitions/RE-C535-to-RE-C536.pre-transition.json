@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C535-to-RE-C536",
+  "closed_cycle": "RE-C535",
+  "next_cycle": "RE-C536",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2653,
+    "review_baseline": 2653,
+    "N": 1,
+    "authorized_starts": 0,
+    "authorized_game_sessions": 0,
+    "started": [],
+    "reported": [],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C535",
+      "reason": "C535 stays administrative at zero starts; operator authorized one C536 menu-control + gated session cycle",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "prior_settled_reporting": {
+    "cycle_id": "RE-C534",
+    "recorded_utc": "2026-12-03T01:33:44Z",
+    "bridge_receipt": "runs/opencode-migration/20261203T013356Z-e7df58a8.json",
+    "acknowledgement_source": "AUTONOMOUS_RE_STATE.md",
+    "redispatch": false
+  },
+  "authorization_path": "runs/c535-c536/assignment.md",
+  "authorization_sha256": "3f04e29ee84ff80777a4aaf29334ccd91a9851c5078f9b92626498b029665a72",
+  "preimage_observed_utc": "2026-12-03T01:44:16.647017+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C535/task-plan-r1.md",
+    "reviews/archive/RE-C535/iteration-reports.md"
+  ],
+  "history_preimage_length": 2031515,
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2bb0b42621d55b7ef68969be4a7c3c6eddd498085c13584bbdd5bb9f9951510c",
+    "AUTONOMOUS_RE_REPORTS.md": "5219d1f77279a78f74f355ef0abbdf0de8bf7ff42809e22ba80514e1942f4f5d",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "b6767d217a9c7150ccf4ef6d512d47ac85364338820fdb0ae18000fe91528faa",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "0b835d0b2716c640216b0f228fba98c2c12bb2117d7ef67686e906a61fb7ea90",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "f6227180389768096cba221b4144d8abaeee5b3255c2e6e7d92cfd313218cf8e"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "537d7b2c81af76e799db917a9112c452d5cfdd19c36ece583589550a71e0e564",
+    "reviews/workflow-status.json": "db4c38dd27af3b74fe3a520edef5252f1dab799b8b73dd153968c06b41a93bc5",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "c8f28e504ba30f0a132844e5a79f032ae19b57da3d7e5f278190933c60f8e3e1",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    ".omp/agents/re-strategist.md": "ed61ffeaa56a8c8d9e54c763105c119b801419107dc68b73ad522aac7fe313dd",
+    ".omp/agents/re-results-reporter.md": "2df81a98ebba3b8e3bee5055d278fe295629d1d20381922f0b638e30a4783038",
+    "reviews/transitions/RE-C534-to-RE-C535.json": "233d505c85b4fe5e9d946b620f1c957583c02cca73b93c1b4b04ef04fe457275",
+    "runs/opencode-migration/20261203T013356Z-e7df58a8.json": "6383de769cb6a5852f28d3645eea62bf21fceea6d2d5bb9485f38057676be949",
+    "evidence/product-iteration-2653.json": "c3da84a41797d48af27e4804e39a330360c15061ac8032c6223f7ee54685e641",
+    "runs/c535-c536/assignment.md": "3f04e29ee84ff80777a4aaf29334ccd91a9851c5078f9b92626498b029665a72",
+    "runs/opencode-migration/20261203T013356Z-e7df58a8-result.md": "cf319022de0ec9982302c232aa1a8cd2b674fd4c21ad8d5fa24a4bde51a12cd6"
+  },
+  "stop_present": false,
+  "owner_sha256": "b701c1e50d14ab011574a9111776e80efbd5ef7b62ab48471dd3f5a3a4a0dc5f",
+  "verified_retained_artifacts": {
+    "runs/iteration2653-c534/live/00-menu.png": "21097d7284ba7bf6878f9513c9b3b31fa842d20fa6a74634b739b174d73b5f0c",
+    "runs/iteration2653-c534/live/01-picker.png": "5c533dda422aa33dec1dfddf4f8fcce287e69b86a981c9913b3e87c1e586865b",
+    "runs/iteration2653-c534/live/02-picker-selected.png": "30ed15d28942620aea1c00c8e0d4ee59815ae1f92399129e0d9de7fcd5f6dfc1",
+    "runs/iteration2653-c534/live/result.json": "74db3b4dee03db2ba2eae755cd5a90ad95b46391382b6713eb56a5ac765d50ee",
+    "runs/iteration2653-c534/confirm-zoom.png": "7313cfd4ba4047f5aba29b7ed5a191f2360d81cb24e65bf21754d56937652645",
+    "runs/iteration2653-c534/points-full.png": "37e926ca1a687ce7053340ec91f3071bdf56233342ddb28c60520ffc4e7f32ef",
+    "runs/iteration2653-c534/points-zoom.png": "cea8b393a3ca85d3d772f6ebe3275e919d424bd8e5e0c15f5d36fee501c0e8da",
+    "runs/iteration2653-c534/build-pins.json": "8cccee05f3a312a00f74bff1971761e708877458a7ffae518219ff944ce28710"
+  },
+  "excluded_stale_offline_artifact": {
+    "path": "runs/iteration2653-c534/picker-gate.json",
+    "expected_sha256": "a02ea30727abbc58d8666efe7850b7f149ba2c3694367af65235e8825fbb23cb",
+    "observed_sha256": "81ab3465494131b714bd8a83da0f1ec68453014f80182932dca61fdcf29ea1ae"
+  }
+}

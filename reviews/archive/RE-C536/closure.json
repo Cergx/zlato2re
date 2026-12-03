@@ -1,0 +1,99 @@
+{
+  "cycle_id": "RE-C536",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "PARTIAL at 1/1. Sole start 2654 and sole unattended disposable session consumed. The source-derived confirm point loaded slot1, and one HUD click opened the native diary. The fullscreen modal covered every camera landmark, so the open-versus-closed gate could not measure camera stability. J withheld. Save census unchanged, later inventory empty, HKCU restoration unverified.",
+  "acceptance_met": false,
+  "blocker": "camera_landmark_stability_unmeasured_fullscreen_diary_occlusion; J_withheld",
+  "baseline_iteration": 2653,
+  "review_baseline": 2653,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2654,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "sessions": [
+    {
+      "dxwnd_pid": 20172,
+      "game_pid": 22344,
+      "physical_idle_s_at_launch": 1165.6094613999885,
+      "physical_intervention": false,
+      "outcome": "slot1_loaded_hud_diary_open_camera_gate_refused_key_withheld",
+      "record": "runs/iteration2654-c536/live/result.json"
+    }
+  ],
+  "cycle_started_iteration_ids": [
+    2654
+  ],
+  "final_interval_iteration_ids": [
+    2654
+  ],
+  "iteration_range": [
+    2654,
+    2654
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2654,
+      "iteration_id": "Iteration2654",
+      "outcome": "partial",
+      "body_sha256": "d6497d84ce5fa4c5db5dc6ba8974847a667bbdb1c51d229df7757b6fa9bf7e40"
+    }
+  ],
+  "outcomes": {
+    "completed": [],
+    "failed": [],
+    "interrupted": [],
+    "partial": [
+      2654
+    ],
+    "research-only": []
+  },
+  "review_path": "reviews/review-RE-C536.md",
+  "authorization_path": "runs/iteration2654-c536/review-assignment.md",
+  "authorization_sha256": "0910055c9039b3c7e31cdb023767ca01c7f49bc68052787b159972a15bfc7c15",
+  "runtime_authorization_path": "runs/c535-c536/assignment.md",
+  "runtime_authorization_sha256": "3f04e29ee84ff80777a4aaf29334ccd91a9851c5078f9b92626498b029665a72",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C536/task-plan-r1.md",
+      "sha256": "8ecd9c18ffe6b88b7919d0cb530a011af85d435a045329b60071fb1530e38028"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C536/iteration-reports.md",
+      "sha256": "2c59c6a39f3b7dafe1e4d38c36f085bc2ab4ddff140df31f164a3c9b1a74e5fa"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C537",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "baseline_iteration": 2654,
+    "review_baseline": 2654,
+    "N": 1,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "planned_game_sessions": 0,
+    "game_launch_allowed": false,
+    "reporter_required": false,
+    "next_iteration": null,
+    "review_by_iteration": null
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "Sole authorized start and game session consumed. Acknowledge one C536 result, then stay paused. No retry, relaunch, carry-over, successor RE or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_inputs_path": "reviews/archive/RE-C536/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}

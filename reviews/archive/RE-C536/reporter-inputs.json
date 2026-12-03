@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C536",
+  "transition_receipt": "reviews/transitions/RE-C536-to-RE-C537.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist execution, verifies this transition, aligns STATE at 2654 and activates C537. Dispatch exactly one C536 reporter with a freshly sampled parent-clock recorded_utc in its assignment; verify the execution and unique complete result, acknowledge it and stay paused. No C535/C537 reporter or C534 redispatch.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C536/closure.json",
+      "sha256": "04186c61d1208c0149a761bcd70cf857435ff7f015acca80b1457571658fbd2a"
+    },
+    {
+      "path": "reviews/review-RE-C536.md",
+      "sha256": "15fd2497298c46a72696805809af27662a6a5f5b8a53c978883a6cdee529ebbb"
+    },
+    {
+      "path": "reviews/archive/RE-C536/task-plan-r1.md",
+      "sha256": "8ecd9c18ffe6b88b7919d0cb530a011af85d435a045329b60071fb1530e38028"
+    },
+    {
+      "path": "reviews/archive/RE-C536/iteration-reports.md",
+      "sha256": "2c59c6a39f3b7dafe1e4d38c36f085bc2ab4ddff140df31f164a3c9b1a74e5fa"
+    },
+    {
+      "path": "evidence/product-iteration-2654.json",
+      "sha256": "5151fdee0de58412da1922d91af4359180007f5517ca0e299f2ddec622fdf2e8"
+    },
+    {
+      "path": "runs/iteration2654-c536/menu-gate.json",
+      "sha256": "1549b35c93b5b663fefcefedea54bc9d711a68e392b94ca20f194785d5bbf14a"
+    },
+    {
+      "path": "runs/iteration2654-c536/menu-overlay.png",
+      "sha256": "51c46fbd866a28948b8211b0b47030caf43eda2a4afbbb1c855532fb5dfaa67f"
+    },
+    {
+      "path": "runs/iteration2654-c536/build-pins.json",
+      "sha256": "eb892d5b50886b86cdd450f9086b204ba495bd7ad49a8bc9b448d286b888fb45"
+    },
+    {
+      "path": "runs/iteration2654-c536/iteration-report.md",
+      "sha256": "535310578de1bb1a5021aed624adb7e87e6993b2e2fdf345e1afdb96b79cfc2b"
+    },
+    {
+      "path": "runs/iteration2654-c536/live/result.json",
+      "sha256": "d6da030b083135aba37cdc738245fcfe4776c2edab9c1380976940409d1bf02b"
+    },
+    {
+      "path": "runs/iteration2654-c536/live/03-post-click.png",
+      "sha256": "9875bc75c4e7e5f332a91eef62247c79db862311cec4386b9a2752d6ef688438"
+    },
+    {
+      "path": "runs/iteration2654-c536/live/04-pre-click.png",
+      "sha256": "f3ccd0b8d64fa21010f510f7ce941452159f71e83904048a7bd19eb3c964b961"
+    },
+    {
+      "path": "runs/iteration2654-c536/live/05-click-open.png",
+      "sha256": "6d3a022f9a49198a44cc14d204978159fd27456d9d9c6e2ea17258726ac64def"
+    }
+  ],
+  "required_report_content": [
+    "RE-C536 r1/G3 closed partial at 1/1, sole iteration/deadline 2654 and sole unattended disposable session consumed (DXWnd 20172/game 22344, about 1166 s idle at launch and no intervention recorded). Goal: confirm slot1 load, one harmless HUD click without camera movement and one visibly effective key. Link the review.",
+    "Offline: actual build scripts.pak save_load_menu.scr (c1dfd978…, 2813 bytes, no update override), object-2 confirm rect (581,659,75,69). Derived (618,693) inside, minimum margin 34 px; (693,656) outside by 38 px right and 3 px above. Seven plates follow top(i)=114+88i within 2 px; gap control passed. Fresh retained C534-frame gate accepted slot1 and rejected Quick save; stale digest not reused.",
+    "Exact-build preflight: 12/13 normalized module blobs matched HEAD, host_paths equivalent only on checked consumed surface, frozen _stats matched; game/DXWnd executable/profile, menu and references pinned, Python 3.13.14/PIL 12.3.0. Missing-constant static refusal consumed no session and was fixed with driver-exact coverage before launch.",
+    "Live picker accepted slot1. One resource-derived confirmation at (618,693) loaded the scene; immediate frame was retained (picker still visible there) and separate scene observation passed ([2.856,3.379,4.495], hero key 1/LIFE 80, companion LIFE 44/99, flags 66). One HUD click (902,648) opened the diary with zero deltas on reference panel boxes.",
+    "Camera first refusal [72.487,65.683,37.3]: diary open versus closed at all three covered world boxes is an invalid comparison, not a game rejection, camera shift, or proof of stability. Camera stability unmeasured; the cursor trail stayed 24 px inside the client. J withheld; Space out of scope; no actor click, attack or damage capture.",
+    "Save census and slot1 base/work/backup (a52e2e80…) unchanged. Immediate teardown showed exiting PID with null path, later process inventory empty, HKCU restoration unverified (skipped, no retained preimage). No new gameplay, admission/PORT_ONLY behavior, native/port parity or measured optimization. G3/G4 stay PARTIAL and the overall project is not complete.",
+    "C537 paused, both baselines 2654, schema-only N1, zero starts, sessions, carry-over or own reporter. One C536 result only; no C535 reporter, C534 redispatch, relaunch, retry, successor RE or /loop."
+  ]
+}

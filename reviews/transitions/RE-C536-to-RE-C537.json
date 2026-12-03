@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C536-to-RE-C537",
+  "decision": "close_partial",
+  "closed_cycle": "RE-C536",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_authorized_starts": 1,
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2654
+  ],
+  "closed_cycle_iteration_range": [
+    2654,
+    2654
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_authorized_game_sessions": 1,
+  "closed_cycle_consumed_game_sessions": 1,
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C536/reporter-inputs.json",
+  "reporter_input_sha256": "646109f82ef771c94d9d0702ab803d63506bb894bdcedeabdbfe2c96cacfa4cb",
+  "closure_path": "reviews/archive/RE-C536/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C536/task-plan-r1.md",
+      "sha256": "8ecd9c18ffe6b88b7919d0cb530a011af85d435a045329b60071fb1530e38028"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C536/iteration-reports.md",
+      "sha256": "2c59c6a39f3b7dafe1e4d38c36f085bc2ab4ddff140df31f164a3c9b1a74e5fa"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C536/closure.json",
+      "sha256": "04186c61d1208c0149a761bcd70cf857435ff7f015acca80b1457571658fbd2a"
+    }
+  ],
+  "review_path": "reviews/review-RE-C536.md",
+  "review_sha256": "15fd2497298c46a72696805809af27662a6a5f5b8a53c978883a6cdee529ebbb",
+  "authorization_path": "runs/iteration2654-c536/review-assignment.md",
+  "authorization_sha256": "0910055c9039b3c7e31cdb023767ca01c7f49bc68052787b159972a15bfc7c15",
+  "pre_transition_path": "reviews/transitions/RE-C536-to-RE-C537.pre-transition.json",
+  "pre_transition_sha256": "5369a3983faa2ff7cf734cb0b8ef1a94e1cca0c3fd9a65892f37bd43b9478d54",
+  "next_cycle": "RE-C537",
+  "next_revision": 1,
+  "next_cycle_type": "paused administrative handoff",
+  "next_global_milestone": "G3",
+  "next_execution_status": "paused",
+  "next_baseline_iteration": 2654,
+  "next_review_baseline": 2654,
+  "next_review_budget": 1,
+  "next_authorized_starts": 0,
+  "next_counted_iterations": 0,
+  "next_authorized_game_sessions": 0,
+  "next_game_launch_allowed": false,
+  "next_planned_game_sessions": 0,
+  "next_iteration": null,
+  "review_by_iteration": null,
+  "next_reporter_required": false,
+  "next_plan_sha256": "9524836b3497a3997d9080be40ede387dfac948cc50fb15994779461507d4bec",
+  "global_plan_sha256": "022c759a07759334d4c497bc0bc00c19075d898f6be4b959fbf1e6fd4d57766f",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "c887e488f6591def36ab674d1425ca531494020497267b6f525eff39275d7092",
+  "user_actions_sha256": "e3dc73b08789d8c39f8a5ffae3f59c5e0308b63fe10283411a344be36c76ab63",
+  "reports_sha256": "76c03ff1ef2e2b9ccb1d8a0efd563ea330282f90aaeca34a177849aef71e3ef0",
+  "reports_reset": true,
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "acceptance_met": false,
+  "blocker": "camera_landmark_stability_unmeasured_fullscreen_diary_occlusion; J_withheld",
+  "stop_reason": "Sole authorized start and game session consumed. Acknowledge one C536 result, then stay paused. No retry, relaunch, carry-over, successor RE or /loop.",
+  "project_complete": false,
+  "parent_required": "Default independently verifies and binds the strategist execution, verifies this transition, aligns STATE at 2654 and activates C537. Dispatch exactly one C536 reporter with a freshly sampled parent-clock recorded_utc in its assignment; verify the execution and unique complete result, acknowledge it and stay paused. No C535/C537 reporter or C534 redispatch. No relaunch, retry, successor RE or /loop.",
+  "recommended_state_alignment": "Keep Iteration: 2654, factual history/high-water, mode, STOP, owner and roles unchanged. Replace only the sole Current NEXT: PAUSED — C536 closed partial at 1/1. Source-derived confirmation loaded slot1; one HUD click opened the native diary. The fullscreen modal hid the world landmarks, so camera stability was not measured; J withheld. Saves unchanged, later process inventory empty, HKCU restoration unverified. Activate C537 (both baselines 2654, schema-only N1, zero starts/sessions/carry-over, no own reporter); acknowledge one verified C536 result and stay paused. No relaunch, retry, successor RE or /loop. After acknowledgement mark the C536 report settled without changing the pause."
+}
