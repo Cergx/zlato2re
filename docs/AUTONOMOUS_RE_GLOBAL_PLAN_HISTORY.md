@@ -1,3 +1,77 @@
+# 2026-12-03 — RE-C538 closed blocked; RE-C539 paused administrative handoff
+
+C538 r1/G3 closed `blocked` at 1/1. Sole start and review deadline
+2655; sole canonical iteration `partial`, body SHA-256
+`f4369f7a745ffccb9dce93312ed8e5a54a7e10b43ca2b1b5346c9d553e36e78a`.
+Final plan and reports archived verbatim before replacement.
+
+Offline, pinned `diary.scr` (`5b03fb2c…`) bound object 10 `close_*`
+to rect `(909,687,71,65)` and X point `(944,719)` on the retained C536
+open frame. Fresh closed/open diary MAD: `[95.791,67.445,91.4]` versus
+`[0,0,0]`. Menu qualification passed with the source-derived `(618,693)`
+confirm point and fresh retained picker controls. Exact-build preflight
+records 12/13 normalized module matches to HEAD, consumed-surface
+`host_paths` equivalence, matching vendored `_stats` and game, DXWnd,
+resource and reference pins. Iteration evidence records both offline
+scan/discriminator tests passing (including interrupted-hold release)
+and 22/22 committed unit tests; these were not rerun by the reviewer.
+
+The sole authorized launch (DXWnd 5284, game 15432; 1053.610 s idle
+and no physical intervention recorded) found the owned `GX-Class`
+window but could not acquire foreground. The driver refused before
+input or capture; no load confirmation, camera measurement, J, live X,
+Space, actor click, attack or damage capture. This does not test native
+keyboard delivery. The immutable report gives 4.5 s, but the live
+record gives no refusal timestamp, and its start-to-finish interval is
+3.398 s. Exact refusal timing and the OS cause are unverified. No
+retry or replacement under the one-launch grant. Save census and
+base/work/backup slot1, all three tracked file hashes and scoped HKCU
+preimage were verified preserved; no cleanup errors or remaining
+processes after the bounded exit wait.
+
+C539 r1/G3: both baselines 2655, schema-only N1, zero starts, sessions
+or carry-over and no own reporter. After verified activation acknowledge
+one C538 result and stay paused. C537 stays administrative, no own
+reporter or C536 redispatch. No successor RE, relaunch, retry or `/loop`.
+No new playable/admitted or PORT_ONLY behavior, native/port parity or
+measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+mode, STOP, owner and roles unchanged; `project_complete:false`.
+Review: `reviews/review-RE-C538.md`; evidence: `evidence/product-iteration-2655.json`.
+
+# 2026-12-03 — RE-C537 superseded before iteration; RE-C538 bounded native keyboard check
+
+C537 r1/G3 stayed administrative at both baselines 2654, schema-only
+N1. Zero starts, sessions and canonical reports; no iteration range,
+carry-over or own reporter. Final plan and REPORTS archived verbatim.
+C536's sole result remains acknowledged; no redispatch.
+Review: `reviews/review-RE-C537.md`.
+
+The operator authorized C538 r1/G3 in `runs/c537-c538/assignment.md`:
+both baselines 2654, N1, sole iteration/review deadline 2655, at most
+one unattended disposable session. Default verifies the transition,
+aligns STATE and activates without a C537 report, checks live gates,
+and durably begins 2655 before substantive work. The exact launch
+build must pass HEAD comparison and launch self-check; preserve foreign
+worktree changes.
+
+Reuse C536's resource-derived confirmation only after picker `ACCEPT`.
+Prove scene load independently and the diary closed before sending one
+timed split scan-only J. Require game-side diary opening on paired
+frames and confirmed release, not insertion counts. C536's open modal
+hid all landmarks, so no camera gate on J; measure camera separately
+only on comparable world views. On J success, verify closure via the
+standard X, then check one gated Space with no attack. Save first
+refusal and stop without retry. Keep foreground, physical idle,
+owned-window and geometry gates through the session. Verify saves and
+original configs/scoped HKCU after exit; record limitations explicitly.
+
+Close at 2655 by observed outcome, acknowledge one verified C538 result,
+then pause. No carry-over, relaunch, actor clicks, attacks, damage capture
+or `/loop`. Mode, STOP, owner and roles unchanged. No new gameplay,
+admission, PORT_ONLY behavior, native/port parity or measured
+optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+
 # 2026-12-03 — RE-C536 closed partial; RE-C537 paused administrative handoff
 
 C536 r1/G3 closed `partial` at 1/1, sole start, canonical report and
