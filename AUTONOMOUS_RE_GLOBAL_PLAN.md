@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2657 — C542 completed; C543 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2658 — C544 closed completed; C545 paused handoff
 
 **RE-C532 r1/G3 closed partial at 1/1 (2652).** One unattended
 disposable session: a direct click opened Load, then a monotone six-point
@@ -102,12 +102,32 @@ verified. Native harness only: no new playable/admitted or PORT_ONLY
 behavior, native/port parity or measured optimization.
 `reviews/review-RE-C542.md`; `evidence/product-iteration-2657.json`.
 
-**RE-C543 r1/G3 paused administrative handoff.** Both baselines 2657,
-schema-only N1, zero planned or authorized starts and sessions, no
-carry-over or own reporter. Activate for accounting only, acknowledge
-one C542 result, then stay paused. No successor RE, retry, relaunch or
-`/loop`. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
-`project_complete:false`.
+**RE-C543 r1/G3 superseded before iteration.** Both baselines 2657,
+schema-only N1, zero starts, sessions and canonical reports; no
+iteration range, carry-over or own reporter. Plan and REPORTS archived
+verbatim. C542 reporting is acknowledged; no redispatch.
+`reviews/review-RE-C543.md`.
+
+**RE-C544 r1/G3 closed completed at 1/1 (2658).** The sole
+authorized unattended session confirmed `slot1`, opened no in-game
+panel, and sent one released Space. The combat AP bar appeared by
+the 0.567 s sample with flags still 66; flags first read 2114 at
+2.285 s and stayed there through 10.397 s (LIFE 80). Native combat
+entry is confirmed for this route. Turn pass is unconfirmed: C530
+recorded the matching flag value before its separate turn-pass input,
+and C544 lacks a reliable hero-specific marker. This narrows the
+immutable report; it does not change the `completed` observation
+verdict. No attack, damage or second Space. Save census, checked
+settings, scoped HKCU and owned exit verified. No playable/admitted
+or PORT_ONLY change, native/port parity or measured optimization.
+`reviews/review-RE-C544.md`; `evidence/product-iteration-2658.json`.
+
+**RE-C545 r1/G3 paused administrative handoff.** Both baselines 2658,
+schema-only N1, zero planned or authorized starts or sessions, no
+carry-over or own reporter. After one verified C544 result, stay
+paused. C543 remains zero-start administrative with no reporter.
+No successor RE, preparation, retry, relaunch or `/loop`. G3/G4
+stay PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own

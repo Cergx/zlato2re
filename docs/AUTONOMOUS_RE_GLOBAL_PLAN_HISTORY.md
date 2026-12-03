@@ -1,3 +1,65 @@
+# 2026-12-03 — RE-C544 closed completed; RE-C545 paused administrative handoff
+
+C544 r1/G3 closed completed at 1/1, sole start and canonical completed
+report 2658, body SHA-256
+`6236cf1e08e653292da4d058b07396260038417f66ff7f96f6a3b737658000df`.
+Final plan and reports are archived verbatim in `reviews/archive/RE-C544/`.
+
+One authorized unattended launch (DXWnd 17976, game 21308, 603.469 s
+idle at launch) completed without refusal. The already-foreground
+window's fresh picker geometry was 1024×768; the loaded scene and managed
+hero 1/LIFE 80/flags 66 plus companions LIFE 44/99 confirmed `slot1`.
+No diary or other in-game panel before one scan-only Space (one down/up,
+release verified), then 20 samples through 10.397 s without further input.
+The retained AP detector qualified ruler presence, not turn state;
+exact-build preflight, five driver controls and 22 committed tests
+passed as recorded.
+
+Combat entry is confirmed: the numbered AP ruler (`38`) first appeared
+at the 0.567 s sample with hero flags still 66, corroborated by actor
+poses, fixed landmarks, reported operator confirmation and the later
+combat-bit change. Flags stayed 66 at 1.750 s, then read 2114 at
+2.285 s through the end; LIFE stayed 80. The turn verdict is
+**unconfirmed**, correcting the inference in the immutable report:
+C530's matching flag sample comes before its separate manual turn-pass
+input, and C544 has no decoded hero-specific marker or acted
+confirmation. No hourglass visible, no attack, no second Space.
+Save census, checked settings, scoped HKCU and owned exit verified.
+`reviews/review-RE-C544.md`; `evidence/product-iteration-2658.json`.
+
+C545 r1/G3 is a paused administrative handoff at both baselines 2658,
+schema-only N1, with no planned or authorized start/session, carry-over
+or own reporter. C543 remains zero-start administrative with no
+reporter. After one verified C544 result, stay paused; no successor
+RE, preparation, retry, relaunch or `/loop`. No new playable/admitted
+or PORT_ONLY behavior, native/port parity or measured optimization.
+G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+
+# 2026-12-03 — RE-C543 superseded before iteration; RE-C544 schema-only and paused
+
+C543 r1/G3 was administrative at both baselines 2657, N1 under
+hard max 10. Zero starts, sessions, canonical reports, iteration range
+or carry-over; no C543 reporter. Its final plan and REPORTS are
+preserved verbatim in `reviews/archive/RE-C543/`. C542's single result
+was acknowledged; no redispatch. `reviews/review-RE-C543.md`.
+
+C544 r1/G3 has both baselines 2657, N1, sole planned start 2658
+and at most one unattended disposable game session. Neither the start
+nor the session is authorized now. Use the C542 fresh-geometry, focus
+and idle gates, independently confirm the disposable `slot1` load and
+managed hero, and do not open the diary or other panels before the
+check. Retain the pre-frame and hero state; send one C542-method Space
+with confirmed release; observe for up to 10 seconds with no further
+input. Compare first observable AP-bar and hero-flag changes against
+C530's manual before/after pair without assuming matching timings.
+Record a turn-ready sign only if reliably recognizable and an hourglass
+only if captured; conclude combat status and hero turn pass separately.
+No attack, second Space, retry or relaunch. Verify saves/settings and
+owned exit, review 2658 and acknowledge one C544 result, then stay
+paused without `/loop`. No gameplay, admission, PORT_ONLY behavior,
+parity or measured optimization added. G3/G4 stay PARTIAL;
+RL_24/P55/Diary stay parked; `project_complete:false`.
+
 # 2026-12-03 — RE-C542 closed completed; RE-C543 paused administrative handoff
 
 C542 r1/G3 closed completed at 1/1, sole start and canonical completed
