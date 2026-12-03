@@ -19,10 +19,13 @@ from replay.pak_reader import Pak
 from replay.ui_panel import parse_objects, rect_of
 
 MENU_MEMBER = 'scripts\\ui\\save_load_menu.scr'
+DIARY_MEMBER = 'scripts\\ui\\diary.scr'
 CONFIRM_ID = '2'
 CONFIRM_IMAGES = ('engineres\\interface\\save_load_menu\\ok_up',
                   'engineres\\interface\\save_load_menu\\ok_glow',
                   'engineres\\interface\\save_load_menu\\ok_down')
+DIARY_CLOSE_ID = '10'
+DIARY_CLOSE_IMAGES = ('engineres\\diary\\but\\close_l', 'engineres\\diary\\but\\close_p')
 # Measured client layout formula (client px at 1024x768): plate-face tops
 # 114,202,290,378,466,554,642 fit 114+88i within 2 px on live frames.
 ROW_X = (60, 360)
@@ -33,13 +36,14 @@ ROW_HEIGHT = 65
 FORMULA_ROW_BOXES = ((60, 110, 360, 175), (60, 198, 360, 263))
 
 
-def load_menu(pak_path):
+def load_menu(pak_path, member=MENU_MEMBER):
     """(member_bytes, sha256, objects) for the exact stated member."""
     pak = Pak(str(pak_path))
-    if MENU_MEMBER not in pak.by_name:
-        close = sorted(n for n in pak.by_name if 'save_load' in n.lower())
-        raise LookupError(f'{MENU_MEMBER} absent from {pak_path}; close: {close}')
-    raw = pak.read(MENU_MEMBER)
+    if member not in pak.by_name:
+        stem = member.rsplit('\\', 1)[-1].lower()
+        close = sorted(n for n in pak.by_name if stem in n.lower())
+        raise LookupError(f'{member} absent from {pak_path}; close: {close}')
+    raw = pak.read(member)
     return raw, hashlib.sha256(raw).hexdigest(), parse_objects(raw.decode('cp1251'))
 
 
@@ -68,6 +72,20 @@ def confirm_record(objects):
 def confirm_rect(objects):
     """Client (left, top, width, height) of the confirm button."""
     return rect_of(confirm_record(objects))
+
+
+def diary_close_rect(objects):
+    """Client rect of the diary close (X) button: object 10, close_* images."""
+    matches = [o for o in objects if o.get('OBJECT_ID') == DIARY_CLOSE_ID]
+    if len(matches) != 1:
+        raise LookupError(f'diary close object: {len(matches)} matches, want 1')
+    rec = matches[0]
+    if rec.get('OBJECT_TYPE') != 'GUI_SIMPLE_BUTTON':
+        raise ValueError(f'diary object 10 is {rec.get("OBJECT_TYPE")}')
+    images = (rec.get('IMAGE_LIGHTED'), rec.get('IMAGE_PRESSED'))
+    if images != DIARY_CLOSE_IMAGES:
+        raise ValueError(f'diary object 10 images {images} are not the close set')
+    return rect_of(rec)
 
 
 def confirm_point(rect):

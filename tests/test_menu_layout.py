@@ -3,8 +3,8 @@ import unittest
 
 from automation.menu_layout import (check_row_formula, client_to_raster,
                                     client_to_screen, confirm_point, confirm_record,
-                                    inside_rect, point_margin, raster_to_client,
-                                    rect_to_raster, row_box)
+                                    diary_close_rect, inside_rect, point_margin,
+                                    raster_to_client, rect_to_raster, row_box)
 
 class MenuLayoutTest(unittest.TestCase):
     def test_row_formula_boxes(self):
@@ -23,6 +23,19 @@ class MenuLayoutTest(unittest.TestCase):
         self.assertEqual(confirm_point((581, 659, 75, 69)), (618, 693))
         with self.assertRaises(ValueError):
             confirm_record([dict(rec, IMAGE_BASE='engineres\\interface\\save_load_menu\\close_up')])
+    def test_diary_close_rect_and_center(self):
+        rec = {'OBJECT_ID': '10', 'OBJECT_TYPE': 'GUI_SIMPLE_BUTTON',
+               'OBJECT_LEFT': '909', 'OBJECT_TOP': '687',
+               'OBJECT_WIDTH': '71', 'OBJECT_HEIGHT': '65',
+               'IMAGE_LIGHTED': 'engineres\\diary\\but\\close_l',
+               'IMAGE_PRESSED': 'engineres\\diary\\but\\close_p'}
+        rect = diary_close_rect([rec])
+        self.assertEqual(rect, (909, 687, 71, 65))
+        self.assertEqual(confirm_point(rect), (944, 719))
+        self.assertTrue(inside_rect((944, 719), rect, margin=10))
+        self.assertTrue(inside_rect((943, 720), rect, margin=10))
+        with self.assertRaises(ValueError):
+            diary_close_rect([dict(rec, IMAGE_PRESSED='engineres\\diary\\but\\1')])
 
     def test_confirm_center_and_margins(self):
         rect = (581, 659, 75, 69)
