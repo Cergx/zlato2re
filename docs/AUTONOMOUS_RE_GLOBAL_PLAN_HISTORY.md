@@ -1,3 +1,65 @@
+# 2026-12-03 — RE-C546 closed partial; RE-C547 paused administrative handoff
+
+C546 r1/G3 closed partial at 1/1. Sole start and canonical `partial`
+report: 2659, body SHA-256
+`5cedbac8d8b929df0d159afcf0dbc8e422606617b23254dc6eec553751254000`.
+The final plan and REPORTS are archived verbatim in `reviews/archive/RE-C546/`.
+
+Offline qualifications covered retained-frame RGB SAD sprite matching in C542
+and C544, ground selection by margin/clearance/same-spot image difference,
+intrusion fallback, and the pinned build including NumPy. The records report
+menu, key, geometry, combat and step qualifications, 6/6 drive controls and
+22/22 committed unit tests. The step detector combines screen-relative motion
+and AP-strip change; it does not read world coordinates or numeric AP. The
+fresh Zemfira hover design was not exercised; no native identity cue was bound.
+
+One authorized launch (DXWnd 19436, game 10232, HWND 3737460,
+5902.277 s physical idle at launch). The instrumented activation arm made
+one standard attempt and waited 10.0 s. The same Chrome `Orca` window
+remained foreground; no physical intervention was recorded. The fail-closed
+gate refused before any game input or capture. No load, Space/combat-entry,
+ground step, AP effect or hover. No cleanup errors or remaining owned processes;
+save census, checked settings and scoped HKCU restoration verified. No new
+playable/admitted or PORT_ONLY behavior, native/port parity or measured
+optimization. See `reviews/review-RE-C546.md` and `evidence/product-iteration-2659.json`.
+
+C547 r1/G3 is accounting-only: both baselines 2659, schema-only N1 under
+hard max 10, zero starts, sessions, carry-over or own reporter. After verified
+activation, acknowledge one C546 result and stay paused. C545 remains
+zero-start administrative with no reporter. No successor RE, preparation,
+retry, relaunch or `/loop`. G3/G4 stay PARTIAL, RL_24/P55/Diary stay parked,
+`project_complete:false`.
+
+# 2026-12-03 — RE-C545 superseded before iteration; RE-C546 schema-only and paused
+
+C545 r1/G3 was the paused C544 accounting handoff, at both baselines
+2658, N1 under hard max 10. Superseded with zero starts, game sessions
+and canonical reports, no iteration range or carry-over. Final plan and
+REPORTS are archived verbatim in `reviews/archive/RE-C545/`. No C545
+reporter. C544's one result is already acknowledged; do not redispatch.
+The retained C544 unattended `slot1` route confirmed combat entry with
+one released Space (AP bar sample 0.567 s, flags 66→2114 sample 2.285 s).
+The flags and bar are not a hero-turn or turn-pass verdict. See
+`reviews/review-RE-C544.md` and `reviews/review-RE-C545.md`.
+
+C546 r1/G3 is a bounded native hero-control observation, at both baselines
+2658, schema-only N1 under hard max 10. Sole planned start and review
+deadline 2659; preparation plus at most one unattended disposable game
+session only after explicit operator session authorization. No execution
+now. Reuse the confirmed C544 entry route. Once both entry signs are
+present, choose nearby clear ground away from actors and edges on a
+fresh frame, record hero position and current AP, then issue one direct
+ground click. Require world displacement and a changed AP value before
+hovering one companion selected on a fresh frame. No actor click: retain
+the in-game cue connecting the hover target to the actor, or record
+unconfirmed. Stop on uncertainty or gate loss; preserve foreground/idle
+gates and verify saves, checked settings and owned teardown. No attack,
+turn pass, retry, relaunch or `/loop`. Review and acknowledge one C546
+result after the sole started iteration, then pause. No new playable,
+admitted or PORT_ONLY behavior, native/port parity or measured
+optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+
 # 2026-12-03 — RE-C544 closed completed; RE-C545 paused administrative handoff
 
 C544 r1/G3 closed completed at 1/1, sole start and canonical completed

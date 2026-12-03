@@ -1,0 +1,63 @@
+{
+  "cycle_id": "RE-C545",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "C545 paused administrative handoff: zero starts, sessions and canonical reports; no iteration range, carry-over or own reporter. C544 reporting is acknowledged. C546 is schema-only pending explicit operator session authorization.",
+  "cycle_closed": true,
+  "execution_status": "paused",
+  "baseline_iteration": 2658,
+  "review_baseline": 2658,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts": 0,
+  "authorized_game_sessions": 0,
+  "counted_iterations": 0,
+  "counted_game_sessions": 0,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "iteration_range": null,
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C545.md",
+  "assignment_path": "runs/c545-c546/assignment.md",
+  "assignment_sha256": "10b291867e6b7d23e2e160c01fa95ec3de6481820c3e7f3a963f62b3b1c0d1c0",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C545/task-plan-r1.md",
+      "sha256": "3718046b0a6a179feff12e0e4d70fff5d023689621834d9521b96c6699b5d7fb"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C545/iteration-reports.md",
+      "sha256": "7bf99ec4b71442e530ea892ae119f40ea3de266978dbb2d101526b1290e9a906"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C546",
+    "revision": 1,
+    "type": "bounded native hero-control observation",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "baseline_iteration": 2658,
+    "review_baseline": 2658,
+    "N": 1,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 1,
+    "next_iteration": 2659,
+    "review_by_iteration": 2659,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": true
+  }
+}

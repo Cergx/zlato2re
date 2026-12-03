@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2658 — C544 closed completed; C545 paused handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2659 — C546 closed partial; C547 paused administrative handoff
 
 **RE-C532 r1/G3 closed partial at 1/1 (2652).** One unattended
 disposable session: a direct click opened Load, then a monotone six-point
@@ -122,12 +122,31 @@ settings, scoped HKCU and owned exit verified. No playable/admitted
 or PORT_ONLY change, native/port parity or measured optimization.
 `reviews/review-RE-C544.md`; `evidence/product-iteration-2658.json`.
 
-**RE-C545 r1/G3 paused administrative handoff.** Both baselines 2658,
-schema-only N1, zero planned or authorized starts or sessions, no
-carry-over or own reporter. After one verified C544 result, stay
-paused. C543 remains zero-start administrative with no reporter.
-No successor RE, preparation, retry, relaunch or `/loop`. G3/G4
-stay PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+**RE-C545 r1/G3 superseded before iteration.** Both baselines 2658,
+schema-only N1; zero starts, sessions and canonical reports, no
+iteration range, carry-over or own reporter. Plan and REPORTS archived
+verbatim. C544 reporting is acknowledged; no redispatch.
+`reviews/review-RE-C545.md`.
+
+**RE-C546 r1/G3 closed partial at 1/1 (2659).** Offline sprite,
+ground-selection and exact-build qualifications passed as recorded.
+The sole unattended launch ran the instrumented activation arm:
+one attempt, 10.0 s bounded wait, Chrome `Orca` still foreground
+and no operator intervention recorded. Correct fail-closed refusal:
+no game input or capture, load, Space, step, AP effect or hover.
+The detector uses relative sprite displacement and AP-strip pixel
+change, not world coordinates or numeric hero AP. Save census,
+checked settings, scoped HKCU and owned exit verified. No new
+playable/admitted or PORT_ONLY behavior, native/port parity or
+measured optimization. `reviews/review-RE-C546.md`;
+`evidence/product-iteration-2659.json`.
+
+**RE-C547 r1/G3 paused administrative handoff.** Both baselines 2659,
+schema-only N1 under hard max 10, zero starts, sessions, carry-over
+or own reporter. Activate only for accounting; verify and acknowledge
+one C546 result, then stay paused. C545 has no reporter. No successor
+RE, preparation, retry, relaunch or `/loop`. G3/G4 stay PARTIAL;
+RL_24/P55/Diary stay parked; `project_complete:false`.
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own
