@@ -1,9 +1,28 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2665 — C558 completed; C559 administrative pause
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2666 — C560 blocked; C561 paused
 
-**RE-C559 r1/G3 — paused administrative handoff.** Both baselines
-2665, schema-only N1. Verify and acknowledge one C558 result, then stay
-paused. Zero starts, sessions, carry-over or own reporter. No successor
-RE or preparation, retry, relaunch or `/loop`. `AUTONOMOUS_RE_TASK_PLAN.md`.
+**RE-C561 r1/G3 — paused administrative handoff.** Both baselines
+2666, schema-only N1. Zero starts, sessions, carry-over or own reporter.
+Verify and acknowledge one C560 result, then stay paused. No new RE,
+preparation, game launch, retry, relaunch or `/loop`.
+`AUTONOMOUS_RE_TASK_PLAN.md`.
+
+**RE-C560 r1/G3 closed blocked at 1/1 (2666, failed).** Recorded
+exact-build preflight and synthetic parsing/replay passed; the sole
+disposable session confirmed native `slot1` load and combat entry
+after one released Space (AP bar 0.567 s, hero flags 66→2114 at
+2.252 s, not a turn verdict). Three menu clicks only. The Latin
+`Zemfira` predicate and fixture missed the retained Cyrillic CP1251
+name; C560's Client census was not retained. No qualified live point,
+hover or ground control; no game-side refusal. Saves, checked settings,
+scoped HKCU and owned exit verified. No new playable/admitted or
+PORT_ONLY behavior, native/port parity or measured optimization.
+G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C560.md`; `evidence/product-iteration-2666.json`.
+
+**RE-C559 r1/G3 superseded before iteration.** Both baselines 2665,
+schema-only N1, zero starts, sessions, carry-over or own reporter.
+Plan and REPORTS archived verbatim; C558 reporting is acknowledged
+and will not be repeated. `reviews/review-RE-C559.md`.
 
 **RE-C558 r1/G3 closed completed at 1/1 (2665).** Bounded background
 investigation only, zero game sessions. Retained originals join Zemfira

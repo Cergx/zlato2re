@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C560",
+  "transition_receipt": "reviews/transitions/RE-C560-to-RE-C561.json",
+  "dispatch_only_after": "Independently verify and bind strategist bridge execution; verify this receipt, align sole STATE NEXT at 2666 and activate C561 for accounting only (expect activated_reporting_pending for RE-C560). Dispatch one C560 reporter with fresh parent-clock recorded_utc; verify it and acknowledge C560, or preserve reporting pending on failure. Stay paused. No C561 reporter, new RE start, preparation, game session or /loop.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C560/closure.json",
+      "sha256": "3aac0573c68e4a394761e9e3ccc138e747bd4787ffdc8b598ef556d59321b855"
+    },
+    {
+      "path": "reviews/review-RE-C560.md",
+      "sha256": "0f2d9ec521b9a76fac09a52beaf8f296d6a67b4e81d02757809387e0b69ae246"
+    },
+    {
+      "path": "reviews/archive/RE-C560/task-plan-r1.md",
+      "sha256": "3509e5a9735bf623c932ff9ae2bb29c6c6f37da9472086e44260e9cdaf5bb964"
+    },
+    {
+      "path": "reviews/archive/RE-C560/iteration-reports.md",
+      "sha256": "c3406b2094aea9521d3e2acadaecac03c23ca26b70df724500844ad3fe06551a"
+    },
+    {
+      "path": "evidence/product-iteration-2666.json",
+      "sha256": "e32bfb9affa399ef59148ad302efed7d7fe04214d41a71b6596860eb06e845ee"
+    },
+    {
+      "path": "runs/iteration2666-c560/iteration-report.md",
+      "sha256": "362e881b0c00d40f188b5ac52564517eb67424b76ce93830ce1fadba7efd9246"
+    }
+  ],
+  "required_report_content": [
+    "C560 r1/G3 closed blocked at 1/1 (2666, canonical failed); it consumed its one disposable session. Link reviews/review-RE-C560.md. Synthetic parsing and same-driver replay (nine refusals) and recorded exact-build preflight passed, not live projection.",
+    "The session accepted slot1 selection and independently confirmed the load and managed hero key 1/LIFE 80. After one released Space, the AP bar appeared at 0.567 s and same-hero flags changed 66→2114 at 2.252 s: combat entry, not hero turn/pass. Three menu clicks only.",
+    "The harness refused before hover because Latin Zemfira did not match the retained native Cyrillic CP1251 name Земфира; the positive fixture also used Latin. No C560 Client census was retained. No computed live point, hover, clear-ground move or attack; not a native pick miss or projection verdict.",
+    "Save census and checked files unchanged, scoped HKCU restored, owned exit verified. No new gameplay, admission, PORT_ONLY behavior, native/port parity or measured optimization.",
+    "C561 is accounting-only at 2666 with zero starts, sessions, carry-over and no own result. After one C560 result stay paused without new RE/preparation, retry, relaunch or /loop."
+  ]
+}

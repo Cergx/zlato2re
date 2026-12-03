@@ -1,0 +1,116 @@
+{
+  "cycle_id": "RE-C560",
+  "final_revision": 1,
+  "status": "blocked",
+  "decision": "close_blocked",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "Iteration 2666 failed at the harness identity gate in the sole disposable session. Native slot1 load and combat entry were confirmed; live projection and pick were not tested. No product change.",
+  "iteration_outcome": "failed",
+  "acceptance_met": false,
+  "native_pick_verdict": "not_exercised",
+  "native_projection_verified": false,
+  "blocker": "First refusal before cursor input: Latin TARGET_NAME Zemfira rejects the Cyrillic name Земфира documented in C896/C901; the fixture encoded Latin as well. C560 did not retain the pre-refusal Client census or qualify a synchronized snapshot, point, hover or ground control.",
+  "baseline_iteration": 2665,
+  "review_baseline": 2665,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2666,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "sessions": [
+    {
+      "result": "runs/iteration2666-c560/live/result.json",
+      "dxwnd_pid": 10488,
+      "game_pid": 22728,
+      "stage": "memory hover preconditions",
+      "slot1_confirmed_loaded": true,
+      "combat_mode_confirmed": true,
+      "hero_turn_confirmed": false,
+      "menu_clicks": 3,
+      "hover_gestures": 0,
+      "ground_control_moves": 0,
+      "attack_inputs": 0,
+      "save_census_unchanged": true,
+      "checked_configs_unchanged": true,
+      "scoped_hkcu_restored": true,
+      "owned_exit_verified": true
+    }
+  ],
+  "cycle_started_iteration_ids": [
+    2666
+  ],
+  "final_interval_iteration_ids": [
+    2666
+  ],
+  "iteration_range": [
+    2666,
+    2666
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2666,
+      "iteration_id": "Iteration2666",
+      "cycle_id": "RE-C560",
+      "outcome": "failed",
+      "body_sha256": "28c35b82b44687fda3c7736c3feeadc8045bd9797ead6801704e06bc72bedf61",
+      "words": 211
+    }
+  ],
+  "canonical_report_words": 211,
+  "outcomes": {
+    "completed": 0,
+    "partial": 0,
+    "failed": 1,
+    "research-only": 0,
+    "interrupted": 0
+  },
+  "review_path": "reviews/review-RE-C560.md",
+  "assignment_path": "runs/c560-close/assignment.md",
+  "assignment_sha256": "0e78796267c61710236ca942b682479ee2a436250e73c64f3dbbbc2288cc1a4e",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C560/task-plan-r1.md",
+      "sha256": "3509e5a9735bf623c932ff9ae2bb29c6c6f37da9472086e44260e9cdaf5bb964"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C560/iteration-reports.md",
+      "sha256": "c3406b2094aea9521d3e2acadaecac03c23ca26b70df724500844ad3fe06551a"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C561",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "baseline_iteration": 2666,
+    "review_baseline": 2666,
+    "N": 1,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "planned_game_sessions": 0,
+    "game_launch_allowed": false,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "C560 consumed its one authorized start and session. The bounded assignment ends with one C560 report and C561 administrative pause; no successor RE, preparation, retry, relaunch or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C560/reporter-inputs.json",
+  "project_complete": false
+}
