@@ -1,40 +1,36 @@
-<!-- re-plan {"cycle_id":"RE-C539","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2655,"review_baseline":2655,"N":1,"latest_review":"reviews/review-RE-C538.md","execution_status":"paused","authorized_starts":0,"counted_iterations":0,"authorized_game_sessions":0,"game_launch_allowed":false,"planned_game_sessions":0,"next_iteration":null,"review_by_iteration":null,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":false} -->
-# RE-C539 r1/G3 — Paused administrative handoff
+<!-- re-plan {"cycle_id":"RE-C541","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2656,"review_baseline":2656,"N":1,"latest_review":"reviews/review-RE-C540.md","execution_status":"paused","operator_session_authorization_required":true,"authorized_starts":0,"counted_iterations":0,"authorized_game_sessions":0,"game_launch_allowed":false,"planned_game_sessions":0,"next_iteration":null,"review_by_iteration":null,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":false} -->
+# RE-C541 r1/G3 — Paused administrative handoff
 
-Both baselines 2655; schema-only N1. **Zero authorized or counted starts,
-zero sessions, no carry-over, substantive target, next iteration, review
-deadline or own reporter.** The schema's `active` value and the helper's
-computed next ID do not authorize a start.
+Both baselines 2656. N1 exists only for schema compatibility (hard max
+10). No authorized or counted starts, no planned or authorized game
+sessions, no carry-over, iteration range, review deadline or own
+reporter. Administrative activation and a computed `execute` or next
+ID do not authorize work.
 
 ## Outcome and acceptance
 
-Default independently verifies and binds the strategist execution, verifies
-`reviews/transitions/RE-C538-to-RE-C539.json`, aligns STATE at 2655 and
-activates this handoff. Dispatch exactly one C538 `re-results-reporter`
-with `reviews/archive/RE-C538/reporter-inputs.json` and a fresh parent-clock
-`recorded_utc` in the assignment. Verify the execution and unique complete
-C538 result, acknowledge it and stay paused. A failed gate stays pending;
-no duplicate, C537/C539 reporter or C536 redispatch.
+Preserve the C540 partial closure and pause. Default independently
+verifies and binds the strategist bridge execution and verifies
+`reviews/transitions/RE-C540-to-RE-C541.json`. Align the sole Current
+NEXT at 2656 and activate the administrative handoff only. Dispatch
+one verified C540 result using
+`reviews/archive/RE-C540/reporter-inputs.json` and a fresh parent-clock
+`recorded_utc`; verify the unique complete result, acknowledge it and
+stay paused. C539 has no own reporter.
 
-## Retained result and remaining limit
+## Retained result and boundaries
 
-C538 closed **blocked** at 1/1; iteration 2655 remains `partial`.
-Offline diary binding, classification, build and release controls passed
-as recorded. The sole unattended launch refused initial focus before
-input or capture. No load or keyboard response was observed. Saves and
-tracked settings files were unchanged; scoped HKCU equality was verified
-and no processes remained. See `reviews/review-RE-C538.md`.
+The sole C540 session confirmed the owned game already foreground and
+selected `slot1` in Load. The stale discovery geometry refused before
+confirmation; an offline re-verdict accepts selection only. J, live X
+and Space did not run. Saves and tracked settings were unchanged;
+scoped HKCU and owned exit verified. Re-sampling owned window metadata
+at the verdict boundary is a retained corrective direction, not work
+authorized by C541.
 
-The missing live prerequisite is a verified owned foreground window. The
-offline checks do not prove keyboard delivery; C536's prior load/diary HUD
-route and C530's manual Space observation do not fill that gap. No
-experiment, replacement or retry is scheduled.
-
-## Boundaries
-
-No iteration, game launch, attach, input, game/save or product writes,
-retry, relaunch or `/loop`. No new playable/admitted or PORT_ONLY behavior,
-native/port parity or measured optimization. G3/G4 stay PARTIAL;
-RL_24, P55 and Diary stay parked. Keep mode, STOP, owner and roles
-unchanged. No user action required; `UA-C023-ATTACH` remains optional.
+No successor RE, launch, relaunch, retry, input, debugger, harness or
+port change, or `/loop`. No new playable/admitted or PORT_ONLY
+behavior, native/port parity or measured optimization. G3/G4 stay
+PARTIAL; RL_24/P55/Diary stay parked. No user action now;
+`UA-C023-ATTACH` stays optional. Mode, STOP, owner and roles unchanged.
 `project_complete:false`.

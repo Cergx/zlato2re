@@ -1,3 +1,67 @@
+# 2026-12-03 — RE-C540 closed partial; RE-C541 paused administrative handoff
+
+C540 r1/G3 closed partial at 1/1; sole start and canonical partial
+report 2656, body SHA-256
+`3a6af88a3585d79291af55ace1115a211783ae342a0559da9731ec1e73aec0f3`.
+Final plan and reports archived verbatim.
+
+The sole unattended launch (DXWnd 16264, game 20644; 567.282 s idle
+and no physical intervention recorded) found HWND 1769790 already
+foreground, with identical before/after HWND/PID and zero activation
+attempts. The activation/wait arm was not exercised; the pinned 10 s
+configuration exceeds the planned 5 s cap. Offline qualifications and
+the exact-build record passed as recorded: 12/13 normalized HEAD
+matches, consumed `host_paths` equivalence, matching vendored `_stats`
+and pinned runtime, resources and references. The iteration records
+the 14-row desktop sampler, 3/3 driver controls and 22/22 committed tests.
+
+The two clicks opened Load and selected `slot1` on the second row.
+Both capture pads were `(0,0)`. Discovery `client_size` 1040×807
+disagreed with the measured client and rasters (1024×768), producing
+`raster_not_client_size` in the picker. Correcting geometry in the
+retained-frame verdict accepts selection (band 1, overlap 295,
+stationary MAD 0.0), not load completion. No confirmation click,
+independent scene admission, J, live X or Space. A later authorized
+task should re-sample owned window metadata at decision time without
+weakening identity, geometry or focus gates. Saves and tracked
+settings unchanged, scoped HKCU re-read matched its preimage,
+no cleanup errors or remaining owned processes.
+
+C541 r1/G3: both baselines 2656, schema-only N1, no starts, sessions,
+carry-over or own reporter. After verified activation acknowledge
+one C540 result and stay paused. C539 remains administrative without
+an own reporter. No successor RE, relaunch, retry or `/loop`. No new
+playable/admitted or PORT_ONLY behavior, native/port parity or measured
+optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+mode, STOP, owner and roles unchanged; `project_complete:false`.
+Review: `reviews/review-RE-C540.md`; evidence: `evidence/product-iteration-2656.json`.
+
+# 2026-12-03 — RE-C539 superseded before iteration; RE-C540 schema-only and paused
+
+C539 r1/G3 was administrative at both baselines 2655 and schema-only
+N1. Zero authorized or counted starts, sessions and canonical reports;
+no iteration range, carry-over or own reporter. Final plan and REPORTS
+archived verbatim. C538 reporting remains acknowledged (marker
+`2026-12-03T02:44:44Z`, bridge `20261203T024458Z-690bbd1c`); no
+redispatch. C538's first unmet prerequisite was foreground ownership,
+not demonstrated keyboard rejection. Review: `reviews/review-RE-C539.md`.
+
+C540 r1/G3 plans only iteration/review 2656, N1 under hard max 10, and
+one unattended disposable session; both baselines remain 2655.
+Administrative activation is not permission to start: explicit operator
+session authorization is required. Reuse the C538 gates and keyboard
+route. Log game and foreground HWND/PID before and after the standard
+activation; allow at most 5 seconds of post-attempt observation and
+save the final pairs and disposition. If focus is unconfirmed, end
+without input. After independent slot1 load confirmation, prove J
+from diary frames and key release, prove X closure, then check Space
+at most once without attack. Persist first refusal and verify saves,
+settings and teardown. After 2656, review and acknowledge one C540
+result, then pause; no retry, relaunch, carry-over or `/loop`.
+No new playable/admitted or PORT_ONLY behavior, native/port parity or
+measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+mode, STOP, owner and roles unchanged; `project_complete:false`.
+
 # 2026-12-03 — RE-C538 closed blocked; RE-C539 paused administrative handoff
 
 C538 r1/G3 closed `blocked` at 1/1. Sole start and review deadline

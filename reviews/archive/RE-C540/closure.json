@@ -1,0 +1,96 @@
+{
+  "cycle_id": "RE-C540",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "PARTIAL at 1/1 (sole canonical iteration 2656 partial). The already-foreground arm passed live without activation. The single session opened Load and selected slot1, then refused on stale discovery geometry before load confirmation. The corrected retained-frame verdict accepts selection only. No J, live X or Space. Saves and tracked settings unchanged, scoped HKCU re-read verified, no remaining owned processes or cleanup errors.",
+  "acceptance_met": false,
+  "blocker": "load_picker:raster_not_client_size:stale_discovery_geometry",
+  "baseline_iteration": 2655,
+  "review_baseline": 2655,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2656,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "sessions": [
+    {
+      "dxwnd_pid": 16264,
+      "game_pid": 20644,
+      "game_hwnd": 1769790,
+      "physical_idle_s_at_launch": 567.2824372000177,
+      "physical_intervention": false,
+      "status": "refused",
+      "foreground_confirmed": true,
+      "activation_attempts": 0,
+      "first_refusal": {
+        "stage": "load picker",
+        "reason": "raster_not_client_size",
+        "discovery_client_size": [1040, 807],
+        "capture_client_size": [1024, 768]
+      },
+      "result_path": "runs/iteration2656-c540/live/result.json",
+      "result_sha256": "2f5c79b26dd9f223996573548c5475a52ef41a686b3f50e06008feab5fc1f664"
+    }
+  ],
+  "cycle_started_iteration_ids": [2656],
+  "final_interval_iteration_ids": [2656],
+  "iteration_range": [2656, 2656],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2656,
+      "iteration_id": "Iteration2656",
+      "cycle_id": "RE-C540",
+      "outcome": "partial",
+      "body_sha256": "3a6af88a3585d79291af55ace1115a211783ae342a0559da9731ec1e73aec0f3"
+    }
+  ],
+  "outcomes": {"completed": 0, "partial": 1, "failed": 0, "research-only": 0, "interrupted": 0},
+  "review_path": "reviews/review-RE-C540.md",
+  "assignment_path": "runs/iteration2656-c540/review-assignment.md",
+  "assignment_sha256": "0cfe76650fff0c2b558f5c0b74652566dfc15d4b2a1873e374a9c8fe1ee861f3",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C540/task-plan-r1.md",
+      "sha256": "c1e3365b6f2b2fc695d61953432a6822b5ef9a44797f3b8f14d2e14ca3e907f8"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C540/iteration-reports.md",
+      "sha256": "7f7e0c1b132e66e0497a3d4df87ece85ec5d99b3d02add347068bf4923dd8e05"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C541",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "baseline_iteration": 2656,
+    "review_baseline": 2656,
+    "N": 1,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The sole authorized start and session were consumed. One C540 result, then stay paused. No retry, relaunch, carry-over, successor RE or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_inputs_path": "reviews/archive/RE-C540/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}

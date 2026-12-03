@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C540-to-RE-C541",
+  "closed_cycle": "RE-C540",
+  "next_cycle": "RE-C541",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2655,
+    "review_baseline": 2655,
+    "N": 1,
+    "started": [2656],
+    "reported": [2656],
+    "unfinished": [],
+    "unreported": [],
+    "report_outcome": "partial",
+    "report_body_sha256": "3a6af88a3585d79291af55ace1115a211783ae342a0559da9731ec1e73aec0f3",
+    "launches_consumed": 1
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C540",
+      "reason": "C540 sole start and sole launch consumed at stale-geometry false refusal; close with J check unexecuted, then pause via C541",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "assignment_path": "runs/iteration2656-c540/review-assignment.md",
+  "assignment_sha256": "0cfe76650fff0c2b558f5c0b74652566dfc15d4b2a1873e374a9c8fe1ee861f3",
+  "preimage_observed_utc": "2026-12-03T03:09:58.224205+00:00",
+  "stop_present": false,
+  "history_preimage_length": 2041684,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C540/task-plan-r1.md",
+    "reviews/archive/RE-C540/iteration-reports.md"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c1e3365b6f2b2fc695d61953432a6822b5ef9a44797f3b8f14d2e14ca3e907f8",
+    "AUTONOMOUS_RE_REPORTS.md": "7f7e0c1b132e66e0497a3d4df87ece85ec5d99b3d02add347068bf4923dd8e05",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "f5a9c65725b816eaf0016059446b9e5c1e6f8cc37901a1c061d5d80d9c4cca76",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "4f8f63cb2150bcccebefb1dee81042c3daa5dfa452d0518c515f830d5a6282e4",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "1c99d45aa07ab163b4e59eda650a83713f2f38112da4f43bddd5307ffc7f0307"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "408e2ec468468fd0f62755abfb97d83704ebf7a2926b8f5ff6629b05031d66a9",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "3b63cbc13eee25c482bdc26287a8c2f34fa96000e713867fdde085bc4bfc7ddd",
+    "reviews/workflow-status.json": "a37fb0defc2aae9a73401aba403251f62bdb779e50988078233ebf6d833c0f61",
+    "runs/opencode-control/owner.json": "b701c1e50d14ab011574a9111776e80efbd5ef7b62ab48471dd3f5a3a4a0dc5f",
+    "evidence/product-iteration-2656.json": "a9aaa08870c17c94ddf9c49771d9e3abfcf614d41362c43ad341b08ce8564c7a",
+    "reviews/transitions/RE-C539-to-RE-C540.json": "42636402e701f11d1a31814c82dec65685950239c6f47a697c90f327b60004ae",
+    "reviews/archive/RE-C539/closure.json": "4e7458c1bd1df0b95a1117669741b413eacc3961710e4bb0cc5ff417438a9561"
+  }
+}

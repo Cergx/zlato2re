@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2655 — C538 closed blocked; C539 paused handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2656 — C540 closed partial; C541 paused handoff
 
 **RE-C532 r1/G3 closed partial at 1/1 (2652).** One unattended
 disposable session: a direct click opened Load, then a monotone six-point
@@ -62,12 +62,30 @@ no remaining processes or cleanup errors. No new gameplay, admission,
 PORT_ONLY behavior, native/port parity or measured optimization.
 `reviews/review-RE-C538.md`; `evidence/product-iteration-2655.json`.
 
-**RE-C539 r1/G3 paused administrative handoff.** Both baselines 2655,
-schema-only N1, zero starts, sessions and carry-over; no own reporter.
-After verified activation, acknowledge one C538 report and stay paused.
-No C537 reporter, C536 redispatch, successor RE, relaunch, retry or
-`/loop`. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
-`project_complete:false`.
+**RE-C539 r1/G3 superseded before iteration.** Both baselines 2655,
+schema-only N1, zero starts, sessions and canonical reports; no
+iteration range, carry-over or own reporter. Plan and REPORTS archived
+verbatim. C538 reporting remains acknowledged; no redispatch.
+`reviews/review-RE-C539.md`.
+
+**RE-C540 r1/G3 closed partial at 1/1 (2656).** The sole
+unattended session confirmed the owned game was already foreground
+(zero activation attempts), opened Load and selected second-row
+`slot1`. Discovery geometry (1040×807) was stale against the measured
+1024×768 client, causing `raster_not_client_size`; the retained-frame
+re-verdict accepts selection only. No load confirmation, J, live X
+or Space. Save census and tracked settings unchanged, scoped HKCU
+verified against its preimage, owned teardown clean. No new playable
+or admitted behavior, PORT_ONLY behavior, native/port parity or
+measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`. `reviews/review-RE-C540.md`;
+`evidence/product-iteration-2656.json`.
+
+**RE-C541 r1/G3 paused administrative handoff.** Both baselines 2656,
+schema-only N1, hard max 10; zero starts, sessions, carry-over or own
+reporter. After activation acknowledge one verified C540 result, then
+stay paused. No successor RE, relaunch, retry or `/loop`. C539 remains
+zero-start administrative with no reporter.
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own
