@@ -1,3 +1,64 @@
+# 2026-12-02 — RE-C532 closed partial; RE-C533 paused administrative handoff
+
+C532 r1/G3 closed `partial` at 1/1: one durable start, one canonical
+report and one unattended disposable session, iteration/deadline 2652.
+Final plan and REPORTS archived byte-for-byte. A direct native click at
+client (770,235) opened Load. Six monotone moves and a click at (210,222)
+selected the second row, `slot1`, with a new green outline and preview.
+No confirmation click: slot1 was **not loaded**. The frame/sample offset
+(8,31) made the row means refuse. Offline reindex recovered the expected
+means but the old predicate admits the preselection too; the exact green
+outline changes [298,0] to [0,298]. Reindex alone is not a gate fix.
+
+Shared pointer and activity-guard code changed; 26 foreground-free
+controls passed. No HUD hover/click, camera check, native J or Space,
+actor click, attack, damage capture, debugger or save write. Guard/refusal
+and split scan-only release checks are offline only. A future moving
+actor click needs a fresh Client owner+0x418 hit of the unique living
+intended Client entity joined to the current Server actor, with the
+pointer settled in the current visible footprint and no move before
+mouse-down. Retained Kotar evidence supports this criterion, not new
+C532 acceptance. Slot1 base/work/backup and save census unchanged.
+Later process census empty; HKCU restoration skipped on the immediate
+lingering PID, preimage not retained, restoration unverified.
+
+C533 r1/G3 is paused administrative at both baselines 2652, schema-only
+N1, no starts, sessions, carry-over or own reporter. After verified
+activation, acknowledge the sole C532 report and stay paused. No C531
+report, C530 redispatch, relaunch, retry or `/loop`. No new playable or
+admitted behavior, PORT_ONLY behavior, native/port parity or measured
+optimization. G3/G4 remain PARTIAL; RL_24, P55 and Diary stay parked.
+`project_complete:false`. Review: `reviews/review-RE-C532.md`.
+
+# 2026-12-02 — RE-C531 superseded before iteration; RE-C532 bounded unattended native input
+
+C531 r1/G3 remained administrative at both baselines 2651, schema-only N1.
+Zero starts, sessions and canonical reports, no iteration range, carry-over
+or own reporter. Final plan and REPORTS archived verbatim. C530 reporting
+is acknowledged; no redispatch. `reviews/review-RE-C531.md`.
+
+C532 r1/G3 is separately authorized by `runs/c531-c532/assignment.md`:
+both baselines 2651, N1, only iteration and review deadline 2652, at most
+one unattended disposable session and no carry-over. Retain the foreground
+and operator-activity gates. Fix ordinary hover and single click without a
+corner reset or overshoot. First attempt direct hover on a harmless HUD
+button; record actual cursor, visible reaction and stationary camera. Use
+one bounded safe sweep from the current cursor only if needed, then prove
+one harmless single click. Test only a timed split scan-only key method
+(not the C520 same-batch scan pair or the C528 hybrid). Prove an actual
+configured harmless panel action and release before separately observing
+one Space. Record a fresh pre-click actor-identity criterion; no actor
+clicks or attacks. C530's manual Space remains a comparator, not evidence
+of automated delivery. No damage capture, retry, `/loop`, port change or
+measured optimization.
+
+Verify unchanged save sources and owned cleanup. Close C532 by the actual
+result, activate paused administrative C533 with zero starts, sessions,
+carry-over and no own reporter, verify and acknowledge one genuine C532
+result, then stay paused. Mode, STOP, owner, roles and parked work stay
+unchanged; no new playable/admitted or PORT_ONLY behavior or native/port
+parity. G3/G4 remain PARTIAL; `project_complete:false`.
+
 # 2026-12-02 — RE-C530 closed partial; RE-C531 paused administrative handoff
 
 C530 r1/G3 closed `partial` at 1/1, sole iteration/deadline 2651.

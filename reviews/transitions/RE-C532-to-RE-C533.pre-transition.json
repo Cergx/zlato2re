@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C532-to-RE-C533",
+  "closed_cycle": "RE-C532",
+  "next_cycle": "RE-C533",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2651,
+    "review_baseline": 2651,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "consumed_game_sessions": 1,
+    "started": [2652],
+    "reported": [2652],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "cycle_id": "RE-C532",
+    "agent_id": null,
+    "reporting": null
+  },
+  "authorization_path": "runs/iteration2652-c532/review-assignment.md",
+  "authorization_sha256": "3c7ec9413e879b607532df82f67d7eecd0112a646268a01b887d0666f11087f4",
+  "preimage_observed_utc": "2026-12-02T23:40:28.219338+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C532/task-plan-r1.md",
+    "reviews/archive/RE-C532/iteration-reports.md"
+  ],
+  "history_preimage_length": 2025535,
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "8c3615ed6c879ff6249a3ef81a0d3f4bbd5bc6c21e793bb1a31c6ece0b211b33",
+    "AUTONOMOUS_RE_REPORTS.md": "1eb2d3bde64dedb2e75b54a8fe147d01a000a3e6d3d10575b6ca1dbc5b63d0c2",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "cdfb1c17e473bcb53c31931e0cf0a623f77b4d82a37f14784cf6c516d391c6fa",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "71022928ee8f72919d72cabbc09582e11baea5592e3be1c76a5de9ea53c6a26a",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "d3225e0bafe91ede20722e1817c6363a420fb362b073f3ded7ed0d13324b41cb"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "4f0752fc494dc6088b80cfad24677201a2fd3b859dd2c85d6f6fe9cbd60fdba1",
+    "reviews/workflow-status.json": "0c21ed0ae2e774e27a8d0e8203a2f1bcacfd383a5462494ed900d4f471985d29",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "9dcbdd6ac643487b2809b5237cbe95258e62bb8f01ff550cf15b9f88d3afafcc",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "evidence/product-iteration-2652.json": "6bcf88d084b98b63e4b694efe16f746f88f2b739238868dd12fc239ae8d28016"
+  }
+}

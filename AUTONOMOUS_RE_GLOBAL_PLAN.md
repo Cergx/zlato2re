@@ -1,4 +1,23 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2651 — C530 closed partial; C531 paused handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2652 — C532 closed partial; C533 paused
+
+**RE-C532 r1/G3 closed partial at 1/1 (2652).** One unattended
+disposable session: a direct click opened Load, then a monotone six-point
+move and single click selected slot1. The green border and changed preview
+confirm selection, not loading. Misaligned capture boxes caused a false
+refusal; reindexing did not make the old mean gate discriminate, unlike
+the offline outline comparison. No load confirmation, HUD/camera test,
+native J/Space, actor click, attack or damage capture. Shared input/guard
+changes and offline controls did not add gameplay, admission, PORT_ONLY
+behavior, native/port parity or measured optimization. Saves unchanged,
+later process inventory empty, HKCU restoration unverified.
+`reviews/review-RE-C532.md`; `evidence/product-iteration-2652.json`.
+
+**RE-C533 r1/G3 paused administrative handoff.** Both baselines 2652;
+schema-only N1, zero starts, sessions, carry-over or own reporter. Verify
+and activate the handoff, acknowledge one C532 result and stay paused
+without relaunch, retry or `/loop`. C531 has no reporter; C530 was already
+acknowledged. G3/G4 stay PARTIAL; RL_24, P55 and Diary stay parked.
+`project_complete:false`.
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own
@@ -90,11 +109,11 @@ optimization. G3/G4 stay PARTIAL; RL_24, P55 and Diary stay parked;
 `project_complete:false`. `reviews/review-RE-C530.md`;
 `evidence/product-iteration-2651.json`.
 
-**RE-C531 r1/G3 paused administrative handoff.** Both baselines 2651,
-schema-only N1, zero starts and sessions, no carry-over or own reporter.
-After activation, acknowledge one C530 result and stay paused. Before
-any future strike work, establish hostiles in contact or a proven
-friendly-fire retaliation route. No relaunch, retry or `/loop`.
+**RE-C531 r1/G3 superseded before iteration.** Both baselines 2651,
+schema-only N1, zero starts, sessions and canonical reports, no iteration
+range, carry-over or own reporter. Its final plan and REPORTS are archived
+verbatim. C530 reporting is acknowledged; no redispatch.
+Review: `reviews/review-RE-C531.md`.
 
 **RE-C514 r1/G3 closed completed at 1/1 (2643), on the planned
 retained-data fallback.** C502/C510 sampled only the empty resource-row

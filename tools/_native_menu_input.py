@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automation.disposable import ROOT, WORK, reset
 from automation.goldenctl import _api, process_rows
 from automation.lifecycle import focus, norm, parent_map, stable_game_windows, terminate_owned
+from automation.native_pointer import NativePointer
 from automation.render_capture import (_INPUT, _is_child, _key_event, _profile_mapping,
                                        _reg_snapshot, _restore_registry, _validate_client)
 
@@ -167,15 +168,15 @@ def _send(name, count=1):
     return {"key": name, "vk": f"0x{vk:02X}", "events": sent, "count": count}
 
 def _click(hwnd, x=None, y=None):
-    """Use the verified move-and-hold mouse sequence for an ordinary click."""
+    """Place the cursor directly and send one held click."""
     return _move_and_click(hwnd, x, y)
 
 
 def _startup_click(hwnd, state, started):
     click_started_at = time.monotonic()
-    sent = _move_and_click(hwnd, *state["client_point"], hold=0.35, steps=6)
-    if (sent["move_events"], sent["down_events"], sent["up_events"]) != (6, 1, 1):
-        raise RuntimeError(f"incomplete startup mouse click event sequence: {sent}")
+    sent = _move_and_click(hwnd, *state["client_point"])
+    if (sent["down_events"], sent["up_events"]) != (1, 1):
+        raise RuntimeError(f"incomplete startup mouse click: {sent}")
     elapsed = time.perf_counter() - started
     times = state["times"]
     times.append(elapsed)
@@ -211,9 +212,9 @@ def _wait_startup_clicks(hwnd, state, started, duration):
 
 
 
-def _move_and_click(hwnd, x, y, hold=0.35, steps=6):
-    """Move the cursor to a target and click; a bare click may be swallowed entirely."""
-    from automation.render_capture import _MOUSEINPUT
+def _move_and_click(hwnd, x, y, hold=0.35, steps=1):
+    """Place from the actual cursor position, then send one held click."""
+    return NativePointer(hwnd).click((x or 0, y or 0), hold=hold, steps=steps)
 
     user32 = C.WinDLL("user32", use_last_error=True)
     user32.SendInput.argtypes = [W.UINT, C.c_void_p, C.c_int]
@@ -222,17 +223,7 @@ def _move_and_click(hwnd, x, y, hold=0.35, steps=6):
     user32.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]
     user32.ClientToScreen.restype = W.BOOL
     if user32.GetForegroundWindow() != hwnd:
-        raise RuntimeError("refusing input: target window is not foreground")
     origin = W.POINT(0, 0)
-    user32.ClientToScreen(hwnd, C.byref(origin))
-    start = W.POINT(origin.x + 8, origin.y + 8)
-    end = W.POINT(origin.x + (x or 0), origin.y + (y or 0))
-
-    def move(dx, dy):
-        item = _INPUT()
-        item.type = 0
-        item.mi = _MOUSEINPUT(dx, dy, 0, 0x0001, 0, 0)
-        return item
 
     def button(down):
         item = _INPUT()
@@ -240,22 +231,6 @@ def _move_and_click(hwnd, x, y, hold=0.35, steps=6):
         item.mi = _MOUSEINPUT(0, 0, 0, 0x0002 if down else 0x0004, 0, 0)
         return item
 
-    user32.SetCursorPos(start.x, start.y)
-    time.sleep(0.2)
-    moved = 0
-    for index in range(1, steps + 1):
-        dx = (end.x - start.x) // steps
-        dy = (end.y - start.y) // steps
-        moved += user32.SendInput(1, C.pointer(move(dx, dy)), C.sizeof(_INPUT))
-        time.sleep(0.08)
-    user32.SetCursorPos(end.x, end.y)
-    time.sleep(0.25)
-    pressed = user32.SendInput(1, C.pointer(button(True)), C.sizeof(_INPUT))
-    time.sleep(hold)
-    released = user32.SendInput(1, C.pointer(button(False)), C.sizeof(_INPUT))
-    return {"key": "CLICK", "screen_point": [end.x, end.y],
-            "client_point": [x or 0, y or 0], "move_events": moved,
-            "down_events": pressed, "up_events": released, "hold_s": hold, "count": 1}
 
 def _double_click(hwnd, x, y, steps=6):
     """Move to a client point, then send two left clicks inside Windows' double-click time."""
@@ -319,24 +294,8 @@ def _double_click(hwnd, x, y, steps=6):
 
 
 def _hover(hwnd, x, y, seconds=8.0):
-    """Move the cursor over a client-relative point without pressing a button."""
-    user32 = C.WinDLL("user32", use_last_error=True)
-    user32.GetForegroundWindow.restype = W.HWND
-    user32.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]
-    user32.ClientToScreen.restype = W.BOOL
-    user32.SetCursorPos.argtypes = [C.c_int, C.c_int]
-    user32.SetCursorPos.restype = W.BOOL
-    if user32.GetForegroundWindow() != hwnd:
-        raise RuntimeError("refusing hover: target window is not foreground")
-    origin = W.POINT(0, 0)
-    if not user32.ClientToScreen(hwnd, C.byref(origin)):
-        raise C.WinError(C.get_last_error())
-    screen = (origin.x + x, origin.y + y)
-    if not user32.SetCursorPos(*screen):
-        raise C.WinError(C.get_last_error())
-    time.sleep(seconds)
-    return {"key": "HOVER", "screen_point": list(screen), "client_point": [x, y],
-            "duration_s": seconds}
+    """Place directly on a client point and verify that the cursor stays there."""
+    return NativePointer(hwnd).hover((x, y), seconds=seconds)
 
 
 def _npc_head(image, center=None, radius=90, exclude_left=80):
@@ -776,8 +735,7 @@ def main():
                 "start_condition": f"content_ratio>{threshold}",
                 "content_ready_monotonic_s": round(content_ready_elapsed_s, 3),
                 "interval_target_s": 0.25,
-                "input_method": "6 MOUSEEVENTF_MOVE events, LEFTDOWN, 0.35 s hold, LEFTUP",
-                "move_events_per_click": 6,
+                "input_method": "direct placement if needed, LEFTDOWN, 0.35 s hold, LEFTUP",
                 "left_down_events_per_click": 1,
                 "left_up_events_per_click": 1,
                 "hold_s_per_click": 0.35,

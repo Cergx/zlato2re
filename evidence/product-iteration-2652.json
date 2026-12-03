@@ -1,0 +1,67 @@
+{
+  "iteration": 2652,
+  "cycle_id": "RE-C532",
+  "revision": 1,
+  "outcome": "partial",
+  "recorded_utc": "2026-12-02T23:37:47Z",
+  "state_integrity": {"recorded_at_iteration": 2652},
+  "derived_from": [
+    "runs/iteration2652-c532/live/result.json",
+    "runs/iteration2652-c532/load-alignment.json",
+    "runs/iteration2652-c532/post-stop.json",
+    "evidence/product-iteration-874.json",
+    "evidence/product-iteration-951.json",
+    "evidence/product-iteration-1190.json",
+    "evidence/product-iteration-2650.json",
+    "evidence/product-iteration-2651.json"
+  ],
+  "artifacts": {
+    "automation/native_pointer.py": "95bdd9e4953252062fad4241e078a8b90bc1e96f81379b1d0b23029f13f8e3b2",
+    "automation/operator_activity.py": "abdadd8795351f3e3fe129b060348c6c83046c9a667bb19f2cd190b20470c50f",
+    "tools/_native_menu_input.py": "7458227322ecfc434f619e398545a5b2beae9d5366ecb2b8f99fa11d9bcc132f",
+    "runs/iteration2652-c532/drive.py": "44f74668f3e639a97f0a4a1345670f898cfe2dd048cb365aa02f7dc25ae95f57",
+    "runs/iteration2652-c532/diagnose_load.py": "6b1a67ed19f70039bb742d36223e11434aef8c8422bbc728a44cd9ba1958c645",
+    "runs/iteration2652-c532/test_drive.py": "3a3e81b80a6844b3df6e9efde0c7e54a54708d624283b2f44ade54352c0011fd",
+    "runs/iteration2652-c532/load-alignment.json": "52263d651942af80a1d9fc039330dfaa9c42ce8c33ecd86dbf0ecf765adcdf51",
+    "runs/iteration2652-c532/post-stop.json": "e570c4f58e4ca4d144b30125fc134320a7a677c0687eed4e97be314269325088",
+    "runs/iteration2652-c532/preflight.log": "27a73bfd49b2a561f0791a40140ed4fa10849f54a057b4ef4bf1c909f3d9857d",
+    "runs/iteration2652-c532/session.log": "9312f121e3521f7150e88582bbfd38f6ca57e744faf89ed71abd0b6e886befa1",
+    "runs/iteration2652-c532/live/result.json": "fbb8abfb968bd164e0b5e7af047d419ffbd694346db82a7c0ae2b9fe51638cf4",
+    "runs/iteration2652-c532/live/00-menu.png": "63447e2f16a18d03d203a02b39c4d6f89f88ad3b7c85e67544d227f09f573da9",
+    "runs/iteration2652-c532/live/01-picker.png": "d7ac45dc5ffd4659ee3e0be2f1a2d814bc68b07d525d8652a641747bd8968589",
+    "runs/iteration2652-c532/live/02-picker-selected.png": "ab050f4ebf91b59f58209d5d4b50b81d9575773e8088eaa479aa7e60573bc3ff"
+  },
+  "native_input": {
+    "launches": 1,
+    "physical_idle_seconds_at_launch": 780.9694469000096,
+    "physical_intervention": false,
+    "menu_direct": {"client": [770, 235], "screen": [778, 266], "motion_packets": 1, "left_down_up": [1, 1], "visible_effect": "opened load picker"},
+    "slot1_sweep": {"client_start": [770, 235], "client_end": [210, 222], "screen_end": [218, 253], "motion_packets": 6, "left_down_up": [1, 1], "visible_effect": "moved green highlight and preview to second row, Случайная встреча"},
+    "first_refusal": {"stage": "load picker", "as_run_gray_rows": [108.78297435897436, 107.60194871794872], "box_offset": [8, 31], "reindexed_gray_rows": [131.3568717948718, 142.63107692307693], "old_reindexed_mean_admits_preselection_too": true, "outline_pixels_before": [298, 0], "outline_pixels_after": [0, 298]},
+    "load_confirmation_clicks": 0,
+    "hud_hover": "not reached",
+    "camera_scroll_check": "not reached",
+    "keyboard_native_presses": 0,
+    "keyboard_selected_method": "timed split SendInput scan-only wVk=0; DIK_J (0x24) bound to vk_diary_show, Space to vk_skip_turn; actual packet flags and release on a gate fault were tested offline, not delivery",
+    "space": "withheld",
+    "actor_clicks": 0,
+    "attacks": 0,
+    "damage_capture": false
+  },
+  "moving_actor_gate": {
+    "criterion": "In the same foreground scene, require actual cursor coordinates and current visible footprint, then immediately before mouse-down read Client owner+0x418; it must point to the unique living intended Client entity, joined by its current ID/name/position to the Server key. Refuse on null, another actor, camera change, or stale data; no movement between that last read and click.",
+    "limits": "Retained Kotar settled-click evidence, not newly exercised in C532. A prior hover/point or matching numeric actor key alone is insufficient."
+  },
+  "verification": {"foreground_free_controls_passed": 26, "load_frame_replay": "PASS; positive and negative picker states", "same_cycle_native_hud_and_key_acceptance": false},
+  "cleanup": {
+    "slot1_sha256_base_work_backup": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "save_census_unchanged": true,
+    "initial_cleanup_inventory": "owned game PID 20760 in exit with unreadable executable path after termination",
+    "later_inventory": [],
+    "hkcu_restoration_verified": false,
+    "hkcu_limitation": "No restore was attempted because the immediate inventory still showed the game PID; the in-memory preimage was not persisted. No guess or write after exit."
+  },
+  "product_gameplay_changed": false,
+  "retry": false,
+  "loop_resumed": false
+}

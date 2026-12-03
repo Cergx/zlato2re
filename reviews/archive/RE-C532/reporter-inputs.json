@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C532",
+  "transition_receipt": "reviews/transitions/RE-C532-to-RE-C533.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist execution, verifies this transition, aligns STATE at 2652 and activates C533. Dispatch exactly one C532 reporter with a fresh parent-clock recorded_utc in its assignment; verify and acknowledge it, then stay paused. No C531/C533 reporter or C530 redispatch.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {"path": "reviews/archive/RE-C532/closure.json", "sha256": "7c57859d970addad44ebb4515e9ec191d21bfc0d3efe49ba635efe9b9af8fb8b"},
+    {"path": "reviews/review-RE-C532.md", "sha256": "2b547a547405e6860c23b46d07b8c89fa818a8b6c161e7b962158038af9812cc"},
+    {"path": "reviews/archive/RE-C532/task-plan-r1.md", "sha256": "8c3615ed6c879ff6249a3ef81a0d3f4bbd5bc6c21e793bb1a31c6ece0b211b33"},
+    {"path": "reviews/archive/RE-C532/iteration-reports.md", "sha256": "1eb2d3bde64dedb2e75b54a8fe147d01a000a3e6d3d10575b6ca1dbc5b63d0c2"},
+    {"path": "evidence/product-iteration-2652.json", "sha256": "6bcf88d084b98b63e4b694efe16f746f88f2b739238868dd12fc239ae8d28016"},
+    {"path": "runs/iteration2652-c532/live/result.json", "sha256": "fbb8abfb968bd164e0b5e7af047d419ffbd694346db82a7c0ae2b9fe51638cf4"},
+    {"path": "runs/iteration2652-c532/load-alignment.json", "sha256": "52263d651942af80a1d9fc039330dfaa9c42ce8c33ecd86dbf0ecf765adcdf51"},
+    {"path": "runs/iteration2652-c532/preflight.log", "sha256": "27a73bfd49b2a561f0791a40140ed4fa10849f54a057b4ef4bf1c909f3d9857d"},
+    {"path": "runs/iteration2652-c532/post-stop.json", "sha256": "e570c4f58e4ca4d144b30125fc134320a7a677c0687eed4e97be314269325088"}
+  ],
+  "required_report_content": [
+    "RE-C532 r1/G3 closed partial at 1/1, sole iteration/deadline 2652 and sole unattended disposable session consumed. Goal: safe ordinary HUD hover/click without camera movement, then a confirmed harmless panel key and a separate Space observation. Link reviews/review-RE-C532.md.",
+    "In the native menu a direct click at client (770,235) opened Load. Six monotone moves and one click at (210,222) selected the second row, slot1, confirmed by its green outline and changed preview. No confirmation click: slot1 was not loaded.",
+    "The picker falsely refused because its frame was shifted 8 px left and 31 px up relative to the sampling boxes (means 108.78/107.60). Offline reindex recovered 131.36/142.63, but the old mean gate also passes preselection; only the separate outline comparison distinguished the retained frames ([298,0] to [0,298]). This is not a live gate fix. A future route needs aligned sampling, rejection of preselection and independent load/scene confirmation.",
+    "Shared pointer and hook-layout corrections are harness work. The 26 foreground-free controls, including split scan-only release and refusal, do not prove native key delivery. No HUD hover/click, camera check, J or Space press, actor click, attack, damage capture, debugger or save write. C530's manual Space is a comparator, not evidence of unattended delivery.",
+    "Future moving-actor criterion only: settled cursor in the current visible footprint, fresh Client owner+0x418 hit of the unique living intended entity joined to the current Server actor, then no pointer movement before mouse-down. Reacquire or refuse on stale, changed or ambiguous identity. Retained evidence supports this criterion; C532 did not exercise it.",
+    "Save census and slot1 base/work/backup hashes unchanged; the immediate inventory still showed an exiting PID, the later inventory was empty. HKCU restoration was skipped and remains unverified; the preimage was not retained. No new gameplay, admission, PORT_ONLY behavior, native/port parity or measured optimization.",
+    "After the sole C532 report, C533 stays paused at both baselines 2652, schema-only N1, zero starts, sessions, carry-over or own reporter. No relaunch, retry or /loop. C531 has no reporter; C530 was already acknowledged."
+  ]
+}
