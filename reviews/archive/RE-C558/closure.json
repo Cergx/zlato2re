@@ -1,0 +1,99 @@
+{
+  "cycle_id": "RE-C558",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "background_only": true,
+  "outcome": "The background investigation completed its evidence-chain and missing-input branch without a game session. Retained originals confirm Zemfira identity and the cursor-key mechanism; two samples support a ground-point hypothesis but do not validate native projection. No shipped mouse-free select or attack execution found in the recovered vk_*/INI corpus. No product change.",
+  "iteration_outcome": "completed",
+  "acceptance_met": true,
+  "acceptance_scope": "Bounded background investigation including the documented-missing-input branch, not native projection/pick or gameplay acceptance.",
+  "native_pick_verdict": "partial",
+  "native_projection_verified": false,
+  "blocker": "No synchronized slot1 actor position/grid, camera, Client viewport origin and sprite frame; the raw anchor was not hover-tested, and the same-scene predicted-point/clear-ground comparison is deferred.",
+  "baseline_iteration": 2664,
+  "review_baseline": 2664,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2665,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 0,
+  "consumed_game_sessions": 0,
+  "sessions": [],
+  "cycle_started_iteration_ids": [
+    2665
+  ],
+  "final_interval_iteration_ids": [
+    2665
+  ],
+  "iteration_range": [
+    2665,
+    2665
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2665,
+      "iteration_id": "Iteration2665",
+      "cycle_id": "RE-C558",
+      "outcome": "completed",
+      "body_sha256": "4fc5d05f1646cd5e514bd98bf21a5d451722f5c08903c638709808d002527116"
+    }
+  ],
+  "canonical_report_words": 255,
+  "outcomes": {
+    "completed": 1,
+    "partial": 0,
+    "failed": 0,
+    "research-only": 0,
+    "interrupted": 0
+  },
+  "review_path": "reviews/review-RE-C558.md",
+  "assignment_path": "runs/c558-close/assignment.md",
+  "assignment_sha256": "2ee190d89fbc51904a5f0697f1861038a1465de51feae1d76ae9bb3a1b901cd6",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C558/task-plan-r1.md",
+      "sha256": "8ddc3bc037864c7205e3b9dde1893717e5223f51cd5f0dce2b34df2ea74af39e"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C558/iteration-reports.md",
+      "sha256": "e8df8c9bdb4f9145cb13ef06fc8a403d5a3aa520d58d770ab9683c24536f37ce"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C559",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2665,
+    "review_baseline": 2665,
+    "N": 1,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "C558 used its only authorized background start and no game session. Settle one C558 report and stay paused as assigned. C559 is accounting-only; no successor RE, preparation, retry, relaunch or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C558/reporter-inputs.json",
+  "project_complete": false
+}

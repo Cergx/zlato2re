@@ -1,11 +1,29 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2664 — C556 partial; C557 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2665 — C558 completed; C559 administrative pause
 
-**RE-C557 r1/G3 — paused administrative handoff.** Both baselines 2664,
-schema-only N1, zero authorized starts or sessions, no carry-over or
-own reporter. Activate for accounting, verify and acknowledge one
-C556 result, then stay paused. No successor RE or preparation, retry,
-relaunch or `/loop`; mode, STOP, ownership and roles unchanged.
-`AUTONOMOUS_RE_TASK_PLAN.md`.
+**RE-C559 r1/G3 — paused administrative handoff.** Both baselines
+2665, schema-only N1. Verify and acknowledge one C558 result, then stay
+paused. Zero starts, sessions, carry-over or own reporter. No successor
+RE or preparation, retry, relaunch or `/loop`. `AUTONOMOUS_RE_TASK_PLAN.md`.
+
+**RE-C558 r1/G3 closed completed at 1/1 (2665).** Bounded background
+investigation only, zero game sessions. Retained originals join Zemfira
+Client ID2 to Server key2 and confirm the native hover-key read. Position
+units/freshness and actor-to-client projection remain unverified. Two
+retained samples are consistent with a ground-point anchor, not matched
+projection proof. The 1056 miss estimate used a post-click frame after
+actor motion, not the fresh passing hover gate. Missing: synchronized
+position, camera, Client viewport origin and frame; the no-click
+point/clear-ground comparison is deferred. No shipped mouse-free
+select/attack execution in the recovered `vk_*`/INI corpus. No new
+playable/admitted or PORT_ONLY behavior, native/port parity or measured
+optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`. `reviews/review-RE-C558.md`;
+`evidence/product-iteration-2665.json`.
+
+**RE-C557 r1/G3 superseded before iteration.** Both baselines 2664,
+schema-only N1, zero starts, sessions or reports, no iteration range,
+carry-over or own reporter. Plan and REPORTS archived verbatim; C556
+report acknowledged, no redispatch. `reviews/review-RE-C557.md`.
 
 **RE-C556 r1/G3 closed partial at 1/1 (2664).** The playfield search
 resolved both retained placements offline; the branch replay and

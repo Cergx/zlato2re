@@ -1,0 +1,48 @@
+{
+  "iteration": 2665,
+  "cycle_id": "RE-C558",
+  "revision": 1,
+  "outcome": "completed",
+  "observed_utc": "2026-12-03T21:22:55.862871+00:00",
+  "loop_resumed": false,
+  "relaunch": false,
+  "game_launched": false,
+  "product_gameplay_changed": false,
+  "derived_from": ["evidence/product-iteration-853.json", "evidence/product-iteration-1167.json", "evidence/product-iteration-896.json", "evidence/product-iteration-901.json", "evidence/product-iteration-1056.json", "evidence/product-iteration-1058.json", "evidence/product-iteration-1166.json", "evidence/client-command-registry-20261003.json", "evidence/native-control-matrix.json", "evidence/native-client-mask-caller-coordinate-arithmetic-20260914.json", "evidence/native-client-mask-geometry-20260914.json", "runs/iteration1056-zemfira-native-clientpoint/route-observation.json", "runs/iteration1056-zemfira-native-replyrow2/route-observation.json", "runs/iteration897-rl5-target-scan/prepared-observer.py"],
+  "state_integrity": {"recorded_at_iteration": 2665},
+  "shortest_path_slot1_zemfira_to_hover_point": {
+    "link1_identity": {
+      "verdict": "CONFIRMED in the original over many sessions",
+      "client": "owner=u32(DAT_12110F28); enumerate slots(owner,+0x3D8,+0x3E0,+0x3DC); keep vtable==CLIENT_TYPE2_VTABLE and flags&0x3E==0x02; entity_id at +0x04; CP1251 name at +0x44. Slot1 holds exactly one ID2 named Zemfira (896; 901 click [575,348] hit ID2 and opened her dialogue; resource L0.P1044_Zemfira in 902).",
+      "server": "world=u32(DAT_14088DC4); enumerate slots(world,+0x2564,+0x256C,+0x2568); key at +0x04; exactly one key2; LIFE at +0x14fc is 44 for Zemfira (901) and 99 for Ilon/key3 (896). Current slot1 samples (key2/life44, key3/life99) match by join; names were not re-read in 2662-2664."
+    },
+    "link2_current_position": {
+      "verdict": "READS confirmed; SEMANTICS partly assumed",
+      "confirmed": "Entity +0x18/+0x1C hold the values the type2 loader copies from record dwords 5/6 (853, static+runtime cross-check); the loader derives grid fields /12 and /9. Entity +0x3C0 equals the authored world grid (1166/1167: [238,266] for P388; 1168: [140,135]). Both 1056 slot1 samples read +0x18 fresh in-session.",
+      "assumed": "That +0x18 is pixel units usable directly in the screen formula, and that it is fresh every frame. The +0x18-to-+0x3C0 relation was never co-recorded in slot1 ([906,625]/12/9 is not integral, so +0x18 is not a 12/9-scaled grid)."
+    },
+    "link3_camera_viewport": {
+      "verdict": "STATIC shape confirmed; LIVE values half-missing",
+      "confirmed_static": "Cell caller 0x1202CDEF computes x_screen=24*x+[0x95BC]-[0x9590], y_screen=18*y+[0x95C0]-[0x9594]; renderers (0x1202E1FC, 0x1202C6F0, 0x1202C424) use screen=+0x95BC/+0x95C0 minus +0x9590/+0x9594 plus an entity/resource offset; 0x1202F3C0 inverts screen to 24/18 cells. Camera origin +0x9590/+0x9594 is readable at 0x12111360+0x9590 and was identical ([176,294]) in both 1056 slot1 sessions.",
+      "assumed": "The probe formula anchor=pos-cam[0..1] drops the +0x95BC/+0x95C0 viewport-origin term (never sampled live) and the entity sprite offset; camera_view[2..3]=[44,73] semantics are unknown. No port formula was transferred; the port has no native projection consumer (853 boundary)."
+    },
+    "link4_key_under_cursor": {
+      "verdict": "CONFIRMED mechanism; hit does not imply click success",
+      "confirmed": "FUN_120c86b8 stores the hit-test result at owner+0x418; cursor-only hover plus read-only u32(owner+0x418) joined by pointer equality to the occupied Client record and numeric ID to the Server key is the proven gate (896 ID1/key1 at (706,412); 901 ID2/key2; 1056 ID2 at (730,296); 1167 lattice with per-ID hit counts).",
+      "limit": "Replyrow2 passed the fresh unique ID2/key2 gate at (598,414) and sent the click, yet no dialogue opened; the actor stood still through gate-06 and had moved ~155px up by the post-click frame. So hover-hit is necessary but not sufficient for click-to-dialogue; the click's own preconditions are unproven."
+    }
+  },
+  "projection_check_on_saved_data": {
+    "samples": 2,
+    "success_session": "camera [176,294], pos [906,625] -> anchor (730,331); gate-06 blouse bbox x722-741 y269-297 (n=122); hit ID2 at refined (730,296); anchor sits 34px below the blouse bottom, X within 6px of blouse median.",
+    "miss_session": "camera [176,294], pos [774,741] -> anchor (598,447); gate-06 blouse bbox x592-605 y388-415 (n=96); anchor sits 32px below the blouse bottom, X within 1px of blouse median; gate passed at (598,414), click sent, no dialogue; post-click frame shows her at y233-259.",
+    "conclusion": "Both samples are consistent with +0x18 being the actor GROUND point and the viewport term being constant (plausibly zero) across the two loads. This is consistency on n=2, not verification: pos/camera/frame were not same-instant, +0x95BC was never read, and the raw anchor was never hover-sampled (both hits used color-refined points).",
+    "correction": "The 1056 '170px miss' was measured on the post-click frame after the actor moved; at gate time the click point sat on her blouse and the hover gate passed. The miss session exonerates the projection and indicts click timing/motion instead."
+  },
+  "first_missing_value": "One same-instant tuple in a settled slot1 scene: entity +0x18/+0x1C, entity +0x3C0 grid, camera +0x9590/+0x9594, viewport origin +0x95BC/+0x95C0, and the sprite bbox from the frame captured at that instant. The single most load-bearing element is the viewport origin: it decides whether anchor=pos-cam is exact or off by a constant, and with the grid it fixes +0x18 units and the sprite anchor pixel.",
+  "one_deferred_live_control": "After slot1 load with zero input and a settled frame: one read-only snapshot (entity pointer, +0x18, +0x3C0, camera, viewport), compute point=pos-cam plus the measured viewport term, cursor-only hover with no click, read owner+0x418 and require the unique ID2 pointer, capture the same-instant frame and record the sprite bbox. Pass = hit ID2 with the bbox at the predicted ground offset; any failure names which term moved. No color search, no screen scan, no handler calls. NOT run in this cycle (zero sessions authorized).",
+  "no_mouse_select_or_attack": {
+    "verdict": "No staff way exists in the recovered vocabulary",
+    "evidence": "The vk_* namespace (client-command-registry) and the STATIC_PROVEN ini control matrix list weapon/attack-type toggles, aimed-hits mode toggle, reload, arrows, dialogue digit hotkeys and UI toggles, but no target select/next/previous or attack-execute action. Target acquisition in every proven native session goes through the mouse click sink (0x120C9A62) and the owner+0x418 hit path. Digit keys address dialogue replies only (static gui.scr contract; native digits untested; ESC excluded for dialogue close by measurement while J opens/closes the diary live in C542). RS_AllyCmd/CMD_ALLY_ALL_TARGET is a script command, not player input. No internal handler was called and no request spoofed."
+  }
+}
