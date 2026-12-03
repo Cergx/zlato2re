@@ -39,6 +39,20 @@ VK = {"0": 0x30, "1": 0x31, "2": 0x32, "3": 0x33, "4": 0x34,
       "LEFT": 0x25, "RIGHT": 0x27, "F1": 0x70, "F5": 0x74, "TAB": 0x09}
 VK_SHIFTED = {"UP": 0x38, "DOWN": 0x50, "LEFT": 0x4B, "RIGHT": 0x4D, "ENTER": 0x1C, "SPACE": 0x1E}
 
+BURST_COUNT_LIMIT = 15
+BURST_RATE_HZ = 3.0
+
+
+def _burst_plan(count=BURST_COUNT_LIMIT, rate=BURST_RATE_HZ):
+    """Plan one hover followed by exactly 15 dialogue-scroll clicks at 3 Hz."""
+    if type(count) is not int or count != BURST_COUNT_LIMIT:
+        raise ValueError(f"dialogue scroll requires exactly {BURST_COUNT_LIMIT} clicks")
+    if rate <= 0 or rate > BURST_RATE_HZ:
+        raise ValueError(f"burst rate must be > 0 and <= {BURST_RATE_HZ}")
+    interval = 1.0 / rate
+    return {"count": count, "rate_hz": rate, "interval_s": interval,
+            "duration_s": interval * (count - 1)}
+
 
 def _utc():
     return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -215,6 +229,63 @@ def _wait_startup_clicks(hwnd, state, started, duration):
 def _move_and_click(hwnd, x, y, hold=0.35, steps=1):
     """Place from the actual cursor position, then send one held click."""
     return NativePointer(hwnd).click((x or 0, y or 0), hold=hold, steps=steps)
+
+def _burst_click(hwnd, x, y, count=15, rate=BURST_RATE_HZ):
+    """Hover once, then click at a fixed rate without resetting the cursor.
+
+    This is for explicit dialogue scrolling only. State-gated reply selection
+    must still click once and re-check the page; a burst can cross reply rows.
+    """
+    from automation.render_capture import _MOUSEINPUT
+
+    plan = _burst_plan(count, rate)
+    user32 = C.WinDLL("user32", use_last_error=True)
+    user32.SendInput.argtypes = [W.UINT, C.c_void_p, C.c_int]
+    user32.SendInput.restype = W.UINT
+    user32.GetForegroundWindow.restype = W.HWND
+    user32.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]
+    user32.ClientToScreen.restype = W.BOOL
+    if user32.GetForegroundWindow() != hwnd:
+        raise RuntimeError("refusing burst: target window is not foreground")
+    origin = W.POINT(0, 0)
+    if not user32.ClientToScreen(hwnd, C.byref(origin)):
+        raise C.WinError(C.get_last_error())
+    end = W.POINT(origin.x + x, origin.y + y)
+    if not user32.SetCursorPos(end.x, end.y):
+        raise C.WinError(C.get_last_error())
+    time.sleep(0.2)
+
+    def button(down):
+        item = _INPUT()
+        item.type = 0
+        item.mi = _MOUSEINPUT(0, 0, 0, 0x0002 if down else 0x0004, 0, 0)
+        return item
+
+    times, down_total, up_total = [], 0, 0
+    started = time.perf_counter()
+    hold = 0.05
+    for index in range(plan["count"]):
+        if user32.GetForegroundWindow() != hwnd:
+            raise RuntimeError("owned game lost foreground during burst")
+        down = user32.SendInput(1, C.pointer(button(True)), C.sizeof(_INPUT))
+        time.sleep(hold)
+        up = user32.SendInput(1, C.pointer(button(False)), C.sizeof(_INPUT))
+        if down != 1 or up != 1:
+            raise RuntimeError(f"burst click {index + 1} incomplete: down={down} up={up}")
+        down_total += down
+        up_total += up
+        times.append(round(time.perf_counter() - started, 3))
+        if index + 1 < plan["count"]:
+            remaining = plan["interval_s"] - (time.perf_counter() - started
+                                              - index * plan["interval_s"])
+            time.sleep(max(0.0, remaining))
+    return {"key": "BURST", "screen_point": [end.x, end.y],
+            "client_point": [x, y], "hover_events": 1, "move_events": 0,
+            "down_events": down_total, "up_events": up_total,
+            "hold_s": hold, "count": plan["count"], "rate_hz": plan["rate_hz"],
+            "interval_s": round(plan["interval_s"], 4),
+            "elapsed_s": round(time.perf_counter() - started, 3),
+            "click_times_s": times}
 
 
 def _double_click(hwnd, x, y, steps=6):
@@ -599,7 +670,7 @@ def _parse_step(token):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--steps", default="DOWN,ENTER",
-                        help="comma-separated steps: KEY, SCAN:KEY, CLICK@x:y*count, HOVER@x:y, or DOUBLE@x:y; DRAG remains accepted")
+                        help="comma-separated steps: KEY, SCAN:KEY, CLICK@x:y*count, BURST@x:y*15 (exact dialogue scroll), HOVER@x:y, or DOUBLE@x:y; DRAG remains accepted")
     parser.add_argument("--click-x", type=int, default=768)
     parser.add_argument("--click-y", type=int, default=147)
     parser.add_argument("--wait-seconds", type=float, default=150.0)
@@ -763,7 +834,7 @@ def main():
         save()
 
         for index, (name, count, target) in enumerate(steps, start=1):
-            if name in ("HOVER", "DOUBLE") and target is None:
+            if name in ("HOVER", "DOUBLE", "BURST") and target is None:
                 raise ValueError(f"{name} requires an explicit client point: {name}@x:y")
             before = _grab(hwnd)
             before_path = None
@@ -777,6 +848,10 @@ def main():
                     "key": "CLICK", "client_point": [x or 0, y or 0],
                     "count": count, "clicks": clicks,
                 })
+            elif name == "BURST":
+                if count != BURST_COUNT_LIMIT:
+                    raise ValueError(f"dialogue scroll requires exactly {BURST_COUNT_LIMIT} clicks: {name}*{count}")
+                sent = _burst_click(hwnd, x, y, count)
             elif name == "DOUBLE":
                 sent = _double_click(hwnd, x, y)
             elif name == "SAMPLE8":
