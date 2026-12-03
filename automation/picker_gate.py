@@ -3,19 +3,22 @@
 C532 sampled fixed raster boxes while the capture was shifted by (8, 31):
 raster pixel (x, y) shows client (x + dx, y + dy).  This gate measures the
 shift from the capture itself (right/bottom black pad), validates the
-raster->client transform on the green selection outline against the retained
-client-space row boxes, reads selection as outline contrast (not absolute
-gray means), and takes focus from window metadata, never from pixels.
+raster->client transform on the green selection outline against the
+client-space row boxes from the measured layout formula, reads selection
+as outline contrast (not absolute gray means), and takes focus from window
+metadata, never from pixels.
 
-Only PIL and the standard library; no desktop I/O, no side effects.
+Only PIL, automation.menu_layout and the standard library; no desktop I/O,
+no side effects.
 """
 from __future__ import annotations
 
 from PIL import Image, ImageChops, ImageStat
 
+from automation.menu_layout import FORMULA_ROW_BOXES, ROW_X
+
 CLIENT_SIZE = (1024, 768)
-ROW_X = (60, 360)  # retained C532 client-space row sample columns
-ROW_BANDS = ((110, 175), (200, 265))  # client-space row0 quicksave / row1 slot1
+ROW_BANDS = tuple((box[1], box[3]) for box in FORMULA_ROW_BOXES)  # row0 quicksave / row1 slot1
 OUTLINE_X_CLIENT = (48, 388)  # client-space x window for the outline scan
 OUTLINE_SELECTED_MIN = 200
 OUTLINE_OTHER_MAX = 20
