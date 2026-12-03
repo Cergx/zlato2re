@@ -1,11 +1,31 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2662 — C552 closed partial; C553 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2663 — C554 closed partial; C555 paused
 
-**RE-C553 r1/G3 — paused administrative handoff.** Both baselines
-2662, schema-only N1. Zero authorized starts or sessions, no carry-over,
-next iteration, review deadline or C553 reporter. Activate only for
-accounting; verify and acknowledge one C552 result, then stay paused.
-No successor RE or preparation, retry, relaunch or `/loop`.
-`AUTONOMOUS_RE_TASK_PLAN.md`; `reviews/review-RE-C552.md`.
+**RE-C555 r1/G3 — paused administrative handoff.** Both baselines
+2663, schema-only N1, zero starts, sessions, carry-over or own reporter.
+Verify and activate for accounting, verify/acknowledge one C554 result,
+then stay paused. No successor RE, preparation, retry, relaunch or
+`/loop`. Mode, STOP, ownership and roles unchanged.
+`AUTONOMOUS_RE_TASK_PLAN.md`.
+
+**RE-C554 r1/G3 closed partial at 1/1 (2663).** Offline status-text
+presence and same-driver branch replay passed; neither proves actor
+identity. The sole session confirmed native `slot1` load and combat
+after one released Space (AP bar 0.563 s; flags 66→2114 at 2.267 s,
+not a turn verdict). Three menu clicks only. The visible blouse sat
+mostly above the calibrated mask box (0/1/0 in-window); the stable
+cluster indicates a coverage refusal before hover, not observed
+motion. No companion-identity cue or clear-ground control. Saves and
+checked settings unchanged, scoped HKCU restored, owned exit verified.
+No new playable/admitted or PORT_ONLY behavior, native/port parity
+or measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay
+parked; `project_complete:false`.
+`reviews/review-RE-C554.md`; `evidence/product-iteration-2663.json`.
+
+**RE-C553 r1/G3 superseded before iteration.** Both baselines 2662,
+schema-only N1, zero starts, sessions and canonical reports, no
+iteration range, carry-over or own reporter. Plan and REPORTS archived
+verbatim; C552 reporting acknowledged, no redispatch.
+`reviews/review-RE-C553.md`.
 
 **RE-C552 r1/G3 closed partial at 1/1 (2662).** The corrected actual
 driver passed retained-scene replay through a written step result

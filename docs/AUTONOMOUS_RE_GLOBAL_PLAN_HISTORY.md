@@ -1,3 +1,62 @@
+# 2026-12-03 — RE-C554 closed partial; RE-C555 paused administrative handoff
+
+C554 r1/G3 closed partial at 1/1, canonical iteration 2663 `partial`.
+Both baselines were 2662. The sole durable start and disposable
+session were consumed; final plan and canonical REPORTS archived
+verbatim in `reviews/archive/RE-C554/`. The retained `Cergx` line
+separated from nine nameless frames (568 vs 2 dark pixels; threshold
+100), and the actual driver replay and exact-build preflight passed.
+The replay used the hero name as an input fixture, not a proven
+companion cue.
+
+In the sole native session, the fresh picker accepted `slot1`; separate
+landmarks and managed hero key 1/LIFE 80 confirmed load. After one
+released Space, the AP bar appeared by 0.563 s and the same hero's
+flags changed 66→2114 at 2.267 s. This confirms combat, not a hero turn
+or turn pass. Three menu clicks only. The visible, stable blouse sat
+mostly above the calibrated box (166–173 pink pixels at y 291–337;
+0/1/0 in the box), so the detector refused before sending a hover.
+No companion cue, clear-ground move, in-world click, step or attack.
+Saves and checked settings unchanged, scoped HKCU restored, owned
+exit verified. The 86.45 s session is not an optimization comparison.
+
+C555 r1/G3 is accounting-only at 2663 (both baselines), schema-only
+N1, no starts, sessions, carry-over or reporter of its own. After
+verified activation, verify and acknowledge exactly one C554 result;
+then stay paused with `/loop` off. No retry, relaunch or preparation.
+No new gameplay/admission, PORT_ONLY behavior, native/port parity or
+measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+`reviews/review-RE-C554.md`; `reviews/transitions/RE-C554-to-RE-C555.json`.
+
+# 2026-12-03 — RE-C553 superseded before iteration; RE-C554 bounded native actor-hover identification
+
+C553 r1/G3 was a paused accounting handoff: both baselines 2662,
+schema-only N1, zero starts, sessions and canonical reports; no
+iteration range, carry-over or C553 reporter. Final plan and REPORTS
+are archived verbatim in `reviews/archive/RE-C553/`. C552 closed
+partial at 1/1 and its report is acknowledged; no redispatch. C552
+confirmed `slot1` load and combat, but its destination-appearance
+refusal (25.383 > 19 under green highlight) left same-hero step
+unaccepted. Numeric AP 38→23 was a separate reading. No companion
+hover took place in C552.
+
+C554 r1/G3, both baselines 2662 and N1: only 2663 and one conditional
+disposable session in this operator turn. First read `Cergx` on the
+retained C552 post-click frame and refuse a no-name frame; no launch
+unless both controls pass. In the sole session, confirm `slot1`
+load and combat, locate a companion on a fresh frame, and hover
+directly without clicking. Record an identifying game cue and a
+clear-ground control that refuses stale target evidence. Refresh
+the frame or refuse if the companion moved. Retain frames and
+verdicts and verify saves/settings and owned exit. No step repeat,
+threshold increase, attack, retry, relaunch, or `/loop`. At 2663:
+review, verify/acknowledge one C554 result, then administrative pause.
+No new gameplay/admission, PORT_ONLY behavior, native/port parity or
+measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+`reviews/review-RE-C553.md`; `reviews/transitions/RE-C553-to-RE-C554.json`.
+
 # 2026-12-03 — RE-C552 closed partial; RE-C553 paused administrative handoff
 
 C552 r1/G3 closed partial at 1/1, canonical iteration 2662 `partial`.

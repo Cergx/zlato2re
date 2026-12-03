@@ -1,0 +1,109 @@
+{
+  "cycle_id": "RE-C554",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "Iteration 2663 confirmed native slot1 load, managed hero key 1/LIFE 80 and combat entry after one released Space. The pre-hover locator refused; neither hover nor ground control was sent. Offline status-presence and same-driver branch controls passed; no new gameplay, admission, PORT_ONLY behavior, native/port parity or measured optimization.",
+  "iteration_outcome": "partial",
+  "acceptance_met": false,
+  "blocker": "hover identity preconditions: the stable visible blouse is mostly above the calibrated search box, leaving 0/1/0 pink pixels inside. Detection refused before any gameplay cursor gesture; no companion cue or clear-ground control was observed.",
+  "baseline_iteration": 2662,
+  "review_baseline": 2662,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2663,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "sessions": [
+    {
+      "result": {
+        "path": "runs/iteration2663-c554/live/result.json",
+        "sha256": "89b2ab1734d41aa3a10181c0f51d501c92ca8bc89740f1578d62d5712dc943c0"
+      },
+      "game_pid": 3020,
+      "dxwnd_pid": 23224,
+      "started_utc": "2026-12-03T19:51:09.234673+00:00",
+      "finished_utc": "2026-12-03T19:52:35.683716+00:00",
+      "elapsed_seconds": 86.45,
+      "terminal_stage": "hover identity preconditions",
+      "status": "refused"
+    }
+  ],
+  "cycle_started_iteration_ids": [
+    2663
+  ],
+  "final_interval_iteration_ids": [
+    2663
+  ],
+  "iteration_range": [
+    2663,
+    2663
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2663,
+      "iteration_id": "Iteration2663",
+      "cycle_id": "RE-C554",
+      "outcome": "partial",
+      "body_sha256": "503ca5b0baf05f50e86e3d34456ad840a91e69450396c3209bbda48e4a2ddd5a"
+    }
+  ],
+  "canonical_report_words": 202,
+  "outcomes": {
+    "completed": 0,
+    "partial": 1,
+    "failed": 0,
+    "research-only": 0,
+    "interrupted": 0
+  },
+  "review_path": "reviews/review-RE-C554.md",
+  "assignment_path": "runs/c554-close/assignment.md",
+  "assignment_sha256": "98156b7d294e63ab67c9d6118f8c9226aa030ba71c2547bdf9b74f392fd9f3df",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C554/task-plan-r1.md",
+      "sha256": "14340366faabc0106a0a2ced8c400e5afdf0d0858f006c3f909c28542d8ec881"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C554/iteration-reports.md",
+      "sha256": "9250f6bd01cd838476fa380ed22fbb47d170707ef504348826dada4b63b6df37"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C555",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2663,
+    "review_baseline": 2663,
+    "N": 1,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The bounded C554 turn is spent: one start and one session. Acknowledge one C554 result, then stay administratively paused as directed. No successor RE, preparation, retry, relaunch or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C554/reporter-inputs.json",
+  "project_complete": false
+}
