@@ -1,0 +1,109 @@
+{
+  "cycle_id": "RE-C556",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "Native slot1 load and combat entry after one released Space confirmed. Offline game-area search and same-driver branch controls passed. Fresh-frame shape gate refused before hover; no companion name or clear-ground control. No new playable/admitted or PORT_ONLY behavior, native/port parity or measured optimization.",
+  "iteration_outcome": "partial",
+  "acceptance_met": false,
+  "blocker": "Hover identity preconditions: the visible cluster is inside the expanded playfield but has a 28 px vertical span in the first fresh frame and 48 px in the second against the retained 26 px cap. Refusal before any gameplay cursor gesture; no companion name or clear-ground control observed.",
+  "baseline_iteration": 2663,
+  "review_baseline": 2663,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2664,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "sessions": [
+    {
+      "result": {
+        "path": "runs/iteration2664-c556/live/result.json",
+        "sha256": "3d9e0317406e237f044b85ad82cda902e4fa39aa1f7ef6f2338f12e4e24fce3a"
+      },
+      "game_pid": 15900,
+      "dxwnd_pid": 3224,
+      "started_utc": "2026-12-03T20:44:58.020858+00:00",
+      "finished_utc": "2026-12-03T20:46:23.634608+00:00",
+      "elapsed_seconds": 85.61,
+      "terminal_stage": "hover identity preconditions",
+      "status": "refused"
+    }
+  ],
+  "cycle_started_iteration_ids": [
+    2664
+  ],
+  "final_interval_iteration_ids": [
+    2664
+  ],
+  "iteration_range": [
+    2664,
+    2664
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2664,
+      "iteration_id": "Iteration2664",
+      "cycle_id": "RE-C556",
+      "outcome": "partial",
+      "body_sha256": "7d510c2ee95aebcc74d527e81f2f41c4ba792648acabcfe4f7c81f186611b6a0"
+    }
+  ],
+  "canonical_report_words": 196,
+  "outcomes": {
+    "completed": 0,
+    "partial": 1,
+    "failed": 0,
+    "research-only": 0,
+    "interrupted": 0
+  },
+  "review_path": "reviews/review-RE-C556.md",
+  "assignment_path": "runs/c556-close/assignment.md",
+  "assignment_sha256": "c4ac795efecdb30df2a51fb113e770e0fd7f6a7dc14f2b1ae3f72ed59724f061",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C556/task-plan-r1.md",
+      "sha256": "cd366d9422ff5adfdcd97734513048cfc7699b375f7abda9e97e3920b31efd96"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C556/iteration-reports.md",
+      "sha256": "884d8acfa425ceb184ecd08e199d506043f81f7c9558591439de32031f10afd9"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C557",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2664,
+    "review_baseline": 2664,
+    "N": 1,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The bounded C556 turn is spent: one start and one session. Acknowledge one C556 result, then stay administratively paused as directed. No successor RE, preparation, retry, relaunch or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C556/reporter-inputs.json",
+  "project_complete": false
+}
