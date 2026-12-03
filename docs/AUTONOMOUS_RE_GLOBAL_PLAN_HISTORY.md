@@ -1,3 +1,73 @@
+# 2026-12-03 — RE-C534 closed partial; RE-C535 paused administrative handoff
+
+C534 r1/G3 closed `partial` at 1/1: sole start, canonical report and
+deadline 2653; one unattended disposable session, no intervention
+recorded (DXWnd 21116, game 18756, launch idle 776 s). The final plan
+and REPORTS were archived verbatim before replacement.
+
+The picker gate accepted retained offset `(8,31)` slot1; separately
+refused Quick save, same selected pixels with lost foreground, torn
+same-pad content and blank. The old grayscale rule accepted both
+reindexed frames. Outline contrast kept 200/20, overlap 290 px,
+top tolerance 8 px and anchor 3.0 MAD. Build preflight matched 9/10
+normalized HEAD module blobs, compared the consumed `host_paths`
+surface and `_stats` outputs, and recorded game exe/DLLs/INI and
+reference hashes, Python 3.13.14 and PIL 12.3.0. Iteration records
+2/2 scan/discriminator controls and 16/16 committed tests; this is
+not a full launcher byte lock or native keyboard proof.
+
+Click `(770,235)` opened Load and a sweep to `(210,222)` selected
+slot1. Live gate ACCEPT at `(0,0)`, native outline rows
+201/202/258/259. One guarded down/up at client `(693,656)` was
+inserted, but the pinned frame shows that point off the drawn
+checkmark button; `(618,693)` is on it and previously loaded in
+C520/C528. The 75 s scene timeout did not prove load; two rounded
+scores matched the selected picker, but no post-confirm frame was
+saved. HUD, camera, J, Space, actor clicks, attacks and damage
+capture were unreached. Save census and hashes unchanged; initial
+teardown saw an exiting PID with no path, later inventory was empty;
+HKCU restoration skipped and unverified.
+
+C535 r1/G3 is paused: both baselines 2653, schema-only N1, no starts,
+sessions, carry-over or own reporter. Verify activation, acknowledge
+one C534 result and stay paused. C533 stays zero-start administrative
+with no reporter; no C532 redispatch. No retry, relaunch, successor
+RE or `/loop`. No new gameplay, admission, PORT_ONLY behavior,
+native/port parity or measured optimization. Mode/STOP/owner/roles
+unchanged; G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`. Review: `reviews/review-RE-C534.md`;
+evidence: `evidence/product-iteration-2653.json`.
+
+# 2026-12-03 — RE-C533 superseded before iteration; RE-C534 bounded unattended native input
+
+C533 r1/G3 remained administrative at both baselines 2652, schema-only
+N1. Zero starts, sessions and canonical reports, no iteration range,
+carry-over or own reporter. Final plan and REPORTS archived verbatim.
+C532 reporting remains acknowledged; no redispatch.
+Review: `reviews/review-RE-C533.md`.
+
+The operator authorized exactly one new cycle in
+`runs/c533-c534/assignment.md`: C534 r1/G3 with both baselines 2652, N1,
+sole iteration and review deadline 2653, at most one unattended disposable
+session and no carry-over. Before launch prove an aligned client-area
+picker gate on C532's retained frames, separating window position,
+capture bounds and stationary menu landmarks. Require slot1 ACCEPT with
+capture offset, and separate REJECT results for wrong selected row and lost
+foreground; do not lower the threshold to make the positive pass. Preflight
+the exact build and invocation, verify committed bytes from HEAD, and
+preserve foreign worktree changes.
+
+Only after all preflights and safety gates: load a slot1 copy and confirm
+the scene; one safe HUD click with a visible reaction, cursor away from
+edges and stationary camera; one known key with a visible reaction; then
+one separate Space without attack. Stop on the first failure and retain
+the target frame and concrete reason. Preserve saves and verify owned
+cleanup. Close with review and one C534 result, then pause. No retry,
+relaunch, actor click, attack, damage capture, extension or `/loop`.
+No gameplay/port claim beyond observation or effect claim without
+measurement. Mode/STOP/owner/roles unchanged; G3/G4 remain PARTIAL,
+RL_24/P55/Diary stay parked and `project_complete:false`.
+
 # 2026-12-02 — RE-C532 closed partial; RE-C533 paused administrative handoff
 
 C532 r1/G3 closed `partial` at 1/1: one durable start, one canonical

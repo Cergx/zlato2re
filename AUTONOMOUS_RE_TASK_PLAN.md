@@ -1,7 +1,7 @@
-<!-- re-plan {"cycle_id":"RE-C533","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2652,"review_baseline":2652,"N":1,"latest_review":"reviews/review-RE-C532.md","execution_status":"paused","authorized_starts":0,"authorized_game_sessions":0,"game_launch_allowed":false,"planned_game_sessions":0,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":false} -->
-# RE-C533 r1/G3 — Paused administrative handoff
+<!-- re-plan {"cycle_id":"RE-C535","revision":1,"status":"active","type":"paused administrative handoff","global_milestone":"G3","baseline_iteration":2653,"review_baseline":2653,"N":1,"latest_review":"reviews/review-RE-C534.md","execution_status":"paused","authorized_starts":0,"authorized_game_sessions":0,"game_launch_allowed":false,"planned_game_sessions":0,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":false} -->
+# RE-C535 r1/G3 — Paused administrative handoff
 
-Both baselines 2652; schema-only N1. **Zero authorized or counted starts,
+Both baselines 2653; schema-only N1. **Zero authorized or counted starts,
 zero sessions, no carry-over, substantive target, next iteration, review
 deadline or own reporter.** The schema's `active` value and the helper's
 computed next ID do not authorize a start.
@@ -9,30 +9,29 @@ computed next ID do not authorize a start.
 ## Outcome and acceptance
 
 Default independently verifies and binds the strategist execution, verifies
-`reviews/transitions/RE-C532-to-RE-C533.json`, aligns STATE at 2652 and
-activates this handoff. Dispatch exactly one C532 `re-results-reporter`
-with `reviews/archive/RE-C532/reporter-inputs.json` and a fresh parent-clock
+`reviews/transitions/RE-C534-to-RE-C535.json`, aligns STATE at 2653 and
+activates this handoff. Dispatch exactly one C534 `re-results-reporter`
+with `reviews/archive/RE-C534/reporter-inputs.json` and a fresh parent-clock
 `recorded_utc` in the assignment. Verify the execution and unique complete
-C532 result, acknowledge it and stay paused. A failed gate stays pending;
-no duplicate, C530 redispatch, or C531/C533 reporter.
+C534 result, acknowledge it and stay paused. A failed gate stays pending;
+no duplicate, C532 redispatch, or C533/C535 reporter.
 
 ## Retained result and prerequisites for future work
 
-C532 closed **partial** at 1/1 with one unattended disposable session. A
-direct native click opened Load; a six-point monotone move and single click
-selected slot1, with a different green outline and preview. Slot1 was not
-loaded. Misaligned capture boxes caused a false refusal; reindexing does
-not make the old mean predicate discriminating. The green outline
-discriminated the retained picker states offline. HUD hover/camera and
-native J/Space were not reached. Shared harness changes and offline
-release/refusal controls are not native key delivery. Saves were unchanged
-and later process inventory empty; HKCU restoration was skipped and is
-unverified. See `reviews/review-RE-C532.md`.
+C534 closed **partial** at 1/1 with one unattended disposable session.
+The offset picker passed the retained controls and accepted native slot1
+selection in the aligned live frame. Client `(693,656)` is outside the
+drawn confirm button; one mouse down/up was inserted but load was not
+confirmed. The 75 s scene timeout retained scores, not a post-confirm
+frame. No HUD/camera test, J or Space. Saves unchanged; later process
+inventory empty, HKCU restoration unverified.
+See `reviews/review-RE-C534.md`.
 
-No experiment is scheduled. If this route is separately resumed, align
-capture and sampling, reject the known preselection state, and verify load
-and scene before HUD or keyboard acceptance. The moving-actor criterion
-in the review is retained evidence only; no actor click was made.
+No experiment is scheduled. If this route is separately authorized, reuse
+the selection gate and the retained successful load comparator. Bind the
+gesture to the live control, retain the first safe post-confirm/refusal
+observation and require independent scene confirmation before HUD or keys.
+This is a prerequisite, not a queued retry.
 
 ## Boundaries
 

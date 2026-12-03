@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C534-to-RE-C535",
+  "closed_cycle": "RE-C534",
+  "next_cycle": "RE-C535",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2652,
+    "review_baseline": 2652,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "consumed_game_sessions": 1,
+    "started": [
+      2653
+    ],
+    "reported": [
+      2653
+    ],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C534",
+      "reason": "C534 sole start and sole session consumed; close on live-proven picker gate and ignored confirm click, then pause via C535",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "authorization_path": "runs/iteration2653-c534/review-assignment.md",
+  "authorization_sha256": "1ce373847f5d6e7bfd187f99b57b21286615a9df18cbaeb6477cee9e3947c1ac",
+  "preimage_observed_utc": "2026-12-03T01:27:56.677567+00:00",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C534/task-plan-r1.md",
+    "reviews/archive/RE-C534/iteration-reports.md"
+  ],
+  "history_preimage_length": 2029256,
+  "pre_edit_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "a3f24c40ff6d083a1959108618126a67960daf3bbf9ee80e2bb2380e7329bd24",
+    "AUTONOMOUS_RE_REPORTS.md": "3643c75f48e4f4d9bd9b49ab47eb91a37a8548ae4b2545787e81019d3298517f",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "7fa9728c359dc22cfc8011cdc168f5cc6396b262403fc84ffc0956d1915549e7",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4fd80ebe035ef829b8ba3e8b0c59ef85558fd39eeae4f7840f27a4adff19b678",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "cd56f3dd5448c4fdd76f45ae01d23d58362200655de704d171d2df2fff2f7d0f"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "bf2aeddac47a7e838b58bf47ea9c30597fed1f840318e1ac9fe9d9d7bfec43c5",
+    "reviews/workflow-status.json": "ad8f9dad53cd16404f21a0a886a42537cb4d4a7f5986372bf793ba40f404b7ea",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "67ba652e8a7a0307765f41293ada189cf2dad80d67a532f1e71d3e4b326a3d4b",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "evidence/product-iteration-2653.json": "4e0570ae475e316d695a308028cdb6d67c536fb832b06e08a69bef6fff36c786"
+  }
+}

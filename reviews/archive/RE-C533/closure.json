@@ -1,0 +1,63 @@
+{
+  "cycle_id": "RE-C533",
+  "final_revision": 1,
+  "status": "superseded",
+  "decision": "close_superseded",
+  "disposition": "superseded-before-iteration",
+  "outcome": "C533 remained paused administrative: zero starts, sessions and canonical reports, no iteration range, carry-over or own reporter. C532 reporting is settled. Separate authorization enables bounded C534 picker alignment and unattended native input qualification.",
+  "cycle_closed": true,
+  "execution_status": "paused",
+  "baseline_iteration": 2652,
+  "review_baseline": 2652,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "authorized_starts": 0,
+  "authorized_game_sessions": 0,
+  "counted_iterations": 0,
+  "counted_game_sessions": 0,
+  "cycle_started_iteration_ids": [],
+  "final_interval_iteration_ids": [],
+  "iteration_range": null,
+  "canonical_reports": [],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C533.md",
+  "authorization_path": "runs/c533-c534/assignment.md",
+  "authorization_sha256": "35e58f66ff04d0d0235c4839673ed524f4e94526dc73eddf73b2d6bcfb3be3e7",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C533/task-plan-r1.md",
+      "sha256": "764d9cd73afb5b2fedfac25caf333dbaf8327f4c754b33e6295eb9c18f37a024"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C533/iteration-reports.md",
+      "sha256": "9747b3cafdffbe5b0acc31f2a8a9f451338334986f2c4b3f983a13d321015356"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C534",
+    "revision": 1,
+    "type": "bounded unattended native input",
+    "global_milestone": "G3",
+    "execution_status": "bounded",
+    "baseline_iteration": 2652,
+    "review_baseline": 2652,
+    "N": 1,
+    "authorized_starts": 1,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 1,
+    "game_launch_allowed": true,
+    "game_launch_condition": "offset_picker_accept_refuse_and_exact_HEAD_preflight_and_live_unattended_gates",
+    "planned_game_sessions": 1,
+    "next_iteration": 2653,
+    "review_by_iteration": 2653,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": true
+  }
+}

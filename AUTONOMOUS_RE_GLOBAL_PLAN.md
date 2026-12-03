@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-02 — Iteration2652 — C532 closed partial; C533 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2653 — C534 closed partial; C535 paused
 
 **RE-C532 r1/G3 closed partial at 1/1 (2652).** One unattended
 disposable session: a direct click opened Load, then a monotone six-point
@@ -12,12 +12,27 @@ behavior, native/port parity or measured optimization. Saves unchanged,
 later process inventory empty, HKCU restoration unverified.
 `reviews/review-RE-C532.md`; `evidence/product-iteration-2652.json`.
 
-**RE-C533 r1/G3 paused administrative handoff.** Both baselines 2652;
-schema-only N1, zero starts, sessions, carry-over or own reporter. Verify
-and activate the handoff, acknowledge one C532 result and stay paused
-without relaunch, retry or `/loop`. C531 has no reporter; C530 was already
-acknowledged. G3/G4 stay PARTIAL; RL_24, P55 and Diary stay parked.
-`project_complete:false`.
+**RE-C533 r1/G3 superseded before iteration.** Both baselines 2652,
+schema-only N1, zero starts, sessions and canonical reports; no iteration
+range, carry-over or own reporter. Final plan and REPORTS archived verbatim.
+C532 reporting is acknowledged; no redispatch. `reviews/review-RE-C533.md`.
+
+**RE-C534 r1/G3 closed partial at 1/1 (2653).** One unattended
+disposable session. The client-coordinate picker passed five offline
+cases and accepted live second-row `slot1` selection. The pinned client
+frame locates the attempted point `(693,656)` outside the visible confirm
+button; one down/up was inserted but the scene gate timed out. No
+post-confirm frame, load confirmation, HUD/camera test, J or Space.
+Saves unchanged, later inventory empty, HKCU restoration unverified.
+Harness evidence only; no new gameplay, admission, PORT_ONLY behavior,
+native/port parity or measured optimization. `reviews/review-RE-C534.md`;
+`evidence/product-iteration-2653.json`.
+
+**RE-C535 r1/G3 paused administrative handoff.** Both baselines 2653;
+schema-only N1, zero starts, sessions, carry-over or own reporter.
+After verified activation acknowledge one C534 result and stay paused.
+No relaunch, retry, successor RE or `/loop`. G3/G4 stay PARTIAL;
+RL_24/P55/Diary stay parked. `project_complete:false`.
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own

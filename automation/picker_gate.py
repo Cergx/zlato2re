@@ -24,12 +24,14 @@ TOP_TOLERANCE_PX = 8  # observed top-edge placement 1-3 px inside the box top
 OVERLAP_MIN_PX = 290  # observed outline/box x overlap 295 px
 ANCHOR_MAD_MAX = 3.0  # observed stationary MAD 0.0
 PAD_MAX_PX = 64
-# Client-space stationary boxes (retained raster boxes + (8, 31)),
+# Client-space stationary patches (retained raster patches + (8, 31)),
 # pixel-identical across the retained pair once mapped onto the raster.
+# These verify frame-to-frame stability only; they do NOT locate buttons
+# or hitboxes. "chains_above_confirm" is chains/background above the plate.
 STATIONARY_BOXES = {
     "title": (408, 31, 753, 91),
-    "confirm": (653, 621, 733, 691),
-    "cancel": (783, 621, 863, 691),
+    "chains_above_confirm": (653, 621, 733, 691),
+    "chains_above_cancel": (783, 621, 863, 691),
     "pages": (108, 671, 343, 721),
     "plate_row2": (58, 281, 418, 341),
 }

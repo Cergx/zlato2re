@@ -1,0 +1,97 @@
+{
+  "cycle_id": "RE-C534",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "PARTIAL at 1/1. Sole start 2653 and sole unattended disposable session consumed. Offline controls discriminate and the aligned picker gate accepted live slot1 selection. The logged confirm attempt at client (693,656) missed the drawn button; a loaded scene was not confirmed. No post-confirm frame retained; HUD, camera, J and Space were not reached. Saves unchanged; later process inventory empty, HKCU restoration unverified.",
+  "acceptance_met": false,
+  "blocker": "confirm_coordinate_off_drawn_button; loaded_scene_unconfirmed",
+  "baseline_iteration": 2652,
+  "review_baseline": 2652,
+  "review_budget": 1,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2653,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "sessions": [
+    {
+      "dxwnd_pid": 21116,
+      "game_pid": 18756,
+      "outcome": "slot1_picker_accepted_loaded_scene_unconfirmed",
+      "record": "runs/iteration2653-c534/live/result.json"
+    }
+  ],
+  "cycle_started_iteration_ids": [
+    2653
+  ],
+  "final_interval_iteration_ids": [
+    2653
+  ],
+  "iteration_range": [
+    2653,
+    2653
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2653,
+      "iteration_id": "Iteration2653",
+      "outcome": "partial",
+      "body_sha256": "499435e94c63323bc821f77a973349e8ff652796039240a0d5d2e6b5d2f2dd21"
+    }
+  ],
+  "outcomes": {
+    "completed": [],
+    "failed": [],
+    "interrupted": [],
+    "partial": [
+      2653
+    ],
+    "research-only": []
+  },
+  "review_path": "reviews/review-RE-C534.md",
+  "authorization_path": "runs/iteration2653-c534/review-assignment.md",
+  "authorization_sha256": "1ce373847f5d6e7bfd187f99b57b21286615a9df18cbaeb6477cee9e3947c1ac",
+  "runtime_authorization_path": "runs/c533-c534/assignment.md",
+  "runtime_authorization_sha256": "35e58f66ff04d0d0235c4839673ed524f4e94526dc73eddf73b2d6bcfb3be3e7",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C534/task-plan-r1.md",
+      "sha256": "a3f24c40ff6d083a1959108618126a67960daf3bbf9ee80e2bb2380e7329bd24"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C534/iteration-reports.md",
+      "sha256": "3643c75f48e4f4d9bd9b49ab47eb91a37a8548ae4b2545787e81019d3298517f"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C535",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "baseline_iteration": 2653,
+    "review_baseline": 2653,
+    "N": 1,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "planned_game_sessions": 0,
+    "game_launch_allowed": false,
+    "reporter_required": false,
+    "next_iteration": null,
+    "review_by_iteration": null
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The sole authorized start and game session are consumed. Acknowledge one C534 result and stay paused; no retry, relaunch, carry-over, successor RE or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_inputs_path": "reviews/archive/RE-C534/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}
