@@ -1,0 +1,123 @@
+{
+  "cycle_id": "RE-C550",
+  "final_revision": 1,
+  "status": "blocked",
+  "decision": "close_blocked",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "Iteration 2661 failed after one disposable launch: offline decoupling and exact-build checks passed; the fresh picker accepted slot1 and three menu clicks were delivered, but the harness crashed during loaded-scene confirmation. No confirmed load, managed hero, Space, combat, ground click, displacement, companion observation or numeric AP. Saves and checked files unchanged, scoped HKCU restored, owned exit verified.",
+  "iteration_outcome": "failed",
+  "acceptance_met": false,
+  "blocker": "loaded-scene confirmation: undefined game_landmarks at drive.py:524; NameError escaped the refusal path",
+  "baseline_iteration": 2660,
+  "review_baseline": 2660,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2661,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "sessions": [
+    {
+      "dxwnd_pid": 23112,
+      "game_pid": 13692,
+      "game_hwnd": 1049680,
+      "physical_idle_s_at_launch": 860.5784623000072,
+      "status": "harness_crash",
+      "foreground_confirmed": true,
+      "activation_attempts": 0,
+      "operator_assist_requests": 0,
+      "slot1_picker": "ACCEPT",
+      "slot1_menu_clicks": 3,
+      "slot1_confirmed_loaded": false,
+      "result_status": "not started",
+      "first_refusal": null,
+      "space_inputs": 0,
+      "ground_clicks": 0,
+      "numeric_ap": {
+        "before": null,
+        "after": null,
+        "spend": null
+      },
+      "result_path": "runs/iteration2661-c550/live/result.json",
+      "result_sha256": "207b3fbd6702f35f097d5d56ec098994a9a390c47f41bdfa532eb0c94a41ecdc",
+      "console_crash": {
+        "path": "runs/iteration2661-c550/live/console-crash.txt",
+        "sha256": "82bd1bee52a8d3ae82e39daf91513d2a07e879eb87e8b1e4e855ddf25cfe7e13"
+      }
+    }
+  ],
+  "cycle_started_iteration_ids": [
+    2661
+  ],
+  "final_interval_iteration_ids": [
+    2661
+  ],
+  "iteration_range": [
+    2661,
+    2661
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2661,
+      "iteration_id": "Iteration2661",
+      "cycle_id": "RE-C550",
+      "outcome": "failed",
+      "body_sha256": "dfcf404f5874e7a749e07f229afe28a5056f5b396b3fb8cc4c8a9037c08354b0"
+    }
+  ],
+  "canonical_report_words": 151,
+  "outcomes": {
+    "completed": 0,
+    "partial": 0,
+    "failed": 1,
+    "research-only": 0,
+    "interrupted": 0
+  },
+  "review_path": "reviews/review-RE-C550.md",
+  "assignment_path": "runs/c550-close/assignment.md",
+  "assignment_sha256": "897ae24c9a8c8dd5b7a1dac24d160515bb5f49c21ccec27126b2f86497b9431f",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C550/task-plan-r1.md",
+      "sha256": "78685e241aebb4b96748e1c3d890d88f5953447843a112b867cdfd1f2b3d3a21"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C550/iteration-reports.md",
+      "sha256": "8337c8a740c555f57506e1f1067c322d6fd87f4ea996bc3d50451da2cbc8469e"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C551",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "baseline_iteration": 2661,
+    "review_baseline": 2661,
+    "N": 1,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "relaunch_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The sole authorized C550 start and disposable session were consumed. One C550 result, then stay paused. No successor RE, preparation, retry, relaunch or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C550/reporter-inputs.json",
+  "project_complete": false
+}

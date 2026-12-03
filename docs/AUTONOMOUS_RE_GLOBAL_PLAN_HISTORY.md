@@ -1,3 +1,62 @@
+# 2026-12-03 — RE-C550 closed blocked; RE-C551 paused administrative handoff
+
+C550 r1/G3 closed blocked at 1/1 (2661, canonical `failed`). Both
+baselines were 2660; the sole durable start and sole disposable session
+were consumed. The final plan and canonical REPORTS are archived
+verbatim in `reviews/archive/RE-C550/`. Offline menu, geometry,
+scan-release, combat and 11 controls plus exact-build preflight
+passed. The C548 refusal frame reached ground evaluation without
+admitting the companion mask; candidate clearance still gated the
+point. These checks do not prove a live clear point or a step.
+
+The owned game was already foreground without activation or operator
+assistance. Fresh 1024×768 slot1 picker ACCEPT and three menu clicks
+were followed by an unstructured `NameError: game_landmarks` at
+loaded-scene confirmation. No confirmed load or managed hero, Space,
+combat or hero turn, ground click, same-hero displacement, companion
+action or numeric AP. The retained-scene control bypassed the failed
+caller. No retry or relaunch. Saves/base-work-backup and checked files
+unchanged; scoped HKCU restoration and owned exit verified. No playable
+or admitted behavior, PORT_ONLY behavior, native/port parity or measured
+optimization was added. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`. `reviews/review-RE-C550.md`;
+`evidence/product-iteration-2661.json`.
+
+C551 r1/G3 is accounting-only at both baselines 2661, schema-only N1,
+zero starts or sessions, no carry-over and no own reporter. After
+activation, verify and acknowledge one C550 result, then stay paused
+without successor RE, preparation, retry, relaunch or `/loop`. C549
+had no reporter; C548 is already acknowledged. Mode, STOP, owner,
+roles and factual high-water remain unchanged.
+
+# 2026-12-03 — RE-C549 superseded before iteration; RE-C550 bounded native hero-step observation
+
+C549 r1/G3 was the paused C548 accounting handoff, at baseline and
+review baseline 2660 and schema-only N1. Superseded with zero starts,
+sessions and canonical reports, no iteration range or carry-over.
+The final plan and REPORTS are archived verbatim in
+`reviews/archive/RE-C549/`. No C549 reporter; C548 reporting is
+acknowledged, with no redispatch. `reviews/review-RE-C549.md`;
+`reviews/transitions/RE-C549-to-RE-C550.json`.
+
+C550 r1/G3 has both baselines 2660, N1, sole authorized start and
+review deadline 2661, and at most one already-authorized disposable
+session. Correct the C548 harness dependency that blocked ground
+evaluation on the companion mask. Keep hero confirmation, freshness,
+occupancy/clearance and edge checks fail-closed. The C548 refusal
+frame must reach ground evaluation with the mask still refused.
+Retained checks and negative cases plus exact-build preflight gate
+launch. Confirm `slot1`, one released Space, the AP bar and 66→2114;
+combat entry is not hero-turn proof. One fresh-frame safe-ground
+click at most, with same-hero displacement relative to fixed
+landmarks as acceptance. Record numeric AP separately if legible.
+Retain refusal evidence within capture admission; verify saves,
+checked files, scoped HKCU and owned exit. No hover, attack, turn
+pass, retry, relaunch, `/loop` or port change. Review, one verified
+C550 result and then administrative pause. Mode, STOP and ownership
+remain unchanged. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+
 # 2026-12-03 — RE-C548 closed partial; RE-C549 paused administrative handoff
 
 C548 r1/G3 closed partial at 1/1 (2660), consuming its sole authorized

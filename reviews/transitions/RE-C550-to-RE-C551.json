@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C550-to-RE-C551",
+  "decision": "close_blocked",
+  "closed_cycle": "RE-C550",
+  "closed_cycle_outcome": "blocked",
+  "closed_cycle_iteration_outcome": "failed",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_authorized_starts": 1,
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2661
+  ],
+  "closed_cycle_iteration_range": [
+    2661,
+    2661
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_authorized_game_sessions": 1,
+  "closed_cycle_consumed_game_sessions": 1,
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C550/reporter-inputs.json",
+  "reporter_input_sha256": "5733ce592b3f4971031f92de8333958818750b9ddd6729ddfd34145cbbadd5e8",
+  "closure_path": "reviews/archive/RE-C550/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C550/task-plan-r1.md",
+      "sha256": "78685e241aebb4b96748e1c3d890d88f5953447843a112b867cdfd1f2b3d3a21"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C550/iteration-reports.md",
+      "sha256": "8337c8a740c555f57506e1f1067c322d6fd87f4ea996bc3d50451da2cbc8469e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C550/closure.json",
+      "sha256": "36431dc0089827cbcdd315c769fcc34aef4bcf9d08057d6557a568586b43fc37"
+    }
+  ],
+  "review_path": "reviews/review-RE-C550.md",
+  "review_sha256": "f9f4ab8d1f76a689ccaa45d81819d5898073bbebeff5e799dac1de3523901316",
+  "assignment_path": "runs/c550-close/assignment.md",
+  "assignment_sha256": "897ae24c9a8c8dd5b7a1dac24d160515bb5f49c21ccec27126b2f86497b9431f",
+  "pre_transition_path": "reviews/transitions/RE-C550-to-RE-C551.pre-transition.json",
+  "pre_transition_sha256": "9c143a422fcbb96c7bb2b266e519bd3e0ab6f2f9c308ece03182caea660c19cc",
+  "next_cycle": "RE-C551",
+  "next_revision": 1,
+  "next_cycle_type": "paused administrative handoff",
+  "next_global_milestone": "G3",
+  "next_execution_status": "paused",
+  "next_operator_session_authorization_required": true,
+  "next_baseline_iteration": 2661,
+  "next_review_baseline": 2661,
+  "next_review_budget": 1,
+  "next_authorized_starts": 0,
+  "next_counted_iterations": 0,
+  "next_authorized_game_sessions": 0,
+  "next_game_launch_allowed": false,
+  "next_planned_game_sessions": 0,
+  "next_iteration": null,
+  "review_by_iteration": null,
+  "next_reporter_required": false,
+  "next_loop_allowed": false,
+  "next_relaunch_allowed": false,
+  "next_plan_sha256": "20f712c314e0529d1fedda94b809f4005b90172e6e7f9cfb5ff8ff37f8a6af3f",
+  "global_plan_sha256": "9287a67840c6a3d1a412e1ed7a154e7573840e00dd07fe50afb7b98d38e5d3fb",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "d00b0c01d07da3731b6405a9a1c87d69b7812d717edee321bdec1d1720bcea49",
+  "user_actions_sha256": "1c990428a77717c46f69deb5be6bfb04d85139452c1e21550feb680f6e74315e",
+  "reports_sha256": "fa4c267d7c10c0ea00cd5d63b315abe54e4e5c0c1b44257aca7b510aaf55ef82",
+  "reports_reset": true,
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "acceptance_met": false,
+  "blocker": "loaded-scene confirmation: undefined game_landmarks at drive.py:524; NameError escaped the refusal path",
+  "stop_reason": "The sole authorized C550 start and disposable session were consumed. One C550 result, then stay paused. No successor RE, preparation, retry, relaunch or /loop.",
+  "project_complete": false,
+  "parent_required": "Independently verify and bind the specialist bridge execution, verify this transition, align STATE at 2661 and activate C551 for accounting only (C550 reporting pending). Dispatch exactly one C550 reporter with fresh parent-clock recorded_utc; verify and acknowledge its result. No C549/C551 reporter or C548 redispatch. Stay paused regardless of helper-computed next ID.",
+  "recommended_state_alignment": "Keep Iteration: 2661, mode, STOP, owner, roles and factual history/high-water. Replace the sole Current NEXT after verification: PAUSED — RE-C550 r1/G3 closed blocked at 1/1; 2661 canonically failed. The sole session reached slot1 picker ACCEPT and three menu clicks, then NameError: game_landmarks at loaded-scene confirmation; no confirmed load/hero, Space, combat, step, companion action or numeric AP. Retained decoupling and build preflight passed offline. Saves/settings unchanged, scoped HKCU restored, owned exit verified. C551 r1/G3 is accounting-only (both baselines 2661, schema-only N1, zero starts, sessions, carry-over or own reporter). C550 reporting is pending until verified and acknowledged; then mark it acknowledged and remain paused. No new begin, preparation, retry, relaunch or /loop."
+}

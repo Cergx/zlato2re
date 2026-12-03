@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2660 — C548 closed partial; C549 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2661 — C550 blocked; C551 paused
 
 **RE-C532 r1/G3 closed partial at 1/1 (2652).** One unattended
 disposable session: a direct click opened Load, then a monotone six-point
@@ -161,13 +161,28 @@ Offline qualification did not add gameplay, admission, PORT_ONLY
 behavior, native/port parity or measured optimization.
 `reviews/review-RE-C548.md`; `evidence/product-iteration-2660.json`.
 
-**RE-C549 r1/G3 paused administrative handoff.** Both baselines 2660,
-schema-only N1; zero authorized starts or sessions, no carry-over or
-own reporter. After accounting-only activation, verify and acknowledge
-one C548 result and stay paused. C547 had no reporter, and C546 is
-already acknowledged; no redispatch. No successor RE, preparation,
-retry, relaunch or `/loop`. G3/G4 stay PARTIAL; RL_24/P55/Diary stay
-parked; `project_complete:false`.
+**RE-C549 r1/G3 superseded before iteration.** Both baselines 2660,
+schema-only N1, zero starts, sessions and canonical reports, no iteration
+range, carry-over or own reporter. Plan and REPORTS archived verbatim.
+C548 reporting is acknowledged; no redispatch. `reviews/review-RE-C549.md`.
+
+**RE-C550 r1/G3 closed blocked at 1/1 (2661, failed).** Offline
+ground/companion decoupling and exact-build checks passed. The sole
+disposable session reached fresh `slot1` picker ACCEPT and delivered
+three menu clicks, then crashed in loaded-scene confirmation on
+undefined `game_landmarks`. No confirmed load, managed hero, Space,
+combat, ground click, displacement, companion action or numeric AP.
+Save census, checked settings, scoped HKCU restoration and owned exit
+verified. No new playable/admitted or PORT_ONLY behavior, native/port
+parity or measured optimization. `reviews/review-RE-C550.md`;
+`evidence/product-iteration-2661.json`.
+
+**RE-C551 r1/G3 paused administrative handoff.** Both baselines 2661,
+schema-only N1, zero starts, sessions, carry-over or own reporter.
+Verify and acknowledge one C550 result, then stay paused without
+successor RE, preparation, retry, relaunch or `/loop`. C549 has no
+reporter; C548 was acknowledged. G3/G4 stay PARTIAL; RL_24/P55/Diary
+stay parked; `project_complete:false`.
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own
