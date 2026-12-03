@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2656 — C540 closed partial; C541 paused handoff
+# Autonomous RE global plan — Last reconciled: 2026-12-03 — Iteration2657 — C542 completed; C543 paused
 
 **RE-C532 r1/G3 closed partial at 1/1 (2652).** One unattended
 disposable session: a direct click opened Load, then a monotone six-point
@@ -81,11 +81,33 @@ measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
 `project_complete:false`. `reviews/review-RE-C540.md`;
 `evidence/product-iteration-2656.json`.
 
-**RE-C541 r1/G3 paused administrative handoff.** Both baselines 2656,
-schema-only N1, hard max 10; zero starts, sessions, carry-over or own
-reporter. After activation acknowledge one verified C540 result, then
-stay paused. No successor RE, relaunch, retry or `/loop`. C539 remains
-zero-start administrative with no reporter.
+**RE-C541 r1/G3 superseded before iteration.** Both baselines 2656,
+schema-only N1, zero starts, sessions and canonical reports, no
+iteration range, carry-over or own reporter. Plan and REPORTS archived
+verbatim. C540 reporting is acknowledged; no redispatch.
+`reviews/review-RE-C541.md`.
+
+**RE-C542 r1/G3 closed completed at 1/1 (2657).** The bounded native
+harness fixed the stale picker input without weakening the size gate:
+on C540 frames stale geometry rejected, fresh accepted and genuine
+mismatches still rejected. The sole unattended session resampled the
+same owned foreground window; both sizes were 1024×768 live, so
+replacement of a differing value was exercised only offline. It
+accepted selection, independently confirmed the loaded `slot1` scene,
+and proved one J opened the diary and the resource X closed it.
+One Space was checked without attack: the bottom strip changed but the
+combat bit did not; no confirmed combat or skip-turn delivery and no
+damage. Save census, checked settings, scoped HKCU and owned exit
+verified. Native harness only: no new playable/admitted or PORT_ONLY
+behavior, native/port parity or measured optimization.
+`reviews/review-RE-C542.md`; `evidence/product-iteration-2657.json`.
+
+**RE-C543 r1/G3 paused administrative handoff.** Both baselines 2657,
+schema-only N1, zero planned or authorized starts and sessions, no
+carry-over or own reporter. Activate for accounting only, acknowledge
+one C542 result, then stay paused. No successor RE, retry, relaunch or
+`/loop`. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
 
 **RE-C521 r1/G3 superseded before iteration.** Both baselines 2646,
 schema-only N1, zero starts, sessions and reports, no carry-over or own

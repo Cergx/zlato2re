@@ -1,3 +1,73 @@
+# 2026-12-03 — RE-C542 closed completed; RE-C543 paused administrative handoff
+
+C542 r1/G3 closed completed at 1/1, sole start and canonical completed
+report 2657, body SHA-256
+`aa5dd9e5a43416768441326b8e66444b5f58ce3b071ae4e15b50e81e2d5ebfca`.
+Final plan and reports archived verbatim in `reviews/archive/RE-C542/`.
+
+C540's stale 1040×807 discovery geometry reproduced
+`raster_not_client_size`. The C542 same-window/foreground selector and
+picker accepted the retained frames with independently measured
+1024×768 client geometry; short rasters and drifted fresh size still
+refused. Recorded exact-build/menu/keys/picker qualifications passed
+(12/13 normalized HEAD matches, consumed `host_paths` equivalent,
+vendored `_stats` equal; runtime, resources and references pinned);
+14/14 settled-window geometry agreements, four drive controls and
+22 committed tests. The live resample used HWND 4326312/PID 9588,
+already foreground, and reported 1024×768 for both samples: replacement
+of a differing value was supported offline, not exercised live.
+
+One unattended launch consumed (DXWnd 14992, game 9588, 538 s idle
+at launch, no physical intervention recorded); `DRIVE_EXIT=0`, no
+refusal. The picker accepted, object 2 confirmed load, and the scene
+and hero 1/LIFE 80/flags 66 plus companions LIFE 44/99 independently
+confirmed `slot1`. One released scan-only J opened the diary; the
+resource X closed it and the three visible landmarks matched again.
+After one released Space the numbered bottom strip appeared, but the
+hero tuple and combat bit did not change: `no_confirmed_combat_response`,
+not proof of combat or skip-turn delivery. No acting on a target,
+attacks or damage. Save census, checked files/settings and scoped HKCU
+verified unchanged/restored; no remaining owned processes or cleanup
+errors. `reviews/review-RE-C542.md`; `evidence/product-iteration-2657.json`.
+
+C543 r1/G3 has both baselines 2657, schema-only N1, no planned or
+authorized start/session, carry-over or own reporter. Activate for
+accounting only; verify and acknowledge one C542 result, then remain
+paused. C541 stays zero-start administrative with no reporter. No
+successor RE, retry, relaunch or `/loop`; no gameplay, admission,
+PORT_ONLY, native/port parity or measured optimization added. G3/G4
+remain PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+
+# 2026-12-03 — RE-C541 superseded before iteration; RE-C542 schema-only and paused
+
+C541 r1/G3 remained administrative at both baselines 2656 and
+schema-only N1. Zero starts, sessions and canonical reports; no
+iteration range, carry-over or own reporter. Final plan and REPORTS
+archived verbatim. C540 reporting remains acknowledged (marker
+`2026-12-03T03:14:24Z`, bridge `20261203T031431Z-7605ab4f`); no
+redispatch. C540 observed slot1 selection only: its discovery geometry
+1040×807 disagreed with the measured client and 1024×768 rasters.
+No C540 load confirmation, J, live X or Space. Saves, settings and
+scoped HKCU preserved. Review: `reviews/review-RE-C541.md`.
+
+C542 r1/G3 retains both baselines 2656 and plans only 2657, review
+by 2657, N1 under hard max 10. Explicit operator session
+authorization is required before one picker-geometry fix or any
+session; administrative activation does not authorize either. Fix
+the verdict input using a fresh same-window client measurement with
+confirmed HWND/PID and actual foreground. On C540 frames, show that
+the route consumes the new measurement instead of discovery data,
+and refuses a real mismatch. No launch on any offline failure.
+At most one unattended disposable session: proven menu coordinates,
+independent slot1 load confirmation, one J proven by diary frame,
+gated X closure, then one Space without attack. On the first refusal
+retain a safe frame and actual check values; verify saves/settings
+and owned exit. Review and acknowledge one C542 result, then pause.
+No retry, relaunch, carry-over or `/loop`. No new playable/admitted or
+PORT_ONLY behavior, native/port parity or measured optimization.
+G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked; mode, STOP, owner and
+roles unchanged; `project_complete:false`.
+
 # 2026-12-03 — RE-C540 closed partial; RE-C541 paused administrative handoff
 
 C540 r1/G3 closed partial at 1/1; sole start and canonical partial
