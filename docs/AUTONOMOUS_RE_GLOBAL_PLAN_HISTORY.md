@@ -1,3 +1,47 @@
+# 2026-12-04 — RE-C572 closed partial; RE-C573 paused administrative handoff
+
+C572 r1/G3 consumed only 2672 (canonical `partial`; N1). The final plan
+and REPORTS are preserved verbatim in `reviews/archive/RE-C572/`.
+The offline Server comparisons refuse on cost greater than actor `+0x1504`;
+remaining AP is an inference and the ordinary-shot arm is not bound.
+Retained C530 confirmed the manual shot, not a contemporaneous numeric
+cost/AP reading or an independent in-combat hero-turn discriminator.
+Zero sessions, inputs or save/settings/HKCU writes. The first gap and
+sole unauthorized live proposal are recorded in `reviews/review-RE-C572.md`
+and `evidence/product-iteration-2672.json`. No new gameplay, admission,
+PORT_ONLY behavior, parity or measured optimization. G3/G4 remain
+partial; RL_24/P55/Diary remain parked; the project is not complete.
+
+C573 r1/G3 is accounting-only at both baselines 2672, schema-only N1:
+zero starts, sessions, carry-over or own result. Default verifies
+and activates, settles one C572 result, and stays paused. C571 has no
+reporter; prior acknowledgements stand. No preparation, retry, relaunch,
+`/loop` or successor execution.
+`reviews/transitions/RE-C572-to-RE-C573.json`.
+
+# 2026-12-04 — RE-C571 superseded before iteration; RE-C572 offline ordinary-shot admission
+
+C571 r1/G3 was an accounting-only pause at 2671 (schema-only N1). Zero
+starts, game sessions, reports, carry-over or iteration range. The final
+plan and REPORTS were archived verbatim in `reviews/archive/RE-C571/`.
+C570's one result is acknowledged; no redispatch and no C571 reporter.
+
+Separate C572 r1/G3 offline grant: both baselines 2671, N1, only start
+2672, zero game sessions. Recover the managed-hero turn marker and the
+ordinary-shot AP affordability comparison from static sources and
+retained data. C570's prelaunch refusal still stands; C530's native shot
+(bolt 50→49 under flags 2114; Space pass, combat end at flags 66) is not
+an independent turn discriminator or numeric cost control. In C568 the
+AP helper returned a pixel coordinate, not affordability. At the first
+blocker retain its reason; if ten minutes of technical search produce
+no usable source, record the first gap and one minimal live-observation
+proposal for separate authorization. No game launch, input, save/settings/
+HKCU mutation, retry, relaunch, `/loop`, successor execution, product
+change or new playable/admitted or PORT_ONLY behavior. Close C572 after
+the one start with one review and one verified result, then pause.
+G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C571.md`; `reviews/transitions/RE-C571-to-RE-C572.json`.
+
 # 2026-12-04 — RE-C570 closed partial; RE-C571 paused administrative handoff
 
 C570 r1/G3 used its only start, 2671 (canonical `partial`), and zero

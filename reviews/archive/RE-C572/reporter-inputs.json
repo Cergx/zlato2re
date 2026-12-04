@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C572",
+  "transition_receipt": "reviews/transitions/RE-C572-to-RE-C573.json",
+  "dispatch_only_after": "Independently verify and bind this specialist execution, verify the ready transition, align sole STATE NEXT at 2672, and activate C573 for accounting only. Dispatch exactly one C572 reporter with fresh parent-clock recorded_utc, verify and acknowledge it or keep it pending; then stay paused. No C571/C573 reporter or prior-result redispatch; no starts, live observation, retry, relaunch or /loop.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C572/closure.json",
+      "sha256": "a3ca1e34f4be805fe9059129738ea589a24a784b05e9759bb88d128d2484f088"
+    },
+    {
+      "path": "reviews/review-RE-C572.md",
+      "sha256": "db3829ab71543d4e193e1b44a3cc506a169f68f9d7032cdc8e4acdc3e36b02a6"
+    },
+    {
+      "path": "reviews/archive/RE-C572/task-plan-r1.md",
+      "sha256": "932de3ef5dc589a40825f86234cb7b6cb0da00814765c5aa16e974af63d9fc21"
+    },
+    {
+      "path": "reviews/archive/RE-C572/iteration-reports.md",
+      "sha256": "88cbefd87bdfa6343a061b157731d9762b70e0e099da57f0dc2609aec66204af"
+    },
+    {
+      "path": "evidence/product-iteration-2672.json",
+      "sha256": "47b0064dc2ac7d6a705ef5ac7d117a60fe182c9d79312d67914a89704e049526"
+    },
+    {
+      "path": "reviews/review-RE-C530.md",
+      "sha256": "b0c008fcc33ad6fb98728d6154b4cfac159991e5aceff481b84beef18ab53328"
+    }
+  ],
+  "required_report_content": [
+    "One short Russian result for C572 r1/G3: closed partial at 1/1 (2672), zero game sessions, no launch/input/save/settings/HKCU mutations and no gameplay, admission or PORT_ONLY addition. Link reviews/review-RE-C572.md and evidence/product-iteration-2672.json.",
+    "Keep game-confirmed and offline-only separate: retained C530 manual shot consumed one bolt (50→49) in the flags-2114 combat window; Space followed and combat ended at flags 66, not an in-combat off-turn control. Offline Server branches reject cost > actor+0x1504; AP field is inferred and ordinary-shot mapping is unproven.",
+    "First gap: independent managed-hero turn and numeric cost/AP in the same native ordinary shot. One live observation proposed, not authorized. C573 is paused with zero starts, sessions, carry-over or own result; C571 has no result and prior acknowledgements stand. No retry, relaunch, /loop or successor execution.",
+    "State elapsed work/accounting and closing-to-ready separately using the transition receipt timing, not as performance measurements or isolated search time. Closing-to-ready does not include subsequent reporter execution. Use the fresh parent-clock recorded_utc supplied in the reporter assignment."
+  ]
+}

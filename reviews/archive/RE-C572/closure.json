@@ -1,0 +1,114 @@
+{
+  "cycle_id": "RE-C572",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "Iteration 2672 finished partial: Server comparator pinned offline; independent managed-hero turn and ordinary-shot numeric cost/AP admission unbound. Zero game sessions or new gameplay.",
+  "iteration_outcome": "partial",
+  "acceptance_met": false,
+  "first_unconfirmed_condition": "independent_managed_hero_current_turn",
+  "acceptance_gap": "The independent managed-hero current-turn predicate and a same-request, numeric ordinary-shot cost versus available AP join remain unbound. The two verified static comparisons do not map the admitted C530 shot to either arm.",
+  "static_cost_comparisons_proven": true,
+  "ap_field_status": "STRONG_INFERENCE",
+  "native_shot_admission_verdict": "not_qualified",
+  "hero_turn_proven": false,
+  "ordinary_shot_ap_affordability_proven": false,
+  "baseline_iteration": 2671,
+  "review_baseline": 2671,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2672,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 0,
+  "consumed_game_sessions": 0,
+  "game_launched": false,
+  "sessions": [],
+  "cycle_started_iteration_ids": [
+    2672
+  ],
+  "final_interval_iteration_ids": [
+    2672
+  ],
+  "iteration_range": [
+    2672,
+    2672
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2672,
+      "iteration_id": "Iteration2672",
+      "cycle_id": "RE-C572",
+      "outcome": "partial",
+      "body_sha256": "6c1227ab5e8503b99dd2b739f5e9215e404ad97e4e8c67a37791dc5dbe6afeac"
+    }
+  ],
+  "canonical_report_words": 126,
+  "outcomes": {
+    "completed": [],
+    "failed": [],
+    "interrupted": [],
+    "partial": [
+      2672
+    ],
+    "research-only": []
+  },
+  "work_timing": {
+    "started_utc": "2026-12-04T04:39:52.062284+00:00",
+    "canonical_report_mtime_utc": "2026-12-04T04:40:36.080426+00:00",
+    "elapsed_s": 44.018,
+    "basis": "Durable re-start UTC to active canonical report write (local file mtime); includes iteration accounting, not isolated technical-search time."
+  },
+  "closing_timing_path": "reviews/transitions/RE-C572-to-RE-C573.json",
+  "evidence_path": "evidence/product-iteration-2672.json",
+  "review_path": "reviews/review-RE-C572.md",
+  "assignment_path": "runs/iteration2672-c572/review-assignment.md",
+  "assignment_sha256": "30711533f228365002efde0fb1ff355625a9e5c7e52d9b9962d8ba3b3d6362b8",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C572/task-plan-r1.md",
+      "sha256": "932de3ef5dc589a40825f86234cb7b6cb0da00814765c5aa16e974af63d9fc21"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C572/iteration-reports.md",
+      "sha256": "88cbefd87bdfa6343a061b157731d9762b70e0e099da57f0dc2609aec66204af"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C573",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2672,
+    "review_baseline": 2672,
+    "N": 1,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "game_sessions_max": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false,
+    "successor_execution_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The sole offline start ended partial at the independent turn predicate and numeric cost/AP join. The operator requires one close review, one C572 result and a pause; the proposed live observation is not authorized.",
+  "operator_action": "None while paused. The one live proposal requires separate authorization before any execution; UA-C023-ATTACH stays optional.",
+  "reporter_inputs_path": "reviews/archive/RE-C572/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}

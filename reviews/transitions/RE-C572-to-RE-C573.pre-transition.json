@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C572-to-RE-C573",
+  "closed_cycle": "RE-C572",
+  "next_cycle": "RE-C573",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2671,
+    "review_baseline": 2671,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 0,
+    "consumed_game_sessions": 0,
+    "started": [
+      2672
+    ],
+    "reported": [
+      2672
+    ],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C572",
+      "reason": "C572 N=1 consumed offline; close on recorded turn-predicate gap with affordability rule found, zero game sessions, operator requires pause after one result",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "prior_settled_reporting": {
+    "cycle_id": "RE-C570",
+    "recorded_utc": "2026-12-04T02:51:01Z",
+    "source": "AUTONOMOUS_RE_RESULTS_RU.md",
+    "redispatch": false,
+    "C571_reporter_required": false
+  },
+  "assignment_path": "runs/iteration2672-c572/review-assignment.md",
+  "assignment_sha256": "30711533f228365002efde0fb1ff355625a9e5c7e52d9b9962d8ba3b3d6362b8",
+  "history_preimage_length": 2098620,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C572/task-plan-r1.md",
+    "reviews/archive/RE-C572/iteration-reports.md"
+  ],
+  "archive_before_reset": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C572/task-plan-r1.md",
+      "sha256": "932de3ef5dc589a40825f86234cb7b6cb0da00814765c5aa16e974af63d9fc21"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C572/iteration-reports.md",
+      "sha256": "88cbefd87bdfa6343a061b157731d9762b70e0e099da57f0dc2609aec66204af"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C572/closure.json",
+      "sha256": "a3ca1e34f4be805fe9059129738ea589a24a784b05e9759bb88d128d2484f088"
+    }
+  ],
+  "review_path": "reviews/review-RE-C572.md",
+  "review_sha256": "db3829ab71543d4e193e1b44a3cc506a169f68f9d7032cdc8e4acdc3e36b02a6",
+  "closure_path": "reviews/archive/RE-C572/closure.json",
+  "closure_sha256": "a3ca1e34f4be805fe9059129738ea589a24a784b05e9759bb88d128d2484f088",
+  "reporter_inputs_path": "reviews/archive/RE-C572/reporter-inputs.json",
+  "reporter_input_sha256": "ba177584015b30f143187d9c195f3d8e67fa879304e85df34cb08e51a5e70edb",
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "932de3ef5dc589a40825f86234cb7b6cb0da00814765c5aa16e974af63d9fc21",
+    "AUTONOMOUS_RE_REPORTS.md": "88cbefd87bdfa6343a061b157731d9762b70e0e099da57f0dc2609aec66204af",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "07dc3fcc801cf3dac57057d24d1610f24c1ea3f32e8af98546f69381467e8f00",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "5f000878a5c2b3069c3407c6d965fba853293b72866356411036fcc02b71717c",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "e85fba70149a395a7738a77def3b476b061596073ec605584f6c87324da9905c"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "83aa25ae2efb54806b2c3c0c9972092f77a82bdc622e652bb182399210d8550a",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "fd7f03ce437af084b8e8a625a905bfc58b40250dc21a9c0448b058df0afda577",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "reviews/workflow-status.json": "a6e0b0b26a80e30d8fa475790109cf3888fdcad200311fb074d63adbaf0dc887",
+    "evidence/product-iteration-2672.json": "47b0064dc2ac7d6a705ef5ac7d117a60fe182c9d79312d67914a89704e049526",
+    "runs/iteration2672-c572/iteration-report.md": "8c3227963103b39e8f42068008399692283c7e2a8fa2a711157efa595f06fd31",
+    "runs/iteration2672-c572/review-assignment.md": "30711533f228365002efde0fb1ff355625a9e5c7e52d9b9962d8ba3b3d6362b8"
+  }
+}

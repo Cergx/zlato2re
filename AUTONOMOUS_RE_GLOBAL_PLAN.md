@@ -1,10 +1,25 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2671 — C570 closed partial; C571 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2672 — C572 partial; C573 paused
 
-**RE-C571 r1/G3 — paused administrative handoff.** Dormant pending
-verified activation for accounting only. Both baselines 2671; schema-only
-N1. Zero starts, sessions, carry-over or own result. Default settles one
-verified C570 result after activation, or leaves it pending. No successor
-execution, preparation, retry, relaunch or `/loop`. `AUTONOMOUS_RE_TASK_PLAN.md`.
+**RE-C573 r1/G3 — paused administrative handoff.** Both baselines 2672;
+schema-only N1. Zero starts, sessions, carry-over or own result. Default
+verifies and activates for accounting only, settles exactly one C572
+result and stays paused. No preparation, retry, relaunch, `/loop` or
+successor execution. `AUTONOMOUS_RE_TASK_PLAN.md`.
+
+**RE-C572 r1/G3 closed partial at 1/1 (2672).** Two Server cost comparisons
+verified offline; the independent managed-hero turn predicate and the
+ordinary-shot numeric cost/AP join remain unbound. Retained C530 manual
+shot is prior native evidence only; it is not an in-combat off-turn or
+shot-cost control. Zero sessions, launch, input or save/settings/HKCU
+writes. The one live proposal is not authorized. No new playable,
+admitted or PORT_ONLY behavior, parity or measured optimization.
+G3/G4 stay partial; RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C572.md`; `evidence/product-iteration-2672.json`.
+
+**RE-C571 r1/G3 superseded before iteration.** Both baselines 2671;
+schema-only N1. Zero starts, sessions, carry-over, iteration range or
+own reporter. Plan and REPORTS archived verbatim; C570 reporting is
+acknowledged and will not be repeated. `reviews/review-RE-C571.md`.
 
 **RE-C570 r1/G3 closed partial at 1/1 (2671).** Fresh authoritative
 `slot1.sav` and disposable overlay pinned; prior work save retained.

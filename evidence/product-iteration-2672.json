@@ -1,0 +1,21 @@
+{
+  "iteration": 2672,
+  "cycle_id": "RE-C572",
+  "revision": 1,
+  "outcome": "partial",
+  "recorded_utc": "2026-12-04T04:39:52.062284Z",
+  "derived_from": ["reviews/review-RE-C570.md", "reviews/review-RE-C530.md", "reviews/review-RE-C544.md", "reviews/review-RE-C552.md", "evidence/product-iteration-2662.json", "evidence/product-iteration-1376.json", "evidence/product-iteration-1377.json", "evidence/product-iteration-943.json", "evidence/product-iteration-2629.json"],
+  "affordability_rule": {"status": "PROVEN_STATIC", "rule": "Server proceeds with the queued/interaction action only if FUN_1400a014(actor+0x04) <= actor+0x1504; otherwise it takes an early refusal exit", "sites": [{"call": "0x140177c6", "compare": "0x140177cb cmpl 0x1504(%ebp),%eax", "refuse": "jg 0x140178cb: cleanup, +0x2990=0, return eax=1", "proceed": "fall-through to 0x1405ca5c then queue 0x14021bc8", "scope": "FUN_14017798, action kinds 8..11"}, {"call": "0x14017af7", "compare": "0x14017afc cmpl 0x1504(%ebp),%eax", "refuse": "jg 0x14017e88: logged message via 0x1401c714/0xd3, common exit", "proceed": "fall-through to 0x1402b518 then queue", "scope": "FUN_14017aa4 live type2 path after occupancy/type2/LIFE checks"}], "source": "evidence/native-server-full-disassembly-20260916.txt", "cost_function": "FUN_1400a014 computes (not a constant): jump table 0x1408dae4 by action kind, helper 0x1400cb64 thresholds 0xf/0xa, base 0x1e scaled, float multiply 0x1408dae0, rounding 0x1400619c; kind-to-ordinary-shot mapping unproven"},
+  "ap_field": {"status": "STRONG_INFERENCE", "field": "actor+0x1504 = remaining action points", "join": "C552 digit-read AP 38->23 (spend 15) on native frames coincides with independent memory sample Server key1 +0x1504=38 (1377); 943 samples 12/23 in AP range; door path 0x14017528 updates +0x14fc/+0x1500/+0x1504 together (LIFE/ENERGY/AP trio); calculator notes source+0x1504 availability can return 0 early", "limit": "no single retained session joins a +0x1504 sample with a shot event and its cost; C552 spend is a step attempt, not a shot price"},
+  "turn_marker": {"status": "CORRELATION_game_confirmed", "observation": "C530 manual attack accepted while hero flags=2114 (0x842) with companions at 66 (0x42): bolt 50->49, Ilon hover ~80/99; Space pass ended combat at flags 66. Delta bit 0x800 marks the acting hero in that window", "limit": "no dedicated Server-side current-turn check found in searched dispatch; Client emits descriptor kind 2 on interface +0x5c/+0x44 signal when owner mode+0x6f0==0 (PROVEN_STATIC, interface meaning unresolved); C544 warns 2114 conflates mode and turn. Bit 0x800 has no proven static turn semantics"},
+  "first_gap": "independent hero-turn predicate for the automation admission gate: no static Server check binds 0x800-bit/owner-mode to turn ownership, and no retained session numerically verifies cost<=+0x1504 around a game-admitted shot",
+  "proposed_live_observation": "one separately authorized session: sample actor+0x14 flags, +0x1504, owner+0x6f0/+0x418 at (a) the moment the game presents the attack affordance on the hero turn and (b) right after the Space pass; binds turn ownership and numerically checks the affordability rule around a game-admitted click. PROPOSAL ONLY, not authorized by this cycle",
+  "session": {"launches": 0, "processes": 0, "inputs": 0, "saves_modified": false, "settings_or_hkcu_written": false, "loop_started": false},
+  "artifacts": {
+    "runs/iteration2651-c530/live/need-provocation.json": "d988a23d73bac22611eab5a9830f5b577fab433f3850cce9ace99a1648f7515a",
+    "reviews/review-RE-C570.md": "5ed6835389bad2a0db5b39e9204e97ac59cfc708ab78f923f8c0b4dbd4791bb2",
+    "runs/iteration2670-c568/drive.py": "e490b31ca2e0f7bced46e885d6bf21034123609595a398927ddc2b8947b7369b"
+  },
+  "state_integrity": {"recorded_at_iteration": 2672},
+  "next": "close with one review and one result, then pause. Future live turn/AP binding needs a separate operator grant."
+}

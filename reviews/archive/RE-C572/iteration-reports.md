@@ -1,0 +1,9 @@
+<!-- re-reports {"cycle_id":"RE-C572","revision":1,"baseline_iteration":2671,"review_baseline":2671,"N":1,"execution_status":"bounded","offline_only":true,"operator_session_authorization_required":true,"authorized_starts":1,"counted_iterations":0,"authorized_game_sessions":0,"game_launch_allowed":false,"planned_game_sessions":0,"game_sessions_max":0,"technical_search_limit_minutes":10,"next_iteration":2672,"review_by_iteration":2672,"carry_over_starts":0,"carry_over_sessions":0,"reporter_required":true,"loop_allowed":false,"retry_allowed":false,"relaunch_allowed":false,"successor_execution_allowed":false} -->
+
+# Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2672, "iteration_id": "Iteration2672", "cycle_id": "RE-C572", "started_utc": "2026-12-04T04:39:52.062284+00:00"} -->
+
+<!-- re-report {"iteration": 2672, "iteration_id": "Iteration2672", "cycle_id": "RE-C572", "outcome": "partial", "body_sha256": "6c1227ab5e8503b99dd2b739f5e9215e404ad97e4e8c67a37791dc5dbe6afeac"} -->
+C572 r1/G3: offline admission rule found in one native place; turn predicate stays unbound. Server dispatch computes shot cost with FUN_1400a014 and proceeds only if cost <= actor+0x1504 (`cmpl; jg REFUSE` at 0x140177cb->0x140178cb and 0x14017afc->0x14017e88). +0x1504 is remaining AP by two-modality join (C552 digits 38->23; memory +0x1504=38). Cost is computed per action kind, not a constant; kind mapping unproven. No dedicated native turn check found: Client emits kind-2 on interface signal at mode+0x6f0==0; hero 2114 vs 66 is game-confirmed correlation only (C530 accepted shot, bolt 50->49; C544 caution stands). First gap: independent turn predicate plus numeric cost<=AP join around a game-admitted click; one minimal live observation proposed, needs separate authorization. Zero launches, input, or save/settings/HKCU change. Evidence: `evidence/product-iteration-2672.json`. Close, report once, pause; no loop or retry.
+<!-- /re-report -->

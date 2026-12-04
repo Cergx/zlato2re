@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C572-to-RE-C573",
+  "decision": "close_partial",
+  "closed_cycle": "RE-C572",
+  "closed_cycle_outcome": "partial",
+  "closed_cycle_iteration_outcome": "partial",
+  "closed_cycle_final_revision": 1,
+  "closed_cycle_authorized_starts": 1,
+  "closed_cycle_counted_iterations": 1,
+  "closed_cycle_final_interval": [
+    2672
+  ],
+  "closed_cycle_iteration_range": [
+    2672,
+    2672
+  ],
+  "closed_cycle_hard_max": 10,
+  "closed_cycle_authorized_game_sessions": 0,
+  "closed_cycle_consumed_game_sessions": 0,
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C572/reporter-inputs.json",
+  "reporter_input_sha256": "ba177584015b30f143187d9c195f3d8e67fa879304e85df34cb08e51a5e70edb",
+  "closure_path": "reviews/archive/RE-C572/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C572/task-plan-r1.md",
+      "sha256": "932de3ef5dc589a40825f86234cb7b6cb0da00814765c5aa16e974af63d9fc21"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C572/iteration-reports.md",
+      "sha256": "88cbefd87bdfa6343a061b157731d9762b70e0e099da57f0dc2609aec66204af"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C572/closure.json",
+      "sha256": "a3ca1e34f4be805fe9059129738ea589a24a784b05e9759bb88d128d2484f088"
+    }
+  ],
+  "review_path": "reviews/review-RE-C572.md",
+  "review_sha256": "db3829ab71543d4e193e1b44a3cc506a169f68f9d7032cdc8e4acdc3e36b02a6",
+  "assignment_path": "runs/iteration2672-c572/review-assignment.md",
+  "assignment_sha256": "30711533f228365002efde0fb1ff355625a9e5c7e52d9b9962d8ba3b3d6362b8",
+  "pre_transition_path": "reviews/transitions/RE-C572-to-RE-C573.pre-transition.json",
+  "pre_transition_sha256": "e067cc8956be3496b4973e5b946bcc3adaa9e18c889cf6b4b3e05c19c391ceab",
+  "next_cycle": "RE-C573",
+  "next_revision": 1,
+  "next_cycle_type": "paused administrative handoff",
+  "next_global_milestone": "G3",
+  "next_execution_status": "paused",
+  "next_operator_session_authorization_required": true,
+  "next_baseline_iteration": 2672,
+  "next_review_baseline": 2672,
+  "next_review_budget": 1,
+  "next_authorized_starts": 0,
+  "next_counted_iterations": 0,
+  "next_authorized_game_sessions": 0,
+  "next_game_launch_allowed": false,
+  "next_planned_game_sessions": 0,
+  "next_game_sessions_max": 0,
+  "next_iteration": null,
+  "next_reporter_required": false,
+  "next_loop_allowed": false,
+  "next_retry_allowed": false,
+  "next_relaunch_allowed": false,
+  "next_successor_execution_allowed": false,
+  "review_by_iteration": null,
+  "next_plan_sha256": "626d2b2e6d576db254f053317651ac1c930302f3b108dd13b776336f36e3498e",
+  "global_plan_sha256": "927d26bd19aaa6b29bb50c3e0457979caee1180f97295541c5a6e04955c20d69",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "5822ad92a20fdd1ee63004f76155fbbc98a78772aafc87e51785c0ffbf161ac3",
+  "user_actions_sha256": "716d4f37aaeb65b9d1b583252754a013b2a3cf5c60dfed34a5a118f517f36efa",
+  "loop_sha256": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+  "reports_sha256": "e821aec3891a024f65b0f59c6923831c4a27b726b5f07298795236dba581b645",
+  "reports_reset": true,
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "acceptance_met": false,
+  "acceptance_gap": "The independent managed-hero current-turn predicate and a same-request, numeric ordinary-shot cost versus available AP join remain unbound. The two verified static comparisons do not map the admitted C530 shot to either arm.",
+  "native_shot_admission_verdict": "not_qualified",
+  "stop_reason": "The sole offline start ended partial at the independent turn predicate and numeric cost/AP join. The operator requires one close review, one C572 result and a pause; the proposed live observation is not authorized.",
+  "project_complete": false,
+  "work_timing": {
+    "started_utc": "2026-12-04T04:39:52.062284+00:00",
+    "canonical_report_mtime_utc": "2026-12-04T04:40:36.080426+00:00",
+    "elapsed_s": 44.018,
+    "basis": "Durable re-start UTC to active canonical report write (local file mtime); includes iteration accounting, not isolated technical-search time."
+  },
+  "closing_timing": {
+    "started_utc": "2026-12-04T04:40:36.242560+00:00",
+    "ready_sample_utc": "2026-12-04T04:44:59.503251+00:00",
+    "elapsed_s": 263.261,
+    "basis": "Pending review status write (local file mtime) to UTC sample immediately before ready receipt publication; excludes parent activation and reporting."
+  },
+  "parent_required": "Independently verify and bind this specialist execution, verify the ready transition, align sole STATE NEXT at 2672, and activate C573 for accounting only. Dispatch exactly one C572 reporter with fresh parent-clock recorded_utc, verify and acknowledge it or keep it pending; then stay paused. No C571/C573 reporter or prior-result redispatch; no starts, live observation, retry, relaunch or /loop.",
+  "recommended_state_alignment": "Keep Iteration: 2672, mode, STOP, ownership, routing and all factual history. Set sole Current NEXT to PAUSED: C572 r1/G3 closed partial at 1/1; zero game sessions, two offline Server cost comparisons verified, independent managed-hero turn and same-request ordinary-shot numeric cost/AP unbound. Retained C530 shot only; no new native run, gameplay, admission or PORT_ONLY behavior. C573 is accounting-only at 2672, schema-only N1, zero starts, sessions, carry-over or own result. Activate for accounting, verify/acknowledge C572 once (or leave pending) and stay paused. No live proposal, retry, relaunch or /loop."
+}
