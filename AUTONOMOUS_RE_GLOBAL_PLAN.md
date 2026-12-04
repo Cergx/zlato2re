@@ -1,10 +1,24 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2668 — C564 partial; C565 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2669 — C566 blocked; C567 paused
 
-**RE-C565 r1/G3 — paused administrative handoff.** Both baselines 2668,
-schema-only N1. Zero starts, sessions, carry-over or own reporter.
-Verify/activate for accounting only and settle one C564 result.
-No successor RE or preparation, retry, relaunch or `/loop`.
-`AUTONOMOUS_RE_TASK_PLAN.md`.
+**RE-C567 r1/G3 — paused administrative handoff.** Both baselines
+2669; schema-only N1. Zero starts, sessions, carry-over or own reporter.
+Keep the qualified C566 build. After accounting-only activation and one
+verified C566 result, remain paused. No new RE, preparation, launch,
+retry, relaunch or `/loop`. `AUTONOMOUS_RE_TASK_PLAN.md`.
+
+**RE-C566 r1/G3 closed blocked at 1/1 (2669, canonical partial).**
+Pinned observer preflight and strike qualification passed offline; the
+foreign product runtime and unsettled idle gate stopped the check
+before launch. Zero sessions, input or capture; no equipped-hero
+retaliation observation, new gameplay, admission, PORT_ONLY behavior,
+native/port parity or measured speedup. G3/G4 stay PARTIAL;
+RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C566.md`; `evidence/product-iteration-2669.json`.
+
+**RE-C565 r1/G3 superseded before iteration.** Both baselines 2668;
+schema-only N1. No starts, sessions, carry-over, iteration range or
+own reporter. Plan and REPORTS archived verbatim; C564 reporting is
+acknowledged and will not be repeated. `reviews/review-RE-C565.md`.
 
 **RE-C564 r1/G3 closed partial at 1/1 (2668).** Recorded exact-build
 preflight and sixteen offline replay refusals passed at their exercised

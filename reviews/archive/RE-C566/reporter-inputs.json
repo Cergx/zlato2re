@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C566",
+  "transition_receipt": "reviews/transitions/RE-C566-to-RE-C567.json",
+  "dispatch_only_after": "Independently verify and bind the strategist bridge. Verify the ready transition, align sole STATE NEXT at 2669, and activate C567 for accounting only. Dispatch one C566 reporter with fresh parent-clock recorded_utc; verify it and acknowledge C566, or retain reporting pending. Stay paused. No C567 reporter, RE start, preparation, game session, retry, relaunch or /loop.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C566/closure.json",
+      "sha256": "59514854153a50df77c17d363e4b4c5d7055e368c8025c507d762d5eac8e4126"
+    },
+    {
+      "path": "reviews/review-RE-C566.md",
+      "sha256": "2b25e77a07334df14daedb7a355e3fdad57ab4712bd57b7194532049c0109d60"
+    },
+    {
+      "path": "reviews/archive/RE-C566/task-plan-r1.md",
+      "sha256": "8001bad5e3f0a31bc344e41ced937a6c88139224446d97fe4d0d8364318f4fa1"
+    },
+    {
+      "path": "reviews/archive/RE-C566/iteration-reports.md",
+      "sha256": "9ac00d82257ac9d14d02754cfe19c01fb78413bdd5b225ba638430fae82f2e8f"
+    },
+    {
+      "path": "evidence/product-iteration-2669.json",
+      "sha256": "b2b6330a45036b9cbb2b1d18b008acb7bc0c06d182b3660b43440445a0083c63"
+    },
+    {
+      "path": "runs/iteration2669-c566/prelaunch.md",
+      "sha256": "a6c3d248ca4cff1f3dbb7695972e6cdd158cb000f3cc49eeefd499771f54fd88"
+    },
+    {
+      "path": "runs/iteration2669-c566/observer-preflight.json",
+      "sha256": "51c6bc77ebaaf10029dadb468a367420de0969e49d9dfbe74d37e885e381d9d5"
+    },
+    {
+      "path": "runs/iteration2669-c566/strike-qualification.json",
+      "sha256": "e0b5ef1dffbb748b614c845a5436d61e68eeef9540bc9eb0d8fa389ca07a1727"
+    },
+    {
+      "path": "runs/iteration2669-c566/build-pins.json",
+      "sha256": "f22b55675b648e7c3dd200624f2ac9e3173de4f03f619922c733ac6f0ef7ee60"
+    }
+  ],
+  "required_report_content": [
+    "C566 r1/G3 closed blocked at 1/1 (2669 canonically partial). Link reviews/review-RE-C566.md.",
+    "Pinned build qualified offline: observer 12/12 and strike qualification 24/24 (23 replay branches and pure checks), not a live attack. Preserve it for future authorized use.",
+    "Foreign product GoldenLand/DXWnd and unsettled 120 s idle blocked before launch: 0 sessions, input or captures. Saves and settings untouched. No native equipped-hero retaliation binding and no new gameplay or PORT_ONLY behavior.",
+    "C567 is an accounting-only pause at 2669 with zero starts, sessions, carry-over and no own result. No launch, retry or /loop. A future separately authorized session requires a quiet desktop: no foreign runtime and stable 120 s idle."
+  ]
+}

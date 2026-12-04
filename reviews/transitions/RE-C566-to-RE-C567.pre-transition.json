@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C566-to-RE-C567",
+  "closed_cycle": "RE-C566",
+  "next_cycle": "RE-C567",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2668,
+    "review_baseline": 2668,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "consumed_game_sessions": 0,
+    "started": [
+      2669
+    ],
+    "reported": [
+      2669
+    ],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C566",
+      "reason": "Close RE-C566 at 1/1: qualified retaliation-capture build, 0 sessions on a foreign-runtime pre-launch stop; see runs/c566-close/assignment.md",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "assignment_path": "runs/c566-close/assignment.md",
+  "assignment_sha256": "62bdfb05cf48ed177d5d112d4936695a6ce3f188a828636f73417f8483414166",
+  "preimage_observed_utc": "2026-12-04T01:19:41.282192+00:00",
+  "stop_present": false,
+  "stop_sha256": null,
+  "history_preimage_length": 2088377,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C566/task-plan-r1.md",
+    "reviews/archive/RE-C566/iteration-reports.md"
+  ],
+  "archive_before_reset": [
+    {
+      "path": "reviews/archive/RE-C566/task-plan-r1.md",
+      "sha256": "8001bad5e3f0a31bc344e41ced937a6c88139224446d97fe4d0d8364318f4fa1"
+    },
+    {
+      "path": "reviews/archive/RE-C566/iteration-reports.md",
+      "sha256": "9ac00d82257ac9d14d02754cfe19c01fb78413bdd5b225ba638430fae82f2e8f"
+    },
+    {
+      "path": "reviews/archive/RE-C566/closure.json",
+      "sha256": "59514854153a50df77c17d363e4b4c5d7055e368c8025c507d762d5eac8e4126"
+    }
+  ],
+  "review_path": "reviews/review-RE-C566.md",
+  "review_sha256": "2b25e77a07334df14daedb7a355e3fdad57ab4712bd57b7194532049c0109d60",
+  "closure_path": "reviews/archive/RE-C566/closure.json",
+  "closure_sha256": "59514854153a50df77c17d363e4b4c5d7055e368c8025c507d762d5eac8e4126",
+  "reporter_inputs_path": "reviews/archive/RE-C566/reporter-inputs.json",
+  "reporter_input_sha256": "59732f8dbc442c0f4c325e6e5eb786558fb422fc810cc7437b676bda5c46839b",
+  "unverified_prior_attempts": [
+    "runs/opencode-migration/20261204T010904Z-99aedde2.json",
+    "runs/opencode-migration/20261204T011020Z-7352aa0e.json"
+  ],
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "8001bad5e3f0a31bc344e41ced937a6c88139224446d97fe4d0d8364318f4fa1",
+    "AUTONOMOUS_RE_REPORTS.md": "9ac00d82257ac9d14d02754cfe19c01fb78413bdd5b225ba638430fae82f2e8f",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "09cd32be78bdb7e3ec7983540239233c08f8529f048ad90777ed6618c86c86b6",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "3fd9addf9daac2945eca2f405d72bfa42f61e245282ea027fbfedfd301a513d3",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "cf7a724d0d42faed928d097b2130c3a1956aaa0089a306f1a157e4137c372713"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "4c96e95acea78c77e2740b74175801d28210669e0ff8bf9d2950afdd46cfd589",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "6e6033d35f45f75ddcb4747da3b9fbd051743c33251d6a86e22782ad2bbafcd8",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "reviews/workflow-status.json": "3d1791147640c382f75569d64d116762808ba2a7a0e231e9ec0226bdaf79c6ce",
+    "runs/opencode-control/owner.json": "b701c1e50d14ab011574a9111776e80efbd5ef7b62ab48471dd3f5a3a4a0dc5f",
+    "runs/c566-close/assignment.md": "62bdfb05cf48ed177d5d112d4936695a6ce3f188a828636f73417f8483414166",
+    "evidence/product-iteration-2669.json": "b2b6330a45036b9cbb2b1d18b008acb7bc0c06d182b3660b43440445a0083c63"
+  }
+}

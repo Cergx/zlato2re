@@ -1,3 +1,350 @@
+# 2026-12-04 — RE-C566 closed blocked; RE-C567 paused administrative handoff
+
+C566 r1/G3 consumed one start (2669, canonical `partial`, 236 words);
+final task plan and REPORTS are archived verbatim. Source key 3 → hero
+target key 1 observer preflight passed 12/12. Strike qualification passed
+23 replay branches and pure checks on observer fixture output and retained
+frames, including the AP-window locator 389.0 → 250.5 (Δ −138.5).
+Build pins name HEAD `6c171df741e00fff7c311fc93c190f86515643f6`.
+
+The foreign product GoldenLand/DXWnd processes and unsettled 120 s idle
+gate stopped the sole authorized attempt before launch: zero sessions,
+clicks, keys or captures, with no saves, settings or registry writes.
+Offline results did not meet native acceptance: no same-call Ilon
+retaliation joining the equipped hero, handle, populated resource row and
+consumed term. No new gameplay, admission, PORT_ONLY behavior, parity or
+measured speedup. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+
+C567 r1/G3 is accounting-only at 2669, schema-only N1, zero starts,
+sessions, carry-over or own reporter. Preserve the pinned build; after
+parent verification and accounting-only activation, settle one C566
+result and stay paused. No preparation, retry, relaunch or `/loop`. Future
+native work on this route requires separate authorization, no foreign
+runtime and stable 120 s idle; do not touch the operator session.
+`reviews/review-RE-C566.md`; `evidence/product-iteration-2669.json`;
+`reviews/transitions/RE-C566-to-RE-C567.json`.
+
+# 2026-12-04 — RE-C565 superseded before iteration; RE-C566 bounded retaliation capture
+
+C565 r1/G3 was the administrative pause at 2668, schema-only N1.
+It consumed no starts or sessions and has no iteration range,
+carry-over or own reporter. Its final plan and REPORTS are archived
+verbatim in `reviews/archive/RE-C565/`. C564 reporting is acknowledged;
+do not redispatch. C562 confirmed a same-record memory pick on Zemfira
+in combat only. C564 refused on re-movement during the 8 s hover before
+the hit check. C528/C530 confirmed gear and observer READY; C530 did not
+capture an inbound calculation. No playable/admitted or PORT_ONLY
+behavior, parity or measured speedup. G3/G4 remain PARTIAL;
+RL_24/P55/Diary stay parked; `project_complete:false`.
+
+C566 r1/G3 receives new operator authorization: only start 2669, both
+baselines 2668, N1, at most one unattended disposable `slot1.sav`
+session after exact-driver qualification. Confirm loaded hero, wear,
+observer readiness, combat and Ilon identity live. Before each of at
+most four ordinary shots, reacquire the point and verify the live
+under-cursor key; refuse if unbound. Record hit/miss, AP and relation.
+One friendly low-AP pass and one re-entry only after confirmed combat
+exit; stop shooting on confirmed hostility. Observe at most one Ilon
+turn and retain his actual target; success requires the equipped hero,
+handle, populated resource row and consumed term in the same native
+call. Preserve the observation if the join is missing; no further
+provocation, retries, relaunch or `/loop`.
+`reviews/review-RE-C565.md`; `reviews/transitions/RE-C565-to-RE-C566.json`.
+
+# 2026-12-04 — RE-C564 closed partial; RE-C565 paused administrative handoff
+
+C564 r1/G3 used one start and one disposable session (2668, canonical
+`partial`, 204 words). Final plan and REPORTS archived verbatim. The
+recorded exact-build preflight passed at its pinned scope. The retained
+C562 control drove a replay with sixteen named refusals; ID-first
+uniqueness, grid in settle comparison and peaceful load with zero Space
+are supported at the exercised scope. C562's combat hit is not a
+peaceful hit. Separate late transform and pre-input drift controls and
+full census/read-failure diagnostics were not established.
+
+The owned foreground 1024×768 window confirmed peaceful `slot1` load
+after three menu clicks, with hero key 1/LIFE 80, flags 66, no AP bar
+and zero keys. The same parsed Zemfira Client ID2 and Server key2 were
+retained. In the movement watch, `(846,733)` → `(909,763)` invalidated
+the old `(670,439)`; the uncorrected `(733,469)` matches the foot area
+on the fresh frame. One cursor-only hover landed there. The confirm
+read found `(762,751)` after the 8 s hold (about 147 px of displacement),
+so the driver refused before the same-record hit check. No peaceful
+hit or valid miss, ground control, coordinate search, actor click,
+attack, retry or relaunch. Saves/settings unchanged, scoped HKCU
+restored and owned exit verified. Session 68.98 s; no measured speedup.
+
+C565 r1/G3 is accounting-only at 2668, schema-only N1, with no starts,
+sessions, carry-over or own reporter. Settle one verified C564 result
+after activation, then stay paused without successor RE or preparation
+and without `/loop`. No new playable/admitted or PORT_ONLY behavior,
+general projection or native/port parity. G3/G4 stay PARTIAL;
+RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C564.md`; `evidence/product-iteration-2668.json`;
+`reviews/transitions/RE-C564-to-RE-C565.json`.
+
+# 2026-12-04 — RE-C563 superseded before iteration; RE-C564 bounded moving-actor hover
+
+C563 r1/G3 was the administrative pause at 2667, schema-only N1.
+Zero starts, sessions and canonical reports; no iteration range,
+carry-over or own reporter. Its final plan and REPORTS are archived
+verbatim in `reviews/archive/RE-C563/`. C562 reporting is acknowledged
+and will not be repeated. Its same-pointer hover and fresh-null control
+are retained only for the observed combat scene.
+
+C564 r1/G3 has both baselines at 2667 and N1: only 2668, at most one
+disposable session, zero Space. Qualify the exact peaceful driver
+offline against ID-first and duplicate Server-key controls, then
+verify independent position/grid/camera/viewport invalidation on the
+same driver. Only after qualification and unattended gates, confirm
+the loaded peaceful `slot1`, observe Zemfira passively for the fixed
+window, discard the stale point after motion and hover at most once
+at a fresh point. Require a fresh hit of the same live Client record;
+record a second change as refusal or a full motionless window as no
+movement observed. No actor click, attack, retry, relaunch or `/loop`.
+No new playable/admitted or PORT_ONLY behavior, native/port parity or
+measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`. `reviews/review-RE-C563.md`;
+`reviews/transitions/RE-C563-to-RE-C564.json`.
+
+# 2026-12-04 — RE-C562 closed partial; RE-C563 paused administrative handoff
+
+C562 r1/G3 consumed its sole start and disposable session (2667,
+canonical `completed`, 221 words). The final plan and REPORTS are
+archived verbatim. The recorded exact-build preflight and eleven
+actual-driver replay refusals passed at their exercised scope.
+
+The native session accepted the 1024×768 `slot1` picker and independently
+confirmed load (landmark MAD `[2.883, 3.243, 4.37]`, hero key 1/LIFE 80).
+Three clicks were in the load menu. One released Space yielded the AP bar
+at 0.568 s and hero flags 66→2114 at 2.247 s: combat entry, not a turn
+verdict. Four recorded type2 subsets agree on the Client ID/Server key
+joins. Position `(834,822)`, grid `(69,91)`, camera XY `(176,294)` and
+viewport origin `(0,0)` produced the uncorrected pre-recorded ground
+anchor `(658,528)`. The cursor landed exactly; fresh `owner+0x418`
+equaled the pre-input Zemfira ID2 pointer `278458496`, joined to Server
+key2/LIFE44 and the visible 44/44 health, 86/86 energy status. The only
+ground gesture, at `(560,440)`, returned a fresh null; the first ground
+candidate was discarded before input. No actor clicks, attacks, retry
+or relaunch. Saves, checked settings, scoped HKCU and owned exit verified.
+
+Full acceptance was not met. The active plan excluded Space/combat
+entry. The driver still filters ID2 by name before counting, does not
+settle on grid, and records only parsed type2 rows, not the requested
+slot/count/failed-read census. The replay does not bind C896/C901 as
+fixture inputs or cover mixed-name ID2 duplicates, a Latin-specific
+negative, duplicate Server key2 or grid-only drift. Keep the successful
+combat-scene fixture without inferring general projection, a no-Space
+route, playable/admitted or PORT_ONLY behavior, parity or measured
+optimization. G3/G4 remain PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+
+C563 r1/G3 is accounting-only at 2667, schema-only N1, zero starts,
+sessions, carry-over or own reporter. After one verified C562 result
+stay paused; no successor RE, preparation, game launch, retry,
+relaunch or `/loop`. No user action is needed.
+`reviews/review-RE-C562.md`; `evidence/product-iteration-2667.json`;
+`reviews/transitions/RE-C562-to-RE-C563.json`.
+
+# 2026-12-03 — RE-C561 superseded before iteration; RE-C562 bounded native hover
+
+C561 r1/G3 was the paused accounting handoff at 2666, schema-only
+N1. Zero starts, sessions and canonical reports; no iteration range,
+carry-over or own reporter. Its final plan and REPORTS are archived
+verbatim in `reviews/archive/RE-C561/`. C560 reporting is acknowledged
+and will not be repeated.
+
+C562 r1/G3 has both baselines 2666, N1, one newly authorized start
+(2667) and at most one disposable session, with `/loop` off. Correct
+and qualify the same driver against C896/C901: unique Client ID2
+before the CP1251 name check (`Земфира`), unique Server key2, wrong
+name/missing/duplicate refusals and bounded prefilter table samples.
+Prove coherent position/grid/camera/viewport, cursor delivery,
+pre-input pointer binding and fresh no-actor ground controls offline.
+Only after a green exact-driver preflight and the shared gates, verify
+`slot1` load, record one safe memory-derived point before input and
+hover once. On a match, require a fresh no-actor result on clear ground.
+On refusal, retain the point/frame/pointer/key as available and stop;
+no alternate coordinate, color search, scan, actor click, attack,
+internal handler, substituted request, retry or relaunch.
+
+No projection/pick verdict from this transition, new playable/admitted or
+PORT_ONLY behavior, parity or measured optimization. G3/G4 stay PARTIAL;
+RL_24/P55/Diary remain parked; `project_complete:false`.
+`reviews/review-RE-C561.md`; `reviews/transitions/RE-C561-to-RE-C562.json`.
+
+# 2026-12-03 — RE-C560 closed blocked; RE-C561 paused administrative handoff
+
+C560 r1/G3 consumed its sole start and disposable session (2666,
+canonical `failed`). Synthetic memory parsing, same-driver replay
+with nine refusals and recorded exact-build preflight passed. The
+native session accepted the `slot1` picker and independently
+confirmed load (hero key 1/LIFE 80, Server key 2/LIFE 44). One
+released Space produced the AP bar at 0.567 s and same-hero flags
+66→2114 at 2.252 s: combat entry, not a turn verdict. Three menu
+clicks only.
+
+The harness refused before hover: exact Latin `Zemfira` was
+incompatible with the retained native Cyrillic CP1251 name
+`Земфира`, and the positive fixture used the same Latin spelling.
+The retained refusal frame and Server row do not replace the
+unretained Client census. No qualified synchronized sample, live
+point, hover, clear-ground move or attack; no native pick result.
+Saves and checked settings unchanged, scoped HKCU restored, owned
+exit verified. The final plan and REPORTS are archived verbatim.
+
+C561 r1/G3 is accounting-only at 2666, schema-only N1, zero starts,
+sessions, carry-over or own reporter. Verify and acknowledge one
+C560 result, then stay paused; no successor RE, preparation, game
+launch, retry, relaunch or `/loop`. No user action is needed.
+
+No new playable/admitted or PORT_ONLY behavior, native/port parity
+or measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary
+stay parked; `project_complete:false`.
+`reviews/review-RE-C560.md`; `evidence/product-iteration-2666.json`;
+`reviews/transitions/RE-C560-to-RE-C561.json`.
+
+# 2026-12-03 — RE-C559 superseded before iteration; RE-C560 bounded native hover
+
+C559 r1/G3 was a paused accounting handoff (both baselines 2665,
+schema-only N1). Zero starts, sessions and canonical reports; no
+iteration range, carry-over or own reporter. Its final plan and REPORTS
+are archived verbatim in `reviews/archive/RE-C559/`. C558 reporting
+is acknowledged and will not be repeated.
+
+C560 r1/G3 has both baselines 2665 and N1: only start 2666 and at
+most one conditional disposable session under the operator's separate
+authorization, not `/loop`. Reuse verified `slot1` load and combat
+entry, confirm live Zemfira identity, and capture a coherent position,
+grid, camera, viewport-origin and client-frame sample. Commit one
+sourced client point to the run record before hovering, declaring
+ground anchor or figure point and the source of any correction. Check
+the delivered cursor, fresh `owner+0x418` against Zemfira's live record,
+and then a fresh no-actor result on clear ground. Record ambiguity or
+refusal without guessing, scanning or repeating. No actor clicks,
+attacks, internal handlers, request substitution or relaunch.
+
+No experiment ran in the handoff. No new playable/admitted or PORT_ONLY
+behavior, native/port parity or measured optimization. G3/G4 stay
+PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+No user action; `UA-C023-ATTACH` stays optional.
+`reviews/review-RE-C559.md`; `evidence/product-iteration-2665.json`;
+`reviews/transitions/RE-C559-to-RE-C560.json`.
+
+# 2026-12-03 — RE-C558 closed completed; RE-C559 paused administrative handoff
+
+C558 r1/G3 completed the bounded background investigation at 1/1
+(both baselines 2664, canonical iteration 2665 `completed`). The
+sole authorized start was consumed; zero game sessions, no input
+or `/loop`. The final plan and REPORTS are archived verbatim in
+`reviews/archive/RE-C558/`.
+
+Retained original evidence confirms `slot1` Zemfira Client ID2/Server
+key2 and the `owner+0x418` cursor-key mechanism. The position reads
+and static camera/viewport shape are known, not slot1 position units
+or freshness. The two retained `pos−cam` anchors sit 34 and 32 client
+pixels below the blouse; only the refined points were gated. This is
+consistent with a ground-point anchor, not verified projection. The
+1056 passing ID2/key2 gate did not open dialogue; the previous miss
+distance compared the click to a later frame after actor movement.
+
+First missing sample: a synchronized actor position/grid, camera,
+Client viewport origin and sprite frame. A deferred no-click candidate
+point and clear-ground comparison would test the native key on both.
+The recovered `vk_*`/`INI` corpus lacks a player target-select or
+attack-execute binding; no universal internal-dispatch claim. No
+implementation or new playable/admitted or PORT_ONLY behavior, parity
+or measured optimization. G3/G4 stay PARTIAL, RL_24/P55/Diary stay parked,
+`project_complete:false`.
+
+C559 r1/G3 is accounting-only at 2665: schema-only N1, zero starts,
+sessions, carry-over or own reporter. Verify and activate the transition,
+verify and acknowledge one C558 result, then stay paused. No further RE
+or preparation, retry, relaunch or `/loop`; mode, STOP, ownership and
+roles remain unchanged. No user action; `UA-C023-ATTACH` stays optional.
+`reviews/review-RE-C558.md`; `evidence/product-iteration-2665.json`;
+`reviews/transitions/RE-C558-to-RE-C559.json`.
+
+# 2026-12-03 — RE-C557 superseded before iteration; RE-C558 bounded background
+
+C557 r1/G3 was an administrative pause (both baselines 2664, schema-only
+N1). Zero starts, sessions and canonical reports; no iteration range,
+carry-over or own reporter. Final plan and REPORTS are archived verbatim
+in `reviews/archive/RE-C557/`. C556 reporting is acknowledged and will not
+be redispatched. `reviews/review-RE-C557.md`.
+
+C558 r1/G3 has both baselines 2664 and N1: one newly authorized background
+iteration, 2665, zero game sessions, no retry, relaunch or `/loop`. Trace
+Zemfira in `slot1` from native live identity through current position,
+camera and viewport to the actual cursor-target key. Compare projection
+against retained original data or name the first missing value and specify
+one deferred live control. Separately trace mouse-free select and attack
+bindings. No color locator, full-screen scan, unverified port formula,
+handler invocation or substituted request. No new gameplay, admission,
+PORT_ONLY behavior, parity or measured optimization. G3/G4 stay PARTIAL;
+RL_24/P55/Diary stay parked; `project_complete:false`.
+
+# 2026-12-03 — RE-C556 closed partial; RE-C557 paused administrative handoff
+
+C556 r1/G3 closed partial at 1/1 (both baselines 2663; canonical 2664
+`partial`). The sole start and disposable session were consumed. The
+final task plan and active REPORTS are archived verbatim in
+`reviews/archive/RE-C556/`. The retained playfield detector found one
+candidate in each C552/C554 placement and refused zero and ambiguous
+targets before pointer delivery. Same-driver replay with five refusal
+cases and exact-build preflight passed; `Cergx` is a hero-text fixture,
+not proof of companion identity.
+
+The native run accepted the fresh `slot1` picker and independently
+confirmed load and managed hero key 1/LIFE 80. One released Space
+produced the AP bar at 0.576 s and flags 66→2114 at 2.293 s: combat,
+not a hero-turn or pass verdict. Three menu clicks only. The visible
+cluster inside the wider search area had heights 28 and 48 px against
+the 26 px cap (127/143 pink pixels). This repeats C548's shape failure
+class, not C554's crop exclusion; no live hover, name, clear-ground
+move, in-world click or attack. Save census and checked settings
+unchanged; scoped HKCU restored and owned exit verified. The 85.61 s
+session length is not an optimization result. No new playable/admitted
+or PORT_ONLY behavior or parity; G3/G4 remain PARTIAL, RL_24/P55/Diary
+stay parked, `project_complete:false`.
+
+C557 is accounting-only: both baselines 2664, schema-only N1, zero
+authorized starts or sessions, no carry-over and no reporter of its
+own. Verify and activate the transition, verify and acknowledge one
+C556 result, then stay paused. No preparation, retry, relaunch or
+`/loop`. Mode, STOP, ownership and roles stay unchanged.
+`reviews/review-RE-C556.md`; `evidence/product-iteration-2664.json`;
+`reviews/transitions/RE-C556-to-RE-C557.json`.
+
+# 2026-12-03 — RE-C555 superseded before iteration; RE-C556 bounded native actor-hover identification
+
+C555 r1/G3 was a paused accounting handoff: both baselines 2663,
+schema-only N1, zero starts, sessions and canonical reports; no
+iteration range, carry-over or C555 reporter. Final plan and REPORTS
+are archived verbatim in `reviews/archive/RE-C555/`. C554 closed
+partial at 1/1 and its report is acknowledged; no redispatch. C554
+confirmed `slot1` load and combat after one released Space, not a hero
+turn. Its stable blouse was mostly above the calibrated rectangle
+(0/1/0 pink pixels inside); no hover or name was observed.
+
+C556 r1/G3, both baselines 2663 and N1: only 2664 and one conditional
+disposable session in this operator turn. The sole hover-path correction
+searches the fresh visible playfield outside HUD, minimap and scroll
+edges without the C552 formation rectangle. The real driver must select
+the target in each retained C552/C554 placement and refuse no-target
+and indistinguishable-multiple cases before launch. After verified load
+and combat, hover without clicking; record the actual correct status
+name (not `Cergx` or wrong text), verify on a fresh frame that the target
+is under the cursor, move to clear ground, and verify name removal.
+Keep frames/verdicts, check saves/settings and owned exit. No steps,
+actor clicks, attacks, retries, relaunch or `/loop`. At 2664: review,
+verify and acknowledge one C556 result, then administrative pause.
+No new gameplay/admission, PORT_ONLY behavior, native/port parity or
+measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+`reviews/review-RE-C555.md`; `reviews/transitions/RE-C555-to-RE-C556.json`.
+
 # 2026-12-03 — RE-C554 closed partial; RE-C555 paused administrative handoff
 
 C554 r1/G3 closed partial at 1/1, canonical iteration 2663 `partial`.
