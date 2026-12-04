@@ -1,0 +1,22 @@
+{
+  "iteration": 2674,
+  "cycle_id": "RE-C576",
+  "revision": 1,
+  "outcome": "partial",
+  "recorded_utc": "2026-12-04T06:35:00Z",
+  "derived_from": ["reviews/review-RE-C574.md", "evidence/product-iteration-2673.json", "runs/iteration2674-c576/live/result.json", "runs/iteration2674-c576/offline.log", "runs/iteration2674-c576/build-pins.json"],
+  "preparation": {"status": "PASS", "save_pins": "four-pin check_save_pins proven live (teardown digests match expected)", "owner_gate": "current 01a23eda passes, stale refused", "shot_battery": "8 scenarios incl. operator-ack wait and shot-unacked refusal", "build": "full offline battery 0 failures, pins rebuilt after every drive edit"},
+  "launch1": {"result": "refused at main-menu preflight, zero input", "cause": "operator-away gate tripped while the operator was present; correct behavior", "consumed": true},
+  "launch2": {"result": "refused at loaded-scene gate, zero input", "cause": "scene landmarks vs retained C530 pre-space reference timed out 75 s (MAD ~35-38 vs threshold 5); the fresh 52ab4d save loads a different scene (night desert random encounter, picker preview 'Случайная встреча') than the old-scene reference", "visual": "loaded frame shows party in night desert, bow with 50 bolts in weapon slot, life 80/80; load itself succeeded, memory confirmation not reached", "consumed": true, "extra_authorization": "operator-authorized after launch1"},
+  "key_finding": "retained scene/space refs (C530/C552/C562) predate the fresh save and depict the old a52e2e scene; the C574 drive comment 'same slot1 pin' is stale for scene geometry. Bolt/tip templates stay valid (scene-independent UI chrome). Next turn must re-baseline scene refs from the fresh save; no other conclusion changes.",
+  "session": {"launches": 2, "live_sessions_consumed": 2, "inputs": 0, "captures": 0, "attack_allowed_signalled": false, "saves_modified": false, "settings_or_hkcu_written": false, "game_dxwnd_remaining": 0, "loop_started": false},
+  "artifacts": {
+    "runs/iteration2674-c576/offline.log": "7cf5fa88b417269e56866fee1f1d497664e9d549b7d8e8dcbcdc8afd52a7b24c",
+    "runs/iteration2674-c576/build-pins.json": "0d20cf8357e2b72a89b20732d50db171654e75f792275a635ed321d4b9ccf238",
+    "runs/iteration2674-c576/live/result.json": "b073be2342f1d1d072911dd72bb3ed5f8f48729b703cf59c3581614a7be1b9fa",
+    "runs/iteration2674-c576/live/03b-scene-refusal.png": "3af594b93bd01026885f5c383a9dbff9284f6475173e3aed1247496abb836a18",
+    "runs/iteration2674-c576/live/03-post-click.png": "6da75e62764326a382143e5834eb5154527acbdb7d8cc519916844a3bb8128a7"
+  },
+  "state_integrity": {"recorded_at_iteration": 2674},
+  "next": "close with one review and one result, then pause. No further launches under this grant."
+}
