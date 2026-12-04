@@ -404,3 +404,17 @@ specialists. No automatic RE trigger, filesystem lock, hook-level ownership
 enforcement or replacement orchestration framework is introduced. Do not load
 retired project-specific loop/retry plugins, commands or headless RE runners from
 `archive/opencode-v2-custom/`. Never run OMP and OpenCode primaries concurrently.
+
+## Operator-issued bounded tasks
+
+An operator message that states a task with an explicit result criterion and
+budget runs in task mode (see `AGENTS.md`), not as cycle iterations: the task
+is the unit of work. Within the budget, default self-fixes the harness,
+rebinds pins, re-runs affected checks, and retries after a concrete fix;
+internal failures need no separate cycle, review, or confirmation. No
+per-attempt strategist, reporter, plan archive, transition, or administrative
+pause; no `begin`/`finish` accounting. Records per task: one short goal/budget
+entry, factual logs, and one final report with links under `runs/<task>/`.
+Historical cycle records stay untouched, and this workflow still governs RE
+iterations when the operator resumes them. STOP, ownership, input protection,
+and safety rules are unchanged.

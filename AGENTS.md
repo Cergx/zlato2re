@@ -43,6 +43,13 @@ These rules apply to every research and implementation session in this project.
 - Require both specialists to explicitly read `AGENTS.md` and `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md` before work; installed OMP18.11.1 task children did not automatically receive the repo-rules block in the verified bootstrap. Keep supplied assignment compact; explicit reads do not imply passing the main conversation.
 - Continuation uses only the selected environment's existing native driver: OMP `/loop` or isolated OpenCode native `/ralph-loop`. The explicit continue instruction received in that environment selects the one current primary under standing authorization; the RE lifecycle and specialist routing are shared. Before substantive work re-read live STATE/plan/status and pass the common STOP, ownership, accounting, review and reporting gates. Never start a second primary or a new driver.
 
+## Operator-issued task mode
+
+- When the operator issues a task with an explicit result criterion and budget, that task is the unit of work, not a cycle iteration.
+- Within the stated budget: fix the driver/harness, rebind pins, re-run affected checks, and retry after a concrete fix. An internal failure or fix needs no separate cycle, review, or confirmation; never repeat with identical conditions.
+- No per-attempt strategist, reporter, plan archive, transition, or administrative pause. Records per task: one short goal/budget entry (`runs/<task>/goal.md`), factual logs, and one final report with links (`runs/<task>/report.md`). Historical cycle records stay untouched.
+- Task mode consumes no cycle starts and leaves RE accounting, plans, reports, and results files unchanged. The autonomous cycle workflow below still governs RE iterations when the operator resumes them. STOP, ownership, input protection, and safety rules are unchanged.
+
 ## Native continuation drivers
 
 - OMP `/loop` and isolated OpenCode 1.19.3 + official OmO 4.14.1 `/ralph-loop` are peer native continuation mechanisms, not alternative RE workflows. Keep OpenCode's pinned installation/profile as configured; the choice of primary does not change any model or specialist route. Use no new adapter, loop, scheduler or watcher.
