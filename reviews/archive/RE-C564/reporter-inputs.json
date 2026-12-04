@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C564",
+  "transition_receipt": "reviews/transitions/RE-C564-to-RE-C565.json",
+  "dispatch_only_after": "Independently verify and bind the strategist bridge. Verify this receipt, align sole STATE NEXT at 2668 and activate C565 for accounting only. Dispatch one C564 reporter with fresh parent-clock recorded_utc; verify it and acknowledge C564, or preserve reporting pending on failure. Stay paused. No C565 reporter, new RE start, preparation, game session or /loop.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C564/closure.json",
+      "sha256": "b8b5756848111be0045a9119f7255fdddc596a3df14d678710237f0e43186a23"
+    },
+    {
+      "path": "reviews/review-RE-C564.md",
+      "sha256": "2cf1f2e6f6724dc99f01d6bca765f63d143da4cf91090e3900dd392bc14d09a5"
+    },
+    {
+      "path": "reviews/archive/RE-C564/task-plan-r1.md",
+      "sha256": "e6c53682aa8eb82a3d714f1a83fd7f6eaa7c345adc3fb8d2cabf8c22f9e42f89"
+    },
+    {
+      "path": "reviews/archive/RE-C564/iteration-reports.md",
+      "sha256": "9c181fabb3dc1998db522344aeba8bfd2486fa7e6bb760785842f232cacb31e0"
+    },
+    {
+      "path": "evidence/product-iteration-2668.json",
+      "sha256": "470c7566b57d9b90842d43a15b7b1a5a7937e8081fb47f37d8bf2e08a0929c73"
+    },
+    {
+      "path": "runs/iteration2668-c564/iteration-report.md",
+      "sha256": "c51694ff815cfe383c8f7c6e9a427b206a646d8d47531448b88a894f1db8242d"
+    },
+    {
+      "path": "runs/iteration2668-c564/live/result.json",
+      "sha256": "256541116194136af7a8038487cc4a2601bb9999463cd2b8a1ae1f818c299f14"
+    }
+  ],
+  "required_report_content": [
+    "C564 r1/G3 closed partial at 1/1 (2668); its sole authorized session was consumed. Link reviews/review-RE-C564.md. Recorded pinned exact-build PASS and peaceful replay with sixteen movement/identity/hover/ground refusals on retained C562 control are offline, not complete qualification or a native peaceful hit.",
+    "Peaceful slot1 load confirmed: hero key 1/LIFE 80, flags 66, no AP bar; three menu clicks, no keys/Space, actor click or attack.",
+    "Movement invalidated (670,439), then one no-click hover landed at the uncorrected (733,469) seen at the feet in the fresh frame. Target moved again ((909,763) to (762,751), about 147 px during the 8 s hold); driver refused before same-record hit verification or ground control. No search, retry or relaunch; neither a proven peaceful hit nor a picking failure.",
+    "Saves and checked settings unchanged; scoped HKCU restoration and owned exit verified. No playable/admitted or PORT_ONLY change, general projection, native/port parity or speedup claim.",
+    "C565 is an accounting-only pause at 2668: zero starts, sessions, carry-over and no own result. After one C564 result stay paused without new RE/preparation, retry, relaunch or /loop."
+  ]
+}

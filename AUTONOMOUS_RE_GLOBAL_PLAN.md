@@ -1,10 +1,27 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2667 — C562 closed partial; C563 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2668 — C564 partial; C565 paused
 
-**RE-C563 r1/G3 — paused administrative handoff.** Both baselines 2667,
-schema-only N1, zero starts, sessions, carry-over or own reporter.
-After accounting-only activation and one verified C562 result, stay
-paused. No new RE, preparation, launch, retry, relaunch or `/loop`.
+**RE-C565 r1/G3 — paused administrative handoff.** Both baselines 2668,
+schema-only N1. Zero starts, sessions, carry-over or own reporter.
+Verify/activate for accounting only and settle one C564 result.
+No successor RE or preparation, retry, relaunch or `/loop`.
 `AUTONOMOUS_RE_TASK_PLAN.md`.
+
+**RE-C564 r1/G3 closed partial at 1/1 (2668).** Recorded exact-build
+preflight and sixteen offline replay refusals passed at their exercised
+scope. The sole session confirmed peaceful `slot1` load with three menu
+clicks and zero keys. Motion invalidated `(670,439)`; one hover landed at
+uncorrected `(733,469)`, matching the fresh foot area. The actor moved
+again during the 8 s hold, so the driver refused before the same-record
+hit check or ground control. Saves/settings unchanged, scoped HKCU
+restored and owned exit verified. No playable/admitted or PORT_ONLY
+change, general projection, native/port parity or measured optimization.
+G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C564.md`; `evidence/product-iteration-2668.json`.
+
+**RE-C563 r1/G3 superseded before iteration.** Both baselines 2667,
+schema-only N1, zero starts, sessions, carry-over or own reporter.
+Plan and REPORTS archived verbatim; C562 reporting is acknowledged
+and will not be repeated. `reviews/review-RE-C563.md`.
 
 **RE-C562 r1/G3 closed partial at 1/1 (2667, canonical completed).**
 The sole disposable session confirmed `slot1` load and, after one

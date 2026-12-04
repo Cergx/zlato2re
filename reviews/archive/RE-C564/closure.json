@@ -1,0 +1,112 @@
+{
+  "cycle_id": "RE-C564",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "Canonically partial iteration 2668 confirmed peaceful slot1 load and stale-point discard. The first and only hover landed at the uncorrected fresh point; subsequent motion refused the same-record verdict. No product change.",
+  "iteration_outcome": "partial",
+  "acceptance_met": false,
+  "native_pick_verdict": "refused_on_subsequent_motion_before_same_record_hit_check",
+  "native_projection_verified": false,
+  "acceptance_gap": "The stale point was dropped and one uncorrected fresh hover landed, but the actor moved again during the hold and the driver refused before the same-record hit verdict. Independent pre-input drift and post-hover camera/viewport guards, precise timing and full census diagnostics were not established.",
+  "baseline_iteration": 2667,
+  "review_baseline": 2667,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2668,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "sessions": [
+    {
+      "iteration": 2668,
+      "started_utc": "2026-12-04T00:02:40.241015+00:00",
+      "finished_utc": "2026-12-04T00:03:49.221875+00:00",
+      "pid": 21604,
+      "outcome": "refused",
+      "result_path": "runs/iteration2668-c564/live/result.json",
+      "result_sha256": "256541116194136af7a8038487cc4a2601bb9999463cd2b8a1ae1f818c299f14",
+      "space_events": 0,
+      "actor_clicks": 0,
+      "attack_inputs": 0,
+      "retry": false,
+      "relaunch": false
+    }
+  ],
+  "cycle_started_iteration_ids": [
+    2668
+  ],
+  "final_interval_iteration_ids": [
+    2668
+  ],
+  "iteration_range": [
+    2668,
+    2668
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2668,
+      "iteration_id": "Iteration2668",
+      "cycle_id": "RE-C564",
+      "outcome": "partial",
+      "body_sha256": "eea58fa0985c9964401096ffe1ff190ba54f564eec5dabfe8ce4ae9dce716d3e"
+    }
+  ],
+  "canonical_report_words": 204,
+  "outcomes": {
+    "partial": 1,
+    "failed": 0,
+    "research-only": 0,
+    "interrupted": 0,
+    "completed": 0
+  },
+  "review_path": "reviews/review-RE-C564.md",
+  "assignment_path": "runs/c564-close/assignment.md",
+  "assignment_sha256": "9a5d1ab4ef659cd3bba6126281164d3c10a4d795da6ab0cbbccae84d63eb4669",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C564/task-plan-r1.md",
+      "sha256": "e6c53682aa8eb82a3d714f1a83fd7f6eaa7c345adc3fb8d2cabf8c22f9e42f89"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C564/iteration-reports.md",
+      "sha256": "9c181fabb3dc1998db522344aeba8bfd2486fa7e6bb760785842f232cacb31e0"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C565",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2668,
+    "review_baseline": 2668,
+    "N": 1,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "C564 consumed its only authorized start and session. The bounded instruction ends after one verified C564 result and the C565 administrative pause; no successor RE, preparation, retry, relaunch or /loop.",
+  "operator_action": "None now. UA-C023-ATTACH remains optional.",
+  "reporter_required": true,
+  "reporter_inputs_path": "reviews/archive/RE-C564/reporter-inputs.json",
+  "project_complete": false
+}
