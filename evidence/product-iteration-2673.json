@@ -1,0 +1,20 @@
+{
+  "iteration": 2673,
+  "cycle_id": "RE-C574",
+  "revision": 1,
+  "outcome": "partial",
+  "recorded_utc": "2026-12-04T05:23:36Z",
+  "derived_from": ["reviews/review-RE-C572.md", "evidence/product-iteration-2672.json", "runs/iteration2673-c574/offline.log", "runs/iteration2673-c574/build-pins.json"],
+  "capture_preparation": {"status": "PASS", "battery": "full offline battery green, 0 failures", "cost_observer": "ObserveCost 32-bit preflight SELF_HIT+SELF_REARMED, clean detach, exit 0", "ap_read": "synthetic +0x1500/+0x1504 test PASS", "bolt_tip": "scene3=50/scene4=49/menu-refused/C552-tip-refused, tip threshold 4.0", "pins": "runs/iteration2673-c574/build-pins.json, 41 run files, foreign host_paths equivalent"},
+  "first_blocker": {"stage": "prelaunch save-pin gate in drive.run(), before out/live creation, launch, input and any writes", "check": "set(work, backup, base digests) == {SLOT 52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b}", "observed": {"work_copy": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b", "c520_backup": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c", "disposable_base": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"}, "cause": "stale inherited C568 uniformity assumption: base is an immutable baseline of a different scene and the C520 backup is a retained preimage, so they can never equal the fresh SLOT; only the work copy may. Not a game refusal and not a capture-prep failure", "fix_forbidden_here": "correcting the gate (work==SLOT; base/backup recorded as distinct expected pins) edits a launch gate and rebuilds the pinned build, which needs review and re-qualification; no retry or relaunch under this grant"},
+  "session": {"launches": 0, "live_sessions_consumed": 0, "inputs": 0, "captures": 0, "live_dir_created": false, "saves_modified": false, "settings_or_hkcu_written": false, "loop_started": false, "game_dxwnd_processes": 0},
+  "artifacts": {
+    "runs/iteration2673-c574/offline.log": "790eff5c7b7ee40a0fc4e7023dafe32e6ef9d6c4001e8cafc8c0dca484a5d226",
+    "runs/iteration2673-c574/build-pins.json": "24401f1d8b2a410c6c952730060841f4421fcd6b4903b8e77ff421b1c55fddcb",
+    "runs/iteration2673-c574/ObserveCost.cs": "c7b4b88a60a78df75103749288009dbeded4a8bd8d674285685cd33a931de731",
+    "runs/iteration2673-c574/ObserveCost.exe": "583f6bc61dd88248441a28969c77d80834504dc88400ef4d2682c7373cef0227",
+    "runs/iteration2673-c574/points-cost.txt": "74fa7afe3b853ecaf6c41a562e9faa979ff8ef8ab067f380f4803b72b339a3e7"
+  },
+  "state_integrity": {"recorded_at_iteration": 2673},
+  "next": "close with one review and one result, then pause. A future separately authorized turn may correct the pin gate wording, requalify the build, and spend its own single session."
+}
