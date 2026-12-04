@@ -1,0 +1,83 @@
+{
+ "cycle_id": "RE-C587",
+ "iteration": 2681,
+ "outcome": "partial",
+ "session": {
+  "mode": "resume",
+  "launches": 0,
+  "game_pid": 25728,
+  "dxwnd_pid": 12148,
+  "window_hwnd": 2360952,
+  "live_wall_s": 8.346,
+  "keys_sent": 0,
+  "shots": 0,
+  "captures": 3,
+  "gestures": [
+   "inspect-character",
+   "close-character"
+  ],
+  "combat_entered": false,
+  "observer_ready": false,
+  "retaliation_observed": false
+ },
+ "admission": {
+  "party": {
+   "hero_key": 1,
+   "hero_row": 273468256,
+   "hero_flags": 66,
+   "lives": {
+    "1": 80,
+    "2": 44,
+    "3": 99
+   },
+   "ilon_pointer": 278421344,
+   "ilon_name": "Илон"
+  },
+  "equipment": {
+   "slot_mad": [
+    0.0,
+    0.0
+   ],
+   "weapon": "crossbow icon in worn weapon slot",
+   "armour": "chainmail icon in worn armour slot",
+   "equipment_changed": false
+  },
+  "life_source": "Server actor row"
+ },
+ "first_blocker": {
+  "stage": "turn observer attach",
+  "error": "RuntimeError: observer turn-observer exited before READY: 1",
+  "root_cause": "Observe.exe game mode requires a pre-created output dir; C585 observer_argv refactor dropped C584 drive.py obs_dir.mkdir(exist_ok=False); C585 never exercised the live attach path",
+  "observer_stderr": "System.IO.DirectoryNotFoundException: live\\turn-observer\\hits.jsonl"
+ },
+ "offline_only": {
+  "fix": "restored obs_dir.mkdir(exist_ok=False) in start_observer",
+  "battery_failures": 0,
+  "preflight_head": "5b3bedb5b",
+  "pins_rebuilt": true,
+  "live_validation": "none; no relaunch per grant"
+ },
+ "stop_path_check": "C585_OBSERVER_STOP_QUALIFIED: ready-pid=3296 armed=7 threads=6 gone=0 dr-clean",
+ "integrity": {
+  "saves_unchanged": true,
+  "save_census_unchanged": true,
+  "game_left_open": [
+   12148,
+   25728
+  ],
+  "observers_at_exit": []
+ },
+ "hashes": {
+  "live/result.json": "885b985546d11ebb27f64f3dea4d14235336a2eb19ecd132df3a6093a73f7265",
+  "offline.log": "1242e1a3095da54b24954296e5e4039cb35e44bda38cc46a4d3d1b734679613a",
+  "build-pins.json": "6e4d82d16f4efc6b7f8a49b3079b1308e30a74ffb5e1d39f07414b59d52775a0"
+ },
+ "time": {
+  "start_utc": "2026-12-04T12:13:23.130806+00:00",
+  "live_wall_s": 8.346
+ },
+ "tokens": "unavailable; no token-count API exposed to the agent",
+ "state_integrity": {
+  "recorded_at_iteration": 2681
+ }
+}
