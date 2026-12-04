@@ -1,3 +1,59 @@
+# 2026-12-04 — RE-C570 closed partial; RE-C571 paused administrative handoff
+
+C570 r1/G3 used its only start, 2671 (canonical `partial`), and zero
+game sessions. Its final plan and REPORTS are preserved verbatim in
+`reviews/archive/RE-C570/`. The fresh authoritative and disposable
+`slot1.sav` digests match; the prior disposable save was retained and
+the original left immutable. C566 build artifacts matched their pins.
+
+First refusal: prelaunch qualification lacked an independent active-turn
+gate for the managed hero. The retained C568 replay saw the combat AP bar
+at 0.564 s and flags 2114 at 2.252 s, but `hero_turn.proven:false`. The
+AP helper returned the window center (389.0 px), not available AP versus
+ordinary shot cost. C568's combat, readiness and Ilon evidence are not
+C570 results. No launch, input, hover, selection, shot or live observation.
+No in-game refusal, same-call equipped-hero retaliation binding, new
+playable/admitted or PORT_ONLY behavior, general projection, parity or
+measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+
+C571 r1/G3 is accounting-only at both baselines 2671, schema-only N1:
+zero starts, sessions, carry-over or own result. Default verifies the
+bridge and transition, aligns STATE, activates and settles exactly one
+C570 result, or leaves it pending. No C569 result or C568 redispatch.
+No preparation, retry, relaunch or `/loop`; no user action required.
+The standing graceful-close authorization remains unchanged and was unused.
+`reviews/review-RE-C570.md`; `reviews/transitions/RE-C570-to-RE-C571.json`.
+
+# 2026-12-04 — RE-C569 superseded before iteration; RE-C570 bounded retaliation capture
+
+C569 r1/G3 was an accounting-only pause at 2670 (schema-only N1), with
+no starts, sessions, reports, iteration range, carry-over or own reporter.
+The final plan and REPORTS were archived verbatim in `reviews/archive/RE-C569/`.
+C568's result is acknowledged; no redispatch. Its independent native slot
+load, combat entry, Ilon identity and observer READY do not establish hero
+turn, live wear, an admitted click or retaliation. The two null hit reads
+stopped the driver before the first actor click; dwell is a hypothesis.
+
+Separate C570 r1/G3 grant: both baselines 2670, N1, only start 2671 and
+at most one unattended disposable session from a fresh pinned `slot1.sav`.
+Reverify the reused C566 build and limits for the current launch. Confirm
+live load, separation after combat entry, wear/READY, hero turn, shot AP
+and friendly Ilon. One stationary bounded hover polls the live Ilon hit key
+with contemporaneous actor and camera/viewport checks; refuse movement,
+mismatch, unresolved null or input-gate failure. At most four delivered
+ordinary shots, none after hostility, and one Ilon action. A single
+ordinary call must join the actual hero target, equipment handle, populated
+resource string and consumed addend. First refusal or bounded verdict,
+cleanup and immutable save verification, time and available journal usage,
+then finish and close with one review and one result before pausing. No
+retry, relaunch, `/loop` or successor execution. The verified graceful
+foreign-close exception and all idle/focus/ownership/STOP gates remain.
+No new playable/admitted or PORT_ONLY behavior, general projection, parity
+or measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`. `reviews/review-RE-C569.md`;
+`reviews/transitions/RE-C569-to-RE-C570.json`.
+
 # 2026-12-04 — RE-C568 closed partial; RE-C569 paused administrative handoff
 
 C568 r1/G3 consumed start 2670 (canonical `partial`, 283 words) and

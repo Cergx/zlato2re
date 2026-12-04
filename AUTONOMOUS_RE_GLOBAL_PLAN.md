@@ -1,14 +1,26 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2670 — C568 closed partial; C569 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2671 — C570 closed partial; C571 paused
 
-**RE-C569 r1/G3 — paused administrative handoff.** Both baselines 2670;
-schema-only N1, zero authorized starts or sessions, no carry-over or own
-reporter. Activate for accounting, settle one C568 result and stay paused:
-no preparation, launch, retry, relaunch or `/loop`. Under a separate
-future grant, use a bounded no-click dwell with fresh motion/identity gates
-to test whether the pick is delayed. Independent
-live wear, hero turn, relation and AP admission remain prerequisites
-before any attack; same-call retaliation acceptance is unchanged.
-`AUTONOMOUS_RE_TASK_PLAN.md`.
+**RE-C571 r1/G3 — paused administrative handoff.** Dormant pending
+verified activation for accounting only. Both baselines 2671; schema-only
+N1. Zero starts, sessions, carry-over or own result. Default settles one
+verified C570 result after activation, or leaves it pending. No successor
+execution, preparation, retry, relaunch or `/loop`. `AUTONOMOUS_RE_TASK_PLAN.md`.
+
+**RE-C570 r1/G3 closed partial at 1/1 (2671).** Fresh authoritative
+`slot1.sav` and disposable overlay pinned; prior work save retained.
+First refusal was prelaunch: the reused build did not independently
+establish the managed hero's turn; the AP window x coordinate does not
+prove affordability. C568 samples were retained controls only. Zero
+game sessions consumed, inputs or live observations. No same-call
+equipped-hero retaliation, new playable/admitted or PORT_ONLY behavior,
+general projection, parity or measured optimization. G3/G4 stay PARTIAL;
+RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C570.md`; `evidence/product-iteration-2671.json`.
+
+**RE-C569 r1/G3 superseded before iteration.** Both baselines 2670;
+schema-only N1. Zero starts, sessions, carry-over, iteration range or
+own reporter. Plan and REPORTS archived verbatim; C568 reporting is
+acknowledged and will not be repeated. `reviews/review-RE-C569.md`.
 
 **RE-C568 r1/G3 closed partial at 1/1 (2670).** One disposable `slot1`
 session confirmed combat entry, observer READY and live Ilon identity.

@@ -1,0 +1,104 @@
+{
+  "cycle_id": "RE-C570",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "Iteration 2671 finished partial: verified fresh slot1 provenance and isolated the first launch qualification gap in retained controls. No game session, input, live observation or retaliation binding. No gameplay added.",
+  "iteration_outcome": "partial",
+  "acceptance_met": false,
+  "first_unconfirmed_condition": "prelaunch_independent_managed_hero_active_turn",
+  "acceptance_gap": "The exact launch path lacked an independently validated managed-hero active-turn predicate; its AP window x coordinate does not establish available AP versus ordinary shot cost. No live session or same-call retaliation evidence.",
+  "native_retaliation_verdict": "not_exercised",
+  "hero_turn_proven": false,
+  "ap_affordability_proven": false,
+  "baseline_iteration": 2670,
+  "review_baseline": 2670,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2671,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 0,
+  "session_allowance_unused": true,
+  "game_launched": false,
+  "sessions": [],
+  "cycle_started_iteration_ids": [
+    2671
+  ],
+  "final_interval_iteration_ids": [
+    2671
+  ],
+  "iteration_range": [
+    2671,
+    2671
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2671,
+      "iteration_id": "Iteration2671",
+      "cycle_id": "RE-C570",
+      "outcome": "partial",
+      "body_sha256": "d3cf87c2fb6e00e074404f02a06e4f85e3dc3ff8b0ebe9a647b80ce8ac3c6cd4"
+    }
+  ],
+  "canonical_report_words": 164,
+  "outcomes": {
+    "completed": [],
+    "failed": [],
+    "interrupted": [],
+    "partial": [
+      2671
+    ],
+    "research-only": []
+  },
+  "review_path": "reviews/review-RE-C570.md",
+  "assignment_path": "runs/iteration2671-c570/review-assignment.md",
+  "assignment_sha256": "fe8a2d74e848b4fd0242c0509d8e586756e92e95c71805bfe93d52ec2face749",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C570/task-plan-r1.md",
+      "sha256": "b9c183caddb6e3e699754c1e6c2d04309facb4a11a48609ac0e15673752102ef"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C570/iteration-reports.md",
+      "sha256": "1c85d977de3c6dbc0ba23dd84ff21efdcc2fdfd79194d7f736492e84aa11c9be"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C571",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "baseline_iteration": 2671,
+    "review_baseline": 2671,
+    "N": 1,
+    "execution_status": "paused",
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false,
+    "successor_execution_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "One start used; the first refusal was prelaunch. The operator requires stop at the first blocker without retry, close, report once, then pause. The unused conditional session is not transferable.",
+  "operator_action": "None while paused. The permanent bounded graceful-close exception remains unchanged and was not needed. UA-C023-ATTACH stays optional.",
+  "reporter_inputs_path": "reviews/archive/RE-C570/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}

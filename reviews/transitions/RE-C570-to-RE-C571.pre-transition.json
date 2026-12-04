@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C570-to-RE-C571",
+  "closed_cycle": "RE-C570",
+  "next_cycle": "RE-C571",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2670,
+    "review_baseline": 2670,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "consumed_game_sessions": 0,
+    "started": [
+      2671
+    ],
+    "reported": [
+      2671
+    ],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C570",
+      "reason": "C570 N=1 consumed; close on recorded prelaunch hero-turn gate refusal, zero game sessions, operator requires pause after one result",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "prior_settled_reporting": {
+    "cycle_id": "RE-C568",
+    "recorded_utc": "2026-12-04T02:06:00Z",
+    "source": "AUTONOMOUS_RE_RESULTS_RU.md",
+    "redispatch": false
+  },
+  "assignment_path": "runs/iteration2671-c570/review-assignment.md",
+  "assignment_sha256": "fe8a2d74e848b4fd0242c0509d8e586756e92e95c71805bfe93d52ec2face749",
+  "history_preimage_length": 2095556,
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C570/task-plan-r1.md",
+    "reviews/archive/RE-C570/iteration-reports.md"
+  ],
+  "archive_before_reset": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C570/task-plan-r1.md",
+      "sha256": "b9c183caddb6e3e699754c1e6c2d04309facb4a11a48609ac0e15673752102ef"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C570/iteration-reports.md",
+      "sha256": "1c85d977de3c6dbc0ba23dd84ff21efdcc2fdfd79194d7f736492e84aa11c9be"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C570/closure.json",
+      "sha256": "f72746be3cd2225a70cb6abf3bf94bc0e2887d239fdfaa24afdaf583759cfaf4"
+    }
+  ],
+  "review_path": "reviews/review-RE-C570.md",
+  "review_sha256": "5ed6835389bad2a0db5b39e9204e97ac59cfc708ab78f923f8c0b4dbd4791bb2",
+  "closure_path": "reviews/archive/RE-C570/closure.json",
+  "closure_sha256": "f72746be3cd2225a70cb6abf3bf94bc0e2887d239fdfaa24afdaf583759cfaf4",
+  "reporter_inputs_path": "reviews/archive/RE-C570/reporter-inputs.json",
+  "reporter_input_sha256": "f0acc31af604105d1308721aba41d2881c373995b8a0f182b8817102d5d2d4f4",
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "b9c183caddb6e3e699754c1e6c2d04309facb4a11a48609ac0e15673752102ef",
+    "AUTONOMOUS_RE_REPORTS.md": "1c85d977de3c6dbc0ba23dd84ff21efdcc2fdfd79194d7f736492e84aa11c9be",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "d35c153adaac2f8594574b266719bbc71d48c2afc83da1a82e02bd8be217644e",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "803a8e12a4aed28f3acc9ae20da9e493161130960e1cb200c3d603ecd051da0f",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "8745c4770bc92ed5c71e528b129fde6ba42bcb4671ddaf91583d37f2fb7b5c0b"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "c36a34ec4f8684ec243b34defb222f7804f62a39e135d3821d75ae26881cc1a4",
+    "reviews/workflow-status.json": "136057789b6f9e0e8448ce22f300a1f166ea5d8bf5ec248043449bf26982c265",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0387a42a6c564899799239acd8d3ee8363dc753a09f501a58219786ec7e8ce01",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "runs/iteration2671-c570/review-assignment.md": "fe8a2d74e848b4fd0242c0509d8e586756e92e95c71805bfe93d52ec2face749",
+    "evidence/product-iteration-2671.json": "25c057fed9c62e1b9e215e6bdea463dcf755d1f080a4d3a8d86208602c60e740",
+    "runs/iteration2671-c570/iteration-report.md": "16671254602e5b642450dd23b363e1afa501ffcabf12d17d9043a9f846bca0e9",
+    "runs/iteration2671-c570/slot1-copy.json": "cb2b4ea5fcbe4b1281f1c522babcfe1ad1e3f713a67c97f89f7d4abd0b7c6092",
+    "reviews/archive/RE-C569/closure.json": "52e2d564d4abba60e6328390b051f0d821e46d45d970904661718234f8186e18",
+    "reviews/transitions/RE-C569-to-RE-C570.json": "d995db7245322cc4fc1653f0efe116adf5e96a757b981a640314a52e9b3a6ff9"
+  }
+}

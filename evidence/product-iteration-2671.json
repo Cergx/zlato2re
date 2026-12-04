@@ -1,0 +1,24 @@
+{
+  "iteration": 2671,
+  "cycle_id": "RE-C570",
+  "revision": 1,
+  "outcome": "partial",
+  "recorded_utc": "2026-12-04T02:43:50.856074Z",
+  "derived_from": ["evidence/product-iteration-2669.json", "evidence/product-iteration-2670.json", "reviews/review-RE-C544.md", "reviews/review-RE-C568.md"],
+  "first_unconfirmed_condition": "Prelaunch qualification: the reused driver has no independently validated native managed-hero active-turn predicate. The C568 combat observation explicitly leaves hero_turn.proven=false even when the AP bar appears and flags reach 2114. The retained AP helper reads a pixel x-coordinate, not the hero's available AP or the ordinary shot cost.",
+  "offline_control": {"build": "runs/iteration2670-c568/drive.py", "combat_bar_s": 0.564, "flags_2114_s": 2.252, "hero_turn_proven": false, "ap_window_center_x_px": 389.0, "affordability_proven": false, "scope": "Exact retained extract_events and ap_window_x replay on C568 timeline and live/10-shot1-pre.png; no game run. Not a claim that the native game lacks a turn signal."},
+  "slot1": {"source": "configured authoritative_zlato2/Saves/slot1.sav", "work_copy": "runtime/disposable/work/game/Saves/slot1.sav", "verified_source_and_copy_sha256": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b", "work_preimage_backup": "runs/iteration2671-c570/slot1-work-before.sav", "work_preimage_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c", "source_modified": false},
+  "session": {"launches": 0, "inputs": 0, "shots": 0, "hover_performed": false, "separation_observed": false, "ilon_selected": false, "retaliation_observed": false, "owned_game_dxwnd_observer_processes": 0, "settings_or_hkcu_written": false, "loop_started": false},
+  "usage_checkpoint": {"scope": "Through the first-blocker control, excluding end review and reporter; OMP assistant message rows with positive provider usage; cached tokens included in total, auxiliary/non-message records excluded", "started_utc": "2026-12-04T02:41:48.429023Z", "sampled_utc": "2026-12-04T02:43:50.856074Z", "iteration_elapsed_s": 122.427, "primary_session_model_calls_logged": 39, "primary_session_tokens_logged": 3928462, "opening_specialist_elapsed_s": 466.795, "opening_specialist_model_calls_logged": 21, "opening_specialist_tokens_logged": 1790313},
+  "artifacts": {
+    "runs/iteration2671-c570/slot1-copy.json": "cb2b4ea5fcbe4b1281f1c522babcfe1ad1e3f713a67c97f89f7d4abd0b7c6092",
+    "runs/iteration2669-c566/drive.py": "7a4fce483b9c717b2da99de1239dff7ae87bd4a0c2d788550b52151b7953967d",
+    "runs/iteration2669-c566/Observe.exe": "91211e6e5dd37a5ef39590eb62d69468dfd27ba3a648368e487a12068dde5202",
+    "runs/iteration2669-c566/build-pins.json": "f22b55675b648e7c3dd200624f2ac9e3173de4f03f619922c733ac6f0ef7ee60",
+    "runs/iteration2670-c568/drive.py": "e490b31ca2e0f7bced46e885d6bf21034123609595a398927ddc2b8947b7369b",
+    "reviews/review-RE-C568.md": "62a558d68a34f9e7657c96aa9a38e1e8decf623f347e978ea734e8620403ece1",
+    "reviews/review-RE-C544.md": "d2804b4218d9ff8ccc3ffcc35029f931f5a670b7f39e6c428ed33712865391a3"
+  },
+  "state_integrity": {"recorded_at_iteration": 2671},
+  "next": "Close and report once, then pause. A future separately authorized session requires an independent turn discriminator and live AP-versus-cost check in the exact launch build."
+}

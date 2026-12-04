@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C570",
+  "transition_receipt": "reviews/transitions/RE-C570-to-RE-C571.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist bridge, verifies the ready transition, aligns the sole STATE NEXT at 2671 and activates C571 for accounting only. Dispatch exactly one C570 reporter with fresh parent-clock recorded_utc; verify and acknowledge it or keep reporting pending. No C569/C571 result, C568 redispatch, preparation, RE start, game session, retry, relaunch or /loop.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C570/closure.json",
+      "sha256": "f72746be3cd2225a70cb6abf3bf94bc0e2887d239fdfaa24afdaf583759cfaf4"
+    },
+    {
+      "path": "reviews/review-RE-C570.md",
+      "sha256": "5ed6835389bad2a0db5b39e9204e97ac59cfc708ab78f923f8c0b4dbd4791bb2"
+    },
+    {
+      "path": "reviews/archive/RE-C570/task-plan-r1.md",
+      "sha256": "b9c183caddb6e3e699754c1e6c2d04309facb4a11a48609ac0e15673752102ef"
+    },
+    {
+      "path": "reviews/archive/RE-C570/iteration-reports.md",
+      "sha256": "1c85d977de3c6dbc0ba23dd84ff21efdcc2fdfd79194d7f736492e84aa11c9be"
+    },
+    {
+      "path": "evidence/product-iteration-2671.json",
+      "sha256": "25c057fed9c62e1b9e215e6bdea463dcf755d1f080a4d3a8d86208602c60e740"
+    },
+    {
+      "path": "runs/iteration2671-c570/slot1-copy.json",
+      "sha256": "cb2b4ea5fcbe4b1281f1c522babcfe1ad1e3f713a67c97f89f7d4abd0b7c6092"
+    }
+  ],
+  "required_report_content": [
+    "C570 r1/G3 closed partial at 1/1 (2671), zero of one conditional sessions consumed. Goal: one native Ilon retaliation call joining the equipped hero target, equipment handle, populated resource string and consumed addend. Link reviews/review-RE-C570.md.",
+    "Fresh authoritative slot1 and disposable overlay verified by the same SHA-256; original immutable and previous work save retained. First refusal was prelaunch qualification: the reused driver could not independently establish a managed-hero turn; the AP helper read pixel x, not affordability. C568 combat observations were retained inputs only. Zero C570 launch, input, Ilon selection or retaliation; no new gameplay/admission or PORT_ONLY behavior.",
+    "C571 stays administratively paused at 2671 with zero starts, sessions, carry-over or own result; no retry, relaunch or /loop. C569 has no result; C568 acknowledgement stands. Standing graceful-close authorization unchanged and unused."
+  ]
+}

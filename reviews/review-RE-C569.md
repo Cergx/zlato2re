@@ -1,0 +1,17 @@
+# RE-C569 r1/G3 — Superseded before iteration
+
+**Decision: `close_superseded` → RE-C570 r1/G3.** C569 was an accounting-only pause at 2670, schema-only N1. Zero starts, sessions, reports, unfinished iterations, carry-over or iteration range. The final plan and REPORTS were archived verbatim before replacement. C568's result is acknowledged; no redispatch and no C569 reporter. This is not a closing review of C570.
+
+## Retained behavior and limits
+
+C568 used its one disposable session and independently confirmed the `slot1` load, combat entry, live Ilon identity and observer READY. Its cursor reached an on-sprite point with matching actor position/grid samples, but both immediate hit reads were null and the driver refused before any actor click. The game did not reject a shot; zero shots and calculations were observed. Hero turn and independent live wear were not established. C562's settled Zemfira hover is a positive control for a different actor, not evidence that Ilon will latch or that waiting solves the refusal. C566's recorded offline qualification is reusable but does not establish live admission or retaliation. No new playable, admitted or PORT_ONLY behavior, general projection, native/port parity or measured optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+
+## Bounded successor
+
+Separate operator grant: both baselines 2670, N1, only start 2671 and at most one unattended disposable game session. Use the newly pinned `slot1.sav` from the configured authoritative `Saves` as an immutable source; the reported separation is not a live verdict. Reuse and requalify the C566 build and limits for the current checkout/owner and the C568 gate corrections. Confirm independent live slot load, separation after combat entry, equipped/ready hero, hero turn, shot affordability and uniquely identified friendly Ilon. Use fresh positions, grid, camera and viewport and one bounded stationary hover to sample the live Ilon hit key immediately and across a fixed dwell. No actor click without that same-record join, unchanged geometry and live gates. No re-aim after refusal. Timing and native pick eligibility remain competing explanations.
+
+At most four delivered ordinary shots under C566's turn pass/re-entry limits; stop shooting on hostility. At most one Ilon action. Accept only one ordinary native call joining Ilon to the actual hero target, equipment handle, populated resource string and consumed addend. Preserve other outcomes without a second run. Keep STOP, stable 120 s idle, foreground, ownership and the existing verified graceful foreign-close exception; do not extend it. Record cleanup, immutable save verification, time and available journal usage. No additional user action is required; `UA-C023-ATTACH` stays optional.
+
+Default verifies and binds the strategist bridge, verifies the dormant receipt, aligns the sole STATE NEXT without moving `Iteration: 2670`, then activates C570 without C569 reporting. Recheck all live entry gates before the only durable start. Retain the first refusal or single-action outcome, finish once, close with one review and one verified C570 result, and pause. No retry, relaunch, `/loop` or successor execution is authorized.
+
+Sources: `runs/c569-c570/assignment.md`; `reviews/archive/RE-C569/`; `reviews/review-RE-C568.md`; `evidence/product-iteration-2670.json`; `reviews/review-RE-C566.md`; `reviews/archive/RE-C566/task-plan-r1.md`; `runs/iteration2669-c566/`.
