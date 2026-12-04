@@ -1,10 +1,37 @@
-# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2669 — C566 blocked; C567 paused
+# Autonomous RE global plan — Last reconciled: 2026-12-04 — Iteration2670 — C568 closed partial; C569 paused
 
-**RE-C567 r1/G3 — paused administrative handoff.** Both baselines
-2669; schema-only N1. Zero starts, sessions, carry-over or own reporter.
-Keep the qualified C566 build. After accounting-only activation and one
-verified C566 result, remain paused. No new RE, preparation, launch,
-retry, relaunch or `/loop`. `AUTONOMOUS_RE_TASK_PLAN.md`.
+**RE-C569 r1/G3 — paused administrative handoff.** Both baselines 2670;
+schema-only N1, zero authorized starts or sessions, no carry-over or own
+reporter. Activate for accounting, settle one C568 result and stay paused:
+no preparation, launch, retry, relaunch or `/loop`. Under a separate
+future grant, use a bounded no-click dwell with fresh motion/identity gates
+to test whether the pick is delayed. Independent
+live wear, hero turn, relation and AP admission remain prerequisites
+before any attack; same-call retaliation acceptance is unchanged.
+`AUTONOMOUS_RE_TASK_PLAN.md`.
+
+**RE-C568 r1/G3 closed partial at 1/1 (2670).** One disposable `slot1`
+session confirmed combat entry, observer READY and live Ilon identity.
+No observed drift across the two actor position/grid samples; the
+on-sprite aim landed, but two null hit reads stopped the driver before
+any actor click. Zero shots or observed calculations. Hero turn and
+independent live wear were not established. Dwell is a hypothesis,
+not a diagnosis. Saves and checked settings unchanged, scoped HKCU
+restoration and owned exit verified. No retaliation binding, playable/
+admitted or PORT_ONLY change, parity or measured optimization. G3/G4
+stay PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C568.md`; `evidence/product-iteration-2670.json`.
+
+**RE-C567 r1/G3 superseded before iteration.** Both baselines 2669;
+schema-only N1. Zero starts, sessions, carry-over, iteration range or
+own reporter. Plan and REPORTS archived verbatim; C566 reporting is
+acknowledged and will not be repeated. `reviews/review-RE-C567.md`.
+
+**Permanent unattended process exception.** Default may request normal
+closure of verified foreign GoldenLand/DXWnd blocking an authorized
+unattended session, game before DXWnd, with no operator activity or
+force. Stop on a save prompt or failed close. This does not authorize
+launch or relax any live gate. `AUTONOMOUS_RE_USER_ACTIONS.md`.
 
 **RE-C566 r1/G3 closed blocked at 1/1 (2669, canonical partial).**
 Pinned observer preflight and strike qualification passed offline; the

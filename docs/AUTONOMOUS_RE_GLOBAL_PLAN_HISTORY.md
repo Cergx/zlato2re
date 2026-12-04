@@ -1,3 +1,66 @@
+# 2026-12-04 — RE-C568 closed partial; RE-C569 paused administrative handoff
+
+C568 r1/G3 consumed start 2670 (canonical `partial`, 283 words) and
+its one authorized disposable session. The earlier self-pin refusal
+occurred before process creation; standalone re-pin matched. The
+recorded observer 12/12 and strike qualification 24/24 do not certify
+all live gates. Final plan and REPORTS archived verbatim.
+
+`slot1` load, combat entry (bar 0.564 s, flags 2114 at 2.252 s),
+observer READY and live Client ID3/Server key3 Ilon were confirmed.
+Hero turn and independent live wear were not established. The cursor
+landed at the on-sprite aim point `(706,412)`; sampled position and grid
+agreed before and after the move. The aim snapshot and dedicated hit
+read were null; the driver refused before any actor click. Zero shots
+or observed calculations; no retaliation target/handle/row/addend join.
+Saves and checked settings unchanged, scoped HKCU restored, owned exit
+verified. No foreign runtime needed closing. No new playable/admitted
+or PORT_ONLY behavior, general projection, parity or measured
+optimization. G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked;
+`project_complete:false`.
+
+C569 r1/G3 is accounting-only at 2670, schema-only N1, zero authorized
+starts or sessions, no carry-over or own result. Activate for accounting,
+settle one verified C568 result and stay paused; no preparation, launch,
+retry, relaunch or `/loop`. The permanent graceful-close exception
+remains. Under a separate future grant, test the latch with one bounded
+no-click hover, an explicit dwell and fresh motion/identity gates; dwell
+is not a diagnosis. Keep independent live wear, hero turn, relation and
+AP admission mandatory before any subsequent click. Acceptance still
+requires a single native retaliation call joining the actual target and
+consumed equipment term. `reviews/review-RE-C568.md`;
+`evidence/product-iteration-2670.json`;
+`reviews/transitions/RE-C568-to-RE-C569.json`.
+
+# 2026-12-04 — RE-C567 superseded before iteration; RE-C568 one-session retaliation capture
+
+C567 r1/G3 was an administrative pause at 2669 (schema-only N1): no
+starts, game sessions, reports, iteration range, transfer or own
+reporter. Its final plan and REPORTS are archived verbatim in
+`reviews/archive/RE-C567/`. C566 reporting is acknowledged, with no
+redispatch. C566's offline qualification is reusable; its launch never
+occurred and no equipped-hero retaliation was observed. No new playable,
+admitted or PORT_ONLY behavior, parity or measured optimization.
+G3/G4 stay PARTIAL; RL_24/P55/Diary stay parked; `project_complete:false`.
+
+The operator permanently allows default to gracefully close verified
+foreign GoldenLand/DXWnd blocking an authorized unattended session.
+Verify identity and no operator activity, close game then DXWnd, confirm
+both exits, and stop on a save prompt or failed close. No force or
+closure of any other process. Idle/focus and protected-input gates remain.
+
+C568 r1/G3 receives a new grant: both baselines 2669, N1, only start
+2670 and at most one unattended disposable `slot1.sav` session. Preserve
+C566's pins and qualify the actual successor build against current HEAD,
+workflow and live gates. Bind hero/wear/READY and check Ilon's live key
+under the cursor before each shot. The C566 input/turn caps stay; stop
+shooting on hostility. Accept only the actual hero target, equipment
+handle, populated row and consumed addend joined in one ordinary native
+retaliation call. Otherwise retain the refusal or observed result without
+further provocation. Verify saves/settings, finish, review, report and
+pause. No retry, relaunch or `/loop`. `reviews/review-RE-C567.md`;
+`reviews/transitions/RE-C567-to-RE-C568.json`.
+
 # 2026-12-04 — RE-C566 closed blocked; RE-C567 paused administrative handoff
 
 C566 r1/G3 consumed one start (2669, canonical `partial`, 236 words);

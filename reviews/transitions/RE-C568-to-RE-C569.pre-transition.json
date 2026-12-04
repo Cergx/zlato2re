@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "status": "preserved",
+  "transition_id": "RE-C568-to-RE-C569",
+  "closed_cycle": "RE-C568",
+  "next_cycle": "RE-C569",
+  "activation_performed": false,
+  "reporter_dispatched": false,
+  "accounting_from_active_metadata_and_markers": {
+    "baseline_iteration": 2669,
+    "review_baseline": 2669,
+    "N": 1,
+    "authorized_starts": 1,
+    "authorized_game_sessions": 1,
+    "consumed_game_sessions": 1,
+    "started": [
+      2670
+    ],
+    "reported": [
+      2670
+    ],
+    "unfinished": [],
+    "unreported": []
+  },
+  "workflow_observation_before_close": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C568",
+      "reason": "Close RE-C568 at 1/1: session ran to a designed aim-gate refusal, 0 shots, retaliation unobserved; see runs/c568-close/assignment.md",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "assignment_path": "runs/c568-close/assignment.md",
+  "assignment_sha256": "4672b0e7691c9492c9c288a581e3caea3178ab992c980e5463515bf95bfe629b",
+  "preimage_observed_utc": "2026-12-04T02:02:34.119758+00:00",
+  "stop_present": false,
+  "history_preimage_length": 2091696,
+  "global_untouched_suffix_sha256": "514ef20d5d56722465f2a60942302c996cccb33eeface833a800a818434079ce",
+  "user_actions_untouched_prefix_sha256": "59be34e2a5e8cea2d2b8f9716884f724740feb2ab0b782161ebe6db09d6d488f",
+  "user_actions_untouched_suffix_sha256": "ddabf95c5b52a0fbdba97fecdafd22b72671a01adb3feb43ff865712ed2a8897",
+  "archives_copied_and_compared_before_replacement": [
+    "reviews/archive/RE-C568/task-plan-r1.md",
+    "reviews/archive/RE-C568/iteration-reports.md"
+  ],
+  "archive_before_reset": [
+    {
+      "path": "reviews/archive/RE-C568/task-plan-r1.md",
+      "sha256": "e66f20c9fb0da4ad385f295e1e56a231c112b0a732e266d2dca9d60fb483d88d"
+    },
+    {
+      "path": "reviews/archive/RE-C568/iteration-reports.md",
+      "sha256": "ad560e4b8890eec12039e1c7fb6f90dc422049a95953db5f7007913c03e4a62d"
+    },
+    {
+      "path": "reviews/archive/RE-C568/closure.json",
+      "sha256": "ec4522c642550a0894d436d17f2282ae46c2bf396d1f56f2b6098e368afff359"
+    }
+  ],
+  "review_path": "reviews/review-RE-C568.md",
+  "review_sha256": "62a558d68a34f9e7657c96aa9a38e1e8decf623f347e978ea734e8620403ece1",
+  "closure_path": "reviews/archive/RE-C568/closure.json",
+  "closure_sha256": "ec4522c642550a0894d436d17f2282ae46c2bf396d1f56f2b6098e368afff359",
+  "reporter_inputs_path": "reviews/archive/RE-C568/reporter-inputs.json",
+  "reporter_input_sha256": "e757910211aa9ba3daa5b9a58eb7ffc507db342052ecf9beb2e1af434335b414",
+  "pre_edit_owned_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "e66f20c9fb0da4ad385f295e1e56a231c112b0a732e266d2dca9d60fb483d88d",
+    "AUTONOMOUS_RE_REPORTS.md": "ad560e4b8890eec12039e1c7fb6f90dc422049a95953db5f7007913c03e4a62d",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "332d76967827857663ec9cf67ae363e126bbadcd1fb76246c753df1303903dc0",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "a8b34732ddfa799e3271c614a2f4739f08347e888ce8746cca811ac4c7549d6b",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "3b56c9715a149f3a86287b91835db5164595be0935b5b6e713dec837e3d5dc3a"
+  },
+  "pre_edit_preserved_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "6ba241f30cca7d2a98eb2bc028eff33660d7398f4cf15f01e4018c4efe85d96f",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "7f1b2b2fe2d08e7cb89c56fc844ba965a9a68c50843e2c6f15ab22dd0c9db439",
+    "AUTONOMOUS_RE_LOOP.md": "56c0e57960f19942c84d20b2af40a809677389fc14cb92159a80002c745ae5ab",
+    "reviews/workflow-status.json": "8f0fdab1697e35f903f29dbd3b9a447b15b35ff3f27ca449f8517859b6b0885f",
+    "runs/opencode-control/owner.json": "b701c1e50d14ab011574a9111776e80efbd5ef7b62ab48471dd3f5a3a4a0dc5f",
+    "runs/c568-close/assignment.md": "4672b0e7691c9492c9c288a581e3caea3178ab992c980e5463515bf95bfe629b",
+    "evidence/product-iteration-2670.json": "53c7ee64818c5afcadafc18fa69cb190a7833bee258731b253f8bd9b6e6b6c68"
+  }
+}

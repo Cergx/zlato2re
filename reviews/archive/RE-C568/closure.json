@@ -1,0 +1,111 @@
+{
+  "cycle_id": "RE-C568",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "execution_status": "bounded",
+  "outcome": "Iteration 2670 finished partial. The sole session verified disposable slot1 load, combat entry, observer READY and live Ilon identity. The driver refused the first actor click after a landed on-sprite anchor and two null hit reads. Zero shots or observed calculations; no retaliation binding or gameplay added.",
+  "iteration_outcome": "partial",
+  "acceptance_met": false,
+  "first_unconfirmed_condition": "hit_latch_settle_or_condition",
+  "hero_turn_proven": false,
+  "live_wear_independently_verified": false,
+  "baseline_iteration": 2669,
+  "review_baseline": 2669,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "review_by_iteration": 2670,
+  "authorized_starts": 1,
+  "counted_iterations": 1,
+  "authorized_game_sessions": 1,
+  "consumed_game_sessions": 1,
+  "session_allowance_unused": false,
+  "game_launched": true,
+  "sessions": [
+    {
+      "dxwnd_pid": 5668,
+      "game_pid": 22932,
+      "result_path": "runs/iteration2670-c568/live/result.json",
+      "actor_clicks": 0,
+      "shots": 0,
+      "observed_calculations": 0
+    }
+  ],
+  "prelaunch_pin_refusal_consumed_sessions": 0,
+  "cycle_started_iteration_ids": [
+    2670
+  ],
+  "final_interval_iteration_ids": [
+    2670
+  ],
+  "iteration_range": [
+    2670,
+    2670
+  ],
+  "unfinished_iterations": [],
+  "unreported_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 2670,
+      "iteration_id": "Iteration2670",
+      "cycle_id": "RE-C568",
+      "outcome": "partial",
+      "body_sha256": "3c9224a97e8733bb65d8309da89f54014fb264a8e583cb2d6a11581c77abcecf"
+    }
+  ],
+  "canonical_report_words": 283,
+  "outcomes": {
+    "completed": [],
+    "failed": [],
+    "interrupted": [],
+    "partial": [
+      2670
+    ],
+    "research-only": []
+  },
+  "review_path": "reviews/review-RE-C568.md",
+  "assignment_path": "runs/c568-close/assignment.md",
+  "assignment_sha256": "4672b0e7691c9492c9c288a581e3caea3178ab992c980e5463515bf95bfe629b",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C568/task-plan-r1.md",
+      "sha256": "e66f20c9fb0da4ad385f295e1e56a231c112b0a732e266d2dca9d60fb483d88d"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C568/iteration-reports.md",
+      "sha256": "ad560e4b8890eec12039e1c7fb6f90dc422049a95953db5f7007913c03e4a62d"
+    }
+  },
+  "successor": {
+    "cycle_id": "RE-C569",
+    "revision": 1,
+    "type": "paused administrative handoff",
+    "global_milestone": "G3",
+    "execution_status": "paused",
+    "baseline_iteration": 2670,
+    "review_baseline": 2670,
+    "N": 1,
+    "operator_session_authorization_required": true,
+    "authorized_starts": 0,
+    "counted_iterations": 0,
+    "authorized_game_sessions": 0,
+    "game_launch_allowed": false,
+    "planned_game_sessions": 0,
+    "next_iteration": null,
+    "review_by_iteration": null,
+    "carry_over_starts": 0,
+    "carry_over_sessions": 0,
+    "reporter_required": false,
+    "loop_allowed": false,
+    "retry_allowed": false,
+    "relaunch_allowed": false
+  },
+  "carry_over_starts": 0,
+  "carry_over_sessions": 0,
+  "stop_reason": "The single separately authorized session was consumed and its aim gate refused before the first actor click. The grant required a pause after finish, review and reporting; no retry or carry-over.",
+  "operator_action": "None while paused. A future native session requires a separate grant. The permanent bounded graceful-close exception remains in force but was not used.",
+  "reporter_inputs_path": "reviews/archive/RE-C568/reporter-inputs.json",
+  "reporter_required": true,
+  "project_complete": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_result",
+  "cycle_id": "RE-C568",
+  "transition_receipt": "reviews/transitions/RE-C568-to-RE-C569.json",
+  "dispatch_only_after": "Default independently verifies and binds the strategist bridge, verifies the transition, aligns STATE at 2670, and activates C569 for accounting only. Supply fresh parent-clock recorded_utc to the single C568 reporter. Verify and acknowledge it or keep reporting pending. No C569 result or execution.",
+  "next_plan_context": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "results_writer": "re-results-reporter only",
+  "inputs": [
+    {
+      "path": "reviews/archive/RE-C568/closure.json",
+      "sha256": "ec4522c642550a0894d436d17f2282ae46c2bf396d1f56f2b6098e368afff359"
+    },
+    {
+      "path": "reviews/review-RE-C568.md",
+      "sha256": "62a558d68a34f9e7657c96aa9a38e1e8decf623f347e978ea734e8620403ece1"
+    },
+    {
+      "path": "reviews/archive/RE-C568/task-plan-r1.md",
+      "sha256": "e66f20c9fb0da4ad385f295e1e56a231c112b0a732e266d2dca9d60fb483d88d"
+    },
+    {
+      "path": "reviews/archive/RE-C568/iteration-reports.md",
+      "sha256": "ad560e4b8890eec12039e1c7fb6f90dc422049a95953db5f7007913c03e4a62d"
+    },
+    {
+      "path": "evidence/product-iteration-2670.json",
+      "sha256": "53c7ee64818c5afcadafc18fa69cb190a7833bee258731b253f8bd9b6e6b6c68"
+    },
+    {
+      "path": "runs/iteration2670-c568/live/result.json",
+      "sha256": "818ee9a04ef757e003e4986952f1a6ab9fcb262ccef522afeabe485035bc26d4"
+    },
+    {
+      "path": "runs/iteration2670-c568/live/observer/hits.jsonl",
+      "sha256": "067b0b0fee537769f0769fd1d07bc82d420f28c9b3e6e49bf2eb31f0b00e8293"
+    }
+  ],
+  "required_report_content": [
+    "C568 r1/G3 closed partial at 1/1 (2670), one session consumed. Link reviews/review-RE-C568.md.",
+    "Disposable slot1 and combat entry confirmed; hero turn not proven. Observer READY and live Ilon identity. The on-sprite stationary aim landed, but two null hit reads triggered a driver refusal before any actor click. No shots, retaliation binding or new gameplay/PORT_ONLY behavior. Dwell is a hypothesis, not a diagnosis.",
+    "Saves and checked settings unchanged; scoped HKCU restoration and exit verified. C569 stays paused at 2670 with zero starts, sessions or own result; no carry-over, retry, relaunch or /loop. A future separately authorized check may use a bounded no-click dwell and fresh motion/identity gates."
+  ]
+}
