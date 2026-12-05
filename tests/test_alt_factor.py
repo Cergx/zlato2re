@@ -4,7 +4,8 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                alt_crit_defense, alt_full_strike,
                                alt_ranged_draw)
 from replay.physical_damage import physical_damage_after_defense
-from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit)
+from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit,
+                                 apply_alt_distributed_hit, set_life)
 
 
 class AltFactorTests(TestCase):
@@ -160,3 +161,33 @@ class AltChainTests(TestCase):
         self.assertIsNone(apply_alt_direct_hit(state, [3, 1, 0x110, 10, 0]))
         self.assertEqual((state.fighter(1).life, state.fighter(3).life),
                          (54, 48))
+
+    def test_setter_writes_plain_value(self):
+        self.assertEqual(set_life(54, 0, 45), 45)
+
+    def test_setter_protects_lowering(self):
+        self.assertEqual(set_life(54, 1, 45), 54)
+        self.assertEqual(set_life(54, 1, 60), 60)
+
+    def test_setter_writes_below_zero(self):
+        self.assertEqual(set_life(5, 0, -3), -3)
+
+    def test_direct_hit_respects_protection(self):
+        state = CombatState({1: Fighter(1, 'Cergx', 54)})
+        self.assertEqual(apply_alt_direct_hit(state, [3, 1, 0x501, 9, 0], 1),
+                         0)
+        self.assertEqual(state.fighter(1).life, 54)
+
+    def test_distribution_halves_and_spends_pool(self):
+        state = CombatState({1: Fighter(1, 'Cergx', 54)})
+        got = apply_alt_distributed_hit(state, 1, 9, pool_avail=100,
+                                        life_base=54)
+        self.assertEqual((got['share'], got['pool_after'], got['life']),
+                         (4, 96, 49))
+
+    def test_distribution_caps_by_pool(self):
+        state = CombatState({1: Fighter(1, 'Cergx', 54)})
+        got = apply_alt_distributed_hit(state, 1, 9, pool_avail=2,
+                                        life_base=54)
+        self.assertEqual((got['share'], got['pool_after'], got['life']),
+                         (2, 0, 47))

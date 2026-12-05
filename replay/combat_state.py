@@ -59,17 +59,50 @@ def apply_factor_hit(state, attacker_key, target_key, *, draw, stat6,
             'damage': damage.total}
 
 
-def apply_alt_direct_hit(state, event):
+def apply_alt_direct_hit(state, event, flag_f58: int = 0):
     """0x1401ccac direct path: event total deducted from target LIFE.
 
     Returns the deducted amount, or None when flags lack 0x400 (the
-    0x10 defense-early shape leaves LIFE untouched). Models only the
-    flags gate; the live-src, party-split and 0x88 distribution gates
-    are the caller's, and distribution stays open.
+    0x10 defense-early shape leaves LIFE untouched). The write goes
+    through the LIFE setter with the explicit +0xf58 flag. Models
+    only the flags gate; the live-src and party-split gates are the
+    caller's, and the 0x88 branch is apply_alt_distributed_hit.
     """
     _src, tgt, flags, total, _tail = event
     if not flags & 0x400:
         return None
     target = state.fighter(tgt)
-    target.life -= total
-    return total
+    before = target.life
+    target.life = set_life(before, flag_f58, before - total)
+    return before - target.life
+
+
+def set_life(life: int, flag_f58: int, value: int) -> int:
+    """0x14019674: unclamped write, or a protected no-lower gate.
+
+    flag_f58 is the explicit [actor+0xf58] value. A zero flag stores
+    the value as-is, even below zero; a nonzero flag keeps the
+    current LIFE when the value would lower it.
+    """
+    if flag_f58 == 0:
+        return value
+    return life if value < life else value
+
+
+def apply_alt_distributed_hit(state, tgt_key: int, total: int, *,
+                              pool_avail: int, life_base: int,
+                              flag_f58: int = 0) -> dict:
+    """0x1401ce63: pool-capped halving, then the LIFE setter.
+
+    pool_avail and life_base are the explicit 0x1400c1fc and
+    0x1400c280 returns; their second outputs are unread on this
+    path. Up to half the total is spent from the +0x1500 pool,
+    which has no Fighter slot yet and is returned instead.
+    """
+    share = total >> 1 if total > 0 else 0
+    if share > pool_avail:
+        share = pool_avail
+    target = state.fighter(tgt_key)
+    target.life = set_life(target.life, flag_f58, life_base - (total - share))
+    return {'share': share, 'pool_after': pool_avail - share,
+            'life': target.life}
