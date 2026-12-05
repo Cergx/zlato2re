@@ -1,0 +1,32 @@
+{
+  "source": "live15 Ilon-on-hero session: first a 0x100 early exit, then a 0x40 hit",
+  "provenance": {
+    "observed": "all fields except rows[1][1] and rows[2][1], taken from the live15 trace",
+    "recovered_unique": "r4=23 and rl=29 are the only values in 0..200 reproducing the observed factor bits 0x41E8761C; the trace holds sign-bit garbage (shrl before F9/F11), the future observer build reads [EBX+0x7c]"
+  },
+  "fighters": {
+    "1": {"name": "Cergx", "life": 54},
+    "3": {"name": "Ilon", "life": 48}
+  },
+  "actions": [
+    {
+      "mask": 256,
+      "input": [3, 1, 256, 0, 0],
+      "p_test": {"eax": 0, "zf": true},
+      "branch": ["BRANCH_E"],
+      "output": [3, 1, 260, 0, 0],
+      "lives_after": {"1": 54, "3": 48}
+    },
+    {
+      "mask": 64,
+      "input": [3, 1, 64, 0, 0],
+      "draw": 20,
+      "stat6": 1,
+      "base_stat": 15,
+      "rows": [[97, 18], [100, 23], [95, 29]],
+      "steal_skill": 15,
+      "output": [3, 1, 1089, 17, 0],
+      "lives_after": {"1": 37, "3": 51}
+    }
+  ]
+}
