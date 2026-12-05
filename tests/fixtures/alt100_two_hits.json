@@ -1,0 +1,49 @@
+{
+  "_note": "Synthetic 0x100 bundles: no observed success intermediates exist; live12 damage 21 stays an observation.",
+  "fighters": {
+    "1": {"name": "Cergx", "life": 54},
+    "3": {"name": "Ilon", "life": 48}
+  },
+  "src": 3,
+  "tgt": 1,
+  "tail": 0,
+  "pool": 5,
+  "actions": [
+    {
+      "name": "defense-early",
+      "route": "direct",
+      "range": {"handle": 130, "row_fields": [10, 20], "v2c": 0, "f94": 2.0, "g7c8": 0.0, "mod_lo": 10.0, "mod_hi": 20.0},
+      "draw_rng": 0,
+      "crit": {"crit_pct": 0, "crit_draw": null},
+      "hit_config": 0,
+      "defense": {"def_pct": 100, "def_draw": 0},
+      "factor": null,
+      "damage": null,
+      "expect": {"status": 1, "event": [3, 1, 272, 10, 0], "life": 54, "pool": 5}
+    },
+    {
+      "name": "hit-1",
+      "route": "distributed",
+      "range": {"handle": 130, "row_fields": [10, 20], "v2c": 0, "f94": 2.0, "g7c8": 0.0, "mod_lo": 10.0, "mod_hi": 20.0},
+      "draw_rng": 0,
+      "crit": {"crit_pct": 0, "crit_draw": null},
+      "hit_config": 7,
+      "defense": null,
+      "factor": {"skill6": 10, "stat5a8": 0, "rows": [], "modifier_result": 10.0},
+      "damage": {"addend": 0},
+      "expect": {"status": 1, "event": [3, 1, 1281, 9, 0], "life": 49, "pool": 1}
+    },
+    {
+      "name": "hit-2",
+      "route": "distributed",
+      "range": {"handle": 130, "row_fields": [10, 20], "v2c": 0, "f94": 2.0, "g7c8": 0.0, "mod_lo": 10.0, "mod_hi": 20.0},
+      "draw_rng": 0,
+      "crit": {"crit_pct": 0, "crit_draw": null},
+      "hit_config": 7,
+      "defense": null,
+      "factor": {"skill6": 10, "stat5a8": 0, "rows": [], "modifier_result": 10.0},
+      "damage": {"addend": 0},
+      "expect": {"status": 1, "event": [3, 1, 1281, 9, 0], "life": 41, "pool": 0}
+    }
+  ]
+}
