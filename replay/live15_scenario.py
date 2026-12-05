@@ -22,9 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from replay.calc_gate import observed_branch
+from replay.calc_gate import decide_call, observed_branch, precheck_outcome
 from replay.combat_state import (CombatState, Fighter, apply_early_exit,
-                                 apply_factor_hit)
+                                 apply_factor_hit, apply_precheck_trigger)
 
 FIXTURE = ROOT / 'tests/fixtures/live15_two_actions.json'
 
@@ -32,7 +32,7 @@ FIXTURE = ROOT / 'tests/fixtures/live15_two_actions.json'
 def run(fixture_path=FIXTURE):
     fix = json.loads(Path(fixture_path).read_text(encoding='utf-8'))
     state = CombatState({int(k): Fighter(int(k), v['name'], v['life'],
-                                         v.get('max_life'))
+                                         v.get('max_life'), v.get('ap'))
                          for k, v in fix['fighters'].items()})
     first, second = fix['actions']
 
@@ -69,6 +69,20 @@ def synthetic_clamp_control():
     return hit
 
 
+def synthetic_precheck_control():
+    """Synthetic: 0x8 trigger zeroes source AP and marks the bit, LIFE kept."""
+    state = CombatState({1: Fighter(1, 'Cergx', 54, None, 38),
+                         3: Fighter(3, 'Ilon', 48, None, 38)})
+    gate = precheck_outcome(hit_config=0, prob=0.5, draw=0)
+    assert gate == {'outcome': 'early', 'via': 'precheck-0x8'}, gate
+    bit = apply_precheck_trigger(state, 3)
+    assert bit == 0x8 and state.fighter(3).ap == 0, (bit, state)
+    assert (state.fighter(1).life, state.fighter(3).life) == (54, 48), state
+    assert precheck_outcome(hit_config=7, prob=0.5, draw=0) == {'outcome': 'pass'}
+    assert decide_call(0.22, 7208, 0, 64)['branch'] == 'factor-0x40'
+    return gate
+
+
 def main():
     summary = run()
     second = summary['action2']
@@ -77,6 +91,8 @@ def main():
           f"hero=54->{second['lives'][1]} ilon=48->{second['lives'][3]}")
     synthetic_clamp_control()
     print('CLAMP_CONTROL_PASS [synthetic]: steal 3 at 49/50 gains 1, damage stays 17')
+    synthetic_precheck_control()
+    print('PRECHECK_CONTROL_PASS [synthetic]: 0x8 zeroes source AP, LIFE kept, pass reaches R/P/Q')
 
 
 if __name__ == '__main__':

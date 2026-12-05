@@ -1,7 +1,7 @@
 from unittest import TestCase
 
 from replay.calc_gate import (decide_call, dispatch_branch, observed_branch,
-                              p_roll, q_reject)
+                              p_roll, precheck_outcome, q_reject)
 
 
 class CalcGateTests(TestCase):
@@ -58,3 +58,17 @@ class CalcGateTests(TestCase):
                          {'outcome': 'early', 'via': 'Q', 'observed': True})
         with self.assertRaises(ValueError):
             observed_branch({'eax': 0, 'zf': True}, ['BRANCH_Q'])
+
+
+class PrecheckTests(TestCase):
+    def test_roll_one_triggers(self):
+        self.assertEqual(precheck_outcome(hit_config=0, prob=0.5, draw=0),
+                         {'outcome': 'early', 'via': 'precheck-0x8'})
+
+    def test_roll_zero_passes_to_gate(self):
+        self.assertEqual(precheck_outcome(hit_config=0, prob=0.22, draw=7209),
+                         {'outcome': 'pass'})
+
+    def test_config_flag_skips_roll(self):
+        self.assertEqual(precheck_outcome(hit_config=7, prob=0.5, draw=0),
+                         {'outcome': 'pass'})

@@ -1,10 +1,11 @@
-"""R/P/Q dispatch of one Server.dll calculator call from 0x14056067.
+"""R/P/Q dispatch of one Server.dll calculator call, with the 0x8 precheck.
 
 P is the probabilistic roll at 0x14006288: outside (0, 1] the result is
 decided without a draw; otherwise the scaled 15-bit draw must be strictly
 below the probability. R bypasses P when [*0x1407fb60+0x8c] is nonzero.
 Q rejects when the +0x244 field in the target's referenced record is 1.
-The earlier probabilistic 0x8 exit at 0x14055ffb is outside this stage.
+Before all that, the 0x8 precheck at 0x14055ffb rolls once: a 1 zeroes
+the source AP and marks bit 0x8, anything else continues to R/P/Q.
 """
 from __future__ import annotations
 
@@ -49,6 +50,19 @@ def dispatch_branch(mask: int):
     if masked == 0x20:
         return {'branch': 'path-0x20', 'entry': 0x14056179}
     return {'branch': 'default', 'entry': 0x140568E7}
+
+
+def precheck_outcome(*, hit_config: int, prob: float, draw: int | None):
+    """0x14055ffb region: roll 1 triggers the 0x8 exit, else pass on.
+
+    prob comes from 0x1400ba54 upstream (unrecovered: explicit parameter)
+    and the RNG draw is unsampled by the trace (explicit parameter).
+    """
+    if hit_config != 0:
+        return {'outcome': 'pass'}
+    if p_roll(prob, draw):
+        return {'outcome': 'early', 'via': 'precheck-0x8'}
+    return {'outcome': 'pass'}
 
 
 def decide_call(prob: float, draw: int | None, field244: int, mask: int, *, hit_config: int = 0):

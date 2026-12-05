@@ -11,14 +11,13 @@ from dataclasses import dataclass, field
 from replay.physical_damage import (life_steal_bonus,
                                     physical_damage_after_defense,
                                     physical_defense_factor)
-
-
 @dataclass
 class Fighter:
     key: int
     name: str
     life: int
     max_life: int | None = None
+    ap: int | None = None
 
 
 @dataclass
@@ -32,6 +31,15 @@ class CombatState:
 def apply_early_exit(state, src, tgt, mask):
     """Observed 0x4-mark transform; no LIFE changes by construction."""
     return [src, tgt, mask | 0x4, 0, 0]
+
+
+def apply_precheck_trigger(state, attacker_key):
+    """0x8 outcome: source AP zeroed, LIFE preserved. Returns the mark bit."""
+    attacker = state.fighter(attacker_key)
+    if attacker.ap is None:
+        raise ValueError(f'source AP unknown for key {attacker_key}')
+    attacker.ap = 0
+    return 0x8
 
 
 def apply_factor_hit(state, attacker_key, target_key, *, draw, stat6,
