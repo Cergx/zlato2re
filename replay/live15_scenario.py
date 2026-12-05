@@ -22,7 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from replay.calc_gate import decide_call, observed_branch, precheck_outcome
+from replay.calc_gate import (decide_call, observed_branch, p_roll,
+                              percent_to_prob, precheck_outcome,
+                              precheck_percent)
 from replay.combat_state import (CombatState, Fighter, apply_early_exit,
                                  apply_factor_hit, apply_precheck_trigger)
 
@@ -73,13 +75,17 @@ def synthetic_precheck_control():
     """Synthetic: 0x8 trigger zeroes source AP and marks the bit, LIFE kept."""
     state = CombatState({1: Fighter(1, 'Cergx', 54, None, 38),
                          3: Fighter(3, 'Ilon', 48, None, 38)})
-    gate = precheck_outcome(hit_config=0, prob=0.5, draw=0)
+    percent = precheck_percent(4, 5.0)
+    assert percent == 5, percent
+    gate = precheck_outcome(hit_config=0, prob=percent_to_prob(percent), draw=0)
     assert gate == {'outcome': 'early', 'via': 'precheck-0x8'}, gate
     bit = apply_precheck_trigger(state, 3)
     assert bit == 0x8 and state.fighter(3).ap == 0, (bit, state)
     assert (state.fighter(1).life, state.fighter(3).life) == (54, 48), state
     assert precheck_outcome(hit_config=7, prob=0.5, draw=0) == {'outcome': 'pass'}
     assert decide_call(0.22, 7208, 0, 64)['branch'] == 'factor-0x40'
+    zero = precheck_percent(5)
+    assert zero == 0 and p_roll(percent_to_prob(zero), None) is False, zero
     return gate
 
 

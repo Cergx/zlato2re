@@ -51,6 +51,54 @@ def dispatch_branch(mask: int):
         return {'branch': 'path-0x20', 'entry': 0x14056179}
     return {'branch': 'default', 'entry': 0x140568E7}
 
+def _native_round(value: float) -> int:
+    # 0x1400619c adds signed 0.5 in the current precision, then truncates.
+    return int(_f32(value + (0.5 if value > 0 else -0.5)))
+
+
+# 0x1400ba54 constants from the Server image (.data1).
+PRE_SKILL_CAP = 5
+PRE_C_SKILL = struct.unpack('<f', bytes.fromhex('0c 02 ab 3e'))[0]
+PRE_C_STAT = struct.unpack('<f', bytes.fromhex('0c 02 2b 3e'))[0]
+PRE_C_BASE = 10.0
+PRE_C_HALF = 0.5
+PRE_PCT_SCALE = 0.01
+
+
+def precheck_base_percent(skill24: int, stat458: int | None = None):
+    """0x1400ba54 formula before the 0x35 modifier: 0 or an f32 base.
+
+    stat458 is the explicit 0x1400d458 return; native reads it only
+    below the cap. fsubrs at 0x1400babe computes mem minus ST, so the
+    base is (10 - (skill*C_SKILL + stat*C_STAT)) * 0.5, one f32
+    rounding per x87 op.
+    """
+    if skill24 >= PRE_SKILL_CAP:
+        return 0
+    if stat458 is None:
+        raise ValueError('stat458 required below the skill cap')
+    total = _f32(_f32(skill24 * PRE_C_SKILL) + _f32(stat458 * PRE_C_STAT))
+    return _f32(_f32(PRE_C_BASE - total) * PRE_C_HALF)
+
+
+def precheck_percent(skill24: int, modifier_result: float | None = None):
+    """0x1400ba54: modifier result rounded and clamped to 0..10.
+
+    modifier_result is the explicit 0x14007fb0(id 0x35) return; the
+    modifier's own transform is unrecovered. The cap path returns 0
+    without touching it.
+    """
+    if skill24 >= PRE_SKILL_CAP:
+        return 0
+    if modifier_result is None:
+        raise ValueError('modifier 0x35 result required below the skill cap')
+    return max(0, min(10, _native_round(_f32(modifier_result))))
+
+
+def percent_to_prob(percent: int) -> float:
+    """Pre-roll scaling: fildl, double 0.01 multiply, f32 store."""
+    return _f32(percent * PRE_PCT_SCALE)
+
 
 def precheck_outcome(*, hit_config: int, prob: float, draw: int | None):
     """0x14055ffb region: roll 1 triggers the 0x8 exit, else pass on.

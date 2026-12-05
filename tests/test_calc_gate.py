@@ -1,7 +1,8 @@
 from unittest import TestCase
 
 from replay.calc_gate import (decide_call, dispatch_branch, observed_branch,
-                              p_roll, precheck_outcome, q_reject)
+                              p_roll, percent_to_prob, precheck_base_percent,
+                              precheck_outcome, precheck_percent, q_reject)
 
 
 class CalcGateTests(TestCase):
@@ -72,3 +73,30 @@ class PrecheckTests(TestCase):
     def test_config_flag_skips_roll(self):
         self.assertEqual(precheck_outcome(hit_config=7, prob=0.5, draw=0),
                          {'outcome': 'pass'})
+
+
+class PrecheckPercentTests(TestCase):
+    def test_skill_cap_returns_zero_without_inputs(self):
+        self.assertEqual(precheck_base_percent(5), 0)
+        self.assertEqual(precheck_percent(5), 0)
+
+    def test_below_cap_needs_explicit_inputs(self):
+        with self.assertRaises(ValueError):
+            precheck_base_percent(4)
+        with self.assertRaises(ValueError):
+            precheck_percent(4)
+
+    def test_base_formula_sign(self):
+        # (10 - (0 + 0)) * 0.5, exact; the flipped form would give -5.0.
+        self.assertEqual(precheck_base_percent(0, 0), 5.0)
+
+    def test_percent_clamp(self):
+        self.assertEqual(precheck_percent(4, 4.2), 4)
+        self.assertEqual(precheck_percent(4, 10.0), 10)
+        self.assertEqual(precheck_percent(4, 12.7), 10)
+        self.assertEqual(precheck_percent(4, -3.5), 0)
+
+    def test_zero_percent_rolls_nothing(self):
+        prob = percent_to_prob(precheck_percent(5))
+        self.assertEqual(prob, 0.0)
+        self.assertFalse(p_roll(prob, None))
