@@ -133,3 +133,14 @@ def observed_branch(p_test: dict, branch_order: list):
     if branch_order == ['BRANCH_Q', 'BRANCH_E']:
         return {'outcome': 'early', 'via': 'Q', 'observed': True}
     raise ValueError(f'incoherent observed branch: {p_test} {branch_order}')
+
+# P-early miss event: live-formula3 call 1 ([3,2,256] Ilon->Zemfira,
+# P_ARG 0.64, P_TEST fail) returned [3,2,260,0,0] with RET al=1.
+# Grounded: 0x1405609f orl $0x4 sets the bit on the P-fail path.
+# Lacks 0x400, so the LIFE consumer takes no effect (POST_MISSING).
+ALT_MISS_BIT = 0x4
+
+
+def p_miss_event(src_key: int, tgt_key: int, mask: int, tail_word: int):
+    """0x100 P-early miss output event (status 1, observed shape)."""
+    return [src_key, tgt_key, (mask & 0x1C0) | ALT_MISS_BIT, 0, tail_word]

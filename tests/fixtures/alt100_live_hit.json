@@ -1,0 +1,26 @@
+{
+  "_note": "live-formula4 call 1: Ilon->Cergx [3,1,256] full-chain 0x100 HIT for 25. P-pass, crit-no, def-no and addend +4 are observed inputs: p/crit/def draws are minimal outcome-consistent boundary draws, NOT native draws (unsampled). Modifier results are explicit (0x7fb0 identity holds where our ids are absent).",
+  "_trace": "runs/formula-100/live-formula4/turn-observer/hits.jsonl",
+  "fighters": {
+    "1": {"name": "Cergx", "life": 80}
+  },
+  "src": 3,
+  "tgt": 1,
+  "tail": 0,
+  "pool": 50,
+  "p": {"prob": 0.85, "draw": 0, "expect_pass": true},
+  "range": {"handle": 239, "row_fields": [17, 27], "v2c": 100, "f94": 1.3090001344680786, "g7c8": 0.0, "mod_lo": 22.2530022, "mod_hi": 35.3430023},
+  "expect_range": {"ok": true, "low": 22, "high": 35, "term_lo_bits": 1102186022, "term_hi_bits": 1108172604},
+  "draw_rng": 15945,
+  "expect_draw": 28,
+  "crit": {"crit_pct": 6, "crit_draw": 1967},
+  "hit_config": 0,
+  "defense": {"def_pct": 13, "def_draw": 2130},
+  "expect_strike": {"value": 28, "crit": false, "early": false},
+  "factor": {"skill6": 1, "stat5a8": 14, "rows": [[97, 25], [100, 17], [96, 17]], "modifier_result": 25.0849037},
+  "expect_factor": {"argument_bits": 1103670754, "percent": 25},
+  "damage": {"addend": 4, "hit_config_8c": 0, "dfe8_flags": 0},
+  "expect_damage": {"argument_bits": 1101529088, "rounded": 21, "total": 25},
+  "route": "direct",
+  "expect": {"status": 1, "event": [3, 1, 1281, 25, 0], "percent": 25, "life": 55, "pool": 50}
+}

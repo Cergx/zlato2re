@@ -1,8 +1,9 @@
 from unittest import TestCase
 
 from replay.calc_gate import (decide_call, dispatch_branch, observed_branch,
-                              p_roll, percent_to_prob, precheck_base_percent,
-                              precheck_outcome, precheck_percent, q_reject)
+                              p_miss_event, p_roll, percent_to_prob,
+                              precheck_base_percent, precheck_outcome,
+                              precheck_percent, q_reject)
 
 
 class CalcGateTests(TestCase):
@@ -100,3 +101,9 @@ class PrecheckPercentTests(TestCase):
         prob = percent_to_prob(precheck_percent(5))
         self.assertEqual(prob, 0.0)
         self.assertFalse(p_roll(prob, None))
+
+
+class PMissEventTests(TestCase):
+    def test_live_formula3_early_p_miss(self):
+        # Ilon->Zemfira [3,2,256], P 0.64 fail, RET al=1.
+        self.assertEqual(p_miss_event(3, 2, 256, 0), [3, 2, 260, 0, 0])
