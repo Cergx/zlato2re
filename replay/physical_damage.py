@@ -20,6 +20,10 @@ def _native_round(value: float) -> int:
     return int(_f32(value + (0.5 if value > 0 else -0.5)))
 
 
+# 0x140569fa section constant from the Server image (.data1).
+DMG_C_BOOST = struct.unpack('<f', bytes.fromhex('33 33 93 3f'))[0]
+
+
 @dataclass(frozen=True)
 class DefenseFactor:
     argument: float
@@ -58,10 +62,19 @@ class PhysicalDamage:
     total: int
 
 
-def physical_damage_after_defense(draw: int, percent: int,
-                                  addend: int = 0) -> PhysicalDamage:
-    """0x140569fa and 0x14056dbf with the optional target modifier inactive."""
+def physical_damage_after_defense(draw: int, percent: int, addend: int = 0,
+                                  *, hit_config_8c: int = 0,
+                                  dfe8_flags: int = 0) -> PhysicalDamage:
+    """0x140569fa and 0x14056dbf with an explicit 1.15 boost gate.
+
+    draw is the explicit base damage read at section entry. The boost
+    multiplies the argument by f32(1.15) only when [*0x1407fc64+0x8c]
+    is nonzero and the 0x1400dfe8 return has bit 0x20; both values
+    are explicit inputs. Masks 0x40, 0x80 and 0x100 share this section.
+    """
     multiplier = _f32(1.0 + _f32(percent * _f32(-0.01)))
     argument = _f32(draw * multiplier)
+    if hit_config_8c != 0 and dfe8_flags & 0x20:
+        argument = _f32(argument * DMG_C_BOOST)
     rounded_base = _native_round(argument)
     return PhysicalDamage(argument, rounded_base, max(1, rounded_base + addend))

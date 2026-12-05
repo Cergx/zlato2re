@@ -30,3 +30,17 @@ class PhysicalDamageTests(TestCase):
         self.assertEqual(life_steal_bonus(15, 0), 0)
         self.assertEqual(life_steal_bonus(15, 1), 1)
         self.assertEqual(life_steal_bonus(15, 50), 3)
+
+    def test_boost_needs_both_conditions(self):
+        plain = physical_damage_after_defense(10, 0)
+        off_config = physical_damage_after_defense(10, 0, hit_config_8c=0, dfe8_flags=0x20)
+        off_flag = physical_damage_after_defense(10, 0, hit_config_8c=1, dfe8_flags=0x00)
+        self.assertEqual((off_config.rounded_base, off_flag.rounded_base),
+                         (plain.rounded_base, plain.rounded_base))
+
+    def test_boost_flips_rounded_base(self):
+        plain = physical_damage_after_defense(10, 0)
+        boosted = physical_damage_after_defense(10, 0, hit_config_8c=1, dfe8_flags=0x20)
+        self.assertEqual(plain.rounded_base, 10)
+        self.assertEqual((f32_bits(boosted.argument), boosted.rounded_base),
+                         (0x41380000, 12))
