@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from replay.calc_gate import observed_branch
 from replay.combat_state import (CombatState, Fighter, apply_early_exit,
                                  apply_factor_hit)
 
@@ -36,8 +37,8 @@ def run(fixture_path=FIXTURE):
     first, second = fix['actions']
 
     src, tgt, mask = first['input'][0], first['input'][1], first['input'][2]
-    assert (first['p_test']['eax'], first['p_test']['zf']) == (0, True), first['p_test']
-    assert first['branch'] == ['BRANCH_E'], first['branch']
+    gate = observed_branch(first['p_test'], first['branch'])
+    assert gate == {'outcome': 'early', 'via': 'P', 'observed': True}, gate
     early = apply_early_exit(state, src, tgt, mask)
     assert early == first['output'], (early, first['output'])
     lives = {k: f.life for k, f in state.fighters.items()}
