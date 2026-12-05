@@ -14,6 +14,7 @@ import struct
 from typing import Iterable
 
 from replay.calc_gate import p_roll
+from replay.physical_damage import physical_damage_after_defense
 
 
 def _f32(value: float) -> float:
@@ -161,3 +162,55 @@ def alt_crit_defense(base_draw: int, *, crit_pct: int, crit_draw: int | None,
     if p_roll(def_pct * DEF_C_PCT, def_draw):
         return AltStrike(value, crit, True)
     return AltStrike(value, crit, False)
+
+
+# Output event assembly for the 0x100 chain.
+ALT_MASK = 0x100
+ALT_OUT_BASE = 0x401
+
+
+@dataclass(frozen=True)
+class AltOutcome:
+    status: int
+    event: list | None
+    crit: bool
+    percent: int | None
+
+
+def alt_full_strike(src_key: int, tgt_key: int, tail_word: int,
+                    range_bundle: dict, *, draw_rng: int | None = None,
+                    crit_bundle: dict | None = None, hit_config: int,
+                    defense_bundle: dict | None = None,
+                    factor_bundle: dict | None = None,
+                    damage_bundle: dict | None = None) -> AltOutcome:
+    """0x100 chain from range construction to the calculator output event.
+
+    Reuses the ported stages: range, draw, crit-defense, factor and
+    the shared damage section. Each bundle carries the explicit
+    inputs of its stage; final_addend rides in damage_bundle as
+    addend. A failed range misses with status 0 and no event; a
+    fired defense roll returns status 1 with bit 0x10 and the
+    computed value preserved. Late bundles may be None on paths
+    that never reach them. Event handling and LIFE changes stop
+    past the returned record.
+    """
+    rng = alt_branch_range(**range_bundle)
+    if not rng.ok:
+        return AltOutcome(0, None, False, None)
+    if crit_bundle is None:
+        raise ValueError('crit bundle required past the range')
+    draw = alt_ranged_draw(rng.low, rng.high, draw_rng)
+    strike = alt_crit_defense(draw, hit_config=hit_config, **crit_bundle,
+                              **(defense_bundle or {}))
+    if strike.early:
+        flags = ALT_MASK | (0x2 if strike.crit else 0) | 0x10
+        return AltOutcome(1, [src_key, tgt_key, flags, strike.value,
+                              tail_word], strike.crit, None)
+    if factor_bundle is None or damage_bundle is None:
+        raise ValueError('factor and damage bundles required past defense')
+    factor = alt_branch_factor(**factor_bundle)
+    damage = physical_damage_after_defense(strike.value, factor.percent,
+                                           **damage_bundle)
+    flags = ALT_MASK | ALT_OUT_BASE | (0x2 if strike.crit else 0)
+    return AltOutcome(1, [src_key, tgt_key, flags, damage.total,
+                          tail_word], strike.crit, factor.percent)

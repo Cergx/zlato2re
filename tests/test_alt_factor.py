@@ -1,7 +1,8 @@
 from unittest import TestCase
 
 from replay.alt_factor import (alt_branch_factor, alt_branch_range,
-                               alt_crit_defense, alt_ranged_draw)
+                               alt_crit_defense, alt_full_strike,
+                               alt_ranged_draw)
 from replay.physical_damage import physical_damage_after_defense
 
 
@@ -104,3 +105,43 @@ class AltFactorTests(TestCase):
         got = alt_crit_defense(10, crit_pct=100, crit_draw=0, crit_mult=2.0,
                                hit_config=0, def_pct=100, def_draw=0)
         self.assertEqual((got.value, got.crit, got.early), (20, True, True))
+
+
+RANGE_10_20 = {'handle': 130, 'row_fields': (10, 20), 'v2c': 0, 'f94': 2.0,
+               'g7c8': 0.0, 'mod_lo': 10.0, 'mod_hi': 20.0}
+
+
+class AltChainTests(TestCase):
+    def test_absent_row_misses_without_late_stages(self):
+        got = alt_full_strike(3, 1, 0, {'handle': 130}, hit_config=0)
+        self.assertEqual((got.status, got.event, got.crit, got.percent),
+                         (0, None, False, None))
+
+    def test_defense_early_sets_flag_bit(self):
+        got = alt_full_strike(3, 1, 0, RANGE_10_20, draw_rng=0,
+                              crit_bundle={'crit_pct': 0, 'crit_draw': None},
+                              hit_config=0,
+                              defense_bundle={'def_pct': 100, 'def_draw': 0})
+        self.assertEqual((got.status, got.event, got.crit, got.percent),
+                         (1, [3, 1, 0x110, 10, 0], False, None))
+
+    def test_ordinary_hit_computes_event(self):
+        got = alt_full_strike(
+            3, 1, 0, RANGE_10_20, draw_rng=0,
+            crit_bundle={'crit_pct': 0, 'crit_draw': None}, hit_config=7,
+            factor_bundle={'skill6': 10, 'stat5a8': 0, 'rows': [],
+                           'modifier_result': 10.0},
+            damage_bundle={'addend': 0})
+        self.assertEqual((got.status, got.event, got.crit, got.percent),
+                         (1, [3, 1, 0x501, 9, 0], False, 10))
+
+    def test_crit_hit_sets_crit_bit(self):
+        got = alt_full_strike(
+            3, 1, 0, RANGE_10_20, draw_rng=0,
+            crit_bundle={'crit_pct': 100, 'crit_draw': 0, 'crit_mult': 2.0},
+            hit_config=7,
+            factor_bundle={'skill6': 0, 'stat5a8': 0, 'rows': [],
+                           'modifier_result': 0.0},
+            damage_bundle={'addend': 0})
+        self.assertEqual((got.status, got.event, got.crit, got.percent),
+                         (1, [3, 1, 0x503, 20, 0], True, 0))
