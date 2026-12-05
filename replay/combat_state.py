@@ -57,3 +57,19 @@ def apply_factor_hit(state, attacker_key, target_key, *, draw, stat6,
     attacker.life += gained
     return {'factor': factor.percent, 'steal': steal, 'gained': gained,
             'damage': damage.total}
+
+
+def apply_alt_direct_hit(state, event):
+    """0x1401ccac direct path: event total deducted from target LIFE.
+
+    Returns the deducted amount, or None when flags lack 0x400 (the
+    0x10 defense-early shape leaves LIFE untouched). Models only the
+    flags gate; the live-src, party-split and 0x88 distribution gates
+    are the caller's, and distribution stays open.
+    """
+    _src, tgt, flags, total, _tail = event
+    if not flags & 0x400:
+        return None
+    target = state.fighter(tgt)
+    target.life -= total
+    return total

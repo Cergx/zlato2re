@@ -4,6 +4,7 @@ from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                alt_crit_defense, alt_full_strike,
                                alt_ranged_draw)
 from replay.physical_damage import physical_damage_after_defense
+from replay.combat_state import (CombatState, Fighter, apply_alt_direct_hit)
 
 
 class AltFactorTests(TestCase):
@@ -145,3 +146,17 @@ class AltChainTests(TestCase):
             damage_bundle={'addend': 0})
         self.assertEqual((got.status, got.event, got.crit, got.percent),
                          (1, [3, 1, 0x503, 20, 0], True, 0))
+
+    def test_direct_hit_deducts_total(self):
+        state = CombatState({1: Fighter(1, 'Cergx', 54),
+                             3: Fighter(3, 'Ilon', 48)})
+        self.assertEqual(apply_alt_direct_hit(state, [3, 1, 0x501, 9, 0]), 9)
+        self.assertEqual((state.fighter(1).life, state.fighter(3).life),
+                         (45, 48))
+
+    def test_defense_early_leaves_life(self):
+        state = CombatState({1: Fighter(1, 'Cergx', 54),
+                             3: Fighter(3, 'Ilon', 48)})
+        self.assertIsNone(apply_alt_direct_hit(state, [3, 1, 0x110, 10, 0]))
+        self.assertEqual((state.fighter(1).life, state.fighter(3).life),
+                         (54, 48))
