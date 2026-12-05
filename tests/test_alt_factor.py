@@ -1,6 +1,7 @@
 from unittest import TestCase
 
-from replay.alt_factor import alt_branch_factor
+from replay.alt_factor import (alt_branch_factor, alt_branch_range,
+                               alt_ranged_draw)
 from replay.physical_damage import physical_damage_after_defense
 
 
@@ -42,3 +43,32 @@ class AltFactorTests(TestCase):
         self.assertEqual(factor.percent, 10)
         self.assertEqual(plain.rounded_base, 9)
         self.assertEqual(boosted.rounded_base, 10)
+
+    def test_minus_one_handle_zeroes_range(self):
+        got = alt_branch_range(-1)
+        self.assertEqual((got.ok, got.low, got.high), (True, 0, 0))
+
+    def test_valid_handle_without_row_fails(self):
+        got = alt_branch_range(130)
+        self.assertEqual((got.ok, got.low, got.high), (False, None, None))
+
+    def test_filled_row_computes_terms(self):
+        got = alt_branch_range(130, (10, 20), v2c=0, f94=2.0, g7c8=0.0,
+                               mod_lo=10.0, mod_hi=20.0)
+        self.assertEqual((got.term_lo, got.term_hi), (10.0, 20.0))
+        self.assertEqual((got.ok, got.low, got.high), (True, 10, 20))
+
+    def test_zero_first_field_overrides_offset(self):
+        got = alt_branch_range(130, (0, 20), v2c=0, f94=2.0, g7c8=7.5,
+                               mod_lo=0.0, mod_hi=20.0)
+        self.assertEqual((got.term_lo, got.term_hi), (0.0, 20.0))
+
+    def test_flat_range_skips_rng(self):
+        self.assertEqual(alt_ranged_draw(20, 20), 20)
+        self.assertEqual(alt_ranged_draw(25, 20), 25)
+
+    def test_zero_rng_draws_low(self):
+        self.assertEqual(alt_ranged_draw(10, 20, 0), 10)
+
+    def test_max_rng_draws_high(self):
+        self.assertEqual(alt_ranged_draw(0, 1, 32767), 1)

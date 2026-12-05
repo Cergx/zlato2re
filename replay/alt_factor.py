@@ -56,3 +56,62 @@ def alt_branch_factor(skill6: int, stat5a8: int,
     argument = _f32(base + _f32(weighted_rows * ALT_C_FINAL))
     return AltFactor(argument,
                      max(0, min(90, _native_round(_f32(modifier_result)))))
+
+
+# 0x1400c57c / 0x140061e4 constants from the Server image (.data1).
+RNG_C_SCALE = struct.unpack('<d', bytes.fromhex('80 00 40 00 20 00 00 3f'))[0]
+RNG_C_SPAN = struct.unpack('<d', bytes.fromhex('1d 77 4a 07 eb ff ef 3f'))[0]
+
+
+@dataclass(frozen=True)
+class AltRange:
+    ok: bool
+    low: int | None
+    high: int | None
+    term_lo: float | None = None
+    term_hi: float | None = None
+
+
+def alt_branch_range(handle: int, row_fields: tuple[int, int] | None = None,
+                     *, v2c: int | None = None, f94: float | None = None,
+                     g7c8: float | None = None, mod_lo: float | None = None,
+                     mod_hi: float | None = None) -> AltRange:
+    """0x1400c57c: damage range for a resolved handle, or a miss record.
+
+    row_fields holds [row+0x84] and [row+0x88] for a non-null +0x28
+    row. handle -1 zeroes both bounds; a valid handle without a row
+    fails with the bounds untouched. v2c, f94 and g7c8 are the
+    explicit +0x2c, 0x140094cc and 0x14007cc8 returns; mod_lo and
+    mod_hi are the explicit 0x14007fb0(id 0x21) returns, one per
+    bound. term_lo and term_hi expose the pre-modifier inputs.
+    """
+    if handle == -1:
+        return AltRange(True, 0, 0)
+    if row_fields is None:
+        return AltRange(False, None, None)
+    if v2c is None or f94 is None or g7c8 is None:
+        raise ValueError('dependent returns required for a present row')
+    if mod_lo is None or mod_hi is None:
+        raise ValueError('modifier 0x21 results required for a present row')
+    r1, r2 = row_fields
+    scale = _f32(_f32(_f32(v2c * ALT_C_COEF) + ALT_C_HALF) * f94)
+    g = 0.0 if r1 == 0 else g7c8
+    term_lo = _f32(_f32(_f32(r1 & 0xFFFFFFFF) * scale) + g)
+    term_hi = _f32(_f32(_f32(r2 & 0xFFFFFFFF) * scale) + g)
+    return AltRange(True, _native_round(_f32(mod_lo)),
+                    _native_round(_f32(mod_hi)), term_lo, term_hi)
+
+
+def alt_ranged_draw(low: int, high: int, rng: int | None = None) -> int:
+    """0x140061e4: low plus the truncated scaled RNG draw.
+
+    high <= low returns low without reading the RNG. Otherwise rng
+    is the explicit raw 0..32767 value feeding the 1/32767 scale.
+    """
+    if high <= low:
+        return low
+    if rng is None:
+        raise ValueError('raw RNG value required for a nonempty range')
+    scaled = _f32(rng * RNG_C_SCALE)
+    span = _f32((high - low) + RNG_C_SPAN)
+    return low + int(_f32(scaled * span))
