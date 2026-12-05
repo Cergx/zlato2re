@@ -13,6 +13,8 @@ from dataclasses import dataclass
 import struct
 from typing import Iterable
 
+from replay.calc_gate import p_roll
+
 
 def _f32(value: float) -> float:
     return struct.unpack("<f", struct.pack("<f", value))[0]
@@ -115,3 +117,47 @@ def alt_ranged_draw(low: int, high: int, rng: int | None = None) -> int:
     scaled = _f32(rng * RNG_C_SCALE)
     span = _f32((high - low) + RNG_C_SPAN)
     return low + int(_f32(scaled * span))
+
+
+# 0x1405691e sequence constants from the Server image (.data1).
+CRIT_C_PCT = struct.unpack('<d', bytes.fromhex('7b 14 ae 47 e1 7a 84 3f'))[0]
+DEF_C_PCT = struct.unpack('<d', bytes.fromhex('7b 14 ae 47 e1 7a 74 3f'))[0]
+
+
+@dataclass(frozen=True)
+class AltStrike:
+    value: int
+    crit: bool
+    early: bool
+
+
+def alt_crit_defense(base_draw: int, *, crit_pct: int, crit_draw: int | None,
+                     crit_mult: float | None = None, hit_config: int,
+                     def_pct: int | None = None,
+                     def_draw: int | None = None) -> AltStrike:
+    """0x1405691e: crit roll, then the hit_config-gated defense roll.
+
+    Shared calculator prologue ahead of the mask dispatch, ported for
+    the 0x100 chain. crit_pct and def_pct are the explicit 0x1400bb04
+    and 0x1400ca4c returns; crit_draw and def_draw are the explicit
+    raw 15-bit draws; crit_mult is the explicit 0x1400bbf4 return,
+    read only when the crit roll fires; hit_config is the explicit
+    [*0x1407fb60+0x8c] value. A fired defense roll returns early
+    with bit 0x10 and the computed value preserved; the factor must
+    not run on that path. Event handling and LIFE changes are out
+    of scope.
+    """
+    if p_roll(crit_pct * CRIT_C_PCT, crit_draw):
+        if crit_mult is None:
+            raise ValueError('crit multiplier required when crit fires')
+        value = _native_round(_f32(base_draw * crit_mult))
+        crit = True
+    else:
+        value, crit = base_draw, False
+    if hit_config != 0:
+        return AltStrike(value, crit, False)
+    if def_pct is None:
+        raise ValueError('defense probability required when hit_config is zero')
+    if p_roll(def_pct * DEF_C_PCT, def_draw):
+        return AltStrike(value, crit, True)
+    return AltStrike(value, crit, False)

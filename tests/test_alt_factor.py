@@ -1,7 +1,7 @@
 from unittest import TestCase
 
 from replay.alt_factor import (alt_branch_factor, alt_branch_range,
-                               alt_ranged_draw)
+                               alt_crit_defense, alt_ranged_draw)
 from replay.physical_damage import physical_damage_after_defense
 
 
@@ -72,3 +72,35 @@ class AltFactorTests(TestCase):
 
     def test_max_rng_draws_high(self):
         self.assertEqual(alt_ranged_draw(0, 1, 32767), 1)
+
+    def test_crit_doubles_base(self):
+        got = alt_crit_defense(10, crit_pct=100, crit_draw=0, crit_mult=2.0,
+                               hit_config=7)
+        self.assertEqual((got.value, got.crit, got.early), (20, True, False))
+
+    def test_no_crit_keeps_base(self):
+        got = alt_crit_defense(10, crit_pct=0, crit_draw=None, hit_config=7)
+        self.assertEqual((got.value, got.crit, got.early), (10, False, False))
+
+    def test_crit_without_multiplier_fails(self):
+        with self.assertRaises(ValueError):
+            alt_crit_defense(10, crit_pct=100, crit_draw=0, hit_config=7)
+
+    def test_zero_config_needs_defense_inputs(self):
+        with self.assertRaises(ValueError):
+            alt_crit_defense(10, crit_pct=0, crit_draw=None, hit_config=0)
+
+    def test_defense_roll_early_keeps_value(self):
+        got = alt_crit_defense(10, crit_pct=0, crit_draw=None, hit_config=0,
+                               def_pct=100, def_draw=0)
+        self.assertEqual((got.value, got.crit, got.early), (10, False, True))
+
+    def test_defense_miss_continues(self):
+        got = alt_crit_defense(10, crit_pct=0, crit_draw=None, hit_config=0,
+                               def_pct=0, def_draw=None)
+        self.assertEqual((got.value, got.crit, got.early), (10, False, False))
+
+    def test_crit_then_early_preserves_boosted_value(self):
+        got = alt_crit_defense(10, crit_pct=100, crit_draw=0, crit_mult=2.0,
+                               hit_config=0, def_pct=100, def_draw=0)
+        self.assertEqual((got.value, got.crit, got.early), (20, True, True))
