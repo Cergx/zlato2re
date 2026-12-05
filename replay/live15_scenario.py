@@ -3,10 +3,13 @@
 Action 1 (mask 0x100) takes the observed early exit: the event gains the
 0x4 mark with a zero value and no LIFE changes. The P/Q decision itself
 is pinned by the fixture, not ported here.
-Action 2 (mask 0x40) runs the ported arithmetic: defense factor, damage
-after defense, and the attacker's LIFE steal.
+Action 2 (mask 0x40) runs the shared combat-state handler: defense
+factor, damage after defense, and the attacker's LIFE steal clamped to
+maximum LIFE. Target and turn selection are out of scope.
 
-Target and turn selection are out of scope: both actions are fixed.
+A synthetic clamp control follows the replay: at 49/50 LIFE with a
+computed steal of 3 the attacker gains only 1 while the target still
+takes the full 17 damage.
 
     python -m replay.live15_scenario
 """
@@ -19,36 +22,50 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from replay.physical_damage import (life_steal_bonus,
-                                    physical_damage_after_defense,
-                                    physical_defense_factor)
+from replay.combat_state import (CombatState, Fighter, apply_early_exit,
+                                 apply_factor_hit)
 
 FIXTURE = ROOT / 'tests/fixtures/live15_two_actions.json'
 
 
 def run(fixture_path=FIXTURE):
     fix = json.loads(Path(fixture_path).read_text(encoding='utf-8'))
-    lives = {int(k): v['life'] for k, v in fix['fighters'].items()}
+    state = CombatState({int(k): Fighter(int(k), v['name'], v['life'],
+                                         v.get('max_life'))
+                         for k, v in fix['fighters'].items()})
     first, second = fix['actions']
 
     src, tgt, mask = first['input'][0], first['input'][1], first['input'][2]
     assert (first['p_test']['eax'], first['p_test']['zf']) == (0, True), first['p_test']
     assert first['branch'] == ['BRANCH_E'], first['branch']
-    early = [src, tgt, mask | 0x4, 0, 0]
+    early = apply_early_exit(state, src, tgt, mask)
     assert early == first['output'], (early, first['output'])
+    lives = {k: f.life for k, f in state.fighters.items()}
     assert lives == {int(k): v for k, v in first['lives_after'].items()}, lives
 
-    factor = physical_defense_factor(second['stat6'], second['base_stat'],
-                                     [tuple(r) for r in second['rows']])
-    steal = life_steal_bonus(second['steal_skill'], lives[1])
-    damage = physical_damage_after_defense(second['draw'], factor.percent, steal)
-    assert damage.total == second['output'][3], (damage, second['output'])
-    lives[1] -= damage.total
-    lives[3] += steal
+    hit = apply_factor_hit(state, second['input'][0], second['input'][1],
+                           draw=second['draw'], stat6=second['stat6'],
+                           base_stat=second['base_stat'],
+                           rows=[tuple(r) for r in second['rows']],
+                           steal_skill=second['steal_skill'])
+    assert hit['damage'] == second['output'][3], (hit, second['output'])
+    lives = {k: f.life for k, f in state.fighters.items()}
     assert lives == {int(k): v for k, v in second['lives_after'].items()}, lives
     return {'action1': {'output': early},
-            'action2': {'factor': factor.percent, 'steal': steal,
-                        'damage': damage.total, 'lives': dict(lives)}}
+            'action2': {'factor': hit['factor'], 'steal': hit['steal'],
+                        'damage': hit['damage'], 'lives': dict(lives)}}
+
+
+def synthetic_clamp_control():
+    """Synthetic: steal clamped at maximum LIFE, damage untouched."""
+    state = CombatState({1: Fighter(1, 'Cergx', 54, None),
+                         3: Fighter(3, 'Ilon', 49, 50)})
+    hit = apply_factor_hit(state, 3, 1, draw=20, stat6=1, base_stat=15,
+                           rows=[(97, 18), (100, 23), (95, 29)], steal_skill=15)
+    assert hit['damage'] == 17, hit
+    assert hit['steal'] == 3 and hit['gained'] == 1, hit
+    assert (state.fighter(1).life, state.fighter(3).life) == (37, 50), state
+    return hit
 
 
 def main():
@@ -57,6 +74,8 @@ def main():
     print(f"LIVE15_SCENARIO_PASS: early-exit no-damage ok; factor hit "
           f"damage={second['damage']} steal={second['steal']} "
           f"hero=54->{second['lives'][1]} ilon=48->{second['lives'][3]}")
+    synthetic_clamp_control()
+    print('CLAMP_CONTROL_PASS [synthetic]: steal 3 at 49/50 gains 1, damage stays 17')
 
 
 if __name__ == '__main__':

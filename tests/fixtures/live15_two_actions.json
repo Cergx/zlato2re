@@ -5,8 +5,8 @@
     "recovered_unique": "r4=23 and rl=29 are the only values in 0..200 reproducing the observed factor bits 0x41E8761C; the trace holds sign-bit garbage (shrl before F9/F11), the future observer build reads [EBX+0x7c]"
   },
   "fighters": {
-    "1": {"name": "Cergx", "life": 54},
-    "3": {"name": "Ilon", "life": 48}
+    "1": {"name": "Cergx", "life": 54, "max_life": null},
+    "3": {"name": "Ilon", "life": 48, "max_life": null}
   },
   "actions": [
     {
