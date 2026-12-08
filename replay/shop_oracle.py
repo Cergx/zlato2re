@@ -3,8 +3,10 @@
 Joins inv008 lv1-reachable weapon rows (min_level <= 1, Vertas lv1)
 to uid (item_labels) to .itm price (item_stats): 51 rows. The live
 trip confirms panel price == oracle price per item (markup unknown,
-expected 1.0x). Stock presence is RNG (chance 50), so absence proves
-nothing; only shown prices confirm.
+expected 1.0x). Candidate formula inputs (all unconfirmed; no trade
+skill among the 16 SKILL_*): level bands, REPUTATION, fame, luck.
+Stock presence is RNG (chance 50), so absence proves nothing; only
+shown prices confirm.
 """
 from __future__ import annotations
 

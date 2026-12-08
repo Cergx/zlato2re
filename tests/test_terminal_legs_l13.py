@@ -170,21 +170,36 @@ class TerminalLegsTest(unittest.TestCase):
         v = s.select_speaker_tokens([KOTAR])
         self.assertEqual((v['phrase_key'], tuple(v['reply_keys'])),
                          (12803, (12826, 12829)))
+        self.assertIsNone(s.hero_owner)
         v = s.choose(12829)
         self.assertEqual((v['phrase_key'], tuple(v['reply_keys'])),
                          (12991, (12932,)))
         s.choose(12932)
         self.assertEqual(s.committed['L1_Svetlograd_n1_GetWeapon'], 2.0)
+        paper = [(item.item_reference, item.amount) for item in
+                 s.hero_owner.current_owner.items]
+        self.assertIn((971, 1), paper)
         v = s.select_speaker_tokens([D382])
         self.assertEqual((v['phrase_key'], tuple(v['reply_keys'])),
                          (163, (168, 254)))
         v = s.choose(254)
         self.assertEqual(v['phrase_key'], 2059)
         self.assertEqual(s.committed['L1_Svetlograd_n1_GetWeapon'], 3.0)
+        # Authored: the handover emits no removal, so the paper persists
+        # (graph quirk or design; the session stays faithful).
+        kept = [(item.item_reference, item.amount) for item in
+                s.hero_owner.current_owner.items]
+        self.assertIn((971, 1), kept)
         s.dismiss()
         v = s.select_speaker_tokens([ZAV])
         self.assertEqual((v['phrase_key'], tuple(v['reply_keys'])),
                          (2061, (2063, 10800)))
+        before = [(item.item_reference, item.amount) for item in
+                  s.hero_owner.current_owner.items]
+        self.assertNotIn((713, 1), before)
+        self.assertNotIn((919, 50), before)
+        # The grant commits when page 2117 displays (on choose(2068)),
+        # not on the 2075 close: effects ride publication, not close.
         s.choose(10800)
         v = s.choose(2068)
         self.assertEqual((v['phrase_key'], tuple(v['reply_keys'])),
@@ -192,6 +207,10 @@ class TerminalLegsTest(unittest.TestCase):
         v = s.choose(2075)
         self.assertEqual(v['kind'], 'placed_close')
         self.assertEqual(s.committed['L1_Svetlograd_n1_GetWeapon'], 4.0)
+        grant = [(item.item_reference, item.amount) for item in
+                 s.hero_owner.current_owner.items]
+        self.assertIn((713, 1), grant)
+        self.assertIn((919, 50), grant)
         v = s.select_speaker_tokens([D382])
         self.assertEqual((v['phrase_key'], tuple(v['reply_keys'])),
                          (2060, (1590,)))

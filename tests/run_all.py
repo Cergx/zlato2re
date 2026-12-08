@@ -238,6 +238,7 @@ FLOORS = {
     'test_tile_grid.py': 5,
     'test_weapon_ammo.py': 5,
     'test_cast_entrypoints.py': 2,
+    'test_recipes.py': 5,
 }
 
 
