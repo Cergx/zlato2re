@@ -73,6 +73,14 @@ class DiaryBlocksTest(unittest.TestCase):
         self.assertEqual(sizes[22], 141)
         self.assertEqual(sizes[45], 41)
 
+    def test_stage_texts_join_total(self):
+        from replay.diary_blocks import stage_texts
+        from replay.quest_tables import load_quest_tables
+        texts = stage_texts(self.walk, load_quest_tables())
+        self.assertEqual(len(texts), 126)
+        self.assertEqual(texts[81]['tech'], 'L11_rouge_2')
+        self.assertTrue(texts[81]['lit'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -91,3 +91,22 @@ def logical_records(walk: dict) -> list:
         else:
             records.append({'offsets': (block['offset'],), 'size': size})
     return records
+
+
+def stage_texts(walk: dict, quest_tables: dict) -> dict:
+    """stage -> {group, dated, date, tech, lit} for 22-blocks.
+
+    Raises on a stage missing from quest_tables (join must be total).
+    """
+    found = {}
+    for block in walk['blocks']:
+        if block['size'] != 22:
+            continue
+        stage = block['stage']
+        if stage not in quest_tables:
+            raise ValueError('stage %d missing from quest_tables' % stage)
+        entry = quest_tables[stage]
+        found[stage] = {'group': block['group'], 'dated': block['dated'],
+                        'date': block['date'], 'tech': entry['tech'],
+                        'lit': entry['lit']}
+    return found

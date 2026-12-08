@@ -32,7 +32,7 @@
 | Подтверждено | Оракул цен Грына (51 lv1) | replay/shop_oracle.py: inv008 lv1-оружие -> uid -> .itm price (нож 5, стрелы 1, дубина 15/42, лук 255); 5 тестов OK, floor 5. |
 | Подтверждено | Награды XP (334 сайта) | replay/xp_awards.py: AddExp по 555 графам (authored only, без runtime-множителей; 500x55...; d618 40, ghost 500); 4 теста OK, floor 4. |
 | Подтверждено | Граф дневника (182 ребра + текущие) | replay/diary_graph.py: пары + current stages 40 семей (bag 536, tower 3); 9 тестов OK, floor 9. |
-| Подтверждено | Блоки дневника (walk EXACT) | replay/diary_blocks.py: 42 группы + 141 логических 22 (8/14 = сплиты); 7 тестов OK, floor 7. Смысл слов OPEN. |
+| Подтверждено | Блоки дневника (walk EXACT) | replay/diary_blocks.py: 42 группы + 141 логических 22 + тексты стадий 126/126; 8 тестов OK, floor 8. Смысл слов OPEN. |
 | Подтверждено | Двери l1_3/l1_2 + триггеры (5/8) | replay/door_triggers.py: BLK_DOOR x TDSC (sklad 3042,928; kuzna 3123,2158); склад-триггеры пинуют live-таргет; 5 тестов OK, floor 5. Проекция OUT. |
 | Подтверждено | Сетка тайлов MHDR (24B/tile) | replay/tile_grid.py: l1_3 174x174 + l1_2 168x164 EXACT, 4x6B сабтайлы; 5 тестов OK, floor 5. Walk-бит парк (нужен live на .lvl). |
 | К выполнению | Живая: писатель effect-блоков (HWBP) | Брейк на consumer 0x1404BF8C (lookup 0x1402914C; якори пинуются, 2 OK); очередь кончается BSS-виртвызовом. Статика закрыта. |
