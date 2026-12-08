@@ -28,7 +28,7 @@ class DiaryGroupsTest(unittest.TestCase):
     def test_first_header_spot(self):
         self.assertEqual(self.headers[0], {
             'section': 3, 'offered': 6, 'flag': 1, 'ref_id': 216,
-            'date': (1125, 8, 21)})
+            'date': (1125, 8, 21), 'entry': (6, 7, 1)})
 
     def test_offered_edges_or_unreached(self):
         edges = set(diary_edges(self.chunk))
@@ -57,6 +57,12 @@ class DiaryGroupsTest(unittest.TestCase):
         offers = sorted(h['offered'] for h in self.headers)
         for stage in (71, 383, 544):
             self.assertIn(stage, offers)
+
+    def test_entry_echoes_offer(self):
+        for header in self.headers:
+            offer, nxt, _flag = header['entry']
+            self.assertEqual((offer, nxt),
+                             (header['offered'], header['offered'] + 1))
 
 
 if __name__ == '__main__':

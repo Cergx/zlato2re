@@ -1,12 +1,11 @@
 """Diary 45-block group headers, headless port.
 
 Each 45-block heads one quest group: [MARKER, section, offered,
-?, ?, flag, id, Y, M, D, ...stage entries + runtime tail]. The
-offered stage (w2) is the quest OFFER: for 38/41 slot1 headers an
-edge (offered -> min-reached-stage) exists in the diary graph; the
-other 3 (71, 383, 544) were offered but never reached (no
-22-block, no edge). Reached stages live in 22-blocks; the tail
-holds entry copies + runtime pointers (skipped like w6-14).
+?, ?, flag, id, Y, M, D, ...entries, w24-26 echo, tail]. The
+offered stage (w2) is the quest OFFER (38/41 edge to min-reached;
+71/383/544 never reached). w24-26 echo (offered, offered+1, flag).
+The tail holds runtime pointers (skipped like w6-14); w10-14/w23
+are per-group allocator ids (open).
 """
 from __future__ import annotations
 
@@ -28,5 +27,6 @@ def group_headers(walk: dict, chunk: bytes) -> list[dict]:
             'flag': words[a + 5],
             'ref_id': words[a + 6],
             'date': (words[a + 7], words[a + 8], words[a + 9]),
+            'entry': (words[a + 24], words[a + 25], words[a + 26]),
         })
     return headers
