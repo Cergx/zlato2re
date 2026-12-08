@@ -1,0 +1,33 @@
+"""Scenario demo tests."""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools'),
+              str(ROOT / 'tests')):
+    if entry not in sys.path:
+        sys.path.insert(0, entry)
+
+from replay.scenario_demo import play_demo
+
+
+class ScenarioDemoTest(unittest.TestCase):
+    def test_seed1_victory(self):
+        demo = play_demo(seed=1)
+        self.assertEqual(demo['gw'], 4.0)
+        self.assertTrue(demo['bow'])
+        self.assertTrue(demo['arrows'])
+        self.assertTrue(demo['victory'])
+        self.assertEqual(demo['loot_arrows'], 30)
+
+    def test_seed11_defeat_keeps_chain(self):
+        demo = play_demo(seed=11)
+        self.assertEqual(demo['gw'], 4.0)
+        self.assertTrue(demo['bow'])
+        self.assertFalse(demo['victory'])
+        self.assertEqual(demo['loot_arrows'], 0)
+
+
+if __name__ == '__main__':
+    unittest.main()
