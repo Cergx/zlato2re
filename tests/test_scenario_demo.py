@@ -38,6 +38,9 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertEqual(demo['trip']['arrival'],
                          ('L1_2_e_L1_3', (309, 51)))
         self.assertEqual(demo['trip']['gryn'], (238, 266))
+        self.assertEqual(demo['trip_px'],
+                         {'arrival_px': (3708, 459),
+                          'gryn_px': (2856, 2394)})
         self.assertEqual(demo['knife_price'], 5)
 
     def test_rest_and_craft(self):

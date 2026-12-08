@@ -36,8 +36,11 @@ LOOT_ARROWS = 30  # [INFERENCE] victory loot size; native loot unobserved.
 TRIP = {'exit': ('tg_exit_L1_2.scr', (-1, 2933)),
         'arrival': ('L1_2_e_L1_3', (309, 51)),
         'gryn': (238, 266)}
-# Spaces: exit is .lvl TDSC pixels; arrival/gryn are SEF units
-# (SEF<->TDSC unjoined; (309,51) as TDSC-px lands on a roof).
+# Spaces: exit is .lvl TDSC pixels; arrival/gryn are SEF units.
+# TRIP_PX converts the SEF legs via PERSON_UNIT (12, 9), verified
+# live (Kotar sef (284,68) -> px (3408,612) lands on his desk).
+TRIP_PX = {'arrival_px': (309 * 12, 51 * 9),
+           'gryn_px': (238 * 12, 266 * 9)}
 
 
 def _cergx_sheet():
@@ -84,6 +87,7 @@ def play_demo(seed: int = 1) -> dict:
             'level': level,
             'xp_next': xp_next,
             'trip': dict(TRIP),
+            'trip_px': dict(TRIP_PX),
             'knife_price': knife['price'],
             'rested': rested,
             'days': days,
