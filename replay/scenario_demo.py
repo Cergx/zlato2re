@@ -41,6 +41,10 @@ TRIP = {'exit': ('tg_exit_L1_2.scr', (-1, 2933)),
 # live (Kotar sef (284,68) -> px (3408,612) lands on his desk).
 TRIP_PX = {'arrival_px': (309 * 12, 51 * 9),
            'gryn_px': (238 * 12, 266 * 9)}
+# Svetlograd lane waypoints (TDSC-px, live passes 48-49): from the
+# chapel skirt S along x~3000 (clear of the chapel door trigger
+# and the market tents) into the tannery yard NW gap by the forge.
+TRIP_LANE = [(3053, 1564), (3000, 1800), (2950, 2100), (2856, 2394)]
 
 
 def _cergx_sheet():
@@ -88,6 +92,7 @@ def play_demo(seed: int = 1) -> dict:
             'xp_next': xp_next,
             'trip': dict(TRIP),
             'trip_px': dict(TRIP_PX),
+            'trip_lane': list(TRIP_LANE),
             'knife_price': knife['price'],
             'rested': rested,
             'days': days,
