@@ -107,6 +107,34 @@ class YanP386Test(unittest.TestCase):
             nodes, state, person_parameters=params, random_seed=1000)
         self.assertTrue(page['close_requested'])
 
+    def _walk(self, phrase, answer):
+        from replay.cs_dialogue import evaluate_supported_dialogue
+        from replay.cs_reader import read_cs
+        member = ('scripts\\dialogs\\l1_1\\l1_2.p386_snake_thief'
+                  '.d386.age.cs')
+        nodes = read_cs(self.pak_scripts.read(member))['nodes']
+        world = _world()
+        rows = _rows(world)
+        params = hero_parameters(world)
+        params['REPUTATION'] = {n: v for n, v, _f in rows}['slava']
+        params.update(VITALS)
+        state = {n: float(v) for n, v, _f in rows}
+        state.update({'LastPhrase': float(phrase),
+                      'LastAnswer': float(answer)})
+        return evaluate_supported_dialogue(
+            nodes, state, person_parameters=params, random_seed=1000)
+
+    def test_joke_branch_closes(self):
+        page = self._walk(1003, 2131)
+        self.assertEqual(page['phrase_key'], 2132)
+        self.assertEqual(tuple(page['reply_keys']), (808,))
+        page = self._walk(2132, 808)
+        self.assertTrue(page['close_requested'])
+
+    def test_second_farewell_closes(self):
+        page = self._walk(1003, 1252)
+        self.assertTrue(page['close_requested'])
+
 
 if __name__ == '__main__':
     unittest.main()
