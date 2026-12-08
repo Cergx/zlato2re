@@ -16,7 +16,7 @@ from automation.input_gate import ForegroundRefused
 
 class GameCommandTests(TestCase):
     def test_bad_step_refuses_before_input(self):
-        for invalid in ({"action": "click", "x": 1}, {"action": "key", "key": "F5"},
+        for invalid in ({"action": "click", "x": 1}, {"action": "key", "key": "F11"},
                         {"action": "hover", "x": 1, "y": 1, "seconds": float("nan")}):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 command.validated_steps([invalid])
@@ -103,6 +103,10 @@ class GameCommandTests(TestCase):
         self.assertEqual(len(result["steps"]), 1)
         pointer.click_settled.assert_called_once()
         key.assert_not_called()
+    def test_extended_keys_validate(self):
+        for key in ("Left", "Up", "Right", "Down", "F5", "F9"):
+            steps = command.validated_steps([{"action": "key", "key": key}])
+            self.assertEqual(steps[0]["key"], key)
 
 
 if __name__ == '__main__':

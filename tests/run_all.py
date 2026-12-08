@@ -196,7 +196,7 @@ FLOORS = {
     'test_farewell_checkpoint.py': 7,
     'test_farewell_handoff.py': 2,
     'test_farewell_walk_checkpoint.py': 3,
-    'test_game_command.py': 7,
+    'test_game_command.py': 8,
     'test_journey_dialogue_layout.py': 1,
     'test_journey_walk.py': 2,
     'test_menu_layout.py': 6,
