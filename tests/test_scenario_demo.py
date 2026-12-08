@@ -37,5 +37,10 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertEqual(demo['trip']['gryn'], (238, 266))
         self.assertEqual(demo['knife_price'], 5)
 
+    def test_rest_and_craft(self):
+        demo = play_demo(seed=1)
+        self.assertEqual(demo['rested'], (0, 13, True))
+        self.assertEqual(demo['craftable'], 0)
+
 if __name__ == '__main__':
     unittest.main()

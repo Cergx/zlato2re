@@ -20,6 +20,8 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
 
 from replay.chain_runner import play_weapon_chain
 from replay.combat_sim import simulate_battle
+from replay.recipes import load_recipes
+from replay.rest_advance import advance_rest
 from replay.shop_oracle import gryn_lv1_oracle
 
 LOOT_ARROWS = 30  # [INFERENCE] victory loot size; native loot unobserved.
@@ -46,11 +48,17 @@ def play_demo(seed: int = 1) -> dict:
                      if item.item_reference == 919)
     oracle = gryn_lv1_oracle()
     knife = next(row for row in oracle if row['uid'] == 620)
+    rested = advance_rest(21, 5)
+    owned = {ref for ref, _ in items}
+    craftable = sum(1 for recipe in load_recipes().values()
+                    if set(recipe['inputs']) <= owned)
     return {'gw': session.committed['L1_Svetlograd_n1_GetWeapon'],
             'bow': (713, 1) in items,
             'arrows': (919, 50) in items,
             'trip': dict(TRIP),
             'knife_price': knife['price'],
+            'rested': rested,
+            'craftable': craftable,
             'victory': victory,
             'rounds': fight['rounds'],
             'loot_arrows': arrows}

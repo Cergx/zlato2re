@@ -239,7 +239,7 @@ FLOORS = {
     'test_weapon_ammo.py': 5,
     'test_cast_entrypoints.py': 2,
     'test_recipes.py': 5,
-    'test_scenario_demo.py': 3,
+    'test_scenario_demo.py': 4,
 }
 
 
