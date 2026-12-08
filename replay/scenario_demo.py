@@ -33,7 +33,11 @@ TRIP = {'exit': ('tg_exit_L1_2.scr', (-1, 2933)),
 
 def play_demo(seed: int = 1) -> dict:
     """Chain then fight; returns {gw, bow, arrows, victory, rounds}."""
-    session = play_weapon_chain()
+    xp = []
+    session = play_weapon_chain(sink=xp.append)
+    xp_total = sum(cmd.get('amount', 0) for view in xp
+                   for cmd in (view or {}).get('deferred_commands') or ()
+                   if cmd.get('command_id') == 0x04000005)
     owner = session.hero_owner.current_owner
     items = [(item.item_reference, item.amount) for item in owner.items]
     fight = simulate_battle(seed=seed)
@@ -55,6 +59,7 @@ def play_demo(seed: int = 1) -> dict:
     return {'gw': session.committed['L1_Svetlograd_n1_GetWeapon'],
             'bow': (713, 1) in items,
             'arrows': (919, 50) in items,
+            'xp': xp_total,
             'trip': dict(TRIP),
             'knife_price': knife['price'],
             'rested': rested,

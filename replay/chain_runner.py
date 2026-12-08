@@ -60,23 +60,24 @@ def chain_session(target, committed=None, counts=None):
     return session
 
 
-def play_weapon_chain(session=None):
-    """Walk gw0->4 in one session; returns the session (bow+arrows)."""
+def play_weapon_chain(session=None, sink=None):
+    """Walk gw0->4 in one session; returns the session (bow+arrows).
+
+    sink, when given, receives every select/choose result view (the
+    demo uses it to collect deferred RS_AddExp amounts).
+    """
     s = session if session is not None else chain_session((208, 49))
-    s.select_speaker_tokens([D382])
-    s.choose(2036)
-    s.choose(2038)
-    s.choose(2043)
-    s.select_speaker_tokens([D382])
-    s.choose(924)
-    s.select_speaker_tokens([KOTAR])
-    s.choose(12829)
-    s.choose(12932)
-    s.select_speaker_tokens([D382])
-    s.choose(254)
-    s.dismiss()
-    s.select_speaker_tokens([ZAV])
-    s.choose(10800)
-    s.choose(2068)
-    s.choose(2075)
+    steps = (([D382], (2036, 2038, 2043)), ([D382], (924,)),
+             ([KOTAR], (12829, 12932)), ([D382], (254,)),
+             ([ZAV], (10800, 2068, 2075)))
+    for tokens, replies in steps:
+        emit = s.select_speaker_tokens(tokens)
+        if sink is not None:
+            sink(emit)
+        for reply in replies:
+            emit = s.choose(reply)
+            if sink is not None:
+                sink(emit)
+        if tokens == [D382] and replies == (254,):
+            s.dismiss()
     return s
