@@ -36,6 +36,8 @@ LOOT_ARROWS = 30  # [INFERENCE] victory loot size; native loot unobserved.
 TRIP = {'exit': ('tg_exit_L1_2.scr', (-1, 2933)),
         'arrival': ('L1_2_e_L1_3', (309, 51)),
         'gryn': (238, 266)}
+# Spaces: exit is .lvl TDSC pixels; arrival/gryn are SEF units
+# (SEF<->TDSC unjoined; (309,51) as TDSC-px lands on a roof).
 
 
 def _cergx_sheet():
