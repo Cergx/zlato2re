@@ -243,6 +243,7 @@ FLOORS = {
     'test_diary_blocks.py': 10,
     'test_hero_templates.py': 4,
     'test_wear_slots.py': 4,
+    'test_date_epoch.py': 5,
 }
 
 
