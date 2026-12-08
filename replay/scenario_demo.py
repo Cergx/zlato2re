@@ -45,12 +45,13 @@ TRIP_PX = {'arrival_px': (309 * 12, 51 * 9),
 # chapel skirt S along x~3000 (clear of the chapel door trigger
 # and the market tents) into the tannery yard NW gap by the forge.
 TRIP_LANE = [(3053, 1564), (3000, 1800), (2950, 2100), (2856, 2394)]
-# Temple re-walk legs (TDSC-px, live pass 54): Kotar desk through
-# the office door, W along the corridor, arch to the barracks,
-# grand hall, SW to the bridge head and across to the exit.
+# Temple re-walk legs (TDSC-px, live passes 54-58): Kotar desk
+# through the office door, W along the corridor, arch to the
+# barracks, grand hall crossed WESTWARD to the deck head
+# (the mosaic SW is railings), down the deck to the landing.
 TRIP_TEMPLE = [(3408, 612), (3265, 680), (3100, 780), (2900, 850),
-               (2400, 1200), (1800, 1800), (1200, 2300),
-               (600, 2700), (100, 2933)]
+               (2400, 1200), (1900, 1400), (1450, 1750),
+               (1200, 2300), (950, 2650), (700, 2900)]
 
 
 def _cergx_sheet():
