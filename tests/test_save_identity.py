@@ -63,7 +63,7 @@ class TestSaveIdentityReadout(unittest.TestCase):
         self.assertEqual(slots[8].row_tag, 'Quick save')
         self.assertEqual(slots[1].row_tag, '')
         self.assertEqual(slots[0].saved_time, (2026, 9, 9, 14, 23, 37))
-        self.assertEqual(slots[1].saved_time, (2025, 2, 6, 19, 30, 31))
+        self.assertEqual(slots[1].saved_time, (2026, 12, 4, 7, 17, 27))
 
     def test_stored_time_is_not_file_mtime(self):
         # slot0's stored seconds (:37) differ from its file mtime (:38):

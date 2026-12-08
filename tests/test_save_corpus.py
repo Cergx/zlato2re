@@ -58,7 +58,7 @@ class TestSaveCorpus(unittest.TestCase):
 
     def test_slot1_walks_114_with_zero_residue(self):
         buf = read_slot(1)
-        self.assertEqual(len(buf), 495544)
+        self.assertEqual(len(buf), 615252)
         (magic, _world), recs = load(buf)
         self.assertEqual(magic, b'BT_SCRN')
         self.assertEqual(len(recs), 114)

@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
 from unittest import TestCase
 
 from replay.calc_gate import (decide_call, dispatch_branch, observed_branch,
@@ -107,3 +113,8 @@ class PMissEventTests(TestCase):
     def test_live_formula3_early_p_miss(self):
         # Ilon->Zemfira [3,2,256], P 0.64 fail, RET al=1.
         self.assertEqual(p_miss_event(3, 2, 256, 0), [3, 2, 260, 0, 0])
+
+
+if __name__ == '__main__':
+    import unittest
+    unittest.main(verbosity=2)

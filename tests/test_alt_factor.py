@@ -1,4 +1,10 @@
+import sys
+from pathlib import Path
 from unittest import TestCase
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
 
 from replay.alt_factor import (alt_branch_factor, alt_branch_range,
                                alt_crit_defense, alt_full_strike,
@@ -191,3 +197,8 @@ class AltChainTests(TestCase):
                                         life_base=54)
         self.assertEqual((got['share'], got['pool_after'], got['life']),
                          (2, 0, 47))
+
+
+if __name__ == '__main__':
+    import unittest
+    unittest.main(verbosity=2)

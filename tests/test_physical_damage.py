@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
 import struct
 from unittest import TestCase
 
@@ -44,3 +50,8 @@ class PhysicalDamageTests(TestCase):
         self.assertEqual(plain.rounded_base, 10)
         self.assertEqual((f32_bits(boosted.argument), boosted.rounded_base),
                          (0x41380000, 12))
+
+
+if __name__ == '__main__':
+    import unittest
+    unittest.main(verbosity=2)
