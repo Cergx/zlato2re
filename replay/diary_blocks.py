@@ -1,0 +1,51 @@
+"""BT_DIARY block walk (marker-spanned sub-records), headless port.
+
+slot1's diary tiles EXACTLY: a 48-dword head (magic/len/count@3=42 +
+first-entry header) + 197 marker blocks (gap 22 x126 / 45 x41 /
+8 x15 / 14 x15) + a 2-dword end marker [0x14004F33, 0]. Blocks 22/45/14
+carry a date triple; block-8 is dateless. Payload word meanings stay
+open; the walk pins shape, count and exact tiling.
+"""
+from __future__ import annotations
+
+import os
+import struct
+
+from automation.host_paths import resolve_host_path
+
+MARKER = 335564595
+HEAD_DWORDS = 48
+
+
+def diary_chunk(slot: int) -> bytes:
+    """Raw BT_DIARY chunk bytes for a disposable save slot."""
+    base = os.fspath(resolve_host_path('authoritative_zlato2'))
+    payload = open(os.path.join(base, 'Saves', 'slot%d.sav' % slot),
+                   'rb').read()
+    from save_reader import load_world
+    world = load_world(payload)[1]
+    start = world.find(b'BT_DIARY')
+    return world[start:world.find(b'BT_', start + 8)]
+
+
+def walk_blocks(chunk: bytes) -> dict:
+    """head + blocks + end; raises unless the tiling is exact."""
+    count = len(chunk) // 4
+    words = struct.unpack_from('<%di' % count, chunk[:count * 4])
+    if words[0] != 1147098178 or words[1] != 1498562889:
+        raise ValueError('diary magic drift')
+    marks = [i for i in range(count) if words[i] == MARKER]
+    if not marks or marks[0] != HEAD_DWORDS:
+        raise ValueError('first marker at %r, want %d'
+                         % (marks[:1], HEAD_DWORDS))
+    if marks[-1] != count - 2 or words[count - 1] != 0:
+        raise ValueError('end marker drift')
+    blocks = []
+    for a, b in zip(marks, marks[1:] + [count]):
+        size = (2 if b == count else b - a)
+        blocks.append({'offset': a, 'size': size})
+    tiled = HEAD_DWORDS + sum(bl['size'] for bl in blocks)
+    if tiled != count:
+        raise ValueError('tiling drift: %d vs %d' % (tiled, count))
+    return {'head': words[:HEAD_DWORDS], 'count': words[3],
+            'blocks': blocks}

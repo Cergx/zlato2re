@@ -1,0 +1,46 @@
+"""Diary block walk tests."""
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
+    if entry not in sys.path:
+        sys.path.insert(0, entry)
+
+from replay.diary_blocks import MARKER, diary_chunk, walk_blocks
+
+
+class DiaryBlocksTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.walk = walk_blocks(diary_chunk(1))
+
+    def test_count(self):
+        self.assertEqual(self.walk['count'], 42)
+
+    def test_block_shape_census(self):
+        sizes = Counter(bl['size'] for bl in self.walk['blocks'])
+        self.assertEqual(sizes[22], 126)
+        self.assertEqual(sizes[45], 41)
+        self.assertEqual(sizes[8], 15)
+        self.assertEqual(sizes[14], 15)
+        self.assertEqual(sizes[2], 1)
+
+    def test_blocks_start_with_marker(self):
+        chunk = diary_chunk(1)
+        import struct
+        words = struct.unpack('<%di' % (len(chunk) // 4), chunk)
+        for block in self.walk['blocks']:
+            self.assertEqual(words[block['offset']], MARKER)
+
+    def test_slot0_single_entry(self):
+        walk = walk_blocks(diary_chunk(0))
+        self.assertEqual(walk['count'], 1)
+        self.assertEqual(len(walk['blocks']), 1)
+        self.assertEqual(walk['blocks'][0]['size'], 2)
+
+
+if __name__ == '__main__':
+    unittest.main()
