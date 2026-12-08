@@ -72,3 +72,8 @@ class TestNativeDiarySurface(unittest.TestCase):
                 self.assertEqual(quest_named, ['L1_Svetlograd_s1_MainQuest'])
                 for command_id in (0x07000004, 0x07000001):
                     self.assertEqual(world.find(struct.pack('<I', command_id)), -1)
+
+
+if __name__ == '__main__':
+    import unittest
+    unittest.main(verbosity=2)

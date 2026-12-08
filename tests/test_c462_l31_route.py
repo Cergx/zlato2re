@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
 """C462: fresh L3_1 Journey walks the exact edge and installs L3_3 entry."""
 import os
 import time

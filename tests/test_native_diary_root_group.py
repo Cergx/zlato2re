@@ -503,3 +503,8 @@ class TestNativeDiaryRootGroup(unittest.TestCase):
             self.assertEqual(body[8 + STRIDE:8 + STRIDE + 8],
                              base[8 + STRIDE:8 + STRIDE + 8])
             self.assertEqual(body[-4:], base[-4:])
+
+
+if __name__ == '__main__':
+    import unittest
+    unittest.main(verbosity=2)

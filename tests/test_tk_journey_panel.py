@@ -18889,7 +18889,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             self.assertIsNone(l13_direct_warm['plan'])
             self.assertTrue(
                 'no cardinal route' in l13_direct['error']
-                or '65536-anchor limit' in l13_direct['error'],
+                or '400000-anchor limit' in l13_direct['error'],
                 l13_direct['error'])
             l13_choice = getattr(panel, 'journey_exit_choice', None)
             l13_xy = [created[0].walker.x, created[0].walker.y]
@@ -18901,7 +18901,7 @@ class TestJourneyLaunchRefusal(unittest.TestCase):
             if 'no cardinal route' in l13_direct['error']:
                 self.assertIn('no cardinal route', l13_status)
             else:
-                self.assertIn('65536-anchor limit', l13_status)
+                self.assertIn('400000-anchor limit', l13_status)
             self.assertEqual(created[0].level, 'l1_3')
             self.assertEqual([created[0].walker.x, created[0].walker.y],
                              l13_xy)
@@ -25033,7 +25033,7 @@ class TestJourneyExitPlanner(unittest.TestCase):
         with self.assertRaises(PlacedSessionRefused) as caught:
             PlacedTerminalSession._walk_plan_candidates(
                 unbounded, [(0, 65536 * Player.STEP)], 'exit:test')
-        self.assertIn('65536-anchor limit', str(caught.exception))
+        self.assertIn('400000-anchor limit', str(caught.exception))
 
         def failing_blocked(x, y):
             if (x, y) == (Player.STEP, 0):

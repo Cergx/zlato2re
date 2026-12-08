@@ -38,7 +38,7 @@ class TestC415HeldLoadRepair(unittest.TestCase):
         child = run(['--resume-checkpoint', CHECKPOINT, '--walk'], commands)
         self.assertEqual(child.returncode, 0, child.stderr)
         self.assertIn('x=2022 y=1318', child.stdout)
-        self.assertIn('schema28 committed delta mismatch', child.stdout)
+        self.assertIn('schema28 committed state must be the exact closed P333 delta', child.stdout)
         self.assertIn('x=2010 y=1318', child.stdout)
         self.assertIn('Restarted at the declared outside walk start',
                       child.stdout)

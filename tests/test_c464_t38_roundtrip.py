@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
 """C464: fresh L3_1 Journey -> T38 -> P344 -> reverse -> L3_1, one panel."""
 import os
 import time

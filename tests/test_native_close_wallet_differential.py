@@ -60,3 +60,8 @@ class TestNativeCloseWalletDifferential(unittest.TestCase):
             self.assertEqual(item, baseline[3])
             self.assertEqual(world[MAIN_QUEST_ENTRY_OFFSET:MAIN_QUEST_ENTRY_OFFSET + 40],
                              baseline[0][MAIN_QUEST_ENTRY_OFFSET:MAIN_QUEST_ENTRY_OFFSET + 40])
+
+
+if __name__ == '__main__':
+    import unittest
+    unittest.main(verbosity=2)

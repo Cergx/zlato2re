@@ -103,3 +103,8 @@ class TestSaveCaptureSource(unittest.TestCase):
                 thread.join()
             self.assertEqual([slot.number for slot in slots], [0])
             self.assertEqual(slots[0].world_tag, 'BT_SCRN')
+
+
+if __name__ == '__main__':
+    import unittest
+    unittest.main(verbosity=2)
