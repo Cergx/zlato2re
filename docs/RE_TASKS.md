@@ -41,6 +41,7 @@
 | Подтверждено | Путь зельевара P662 (backup) | 10783->10784+TRADE + inv019 identity (118, POT_1_00_1); 3 теста OK, floor 3. |
 | Подтверждено | Таблицы квестов + first-record дневника | replay/quest_tables.py: 555 tech/lit; diary FIRST-RECORD-ONLY + observed (bag@510/raw173, 9 чистых пар quest/quest+1, bag twice = history+current); 8 тестов OK, floor 8. Мульти-проход OPEN. |
 | Подтверждено | Таблица BT_VARS (name->f64 + flags) | replay/bt_vars.py: EXACT оба сейва (945/878); флаги в основном статичны (14 флипов 1->0 пинуются); 5 тестов OK, floor 5. Семантика парк. |
+| Отложено | Триаж 24 FAIL батареи (чужие) | Полная батарея 1520 тестов: 11 stale-fixture (cave-identity/pin), 5 runs-missing (iteration2616), 3 control-plane, 2 Tk-child, 3 placed pre-existing. Своих 0. Парк. |
 | К выполнению | Живая: цены у Грына (l1_3->l1_2 trip) | Западный выход -> прибытие (309,51) -> марш к (238,266) -> 2195/5945/5946/4456 -> TRADE -> цены; оракул нож-620 = 5 монет. БЛОК: оператор за машиной. |
 | К выполнению | Живая: worn tooltip->save join | Тултип носимого + поиск uid в сейве. БЛОК: оператор за машиной. |
 

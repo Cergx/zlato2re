@@ -246,8 +246,13 @@ FLOORS = {
 
 if __name__ == '__main__':
     only = [arg for arg in sys.argv[1:] if not arg.startswith('-')]
+    after = ''
+    for arg in sys.argv[1:]:
+        if arg.startswith('--after='):
+            after = arg.split('=', 1)[1]
     picked = [f for f in FILES
-              if not only or any(part in f for part in only)]
+              if (not only or any(part in f for part in only))
+              and f > after]
     total = 0
     total_skipped = 0
     skipped_files = []
