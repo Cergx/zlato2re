@@ -40,6 +40,8 @@ PAIR_P = {
 MEAN_DAMAGE = {'hero': 20, 'zem': 18, 'ilon': 24}
 # The 3 ARW_ ammo uids (WPN_arrow census); the hero's bow fires these.
 ARROW_UIDS = frozenset({919, 920, 921})
+# The 3 BLT_ ammo uids (WPN_bolt census); Zemfira's crossbow fires these.
+BOLT_UIDS = frozenset({922, 923, 924})
 MAX_LIFE = {'hero': 80, 'zem': 44, 'ilon': 99}
 ORDER = (('hero', 'ilon'), ('zem', 'ilon'), ('ilon', 'hero'), ('ilon', 'zem'))
 
@@ -71,27 +73,31 @@ def _ilon_hero_strike(rng: random.Random) -> tuple[bool, int, bool]:
 
 def simulate_battle(seed: int, max_rounds: int = 60,
                     hero_ammo: tuple[tuple[int, int], ...] = ((919, 50),
-                                                              (920, 50))
+                                                              (920, 50)),
+                    zem_ammo: tuple[tuple[int, int], ...] = ((924, 50),)
                     ) -> dict:
     """Run the scripted battle; returns the full event log + outcome.
 
     Hero fires arrows from explicit (uid, count) stacks in order
-    (slot1: 919x50 + 920x50); at zero the shot is skipped
-    ([INFERENCE] no-ammo behavior; native refusal unobserved).
+    (slot1: 919x50 + 920x50); Zemfira fires bolts (slot1: 924x50).
+    At zero the shot is skipped ([INFERENCE] no-ammo behavior;
+    native refusal unobserved).
     """
     rng = random.Random(seed)
     life = dict(MAX_LIFE)
     alive = dict.fromkeys(life, True)
-    ammo = [[uid, left] for uid, left in hero_ammo]
+    ammo = {'hero': [[uid, left] for uid, left in hero_ammo],
+            'zem': [[uid, left] for uid, left in zem_ammo]}
+    quivers = {'hero': ARROW_UIDS, 'zem': BOLT_UIDS}
     events = []
     outcome = 'undecided'
     for rnd in range(1, max_rounds + 1):
         for src, tgt in ORDER:
             if not alive[src] or not alive[tgt]:
                 continue
-            if src == 'hero':
-                stack = next((entry for entry in ammo
-                              if entry[0] in ARROW_UIDS and entry[1] > 0),
+            if src in quivers:
+                stack = next((entry for entry in ammo[src]
+                              if entry[0] in quivers[src] and entry[1] > 0),
                              None)
                 if stack is None:
                     events.append({'round': rnd, 'src': src, 'tgt': tgt,

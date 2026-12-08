@@ -87,6 +87,26 @@ class CombatSimTest(unittest.TestCase):
                       'tech', '').startswith('ARW_')}
         self.assertEqual(set(ARROW_UIDS), census)
 
+    def test_bolt_uids_match_census(self):
+        from replay.item_labels import load_item_labels
+        from replay.weapon_ammo import load_weapon_templates
+        from replay.combat_sim import BOLT_UIDS
+        labels = load_item_labels()
+        templates = load_weapon_templates()
+        census = {uid for uid, fam in templates.items()
+                  if fam == 'WPN_bolt'
+                  and (labels.get(uid) or {}).get(
+                      'tech', '').startswith('BLT_')}
+        self.assertEqual(set(BOLT_UIDS), census)
+
+    def test_zem_ammo_depletes_and_refuses(self):
+        result = simulate_battle(1, zem_ammo=((924, 1),))
+        zem_shots = [e for e in result['events'] if e.get('src') == 'zem']
+        fired = [e for e in zem_shots if 'refused' not in e]
+        refused = [e for e in zem_shots if e.get('refused') == 'no-ammo']
+        self.assertEqual(len(fired), 1)
+        self.assertGreater(len(refused), 0)
+
 
 if __name__ == '__main__':
     unittest.main()
