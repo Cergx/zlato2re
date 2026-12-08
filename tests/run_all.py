@@ -237,6 +237,7 @@ FLOORS = {
     'test_yan_p386_l12.py': 6,
     'test_gryn_trade_walk.py': 4,
     'test_zhrez_oracle.py': 1,
+    'test_keeper_oracle.py': 1,
     'test_xp_awards.py': 4,
     'test_door_triggers.py': 5,
     'test_tile_grid.py': 5,
