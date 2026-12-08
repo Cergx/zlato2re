@@ -89,5 +89,22 @@ class DiaryBlocksTest(unittest.TestCase):
         self.assertEqual(current[79]['tech'], 'L11_rouge_5')
         self.assertTrue(current[79]['lit'])
 
+    def test_armor_footprint_matches_gw(self):
+        from pathlib import Path
+        from save_reader import load_world
+        from replay.bt_vars import load_vars
+        path = (Path(__file__).resolve().parents[1] / 'runtime'
+                / 'disposable' / 'work' / 'game' / 'Saves' / 'slot1.sav')
+        world = load_world(path.read_bytes())[1]
+        start = world.find(b'BT_VARS')
+        gw = load_vars(world[start:world.find(b'BT_', start + 8)])[
+            'L1_Svetlograd_n1_GetWeapon']
+        self.assertEqual(gw, 4.0)
+        stages = {bl['stage']: bl for bl in self.walk['blocks']
+                  if bl['size'] == 22}
+        self.assertTrue(stages[254]['dated'])
+        self.assertNotIn(253, stages)
+        self.assertNotIn(255, stages)
+
 if __name__ == '__main__':
     unittest.main()
