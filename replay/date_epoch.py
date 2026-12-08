@@ -42,7 +42,11 @@ def _days_from_civil(year: int, month: int, day: int) -> int:
 
 def days_from_beginning(year: int, month: int, day: int,
                         epoch=EPOCH_MAIN) -> int:
-    """Days since `epoch` (native month lengths + year%4 leap)."""
+    """Days since `epoch` (native month lengths + year%4 leap).
+
+    Native (0x14040de8) returns the ABSOLUTE civil count; scripts use
+    differences, so this relative form is equivalent for every gate.
+    """
     return (_days_from_civil(year, month, day)
             - _days_from_civil(*epoch))
 
