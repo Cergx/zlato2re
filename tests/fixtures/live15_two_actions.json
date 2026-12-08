@@ -1,8 +1,9 @@
 {
   "source": "live15 Ilon-on-hero session: first a 0x100 early exit, then a 0x40 hit",
   "provenance": {
-    "observed": "all fields except rows[1][1] and rows[2][1], taken from the live15 trace",
-    "recovered_unique": "r4=23 and rl=29 are the only values in 0..200 reproducing the observed factor bits 0x41E8761C; the trace holds sign-bit garbage (shrl before F9/F11), the future observer build reads [EBX+0x7c]"
+    "observed": "live15 calculator trace and before/after LIFE from the session ledger",
+    "post_session_readback": "A later read of the same disposable PID 20216 verified [row+0x7c] values 18, 23 and 29 at the traced row pointers, and base skill 20 = 15 on the same Ilon actor. These were not all sampled inside call 2.",
+    "crosscheck": "r4=23 and rl=29 also reproduce 0x41E8761C as the unique pair in 0..200. The raw r4/rl fields hold sign bits (shrl before F9/F11); the future observer build reads [EBX+0x7c]."
   },
   "fighters": {
     "1": {"name": "Cergx", "life": 54, "max_life": null},

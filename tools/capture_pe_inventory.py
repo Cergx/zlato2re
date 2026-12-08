@@ -10,11 +10,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from automation.host_paths import assert_writable_target, project_relative, resolve_host_path
+from automation.host_paths import assert_writable_target, project_relative, resolvet
 
 MODULES = {
     "original": resolve_host_path("authoritative_zlato2", must_exist=True),
-    "dxwnd": resolve_host_path("authoritative_zlato22", must_exist=True),
+    "dxwnd": resolve_host_path("authoritative_dxwnd", must_exist=True),
 }
 NAMES = ["GoldenLand.exe", "Client.dll", "Server.dll", "dare.dll", "protect.dll", "version.dll"]
 

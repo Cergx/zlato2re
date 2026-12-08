@@ -72,5 +72,74 @@
   "recorded_at_iteration": 1453,
   "state_lesson_count": 136,
   "state_max_lesson": 136
+ },
+ "crash_recovery": {
+  "event": "host power loss interrupted the first enhanced both-scale run",
+  "state": "Iteration1453 was already finished/committed (0a4a265); no new begin was created",
+  "damage": "runs/iteration1453-c099-tk-viewer/acceptance.py was found as 29226 null bytes; all other checked project files were intact",
+  "recovery": "harness re-authored from the recorded route, then re-run; prior artifacts preserved under runs/iteration1453-c099-tk-viewer/preserved-crash/ (aggregate FAIL from the interrupted walk attempt, checkpoints, pre-walk screenshots)",
+  "report_body": "sha-pinned 1453 report body describes the earlier 13-check route; this evidence addendum records the final 15-check route instead of rewriting it"
+ },
+ "acceptance_final": {
+  "harness": "runs/iteration1453-c099-tk-viewer/acceptance.py (recovered)",
+  "outcome": "PASS",
+  "pins_stable": true,
+  "checks_per_scale": 15,
+  "companion_checks": 4,
+  "scales": {
+   "1": {
+    "size": [
+     1024,
+     768
+    ],
+    "save1": {
+     "bytes": 1208,
+     "sha256": "d2b9928e3703"
+    },
+    "save2": {
+     "bytes": 1252,
+     "sha256": "a0271ca907d3"
+    },
+    "save3_sha256": "a0271ca907d3",
+    "screenshots": 11,
+    "pan_camera": [
+     160,
+     294
+    ],
+    "settled_walk_target": [
+     918,
+     760
+    ]
+   },
+   "2": {
+    "size": [
+     512,
+     384
+    ],
+    "save1": {
+     "bytes": 1208,
+     "sha256": "d2b9928e3703"
+    },
+    "save2": {
+     "bytes": 1252,
+     "sha256": "a0271ca907d3"
+    },
+    "save3_sha256": "a0271ca907d3",
+    "screenshots": 11,
+    "pan_camera": [
+     160,
+     294
+    ],
+    "settled_walk_target": [
+     918,
+     760
+    ]
+   }
+  },
+  "route": "real Tk viewer order(4391->4443->568) -> Save#1 authored_return 1208B -> page 886 -> 6645 -> 900 removal -> 15090 -> 15088 reunion close -> Save#2 1252B (povtor=10.0 + HeroHasParty=2.0, member, code1) -> faulted Load refused (bytes unchanged) -> retried Load applied (classifier 'reunion') -> Save#3 byte-identical -> settled walk to proven cell (76,84) -> pan left (camera 160,294) -> current-camera talk re-enters page 886 -> dismiss -> visible Quit; companion per scale leaves its checkpoint absent",
+  "added_over_recorded_run": [
+   "settled_walk_after_load",
+   "pan_after_load"
+  ]
  }
 }

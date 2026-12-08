@@ -68,12 +68,16 @@ def input_roots_snapshot():
 
 
 def main():
-    (RUN / 'screenshots').mkdir(exist_ok=True)
+    drive_mode = sys.argv[1] if len(sys.argv) > 1 else 'slot1'
+    assert drive_mode in ('slot1', 'newgame'), drive_mode
+    out_dir = RUN if drive_mode == 'slot1' else RUN / drive_mode
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / 'screenshots').mkdir(exist_ok=True)
     manifest = {'schema': 'zlato2re.person-id-capture.v1',
-                'iteration': 1020, 'cycle_id': 'RE-C029',
+                'iteration': 1021, 'cycle_id': 'RE-C029', 'drive_mode': drive_mode,
                 'started_utc': utc(), 'status': 'RUNNING',
                 'errors': [], 'cleanup': {}}
-    mpath = RUN / 'run-manifest.json'
+    mpath = out_dir / 'run-manifest.json'
 
     def save():
         mpath.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding='utf-8')
@@ -153,6 +157,23 @@ def main():
         if not game:
             raise RuntimeError('timed out waiting for the disposable game child')
         game_pid = game['pid']
+        # START THE PROBE FIRST, while the client may still be unmapped: the
+        # probe arms the appearance sites at the client's LOAD_DLL stop, before
+        # the client's entry point runs. That is the only window in which the
+        # client's own STARTUP preload could be observed, and it is the r4
+        # plan's "launch-under-debugger that arms at module-load stops".
+        # Remove any previous result FIRST: a crashed probe must not leave a
+        # stale result file for the status derivation to read as this run's.
+        stale_result = out_dir / 'probe-result.json'
+        if stale_result.exists():
+            stale_result.unlink()
+        probe = subprocess.Popen(
+            [sys.executable, str(PROBE), str(PROBE_SECONDS),
+             '--drive-' + drive_mode, '--pid', str(game_pid),
+             '--out', str(out_dir / 'probe-result.json')],
+            cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        manifest['probe_pid'] = probe.pid
+        save()
         # The client DLL is mapped a little AFTER the game process appears, so
         # the project's own waiting helper is used: it polls for the module,
         # checks the path and the hash against the immutable source baseline,
@@ -187,12 +208,10 @@ def main():
         if not focus(hwnd):
             raise RuntimeError('failed to focus the disposable game window')
         save()
-        probe = subprocess.run(
-            [sys.executable, str(PROBE), str(PROBE_SECONDS), '--drive-slot1',
-             '--out', str(RUN / 'probe-result.json')],
-            cwd=ROOT, capture_output=True, text=True, timeout=PROBE_SECONDS + 120)
+        probe_out, probe_err = probe.communicate(timeout=PROBE_SECONDS + 180)
         manifest['probe'] = {'returncode': probe.returncode,
-                             'stdout': probe.stdout[-4000:], 'stderr': probe.stderr[-4000:]}
+                             'stdout': (probe_out or '')[-4000:],
+                             'stderr': (probe_err or '')[-4000:]}
         save()
     except Exception as exc:
         manifest['errors'].append(repr(exc))
@@ -262,7 +281,7 @@ def main():
         # own error list: a run whose drive failed or whose control did not
         # pass must not read as a completed milestone.
         probe_result = {}
-        probe_path = RUN / 'probe-result.json'
+        probe_path = out_dir / 'probe-result.json'
         if probe_path.exists():
             try:
                 probe_result = json.loads(probe_path.read_text(encoding='utf-8'))

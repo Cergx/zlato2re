@@ -46,7 +46,11 @@ SOURCE_HASHES = {
     # the TALK/F5/SAMPLE1-8 steps to this runner, so the C008-era pin was stale
     # and the guard failed on an unchanged-but-already-committed file. The guard
     # still detects any further change to the file.
-    "tools/_native_menu_input.py": "6634063e4f94bb30ff9073bd6e8d8ed0e25a2af653b37882095055928a816766",
+    # Re-pinned 2026-11-06: BURST@x:y*15 is now the only accepted dialogue-scroll
+    # count (exactly 15 clicks at 3 Hz, one hover, no cursor reset). Prior pins
+    # 6634063e... and e4ac0569... are intentionally superseded. The guard still
+    # fails on any further source change.
+    "tools/_native_menu_input.py": "9ba509fd1ac06606ffde64d21a0499d1328e19f1a13e24b6b8b309e41e7ee8a1",
     # Re-pinned 2026-10-26 to the current user-approved game input runner.
     # Keep exact source-chain validation; this is not live runtime evidence.
     # Re-pinned 2026-10-21 (Iteration1049): the C008 baseline hash was left

@@ -51,7 +51,12 @@ class TestDialogueViewerPages(unittest.TestCase):
 
     def test_native_page_records_match_provenance(self):
         pages = self.pages
-        self.assertEqual([len(page['keys']) for page in pages], [2, 3, 2, 1])
+        self.assertEqual([len(page['keys']) for page in pages], [2, 3, 2, 3])
+        self.assertEqual(pages[3]['keys'], [0x52, 0x31b7, 0x3aad])
+        self.assertEqual(pages[3]['lines'][1:], [
+            'Меня?! Но почему меня?',
+            'Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали.',
+        ])
         self.assertTrue(pages[0]['selection_transition_verified'])
         self.assertTrue(pages[1]['selection_transition_verified'])
         self.assertFalse(pages[3]['selection_transition_verified'])

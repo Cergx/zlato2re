@@ -135,12 +135,15 @@ class NativePointer:
             raise RuntimeError(f"cursor is not still on the owned target {target}: {self.cursor()}")
         return screen
 
-    def click_settled(self, target, *, hold=0.35):
+    def click_settled(self, target, *, hold=0.35, record=None):
         screen = self.at(target)
         if self.user32.GetAsyncKeyState(1) & 0x8000:
             raise RuntimeError("left mouse button was already held")
-        record = {'key': 'CLICK', 'client_point': list(target), 'screen_point': list(screen),
-                  'move_events': 0, 'hold_s': hold, 'count': 1}
+        if record is None:
+            record = {}
+        record.update(key='CLICK', client_point=list(target), screen_point=list(screen),
+                      hold_s=hold, count=1)
+        record.setdefault('move_events', 0)
         hold_input(lambda up: self._send(4 if up else 2),
                    lambda seconds: wait_checked(lambda: self.at(target), seconds), record, hold)
         if self.user32.GetAsyncKeyState(1) & 0x8000:
@@ -156,3 +159,32 @@ class NativePointer:
         move = self.place(target, steps=steps, margin=margin)
         wait_checked(lambda: self.at(target), seconds)
         return {'key': 'HOVER', 'duration_s': seconds} | move
+
+    def drag(self, start, end, *, steps=8, margin=0):
+        move = self.place(start, steps=1, margin=margin)
+        self.check()
+        if self.user32.GetAsyncKeyState(1) & 0x8000:
+            raise RuntimeError("left mouse button was already held")
+        if self._send(2) != 1:
+            raise RuntimeError(f"drag press refused: {start}")
+        try:
+            ox, oy, width, height = self.geometry()
+            if not _inside(end, (margin, margin, width - margin, height - margin)):
+                raise ValueError(f"drag end {end} falls outside the safe area")
+            screen_end = (ox + end[0], oy + end[1])
+            for left in range(steps, 0, -1):
+                actual = self.cursor()
+                if actual == screen_end:
+                    break
+                nxt = tuple(p + round((q - p) / left) for p, q in zip(actual, screen_end))
+                if nxt == actual:
+                    continue
+                self.check()
+                self._move(nxt)
+                wait_checked(self.check, 0.05)
+        finally:
+            if self._send(4) != 1:
+                raise RuntimeError("drag release refused")
+        if self.user32.GetAsyncKeyState(1) & 0x8000:
+            raise RuntimeError("left mouse button release not observed")
+        return {'key': 'DRAG', 'client_start': list(start), 'client_end': list(end)} | move

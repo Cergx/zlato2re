@@ -56,5 +56,23 @@
     "state_lesson_count": 135
   },
   "limits": "Calculated PORT_ONLY behavior only. No native game, native save, AI, actor identity, or whole-graph unreachability claim. The whole autonomous RE project remains incomplete.",
-  "next_step": "The original C075 outcome is achieved; request an early fresh strategist review and apply its verified extend, revise, or close-and-reselect decision without resetting cycle accounting."
+  "cycle_review": {
+    "decision": "close_completed",
+    "review_path": "reviews/review-RE-C075-r3.md",
+    "bridge_receipt": "runs/opencode-migration/20261027T234551Z-0f28bc60.json",
+    "bridge_result": "runs/opencode-migration/20261027T234551Z-0f28bc60-result.md",
+    "transition_receipt": "reviews/transitions/RE-C075-to-RE-C076.json",
+    "transition_verified": true,
+    "acceptance_met": true,
+    "project_complete": false,
+    "counted_starts": 7,
+    "cycle_hard_max": 10,
+    "interval_n": 3,
+    "interval_used": 1,
+    "next_cycle": "RE-C076",
+    "next_iteration": 1310,
+    "reporter_input": "reviews/archive/RE-C075/reporter-inputs.json",
+    "reporting_required_before_successor_start": true
+  },
+  "next_step": "Complete one verified closed-C075 @task result from the archived reporter input and acknowledge it before beginning C076 Iteration1310."
 }

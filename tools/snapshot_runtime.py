@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 from automation.host_paths import assert_writable_target, project_relative, resolve_host_path
 
 ORIGINAL = resolve_host_path("authoritative_zlato2", must_exist=True)
-DXWND = resolve_host_path("authoritative_zlato22", must_exist=True)
+DXWND = resolve_host_path("authoritative_dxwnd", must_exist=True)
 DXWND_RUNTIME = resolve_host_path("authoritative_dxwnd", must_exist=True)
 
 
@@ -40,7 +40,7 @@ payload = {
         "saves": collect(ORIGINAL / "Saves", sorted(p.name for p in (ORIGINAL / "Saves").glob("*"))),
     },
     "dxwnd": {
-        "source_key": "authoritative_zlato22",
+        "source_key": "authoritative_dxwnd",
         "root": project_relative(DXWND),
         "files": collect(DXWND, ["GoldenLand.exe", "Client.dll", "Server.dll", "dare.dll", "protect.dll", "version.dll", "dxwnd.ini"]),
         "saves": collect(DXWND / "Saves", sorted(p.name for p in (DXWND / "Saves").glob("*"))),

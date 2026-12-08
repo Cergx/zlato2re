@@ -1,6 +1,6 @@
 # PAK toolchain
 
-`local/host.json` configures the default source as `authoritative_zlato22/Data`. A positional
+`local/host.json` configures the default source as `authoritative_zlato2/Data`. A positional
 data directory overrides that default; output defaults to `dist/stage`.
 
 ```text

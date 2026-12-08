@@ -27,7 +27,7 @@ Read the authoritative docs; do not trust this summary over them.
 
 ## 3. Operating modes
 
-The **current mode lives in `AUTONOMOUS_RE_STATE.md`** and governs what may be done. It is mutable and changes when the user's availability changes; read it before acting. Two modes exist.
+The **current mode lives in `AUTONOMOUS_RE_STATE.md`**. The standing shared-desktop authorization in `AGENTS.md` applies in both modes. Ordinary desktop activity and elapsed idle time do not gate project work.
 
 ### `USER_AWAY_RUNTIME_ALLOWED`
 
@@ -37,28 +37,26 @@ The user is away. Both static and dynamic reverse engineering are permitted, inc
 - attaching debuggers, arming breakpoints, reading and temporarily writing process memory;
 - bringing GoldenLand to the foreground and sending it keyboard/mouse input;
 - taking screenshots;
-- terminating only processes whose ownership by the current experiment is reliably established;
+- terminating only processes whose ownership by the current experiment is reliably established; the separately authorized normal-exit exception is in §4;
 - running project-local helpers; ordinary UAC elevation for a trusted tool is allowed only when the user explicitly confirms the prompt.
 
 Normal transient Windows/tool side effects attributable to the experiment process tree (TEMP, AppData caches, HKCU, debugger state) are allowed when they are part of a named experiment. Foreground ownership is not a blocker in this mode.
 
 ### `USER_ACTIVE_BACKGROUND_ONLY`
 
-The user is at the computer. The desktop belongs to them. Permitted:
+When the user is at the computer, work may continue. Permitted:
 
 - static analysis, Ghidra/headless work, parsing, tests, code and docs work;
 - evidence analysis, normalization and reconciliation;
-- any experiment that neither launches the game nor touches the user's foreground or input.
+- background runtime work, including observation and disposable launch or cleanup that leaves the user's foreground and input alone;
+- requesting focus for the verified disposable game when the next action needs it, and sending input after verifying the foreground and owning process.
 
 Forbidden in this mode:
 
-- launching GoldenLand or DXWnd;
-- calling `SetForegroundWindow` / `AttachThreadInput` / `focus()` for the game;
-- sending keyboard or mouse input to the game or the desktop;
-- any experiment that can steal foreground, cover windows, move the cursor, or otherwise alter what the user sees;
+- sending input to another window or interfering with the operator's input to the game;
 - terminating unrelated interactive processes.
 
-Switch to background work rather than waiting. If a runtime experiment is the only way forward, record it as pending and pick a background-safe task with real information gain.
+Keep the pending game action when focus briefly changes. Request focus again at short intervals while the action is useful. Recheck the game window and state before retrying an unsent gesture.
 
 ## 4. Safety boundaries
 
@@ -67,6 +65,7 @@ Switch to background work rather than waiting. If a runtime experiment is the on
 - Runtime experiments may mutate only `runtime/disposable/work`; treat `runtime/disposable/base` and all configured input roots as immutable. Never write through or run directly from authoritative or legacy roots.
 - Prefer the disposable runtime (`automation.disposable prepare|reset`) over touching any external copy. `reset` refuses to run while owned processes are alive.
 - Never terminate a process whose image path and ownership are not verified. A stale PID, a re-used PID, or an ambiguous inventory is a hard stop for termination, not a reason to guess.
+- Sole exception for a foreign process: default may request ordinary closure of a verified blocking `GoldenLand.exe` or `dxwnd.exe` for an already authorized unattended session, under the permanent procedure in `AUTONOMOUS_RE_USER_ACTIONS.md`. This is not permission to force termination, close anything else, change protected files or skip live gates.
 - Runtime patching (breakpoints, hooks, memory writes) must be reversible: restore the original bytes and verify the restoration, and record cleanup verification explicitly in the run manifest.
 - Do not bypass UAC, never disable or alter security policy, never create persistence, scheduled tasks, autostart entries, or privilege-bypass services. Ordinary UAC elevation for a trusted tool is allowed only when the user explicitly confirms the prompt.
 - Identify and restore persistent state that affects reproducibility. Where restoration is unsafe or unavailable, record the exact limitation rather than performing speculative cleanup.
@@ -248,7 +247,7 @@ Abandon the risky path and choose a different task when an action would require:
 - an irreversible change to host or user data;
 - a security-boundary bypass or security-policy change;
 - an unauthorized modification of an authoritative runtime or install;
-- terminating a process whose ownership cannot be established.
+- terminating an unverified or foreign process, except for the verified normal-exit procedure in §4.
 
 A single blocked experiment is not a reason to stop the whole session: move to another useful direction and record what blocked the first one.
 

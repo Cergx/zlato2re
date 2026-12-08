@@ -19,7 +19,7 @@
     "metadata": ["csharp/BurutPak.fmt", "csharp/BurutPak.txt"]
   },
   "defaults": {
-    "data_dir": "host_config.authoritative_zlato22/Data",
+    "data_dir": "host_config.authoritative_zlato2/Data",
     "staging_output": "dist/stage",
     "manifest_output": "resources/pak-manifest.json"
   },

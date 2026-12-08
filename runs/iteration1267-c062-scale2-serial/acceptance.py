@@ -232,8 +232,15 @@ def main():
         src_w, src_h = 4176 // SCALE, 3132 // SCALE
         crop_w, crop_h = src_w * 4 // 5, src_h * 4 // 5
         world_x, world_y = target_cell[0] * 12 + 6, target_cell[1] * 9 + 4
-        widget_x = int((world_x - off[0]) * disp_w / crop_w)
-        widget_y = int((world_y - off[1]) * disp_h / crop_h)
+        # Full-res world -> scale-divided crop coords -> device widget coords.
+        crop_x = world_x / SCALE - off[0]
+        crop_y = world_y / SCALE - off[1]
+        widget_x = int(crop_x * disp_w / crop_w)
+        widget_y = int(crop_y * disp_h / crop_h)
+        if not (0 <= widget_x < disp_w and 0 <= widget_y < disp_h):
+            raise AssertionError(
+                'target maps outside the live photo: cell=%r widget=(%d,%d) disp=(%d,%d)' % (
+                    list(target_cell), widget_x, widget_y, disp_w, disp_h))
         import time as _t
         import types as _types
         # Exercise the REAL bound consumer path (on_image_click pipeline with
@@ -293,10 +300,10 @@ def main():
             # Phase 3: refusal outside the domain via the ordinary path.
             # (Walk-back uses the pruned reverse edge and is retired.)
             before = (mover.current_cell, mover.settled)
-            ordinary_click(root, label, (0, 0), mover)
-            assert mover.destination is None, 'outside domain commanded'
+            ordinary_click(root, label, (200, 100), mover)
+            assert mover.destination is None, 'off-domain commanded'
             assert (mover.current_cell, mover.settled) == before
-            run['phases']['refusal'] = {'target': [0, 0], 'ordinary_path': True}
+            run['phases']['refusal'] = {'target': [200, 100], 'ordinary_path': True}
             save()
             shot('refusal-held')
             # Phase 4: visible quit.

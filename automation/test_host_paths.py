@@ -23,7 +23,6 @@ class HostPathTests(unittest.TestCase):
         self.config = {
             "project_root": str(Path(__file__).resolve().parents[1]),
             "authoritative_zlato2": str(self.inputs / "zlato2"),
-            "authoritative_zlato22": str(self.inputs / "zlato22"),
             "authoritative_dxwnd": str(self.inputs / "dxwnd"),
             "legacy_zlato2": str(self.inputs / "legacy"),
             "ghidra_home": str(self.inputs / "ghidra"),
@@ -41,7 +40,9 @@ class HostPathTests(unittest.TestCase):
 
     def test_config_and_environment_path_resolution(self):
         with patch.dict(os.environ, {CONFIG_ENV: str(self.config_path)}):
-            self.assertEqual(resolve_host_path("authoritative_zlato22"), Path(self.config["authoritative_zlato22"]).resolve())
+            self.assertEqual(resolve_host_path("authoritative_zlato2"), Path(self.config["authoritative_zlato2"]).resolve())
+            with self.assertRaisesRegex(HostConfigError, "Unknown host path key"):
+                resolve_host_path("authoritative_zlato22")
             alternate = self.root / "alternate"
             alternate.mkdir()
             with patch.dict(os.environ, {"ZLATO2RE_AUTHORITATIVE_ZLATO2": str(alternate)}):

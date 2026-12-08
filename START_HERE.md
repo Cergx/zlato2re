@@ -1,5 +1,7 @@
 # Start here
 
+For a specific operator request, start with the request and the [current RE board](docs/RE_TASKS.md) if it affects the work. The workflow below describes the whole-game bootstrap. For short game actions, use the `zlato2re-game-command` OMP skill.
+
 When the user says `начинай работу`, reverse-engineer the whole game in bounded, evidence-backed slices. Do not make the door renderer the first or mandatory target.
 
 ## 1. Read the bounded context

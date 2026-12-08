@@ -1,3 +1,565 @@
+# 2026-12-05 — RE-C593 closed partial; RE-C594 paused administrative handoff
+
+C593 r1/G3 consumed one unique start (2684, N1, canonical partial) and
+one resume-only session on GoldenLand 25728 / DXWnd 12148. No launch,
+reload, gesture, key, Space or shot. Already-live combat was admitted
+(hero flags 2114, AP 14, LIFE 80/44/61, bar MAD 6.795). The observer
+refused at INSTALL before READY; only DETACHED and ABORT are retained,
+no ARM. No Ilon response, actual target or same-call target → equipment
+handle → resource string → calculator addend join. Saves/census
+unchanged; no observer remained, no live `terminate()`, and the game
+and DXWnd were left open.
+
+The original clean pre-attach sample was vacuous: 64-bit
+`GetThreadContext` was read as an x86 context. The correct WOW64 readback
+showed DR0 `0x1401BD41` enabled, consistent with C589's forced observer
+exit. C591's 20/20-clean sample and affected C585/C589 DR-clean claims
+are withdrawn; INSTALL/ARM observations stand. The exact graceful
+detach sequence ran on a non-game control before the session; its clean
+DR readback only became valid after the fix, with dirty-while-attached
+and clean-after-detach controls, live test target and zero recorded
+battery failures. The corrected gate refused live debris read-only;
+no game reattach or cleanup. Future native work requires separate
+authorization and verified clean DR state before attach. No new port
+gameplay, port admission, PORT_ONLY acceptance, parity or measured
+speedup. G3/G4 stay partial; RL_24/P55/Diary stay parked; project incomplete.
+
+Prep 766.984 s including the 150 s quiet window; live session 4.889 s;
+iteration closing 249.509 s from session end to the pre-reset canonical
+REPORTS write mtime, excluding review, activation and reporter. Iteration
+tokens unavailable.
+
+Archive the C593 plan and report verbatim; publish one short Russian C593
+result after verified activation. C594 r1/G3 is accounting only: both
+baselines 2684, schema-only N1, zero starts, sessions, carry-over or own
+report. Then remain paused: no retry, relaunch, successor execution or
+`/loop`. `reviews/review-RE-C593.md`;
+`reviews/archive/RE-C593/closure.json`; `reviews/transitions/RE-C593-to-RE-C594.json`.
+
+# 2026-12-05 — RE-C592 superseded unexecuted; RE-C593 bounded continuation
+
+C592 r1/G3 was an accounting-only pause: both baselines 2683,
+schema-only N1, zero starts and sessions, no carry-over, iteration
+range or substantive outcome. The final plan and empty REPORTS were
+archived verbatim. C591's result is already published; no C592 reporter
+or C591 redispatch. This is an administrative transition, not an outcome
+review. `reviews/review-RE-C592.md`; `reviews/transitions/RE-C592-to-RE-C593.json`.
+
+The fresh grant covers C593 r1/G3 only (both baselines 2683, N1,
+hard max10): one later normal begin for 2684 and one resume-only session
+on GoldenLand 25728 / DXWnd 12148, already in combat. No launch, reload,
+initial combat-entry Space, retry or `/loop`. First qualify instance
+STOP, observer-owned DETACHED, exit 0, DR readback and target liveness
+through the actual driver detach on a non-game control. Refuse unknown
+busy DR state before attach; one retaliation observer must reach READY
+before combat input. The two C589 attempts count against five, with at
+most two in-session reentries. Preserve unknown-ammo verdicts without
+resend. Stop input on hostility; record Ilon's actual first response and
+require a same-call equipped-hero target → handle → resource → addend
+join. Confirm detach and leave both processes open, with no save or
+equipment changes. One later outcome review and Russian result with
+phase times, then pause. G3/G4 stay partial; RL_24/P55/Diary stay parked.
+
+# 2026-12-05 — RE-C591 closed partial; RE-C592 paused administrative handoff
+
+C591 r1/G3 consumed one unique start (2683, N1, canonical partial) and
+one resume-only session on GoldenLand 25728 / DXWnd 12148, with zero
+launches or reloads. Managed party, Ilon LIFE 61, hero AP 14 and rendered
+combat bar confirmed already-live combat. The observer refused existing
+breakpoint state before READY; DETACHED and ABORT only, no ARM. Zero
+gestures, keys, Space or shots. No hostility probe, Ilon response or same-call
+target → handle → resource → addend join. Saves/census unchanged; no
+observer remained, and the game and DXWnd were left open.
+
+The recorded battery had zero failures (17 strike branches, 11 resume
+tests, spawn/stop controls, pins `06362ebcb`). Unknown-ammo verdicts,
+no resend and carried-shot entry were qualified offline only. C589's
+forced observer exit was not graceful cleanup. The later read-only
+sample found 20/20 threads clean, with no established clearing mechanism.
+A future separately authorized route should qualify driver-owned
+graceful detach, register readback and clean reattach through the actual
+driver on a non-game control, without clearing unowned breakpoint state.
+No new port gameplay, port admission, PORT_ONLY, parity or measured
+speedup. G3/G4 stay partial; RL_24/P55/Diary stay parked; project incomplete.
+
+Prep 584.104 s including the 150 s quiet window; live session 4.611 s;
+iteration closing 146.734 s to canonical REPORTS write mtime, excluding
+review, activation and reporter. Iteration tokens unavailable.
+Publish exactly one C591 result after verified activation. C592 r1/G3
+is accounting only: both baselines 2683, schema-only N1, zero starts,
+sessions, carry-over or own result. Stay paused: no retry, relaunch,
+successor execution or `/loop`. `reviews/review-RE-C591.md`;
+`evidence/product-iteration-2683.json`;
+`reviews/transitions/RE-C591-to-RE-C592.json`.
+
+# 2026-12-05 — RE-C590 superseded administratively; RE-C591 live-combat continuation
+
+C590 r1/G3 was an accounting-only pause. Both baselines 2682 and
+schema-only N1; zero authorized or counted starts and sessions, no
+carry-over, iteration range, outcome review or own result. Final plan
+and empty REPORTS archived verbatim before reset. C589 has one result,
+no reporting is pending, and no redispatch is authorized.
+
+The fresh grant goes only to C591 r1/G3, both baselines 2682, N1 under
+hard max10: one later normal begin for 2683, one resume-only session on
+GoldenLand 25728 / DXWnd 12148, no launch, reload or opening Space.
+Qualify both unknown-ammo verdict branches offline on the live path,
+then require already-live combat and one fresh observer READY before
+input. The two C589 shots count against the five-attempt ceiling, so
+at most three further attempts and two in-session reentries. Stop
+input on hostility. Seek Ilon's actual first response target and, for the
+hero, one call's target → equipment handle → resource → addend join.
+Leave saves/equipment unchanged and both processes open. One C591
+outcome review and one short Russian result with phase times, then pause
+without retry or `/loop`. No new port acceptance; G3/G4 stay partial;
+RL_24/P55/Diary stay parked. `reviews/review-RE-C590.md`;
+`reviews/transitions/RE-C590-to-RE-C591.json`.
+
+# 2026-12-04 — RE-C589 closed partial; RE-C590 paused administrative handoff
+
+C589 r1/G3 used one unique start (2682, N1, canonical partial) and one
+resume-only session on the C587 GoldenLand 25728 / DXWnd 12148 pair,
+with zero launches. Exact observer spawn passed the non-game control
+and the offline battery recorded zero failures (9 resume, 15 strike
+branches; pins bound at `efbcd19a6`). The managed party and worn
+crossbow were confirmed, the live observer reached READY, and Space
+entered combat (bar 0.578 s). Shot 1 was accepted: AP 38→26, bolts
+50→49, Ilon LIFE 99→77. Shot 2 hit (AP 26→14, LIFE 77→61;
+retained frame shows 48 bolts). The first blocker was the 50/49-only
+classifier at the shot-2 bolt read, before the second verdict.
+
+Trace: 21 ARM, one LOAD_SLOT0, one READY, zero calculator calls.
+No hostility or retaliation observed and no same-call target → handle
+→ resource → addend join. Observer detached, saves/census unchanged,
+game and DXWnd left open. No new port gameplay, admission, PORT_ONLY
+acceptance, parity or measured speedup. G3/G4 stay partial; RL_24/P55/Diary
+stay parked; the project is not complete.
+
+Prep 376.333 s including the 150 s quiet window; live session 95.223 s;
+iteration closing 45.565 s to the canonical REPORTS write mtime,
+excluding review, activation and reporter. Iteration tokens unavailable.
+Publish one short Russian C589 result after verified activation.
+C590 r1/G3 is accounting only: both baselines 2682, schema-only N1,
+zero starts, sessions, carry-over or own result. Stay paused without
+retry, relaunch, successor execution or `/loop`. A future grant does
+not inherit the spent session.
+`reviews/review-RE-C589.md`; `evidence/product-iteration-2682.json`;
+`reviews/transitions/RE-C589-to-RE-C590.json`.
+
+# 2026-12-04 — RE-C588 superseded administratively; RE-C589 resume-only
+
+C588 r1/G3 was an accounting-only pause. Both baselines 2681 and
+schema-only N1; zero authorized or counted starts and sessions, no
+carry-over, iteration range, outcome review or own result. Final plan
+and empty REPORTS archived verbatim before reset. C587 has one result,
+no reporting is pending, and no redispatch is authorized.
+
+The fresh grant goes only to C589 r1/G3, both baselines 2681, N1 under
+hard max10: one later normal begin for 2682, then at most one resume-only
+session on the freshly identified C587 GoldenLand PID 25728 / DXWnd
+PID 12148. No launch, retry, relaunch or `/loop`. Within ten minutes,
+qualify the fixed driver's exact module-level observer attach path on a
+test process (output directory and log, cleared breakpoints, PID alive);
+otherwise refuse game input. A single retaliation observer must reach
+READY before Space. At most five shots/two reentries; stop input on
+hostility, record the first observed actual target, and require a
+same-call target→handle→resource→addend join on the hero for acceptance.
+No save or equipment change; leave game and DXWnd open. One outcome
+review and one short Russian result with prep/session/closing times,
+then pause. This administrative handoff adds no runtime or port result;
+G3/G4 remain partial, RL_24/P55/Diary stay parked.
+`reviews/review-RE-C588.md`; `reviews/transitions/RE-C588-to-RE-C589.json`.
+
+# 2026-12-04 — RE-C587 closed partial; RE-C588 paused administrative handoff
+
+C587 r1/G3 used one unique start (2681, N1, canonical partial). The
+C586 correction preserved that start's time. The sole session resumed
+C585 GoldenLand 25728 / DXWnd 12148 / HWND 2360952 without launching
+or loading again. Peaceful managed party (hero key 1, flags 66, LIFE
+80/44/99; Ilon LIFE 99 from the Server row) and worn crossbow and
+chainmail (slot MAD `[0,0]`) were confirmed, with no equipment change.
+Two panel gestures and three captures; zero keys, Space, combat or
+shots. Saves/census and checked settings unchanged; no observers at
+exit, game/DXWnd left open as ordered.
+
+The turn observer exited before READY: its output directory was missing
+after the C585 command-line refactor dropped the C584 creation step.
+The restored creation step, zero-failure offline battery (8 resume
+checks and 15 strike branches), and rebuilt pins do not establish live
+readiness or retaliation. No return-strike join, port gameplay/admission,
+PORT_ONLY result, parity or measured speedup. In a future authorized
+route, qualify the actual observer-start boundary before spending a
+live session, then bind the actual target to its equipment handle,
+resource string and addend in the same call. G3/G4 remain partial;
+RL_24/P55/Diary stay parked.
+
+Archive final plan and REPORTS verbatim; one C587 Russian result after
+verified activation. C588 r1/G3 is accounting only: both baselines
+2681, schema-only N1, zero starts, sessions, carry-over or own result.
+Pause without retry, relaunch, successor execution or `/loop`.
+`reviews/review-RE-C587.md`; `evidence/product-iteration-2681.json`;
+`reviews/transitions/RE-C587-to-RE-C588.json`.
+
+# 2026-12-04 — RE-C586 superseded administratively; RE-C587 bounded
+
+Default wrote the new authorized start 2681 at
+`2026-12-04T12:13:23.130806+00:00` against the still-active C586 header.
+Process reads and run-copy preparation followed, with no new live
+session, input or capture. The exact C586 plan and REPORTS are archived
+before reset. The correction changes only `cycle_id` on the marker to
+`RE-C587`, to be appended once after activation, without another begin.
+C586: zero attributed starts, no substantive outcome, no reporter.
+C585's acknowledged result remains unchanged.
+
+C587 r1/G3 starts from factual 2680, both baselines 2680, N1 and hard
+max10. One newly authorized session targets the same-call native
+retaliation binding. Reuse the C585 session only on fresh admission;
+leave an unprovable open game untouched, or use one conditional launch
+if absent. No live result, port change or measured speedup from this
+setup. One C587 outcome review and short Russian result, complete
+time/token accounting, then pause. No retry, relaunch or `/loop`.
+`reviews/review-RE-C586.md`; `reviews/transitions/RE-C586-to-RE-C587.json`.
+
+# 2026-12-04 — RE-C585 closed partial; RE-C586 paused administrative handoff
+
+C585 r1/G3 used one start (2680, N1, canonical partial) and one authorized
+launch. Three menu/load clicks and five screenshots confirmed native
+`slot1` load. The driver read Ilon's LIFE from the Client actor instead
+of the Server row, causing `KeyError: 'life'` before Space and before
+the retaliation observer attached. Zero keys, shots or retaliation
+captures; no combat or retaliation join. Saves and checked settings
+unchanged; no HKCU writes recorded. GoldenLand and DXWnd were left open
+as ordered.
+
+The Server-row fix was qualified offline: 15 replay branches, including
+no-cost and second-shot provocation, and zero battery failures. All 47
+rebuilt run-file pins match. The manifest records a `host_paths.py` HEAD
+mismatch with scoped equivalence; no live validation of the fix. No new
+port gameplay, admission, PORT_ONLY behavior, parity or measured speedup.
+G3/G4 stay partial; RL_24/P55/Diary stay parked.
+
+Verbatim final plan and REPORTS preserve the earlier pause metadata and
+the canonical accounting markers. One C585 result; prior acknowledgements
+stand. C586 r1/G3: both baselines 2680, schema-only N1, zero starts, sessions,
+carry-over or own result. No second launch, provocation, retry, `/loop` or
+successor execution.
+`reviews/review-RE-C585.md`; `evidence/product-iteration-2680.json`;
+`reviews/transitions/RE-C585-to-RE-C586.json`.
+
+# 2026-12-04 — RE-C584 closed partial; RE-C585 paused administrative handoff
+
+C584 r1/G3 used one start (2679, N1, canonical partial) and one authorized
+launch. Three menu/load clicks and one Space confirmed native `slot1`
+load, combat entry and the worn frame. The cost observer reached READY;
+the concurrent turn observer refused at `DebugActiveProcess`, exit 1.
+No hero-turn verdict, shot or retaliation join. Eleven screenshots are
+retained, not a retaliation capture. Saves and checked settings unchanged,
+no HKCU writes recorded; the driver left the game open per order.
+
+The run-scoped sequential-observer fix passed the 14-branch replay and
+offline battery with zero failures. Rebuilt run-file pins match; the
+manifest records an `automation/host_paths.py` HEAD mismatch. No live
+handoff proof, new port gameplay, admission, PORT_ONLY behavior, parity
+or measured speedup. G3/G4 stay partial; RL_24/P55/Diary stay parked.
+
+Verbatim final plan and REPORTS preserve the earlier pause metadata and
+the canonical accounting markers. One C584 result; prior acknowledgements
+stand. C585 r1/G3: both baselines 2679, schema-only N1, zero starts,
+sessions, carry-over or own result. No second launch, provocation, retry,
+`/loop` or successor execution.
+`reviews/review-RE-C584.md`; `evidence/product-iteration-2679.json`;
+`reviews/transitions/RE-C584-to-RE-C585.json`.
+
+# 2026-12-04 — RE-C583 completed offline; RE-C584 paused administrative handoff
+
+C583 r1/G3 closed completed at 1/1 (2678) for the recorded offline
+scope: held continuation, focus return within 10 s with a rechecked step
+and fresh shot point, timeout selecting the leave-open/await-operator
+disposition, and verify-only for a sent click. The run-scoped volume
+filter and activity-expected manual waits passed. The pinned battery
+included 13 strike replay branches, zero failures. Repeated focus loss
+inside the click wrapper was not covered; no live guarantee.
+
+Zero launches, sessions, input, captures, game/save/settings/HKCU writes
+or closes. The previously confirmed C582 shot was deliberately not
+repeated. No new gameplay, admission, PORT_ONLY, parity or measured
+optimization. G3/G4 stay partial; RL_24/P55/Diary stay parked.
+
+Verbatim final plan and REPORTS preserve the earlier pause metadata and
+the canonical accounting markers. One C583 result; prior acknowledgements
+stand. C584 r1/G3: both baselines 2678, schema-only N1, no starts, sessions,
+carry-over, own result, retry, relaunch, `/loop` or successor execution.
+`reviews/review-RE-C583.md`; `evidence/product-iteration-2678.json`;
+`reviews/transitions/RE-C583-to-RE-C584.json`.
+
+# 2026-12-04 — RE-C582 closed partial; RE-C583 paused administrative handoff
+
+C582 r1/G3 used one start (2677, canonical completed, N1) and four
+authorized attempt slots (one grant and three ordered relaunches).
+Only the fourth delivered a scene shot. After native `slot1` load
+and combat entry, the first body-hover poll confirmed Ilon. The
+one LMB at the body point joined two Server cost comparisons (12
+vs hero AP 38) to AP 38→26, bolts 50→49 and Ilon LIFE 99→82.
+The operator confirmed the hit. The comparison operands establish
+affordability; the branch destination was not traced. The visible
+aim text reads 16, not the classifier's 11. Foreground loss closed
+observation after the shot; turn passing stays open.
+
+The retained replay covers the automatic body click and moved-target
+refusal, not all required autonomous branches. The live evidence hashes
+match; the two offline ledger pins do not. Accept one native shot and
+close the wider r1 cycle partial. No port change, parity or measured
+speedup. G3/G4 remain partial; RL_24/P55/Diary stay parked.
+
+C583 r1/G3 is administrative only (both baselines 2677, schema-only
+N1, no starts, sessions, carry-over or own result). Archive the C582
+plan and reports verbatim; settle exactly one C582 result and stay
+paused. C581 has no result; preserve prior acknowledgements. No
+retry, relaunch, provocation, `/loop` or successor execution.
+`reviews/review-RE-C582.md`; `evidence/product-iteration-2677.json`;
+`reviews/transitions/RE-C582-to-RE-C583.json`.
+
+# 2026-12-04 — RE-C581 superseded unexecuted; RE-C582 bounded live
+
+C581 r1/G3 remained an administrative pause at both baselines 2676:
+schema-only N1, zero starts, sessions, canonical reports, carry-over
+or own result. Final plan and REPORTS archived verbatim; no iteration
+range. C580’s one complete result remains in place with no reporting
+pending, and neither C580 nor C581 gets a dispatch.
+
+C580 confirmed load, combat entry and a live Ilon body hit under the
+cursor but delivered no scene click: the manual attempt coincided
+with teardown and the away gate refused the ACK wait. C582 r1/G3 uses
+a fresh operator grant: both baselines 2676, schema-only N1 under the
+hard maximum of 10, exactly one authorized start (2677) and at most
+one conditional game session on the same fresh work `slot1`. Keep
+C580’s load/rendered admission, session AP baseline, bounded computed
+dwell, Server cost observer and split save pins. The driver may LMB
+once at the current confirmed body point, or at the anchor if it
+confirmed; refuse without clicking if unconfirmed. Verify the exact
+live-function controls, full offline battery and final pins first.
+No operator input, ACK files, manual hover, point enumeration,
+provocation, extra shot, save change or additional relaunch.
+
+The target is one accepted ordinary shot at Ilon with same-command
+Server cost/branch, numeric AP before/after and one bolt spent;
+otherwise record the first failed condition. One review and one
+result for C582, then pause without `/loop` or successor execution.
+Measure usage from the operator’s relaunch message to result
+acceptance. No new playable or PORT_ONLY behavior, parity or measured
+speedup at handoff; G3/G4 partial, RL_24/P55/Diary parked,
+`project_complete:false`. `reviews/review-RE-C581.md`;
+`reviews/transitions/RE-C581-to-RE-C582.json`.
+
+# 2026-12-04 — RE-C580 closed partial; RE-C581 paused administrative handoff
+
+C580 r1/G3 consumed iteration 2676 (canonical `partial`, N1) and its
+sole launch. Final plan and REPORTS archived verbatim. Native memory
+and rendered playfield confirmed `slot1`; one released Space entered
+combat (AP bar 0.576 s, not hero-turn proof). Stable feet hover was null
+through 1.5 s. One body hover 45 px higher confirmed live Ilon and the
+driver signalled attack allowed. The operator’s manual LMB attempt
+coincided with teardown; the ack wait refused on operator activity.
+Three load-menu clicks, zero delivered scene clicks, no shot or
+Server cost/branch/AP/bolt join. Tooltip 16 vs configured 11 is not a
+Server reading. Saves and checked settings unchanged; scoped HKCU
+restored and no owned game/DXWnd remained.
+
+The recorded offline replay battery and build pins qualify preflight,
+not shot acceptance. No gameplay, PORT_ONLY behavior, parity or measured
+speedup. G3/G4 stay partial; RL_24/P55/Diary stay parked;
+`project_complete:false`. Work/accounting took 643.562 s; closing-to-ready
+is timed separately in the transition receipt.
+
+C581 r1/G3 is accounting only: both baselines 2676, schema-only N1,
+zero starts or sessions, no carry-over or own result. Verify and
+acknowledge one C580 result, then stay paused. C579 had no reporter;
+prior acknowledgements stand. Conditional driver-click permission came
+after teardown. No retry, relaunch, equipment/save changes, provocation,
+`/loop` or successor execution.
+`reviews/review-RE-C580.md`; `evidence/product-iteration-2676.json`;
+`reviews/transitions/RE-C580-to-RE-C581.json`.
+
+# 2026-12-04 — RE-C579 superseded before iteration; RE-C580 bounded live
+
+C579 r1/G3 stayed an accounting-only pause at both baselines 2675,
+schema-only N1. No starts, sessions, reports, carry-over, iteration
+range or own result. Its plan and REPORTS are archived verbatim under
+`reviews/archive/RE-C579/`. C578 has one complete result block and
+no pending reporting. Neither a C579 reporter nor a C578 redispatch.
+
+C580 r1/G3 is separately authorized: both baselines 2675, schema-only
+N1 under hard max 10, only start 2676 and at most one conditional
+disposable session. Reuse the C578 fresh-slot1 load, combat entry and
+cost observer. Require rendered playfield and a fresh same-session
+pre-Space frame without stale terrain matching. Test the current
+Ilon anchor with up to 1.5 s of stable hit sampling, then one
+fresh-frame body hover only after persistent null. Two stable nulls
+permit one manual operator hover without click. Stop on changed
+target/geometry or lost gates. Exact live-function offline controls,
+full C578-derived battery and final build pins precede any launch.
+Signal only one operator LMB after live Ilon confirmation and observer
+READY; join the same-command cost/branch, numeric AP before/after and
+bolt spend or record the first failed condition. No auto-click,
+provocation, extra shot, save change, relaunch or `/loop`. One C580
+review and result, then pause; usage starts at the operator's first
+message and ends at result acceptance.
+
+No new gameplay, PORT_ONLY behavior, parity or measured speedup at
+handoff. G3/G4 stay partial; RL_24/P55/Diary stay parked;
+`project_complete:false`. `reviews/review-RE-C579.md`;
+`reviews/transitions/RE-C579-to-RE-C580.json`.
+
+# 2026-12-04 — RE-C578 closed partial; RE-C579 paused administrative handoff
+
+C578 r1/G3 consumed iteration 2675 (canonical `partial`; N1) and its
+sole launch. Final plan and REPORTS archived verbatim. Live party and
+Ilon data confirmed the fresh load; the session-local AP bar appeared
+0.564 s after one released Space. Flags 2114 do not prove hero turn.
+Aim landed but hit was `0x0` with Ilon stable. No ready signal, scene
+or operator click, shot or same-request cost/branch/AP/bolt result.
+The raw ledger records three load-menu clicks. Save digests, checked
+settings and scoped HKCU matched at exit; no game/DXWnd remained.
+Split pins and admission/shot controls passed offline only. A black
+playfield passed visual exclusion; require non-black content and
+investigate the null hit only under any later separate authorization.
+No gameplay, PORT_ONLY behavior, parity or measured optimization added.
+
+C579 r1/G3, both baselines 2675, schema-only N1: no starts, sessions,
+carry-over or own result. Acknowledge one C578 result; do not dispatch
+for C577 or repeat prior results. Stay paused. G3/G4 stay partial;
+RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C578.md`; `evidence/product-iteration-2675.json`;
+`reviews/transitions/RE-C578-to-RE-C579.json`.
+
+# 2026-12-04 — RE-C577 superseded before iteration; RE-C578 bounded live
+
+C577 r1/G3 stayed an accounting-only pause at both baselines 2674,
+schema-only N1. No starts, game sessions, reports, iteration range,
+carry-over or own result. Its plan and REPORTS are archived verbatim
+under `reviews/archive/RE-C577/`. C576 has one completed result block
+and no pending reporting; neither a C577 reporter nor a C576
+redispatch is required.
+
+Separate C578 r1/G3 grant: both baselines 2674, N1 under hard max 10,
+only start 2675 and at most one conditional disposable session.
+Retain C576 split save pins, cost observer, numeric AP read, bolt/tip
+and operator ACK. Before launch, prove that the changed driver accepts
+a different background with confirmed game state and refuses
+incomplete load or foreign party. Live: prove slot selection and
+menu closure, then managed hero, Ilon, party and non-combat state from
+memory. C576's night-encounter frame is corroborative, not a mandatory
+old-terrain match. Use a fresh pre-Space frame as the same-session
+AP-bar baseline. Keep idle and live input gates. After confirming worn
+crossbow, cleared starting pause and armed capture, permit one operator
+LMB on the ready signal, no auto-click. Join the same ordinary shot to
+Server cost/branch, numeric AP before/after and one bolt spent, or
+record the first failed condition. No retry, relaunch, extra shot, save
+change, `/loop` or successor execution. One C578 review and one
+verified result, then pause; usage starts at the operator's first
+message authorizing C578 and ends at acceptance of its result.
+No new playable/admitted/PORT_ONLY behavior, parity or measured
+optimization from this handoff. G3/G4 stay partial; RL_24/P55/Diary
+stay parked; `project_complete:false`.
+`reviews/review-RE-C577.md`; `reviews/transitions/RE-C577-to-RE-C578.json`.
+
+# 2026-12-04 — RE-C576 closed partial; RE-C577 paused administrative handoff
+
+C576 r1/G3 consumed only 2674 (canonical `partial`; N1). Plan and
+REPORTS are archived verbatim in `reviews/archive/RE-C576/`. The
+initial launch refused at the away-gate, with no input. The separately
+authorized second launch visually loaded the fresh `52ab4d` `slot1`
+at a night-desert random encounter; bow HUD 50 bolts, LIFE 80/80.
+Retained `a52e2e` C530 references did not qualify that presentation:
+MAD 37.976/33.810/35.510 vs maximum 5 at 75 s. Raw log: three menu
+clicks, no keyboard or combat input. Saves, checked settings and
+scoped HKCU matched at teardown. Offline pin/owner and shot/ack controls
+passed; no live memory confirmation, shot admission, cost/AP/branch/bolt
+join, turn marker or new playable/admitted/PORT_ONLY behavior. No
+parity or measured optimization; G3/G4 stay partial, RL_24/P55/Diary
+stay parked and `project_complete:false`.
+`reviews/review-RE-C576.md`; `evidence/product-iteration-2674.json`.
+
+C577 r1/G3 is accounting-only at both baselines 2674, schema-only N1,
+zero starts, sessions, carry-over or own result. Default verifies and
+activates, settles one C576 result, and stays paused. C575 has no
+reporter; prior acknowledgements stand. No preparation, retry, relaunch,
+`/loop` or successor execution. Only a separately authorized turn may
+re-baseline scene/Space references from the fresh save and spend its
+own session. `reviews/transitions/RE-C576-to-RE-C577.json`.
+
+# 2026-12-04 — RE-C575 superseded before iteration; RE-C576 bounded LIVE ordinary-shot capture
+
+C575 r1/G3 stayed an accounting-only pause at both baselines 2673,
+schema-only N1. No starts, game sessions, reports, iteration range,
+carry-over or own result. Its plan and REPORTS are archived verbatim
+under `reviews/archive/RE-C575/`. C574 has one result block; no
+reporter for C575 and no C574 redispatch.
+
+Separate C576 r1/G3 grant: both baselines 2673, N1, only 2674 and at
+most one conditional disposable session. Work SLOT beside the EXE
+and the authoritative original must match the fresh pin; base and
+retained C520 backup must match the old pin. Exercise each save role
+independently through the real driver gate and requalify the build
+before launch. Confirm the slot, hero, Ilon and worn crossbow; enter
+combat once, wait out the starting pause, arm the observer, then
+require live Ilon under cursor before signaling the sole operator
+LMB. No auto-click. Bind accepted shot, Server cost and comparison,
+numeric AP before/after and one bolt, even on a miss. Observe turn
+passing; one extra Space at most if combat continues. Combat end
+leaves the marker open. No provocation, save changes, retry, relaunch,
+successor execution or `/loop`. Close with one review and one
+verified result, then pause. Usage window includes setup and reporting.
+No playable/admitted or PORT_ONLY addition, parity or measured speedup;
+G3/G4 remain partial; RL_24/P55/Diary stay parked.
+`reviews/review-RE-C575.md`; `reviews/transitions/RE-C575-to-RE-C576.json`.
+
+# 2026-12-04 — RE-C574 closed partial; RE-C575 paused administrative handoff
+
+C574 r1/G3 consumed only 2673 (canonical `partial`; N1). Plan and
+REPORTS are archived verbatim in `reviews/archive/RE-C574/`. Observer
+self-hit/re-arm, synthetic AP read and bolt/tip controls passed offline
+in the pinned build. The capture was unexercised: the prelaunch gate
+required base/work/backup to match fresh SLOT, but only work matched.
+Zero launches, sessions, input, captures or save/settings/HKCU writes.
+No in-game ordinary-shot action/cost/AP/Server branch/bolt join or turn
+marker. C530's retained manual shot is not that join. No new playable,
+admitted or PORT_ONLY behavior, parity or measured optimization. G3/G4
+stay partial; RL_24/P55/Diary stay parked; `project_complete:false`.
+`reviews/review-RE-C574.md`; `evidence/product-iteration-2673.json`.
+
+C575 r1/G3 is accounting-only at both baselines 2673, schema-only N1,
+zero starts, sessions, carry-over or own result. Default verifies and
+activates, settles one C574 result, and stays paused. C573 has no
+reporter; prior acknowledgements stand. No preparation, retry, relaunch,
+`/loop` or successor execution. A fresh authorization is required for
+any future pin-gate correction, requalification and session.
+`reviews/transitions/RE-C574-to-RE-C575.json`.
+
+# 2026-12-04 — RE-C573 superseded before iteration; RE-C574 bounded LIVE ordinary-shot observation
+
+C573 r1/G3 was an accounting-only pause at both baselines 2672, schema-only
+N1. Zero starts, sessions, reports, carry-over or iteration range. The
+final plan and REPORTS were archived verbatim in `reviews/archive/RE-C573/`.
+C572's result is acknowledged; no redispatch and no C573 reporter.
+
+Separate C574 r1/G3 LIVE grant: both baselines 2672, N1, only start
+2673 and at most one unattended disposable game session. Prepare the
+same-request capture before launch or retain the exact blocker. The
+only shot is an ordinary hero shot against live-identified Ilon on
+the C570-pinned disposable `slot1.sav` copy: record action, cost,
+numeric actor `+0x1504` before/after, actual Server comparison outcome
+and bolt consumption. No matching live pointer, no click. If only hero
+readiness is unconfirmed, an operator shot may replace the automated
+one with the observer already armed. Observe automatic turn passing
+before the optional single manual Space. If combat ends, retain the
+cost/AP result without claiming turn-marker proof. No retry, relaunch,
+provocation, extra shots, `/loop` or successor execution. One close
+review and one C574 result after the sole start, then pause. This
+transition adds no playable/admitted or PORT_ONLY behavior, parity or
+measured optimization; G3/G4 stay partial and RL_24/P55/Diary parked.
+`reviews/review-RE-C573.md`; `reviews/transitions/RE-C573-to-RE-C574.json`.
+
 # 2026-12-04 — RE-C572 closed partial; RE-C573 paused administrative handoff
 
 C572 r1/G3 consumed only 2672 (canonical `partial`; N1). The final plan

@@ -10,7 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_ENV = "ZLATO2RE_HOST_CONFIG"
 INPUT_KEYS = (
     "authoritative_zlato2",
-    "authoritative_zlato22",
     "authoritative_dxwnd",
     "legacy_zlato2",
 )
@@ -86,7 +85,7 @@ def resolve_host_path(
             "runtime_game_executable": ROOT / "runtime" / "disposable" / "work" / "game" / "GoldenLand.exe",
             "runtime_dxwnd_executable": ROOT / "runtime" / "disposable" / "work" / "dxwnd" / "dxwnd.exe",
             "ghidra_headless": resolve_host_path("ghidra_home") / "support" / "analyzeHeadless.bat",
-            "pak_data_dir": resolve_host_path("authoritative_zlato22") / "Data",
+            "pak_data_dir": resolve_host_path("authoritative_zlato2") / "Data",
         }
         path = _normalize(override) if override is not None else derived[key].resolve(strict=False)
     else:

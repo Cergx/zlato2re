@@ -1,8 +1,7 @@
 {
   "project_root": ".",
-  "authoritative_zlato2": "local/authoritative/zlato2",
-  "authoritative_zlato22": "local/authoritative/zlato22",
-  "authoritative_dxwnd": "local/authoritative/dxwnd",
-  "legacy_zlato2": "local/legacy/zlato2",
+  "authoritative_zlato2": "../zlato2game",
+  "authoritative_dxwnd": "../dxwnd",
+  "legacy_zlato2": "../zlato2legacy",
   "ghidra_home": "C:/Tools/ghidra_PUBLIC"
 }

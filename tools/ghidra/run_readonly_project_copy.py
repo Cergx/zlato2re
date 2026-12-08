@@ -25,18 +25,23 @@ parser.add_argument(
 )
 parser.add_argument(
     "--script-name",
-    choices=("DispatchDump.java", "FuncAt.java", "CoreFieldRefs.java", "VtableSlotDump.java", "ServerCallbackProviderRefs.java", "GlobalDataRefs.java", "MaskSlotCallers.java"),
+    choices=("DispatchDump.java", "FuncAt.java", "CoreFieldRefs.java", "VtableSlotDump.java", "ServerCallbackProviderRefs.java", "GlobalDataRefs.java", "MaskSlotCallers.java", "CallersOf.java", "CreateAndDump.java", "ListingAt.java"),
     default="DispatchDump.java",
 )
 parser.add_argument("--run-id", default="iteration862-tooling-recovery")
 parser.add_argument("--address", default="0x14031B64")
+parser.add_argument("--additional-address", action="append", default=[], help="Run the same script at another VA in the same headless session; repeat up to seven times")
 parser.add_argument("--offline-verify-original-logs", action="store_true")
 parser.add_argument("--finalize-existing", action="store_true")
 args = parser.parse_args()
 if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.run_id):
     raise SystemExit("unsafe run id")
-if not re.fullmatch(r"0x[0-9A-Fa-f]{8,16}", args.address):
-    raise SystemExit("address must be a bounded hexadecimal VA")
+raw_addresses = [args.address, *args.additional_address]
+if len(raw_addresses) > 8 or any(not re.fullmatch(r"0x[0-9A-Fa-f]{8,16}", address) for address in raw_addresses):
+    raise SystemExit("supply at most eight bounded hexadecimal VAs")
+addresses = [f"0x{int(address, 16):08x}" for address in raw_addresses]
+if len(set(addresses)) != len(addresses):
+    raise SystemExit("duplicate VAs are not permitted")
 
 PROJECT_NAME = args.project_name
 PROGRAM_NAME = {
@@ -45,7 +50,7 @@ PROGRAM_NAME = {
     "host_dialogue": "GoldenLand.exe",
     "cli_p": "Client.dll",
 }[PROJECT_NAME]
-QUERY_ADDRESS = args.address
+QUERY_ADDRESS = addresses[0]
 TIMEOUT_SECONDS = 180
 MAX_OUTPUT_BYTES = 2 * 1024 * 1024
 RUN_DIR = ROOT / "runs" / args.run_id
@@ -55,23 +60,28 @@ MANIFEST_PATH = RUN_DIR / "run-manifest.json"
 def positive_control_matches(
     address: str, logs: list[Path], script_name: str = "DispatchDump.java"
 ) -> list[str]:
+    hex_token = f"{int(address, 16):x}"
     if script_name == "FuncAt.java":
-        marker = f"=== query for {address.removeprefix('0x')}"
+        marker = f"=== query for {hex_token}"
     elif script_name == "VtableSlotDump.java":
-        marker = f"### VTABLE QUERY {address.removeprefix('0x')}"
+        marker = f"### VTABLE QUERY {hex_token}"
     elif script_name == "ServerCallbackProviderRefs.java":
-        marker = f"### CALLBACK DATA QUERY {address.removeprefix('0x')}"
+        marker = f"### CALLBACK DATA QUERY {hex_token}"
     elif script_name == "GlobalDataRefs.java":
-        marker = f"### GLOBAL DATA REFS {address.removeprefix('0x').lower()}"
+        marker = f"### GLOBAL DATA REFS {hex_token}"
     elif script_name == "MaskSlotCallers.java":
-        marker = f"### HOST MASK SLOT SCAN {address.removeprefix('0x')}"
+        marker = f"### HOST MASK SLOT SCAN {hex_token}"
+    elif script_name == "CallersOf.java":
+        marker = f"### CALLERS OF {hex_token}"
+    elif script_name == "ListingAt.java":
+        marker = f"target={hex_token}"
     else:
-        marker = f"### FUNCTION {address.removeprefix('0x')}"
-    needle = marker.casefold()
+        marker = f"### FUNCTION {hex_token}"
+    pattern = re.compile(re.escape(marker) + r"(?![0-9A-Fa-f])", re.IGNORECASE)
     return [
         path.name for path in logs
         if path.is_file()
-        and needle in path.read_text(encoding="utf-8", errors="replace").casefold()
+        and pattern.search(path.read_text(encoding="utf-8", errors="replace"))
     ]
 
 
@@ -177,9 +187,33 @@ if args.offline_verify_original_logs:
         RUN_DIR / "query-ghidra.log",
         RUN_DIR / "query-script.log",
     ]
-    matches = positive_control_matches(QUERY_ADDRESS, paths)
-    print(json.dumps({"positive_control_found": bool(matches), "matched_logs": matches}, sort_keys=True))
-    raise SystemExit(0 if matches else 1)
+    manifest_path = RUN_DIR / "run-manifest.json"
+    if not manifest_path.is_file():
+        manifest_path = RUN_DIR / "disposable-run-manifest.json"
+    requested_addresses = addresses
+    request_source = "explicit"
+    cli_addresses_ignored = False
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        saved_script = Path(manifest.get("script", "DispatchDump.java")).name
+        if saved_script != args.script_name:
+            raise SystemExit(f"saved run used {saved_script}; repeat --script-name {saved_script}")
+        saved = manifest.get("query_addresses") or [manifest.get("query_address", QUERY_ADDRESS)]
+        requested_addresses = [f"0x{int(str(address), 16):08x}" for address in saved if address]
+        request_source = "saved"
+        cli_addresses_ignored = addresses != requested_addresses
+    matches_by_address = {
+        address: positive_control_matches(address, paths, args.script_name)
+        for address in requested_addresses
+    }
+    all_positive_controls = all(matches_by_address.values())
+    print(json.dumps({"positive_control_found": all_positive_controls,
+                      "matched_logs": matches_by_address[requested_addresses[0]],
+                      "positive_controls_by_address": matches_by_address,
+                      "request_source": request_source,
+                      "cli_addresses_ignored": cli_addresses_ignored,
+                      "verification_scope": "marker-only"}, sort_keys=True))
+    raise SystemExit(0 if all_positive_controls else 1)
 
 if args.finalize_existing:
     copy_root = RUN_DIR / f"disposable-{PROJECT_NAME}-project"
@@ -191,6 +225,7 @@ if args.finalize_existing:
     logs = [Path(path) for path in manifest["logs"]]
     console, stderr, ghidra_log, script_log = logs
     address = str(manifest.get("query_address", manifest.get("positive_control_address", QUERY_ADDRESS)))
+    requested_addresses = manifest.get("query_addresses", [address])
     before = manifest.get(
         "disposable_project_per_file_sha256_before_query",
         manifest.get("disposable_project_per_file_sha256_before", {}),
@@ -199,7 +234,12 @@ if args.finalize_existing:
     content_unchanged = bool(before) and before == after
     logs_stable = stable_logs(logs)
     script_name = Path(manifest.get("script", "DispatchDump.java")).name
-    matches = positive_control_matches(address, [console, ghidra_log, script_log], script_name)
+    matches_by_address = {
+        target: positive_control_matches(target, [console, ghidra_log, script_log], script_name)
+        for target in requested_addresses
+    }
+    matches = matches_by_address[address]
+    all_positive_controls = all(matches_by_address.values())
     console_text = console.read_text(encoding="utf-8", errors="replace").casefold()
     read_only_log = f"processing read-only project file: /{PROGRAM_NAME}".casefold() in console_text
     copy_locks = [copy_root / f"{PROJECT_NAME}.lock", *copy_rep.rglob("*.lock")]
@@ -211,7 +251,7 @@ if args.finalize_existing:
     output_bytes = sum(path.stat().st_size for path in logs if path.exists())
     return_code = manifest.get("headless_return_code")
     runner_verified = (
-        return_code == 0 and logs_stable and bool(matches) and read_only_log
+        return_code == 0 and logs_stable and all_positive_controls and read_only_log
         and content_unchanged and cleanup_verified
     )
     manifest.update({
@@ -219,7 +259,8 @@ if args.finalize_existing:
         "read_only_processing_log": read_only_log,
         "logs_stable": logs_stable,
         "output_bytes": output_bytes,
-        "positive_control_found": bool(matches),
+        "positive_control_found": all_positive_controls,
+        "positive_controls_by_address": matches_by_address,
         "positive_control_observed_in": matches,
         "disposable_project_per_file_sha256_after_query": after,
         "disposable_project_content_unchanged": content_unchanged,
@@ -233,7 +274,7 @@ if args.finalize_existing:
     store_manifest(manifest_path, manifest)
     print(json.dumps({
         "runner_verification_success": runner_verified,
-        "positive_control_found": bool(matches),
+        "positive_control_found": all_positive_controls,
         "content_unchanged": content_unchanged,
         "cleanup_verified": cleanup_verified,
         "headless_return_code": return_code,
@@ -281,7 +322,7 @@ argv = [
     str(headless), str(copy_root), PROJECT_NAME,
     "-process", PROGRAM_NAME, "-readOnly", "-noanalysis",
     "-scriptPath", str(script_dir),
-    "-postScript", script_name, QUERY_ADDRESS,
+    *[part for address in addresses for part in ("-postScript", script_name, address)],
     "-scriptlog", str(script_log), "-log", str(ghidra_log),
 ]
 for argument in argv:
@@ -304,6 +345,7 @@ manifest: dict[str, Any] = {
     "script": str(script_file),
     "script_name": script_name,
     "query_address": QUERY_ADDRESS,
+    "query_addresses": addresses,
     "argv": argv,
     "shell": False,
     "project_read_only": True,
@@ -369,21 +411,25 @@ store_manifest(manifest_path, manifest)
 # erase the exit code, log paths, or whether the requested function was observed.
 logs_stable = stable_logs(logs)
 output_bytes = sum(path.stat().st_size for path in logs if path.exists())
-positive_matches = positive_control_matches(
-    QUERY_ADDRESS, [console, ghidra_log, script_log], script_name
-)
+matches_by_address = {
+    address: positive_control_matches(address, [console, ghidra_log, script_log], script_name)
+    for address in addresses
+}
+positive_matches = matches_by_address[QUERY_ADDRESS]
+all_positive_controls = all(matches_by_address.values())
 console_text = console.read_text(encoding="utf-8", errors="replace").casefold()
 read_only_log = f"processing read-only project file: /{PROGRAM_NAME}".casefold() in console_text
 query_verified = (
     status == "completed" and return_code == 0 and logs_stable
-    and bool(positive_matches) and read_only_log
+    and all_positive_controls and read_only_log
 )
 manifest.update({
     "query_verifier_success": query_verified,
     "query_verifier_result": {
         "headless_return_code_zero": return_code == 0,
         "logs_stable": logs_stable,
-        "positive_control_found": bool(positive_matches),
+        "positive_control_found": all_positive_controls,
+        "positive_controls_by_address": matches_by_address,
         "positive_control_observed_in": positive_matches,
         "read_only_processing_log": read_only_log,
     },
@@ -403,8 +449,10 @@ cleanup_verified = not process_rows_after_cleanup and not any(path.exists() for 
 if query_verified and content_unchanged and cleanup_verified:
     status = "passed"
     reason = "read-only query marker found; disposable project per-file hashes unchanged"
-elif not reason:
-    reason = "query, project content, or owned-process cleanup verification failed"
+else:
+    status = "failed"
+    if not reason:
+        reason = "query, project content, or owned-process cleanup verification failed"
 manifest.update({
     "status": status,
     "headless_return_code": return_code,
@@ -412,7 +460,8 @@ manifest.update({
     "elapsed_seconds": round(time.monotonic() - started, 3),
     "output_bytes": output_bytes,
     "logs_stable": logs_stable,
-    "positive_control_found": bool(positive_matches),
+    "positive_control_found": all_positive_controls,
+    "positive_controls_by_address": matches_by_address,
     "positive_control_observed_in": positive_matches,
     "disposable_project_per_file_sha256_after_query": hashes_after,
     "disposable_project_content_unchanged": content_unchanged,
@@ -428,7 +477,7 @@ print(json.dumps({
     "status": status,
     "headless_return_code": return_code,
     "query_verifier_success": query_verified,
-    "positive_control_found": bool(positive_matches),
+    "positive_control_found": all_positive_controls,
     "content_unchanged": content_unchanged,
     "cleanup_verified": cleanup_verified,
     "output_bytes": output_bytes,

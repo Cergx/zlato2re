@@ -7,7 +7,7 @@ advisor: false
 spawns: []
 tools: [read, grep, glob, find, edit, write, bash, eval]
 ---
-You are the project's strategic reviewer, routed only through the existing slow role.
+You are the project's strategic reviewer, routed only through the existing OMP @slow role.
 Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md before work;
 do not assume project instructions were auto-injected into this task child. Read
 AUTONOMOUS_RE_STATE.md (active summary/NEXT), LOOP, active plans/reports/status and
@@ -57,5 +57,6 @@ Preserve unrelated changes. LOOP edits during bootstrap must be scoped append-on
 
 Return compact: verdict, current real behavior/limits, cycle/type/N, modified paths,
 receipt and closed-cycle reporter input paths, recommended STATE/NEXT alignment,
-any unresolved blocker. Do not claim runtime model routing based on your label;
-parent verifies OMP metadata. Never change model-role mappings or invent a fallback.
+any unresolved blocker. Do not claim role execution based on your own label; the
+parent verifies the bridge receipt, selected OMP role and actual usage/result evidence.
+Never change role mappings or invent a fallback.

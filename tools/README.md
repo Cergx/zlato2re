@@ -18,6 +18,27 @@ verify both before acknowledgement. A recorded
 protocol-authorized recovery resolves that failure; a well-formed block alone
 cannot clear it.
 
+## Disposable native UI input
+
+`tools/_native_menu_input.py` starts from the main-menu visual gate. Use
+`CLICK@x:y` for the verified move-and-hold mouse click, and
+`CLICK@x:y*count` to repeat an advance click before one capture. `1`–`9` and
+`SCAN:1` inject virtual-key or scan-code events; neither produced an observable
+dialogue transition in the 2026-10-26 native smoke runs, so do not rely on
+keyboard reply selection until a game-side transition is verified. The default
+settle is one second after each action; use `--settle-seconds 0` for an
+immediate screenshot after the action.
+
+The `DRAG@x:y` spelling remains accepted for older recorded sequences; it does
+not drag an item.
+
+`BURST@x:y*15` is the one-hover dialogue-scroll primitive: it points once at
+the explicit target, then sends 15 left down/up pairs at 3 Hz (about 5 s) without
+returning the cursor to the origin. It is the mandatory dialogue-scroll form, not a reply selector: a burst can
+cross reply rows and must be followed by a fresh page/state check. Exactly 15
+clicks at 3 Hz are accepted; any other count or rate is refused.
+
+
 ## Bounded external-reference intake
 
 `reference/external/gltools` is immutable, untrusted CTPAX-X material. Never run
@@ -39,6 +60,71 @@ PAK payloads before comparing them; `.tmp/patched` is only a selection index.
 It reports both palette-convention and opaque-TGA-export RGBA metrics, first
 prefill divergence, and a mutation-proved unmatched-low-fill control. It does
 not change the current decoder. Curated results: `evidence/ctpax-csx-intake-20261007.json`.
+
+## Limited-use item-move and native-capture differential
+
+`tools/item_move_audit.py` has **limited optional operational use**, not general
+adoption. The 2026-11-06 calibration completed useful differential runs but did
+not perform the designed matched A/B comparison; setup cost dominated and no
+general speedup is established. Use it only for placed item-command triage or
+the three retained Kotar capture stages (`early_reply_0x3AAD`,
+`stage2_reply_0x31B4`, `terminal_reply_0x3583`). It is not a check for the
+repeat reply `0x321A`, uncaptured behavior or general inventory parity, and a
+PASS is not acceptance or native causality. Trigger: only when the question is
+one of those three stages or placed item-command triage; otherwise use the
+existing Ghidra/static/native path.
+
+It is limited to placed replies that carry item commands, or an already captured
+Kotar route stage whose Hero owner rows resolve. It never launches the game or
+mutates game state.
+
+```console
+python tools/item_move_audit.py list
+python tools/item_move_audit.py placed --level l10_1 --x 210 --y 125 --reply 7629
+python tools/item_move_audit.py capture-check --capture PATH --stage terminal_reply_0x3583
+```
+
+`list` enumerates the packaged placed item-command surface (9 rows in the
+current corpus; the counts are context-bound, not a reachability census).
+`placed` decodes the selected reply's raw tag-48 node, resolves the technical
+name/template, applies the supported owner move and refuses on mismatch.
+`capture-check` requires the capture identity and foreground gates, resolved
+current/equipment role bindings, stable rows, and current-owner parsed ==
+native `raw_0xc0` == snapshot `raw_0xC0` agreement. Equipment rows are only
+resolution/role-checked, not raw-verified. It checks the five sample
+edges, runs the ordinary `python -B -m replay.kotar_terminal` child with UTF-8
+I/O and `inspect` before and after, and compares the printed owner rows.
+Injections (`--inject omit|duplicate|amount|reference|role|snapshot|consumer`)
+must exit 1; missing files, unknown stages or empty row sets exit 2. It prints
+one bounded JSON summary (under 4 KB for these captures), not the raw 700 KB
+capture.
+
+Limits: one observer supplies the capture; the tool does not establish handler
+execution count, which duplicate branch executed, native causality or
+persistence. Equipment parity in the port remains unavailable. An absent or
+ambiguous capture is unresolved, never a pass.
+
+## Reusable native state gates
+
+`automation/native_state_gates.py` contains the page/text diff, dynamic dark
+reply point, context generation/caller, unique Client/Server target join, and
+raw/parsed owner-multiset gates. `automation/native_kotar_acceptance.py` decides
+the input gates and `H1_NO_ITEM_DELTA`/`H2_ITEM_DELTA`/`REFUSED` result.
+`tools/native_kotar_route.py` is the maintained runner; event evidence belongs
+under `runs/` and is never the code location. See
+`docs/NATIVE_KOTAR_STATE_ROUTE.md` for references, invocation and limits.
+
+Trigger: a hypothesis requires original Kotar runtime evidence and a supported
+route exists; run the automated acquisition path and retain its fixture before
+claiming parity. Two fresh initial runs passed; one repeat reply produced no
+item delta (H1). This is not universal dialogue automation, does not prove
+executed reply ids, `Kotar_povtor`, native causality or general nonduplication,
+and must not be extended to another repeat `0x321A` without a new question.
+
+```console
+python tools/native_kotar_route.py --validate-only
+python tools/native_kotar_route.py --execute --output runs/native-kotar-route-<fresh-id>
+```
 
 ## Real scenario checkpoint oracle
 

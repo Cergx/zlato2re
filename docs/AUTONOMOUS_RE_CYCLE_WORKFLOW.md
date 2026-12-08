@@ -1,11 +1,11 @@
 # Persistent autonomous RE cycle workflow
 
 Lifecycle dispatch is instruction-driven at each RE iteration boundary, not an RE
-scheduler, filesystem ACL or automatic model switch. Two existing native
-continuation mechanisms are peers: OMP's interactive `/loop` and isolated
-OpenCode's native `/ralph-loop`. The environment receiving the explicit continue
-instruction selects the single primary for that authorized run; neither choice
-changes STATE, plans, accounting, review/reporting, STOP or specialist routing.
+scheduler, filesystem ACL or automatic model switch. OMP's existing interactive
+`/loop` is the sole supported continuation driver. Standalone OpenCode/OmO
+continuation support is suspended; retained installation/profile data is recovery
+material, not another primary. This policy does not change STATE, plans,
+accounting, review/reporting, STOP or specialist routing.
 Each durable iteration remains one meaningful milestone with separate begin/finish,
 verification, cleanup, commit and report. Setup/reviews/reporting are not RE starts.
 STATE is factual authority and contains the only Current NEXT; plans define outcomes.
@@ -25,61 +25,80 @@ to default rather than editing STATE. Ownership is a workflow rule, not technica
 filesystem enforcement. Do not change user model-role mappings. Missing/mismatched
 routing must remain pending, never silently fall back to default.
 
-## Native primary selection and handoff
+## OMP primary ownership
 
-The explicit continue instruction received in OMP or OpenCode selects that
-environment as the single primary under standing authorization. No renewed RE
-permission is required. The selected primary must read the shared owner record
-(`runs/opencode-control/owner.json`), identify its native session and, when all
-gates pass, record the selected environment, native session ID, active status,
-available process identity and session-evidence path before work. The legacy path
-name does not make this OpenCode-only. After verified native stop/exit, process
-identity, request/child inactivity and accounting checks, record the evidence and
-mark the old owner `released`. A legacy `idle` value, missing session ID or stale
-PID alone does not prove release. This record is instruction-driven coordination,
-not a filesystem lock.
+The explicit OMP continue instruction authorizes one primary under standing
+authorization. No renewed RE permission is required. The OMP primary must read
+the owner record (`runs/opencode-control/owner.json`), identify its native session
+and, when all gates pass, record OMP, native session ID, active status, available
+process identity and session-evidence path before work. Keep the historical
+STOP/owner paths unchanged; their names do not authorize another driver. After verified
+native stop/exit, or after the bounded crash-exit recovery below, record current
+inactivity evidence and mark the old owner `released`. A released record does not
+claim that a historical native cancellation occurred. A legacy `idle` value,
+missing session ID or stale PID alone is insufficient. This record is
+instruction-driven coordination, not a filesystem lock.
 
-Before any new primary or cross-environment handoff:
+Before any new OMP primary claims ownership:
 
-1. Check `runs/opencode-control/STOP`; it blocks both drivers. A soft pause also
-   stops both and never triggers an automatic switch. Only the operator may clear
-   STOP; an explicit continue instruction does not remove it.
+1. Check `runs/opencode-control/STOP`; it blocks continuation. A soft pause also
+   stops continuation. Only the operator may clear STOP; an explicit continue
+   instruction does not remove it.
 2. Verify the previous primary's native loop state, current request, child tasks,
-   specialist tasks and owner/session/process identity. Confirm session-specific
-   stop/exit evidence and current `re_workflow.py status`. Process presence or
-   absence, a stale PID or an `idle` field alone is not proof.
+   specialist tasks and owner/session/process identity. For normal owner release,
+   confirm session-specific stop/exit evidence. If emergency/crash exit left no
+   receipt, use the bounded recovery procedure below; process absence alone is not
+   proof.
 3. OMP `/loop` state is session-local. `Esc` may abort its current turn while the
-   loop remains enabled; toggle `/loop` off and verify its state. In the selected
-   OpenCode 1.19.3/OmO 4.14.1 profile use `/cancel-ralph` and verify Ralph state
-   is cleared. In either environment, confirm no request or child remains active.
-4. A stale owner record must not block forever: reconcile it only after the
-   session-specific native stop/exit, owner/process identity and child-task facts
-   prove inactivity; record that evidence and release the old owner before claim.
-   A live or ambiguous owner blocks a second primary.
+   loop remains enabled; toggle `/loop` off and verify its state. Confirm no
+   request or child remains active before releasing ownership.
+4. A stale owner record must not block forever. For normal owner release, require
+   verified native stop/exit. For a crash with no receipt, reconcile only under
+   the bounded recovery procedure below. A live or ambiguous owner blocks a
+   second primary.
 5. If status reports an unfinished iteration, resume its existing begin and
    retained artifacts; do not create another begin or advance to a new ID. Pending
    review, accounting, transition or required closed-cycle reporting blocks work
-   in both environments until resolved.
+   until resolved.
 
-Transfer does not consume an RE start, change cycle/reporting state, or alter
-model/role routing. If checks pass, the explicitly selected environment may take
-over without another user question. Do not add a loop, scheduler, watcher or
-adapter.
+Ownership recovery does not consume an RE start, change cycle/reporting state, or
+alter model/role routing. If checks pass, the explicitly authorized OMP primary
+may claim ownership without another user question. A live or ambiguous previous
+primary blocks a new one; never run concurrent primaries. Do not add a loop,
+scheduler, watcher or adapter.
 
-| Handoff case | Required result |
-|---|---|
-| OMP `/loop` active, request active, or children active; target OpenCode | Stop/settle OMP natively and verify before OpenCode; otherwise block |
-| OpenCode `/ralph-loop` active, request active, or children active; target OMP | Cancel/settle OpenCode natively and verify before OMP; otherwise block |
-| Either direction, old owner record stale but native/session/process/child evidence proves inactivity | Reconcile and release that record, then transfer |
-| Either direction, owner live or evidence ambiguous | Block the second primary |
-| Either direction, one iteration has a durable begin but no finish | Transfer ownership only after old primary is inactive; recover that same ID/artifacts, never begin another |
-| Either direction, STOP, pending review/accounting, or required reporting | Keep both drivers stopped until the shared gate is resolved; never auto-switch |
+### Emergency/crash exit without native cancellation receipt
+
+Missing historical cancellation is a history gap, not by itself evidence of a
+currently executing primary. Normal owner release still requires native
+stop verification. After an emergency/crash exit, default may release the
+stale owner only when the exact owner is bound to its session/invocation and
+process identity; native session/events and the last known loop/turn are inspected
+with unknown history stated; a current inventory accounts for all possible
+executors, requests, server processes, children and specialist tasks; no live or
+unmapped execution channel can continue; and fresh STOP, pause, STATE, plan and
+workflow/accounting gates pass.
+
+Record timestamped sources, observed current inactivity, the missing cancellation
+receipt and the basis for concluding current non-executability. Never label the
+old loop `cancelled`, invent a receipt, kill an unverified process, or resume the
+old session as part of recovery. Preserve an unfinished begin and artifacts. An
+incomplete inventory, uncertain identity, surviving/unmapped executor or active
+request/child keeps ownership blocked and requires that exact uncertainty to be
+resolved. Recheck before claim if evidence aged or state changed.
+
+This release records operational state only: it does not prove when or how the
+old process exited, change accounting, select a new primary, or start RE.
 
 ---
+
 ## Before substantive work
 
-1. Read LOOP, factual STATE/compact handoff, active TASK_PLAN, REPORTS and
+1. Read LOOP, factual STATE/compact handoff, `AUTONOMOUS_RE_GLOBAL_PLAN.md`
+   (compact current strategy/milestones), active TASK_PLAN, REPORTS and
    `reviews/workflow-status.json`; run `python tools/re_workflow.py status`.
+   Read `docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md` only when historical cycle
+   context or recovery requires it; history is not a mandatory entry read.
 2. Resolve unfinished reports from STATE and selected evidence. Never call failed,
    research-only or interrupted substantive work mere preparation. The budget uses
    unique started iteration IDs, including unfinished ones. A STATE high-water
@@ -115,10 +134,23 @@ adapter.
    consumer verification. Checkpoints are not one-query tasks. Standalone fixtures
    are intermediate unless explicitly independently useful. Never manufacture N steps.
 
+## Original-runtime evidence trigger
+
+When a hypothesis requires original runtime evidence and a supported automated
+route exists, use that acquisition path and retain its fixture before claiming
+native/port parity. A static or port result alone is not parity. If no supported
+route exists, record the behavior as unobserved rather than inventing a scenario.
+The Kotar route is one supported method, not universal dialogue automation.
+
 ## Iteration close
 
 Verify the changed surface, preserve evidence, clean verified owned runtime and
-instrumentation, and update factual STATE/NEXT. Append exactly one compact report:
+instrumentation, and update factual STATE/NEXT. For any full game copy created for
+the check, list it first with `automation.disposable.prune_reproducible_game_files`
+(dry run), then pass explicit `accounted` entries with `finished: True` for that
+check and only then apply; unaccounted or active copies stay. Keep reports, logs,
+screenshots, manifests, saves, unique fixtures and modified resources, and record
+the copy source/digests. Append exactly one compact report:
 
 ```text
 python tools/re_workflow.py finish --iteration <number> --outcome <outcome> --body runs/<id>/iteration-report.md
@@ -227,7 +259,11 @@ For a genuinely closed cycle/replaced outcome:
    identical retry reuses them. A genuinely closed/replaced outcome uses a fresh
    cycle ID, but a same-outcome plan revision does not close the cycle (see below).
    Never erase budget by renaming preparation, failed starts or unresolved edges.
-3. Update GLOBAL_PLAN where justified; write the next TASK_PLAN with N<=10 and
+3. Reconcile current strategy, milestone status and completion criteria in the
+   compact `AUTONOMOUS_RE_GLOBAL_PLAN.md`; prepend the full dated cycle entry to
+   `docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md` (newest first), preserving existing
+   historical bytes. Never regrow the active plan with full cycle history or make
+   history a mandatory entry read. Write the next TASK_PLAN with N<=10 and
    refresh Russian USER_ACTIONS. Normally N=3–5 (max10); bounded optimization
    exceptions are below. Required plan fields are in its `re-plan` metadata plus
    human sections: ID/revision/type/global milestone, coherent target, baseline/
@@ -326,18 +362,24 @@ repair incomplete tail on retry, never append another copy. Initial bootstrap us
 `kind:"bootstrap_status",cycle_id:"BOOTSTRAP-946",recorded_utc:"<system-generated UTC ISO 8601 timestamp>"` and explicitly says it is excluded
 from closed-cycle results. After verifying the completed block, default runs
 `python tools/re_workflow.py reported --cycle <id>`. On failure keep pending marker
-and immutable source archives; retry reporter, not review. Read the new plan and
+and immutable source archives; use only the bounded editorial recovery below,
+not another strategic review or an unrestricted reporter retry. Read the new plan and
 slow handoff, update OMP iteration plan, and continue on the next permitted external
 invocation. Setup must end without Iteration947 or `/loop`.
+
 Every newly added `re-result` block (`cycle_result` and `bootstrap_status`) must
 include `recorded_utc` in its opening JSON marker: UTC ISO 8601 with an explicit
-timezone, obtained from the system clock at first insertion, not cycle finish.
-The reporter has no clock tool: default parent must supply a fresh system-clock
-value immediately before the reporter's single write operation; reporter uses it
-verbatim. On retry, repair or re-confirmation, preserve the existing value
-byte-for-byte; never regenerate it. Historical blocks without the field remain
-valid and must not be backfilled.
-
+UTC timezone. It records the default parent's system-clock sample taken immediately
+before invoking the single OMP bridge dispatch for that result, not exact insertion
+time or cycle finish. The reporter has no clock tool: parent supplies the value
+before dispatch in the current assignment's structured `recorded_utc` field;
+reporter uses it verbatim, not an immutable archive's timestamp placeholder.
+Do not reject the value merely because it precedes bridge start or file editing.
+If the assignment lacks a valid value for a new block, leave reporting pending;
+never invent a timestamp or substitute cycle-close time. On retry, repair or
+re-confirmation of an existing block, preserve its timestamp byte-for-byte; never
+regenerate it. Historical blocks without the field remain valid and must not be
+backfilled.
 
 Reporter preservation guard: use explicit ranged reads and fresh hash-anchored gap
 edits, never a whole-file overwrite of existing results. The reporter definition
@@ -346,6 +388,76 @@ filesystem ACL. Bootstrap caught a clarification overwriting the prior block;
 the pending marker was retained and a fresh reporter restored its own logged text
 by appending after the unchanged clarification. Parent verifies the actual prefix
 and complete unique marker before acknowledgement, not the agent's success claim.
+
+### Bounded editorial recovery
+
+Standing operator authorization permits at most TWO corrective reporter dispatches
+per documented semantic findings set while the closed-cycle report is pending and
+unacknowledged. This is editorial recovery, not RE, strategic review, cycle revision,
+new reporting identity or permission to continue. It changes neither model/role
+mappings nor acceptance criteria. The C042 one-time exception and its detailed
+preservation rules remain historical and unchanged; do not recharge it implicitly.
+
+1. Default records the findings set, cycle/block identity, explicit omitted or
+   incorrect archive requirements and both allowed attempt slots in a durable
+   project-local recovery record. Preserve the original full results/status
+   preimages and hashes, metadata/timestamp, prior dispatch assignments,
+   receipts/results and rejection reasons. Verify archive hashes. Do not erase or
+   reinterpret earlier failures, including failures under exhausted exceptions.
+2. Before each launch, verify no earlier reporter/corrector remains active and
+   that a slot remains. Parent preserves and hashes the full current results
+   preimage separately from the original, verifies all source hashes and binds the
+   assignment to that exact current hash. Supply the preserved inputs and a durable
+   parent verification record; full-file hashes and exact byte comparisons are
+   parent-only checks, not reporter tool prerequisites. Reporter has only
+   read/grep/glob/edit: it reads the candidate, sources, current body and preserved
+   body using explicit ranges, checks textual/semantic consistency and uses a fresh
+   edit anchor. It must stop on an observed mismatch or missing parent proof, but
+   must not calculate full-file hashes with unavailable tools or attest parent-only
+   byte checks. Supply a checklist mapping EVERY required_report_content item to
+   explicit proposed coverage. Repeated omissions require changed preparation:
+   a complete source-backed candidate body with item-to-sentence mapping, not the
+   same compact request. The normal word guideline never overrides completeness.
+3. Durably reserve the numbered attempt and assignment identity before launching
+   the existing tools/omp_specialist_bridge.py with re-results-reporter / `@task`;
+   bind the actual run ID, receipt/result and outcome afterward. Launch consumes
+   the slot even if no edit occurs or receipt verification fails. Never duplicate
+   an active or ambiguously completed dispatch, retry-spin, use default as reporter
+   or reset the same findings set by renaming/rephrasing it.
+4. Reporter uses fresh ranged reads and a hash-anchored replacement of ONLY the
+   identified existing body from verified archived sources. For this bounded
+   method, ordinary completed-entry/exact-prefix, reporter-authored-recovery-input
+   and completed-duplicate no-op restrictions yield only within that body. Preserve
+   opening metadata including recorded_utc, closing marker, every outside byte and
+   exactly one complete cycle block. No append, whole-file write, historical
+   rewrite, timestamp regeneration, acceptance promotion or unrelated changes.
+5. After EACH attempt, default independently verifies all six bridge fields
+   (role, definition identity, execution, actual usage, result and overall execution
+   verification), readable nonempty result, archive hashes and semantic coverage
+   of EVERY requirement. Compare exact prefix/suffix, metadata/timestamp and closing
+   marker against the preserved preimage; parse unique complete markers. Record
+   findings even when bridge execution succeeded. Only default may acknowledge via
+   the existing reported command after every gate passes.
+6. A remaining slot permits a second dispatch ONLY after a documented semantic-only
+   rejection, verified completed/inactive prior execution, newly pinned current
+   preimage and corrected assignment preparation. Technical/infrastructure or
+   receipt-verification failure, uncertain activity, missing proof, preimage mismatch
+   or exhaustion stops recovery with reporting pending and no successor RE.
+   No automatic new findings set for the same unresolved omissions. Beyond the
+   allowance requires a separately recorded operator exception, not another
+   strategist review to renew the budget. Success resolves only the reporting gate;
+   STOP/pause, ownership and continuation authorization still apply.
+
+C060-specific additional authorization after two historical content rejections:
+`runs/c060-report-recovery-v2/c060-report-repair-authorization.md`. It pins the
+findings set and preimages without deleting or renewing the consumed v1 exception.
+Operator clarification for its remaining slot 2:
+`runs/c060-report-recovery-v3/c060-report-repair-authorization.md`. That authorization
+supersedes only the contradictory v2 semantic-only/edited-candidate slot-2 gate:
+slot 1's verified completed no-edit decline remains consumed, and slot 2 may proceed
+after the documented parent preflight and changed preparation. It grants no third
+slot, new findings set, technical-failure waiver or RE continuation. All semantic,
+source, bridge, preservation and parent-only acknowledgement gates still apply.
 
 ## Machine-readable headers
 
@@ -371,16 +483,12 @@ acceptance/regressions, benefit and limits. No speculative optimization, weaker 
 or repeated infrastructure polishing. Workflow operations do not consume RE N, but
 must not become the main workload. Optional user assistance never stops other work.
 
-## Native continuation drivers
+## OMP continuation
 
-`docs/OMP_AUTONOMOUS.md` documents the existing OMP `/loop`;
-`docs/OPENCODE_AUTONOMOUS.md` documents the isolated OpenCode native
-`/ralph-loop`. These are peer drivers for the same shared lifecycle, not
-environment-specific workflows. The current OpenCode profile remains
-OpenCode 1.19.3 with official OmO 4.14.1; this installation fact does not make it
-the exclusive driver. OMP model-role mappings remain operator-owned.
+`docs/OMP_AUTONOMOUS.md` documents OMP's existing `/loop`, the sole supported
+continuation driver. OMP model-role mappings remain operator-owned.
 
-Both environments use the existing OMP specialist definitions and bridge:
+Use the existing OMP specialist definitions and bridge:
 `re-strategist` via `@slow`, `re-results-reporter` via `@task`. Never substitute
 the primary/default agent or native subagents for these owners. The bridge verifies
 the requested OMP role, definition identity, successful execution, actual child
@@ -396,14 +504,14 @@ review, reporting, ownership and STOP rules before continuing. `review_due` and
 close-and-reselect—not stops or reasons to request new user permission. The native
 driver does not perform these lifecycle checks. A STOP, explicit soft pause,
 unresolved gate, user-only prerequisite or bounded unrecoverable infrastructure
-failure pauses both modes and preserves pending state without retry spin. Only
-the operator clears STOP. Switching drivers never resumes work automatically.
+failure pauses continuation and preserves pending state without retry spin. Only
+the operator clears STOP. No ownership recovery resumes work automatically.
 
 The helper accounts for RE starts but never starts a primary or dispatches
 specialists. No automatic RE trigger, filesystem lock, hook-level ownership
 enforcement or replacement orchestration framework is introduced. Do not load
 retired project-specific loop/retry plugins, commands or headless RE runners from
-`archive/opencode-v2-custom/`. Never run OMP and OpenCode primaries concurrently.
+`archive/opencode-v2-custom/`. Never run concurrent primaries.
 
 ## Operator-issued bounded tasks
 
