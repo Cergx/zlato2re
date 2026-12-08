@@ -71,6 +71,42 @@ class YanP386Test(unittest.TestCase):
         self.assertEqual(self.texts[2128], 'Нет пока... А что?')
         self.assertEqual(self.texts[2129], 'Пока...')
 
+    def test_snake_rant_continuation(self):
+        from replay.cs_dialogue import evaluate_supported_dialogue
+        from replay.cs_reader import read_cs
+        member = ('scripts\\dialogs\\l1_1\\l1_2.p386_snake_thief'
+                  '.d386.age.cs')
+        nodes = read_cs(self.pak_scripts.read(member))['nodes']
+        world = _world()
+        rows = _rows(world)
+        params = hero_parameters(world)
+        params['REPUTATION'] = {n: v for n, v, _f in rows}['slava']
+        params.update(VITALS)
+        state = {n: float(v) for n, v, _f in rows}
+        state.update({'LastPhrase': 2127.0, 'LastAnswer': 2128.0})
+        page = evaluate_supported_dialogue(
+            nodes, state, person_parameters=params, random_seed=1000)
+        self.assertEqual(page['phrase_key'], 1003)
+        self.assertEqual(tuple(page['reply_keys']), (2131, 1252))
+        self.assertIn('королевская кобра', self.texts[1003].lower())
+
+    def test_farewell_closes(self):
+        from replay.cs_dialogue import evaluate_supported_dialogue
+        from replay.cs_reader import read_cs
+        member = ('scripts\\dialogs\\l1_1\\l1_2.p386_snake_thief'
+                  '.d386.age.cs')
+        nodes = read_cs(self.pak_scripts.read(member))['nodes']
+        world = _world()
+        rows = _rows(world)
+        params = hero_parameters(world)
+        params['REPUTATION'] = {n: v for n, v, _f in rows}['slava']
+        params.update(VITALS)
+        state = {n: float(v) for n, v, _f in rows}
+        state.update({'LastPhrase': 2127.0, 'LastAnswer': 2129.0})
+        page = evaluate_supported_dialogue(
+            nodes, state, person_parameters=params, random_seed=1000)
+        self.assertTrue(page['close_requested'])
+
 
 if __name__ == '__main__':
     unittest.main()

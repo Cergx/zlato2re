@@ -234,7 +234,7 @@ FLOORS = {
     'test_diary_graph.py': 9,
     'test_inter_trader_path.py': 3,
     'test_shop_oracle.py': 6,
-    'test_yan_p386_l12.py': 2,
+    'test_yan_p386_l12.py': 4,
     'test_gryn_trade_walk.py': 3,
     'test_xp_awards.py': 4,
     'test_door_triggers.py': 5,
