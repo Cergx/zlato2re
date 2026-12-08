@@ -1,0 +1,358 @@
+{
+  "started_utc": "2026-12-05T13:09:11.367783+00:00",
+  "stage": "completed",
+  "keys": {
+    "Space-formula-pass": {
+      "vk": 32,
+      "scan": 57,
+      "mode": "SendInput wVk=0, SCANCODE, separate packets",
+      "hold_s": 0.15,
+      "initially_up": true,
+      "down_events": 1,
+      "down_at": 354484.2930944,
+      "up_events": 1,
+      "up_at": 354484.4446389,
+      "finally_up": true
+    }
+  },
+  "sent_inputs": {},
+  "focus_recoveries": [],
+  "awaiting_operator_command": false,
+  "away_soak_restarts": 0,
+  "physical_idle_s_at_launch": 120.31834769999841,
+  "synth_qualify": "MASKWATCH_QUALIFIED: calls=7 joins=5 commits=3 commitret=3 unattributed=5 writes=9 threads=7 gone=0 sampled=7 exit=0 dirty=[] alive=True",
+  "observer_sha256": "18a623e5bcdf5c2268f7fa619d8e72566bad156991cb47e627776dccb308f8ba",
+  "saves_before": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "provenance": {
+    "game_pid": 15980,
+    "dxwnd_pid": 3216,
+    "hwnd": 3277916
+  },
+  "focus": {
+    "window": {
+      "hwnd": 3277916,
+      "pid": 15980,
+      "process_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "parent_pid": 3216,
+      "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "class": "GX-Class",
+      "owner_hwnd": 0,
+      "parent_hwnd": 0,
+      "visible": true,
+      "minimized": false,
+      "onscreen_client_area": 786432,
+      "window_rect": [
+        0,
+        0,
+        1040,
+        807
+      ],
+      "client_rect": [
+        8,
+        31,
+        1032,
+        799
+      ],
+      "client_size": [
+        1024,
+        768
+      ],
+      "client_area": 786432,
+      "style": "0x14cf0000",
+      "exstyle": "0x100",
+      "foreground": true,
+      "first_seen_relative_ns": 0
+    },
+    "foreground": [
+      {
+        "hwnd": 3277916,
+        "pid": 15980,
+        "class": "GX-Class",
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+      }
+    ],
+    "focused": true,
+    "admitted": true
+  },
+  "modules": {
+    "server.dll": 335544320,
+    "client.dll": 301989888
+  },
+  "live_combat": {
+    "hero": {
+      "key": 1,
+      "row": 274854032,
+      "flags": 2114,
+      "life": 80
+    },
+    "hero_ap": 26,
+    "lives": {
+      "1": 80,
+      "2": 44,
+      "3": 49
+    },
+    "missing": [],
+    "ilon": {
+      "pointer": 281044640,
+      "name": "Илон",
+      "pos": [
+        835,
+        797
+      ],
+      "grid": [
+        69,
+        88
+      ]
+    },
+    "ilon_life": 49,
+    "bar_mad": 7.55
+  },
+  "loaded_state": {
+    "proxy": 278371328,
+    "world": 66273840,
+    "hero": {
+      "key": 1,
+      "row": 274854032,
+      "flags": 2114,
+      "life": 80
+    },
+    "companions": [
+      {
+        "key": 2,
+        "row": 272358656,
+        "flags": 66,
+        "life": 44
+      },
+      {
+        "key": 3,
+        "row": 281934848,
+        "flags": 130,
+        "life": 49
+      }
+    ],
+    "missing": []
+  },
+  "ilon": {
+    "life": 49,
+    "grid": [
+      69,
+      88
+    ],
+    "pos": [
+      835,
+      797
+    ]
+  },
+  "admit_lives": {
+    "1": 80,
+    "2": 44,
+    "3": 49
+  },
+  "pre_attach_dr": {
+    "threads": 20,
+    "gone": 0,
+    "dirty": []
+  },
+  "turn_observer": {
+    "observer_pid": 22124,
+    "ready": {
+      "pid": 15980,
+      "actors": [
+        66273840,
+        66301616,
+        281934848,
+        274854032
+      ],
+      "mode": "game",
+      "wait_error": 121
+    },
+    "mask": 256,
+    "max_calls": 4,
+    "mode": "game"
+  },
+  "log_baseline": [
+    24,
+    "Cergx наносит Илон 22 пунктов повреждений"
+  ],
+  "space_sent_utc": "2026-12-05T13:10:59.216784+00:00",
+  "calls": [
+    {
+      "input": [
+        3,
+        1,
+        256,
+        0,
+        0
+      ],
+      "mask_src": {
+        "writer": 335650084,
+        "writer_next": 335650090,
+        "mask": 256
+      },
+      "life_pre": 80,
+      "pool_pre": 50,
+      "chain": "branch",
+      "event": [
+        3,
+        1,
+        1281,
+        25,
+        0
+      ]
+    },
+    {
+      "input": [
+        3,
+        1,
+        256,
+        0,
+        0
+      ],
+      "mask_src": {
+        "writer": 335650084,
+        "writer_next": 335650090,
+        "mask": 256
+      },
+      "life_pre": 55,
+      "pool_pre": 50,
+      "chain": "branch",
+      "event": [
+        3,
+        1,
+        1281,
+        23,
+        0
+      ]
+    }
+  ],
+  "chain_tags": {
+    "MASKWATCH_BOUND": 1,
+    "ARM": 133,
+    "LOAD_SLOT0": 1,
+    "READY": 1,
+    "MASKWRITE": 3,
+    "CALL_CALC": 2,
+    "EBP_SAMPLE": 2,
+    "MOD32_RET": 2,
+    "P_ARG": 2,
+    "P_TEST": 2,
+    "BRANCH_Q": 2,
+    "RG_HANDLE": 2,
+    "RG_F": 2,
+    "RG_ROW": 2,
+    "RG_V": 2,
+    "RG_G": 2,
+    "RG_MODLO": 2,
+    "RG_MODHI": 2,
+    "RNG_RET": 2,
+    "DRAW_BEGIN": 2,
+    "RNG_STEP": 2,
+    "RAW_RNG_RETURN": 2,
+    "DRAW_RETURN": 2,
+    "CRIT_PCT": 2,
+    "ATTACK_GATE": 2,
+    "HIT_CONFIG": 2,
+    "DEF_PCT": 2,
+    "DEF_VERDICT": 2,
+    "DEF_ENTRY": 2,
+    "BRANCH_ALT": 2,
+    "A_SKILL6": 2,
+    "A_STAT": 2,
+    "H_V20": 2,
+    "H_V1C": 2,
+    "H_V24": 2,
+    "A_ROW1": 2,
+    "A_COEF1": 2,
+    "A_ROW2": 2,
+    "A_COEF2": 2,
+    "A_ROW3": 2,
+    "A_COEF3": 2,
+    "A_MOD13": 2,
+    "A_PERCENT": 2,
+    "CONFIG_GATE": 2,
+    "FACTOR_ROUND": 2,
+    "FINAL_ADD": 2,
+    "OUTPUT_STORE": 2,
+    "RET_CALC": 2,
+    "POST_APPLY": 2,
+    "SKIP_CALL": 1,
+    "SKIP_RET": 1
+  },
+  "watch_end": "window expired",
+  "post": {
+    "flags": 2114,
+    "lives": {
+      "1": 33,
+      "2": 44,
+      "3": 32
+    }
+  },
+  "log_new": [
+    {
+      "slot": 25,
+      "text": "Илон наносит Cergx 25 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Илон",
+      "target": "Cergx",
+      "amount": 25
+    },
+    {
+      "slot": 26,
+      "text": "Илон наносит Cergx 23 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Илон",
+      "target": "Cergx",
+      "amount": 23
+    },
+    {
+      "slot": 27,
+      "text": "Земфира применяет магию Огненные черви",
+      "kind": "spell",
+      "caster": "Земфира",
+      "spell": "Огненные черви"
+    },
+    {
+      "slot": 28,
+      "text": "Земфира применяет магию Древесные корни",
+      "kind": "spell",
+      "caster": "Земфира",
+      "spell": "Древесные корни"
+    },
+    {
+      "slot": 29,
+      "text": "Земфира наносит Илон 18 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Земфира",
+      "target": "Илон",
+      "amount": 18
+    },
+    {
+      "slot": 30,
+      "text": "Илон - отравление",
+      "kind": "message"
+    },
+    {
+      "slot": 31,
+      "text": "Земфира наносит Илон 7 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Земфира",
+      "target": "Илон",
+      "amount": 7
+    }
+  ],
+  "log_overlap": true,
+  "saves_after": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "observer_detaches": [
+    {
+      "tag": "turn-observer",
+      "stop_sent": true,
+      "detached": true,
+      "exit_code": 0,
+      "threads": 20,
+      "gone": 0,
+      "dirty": [],
+      "target_alive": true,
+      "observer_pid": 22124
+    }
+  ]
+}

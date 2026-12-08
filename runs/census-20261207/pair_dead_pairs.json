@@ -1,0 +1,46 @@
+{
+ "scripts\\dialogs\\l11_2.p242_serugen_marksman_leader.d242.age.cs": {
+  "14684/13192": null
+ },
+ "scripts\\dialogs\\l1_1\\l89_3.p15_zazabornaya_bandit1.d15.age.cs": {
+  "10831/11163": null,
+  "10650/6281": null,
+  "11558/11086": null
+ },
+ "scripts\\dialogs\\l3_1\\l3.p617_silkmanufacturer.d617.age.cs": {
+  "10689/1644": null
+ },
+ "scripts\\dialogs\\l7_1\\l9_3.p415_sotniks_friend.d415.age.cs": {
+  "9288/3848": null
+ },
+ "scripts\\dialogs\\l89\\l89_3.p15_zazabornaya_bandit1.d15.age.cs": {
+  "10831/11163": null,
+  "10650/6281": null
+ },
+ "scripts\\dialogs\\l9_1\\l9_3.p456_port_slut.d456.age.cs": {
+  "4913/399": null,
+  "4914/399": null,
+  "4913/401": null,
+  "4914/401": null,
+  "3/1295": null,
+  "1084/1093": null
+ },
+ "scripts\\dialogs\\l9_3.p415_sotniks_friend.d415.age.cs": {
+  "9288/3848": null
+ },
+ "scripts\\dialogs\\scen1\\l11_2.p242_serugen_marksman_leader.d242.age.cs": {
+  "14684/13192": null
+ },
+ "scripts\\dialogs\\scen1\\l13_1.p239_fishermans_leader.d239.age.cs": {
+  "13822/14462": null,
+  "14458/14462": null,
+  "13829/14462": null,
+  "15000/14462": null,
+  "13837/14462": null,
+  "13841/14462": null,
+  "14460/14462": null
+ },
+ "scripts\\dialogs\\unique\\circus_leader.age.cs": {
+  "5126/4456": null
+ }
+}

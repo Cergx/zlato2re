@@ -1,0 +1,197 @@
+{
+  "started_utc": "2026-12-07T15:00:04.404367+00:00",
+  "stage": "completed",
+  "keys": {},
+  "sent_inputs": {},
+  "focus_recoveries": [],
+  "awaiting_operator_command": false,
+  "away_soak_restarts": 0,
+  "physical_idle_s_at_launch": 120.25417230000312,
+  "synth_qualify": "MASKWATCH_QUALIFIED: calls=7 joins=5 commits=3 commitret=3 unattributed=5 writes=9 threads=7 gone=0 sampled=7 exit=0 dirty=[] alive=True",
+  "observer_sha256": "cd89ddeb95ea57058eb64e1815cc56eef74222c6062196187706799933a746a9",
+  "saves_before": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "provenance": {
+    "game_pid": 16208,
+    "dxwnd_pid": 7396,
+    "hwnd": 394672
+  },
+  "focus": {
+    "window": {
+      "hwnd": 394672,
+      "pid": 16208,
+      "process_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "parent_pid": 7396,
+      "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "class": "GX-Class",
+      "owner_hwnd": 0,
+      "parent_hwnd": 0,
+      "visible": true,
+      "minimized": false,
+      "onscreen_client_area": 786432,
+      "window_rect": [
+        0,
+        0,
+        1040,
+        807
+      ],
+      "client_rect": [
+        8,
+        31,
+        1032,
+        799
+      ],
+      "client_size": [
+        1024,
+        768
+      ],
+      "client_area": 786432,
+      "style": "0x14cf0000",
+      "exstyle": "0x100",
+      "foreground": true,
+      "first_seen_relative_ns": 0
+    },
+    "foreground": [
+      {
+        "hwnd": 394672,
+        "pid": 16208,
+        "class": "GX-Class",
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+      }
+    ],
+    "focused": true,
+    "admitted": true
+  },
+  "modules": {
+    "server.dll": 335544320,
+    "client.dll": 301989888
+  },
+  "live_combat": {
+    "hero": {
+      "key": 1,
+      "row": 273484640,
+      "flags": 2114,
+      "life": 43
+    },
+    "hero_ap": 38,
+    "lives": {
+      "1": 43,
+      "2": 44,
+      "3": 87
+    },
+    "missing": [],
+    "ilon": {
+      "pointer": 278426880,
+      "name": "Илон",
+      "pos": [
+        624,
+        770
+      ],
+      "grid": [
+        52,
+        85
+      ]
+    },
+    "ilon_life": 87,
+    "bar_mad": 0.0
+  },
+  "loaded_state": {
+    "proxy": 64475712,
+    "world": 67254048,
+    "hero": {
+      "key": 1,
+      "row": 273484640,
+      "flags": 2114,
+      "life": 43
+    },
+    "companions": [
+      {
+        "key": 2,
+        "row": 272448064,
+        "flags": 66,
+        "life": 44
+      },
+      {
+        "key": 3,
+        "row": 274072960,
+        "flags": 130,
+        "life": 87
+      }
+    ],
+    "missing": []
+  },
+  "ilon": {
+    "life": 87,
+    "grid": [
+      52,
+      85
+    ],
+    "pos": [
+      624,
+      770
+    ]
+  },
+  "admit_lives": {
+    "1": 43,
+    "2": 44,
+    "3": 87
+  },
+  "pre_attach_dr": {
+    "threads": 20,
+    "gone": 0,
+    "dirty": []
+  },
+  "turn_observer": {
+    "observer_pid": 13716,
+    "ready": {
+      "pid": 16208,
+      "actors": [
+        67254048,
+        67281872,
+        274072960,
+        273484640
+      ],
+      "mode": "game",
+      "wait_error": 121
+    },
+    "mask": 256,
+    "max_calls": 10,
+    "mode": "game"
+  },
+  "log_baseline": [
+    32,
+    "Илон отражает магическую атаку"
+  ],
+  "space_sent_utc": null,
+  "calls": [],
+  "chain_tags": {
+    "MASKWATCH_BOUND": 1,
+    "ARM": 22,
+    "LOAD_SLOT0": 1,
+    "READY": 1
+  },
+  "watch_end": "window expired",
+  "post": {
+    "flags": 2114,
+    "lives": {
+      "1": 43,
+      "2": 44,
+      "3": 87
+    }
+  },
+  "log_new": [],
+  "log_overlap": true,
+  "saves_after": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "observer_detaches": [
+    {
+      "tag": "turn-observer",
+      "stop_sent": true,
+      "detached": true,
+      "exit_code": 0,
+      "threads": 20,
+      "gone": 0,
+      "dirty": [],
+      "target_alive": true,
+      "observer_pid": 13716
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+ "scripts\\dialogs\\l11_2.p242_serugen_marksman_leader.d242.age.cs": [
+  {
+   "L06_MarvCapital_s1_GetAmulet": 0.0,
+   "L11_MarketKeeper_povtor": 1.0
+  },
+  14677,
+  [
+   14113
+  ]
+ ],
+ "scripts\\dialogs\\l4_1\\l4_1.p308_provider.d308.age.cs": [
+  {
+   "L04_Forpost_n4_DostavitMed": 0.0,
+   "forpost_provider_povtor": 1.0
+  },
+  5525,
+  [
+   5527,
+   4585
+  ]
+ ],
+ "scripts\\dialogs\\l5_1\\l5_2.p369_deviche_pole_voevoda.d369.age.cs": [
+  {
+   "L05_Devpole_n2_StuffVsNavi": 0.0,
+   "voevoda_povtor": 1.0
+  },
+  5340,
+  [
+   5335,
+   5336
+  ]
+ ],
+ "scripts\\dialogs\\scen1\\l11_2.p242_serugen_marksman_leader.d242.age.cs": [
+  {
+   "L06_MarvCapital_s1_GetAmulet": 0.0,
+   "L11_MarketKeeper_povtor": 1.0
+  },
+  14677,
+  [
+   14113
+  ]
+ ],
+ "scripts\\dialogs\\scen1\\l13_1.p239_fishermans_leader.d239.age.cs": [
+  {
+   "L13_Tarvik_HelpCriminal": 2.0,
+   "L14_Vega_VolhvHelp": 0.0
+  },
+  13837,
+  [
+   15001,
+   13838
+  ]
+ ],
+ "scripts\\dialogs\\unique\\circus_leader.age.cs": [
+  {
+   "circus_unique": 2.0
+  },
+  5130,
+  [
+   5134,
+   5136
+  ]
+ ]
+}

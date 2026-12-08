@@ -1,0 +1,211 @@
+{
+ "scripts\\dialogs\\l10_1\\l10.p554_genious_healer.d554.age.cs": [
+  [
+   {
+    "L11_Turbern_Capital_n4_FindLekar": 3.0
+   },
+   8220,
+   [
+    8212
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l10_1\\l10.p557_tormentor.d557.age.cs": [
+  [
+   {
+    "L11_Turbern_Capital_n4_FindLekar": 4.0
+   },
+   16942,
+   [
+    808
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l12_1\\l82.p537_son.d537.age.cs": [
+  [
+   {
+    "L12_Turbern_Second_n2_FindBoy": 1.0,
+    "L12_boy_povtor": 0.0
+   },
+   7621,
+   [
+    568,
+    8893
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l13_2.p240_krokodil.d240.age.cs": [
+  [
+   {
+    "L13_crocodile_povtor": 0.0,
+    "L14_Vega_VolhvHelp": 2.0
+   },
+   14476,
+   [
+    13169,
+    15004
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l19\\l19.p373_jena_raba.d373.age.cs": [
+  [
+   {
+    "Jena_Raba_povtor": 0.0,
+    "L19_Boromiriza_n1_Slave": 1.0
+   },
+   92,
+   [
+    264
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l1_3.p2_kotar_ghost.d2.age.cs": [],
+ "scripts\\dialogs\\l2_1\\l2_1.p50_burtun.d50.age.cs": [
+  [
+   {
+    "L2_Korchma_GetBraslet": 2.0
+   },
+   1478,
+   [
+    11712,
+    568
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l2_1\\l56.p360_monstr_wizard.d360.age.cs": [
+  [
+   {
+    "L02_2_Korchma_n2_Scroll": 2.0
+   },
+   10569,
+   [
+    6805
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l3_1\\l3.p617_silkmanufacturer.d617.age.cs": [],
+ "scripts\\dialogs\\l3_1\\l3_1.p336_shantagists_smena.d336.age.cs": [
+  [
+   {
+    "L03_Ra_n4_BlackMail": 5.0
+   },
+   10719,
+   [
+    1285
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l3_1\\l3_2.p337_rest_guard1.d337.age.cs": [
+  [
+   {
+    "L03_Ra_n4_BlackMail": 3.0
+   },
+   1965,
+   [
+    1276,
+    1277
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l3_1\\l3_3.p329_rich_peasant.d329.age.cs": [
+  [
+   {
+    "L03_Ra_n2_SaveRichman": 1.0,
+    "richman_povtor": 0.0
+   },
+   16299,
+   [
+    989
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l3_3.p329_rich_peasant.d329.age.cs": [
+  [
+   {
+    "L03_Ra_n2_SaveRichman": 1.0,
+    "richman_povtor": 0.0
+   },
+   16299,
+   [
+    989
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l4_1\\l94.p306_healers_friend.d306.age.cs": [
+  [
+   {
+    "L04_Forpost_n3_Alergia": 2.0,
+    "healerfriend_povtor": 0.0
+   },
+   5557,
+   [
+    5558,
+    3002
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l82.p537_son.d537.age.cs": [
+  [
+   {
+    "L12_Turbern_Second_n2_FindBoy": 1.0,
+    "L12_boy_povtor": 0.0
+   },
+   7621,
+   [
+    568,
+    8893
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\l9_1\\l9.p609_3alivetraider.d609.age.cs": [],
+ "scripts\\dialogs\\l9_1\\l9_2.p445_clerics_leader.d445.age.cs": [
+  [
+   {
+    "L9_SeaCity_n3_TeachMage": 1.0,
+    "mage_life": 1.0
+   },
+   3463,
+   [
+    3464,
+    2962
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\zlato_czen_1\\l2_1.p50_burtun.d50.age.cs": [
+  [
+   {
+    "L2_Korchma_GetBraslet": 2.0
+   },
+   1478,
+   [
+    11712,
+    568
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\zlato_czen_1\\l53_2.p167_smith_hermit.d167.age.cs": [
+  [
+   {
+    "L2_Korchma_MakeGoldenAxe": 5.0
+   },
+   15091,
+   [
+    13192
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\zlato_scen2\\l24.p157_grand_bear_leader.d157.age.cs": [
+  [
+   {
+    "L24_GreatBear_povtor": 0.0,
+    "L56_Wizard_curse": 1.0
+   },
+   14155,
+   [
+    14157,
+    14156
+   ]
+  ]
+ ],
+ "scripts\\dialogs\\zlato_scen2\\l27.p154_alive_big_tree.d154.age.cs": []
+}

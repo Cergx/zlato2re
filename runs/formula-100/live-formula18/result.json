@@ -1,0 +1,291 @@
+{
+  "started_utc": "2026-12-05T13:02:21.764909+00:00",
+  "stage": "completed",
+  "keys": {
+    "Space-formula-pass": {
+      "vk": 32,
+      "scan": 57,
+      "mode": "SendInput wVk=0, SCANCODE, separate packets",
+      "hold_s": 0.15,
+      "initially_up": true,
+      "down_events": 1,
+      "down_at": 353970.691103,
+      "up_events": 1,
+      "up_at": 353970.8424656,
+      "finally_up": true
+    }
+  },
+  "sent_inputs": {},
+  "focus_recoveries": [],
+  "awaiting_operator_command": false,
+  "away_soak_restarts": 0,
+  "physical_idle_s_at_launch": 120.62552330002654,
+  "synth_qualify": "MASKWATCH_QUALIFIED: calls=7 joins=5 commits=3 commitret=3 unattributed=5 writes=9 threads=7 gone=0 sampled=7 exit=0 dirty=[] alive=True",
+  "observer_sha256": "ce46928816170e6feb9ade4a90751722b83f6dd019062046ed318bb066edcc36",
+  "saves_before": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "provenance": {
+    "game_pid": 15980,
+    "dxwnd_pid": 3216,
+    "hwnd": 3277916
+  },
+  "focus": {
+    "window": {
+      "hwnd": 3277916,
+      "pid": 15980,
+      "process_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "parent_pid": 3216,
+      "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "class": "GX-Class",
+      "owner_hwnd": 0,
+      "parent_hwnd": 0,
+      "visible": true,
+      "minimized": false,
+      "onscreen_client_area": 786432,
+      "window_rect": [
+        0,
+        0,
+        1040,
+        807
+      ],
+      "client_rect": [
+        8,
+        31,
+        1032,
+        799
+      ],
+      "client_size": [
+        1024,
+        768
+      ],
+      "client_area": 786432,
+      "style": "0x14cf0000",
+      "exstyle": "0x100",
+      "foreground": true,
+      "first_seen_relative_ns": 0
+    },
+    "foreground": [
+      {
+        "hwnd": 3277916,
+        "pid": 15980,
+        "class": "GX-Class",
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+      }
+    ],
+    "focused": true,
+    "admitted": true
+  },
+  "modules": {
+    "server.dll": 335544320,
+    "client.dll": 301989888
+  },
+  "live_combat": {
+    "hero": {
+      "key": 1,
+      "row": 271882664,
+      "flags": 2114,
+      "life": 42
+    },
+    "hero_ap": 38,
+    "lives": {
+      "1": 42,
+      "2": 44,
+      "3": 57
+    },
+    "missing": [],
+    "ilon": {
+      "pointer": 280054080,
+      "name": "Илон",
+      "pos": [
+        709,
+        757
+      ],
+      "grid": [
+        59,
+        84
+      ]
+    },
+    "ilon_life": 57,
+    "bar_mad": 0.0
+  },
+  "loaded_state": {
+    "proxy": 272933344,
+    "world": 66273840,
+    "hero": {
+      "key": 1,
+      "row": 271882664,
+      "flags": 2114,
+      "life": 42
+    },
+    "companions": [
+      {
+        "key": 2,
+        "row": 274854032,
+        "flags": 66,
+        "life": 44
+      },
+      {
+        "key": 3,
+        "row": 272358656,
+        "flags": 130,
+        "life": 57
+      }
+    ],
+    "missing": []
+  },
+  "ilon": {
+    "life": 57,
+    "grid": [
+      59,
+      84
+    ],
+    "pos": [
+      709,
+      757
+    ]
+  },
+  "admit_lives": {
+    "1": 42,
+    "2": 44,
+    "3": 57
+  },
+  "pre_attach_dr": {
+    "threads": 20,
+    "gone": 0,
+    "dirty": []
+  },
+  "turn_observer": {
+    "observer_pid": 7044,
+    "ready": {
+      "pid": 15980,
+      "actors": [
+        66273840,
+        66301616,
+        272358656,
+        271882664
+      ],
+      "mode": "game",
+      "wait_error": 121
+    },
+    "mask": 256,
+    "max_calls": 4,
+    "mode": "game"
+  },
+  "log_baseline": [
+    30,
+    "Земфира применяет магию Огненные черви"
+  ],
+  "space_sent_utc": "2026-12-05T13:02:25.620680+00:00",
+  "calls": [
+    {
+      "input": [
+        3,
+        2,
+        256,
+        0,
+        0
+      ],
+      "mask_src": {
+        "writer": 335650084,
+        "writer_next": 335650090,
+        "mask": 256
+      },
+      "life_pre": 44,
+      "pool_pre": 18,
+      "chain": "branch",
+      "event": [
+        3,
+        2,
+        260,
+        0,
+        0
+      ]
+    }
+  ],
+  "chain_tags": {
+    "MASKWATCH_BOUND": 1,
+    "ARM": 63,
+    "LOAD_SLOT0": 1,
+    "READY": 1,
+    "MASKWRITE": 11,
+    "SKIP_CALL": 2,
+    "SKIP_RET": 2,
+    "CALL_CALC": 1,
+    "EBP_SAMPLE": 1,
+    "MOD32_RET": 1,
+    "P_ARG": 1,
+    "P_TEST": 1,
+    "BRANCH_E": 1,
+    "RET_CALC": 1,
+    "POST_APPLY": 1
+  },
+  "watch_end": "window expired",
+  "post": {
+    "flags": 2114,
+    "lives": {
+      "1": 43,
+      "2": 44,
+      "3": 33
+    }
+  },
+  "log_new": [
+    {
+      "slot": 31,
+      "text": "Илон промахивается",
+      "kind": "miss",
+      "attacker": "Илон",
+      "target": null,
+      "lost_turn": false
+    },
+    {
+      "slot": 32,
+      "text": "Илон промахивается",
+      "kind": "miss",
+      "attacker": "Илон",
+      "target": null,
+      "lost_turn": false
+    },
+    {
+      "slot": 33,
+      "text": "Земфира применяет магию Древесные корни",
+      "kind": "spell",
+      "caster": "Земфира",
+      "spell": "Древесные корни"
+    },
+    {
+      "slot": 34,
+      "text": "Земфира наносит Илон 18 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Земфира",
+      "target": "Илон",
+      "amount": 18
+    },
+    {
+      "slot": 35,
+      "text": "Илон - отравление",
+      "kind": "message"
+    },
+    {
+      "slot": 36,
+      "text": "Земфира наносит Илон 7 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Земфира",
+      "target": "Илон",
+      "amount": 7
+    }
+  ],
+  "log_overlap": true,
+  "saves_after": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "observer_detaches": [
+    {
+      "tag": "turn-observer",
+      "stop_sent": true,
+      "detached": true,
+      "exit_code": 0,
+      "threads": 20,
+      "gone": 0,
+      "dirty": [],
+      "target_alive": true,
+      "observer_pid": 7044
+    }
+  ]
+}

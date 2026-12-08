@@ -1,0 +1,299 @@
+{
+  "started_utc": "2026-12-05T12:00:23.518740+00:00",
+  "stage": "completed",
+  "keys": {
+    "Space-formula-pass": {
+      "vk": 32,
+      "scan": 57,
+      "mode": "SendInput wVk=0, SCANCODE, separate packets",
+      "hold_s": 0.15,
+      "initially_up": true,
+      "down_events": 1,
+      "down_at": 350291.2135791,
+      "up_events": 1,
+      "up_at": 350291.3651676,
+      "finally_up": true
+    }
+  },
+  "sent_inputs": {},
+  "focus_recoveries": [],
+  "awaiting_operator_command": false,
+  "away_soak_restarts": 0,
+  "physical_idle_s_at_launch": 120.9353385999566,
+  "synth_qualify": "MASKWATCH_QUALIFIED: calls=7 joins=5 commits=3 commitret=3 unattributed=5 writes=9 threads=7 gone=0 sampled=7 exit=0 dirty=[] alive=True",
+  "observer_sha256": "8db8ea7706e0cbcc25ff580c77e2dede0b842a4fe5c52cbfc64359e31591b9fd",
+  "saves_before": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "provenance": {
+    "game_pid": 20216,
+    "dxwnd_pid": 18396,
+    "hwnd": 2033726
+  },
+  "focus": {
+    "window": {
+      "hwnd": 2033726,
+      "pid": 20216,
+      "process_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "parent_pid": 18396,
+      "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "class": "GX-Class",
+      "owner_hwnd": 0,
+      "parent_hwnd": 0,
+      "visible": true,
+      "minimized": false,
+      "onscreen_client_area": 786432,
+      "window_rect": [
+        0,
+        0,
+        1040,
+        807
+      ],
+      "client_rect": [
+        8,
+        31,
+        1032,
+        799
+      ],
+      "client_size": [
+        1024,
+        768
+      ],
+      "client_area": 786432,
+      "style": "0x14cf0000",
+      "exstyle": "0x100",
+      "foreground": true,
+      "first_seen_relative_ns": 0
+    },
+    "foreground": [
+      {
+        "hwnd": 2033726,
+        "pid": 20216,
+        "class": "GX-Class",
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+      }
+    ],
+    "focused": true,
+    "admitted": true
+  },
+  "modules": {
+    "server.dll": 335544320,
+    "client.dll": 301989888
+  },
+  "live_combat": {
+    "hero": {
+      "key": 1,
+      "row": 285885144,
+      "flags": 2114,
+      "life": 6
+    },
+    "hero_ap": 38,
+    "lives": {
+      "1": 6,
+      "2": 44,
+      "3": 27
+    },
+    "missing": [],
+    "ilon": {
+      "pointer": 280401144,
+      "name": "Илон",
+      "pos": [
+        721,
+        792
+      ],
+      "grid": [
+        60,
+        88
+      ]
+    },
+    "ilon_life": 27,
+    "bar_mad": 0.0
+  },
+  "loaded_state": {
+    "proxy": 276876992,
+    "world": 67256880,
+    "hero": {
+      "key": 1,
+      "row": 285885144,
+      "flags": 2114,
+      "life": 6
+    },
+    "companions": [
+      {
+        "key": 2,
+        "row": 271882664,
+        "flags": 66,
+        "life": 44
+      },
+      {
+        "key": 3,
+        "row": 271896096,
+        "flags": 130,
+        "life": 27
+      }
+    ],
+    "missing": []
+  },
+  "ilon": {
+    "life": 27,
+    "grid": [
+      60,
+      88
+    ],
+    "pos": [
+      721,
+      792
+    ]
+  },
+  "admit_lives": {
+    "1": 6,
+    "2": 44,
+    "3": 27
+  },
+  "pre_attach_dr": {
+    "threads": 20,
+    "gone": 0,
+    "dirty": []
+  },
+  "turn_observer": {
+    "observer_pid": 20684,
+    "ready": {
+      "pid": 20216,
+      "actors": [
+        67256880,
+        67284656,
+        271896096,
+        285885144
+      ],
+      "mode": "game",
+      "wait_error": 121
+    },
+    "mask": 256,
+    "max_calls": 4,
+    "mode": "game"
+  },
+  "log_baseline": [
+    39,
+    "Земфира наносит Илон 18 пунктов повреждений"
+  ],
+  "space_sent_utc": "2026-12-05T12:01:06.181406+00:00",
+  "calls": [
+    {
+      "input": [
+        3,
+        2,
+        256,
+        0,
+        0
+      ],
+      "mask_src": {
+        "writer": 335650084,
+        "writer_next": 335650090,
+        "mask": 256
+      },
+      "life_pre": 44,
+      "pool_pre": 2,
+      "chain": "branch",
+      "event": [
+        3,
+        2,
+        1281,
+        28,
+        0
+      ]
+    }
+  ],
+  "chain_tags": {
+    "MASKWATCH_BOUND": 1,
+    "ARM": 84,
+    "LOAD_SLOT0": 1,
+    "READY": 1,
+    "MASKWRITE": 3,
+    "CALL_CALC": 1,
+    "P_ARG": 1,
+    "P_TEST": 1,
+    "BRANCH_Q": 1,
+    "RG_HANDLE": 1,
+    "RG_F": 1,
+    "RG_ROW": 1,
+    "RG_V": 1,
+    "RG_G": 1,
+    "RG_MODLO": 1,
+    "RG_MODHI": 1,
+    "RNG_RET": 1,
+    "DRAW_BEGIN": 1,
+    "RNG_STEP": 1,
+    "RAW_RNG_RETURN": 1,
+    "DRAW_RETURN": 1,
+    "CRIT_PCT": 1,
+    "ATTACK_GATE": 1,
+    "HIT_CONFIG": 1,
+    "DEF_PCT": 1,
+    "DEF_VERDICT": 1,
+    "DEF_ENTRY": 1,
+    "BRANCH_ALT": 1,
+    "A_SKILL6": 1,
+    "A_STAT": 1,
+    "H_V20": 1,
+    "H_V1C": 1,
+    "H_V24": 1,
+    "A_ROW1": 1,
+    "A_ROW2": 1,
+    "A_ROW3": 1,
+    "A_MOD13": 1,
+    "A_PERCENT": 1,
+    "CONFIG_GATE": 1,
+    "FACTOR_ROUND": 1,
+    "FINAL_ADD": 1,
+    "OUTPUT_STORE": 1,
+    "RET_CALC": 1,
+    "POST_APPLY": 1,
+    "SKIP_CALL": 1,
+    "SKIP_RET": 1
+  },
+  "watch_end": "window expired",
+  "post": {
+    "flags": 2114,
+    "lives": {
+      "1": 6,
+      "3": 28
+    }
+  },
+  "log_new": [
+    {
+      "slot": 0,
+      "text": "Илон наносит Земфира 28 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Илон",
+      "target": "Земфира",
+      "amount": 28
+    },
+    {
+      "slot": 1,
+      "text": "Илон наносит Земфира 20 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Илон",
+      "target": "Земфира",
+      "amount": 20
+    },
+    {
+      "slot": 2,
+      "text": "Земфира умирает",
+      "kind": "death",
+      "actor": "Земфира"
+    }
+  ],
+  "log_overlap": true,
+  "saves_after": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "observer_detaches": [
+    {
+      "tag": "turn-observer",
+      "stop_sent": true,
+      "detached": true,
+      "exit_code": 0,
+      "threads": 20,
+      "gone": 0,
+      "dirty": [],
+      "target_alive": true,
+      "observer_pid": 20684
+    }
+  ]
+}

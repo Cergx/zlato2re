@@ -1,0 +1,295 @@
+{
+  "started_utc": "2026-12-05T10:29:30.990615+00:00",
+  "stage": "completed",
+  "keys": {
+    "Space-formula-pass": {
+      "vk": 32,
+      "scan": 57,
+      "mode": "SendInput wVk=0, SCANCODE, separate packets",
+      "hold_s": 0.15,
+      "initially_up": true,
+      "down_events": 1,
+      "down_at": 344799.7788901,
+      "up_events": 1,
+      "up_at": 344799.9298598,
+      "finally_up": true
+    }
+  },
+  "sent_inputs": {},
+  "focus_recoveries": [],
+  "awaiting_operator_command": false,
+  "away_soak_restarts": 0,
+  "physical_idle_s_at_launch": 228.141535200004,
+  "synth_qualify": "MASKWATCH_QUALIFIED: calls=7 joins=5 commits=3 commitret=3 unattributed=5 writes=9 threads=7 gone=0 sampled=7 exit=0 dirty=[] alive=True",
+  "observer_sha256": "07807b876049ef19d2f12e60bd2de96b0d7d31e131667dfcd5c252a47b5a5e53",
+  "saves_before": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "provenance": {
+    "game_pid": 20216,
+    "dxwnd_pid": 18396,
+    "hwnd": 2033726
+  },
+  "focus": {
+    "window": {
+      "hwnd": 2033726,
+      "pid": 20216,
+      "process_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "parent_pid": 18396,
+      "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "class": "GX-Class",
+      "owner_hwnd": 0,
+      "parent_hwnd": 0,
+      "visible": true,
+      "minimized": false,
+      "onscreen_client_area": 786432,
+      "window_rect": [
+        0,
+        0,
+        1040,
+        807
+      ],
+      "client_rect": [
+        8,
+        31,
+        1032,
+        799
+      ],
+      "client_size": [
+        1024,
+        768
+      ],
+      "client_area": 786432,
+      "style": "0x14cf0000",
+      "exstyle": "0x100",
+      "foreground": true,
+      "first_seen_relative_ns": 0
+    },
+    "foreground": [
+      {
+        "hwnd": 2033726,
+        "pid": 20216,
+        "class": "GX-Class",
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+      }
+    ],
+    "focused": true,
+    "admitted": true
+  },
+  "modules": {
+    "server.dll": 335544320,
+    "client.dll": 301989888
+  },
+  "live_combat": {
+    "hero": {
+      "key": 1,
+      "row": 274116008,
+      "flags": 2114,
+      "life": 62
+    },
+    "hero_ap": 26,
+    "lives": {
+      "1": 62,
+      "2": 12,
+      "3": 31
+    },
+    "missing": [],
+    "ilon": {
+      "pointer": 281565840,
+      "name": "Илон",
+      "pos": [
+        754,
+        756
+      ],
+      "grid": [
+        62,
+        84
+      ]
+    },
+    "ilon_life": 31,
+    "bar_mad": 7.55
+  },
+  "loaded_state": {
+    "proxy": 276877032,
+    "world": 67256880,
+    "hero": {
+      "key": 1,
+      "row": 274116008,
+      "flags": 2114,
+      "life": 62
+    },
+    "companions": [
+      {
+        "key": 2,
+        "row": 282180904,
+        "flags": 66,
+        "life": 12
+      },
+      {
+        "key": 3,
+        "row": 275419128,
+        "flags": 130,
+        "life": 31
+      }
+    ],
+    "missing": []
+  },
+  "ilon": {
+    "life": 31,
+    "grid": [
+      62,
+      84
+    ],
+    "pos": [
+      754,
+      756
+    ]
+  },
+  "admit_lives": {
+    "1": 62,
+    "2": 12,
+    "3": 31
+  },
+  "pre_attach_dr": {
+    "threads": 20,
+    "gone": 0,
+    "dirty": []
+  },
+  "turn_observer": {
+    "observer_pid": 20048,
+    "ready": {
+      "pid": 20216,
+      "actors": [
+        67256880,
+        67284656,
+        275419128,
+        274116008
+      ],
+      "mode": "game",
+      "wait_error": 121
+    },
+    "mask": 256,
+    "max_calls": 4,
+    "mode": "game"
+  },
+  "log_baseline": [
+    31,
+    "Земфира : \"Осторожнее!\""
+  ],
+  "space_sent_utc": "2026-12-05T10:29:34.808144+00:00",
+  "calls": [
+    {
+      "input": [
+        3,
+        2,
+        256,
+        0,
+        0
+      ],
+      "mask_src": {
+        "writer": 335650084,
+        "writer_next": 335650090,
+        "mask": 256
+      },
+      "life_pre": 12,
+      "pool_pre": 18,
+      "chain": "branch",
+      "event": [
+        3,
+        2,
+        260,
+        0,
+        0
+      ]
+    }
+  ],
+  "chain_tags": {
+    "MASKWATCH_BOUND": 1,
+    "ARM": 58,
+    "LOAD_SLOT0": 1,
+    "READY": 1,
+    "MASKWRITE": 9,
+    "CALL_CALC": 1,
+    "P_ARG": 1,
+    "P_TEST": 1,
+    "BRANCH_E": 1,
+    "RET_CALC": 1,
+    "POST_MISSING": 1,
+    "SKIP_CALL": 2,
+    "SKIP_RET": 2
+  },
+  "watch_end": "window expired",
+  "post": {
+    "flags": 2114,
+    "lives": {
+      "1": 62,
+      "2": 15,
+      "3": 13
+    }
+  },
+  "log_new": [
+    {
+      "slot": 32,
+      "text": "Илон промахивается",
+      "kind": "miss",
+      "attacker": "Илон",
+      "target": null,
+      "lost_turn": false
+    },
+    {
+      "slot": 33,
+      "text": "Илон промахивается",
+      "kind": "miss",
+      "attacker": "Илон",
+      "target": null,
+      "lost_turn": false
+    },
+    {
+      "slot": 34,
+      "text": "Земфира применяет магию Лечение",
+      "kind": "spell",
+      "caster": "Земфира",
+      "spell": "Лечение"
+    },
+    {
+      "slot": 35,
+      "text": "Земфира применяет магию Лечение",
+      "kind": "spell",
+      "caster": "Земфира",
+      "spell": "Лечение"
+    },
+    {
+      "slot": 36,
+      "text": "Земфира применяет магию Древесные корни",
+      "kind": "spell",
+      "caster": "Земфира",
+      "spell": "Древесные корни"
+    },
+    {
+      "slot": 37,
+      "text": "Земфира наносит Илон 18 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Земфира",
+      "target": "Илон",
+      "amount": 18
+    },
+    {
+      "slot": 38,
+      "text": "Земфира - отравление",
+      "kind": "message"
+    }
+  ],
+  "log_overlap": true,
+  "saves_after": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "observer_detaches": [
+    {
+      "tag": "turn-observer",
+      "stop_sent": true,
+      "detached": true,
+      "exit_code": 0,
+      "threads": 20,
+      "gone": 0,
+      "dirty": [],
+      "target_alive": true,
+      "observer_pid": 20048
+    }
+  ]
+}

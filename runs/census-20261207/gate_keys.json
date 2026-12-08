@@ -1,0 +1,164 @@
+{
+ "scripts\\dialogs\\l10_1\\l10.p554_genious_healer.d554.age.cs": {
+  "nvars": 3,
+  "keys": []
+ },
+ "scripts\\dialogs\\l10_1\\l10.p557_tormentor.d557.age.cs": {
+  "nvars": 3,
+  "keys": []
+ },
+ "scripts\\dialogs\\l12_1\\l82.p537_son.d537.age.cs": {
+  "nvars": 3,
+  "keys": []
+ },
+ "scripts\\dialogs\\l13_2.p240_krokodil.d240.age.cs": {
+  "nvars": 3,
+  "keys": []
+ },
+ "scripts\\dialogs\\l19\\l19.p373_jena_raba.d373.age.cs": {
+  "nvars": 4,
+  "keys": []
+ },
+ "scripts\\dialogs\\l1_3.p2_kotar_ghost.d2.age.cs": {
+  "nvars": 7,
+  "keys": []
+ },
+ "scripts\\dialogs\\l29_1.p478_escort_leader.d478.age.cs": {
+  "nvars": 1,
+  "keys": [
+   [
+    "L06_MarvCapital_n5_Gates",
+    4398,
+    [
+     4399
+    ]
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l2_1\\l2_1.p50_burtun.d50.age.cs": {
+  "nvars": 2,
+  "keys": []
+ },
+ "scripts\\dialogs\\l2_1\\l56.p360_monstr_wizard.d360.age.cs": {
+  "nvars": 1,
+  "keys": []
+ },
+ "scripts\\dialogs\\l3_1\\l3.p617_silkmanufacturer.d617.age.cs": {
+  "nvars": 3,
+  "keys": []
+ },
+ "scripts\\dialogs\\l3_1\\l3_1.p336_shantagists_smena.d336.age.cs": {
+  "nvars": 2,
+  "keys": []
+ },
+ "scripts\\dialogs\\l3_1\\l3_2.p337_rest_guard1.d337.age.cs": {
+  "nvars": 2,
+  "keys": []
+ },
+ "scripts\\dialogs\\l3_1\\l3_3.p327_marvian1.d327.age.cs": {
+  "nvars": 2,
+  "keys": [
+   [
+    "L03_Ra_n2_SaveRichman",
+    990,
+    [
+     991,
+     996,
+     995
+    ]
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l3_1\\l3_3.p329_rich_peasant.d329.age.cs": {
+  "nvars": 3,
+  "keys": []
+ },
+ "scripts\\dialogs\\l3_3.p327_marvian1.d327.age.cs": {
+  "nvars": 2,
+  "keys": [
+   [
+    "L03_Ra_n2_SaveRichman",
+    990,
+    [
+     991,
+     996,
+     995
+    ]
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l3_3.p329_rich_peasant.d329.age.cs": {
+  "nvars": 3,
+  "keys": []
+ },
+ "scripts\\dialogs\\l4_1\\l94.p306_healers_friend.d306.age.cs": {
+  "nvars": 2,
+  "keys": []
+ },
+ "scripts\\dialogs\\l6_1\\l29_1.p478_escort_leader.d478.age.cs": {
+  "nvars": 1,
+  "keys": [
+   [
+    "L06_MarvCapital_n5_Gates",
+    4398,
+    [
+     4399
+    ]
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l82.p537_son.d537.age.cs": {
+  "nvars": 3,
+  "keys": []
+ },
+ "scripts\\dialogs\\l9.p610_5alivecitizen.d610.age.cs": {
+  "nvars": 1,
+  "keys": [
+   [
+    "L9_SeaCity_n5_HelpWitch",
+    3667,
+    [
+     3668,
+     3669
+    ]
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l9_1\\l9.p609_3alivetraider.d609.age.cs": {
+  "nvars": 1,
+  "keys": []
+ },
+ "scripts\\dialogs\\l9_1\\l9.p610_5alivecitizen.d610.age.cs": {
+  "nvars": 1,
+  "keys": [
+   [
+    "L9_SeaCity_n5_HelpWitch",
+    3667,
+    [
+     3668,
+     3669
+    ]
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l9_1\\l9_2.p445_clerics_leader.d445.age.cs": {
+  "nvars": 4,
+  "keys": []
+ },
+ "scripts\\dialogs\\zlato_czen_1\\l2_1.p50_burtun.d50.age.cs": {
+  "nvars": 2,
+  "keys": []
+ },
+ "scripts\\dialogs\\zlato_czen_1\\l53_2.p167_smith_hermit.d167.age.cs": {
+  "nvars": 3,
+  "keys": []
+ },
+ "scripts\\dialogs\\zlato_scen2\\l24.p157_grand_bear_leader.d157.age.cs": {
+  "nvars": 3,
+  "keys": []
+ },
+ "scripts\\dialogs\\zlato_scen2\\l27.p154_alive_big_tree.d154.age.cs": {
+  "nvars": 3,
+  "keys": []
+ }
+}

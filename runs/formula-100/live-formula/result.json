@@ -1,0 +1,224 @@
+{
+  "started_utc": "2026-12-05T09:23:37.325461+00:00",
+  "stage": "completed",
+  "keys": {
+    "Space-formula-pass": {
+      "vk": 32,
+      "scan": 57,
+      "mode": "SendInput wVk=0, SCANCODE, separate packets",
+      "hold_s": 0.15,
+      "initially_up": true,
+      "down_events": 1,
+      "down_at": 340845.8352203,
+      "up_events": 1,
+      "up_at": 340845.9867023,
+      "finally_up": true
+    }
+  },
+  "sent_inputs": {},
+  "focus_recoveries": [],
+  "awaiting_operator_command": false,
+  "physical_idle_s_at_launch": 152.18842930003302,
+  "synth_qualify": "MASKWATCH_QUALIFIED: calls=7 joins=5 commits=3 commitret=3 unattributed=5 writes=9 threads=7 gone=0 sampled=7 exit=0 dirty=[] alive=True",
+  "observer_sha256": "74f3cc57e0d9d30d1b90acafd4d18cf497a4c1ea66ee4455d03dbcf697978e68",
+  "saves_before": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "provenance": {
+    "game_pid": 20216,
+    "dxwnd_pid": 18396,
+    "hwnd": 2033726
+  },
+  "focus": {
+    "window": {
+      "hwnd": 2033726,
+      "pid": 20216,
+      "process_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "parent_pid": 18396,
+      "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "class": "GX-Class",
+      "owner_hwnd": 0,
+      "parent_hwnd": 0,
+      "visible": true,
+      "minimized": false,
+      "onscreen_client_area": 786432,
+      "window_rect": [
+        0,
+        0,
+        1040,
+        807
+      ],
+      "client_rect": [
+        8,
+        31,
+        1032,
+        799
+      ],
+      "client_size": [
+        1024,
+        768
+      ],
+      "client_area": 786432,
+      "style": "0x14cf0000",
+      "exstyle": "0x100",
+      "foreground": true,
+      "first_seen_relative_ns": 0
+    },
+    "foreground": [
+      {
+        "hwnd": 2033726,
+        "pid": 20216,
+        "class": "GX-Class",
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+      }
+    ],
+    "focused": true,
+    "admitted": true
+  },
+  "modules": {
+    "server.dll": 335544320,
+    "client.dll": 301989888
+  },
+  "live_combat": {
+    "hero": {
+      "key": 1,
+      "row": 68899480,
+      "flags": 2114,
+      "life": 15
+    },
+    "hero_ap": 38,
+    "lives": {
+      "1": 15,
+      "3": 55
+    },
+    "missing": [
+      2
+    ],
+    "ilon": {
+      "pointer": 278461176,
+      "name": "Илон",
+      "pos": [
+        651,
+        829
+      ],
+      "grid": [
+        54,
+        92
+      ]
+    },
+    "ilon_life": 55,
+    "bar_mad": 0.0
+  },
+  "loaded_state": {
+    "proxy": 272933344,
+    "world": 67256880,
+    "hero": {
+      "key": 1,
+      "row": 68899480,
+      "flags": 2114,
+      "life": 15
+    },
+    "companions": [
+      {
+        "key": 3,
+        "row": 274118032,
+        "flags": 130,
+        "life": 55
+      }
+    ],
+    "missing": [
+      2
+    ]
+  },
+  "ilon": {
+    "life": 55,
+    "grid": [
+      54,
+      92
+    ],
+    "pos": [
+      651,
+      829
+    ]
+  },
+  "admit_lives": {
+    "1": 15,
+    "3": 55
+  },
+  "pre_attach_dr": {
+    "threads": 20,
+    "gone": 0,
+    "dirty": []
+  },
+  "turn_observer": {
+    "observer_pid": 13356,
+    "ready": {
+      "pid": 20216,
+      "actors": [
+        67256880,
+        67284656,
+        274118032,
+        68899480
+      ],
+      "mode": "game",
+      "wait_error": 121
+    },
+    "mask": 256,
+    "max_calls": 4,
+    "mode": "game"
+  },
+  "log_baseline": [
+    20,
+    "Илон промахивается"
+  ],
+  "space_sent_utc": "2026-12-05T09:23:40.908727+00:00",
+  "calls": [],
+  "chain_tags": {
+    "MASKWATCH_BOUND": 1,
+    "ARM": 28,
+    "LOAD_SLOT0": 1,
+    "READY": 1,
+    "MASKWRITE": 3,
+    "SKIP_CALL": 2,
+    "SKIP_RET": 2
+  },
+  "watch_end": "window expired",
+  "post": {
+    "flags": 2114,
+    "lives": {
+      "1": 1,
+      "3": 56
+    }
+  },
+  "log_new": [
+    {
+      "slot": 21,
+      "text": "Илон наносит Cergx 14 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Илон",
+      "target": "Cergx",
+      "amount": 14
+    },
+    {
+      "slot": 22,
+      "text": "Илон промахивается",
+      "kind": "miss",
+      "attacker": "Илон",
+      "target": null,
+      "lost_turn": false
+    }
+  ],
+  "log_overlap": true,
+  "saves_after": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "observer_detaches": [
+    {
+      "tag": "turn-observer",
+      "stop_sent": true,
+      "detached": true,
+      "exit_code": 0,
+      "threads": 20,
+      "gone": 0,
+      "dirty": [],
+      "target_alive": true,
+      "observer_pid": 13356
+    }
+  ]
+}

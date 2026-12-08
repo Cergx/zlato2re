@@ -1,0 +1,229 @@
+{
+ "scripts\\dialogs\\l12_1\\l12_3_vishibala.age.cs": {
+  "9178/10324": [
+   "S",
+   "taverna_povtor",
+   1,
+   10326,
+   [
+    10316
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l12_1\\l7_2.p219_strong_hunter.d219.age.cs": {
+  "6062/1742": [
+   "S",
+   "L12_n2_HelpPoetHunter",
+   1,
+   1755,
+   [
+    8103,
+    8110,
+    8155
+   ]
+  ],
+  "15979/1742": [
+   "S",
+   "L12_n2_HelpPoetHunter",
+   1,
+   1755,
+   [
+    8103,
+    8110,
+    8155
+   ]
+  ],
+  "15999/1742": [
+   "S",
+   "L12_n2_HelpPoetHunter",
+   1,
+   1755,
+   [
+    8103,
+    8110,
+    8155
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l1_1_nap\\l1_svet_femalepeasant1.age.cs": {
+  "514/524": [
+   "S",
+   "nap_dlg",
+   1,
+   527,
+   [
+    1529
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l1_1_nap\\l1_svet_malepeasant2.age.cs": {
+  "369/371": [
+   "S",
+   "nap_dlg",
+   1,
+   380,
+   [
+    382
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l1_1_nap\\l1_svet_malepeasant3.age.cs": {
+  "449/7224": [
+   "S",
+   "nap_dlg",
+   1,
+   452,
+   [
+    467
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l4_1\\l4_2.p302_allergy_guardian.d302.age.cs": {
+  "3048/3049": [
+   "S",
+   "L04_Forpost_n3_Alergia",
+   6,
+   3050,
+   [
+    10594
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l4_1\\l4_2.p310_vine_guardian.d310.age.cs": {
+  "5630/5633": [
+   "P",
+   "L04_Forpost_n5_VineToGuard",
+   5,
+   "vineguard_povtor",
+   3,
+   5626,
+   [
+    5624
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l5_1.p372_podstrekatel_leader.d372.age.cs": {
+  "5327/6746": null,
+  "8605/2708": null
+ },
+ "scripts\\dialogs\\l5_1\\l5_2.p309_starosta_deviche_pole.d309.age.cs": {
+  "5281/5272": null
+ },
+ "scripts\\dialogs\\l5_1\\l5_2.p369_deviche_pole_voevoda.d369.age.cs": {
+  "2561/6811": [
+   "S",
+   "L05_n4_KoldunSvadba",
+   1,
+   6812,
+   [
+    6814,
+    6830
+   ]
+  ],
+  "2569/6811": [
+   "S",
+   "L05_n4_KoldunSvadba",
+   1,
+   6812,
+   [
+    6814,
+    6830
+   ]
+  ],
+  "2571/6811": [
+   "S",
+   "L05_n4_KoldunSvadba",
+   1,
+   6812,
+   [
+    6814,
+    6830
+   ]
+  ],
+  "6871/6811": [
+   "S",
+   "L05_n4_KoldunSvadba",
+   1,
+   6812,
+   [
+    6814,
+    6830
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l7_1\\l7.p578_karav_1generalguard.d578.age.cs": {
+  "3801/7670": [
+   "ZERO"
+  ],
+  "3808/7670": [
+   "ZERO"
+  ],
+  "3823/7670": [
+   "ZERO"
+  ],
+  "6113/7670": [
+   "ZERO"
+  ],
+  "6125/7670": [
+   "ZERO"
+  ],
+  "7664/7670": [
+   "ZERO"
+  ]
+ },
+ "scripts\\dialogs\\l89\\l89_2.p13_zazabornaya_starosta1.d13.age.cs": {
+  "11409/11412": [
+   "ZERO"
+  ],
+  "11468/10657": [
+   "S",
+   "L89_Starosta_vs_Scotnik",
+   5,
+   10548,
+   [
+    11480
+   ]
+  ]
+ },
+ "scripts\\dialogs\\l8_1\\l8.p633_totalizgmur.d633.age.cs": {
+  "16993/16994": [
+   "S",
+   "race_result",
+   1,
+   16996,
+   [
+    16461
+   ]
+  ],
+  "17000/17001": [
+   "S",
+   "race_result",
+   1,
+   16996,
+   [
+    16461
+   ]
+  ],
+  "17007/539": [
+   "S",
+   "race_result",
+   1,
+   17013,
+   [
+    568
+   ]
+  ]
+ },
+ "scripts\\dialogs\\scen2\\37_1_soul.age.cs": {
+  "10134/10135": [
+   "S",
+   "soul_povtor",
+   3,
+   10093,
+   [
+    10098,
+    568
+   ]
+  ]
+ }
+}

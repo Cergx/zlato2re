@@ -1,0 +1,252 @@
+{
+  "started_utc": "2026-12-05T12:54:47.232908+00:00",
+  "stage": "completed",
+  "keys": {
+    "Space-formula-pass": {
+      "vk": 32,
+      "scan": 57,
+      "mode": "SendInput wVk=0, SCANCODE, separate packets",
+      "hold_s": 0.15,
+      "initially_up": true,
+      "down_events": 1,
+      "down_at": 353516.0537146,
+      "up_events": 1,
+      "up_at": 353516.2052497,
+      "finally_up": true
+    }
+  },
+  "sent_inputs": {},
+  "focus_recoveries": [],
+  "awaiting_operator_command": false,
+  "away_soak_restarts": 0,
+  "physical_idle_s_at_launch": 154.5156421000138,
+  "synth_qualify": "MASKWATCH_QUALIFIED: calls=7 joins=5 commits=3 commitret=3 unattributed=5 writes=9 threads=7 gone=0 sampled=7 exit=0 dirty=[] alive=True",
+  "observer_sha256": "3c226d3ebf436033ccda01ec39aa35b65bfc056f21368292d6fb15ca75b2afba",
+  "saves_before": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "provenance": {
+    "game_pid": 15980,
+    "dxwnd_pid": 3216,
+    "hwnd": 3277916
+  },
+  "focus": {
+    "window": {
+      "hwnd": 3277916,
+      "pid": 15980,
+      "process_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "parent_pid": 3216,
+      "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)",
+      "class": "GX-Class",
+      "owner_hwnd": 0,
+      "parent_hwnd": 0,
+      "visible": true,
+      "minimized": false,
+      "onscreen_client_area": 786432,
+      "window_rect": [
+        0,
+        0,
+        1040,
+        807
+      ],
+      "client_rect": [
+        8,
+        31,
+        1032,
+        799
+      ],
+      "client_size": [
+        1024,
+        768
+      ],
+      "client_area": 786432,
+      "style": "0x14cf0000",
+      "exstyle": "0x100",
+      "foreground": true,
+      "first_seen_relative_ns": 0
+    },
+    "foreground": [
+      {
+        "hwnd": 3277916,
+        "pid": 15980,
+        "class": "GX-Class",
+        "title": "GoldenLand v1.3 (Apr 19 2004 10:44:02)"
+      }
+    ],
+    "focused": true,
+    "admitted": true
+  },
+  "modules": {
+    "server.dll": 335544320,
+    "client.dll": 301989888
+  },
+  "live_combat": {
+    "hero": {
+      "key": 1,
+      "row": 67916440,
+      "flags": 2114,
+      "life": 80
+    },
+    "hero_ap": 38,
+    "lives": {
+      "1": 80,
+      "2": 44,
+      "3": 26
+    },
+    "missing": [],
+    "ilon": {
+      "pointer": 278461176,
+      "name": "Илон",
+      "pos": [
+        588,
+        772
+      ],
+      "grid": [
+        49,
+        85
+      ]
+    },
+    "ilon_life": 26,
+    "bar_mad": 0.0
+  },
+  "loaded_state": {
+    "proxy": 272933344,
+    "world": 66273840,
+    "hero": {
+      "key": 1,
+      "row": 67916440,
+      "flags": 2114,
+      "life": 80
+    },
+    "companions": [
+      {
+        "key": 2,
+        "row": 272829296,
+        "flags": 66,
+        "life": 44
+      },
+      {
+        "key": 3,
+        "row": 274118032,
+        "flags": 130,
+        "life": 26
+      }
+    ],
+    "missing": []
+  },
+  "ilon": {
+    "life": 26,
+    "grid": [
+      49,
+      85
+    ],
+    "pos": [
+      588,
+      772
+    ]
+  },
+  "admit_lives": {
+    "1": 80,
+    "2": 44,
+    "3": 26
+  },
+  "pre_attach_dr": {
+    "threads": 22,
+    "gone": 0,
+    "dirty": []
+  },
+  "turn_observer": {
+    "observer_pid": 6188,
+    "ready": {
+      "pid": 15980,
+      "actors": [
+        66273840,
+        66301616,
+        274118032,
+        67916440
+      ],
+      "mode": "game",
+      "wait_error": 121
+    },
+    "mask": 256,
+    "max_calls": 4,
+    "mode": "game"
+  },
+  "log_baseline": [
+    31,
+    "Земфира наносит Илон 7 пунктов повреждений"
+  ],
+  "space_sent_utc": "2026-12-05T12:54:50.988121+00:00",
+  "calls": [],
+  "chain_tags": {
+    "MASKWATCH_BOUND": 1,
+    "ARM": 27,
+    "LOAD_SLOT0": 1,
+    "READY": 1,
+    "MASKWRITE": 2,
+    "SKIP_CALL": 1,
+    "SKIP_RET": 1
+  },
+  "watch_end": "window expired",
+  "post": {
+    "flags": 66,
+    "lives": {
+      "1": 80,
+      "2": 44
+    }
+  },
+  "log_new": [
+    {
+      "slot": 32,
+      "text": "Илон наносит Земфира 19 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Илон",
+      "target": "Земфира",
+      "amount": 19
+    },
+    {
+      "slot": 33,
+      "text": "Земфира применяет магию Огниво",
+      "kind": "spell",
+      "caster": "Земфира",
+      "spell": "Огниво"
+    },
+    {
+      "slot": 34,
+      "text": "Земфира наносит Илон 37 пунктов повреждений",
+      "kind": "damage",
+      "attacker": "Земфира",
+      "target": "Илон",
+      "amount": 37
+    },
+    {
+      "slot": 35,
+      "text": "Cergx получает 14 очков опыта",
+      "kind": "message"
+    },
+    {
+      "slot": 36,
+      "text": "Земфира получает 14 очков опыта",
+      "kind": "message"
+    },
+    {
+      "slot": 37,
+      "text": "Илон умирает",
+      "kind": "death",
+      "actor": "Илон"
+    }
+  ],
+  "log_overlap": true,
+  "saves_after": "52ab4d398e9826a368e36b9e652d3e32429f55598ff2a4a31e0d6bdcd2f5ca6b",
+  "observer_detaches": [
+    {
+      "tag": "turn-observer",
+      "stop_sent": true,
+      "detached": true,
+      "exit_code": 0,
+      "threads": 22,
+      "gone": 0,
+      "dirty": [],
+      "target_alive": true,
+      "observer_pid": 6188
+    }
+  ]
+}

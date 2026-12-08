@@ -1,0 +1,46 @@
+{
+ "scripts\\dialogs\\l11_2.p242_serugen_marksman_leader.d242.age.cs": {
+  "14684/13192": "NO-PATH"
+ },
+ "scripts\\dialogs\\l1_1\\l89_3.p15_zazabornaya_bandit1.d15.age.cs": {
+  "10831/11163": "NO-PATH",
+  "10650/6281": "NO-PATH",
+  "11558/11086": "NO-PATH"
+ },
+ "scripts\\dialogs\\l3_1\\l3.p617_silkmanufacturer.d617.age.cs": {
+  "10689/1644": "NO-PATH"
+ },
+ "scripts\\dialogs\\l7_1\\l9_3.p415_sotniks_friend.d415.age.cs": {
+  "9288/3848": "NO-PATH"
+ },
+ "scripts\\dialogs\\l89\\l89_3.p15_zazabornaya_bandit1.d15.age.cs": {
+  "10831/11163": "NO-PATH",
+  "10650/6281": "NO-PATH"
+ },
+ "scripts\\dialogs\\l9_1\\l9_3.p456_port_slut.d456.age.cs": {
+  "4913/399": "NO-PATH",
+  "4914/399": "NO-PATH",
+  "4913/401": "NO-PATH",
+  "4914/401": "NO-PATH",
+  "3/1295": "NO-PATH",
+  "1084/1093": "NO-PATH"
+ },
+ "scripts\\dialogs\\l9_3.p415_sotniks_friend.d415.age.cs": {
+  "9288/3848": "NO-PATH"
+ },
+ "scripts\\dialogs\\scen1\\l11_2.p242_serugen_marksman_leader.d242.age.cs": {
+  "14684/13192": "NO-PATH"
+ },
+ "scripts\\dialogs\\scen1\\l13_1.p239_fishermans_leader.d239.age.cs": {
+  "13822/14462": "NO-PATH",
+  "14458/14462": "NO-PATH",
+  "13829/14462": "NO-PATH",
+  "15000/14462": "NO-PATH",
+  "13837/14462": "NO-PATH",
+  "13841/14462": "NO-PATH",
+  "14460/14462": "NO-PATH"
+ },
+ "scripts\\dialogs\\unique\\circus_leader.age.cs": {
+  "5126/4456": "NO-PATH"
+ }
+}

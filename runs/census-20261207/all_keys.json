@@ -1,0 +1,359 @@
+{
+ "scripts\\dialogs\\l29_1.p478_escort_leader.d478.age.cs": [
+  {
+   "L06_MarvCapital_n5_Gates": 1.0
+  },
+  4398,
+  [
+   4399
+  ]
+ ],
+ "scripts\\dialogs\\l3_1\\l3_3.p327_marvian1.d327.age.cs": [
+  {
+   "L03_Ra_n2_SaveRichman": 1.0
+  },
+  990,
+  [
+   991,
+   996,
+   995
+  ]
+ ],
+ "scripts\\dialogs\\l3_3.p327_marvian1.d327.age.cs": [
+  {
+   "L03_Ra_n2_SaveRichman": 1.0
+  },
+  990,
+  [
+   991,
+   996,
+   995
+  ]
+ ],
+ "scripts\\dialogs\\l6_1\\l29_1.p478_escort_leader.d478.age.cs": [
+  {
+   "L06_MarvCapital_n5_Gates": 1.0
+  },
+  4398,
+  [
+   4399
+  ]
+ ],
+ "scripts\\dialogs\\l9.p610_5alivecitizen.d610.age.cs": [
+  {
+   "L9_SeaCity_n5_HelpWitch": 1.0
+  },
+  3667,
+  [
+   3668,
+   3669
+  ]
+ ],
+ "scripts\\dialogs\\l9_1\\l9.p610_5alivecitizen.d610.age.cs": [
+  {
+   "L9_SeaCity_n5_HelpWitch": 1.0
+  },
+  3667,
+  [
+   3668,
+   3669
+  ]
+ ],
+ "scripts\\dialogs\\l10_1\\l10.p554_genious_healer.d554.age.cs": [
+  {
+   "L11_Turbern_Capital_n4_FindLekar": 3.0
+  },
+  8220,
+  [
+   8212
+  ]
+ ],
+ "scripts\\dialogs\\l10_1\\l10.p557_tormentor.d557.age.cs": [
+  {
+   "L11_Turbern_Capital_n4_FindLekar": 4.0
+  },
+  16942,
+  [
+   808
+  ]
+ ],
+ "scripts\\dialogs\\l12_1\\l82.p537_son.d537.age.cs": [
+  {
+   "L12_Turbern_Second_n2_FindBoy": 1.0,
+   "L12_boy_povtor": 0.0
+  },
+  7621,
+  [
+   568,
+   8893
+  ]
+ ],
+ "scripts\\dialogs\\l13_2.p240_krokodil.d240.age.cs": [
+  {
+   "L13_crocodile_povtor": 0.0,
+   "L14_Vega_VolhvHelp": 2.0
+  },
+  14476,
+  [
+   13169,
+   15004
+  ]
+ ],
+ "scripts\\dialogs\\l19\\l19.p373_jena_raba.d373.age.cs": [
+  {
+   "Jena_Raba_povtor": 0.0,
+   "L19_Boromiriza_n1_Slave": 1.0
+  },
+  92,
+  [
+   264
+  ]
+ ],
+ "scripts\\dialogs\\l2_1\\l2_1.p50_burtun.d50.age.cs": [
+  {
+   "L2_Korchma_GetBraslet": 2.0
+  },
+  1478,
+  [
+   11712,
+   568
+  ]
+ ],
+ "scripts\\dialogs\\l2_1\\l56.p360_monstr_wizard.d360.age.cs": [
+  {
+   "L02_2_Korchma_n2_Scroll": 2.0
+  },
+  10569,
+  [
+   6805
+  ]
+ ],
+ "scripts\\dialogs\\l3_1\\l3_1.p336_shantagists_smena.d336.age.cs": [
+  {
+   "L03_Ra_n4_BlackMail": 5.0
+  },
+  10719,
+  [
+   1285
+  ]
+ ],
+ "scripts\\dialogs\\l3_1\\l3_2.p337_rest_guard1.d337.age.cs": [
+  {
+   "L03_Ra_n4_BlackMail": 3.0
+  },
+  1965,
+  [
+   1276,
+   1277
+  ]
+ ],
+ "scripts\\dialogs\\l3_1\\l3_3.p329_rich_peasant.d329.age.cs": [
+  {
+   "L03_Ra_n2_SaveRichman": 1.0,
+   "richman_povtor": 0.0
+  },
+  16299,
+  [
+   989
+  ]
+ ],
+ "scripts\\dialogs\\l3_3.p329_rich_peasant.d329.age.cs": [
+  {
+   "L03_Ra_n2_SaveRichman": 1.0,
+   "richman_povtor": 0.0
+  },
+  16299,
+  [
+   989
+  ]
+ ],
+ "scripts\\dialogs\\l4_1\\l94.p306_healers_friend.d306.age.cs": [
+  {
+   "L04_Forpost_n3_Alergia": 2.0,
+   "healerfriend_povtor": 0.0
+  },
+  5557,
+  [
+   5558,
+   3002
+  ]
+ ],
+ "scripts\\dialogs\\l82.p537_son.d537.age.cs": [
+  {
+   "L12_Turbern_Second_n2_FindBoy": 1.0,
+   "L12_boy_povtor": 0.0
+  },
+  7621,
+  [
+   568,
+   8893
+  ]
+ ],
+ "scripts\\dialogs\\l9_1\\l9_2.p445_clerics_leader.d445.age.cs": [
+  {
+   "L9_SeaCity_n3_TeachMage": 1.0,
+   "mage_life": 1.0
+  },
+  3463,
+  [
+   3464,
+   2962
+  ]
+ ],
+ "scripts\\dialogs\\zlato_czen_1\\l2_1.p50_burtun.d50.age.cs": [
+  {
+   "L2_Korchma_GetBraslet": 2.0
+  },
+  1478,
+  [
+   11712,
+   568
+  ]
+ ],
+ "scripts\\dialogs\\zlato_czen_1\\l53_2.p167_smith_hermit.d167.age.cs": [
+  {
+   "L2_Korchma_MakeGoldenAxe": 5.0
+  },
+  15091,
+  [
+   13192
+  ]
+ ],
+ "scripts\\dialogs\\zlato_scen2\\l24.p157_grand_bear_leader.d157.age.cs": [
+  {
+   "L24_GreatBear_povtor": 0.0,
+   "L56_Wizard_curse": 1.0
+  },
+  14155,
+  [
+   14157,
+   14156
+  ]
+ ],
+ "scripts\\dialogs\\l3_1\\l3.p617_silkmanufacturer.d617.age.cs": [
+  {
+   "L03_Ra_n1_BugsTraider": 6.0
+  },
+  5129,
+  [
+   10688,
+   5131
+  ]
+ ],
+ "scripts\\dialogs\\l9_1\\l9.p609_3alivetraider.d609.age.cs": [
+  {
+   "L9_SeaCity_n3_TeachMage": 6.0
+  },
+  3535,
+  [
+   3536,
+   1506
+  ]
+ ],
+ "scripts\\dialogs\\l1_1\\l89_3.p15_zazabornaya_bandit1.d15.age.cs": [
+  {
+   "L1_Svetlograd_s2_HelpMyasen": 0.0,
+   "L89_Starosta_vs_Scotnik": 5.0
+  },
+  11559,
+  [
+   11560
+  ]
+ ],
+ "scripts\\dialogs\\l9_1\\l9_3.p456_port_slut.d456.age.cs": [
+  {
+   "L9_SeaCity_n6_HelpSlut": 4.0,
+   "prostitutka_povtor": 0.0
+  },
+  3,
+  [
+   9536,
+   1295
+  ]
+ ],
+ "scripts\\dialogs\\l11_2.p242_serugen_marksman_leader.d242.age.cs": [
+  {
+   "L06_MarvCapital_s1_GetAmulet": 0.0,
+   "L11_MarketKeeper_povtor": 1.0
+  },
+  14677,
+  [
+   14113
+  ]
+ ],
+ "scripts\\dialogs\\l4_1\\l4_1.p308_provider.d308.age.cs": [
+  {
+   "L04_Forpost_n4_DostavitMed": 0.0,
+   "forpost_provider_povtor": 1.0
+  },
+  5525,
+  [
+   5527,
+   4585
+  ]
+ ],
+ "scripts\\dialogs\\l5_1\\l5_2.p369_deviche_pole_voevoda.d369.age.cs": [
+  {
+   "L05_Devpole_n2_StuffVsNavi": 0.0,
+   "voevoda_povtor": 1.0
+  },
+  5340,
+  [
+   5335,
+   5336
+  ]
+ ],
+ "scripts\\dialogs\\scen1\\l11_2.p242_serugen_marksman_leader.d242.age.cs": [
+  {
+   "L06_MarvCapital_s1_GetAmulet": 0.0,
+   "L11_MarketKeeper_povtor": 1.0
+  },
+  14677,
+  [
+   14113
+  ]
+ ],
+ "scripts\\dialogs\\scen1\\l13_1.p239_fishermans_leader.d239.age.cs": [
+  {
+   "L13_Tarvik_HelpCriminal": 2.0,
+   "L14_Vega_VolhvHelp": 0.0
+  },
+  13837,
+  [
+   15001,
+   13838
+  ]
+ ],
+ "scripts\\dialogs\\unique\\circus_leader.age.cs": [
+  {
+   "circus_unique": 2.0
+  },
+  5130,
+  [
+   5134,
+   5136
+  ]
+ ],
+ "scripts\\dialogs\\l7_1\\l9_3.p415_sotniks_friend.d415.age.cs": [
+  {
+   "L07_Karavan_n1_HelpSotnik": 7,
+   "L07_sotnicfriend_povtor": 0
+  },
+  3849,
+  [
+   3850,
+   3851
+  ]
+ ],
+ "scripts\\dialogs\\l9_3.p415_sotniks_friend.d415.age.cs": [
+  {
+   "L07_Karavan_n1_HelpSotnik": 7,
+   "L07_sotnicfriend_povtor": 0
+  },
+  3849,
+  [
+   3850,
+   3851
+  ]
+ ]
+}
