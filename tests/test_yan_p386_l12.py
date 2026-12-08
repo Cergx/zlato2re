@@ -15,30 +15,36 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'tools'))
 
 from automation.host_paths import resolve_host_path
 from replay.bt_vars import load_vars_full
-from replay.dialogue_entry import placed_dialogue_page, placed_person_entry
+from replay.dialogue_entry import (hero_parameters, placed_dialogue_page,
+                                   placed_person_entry)
 from replay.pak_reader import Pak
 from replay.placed_session import dialogue_phrase_texts
 from save_reader import load_world
 
-PARAMS = {'EXPERIENCE': 300, 'REPUTATION': 0, 'INTELLIGENCE': 5,
-          'WISDOM': 5, 'STRENGTH': 5, 'CONSTITUTION': 5, 'DEXTERITY': 5,
-          'LUCK': 5, 'PERCEPTION': 5, 'MAXIMUM LIFE': 21, 'LIFE': 21,
-          'ENERGY': 21}
+VITALS = {'EXPERIENCE': 300, 'MAXIMUM LIFE': 21, 'LIFE': 21, 'ENERGY': 21}
 
 
-def _rows():
+def _world():
     base = os.fspath(resolve_host_path('authoritative_zlato2'))
-    world = load_world(open(os.path.join(base, 'Saves', 'slot0.sav'),
-                            'rb').read())[1]
+    return load_world(open(os.path.join(base, 'Saves', 'slot0.sav'),
+                           'rb').read())[1]
+
+
+def _rows(world):
     start = world.find(b'BT_VARS')
     return load_vars_full(world[start:world.find(b'BT_', start + 8)])
 
 
 def _yan_page(pak_levels, pak_scripts):
+    world = _world()
+    rows = _rows(world)
     entry = placed_person_entry(pak_levels, pak_scripts, 'l1_2',
                                 position=(40, 138))
-    return entry, placed_dialogue_page(pak_scripts, entry, _rows(),
-                                       person_parameters=dict(PARAMS),
+    params = hero_parameters(world)
+    params['REPUTATION'] = {n: v for n, v, _f in rows}['slava']
+    params.update(VITALS)
+    return entry, placed_dialogue_page(pak_scripts, entry, rows,
+                                       person_parameters=params,
                                        random_seed=1000)
 
 
