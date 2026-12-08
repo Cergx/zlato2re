@@ -38,6 +38,9 @@ PAIR_P = {
     ('ilon', 'zem'): 0.64,    # measured f28c2
 }
 MEAN_DAMAGE = {'hero': 20, 'zem': 18, 'ilon': 24}
+# Bow 713 .itm base totals 11-19 (mean 15); the sim keeps flat 20
+# because raw base WITHOUT the stat/factor addends flips seed1 to
+# defeat (verified). The +~5 (strength/skill/factor) stays live.
 # The 3 ARW_ ammo uids (WPN_arrow census); the hero's bow fires these.
 ARROW_UIDS = frozenset({919, 920, 921})
 # The 3 BLT_ ammo uids (WPN_bolt census); Zemfira's crossbow fires these.
