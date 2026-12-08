@@ -233,7 +233,7 @@ FLOORS = {
     'test_bt_vars.py': 5,
     'test_diary_graph.py': 9,
     'test_inter_trader_path.py': 3,
-    'test_shop_oracle.py': 5,
+    'test_shop_oracle.py': 6,
     'test_xp_awards.py': 4,
     'test_door_triggers.py': 5,
     'test_tile_grid.py': 5,

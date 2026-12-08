@@ -37,6 +37,13 @@ class ShopOracleTest(unittest.TestCase):
         row = self.by_tech['BOW_1_04_1']
         self.assertEqual((row['uid'], row['price']), (716, 255))
 
+    def test_neutral_price_equals_base(self):
+        from replay.item_stats import load_item_stats
+        for row in gryn_lv1_oracle():
+            base = load_item_stats(row['uid'])['price']
+            self.assertEqual(row['price'], base,
+                             'uid %d' % row['uid'])
+
 
 if __name__ == '__main__':
     unittest.main()
