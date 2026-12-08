@@ -75,6 +75,18 @@ class CombatSimTest(unittest.TestCase):
         self.assertEqual(len(fired), 1)
         self.assertGreater(len(refused), 0)
 
+    def test_arrow_uids_match_census(self):
+        from replay.item_labels import load_item_labels
+        from replay.weapon_ammo import load_weapon_templates
+        from replay.combat_sim import ARROW_UIDS
+        labels = load_item_labels()
+        templates = load_weapon_templates()
+        census = {uid for uid, fam in templates.items()
+                  if fam == 'WPN_arrow'
+                  and (labels.get(uid) or {}).get(
+                      'tech', '').startswith('ARW_')}
+        self.assertEqual(set(ARROW_UIDS), census)
+
 
 if __name__ == '__main__':
     unittest.main()

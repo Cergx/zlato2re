@@ -75,6 +75,16 @@ class DiaryGraphTest(unittest.TestCase):
         with self.assertRaises(KeyError):
             family_stages([(9999, 1)], {0: 'tower'})
 
+    def test_current_stages(self):
+        from replay.diary_graph import current_stages
+        tech_of = {sid: v['tech'] for sid, v in self.quests.items()}
+        current = current_stages(self.edges, tech_of)
+        self.assertEqual(len(current), 40)
+        self.assertEqual(current['bag'], 536)
+        self.assertEqual(current['tower'], 3)
+        self.assertEqual(current['road'], 487)
+        self.assertEqual(current['helm'], 521)
+
     def test_edge_context_labels(self):
         from replay.diary_graph import edge_context
         labels = edge_context(_diary('slot1.sav'))

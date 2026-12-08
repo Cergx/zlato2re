@@ -47,6 +47,24 @@ def family_stages(edges: list[tuple[int, int]],
     return grouped
 
 
+def current_stages(edges: list[tuple[int, int]],
+                   tech_of: dict[int, str]) -> dict[str, int]:
+    """Current stage per quest family (max internal stage id).
+
+    Internal edges only (quest/stage share the family stem); cross
+    unlock edges excluded. Max id reads as latest ([INFERENCE]
+    author order).
+    """
+    grouped: dict[str, list[int]] = {}
+    for quest, stage in edges:
+        if quest not in tech_of or stage not in tech_of:
+            raise KeyError('edge (%d,%d) missing tech' % (quest, stage))
+        if _stem(tech_of[quest]) != _stem(tech_of[stage]):
+            continue
+        grouped.setdefault(_stem(tech_of[quest]), []).append(stage)
+    return {family: max(stages) for family, stages in grouped.items()}
+
+
 def edge_context(chunk: bytes) -> list[str]:
     """Observed S/P/M/T labels for the 4 dwords after each marker pair.
 
