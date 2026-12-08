@@ -20,7 +20,8 @@ from automation.render_capture import _INPUT, _KEYBDINPUT
 KEYS = {"SPACE": (0x20, 0x39), "J": (0x4A, 0x24), "I": (0x49, 0x17),
         "ENTER": (0x0D, 0x1C), "ESC": (0x1B, 0x01),
         "LEFT": (0x25, 0x4B), "UP": (0x26, 0x48),
-        "RIGHT": (0x27, 0x4D), "DOWN": (0x28, 0x50)}
+        "RIGHT": (0x27, 0x4D), "DOWN": (0x28, 0x50),
+        "F5": (0x74, 0x3F), "F9": (0x78, 0x43)}
 KEYS.update({digit: (ord(digit), scan) for scan, digit in enumerate("1234567890", 2)})
 
 
@@ -56,7 +57,7 @@ def validated_steps(steps):
         if action == "drag" and any(type(step.get(axis)) is not int for axis in ("x1", "y1", "x2", "y2")):
             raise ValueError("drag needs integer client coordinates x1, y1, x2 and y2")
         if action == "key" and (not isinstance(step.get("key"), str) or step["key"].upper() not in KEYS):
-            raise ValueError("unsupported key: use Space, J, I, Enter, Esc, arrows, or a digit")
+            raise ValueError("unsupported key: use Space, J, I, Enter, Esc, arrows, F5, F9, or a digit")
         if action in ("wait", "hover"):
             seconds = step.get("seconds", 0.25)
             if type(seconds) not in (int, float) or not math.isfinite(seconds) or not 0 <= seconds <= 8:
