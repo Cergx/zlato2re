@@ -1,0 +1,72 @@
+"""Scripted battle sim: determinism, invariants, outcome (row 16)."""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
+    if entry not in sys.path:
+        sys.path.insert(0, entry)
+
+from replay.combat_sim import MAX_LIFE, simulate_battle
+
+
+class CombatSimTest(unittest.TestCase):
+    def test_deterministic_per_seed(self):
+        self.assertEqual(simulate_battle(1), simulate_battle(1))
+
+    def test_seeds_decide(self):
+        for seed in (1, 2, 3, 7, 42):
+            result = simulate_battle(seed)
+            self.assertIn(result['outcome'], ('victory', 'defeat'))
+            self.assertLessEqual(result['rounds'], 60)
+
+    def test_life_monotonic_and_capped(self):
+        result = simulate_battle(1)
+        prev = dict(MAX_LIFE)
+        for event in result['events']:
+            if 'life' not in event:
+                continue
+            for name, value in event['life'].items():
+                self.assertLessEqual(value, prev[name])
+                self.assertLessEqual(value, MAX_LIFE[name])
+            prev = event['life']
+
+    def test_ilon_hero_chain_crits_and_varies(self):
+        result = simulate_battle(1)
+        strikes = [e for e in result['events']
+                   if e.get('src') == 'ilon' and e.get('tgt') == 'hero'
+                   and e.get('hit')]
+        self.assertGreaterEqual(len(strikes), 2)
+        self.assertTrue(any(e['crit'] for e in strikes))
+        self.assertGreater(len({e['dmg'] for e in strikes}), 1)
+        self.assertTrue(all(e['via'] == 'chain' for e in strikes))
+        means = [e for e in result['events'] if e.get('via') == 'mean']
+        self.assertGreater(len(means), 0)
+
+    def test_victory_means_ilon_dead(self):
+        result = simulate_battle(1)
+        self.assertEqual(result['outcome'], 'victory')
+        self.assertLessEqual(result['life']['ilon'], 0)
+        deaths = [e.get('death') for e in result['events'] if 'death' in e]
+        self.assertIn('ilon', deaths)
+
+    def test_defeat_seed(self):
+        result = simulate_battle(11)
+        self.assertEqual(result['outcome'], 'defeat')
+        self.assertLessEqual(result['life']['hero'], 0)
+        self.assertLessEqual(result['life']['zem'], 0)
+        self.assertGreater(result['life']['ilon'], 0)
+
+    def test_hero_ammo_depletes_and_refuses(self):
+        result = simulate_battle(1, hero_ammo=((919, 1), (920, 0)))
+        hero_shots = [e for e in result['events'] if e.get('src') == 'hero']
+        fired = [e for e in hero_shots if 'refused' not in e]
+        refused = [e for e in hero_shots if e.get('refused') == 'no-ammo']
+        self.assertEqual(len(fired), 1)
+        self.assertGreater(len(refused), 0)
+        self.assertTrue(all(e['dmg'] == 0 for e in refused))
+
+
+if __name__ == '__main__':
+    unittest.main()

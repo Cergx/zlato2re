@@ -1,0 +1,124 @@
+"""Scripted GoldenLand battle sim, headless port.
+
+One slot1-like fight (Cergx + Zemfira vs Ilon) with fixed order and
+targets. Ilon->hero runs the REAL ported 0x100 chain (alt_full_strike)
+with bundles frozen from the live f26c3 CRIT fixture and seeded 15-bit
+draws (P, range, crit, defense); crits and defense early-exits appear
+in the log. That chain pair is ONE frozen live scenario (f26c3), not
+a general attacker model: do not over-read the outcome spread. All
+other pairs use p_roll + fixed measured means (their
+factor rows were never isolated): Ilon->Zem P0.64 (measured), hero/
+Zem->Ilon P0.85 ([INFERENCE] symmetric). LIFE 80/44/99 from live
+sheets; death ends that fighter; Ilon dead is victory, party wiped is
+defeat. No ticker, movement, range gating, spells, 0x40 or AI.
+"""
+from __future__ import annotations
+
+import random
+
+from replay.alt_factor import alt_full_strike
+from replay.calc_gate import DRAW_MAX, p_roll
+
+# Frozen f26c3 Ilon->hero bundles (tests/fixtures/alt100_live_crit.json);
+# only the four 15-bit draws vary per attack.
+ILON_HERO_RANGE = {'handle': 233, 'row_fields': (17, 27), 'v2c': 100,
+                   'f94': 1.190000057220459, 'g7c8': 0.0,
+                   'mod_lo': 20.2300014, 'mod_hi': 32.13}
+ILON_HERO_CRIT = {'crit_pct': 6, 'crit_mult': 1.8}
+ILON_HERO_DEFENSE = {'def_pct': 13}
+ILON_HERO_FACTOR = {'skill6': 1, 'stat5a8': 14,
+                    'rows': [(97, 25), (99, 17), (96, 17)],
+                    'modifier_result': 25.0565987}
+ILON_HERO_DAMAGE = {'addend': 1, 'hit_config_8c': 0, 'dfe8_flags': 0}
+ILON_HERO_P = 0.85
+
+PAIR_P = {
+    ('hero', 'ilon'): 0.85,   # [INFERENCE] symmetric
+    ('zem', 'ilon'): 0.85,    # [INFERENCE] symmetric
+    ('ilon', 'zem'): 0.64,    # measured f28c2
+}
+MEAN_DAMAGE = {'hero': 20, 'zem': 18, 'ilon': 24}
+MAX_LIFE = {'hero': 80, 'zem': 44, 'ilon': 99}
+ORDER = (('hero', 'ilon'), ('zem', 'ilon'), ('ilon', 'hero'), ('ilon', 'zem'))
+
+
+def _ilon_hero_strike(rng: random.Random) -> tuple[bool, int, bool]:
+    """One Ilon->hero attack through the ported chain.
+
+    Returns (hit, damage, crit). A failed P roll misses outright; a
+    defense early-exit preserves the computed value (status 1, bit 0x10)
+    and still deals it.
+    """
+    if not p_roll(ILON_HERO_P, rng.randrange(DRAW_MAX + 1)):
+        return False, 0, False
+    out = alt_full_strike(
+        3, 1, 0, dict(ILON_HERO_RANGE),
+        draw_rng=rng.randrange(DRAW_MAX + 1),
+        crit_bundle=dict(ILON_HERO_CRIT,
+                         crit_draw=rng.randrange(DRAW_MAX + 1)),
+        hit_config=0,
+        defense_bundle=dict(ILON_HERO_DEFENSE,
+                            def_draw=rng.randrange(DRAW_MAX + 1)),
+        factor_bundle={key: (list(value) if key == 'rows' else value)
+                       for key, value in ILON_HERO_FACTOR.items()},
+        damage_bundle=dict(ILON_HERO_DAMAGE))
+    if out.status != 1 or out.event is None:
+        return False, 0, False
+    return True, out.event[3], out.crit
+
+
+def simulate_battle(seed: int, max_rounds: int = 60,
+                    hero_ammo: tuple[tuple[int, int], ...] = ((919, 50),
+                                                              (920, 50))
+                    ) -> dict:
+    """Run the scripted battle; returns the full event log + outcome.
+
+    Hero fires arrows from explicit (uid, count) stacks in order
+    (slot1: 919x50 + 920x50); at zero the shot is skipped
+    ([INFERENCE] no-ammo behavior; native refusal unobserved).
+    """
+    rng = random.Random(seed)
+    life = dict(MAX_LIFE)
+    alive = dict.fromkeys(life, True)
+    ammo = [[uid, left] for uid, left in hero_ammo]
+    events = []
+    outcome = 'undecided'
+    for rnd in range(1, max_rounds + 1):
+        for src, tgt in ORDER:
+            if not alive[src] or not alive[tgt]:
+                continue
+            if src == 'hero':
+                stack = next((entry for entry in ammo if entry[1] > 0),
+                             None)
+                if stack is None:
+                    events.append({'round': rnd, 'src': src, 'tgt': tgt,
+                                   'via': 'mean', 'hit': False, 'dmg': 0,
+                                   'crit': False, 'refused': 'no-ammo',
+                                   'life': dict(life)})
+                    continue
+                stack[1] -= 1
+            if (src, tgt) == ('ilon', 'hero'):
+                hit, dmg, crit = _ilon_hero_strike(rng)
+                via = 'chain'
+            else:
+                draw = rng.randrange(DRAW_MAX + 1)
+                hit = p_roll(PAIR_P[(src, tgt)], draw)
+                dmg, crit = (MEAN_DAMAGE[src] if hit else 0), False
+                via = 'mean'
+            life[tgt] -= dmg
+            events.append({'round': rnd, 'src': src, 'tgt': tgt, 'via': via,
+                           'hit': hit, 'dmg': dmg, 'crit': crit,
+                           'life': dict(life)})
+            if life[tgt] <= 0:
+                alive[tgt] = False
+                events.append({'round': rnd, 'death': tgt})
+            if not alive['ilon']:
+                outcome = 'victory'
+                break
+            if not alive['hero'] and not alive['zem']:
+                outcome = 'defeat'
+                break
+        if outcome != 'undecided':
+            break
+    return {'outcome': outcome, 'rounds': rnd, 'life': life,
+            'events': events}
