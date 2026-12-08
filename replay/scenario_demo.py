@@ -1,8 +1,9 @@
-"""Playable-scenario demo: weapon chain -> Ilon fight -> loot, headless.
+"""Playable-scenario demo: chain -> trip -> fight -> loot, headless.
 
 Wires the confirmed ports into one scripted run: the placed-terminal
-full chain (gw0->4, bow+arrows granted) then the combat sim seeded
-fight (Ilon vs hero+Zem). Victory loots Ilon's arrows into the
+full chain (gw0->4, bow+arrows granted), the l1_3->l1_2 trip plan
+(west exit -> arrival -> Gryn -> oracle prices), then the combat sim
+seeded fight (Ilon vs hero+Zem). Victory loots arrows into the
 chain owner. All inputs are packaged saves + recorded chains; no
 live game, no RNG beyond the sim seed.
 """
@@ -19,8 +20,13 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
 
 from replay.chain_runner import play_weapon_chain
 from replay.combat_sim import simulate_battle
+from replay.shop_oracle import gryn_lv1_oracle
 
 LOOT_ARROWS = 30  # [INFERENCE] victory loot size; native loot unobserved.
+
+TRIP = {'exit': ('tg_exit_L1_2.scr', (-1, 2933)),
+        'arrival': ('L1_2_e_L1_3', (309, 51)),
+        'gryn': (238, 266)}
 
 
 def play_demo(seed: int = 1) -> dict:
@@ -38,9 +44,13 @@ def play_demo(seed: int = 1) -> dict:
             owner, items=owner.items + (dataclasses.replace(arrow, amount=LOOT_ARROWS),))
         arrows = sum(item.amount for item in owner.items
                      if item.item_reference == 919)
+    oracle = gryn_lv1_oracle()
+    knife = next(row for row in oracle if row['uid'] == 620)
     return {'gw': session.committed['L1_Svetlograd_n1_GetWeapon'],
             'bow': (713, 1) in items,
             'arrows': (919, 50) in items,
+            'trip': dict(TRIP),
+            'knife_price': knife['price'],
             'victory': victory,
             'rounds': fight['rounds'],
             'loot_arrows': arrows}

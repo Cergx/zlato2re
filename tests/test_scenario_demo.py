@@ -28,6 +28,14 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertFalse(demo['victory'])
         self.assertEqual(demo['loot_arrows'], 50)
 
+    def test_trip_plan(self):
+        demo = play_demo(seed=1)
+        self.assertEqual(demo['trip']['exit'],
+                         ('tg_exit_L1_2.scr', (-1, 2933)))
+        self.assertEqual(demo['trip']['arrival'],
+                         ('L1_2_e_L1_3', (309, 51)))
+        self.assertEqual(demo['trip']['gryn'], (238, 266))
+        self.assertEqual(demo['knife_price'], 5)
 
 if __name__ == '__main__':
     unittest.main()
