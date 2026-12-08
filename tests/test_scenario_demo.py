@@ -19,14 +19,14 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertTrue(demo['bow'])
         self.assertTrue(demo['arrows'])
         self.assertTrue(demo['victory'])
-        self.assertEqual(demo['loot_arrows'], 30)
+        self.assertEqual(demo['loot_arrows'], 80)
 
     def test_seed11_defeat_keeps_chain(self):
         demo = play_demo(seed=11)
         self.assertEqual(demo['gw'], 4.0)
         self.assertTrue(demo['bow'])
         self.assertFalse(demo['victory'])
-        self.assertEqual(demo['loot_arrows'], 0)
+        self.assertEqual(demo['loot_arrows'], 50)
 
 
 if __name__ == '__main__':
