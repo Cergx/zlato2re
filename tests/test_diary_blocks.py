@@ -56,6 +56,15 @@ class DiaryBlocksTest(unittest.TestCase):
                 checked += 1
         self.assertGreater(checked, 20)
 
+    def test_group_entries_equal_count(self):
+        entries = {self.walk['head_group']}
+        for block in self.walk['blocks']:
+            if block['size'] == 45:
+                entries.add(block['group'])
+        self.assertEqual(self.walk['head_group'], 4)
+        self.assertEqual(len(entries), 42)
+        self.assertEqual(len(entries), self.walk['count'])
+
 
 if __name__ == '__main__':
     unittest.main()

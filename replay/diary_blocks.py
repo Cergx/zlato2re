@@ -52,9 +52,11 @@ def walk_blocks(chunk: bytes) -> dict:
                          dated=dated,
                          date=(words[a + 15], words[a + 16], words[a + 17])
                          if dated else None)
+        elif size == 45:
+            entry.update(group=words[a + 2])
         blocks.append(entry)
     tiled = HEAD_DWORDS + sum(bl['size'] for bl in blocks)
     if tiled != count:
         raise ValueError('tiling drift: %d vs %d' % (tiled, count))
     return {'head': words[:HEAD_DWORDS], 'count': words[3],
-            'blocks': blocks}
+            'head_group': words[4], 'blocks': blocks}
