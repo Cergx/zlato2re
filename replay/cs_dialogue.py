@@ -59,6 +59,35 @@ RS_QUEST_ENABLE = 0x07000002
 # completion state or resolution of the referenced ids.
 RS_STAGE_COMPLETE = 0x07000003
 RS_SET_LOCATION_ACCESS = 0x07000008
+# `RS_EnableTrigger` (0x07000009, handler 0x140416E8): two arguments
+# (trigger-name string, numeric flag: 1.0 enables, 0.0 disables).
+# Packaged: L21_1_T0_into_cave+1 (open) and L21_1_T4_FILLING+0
+# (close) at the Marvia gate. The port defers the request.
+RS_ENABLE_TRIGGER = 0x07000009
+# `RS_SetSpecialPerk` (0x0700000C, name 0x14091960, handler 0x14041264):
+# one NUMERIC argument (packaged: 1024.0/2048.0 perk bitflags, 27 sites).
+# Both handler paths return the double at 0x14091488 = 0.0; the port defers
+# the authored perk request like AddExp.
+RS_SET_SPECIAL_PERK = 0x0700000C
+# `RS_SetWeather` (0x0700000B, name 0x14091950, handler 0x14041204): one
+# NUMERIC argument (10 sites, all (24,)). All paths return 0.0; recorded.
+RS_SET_WEATHER = 0x0700000B
+# `RS_SetInjured` (0x07000013, name 0x14091A68, handler 0x14041C34): person
+# + numeric flag (8 sites, all (22,24); packaged: Hero+0). All paths 0.0.
+RS_SET_INJURED = 0x07000013
+# `RS_SetUndeadState` (0x0700000F, name 0x140919F4, handler 0x140415E0):
+# person + numeric flag (7 sites, all (22,24)). All paths 0.0; recorded.
+RS_SET_UNDEAD_STATE = 0x0700000F
+# `RS_ClearEvent` (0x07000007, name 0x140918F8, handler 0x14040F04): one
+# OPERAND (1 site: variable KrezDeath); the handler clears the event id in
+# [0x14089740] via 0x1405B6C4. Returns 0.0; the port defers the request.
+RS_CLEAR_EVENT = 0x07000007
+# `LE_CastMagic` (0x02000002, name 0x140916B4, handler 0x1403FEB8): spell +
+# x + y (7 sites, all (22,24,24); packaged: vis_light+342+1152). All 0.0.
+LE_CAST_MAGIC = 0x02000002
+# `WD_SetVisible` (0x03000005, name 0x14091BBC, handler 0x140423E8): object
+# + numeric flag (16 sites, all (22,24)). All paths 0.0; recorded.
+WD_SET_VISIBLE = 0x03000005
 # The two party commands of the D143 graph. The native Server.dll registry
 # function 0x14042464 registers 0x04000007 with the name pointer 0x14091AC4
 # ('RS_AddToHeroPartyName', handler 0x14041D28) and 0x04000008 with the name
@@ -69,6 +98,30 @@ RS_REMOVE_FROM_HERO_PARTY_NAME = 0x04000008
 # 0x14091BB0 ('RS_AllyCmd', handler 0x14042308). It takes TWO string
 # arguments - the person name and the policy name.
 RS_ALLY_CMD = 0x0400000A
+# `RS_DelPerson` (0x04000006, handler 0x14041CF8): one string
+# argument (person reference). Packaged: the rouge pickpocket
+# despawns itself after the theft (L2_1.P50_Burtun). The port
+# records the despawn request as a policy effect.
+RS_DEL_PERSON = 0x04000006
+# `RS_AddPerson_1` (0x04000002, name 0x14091A34, handler 0x14041814): five
+# arguments (mode string, target string, three numerics; 15 sites, all
+# (22,22,24,24,24)). Packaged: STAY/'',0,0,20000 (apparitions) and
+# RANDOM/'',6-or-15,0,10000-or-12000 (ambush spawns). All handler paths
+# return 0.0; the port records the spawn request as a policy effect.
+RS_ADD_PERSON_1 = 0x04000002
+# `RS_AddPerson_2` (0x04000003, name 0x14091A44, handler 0x14041900): eight
+# arguments (person ref, x, y, direction, CP1251 display title, party/group,
+# dialogue script, inventory; 15 sites, all (22,24,24,22,22,22,22,22)).
+# Handler returns 0.0 on every constant path plus one RNG-draw path; every
+# packaged call assigns scratch 'result', so the port records the
+# placed-spawn request as a policy effect (void).
+RS_ADD_PERSON_2 = 0x04000003
+# `WD_LoadArea` (0x03000000, name 0x140916C4, handler 0x1403FF1C): two
+# string arguments (area, entry; 30 sites, all (22,22)). Packaged entries:
+# 'GM' (global-map travel), local 'a'/'l'/'hok', explicit 'L.._e_..'
+# portals. All handler paths return 0.0; the port records the transition
+# request as a policy effect.
+WD_LOAD_AREA = 0x03000000
 # `RS_GetPersonParameterI` (0x0400000C is GetPersonSkillI). Registered with
 # the name pointer 0x140917A8 and handler 0x140404F0; the handler compares
 # its second argument against EXPERIENCE, REPUTATION, INTELLIGENCE, WISDOM,
@@ -88,6 +141,10 @@ RS_GET_ITEM_COUNT_I = 0x05000002
 # property of the loaded world, so the caller supplies the set of persons the
 # level places.
 RS_IS_PERSON_EXISTS_I = 0x04000004
+# `RS_AddExp` (0x04000005, handler 0x14040D04): one NUMERIC argument
+# (packaged calls pass the XP amount, e.g. 40.0 after a weapon grant).
+# The effect applies to the hero; the port defers it like quest effects.
+RS_ADD_EXP = 0x04000005
 # `RS_GetDialogEnabled` (0x0700000E, handler 0x140410B4): the argument is a
 # NUMERIC dialog id, and every packaged call passes 2. The handler looks the id up
 # in the table at [ecx+0x1CF8], reads property type 0x15 of the object at
@@ -131,6 +188,10 @@ HANDLED_COMMANDS = frozenset((
     RS_PERSON_ADD_ITEM, RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, RS_QUEST_ENABLE,
     RS_SET_LOCATION_ACCESS, RS_PASS_TO_TRADE_PANEL,
     RS_SET_PERSON_PARAMETER_I, RS_SET_TRIBES_RELATION, RS_ADD_TIME,
+    RS_ADD_EXP, RS_PERSON_REMOVE_ITEM, RS_ENABLE_TRIGGER,
+    RS_DEL_PERSON, RS_ADD_PERSON_1, RS_SET_SPECIAL_PERK, WD_LOAD_AREA,
+    RS_ADD_PERSON_2, RS_SET_WEATHER, RS_SET_INJURED, RS_SET_UNDEAD_STATE,
+    RS_CLEAR_EVENT, LE_CAST_MAGIC, WD_SET_VISIBLE,
 ))
 HANDLED_COMMANDS = HANDLED_COMMANDS | frozenset((RS_STAGE_COMPLETE,))
 
@@ -499,7 +560,7 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
             pc = _link(nodes, node, 0x0C)
             continue
 
-        if node.tag in (0, 2, 7, 10, 11):
+        if node.tag in (0, 2, 6, 7, 8, 10, 11):
             pc = _link(nodes, node,
                        0x0C if _predicate(nodes, pc, state, person_parameters)
                        else 0x08)
@@ -531,20 +592,34 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 # The amount is an operand: packaged calls pass a literal in most
                 # places but a variable in five (`mon_1` and friends), and the
                 # native handler reads the script value in either case.
-                if move == RS_PERSON_TRANSFER_ITEM:
-                    arguments = _arguments(nodes, right, 4)
-                    destination = _string(arguments[1], 'item destination')
-                    item = _string(arguments[2], 'item name')
-                    amount = _operand_value(nodes, arguments[3], state,
-                                            person_parameters)
-                    sign = 1
-                else:
-                    arguments = _arguments(nodes, right, 3)
-                    destination = _string(arguments[0], 'item owner')
-                    item = _string(arguments[1], 'item name')
-                    amount = _operand_value(nodes, arguments[2], state,
-                                            person_parameters)
-                    sign = 1 if move == RS_PERSON_ADD_ITEM else -1
+                try:
+                    if move == RS_PERSON_TRANSFER_ITEM:
+                        arguments = _arguments(nodes, right, 4)
+                        destination = _string(arguments[1], 'item destination')
+                        item = _string(arguments[2], 'item name')
+                        amount = _operand_value(nodes, arguments[3], state,
+                                                person_parameters)
+                        sign = 1
+                    else:
+                        arguments = _arguments(nodes, right, 3)
+                        destination = _string(arguments[0], 'item owner')
+                        item = _string(arguments[1], 'item name')
+                        amount = _operand_value(nodes, arguments[2], state,
+                                                person_parameters)
+                        sign = 1 if move == RS_PERSON_ADD_ITEM else -1
+                except UnsupportedDialogueScript as ex:
+                    msg = str(ex)
+                    if 'argument' not in msg and 'reference is empty' not in msg \
+                            and 'not ASCII' not in msg:
+                        raise
+                    # Arity/type gate failure (packaged: d313 4-arg AddItem
+                    # vs the 3-arg spec; d311 tag-21 0.0 owner vs the string
+                    # spec): the validator returns 0, no grant happens, the
+                    # 0.0 result is scratch. Skip ledger and record. Absent
+                    # variables and bad amounts still raise (callers retry
+                    # the former; the latter is never valid).
+                    pc = true_next
+                    continue
                 if amount is None or not math.isfinite(amount):
                     raise UnsupportedDialogueScript('item count is not numeric')
                 if amount < 0:
@@ -585,9 +660,30 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                         'arithmetic operand has no supported value')
                 state[name] = value
                 state_writes.append((name, value))
+            elif left.tag == 23 and right.tag in (21, 23):
+                # `var = <literal-or-var>`: tag 21 shares the tag-24 payload
+                # shape (packaged: 0.0/1.0); tag 23 reads the state variable.
+                name = _name(left)
+                _check_write_name(name, state)
+                value = _operand_value(nodes, right, state, person_parameters)
+                if value is None or not math.isfinite(value):
+                    raise UnsupportedDialogueScript('copy-write value is not finite')
+                state[name] = value
+                state_writes.append((name, value))
             elif left.tag == 23 and right.tag == 48:
                 name = _name(left)
                 command = _number(right, 'command ID')
+                if command == 0:
+                    # Registry miss: the native executor FUN_14039888 looks
+                    # id 0 up in [0x14088DDC] via 0x14004F14 and, on a miss,
+                    # returns 0.0 without running a handler (same rule as the
+                    # predicate id-0 nodes). Packaged: 49 nodes (result x44,
+                    # barter scratch price x2 / pric x3) — the 0.0 IS written.
+                    _check_write_name(name, state)
+                    state[name] = 0.0
+                    state_writes.append((name, 0.0))
+                    pc = true_next
+                    continue
                 if (name != 'result'
                         and command not in (RS_TEST_HERO_PARTY_NAME,
                                             RS_GET_DAY_OR_NIGHT,
@@ -663,9 +759,19 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     pc = true_next
                     continue
                 if command in (RS_TEST_PERSON_HAS_ITEM, RS_GET_ITEM_COUNT_I):
-                    arguments = _arguments(nodes, right, 2)
-                    owner = _string(arguments[0], 'item owner')
-                    item = _string(arguments[1], 'item name')
+                    try:
+                        arguments = _arguments(nodes, right, 2)
+                        owner = _string(arguments[0], 'item owner')
+                        item = _string(arguments[1], 'item name')
+                    except UnsupportedDialogueScript:
+                        # Arity/type gate failure (packaged: d578 TestHasItem
+                        # with 4 args vs the 2-string spec; d311 tag-21 0.0
+                        # owner): the native validator returns 0 and the
+                        # handler returns 0.0 with no read.
+                        state[name] = 0.0
+                        state_writes.append((name, 0.0))
+                        pc = true_next
+                        continue
                     if owner.upper() != PERSON_PARAMETER_OWNER:
                         # The save stores no record for a non-party actor (the
                         # BT_HERO chunk holds the Hero root record plus the party
@@ -796,17 +902,24 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     pc = true_next
                     continue
                 count = (0 if command == RS_PASS_TO_TRADE_PANEL else
+                         5 if command == RS_ADD_PERSON_1 else
+                         8 if command == RS_ADD_PERSON_2 else
                          3 if command in (RS_PERSON_ADD_ITEM,
+                                          RS_PERSON_REMOVE_ITEM,
                                           RS_SET_PERSON_PARAMETER_I,
-                                          RS_SET_TRIBES_RELATION) else
+                                          RS_SET_TRIBES_RELATION,
+                                          LE_CAST_MAGIC) else
                          2 if command == RS_ADD_TIME else
                          2 if command in (RS_STAGE_ENABLE, RS_QUEST_ENABLE,
-                                          RS_SET_LOCATION_ACCESS, RS_ALLY_CMD) else 1)
+                                          RS_SET_LOCATION_ACCESS, RS_ALLY_CMD,
+                                          RS_ENABLE_TRIGGER, WD_LOAD_AREA,
+                                          RS_SET_INJURED, RS_SET_UNDEAD_STATE,
+                                          WD_SET_VISIBLE) else 1)
                 arguments_missing = False
                 try:
                     arguments = _arguments(nodes, right, count)
                 except UnsupportedDialogueScript:
-                    if command != RS_ADD_TIME:
+                    if command not in (RS_ADD_TIME, RS_PERSON_ADD_ITEM):
                         raise
                     arguments_missing = True
                     arguments = []
@@ -842,15 +955,13 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     # number.
                     owner = _string(arguments[0], 'parameter owner')
                     parameter = _string(arguments[1], 'parameter name')
-                    if owner.upper() != PERSON_PARAMETER_OWNER:
-                        raise UnsupportedDialogueScript(
-                            'person parameter owner %r is not the hero' % owner)
+                    is_hero = owner.upper() == PERSON_PARAMETER_OWNER
                     if parameter not in PERSON_PARAMETERS:
                         # The native body falls through its name table for an
                         # unknown name, so there is nothing to write.
                         pc = true_next
                         continue
-                    if not isinstance(person_parameters, dict):
+                    if is_hero and not isinstance(person_parameters, dict):
                         raise UnsupportedDialogueScript(
                             'no person parameter source for %r' % parameter)
                     value = _operand_value(nodes, arguments[2], state,
@@ -858,7 +969,11 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     if value is None or not math.isfinite(value):
                         raise UnsupportedDialogueScript(
                             'person parameter value is not finite')
-                    person_parameters[parameter] = float(value)
+                    if is_hero:
+                        person_parameters[parameter] = float(value)
+                    # A non-hero owner (packaged: circus killing artist3 with
+                    # LIFE=0) is recorded for the world consumer; only the
+                    # hero's sheet is applied in this port.
                     policy_commands.append({
                         'command_id': command,
                         'effect': 'set-person-parameter',
@@ -871,6 +986,132 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 if command == RS_PASS_TO_TRADE_PANEL:
                     policy_commands.append({'command_id': command,
                                             'effect': 'trade-panel'})
+                    pc = true_next
+                    continue
+                if command == RS_DEL_PERSON:
+                    arguments = _arguments(nodes, right, 1)
+                    dnode = arguments[0]
+                    if dnode.tag != 22 or not isinstance(dnode.s, bytes):
+                        raise UnsupportedDialogueScript('deleted person argument is not a byte string')
+                    try:
+                        deleted = dnode.s.decode('ascii')
+                    except UnicodeDecodeError as exc:
+                        raise UnsupportedDialogueScript('deleted person reference is not ASCII') from exc
+                    # Empty is packaged once (piven_slave node 114); the
+                    # native handler passes it to 0x14027CF0 unconditionally.
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'del-person',
+                        'person': deleted,
+                    })
+                    pc = true_next
+                    continue
+                if command == RS_PERSON_ADD_ITEM and (
+                        arguments_missing or arguments[0].tag != 22):
+                    # Gate failure: d313's 4-arg call vs the 3-arg spec, and
+                    # d311's tag-21 0.0 owner vs the string spec (x3; the
+                    # numeric-index fallback 0x14029270 is unmodeled). The
+                    # validator returns 0: no grant is recorded.
+                    pc = true_next
+                    continue
+                if command == RS_ADD_PERSON_1:
+                    # The packaged target is empty at all 15 sites: decode
+                    # tag-22 ASCII explicitly since _string rejects empty.
+                    tnode = arguments[1]
+                    if tnode.tag != 22 or not isinstance(tnode.s, bytes):
+                        raise UnsupportedDialogueScript('spawn target argument is not a byte string')
+                    try:
+                        target = tnode.s.decode('ascii')
+                    except UnicodeDecodeError as exc:
+                        raise UnsupportedDialogueScript('spawn target reference is not ASCII') from exc
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'add-person',
+                        'mode': _string(arguments[0], 'spawn mode'),
+                        'target': target,
+                        'a': _number(arguments[2], 'spawn arg'),
+                        'b': _number(arguments[3], 'spawn arg'),
+                        'c': _number(arguments[4], 'spawn arg'),
+                    })
+                    pc = true_next
+                    continue
+                if command == RS_ADD_PERSON_2:
+                    # The display title is CP1251 (Russian names), not ASCII;
+                    # dialogue/inventory are empty at several sites.
+                    tnode = arguments[4]
+                    if tnode.tag != 22 or not isinstance(tnode.s, bytes):
+                        raise UnsupportedDialogueScript('spawn title argument is not a byte string')
+                    try:
+                        title = tnode.s.decode('cp1251')
+                    except UnicodeDecodeError as exc:
+                        raise UnsupportedDialogueScript('spawn title is not CP1251') from exc
+                    rest = []
+                    for k, label in ((6, 'spawn dialogue'), (7, 'spawn inventory')):
+                        anode = arguments[k]
+                        if anode.tag != 22 or not isinstance(anode.s, bytes):
+                            raise UnsupportedDialogueScript('%s argument is not a byte string' % label)
+                        try:
+                            rest.append(anode.s.decode('ascii'))
+                        except UnicodeDecodeError as exc:
+                            raise UnsupportedDialogueScript('%s is not ASCII' % label) from exc
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'add-person-2',
+                        'person': _string(arguments[0], 'spawn person'),
+                        'x': _number(arguments[1], 'spawn x'),
+                        'y': _number(arguments[2], 'spawn y'),
+                        'direction': _string(arguments[3], 'spawn direction'),
+                        'title': title,
+                        'party': _string(arguments[5], 'spawn party'),
+                        'dialogue': rest[0],
+                        'inventory': rest[1],
+                    })
+                    pc = true_next
+                    continue
+                if command == WD_LOAD_AREA:
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'load-area',
+                        'area': _string(arguments[0], 'area'),
+                        'entry': _string(arguments[1], 'entry'),
+                    })
+                    pc = true_next
+                    continue
+                if command == RS_SET_INJURED:
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'set-injured',
+                        'person': _string(arguments[0], 'injured person'),
+                        'value': _number(arguments[1], 'injured flag'),
+                    })
+                    pc = true_next
+                    continue
+                if command == RS_SET_UNDEAD_STATE:
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'set-undead-state',
+                        'person': _string(arguments[0], 'undead person'),
+                        'value': _number(arguments[1], 'undead flag'),
+                    })
+                    pc = true_next
+                    continue
+                if command == WD_SET_VISIBLE:
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'set-visible',
+                        'object': _string(arguments[0], 'visible object'),
+                        'value': _number(arguments[1], 'visible flag'),
+                    })
+                    pc = true_next
+                    continue
+                if command == LE_CAST_MAGIC:
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'cast-magic',
+                        'spell': _string(arguments[0], 'spell'),
+                        'x': _number(arguments[1], 'spell x'),
+                        'y': _number(arguments[2], 'spell y'),
+                    })
                     pc = true_next
                     continue
                 arg = arguments[0]
@@ -953,6 +1194,22 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                         'reference': _string(arguments[1], 'RS_PersonAddItem item'),
                         'amount': amount,
                     })
+                elif command == RS_PERSON_REMOVE_ITEM:
+                    # `RS_PersonRemoveItem` (0x05000005, handler 0x14041478):
+                    # same 3-arg shape as AddItem; the port records it as
+                    # an item move with direction 'out' (e.g. the Marvia
+                    # gate consuming QST_1_0_51).
+                    amount = _operand_value(nodes, arguments[2], state,
+                                            person_parameters)
+                    if amount is None or not math.isfinite(amount):
+                        raise UnsupportedDialogueScript('item count is not numeric')
+                    item_commands.append({
+                        'command_id': command,
+                        'person': _string(arg, 'RS_PersonRemoveItem person'),
+                        'reference': _string(arguments[1], 'RS_PersonRemoveItem item'),
+                        'amount': amount,
+                        'direction': 'out',
+                    })
                 elif command in (RS_STORYLINE_ENABLE, RS_STAGE_ENABLE, RS_QUEST_ENABLE):
                     request = {
                         'command_id': command,
@@ -961,6 +1218,13 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     if command in (RS_STAGE_ENABLE, RS_QUEST_ENABLE):
                         request['stage_reference'] = _string(arguments[1], 'stage')
                     deferred_commands.append(request)
+                elif command == RS_ENABLE_TRIGGER:
+                    flag = _number(arguments[1], 'trigger flag')
+                    deferred_commands.append({
+                        'command_id': command,
+                        'reference': _string(arg, 'trigger'),
+                        'flag': flag,
+                    })
                 elif command == RS_SET_LOCATION_ACCESS:
                     variable = _string(arg, 'location') + '_state'
                     # Only a supplied, known-existing numeric variable is modeled.
@@ -980,6 +1244,34 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     if arg.tag != 24 or _number(arg, 'D_CloseDialog argument') != 0:
                         raise UnsupportedDialogueScript('unsupported close argument')
                     close_requested = True
+                elif command == RS_ADD_EXP:
+                    amount = _number(arg, 'RS_AddExp amount')
+                    deferred_commands.append({
+                        'command_id': command,
+                        'amount': amount,
+                    })
+                elif command == RS_SET_SPECIAL_PERK:
+                    perk = _number(arg, 'RS_SetSpecialPerk flag')
+                    deferred_commands.append({
+                        'command_id': command,
+                        'perk': perk,
+                    })
+                elif command == RS_SET_WEATHER:
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'set-weather',
+                        'value': _number(arg, 'RS_SetWeather value'),
+                    })
+                elif command == RS_CLEAR_EVENT:
+                    event = _operand_value(nodes, arg, state,
+                                           person_parameters)
+                    if event is None or not math.isfinite(event):
+                        raise UnsupportedDialogueScript(
+                            'RS_ClearEvent id is not finite')
+                    deferred_commands.append({
+                        'command_id': command,
+                        'event': event,
+                    })
                 else:
                     raise UnsupportedDialogueScript('unsupported command 0x%08X' % command)
             else:

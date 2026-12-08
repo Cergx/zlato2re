@@ -1569,8 +1569,9 @@ class TestArithmeticCensus(unittest.TestCase):
             for tag, count in local.items():
                 nodes_by_tag[tag] = nodes_by_tag.get(tag, 0) + count
                 members_by_tag[tag] = members_by_tag.get(tag, 0) + 1
-        self.assertEqual(nodes_by_tag, {14: 157, 15: 344, 16: 1, 17: 1})
-        self.assertEqual(members_by_tag, {14: 83, 15: 118, 16: 1, 17: 1})
+        # Tier-B decode (rolling 0x59+pos) adds d588/d433 tag-14s.
+        self.assertEqual(nodes_by_tag, {14: 159, 15: 344, 16: 1, 17: 1})
+        self.assertEqual(members_by_tag, {14: 85, 15: 118, 16: 1, 17: 1})
         self.assertNotIn(13, nodes_by_tag)
         self.assertNotIn(18, nodes_by_tag)
 
@@ -1770,6 +1771,32 @@ class TestUnmodelledCommandDiagnostics(unittest.TestCase):
         nodes[entry].dword[0x0C] = ('node', effect)
         return nodes
 
+    def _store_graph(self, right_kind, right_value=None, right_text=None):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        entry = node(49)
+        say_number = node(24, 777.0)
+        say = node(48, float(0x01000004), links={0x18: ('node', say_number)})
+        finish = node(50)
+        end = node(49)
+        nodes[finish].dword.update({0x10: ('node', node(23, text=b'result')),
+                                    0x14: ('node', say),
+                                    0x0C: ('node', end),
+                                    0x08: ('node', end)})
+        store = node(50)
+        nodes[store].dword.update(
+            {0x10: ('node', node(23, text=b'W')),
+             0x14: ('node', node(right_kind, right_value, text=right_text)),
+             0x0C: ('node', finish),
+             0x08: ('node', finish)})
+        nodes[entry].dword[0x0C] = ('node', store)
+        return nodes
+
     def test_the_tribes_relation_request_returns_the_constant(self):
         # Handler 0x14040078 works on globals and returns 0.0 (0x14091388) on
         # every path, so the port records the request and writes 0.0.
@@ -1791,12 +1818,12 @@ class TestUnmodelledCommandDiagnostics(unittest.TestCase):
         self.assertEqual(result['state_writes'], (('result', 0.0),))
 
     def test_an_unmodelled_command_is_named(self):
-        # `RS_DelPerson` 0x04000006 is still unmodelled; the assertion is about the
+        # `RS_GetPersonSkillI` 0x0400000C is still unmodelled; the assertion is about the
         # DIAGNOSTIC, so it must name the command rather than its arity.
         with self.assertRaises(UnsupportedDialogueScript) as caught:
-            evaluate_supported_dialogue(self._graph(0x04000006, (22,)),
+            evaluate_supported_dialogue(self._graph(0x0400000C, (22, 22)),
                                         {'LastPhrase': 0.0, 'LastAnswer': 0.0})
-        self.assertIn('0x04000006', str(caught.exception))
+        self.assertIn('0x0400000C', str(caught.exception))
 
     def test_the_trade_panel_request_is_recorded(self):
         result = evaluate_supported_dialogue(self._graph(0x0700000D, ()),
@@ -1806,6 +1833,197 @@ class TestUnmodelledCommandDiagnostics(unittest.TestCase):
         self.assertIn({'command_id': 0x0700000D, 'effect': 'trade-panel'},
                       result['policy_commands'])
 
+    def test_the_del_person_request_is_recorded(self):
+        # `RS_DelPerson` 0x04000006 takes one person reference (packaged:
+        # the rouge pickpocket despawns itself); the port records it.
+        nodes = self._graph(0x04000006, (22,))
+        nodes[2].s = b'L2_1.P50_Burtun'
+        result = evaluate_supported_dialogue(nodes, {'LastPhrase': 0.0,
+                                                     'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x04000006, 'effect': 'del-person',
+                       'person': 'L2_1.P50_Burtun'},
+                      result['policy_commands'])
+
+    def test_the_add_person_1_request_is_recorded(self):
+        # `RS_AddPerson_1` 0x04000002 takes mode/target/three numerics
+        # (packaged: RANDOM/'',6,0,10000 ambush spawns); void, recorded.
+        result = evaluate_supported_dialogue(
+            self._graph(0x04000002, (22, 22, 24, 24, 24)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x04000002, 'effect': 'add-person',
+                       'mode': 'X', 'target': 'X', 'a': 1, 'b': 1, 'c': 1},
+                      result['policy_commands'])
+
+    def test_the_add_person_2_request_is_recorded(self):
+        # `RS_AddPerson_2` 0x04000003 takes person/x/y/direction/title/
+        # party/dialogue/inventory (packaged: placed spawns with CP1251
+        # titles); void, recorded.
+        result = evaluate_supported_dialogue(
+            self._graph(0x04000003, (22, 24, 24, 22, 22, 22, 22, 22)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x04000003, 'effect': 'add-person-2',
+                       'person': 'X', 'x': 1, 'y': 1, 'direction': 'X',
+                       'title': 'X', 'party': 'X', 'dialogue': 'X',
+                       'inventory': 'X'},
+                      result['policy_commands'])
+
+    def test_the_set_special_perk_request_is_deferred(self):
+        # `RS_SetSpecialPerk` 0x0700000C takes one numeric bitflag
+        # (packaged: 1024/2048); deferred like AddExp.
+        result = evaluate_supported_dialogue(
+            self._graph(0x0700000C, (24,)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x0700000C, 'perk': 1},
+                      result['deferred_commands'])
+
+    def test_the_load_area_request_is_recorded(self):
+        # `WD_LoadArea` 0x03000000 takes area/entry strings (packaged:
+        # 'L11_1_1'/'l', 'GM' travel); void, recorded.
+        result = evaluate_supported_dialogue(
+            self._graph(0x03000000, (22, 22)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x03000000, 'effect': 'load-area',
+                       'area': 'X', 'entry': 'X'},
+                      result['policy_commands'])
+
+    def test_the_registry_miss_writes_zero(self):
+        # Command id 0 misses the native registry (49 packaged tag-50
+        # nodes: result x44, barter scratch price x2 / pric x3): no
+        # handler runs, the executor returns 0.0 AND the 0.0 is written.
+        result = evaluate_supported_dialogue(
+            self._graph(0, (22, 24)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertEqual(result['policy_commands'], ())
+        self.assertEqual(result['deferred_commands'], ())
+        self.assertIn(('result', 0.0), result['state_writes'])
+
+    def test_a_copy_write_stores_the_literal_or_variable(self):
+        # tag-50 23/21 (literal, packaged 0.0/1.0) and 23/23 (variable
+        # copy) write through _operand_value.
+        for right_kind, right_value, right_text, seed, expect in (
+                (21, 1.0, None, {}, 1.0), (23, None, b'K', {'K': 7.0}, 7.0)):
+            nodes = self._store_graph(right_kind, right_value, right_text)
+            state = {'LastPhrase': 0.0, 'LastAnswer': 0.0}
+            state.update(seed)
+            result = evaluate_supported_dialogue(nodes, state)
+            self.assertEqual(result['phrase_key'], 777)
+            self.assertIn(('W', expect), result['state_writes'])
+
+    def test_a_non_hero_set_person_parameter_is_recorded_only(self):
+        # Packaged: the circus kills artist3 (owner L0.P738_artist3,
+        # LIFE=0). A non-hero owner is recorded for the world consumer;
+        # the hero's sheet is untouched.
+        nodes = self._graph(0x04000001, (22, 22, 24))
+        nodes[2].s = b'L0.P738_artist3'
+        nodes[3].s = b'LIFE'
+        pp = {'LIFE': 20.0}
+        result = evaluate_supported_dialogue(nodes, {'LastPhrase': 0.0,
+                                                     'LastAnswer': 0.0},
+                                             person_parameters=pp)
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x04000001,
+                       'effect': 'set-person-parameter',
+                       'person': 'L0.P738_artist3', 'parameter': 'LIFE',
+                       'value': 1.0},
+                      result['policy_commands'])
+        self.assertEqual(pp, {'LIFE': 20.0})
+
+    def test_the_set_weather_request_is_recorded(self):
+        result = evaluate_supported_dialogue(
+            self._graph(0x0700000B, (24,)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x0700000B, 'effect': 'set-weather',
+                       'value': 1},
+                      result['policy_commands'])
+
+    def test_the_set_injured_request_is_recorded(self):
+        result = evaluate_supported_dialogue(
+            self._graph(0x07000013, (22, 24)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x07000013, 'effect': 'set-injured',
+                       'person': 'X', 'value': 1},
+                      result['policy_commands'])
+
+    def test_the_set_undead_state_request_is_recorded(self):
+        result = evaluate_supported_dialogue(
+            self._graph(0x0700000F, (22, 24)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x0700000F, 'effect': 'set-undead-state',
+                       'person': 'X', 'value': 1},
+                      result['policy_commands'])
+
+    def test_the_clear_event_request_is_deferred(self):
+        nodes = self._graph(0x07000007, (24,))
+        result = evaluate_supported_dialogue(
+            nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x07000007, 'event': 1.0},
+                      result['deferred_commands'])
+
+    def test_the_cast_magic_request_is_recorded(self):
+        result = evaluate_supported_dialogue(
+            self._graph(0x02000002, (22, 24, 24)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x02000002, 'effect': 'cast-magic',
+                       'spell': 'X', 'x': 1, 'y': 1},
+                      result['policy_commands'])
+
+    def test_the_set_visible_request_is_recorded(self):
+        result = evaluate_supported_dialogue(
+            self._graph(0x03000005, (22, 24)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x03000005, 'effect': 'set-visible',
+                       'object': 'X', 'value': 1},
+                      result['policy_commands'])
+
+    def test_an_item_query_with_a_bad_shape_reads_zero(self):
+        # Gate failure (packaged: d578 TestHasItem with 4 args vs the
+        # 2-string spec; d311 tag-21 owner): the validator returns 0,
+        # the handler returns 0.0 with no read.
+        for kinds in ((22, 22, 22, 24), (21, 22)):
+            nodes = self._graph(0x05000000, kinds)
+            if kinds[0] == 21:
+                nodes[2].f64 = 0.0
+            result = evaluate_supported_dialogue(
+                nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+            self.assertEqual(result['phrase_key'], 777)
+            self.assertIn(('result', 0.0), result['state_writes'])
+
+    def test_an_add_item_with_a_bad_shape_grants_nothing(self):
+        # Gate failure (packaged: d313 4-arg call; d311 tag-21 owner):
+        # no ledger, no record.
+        for kinds in ((22, 22, 22, 24), (21, 22, 24)):
+            nodes = self._graph(0x05000004, kinds)
+            if kinds[0] == 21:
+                nodes[2].f64 = 0.0
+            result = evaluate_supported_dialogue(
+                nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0},
+                item_grants=set())
+            self.assertEqual(result['phrase_key'], 777)
+            self.assertEqual(result['item_commands'], ())
+
+    def test_an_empty_del_person_is_recorded(self):
+        # Packaged once (piven_slave node 114); the native handler passes
+        # the empty reference through.
+        nodes = self._graph(0x04000006, (22,))
+        nodes[2].s = b''
+        result = evaluate_supported_dialogue(nodes, {'LastPhrase': 0.0,
+                                                     'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x04000006, 'effect': 'del-person',
+                       'person': ''},
+                      result['policy_commands'])
 
 if __name__ == '__main__':
     unittest.main()

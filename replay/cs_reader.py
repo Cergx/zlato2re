@@ -57,11 +57,12 @@ def _f64(b, o):
 
 
 class TierB(Exception):
-    """Not a common-format dialogue stream - do NOT walk it.
+    """Tier-B marker: rolling-XOR dialogue stream (decoded on read).
 
-    Tier B files open with a 24-byte printable ASCII header instead of a tag.
-    Walking them as tags produces plausible-looking but meaningless node counts,
-    so they are classified, never parsed.
+    Tier B files carry a rolling-XOR body (key 0x59+position from
+    offset 4, length prefix plaintext). `read_cs` decodes them via
+    `decode_tier_b` and parses the result as Tier-A. Kept for
+    compatibility; `read_cs` no longer raises it.
     """
 
 
@@ -302,11 +303,22 @@ def _resolve(nd, off, count, oor):
         nd.dword[off] = ('node', value)
         oor.append((nd.tag, off, value, count))
 
+def decode_tier_b(buf):
+    """Tier-B rolling-XOR decode: len-prefix plaintext, body key 0x59+pos.
+
+    Proven on 6 scripts.pak twins (d588/d478/d461/d610/d433/d166):
+    decoded head opens with tag 49 and parses as Tier-A
+    (1092/351/780/135/592/824 nodes). Key base 0x59 verified
+    by the `31 00 00 00 01 00...` plaintext expectation.
+    """
+    return bytes(buf[:4]) + bytes(
+        b ^ ((0x59 + i) & 0xFF) for i, b in enumerate(buf[4:]))
+
+
 def read_cs(buf):
     size, first = check_header(buf)
     if classify(buf) == 'B':
-        return {'size': size, 'first_tag': first, 'tier': 'B', 'pass1': [],
-                'end': None, 'nodes': [], 'out_of_range_links': []}
+        return read_cs(decode_tier_b(buf))
     recs, end = pass1_scan(buf)
     nodes = pass2_populate(buf)
     oor = phaseC_resolve(nodes, len(nodes))

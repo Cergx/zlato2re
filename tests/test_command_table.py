@@ -105,7 +105,21 @@ class TestCommandTable(unittest.TestCase):
                  (cs_dialogue.RS_ADD_TO_HERO_PARTY_NAME, 'RS_AddToHeroPartyName'),
                  (cs_dialogue.RS_REMOVE_FROM_HERO_PARTY_NAME,
                   'RS_RemoveFromHeroPartyName'),
-                 (cs_dialogue.RS_ALLY_CMD, 'RS_AllyCmd'))
+                 (cs_dialogue.RS_ALLY_CMD, 'RS_AllyCmd'),
+                 (cs_dialogue.RS_ADD_EXP, 'RS_AddExp'),
+                 (cs_dialogue.RS_PERSON_REMOVE_ITEM, 'RS_PersonRemoveItem'),
+                 (cs_dialogue.RS_ENABLE_TRIGGER, 'RS_EnableTrigger'),
+                 (cs_dialogue.RS_DEL_PERSON, 'RS_DelPerson'),
+                 (cs_dialogue.RS_ADD_PERSON_1, 'RS_AddPerson_1'),
+                 (cs_dialogue.RS_ADD_PERSON_2, 'RS_AddPerson_2'),
+                 (cs_dialogue.RS_SET_SPECIAL_PERK, 'RS_SetSpecialPerk'),
+                 (cs_dialogue.WD_LOAD_AREA, 'WD_LoadArea'),
+                 (cs_dialogue.RS_SET_WEATHER, 'RS_SetWeather'),
+                 (cs_dialogue.RS_SET_INJURED, 'RS_SetInjured'),
+                 (cs_dialogue.RS_SET_UNDEAD_STATE, 'RS_SetUndeadState'),
+                 (cs_dialogue.RS_CLEAR_EVENT, 'RS_ClearEvent'),
+                 (cs_dialogue.LE_CAST_MAGIC, 'LE_CastMagic'),
+                 (cs_dialogue.WD_SET_VISIBLE, 'WD_SetVisible'))
         for constant, name in pairs:
             self.assertIn(name, self.by_name)
             self.assertEqual(self.by_name[name][0], constant,
