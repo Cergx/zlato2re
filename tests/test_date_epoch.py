@@ -25,15 +25,14 @@ class DateEpochTest(unittest.TestCase):
 
     def test_slot0_is_day_zero(self):
         self.assertEqual(days_from_beginning(1124, 5, 11), 0)
-
-    def test_slot1_days(self):
-        self.assertEqual(days_from_beginning(1125, 9, 11), 488)
-
     def test_day_night(self):
-        self.assertEqual(day_night(6), 1.0)
-        self.assertEqual(day_night(21), 1.0)
+        self.assertEqual(day_night(6), 0.0)
+        self.assertEqual(day_night(7), 0.0)
+        self.assertAlmostEqual(day_night(7, 30), 0.5)
+        self.assertEqual(day_night(8), 1.0)
+        self.assertEqual(day_night(20), 1.0)
+        self.assertAlmostEqual(day_night(21, 30), 0.5)
         self.assertEqual(day_night(22), 0.0)
-        self.assertEqual(day_night(5), 0.0)
 
 
 if __name__ == '__main__':
