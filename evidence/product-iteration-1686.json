@@ -1,0 +1,629 @@
+{
+  "iteration": 1686,
+  "cycle_id": "RE-C155",
+  "revision": 3,
+  "title": "r3 final acoustic envelope: paired stdin fault, ordinary source restore, pre/post consumed identities",
+  "recorded_utc": "2026-11-06T06:37:12Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1686
+  },
+  "review_source": "reviews/review-RE-C155-r2.md",
+  "paired_fault": {
+    "code": 0,
+    "paired_equal": true,
+    "retry_page": 8390,
+    "retry_owner_rows": [
+      [
+        18,
+        812,
+        1000
+      ],
+      [
+        0,
+        532,
+        1
+      ]
+    ],
+    "restored_callable": true
+  },
+  "paired_fault_before": {
+    "view": {
+      "kind": "placed_dialogue",
+      "trade_panel_requested": false,
+      "tribe_relations": [],
+      "person_parameters_set": [],
+      "item_commands": [],
+      "party_commands": [],
+      "audio_commands": [],
+      "deferred_commands": [],
+      "state_writes": [],
+      "person_id": "L10.P540_Turbernian_Commander",
+      "display_name": "Полковник Гаут",
+      "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+      "phrase_key": 7807,
+      "reply_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "selectable_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "speaker": "Полковник Гаут",
+      "lines": [
+        "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+        "1. Что, вот так прямо сразу? Я даже не знаю...",
+        "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+        "3. Ненавижу военщину..."
+      ],
+      "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+    },
+    "owner": null,
+    "committed": {},
+    "published": [
+      7807,
+      [
+        7628,
+        7629,
+        7630
+      ]
+    ],
+    "delivery": [
+      1,
+      true
+    ],
+    "presentation": [
+      1,
+      {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "phrase_key": 7807,
+        "reply_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "selectable_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "speaker": "Полковник Гаут",
+        "lines": [
+          "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+          "1. Что, вот так прямо сразу? Я даже не знаю...",
+          "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+          "3. Ненавижу военщину..."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      }
+    ],
+    "last_clear_header": null
+  },
+  "paired_fault_after": {
+    "view": {
+      "kind": "placed_dialogue",
+      "trade_panel_requested": false,
+      "tribe_relations": [],
+      "person_parameters_set": [],
+      "item_commands": [],
+      "party_commands": [],
+      "audio_commands": [],
+      "deferred_commands": [],
+      "state_writes": [],
+      "person_id": "L10.P540_Turbernian_Commander",
+      "display_name": "Полковник Гаут",
+      "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+      "phrase_key": 7807,
+      "reply_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "selectable_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "speaker": "Полковник Гаут",
+      "lines": [
+        "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+        "1. Что, вот так прямо сразу? Я даже не знаю...",
+        "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+        "3. Ненавижу военщину..."
+      ],
+      "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+    },
+    "owner": null,
+    "committed": {},
+    "published": [
+      7807,
+      [
+        7628,
+        7629,
+        7630
+      ]
+    ],
+    "delivery": [
+      1,
+      true
+    ],
+    "presentation": [
+      1,
+      {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "phrase_key": 7807,
+        "reply_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "selectable_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "speaker": "Полковник Гаут",
+        "lines": [
+          "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+          "1. Что, вот так прямо сразу? Я даже не знаю...",
+          "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+          "3. Ненавижу военщину..."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      }
+    ],
+    "last_clear_header": null
+  },
+  "source_restore": {
+    "code": 0,
+    "paired_equal": true,
+    "missing_sha256": "ab17b04a65da163c47d26cd96acc834522af49ec1b83928af06778ca55e8d1c3",
+    "restored_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "source_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "restored_page": 8390,
+    "owner_rows": [
+      [
+        18,
+        812,
+        1000
+      ],
+      [
+        0,
+        532,
+        1
+      ]
+    ]
+  },
+  "source_restore_before": {
+    "view": {
+      "kind": "placed_dialogue",
+      "trade_panel_requested": false,
+      "tribe_relations": [],
+      "person_parameters_set": [],
+      "item_commands": [],
+      "party_commands": [],
+      "audio_commands": [],
+      "deferred_commands": [],
+      "state_writes": [],
+      "person_id": "L10.P540_Turbernian_Commander",
+      "display_name": "Полковник Гаут",
+      "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+      "phrase_key": 7807,
+      "reply_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "selectable_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "speaker": "Полковник Гаут",
+      "lines": [
+        "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+        "1. Что, вот так прямо сразу? Я даже не знаю...",
+        "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+        "3. Ненавижу военщину..."
+      ],
+      "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+    },
+    "owner": null,
+    "committed": {},
+    "published": [
+      7807,
+      [
+        7628,
+        7629,
+        7630
+      ]
+    ],
+    "delivery": [
+      1,
+      true
+    ],
+    "presentation": [
+      1,
+      {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "phrase_key": 7807,
+        "reply_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "selectable_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "speaker": "Полковник Гаут",
+        "lines": [
+          "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+          "1. Что, вот так прямо сразу? Я даже не знаю...",
+          "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+          "3. Ненавижу военщину..."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      }
+    ]
+  },
+  "source_restore_after": {
+    "view": {
+      "kind": "placed_dialogue",
+      "trade_panel_requested": false,
+      "tribe_relations": [],
+      "person_parameters_set": [],
+      "item_commands": [],
+      "party_commands": [],
+      "audio_commands": [],
+      "deferred_commands": [],
+      "state_writes": [],
+      "person_id": "L10.P540_Turbernian_Commander",
+      "display_name": "Полковник Гаут",
+      "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+      "phrase_key": 7807,
+      "reply_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "selectable_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "speaker": "Полковник Гаут",
+      "lines": [
+        "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+        "1. Что, вот так прямо сразу? Я даже не знаю...",
+        "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+        "3. Ненавижу военщину..."
+      ],
+      "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+    },
+    "owner": null,
+    "committed": {},
+    "published": [
+      7807,
+      [
+        7628,
+        7629,
+        7630
+      ]
+    ],
+    "delivery": [
+      1,
+      true
+    ],
+    "presentation": [
+      1,
+      {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "phrase_key": 7807,
+        "reply_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "selectable_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "speaker": "Полковник Гаут",
+        "lines": [
+          "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+          "1. Что, вот так прямо сразу? Я даже не знаю...",
+          "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+          "3. Ненавижу военщину..."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      }
+    ]
+  },
+  "consumer": {
+    "exit": 0,
+    "stdout_sha256": "c6937621cec8b0edc99a582992812cb4b1a586efa4750497dfc203bec4edc0b2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 4711,
+    "stderr_bytes": 0,
+    "stdin_sha256": "f10564016094845b318256884100ef199770d94bf6bce9d0a2e008c283c0851b",
+    "inputs_unchanged": true
+  },
+  "consumer_identities": {
+    "command": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-m",
+      "replay.placed_terminal",
+      "--level",
+      "l10_1",
+      "--x",
+      "210",
+      "--y",
+      "125"
+    ],
+    "exit": 0,
+    "stdout_sha256": "c6937621cec8b0edc99a582992812cb4b1a586efa4750497dfc203bec4edc0b2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 4711,
+    "stderr_bytes": 0,
+    "stdin_sha256": "f10564016094845b318256884100ef199770d94bf6bce9d0a2e008c283c0851b",
+    "recorded_utc": "2026-11-06T06:37:00Z",
+    "pre": {
+      "paks": {
+        "items.pak": {
+          "path": "C:\\re\\zlato2game\\Data\\items.pak",
+          "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+          "bytes": 4044708
+        },
+        "scripts.pak": {
+          "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+          "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+          "bytes": 3000694
+        },
+        "sdb.pak": {
+          "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+          "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+          "bytes": 542847
+        },
+        "levels.pak": {
+          "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+          "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+          "bytes": 402004345
+        }
+      },
+      "members": {
+        "items.pak::items\\data\\532.itm": {
+          "sha256": "f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25",
+          "bytes": 195
+        },
+        "scripts.pak::scripts\\inventory\\hero_items.inv": {
+          "sha256": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+          "bytes": 103
+        },
+        "scripts.pak::scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs": {
+          "sha256": "84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8",
+          "bytes": 20784
+        },
+        "sdb.pak::sdb\\items\\tech_names.sdb": {
+          "sha256": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796",
+          "bytes": 39076
+        }
+      },
+      "files": {
+        "replay/placed_terminal.py": {
+          "sha256": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+          "bytes": 31523
+        },
+        "replay/inventory.py": {
+          "sha256": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+          "bytes": 14304
+        },
+        "replay/placed_dialogue.py": {
+          "sha256": "4ca6f96fe085449fceca902a95687adcce9a27dcbbc87474f06faf06a79fd69f",
+          "bytes": 14483
+        },
+        "replay/dialogue_entry.py": {
+          "sha256": "d1f45355e20886d177e9dea647ec83f300128a31b08be88e93c4c67842d30aba",
+          "bytes": 33453
+        },
+        "tests/test_placed_terminal.py": {
+          "sha256": "7769ee1a13813eb2a1368a8b9ea55ade150902a254a85fbf9ae39db8963774c1",
+          "bytes": 19462
+        },
+        "local/host.json": {
+          "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+          "bytes": 214
+        }
+      },
+      "configured_save": {
+        "Saves\\slot1.sav": {
+          "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+          "bytes": 495544
+        }
+      },
+      "session": {
+        "sha256": "f05d77ae6f3aeddb74259e935b3aabd67b78e0e7ea1bb0bd932f13f360555799",
+        "values": {
+          "day_night": 1.0,
+          "days_from_beginning": null,
+          "dialog_enabled": {
+            "2": 100.0
+          },
+          "seed": 12345
+        },
+        "identity": {
+          "level": "l10_1",
+          "target": [
+            210,
+            125
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        }
+      }
+    },
+    "post": {
+      "paks": {
+        "items.pak": {
+          "path": "C:\\re\\zlato2game\\Data\\items.pak",
+          "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+          "bytes": 4044708
+        },
+        "scripts.pak": {
+          "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+          "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+          "bytes": 3000694
+        },
+        "sdb.pak": {
+          "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+          "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+          "bytes": 542847
+        },
+        "levels.pak": {
+          "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+          "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+          "bytes": 402004345
+        }
+      },
+      "members": {
+        "items.pak::items\\data\\532.itm": {
+          "sha256": "f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25",
+          "bytes": 195
+        },
+        "scripts.pak::scripts\\inventory\\hero_items.inv": {
+          "sha256": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+          "bytes": 103
+        },
+        "scripts.pak::scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs": {
+          "sha256": "84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8",
+          "bytes": 20784
+        },
+        "sdb.pak::sdb\\items\\tech_names.sdb": {
+          "sha256": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796",
+          "bytes": 39076
+        }
+      },
+      "files": {
+        "replay/placed_terminal.py": {
+          "sha256": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+          "bytes": 31523
+        },
+        "replay/inventory.py": {
+          "sha256": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+          "bytes": 14304
+        },
+        "replay/placed_dialogue.py": {
+          "sha256": "4ca6f96fe085449fceca902a95687adcce9a27dcbbc87474f06faf06a79fd69f",
+          "bytes": 14483
+        },
+        "replay/dialogue_entry.py": {
+          "sha256": "d1f45355e20886d177e9dea647ec83f300128a31b08be88e93c4c67842d30aba",
+          "bytes": 33453
+        },
+        "tests/test_placed_terminal.py": {
+          "sha256": "7769ee1a13813eb2a1368a8b9ea55ade150902a254a85fbf9ae39db8963774c1",
+          "bytes": 19462
+        },
+        "local/host.json": {
+          "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+          "bytes": 214
+        }
+      },
+      "configured_save": {
+        "Saves\\slot1.sav": {
+          "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+          "bytes": 495544
+        }
+      },
+      "session": {
+        "sha256": "f05d77ae6f3aeddb74259e935b3aabd67b78e0e7ea1bb0bd932f13f360555799",
+        "values": {
+          "day_night": 1.0,
+          "days_from_beginning": null,
+          "dialog_enabled": {
+            "2": 100.0
+          },
+          "seed": 12345
+        },
+        "identity": {
+          "level": "l10_1",
+          "target": [
+            210,
+            125
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        }
+      }
+    },
+    "inputs_unchanged": true
+  },
+  "artifacts": {
+    "replay/placed_terminal.py": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "tests/test_placed_terminal.py": "7769ee1a13813eb2a1368a8b9ea55ade150902a254a85fbf9ae39db8963774c1",
+    "runs/iteration1686-c155-final/fault-pair.json": "f3bd34f9150f4ac0542ba7b8d1e55a1b7cf6206e43654c14a46d0de3218b15d7",
+    "runs/iteration1686-c155-final/source-restore.json": "951d4a7bee9d8b88c5f22b7b100154469f687f1d39e3cfa4a7e91d0a9d597276",
+    "runs/iteration1686-c155-final/consumer-identities.json": "ec1502f9cab179094a860b76c932a455e16b9434e392454f28f3483e5cbeac2d"
+  },
+  "tests": {
+    "focused": "23 tests OK",
+    "full_suite": "906 tests OK, 8 skips",
+    "floor": 23
+  },
+  "limits": [
+    "PORT_ONLY calculated owner; no native l10_1 runtime",
+    "fault/source probes are ordinary session-loop children with harness-injected callable/file, not a production fault switch",
+    "whole project incomplete"
+  ],
+  "next_action": "finish Iteration1686 and request r3 achieved-outcome review; continue only after decision"
+}

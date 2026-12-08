@@ -1,0 +1,30 @@
+{
+  "iteration": 1710,
+  "cycle_id": "RE-C158",
+  "revision": 2,
+  "state_integrity": {
+    "recorded_at_iteration": 1710
+  },
+  "title": "physical same-path P551 scripts source recovery",
+  "recorded_utc": "2026-11-06T13:16:27Z",
+  "status": "PARTIAL_IMPLEMENTATION_SUPPORT",
+  "source": {
+    "exit": 0,
+    "source_path": "C:\\re\\zlato2re\\runs\\iteration1710-c158-source\\p551-scripts.pak",
+    "source_original_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "source_bad_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "source_final_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "source_restored": true,
+    "page": 16931,
+    "inspect_has_owner": true,
+    "stdout_sha256": "5458c2eb2b7acd4ef9e36c32f19ebed3656adfe037fe34a2f53d5a4b384b3c60"
+  },
+  "behavior": "isolated project-local p551-scripts.pak replaced by a foreign valid PAK; ordinary initial open refused; exact original bytes restored at the SAME path; new Pak attached; same ordinary child open reaches page16931.",
+  "tests": "no new test; prior 31 focused/914 total OK/8 skips",
+  "limits": [
+    "native RS_QuestEnable receiver/Journal effect still unbound",
+    "source recovery is local copy, not authoritative mutation",
+    "PORT_ONLY; no native save/RNG/admission",
+    "whole project incomplete"
+  ]
+}

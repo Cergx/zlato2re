@@ -1,0 +1,224 @@
+{
+  "iteration": 1708,
+  "cycle_id": "RE-C158",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 1708
+  },
+  "title": "P551 ordinary fault/refusal and missing-script source recovery",
+  "recorded_utc": "2026-11-06T13:09:47Z",
+  "fault": {
+    "code": 0,
+    "paired": true,
+    "callable_restored": true,
+    "invalid_refused": true,
+    "close": true,
+    "requests": [
+      {
+        "command_id": 117440514,
+        "reference": "L10_money",
+        "stage_reference": "hvarung"
+      },
+      {
+        "command_id": 117440513,
+        "reference": "L10_money",
+        "stage_reference": "L10_money_1"
+      }
+    ],
+    "before_fault": {
+      "view": {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P551_Debted_Woman",
+        "display_name": "Гримхильда",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs",
+        "phrase_key": 9731,
+        "reply_keys": [
+          9732,
+          8012
+        ],
+        "selectable_keys": [
+          9732,
+          8012
+        ],
+        "speaker": "Гримхильда",
+        "lines": [
+          "Какой ты смешной, парень... Ладно, посмотрим, что ты сможешь сделать...",
+          "1. С чем?",
+          "2. Знаешь, я передумал тебе помогать. Пока."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      },
+      "owner": null,
+      "committed": {},
+      "quests": [],
+      "published": [
+        9731,
+        [
+          9732,
+          8012
+        ]
+      ],
+      "delivery": [
+        3,
+        true
+      ],
+      "presentation": [
+        3,
+        {
+          "kind": "placed_dialogue",
+          "trade_panel_requested": false,
+          "tribe_relations": [],
+          "person_parameters_set": [],
+          "item_commands": [],
+          "party_commands": [],
+          "audio_commands": [],
+          "deferred_commands": [],
+          "state_writes": [],
+          "person_id": "L10.P551_Debted_Woman",
+          "display_name": "Гримхильда",
+          "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs",
+          "phrase_key": 9731,
+          "reply_keys": [
+            9732,
+            8012
+          ],
+          "selectable_keys": [
+            9732,
+            8012
+          ],
+          "speaker": "Гримхильда",
+          "lines": [
+            "Какой ты смешной, парень... Ладно, посмотрим, что ты сможешь сделать...",
+            "1. С чем?",
+            "2. Знаешь, я передумал тебе помогать. Пока."
+          ],
+          "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+        }
+      ],
+      "closed_view": null,
+      "last_reply": 8008,
+      "clear": null,
+      "path": null,
+      "resumed": false
+    },
+    "after_refusal": {
+      "view": {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P551_Debted_Woman",
+        "display_name": "Гримхильда",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs",
+        "phrase_key": 9731,
+        "reply_keys": [
+          9732,
+          8012
+        ],
+        "selectable_keys": [
+          9732,
+          8012
+        ],
+        "speaker": "Гримхильда",
+        "lines": [
+          "Какой ты смешной, парень... Ладно, посмотрим, что ты сможешь сделать...",
+          "1. С чем?",
+          "2. Знаешь, я передумал тебе помогать. Пока."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      },
+      "owner": null,
+      "committed": {},
+      "quests": [],
+      "published": [
+        9731,
+        [
+          9732,
+          8012
+        ]
+      ],
+      "delivery": [
+        3,
+        true
+      ],
+      "presentation": [
+        3,
+        {
+          "kind": "placed_dialogue",
+          "trade_panel_requested": false,
+          "tribe_relations": [],
+          "person_parameters_set": [],
+          "item_commands": [],
+          "party_commands": [],
+          "audio_commands": [],
+          "deferred_commands": [],
+          "state_writes": [],
+          "person_id": "L10.P551_Debted_Woman",
+          "display_name": "Гримхильда",
+          "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs",
+          "phrase_key": 9731,
+          "reply_keys": [
+            9732,
+            8012
+          ],
+          "selectable_keys": [
+            9732,
+            8012
+          ],
+          "speaker": "Гримхильда",
+          "lines": [
+            "Какой ты смешной, парень... Ладно, посмотрим, что ты сможешь сделать...",
+            "1. С чем?",
+            "2. Знаешь, я передумал тебе помогать. Пока."
+          ],
+          "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+        }
+      ],
+      "closed_view": null,
+      "last_reply": 8008,
+      "clear": null,
+      "path": null,
+      "resumed": false
+    },
+    "stdout_sha256": "f9390c6535be0ebb6232cf745323bb4286110a1c679d22d2c1e022611610456d"
+  },
+  "source": {
+    "bad_exit": 0,
+    "bad_stdout_has_refusal": true,
+    "restored_same_object": true,
+    "retry_exit": 0,
+    "retry_page": 16931,
+    "retry_stdout_sha256": "e624655acec72b0f1326ceab61b57eb14a7bcb6fd70a5c8f1205034c465e0ef7",
+    "bad_stdout_sha256": "d007ae8d5f042ee864c63b71dac9e76acc88424542af4f59ed3df124ebb203ba"
+  },
+  "tests": {
+    "focused": "31 placed-terminal OK",
+    "full_suite": "914 tests OK, 8 skips",
+    "floor": 31
+  },
+  "hashes": {
+    "replay/cs_dialogue.py": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede",
+    "replay/placed_terminal.py": "e89863e2b5c650b1c85e1578b88135d368e78ebef084e79b739213b06cb57c48",
+    "tests/test_placed_terminal.py": "63854c81c136744f7e684feac9770fc7426cfbb56f8d4667f066772260dcb07e",
+    "runs/iteration1708-c158-p551/fault-probe.json": "dd15b48ff2da0de4448a91294c77bf642f8ff6ec686ee448092c3dd4e5b966f5"
+  },
+  "limits": [
+    "native RS_QuestEnable state receiver/Journal effect still unbound",
+    "request representation PORT_ONLY",
+    "no native save/RNG/admission",
+    "whole project incomplete"
+  ]
+}

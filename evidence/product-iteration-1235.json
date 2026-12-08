@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "iteration": 1235,
+  "cycle": "RE-C057 r4/G6",
+  "title": "Capture and retain the original foreground process identity before viewer construction",
+  "started_utc": "2026-10-25T21:33:28.831575+00:00",
+  "outcome": "completed",
+  "status": "BOTH_SCALE_COMMON_OBSERVER_ROUTE_PASS; PREVIEWER_PROCESS_IDENTITY_CAPTURE_VERIFIED; C057_FINAL_ACCEPTANCE_READY_FOR_INDEPENDENT_REVIEW",
+  "checks": {
+    "actual_tk_consumer": {
+      "status": "PASS",
+      "mode": "Actual saved-mainloop Tk viewer; calculated Kotar admission and current-owner details are PORT_ONLY",
+      "scene": "l1_3",
+      "common_observer": {
+        "path": "runs/iteration1235-c057-previewer-identity/observe_viewer.py",
+        "sha256": "6404e04650a896f02123d42df95169d8b43af9529737e7d870659606a6c6ed17",
+        "same_revision_used_for_both_scales": true
+      },
+      "original_foreground_identity_capture": {
+        "contract": "Capture full identity with original HWND before input_play.main/viewer construction; refuse unresolved identity before viewer creation/input; compare unchanged baseline at mainloop, immediately before restore, and after restore.",
+        "same_identity_across_serial_scales": {
+          "hwnd": 8063446,
+          "pid": 6120,
+          "tid": 16632,
+          "name": "Orca.exe",
+          "parent_pid": 9480,
+          "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+          "status": "captured"
+        },
+        "both_scales_passed": true,
+        "unresolved_identity_negative_control": "runs/iteration1235-c057-previewer-identity/unresolved-identity-negative-control.json"
+      },
+      "serial_runs": {
+        "order": [
+          "scale1",
+          "scale2"
+        ],
+        "1": {
+          "manifest": "runs/iteration1235-c057-previewer-identity/attempt1/scale1/run.json",
+          "inputs_before": "runs/iteration1235-c057-previewer-identity/attempt1/scale1/inputs-before.json",
+          "inputs_after": "runs/iteration1235-c057-previewer-identity/attempt1/scale1/inputs-after.json",
+          "status": "PASS",
+          "started_utc": "2026-10-25T21:37:34.854919+00:00",
+          "finished_utc": "2026-10-25T21:38:37.291459+00:00",
+          "original_foreground_identity": {
+            "hwnd": 8063446,
+            "pid": 6120,
+            "tid": 16632,
+            "name": "Orca.exe",
+            "parent_pid": 9480,
+            "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+            "status": "captured"
+          },
+          "identity_capture": {
+            "phase": "before_input_play_main_and_viewer_construction",
+            "captured_utc": "2026-10-25T21:37:34.854999+00:00",
+            "captured_before_viewer": true,
+            "resolved_before_viewer": true,
+            "mainloop_identity": {
+              "hwnd": 8063446,
+              "pid": 6120,
+              "tid": 16632,
+              "name": "Orca.exe",
+              "parent_pid": 9480,
+              "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+              "status": "captured"
+            },
+            "mainloop_checked_utc": "2026-10-25T21:37:37.727511+00:00",
+            "mainloop_matches_baseline": true,
+            "pre_restore_identity": {
+              "hwnd": 8063446,
+              "pid": 6120,
+              "tid": 16632,
+              "name": "Orca.exe",
+              "parent_pid": 9480,
+              "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+              "status": "captured"
+            },
+            "pre_restore_checked_utc": "2026-10-25T21:38:37.165847+00:00",
+            "pre_restore_matches_baseline": true,
+            "restored_identity": {
+              "hwnd": 8063446,
+              "pid": 6120,
+              "tid": 16632,
+              "name": "Orca.exe",
+              "parent_pid": 9480,
+              "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+              "status": "captured"
+            },
+            "restored_identity_matches_baseline": true
+          },
+          "initial_dialogue": {
+            "admission": "initial",
+            "page_kind": "calculated",
+            "speaker": "Верховный Жрец Котар",
+            "keys": [
+              16546,
+              13649
+            ],
+            "delivery": "DialogueDelivery(generation=1, active=True)",
+            "reply_selected": false
+          },
+          "owner_detail": {
+            "summary_before_pan": "Calculated Hero current owner: 1000 money; 1 item records.\nReferences/amounts: 812/1000.\nNative-backed fill/grant; PORT_ONLY seed1/zero-reset bootstrap.\nNative RNG sequence, visible actor identity, item actions, quest completion and persistence remain unsupported.\nWallet unavailable: choose a save slot and load its BT_HERO wallet.\nPORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay empty. The adjacent rows are calculated bound owner records; exact resource names are STRONG_INFERENCE and item1019 packaged description is PORT_ONLY with one native-tooltip content match. The separate ART SAMPLES strip is not owned inventory and renders no item properties; the current-owner detail view is the one that carries the packaged weight line (Iteration 1028). Item use/equip, rarity and general native item-click semantics remain unsupported. V/button toggles this display; saved-wallet previews remain separate.",
+            "summary_after_reflow": "Calculated Hero current owner: 1000 money; 1 item records.\nReferences/amounts: 812/1000.\nNative-backed fill/grant; PORT_ONLY seed1/zero-reset bootstrap.\nNative RNG sequence, visible actor identity, item actions, quest completion and persistence remain unsupported.\nWallet unavailable: choose a save slot and load its BT_HERO wallet.\nPORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay empty. The adjacent rows are calculated bound owner records; exact resource names are STRONG_INFERENCE and item1019 packaged description is PORT_ONLY with one native-tooltip content match. The separate ART SAMPLES strip is not owned inventory and renders no item properties; the current-owner detail view is the one that carries the packaged weight line (Iteration 1028). Item use/equip, rarity and general native item-click semantics remain unsupported. V/button toggles this display; saved-wallet previews remain separate.",
+            "record_row": "Деньги — kind=0x00000012 reference=812 amount=1000",
+            "record_detail": "PORT_ONLY current-owner selection\nДеньги\n\nkind=0x00000012 reference=812 amount=1000\nNo packaged inspection description is supported for this record; item use/equip semantics remain unsupported."
+          },
+          "navigation": {
+            "event_count": 257,
+            "pan_before_after": {
+              "before": [
+                418,
+                313
+              ],
+              "after": [
+                434,
+                313
+              ],
+              "status": "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(434,313), bounds=(0..836,0..627). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN."
+            },
+            "scene_wheel_unchanged": true,
+            "access_snapshot_count": 9,
+            "access_snapshots_match_initial": true,
+            "resize": {
+              "start_display_size": [
+                990,
+                743
+              ],
+              "shrunk_client_size": [
+                1280,
+                889
+              ],
+              "expected_fit_after_shrink": [
+                810,
+                608
+              ],
+              "observed_fit_after_shrink": [
+                810,
+                608
+              ],
+              "shrink_geometry_passed": true,
+              "reflow_passed": true,
+              "restored_maximized_fit": [
+                990,
+                743
+              ],
+              "normal_geometry_restored": true,
+              "access_unchanged": true
+            }
+          },
+          "input_pins": {
+            "counts": {
+              "archives": 16,
+              "source_files": 75
+            },
+            "before_after_equal": true,
+            "archives_sha256": "2754dff3db1d887e30367b4cff319ee681dfd3e2702dbc6757bc157491ceb7df",
+            "source_files_sha256": "841ce509d3b30f0be0bc0d4e002c19183eb6ef7c50c2962fea8274a2ac2c9e2f"
+          },
+          "screenshots": {
+            "count": 59,
+            "sha256_verified": 59,
+            "required_capture_names": [
+              "admitted-kotar-initial-page",
+              "before-pan-record-detail-readable",
+              "after-native-hwnd-resize",
+              "after-reflow-cycle2-reopened-record-detail-readable",
+              "before-visible-quit"
+            ]
+          },
+          "teardown": {
+            "route_passed": true,
+            "mainloop_returned": true,
+            "root_destroyed": true,
+            "foreground_restore_matched": true,
+            "cursor_restore_matched": true,
+            "audio_cleanup_passed": true,
+            "active_audio_workers": [],
+            "new_audio_directories": []
+          }
+        },
+        "2": {
+          "manifest": "runs/iteration1235-c057-previewer-identity/attempt1/scale2/run.json",
+          "inputs_before": "runs/iteration1235-c057-previewer-identity/attempt1/scale2/inputs-before.json",
+          "inputs_after": "runs/iteration1235-c057-previewer-identity/attempt1/scale2/inputs-after.json",
+          "status": "PASS",
+          "started_utc": "2026-10-25T21:38:52.218519+00:00",
+          "finished_utc": "2026-10-25T21:39:14.041835+00:00",
+          "original_foreground_identity": {
+            "hwnd": 8063446,
+            "pid": 6120,
+            "tid": 16632,
+            "name": "Orca.exe",
+            "parent_pid": 9480,
+            "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+            "status": "captured"
+          },
+          "identity_capture": {
+            "phase": "before_input_play_main_and_viewer_construction",
+            "captured_utc": "2026-10-25T21:38:52.218614+00:00",
+            "captured_before_viewer": true,
+            "resolved_before_viewer": true,
+            "mainloop_identity": {
+              "hwnd": 8063446,
+              "pid": 6120,
+              "tid": 16632,
+              "name": "Orca.exe",
+              "parent_pid": 9480,
+              "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+              "status": "captured"
+            },
+            "mainloop_checked_utc": "2026-10-25T21:38:54.422120+00:00",
+            "mainloop_matches_baseline": true,
+            "pre_restore_identity": {
+              "hwnd": 8063446,
+              "pid": 6120,
+              "tid": 16632,
+              "name": "Orca.exe",
+              "parent_pid": 9480,
+              "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+              "status": "captured"
+            },
+            "pre_restore_checked_utc": "2026-10-25T21:39:13.991910+00:00",
+            "pre_restore_matches_baseline": true,
+            "restored_identity": {
+              "hwnd": 8063446,
+              "pid": 6120,
+              "tid": 16632,
+              "name": "Orca.exe",
+              "parent_pid": 9480,
+              "executable_path": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+              "status": "captured"
+            },
+            "restored_identity_matches_baseline": true
+          },
+          "initial_dialogue": {
+            "admission": "initial",
+            "page_kind": "calculated",
+            "speaker": "Верховный Жрец Котар",
+            "keys": [
+              16546,
+              13649
+            ],
+            "delivery": "DialogueDelivery(generation=1, active=True)",
+            "reply_selected": false
+          },
+          "owner_detail": {
+            "summary_before_pan": "Calculated Hero current owner: 1000 money; 1 item records.\nReferences/amounts: 812/1000.\nNative-backed fill/grant; PORT_ONLY seed1/zero-reset bootstrap.\nNative RNG sequence, visible actor identity, item actions, quest completion and persistence remain unsupported.\nWallet unavailable: choose a save slot and load its BT_HERO wallet.\nPORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay empty. The adjacent rows are calculated bound owner records; exact resource names are STRONG_INFERENCE and item1019 packaged description is PORT_ONLY with one native-tooltip content match. The separate ART SAMPLES strip is not owned inventory and renders no item properties; the current-owner detail view is the one that carries the packaged weight line (Iteration 1028). Item use/equip, rarity and general native item-click semantics remain unsupported. V/button toggles this display; saved-wallet previews remain separate.",
+            "summary_after_reflow": "Calculated Hero current owner: 1000 money; 1 item records.\nReferences/amounts: 812/1000.\nNative-backed fill/grant; PORT_ONLY seed1/zero-reset bootstrap.\nNative RNG sequence, visible actor identity, item actions, quest completion and persistence remain unsupported.\nWallet unavailable: choose a save slot and load its BT_HERO wallet.\nPORT_ONLY/UNKNOWN: 55px slot tiling is STRONG_INFERENCE; slots stay empty. The adjacent rows are calculated bound owner records; exact resource names are STRONG_INFERENCE and item1019 packaged description is PORT_ONLY with one native-tooltip content match. The separate ART SAMPLES strip is not owned inventory and renders no item properties; the current-owner detail view is the one that carries the packaged weight line (Iteration 1028). Item use/equip, rarity and general native item-click semantics remain unsupported. V/button toggles this display; saved-wallet previews remain separate.",
+            "record_row": "Деньги — kind=0x00000012 reference=812 amount=1000",
+            "record_detail": "PORT_ONLY current-owner selection\nДеньги\n\nkind=0x00000012 reference=812 amount=1000\nNo packaged inspection description is supported for this record; item use/equip semantics remain unsupported."
+          },
+          "navigation": {
+            "event_count": 56,
+            "pan_before_after": {
+              "before": [
+                209,
+                157
+              ],
+              "after": [
+                225,
+                157
+              ],
+              "status": "PORT_ONLY viewport: central 80% crop resized to frame; step=16 frame px; offset=(225,157), bounds=(0..418,0..314). Scene/player state is unchanged. The displayed cutout is the viewer-designated port sprite; native player identity UNKNOWN."
+            },
+            "scene_wheel_unchanged": true,
+            "access_snapshot_count": 9,
+            "access_snapshots_match_initial": true,
+            "resize": {
+              "start_display_size": [
+                495,
+                371
+              ],
+              "shrunk_client_size": [
+                1280,
+                765
+              ],
+              "expected_fit_after_shrink": [
+                322,
+                242
+              ],
+              "observed_fit_after_shrink": [
+                322,
+                242
+              ],
+              "shrink_geometry_passed": true,
+              "reflow_passed": true,
+              "restored_maximized_fit": [
+                495,
+                371
+              ],
+              "normal_geometry_restored": true,
+              "access_unchanged": true
+            }
+          },
+          "input_pins": {
+            "counts": {
+              "archives": 16,
+              "source_files": 75
+            },
+            "before_after_equal": true,
+            "archives_sha256": "2754dff3db1d887e30367b4cff319ee681dfd3e2702dbc6757bc157491ceb7df",
+            "source_files_sha256": "841ce509d3b30f0be0bc0d4e002c19183eb6ef7c50c2962fea8274a2ac2c9e2f"
+          },
+          "screenshots": {
+            "count": 59,
+            "sha256_verified": 59,
+            "required_capture_names": [
+              "admitted-kotar-initial-page",
+              "before-pan-record-detail-readable",
+              "after-native-hwnd-resize",
+              "after-reflow-cycle2-reopened-record-detail-readable",
+              "before-visible-quit"
+            ]
+          },
+          "teardown": {
+            "route_passed": true,
+            "mainloop_returned": true,
+            "root_destroyed": true,
+            "foreground_restore_matched": true,
+            "cursor_restore_matched": true,
+            "audio_cleanup_passed": true,
+            "active_audio_workers": [],
+            "new_audio_directories": []
+          }
+        }
+      },
+      "cross_scale_input_identity": {
+        "configured_archives": 16,
+        "pinned_source_files": 75,
+        "archives_identical": true,
+        "source_files_identical": true,
+        "each_scale_before_after_pins_identical": true,
+        "scale1_finished_before_scale2_started": true
+      }
+    },
+    "unresolved_identity_negative_control": {
+      "schema": 1,
+      "iteration": 1235,
+      "cycle": "RE-C057 r4/G6",
+      "test_status": "PASS",
+      "purpose": "Verify that an unresolved pre-viewer process identity refuses before viewer construction or input.",
+      "method": "Executed a temporary observer copy with only the process_identity return forced to status=unresolved; replaced input_play.main with a stub that records and fails if called.",
+      "temporary_observer_sha256": "82145efcafb66fc16349a4a85efbc0f1019eba0f46ad9c9e7bef9b91b0de4b51",
+      "observed": {
+        "expected_observer_status": "FAIL",
+        "unresolved_identity_refusal": "original foreground process identity unresolved before viewer construction",
+        "input_play_main_called": false,
+        "viewer_constructed": false,
+        "input_events": 0,
+        "screenshots": 0,
+        "inputs_after_captured": true,
+        "inputs_unchanged": true,
+        "audio_cleanup_passed": true,
+        "new_audio_directories": []
+      },
+      "scope_limit": "This exercises the refusal branch with a controlled unresolved identity; it does not claim that the live host's foreground process was unresolvable. Both unmodified observer runs captured the live identity successfully. No native game or DXWnd was launched."
+    }
+  },
+  "runtime": {
+    "run_directory": "runs/iteration1235-c057-previewer-identity/",
+    "observer": "runs/iteration1235-c057-previewer-identity/observe_viewer.py",
+    "native_game_or_dxwnd": false,
+    "production_source_changed": false,
+    "observer_harness_changed": true,
+    "formal_test_suites_run": false,
+    "throwaway_unresolved_identity_control_run": true,
+    "viewer_only": true
+  },
+  "limitations": [
+    "Calculated admission, owner and item-detail semantics remain PORT_ONLY; no native-game/DXWnd validation or native player/item semantics are claimed.",
+    "The live baseline was the captured and restored foreground Orca.exe window; no game process was involved. Full HWND/PID/TID/name/parent/path identity matched at mainloop, before restoration and after restoration on both scales.",
+    "MAL-Sync desktop notifications were visible on the right of some whole-desktop captures. Core owner summary, row and detail values are visible; no claim that every capture is entirely unobscured.",
+    "Final C057 acceptance, cycle closure and project completion are not declared before independent review."
+  ]
+}

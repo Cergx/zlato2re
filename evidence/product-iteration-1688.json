@@ -1,0 +1,225 @@
+{
+  "iteration": 1688,
+  "cycle_id": "RE-C155",
+  "revision": 5,
+  "state_integrity": {
+    "recorded_at_iteration": 1688
+  },
+  "title": "r5 ordinary mixed-effect transaction probe with paired snapshots and same-reply retry",
+  "recorded_utc": "2026-11-06T07:23:59Z",
+  "review_source": "reviews/review-RE-C155-r4.md",
+  "mixed_pair": {
+    "code": 0,
+    "paired_equal": true,
+    "evaluator_restored": true,
+    "retry_page": 8390,
+    "owner_rows": [
+      [
+        18,
+        812,
+        1000
+      ],
+      [
+        0,
+        532,
+        1
+      ]
+    ]
+  },
+  "mixed_before": {
+    "view": {
+      "kind": "placed_dialogue",
+      "trade_panel_requested": false,
+      "tribe_relations": [],
+      "person_parameters_set": [],
+      "item_commands": [],
+      "party_commands": [],
+      "audio_commands": [],
+      "deferred_commands": [],
+      "state_writes": [],
+      "person_id": "L10.P540_Turbernian_Commander",
+      "display_name": "Полковник Гаут",
+      "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+      "phrase_key": 7807,
+      "reply_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "selectable_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "speaker": "Полковник Гаут",
+      "lines": [
+        "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+        "1. Что, вот так прямо сразу? Я даже не знаю...",
+        "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+        "3. Ненавижу военщину..."
+      ],
+      "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+    },
+    "owner": null,
+    "committed": {},
+    "published": [
+      7807,
+      [
+        7628,
+        7629,
+        7630
+      ]
+    ],
+    "delivery": [
+      1,
+      true
+    ],
+    "presentation": [
+      1,
+      {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "phrase_key": 7807,
+        "reply_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "selectable_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "speaker": "Полковник Гаут",
+        "lines": [
+          "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+          "1. Что, вот так прямо сразу? Я даже не знаю...",
+          "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+          "3. Ненавижу военщину..."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      }
+    ],
+    "closed_view": null,
+    "last_reply": null,
+    "last_clear_header": null,
+    "resumed": false,
+    "checkpoint_path": null
+  },
+  "mixed_after_refusal": {
+    "view": {
+      "kind": "placed_dialogue",
+      "trade_panel_requested": false,
+      "tribe_relations": [],
+      "person_parameters_set": [],
+      "item_commands": [],
+      "party_commands": [],
+      "audio_commands": [],
+      "deferred_commands": [],
+      "state_writes": [],
+      "person_id": "L10.P540_Turbernian_Commander",
+      "display_name": "Полковник Гаут",
+      "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+      "phrase_key": 7807,
+      "reply_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "selectable_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "speaker": "Полковник Гаут",
+      "lines": [
+        "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+        "1. Что, вот так прямо сразу? Я даже не знаю...",
+        "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+        "3. Ненавижу военщину..."
+      ],
+      "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+    },
+    "owner": null,
+    "committed": {},
+    "published": [
+      7807,
+      [
+        7628,
+        7629,
+        7630
+      ]
+    ],
+    "delivery": [
+      1,
+      true
+    ],
+    "presentation": [
+      1,
+      {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "phrase_key": 7807,
+        "reply_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "selectable_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "speaker": "Полковник Гаут",
+        "lines": [
+          "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+          "1. Что, вот так прямо сразу? Я даже не знаю...",
+          "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+          "3. Ненавижу военщину..."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      }
+    ],
+    "closed_view": null,
+    "last_reply": null,
+    "last_clear_header": null,
+    "resumed": false,
+    "checkpoint_path": null
+  },
+  "hashes": {
+    "replay/placed_terminal.py": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+    "tests/test_placed_terminal.py": "81697e57536bb604f5e1c50a7b674421e2298b5325c705186ea58c659efa3ed9",
+    "runs/iteration1688-c155-final/mixed-pair.json": "4fbecd5240e70f4c358be0cd80494143a9136e5c89d3deb377ea0ad016d520c9"
+  },
+  "tests": {
+    "focused": "24 tests OK",
+    "full_suite": "907 tests OK, 8 skips",
+    "floor": 24
+  },
+  "limits": [
+    "PORT_ONLY calculated owner",
+    "mixed probe uses harness-injected evaluator, not a production switch",
+    "no native l10_1 runtime",
+    "whole project incomplete"
+  ]
+}

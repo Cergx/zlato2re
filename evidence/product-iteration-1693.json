@@ -1,0 +1,41 @@
+{
+  "iteration": 1693,
+  "cycle_id": "RE-C156",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 1693
+  },
+  "title": "bounded legacy implementation review before C156 persistence implementation",
+  "recorded_utc": "2026-11-06T08:38:39Z",
+  "review_artifact": "reviews/legacy-code-map-C156-r1.md",
+  "review_artifact_sha256": "c25b411a02e6ddf176da4850982052fd9902dc316d68673ce6d535f87832fb04",
+  "specialist_result": "runs\\opencode-migration\\20261106T082846Z-7d8aadbd-result.md",
+  "specialist_result_sha256": "04e5daebbb856f14211a83d867d999c6e1269ed6d13d9f3280e42587dddc5cdd",
+  "specialist_receipt": "runs\\opencode-migration\\20261106T082846Z-7d8aadbd.json",
+  "specialist_receipt_sha256": "a53e57615bea4a9ad3fc401db1ea96ebf1cd03189abbf8e74142bc329e2f548b",
+  "verdict": "C156 plan materially unchanged; legacy save is port-specific version-9 localStorage JSON, not original .sav; adapt validate/copy-before-publication and initialized-empty-owner invariants, not schema/loader",
+  "findings": {
+    "resource_readers": "PAK inspector exact span/codec, LVL/SEF/AGE/CSX/SDB/ITM/INV and auxiliary parsers exist; mostly read-only structural readers with permissive defaults",
+    "gameability": "Menu->GameWindow->Game/Level->level load/render/movement/dialogue/inventory/UI wiring exists; no campaign/combat/native-fidelity acceptance established",
+    "save_load": "PersistenceRuntime version-9 JSON in browser localStorage slot keys; no original-save filename/extension; capture normalizes owner rows and load mutates live state before completion",
+    "provenance": "some retained native-labelled traces and packaged-data joins; much gameplay/UI/save interpretation is legacy-specific or unverified",
+    "reuse": [
+      "initialized-empty owner prevents reroll",
+      "candidate validation/copy-before-publication transaction pattern",
+      "PAK/AGE/item identity cross-checks as verification leads"
+    ],
+    "reject": [
+      "version-9 JSON as original save",
+      "grouped inventory export as raw owner",
+      "permissive loader/live-mutate-first restore",
+      "browser asset paths/localStorage"
+    ]
+  },
+  "c155_preserved": "CLOSED COMPLETED r9; nine iterations1684–1692 and reporter acknowledgement preserved",
+  "tests": "none; source inspection only; no build/runtime/native claim",
+  "limits": [
+    "legacy read-only; no fidelity claim for original mechanics",
+    "no C156 implementation started",
+    "whole project incomplete"
+  ]
+}

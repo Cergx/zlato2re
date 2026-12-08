@@ -1,0 +1,24 @@
+{
+  "iteration": 1703,
+  "cycle_id": "RE-C157",
+  "revision": 2,
+  "state_integrity": {
+    "recorded_at_iteration": 1703
+  },
+  "title": "P370 reachability trace after live owner-count wiring",
+  "recorded_utc": "2026-11-06T11:51:59Z",
+  "status": "PARTIAL_RESEARCH_ONLY",
+  "product_change": false,
+  "findings": {
+    "p370_placement": "L5_2.P370_Deviche_Pole_Koldun at (205,45), d370 graph has RS_TestPersonHasItem(Hero,SWR_1_02_1) node1431 and equality item==1 node1438.",
+    "page_flow": "initial page6905 at D_Say node1347; replies6914/12297 close the inspected route; the count block lies on a later graph path around page2608 and is not exposed by the initial supported replies.",
+    "state": "live owner counts already feed _evaluate; no authored count branch acceptance yet.",
+    "next": "trace the state producer that selects the page path to node1429 or choose another placed count consumer with a supported route; then implement owner-preserving handoff."
+  },
+  "tests": "no new tests; prior 912 suite remains",
+  "limits": [
+    "research only",
+    "no native fidelity/save/RNG",
+    "whole project incomplete"
+  ]
+}

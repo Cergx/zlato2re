@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "iteration": 1161,
+  "cycle": "RE-C049 r1/G3",
+  "outcome": "partial",
+  "started_utc": "2026-10-24T00:59:38.093635+00:00",
+  "finding": "A fully closed L1_2.P388_Kojemyaka dialogue candidate binds inv008_weapon_trader and contains a serialized RS_PassToTradePanel reference, but this is static-only and does not establish a live merchant, visible offer, price, Buy action, or transaction.",
+  "evidence": {
+    "candidate_artifact": "runs/iteration1161-c049-static-scenario/scenario-admission.json",
+    "report": "runs/iteration1161-c049-static-scenario/iteration-report.md",
+    "source": "configured levels.pak and scripts.pak via the existing archive resolver",
+    "dialogue_member": {
+      "path": "scripts\\dialogs\\l1_1\\l1_2.p388_kojemyaka.d388.age.cs",
+      "bytes": 12189,
+      "sha256": "e168c363f59167f132dd5bef479a4b97bcaa919de77c4d6dec8f393ae3fab019",
+      "closed_tier_a_nodes": 766,
+      "independent_extracted_corpus_byte_match": true
+    },
+    "serialized_trade_command": {
+      "id": "0x0700000D",
+      "node": 320,
+      "parent_wrapper": 318,
+      "arguments": []
+    },
+    "prior_runtime_boundary": "evidence/product-iteration-696.json records the slot-8 click at [735,210] as move-only; no repeat was made."
+  },
+  "verification": {
+    "runtime_launched": false,
+    "native_input_sent": false,
+    "same_session_before_after": false,
+    "buyer_identity": "unknown",
+    "seller_identity": "unknown",
+    "displayed_price": "unknown",
+    "buyer_wallet_mutation": "unknown",
+    "buyer_owned_item_mutation": "unknown",
+    "seller_stock_mutation": "unknown",
+    "tests": "not run; no implementation or test code changed"
+  },
+  "acceptance": {
+    "met": false,
+    "project_complete": false,
+    "required_remaining": [
+      "Observe one live disposable native merchant Buy with same-session buyer/seller, displayed price, wallet, owned item, and seller stock before/after.",
+      "Recover only the actual transaction producers and consumer contract after the native event is observed.",
+      "Implement the supported transaction through the existing owner/wallet model and actual Tk consumer; verify the required both-scale, ablation, restoration/retry, and source-refusal acceptance."
+    ]
+  }
+}

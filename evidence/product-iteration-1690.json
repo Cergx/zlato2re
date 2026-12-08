@@ -1,0 +1,287 @@
+{
+  "iteration": 1690,
+  "cycle_id": "RE-C155",
+  "revision": 7,
+  "state_integrity": {
+    "recorded_at_iteration": 1690
+  },
+  "title": "r7 mixed transaction with observer/config/dependent pins and external interpreter argv",
+  "recorded_utc": "2026-11-06T07:49:19Z",
+  "review_source": "reviews/review-RE-C155-r6.md",
+  "mixed": {
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "runs/iteration1690-c155-final/mixed_pair_probe.py"
+    ],
+    "interpreter": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "options": [
+      "-B"
+    ],
+    "code": 0,
+    "exit": 0,
+    "stderr": "",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "7aac5e6ab212ebe1cc8ac3747ca435d3e375c4a611ca1bc6823e88a550175a6b",
+    "stdin_sha256": "829a71b04c9a014e001d7d97f00b197d7f3ba6e208d1586fe497f3c8c5a6e346",
+    "stdin_bytes": 35,
+    "paired_equal": true,
+    "evaluator_restored": true,
+    "next_read": "inspect",
+    "retry_page": 8390,
+    "owner_rows": [
+      [
+        18,
+        812,
+        1000
+      ],
+      [
+        0,
+        532,
+        1
+      ]
+    ],
+    "inputs_unchanged": true
+  },
+  "mixed_before": {
+    "view": {
+      "kind": "placed_dialogue",
+      "trade_panel_requested": false,
+      "tribe_relations": [],
+      "person_parameters_set": [],
+      "item_commands": [],
+      "party_commands": [],
+      "audio_commands": [],
+      "deferred_commands": [],
+      "state_writes": [],
+      "person_id": "L10.P540_Turbernian_Commander",
+      "display_name": "Полковник Гаут",
+      "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+      "phrase_key": 7807,
+      "reply_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "selectable_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "speaker": "Полковник Гаут",
+      "lines": [
+        "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+        "1. Что, вот так прямо сразу? Я даже не знаю...",
+        "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+        "3. Ненавижу военщину..."
+      ],
+      "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+    },
+    "owner": null,
+    "committed": {},
+    "published": [
+      7807,
+      [
+        7628,
+        7629,
+        7630
+      ]
+    ],
+    "delivery": [
+      1,
+      true
+    ],
+    "presentation": [
+      1,
+      {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "phrase_key": 7807,
+        "reply_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "selectable_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "speaker": "Полковник Гаут",
+        "lines": [
+          "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+          "1. Что, вот так прямо сразу? Я даже не знаю...",
+          "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+          "3. Ненавижу военщину..."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      }
+    ],
+    "closed_view": null,
+    "last_reply": null,
+    "last_clear_header": null,
+    "resumed": false,
+    "checkpoint_path": null
+  },
+  "mixed_after_refusal": {
+    "view": {
+      "kind": "placed_dialogue",
+      "trade_panel_requested": false,
+      "tribe_relations": [],
+      "person_parameters_set": [],
+      "item_commands": [],
+      "party_commands": [],
+      "audio_commands": [],
+      "deferred_commands": [],
+      "state_writes": [],
+      "person_id": "L10.P540_Turbernian_Commander",
+      "display_name": "Полковник Гаут",
+      "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+      "phrase_key": 7807,
+      "reply_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "selectable_keys": [
+        7628,
+        7629,
+        7630
+      ],
+      "speaker": "Полковник Гаут",
+      "lines": [
+        "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+        "1. Что, вот так прямо сразу? Я даже не знаю...",
+        "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+        "3. Ненавижу военщину..."
+      ],
+      "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+    },
+    "owner": null,
+    "committed": {},
+    "published": [
+      7807,
+      [
+        7628,
+        7629,
+        7630
+      ]
+    ],
+    "delivery": [
+      1,
+      true
+    ],
+    "presentation": [
+      1,
+      {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "phrase_key": 7807,
+        "reply_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "selectable_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "speaker": "Полковник Гаут",
+        "lines": [
+          "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+          "1. Что, вот так прямо сразу? Я даже не знаю...",
+          "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+          "3. Ненавижу военщину..."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      }
+    ],
+    "closed_view": null,
+    "last_reply": null,
+    "last_clear_header": null,
+    "resumed": false,
+    "checkpoint_path": null
+  },
+  "mixed_identities_before": {
+    "paks": {
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    "files": {
+      "replay/placed_terminal.py": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+      "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "replay/placed_dialogue.py": "4ca6f96fe085449fceca902a95687adcce9a27dcbbc87474f06faf06a79fd69f",
+      "replay/dialogue_entry.py": "d1f45355e20886d177e9dea647ec83f300128a31b08be88e93c4c67842d30aba",
+      "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "tests/test_placed_terminal.py": "81697e57536bb604f5e1c50a7b674421e2298b5325c705186ea58c659efa3ed9",
+      "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+    },
+    "save": {
+      "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    "session": "f05d77ae6f3aeddb74259e935b3aabd67b78e0e7ea1bb0bd932f13f360555799"
+  },
+  "mixed_identities_after": {
+    "paks": {
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    "files": {
+      "replay/placed_terminal.py": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+      "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "replay/placed_dialogue.py": "4ca6f96fe085449fceca902a95687adcce9a27dcbbc87474f06faf06a79fd69f",
+      "replay/dialogue_entry.py": "d1f45355e20886d177e9dea647ec83f300128a31b08be88e93c4c67842d30aba",
+      "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "tests/test_placed_terminal.py": "81697e57536bb604f5e1c50a7b674421e2298b5325c705186ea58c659efa3ed9",
+      "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+    },
+    "save": {
+      "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    "session": "f05d77ae6f3aeddb74259e935b3aabd67b78e0e7ea1bb0bd932f13f360555799"
+  },
+  "hashes": {
+    "replay/placed_terminal.py": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+    "tests/test_placed_terminal.py": "81697e57536bb604f5e1c50a7b674421e2298b5325c705186ea58c659efa3ed9",
+    "runs/iteration1690-c155-final/mixed-pair.json": "5fee6ea9dac4d57da73cb80d47f9b9c224551abe709298c372d010ebb7be0045",
+    "runs/iteration1690-c155-final/mixed-pair.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tests": {
+    "focused": "24 tests OK",
+    "full_suite": "907 tests OK, 8 skips",
+    "floor": 24
+  },
+  "limits": [
+    "PORT_ONLY calculated owner",
+    "mixed route is synthetic admission coverage",
+    "no native l10_1 runtime",
+    "whole project incomplete"
+  ]
+}

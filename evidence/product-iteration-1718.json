@@ -1,0 +1,234 @@
+{
+  "iteration": 1718,
+  "cycle_id": "RE-C159",
+  "revision": 3,
+  "state_integrity": {
+    "recorded_at_iteration": 1718
+  },
+  "title": "complete fault streams, identities and resumed read-only pair",
+  "recorded_utc": "2026-11-06T15:30:10Z",
+  "status": "COMPLETED_IMPLEMENTATION",
+  "outcome": "completed",
+  "final_verification": {
+    "checks": {
+      "product_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "resume_checkpoint_preserved": true,
+      "resume_state_same": true,
+      "member_812_name": true,
+      "member_532_name": true,
+      "member_812_desc": true,
+      "member_532_desc": true,
+      "tech_812": true,
+      "tech_532": true,
+      "text_hashes_present": true,
+      "member_hashes_present": true,
+      "pipe_child": true,
+      "pipe_all_checks": true,
+      "pipe_identity_pre_post": true,
+      "pipe_stderr_retained": true,
+      "pipe_quit_tail": true,
+      "pipe_raw_fault": true,
+      "pipe_state_pairs": true,
+      "pipe_checkpoint_preserved": true
+    },
+    "all": true,
+    "acceptance_sha256": "d37ee5138d4df7be9888f35b72a0ad4af7a4e17126fe5221eafbb0527149b445",
+    "fault_sha256": "45fa59056d14260633c775b46c8dda368d49c3dbdb74de515c87525e5d0bab01",
+    "text_join_sha256": "7596cea3dcf87d204b788bb84bdbd0a897d251c928e6e0cdeb24c67f7f52ac75",
+    "member_hashes": {
+      "sdb\\items\\lit_names.sdb": "878ce7a6d7f0fae723f768bfdb3f4a7b59f5c2e98a4df61e539d49c46dc9f9ed",
+      "sdb\\items\\descriptions.sdb": "3fbd092cf5b313d08dfcb21a06dfbac870c4474db875111ec10e1bc0ce32d8fd",
+      "sdb\\items\\tech_names.sdb": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796"
+    },
+    "text_hashes": {
+      "812": {
+        "packaged_name_utf8_sha256": "524a57917a80bffa1b8a020f76861118e67ee0ed9ef79075714d5fda0bca7138",
+        "packaged_description_utf8_sha256": "cd2b95f171f6b5d371acc84768b775dce8b748d65c6b19aa666f4ce9411840c1"
+      },
+      "532": {
+        "packaged_name_utf8_sha256": "b212f3199af66806e5d1d0c71608c088d903311190ea0e1285a50eeb616364f4",
+        "packaged_description_utf8_sha256": "f0c04cfb723abb747b7ea4e94f7313c2457dc2586647224a721e641b6104be58"
+      }
+    }
+  },
+  "fault": {
+    "command": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-m",
+      "replay.placed_terminal",
+      "--level",
+      "l10_1",
+      "--x",
+      "210",
+      "--y",
+      "125",
+      "--sdb-pak",
+      "C:\\re\\zlato2re\\runs\\iteration1718-c159-evidence\\sdb-fault.pak",
+      "--checkpoint-path",
+      "C:\\re\\zlato2re\\runs\\iteration1718-c159-evidence\\owner-checkpoint.json"
+    ],
+    "child_pid": 18292,
+    "exit": 0,
+    "started_utc": "2026-11-06T15:28:53Z",
+    "ended_utc": "2026-11-06T15:28:55Z",
+    "checkpoint_before_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_after_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_preserved": true,
+    "fault_source_before_sha256": "d68d266826e8a9a22405da0bd1210dd2d34d6545ff62604e29137a3ef03f2e22",
+    "fault_source_after_restore_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "source_restored": true,
+    "stdout_sha256": "0c8a5c5d52ed0e944681daa11c0c6231936c822a0bde802435f342d5f206263d",
+    "stdout_bytes": 6774,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "identity_before": {
+      "parent_pid": 14876,
+      "python": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+      "cwd": "C:\\re\\zlato2re",
+      "profile": {
+        "level": "l10_1",
+        "target": [
+          210,
+          125
+        ],
+        "area_key": "RL_5",
+        "seed": 12345
+      },
+      "product_hashes": {
+        "replay\\placed_terminal.py": "05589df63d1e4fab5d840a66a0774d6a149027070aaa83b7f8a3fa6235aca575",
+        "replay\\README.md": "bd638f8e10571a2e1bbe52fb194d36b1601dfeb9dc75232eba8972c6f119eca1",
+        "tests\\test_placed_terminal.py": "c3b414321213ec40504edcb2c52dbd6f65824c19b66ce2bb1fc22f18261dab3d",
+        "tests\\run_all.py": "69e9d24f3cce7a33f9468e48d9e8c37fc208a95b3418db316ffc3004f4d6c0e5",
+        "runs\\iteration1716-c159-inventory\\run_acceptance.py": "6e07786d3db581b440be98ad6a2581f8cecd75d166889d16db71c7114c1af426",
+        "runs\\iteration1718-c159-evidence\\pipe_fault.py": "2355cd2396fbb8ef89341ef8e4bc2775f21f7ded150b92601d1925b762090cff"
+      },
+      "source_hashes": {
+        "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+        "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+      },
+      "checkpoint_sha256": null,
+      "fault_source_sha256": "d68d266826e8a9a22405da0bd1210dd2d34d6545ff62604e29137a3ef03f2e22"
+    },
+    "identity_after": {
+      "parent_pid": 14876,
+      "python": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+      "cwd": "C:\\re\\zlato2re",
+      "profile": {
+        "level": "l10_1",
+        "target": [
+          210,
+          125
+        ],
+        "area_key": "RL_5",
+        "seed": 12345
+      },
+      "product_hashes": {
+        "replay\\placed_terminal.py": "05589df63d1e4fab5d840a66a0774d6a149027070aaa83b7f8a3fa6235aca575",
+        "replay\\README.md": "bd638f8e10571a2e1bbe52fb194d36b1601dfeb9dc75232eba8972c6f119eca1",
+        "tests\\test_placed_terminal.py": "c3b414321213ec40504edcb2c52dbd6f65824c19b66ce2bb1fc22f18261dab3d",
+        "tests\\run_all.py": "69e9d24f3cce7a33f9468e48d9e8c37fc208a95b3418db316ffc3004f4d6c0e5",
+        "runs\\iteration1716-c159-inventory\\run_acceptance.py": "6e07786d3db581b440be98ad6a2581f8cecd75d166889d16db71c7114c1af426",
+        "runs\\iteration1718-c159-evidence\\pipe_fault.py": "2355cd2396fbb8ef89341ef8e4bc2775f21f7ded150b92601d1925b762090cff"
+      },
+      "source_hashes": {
+        "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+        "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+      },
+      "checkpoint_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "fault_source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    "execution_identity": {
+      "parent_pid": 14876,
+      "child_pid": 18292,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125",
+        "--sdb-pak",
+        "C:\\re\\zlato2re\\runs\\iteration1718-c159-evidence\\sdb-fault.pak",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1718-c159-evidence\\owner-checkpoint.json"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "started_utc": "2026-11-06T15:28:53Z",
+      "ended_utc": "2026-11-06T15:28:55Z",
+      "exit": 0,
+      "stdout_sha256": "0c8a5c5d52ed0e944681daa11c0c6231936c822a0bde802435f342d5f206263d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks": {
+      "startup_page": true,
+      "grant_page": true,
+      "fault_inventory_named": true,
+      "fault_item_named": true,
+      "retry_inventory_ok": true,
+      "retry_item_ok": true,
+      "owner_same": true,
+      "before_owner_1000": true,
+      "before_owner_532": true,
+      "last_reply_7629": true,
+      "retry_closed_page_last_reply": true,
+      "quit_tail_retained": true,
+      "stderr_retained": true,
+      "identity_pre_post": true,
+      "source_pre_post": true,
+      "source_restored": true,
+      "checkpoint_preserved": true
+    }
+  },
+  "resume": {
+    "resume_checkpoint_before_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "resume_checkpoint_after_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "resume_checkpoint_preserved": true,
+    "resume_state_same": true,
+    "source_hashes_before": {
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    "source_hashes_after": {
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    "source_hashes_unchanged": true,
+    "product_hashes_unchanged": true
+  },
+  "hashes": {
+    "replay/placed_terminal.py": "05589df63d1e4fab5d840a66a0774d6a149027070aaa83b7f8a3fa6235aca575",
+    "tests/test_placed_terminal.py": "c3b414321213ec40504edcb2c52dbd6f65824c19b66ce2bb1fc22f18261dab3d",
+    "tests/run_all.py": "69e9d24f3cce7a33f9468e48d9e8c37fc208a95b3418db316ffc3004f4d6c0e5",
+    "runs/iteration1716-c159-inventory/acceptance.json": "d37ee5138d4df7be9888f35b72a0ad4af7a4e17126fe5221eafbb0527149b445",
+    "runs/iteration1718-c159-evidence/pipe-fault-result.json": "45fa59056d14260633c775b46c8dda368d49c3dbdb74de515c87525e5d0bab01",
+    "runs/iteration1718-c159-evidence/text-join.json": "7596cea3dcf87d204b788bb84bdbd0a897d251c928e6e0cdeb24c67f7f52ac75",
+    "runs/iteration1718-c159-evidence/final-verification.json": "e7a9ad21ce411a91853303815d77a3838271b1d237c08a02a44c9c9953e3f6f5"
+  },
+  "tests": {
+    "focused": "37 placed-terminal OK",
+    "full_suite": "920 tests OK, 8 skips",
+    "floor": 37
+  },
+  "limits": [
+    "PORT_ONLY calculated owner/inventory; no native inventory layout/name/category/slot/equipment/action or native save/RNG",
+    "local sdb fault injection only",
+    "C157/C158 PARTIAL unchanged",
+    "whole project incomplete"
+  ]
+}

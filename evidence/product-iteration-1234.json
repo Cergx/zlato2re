@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "iteration": 1234,
+  "cycle": "RE-C057 r3/G6",
+  "title": "Final common-observer admitted-page navigation at both fitted scales",
+  "started_utc": "2026-10-25T21:07:43.535768+00:00",
+  "outcome": "completed",
+  "status": "BOTH_SCALE_COMMON_OBSERVER_ROUTE_PASS; C057_FINAL_ACCEPTANCE_READY_FOR_INDEPENDENT_REVIEW",
+  "checks": {
+    "actual_tk_consumer": {
+      "status": "PASS",
+      "mode": "Actual saved-mainloop Tk viewer; calculated Kotar admission and inventory inspection are PORT_ONLY",
+      "scene": "l1_3",
+      "common_observer": {
+        "path": "runs/iteration1234-c057-common-observer/observe_viewer.py",
+        "sha256": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7",
+        "same_revision_used_for_both_scales": true
+      },
+      "initial_dialogue": {
+        "admission": "initial",
+        "page_kind": "calculated",
+        "speaker": "Верховный Жрец Котар",
+        "lines": [
+          "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+          "Я слушаю."
+        ],
+        "delivery": "DialogueDelivery(generation=1, active=True)",
+        "reply_selected": false
+      },
+      "serial_runs": {
+        "order": ["scale1", "scale2"],
+        "scale1": {
+          "manifest": "runs/iteration1234-c057-common-observer/attempt1/scale1/run.json",
+          "full_client_screenshots": {
+            "admitted_page": "runs/iteration1234-c057-common-observer/attempt1/scale1/admitted-kotar-initial-page.png",
+            "before_pan_detail": "runs/iteration1234-c057-common-observer/attempt1/scale1/before-pan-record-detail-readable.png",
+            "after_reflow_detail": "runs/iteration1234-c057-common-observer/attempt1/scale1/after-reflow-cycle2-reopened-record-detail-readable.png",
+            "resized_hwnd": "runs/iteration1234-c057-common-observer/attempt1/scale1/after-native-hwnd-resize.png"
+          },
+          "navigation": {
+            "scene_wheel_unchanged": true,
+            "details_wheel_summary_row_detail": true,
+            "details_scrollbar_trough_before_and_after_pan": true,
+            "close_reopen_cycles": ["before pan", "after pan and reflow"],
+            "owner_row": "Деньги — kind=0x00000012 reference=812 amount=1000",
+            "detail": "PORT_ONLY current-owner record selection; no packaged inspection description is supported; item-use/equip semantics remain unsupported",
+            "visible_quit": true
+          },
+          "same_page_pan": {"before": [418, 313], "after": [434, 313]},
+          "actual_hwnd_resize": {
+            "api": "USER32.SetWindowPos on the actual Tk HWND",
+            "shrunk_client": [1280, 889],
+            "observed_fit_after_shrink": [810, 608],
+            "maximized_fit_restored": [990, 743],
+            "normal_geometry_restored": true,
+            "modeled_access_preserved": true
+          },
+          "access_invariants": {
+            "matching_snapshots": 9,
+            "all_match_initial": true,
+            "owner_money": 1000,
+            "owner_item": {"kind": 18, "reference": 812, "amount": 1000},
+            "initial_page_and_delivery_preserved": true
+          },
+          "pins": {
+            "before": "runs/iteration1234-c057-common-observer/attempt1/scale1/inputs-before.json",
+            "after": "runs/iteration1234-c057-common-observer/attempt1/scale1/inputs-after.json",
+            "archives": 16,
+            "source_files": 75,
+            "includes_observer_sha256": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7",
+            "unchanged": true
+          },
+          "teardown": {
+            "mainloop_returned": true,
+            "root_destroyed": true,
+            "foreground_identity_restored": true,
+            "cursor_restored": true,
+            "errors": [],
+            "audio_cleanup_passed": true,
+            "new_audio_run_directories": []
+          }
+        },
+        "scale2": {
+          "manifest": "runs/iteration1234-c057-common-observer/attempt1/scale2/run.json",
+          "full_client_screenshots": {
+            "admitted_page": "runs/iteration1234-c057-common-observer/attempt1/scale2/admitted-kotar-initial-page.png",
+            "before_pan_detail": "runs/iteration1234-c057-common-observer/attempt1/scale2/before-pan-record-detail-readable.png",
+            "after_reflow_detail": "runs/iteration1234-c057-common-observer/attempt1/scale2/after-reflow-cycle2-reopened-record-detail-readable.png",
+            "resized_hwnd": "runs/iteration1234-c057-common-observer/attempt1/scale2/after-native-hwnd-resize.png"
+          },
+          "navigation": {
+            "scene_wheel_unchanged": true,
+            "details_wheel_summary_row_detail": true,
+            "details_scrollbar_trough_before_and_after_pan": true,
+            "close_reopen_cycles": ["before pan", "after pan and reflow"],
+            "owner_row": "Деньги — kind=0x00000012 reference=812 amount=1000",
+            "detail": "PORT_ONLY current-owner record selection; no packaged inspection description is supported; item-use/equip semantics remain unsupported",
+            "visible_quit": true
+          },
+          "same_page_pan": {"before": [209, 157], "after": [225, 157]},
+          "actual_hwnd_resize": {
+            "api": "USER32.SetWindowPos on the actual Tk HWND",
+            "shrunk_client": [1280, 895],
+            "observed_fit_after_shrink": [409, 307],
+            "maximized_fit_restored": [495, 371],
+            "normal_geometry_restored": true,
+            "modeled_access_preserved": true
+          },
+          "access_invariants": {
+            "matching_snapshots": 9,
+            "all_match_initial": true,
+            "owner_money": 1000,
+            "owner_item": {"kind": 18, "reference": 812, "amount": 1000},
+            "initial_page_and_delivery_preserved": true
+          },
+          "pins": {
+            "before": "runs/iteration1234-c057-common-observer/attempt1/scale2/inputs-before.json",
+            "after": "runs/iteration1234-c057-common-observer/attempt1/scale2/inputs-after.json",
+            "archives": 16,
+            "source_files": 75,
+            "includes_observer_sha256": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7",
+            "unchanged": true
+          },
+          "teardown": {
+            "mainloop_returned": true,
+            "root_destroyed": true,
+            "foreground_identity_restored": true,
+            "cursor_restored": true,
+            "errors": [],
+            "audio_cleanup_passed": true,
+            "new_audio_run_directories": []
+          }
+        }
+      },
+      "cross_scale_input_identity": {
+        "configured_archives_identical": true,
+        "source_files_identical": true,
+        "archive_count": 16,
+        "source_file_count": 75,
+        "observer_revision_identical": true
+      }
+    }
+  },
+  "runtime": {
+    "run_directory": "runs/iteration1234-c057-common-observer/",
+    "observer": "runs/iteration1234-c057-common-observer/observe_viewer.py",
+    "native_game_or_dxwnd": false,
+    "production_source_changed": false,
+    "tests_run": false,
+    "viewer_only": true
+  },
+  "limitations": [
+    "All admission, owner and item-detail semantics remain PORT_ONLY; this is not native-game validation. Native actor identity and item-use/equip semantics remain unknown.",
+    "The two route runs were serial and used the same observer SHA-256; input manifests match before/after within each scale and have identical 16 configured archive and 75 source-file pins across scales.",
+    "Final C057 acceptance, cycle closure and project completion are not declared before independent review."
+  ]
+}

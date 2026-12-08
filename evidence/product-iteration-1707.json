@@ -1,0 +1,119 @@
+{
+  "iteration": 1707,
+  "cycle_id": "RE-C158",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 1707
+  },
+  "title": "P551 quest request replay/reopen and authored page5175",
+  "recorded_utc": "2026-11-06T13:08:15Z",
+  "actual_cli": {
+    "command": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-m",
+      "replay.placed_terminal",
+      "--level",
+      "l10_1_4",
+      "--x",
+      "29",
+      "--y",
+      "40"
+    ],
+    "stdin_sha256": "fd193174b329d9ee0135ad25c91db528cfe4bc85261328c5796e28d2430dea00",
+    "exit": 0,
+    "stdout_sha256": "cd9c64fc43b35b6ca770d194631cea8f1a540289764834c21fa1e3aec50806df",
+    "stdout_bytes": 3515,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0
+  },
+  "inspect": [
+    {
+      "identity": {
+        "level": "l10_1_4",
+        "target": [
+          29,
+          40
+        ],
+        "area_key": "RL_5",
+        "seed": 12345,
+        "person_id": "L10.P551_Debted_Woman",
+        "policy": "PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed."
+      },
+      "checkpoint_identity": {
+        "level": "l10_1_4",
+        "target": [
+          29,
+          40
+        ],
+        "area_key": "RL_5",
+        "seed": 12345
+      },
+      "resumed": false,
+      "page": 5175,
+      "replies": [
+        8036
+      ],
+      "committed_overrides": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "quest_requests": [
+        {
+          "command_id": 117440514,
+          "reference": "L10_money",
+          "stage_reference": "hvarung"
+        },
+        {
+          "command_id": 117440513,
+          "reference": "L10_money",
+          "stage_reference": "L10_money_1"
+        }
+      ],
+      "current_owner": null,
+      "last_reply": 9734,
+      "published": {
+        "phrase_key": 5175,
+        "reply_keys": [
+          8036
+        ]
+      },
+      "closed_kind": null,
+      "delivery": {
+        "generation": 6,
+        "active": true
+      },
+      "retired_header": "050000000000000000000000"
+    }
+  ],
+  "behavior": {
+    "page_after_open": 5175,
+    "reply_keys": [
+      8036
+    ],
+    "committed": {
+      "L11_Turbern_Capital_n3_GetMoney": 1.0
+    },
+    "quest_requests": 2,
+    "last_reply": 9734,
+    "duplicate_requests": false
+  },
+  "tests": {
+    "focused": "31 placed-terminal OK",
+    "full_suite": "914 tests OK, 8 skips",
+    "floor": 31
+  },
+  "product_hashes": {
+    "replay/cs_dialogue.py": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede",
+    "replay/placed_terminal.py": "e89863e2b5c650b1c85e1578b88135d368e78ebef084e79b739213b06cb57c48",
+    "tests/test_placed_terminal.py": "63854c81c136744f7e684feac9770fc7426cfbb56f8d4667f066772260dcb07e",
+    "tests/run_all.py": "f10d76085bbebfc2325c0c35d2e4e966197c0b7dd7f5c617b809816e50054ffd",
+    "replay/README.md": "4cdbb09865772db0301b716c720fbd2bb3129db9707eb34ded5399c29dcb49ac"
+  },
+  "native_binding": "RS_QuestEnable 0x07000002 name 0x1409176C handler 0x14040448; current request representation only",
+  "limits": [
+    "native state receiver/Journal effect not fully bound",
+    "replay request once on this route, no general quest campaign",
+    "PORT_ONLY; no native save/RNG/admission",
+    "whole project incomplete"
+  ]
+}

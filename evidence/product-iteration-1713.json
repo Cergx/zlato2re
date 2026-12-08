@@ -1,0 +1,32 @@
+{
+  "iteration": 1713,
+  "cycle_id": "RE-C158",
+  "revision": 3,
+  "state_integrity": {
+    "recorded_at_iteration": 1713
+  },
+  "title": "corrected physical same-path source refusal and recovery",
+  "recorded_utc": "2026-11-06T13:56:17Z",
+  "status": "PARTIAL_SUPPORT_CORRECTED",
+  "source": {
+    "exit": 0,
+    "source_path": "C:\\re\\zlato2re\\runs\\iteration1713-c158-source\\p551-scripts.pak",
+    "source_original_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "source_bad_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "source_final_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "source_restored": true,
+    "initial_refusal": true,
+    "page_after_restore": true,
+    "already_open_refusal": false,
+    "stdout_sha256": "5238b75510a2a94af97cbe24a4b55209bc3bd71e9581c5a957505830a36d2800",
+    "page": 16931
+  },
+  "correction": "Prior1710 built Pak from the original bytes and only replaced the file afterward; raw output had page16931 + already-open refusal. This probe constructs the bad Pak before session construction, so the ordinary initial open performs the required refusal, then restores the exact SAME-path bytes and a fresh Pak for the successful open.",
+  "tests": "no new tests; prior 32 focused/915 total OK/8 skips",
+  "limits": [
+    "native RS_QuestEnable receiver/record/writer/reader unbound",
+    "source recovery local copy only",
+    "PORT_ONLY; no native save/RNG/admission",
+    "whole project incomplete"
+  ]
+}

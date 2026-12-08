@@ -1,0 +1,25 @@
+{
+  "iteration": 1709,
+  "cycle_id": "RE-C158",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 1709
+  },
+  "title": "RS_QuestEnable receiver/effect binding attempt and C158 interval close",
+  "recorded_utc": "2026-11-06T13:10:18Z",
+  "status": "PARTIAL_RESEARCH_ONLY",
+  "product_change": false,
+  "native_findings": {
+    "registration": "0x07000002 -> name RS_QuestEnable VA0x1409176C -> handler0x14040448",
+    "handler": "checks staged signature; pushes globals 0x14089748/0x14089740 into 0x14059F6C; returns zero double 0x140913C0",
+    "manager": "0x14059F6C consults manager 0x1407FC0C+0x8C and provider vtables at 0x14088E0C/0x14088E08; the exact persistent receiver/Journal mutation remains unresolved",
+    "packaged": "P551 reply9734 records RS_QuestEnable(L10_money,hvarung) and RS_StageEnable(L10_money,L10_money_1); ordinary replay page5175 already proven"
+  },
+  "tests": "no new tests; prior 31 focused/914 total OK/8 skips",
+  "limits": [
+    "native receiver/Journal state unbound",
+    "request representation PORT_ONLY",
+    "no native save/RNG/admission",
+    "whole project incomplete"
+  ]
+}

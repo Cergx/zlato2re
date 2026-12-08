@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "title": "Host input-availability predicate mapped; pause remains unresolved",
+  "cycle": "RE-C060 r1/G1",
+  "iteration": 1255,
+  "started_utc": "2026-10-26T16:29:22.087666+00:00",
+  "status": "HOST_INPUT_AVAILABILITY_PREDICATE_MAPPED; NATIVE_PAUSE_ACTION_AND_CALENDAR_EFFECT_UNRESOLVED",
+  "observation_status": "READ_ONLY_GHIDRA_AND_AUTHORITATIVE_PE_DISASSEMBLY",
+  "missing_contract_resolution": "NO_NATIVE_PAUSE_ACTION_TO_GV_PAUSE_OR_CALENDAR_JOIN",
+  "outcome": "partial",
+  "input_binary": {
+    "path_key": "authoritative_zlato2/GoldenLand.exe",
+    "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "image_base": "0x400000"
+  },
+  "checks": [
+    "Iteration1255 began once at 2026-10-26T16:29:22.087666+00:00. Workflow status reports RE-C060 r1/G1, N=4, review baseline1251, starts 1252–1255, unfinished [1255] while this start is open, no reporting, and next unused1256. This is the fourth start; the interval review is due before another RE start.",
+    "Read-only Ghidra DispatchDump on a disposable copy of project host_dialogue at 0x0040a630 labels FUN_0040a630, body [0x0040a630,0x0040a67a]. Its decompilation calls FUN_0040ac60 and returns 0 if that helper is nonzero; otherwise it scans 16-byte records beginning at param_1+0x208 and ending at param_1+0x608. It returns 1 if any of four 32-bit words in any record is nonzero, else 0. The range contains 64 records. The record semantics are unknown; this does not identify a pause action.",
+    "FuncAt at 0x0040a630 reports no direct callers and one DATA entry reference at 0x0047fcf8 with source function UNKNOWN. This does not refute indirect dispatch and does not link the predicate to vk_menu_toggle, gv_pause or the calendar.",
+    "An independent Capstone decode used tools.pe_map.load on the configured authoritative_zlato2/GoldenLand.exe (SHA256 above), mapped VA 0x0040a630 for 0x4b bytes, and decoded all 75 bytes as 32 x86 instructions at image base 0x400000. The instruction stream matches the Ghidra listing and ends at 0x0040a67a; the exact output is preserved in the run artifact.",
+    "No game was launched, no input was sent, no L1_3 samples were captured, and no product code or active plan was changed."
+  ],
+  "limitations": [
+    "Whether the 64 records contain input events is not established; this routine is only an input-availability candidate.",
+    "The data entry reference at 0x0047fcf8 is not identified as a vtable or caller; computed/indirect dispatch remains possible.",
+    "No link from this routine to the configured native pause action, Server gv_pause, visible response, or same-instance L1_3 running-to-paused-to-running calendar effect was recovered.",
+    "The C060 acceptance remains unmet. No runtime, gameplay, input, or intended-consumer behavior is claimed."
+  ],
+  "verification": [
+    "Read-only Ghidra DispatchDump query at 0x0040a630 passed positive-control/query verification; disposable project per-file hashes were unchanged and cleanup was verified.",
+    "Read-only Ghidra FuncAt query at 0x0040a630 passed positive-control/query verification; disposable project per-file hashes were unchanged and cleanup was verified.",
+    "Capstone decoded all 75 requested bytes from the configured authoritative executable with the correct PE image base and no undecoded remainder.",
+    "No runtime test or behavior change is claimed."
+  ],
+  "artifacts": {
+    "iteration_report": "runs/iteration1255-c060-host-key-caller-listing/iteration-report.md",
+    "predicate_decompile_manifest": "runs/iteration1255-c060-native-hotkey-consumer/run-manifest.json",
+    "predicate_decompile_log": "runs/iteration1255-c060-native-hotkey-consumer/query-ghidra.log",
+    "predicate_function_references_manifest": "runs/iteration1255-c060-host-key-caller-listing/run-manifest.json",
+    "predicate_function_references_log": "runs/iteration1255-c060-host-key-caller-listing/query-script.log",
+    "authoritative_capstone_decode": "runs/iteration1255-c060-native-hotkey-consumer/authoritative-span-capstone.txt"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1255
+  }
+}

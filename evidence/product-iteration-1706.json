@@ -1,0 +1,108 @@
+{
+  "iteration": 1706,
+  "cycle_id": "RE-C158",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 1706
+  },
+  "title": "RS_QuestEnable arm and actual P551 reply9734 ordinary CLI",
+  "recorded_utc": "2026-11-06T12:37:38Z",
+  "product_change": "replay/cs_dialogue.py adds RS_QuestEnable 0x07000002 as a deferred quest/stage request; replay/placed_terminal.py commits unique deferred quest requests and exposes them in inspect. No invented boolean/Journal state.",
+  "native_binding": {
+    "command": 117440514,
+    "name": "RS_QuestEnable",
+    "name_va": "0x1409176C",
+    "handler": "0x14040448",
+    "handler_contract": "registry pushes 0x07000002 and string name; handler checks staged signature and calls 0x14059F6C with two staged string globals, returning the zero double at 0x140913C0",
+    "state_receiver": "not yet fully bound; no native quest-state mutation claimed"
+  },
+  "actual_cli": {
+    "command": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-m",
+      "replay.placed_terminal",
+      "--level",
+      "l10_1_4",
+      "--x",
+      "29",
+      "--y",
+      "40"
+    ],
+    "stdin_sha256": "5504d4a09cfa4a2a17026a085a3f67b790068fa837b559988bd7fef4415da683",
+    "exit": 0,
+    "stdout_sha256": "f05efc6083a43059ed0882f09316938aff33235c0a1f7513afd82730dcad1409",
+    "stdout_bytes": 3248,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0
+  },
+  "inspect": [
+    {
+      "identity": {
+        "level": "l10_1_4",
+        "target": [
+          29,
+          40
+        ],
+        "area_key": "RL_5",
+        "seed": 12345,
+        "person_id": null,
+        "policy": "PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed."
+      },
+      "checkpoint_identity": {
+        "level": "l10_1_4",
+        "target": [
+          29,
+          40
+        ],
+        "area_key": "RL_5",
+        "seed": 12345
+      },
+      "resumed": false,
+      "page": null,
+      "replies": [],
+      "committed_overrides": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "quest_requests": [
+        {
+          "command_id": 117440514,
+          "reference": "L10_money",
+          "stage_reference": "hvarung"
+        },
+        {
+          "command_id": 117440513,
+          "reference": "L10_money",
+          "stage_reference": "L10_money_1"
+        }
+      ],
+      "current_owner": null,
+      "last_reply": 9734,
+      "published": null,
+      "closed_kind": "placed_close",
+      "delivery": {
+        "generation": 5,
+        "active": false
+      },
+      "retired_header": "050000000000000000000000"
+    }
+  ],
+  "outcome": "ordinary P551 initial page path 8004/8008/9732/9734, then inspect; exit0, no stderr; candidate deferred requests RS_QuestEnable(L10_money,hvarung) and RS_StageEnable(L10_money,L10_money_1), committed L11_Turbern_Capital_n3_GetMoney=1.0, reply9734, page closed.",
+  "tests": {
+    "focused": "30 placed-terminal OK",
+    "full_suite": "913 tests OK, 8 skips",
+    "floor": 30
+  },
+  "hashes": {
+    "replay/cs_dialogue.py": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede",
+    "replay/placed_terminal.py": "e89863e2b5c650b1c85e1578b88135d368e78ebef084e79b739213b06cb57c48",
+    "tests/test_placed_terminal.py": "d9a59c7d853e57fbc071077b2366bdc08ed529e9be29157288ab899d9e73a57c",
+    "tests/run_all.py": "49b4136ed7078545a85f82d9416d206f538463920a616481e5a73c9ca20f517d",
+    "runs/iteration1706-c158-p551/acceptance.json": "6c5358ebfb879d8956a9483a9108a87e610484238f818f34b45cf59d4d69d9d1"
+  },
+  "limits": [
+    "RS_QuestEnable native state receiver/Journal effect not fully bound",
+    "PORT_ONLY request representation, no native quest state",
+    "no native runtime/save/RNG; whole project incomplete"
+  ]
+}

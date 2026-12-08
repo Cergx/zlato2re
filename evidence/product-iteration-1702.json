@@ -1,0 +1,32 @@
+{
+  "iteration": 1702,
+  "cycle_id": "RE-C157",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 1702
+  },
+  "title": "live Hero owner counts now feed evaluator; authored SWR branch not yet exercised",
+  "recorded_utc": "2026-11-06T11:45:32Z",
+  "change": "replay/placed_terminal.py _live_item_counts; _evaluate uses live owner counts when a calculated owner exists, falling back to configured counts only before one exists.",
+  "evidence": {
+    "live_counts": "after l10_1 reply7629 owner yields MON_1_0_1=1000 and SWR_1_02_1=1; before grant fallback save count MON_1_0_1=64846; dismissed/restored owner remains the source.",
+    "p370_candidate": "L5_2.P370_Deviche_Pole_Koldun at (205,45), dialogue l5_2.p370_deviche_pole_koldun.d370, has RS_TestPersonHasItem(Hero,SWR_1_02_1) at node1431 and equality item==1 at1438; initial page6905 and first replies did not diverge, so the authored branch is not yet exercised.",
+    "located_other": "P551 l10_1_4 count branch remains blocked by command0x07000002 on the explored path; no semantics invented.",
+    "tests": "29 placed-terminal tests; full suite912 OK/8 skips; floor29",
+    "product_hashes": {
+      "replay/placed_terminal.py": "78a7c9a116d4a0bc7b8d9a5de41db657a6ec5c3e1df646d78828f1df360aa6b1",
+      "tests/test_placed_terminal.py": "226c782b8ba6d59fbddc58fd0bd6c192a2673fc56bce2ae2ba7afadad328aca3",
+      "tests/run_all.py": "f9b2d19ddb93aa19f57479d3bf2c6a7b0ea6b2286541d12539c7f178b699a805",
+      "replay/README.md": "df2277998f987923d51a948591cfccc04ba0cccaddf1455b89f0ffce6b8b59a4"
+    },
+    "evidence_files": {
+      "runs/iteration1702-c157-consumer/depth1.json": "74550fbbdcc23ffd955ae82ab3ced6bd8e1b964ac74229e91c95d085e09bbcb0"
+    }
+  },
+  "legacy_review": "reviews/legacy-code-map-C156-r1.md remains the map; no new legacy audit",
+  "limits": [
+    "PORT_ONLY wiring; no authored count branch acceptance yet",
+    "no native save/RNG/admission",
+    "whole project incomplete"
+  ]
+}

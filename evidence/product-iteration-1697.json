@@ -1,0 +1,527 @@
+{
+  "iteration": 1697,
+  "cycle_id": "RE-C156",
+  "revision": 4,
+  "state_integrity": {
+    "recorded_at_iteration": 1697
+  },
+  "title": "r4 restored-owner refusal envelope and distinct restored-source reader",
+  "recorded_utc": "2026-11-06T10:32:12Z",
+  "review_source": "reviews/review-RE-C156-r3.md",
+  "normal_acceptance": {
+    "writer": {
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125",
+        "--checkpoint-path",
+        "runs\\iteration1694-c156-owner\\owner-checkpoint.json"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "pid": 9532,
+      "exit": 0,
+      "stdout_sha256": "2bae09a852dca3f9f364ebc395d01639840247397b511bad0c88494905e2975b",
+      "stdout_bytes": 3140,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    "reader": {
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125",
+        "--resume-checkpoint",
+        "runs\\iteration1694-c156-owner\\owner-checkpoint.json"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "pid": 19296,
+      "exit": 0,
+      "stdout_sha256": "e1c37462c6746711198122e208700429db2dd737acf3d7c4736956c74d168192",
+      "stdout_bytes": 4166,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    "same_process": {
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "pid": 21620,
+      "exit": 0,
+      "stdout_sha256": "b6fcdfc994b1bf4dc744e7d350941b5dc032c3d6204dcbdaab5439b681ea7777",
+      "stdout_bytes": 4053,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0
+    },
+    "stdin_sha256": {
+      "writer": "c4da12a1530ead5f96e27ddadedb39faf118bfefc3900ed964f63802232930d6",
+      "reader": "5f01c578ffd9a271892f73038f3d0ba001cdf45ce890162a4825d668a6d4cbfb",
+      "same_process": "375ae8393d90fa1d265f808e2d3885018f13264e6e90d48648ff539c5bde728e"
+    },
+    "checkpoint_bytes": 1583,
+    "checkpoint_schema": 3,
+    "checkpoint_profile": "calculated-placed-hero-owner-closed-progress-v1",
+    "checkpoint_boundary": "closed",
+    "checkpoint_sha256_before": "8d6f7d5d69e4e5c557475d914baa00a00a2ba948bbc532568df0f684bb591b23",
+    "checkpoint_sha256_after_save": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_sha256_after_reader": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_sha256_after_same": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_unchanged_after_resume": true,
+    "checkpoint_unchanged_after_same": true,
+    "owner_equal_writer_reader": true,
+    "reader_pages": [
+      7807,
+      7807
+    ],
+    "reader_resumed": [
+      true,
+      true
+    ],
+    "same_pages": [
+      null,
+      7807
+    ],
+    "same_resumed": [
+      true,
+      true
+    ],
+    "pins_equal": true
+  },
+  "writer_owner": {
+    "person_name": "Hero",
+    "provenance": "calculated fresh Hero owner from scripts\\inventory\\hero_items.inv; PORT_ONLY seed=12345",
+    "world_level": 0,
+    "rng_state_after_fill": 1255958651,
+    "items": [
+      {
+        "kind_u32": 18,
+        "item_reference": 812,
+        "technical_name": "MON_1_0_1",
+        "amount": 1000,
+        "raw_flags": 3221225472,
+        "stack_limit": 100000000
+      },
+      {
+        "kind_u32": 0,
+        "item_reference": 532,
+        "technical_name": "SWR_1_02_1",
+        "amount": 1,
+        "raw_flags": 132,
+        "stack_limit": 1
+      }
+    ]
+  },
+  "reader_owner": {
+    "person_name": "Hero",
+    "provenance": "calculated fresh Hero owner from scripts\\inventory\\hero_items.inv; PORT_ONLY seed=12345",
+    "world_level": 0,
+    "rng_state_after_fill": 1255958651,
+    "items": [
+      {
+        "kind_u32": 18,
+        "item_reference": 812,
+        "technical_name": "MON_1_0_1",
+        "amount": 1000,
+        "raw_flags": 3221225472,
+        "stack_limit": 100000000
+      },
+      {
+        "kind_u32": 0,
+        "item_reference": 532,
+        "technical_name": "SWR_1_02_1",
+        "amount": 1,
+        "raw_flags": 132,
+        "stack_limit": 1
+      }
+    ]
+  },
+  "same_owner": {
+    "person_name": "Hero",
+    "provenance": "calculated fresh Hero owner from scripts\\inventory\\hero_items.inv; PORT_ONLY seed=12345",
+    "world_level": 0,
+    "rng_state_after_fill": 1255958651,
+    "items": [
+      {
+        "kind_u32": 18,
+        "item_reference": 812,
+        "technical_name": "MON_1_0_1",
+        "amount": 1000,
+        "raw_flags": 3221225472,
+        "stack_limit": 100000000
+      },
+      {
+        "kind_u32": 0,
+        "item_reference": 532,
+        "technical_name": "SWR_1_02_1",
+        "amount": 1,
+        "raw_flags": 132,
+        "stack_limit": 1
+      }
+    ]
+  },
+  "launcher": {
+    "launcher_argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "runs\\iteration1694-c156-owner\\ordinary_envelope_launcher.py"
+    ],
+    "command": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "runs\\iteration1694-c156-owner\\ordinary_envelope_probe.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "child_pid": 11044,
+    "exit": 0,
+    "child_stdout_path": "runs\\iteration1694-c156-owner\\ordinary-probe-stdout.bin",
+    "child_stdout_sha256": "995a1c879a952d85ca399f6ad078dc3ef716a9c32ae9230033b34fa34e642a4d",
+    "child_stdout_bytes": 48880,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "pins_equal": true
+  },
+  "ordinary_cases": {
+    "save_fault": {
+      "exit": 0,
+      "events": [
+        {
+          "command": "save",
+          "paired_equal": null,
+          "before_owner": true,
+          "before_resumed": false,
+          "has_after": false,
+          "file_before": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+          "after_file": null
+        },
+        {
+          "command": "save",
+          "paired_equal": true,
+          "before_owner": true,
+          "before_resumed": false,
+          "has_after": true,
+          "file_before": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+          "after_file": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        },
+        {
+          "command": "save",
+          "paired_equal": null,
+          "before_owner": true,
+          "before_resumed": false,
+          "has_after": false,
+          "file_before": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+          "after_file": null
+        }
+      ],
+      "owner_after": {
+        "person_name": "Hero",
+        "world_level": 0,
+        "rng_state_after_fill": 1255958651,
+        "items": [
+          [
+            18,
+            812,
+            1000,
+            3221225472,
+            100000000
+          ],
+          [
+            0,
+            532,
+            1,
+            132,
+            1
+          ]
+        ]
+      },
+      "fault_callable_restored": true,
+      "source_restored": null,
+      "source_before": null,
+      "source_after": null,
+      "source_path": null
+    },
+    "malformed_load": {
+      "exit": 0,
+      "events": [
+        {
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1694-c156-owner\\ordinary-checkpoint.json",
+          "paired_equal": true,
+          "before_owner": true,
+          "before_resumed": true,
+          "has_after": true,
+          "file_before": "d94369f560e33258400e3e856e3be50fc380a5e7aa493b7f974fd3eaf36fb555",
+          "after_file": "d94369f560e33258400e3e856e3be50fc380a5e7aa493b7f974fd3eaf36fb555"
+        },
+        {
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1694-c156-owner\\ordinary-checkpoint.json",
+          "paired_equal": null,
+          "before_owner": true,
+          "before_resumed": true,
+          "has_after": false,
+          "file_before": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+          "after_file": null
+        }
+      ],
+      "owner_after": {
+        "person_name": "Hero",
+        "world_level": 0,
+        "rng_state_after_fill": 1255958651,
+        "items": [
+          [
+            18,
+            812,
+            1000,
+            3221225472,
+            100000000
+          ],
+          [
+            0,
+            532,
+            1,
+            132,
+            1
+          ]
+        ]
+      },
+      "fault_callable_restored": null,
+      "source_restored": null,
+      "source_before": null,
+      "source_after": null,
+      "source_path": null
+    },
+    "source_restore": {
+      "exit": 0,
+      "events": [
+        {
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1694-c156-owner\\ordinary-checkpoint.json",
+          "paired_equal": true,
+          "before_owner": true,
+          "before_resumed": true,
+          "has_after": true,
+          "file_before": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+          "after_file": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        },
+        {
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1694-c156-owner\\ordinary-checkpoint.json",
+          "paired_equal": null,
+          "before_owner": true,
+          "before_resumed": true,
+          "has_after": false,
+          "file_before": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+          "after_file": null
+        }
+      ],
+      "owner_after": {
+        "person_name": "Hero",
+        "world_level": 0,
+        "rng_state_after_fill": 1255958651,
+        "items": [
+          [
+            18,
+            812,
+            1000,
+            3221225472,
+            100000000
+          ],
+          [
+            0,
+            532,
+            1,
+            132,
+            1
+          ]
+        ]
+      },
+      "fault_callable_restored": null,
+      "source_restored": true,
+      "source_before": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "source_after": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "source_path": "runs\\iteration1694-c156-owner\\owner-items-source.pak"
+    },
+    "foreign_load": {
+      "exit": 0,
+      "events": [
+        {
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1694-c156-owner\\ordinary-checkpoint.json",
+          "paired_equal": true,
+          "before_owner": true,
+          "before_resumed": true,
+          "has_after": true,
+          "file_before": "d9a52a2b9b705af44f6492597a2dccde5f13b17f7656ea6102d5924f5c04bf14",
+          "after_file": "d9a52a2b9b705af44f6492597a2dccde5f13b17f7656ea6102d5924f5c04bf14"
+        },
+        {
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1694-c156-owner\\ordinary-checkpoint.json",
+          "paired_equal": true,
+          "before_owner": true,
+          "before_resumed": true,
+          "has_after": true,
+          "file_before": "d4a1099e3ddd76fdaa00bd265cfdbef0cb4d2c08ecb92d5997bc9238cbc3f6ff",
+          "after_file": "d4a1099e3ddd76fdaa00bd265cfdbef0cb4d2c08ecb92d5997bc9238cbc3f6ff"
+        },
+        {
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1694-c156-owner\\ordinary-checkpoint.json",
+          "paired_equal": null,
+          "before_owner": true,
+          "before_resumed": true,
+          "has_after": false,
+          "file_before": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+          "after_file": null
+        }
+      ],
+      "owner_after": {
+        "person_name": "Hero",
+        "world_level": 0,
+        "rng_state_after_fill": 1255958651,
+        "items": [
+          [
+            18,
+            812,
+            1000,
+            3221225472,
+            100000000
+          ],
+          [
+            0,
+            532,
+            1,
+            132,
+            1
+          ]
+        ]
+      },
+      "fault_callable_restored": null,
+      "source_restored": null,
+      "source_before": null,
+      "source_after": null,
+      "source_path": null
+    }
+  },
+  "restored_reader": {
+    "command": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "runs\\iteration1694-c156-owner\\source_reader.py",
+      "runs\\iteration1694-c156-owner\\ordinary-checkpoint.json",
+      "runs\\iteration1694-c156-owner\\owner-items-source.pak"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "pid": 8200,
+    "exit": 0,
+    "stdout_path": "runs\\iteration1694-c156-owner\\restored-reader-stdout.bin",
+    "stdout_sha256": "98c9aa5e6ef6e4bfe3f5a14eba829016ed22a45571477adb16da54deca167a01",
+    "stdout_bytes": 3075,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "result": {
+      "exit": 0,
+      "owner": [
+        [
+          18,
+          812,
+          1000,
+          3221225472,
+          100000000
+        ],
+        [
+          0,
+          532,
+          1,
+          132,
+          1
+        ]
+      ],
+      "resumed": true,
+      "page": 7807,
+      "invalid_refused": true,
+      "eof_closed": true,
+      "stdout_sha256": "19a33cce2c8bf3277471c50bda100d3f1a9544f0a0086a2d31a9e1204ea59ac7",
+      "stdout": "Admission: PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\nargv=['runs\\\\iteration1694-c156-owner\\\\source_reader.py', 'runs\\\\iteration1694-c156-owner\\\\ordinary-checkpoint.json', 'runs\\\\iteration1694-c156-owner\\\\owner-items-source.pak'] pid=8200 level=l10_1 target=[210, 125] seed=12345\nCommands: a reply key shown on the page, open, dismiss, inspect, save, load <path>, help, quit. EOF closes the session.\nsave writes only at a closed boundary; quit/EOF never autosave.\nDismiss closes the open page; open re-evaluates the target from the packaged source.\nPage 7807 (L10.P540_Turbernian_Commander)\nПодойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?\n1. Что, вот так прямо сразу? Я даже не знаю...\n2. Всегда мечтал стать солдатом! Возьмите меня в армию!\n3. Ненавижу военщину...\nReplies: 7628, 7629, 7630\nreply> {\"identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": \"L10.P540_Turbernian_Commander\", \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": true, \"page\": 7807, \"replies\": [7628, 7629, 7630], \"committed_overrides\": {}, \"current_owner\": {\"person_name\": \"Hero\", \"provenance\": \"calculated fresh Hero owner from scripts\\\\inventory\\\\hero_items.inv; PORT_ONLY seed=12345\", \"world_level\": 0, \"rng_state_after_fill\": 1255958651, \"items\": [{\"kind_u32\": 18, \"item_reference\": 812, \"technical_name\": \"MON_1_0_1\", \"amount\": 1000, \"raw_flags\": 3221225472, \"stack_limit\": 100000000}, {\"kind_u32\": 0, \"item_reference\": 532, \"technical_name\": \"SWR_1_02_1\", \"amount\": 1, \"raw_flags\": 132, \"stack_limit\": 1}]}, \"last_reply\": null, \"published\": {\"phrase_key\": 7807, \"reply_keys\": [7628, 7629, 7630]}, \"closed_kind\": null, \"delivery\": {\"generation\": 1, \"active\": true}, \"retired_header\": null}\nreply> Refused: reply 999 is not offered (offered: 7628, 7629, 7630); state unchanged.\nreply> EOF: no page remains; session closed.\n",
+      "source_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "checkpoint_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    }
+  },
+  "ordinary_inputs": {
+    "save_fault": "e9950a239ab69166d0bd7dd1e88de7aed6f8b3ff79f7523589c56ba10489ae58",
+    "malformed_load": "0554cb0bcc33f92ede2319a7a5caf97204966a5aac78c3946b52674124ca4233",
+    "source_restore": "0554cb0bcc33f92ede2319a7a5caf97204966a5aac78c3946b52674124ca4233",
+    "foreign_load": "e334d0379b5fdce1b1af4eb057847b544459acc0e6cd4fb93a540d5026d28307"
+  },
+  "ordinary_pins": {
+    "observer": {
+      "runs\\iteration1694-c156-owner\\ordinary_envelope_probe.py": "08931e8c62e2ba1b91107268bc18db72151996c73535810a6fdb212e07483ee5",
+      "runs\\iteration1694-c156-owner\\ordinary_envelope_launcher.py": "4e6400108abbfdf1fb3f86f5b28083bdc55757bb00d7106eaf54e8cb547e1ae2",
+      "tests/test_placed_terminal.py": "c0452ee8e577aff2c136ec72d0e99d6d0602b52deb871e93b3075715fd5117b0",
+      "tests/test_placed_checkpoint.py": "4903a406dcdff8bf9febe3588da9ed3ee2160d6d4997a852f163b3bd9cbbcbaf"
+    },
+    "product": {
+      "replay/placed_terminal.py": "9ffe82cfc8082f838098848b72bc958d2c6bbeeb4b6280c8e13422a66489ecf9",
+      "replay/placed_checkpoint.py": "6d81d13dd6ad404f81d129c2275b81fb0b9d42b5ce985e277601d44efa7dd4ce",
+      "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4"
+    },
+    "config": {
+      "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+    },
+    "consumed": {
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "Saves/slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "owner-items-source.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    }
+  },
+  "owner_evaluation_binding": "owner_evaluation_digest binds item_grants + hero_sheet_parameters + level_persons",
+  "tests": {
+    "focused": "28 placed-terminal OK; 24 placed-checkpoint OK",
+    "full_suite": "911 tests OK, 8 skips",
+    "floor": 28
+  },
+  "product_hashes": {
+    "replay/placed_terminal.py": "9ffe82cfc8082f838098848b72bc958d2c6bbeeb4b6280c8e13422a66489ecf9",
+    "replay/placed_checkpoint.py": "6d81d13dd6ad404f81d129c2275b81fb0b9d42b5ce985e277601d44efa7dd4ce",
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "tests/test_placed_terminal.py": "c0452ee8e577aff2c136ec72d0e99d6d0602b52deb871e93b3075715fd5117b0",
+    "tests/test_placed_checkpoint.py": "4903a406dcdff8bf9febe3588da9ed3ee2160d6d4997a852f163b3bd9cbbcbaf",
+    "tests/run_all.py": "811bcceb1222c0cc813532b8dd3b9800cd326dffcef4889d72f4230af097f980",
+    "replay/README.md": "594ddb401f26b9a58c289f38c54c9d250ddc1caba052b819498a76246ffbb2d0"
+  },
+  "artifact_hashes": {
+    "runs/iteration1694-c156-owner/acceptance.json": "3741b7ae94d1afbb261d4452782a12555a935fab75e46056fc78fafeca48ce4b",
+    "runs/iteration1694-c156-owner/ordinary-envelope-launcher.json": "b905af2e24197f0e14e5944808c332a607a18b3177b147d70bd5d3211adeff53",
+    "runs/iteration1694-c156-owner/restored-reader-stdout.bin": "98c9aa5e6ef6e4bfe3f5a14eba829016ed22a45571477adb16da54deca167a01",
+    "runs/iteration1694-c156-owner/owner-items-source.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "runs/iteration1694-c156-owner/owner-checkpoint.json": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+  },
+  "legacy_review": {
+    "map": "reviews/legacy-code-map-C156-r1.md",
+    "sha256": "c25b411a02e6ddf176da4850982052fd9902dc316d68673ce6d535f87832fb04"
+  },
+  "limits": [
+    "PORT_ONLY calculated owner checkpoint; not original .sav/native save",
+    "fault/source/foreign probes are run-local, no production switch",
+    "no native l10_1 runtime/admission/RNG; whole project incomplete"
+  ]
+}

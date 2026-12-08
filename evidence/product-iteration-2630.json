@@ -1,0 +1,42 @@
+{
+  "iteration": 2630,
+  "cycle_id": "RE-C488",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 2630
+  },
+  "recorded_utc": "2026-12-01T23:40:25Z",
+  "outcome": "partial",
+  "observation": "Static trace of retained attempt 8 confirms the same-invocation join (thread304, buffer0x1af1a8, target0x10846fc0/key2, event[22,2,1089,2,0], LIFE92->90, ENERGY782 stable). It identifies [ebp-0x8e4] as the magnitude accumulator, not event[4] aux; [ebp-0x8e0] is input param_1[4] and event[4]=0. No-row range is [ebp-0x8dc]/[ebp-0x8d8] at 0x140568e7/0x140568ed, drawn at 0x140568f3, rounded, factored by 0x1400a870 at 0x140569f3-0x14056a58, added to [ebp-0x24] at 0x14056dbf, floored to1 and written to event[3] at 0x14056e07. The captured low/high labels are misaligned; actual high, RNG, factor return and [ebp-0x24] are absent, so magnitude 2 is not independently predicted.",
+  "artifacts": {
+    "runs/iteration2630-c488/analysis.json": "6111172dded6707ba17befc9fdcb7227f278b6bf996a64207de4eea54aeadf1b",
+    "runs/iteration2630-c488/analysis.md": "6208b64b7d569764a1d39370dd895380da6491e4b741da228551496e629265e8",
+    "runs/iteration2630-c488/verification.json": "e79d25a521ad74038cae90c904576f32abbad1f7cb622e710883757a31749f30",
+    "runs/iteration2630-c488/iteration-report.md": "20ba75c1d09335703848153fc0f26bb3cec5405a3873948d3f898cf0ef5a93f8",
+    "runs/20261201T232211.365503Z-kotar-hwbp-attempt8-hit/hits.jsonl": "ca4e4c3eff59a38996a4d1369e1b6b90ae88874ebafb9a234183bdbb2e2f549c",
+    "runs/20261201T232211.365503Z-kotar-hwbp-attempt8-hit/CAPTURE_HIT.md": "660a38b1e9d186d24a42d7bc89060815161eef319a53d1f232f696d6b9d1393f",
+    "runs/20261201T232211.365503Z-kotar-hwbp-attempt8-hit/summary.json": "c8c683250e4ffefc18d10374902323702f67df9e2f3577ef2c42f979bf93b86c"
+  },
+  "tests": {
+    "static": "read pinned Server.dll, retained hits and C482 decompile only; no runtime/input/game/product test",
+    "static_assertions": "runs/iteration2630-c488/verification.json: 26/26 PASS"
+  },
+  "confirmed": [
+    "thread304 same event buffer 0x1af1a8 and target 0x10846fc0/key2 join calculator and consumer",
+    "event [22,2,0x441,2,0]; consumer LIFE delta -2, ENERGY 0; post-consumer alive at 5140ms with LIFE90/ENERGY782",
+    "[ebp-0x8e4] is the damage/magnitude accumulator; [ebp-0x8e0] is input param_1[4] and event[4]",
+    "no-row base reads [ebp-0x8dc] and [ebp-0x8d8] at 0x140568e7/0x140568ed; captured high=1 is the actual low, captured low=0 is [ebp-0x8e0]",
+    "final magnitude path is 0x14056dbf add [ebp-0x8e4], floor1, 0x14056de4 store, 0x14056e07 event[3]"
+  ],
+  "inferred": [
+    "the observed no-row branch selected FUN_1400a870 for the factor at 0x140569f3",
+    "the observed 2 is a post-random/post-factor value; it is not an independent input calculation"
+  ],
+  "first_unbound_link": "Actual range high [ebp-0x8d8] immediately before the 0x140568f3 draw; without it and the RNG state/return the base is unspecified. For a complete derivation also sample EAX after 0x140061e4 at 0x140568f8, EAX after 0x1400a870 at 0x140569f8, and [ebp-0x24] before 0x14056dbf.",
+  "smallest_live_observation": "Same-invocation calculator entry/return: source key22/target2, [ebp-0x8dc] and [ebp-0x8d8] before 0x140568f3, RNG seed/state, EAX after 0x140061e4, EAX after 0x1400a870, and [ebp-0x24] before 0x14056dbf; no game in this static cycle.",
+  "limits": [
+    "Read-only static analysis; no game, debugger, input, WriteProcessMemory, product code or /loop.",
+    "No independent magnitude prediction, native admission, parity or measured optimization.",
+    "The capture labels low/high/aux were diagnostic names, not semantic field names."
+  ]
+}

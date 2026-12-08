@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C083",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "iteration": 1374,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c083_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+      "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+      "invalid/stale refusal and single-application fault coverage"
+    ],
+    "satisfied_this_iteration": []
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "No supported attack input/LIFE application is implemented; the recovered Client path is cursor selection and descriptor construction only.",
+    "remaining_evidence_gaps": [
+      "No same-session join of the Client ID3/Server key3 target, owner mode/flags and selected cursor; Iteration1373's target3 point miss remains point-specific.",
+      "No evidence that the mode0 descriptor-kind2 route reaches FUN_1401bbcc/FUN_14055c58 and the LIFE receiver; no event/LIFE delta was produced.",
+      "The damage branch's consumed RNG, equipment/status inputs and exact nonlethal magnitude remain unresolved for a configured RL_5 pair."
+    ],
+    "checker_or_query_failures_this_iteration": []
+  },
+  "static_cursor_route": {
+    "module": "Client.dll, existing Ghidra cli_p project",
+    "cursor_setter": {
+      "function": "FUN_120292c4",
+      "body": "0x120292c4..0x120292fd, 60 bytes",
+      "verified_behavior": "With the global cursor gate open, candidate ID < 30 and a non-null cursor handle, compares candidate/current priority at cursor-manager +0x7c + ID*4; if candidate priority is not lower, stores the candidate ID to cursor-manager +0x108.",
+      "direct_reference_count": 44,
+      "scope_limit": "Ghidra direct references/callers only; no claim about indirect callers or all cursor writers."
+    },
+    "selected_target_path": {
+      "function": "FUN_120c80a4",
+      "body": "0x120c80a4..0x120c8277, 468 bytes",
+      "numeric_modes": {
+        "0": "When target key differs from selected party key, target flag/owner predicates may select cursor 12, 20, or 16. Cursor 12 path requires target+0x14 bit 0x40 set, bit 0x80 clear and owner+0x41c == 0; cursor 20/16 paths require the first combined predicate to fail and select by owner+0x6e8 == 3 versus != 3. Other mode0 cases do not call this cursor setter.",
+        "8": "sets cursor ID 17",
+        "16": "sets cursor ID 28"
+      },
+      "mode0_request": "When input-interface slot +0x5c or +0x44 is nonzero, writes descriptor kind 2 with the hovered target's +4 value and the +0x44 value through FUN_120c7358.",
+      "interpretation_limit": "Numeric modes and target bits are not named as attackability/hostility. Cursor ID16 maps to the static asset attack.ani, but cursor selection and kind2 request construction do not prove Server damage or LIFE application."
+    },
+    "prior_evidence_reused": [
+      "evidence/client-cursor-table-20261003.json",
+      "evidence/product-iteration-813.json",
+      "evidence/product-iteration-814.json",
+      "evidence/product-iteration-941.json",
+      "evidence/product-iteration-812.json",
+      "evidence/product-iteration-895.json"
+    ]
+  },
+  "verification": {
+    "ghidra_queries": [
+      {
+        "run": "runs/iteration1374-c083-cursor-callers",
+        "script": "FuncAt.java",
+        "query_address": "0x120292c4",
+        "headless_return_code": 0,
+        "positive_control_found": true,
+        "project_unchanged": true,
+        "cleanup_verified": true,
+        "log": "runs/iteration1374-c083-cursor-callers/query-script.log"
+      },
+      {
+        "run": "runs/iteration1374-c083-target-path",
+        "script": "DispatchDump.java",
+        "query_address": "0x120c80a4",
+        "headless_return_code": 0,
+        "positive_control_found": true,
+        "project_unchanged": true,
+        "cleanup_verified": true,
+        "decompilation_log": "runs/iteration1374-c083-target-path/query-ghidra.log"
+      }
+    ],
+    "runtime": "No game/DXWnd launch, live memory sample, pointer input or gameplay action."
+  },
+  "production_files_changed": [],
+  "permanent_tests_changed": [],
+  "c083_acceptance_changed": false,
+  "new_requirement_or_test_floor": false,
+  "review_boundary": {
+    "cycle": "RE-C083",
+    "interval_N": 4,
+    "starts_since_review": 2,
+    "review_due_by_iteration": 1376
+  },
+  "iteration_report": "runs/iteration1374-c083-cursor-path/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1374,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}

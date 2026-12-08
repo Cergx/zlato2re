@@ -1,0 +1,25 @@
+{
+  "iteration": 1712,
+  "cycle_id": "RE-C158",
+  "revision": 2,
+  "state_integrity": {
+    "recorded_at_iteration": 1712
+  },
+  "title": "bounded native receiver analysis and C158 interval handoff",
+  "recorded_utc": "2026-11-06T13:48:40Z",
+  "status": "PARTIAL_RESEARCH_ONLY",
+  "product_change": false,
+  "native_findings": {
+    "handler": "0x14040448 -> 0x14059F6C with globals0x14089740/0x14089748; returns zero double0x140913C0",
+    "manager": "0x14059F6C uses manager0x1407FC0C+0x8C; provider vtables0x14088E0C/0x14088E08; builds a 0x58-byte record and inserts it through the object at esi+0x0C/0x14",
+    "gap": "exact quest key/state record fields, writer path and downstream reader are not recovered; no native receiver mutation is inferred",
+    "packaged": "P551 reply9734 executes and commits the authored variable/request set; page5175 reentry is proven"
+  },
+  "tests": "no new tests; prior 32 focused/915 total OK/8 skips",
+  "limits": [
+    "native receiver/Journal unbound",
+    "request representation PORT_ONLY",
+    "no native save/RNG/admission",
+    "whole project incomplete"
+  ]
+}

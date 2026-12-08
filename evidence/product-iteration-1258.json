@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "title": "Work-copy configuration binds DIK_ESCAPE to vk_menu_toggle; native pause effect remains open",
+  "cycle": "RE-C060 r2/G1",
+  "iteration": 1258,
+  "started_utc": "2026-10-26T17:45:33.433140+00:00",
+  "status": "CONFIGURED_ESCAPE_TO_VK_MENU_TOGGLE_CONFIRMED; NATIVE_PAUSE_AND_CALENDAR_EFFECT_UNRESOLVED",
+  "observation_status": "READ_ONLY_CONFIGURATION_AND_GHIDRA",
+  "missing_contract_resolution": "NO_PROVEN_BIND_DIRECTIVE_TO_CLIENT_MENU_EVENT_TO_GV_PAUSE_OR_L1_3_CALENDAR_JOIN",
+  "outcome": "partial",
+  "input_binary": {
+    "path_key": "authoritative_zlato2/GoldenLand.exe",
+    "sha256": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff",
+    "image_base": "0x400000"
+  },
+  "related_input_binary": {
+    "path_key": "authoritative_zlato2/Client.dll",
+    "sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+    "image_base": "0x12000000"
+  },
+  "checks": [
+    "Iteration1258 began once at 2026-10-26T17:45:33.433140+00:00. Workflow status after begin recorded starts1252-1258 (7/10), three starts since review baseline1255, three cycle starts remaining, unfinished [1258], no pending reporting, and mandatory review due by1258.",
+    "Read-only inspection of runtime/disposable/work/game/GoldenLand.ini and runtime/disposable/base/game/GoldenLand.ini found the ASCII directive `bind DIK_ESCAPE, vk_menu_toggle` in both copies. The configured authoritative installation path was resolved through automation.host_paths; its GoldenLand.ini contained the same directive. None of these configuration files was modified.",
+    "This configuration directive is consistent with the previously recovered Server vk_menu_toggle registration default0x2b, host bind command and +0xe08 map writer, and Client event query0x2b. The host callback's parser/service argument semantics and the actual directive execution were not proved, so the physical key-to-Client-event join remains a candidate rather than an established runtime path.",
+    "Read-only Ghidra GlobalDataRefs at host DAT_00454814 passed in a disposable project copy and listed 11 direct references, including a read at0x0041dd05 with owner UNKNOWN and host initialization reads/writes. DispatchDump at FUN_0042ca7c passed copy integrity and cleanup but emitted no decompiled C; it did not resolve the service semantics and supports no absence claim.",
+    "A read-only process query found no running GoldenLand.exe. No game was launched, no input was sent, and no runtime memory or screenshot sample was taken. Native pause/resume and same-instance L1_3 calendar behavior remain unverified."
+  ],
+  "limitations": [
+    "The bind directive is a file declaration, not evidence that the callback executed or that the application loaded this file in an observed native session.",
+    "The host callback's parsed action/key argument meanings, service lookup at DAT_00454814, event-map entry population, and exact relationship between event index0x2b and vk_menu_toggle remain unproven.",
+    "No link joins the menu-toggle event to Client menu-open handling, gv_pause 1/0, Server pause state, or a same-instance L1_3 calendar hold/resume.",
+    "C060 acceptance remains unmet. No game/runtime action, pause result, implementation change, or intended-consumer verification is claimed."
+  ],
+  "verification": [
+    "Read-only configuration inspection used the project-local work and base copies; authoritative_zlato2 was resolved via automation.host_paths. No file was modified.",
+    "Ghidra GlobalDataRefs and DispatchDump queries ran through tools/ghidra/run_readonly_project_copy.py; each verified query marker, unchanged disposable-project content hashes and cleanup. The DispatchDump's missing C output is explicitly treated as inconclusive.",
+    "The process query was observational only; no runtime was launched or input delivered."
+  ],
+  "artifacts": {
+    "iteration_report": "runs/iteration1258-c060-bind-config-check/iteration-report.md",
+    "work_copy_config": "runtime/disposable/work/game/GoldenLand.ini",
+    "baseline_config": "runtime/disposable/base/game/GoldenLand.ini",
+    "authoritative_config_path_key": "authoritative_zlato2/GoldenLand.ini",
+    "action_service_refs_manifest": "runs/iteration1258-c060-bind-action-service/run-manifest.json",
+    "action_service_refs_log": "runs/iteration1258-c060-bind-action-service/query-script.log",
+    "action_service_init_manifest": "runs/iteration1258-c060-bind-action-service-init/run-manifest.json",
+    "action_service_init_log": "runs/iteration1258-c060-bind-action-service-init/query-script.log",
+    "prior_binding_writer_evidence": "evidence/product-iteration-1257.json",
+    "prior_menu_toggle_registration_evidence": "evidence/product-iteration-1253.json"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1258
+  }
+}

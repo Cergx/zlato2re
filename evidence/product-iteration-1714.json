@@ -1,0 +1,31 @@
+{
+  "iteration": 1714,
+  "cycle_id": "RE-C158",
+  "revision": 3,
+  "state_integrity": {
+    "recorded_at_iteration": 1714
+  },
+  "title": "raw disassembly reference for RS_QuestEnable handler and receiver path",
+  "recorded_utc": "2026-11-06T13:56:58Z",
+  "status": "PARTIAL_RESEARCH_ONLY",
+  "product_change": false,
+  "raw_reference": {
+    "path": "runs\\iteration1714-c158-receiver\\raw-disassembly.txt",
+    "sha256": "2137a2de09b106c0e7120dfc67851b6f0fd1389380d1171458ae01966839b899",
+    "source": "evidence/native-server-full-disassembly-20260916.txt lines 79932-80028 and 111738-111960 (1-based inclusive excerpts)",
+    "bytes": 19666
+  },
+  "findings": [
+    "handler0x14040448 checks guard then calls0x14059F6C with globals0x14089748/0x14089740 and always returns zero double0x140913C0",
+    "sibling handler0x14040484 calls0x1405A21C with global0x14089740 and always returns zero double0x140913C8",
+    "0x14059F6C begins at raw line; it consults manager0x1407FC0C+0x8C and vtables0x14088E0C/0x14088E08, builds and inserts a record",
+    "exact quest record fields, persistent writer and downstream reader remain unbound"
+  ],
+  "tests": "no product change; prior32 focused/915 total OK/8 skips",
+  "limits": [
+    "registration-to-state-effect not independently closed",
+    "request representation PORT_ONLY",
+    "no native save/RNG/admission",
+    "whole project incomplete"
+  ]
+}

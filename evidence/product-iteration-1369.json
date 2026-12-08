@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C082",
+  "cycle_revision": 2,
+  "global_milestone": "G3",
+  "iteration": 1369,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c081_reconciliation": {
+    "status": "CLOSED_COMPLETED",
+    "acceptance_met": true,
+    "project_complete": false,
+    "original_gate_count": 8,
+    "remaining_original_gates": [],
+    "accepted_evidence": "iteration1362 attempt4",
+    "gate_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+    "review": "reviews/review-RE-C081-r4.md",
+    "no_reopen_or_new_floor": true,
+    "classification": {
+      "demonstrated_product_defects": [],
+      "evidence_gaps": "Closed by the accepted joined attempt4 evidence; no original gate remains open.",
+      "checker_or_harness_failures": "Earlier errors and overclaims are classified in the existing crosswalk and were not product failures."
+    }
+  },
+  "c082_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "Same-owner eligible non-quest item carried <-> equipped by ordinary action in existing RL_5.",
+      "Retain through supported movement and current-camera Zemfira dialogue/close.",
+      "Reverse action and conserve item identity/quantity.",
+      "Preserve relevant refusals and one connection-only transfer-edge fault/retry."
+    ]
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "Existing RL_5 has no ordinary Equip/Unequip action or supported source path for candidate548. This remains an unmet planned C082 capability, not a reproduced regression.",
+    "remaining_evidence_gaps": [
+      "Physical producer and event-record population for event0x49.",
+      "Downstream mode6/7/8 queued-request application and exact source/destination container semantics.",
+      "Formal non-quest classification and actual native gate result for the present Hero-owner candidate ref548.",
+      "Configured RL_5 owner/item source path for a supported non-quest item.",
+      "Unchanged C082 actual-consumer action, movement/dialogue/close, reverse/conservation, relevant refusal, and connection-only fault/retry acceptance."
+    ],
+    "checker_or_query_failures_this_iteration": [
+      "Evidence recorder run1 failed its >100KB state-size guard against the observed 86,843-byte STATE after the ledger/high-water writes but before the STATE write. Run2 rejected a stale marker precondition (expected Iteration1368 while Current NEXT says Iter1368) before the STATE write. An intermediate patch syntax issue was caught before execution; the corrected third run applied the guarded state splice. These workflow/tool errors are not product evidence."
+    ]
+  },
+  "source_scan": {
+    "classification": "PROVEN_STATIC_BOUNDED_CONFIGURED_SCRIPT_ARCHIVES",
+    "probe": "runs/iteration1369-c082-action-source/item_source_scan.py",
+    "result": "runs/iteration1369-c082-action-source/candidate-cscript-source-scan.json",
+    "scope": "Every .cs and .scr member in scripts*.pak resolved by replay.host_data.pak_data_dir(); only scripts.pak and scripts.update.3.pak were present in this scope.",
+    "archives": {
+      "scripts.pak": {
+        "entry_count": 4485,
+        "cs_entries": 555,
+        "scr_entries": 826,
+        "candidate_literal_hits_cs": 0,
+        "candidate_literal_hits_scr": 1
+      },
+      "scripts.update.3.pak": {
+        "entry_count": 560,
+        "cs_entries": 542,
+        "scr_entries": 12,
+        "candidate_literal_hits_cs": 0,
+        "candidate_literal_hits_scr": 0
+      }
+    },
+    "unique_resource_counts": {
+      "cs": 556,
+      "scr": 826
+    },
+    "candidate": {
+      "technical_name": "SWR_1_06_2",
+      "candidate_name_add_item_calls": [],
+      "interpretation": "No literal candidate name or candidate-name direct CScript grant was located in the scanned script archives. Numeric/indirect grant paths, other archives, and non-script sources are not excluded."
+    },
+    "positive_control": {
+      "resource": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+      "calls": "RS_PersonAddItem(Hero,QST_1_0_51,1.0)",
+      "nodes_per_archive": [433, 462],
+      "archives_with_control": ["scripts.pak", "scripts.update.3.pak"],
+      "passed": true,
+      "exact_closure": "Every candidate/control-bearing CScript resource was parsed as Tier A and required declared size and parser end cursor to equal actual member length."
+    },
+    "scr_hit": {
+      "probe": "runs/iteration1369-c082-action-source/target_scr_probe.py",
+      "result": "runs/iteration1369-c082-action-source/candidate-scr-literal-hits.json",
+      "archive": "scripts.pak",
+      "member": "scripts\\herowear.scr",
+      "member_size": 17253,
+      "member_sha256": "faea000949e132dfcb6f24c6d6245400ae16ff60148c9a9ca023d5d591f6db83",
+      "literal_offset": 9686,
+      "raw_context_hex": "30355f33220d0a6974656d20225357525f315f30365f31220d0a6974656d20225357525f315f30365f32220d0a6974656d20225357525f315f30365f33220d0a6974656d20225357525f",
+      "interpretation": "A packaged item-list literal only; not proof of quest status, eligibility, an action, or carried/equipped semantics."
+    }
+  },
+  "native_handler_trace": {
+    "classification": "PROVEN_STATIC_READ_ONLY_GHIDRA",
+    "query": "runs/iteration1369-c082-action-handler/",
+    "function": "FUN_120697ec",
+    "function_range": "0x120697ec-0x12069da9",
+    "body_size_bytes": 1470,
+    "event_condition": "param_1[1] == 0x49",
+    "observed_dataflow": [
+      "The selected index *param_1 is looked up through object fields +0x178, +0x17c, and +0x180.",
+      "The event branch constructs queued request modes6/7/8 through FUN_120a38e8.",
+      "One third-array path first calls FUN_1205e390; the meanings of its result and object fields are unresolved.",
+      "Object field +0x1d4 selects request mode7 versus8 on that branch; the numeric modes have no proven Equip/Unequip names."
+    ],
+    "request_builder_direct_callers": {
+      "function": "FUN_120a38e8",
+      "total_direct_call_sites": 86,
+      "event_handler_call_sites": ["0x12069bde", "0x12069c05", "0x12069c56", "0x12069c9c"],
+      "interpretation": "A targeted direct-caller count only; it does not identify the downstream consumer or prove queue application."
+    },
+    "verification": {
+      "query_verifier_success": true,
+      "positive_control_found": true,
+      "disposable_project_content_unchanged": true,
+      "cleanup_verified": true
+    }
+  },
+  "rl5_consumer": {
+    "classification": "PROVEN_STATIC_EXISTING_CONSUMER",
+    "paths": ["replay/input_play.py", "replay/inventory.py", "replay/rl5_checkpoint.py"],
+    "status": "Ordinary item use/equip remains unsupported; existing item construction/grant paths do not establish a supported source for candidate548.",
+    "interpretation": "Unmet planned C082 capability, not a reproduced regression. No unsupported transition was implemented."
+  },
+  "runtime_or_input_experiment": false,
+  "production_files_changed": [],
+  "permanent_tests_changed": [],
+  "c082_acceptance_changed": false,
+  "new_requirement_or_test_floor": false,
+  "review_boundary": {
+    "cycle_id": "RE-C082",
+    "cycle_revision": 2,
+    "counted_iterations": 7,
+    "cycle_hard_max": 10,
+    "starts_since_last_review": 2,
+    "interval_N": 3,
+    "next_iteration": 1370,
+    "review_due_after_iteration": 1370,
+    "must_dispatch_re_strategist_before_next_RE_start": false,
+    "required_assessment": [
+      "Evidence completeness against the unchanged C082 acceptance.",
+      "Verification proportionality to the gameplay task.",
+      "Repeated fragmentation into one-assertion, observer-variant, or test-floor starts, including C081 history and C082 iterations1363-1369.",
+      "Gameplay value of the next direction; prioritize connected gameplay blockers and select terminal polish only with a concrete gameplay dependency."
+    ],
+    "accounting_and_acceptance_preservation": "Keep RE-C082 r2, all seven counted starts and the original acceptance; do not reset, split checks into starts, or add criteria without reviewed plan revision."
+  },
+  "iteration_report": "runs/iteration1369-c082-action-source/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1369,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}

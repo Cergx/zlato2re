@@ -1,0 +1,175 @@
+{
+  "iteration": 1716,
+  "cycle_id": "RE-C159",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 1716
+  },
+  "title": "read-only earned/restored Hero inventory and selected-item inspection",
+  "recorded_utc": "2026-11-06T14:43:16Z",
+  "status": "COMPLETED_IMPLEMENTATION",
+  "outcome": "completed",
+  "implementation": {
+    "commands": [
+      "inventory",
+      "item <kind> <reference>"
+    ],
+    "owner_source": "live calculated Hero owner only; no configured-save fallback",
+    "text_provenance": "packaged sdb\\items\\lit_names.sdb and descriptions.sdb; PORT_ONLY, not native-confirmed",
+    "selection": "exactly one owned kind/reference row; malformed/unowned/ambiguous/detail-source faults refuse",
+    "read_only": "commands resolve before printing and do not select replies/open/dismiss/save/mutate"
+  },
+  "actual_cli": {
+    "no_owner": {
+      "name": "no-owner",
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "pid": null,
+      "exit": 0,
+      "stdout_sha256": "718ba44cd633a56c2671a0f10cf22eca25b9e9127ce552877e9a7138ee2ff3f9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2230,
+      "stderr_bytes": 0,
+      "stdout": "Admission: PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\r\nargv=['C:\\\\re\\\\zlato2re\\\\replay\\\\placed_terminal.py', '--level', 'l10_1', '--x', '210', '--y', '125'] pid=16760 level=l10_1 target=[210, 125] seed=12345\r\nCommands: a reply key shown on the page, open, dismiss, inspect, inventory, item <kind> <reference>, save, load <path>, help, quit. EOF closes the session.\r\ninventory/item are read-only and show the live calculated Hero owner, never configured save counts.\r\nsave writes only at a closed boundary; quit/EOF never autosave.\r\nDismiss closes the open page; open re-evaluates the target from the packaged source.\r\nPage 7807 (L10.P540_Turbernian_Commander)\r\nПодойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?\r\n1. Что, вот так прямо сразу? Я даже не знаю...\r\n2. Всегда мечтал стать солдатом! Возьмите меня в армию!\r\n3. Ненавижу военщину...\r\nReplies: 7628, 7629, 7630\r\nreply> Inventory unavailable: no earned or restored Hero owner exists; configured save counts are not owned records.\r\nreply> Item unavailable: no earned or restored Hero owner exists.\r\nreply> {\"identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": \"L10.P540_Turbernian_Commander\", \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": false, \"page\": 7807, \"replies\": [7628, 7629, 7630], \"committed_overrides\": {}, \"quest_requests\": [], \"current_owner\": null, \"last_reply\": null, \"published\": {\"phrase_key\": 7807, \"reply_keys\": [7628, 7629, 7630]}, \"closed_kind\": null, \"delivery\": {\"generation\": 1, \"active\": true}, \"retired_header\": null}\r\nreply> Session closed.\r\n"
+    },
+    "grant": {
+      "name": "grant",
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\owner-checkpoint.json"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "pid": null,
+      "exit": 0,
+      "stdout_sha256": "bba7e0b36d94e4ad7a1df3bbe27b4cbf82acd1d79ca103223ab7a95e905d1cd4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 10083,
+      "stderr_bytes": 0,
+      "stdout": "Admission: PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\r\nargv=['C:\\\\re\\\\zlato2re\\\\replay\\\\placed_terminal.py', '--level', 'l10_1', '--x', '210', '--y', '125', '--checkpoint-path', 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1716-c159-inventory\\\\owner-checkpoint.json'] pid=21064 level=l10_1 target=[210, 125] seed=12345\r\nCommands: a reply key shown on the page, open, dismiss, inspect, inventory, item <kind> <reference>, save, load <path>, help, quit. EOF closes the session.\r\ninventory/item are read-only and show the live calculated Hero owner, never configured save counts.\r\nsave writes only at a closed boundary; quit/EOF never autosave.\r\nDismiss closes the open page; open re-evaluates the target from the packaged source.\r\nPage 7807 (L10.P540_Turbernian_Commander)\r\nПодойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?\r\n1. Что, вот так прямо сразу? Я даже не знаю...\r\n2. Всегда мечтал стать солдатом! Возьмите меня в армию!\r\n3. Ненавижу военщину...\r\nReplies: 7628, 7629, 7630\r\nreply> Page 8390 (L10.P540_Turbernian_Commander)\r\nВот и отлично. Считай, что ты принят! Так... получи свое оружие... Теперь вот что... Готов ли ты принять присягу на верность Турберну, свято защищать его поля, леса и реки, его детей и женщин... Так, что там дальше-то... Ну, короче, готов или не готов?\r\n1. Конечно, готов!\r\n2. Э-э-э... Я не уверен...\r\nReplies: 7634, 7635\r\nreply> {\"identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": \"L10.P540_Turbernian_Commander\", \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": false, \"page\": 8390, \"replies\": [7634, 7635], \"committed_overrides\": {}, \"quest_requests\": [], \"current_owner\": {\"person_name\": \"Hero\", \"provenance\": \"calculated fresh Hero owner from scripts\\\\inventory\\\\hero_items.inv; PORT_ONLY seed=12345\", \"world_level\": 0, \"rng_state_after_fill\": 1255958651, \"items\": [{\"kind_u32\": 18, \"item_reference\": 812, \"technical_name\": \"MON_1_0_1\", \"amount\": 1000, \"raw_flags\": 3221225472, \"stack_limit\": 100000000}, {\"kind_u32\": 0, \"item_reference\": 532, \"technical_name\": \"SWR_1_02_1\", \"amount\": 1, \"raw_flags\": 132, \"stack_limit\": 1}]}, \"last_reply\": 7629, \"published\": {\"phrase_key\": 8390, \"reply_keys\": [7634, 7635]}, \"closed_kind\": null, \"delivery\": {\"generation\": 2, \"active\": true}, \"retired_header\": null}\r\nreply> Inventory: Hero (calculated owner; PORT_ONLY):\r\n  kind=18 reference=812 amount=1000 raw_flags=3221225472 stack_limit=100000000 technical=MON_1_0_1 packaged_name=Деньги\r\n  kind=0 reference=532 amount=1 raw_flags=132 stack_limit=1 technical=SWR_1_02_1 packaged_name=Качественный стальной меч\r\nreply> Item: kind=18 reference=812 amount=1000 raw_flags=3221225472 stack_limit=100000000\r\n  technical_name: MON_1_0_1\r\n  packaged_name: Деньги (provenance: sdb\\items\\lit_names.sdb; PORT_ONLY, not native-confirmed)\r\n  packaged_description: Это монеты, принятые для хождения по всему миру. Являются общепринятой единицей обмена. Хорошо, когда их много… (provenance: sdb\\items\\descriptions.sdb; PORT_ONLY, not native-confirmed)\r\nreply> Item: kind=0 reference=532 amount=1 raw_flags=132 stack_limit=1\r\n  technical_name: SWR_1_02_1\r\n  packaged_name: Качественный стальной меч (provenance: sdb\\items\\lit_names.sdb; PORT_ONLY, not native-confirmed)\r\n  packaged_description: Хороший стальной меч. Это довольно дешевое, но честное и надежное оружие. Великие победы делаются именно такими мечами. (provenance: sdb\\items\\descriptions.sdb; PORT_ONLY, not native-confirmed)\r\nreply> Refused: item kind=0 reference=999 is not owned by the current Hero; state unchanged.\r\nreply> Refused: use item <kind> <reference>; state unchanged.\r\nreply> Refused: item kind and reference must be unsigned integers; state unchanged.\r\nreply> {\"identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": \"L10.P540_Turbernian_Commander\", \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": false, \"page\": 8390, \"replies\": [7634, 7635], \"committed_overrides\": {}, \"quest_requests\": [], \"current_owner\": {\"person_name\": \"Hero\", \"provenance\": \"calculated fresh Hero owner from scripts\\\\inventory\\\\hero_items.inv; PORT_ONLY seed=12345\", \"world_level\": 0, \"rng_state_after_fill\": 1255958651, \"items\": [{\"kind_u32\": 18, \"item_reference\": 812, \"technical_name\": \"MON_1_0_1\", \"amount\": 1000, \"raw_flags\": 3221225472, \"stack_limit\": 100000000}, {\"kind_u32\": 0, \"item_reference\": 532, \"technical_name\": \"SWR_1_02_1\", \"amount\": 1, \"raw_flags\": 132, \"stack_limit\": 1}]}, \"last_reply\": 7629, \"published\": {\"phrase_key\": 8390, \"reply_keys\": [7634, 7635]}, \"closed_kind\": null, \"delivery\": {\"generation\": 2, \"active\": true}, \"retired_header\": null}\r\nreply> Dismissed; the page is closed.\r\nsession> Page 7807 (L10.P540_Turbernian_Commander)\r\nПодойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?\r\n1. Что, вот так прямо сразу? Я даже не знаю...\r\n2. Всегда мечтал стать солдатом! Возьмите меня в армию!\r\n3. Ненавижу военщину...\r\nReplies: 7628, 7629, 7630\r\nreply> {\"identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": \"L10.P540_Turbernian_Commander\", \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": false, \"page\": 7807, \"replies\": [7628, 7629, 7630], \"committed_overrides\": {}, \"quest_requests\": [], \"current_owner\": {\"person_name\": \"Hero\", \"provenance\": \"calculated fresh Hero owner from scripts\\\\inventory\\\\hero_items.inv; PORT_ONLY seed=12345\", \"world_level\": 0, \"rng_state_after_fill\": 1255958651, \"items\": [{\"kind_u32\": 18, \"item_reference\": 812, \"technical_name\": \"MON_1_0_1\", \"amount\": 1000, \"raw_flags\": 3221225472, \"stack_limit\": 100000000}, {\"kind_u32\": 0, \"item_reference\": 532, \"technical_name\": \"SWR_1_02_1\", \"amount\": 1, \"raw_flags\": 132, \"stack_limit\": 1}]}, \"last_reply\": 7629, \"published\": {\"phrase_key\": 7807, \"reply_keys\": [7628, 7629, 7630]}, \"closed_kind\": null, \"delivery\": {\"generation\": 4, \"active\": true}, \"retired_header\": \"030000000000000000000000\"}\r\nreply> Inventory: Hero (calculated owner; PORT_ONLY):\r\n  kind=18 reference=812 amount=1000 raw_flags=3221225472 stack_limit=100000000 technical=MON_1_0_1 packaged_name=Деньги\r\n  kind=0 reference=532 amount=1 raw_flags=132 stack_limit=1 technical=SWR_1_02_1 packaged_name=Качественный стальной меч\r\nreply> Item: kind=0 reference=532 amount=1 raw_flags=132 stack_limit=1\r\n  technical_name: SWR_1_02_1\r\n  packaged_name: Качественный стальной меч (provenance: sdb\\items\\lit_names.sdb; PORT_ONLY, not native-confirmed)\r\n  packaged_description: Хороший стальной меч. Это довольно дешевое, но честное и надежное оружие. Великие победы делаются именно такими мечами. (provenance: sdb\\items\\descriptions.sdb; PORT_ONLY, not native-confirmed)\r\nreply> {\"identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": \"L10.P540_Turbernian_Commander\", \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": false, \"page\": 7807, \"replies\": [7628, 7629, 7630], \"committed_overrides\": {}, \"quest_requests\": [], \"current_owner\": {\"person_name\": \"Hero\", \"provenance\": \"calculated fresh Hero owner from scripts\\\\inventory\\\\hero_items.inv; PORT_ONLY seed=12345\", \"world_level\": 0, \"rng_state_after_fill\": 1255958651, \"items\": [{\"kind_u32\": 18, \"item_reference\": 812, \"technical_name\": \"MON_1_0_1\", \"amount\": 1000, \"raw_flags\": 3221225472, \"stack_limit\": 100000000}, {\"kind_u32\": 0, \"item_reference\": 532, \"technical_name\": \"SWR_1_02_1\", \"amount\": 1, \"raw_flags\": 132, \"stack_limit\": 1}]}, \"last_reply\": 7629, \"published\": {\"phrase_key\": 7807, \"reply_keys\": [7628, 7629, 7630]}, \"closed_kind\": null, \"delivery\": {\"generation\": 4, \"active\": true}, \"retired_header\": \"030000000000000000000000\"}\r\nreply> Dismissed; the page is closed.\r\nsession> Saved 1583 bytes to C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\owner-checkpoint.json (committed: none).\r\nsession> Session closed.\r\n"
+    },
+    "resume": {
+      "name": "resume",
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125",
+        "--resume-checkpoint",
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\owner-checkpoint.json"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "pid": null,
+      "exit": 0,
+      "stdout_sha256": "82ba7776176ed0ed4042a3db713ff44023d081ecd0578fa7b58a1e44386becf8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3482,
+      "stderr_bytes": 0,
+      "stdout": "Admission: PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\r\nargv=['C:\\\\re\\\\zlato2re\\\\replay\\\\placed_terminal.py', '--level', 'l10_1', '--x', '210', '--y', '125', '--resume-checkpoint', 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1716-c159-inventory\\\\owner-checkpoint.json'] pid=16596 level=l10_1 target=[210, 125] seed=12345\r\nCommands: a reply key shown on the page, open, dismiss, inspect, inventory, item <kind> <reference>, save, load <path>, help, quit. EOF closes the session.\r\ninventory/item are read-only and show the live calculated Hero owner, never configured save counts.\r\nsave writes only at a closed boundary; quit/EOF never autosave.\r\nDismiss closes the open page; open re-evaluates the target from the packaged source.\r\nPage 7807 (L10.P540_Turbernian_Commander)\r\nПодойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?\r\n1. Что, вот так прямо сразу? Я даже не знаю...\r\n2. Всегда мечтал стать солдатом! Возьмите меня в армию!\r\n3. Ненавижу военщину...\r\nReplies: 7628, 7629, 7630\r\nreply> Inventory: Hero (calculated owner; PORT_ONLY):\r\n  kind=18 reference=812 amount=1000 raw_flags=3221225472 stack_limit=100000000 technical=MON_1_0_1 packaged_name=Деньги\r\n  kind=0 reference=532 amount=1 raw_flags=132 stack_limit=1 technical=SWR_1_02_1 packaged_name=Качественный стальной меч\r\nreply> Item: kind=0 reference=532 amount=1 raw_flags=132 stack_limit=1\r\n  technical_name: SWR_1_02_1\r\n  packaged_name: Качественный стальной меч (provenance: sdb\\items\\lit_names.sdb; PORT_ONLY, not native-confirmed)\r\n  packaged_description: Хороший стальной меч. Это довольно дешевое, но честное и надежное оружие. Великие победы делаются именно такими мечами. (provenance: sdb\\items\\descriptions.sdb; PORT_ONLY, not native-confirmed)\r\nreply> {\"identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": \"L10.P540_Turbernian_Commander\", \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": true, \"page\": 7807, \"replies\": [7628, 7629, 7630], \"committed_overrides\": {}, \"quest_requests\": [], \"current_owner\": {\"person_name\": \"Hero\", \"provenance\": \"calculated fresh Hero owner from scripts\\\\inventory\\\\hero_items.inv; PORT_ONLY seed=12345\", \"world_level\": 0, \"rng_state_after_fill\": 1255958651, \"items\": [{\"kind_u32\": 18, \"item_reference\": 812, \"technical_name\": \"MON_1_0_1\", \"amount\": 1000, \"raw_flags\": 3221225472, \"stack_limit\": 100000000}, {\"kind_u32\": 0, \"item_reference\": 532, \"technical_name\": \"SWR_1_02_1\", \"amount\": 1, \"raw_flags\": 132, \"stack_limit\": 1}]}, \"last_reply\": null, \"published\": {\"phrase_key\": 7807, \"reply_keys\": [7628, 7629, 7630]}, \"closed_kind\": null, \"delivery\": {\"generation\": 1, \"active\": true}, \"retired_header\": null}\r\nreply> Session closed.\r\n"
+    },
+    "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\owner-checkpoint.json",
+    "checkpoint_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_bytes": 1583,
+    "product_hashes": {
+      "replay\\placed_terminal.py": "f6c8a47ad93e6048655552921864926c4bdaedf62f0086e2196846aaa84c3357",
+      "replay\\README.md": "bd638f8e10571a2e1bbe52fb194d36b1601dfeb9dc75232eba8972c6f119eca1",
+      "tests\\test_placed_terminal.py": "c3b414321213ec40504edcb2c52dbd6f65824c19b66ce2bb1fc22f18261dab3d",
+      "tests\\run_all.py": "69e9d24f3cce7a33f9468e48d9e8c37fc208a95b3418db316ffc3004f4d6c0e5",
+      "runs\\iteration1716-c159-inventory\\run_acceptance.py": "efd20f8c480ca46ccfd728895666b849d6dd8ba21ef55543b630711d6091d381"
+    },
+    "streams": {
+      "no-owner": [
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\no-owner-stdout.txt",
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\no-owner-stderr.txt",
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\no-owner-stdin.txt"
+      ],
+      "grant": [
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\grant-stdout.txt",
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\grant-stderr.txt",
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\grant-stdin.txt"
+      ],
+      "resume": [
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\resume-stdout.txt",
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\resume-stderr.txt",
+        "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\resume-stdin.txt"
+      ]
+    },
+    "checks": {
+      "no_owner_unavailable": true,
+      "grant_owner_1000": true,
+      "grant_item_1": true,
+      "grant_money_text": true,
+      "grant_sword_text": true,
+      "grant_sword_desc": true,
+      "grant_unowned_refused": true,
+      "grant_malformed_refused": true,
+      "grant_last_reply_7629": true,
+      "checkpoint_exists": true,
+      "resume_owner_1000": true,
+      "resume_item_1": true,
+      "resume_no_last_reply": true,
+      "resume_has_owner": true,
+      "all_exit_zero": true
+    }
+  },
+  "catalog_fault": {
+    "exit": 0,
+    "fault_path": "C:\\re\\zlato2re\\runs\\iteration1716-c159-inventory\\sdb-fault.pak",
+    "original_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "fault_final_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "restored": true,
+    "checkpoint_before_fault_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_preserved": true,
+    "first_inventory_refused": true,
+    "first_detail_refused": true,
+    "second_inventory_ok": true,
+    "second_detail_ok": true,
+    "owner_1000": true,
+    "owner_1": true,
+    "stdout_sha256": "25626070f8c0301c082505e567933e9278b179c54f568c03ddff274313ad4c92"
+  },
+  "hashes": {
+    "replay/placed_terminal.py": "f6c8a47ad93e6048655552921864926c4bdaedf62f0086e2196846aaa84c3357",
+    "replay/README.md": "bd638f8e10571a2e1bbe52fb194d36b1601dfeb9dc75232eba8972c6f119eca1",
+    "tests/test_placed_terminal.py": "c3b414321213ec40504edcb2c52dbd6f65824c19b66ce2bb1fc22f18261dab3d",
+    "tests/run_all.py": "69e9d24f3cce7a33f9468e48d9e8c37fc208a95b3418db316ffc3004f4d6c0e5"
+  },
+  "tests": {
+    "focused": "37 placed-terminal OK",
+    "full_suite": "920 tests OK, 8 skips",
+    "floor": 37
+  },
+  "limits": [
+    "PORT_ONLY calculated owner/inventory; no native inventory layout, name, category, slot, equipment or item action",
+    "no native item admission/use/save/RNG",
+    "C157/C158 deferred acceptance unchanged",
+    "whole project incomplete"
+  ]
+}

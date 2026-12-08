@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "iteration": 1233,
+  "cycle": "RE-C057 r2/G6",
+  "title": "Admitted Kotar page with both-scale navigation before and after pan/reflow",
+  "started_utc": "2026-10-25T19:53:02.026413+00:00",
+  "outcome": "completed",
+  "status": "BOTH_SCALE_ADMITTED_ROUTE_PASS; C057_ACCEPTANCE_REMAINS_SUBJECT_TO_INDEPENDENT_REVIEW",
+  "attempts": [
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt1/scale1/",
+      "result": "FAIL",
+      "cause": "Observer callback raised UnboundLocalError for after_kotar_start; route did not reach visible Quit. Foreground restoration identity failed because the baseline was sampled after the Tk window was foreground.",
+      "input_pins_unchanged": true,
+      "cleanup": "Mainloop returned, root destroyed, cursor restored, audio cleanup passed; foreground identity did not match."
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt2/scale1/",
+      "result": "FAIL",
+      "cause": "Observer incorrectly asserted that the detail viewport was non-scrollable when the scrollbar was already at the bottom; route stopped before visible Quit.",
+      "input_pins_unchanged": true,
+      "cleanup": "Mainloop returned, root destroyed, cursor and foreground restored, audio cleanup passed."
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt3/scale1/",
+      "result": "FAIL",
+      "cause": "Strict whole-widget visibility guard rejected the owner-summary label at the post-reflow viewport edge; route stopped before visible Quit.",
+      "input_pins_unchanged": true,
+      "cleanup": "Mainloop returned, root destroyed, cursor and foreground restored, audio cleanup passed."
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt4/scale1/",
+      "result": "FAIL",
+      "cause": "Strict whole-widget visibility guard again rejected a small post-reflow bottom clip on the owner-summary label; route stopped before visible Quit.",
+      "input_pins_unchanged": true,
+      "cleanup": "Mainloop returned, root destroyed, cursor and foreground restored, audio cleanup passed."
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt5/scale1/",
+      "result": "PASS",
+      "summary": "The corrected observer recorded bounded owner-summary label clipping while requiring the relevant summary, owner row and supported detail to be visible/readable, then completed the full route and teardown."
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt5/scale2/",
+      "result": "FAIL",
+      "cause": "The initial shrink left only 102 px for dialogue content requiring 254 px; reflow acceptance failed before the route completed.",
+      "input_pins_unchanged": true,
+      "cleanup": "Mainloop returned, root destroyed, cursor and foreground restored, audio cleanup passed."
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt6/scale2/",
+      "result": "FAIL",
+      "cause": "The attempted resize left 136 px for dialogue content requiring 182 px; the geometry estimate used a changing widget height.",
+      "input_pins_unchanged": true,
+      "cleanup": "Mainloop returned, root destroyed, cursor and foreground restored, audio cleanup passed."
+    },
+    {
+      "path": "runs/iteration1233-c057-admitted-navigation/attempt7/scale2/",
+      "result": "PASS",
+      "summary": "After expanding the disposed viewer's remembered normal HWND geometry to a safe monitor height, the actual resize/refit/restoration and full navigation route passed."
+    }
+  ],
+  "checks": {
+    "actual_tk_consumer": {
+      "status": "PASS",
+      "mode": "Actual saved-mainloop Tk viewer; calculated Kotar admission and inventory inspection are PORT_ONLY",
+      "scene": "l1_3",
+      "initial_dialogue": {
+        "admission": "initial",
+        "page_kind": "calculated",
+        "speaker": "Верховный Жрец Котар",
+        "index": 0,
+        "lines": [
+          "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+          "Я слушаю."
+        ],
+        "delivery": "active generation 1",
+        "reply_selected": false
+      },
+      "scale1": {
+        "manifest": "runs/iteration1233-c057-admitted-navigation/attempt5/scale1/run.json",
+        "full_client_screenshots": {
+          "admitted_page": "runs/iteration1233-c057-admitted-navigation/attempt5/scale1/admitted-kotar-initial-page.png",
+          "before_pan_detail": "runs/iteration1233-c057-admitted-navigation/attempt5/scale1/before-pan-record-detail-readable.png",
+          "after_reflow_detail": "runs/iteration1233-c057-admitted-navigation/attempt5/scale1/after-reflow-cycle2-reopened-record-detail-readable.png",
+          "resized_hwnd": "runs/iteration1233-c057-admitted-navigation/attempt5/scale1/after-native-hwnd-resize.png"
+        },
+        "fitted_display": [
+          990,
+          743
+        ],
+        "navigation": {
+          "scene_wheel_unchanged": true,
+          "details_wheel_used_over_owner_summary_row_and_detail": true,
+          "details_scrollbar_trough": {
+            "before_pan_before": [
+              0.8235294117647058,
+              1.0
+            ],
+            "before_pan_after": [
+              0.6647058823529411,
+              0.8411764705882353
+            ],
+            "after_reflow_before": [
+              0.8410596026490066,
+              1.0
+            ],
+            "after_reflow_after": [
+              0.6980132450331126,
+              0.856953642384106
+            ]
+          },
+          "close_reopen_cycles": [
+            "before pan",
+            "after pan and reflow"
+          ],
+          "owner_row": "Деньги — kind=0x00000012 reference=812 amount=1000",
+          "detail": "PORT_ONLY current-owner record; item-use/equip semantics unsupported",
+          "visible_close_and_quit": true
+        },
+        "same_page_pan": {
+          "before": [
+            418,
+            313
+          ],
+          "after": [
+            434,
+            313
+          ]
+        },
+        "actual_hwnd_resize": {
+          "api": "USER32.SetWindowPos on actual Tk HWND",
+          "shrunk_client": [
+            1280,
+            889
+          ],
+          "observed_fit_after_shrink": [
+            810,
+            608
+          ],
+          "maximized_fit_restored": [
+            990,
+            743
+          ],
+          "reflow_and_restoration_passed": true
+        },
+        "access_invariants": {
+          "matching_snapshots": 9,
+          "all_match_initial": true,
+          "owner_money": 1000,
+          "owner_item": {
+            "kind": 18,
+            "reference": 812,
+            "amount": 1000
+          },
+          "script_state": [
+            "Kotar_povtor=0.0",
+            "L1_Svetlograd_n1_GetWeapon=0.0",
+            "L23_IvlisHome_HelpIvlis=0.0"
+          ],
+          "quests": "QuestRegistrations(roots=(), pending=())",
+          "diary": "DiaryRegistrations(roots=())",
+          "initial_page_and_delivery_preserved": true
+        },
+        "pins": {
+          "before": "runs/iteration1233-c057-admitted-navigation/attempt5/scale1/inputs-before.json",
+          "after": "runs/iteration1233-c057-admitted-navigation/attempt5/scale1/inputs-after.json",
+          "archives": 16,
+          "source_files": 75,
+          "includes_observer_sha256": "ce86a0a67048a90f5caa0fda4e53018af95af2b53e8757b0cc5c9965eca5bddc",
+          "unchanged": true
+        },
+        "teardown": {
+          "mainloop_returned": true,
+          "root_destroyed": true,
+          "foreground_identity_restored": true,
+          "cursor_restored": true,
+          "errors": [],
+          "audio_worker_returncode": 0,
+          "audio_cleanup_passed": true,
+          "new_audio_run_directories": []
+        },
+        "owner_summary_widget_visibility_limit": {
+          "max_bottom_clip_px": 18,
+          "visible_fraction_minimum": 0.855856,
+          "relevant_money_record_reference_summary_row_and_detail_readable": true,
+          "entire_explanatory_status_widget_not_claimed_fully_visible": true
+        }
+      },
+      "scale2": {
+        "manifest": "runs/iteration1233-c057-admitted-navigation/attempt7/scale2/run.json",
+        "full_client_screenshots": {
+          "admitted_page": "runs/iteration1233-c057-admitted-navigation/attempt7/scale2/admitted-kotar-initial-page.png",
+          "before_pan_detail": "runs/iteration1233-c057-admitted-navigation/attempt7/scale2/before-pan-record-detail-readable.png",
+          "after_reflow_detail": "runs/iteration1233-c057-admitted-navigation/attempt7/scale2/after-reflow-cycle2-reopened-record-detail-readable.png",
+          "resized_hwnd": "runs/iteration1233-c057-admitted-navigation/attempt7/scale2/after-native-hwnd-resize.png"
+        },
+        "fitted_display": [
+          495,
+          371
+        ],
+        "navigation": {
+          "scene_wheel_unchanged": true,
+          "details_wheel_used_over_owner_summary_row_and_detail": true,
+          "details_scrollbar_trough": {
+            "before_pan_before": [
+              0.27647058823529413,
+              1.0
+            ],
+            "before_pan_after": [
+              0.0,
+              0.7235294117647059
+            ],
+            "after_reflow_before": [
+              0.3483443708609272,
+              1.0
+            ],
+            "after_reflow_after": [
+              0.0,
+              0.6516556291390728
+            ]
+          },
+          "close_reopen_cycles": [
+            "before pan",
+            "after pan and reflow"
+          ],
+          "owner_row": "Деньги — kind=0x00000012 reference=812 amount=1000",
+          "detail": "PORT_ONLY current-owner record; item-use/equip semantics unsupported",
+          "visible_close_and_quit": true
+        },
+        "same_page_pan": {
+          "before": [
+            209,
+            157
+          ],
+          "after": [
+            225,
+            157
+          ]
+        },
+        "actual_hwnd_resize": {
+          "api": "USER32.SetWindowPos on actual Tk HWND",
+          "transient_safe_normal_rect": [
+            104,
+            104,
+            1400,
+            1000
+          ],
+          "shrunk_rect": [
+            104,
+            104,
+            1400,
+            960
+          ],
+          "observed_fit_after_shrink": [
+            357,
+            268
+          ],
+          "maximized_fit_restored": [
+            495,
+            371
+          ],
+          "reflow_and_restoration_passed": true
+        },
+        "access_invariants": {
+          "matching_snapshots": 9,
+          "all_match_initial": true,
+          "owner_money": 1000,
+          "owner_item": {
+            "kind": 18,
+            "reference": 812,
+            "amount": 1000
+          },
+          "script_state": [
+            "Kotar_povtor=0.0",
+            "L1_Svetlograd_n1_GetWeapon=0.0",
+            "L23_IvlisHome_HelpIvlis=0.0"
+          ],
+          "quests": "QuestRegistrations(roots=(), pending=())",
+          "diary": "DiaryRegistrations(roots=())",
+          "initial_page_and_delivery_preserved": true
+        },
+        "pins": {
+          "before": "runs/iteration1233-c057-admitted-navigation/attempt7/scale2/inputs-before.json",
+          "after": "runs/iteration1233-c057-admitted-navigation/attempt7/scale2/inputs-after.json",
+          "archives": 16,
+          "source_files": 75,
+          "includes_observer_sha256": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7",
+          "unchanged": true
+        },
+        "teardown": {
+          "mainloop_returned": true,
+          "root_destroyed": true,
+          "foreground_identity_restored": true,
+          "cursor_restored": true,
+          "errors": [],
+          "audio_worker_returncode": 0,
+          "audio_cleanup_passed": true,
+          "new_audio_run_directories": []
+        },
+        "owner_summary_widget_visibility_limit": {
+          "max_bottom_clip_px": 1,
+          "visible_fraction_minimum": 0.992063,
+          "relevant_money_record_reference_summary_row_and_detail_readable": true,
+          "entire_explanatory_status_widget_not_claimed_fully_visible": true
+        }
+      }
+    }
+  },
+  "runtime": {
+    "run_directory": "runs/iteration1233-c057-admitted-navigation/",
+    "observer": "runs/iteration1233-c057-admitted-navigation/observe_viewer.py",
+    "native_game_or_dxwnd": false,
+    "production_source_changed": false,
+    "tests_run": false,
+    "viewer_only": true
+  },
+  "limitations": [
+    "All admission, owner and item-detail semantics are PORT_ONLY; native actor identity and native item-use/equip semantics remain unknown.",
+    "The explanatory owner-status widget was not fully visible as a whole at every snapshot (scale1 bottom clipping up to18px; scale2 up to1px); the relevant owner money/record/reference values, owner row and supported record detail were separately readable in whole-client frames.",
+    "C057 cycle acceptance is not declared here and remains subject to the required independent review."
+  ]
+}

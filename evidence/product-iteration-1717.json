@@ -1,0 +1,151 @@
+{
+  "iteration": 1717,
+  "cycle_id": "RE-C159",
+  "revision": 2,
+  "state_integrity": {
+    "recorded_at_iteration": 1717
+  },
+  "title": "pipe-driven catalog fault and finite source/text joins",
+  "recorded_utc": "2026-11-06T15:22:07Z",
+  "status": "COMPLETED_IMPLEMENTATION",
+  "outcome": "completed",
+  "final_verification": {
+    "checks": {
+      "product_hashes_unchanged": true,
+      "checkpoint_consistent": true,
+      "source_restored": true,
+      "member_812_name": true,
+      "member_532_name": true,
+      "member_812_desc": true,
+      "member_532_desc": true,
+      "resume_532_name": true,
+      "resume_532_desc": true,
+      "tech_812": true,
+      "tech_532": true,
+      "text_hashes_present": true,
+      "pipe_child": true,
+      "pipe_all_checks": true,
+      "raw_fault_output": true,
+      "state_pairs_owner_same": true,
+      "checkpoint_preserved": true,
+      "member_hashes_present": true
+    },
+    "all": true,
+    "acceptance_sha256": "8f41630ddd6ecdda2acda60bf021ff26cf6639129f9a3b2056c9be37bdbf99f5",
+    "fault_sha256": "cff5b445846b64a2af277ba5c6915b8021afa343043b7389f03926302de6f030",
+    "text_join_sha256": "7596cea3dcf87d204b788bb84bdbd0a897d251c928e6e0cdeb24c67f7f52ac75",
+    "member_hashes": {
+      "sdb\\items\\lit_names.sdb": "878ce7a6d7f0fae723f768bfdb3f4a7b59f5c2e98a4df61e539d49c46dc9f9ed",
+      "sdb\\items\\descriptions.sdb": "3fbd092cf5b313d08dfcb21a06dfbac870c4474db875111ec10e1bc0ce32d8fd",
+      "sdb\\items\\tech_names.sdb": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796"
+    },
+    "text_hashes": {
+      "812": {
+        "packaged_name_utf8_sha256": "524a57917a80bffa1b8a020f76861118e67ee0ed9ef79075714d5fda0bca7138",
+        "packaged_description_utf8_sha256": "cd2b95f171f6b5d371acc84768b775dce8b748d65c6b19aa666f4ce9411840c1"
+      },
+      "532": {
+        "packaged_name_utf8_sha256": "b212f3199af66806e5d1d0c71608c088d903311190ea0e1285a50eeb616364f4",
+        "packaged_description_utf8_sha256": "f0c04cfb723abb747b7ea4e94f7313c2457dc2586647224a721e641b6104be58"
+      }
+    }
+  },
+  "pipe_fault": {
+    "command": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-m",
+      "replay.placed_terminal",
+      "--level",
+      "l10_1",
+      "--x",
+      "210",
+      "--y",
+      "125",
+      "--sdb-pak",
+      "C:\\re\\zlato2re\\runs\\iteration1717-c159-fault\\sdb-fault.pak",
+      "--checkpoint-path",
+      "C:\\re\\zlato2re\\runs\\iteration1717-c159-fault\\owner-checkpoint.json"
+    ],
+    "child_pid": 19184,
+    "exit": 0,
+    "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1717-c159-fault\\owner-checkpoint.json",
+    "checkpoint_before_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_after_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_preserved": true,
+    "fault_member": "sdb\\items\\lit_names.sdb",
+    "fault_offset": 492778,
+    "original_source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "source_restored": true,
+    "checks": {
+      "startup_page": true,
+      "grant_page": true,
+      "fault_inventory_named": true,
+      "fault_item_named": true,
+      "retry_inventory_ok": true,
+      "retry_item_ok": true,
+      "owner_same": true,
+      "before_owner_1000": true,
+      "before_owner_532": true,
+      "last_reply_7629": true,
+      "retry_closed_page_last_reply": true
+    }
+  },
+  "text_join": {
+    "members": {
+      "sdb\\items\\lit_names.sdb": {
+        "raw_sha256": "878ce7a6d7f0fae723f768bfdb3f4a7b59f5c2e98a4df61e539d49c46dc9f9ed",
+        "bytes": 58608,
+        "record_count": 1848
+      },
+      "sdb\\items\\descriptions.sdb": {
+        "raw_sha256": "3fbd092cf5b313d08dfcb21a06dfbac870c4474db875111ec10e1bc0ce32d8fd",
+        "bytes": 223664,
+        "record_count": 1848
+      },
+      "sdb\\items\\tech_names.sdb": {
+        "raw_sha256": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796",
+        "bytes": 39076,
+        "record_count": 1848
+      }
+    },
+    "records": {
+      "812": {
+        "uid": 812,
+        "technical_name": "MON_1_0_1",
+        "packaged_name": "Деньги",
+        "packaged_name_utf8_sha256": "524a57917a80bffa1b8a020f76861118e67ee0ed9ef79075714d5fda0bca7138",
+        "packaged_description": "Это монеты, принятые для хождения по всему миру. Являются общепринятой единицей обмена. Хорошо, когда их много…",
+        "packaged_description_utf8_sha256": "cd2b95f171f6b5d371acc84768b775dce8b748d65c6b19aa666f4ce9411840c1"
+      },
+      "532": {
+        "uid": 532,
+        "technical_name": "SWR_1_02_1",
+        "packaged_name": "Качественный стальной меч",
+        "packaged_name_utf8_sha256": "b212f3199af66806e5d1d0c71608c088d903311190ea0e1285a50eeb616364f4",
+        "packaged_description": "Хороший стальной меч. Это довольно дешевое, но честное и надежное оружие. Великие победы делаются именно такими мечами.",
+        "packaged_description_utf8_sha256": "f0c04cfb723abb747b7ea4e94f7313c2457dc2586647224a721e641b6104be58"
+      }
+    }
+  },
+  "hashes": {
+    "replay/placed_terminal.py": "05589df63d1e4fab5d840a66a0774d6a149027070aaa83b7f8a3fa6235aca575",
+    "replay/README.md": "bd638f8e10571a2e1bbe52fb194d36b1601dfeb9dc75232eba8972c6f119eca1",
+    "tests/test_placed_terminal.py": "c3b414321213ec40504edcb2c52dbd6f65824c19b66ce2bb1fc22f18261dab3d",
+    "tests/run_all.py": "69e9d24f3cce7a33f9468e48d9e8c37fc208a95b3418db316ffc3004f4d6c0e5",
+    "runs/iteration1716-c159-inventory/acceptance.json": "8f41630ddd6ecdda2acda60bf021ff26cf6639129f9a3b2056c9be37bdbf99f5",
+    "runs/iteration1717-c159-fault/pipe-fault-result.json": "cff5b445846b64a2af277ba5c6915b8021afa343043b7389f03926302de6f030",
+    "runs/iteration1717-c159-fault/text-join.json": "7596cea3dcf87d204b788bb84bdbd0a897d251c928e6e0cdeb24c67f7f52ac75"
+  },
+  "tests": {
+    "focused": "37 placed-terminal OK",
+    "full_suite": "920 tests OK, 8 skips",
+    "floor": 37
+  },
+  "limits": [
+    "PORT_ONLY calculated owner/inventory; no native inventory layout/name/category/slot/equipment/action or native save/RNG",
+    "sdb-pak CLI is an explicit local fault-injection path; no authoritative mutation",
+    "C157/C158 PARTIAL unchanged",
+    "whole project incomplete"
+  ]
+}

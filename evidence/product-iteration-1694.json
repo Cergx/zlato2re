@@ -1,0 +1,230 @@
+{
+  "iteration": 1694,
+  "cycle_id": "RE-C156",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 1694
+  },
+  "title": "calculated placed Hero owner survives explicit save and fresh-process resume",
+  "recorded_utc": "2026-11-06T09:35:40Z",
+  "acceptance": {
+    "writer_exit": 0,
+    "reader_exit": 0,
+    "writer_stderr_bytes": 0,
+    "reader_stderr_bytes": 0,
+    "checkpoint_unchanged": true,
+    "checkpoint_schema": 3,
+    "checkpoint_profile": "calculated-placed-hero-owner-closed-progress-v1",
+    "checkpoint_boundary": "closed",
+    "checkpoint_identity": {
+      "area_key": "RL_5",
+      "level": "l10_1",
+      "seed": 12345,
+      "target": [
+        210,
+        125
+      ]
+    },
+    "checkpoint_committed": {},
+    "owner_equal": true,
+    "reader_pages": [
+      7807,
+      7807
+    ],
+    "reader_resumed": [
+      true,
+      true
+    ],
+    "owner_rows_writer": [
+      [
+        18,
+        812,
+        1000,
+        3221225472,
+        100000000
+      ],
+      [
+        0,
+        532,
+        1,
+        132,
+        1
+      ]
+    ],
+    "owner_rows_reader": [
+      [
+        18,
+        812,
+        1000,
+        3221225472,
+        100000000
+      ],
+      [
+        0,
+        532,
+        1,
+        132,
+        1
+      ]
+    ],
+    "writer_stdout_sha256": "bae79836c4586dfa86aa7f2014ad90e29a29e287ee3004711e94b58da356307d",
+    "reader_stdout_sha256": "9af046dff12646ccd6f01790c520f2b4c637a27f65698f9e44e6a64937216239",
+    "checkpoint_sha256_before": "8d6f7d5d69e4e5c557475d914baa00a00a2ba948bbc532568df0f684bb591b23",
+    "checkpoint_sha256_after": "8d6f7d5d69e4e5c557475d914baa00a00a2ba948bbc532568df0f684bb591b23"
+  },
+  "writer_owner": {
+    "person_name": "Hero",
+    "provenance": "calculated fresh Hero owner from scripts\\inventory\\hero_items.inv; PORT_ONLY seed=12345",
+    "world_level": 0,
+    "rng_state_after_fill": 1255958651,
+    "items": [
+      {
+        "kind_u32": 18,
+        "item_reference": 812,
+        "technical_name": "MON_1_0_1",
+        "amount": 1000,
+        "raw_flags": 3221225472,
+        "stack_limit": 100000000
+      },
+      {
+        "kind_u32": 0,
+        "item_reference": 532,
+        "technical_name": "SWR_1_02_1",
+        "amount": 1,
+        "raw_flags": 132,
+        "stack_limit": 1
+      }
+    ]
+  },
+  "reader_owner": {
+    "person_name": "Hero",
+    "provenance": "calculated fresh Hero owner from scripts\\inventory\\hero_items.inv; PORT_ONLY seed=12345",
+    "world_level": 0,
+    "rng_state_after_fill": 1255958651,
+    "items": [
+      {
+        "kind_u32": 18,
+        "item_reference": 812,
+        "technical_name": "MON_1_0_1",
+        "amount": 1000,
+        "raw_flags": 3221225472,
+        "stack_limit": 100000000
+      },
+      {
+        "kind_u32": 0,
+        "item_reference": 532,
+        "technical_name": "SWR_1_02_1",
+        "amount": 1,
+        "raw_flags": 132,
+        "stack_limit": 1
+      }
+    ]
+  },
+  "same_process_load": {
+    "command": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-m",
+      "replay.placed_terminal",
+      "--level",
+      "l10_1",
+      "--x",
+      "210",
+      "--y",
+      "125"
+    ],
+    "stdin_sha256": "852fac4bb82a5a23fdfc95eb6c9caebdaaf457b0679a7ca0c0586abd6a4d157e",
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stdout_sha256": "a7e510c531e4cc0c11e43196967042aaf2f75ab77d2a8322bcdcf0082e4c05f2",
+    "checkpoint_sha256": "8d6f7d5d69e4e5c557475d914baa00a00a2ba948bbc532568df0f684bb591b23"
+  },
+  "same_process_inspections": [
+    [
+      true,
+      null,
+      {},
+      [
+        [
+          18,
+          812,
+          1000,
+          3221225472,
+          100000000
+        ],
+        [
+          0,
+          532,
+          1,
+          132,
+          1
+        ]
+      ]
+    ],
+    [
+      true,
+      7807,
+      {},
+      [
+        [
+          18,
+          812,
+          1000,
+          3221225472,
+          100000000
+        ],
+        [
+          0,
+          532,
+          1,
+          132,
+          1
+        ]
+      ]
+    ]
+  ],
+  "same_process_fault": {
+    "writer_fault": "injected owner writer failure",
+    "paired_before_after_fault": true,
+    "file_after_fault": "8d6f7d5d69e4e5c557475d914baa00a00a2ba948bbc532568df0f684bb591b23",
+    "file_unchanged_on_fault": true,
+    "retry_profile": "owner",
+    "paired_after_retry": true,
+    "file_after_retry": "8d6f7d5d69e4e5c557475d914baa00a00a2ba948bbc532568df0f684bb591b23",
+    "malformed_error": "PlacedCheckpointError: checkpoint is not complete UTF-8 JSON",
+    "malformed_preserved": true,
+    "restore_ok": true,
+    "loaded_equal": true
+  },
+  "tests": {
+    "focused": "28 placed-terminal tests OK; 24 placed-checkpoint tests OK",
+    "full_suite": "911 tests OK, 8 skips",
+    "floor": 28
+  },
+  "legacy_review": {
+    "map": "reviews/legacy-code-map-C156-r1.md",
+    "sha256": "c25b411a02e6ddf176da4850982052fd9902dc316d68673ce6d535f87832fb04",
+    "used": "initialized-empty-owner and candidate/copy-before-publication invariants only; no legacy version-9 schema import"
+  },
+  "product_hashes": {
+    "replay/placed_terminal.py": "17be2f3a224de482b78dcd398b981aa9b417f433a4c45b37e21376b98c3ff4f2",
+    "replay/placed_checkpoint.py": "6d81d13dd6ad404f81d129c2275b81fb0b9d42b5ce985e277601d44efa7dd4ce",
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "tests/test_placed_terminal.py": "c0452ee8e577aff2c136ec72d0e99d6d0602b52deb871e93b3075715fd5117b0",
+    "replay/README.md": "594ddb401f26b9a58c289f38c54c9d250ddc1caba052b819498a76246ffbb2d0"
+  },
+  "artifacts": {
+    "runs/iteration1694-c156-owner/writer-stdout.txt": "bae79836c4586dfa86aa7f2014ad90e29a29e287ee3004711e94b58da356307d",
+    "runs/iteration1694-c156-owner/reader-stdout.txt": "9af046dff12646ccd6f01790c520f2b4c637a27f65698f9e44e6a64937216239",
+    "runs/iteration1694-c156-owner/acceptance.json": "54681953e1a59084ba2619968bc8a152709abff41b573504c259af267f6c06ce",
+    "runs/iteration1694-c156-owner/owner-checkpoint.json": "8d6f7d5d69e4e5c557475d914baa00a00a2ba948bbc532568df0f684bb591b23",
+    "runs/iteration1694-c156-owner/same-process-load.json": "196c59cc1aef66cf5fb9348af6c87b9857803f02ba5b1ef9eb733a16f3484e61",
+    "runs/iteration1694-c156-owner/same-process-fault.json": "69b06475bd52ad8053b08e153a45b38a8bae73b9a44177df2467e38a5f6f0090"
+  },
+  "limits": [
+    "checkpoint profile is calculated PORT_ONLY, not original .sav/native save",
+    "no native l10_1 runtime/admission/RNG; mixed route synthetic",
+    "checkpoint stores only supported owner/committed/session identity; no active page/delivery/transient IDs",
+    "whole project incomplete"
+  ]
+}

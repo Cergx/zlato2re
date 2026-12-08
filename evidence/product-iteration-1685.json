@@ -1,0 +1,257 @@
+{
+  "iteration": 1685,
+  "cycle_id": "RE-C155",
+  "revision": 2,
+  "title": "C155 r2 repair: stdin fault, mixed-effect admission, item-bearing load refusal, finite input identities",
+  "recorded_utc": "2026-11-06T06:29:25Z",
+  "review_source": "reviews/review-RE-C155-r1.md",
+  "changes": [
+    "placed_terminal rejects mixed/non-Hero item commands and item+unsupported effect families before publication",
+    "ordinary run load catches PlacedTerminalRefused and continues with a named refusal",
+    "stdin-loop fault probe restores the exact publish callable before retrying the same 7629",
+    "finite consumed-input identity record"
+  ],
+  "fault_stdin": {
+    "code": 0,
+    "stdout": "Admission: PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\nargv=['runs/iteration1684-c155-owner/fault_stdin_probe.py'] pid=13300 level=l10_1 target=[210, 125] seed=12345\nCommands: a reply key shown on the page, open, dismiss, inspect, save, load <path>, help, quit. EOF closes the session.\nsave writes only at a closed boundary; quit/EOF never autosave.\nDismiss closes the open page; open re-evaluates the target from the packaged source.\nPage 7807 (L10.P540_Turbernian_Commander)\nПодойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?\n1. Что, вот так прямо сразу? Я даже не знаю...\n2. Всегда мечтал стать солдатом! Возьмите меня в армию!\n3. Ненавижу военщину...\nReplies: 7628, 7629, 7630\nreply> Refused: publication failed: injected stdin publication failure; state unchanged.\nreply> {\"identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": \"L10.P540_Turbernian_Commander\", \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": false, \"page\": 7807, \"replies\": [7628, 7629, 7630], \"committed_overrides\": {}, \"current_owner\": null, \"last_reply\": null, \"published\": {\"phrase_key\": 7807, \"reply_keys\": [7628, 7629, 7630]}, \"closed_kind\": null, \"delivery\": {\"generation\": 1, \"active\": true}, \"retired_header\": null}\nreply> Page 8390 (L10.P540_Turbernian_Commander)\nВот и отлично. Считай, что ты принят! Так... получи свое оружие... Теперь вот что... Готов ли ты принять присягу на верность Турберну, свято защищать его поля, леса и реки, его детей и женщин... Так, что там дальше-то... Ну, короче, готов или не готов?\n1. Конечно, готов!\n2. Э-э-э... Я не уверен...\nReplies: 7634, 7635\nreply> {\"identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": \"L10.P540_Turbernian_Commander\", \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l10_1\", \"target\": [210, 125], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": false, \"page\": 8390, \"replies\": [7634, 7635], \"committed_overrides\": {}, \"current_owner\": {\"person_name\": \"Hero\", \"provenance\": \"calculated fresh Hero owner from scripts\\\\inventory\\\\hero_items.inv; PORT_ONLY seed=12345\", \"world_level\": 0, \"rng_state_after_fill\": 1255958651, \"items\": [{\"kind_u32\": 18, \"item_reference\": 812, \"technical_name\": \"MON_1_0_1\", \"amount\": 1000, \"raw_flags\": 3221225472, \"stack_limit\": 100000000}, {\"kind_u32\": 0, \"item_reference\": 532, \"technical_name\": \"SWR_1_02_1\", \"amount\": 1, \"raw_flags\": 132, \"stack_limit\": 1}]}, \"last_reply\": 7629, \"published\": {\"phrase_key\": 8390, \"reply_keys\": [7634, 7635]}, \"closed_kind\": null, \"delivery\": {\"generation\": 2, \"active\": true}, \"retired_header\": null}\nreply> Session closed.\n",
+    "failure_snapshot": {
+      "page": {
+        "kind": "placed_dialogue",
+        "trade_panel_requested": false,
+        "tribe_relations": [],
+        "person_parameters_set": [],
+        "item_commands": [],
+        "party_commands": [],
+        "audio_commands": [],
+        "deferred_commands": [],
+        "state_writes": [],
+        "person_id": "L10.P540_Turbernian_Commander",
+        "display_name": "Полковник Гаут",
+        "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "phrase_key": 7807,
+        "reply_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "selectable_keys": [
+          7628,
+          7629,
+          7630
+        ],
+        "speaker": "Полковник Гаут",
+        "lines": [
+          "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+          "1. Что, вот так прямо сразу? Я даже не знаю...",
+          "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+          "3. Ненавижу военщину..."
+        ],
+        "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+      },
+      "owner": null,
+      "committed": {},
+      "published": [
+        7807,
+        [
+          7628,
+          7629,
+          7630
+        ]
+      ],
+      "delivery": [
+        1,
+        true
+      ],
+      "presentation": [
+        1,
+        {
+          "kind": "placed_dialogue",
+          "trade_panel_requested": false,
+          "tribe_relations": [],
+          "person_parameters_set": [],
+          "item_commands": [],
+          "party_commands": [],
+          "audio_commands": [],
+          "deferred_commands": [],
+          "state_writes": [],
+          "person_id": "L10.P540_Turbernian_Commander",
+          "display_name": "Полковник Гаут",
+          "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+          "phrase_key": 7807,
+          "reply_keys": [
+            7628,
+            7629,
+            7630
+          ],
+          "selectable_keys": [
+            7628,
+            7629,
+            7630
+          ],
+          "speaker": "Полковник Гаут",
+          "lines": [
+            "Подойди поближе, незнакомец. Меня зовут полковник Гаут. Как ты относишься к возможности послужить в армии?",
+            "1. Что, вот так прямо сразу? Я даже не знаю...",
+            "2. Всегда мечтал стать солдатом! Возьмите меня в армию!",
+            "3. Ненавижу военщину..."
+          ],
+          "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed."
+        }
+      ]
+    },
+    "retry_view": 8390,
+    "retry_owner_rows": [
+      [
+        18,
+        812,
+        1000
+      ],
+      [
+        0,
+        532,
+        1
+      ]
+    ],
+    "same_reply_inputs": 2,
+    "restored_callable": true
+  },
+  "load_refusal_test": "test_l10_1_item_bearing_load_refuses_and_session_continues",
+  "mixed_effect_test": "test_l10_1_mixed_or_non_hero_item_effects_refuse_before_publication",
+  "identities": {
+    "paks": {
+      "items.pak": {
+        "path": "C:\\re\\zlato2game\\Data\\items.pak",
+        "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+        "bytes": 4044708
+      },
+      "scripts.pak": {
+        "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+        "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "bytes": 3000694
+      },
+      "sdb.pak": {
+        "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+        "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "bytes": 542847
+      },
+      "levels.pak": {
+        "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+        "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+        "bytes": 402004345
+      }
+    },
+    "members": {
+      "items.pak::items\\data\\532.itm": {
+        "sha256": "f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25",
+        "bytes": 195
+      },
+      "scripts.pak::scripts\\inventory\\hero_items.inv": {
+        "sha256": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+        "bytes": 103
+      },
+      "scripts.pak::scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs": {
+        "sha256": "84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8",
+        "bytes": 20784
+      },
+      "sdb.pak::sdb\\items\\tech_names.sdb": {
+        "sha256": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796",
+        "bytes": 39076
+      }
+    },
+    "files": {
+      "replay/placed_terminal.py": {
+        "sha256": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+        "bytes": 31523
+      },
+      "replay/inventory.py": {
+        "sha256": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+        "bytes": 14304
+      },
+      "replay/placed_dialogue.py": {
+        "sha256": "4ca6f96fe085449fceca902a95687adcce9a27dcbbc87474f06faf06a79fd69f",
+        "bytes": 14483
+      },
+      "replay/dialogue_entry.py": {
+        "sha256": "d1f45355e20886d177e9dea647ec83f300128a31b08be88e93c4c67842d30aba",
+        "bytes": 33453
+      },
+      "tests/test_placed_terminal.py": {
+        "sha256": "7769ee1a13813eb2a1368a8b9ea55ade150902a254a85fbf9ae39db8963774c1",
+        "bytes": 19462
+      },
+      "runs/iteration1684-c155-owner/stdin.txt": {
+        "sha256": "0adcebbe1ef64759e6b42b1d41da98528752de5e3644d1da288cc9aaf3c2d8d4",
+        "bytes": 45
+      },
+      "runs/iteration1684-c155-owner/stdout.txt": {
+        "sha256": "5f09ff425eaed54037dfb780f1812306e4f52fcddc6ba3dd7f3ba9aa791fef6d",
+        "bytes": 4657
+      },
+      "runs/iteration1684-c155-owner/stderr.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "local/host.json": {
+        "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+        "bytes": 214
+      }
+    },
+    "identity": {
+      "level": "l10_1",
+      "target": [
+        210,
+        125
+      ],
+      "area_key": "RL_5",
+      "seed": 12345,
+      "world_level": 0
+    },
+    "note": "finite identities captured before/after the retained consumer run; no native claim"
+  },
+  "source_refusal": {
+    "missing_copy_path": "runs\\iteration1684-c155-owner\\items-missing-532-active.pak",
+    "missing_copy_sha256_before": "ab17b04a65da163c47d26cd96acc834522af49ec1b83928af06778ca55e8d1c3",
+    "failure": "item owner preparation refused: 'items\\\\data\\\\532.itm'",
+    "page_before": 7807,
+    "owner_before": null,
+    "committed_before": {},
+    "page_after_refusal": 7807,
+    "owner_after_refusal": null,
+    "committed_after_refusal": {},
+    "source_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "restored_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "restored_page": 8390,
+    "owner_rows": [
+      [
+        18,
+        812,
+        1000
+      ],
+      [
+        0,
+        532,
+        1
+      ]
+    ]
+  },
+  "hashes": {
+    "replay/placed_terminal.py": "e75e4950430c6bedf093cb69f7534c5b94a278fd67fbf50a72e6c33128fcb612",
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "tests/test_placed_terminal.py": "7769ee1a13813eb2a1368a8b9ea55ade150902a254a85fbf9ae39db8963774c1"
+  },
+  "tests": {
+    "focused": "python tests/test_placed_terminal.py (23 OK)",
+    "full_suite": "906 tests OK, 8 skips",
+    "floor": 23
+  },
+  "limits": [
+    "PORT_ONLY calculated owner; no native l10_1 runtime",
+    "mixed-effect route is synthetic admission coverage; no concrete authored mixed route demonstrated",
+    "fault probe drives the ordinary session loop in a child process, not a separate injected CLI mode",
+    "whole project incomplete"
+  ],
+  "next_action": "finish Iteration1685, request achieved-outcome r2 review; continue only after review decision",
+  "state_integrity": {
+    "recorded_at_iteration": 1685
+  }
+}

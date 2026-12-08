@@ -1,0 +1,44 @@
+{
+  "iteration": 1715,
+  "cycle_id": "RE-C158",
+  "revision": 3,
+  "state_integrity": {
+    "recorded_at_iteration": 1715
+  },
+  "title": "C158 10/10 handoff for honest close/reselection",
+  "recorded_utc": "2026-11-06T13:57:11Z",
+  "status": "PARTIAL_HANDOFF",
+  "product_change": false,
+  "proven": [
+    "P5518004->8008->9732->9734 closes and commits L11_Turbern_Capital_n3_GetMoney=1.0",
+    "two unique quest/stage requests; no duplicates",
+    "page5175 reentry",
+    "publication fault/callable restore; invalid refusal",
+    "corrected physical same-path source refusal/recovery",
+    "quest-session checkpoint refusal",
+    "raw handler/receiver-path reference"
+  ],
+  "unresolved": [
+    "native RS_QuestEnable record fields/writer/downstream reader",
+    "native quest-state persistence/replay",
+    "native save/RNG/admission"
+  ],
+  "cycle_accounting": {
+    "starts": [
+      1709,
+      1710,
+      1711,
+      1712,
+      1713,
+      1714,
+      1715
+    ],
+    "r3_starts": 3,
+    "hard_max": 10,
+    "acceptance": false
+  },
+  "limits": [
+    "request representation PORT_ONLY",
+    "whole project incomplete"
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "iteration": 1721,
+  "cycle_id": "RE-C160",
+  "revision": 3,
+  "state_integrity": {
+    "recorded_at_iteration": 1721
+  },
+  "title": "complete raw streams, current and restored selection/refusal pairs, fresh-reader join",
+  "recorded_utc": "2026-11-06T16:35:17Z",
+  "status": "COMPLETED_IMPLEMENTATION",
+  "outcome": "completed",
+  "final_verification": {
+    "checks": {
+      "pipe_all": true,
+      "pipe_product_current": true,
+      "pipe_source_current": true,
+      "fault_all": true,
+      "fault_product_current": true,
+      "fault_source_current": true,
+      "fault_restored": true,
+      "speaker_member": true,
+      "speaker_initial_text": true,
+      "speaker_selected_text": true,
+      "current_selection_pairs": true,
+      "current_switched_pairs": true,
+      "restored_pairs": true,
+      "fresh_reader_join": true,
+      "raw_streams": true,
+      "identities": true,
+      "checkpoint_persistence": true
+    },
+    "all": true,
+    "pipe_sha256": "6e5d830c62453a906abc36783de91ed87ceca070a5541e287e27647806b57b81",
+    "fault_sha256": "f5991e36f3309142019892d945594a28396e6ddb3e53eea5bf0aae1e5263ccfb",
+    "join_sha256": "2875e3512bb95ffa4ea2e865117a2de62609d99954037adae00601c37588ebce",
+    "product_hashes": {
+      "replay\\placed_terminal.py": "16af09b0f46d37b36d60430ea1cb423fb7415c3512fb3aeaccd5dd0809311142",
+      "replay\\README.md": "3fce26bf4d10fae0fd4764e3aa210af55a3104863bf83d225b7992e724d916c5",
+      "tests\\test_placed_terminal.py": "0f54304f7afd8506b3a3cd84efbbb12cb6fa47fc1c90fd9d99b6db0a36cd2119",
+      "tests\\run_all.py": "1c226794437b38b356f4fb770f8c2353fdbb2c5d6dfc9e8da1b4f1eddcb996e0",
+      "runs\\iteration1721-c160-evidence\\pipe_acceptance_v2.py": "9b864df92fbd99f3d87ae7f0e58aeeb430861a4494cff110dbeefcf2952b8603"
+    },
+    "member_hashes": {
+      "level_sef": "744709e250de1e9e601dc6a25e55bbdd75842425114d03619a0505c36285b2f2",
+      "level_sdb": "650b5fab074911f37050b161378cd30fa858acf680d71239635e588543153b56",
+      "dialogue": "4949622fa809b5b8f99b552919f67bbe23274b2674de7824e2082702caa987b7",
+      "phrases": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+    }
+  },
+  "pipe_acceptance": {
+    "checks": {
+      "handoff_exit": true,
+      "resume_exit": true,
+      "fresh_exit": true,
+      "initial_save": true,
+      "selection_pair": true,
+      "active_pair": true,
+      "second_closed_pair": true,
+      "absent_pair": true,
+      "malformed_pair": true,
+      "switched_save_pair": true,
+      "switched_load_pair": true,
+      "return_pair": true,
+      "handoff_owner": true,
+      "resume_pre_pair": true,
+      "resume_handoff_pair": true,
+      "resume_page_pair": true,
+      "resume_second_closed_pair": true,
+      "resume_save_switched_pair": true,
+      "resume_load_switched_pair": true,
+      "resume_return_pair": true,
+      "resume_owner": true,
+      "resume_no_replay": true,
+      "fresh_pair": true,
+      "fresh_owner": true,
+      "raw_stdin": true,
+      "quit_tails": true,
+      "stderr_retained": true,
+      "product_identity": true,
+      "source_identity": true
+    },
+    "identity_before": {
+      "parent_pid": 7232,
+      "python": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+      "cwd": "C:\\re\\zlato2re",
+      "profile": {
+        "level": "l10_1",
+        "target": [
+          210,
+          125
+        ],
+        "area_key": "RL_5",
+        "seed": 12345
+      },
+      "product_hashes": {
+        "replay\\placed_terminal.py": "16af09b0f46d37b36d60430ea1cb423fb7415c3512fb3aeaccd5dd0809311142",
+        "replay\\README.md": "3fce26bf4d10fae0fd4764e3aa210af55a3104863bf83d225b7992e724d916c5",
+        "tests\\test_placed_terminal.py": "0f54304f7afd8506b3a3cd84efbbb12cb6fa47fc1c90fd9d99b6db0a36cd2119",
+        "tests\\run_all.py": "1c226794437b38b356f4fb770f8c2353fdbb2c5d6dfc9e8da1b4f1eddcb996e0",
+        "runs\\iteration1721-c160-evidence\\pipe_acceptance_v2.py": "9b864df92fbd99f3d87ae7f0e58aeeb430861a4494cff110dbeefcf2952b8603"
+      },
+      "source_hashes": {
+        "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+        "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+      },
+      "checkpoint_sha256": null
+    },
+    "identity_after": {
+      "parent_pid": 7232,
+      "python": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+      "cwd": "C:\\re\\zlato2re",
+      "profile": {
+        "level": "l10_1",
+        "target": [
+          210,
+          125
+        ],
+        "area_key": "RL_5",
+        "seed": 12345
+      },
+      "product_hashes": {
+        "replay\\placed_terminal.py": "16af09b0f46d37b36d60430ea1cb423fb7415c3512fb3aeaccd5dd0809311142",
+        "replay\\README.md": "3fce26bf4d10fae0fd4764e3aa210af55a3104863bf83d225b7992e724d916c5",
+        "tests\\test_placed_terminal.py": "0f54304f7afd8506b3a3cd84efbbb12cb6fa47fc1c90fd9d99b6db0a36cd2119",
+        "tests\\run_all.py": "1c226794437b38b356f4fb770f8c2353fdbb2c5d6dfc9e8da1b4f1eddcb996e0",
+        "runs\\iteration1721-c160-evidence\\pipe_acceptance_v2.py": "9b864df92fbd99f3d87ae7f0e58aeeb430861a4494cff110dbeefcf2952b8603"
+      },
+      "source_hashes": {
+        "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+        "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+      },
+      "checkpoint_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    },
+    "handoff": {
+      "cmd": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1721-c160-evidence\\owner-checkpoint.json"
+      ],
+      "pid": 11592,
+      "exit": 0,
+      "commands": [
+        "7629",
+        "dismiss",
+        "save",
+        "inspect",
+        "speaker 32 52",
+        "inspect",
+        "speaker 135 136",
+        "inspect",
+        "dismiss",
+        "inspect",
+        "speaker 999999 999999",
+        "inspect",
+        "speaker 32",
+        "inspect",
+        "save",
+        "inspect",
+        "load C:\\re\\zlato2re\\runs\\iteration1721-c160-evidence\\owner-checkpoint.json",
+        "inspect",
+        "speaker 210 125",
+        "inspect",
+        "dismiss",
+        "inspect",
+        "save",
+        "quit"
+      ],
+      "stdin": "7629\ndismiss\nsave\ninspect\nspeaker 32 52\ninspect\nspeaker 135 136\ninspect\ndismiss\ninspect\nspeaker 999999 999999\ninspect\nspeaker 32\ninspect\nsave\ninspect\nload C:\\re\\zlato2re\\runs\\iteration1721-c160-evidence\\owner-checkpoint.json\ninspect\nspeaker 210 125\ninspect\ndismiss\ninspect\nsave\nquit\n",
+      "checkpoint_hashes": {
+        "initial": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "before": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "selection": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "active": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "second_closed": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "absent": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "malformed": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "save_switched": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "load_switched": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "return_open": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "return_closed": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "return_save": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      },
+      "stderr": ""
+    },
+    "resumed": {
+      "cmd": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125",
+        "--resume-checkpoint",
+        "C:\\re\\zlato2re\\runs\\iteration1721-c160-evidence\\owner-checkpoint.json"
+      ],
+      "pid": 17396,
+      "exit": 0,
+      "commands": [
+        "dismiss",
+        "inspect",
+        "speaker 32 52",
+        "inspect",
+        "8391",
+        "inspect",
+        "inventory",
+        "item 0 532",
+        "dismiss",
+        "inspect",
+        "save",
+        "inspect",
+        "load C:\\re\\zlato2re\\runs\\iteration1721-c160-evidence\\owner-checkpoint.json",
+        "inspect",
+        "speaker 210 125",
+        "inspect",
+        "dismiss",
+        "inspect",
+        "save",
+        "quit"
+      ],
+      "stdin": "dismiss\ninspect\nspeaker 32 52\ninspect\n8391\ninspect\ninventory\nitem 0 532\ndismiss\ninspect\nsave\ninspect\nload C:\\re\\zlato2re\\runs\\iteration1721-c160-evidence\\owner-checkpoint.json\ninspect\nspeaker 210 125\ninspect\ndismiss\ninspect\nsave\nquit\n",
+      "checkpoint_hashes": {
+        "start": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "pre": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "second_closed": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "save_switched": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "load_switched": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+        "return_save": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      },
+      "stderr": ""
+    },
+    "fresh": {
+      "cmd": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125",
+        "--resume-checkpoint",
+        "C:\\re\\zlato2re\\runs\\iteration1721-c160-evidence\\owner-checkpoint.json"
+      ],
+      "pid": 20056,
+      "exit": 0,
+      "commands": [
+        "dismiss",
+        "inspect",
+        "inventory",
+        "item 0 532",
+        "inspect",
+        "quit"
+      ],
+      "stdin": "dismiss\ninspect\ninventory\nitem 0 532\ninspect\nquit\n",
+      "checkpoint_before": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "checkpoint_after": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "stderr": ""
+    },
+    "stdout_sha256": "b16f51a009e15b3b004b8222c30cafa38ea67f8a0b38f7c220473b8b87dc4a77",
+    "stdout_bytes": 33958
+  },
+  "source_fault": {
+    "command": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-m",
+      "replay.placed_terminal",
+      "--level",
+      "l10_1",
+      "--x",
+      "210",
+      "--y",
+      "125",
+      "--scripts-pak",
+      "C:\\re\\zlato2re\\runs\\iteration1719-c160-handoff\\scripts-fault.pak",
+      "--checkpoint-path",
+      "C:\\re\\zlato2re\\runs\\iteration1719-c160-handoff\\owner-checkpoint.json"
+    ],
+    "child_pid": 4284,
+    "exit": 0,
+    "checkpoint_before_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_after_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "checkpoint_preserved": true,
+    "source_restored": true,
+    "stdout_sha256": "798797ffe8984160fc4343a9f3fe85dd80d3781faf712fe533f6462ed5056588",
+    "stdout_bytes": 9440,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "identity_before": {
+      "parent_pid": 19136,
+      "python": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+      "cwd": "C:\\re\\zlato2re",
+      "profile": {
+        "level": "l10_1",
+        "target": [
+          210,
+          125
+        ],
+        "area_key": "RL_5",
+        "seed": 12345
+      },
+      "product_hashes": {
+        "replay\\placed_terminal.py": "16af09b0f46d37b36d60430ea1cb423fb7415c3512fb3aeaccd5dd0809311142",
+        "tests\\test_placed_terminal.py": "0f54304f7afd8506b3a3cd84efbbb12cb6fa47fc1c90fd9d99b6db0a36cd2119",
+        "tests\\run_all.py": "1c226794437b38b356f4fb770f8c2353fdbb2c5d6dfc9e8da1b4f1eddcb996e0",
+        "runs\\iteration1719-c160-handoff\\run_acceptance.py": "4d308d5c2ef11ceba501a3c6a8c8aa588047bb771562277f1885036e2dab8989",
+        "runs\\iteration1719-c160-handoff\\source_fault.py": "d10e8e392af054a5d965dc68629f7a8c18259938c4073d23a69ce8242272bd14"
+      },
+      "source_hashes": {
+        "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+        "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+      },
+      "fault_member": "scripts\\dialogs\\l10_1\\l10.p548_suburb_starosta.d548.age.cs",
+      "fault_sha256": "ec318560fe8ea5ec51c64a18396258e90d3ab23029a73cd6290c7127986d4e47",
+      "checkpoint_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    },
+    "identity_after": {
+      "product_hashes": {
+        "replay\\placed_terminal.py": "16af09b0f46d37b36d60430ea1cb423fb7415c3512fb3aeaccd5dd0809311142",
+        "tests\\test_placed_terminal.py": "0f54304f7afd8506b3a3cd84efbbb12cb6fa47fc1c90fd9d99b6db0a36cd2119",
+        "tests\\run_all.py": "1c226794437b38b356f4fb770f8c2353fdbb2c5d6dfc9e8da1b4f1eddcb996e0",
+        "runs\\iteration1719-c160-handoff\\run_acceptance.py": "4d308d5c2ef11ceba501a3c6a8c8aa588047bb771562277f1885036e2dab8989",
+        "runs\\iteration1719-c160-handoff\\source_fault.py": "d10e8e392af054a5d965dc68629f7a8c18259938c4073d23a69ce8242272bd14"
+      },
+      "source_hashes": {
+        "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+        "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+      },
+      "checkpoint_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "fault_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    "checks": {
+      "startup_page": true,
+      "grant_page": true,
+      "fault_refusal": true,
+      "fault_old_target": true,
+      "fault_no_page": true,
+      "retry_page": true,
+      "selected_page": true,
+      "handoff_target": true,
+      "owner_1000": true,
+      "owner_532": true,
+      "return_page": true,
+      "after_target": true,
+      "owner_same": true,
+      "checkpoint_preserved": true,
+      "source_restored": true,
+      "quit_tail": true,
+      "stderr_retained": true,
+      "identity_pre_post": true
+    }
+  },
+  "speaker_join": {
+    "level": "l10_1",
+    "level_sef": "levels\\single\\l10_1\\l10_1.sef",
+    "level_sef_sha256": "744709e250de1e9e601dc6a25e55bbdd75842425114d03619a0505c36285b2f2",
+    "level_sdb": "levels\\single\\l10_1\\l10_1.sdb",
+    "level_sdb_sha256": "650b5fab074911f37050b161378cd30fa858acf680d71239635e588543153b56",
+    "person": {
+      "person_id": "L10.P548_Suburb_Starosta",
+      "position": [
+        32,
+        52
+      ],
+      "direction": "DOWN_RIGHT",
+      "display_name": "Староста Торфинн",
+      "scr_dialog": "l10_1\\l10.p548_suburb_starosta.d548.age",
+      "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p548_suburb_starosta.d548.age.cs",
+      "dialogue_member_sha256": "4949622fa809b5b8f99b552919f67bbe23274b2674de7824e2082702caa987b7"
+    },
+    "phrase_table": {
+      "member": "sdb\\dialogs\\dialogsphrases.sdb",
+      "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+    },
+    "pages": {
+      "initial": {
+        "phrase_key": 7817,
+        "replies": [
+          7813,
+          8391
+        ],
+        "text": {
+          "7817": {
+            "utf8": "Я Торфинн. Чего тебе?",
+            "utf8_sha256": "d05f77c283ae4efa8135eb9a52f8023b58fc023d32c507b1106b3ea815290d2c"
+          },
+          "7813": {
+            "utf8": "Мне? Мне-то ничего не надо. А вот всем остальным всегда что-то от меня надо... ",
+            "utf8_sha256": "c1be2556733c853dfb526fcecf6420bd6b9983f63f945dd1e549007e3c99a0b1"
+          },
+          "8391": {
+            "utf8": "Все люди делятся на тех, кому что-то нужно от меня. И на тех, от которых что-то нужно мне. От тебя мне ничего не нужно. Значит, что-то нужно тебе. Я прав?",
+            "utf8_sha256": "bd03161ba5b8dd719c3b80c6fa1fad2ef02e78480a00bb450fe53ff384bc7211"
+          }
+        }
+      },
+      "selected": {
+        "phrase_key": 1601,
+        "replies": [
+          7815
+        ],
+        "text": {
+          "1601": {
+            "utf8": "Нет.",
+            "utf8_sha256": "ab3be5c500dddf8142266bbb28eb1b3fac6735768d98f7a892d55f20d6645374"
+          },
+          "7815": {
+            "utf8": "Ну, тогда я пойду...",
+            "utf8_sha256": "c6f4ff5ddc642acd6cf768fe7f9f5cc1f5ee542c99cd3b7c8ea5a152729923d3"
+          }
+        }
+      }
+    }
+  },
+  "hashes": {
+    "replay/placed_terminal.py": "16af09b0f46d37b36d60430ea1cb423fb7415c3512fb3aeaccd5dd0809311142",
+    "replay/README.md": "3fce26bf4d10fae0fd4764e3aa210af55a3104863bf83d225b7992e724d916c5",
+    "tests/test_placed_terminal.py": "0f54304f7afd8506b3a3cd84efbbb12cb6fa47fc1c90fd9d99b6db0a36cd2119",
+    "tests/run_all.py": "1c226794437b38b356f4fb770f8c2353fdbb2c5d6dfc9e8da1b4f1eddcb996e0",
+    "runs/iteration1719-c160-handoff/source-fault-result.json": "f5991e36f3309142019892d945594a28396e6ddb3e53eea5bf0aae1e5263ccfb",
+    "runs/iteration1719-c160-handoff/speaker-join.json": "2875e3512bb95ffa4ea2e865117a2de62609d99954037adae00601c37588ebce",
+    "runs/iteration1721-c160-evidence/pipe-acceptance-v2.json": "6e5d830c62453a906abc36783de91ed87ceca070a5541e287e27647806b57b81",
+    "runs/iteration1721-c160-evidence/final-verification.json": "2d6a94b588c00e79920f757a112ee16e0576865398e0ac0a32c6e06dc1a06438"
+  },
+  "tests": {
+    "focused": "40 placed-terminal OK",
+    "full_suite": "923 tests OK, 8 skips",
+    "floor": 40
+  },
+  "limits": [
+    "PORT_ONLY calculated handoff; no native admission/proximity/movement/item/quest/save/RNG",
+    "switched checkpoint profile deliberately refuses; original profile only",
+    "C157/C158 PARTIAL unchanged",
+    "whole project incomplete"
+  ]
+}

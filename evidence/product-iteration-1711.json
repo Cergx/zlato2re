@@ -1,0 +1,50 @@
+{
+  "iteration": 1711,
+  "cycle_id": "RE-C158",
+  "revision": 2,
+  "state_integrity": {
+    "recorded_at_iteration": 1711
+  },
+  "title": "quest-request sessions refuse the owner checkpoint",
+  "recorded_utc": "2026-11-06T13:48:02Z",
+  "actual_cli": {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "replay.placed_terminal",
+      "--level",
+      "l10_1_4",
+      "--x",
+      "29",
+      "--y",
+      "40",
+      "--checkpoint-path",
+      "runs/iteration1711-c158-quest/quest-checkpoint.json"
+    ],
+    "exit": 0,
+    "stdout_sha256": "27f10a4eeadc53a3fa16db7535644e68c073732e4a4c0bdfc864df18457a17a0",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "checkpoint_exists": false,
+    "refusal": true
+  },
+  "behavior": "P551 9734 commit produces quest_requests; save and load now refuse rather than silently dropping the new state through the schema3 owner checkpoint.",
+  "tests": {
+    "focused": "32 placed-terminal OK",
+    "full_suite": "915 tests OK, 8 skips",
+    "floor": 32
+  },
+  "hashes": {
+    "replay/placed_terminal.py": "62d1e36f82d0b452ccf700cfb3b19516a8bab5def4504c3164fb5c7e80770e7d",
+    "tests/test_placed_terminal.py": "7c3230a237cd268c09874fd8dfcf5ce452149645981f74ed4fc6a0dcfbe7ac44",
+    "tests/run_all.py": "3119feb5bab5bc8790accaa820f74d679929258a7dd68b6a871ab00ed2b64df8",
+    "runs/iteration1711-c158-quest/stdout.txt": "27f10a4eeadc53a3fa16db7535644e68c073732e4a4c0bdfc864df18457a17a0"
+  },
+  "limits": [
+    "native RS_QuestEnable receiver/Journal effect still unbound",
+    "checkpoint deliberately cannot represent quest state",
+    "PORT_ONLY; no native save/RNG/admission",
+    "whole project incomplete"
+  ]
+}

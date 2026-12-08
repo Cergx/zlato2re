@@ -1,0 +1,165 @@
+{
+  "iteration": 1684,
+  "cycle_id": "RE-C155",
+  "title": "One packaged placed reply commits a calculated Hero item and ordinary inspect reads it",
+  "recorded_utc": "2026-11-06T05:19:14Z",
+  "legacy_map": "runs/iteration1684-c155-owner/legacy-map.md",
+  "legacy_provenance": {
+    "root": "C:\\re\\zlato2legacy",
+    "git_head": "6d0feef1fadcc35e99d58464d805ee38cb93c4d4",
+    "read_only": true,
+    "evidence_dir": "empty",
+    "native_trace_example": "tools/good-guard-close.native.ndjson",
+    "native_hashes": "Server.dll 418e2560...cc837; Client.dll fbf213...5c16 (matches legacy module_verified lines)",
+    "classification": "leads, not authoritative"
+  },
+  "legacy_findings": {
+    "confirmed_or_corroborated": [
+      "three-argument RS_PersonAddItem shape; optional fourth argument is not a transfer",
+      "InventoryTransaction all-or-nothing draft commit pattern",
+      "separate person and trade inventory ownership boundary",
+      "PAK/AGE structural findings and exact native module hashes"
+    ],
+    "plausible_unverified": [
+      "browser item generation, trade/loot UI and Playable Game path",
+      "generic dialogue host behavior and save representation",
+      "legacy native traces not re-run for l10_1/item moves"
+    ],
+    "rejected_or_not_reused": [
+      "optional-quantity/four-argument RS_PersonAddItem overload",
+      "browser \"playable\" result as fidelity proof",
+      "copying guessed gameplay/UI behavior; current Python evaluator/owner remains authoritative for this port"
+    ]
+  },
+  "source_anchor": {
+    "level": "l10_1",
+    "target": [
+      210,
+      125
+    ],
+    "person_id": "L10.P540_Turbernian_Commander",
+    "display_name": "Полковник Гаут",
+    "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+    "opening_page": 7807,
+    "offered_replies": [
+      7628,
+      7629,
+      7630
+    ],
+    "selected_reply": 7629,
+    "result_page": 8390,
+    "item_command": {
+      "command_id": 83886084,
+      "person": "Hero",
+      "reference": "SWR_1_02_1",
+      "amount": 1.0,
+      "direction": "in"
+    },
+    "technical_reference": 532,
+    "template_header": [
+      0,
+      132,
+      1
+    ],
+    "static_audit": "runs/iteration1684-c155-owner/static-anchor.json",
+    "native_runtime": "UNRESOLVED: no retained native capture for l10_1"
+  },
+  "implementation": {
+    "files": [
+      "replay/placed_terminal.py",
+      "replay/inventory.py"
+    ],
+    "placed_terminal_sha256": "a47e357e982c4bd661e8e10b4f48fb08a124b46ee58998620b3500abe764eae2",
+    "inventory_sha256": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "behavior": "lazy calculated fresh Hero owner; item moves prepared privately; publication then owner/state commit; inspect prints raw kind/reference/amount, technical name, flags, stack limit and provenance; checkpoint refuses item-bearing calculated owner"
+  },
+  "consumer_evidence": {
+    "path": "runs/iteration1684-c155-owner/consumer.json",
+    "exit": 0,
+    "stdout_bytes": 4631,
+    "stdout_sha256": "5fee831dc9f024726b2b0e1cd2618a68088a1a3db34dc2f9c83124aaf688ecbe",
+    "commands": [
+      "7629",
+      "inspect",
+      "dismiss",
+      "open",
+      "inspect",
+      "quit"
+    ],
+    "observed_owner_rows": [
+      [
+        18,
+        812,
+        1000
+      ],
+      [
+        0,
+        532,
+        1
+      ]
+    ],
+    "observed_technical_name": "SWR_1_02_1",
+    "after_reentry_page": 7807
+  },
+  "fault_probe": {
+    "error": "publication failed: injected publication-edge failure",
+    "snapshot_preserved": true,
+    "retry_page": 8390,
+    "owner_rows": [
+      [
+        18,
+        812,
+        1000
+      ],
+      [
+        0,
+        532,
+        1
+      ]
+    ],
+    "publish_restored": true
+  },
+  "missing_item_source": {
+    "missing_copy_path": "runs\\iteration1684-c155-owner\\items-missing-532-active.pak",
+    "missing_copy_sha256_before": "ab17b04a65da163c47d26cd96acc834522af49ec1b83928af06778ca55e8d1c3",
+    "failure": "item owner preparation refused: 'items\\\\data\\\\532.itm'",
+    "page_before": 7807,
+    "owner_before": null,
+    "committed_before": {},
+    "page_after_refusal": 7807,
+    "owner_after_refusal": null,
+    "committed_after_refusal": {},
+    "source_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "restored_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "restored_page": 8390,
+    "owner_rows": [
+      [
+        18,
+        812,
+        1000
+      ],
+      [
+        0,
+        532,
+        1
+      ]
+    ]
+  },
+  "checkpoint": {
+    "item_bearing_owner_refused": true,
+    "test": "test_l10_1_item_owner_refuses_checkpoint_and_reentry_is_stable"
+  },
+  "tests": {
+    "focused": "python tests/test_placed_terminal.py (20 OK)",
+    "full_suite": "903 tests OK, 8 skips (python tests/run_all.py)",
+    "floor": 20
+  },
+  "limits": [
+    "calculated PORT_ONLY owner; seed12345 and world_level0 are explicit port inputs",
+    "no native actor/admission/RNG/persistence or native item confirmation for l10_1",
+    "only Hero current-owner rows; no other person/trade inventories",
+    "publication fault and missing-source restoration exercised in foreground-free same-process probes, not a native game",
+    "whole project incomplete"
+  ],
+  "next_action": "Complete full-suite verification, close Iteration1684, and request the achieved-outcome review; then continue the remaining C155 acceptance/next gameplay work if review keeps the cycle open."
+}
