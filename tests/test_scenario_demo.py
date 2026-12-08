@@ -43,5 +43,10 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertEqual(demo['rested'], (0, 13, True))
         self.assertEqual(demo['craftable'], 0)
 
+    def test_journal(self):
+        demo = play_demo(seed=1)
+        self.assertEqual(demo['journal_groups'], 42)
+        self.assertEqual(demo['journal_records'], 141)
+
 if __name__ == '__main__':
     unittest.main()

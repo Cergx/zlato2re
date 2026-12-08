@@ -20,6 +20,7 @@ for entry in (str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')):
 
 from replay.chain_runner import play_weapon_chain
 from replay.combat_sim import simulate_battle
+from replay.diary_blocks import diary_chunk, logical_records, walk_blocks
 from replay.recipes import load_recipes
 from replay.rest_advance import advance_rest
 from replay.shop_oracle import gryn_lv1_oracle
@@ -56,6 +57,8 @@ def play_demo(seed: int = 1) -> dict:
     owned = {ref for ref, _ in items}
     craftable = sum(1 for recipe in load_recipes().values()
                     if set(recipe['inputs']) <= owned)
+    journal = walk_blocks(diary_chunk(1))
+    records = logical_records(journal)
     return {'gw': session.committed['L1_Svetlograd_n1_GetWeapon'],
             'bow': (713, 1) in items,
             'arrows': (919, 50) in items,
@@ -64,6 +67,9 @@ def play_demo(seed: int = 1) -> dict:
             'knife_price': knife['price'],
             'rested': rested,
             'craftable': craftable,
+            'journal_groups': journal['count'],
+            'journal_records': sum(1 for rec in records
+                                   if rec['size'] == 22),
             'victory': victory,
             'rounds': fight['rounds'],
             'loot_arrows': arrows}
