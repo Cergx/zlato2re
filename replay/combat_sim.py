@@ -38,6 +38,8 @@ PAIR_P = {
     ('ilon', 'zem'): 0.64,    # measured f28c2
 }
 MEAN_DAMAGE = {'hero': 20, 'zem': 18, 'ilon': 24}
+# The 3 ARW_ ammo uids (WPN_arrow census); the hero's bow fires these.
+ARROW_UIDS = frozenset({919, 920, 921})
 MAX_LIFE = {'hero': 80, 'zem': 44, 'ilon': 99}
 ORDER = (('hero', 'ilon'), ('zem', 'ilon'), ('ilon', 'hero'), ('ilon', 'zem'))
 
@@ -88,7 +90,8 @@ def simulate_battle(seed: int, max_rounds: int = 60,
             if not alive[src] or not alive[tgt]:
                 continue
             if src == 'hero':
-                stack = next((entry for entry in ammo if entry[1] > 0),
+                stack = next((entry for entry in ammo
+                              if entry[0] in ARROW_UIDS and entry[1] > 0),
                              None)
                 if stack is None:
                     events.append({'round': rnd, 'src': src, 'tgt': tgt,

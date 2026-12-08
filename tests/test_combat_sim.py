@@ -67,6 +67,14 @@ class CombatSimTest(unittest.TestCase):
         self.assertGreater(len(refused), 0)
         self.assertTrue(all(e['dmg'] == 0 for e in refused))
 
+    def test_hero_skips_non_arrow_stacks(self):
+        result = simulate_battle(1, hero_ammo=((812, 100), (919, 1)))
+        hero_shots = [e for e in result['events'] if e.get('src') == 'hero']
+        fired = [e for e in hero_shots if 'refused' not in e]
+        refused = [e for e in hero_shots if e.get('refused') == 'no-ammo']
+        self.assertEqual(len(fired), 1)
+        self.assertGreater(len(refused), 0)
+
 
 if __name__ == '__main__':
     unittest.main()
