@@ -1,0 +1,63 @@
+"""Item template stats (.itm), headless port.
+
+Parses via replay/item_catalog.parse_tag4_item_record (ONE convention),
+then applies the legacy lead for the native property block: after the
+two paths, weapons carry 11 prefix words + a length-prefixed `WPN_*`
+template string, then the remaining dwords; nativeProperties is the
+concatenation (prefix + post-template). Offsets (legacy lead
+ItemCatalogRuntime.ts, consistent with observed prices/ranges):
+price [2], AP cost [5], attack distance [7], hit chance [9],
+weight = 4th raw dword (native-grounded), damage min/max pairs at
+[18/20/22] (crushing/hacking/pricking). Non-weapons have no template
+(the whole tail is nativeProperties).
+"""
+from __future__ import annotations
+
+import os
+import struct
+
+from automation.host_paths import resolve_host_path
+from replay.item_catalog import parse_tag4_item_record
+from replay.pak_reader import Pak
+
+PREFIX_WORDS = 11
+
+
+def _native_properties(uid: int, tail: bytes) -> list[int]:
+    words = struct.unpack_from(
+        '<%di' % (len(tail) // 4), tail[:len(tail) // 4 * 4])
+    at = PREFIX_WORDS * 4
+    if at + 4 <= len(tail):
+        (size,) = struct.unpack_from('<I', tail, at)
+        end = at + 4 + size
+        blob = tail[at + 4:end] if end <= len(tail) else b''
+        if (blob.startswith(b'WPN_') and (len(tail) - end) % 4 == 0
+                and all(0x20 <= byte < 0x7F for byte in blob)):
+            rest = tail[end:]
+            post = struct.unpack_from(
+                '<%di' % (len(rest) // 4), rest) if rest else ()
+            return list(words[:PREFIX_WORDS]) + list(post)
+    return list(words)
+
+
+def load_item_stats(uid: int) -> dict:
+    """Read one items\\data\\<uid>.itm template + decoded stats."""
+    base = os.fspath(resolve_host_path('authoritative_zlato2')) + '\\Data'
+    raw = Pak(os.path.join(base, 'items.pak')).read(
+        'items\\data\\%d.itm' % uid)
+    rec = parse_tag4_item_record(raw)
+    props = _native_properties(uid, rec['opaque_tail'])
+
+    def at(index: int):
+        return props[index] if 0 <= index < len(props) else None
+
+    damage = None
+    if len(props) >= 24:
+        damage = {'crushing': (at(18), at(19)),
+                  'hacking': (at(20), at(21)),
+                  'pricking': (at(22), at(23))}
+    return {'uid': uid, 'template_id': rec['template_id'],
+            'weight_units': rec['weight_units'], 'price': at(2),
+            'ap_cost': at(5), 'attack_distance': at(7),
+            'hit_chance': at(9), 'damage': damage,
+            'header': rec['unresolved_header']}
