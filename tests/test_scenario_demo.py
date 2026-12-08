@@ -21,6 +21,8 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertTrue(demo['victory'])
         self.assertEqual(demo['loot_arrows'], 80)
         self.assertEqual(demo['xp'], 40.0)
+        self.assertEqual(demo['level'], 1)
+        self.assertEqual(demo['xp_next'], 60)
 
     def test_seed11_defeat_keeps_chain(self):
         demo = play_demo(seed=11)

@@ -24,6 +24,7 @@ from replay.diary_blocks import diary_chunk, logical_records, walk_blocks
 from replay.recipes import load_recipes
 from replay.rest_advance import advance_rest
 from replay.shop_oracle import gryn_lv1_oracle
+from replay.xp_level import level_threshold, xp_to_level
 
 LOOT_ARROWS = 30  # [INFERENCE] victory loot size; native loot unobserved.
 
@@ -39,6 +40,9 @@ def play_demo(seed: int = 1) -> dict:
     xp_total = sum(cmd.get('amount', 0) for view in xp
                    for cmd in (view or {}).get('deferred_commands') or ()
                    if cmd.get('command_id') == 0x04000005)
+    # slot0 Vertas starts at XP 0 (hero_card); the chain grant applies once.
+    level = xp_to_level(int(xp_total))
+    xp_next = level_threshold(level + 1) - int(xp_total)
     owner = session.hero_owner.current_owner
     items = [(item.item_reference, item.amount) for item in owner.items]
     fight = simulate_battle(seed=seed)
@@ -63,6 +67,8 @@ def play_demo(seed: int = 1) -> dict:
             'bow': (713, 1) in items,
             'arrows': (919, 50) in items,
             'xp': xp_total,
+            'level': level,
+            'xp_next': xp_next,
             'trip': dict(TRIP),
             'knife_price': knife['price'],
             'rested': rested,
