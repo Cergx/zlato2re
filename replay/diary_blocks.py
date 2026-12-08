@@ -60,3 +60,34 @@ def walk_blocks(chunk: bytes) -> dict:
         raise ValueError('tiling drift: %d vs %d' % (tiled, count))
     return {'head': words[:HEAD_DWORDS], 'count': words[3],
             'head_group': words[4], 'blocks': blocks}
+
+
+def logical_records(walk: dict) -> list:
+    """Merge split 22s (8+14 and 14+8 pairs) into logical records.
+
+    Returns [{offsets, size}] with size 22/45/2; raises on an
+    unpairable 8/14 fragment.
+    """
+    blocks = walk['blocks']
+    records = []
+    skip = False
+    for index, block in enumerate(blocks):
+        if skip:
+            skip = False
+            continue
+        size = block['size']
+        if size in (8, 14):
+            if index + 1 >= len(blocks):
+                raise ValueError('trailing fragment at %d'
+                                 % block['offset'])
+            follower = blocks[index + 1]
+            if size + follower['size'] != 22:
+                raise ValueError('unpairable fragment at %d'
+                                 % block['offset'])
+            records.append({'offsets': (block['offset'],
+                                        follower['offset']),
+                            'size': 22})
+            skip = True
+        else:
+            records.append({'offsets': (block['offset'],), 'size': size})
+    return records

@@ -65,6 +65,14 @@ class DiaryBlocksTest(unittest.TestCase):
         self.assertEqual(len(entries), 42)
         self.assertEqual(len(entries), self.walk['count'])
 
+    def test_logical_22s_join_graph(self):
+        from collections import Counter
+        from replay.diary_blocks import logical_records
+        records = logical_records(self.walk)
+        sizes = Counter(rec['size'] for rec in records)
+        self.assertEqual(sizes[22], 141)
+        self.assertEqual(sizes[45], 41)
+
 
 if __name__ == '__main__':
     unittest.main()
