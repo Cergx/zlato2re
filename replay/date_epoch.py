@@ -7,7 +7,8 @@ on *(g_1407fc64+0x8c): 1124/5/11 06:12 (main; slot0 reads 1124/5/11
 0x06000000 and RS_GetDaysFromBeginning is 0x06000002 (registration
 sites 0x14042cba/0x14042d62); 6 + 49 packaged call sites consume
 these inputs. Day/night shape and calendar are native (0x1405bb0c,
-0x1405b140).
+0x1405b140). Clock fields (manager +0x10..+0x2c, setter 0x1405bbc4):
+year, month-1, day-1, ?, hour, min, sec, ? (0-based month/day).
 """
 from __future__ import annotations
 
