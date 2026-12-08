@@ -44,6 +44,10 @@ class ScenarioDemoTest(unittest.TestCase):
         self.assertEqual(demo['trip_lane'],
                          [(3053, 1564), (3000, 1800),
                           (2950, 2100), (2856, 2394)])
+        self.assertEqual(demo['trip_temple'],
+                         [(3408, 612), (3265, 680), (3100, 780),
+                          (2900, 850), (2400, 1200), (1800, 1800),
+                          (1200, 2300), (600, 2700), (100, 2933)])
 
     def test_rest_and_craft(self):
         demo = play_demo(seed=1)

@@ -45,6 +45,12 @@ TRIP_PX = {'arrival_px': (309 * 12, 51 * 9),
 # chapel skirt S along x~3000 (clear of the chapel door trigger
 # and the market tents) into the tannery yard NW gap by the forge.
 TRIP_LANE = [(3053, 1564), (3000, 1800), (2950, 2100), (2856, 2394)]
+# Temple re-walk legs (TDSC-px, live pass 54): Kotar desk through
+# the office door, W along the corridor, arch to the barracks,
+# grand hall, SW to the bridge head and across to the exit.
+TRIP_TEMPLE = [(3408, 612), (3265, 680), (3100, 780), (2900, 850),
+               (2400, 1200), (1800, 1800), (1200, 2300),
+               (600, 2700), (100, 2933)]
 
 
 def _cergx_sheet():
@@ -93,6 +99,7 @@ def play_demo(seed: int = 1) -> dict:
             'trip': dict(TRIP),
             'trip_px': dict(TRIP_PX),
             'trip_lane': list(TRIP_LANE),
+            'trip_temple': list(TRIP_TEMPLE),
             'knife_price': knife['price'],
             'rested': rested,
             'days': days,
