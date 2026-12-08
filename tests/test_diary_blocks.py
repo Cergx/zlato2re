@@ -41,6 +41,21 @@ class DiaryBlocksTest(unittest.TestCase):
         self.assertEqual(len(walk['blocks']), 1)
         self.assertEqual(walk['blocks'][0]['size'], 2)
 
+    def test_22block_pending_is_max(self):
+        groups = {}
+        for block in self.walk['blocks']:
+            if block['size'] != 22:
+                continue
+            groups.setdefault(block['group'], []).append(block)
+        checked = 0
+        for blocks in groups.values():
+            dated = [bl['stage'] for bl in blocks if bl['dated']]
+            pending = [bl['stage'] for bl in blocks if not bl['dated']]
+            if dated and pending:
+                self.assertGreater(min(pending), max(dated))
+                checked += 1
+        self.assertGreater(checked, 20)
+
 
 if __name__ == '__main__':
     unittest.main()

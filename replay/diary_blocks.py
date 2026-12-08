@@ -43,7 +43,16 @@ def walk_blocks(chunk: bytes) -> dict:
     blocks = []
     for a, b in zip(marks, marks[1:] + [count]):
         size = (2 if b == count else b - a)
-        blocks.append({'offset': a, 'size': size})
+        entry = {'offset': a, 'size': size}
+        if size == 22:
+            dated = (words[a + 15] in (1124, 1125)
+                     and 1 <= words[a + 16] <= 12
+                     and 1 <= words[a + 17] <= 31)
+            entry.update(group=words[a + 1], stage=words[a + 2],
+                         dated=dated,
+                         date=(words[a + 15], words[a + 16], words[a + 17])
+                         if dated else None)
+        blocks.append(entry)
     tiled = HEAD_DWORDS + sum(bl['size'] for bl in blocks)
     if tiled != count:
         raise ValueError('tiling drift: %d vs %d' % (tiled, count))
